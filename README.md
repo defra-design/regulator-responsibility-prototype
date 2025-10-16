@@ -1,5 +1,5 @@
 # Regulator responsibility prototype
-Building on the design work of https://github.com/defra-design/cpr-prototype this repository explores solutions for the 4 UK regulator agencies who receive and review submitted registrations and packaging reporting data from producers and compliance schemes. 
+This repository builds on [defra-design/cpr-prototype](https://github.com/defra-design/cpr-prototype) to explore solutions that support the four UK regulator agencies in receiving, reviewing and assessing producer and compliance scheme registration and packaging data.
 
 ## User groups include:
 - Information management staff
