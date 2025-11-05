@@ -1,0 +1,20 @@
+{% extends "layouts/main.html" %}
+{% set bodyClasses = "baseline" %}
+{% set version = "Baseline" %}
+
+{% block beforeContent %}
+  {# PHASE BANNER FOR THE PROTOTYPE #}
+  {{ govukPhaseBanner({
+  tag: {
+      html: "Prototype: &nbsp" ~ version,
+      classes: 'govuk-tag--green' 
+  },
+  text: 'This is used to test new ideas and get feedback from users.'
+  }) }}
+  {# LANGUAGE SELECTOR #}
+  {% include "app/views/includes/baseline/language-selector.njk" %}
+{% endblock %}
+
+{% block footer%}
+  {% include "app/views/includes/baseline/footer.njk" %}
+{% endblock %}
