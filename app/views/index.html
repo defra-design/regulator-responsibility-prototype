@@ -1,13 +1,21 @@
 {% extends "layouts/main.html" %}
 
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+      tag: {
+      html: "Prototype",
+      classes: 'govuk-tag--green' 
+  },
+  text: 'This is used to test new ideas and get feedback from users.'
+  }) }}
+{% endblock %}
+
 {% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-xl">{{ serviceName }}</h1>
-    <h2 class="govuk-heading-m">Version: Baseline</h2>
-    <p class="govuk-body">
-      <a href="baseline/regulator-index.html" class="govuk-link">Regulator index</a>
-    </p>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">{{ serviceName }}</h1>
+      <h2 class="govuk-heading-s"><a href="baseline/regulator-index.html" class="govuk-link">Version: Baseline</a></h2>
+      <p class="govuk-body-s">This version documents the as-is process for regulators. This will form a baseline to iterate on based on user/business needs.</p>
+    </div>
   </div>
-</div>
 {% endblock %}
