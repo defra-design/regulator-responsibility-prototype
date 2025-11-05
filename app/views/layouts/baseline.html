@@ -3,16 +3,8 @@
 {% set version = "Baseline" %}
 
 {% block beforeContent %}
-  {# PHASE BANNER FOR THE PROTOTYPE #}
-  {{ govukPhaseBanner({
-  tag: {
-      html: "Prototype: &nbsp" ~ version,
-      classes: 'govuk-tag--green' 
-  },
-  text: 'This is used to test new ideas and get feedback from users.'
-  }) }}
-  {# LANGUAGE SELECTOR #}
-  {% include "app/views/includes/baseline/language-selector.njk" %}
+  {% set showBackLink = false %}
+  {% include "app/views/includes/baseline/before-content.njk" %}
 {% endblock %}
 
 {% block footer%}
