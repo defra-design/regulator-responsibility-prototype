@@ -6,4 +6,6 @@
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
+require('./routes/baseline.js')
+
 // Add your routes here
