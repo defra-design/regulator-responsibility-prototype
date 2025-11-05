@@ -3,6 +3,9 @@ const router = govukPrototypeKit.requests.setupRouter('/baseline')
 
 const version = 'baseline'
 
-router.get('/test2', function(request, response) {
-    response.send('test2')
+router.get('/baseline', function(request, response) {
+    response.send('baseline')
 })
+
+// response.redirect('/' + version + '/my-page')
+// response.render(version + '/my-page')
