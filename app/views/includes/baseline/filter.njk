@@ -1,7 +1,4 @@
 
-
-
-
     <form id="filter-form">
       <p class="govuk-body-m">This list shows current pending and latest actioned submissions.
         <a href="#" class="govuk-link govuk-link--no-visited-state"> Log in to Power BI</a> to view older submissions.
@@ -10,153 +7,156 @@
       <!-- Filters -->
       <div class="regulator-filter">
         <div class="regulator-filter__content">
-          <div class="regulator-filter__selected" style="margin-bottom: 60px;">
-
-            <div class="regulator-filter__options" style="box-shadow: inset 0 0 0 0px; padding: 0px;">
+          <div class="regulator-filter__selected">
+            <div class="regulator-filter__options">
               <h2 class="govuk-heading-m">Filter options</h2>
 
-              <div class="govuk-form-group" style="margin: 15px 0px;">
-                <label class="govuk-label" for="organisation-name">Organisation name</label>
-                <input class="govuk-input" id="organisation-name" name="organisation-name" type="text">
-              </div>
+              {# INPUT #}
+              {{ govukInput({
+                label: {
+                  text: "Organisation name"
+                },
+                id: "organisation-name",
+                name: "organisationName"
+              }) }}
 
-              <div class="govuk-form-group" style="margin: 15px 0px 25px 0px;">
-                <label class="govuk-label" for="organisation-id">Organisation ID or Reference number</label>
-                <input class="govuk-input" id="organisation-id" name="organisation-id" type="text">
-              </div>
+              {# INPUT #}
+              {{ govukInput({
+                label: {
+                  text: "Organisation ID or Reference number"
+                },
+                id: "organisation-id",
+                name: "organisationId"
+              }) }}
 
-              <!-- Organisation type -->
-              <div class="govuk-form-group" style="margin-bottom:20px;">
-                <fieldset class="govuk-fieldset">
-                  <h3 class=" govuk-heading-s" style="margin-bottom: 5px;">Organisation type</h3>
-                  <div class="govuk-checkboxes govuk-checkboxes--small" style="display: flex;">
-                    <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="orgtype-compliancescheme" name="orgtype"
-                        type="checkbox" value="Compliance scheme">
-                      <label class="govuk-label govuk-checkboxes__label" for="orgtype-compliancescheme">Compliance
-                        scheme</label>
-                    </div>
-                        <!-- Hack Start -->
-                     <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="orgtype-compliancescheme" name="orgtype"
-                        type="checkbox" value="Compliance scheme">
-                      <label class="govuk-label govuk-checkboxes__label" for="orgtype-compliancescheme">Compliance
-                        scheme:<br />Large producer</label>
-                    </div>
-                     <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="orgtype-compliancescheme" name="orgtype"
-                        type="checkbox" value="Compliance scheme">
-                      <label class="govuk-label govuk-checkboxes__label" for="orgtype-compliancescheme">Compliance
-                        scheme:<br />Small producer</label>
-                    </div>
-                       <!-- Hack End -->
-                    <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="orgtype-largeproducer" name="orgtype" type="checkbox"
-                        value="Large producer">
-                      <label class="govuk-label govuk-checkboxes__label" for="orgtype-largeproducer">Large
-                        producer</label>
-                    </div>
-                    <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="orgtype-smallproducer" name="orgtype" type="checkbox"
-                        value="Small producer">
-                      <label class="govuk-label govuk-checkboxes__label" for="orgtype-smallproducer">Small
-                        producer</label>
-                    </div>
-                  </div>
-                </fieldset>
-              </div>
+              {# ORG TYPE #}
+              {{ govukCheckboxes({
+                name: "org-type",
+                classes:"govuk-checkboxes--small display-flex",
+                fieldset: {
+                  legend: {
+                    text: "Organisation type",
+                    classes: "govuk-fieldset__legend--s"
+                  }
+                },
+                items: [
+                  {
+                    value: "orgtype-compliancescheme",
+                    text: "Compliance scheme"
+                  },
+                  {
+                    value: "orgtype-compliancescheme",
+                    text: "Compliance scheme: Large producer"
+                  },
+                  {
+                    value: "orgtype-compliancescheme",
+                    text: "Compliance scheme: Small producer"
+                  },
+                  {
+                    value: "orgtype-compliancescheme",
+                    text: "Large producer"
+                  },
+                  {
+                    value: "orgtype-compliancescheme",
+                    text: "Small producer"
+                  }
+                ]
+              }) }}
 
-              <!-- Submission status -->
-              <div class="govuk-form-group" style="margin-bottom:20px;">
-                <fieldset class="govuk-fieldset">
-                  <h3 class="govuk-heading-s" style="margin-bottom: 5px;">Submission status</h3>
-                  <div class="govuk-checkboxes govuk-checkboxes--small" style="display: flex; flex-wrap: wrap;">
-                    <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="status-pending" name="status" type="checkbox"
-                        value="Pending">
-                      <label class="govuk-label govuk-checkboxes__label" for="status-pending">Pending</label>
-                    </div>
-                    <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="status-granted" name="status" type="checkbox"
-                        value="Granted">
-                      <label class="govuk-label govuk-checkboxes__label" for="status-granted">Granted</label>
-                    </div>
-                    <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="status-refused" name="status" type="checkbox"
-                        value="Refused">
-                      <label class="govuk-label govuk-checkboxes__label" for="status-refused">Refused</label>
-                    </div>
-                    <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="status-queried" name="status" type="checkbox"
-                        value="Queried">
-                      <label class="govuk-label govuk-checkboxes__label" for="status-queried">Queried</label>
-                    </div>
-                    <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="status-cancelled" name="status" type="checkbox"
-                        value="Cancelled">
-                      <label class="govuk-label govuk-checkboxes__label" for="status-cancelled">Cancelled</label>
-                    </div>
-                  </div>
-                </fieldset>
-              </div>
+              {# SUBMISSION STATUS #}
+              {{ govukCheckboxes({
+                name: "status",
+                classes:"govuk-checkboxes--small display-flex",
+                fieldset: {
+                  legend: {
+                    text: "Submission status",
+                    classes: "govuk-fieldset__legend--s"
+                  }
+                },
+                items: [
+                  {
+                    value: "status-pending",
+                    text: "Pending"
+                  },
+                  {
+                    value: "status-granted",
+                    text: "Granted"
+                  },
+                  {
+                    value: "status-refused",
+                    text: "Refused"
+                  },
+                  {
+                    value: "status-queried",
+                    text: "Queried"
+                  },
+                  {
+                    value: "status-cancelled",
+                    text: "Cancelled"
+                  }
+                ]
+              }) }}
 
-
-
-
-
-              <!-- Resubmission status -->
-              <div class="govuk-form-group" style="margin-bottom:20px;">
-                <fieldset class="govuk-fieldset">
-                  <h3 class="govuk-heading-s" style="margin-bottom: 5px;">Resubmission status</h3>
-                  <div class="govuk-checkboxes govuk-checkboxes--small" style="display: flex; flex-wrap: wrap;">
-                    <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="status-resubmission-pending" name="status"
-                        type="checkbox" value="resubmission-pending">
-                      <label class="govuk-label govuk-checkboxes__label"
-                        for="status-resubmission-pending">Pending</label>
-                    </div>
-                    <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="status-resubmission-accepted" name="status"
-                        type="checkbox" value="resubmission-accepted">
-                      <label class="govuk-label govuk-checkboxes__label"
-                        for="status-resubmission-accepted">Accepted</label>
-                    </div>
-                    <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="status-resubmission-rejected" name="status"
-                        type="checkbox" value="resubmission-rejected">
-                      <label class="govuk-label govuk-checkboxes__label"
-                        for="status-resubmission-rejected">Rejected</label>
-                    </div>
-
-                  </div>
-                </fieldset>
-              </div>
+              {# RESUBMISSION STATUS #}
+              {{ govukCheckboxes({
+                name: "status",
+                classes:"govuk-checkboxes--small display-flex",
+                fieldset: {
+                  legend: {
+                    text: "Resubmission status",
+                    classes: "govuk-fieldset__legend--s"
+                  }
+                },
+                items: [
+                  {
+                    value: "resubmission-pending",
+                    text: "Pending"
+                  },
+                  {
+                    value: "resubmission-granted",
+                    text: "Granted"
+                  },
+                  {
+                    value: "resubmission-refused",
+                    text: "Refused"
+                  }
+                ]
+              }) }}
 
 
-              <!-- Submission year -->
-              <div class="govuk-form-group" style="margin-bottom:20px;">
-                <fieldset class="govuk-fieldset">
-                  <h3 class="govuk-heading-s" style="margin-bottom: 5px;">Relevant year</h3>
-                  <div class="govuk-checkboxes govuk-checkboxes--small" style="display: flex;">
-                    <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="year2025" name="year" type="checkbox" value="2025">
-                      <label class="govuk-label govuk-checkboxes__label" for="year2025">2025</label>
-                    </div>
+              {# SUBMISSION YEAR #}
+              {{ govukCheckboxes({
+                name: "year",
+                classes:"govuk-checkboxes--small display-flex",
+                fieldset: {
+                  legend: {
+                    text: "Relevant year",
+                    classes: "govuk-fieldset__legend--s"
+                  }
+                },
+                items: [
+                  {
+                    value: "2025",
+                    text: "2025"
+                  },
+                  {
+                    value: "2026",
+                    text: "2026"
+                  }
+                ]
+              }) }}
 
-                    <div class="govuk-checkboxes__item" style="width: 150px !important;">
-                      <input class="govuk-checkboxes__input" id="year2025" name="year" type="checkbox" value="2025">
-                      <label class="govuk-label govuk-checkboxes__label" for="year2025">2026</label>
-                    </div>
-                  </div>
-                </fieldset>
-              </div>
+              {# SUBMISSION YEAR #}
+              <div class="display-flex apply-filters">
 
-              <!-- Apply and clear filters -->
-              <div style="align-items: center; display: flex;">
-                <button class="govuk-button" type="button" id="apply-filters"
-                  style="margin-right: 30px; margin-bottom: 0px;">Apply filters</button>
-                <p class="govuk-body" style="margin-bottom: 0px;"><a href="#"
-                    class="govuk-link govuk-link--no-visited-state" id="clear-filters">Clear filters</a></p>
+                {{ govukButton({
+                  text: "Apply filters",
+                  id: "apply-filters"
+                }) }}
+
+                <p class="govuk-body">
+                  <a href="" class="govuk-link govuk-link--no-visited-state" id="clear-filters">Clear filters</a>
+                </p>
               </div>
             </div>
           </div>
