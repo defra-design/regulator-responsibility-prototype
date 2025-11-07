@@ -3,10 +3,10 @@
 {% set version = "baseline" %}
 
 {% block beforeContent %}
-  {% set showBackLink = false %}
-  {% include "/includes/baseline/before-content.njk" %}
+    {% set showBackLink = true %}
+    {% include "app/views/includes/baseline/before-content.njk" %}
 {% endblock %}
 
 {% block footer%}
-  {% include "/includes/baseline/footer.njk" %}
+  {% include "/includes/" ~ version ~ "/footer.njk" %}
 {% endblock %}
