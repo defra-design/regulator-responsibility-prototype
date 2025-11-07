@@ -1,0 +1,12 @@
+{% extends "layouts/main.html" %}
+{% set bodyClasses = "v1" %}
+{% set version = "v1" %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include "/includes/" ~ version ~ "/before-content.njk" %}
+{% endblock %}
+
+{% block footer%}
+  {% include "/includes/" ~ version ~ "/footer.njk" %}
+{% endblock %}

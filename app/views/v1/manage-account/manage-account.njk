@@ -1,0 +1,123 @@
+{% extends "layouts/v1.html" %}
+
+{% block content%}
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+        <h1 class="govuk-heading-xl">
+            Manage account details
+        </h1>
+        <p class="govuk-body">
+            <a href="add-team-member" class="govuk-link govuk-link--no-visited-state">Add team member</a>
+        </p>
+        {{ govukTable({
+            caption: "Your team",
+            captionClasses: "govuk-table__caption--m",
+            firstCellIsHeader: true,
+            head: [
+            {
+                text: "Team members",
+                classes: "govuk-!-width-one-quarter"
+            },
+            {
+                text: "User type",
+                classes: "govuk-!-width-one-half"
+            },
+            {
+                text: "Action",
+                classes: "govuk-!-width-one-quarter"
+            }
+            ],
+            rows: [
+            [
+            {
+                text: "admin@user.com"
+            },
+            {
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+            },
+            {
+                html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a> '
+            }
+            ],
+                [
+            {
+                text: "admin@user.com"
+            },
+            {
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+            },
+            {
+                html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a>'
+            }
+            ],
+                [
+            {
+                text: "admin@user.com"
+            },
+            {
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+            },
+            {
+                html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a>'
+            }
+            ],
+                [
+            {
+                text: "admin@user.com"
+            },
+            {
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+            },
+            {
+                html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a>'
+            }
+            ],
+                [
+            {
+                text: "admin@user.com"
+            },
+            {
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+            },
+            {
+                html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a>'
+            }
+            ],
+                [
+            {
+                text: "admin@user.com"
+            },
+            {
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+            },
+            {
+                html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a>'
+            }
+            ],
+                [
+            {
+                text: "admin@user.com"
+            },
+            {
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+            },
+            {
+                html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a>'
+            }
+            ],
+                [
+            {
+                text: "admin@user.com"
+            },
+            {
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+            },
+            {
+                html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a>'
+            }
+            ]
+        ]
+        }) }}
+    </div>
+</div>
+{% endblock %}

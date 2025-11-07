@@ -1,0 +1,47 @@
+{% extends "layouts/v1.html" %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include "/includes/" ~ version ~ "/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">
+      pEPR: Regulators' Service
+    </h1>
+    <h2 class="govuk-heading-l govuk-!-margin-bottom-2 ">
+      Regulator Org - Nation 1
+    </h2>
+    <span class="govuk-caption-m govuk-!-margin-bottom-5">Syed Raza</span>
+    <ul class="govuk-list">
+    <li>
+      <a class="govuk-link" href="manage-account/manage-account">Manage your account</a>
+      <p class="govuk-body-s">Add or remove team members from your acocunt</p>
+    </li>
+    <li>
+      <a class="govuk-link" href="#">Manage applications for approved and delegated people</a>
+      <p class="govuk-body-s">View, accept or reject applications for approved and delegated persons</p>
+    </li>
+    <li>
+      <a class="govuk-link" href="manage-registration/manage-registration">Manage registration submissions</a>
+      <p class="govuk-body-s">View, accept or reject registration application submissions</p>
+    </li>
+    <li>
+      <a class="govuk-link" href="#">Manage packaging data submissions</a>
+      <p class="govuk-body-s">View, accept or reject packaging data submissions</p>
+    </li>
+    <li>
+      <a class="govuk-link" href="#">Manage organisation details submissions</a>
+      <p class="govuk-body-s">View, accept or reject organisation details submissions</p>
+    </li>
+    <li>
+      <a class="govuk-link" href="#">Manage organisation and their approved person</a>
+      <p class="govuk-body-s">Remove or invite approved persons</p>
+    </li>
+  </ul>
+  </div>
+</div>
+{% endblock %}
