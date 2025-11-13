@@ -1,0 +1,28 @@
+{#
+  Callout Box Component (Macro)
+  
+  Usage:
+  {{ calloutBox({
+    label: "Application reference number",
+    reference: "456875_9"
+  }) }}
+  
+  Usage with config.json data:
+  {% set refData = data.calloutBox %}
+  {{ calloutBox({
+    label: refData.label,
+    reference: refData.number
+  }) }}
+#}
+
+{% macro calloutBox(options) %}
+  {% set options = options or {} %}
+  {% set label = options.label or 'Application reference number' %}
+  {% set reference = options.reference or '123456789' %}
+  {% set classes = options.classes or '' %}
+  
+  <div class="callout-box {{ classes }}">
+    <p class="callout-box__label govuk-body">{{ label }}</p>
+    <p class="callout-box__number govuk-body">{{ reference }}</p>
+  </div>
+{% endmacro %}
