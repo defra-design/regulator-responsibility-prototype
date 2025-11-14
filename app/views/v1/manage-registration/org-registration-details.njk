@@ -211,6 +211,181 @@
 }) }}
 
 
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Payment details"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Submission status"
+      },
+      value: {
+        html: 'Description'
+      },
+      actions: {
+        html: "Amount"
+      }
+    },
+    {
+      key: {
+        html: "Submitted on time"
+      },
+      value: {
+        html: "Yes"
+      },
+      actions: {
+        items: [
+          {
+            href: "",
+            text: "No",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Submitted by"
+      },
+      value: {
+        html: "Sally Smith"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: " ",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+        {
+      key: {
+        text: "Account role"
+      },
+      value: {
+        html: "	Approved person"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: " ",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+            {
+      key: {
+        text: "Telephone"
+      },
+      value: {
+        html: "07553 937 831"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: " ",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+            {
+      key: {
+        text: "Email"
+      },
+      value: {
+        html: "	sally.smith@email.com"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: " ",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+            {
+      key: {
+        text: "Declared by"
+      },
+      value: {
+        html: "Sally Smith"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: " ",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+            {
+      key: {
+        text: "Organisation details"
+      },
+      value: {
+        html: "org.details.acme.csv"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Download",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+            {
+      key: {
+        text: "Brand details"
+      },
+      value: {
+        html: "brand.details.acme.csv"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Download ",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+                {
+      key: {
+        text: "Partner details"
+      },
+      value: {
+        html: "partner.details.acme.csv"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Download ",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    }
+  ]
+}) }}
+
+
         </div> 
     </div>
 {% endblock %}
