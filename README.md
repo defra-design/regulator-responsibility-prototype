@@ -12,9 +12,11 @@ This repository builds on [defra-design/cpr-prototype](https://github.com/defra-
 <!--- PackUK (scheme admins) https://github.com/defra-design/packuk-responsibility-prototype -->
 
 ## Creating new versions of the prototype
-When you want to create a new version of the prototype, there are a few things you need to change to get it up and running:
+The prototype has been set up so you can easily organise and create different versions. This is great for testing different prototypes or documenting releases.
 
-- Duplicate the previous version and rename it
+When you want to create a new version in the prototype, there are a few things you need to change to get it up and running:
+
+- Duplicate the previous version folder and rename it
 - Create a new layout (this sets the version & class on the page needed for the routing/CSS and allows you to add/remove things in isolation of the main layout)
 - Do a find and replace in your new version folder for the layout used. you need to set the new layout to use whatever your new version is called. {% extends "layouts/CHANGE-THIS.html" %} 
 - Create a new sass file then add this into the application.scss (sets custom css that only applies to this version)
