@@ -212,7 +212,18 @@
   ]
 }) }}
 
-{% include "../includes/payment-details.njk" %}
-        </div> 
-    </div>
+  {% include "../includes/payment-details.njk" %}
+  </div> 
+    {{ summaryCardComments({
+      title: "Producer comments",
+      text: "Producer comments go here"
+    }) 
+  }}
+
+      {{ summaryCardComments({
+      title: "Regulator comments",
+      text: "Regulator comments go here"
+    }) 
+  }}
+</div>
 {% endblock %}
