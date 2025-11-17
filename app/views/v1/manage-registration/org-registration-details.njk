@@ -214,16 +214,37 @@
 
   {% include "../includes/payment-details.njk" %}
   </div> 
-    {{ summaryCardComments({
+
+  {{ summaryCardComments({
       title: "Producer comments",
       text: "Producer comments go here"
     }) 
   }}
 
-      {{ summaryCardComments({
+  {{ summaryCardComments({
       title: "Regulator comments",
       text: "Regulator comments go here"
     }) 
   }}
+
+  <div class="govuk-button-group">
+    {{ govukButton({
+      text: "Accept data"
+    }) }}
+
+      {{ govukButton({
+      text: "Reject data",
+      classes: "govuk-button--warning"
+    }) }}
+
+        {{ govukButton({
+      text: "Cancel registration",
+      classes: "govuk-button--secondary"
+    }) }}
+  </div>
+
+  <p class="govuk-body">
+    <a href="#" class="govuk-link">Go back to all submissions</a>
+  </p>
 </div>
 {% endblock %}
