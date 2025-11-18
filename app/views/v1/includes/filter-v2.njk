@@ -1,168 +1,144 @@
-<form id="filter-form">
-  <p class="govuk-body-m">This list shows the current pending and latest actioned submissions. To view older submissions <a href="#" class="govuk-link govuk-link--no-visited-state"> log in to Power BI</a>. 
-  </p>
+{# Submission filters component - Reusable filter form #}
 
-  <!-- Filters -->
-  <div class="regulator-filter govuk-!-margin-bottom-8 ">
-    <h2 class="govuk-heading-m">Filter options</h2>
-    {# INPUT #}
-    {{ govukInput({
-      label: {
-        text: "Organisation name"
-      },
-      id: "organisation-name",
-      name: "organisationName"
-    }) }}
+<div class="govuk-!-padding-4" style="background-color: #f3f2f1;">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      
+      <form method="post" action="/{{ version }}/manage-registration/manage-registration-v2">
+        
+        {{ govukInput({
+          label: {
+            text: "Organisation name",
+            classes: "govuk-label--s"
+          },
+          id: "organisation-name",
+          name: "organisation-name",
+          value: data['organisation-name']
+        }) }}
 
-    {# INPUT #}
-    {{ govukInput({
-      label: {
-        text: "Organisation ID or Reference number"
-      },
-      id: "organisation-id",
-      name: "organisationId"
-    }) }}
+        {{ govukInput({
+          label: {
+            text: "Organisation ID or Reference number",
+            classes: "govuk-label--s"
+          },
+          id: "organisation-id-ref",
+          name: "organisation-id-ref",
+          value: data['organisation-id-ref']
+        }) }}
 
-<div class="display-flex">
+        <h2 class="govuk-heading-m">Filter by organisation type</h2>
+        
+        {{ govukCheckboxes({
+          name: "organisation-type",
+          classes: "display-flex",
+          fieldset: {
+            legend: {
+              text: "Select organisation types",
+              classes: "govuk-visually-hidden"
+            }
+          },
+          items: [
+            {
+              value: "compliance-scheme",
+              text: "Compliance Scheme",
+              checked: checked("organisation-type", "compliance-scheme")
+            },
+            {
+              value: "large-producer",
+              text: "Large Producer",
+              checked: checked("organisation-type", "large-producer")
+            },
+            {
+              value: "small-producer",
+              text: "Small Producer",
+              checked: checked("organisation-type", "small-producer")
+            }
+          ]
+        }) }}
 
-          {# ORG SIZE #}
-    {{ govukCheckboxes({
-      name: "org-type",
-      classes:" display-flex",
-      fieldset: {
-        legend: {
-          text: "Producer size",
-          classes: "govuk-fieldset__legend--s"
-        }
-      },
-      items: [
-        {
-          value: "orgtype-compliancescheme",
-          text: "Large producer"
-        },
-        {
-          value: "orgtype-direct",
-          text: "Small producer"
-        }
-      ]
-    }) }}
-    {# REG TYPE #}
-    {{ govukCheckboxes({
-      name: "org-type",
-      classes:" display-flex",
-      fieldset: {
-        legend: {
-          text: "Registration type",
-          classes: "govuk-fieldset__legend--s"
-        }
-      },
-      items: [
-        {
-          value: "orgtype-compliancescheme",
-          text: "Compliance scheme"
-        },
-        {
-          value: "orgtype-direct",
-          text: "Direct producer"
-        }
-      ]
-    }) }}
+        <h2 class="govuk-heading-m">Filter by submission status</h2>
+        
+        {{ govukCheckboxes({
+          name: "submission-status",
+          classes: "display-flex",
+          fieldset: {
+            legend: {
+              text: "Select submission statuses",
+              classes: "govuk-visually-hidden"
+            }
+          },
+          items: [
+            {
+              value: "Pending",
+              text: "Pending",
+              checked: checked("submission-status", "Pending")
+            },
+            {
+              value: "Granted",
+              text: "Granted",
+              checked: checked("submission-status", "Granted")
+            },
+            {
+              value: "Refused",
+              text: "Refused",
+              checked: checked("submission-status", "Refused")
+            },
+            {
+              value: "Queried",
+              text: "Queried",
+              checked: checked("submission-status", "Queried")
+            },
+            {
+              value: "Updated",
+              text: "Updated",
+              checked: checked("submission-status", "Updated")
+            },
+            {
+              value: "Cancelled",
+              text: "Cancelled",
+              checked: checked("submission-status", "Cancelled")
+            }
+          ]
+        }) }}
+
+        <h2 class="govuk-heading-m">Filter by relevant year</h2>
+        
+        {{ govukCheckboxes({
+          name: "relevant-year",
+          classes: "display-flex",
+          fieldset: {
+            legend: {
+              text: "Select relevant years",
+              classes: "govuk-visually-hidden"
+            }
+          },
+          items: [
+            {
+              value: "2024",
+              text: "2024",
+              checked: checked("relevant-year", "2024")
+            },
+            {
+              value: "2025",
+              text: "2025",
+              checked: checked("relevant-year", "2025")
+            }
+          ]
+        }) }}
+
+        <div style="display: flex; align-items: baseline; gap: 20px;">
+          {{ govukButton({
+            text: "Apply filters"
+          }) }}
+
+          {% if data['organisation-type'] or data['submission-status'] or data['relevant-year'] or data['organisation-name'] or data['organisation-id-ref'] %}
+          <a href="/{{ version }}/manage-registration/manage-registration-v2-clear" class="govuk-link">Clear filters</a>
+          {% endif %}
+        </div>
+
+      </form>
+
     </div>
-
-
-    {# SUBMISSION STATUS #}
-    {{ govukCheckboxes({
-      name: "status",
-      classes:" display-flex",
-      fieldset: {
-        legend: {
-          text: "Submission status",
-          classes: "govuk-fieldset__legend--s"
-        }
-      },
-      items: [
-        {
-          value: "status-pending",
-          text: "Pending"
-        },
-        {
-          value: "status-granted",
-          text: "Granted"
-        },
-        {
-          value: "status-refused",
-          text: "Refused"
-        },
-        {
-          value: "status-queried",
-          text: "Queried"
-        },
-        {
-          value: "status-cancelled",
-          text: "Cancelled"
-        }
-      ]
-    }) }}
-
-    {# RESUBMISSION STATUS #}
-    {{ govukCheckboxes({
-      name: "status",
-      classes:" display-flex",
-      fieldset: {
-        legend: {
-          text: "Resubmission status",
-          classes: "govuk-fieldset__legend--s"
-        }
-      },
-      items: [
-        {
-          value: "resubmission-pending",
-          text: "Pending"
-        },
-        {
-          value: "resubmission-granted",
-          text: "Granted"
-        },
-        {
-          value: "resubmission-refused",
-          text: "Refused"
-        }
-      ]
-    }) }}
-
-
-    {# SUBMISSION YEAR #}
-    {{ govukCheckboxes({
-      name: "year",
-      classes:" display-flex",
-      fieldset: {
-        legend: {
-          text: "Relevant year",
-          classes: "govuk-fieldset__legend--s"
-        }
-      },
-      items: [
-        {
-          value: "2025",
-          text: "2025"
-        },
-        {
-          value: "2026",
-          text: "2026"
-        }
-      ]
-    }) }}
-
-    {# SUBMISSION YEAR #}
-    <div class="display-flex apply-filters">
-      {{ govukButton({
-        text: "Apply filters",
-        id: "apply-filters"
-      }) }}
-      <p class="govuk-body">
-        <a href="" class="govuk-link govuk-link--no-visited-state" id="clear-filters">Clear filters</a>
-      </p>
-    </div>
-    
   </div>
-</form>
+</div>
+
