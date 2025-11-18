@@ -1,10 +1,11 @@
 {# Submission filters component - Reusable filter form #}
 
-<div class="govuk-!-padding-4" style="background-color: #f3f2f1;">
+<div class="govuk-!-padding-4 regulator-filter">
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
+      <h2 class="govuk-heading-m">Filter options</h2>
       
-      <form method="post" action="/{{ version }}/manage-registration/manage-registration-v2">
+      <form class="" method="post" action="/{{ version }}/manage-registration/manage-registration-v2">
         
         {{ govukInput({
           label: {
@@ -26,7 +27,7 @@
           value: data['organisation-id-ref']
         }) }}
 
-        <h2 class="govuk-heading-m">Filter by organisation type</h2>
+        <h2 class="govuk-heading-s">Registration type</h2>
         
         {{ govukCheckboxes({
           name: "organisation-type",
@@ -45,18 +46,18 @@
             },
             {
               value: "large-producer",
-              text: "Large Producer",
+              text: "Large producer",
               checked: checked("organisation-type", "large-producer")
             },
             {
               value: "small-producer",
-              text: "Small Producer",
+              text: "Small producer",
               checked: checked("organisation-type", "small-producer")
             }
           ]
         }) }}
 
-        <h2 class="govuk-heading-m">Filter by submission status</h2>
+        <h2 class="govuk-heading-s">Submission status</h2>
         
         {{ govukCheckboxes({
           name: "submission-status",
@@ -101,7 +102,7 @@
           ]
         }) }}
 
-        <h2 class="govuk-heading-m">Filter by relevant year</h2>
+        <h2 class="govuk-heading-s">Relevant year</h2>
         
         {{ govukCheckboxes({
           name: "relevant-year",
@@ -114,14 +115,14 @@
           },
           items: [
             {
-              value: "2024",
-              text: "2024",
-              checked: checked("relevant-year", "2024")
-            },
-            {
               value: "2025",
               text: "2025",
               checked: checked("relevant-year", "2025")
+            },
+            {
+              value: "2026",
+              text: "2026",
+              checked: checked("relevant-year", "2026")
             }
           ]
         }) }}
