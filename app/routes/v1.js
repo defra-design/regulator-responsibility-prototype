@@ -465,6 +465,15 @@ router.get('/manage-registration/manage-registration', (req, res) => {
     }
     return 0; // maintain original order for items with same status
   })
+
+    // Check if any filters are active
+  const hasActiveFilters = 
+    (selectedTypes && selectedTypes.length > 0) ||
+    (selectedStatuses && selectedStatuses.length > 0) ||
+    (selectedYears && selectedYears.length > 0) ||
+    (selectedResubmissionStatuses && selectedResubmissionStatuses.length > 0) ||
+    (searchName && searchName.trim() !== '') ||
+    (searchIdRef && searchIdRef.trim() !== '')
   
   // Convert to table format for GOV.UK table component
   const filteredSubmissions = filtered.map(submission => [
@@ -478,7 +487,8 @@ router.get('/manage-registration/manage-registration', (req, res) => {
   
   res.render(`${version}/manage-registration/manage-registration`, {
     version: version,
-    filteredSubmissions: filteredSubmissions
+    filteredSubmissions: filteredSubmissions,
+    hasActiveFilters: hasActiveFilters
   })
 })
 

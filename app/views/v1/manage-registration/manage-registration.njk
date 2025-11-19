@@ -41,8 +41,9 @@
         <p class="govuk-body">Showing {{ filteredSubmissions.length }} submission{{ "s" if filteredSubmissions.length != 1 else "" }}</p>
         #}
 
+        {% set tableCaption = "Filtered submissions:" if hasActiveFilters else "Registration submissions:" %}
         {{ govukTable({
-          caption: "Registration submissions",
+          caption: tableCaption,
           captionClasses: "govuk-table__caption--m",
           firstCellIsHeader: false,
           head: [
