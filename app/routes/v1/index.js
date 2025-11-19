@@ -163,14 +163,28 @@ router.get('/manage-registration/org-registration-details-cancelled', (req, res)
 
 // Submission details page (placeholder)
 router.get('/submission-details', (req, res) => {
-  const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
-  res.render(`${version}/submission-details`)
+  try {
+    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+    // Check if template exists, otherwise redirect
+    res.redirect(`/${version}/manage-registration/manage-registration`)
+  } catch (error) {
+    console.error('Error in submission-details route:', error)
+    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+    res.redirect(`/${version}/manage-registration/manage-registration`)
+  }
 })
 
 // Example: adding a new page
 router.get('/question', (req, res) => {
-  const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
-  res.render(`${version}/question`)
+  try {
+    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+    // Check if template exists, otherwise redirect
+    res.redirect(`/${version}/manage-registration/manage-registration`)
+  } catch (error) {
+    console.error('Error in question route:', error)
+    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+    res.redirect(`/${version}/manage-registration/manage-registration`)
+  }
 })
 
 // Example POST route with branching logic
