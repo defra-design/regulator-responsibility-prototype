@@ -3,237 +3,109 @@
 
 {% block content %}
 <div class="govuk-grid-row">
-    <div class="govuk-grid-column-full">
+  <div class="govuk-grid-column-full">
+
         <span class="govuk-caption-xl">{{EnvironmentAgency}}</span>
         <h1 class="govuk-heading-xl">Manage registration submissions</h1>
+        <p class="govuk-body-m">This list shows the current pending and latest actioned submissions. To view older submissions <a href="#" class="govuk-link govuk-link--no-visited-state"> log in to Power BI</a>. </p>
         {% include version ~ "/includes/filter.njk" %}
 
+    {# RESULTS SECTION #}
+    <div class="govuk-grid-row govuk-!-margin-top-6">
+      <div class="govuk-grid-column-full">
+        
+        {# COMMENTED OUT - Show active filters - Keep for future use
+        {% set selectedFilters = data['organisation-type'] %}
+        {% if selectedFilters %}
+        <div class="govuk-!-margin-bottom-4">
+          <h2 class="govuk-heading-s">Active filters</h2>
+          <p class="govuk-body">
+            {% if selectedFilters == "compliance-scheme" or (selectedFilters | length and "compliance-scheme" in selectedFilters) %}
+              <strong class="govuk-tag">Compliance Scheme</strong>
+            {% endif %}
+            {% if selectedFilters == "large-producer" or (selectedFilters | length and "large-producer" in selectedFilters) %}
+              <strong class="govuk-tag">Large Producer</strong>
+            {% endif %}
+            {% if selectedFilters == "small-producer" or (selectedFilters | length and "small-producer" in selectedFilters) %}
+              <strong class="govuk-tag">Small Producer</strong>
+            {% endif %}
+          </p>
+        </div>
+        {% endif %}
+        #}
+
+        {# TABLE OF SUBMISSIONS #}
+        {% if filteredSubmissions.length > 0 %}
+        
+        {# COMMENTED OUT - Keep for future use
+        <p class="govuk-body">Showing {{ filteredSubmissions.length }} submission{{ "s" if filteredSubmissions.length != 1 else "" }}</p>
+        #}
+
         {{ govukTable({
-            caption: "Filtered results:",
-            firstCellIsHeader: false,
-            head: [
-                {
-                    text: "Registration"
-                },
-                {
-                    text: "Organisation ID and Reference number"
-                },
-                {
-                    text: "Submission date and time"
-                },
-                {
-                    text: "Relevant year"
-                },
-                {
-                    text: "Submission status"
-                },
-                {
-                    text: "Resubmission status"
-                }
-            ],
-            rows: [
-                [
-                    {
-                        html: '<a href="org-registration-details" class="">Acme org Ltd.</a> <br> <span class="govuk-body-s">Compliance scheme: Large producer</>'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">Granted</strong>'
-                    },
-                    {
-                        html: ''
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> <span class="govuk-body-s">Compliance scheme: Small producer</>'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">Granted</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">Pending</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> <span class="govuk-body-s">Compliance scheme: Small producer</>'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">Granted</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">Pending</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> <span class="govuk-body-s">Compliance scheme: Small producer</>'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">Granted</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">Pending</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> <span class="govuk-body-s">Compliance scheme: Large producer</>'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">Granted</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">Pending</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> <span class="govuk-body-s">Compliance scheme: Large producer</>'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">Granted</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">Pending</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> <span class="govuk-body-s">Compliance scheme: Large producer</>'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">Granted</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">Pending</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> <span class="govuk-body-s">Compliance scheme: Large producer</>'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">Granted</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">Pending</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> <span class="govuk-body-s">Compliance scheme: Large producer</>'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">Granted</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">Pending</strong>'
-                    }
-                ],
-                                [
-                    {
-                        html: '<a href="#" class="">Acme org Ltd.</a> <br> <span class="govuk-body-s">Compliance scheme: Large producer</>'
-                    },
-                    {
-                        html: '215148 <br> R25EP1234567345'
-                    },
-                    {
-                        html: '22 October 2025 <br> 09:30:05'
-                    },
-                    {
-                        html: '2025'
-                    },
-                    {
-                        html: '<strong class="govuk-tag govuk-tag--green">Granted</strong>'
-                    },
-                    {
-                        html: '<strong class="govuk-tag">Pending</strong>'
-                    }
-                ]
-            ]
+          caption: "Registration submissions",
+          captionClasses: "govuk-visually-hidden",
+          firstCellIsHeader: false,
+          head: [
+            {
+              text: "Organisation"
+            },
+            {
+              text: "Organisation ID & Reference number"
+            },
+            {
+              text: "Submission date and time"
+            },
+            {
+              text: "Relevant year"
+            },
+            {
+              text: "Submission status"
+            },
+            {
+              text: "Resubmission status"
+            }
+          ],
+          rows: filteredSubmissions
         }) }}
+
+        {% else %}
+        
+        <p class="govuk-body">No submissions match your filters.</p>
+        <p class="govuk-body">
+          <a href= "/{{ version }}/manage-registration/manage-registration" class="govuk-link">Clear filters</a> to see all submissions.
+        </p>
+
+        {% endif %}
+
+      </div>
     </div>
+
+  </div>
 </div>
+
 {% endblock %}
+
+{% block pageScripts %}
+<script>
+  // Save scroll position before form submit
+  document.addEventListener('DOMContentLoaded', function() {
+    var form = document.querySelector('form');
+    
+    if (form) {
+      form.addEventListener('submit', function() {
+        // Save current scroll position to sessionStorage
+        sessionStorage.setItem('scrollPosition', window.scrollY);
+      });
+    }
+    
+    // Restore scroll position after page load (if it exists)
+    var savedPosition = sessionStorage.getItem('scrollPosition');
+    if (savedPosition !== null) {
+      window.scrollTo(0, parseInt(savedPosition));
+      // Clear the saved position so it doesn't affect other page loads
+      sessionStorage.removeItem('scrollPosition');
+    }
+  });
+</script>
+{% endblock %}
+

@@ -382,7 +382,7 @@ const allSubmissions = [
 ]
 
 // GET - Show submissions list with filters
-router.get('/manage-registration/manage-registration-v2', (req, res) => {
+router.get('/manage-registration/manage-registration', (req, res) => {
   const version = req.baseUrl.split('/')[1]
   
   // Get selected filters from session (if any)
@@ -459,7 +459,7 @@ router.get('/manage-registration/manage-registration-v2', (req, res) => {
   
   // Convert to table format for GOV.UK table component
   const filteredSubmissions = filtered.map(submission => [
-    { html: `<a href="/${version}/manage-registration/manage-registration-v2" class="govuk-link">${submission.name}</a><br>${submission.typeLabel}` },
+    { html: `<a href="/${version}/manage-registration/manage-registration" class="govuk-link">${submission.name}</a><br>${submission.typeLabel}` },
     { html: `${submission.orgId}<br>${submission.refNumber}` },
     { text: `${submission.date}, ${submission.time}` },
     { text: submission.year },
@@ -467,24 +467,24 @@ router.get('/manage-registration/manage-registration-v2', (req, res) => {
     { html: submission.resubmissionStatus ? `<strong class="govuk-tag govuk-tag--${submission.resubmissionStatusColour}">${submission.resubmissionStatus}</strong>` : '' }
   ])
   
-  res.render(`${version}/manage-registration/manage-registration-v2`, {
+  res.render(`${version}/manage-registration/manage-registration`, {
     version: version,
     filteredSubmissions: filteredSubmissions
   })
 })
 
 // POST - Apply filters (form submission)
-router.post('/manage-registration/manage-registration-v2', (req, res) => {
+router.post('/manage-registration/manage-registration', (req, res) => {
   const version = req.baseUrl.split('/')[1]
   
   // The checkbox values are automatically stored in req.session.data
   // by the prototype kit, so we just redirect back to show filtered results
   
-  res.redirect(`/${version}/manage-registration/manage-registration-v2`)
+  res.redirect(`/${version}/manage-registration/manage-registration`)
 })
 
 // Clear filters
-router.get('/manage-registration/manage-registration-v2-clear', (req, res) => {
+router.get('/manage-registration/manage-registration-clear', (req, res) => {
   const version = req.baseUrl.split('/')[1]
   
   // Clear all filters from session data
@@ -495,7 +495,7 @@ router.get('/manage-registration/manage-registration-v2-clear', (req, res) => {
   delete req.session.data['organisation-name']
   delete req.session.data['organisation-id-ref']
   
-  res.redirect(`/${version}/manage-registration/manage-registration-v2`)
+  res.redirect(`/${version}/manage-registration/manage-registration`)
 })
 
 // Submission details page (placeholder)

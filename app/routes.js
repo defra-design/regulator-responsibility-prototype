@@ -90,16 +90,16 @@ router.get('/', function (req, res) {
   // Define your versions with descriptions (most recent first)
   const versions = [
     {
-      name: 'V1',
+      name: '[V1] Release 17',
       path: 'v1',
-      date: 'Last updated 19.11.25',
-      description: 'Documenting design improvements to the regulator filter',
+      date: '11/25',
+      description: 'Changes to the Manage Registration submissions pages, previously agreed by Atos.',
       startPage: 'v1/regulator-index'
     },
     {
-      name: 'Baseline',
+      name: '[Baseline] Pre-prod',
       path: 'baseline',
-      date: 'Last updated 07.11.25',
+      date: '11/25',
       description: 'This version documents the as-is process for regulators. This will form a baseline to iterate on based on user/business needs.',
       startPage: 'baseline/regulator-index'
     }
@@ -143,7 +143,7 @@ router.get('/', function (req, res) {
     // Build accordion item
     const item = {
       heading: {
-        text: 'Version: ' + version.name + (version.date ? ' - ' + version.date : '')
+        text: version.name + (version.date ? ' - ' + version.date : '')
       },
       content: {
         html: pagesHtml
