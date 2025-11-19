@@ -1,11 +1,11 @@
 // ============================================
-// FILTERING LOGIC - Reusable filtering functions
+// REGISTRATION SUBMISSIONS FILTERING LOGIC - V1 specific
 // ============================================
 
 /**
- * Extract filter values from session data
+ * Extract filter values from session data for registration submissions
  */
-function getFilterValues(sessionData) {
+function getRegistrationFilterValues(sessionData) {
   return {
     selectedTypes: sessionData['organisation-type'] || [],
     selectedStatuses: sessionData['submission-status'] || [],
@@ -17,9 +17,9 @@ function getFilterValues(sessionData) {
 }
 
 /**
- * Filter submissions based on all active filters
+ * Filter registration submissions based on all active filters
  */
-function filterSubmissions(submissions, filterValues) {
+function filterRegistrationSubmissions(submissions, filterValues) {
   let filtered = [...submissions] // Create a copy to avoid mutating original
   
   const {
@@ -88,9 +88,9 @@ function filterSubmissions(submissions, filterValues) {
 }
 
 /**
- * Sort submissions - Pending first, then others
+ * Sort registration submissions - Pending first, then others
  */
-function sortSubmissions(submissions) {
+function sortRegistrationSubmissions(submissions) {
   const sorted = [...submissions] // Create a copy to avoid mutating original
   
   sorted.sort((a, b) => {
@@ -107,9 +107,9 @@ function sortSubmissions(submissions) {
 }
 
 /**
- * Check if any filters are active
+ * Check if any registration submission filters are active
  */
-function hasActiveFilters(filterValues) {
+function hasActiveRegistrationFilters(filterValues) {
   const {
     selectedTypes,
     selectedStatuses,
@@ -130,9 +130,9 @@ function hasActiveFilters(filterValues) {
 }
 
 /**
- * Convert submissions to table format for GOV.UK table component
+ * Convert registration submissions to table format for GOV.UK table component
  */
-function formatSubmissionsForTable(submissions, version) {
+function formatRegistrationSubmissionsForTable(submissions, version) {
   return submissions.map(submission => [
     { html: `<a href="/${version}/manage-registration/manage-registration" class="govuk-link">${submission.name}</a><br>${submission.typeLabel}` },
     { html: `${submission.orgId}<br>${submission.refNumber}` },
@@ -144,10 +144,10 @@ function formatSubmissionsForTable(submissions, version) {
 }
 
 module.exports = {
-  getFilterValues,
-  filterSubmissions,
-  sortSubmissions,
-  hasActiveFilters,
-  formatSubmissionsForTable
+  getRegistrationFilterValues,
+  filterRegistrationSubmissions,
+  sortRegistrationSubmissions,
+  hasActiveRegistrationFilters,
+  formatRegistrationSubmissionsForTable
 }
 

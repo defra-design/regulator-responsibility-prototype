@@ -4,31 +4,31 @@ const router = govukPrototypeKit.requests.setupRouter("/v1");
 const version = "v1";
 
 // Import data and filtering logic
-const allSubmissions = require("../data/registration-submissions");
+const allSubmissions = require("../../data/registration-submissions");
 const {
-  getFilterValues,
-  filterSubmissions,
-  sortSubmissions,
-  hasActiveFilters,
-  formatSubmissionsForTable
-} = require("../lib/filtering");
+  getRegistrationFilterValues,
+  filterRegistrationSubmissions,
+  sortRegistrationSubmissions,
+  hasActiveRegistrationFilters,
+  formatRegistrationSubmissionsForTable
+} = require("./registration-filtering");
 
 // GET - Show submissions list with filters
 router.get('/manage-registration/manage-registration', (req, res) => {
   const version = req.baseUrl.split('/')[1]
   
   // Get filter values from session
-  const filterValues = getFilterValues(req.session.data)
+  const filterValues = getRegistrationFilterValues(req.session.data)
   
   // Filter and sort submissions
-  let filtered = filterSubmissions(allSubmissions, filterValues)
-  filtered = sortSubmissions(filtered)
+  let filtered = filterRegistrationSubmissions(allSubmissions, filterValues)
+  filtered = sortRegistrationSubmissions(filtered)
   
   // Check if any filters are active
-  const filtersActive = hasActiveFilters(filterValues)
+  const filtersActive = hasActiveRegistrationFilters(filterValues)
   
   // Convert to table format
-  const filteredSubmissions = formatSubmissionsForTable(filtered, version)
+  const filteredSubmissions = formatRegistrationSubmissionsForTable(filtered, version)
   
   res.render(`${version}/manage-registration/manage-registration`, {
     version: version,
