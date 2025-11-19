@@ -16,7 +16,7 @@ const allSubmissions = [
     orgId: '123456',
     refNumber: 'R25EP1234567891',
     date: '15 Nov 2024',
-    time: '14:32',
+    time: '14:32:00',
     year: '2024',
     status: 'Pending',
     statusColour: 'blue'
@@ -28,7 +28,7 @@ const allSubmissions = [
     orgId: '234567',
     refNumber: 'R25EP9876543210',
     date: '14 Nov 2024',
-    time: '09:15',
+    time: '09:15:00',
     year: '2025',
     status: 'Granted',
     statusColour: 'green',
@@ -42,7 +42,7 @@ const allSubmissions = [
     orgId: '345678',
     refNumber: 'R25EP4567823456',
     date: '13 Nov 2024',
-    time: '16:20',
+    time: '16:20:00',
     year: '2024',
     status: 'Pending',
     statusColour: 'blue'
@@ -54,7 +54,7 @@ const allSubmissions = [
     orgId: '456789',
     refNumber: 'R25EP7654321098',
     date: '12 Nov 2024',
-    time: '11:45',
+    time: '11:45:00',
     year: '2025',
     status: 'Pending',
     statusColour: 'blue'
@@ -66,7 +66,7 @@ const allSubmissions = [
     orgId: '567890',
     refNumber: 'R25EP3210987654',
     date: '11 Nov 2024',
-    time: '13:10',
+    time: '13:10:00',
     year: '2024',
     status: 'Refused',
     statusColour: 'red'
@@ -78,7 +78,7 @@ const allSubmissions = [
     orgId: '678901',
     refNumber: 'R25EP8901234567',
     date: '10 Nov 2024',
-    time: '10:30',
+    time: '10:30:00',
     year: '2025',
     status: 'Queried',
     statusColour: 'purple'
@@ -90,7 +90,7 @@ const allSubmissions = [
     orgId: '789012',
     refNumber: 'R25EP5432109876',
     date: '9 Nov 2024',
-    time: '15:55',
+    time: '15:55:00',
     year: '2024',
     status: 'Pending',
     statusColour: 'blue'
@@ -102,7 +102,7 @@ const allSubmissions = [
     orgId: '890123',
     refNumber: 'R25EP2109876543',
     date: '8 Nov 2024',
-    time: '12:20',
+    time: '12:20:00',
     year: '2025',
     status: 'Pending',
     statusColour: 'blue'
@@ -114,7 +114,7 @@ const allSubmissions = [
     orgId: '901234',
     refNumber: 'R25EP6789012345',
     date: '7 Nov 2024',
-    time: '09:45',
+    time: '09:45:00',
     year: '2024',
     status: 'Pending',
     statusColour: 'blue'
@@ -126,7 +126,7 @@ const allSubmissions = [
     orgId: '112233',
     refNumber: 'R25EP1122334455',
     date: '6 Nov 2024',
-    time: '08:30',
+    time: '08:30:00',
     year: '2025',
     status: 'Updated',
     statusColour: 'yellow'
@@ -138,7 +138,7 @@ const allSubmissions = [
     orgId: '223344',
     refNumber: 'R25EP2233445566',
     date: '5 Nov 2024',
-    time: '14:15',
+    time: '14:15:00',
     year: '2024',
     status: 'Pending',
     statusColour: 'blue'
@@ -150,7 +150,7 @@ const allSubmissions = [
     orgId: '334455',
     refNumber: 'R25EP3344556677',
     date: '4 Nov 2024',
-    time: '11:20',
+    time: '11:20:00',
     year: '2025',
     status: 'Granted',
     statusColour: 'green',
@@ -164,7 +164,7 @@ const allSubmissions = [
     orgId: '445566',
     refNumber: 'R25EP4455667788',
     date: '3 Nov 2024',
-    time: '16:45',
+    time: '16:45:00',
     year: '2024',
     status: 'Pending',
     statusColour: 'blue'
@@ -176,7 +176,7 @@ const allSubmissions = [
     orgId: '556677',
     refNumber: 'R25EP5566778899',
     date: '2 Nov 2024',
-    time: '10:00',
+    time: '10:00:00',
     year: '2025',
     status: 'Refused',
     statusColour: 'red'
@@ -188,7 +188,7 @@ const allSubmissions = [
     orgId: '667788',
     refNumber: 'R25EP6677889900',
     date: '1 Nov 2024',
-    time: '09:30',
+    time: '09:30:00',
     year: '2024',
     status: 'Cancelled',
     statusColour: 'black'
@@ -200,7 +200,7 @@ const allSubmissions = [
     orgId: '778899',
     refNumber: 'R25EP7788990011',
     date: '31 Oct 2024',
-    time: '15:20',
+    time: '15:20:00',
     year: '2025',
     status: 'Pending',
     statusColour: 'blue'
@@ -212,7 +212,7 @@ const allSubmissions = [
     orgId: '889900',
     refNumber: 'R25EP8899001122',
     date: '30 Oct 2024',
-    time: '13:45',
+    time: '13:45:00',
     year: '2024',
     status: 'Pending',
     statusColour: 'blue'
@@ -224,7 +224,7 @@ const allSubmissions = [
     orgId: '990011',
     refNumber: 'R25EP9900112233',
     date: '29 Oct 2024',
-    time: '12:10',
+    time: '12:10:00',
     year: '2025',
     status: 'Granted',
     statusColour: 'green',
@@ -238,7 +238,7 @@ const allSubmissions = [
     orgId: '101112',
     refNumber: 'R25EP1011121314',
     date: '28 Oct 2024',
-    time: '08:50',
+    time: '08:50:00',
     year: '2024',
     status: 'Pending',
     statusColour: 'blue'
@@ -250,7 +250,7 @@ const allSubmissions = [
     orgId: '121314',
     refNumber: 'R25EP1213141516',
     date: '27 Oct 2024',
-    time: '10:15',
+    time: '10:15:00',
     year: '2025',
     status: 'Queried',
     statusColour: 'purple'
@@ -262,7 +262,7 @@ const allSubmissions = [
     orgId: '131415',
     refNumber: 'R25EP1314151617',
     date: '26 Oct 2024',
-    time: '14:40',
+    time: '14:40:00',
     year: '2024',
     status: 'Pending',
     statusColour: 'blue'
@@ -274,7 +274,7 @@ const allSubmissions = [
     orgId: '141516',
     refNumber: 'R25EP1415161718',
     date: '25 Oct 2024',
-    time: '11:25',
+    time: '11:25:00',
     year: '2025',
     status: 'Refused',
     statusColour: 'red'
@@ -286,7 +286,7 @@ const allSubmissions = [
     orgId: '151617',
     refNumber: 'R25EP1516171819',
     date: '24 Oct 2024',
-    time: '09:00',
+    time: '09:00:00',
     year: '2024',
     status: 'Updated',
     statusColour: 'yellow'
@@ -298,7 +298,7 @@ const allSubmissions = [
     orgId: '161718',
     refNumber: 'R25EP1617181920',
     date: '23 Oct 2024',
-    time: '16:30',
+    time: '16:30:00',
     year: '2025',
     status: 'Pending',
     statusColour: 'blue'
@@ -310,7 +310,7 @@ const allSubmissions = [
     orgId: '171819',
     refNumber: 'R25EP1718192021',
     date: '22 Oct 2024',
-    time: '13:15',
+    time: '13:15:00',
     year: '2024',
     status: 'Pending',
     statusColour: 'blue'
@@ -322,7 +322,7 @@ const allSubmissions = [
     orgId: '181920',
     refNumber: 'R25EP1819202122',
     date: '21 Oct 2024',
-    time: '10:45',
+    time: '10:45:00',
     year: '2025',
     status: 'Granted',
     statusColour: 'green',
@@ -336,7 +336,7 @@ const allSubmissions = [
     orgId: '192021',
     refNumber: 'R25EP1920212223',
     date: '20 Oct 2024',
-    time: '15:00',
+    time: '15:00:00',
     year: '2024',
     status: 'Cancelled',
     statusColour: 'black'
@@ -348,7 +348,7 @@ const allSubmissions = [
     orgId: '202122',
     refNumber: 'R25EP2021222324',
     date: '19 Oct 2024',
-    time: '12:30',
+    time: '12:30:00',
     year: '2025',
     status: 'Pending',
     statusColour: 'blue'
@@ -360,7 +360,7 @@ const allSubmissions = [
     orgId: '212223',
     refNumber: 'R25EP2122232425',
     date: '18 Oct 2024',
-    time: '09:20',
+    time: '09:20:00',
     year: '2024',
     status: 'Refused',
     statusColour: 'red'
@@ -372,7 +372,7 @@ const allSubmissions = [
     orgId: '222324',
     refNumber: 'R25EP2223242526',
     date: '17 Oct 2024',
-    time: '14:10',
+    time: '14:10:00',
     year: '2025',
     status: 'Granted',
     statusColour: 'green',
@@ -456,12 +456,23 @@ router.get('/manage-registration/manage-registration', (req, res) => {
       return submission.resubmissionStatus && selectedResubmissionStatusesArray.includes(submission.resubmissionStatus)
     })
   }
+
+    // Sort submissions - Pending first, then others
+  filtered.sort((a, b) => {
+    if (a.status === 'Pending' && b.status !== 'Pending') {
+      return -1; // a comes first
+    }
+    if (a.status !== 'Pending' && b.status === 'Pending') {
+      return 1; // b comes first
+    }
+    return 0; // maintain original order for items with same status
+  })
   
   // Convert to table format for GOV.UK table component
   const filteredSubmissions = filtered.map(submission => [
     { html: `<a href="/${version}/manage-registration/manage-registration" class="govuk-link">${submission.name}</a><br>${submission.typeLabel}` },
     { html: `${submission.orgId}<br>${submission.refNumber}` },
-    { text: `${submission.date}, ${submission.time}` },
+    { text: `${submission.date} ${submission.time}` },
     { text: submission.year },
     { html: `<strong class="govuk-tag govuk-tag--${submission.statusColour}">${submission.status}</strong>` },
     { html: submission.resubmissionStatus ? `<strong class="govuk-tag govuk-tag--${submission.resubmissionStatusColour}">${submission.resubmissionStatus}</strong>` : '' }
