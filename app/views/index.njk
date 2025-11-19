@@ -14,11 +14,65 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-xl">{{ serviceName }}</h1>
-      <h2 class="govuk-heading-s"><a href="baseline/regulator-index" class="govuk-link">Version: Baseline</a></h2>
-      <p class="govuk-body-s">This version documents the as-is process for regulators. This will form a baseline to iterate on based on user/business needs.</p>
-      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-      <h2 class="govuk-heading-s"><a href="v1/regulator-index" class="govuk-link">Version: V1 - 07.11.25</a></h2>
-      <p class="govuk-body-s">Documenting design improvements to the regulator filter</p>
+ 
+      
+      <div class="index__container">
+        <h2 class="govuk-heading-m">
+          <a href="{{ currentVersion.startPage }}" class="govuk-link">
+            Version: {{ currentVersion.name }}{% if currentVersion.date %} - {{ currentVersion.date }}{% endif %}
+          </a>
+        </h2>
+        
+        {% if currentVersion.description %}
+          <p class="govuk-body-s">{{ currentVersion.description }}</p>
+        {% endif %}
+        
+        <h3 class="govuk-heading-s govuk-!-margin-top-4">Pages in this version:</h3>
+        <ul class="govuk-list govuk-list--bullet">
+        
+        {# Root level pages #}
+        {% for page in currentVersion.pages.root %}
+          <li><a href="{{ page.url }}" class="govuk-link">{{ page.name }}</a></li>
+        {% endfor %}
+        
+        {# Section pages #}
+        {% for sectionName, sectionPages in currentVersion.pages.sections %}
+          <li>
+            {{ sectionName }}:
+            <ul class="govuk-list govuk-list--bullet">
+              {% for page in sectionPages %}
+                <li><a href="{{ page.url }}" class="govuk-link">{{ page.name }}</a></li>
+              {% endfor %}
+            </ul>
+          </li>
+        {% endfor %}
+        
+      </ul>
+      </div>
+      
+      {# Previous versions in accordion (without heading) #}
+      {% if hasPreviousVersions %}
+        <div class="previous-versions-accordion">
+          {{ govukAccordion({
+            id: "previous-versions",
+            hideAllSectionsText: false,
+            items: accordionItems
+          }) }}
+        </div>
+      {% endif %}
+ 
     </div>
   </div>
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  // Hide the "Show all sections" controls on the accordion
+  document.addEventListener('DOMContentLoaded', function() {
+    var accordionControls = document.querySelector('.govuk-accordion__controls');
+    if (accordionControls) {
+      accordionControls.style.display = 'none';
+    }
+  });
+</script>
 {% endblock %}
