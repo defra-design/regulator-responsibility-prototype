@@ -19,9 +19,7 @@ const allSubmissions = [
     time: '14:32',
     year: '2024',
     status: 'Pending',
-    statusColour: 'blue',
-    resubmissionStatus: 'Pending',
-    resubmissionStatusColour: 'blue'
+    statusColour: 'blue'
   },
   { 
     name: 'Big Corp Manufacturing', 
@@ -47,9 +45,7 @@ const allSubmissions = [
     time: '16:20',
     year: '2024',
     status: 'Pending',
-    statusColour: 'blue',
-    resubmissionStatus: 'Rejected',
-    resubmissionStatusColour: 'red'
+    statusColour: 'blue'
   },
   { 
     name: 'Green Compliance Services', 
@@ -61,9 +57,7 @@ const allSubmissions = [
     time: '11:45',
     year: '2025',
     status: 'Pending',
-    statusColour: 'blue',
-    resubmissionStatus: 'Accepted',
-    resubmissionStatusColour: 'green'
+    statusColour: 'blue'
   },
   { 
     name: 'Mega Industries plc', 
@@ -75,9 +69,7 @@ const allSubmissions = [
     time: '13:10',
     year: '2024',
     status: 'Refused',
-    statusColour: 'red',
-    resubmissionStatus: 'Pending',
-    resubmissionStatusColour: 'blue'
+    statusColour: 'red'
   },
   { 
     name: 'Local Coffee Shop', 
@@ -89,9 +81,7 @@ const allSubmissions = [
     time: '10:30',
     year: '2025',
     status: 'Queried',
-    statusColour: 'purple',
-    resubmissionStatus: 'Rejected',
-    resubmissionStatusColour: 'red'
+    statusColour: 'purple'
   },
   { 
     name: 'National Waste Management', 
@@ -103,9 +93,7 @@ const allSubmissions = [
     time: '15:55',
     year: '2024',
     status: 'Pending',
-    statusColour: 'blue',
-    resubmissionStatus: 'Accepted',
-    resubmissionStatusColour: 'green'
+    statusColour: 'blue'
   },
   { 
     name: 'Tech Startup Ltd', 
@@ -117,9 +105,7 @@ const allSubmissions = [
     time: '12:20',
     year: '2025',
     status: 'Pending',
-    statusColour: 'blue',
-    resubmissionStatus: 'Pending',
-    resubmissionStatusColour: 'blue'
+    statusColour: 'blue'
   },
   { 
     name: 'EcoManage Solutions', 
@@ -131,9 +117,7 @@ const allSubmissions = [
     time: '09:45',
     year: '2024',
     status: 'Pending',
-    statusColour: 'blue',
-    resubmissionStatus: 'Accepted',
-    resubmissionStatusColour: 'green'
+    statusColour: 'blue'
   },
   { 
     name: 'Pacific Packaging Ltd', 
@@ -145,9 +129,7 @@ const allSubmissions = [
     time: '08:30',
     year: '2025',
     status: 'Updated',
-    statusColour: 'yellow',
-    resubmissionStatus: 'Rejected',
-    resubmissionStatusColour: 'red'
+    statusColour: 'yellow'
   },
   { 
     name: 'WasteWise Consultancy', 
@@ -159,9 +141,7 @@ const allSubmissions = [
     time: '14:15',
     year: '2024',
     status: 'Pending',
-    statusColour: 'blue',
-    resubmissionStatus: 'Pending',
-    resubmissionStatusColour: 'blue'
+    statusColour: 'blue'
   },
   { 
     name: 'Urban Food Market', 
@@ -187,9 +167,7 @@ const allSubmissions = [
     time: '16:45',
     year: '2024',
     status: 'Pending',
-    statusColour: 'blue',
-    resubmissionStatus: 'Rejected',
-    resubmissionStatusColour: 'red'
+    statusColour: 'blue'
   },
   { 
     name: 'Global Beverages Co', 
@@ -201,9 +179,7 @@ const allSubmissions = [
     time: '10:00',
     year: '2025',
     status: 'Refused',
-    statusColour: 'red',
-    resubmissionStatus: 'Rejected',
-    resubmissionStatusColour: 'red'
+    statusColour: 'red'
   },
   { 
     name: 'Corner Bakery Ltd', 
@@ -215,9 +191,7 @@ const allSubmissions = [
     time: '09:30',
     year: '2024',
     status: 'Cancelled',
-    statusColour: 'black',
-    resubmissionStatus: 'Pending',
-    resubmissionStatusColour: 'blue'
+    statusColour: 'black'
   },
   { 
     name: 'EcoFirst Management', 
@@ -229,9 +203,7 @@ const allSubmissions = [
     time: '15:20',
     year: '2025',
     status: 'Pending',
-    statusColour: 'blue',
-    resubmissionStatus: 'Accepted',
-    resubmissionStatusColour: 'green'
+    statusColour: 'blue'
   },
   { 
     name: 'Riverside Retail Park', 
@@ -243,9 +215,7 @@ const allSubmissions = [
     time: '13:45',
     year: '2024',
     status: 'Pending',
-    statusColour: 'blue',
-    resubmissionStatus: 'Pending',
-    resubmissionStatusColour: 'blue'
+    statusColour: 'blue'
   },
   { 
     name: 'Sustainable Solutions Ltd', 
@@ -271,9 +241,7 @@ const allSubmissions = [
     time: '08:50',
     year: '2024',
     status: 'Pending',
-    statusColour: 'blue',
-    resubmissionStatus: 'Rejected',
-    resubmissionStatusColour: 'red'
+    statusColour: 'blue'
   },
   { 
     name: 'City Centre Grocers', 
@@ -285,9 +253,7 @@ const allSubmissions = [
     time: '10:15',
     year: '2025',
     status: 'Queried',
-    statusColour: 'purple',
-    resubmissionStatus: 'Pending',
-    resubmissionStatusColour: 'blue'
+    statusColour: 'purple'
   },
   { 
     name: 'CleanStream Compliance', 
@@ -299,9 +265,7 @@ const allSubmissions = [
     time: '14:40',
     year: '2024',
     status: 'Pending',
-    statusColour: 'blue',
-    resubmissionStatus: 'Accepted',
-    resubmissionStatusColour: 'green'
+    statusColour: 'blue'
   },
   { 
     name: 'Express Electronics Ltd', 
@@ -313,9 +277,7 @@ const allSubmissions = [
     time: '11:25',
     year: '2025',
     status: 'Refused',
-    statusColour: 'red',
-    resubmissionStatus: 'Rejected',
-    resubmissionStatusColour: 'red'
+    statusColour: 'red'
   },
   { 
     name: 'Village Pharmacy', 
@@ -327,9 +289,7 @@ const allSubmissions = [
     time: '09:00',
     year: '2024',
     status: 'Updated',
-    statusColour: 'yellow',
-    resubmissionStatus: 'Pending',
-    resubmissionStatusColour: 'blue'
+    statusColour: 'yellow'
   },
   { 
     name: 'RecycleRight Services', 
@@ -341,9 +301,7 @@ const allSubmissions = [
     time: '16:30',
     year: '2025',
     status: 'Pending',
-    statusColour: 'blue',
-    resubmissionStatus: 'Accepted',
-    resubmissionStatusColour: 'green'
+    statusColour: 'blue'
   },
   { 
     name: 'Coastal Packaging Solutions', 
@@ -367,7 +325,9 @@ const allSubmissions = [
     time: '10:45',
     year: '2025',
     status: 'Granted',
-    statusColour: 'green'
+    statusColour: 'green',
+    resubmissionStatus: 'Pending',
+    resubmissionStatusColour: 'blue'
   },
   { 
     name: 'Metro Convenience Store', 
@@ -415,7 +375,9 @@ const allSubmissions = [
     time: '14:10',
     year: '2025',
     status: 'Granted',
-    statusColour: 'green'
+    statusColour: 'green',
+    resubmissionStatus: 'Rejected',
+    resubmissionStatusColour: 'red'
   }
 ]
 
