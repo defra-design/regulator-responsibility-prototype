@@ -131,16 +131,26 @@ function hasActiveRegistrationFilters(filterValues) {
 
 /**
  * Convert registration submissions to table format for GOV.UK table component
+ * @param {Array} submissions - Array of submission objects
+ * @param {string} version - Version path (e.g., 'v1')
+ * @param {Object} statusUrls - Optional mapping of status to URL. If not provided, uses default URL
  */
-function formatRegistrationSubmissionsForTable(submissions, version) {
-  return submissions.map(submission => [
-    { html: `<a href="/${version}/manage-registration/manage-registration" class="govuk-link">${submission.name}</a><br>${submission.typeLabel}` },
-    { html: `${submission.orgId}<br>${submission.refNumber}` },
-    { text: `${submission.date} ${submission.time}` },
-    { text: submission.year },
-    { html: `<strong class="govuk-tag govuk-tag--${submission.statusColour}">${submission.status}</strong>` },
-    { html: submission.resubmissionStatus ? `<strong class="govuk-tag govuk-tag--${submission.resubmissionStatusColour}">${submission.resubmissionStatus}</strong>` : '' }
-  ])
+function formatRegistrationSubmissionsForTable(submissions, version, statusUrls = {}) {
+  const defaultUrl = `/${version}/manage-registration/manage-registration`
+  
+  return submissions.map(submission => {
+    // Get URL based on status, fallback to default
+    const url = statusUrls[submission.status] || defaultUrl
+    
+    return [
+      { html: `<a href="${url}" class="govuk-link">${submission.name}</a><br>${submission.typeLabel}` },
+      { html: `${submission.orgId}<br>${submission.refNumber}` },
+      { text: `${submission.date} ${submission.time}` },
+      { text: submission.year },
+      { html: `<strong class="govuk-tag govuk-tag--${submission.statusColour}">${submission.status}</strong>` },
+      { html: submission.resubmissionStatus ? `<strong class="govuk-tag govuk-tag--${submission.resubmissionStatusColour}">${submission.resubmissionStatus}</strong>` : '' }
+    ]
+  })
 }
 
 module.exports = {

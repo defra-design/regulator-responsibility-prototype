@@ -13,6 +13,17 @@ const {
   formatRegistrationSubmissionsForTable
 } = require("./registration-filtering");
 
+// URL mapping based on submission status - easily editable here
+// Change these URLs to route to different pages based on status
+const statusUrls = {
+  "Pending": `/${version}/manage-registration/manage-registration`,
+  "Granted": `/${version}/manage-registration/org-registration-details-granted`,
+  "Refused": `/${version}/manage-registration/manage-registration`,
+  "Queried": `/${version}/manage-registration/manage-registration`,
+  "Updated": `/${version}/manage-registration/manage-registration`,
+  "Cancelled": `/${version}/manage-registration/manage-registration`
+}
+
 // GET - Show submissions list with filters
 router.get('/manage-registration/manage-registration', (req, res) => {
   const version = req.baseUrl.split('/')[1]
@@ -27,8 +38,8 @@ router.get('/manage-registration/manage-registration', (req, res) => {
   // Check if any filters are active
   const filtersActive = hasActiveRegistrationFilters(filterValues)
   
-  // Convert to table format
-  const filteredSubmissions = formatRegistrationSubmissionsForTable(filtered, version)
+   // Convert to table format with status-based URLs
+  const filteredSubmissions = formatRegistrationSubmissionsForTable(filtered, version, statusUrls)
   
   res.render(`${version}/manage-registration/manage-registration`, {
     version: version,
