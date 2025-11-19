@@ -10,26 +10,53 @@ const {
   filterRegistrationSubmissions,
   sortRegistrationSubmissions,
   hasActiveRegistrationFilters,
-  formatRegistrationSubmissionsForTable
+  formatRegistrationSubmissionsForTable,
+  findSubmissionByRef
 } = require("./registration-filtering");
 
 // URL mapping based on submission status - easily editable here
 // Change these URLs to route to different pages based on status
-const statusUrls = {
-  "Pending": `/${version}/manage-registration/manage-registration`,
-  "Granted": `/${version}/manage-registration/org-registration-details-granted`,
-  "Refused": `/${version}/manage-registration/manage-registration`,
-  "Queried": `/${version}/manage-registration/manage-registration`,
-  "Updated": `/${version}/manage-registration/manage-registration`,
-  "Cancelled": `/${version}/manage-registration/manage-registration`
+// Note: URLs are constructed dynamically using the version from the request
+// The ref parameter will be added to identify which submission to display
+function getStatusUrls(version) {
+  return {
+    "Pending": `/${version}/manage-registration/org-registration-details-pending`,
+    "Granted": `/${version}/manage-registration/org-registration-details-granted`,
+    "Refused": `/${version}/manage-registration/org-registration-details-refused`,
+    "Queried": `/${version}/manage-registration/org-registration-details-queried`,
+    "Updated": `/${version}/manage-registration/org-registration-details-updated`,
+    "Cancelled": `/${version}/manage-registration/org-registration-details-cancelled`
+  }
+}
+
+// Helper function to handle organisation registration details pages
+function handleOrgRegistrationDetails(req, res, templateName) {
+  const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+  const refNumber = req.query.ref
+  
+  // Find the submission by reference number
+  let submission = null
+  if (refNumber) {
+    submission = findSubmissionByRef(refNumber, allSubmissions)
+  }
+  
+  // If submission not found, redirect back to list
+  if (!submission) {
+    return res.redirect(`/${version}/manage-registration/manage-registration`)
+  }
+  
+  res.render(`${version}/manage-registration/${templateName}`, {
+    version: version,
+    submission: submission
+  })
 }
 
 // GET - Show submissions list with filters
 router.get('/manage-registration/manage-registration', (req, res) => {
-  const version = req.baseUrl.split('/')[1]
+  const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
   
   // Get filter values from session
-  const filterValues = getRegistrationFilterValues(req.session.data)
+  const filterValues = getRegistrationFilterValues(req.session.data || {})
   
   // Filter and sort submissions
   let filtered = filterRegistrationSubmissions(allSubmissions, filterValues)
@@ -37,8 +64,11 @@ router.get('/manage-registration/manage-registration', (req, res) => {
   
   // Check if any filters are active
   const filtersActive = hasActiveRegistrationFilters(filterValues)
+
+  // Get status URLs for this version
+  const statusUrls = getStatusUrls(version)
   
-   // Convert to table format with status-based URLs
+  // Convert to table format with status-based URLs
   const filteredSubmissions = formatRegistrationSubmissionsForTable(filtered, version, statusUrls)
   
   res.render(`${version}/manage-registration/manage-registration`, {
@@ -50,7 +80,7 @@ router.get('/manage-registration/manage-registration', (req, res) => {
 
 // POST - Apply filters (form submission)
 router.post('/manage-registration/manage-registration', (req, res) => {
-  const version = req.baseUrl.split('/')[1]
+  const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
   
   // The checkbox values are automatically stored in req.session.data
   // by the prototype kit, so we just redirect back to show filtered results
@@ -60,35 +90,62 @@ router.post('/manage-registration/manage-registration', (req, res) => {
 
 // Clear filters
 router.get('/manage-registration/manage-registration-clear', (req, res) => {
-  const version = req.baseUrl.split('/')[1]
+  const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
   
   // Clear all filters from session data
-  delete req.session.data['organisation-type']
-  delete req.session.data['submission-status']
-  delete req.session.data['relevant-year']
-  delete req.session.data['resubmission-status']
-  delete req.session.data['organisation-name']
-  delete req.session.data['organisation-id-ref']
+  if (req.session && req.session.data) {
+    delete req.session.data['organisation-type']
+    delete req.session.data['submission-status']
+    delete req.session.data['relevant-year']
+    delete req.session.data['resubmission-status']
+    delete req.session.data['organisation-name']
+    delete req.session.data['organisation-id-ref']
+  }
   
   res.redirect(`/${version}/manage-registration/manage-registration`)
 })
 
+// Organisation registration details pages - dynamic routes based on status
+router.get('/manage-registration/org-registration-details-pending', (req, res) => {
+  handleOrgRegistrationDetails(req, res, 'org-registration-details-pending')
+})
+
+router.get('/manage-registration/org-registration-details-granted', (req, res) => {
+  handleOrgRegistrationDetails(req, res, 'org-registration-details-granted')
+})
+
+router.get('/manage-registration/org-registration-details-refused', (req, res) => {
+  handleOrgRegistrationDetails(req, res, 'org-registration-details-refused')
+})
+
+router.get('/manage-registration/org-registration-details-queried', (req, res) => {
+  handleOrgRegistrationDetails(req, res, 'org-registration-details-queried')
+})
+
+router.get('/manage-registration/org-registration-details-updated', (req, res) => {
+  handleOrgRegistrationDetails(req, res, 'org-registration-details-updated')
+})
+
+router.get('/manage-registration/org-registration-details-cancelled', (req, res) => {
+  handleOrgRegistrationDetails(req, res, 'org-registration-details-cancelled')
+})
+
 // Submission details page (placeholder)
 router.get('/submission-details', (req, res) => {
-  const version = req.baseUrl.split('/')[1]
+  const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
   res.render(`${version}/submission-details`)
 })
 
 // Example: adding a new page
 router.get('/question', (req, res) => {
-  const version = req.baseUrl.split('/')[1]
+  const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
   res.render(`${version}/question`)
 })
 
 // Example POST route with branching logic
 router.post('/answer', (req, res) => {
-  const version = req.baseUrl.split('/')[1]
-  const answer = req.session.data['your-question']
+  const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+  const answer = req.session && req.session.data ? req.session.data['your-question'] : null
   
   // Example branching
   if (answer === 'yes') {

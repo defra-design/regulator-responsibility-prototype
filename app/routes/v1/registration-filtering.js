@@ -140,7 +140,9 @@ function formatRegistrationSubmissionsForTable(submissions, version, statusUrls 
   
   return submissions.map(submission => {
     // Get URL based on status, fallback to default
-    const url = statusUrls[submission.status] || defaultUrl
+    // Add ref parameter to identify which submission to display
+    const baseUrl = statusUrls[submission.status] || defaultUrl
+    const url = `${baseUrl}?ref=${encodeURIComponent(submission.refNumber)}`
     
     return [
       { html: `<a href="${url}" class="govuk-link">${submission.name}</a><br>${submission.typeLabel}` },
@@ -153,11 +155,20 @@ function formatRegistrationSubmissionsForTable(submissions, version, statusUrls 
   })
 }
 
+/**
+ * Find a submission by reference number
+ */
+function findSubmissionByRef(refNumber, submissions) {
+  return submissions.find(submission => submission.refNumber === refNumber)
+}
+
+
 module.exports = {
-  getRegistrationFilterValues,
-  filterRegistrationSubmissions,
-  sortRegistrationSubmissions,
-  hasActiveRegistrationFilters,
-  formatRegistrationSubmissionsForTable
+    getRegistrationFilterValues,
+    filterRegistrationSubmissions,
+    sortRegistrationSubmissions,
+    hasActiveRegistrationFilters,
+    formatRegistrationSubmissionsForTable,
+    findSubmissionByRef
 }
 
