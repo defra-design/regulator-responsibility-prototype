@@ -31,28 +31,53 @@ function getStatusUrls(version) {
 
 // Helper function to handle organisation registration details pages
 function handleOrgRegistrationDetails(req, res, templateName) {
-  const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
-  const refNumber = req.query.ref
-  
-  // Find the submission by reference number
-  let submission = null
-  if (refNumber) {
-    submission = findSubmissionByRef(refNumber, allSubmissions)
+  try {
+    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+    const refNumber = req.query.ref
+    
+    // If no ref parameter, redirect back to list
+    if (!refNumber) {
+      return res.redirect(`/${version}/manage-registration/manage-registration`)
+    }
+    
+    // Find the submission by reference number
+    const submission = findSubmissionByRef(refNumber, allSubmissions)
+    
+    // If submission not found, redirect back to list
+    if (!submission) {
+      return res.redirect(`/${version}/manage-registration/manage-registration`)
+    }
+    
+    // Ensure all required fields exist with defaults
+    const safeSubmission = {
+      name: submission.name || 'Unknown',
+      typeLabel: submission.typeLabel || 'Unknown',
+      orgId: submission.orgId || 'Unknown',
+      refNumber: submission.refNumber || refNumber,
+      date: submission.date || '',
+      time: submission.time || '',
+      year: submission.year || '',
+      status: submission.status || 'Unknown',
+      statusColour: submission.statusColour || 'blue',
+      resubmissionStatus: submission.resubmissionStatus || null,
+      resubmissionStatusColour: submission.resubmissionStatusColour || null
+    }
+    
+    res.render(`${version}/manage-registration/${templateName}`, {
+      version: version,
+      submission: safeSubmission
+    })
+  } catch (error) {
+    console.error('Error rendering org registration details:', error)
+    console.error(error.stack)
+    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+    res.redirect(`/${version}/manage-registration/manage-registration`)
   }
-  
-  // If submission not found, redirect back to list
-  if (!submission) {
-    return res.redirect(`/${version}/manage-registration/manage-registration`)
-  }
-  
-  res.render(`${version}/manage-registration/${templateName}`, {
-    version: version,
-    submission: submission
-  })
 }
 
 // GET - Show submissions list with filters
 router.get('/manage-registration/manage-registration', (req, res) => {
+  try {
   const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
   
   // Get filter values from session
@@ -76,6 +101,12 @@ router.get('/manage-registration/manage-registration', (req, res) => {
     filteredSubmissions: filteredSubmissions,
     hasActiveFilters: filtersActive
   })
+    } catch (error) {
+    console.error('Error in manage-registration route:', error)
+    console.error(error.stack)
+    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+    res.status(500).send('An error occurred. Please try again.')
+  }
 })
 
 // POST - Apply filters (form submission)
