@@ -92,14 +92,14 @@ router.get('/', function (req, res) {
     {
       name: 'V1',
       path: 'v1',
-      date: '07.11.25',
+      date: 'Last updated 19.11.25',
       description: 'Documenting design improvements to the regulator filter',
       startPage: 'v1/regulator-index'
     },
     {
       name: 'Baseline',
       path: 'baseline',
-      date: '',
+      date: 'Last updated 07.11.25',
       description: 'This version documents the as-is process for regulators. This will form a baseline to iterate on based on user/business needs.',
       startPage: 'baseline/regulator-index'
     }
