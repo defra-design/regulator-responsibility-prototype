@@ -18,3 +18,5 @@ router.post("/test-question", function (request, response) {
     response.redirect("test-route-2");
   }
 });
+
+module.exports = router
