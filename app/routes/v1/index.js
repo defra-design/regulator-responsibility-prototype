@@ -20,12 +20,12 @@ const {
 // The ref parameter will be added to identify which submission to display
 function getStatusUrls(version) {
   return {
-    "Pending": `/${version}/manage-registration/org-registration-details-pending`,
+    "Pending": `/${version}/manage-registration/org-registration-details-granted`,
     "Granted": `/${version}/manage-registration/org-registration-details-granted`,
-    "Refused": `/${version}/manage-registration/org-registration-details-refused`,
-    "Queried": `/${version}/manage-registration/org-registration-details-queried`,
-    "Updated": `/${version}/manage-registration/org-registration-details-updated`,
-    "Cancelled": `/${version}/manage-registration/org-registration-details-cancelled`
+    "Refused": `/${version}/manage-registration/org-registration-details-granted`,
+    "Queried": `/${version}/manage-registration/org-registration-details-granted`,
+    "Updated": `/${version}/manage-registration/org-registration-details-granted`,
+    "Cancelled": `/${version}/manage-registration/org-registration-details-granted`
   }
 }
 
