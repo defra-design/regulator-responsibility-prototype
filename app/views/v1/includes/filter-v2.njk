@@ -102,6 +102,36 @@
           ]
         }) }}
 
+        <h2 class="govuk-heading-s">Re-submission status</h2>
+        
+        {{ govukCheckboxes({
+          name: "resubmission-status",
+          classes: "display-flex",
+          fieldset: {
+            legend: {
+              text: "Select re-submission statuses",
+              classes: "govuk-visually-hidden"
+            }
+          },
+          items: [
+            {
+              value: "Pending",
+              text: "Pending",
+              checked: checked("resubmission-status", "Pending")
+            },
+            {
+              value: "Accepted",
+              text: "Accepted",
+              checked: checked("resubmission-status", "Accepted")
+            },
+            {
+              value: "Rejected",
+              text: "Rejected",
+              checked: checked("resubmission-status", "Rejected")
+            }
+          ]
+        }) }}
+
         <h2 class="govuk-heading-s">Relevant year</h2>
         
         {{ govukCheckboxes({
@@ -132,7 +162,7 @@
             text: "Apply filters"
           }) }}
 
-          {% if data['organisation-type'] or data['submission-status'] or data['relevant-year'] or data['organisation-name'] or data['organisation-id-ref'] %}
+          {% if data['organisation-type'] or data['submission-status'] or data['relevant-year'] or data['organisation-name'] or data['organisation-id-ref'] or data['resubmission-status'] %}
           <a href="/{{ version }}/manage-registration/manage-registration-v2-clear" class="govuk-link">Clear filters</a>
           {% endif %}
         </div>
