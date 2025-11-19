@@ -1,0 +1,50 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Submission details" %}
+
+{% block pageTitle %}
+  {{ pageName }} – pEPR Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "private beta"
+    },
+    html: 'This is a new service - your <a class="govuk-link" href="#">feedback</a> will help us improve it.'
+  }) }}
+
+  {{ govukBackLink({
+    text: "Back to submissions list",
+    href: version ~ "/manage-registration/manage-registration"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      {{ pageName }}
+    </h1>
+
+    <p class="govuk-body-l">
+      This is a placeholder page for viewing submission details.
+    </p>
+
+    <p class="govuk-body">
+      In a real service, this would show the full details of the selected submission.
+    </p>
+
+    {{ govukButton({
+      text: "Back to submissions list",
+      href: version ~ "/manage-registration/manage-registration",
+      classes: "govuk-button--secondary"
+    }) }}
+
+  </div>
+</div>
+
+{% endblock %}
+
