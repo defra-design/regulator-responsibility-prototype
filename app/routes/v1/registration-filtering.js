@@ -151,13 +151,12 @@ function formatRegistrationSubmissionsForTable(submissions, version, statusUrls 
     const url = `${baseUrl}?ref=${encodeURIComponent(submission.refNumber)}`
     
     return [
-      { html: `<a href="${url}" class="govuk-link">${submission.name}</a>` },
-      { text: submission.typeLabel },
-      { html: `${submission.orgId}<br>${submission.refNumber}` },
-      { text: `${submission.date} ${submission.time}` },
-      { text: submission.year },
-      { html: `<strong class="govuk-tag govuk-tag--${submission.statusColour}">${submission.status}</strong>` },
-      { html: submission.resubmissionStatus ? `<strong class="govuk-tag govuk-tag--${submission.resubmissionStatusColour}">${submission.resubmissionStatus}</strong>` : '' }
+      { html: `<div class="govuk-!-font-size-16"><a href="${url}" class="govuk-link">${submission.name}</a> <br> ${submission.typeLabel}</div>` },
+      { html: `<div class="govuk-!-font-size-16">${submission.orgId}<br>${submission.refNumber}</div>` },
+      { html: `<div class="govuk-!-font-size-16">${submission.date} ${submission.time}</div>` },
+      { html: `<div class="govuk-!-font-size-16"> ${submission.year}</div>` },
+      { html: `<strong class="govuk-tag govuk-!-font-size-16 govuk-tag--${submission.statusColour}">${submission.status}</strong>` },
+      { html: submission.resubmissionStatus ? `<strong class="govuk-tag govuk-!-font-size-16 govuk-tag--${submission.resubmissionStatusColour}">${submission.resubmissionStatus}</strong>` : '' }
     ]
   })
 }
