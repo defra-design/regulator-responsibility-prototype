@@ -151,7 +151,8 @@ function formatRegistrationSubmissionsForTable(submissions, version, statusUrls 
     const url = `${baseUrl}?ref=${encodeURIComponent(submission.refNumber)}`
     
     return [
-      { html: `<div class="govuk-!-font-size-16"><a href="${url}" class="govuk-link">${submission.name}</a> <br> ${submission.typeLabel}</div>` },
+      { html: `<div class="govuk-!-font-size-16"><a href="${url}" class="govuk-link">${submission.name}</a></div>` },
+      { html: `<div class="govuk-!-font-size-16">${submission.typeLabel}</div>` },
       { html: `<div class="govuk-!-font-size-16">${submission.orgId}<br>${submission.refNumber}</div>` },
       { html: `<div class="govuk-!-font-size-16">${submission.date} ${submission.time}</div>` },
       { html: `<div class="govuk-!-font-size-16"> ${submission.year}</div>` },
