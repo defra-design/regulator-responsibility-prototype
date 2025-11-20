@@ -4,7 +4,7 @@ const router = govukPrototypeKit.requests.setupRouter("/v1");
 const version = "v1";
 
 // Import data and filtering logic
-const allSubmissions = require("../../data/registration-submissions");
+const allSubmissions = require("./submissions-data");
 const {
   getRegistrationFilterValues,
   filterRegistrationSubmissions,

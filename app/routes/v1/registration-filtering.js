@@ -20,6 +20,12 @@ function getRegistrationFilterValues(sessionData) {
  * Filter registration submissions based on all active filters
  */
 function filterRegistrationSubmissions(submissions, filterValues) {
+
+    // Safety check: ensure submissions is an array
+  if (!Array.isArray(submissions)) {
+    console.warn('filterRegistrationSubmissions: submissions is not an array, returning empty array')
+    return []
+  }
   let filtered = [...submissions] // Create a copy to avoid mutating original
   
   const {
