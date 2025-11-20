@@ -187,6 +187,4 @@ router.use(function (req, res, next) {
 });
 
 require("./routes/baseline.js");
-require("./routes/v1.js");
-
-// Add your routes here
+require("./routes/v1");

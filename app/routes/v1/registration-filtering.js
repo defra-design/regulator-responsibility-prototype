@@ -1,11 +1,11 @@
 // ============================================
-// FILTERING LOGIC - Reusable filtering functions
+// REGISTRATION SUBMISSIONS FILTERING LOGIC - V1 specific
 // ============================================
 
 /**
- * Extract filter values from session data
+ * Extract filter values from session data for registration submissions
  */
-function getFilterValues(sessionData) {
+function getRegistrationFilterValues(sessionData) {
   return {
     selectedTypes: sessionData['organisation-type'] || [],
     selectedStatuses: sessionData['submission-status'] || [],
@@ -17,9 +17,15 @@ function getFilterValues(sessionData) {
 }
 
 /**
- * Filter submissions based on all active filters
+ * Filter registration submissions based on all active filters
  */
-function filterSubmissions(submissions, filterValues) {
+function filterRegistrationSubmissions(submissions, filterValues) {
+
+    // Safety check: ensure submissions is an array
+  if (!Array.isArray(submissions)) {
+    console.warn('filterRegistrationSubmissions: submissions is not an array, returning empty array')
+    return []
+  }
   let filtered = [...submissions] // Create a copy to avoid mutating original
   
   const {
@@ -88,9 +94,9 @@ function filterSubmissions(submissions, filterValues) {
 }
 
 /**
- * Sort submissions - Pending first, then others
+ * Sort registration submissions - Pending first, then others
  */
-function sortSubmissions(submissions) {
+function sortRegistrationSubmissions(submissions) {
   const sorted = [...submissions] // Create a copy to avoid mutating original
   
   sorted.sort((a, b) => {
@@ -107,9 +113,9 @@ function sortSubmissions(submissions) {
 }
 
 /**
- * Check if any filters are active
+ * Check if any registration submission filters are active
  */
-function hasActiveFilters(filterValues) {
+function hasActiveRegistrationFilters(filterValues) {
   const {
     selectedTypes,
     selectedStatuses,
@@ -130,24 +136,46 @@ function hasActiveFilters(filterValues) {
 }
 
 /**
- * Convert submissions to table format for GOV.UK table component
+ * Convert registration submissions to table format for GOV.UK table component
+ * @param {Array} submissions - Array of submission objects
+ * @param {string} version - Version path (e.g., 'v1')
+ * @param {Object} statusUrls - Optional mapping of status to URL. If not provided, uses default URL
  */
-function formatSubmissionsForTable(submissions, version) {
-  return submissions.map(submission => [
-    { html: `<a href="/${version}/manage-registration/manage-registration" class="govuk-link">${submission.name}</a><br>${submission.typeLabel}` },
-    { html: `${submission.orgId}<br>${submission.refNumber}` },
-    { text: `${submission.date} ${submission.time}` },
-    { text: submission.year },
-    { html: `<strong class="govuk-tag govuk-tag--${submission.statusColour}">${submission.status}</strong>` },
-    { html: submission.resubmissionStatus ? `<strong class="govuk-tag govuk-tag--${submission.resubmissionStatusColour}">${submission.resubmissionStatus}</strong>` : '' }
-  ])
+function formatRegistrationSubmissionsForTable(submissions, version, statusUrls = {}) {
+  const defaultUrl = `/${version}/manage-registration/manage-registration`
+  
+  return submissions.map(submission => {
+    // Get URL based on status, fallback to default
+    // Add ref parameter to identify which submission to display
+    const baseUrl = statusUrls[submission.status] || defaultUrl
+    const url = `${baseUrl}?ref=${encodeURIComponent(submission.refNumber)}`
+    
+    return [
+      { html: `<a href="${url}" class="govuk-link">${submission.name}</a>` },
+      { text: submission.typeLabel },
+      { html: `${submission.orgId}<br>${submission.refNumber}` },
+      { text: `${submission.date} ${submission.time}` },
+      { text: submission.year },
+      { html: `<strong class="govuk-tag govuk-tag--${submission.statusColour}">${submission.status}</strong>` },
+      { html: submission.resubmissionStatus ? `<strong class="govuk-tag govuk-tag--${submission.resubmissionStatusColour}">${submission.resubmissionStatus}</strong>` : '' }
+    ]
+  })
 }
 
+/**
+ * Find a submission by reference number
+ */
+function findSubmissionByRef(refNumber, submissions) {
+  return submissions.find(submission => submission.refNumber === refNumber)
+}
+
+
 module.exports = {
-  getFilterValues,
-  filterSubmissions,
-  sortSubmissions,
-  hasActiveFilters,
-  formatSubmissionsForTable
+    getRegistrationFilterValues,
+    filterRegistrationSubmissions,
+    sortRegistrationSubmissions,
+    hasActiveRegistrationFilters,
+    formatRegistrationSubmissionsForTable,
+    findSubmissionByRef
 }
 
