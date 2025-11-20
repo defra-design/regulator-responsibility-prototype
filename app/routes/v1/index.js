@@ -20,12 +20,12 @@ const {
 // The ref parameter will be added to identify which submission to display
 function getStatusUrls(version) {
   return {
-    "Pending": `/${version}/manage-registration/org-registration-details-granted`,
+    "Pending": `/${version}/manage-registration/org-registration-details-pending`,
     "Granted": `/${version}/manage-registration/org-registration-details-granted`,
-    "Refused": `/${version}/manage-registration/org-registration-details-granted`,
-    "Queried": `/${version}/manage-registration/org-registration-details-granted`,
-    "Updated": `/${version}/manage-registration/org-registration-details-granted`,
-    "Cancelled": `/${version}/manage-registration/org-registration-details-granted`
+    "Refused": `/${version}/manage-registration/org-registration-details-refused`,
+    "Queried": `/${version}/manage-registration/org-registration-details-queried`,
+    "Updated": `/${version}/manage-registration/org-registration-details-updated`,
+    "Cancelled": `/${version}/manage-registration/org-registration-details-cancelled`
   }
 }
 
@@ -161,31 +161,7 @@ router.get('/manage-registration/org-registration-details-cancelled', (req, res)
   handleOrgRegistrationDetails(req, res, 'org-registration-details-cancelled')
 })
 
-// Submission details page (placeholder)
-router.get('/submission-details', (req, res) => {
-  try {
-    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
-    // Check if template exists, otherwise redirect
-    res.redirect(`/${version}/manage-registration/manage-registration`)
-  } catch (error) {
-    console.error('Error in submission-details route:', error)
-    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
-    res.redirect(`/${version}/manage-registration/manage-registration`)
-  }
-})
 
-// Example: adding a new page
-router.get('/question', (req, res) => {
-  try {
-    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
-    // Check if template exists, otherwise redirect
-    res.redirect(`/${version}/manage-registration/manage-registration`)
-  } catch (error) {
-    console.error('Error in question route:', error)
-    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
-    res.redirect(`/${version}/manage-registration/manage-registration`)
-  }
-})
 
 // Example POST route with branching logic
 router.post('/answer', (req, res) => {

@@ -20,9 +20,11 @@
   {% set label = options.label or 'Application reference number' %}
   {% set reference = options.reference or '123456789' %}
   {% set classes = options.classes or '' %}
+  {% set labelClasses = options.labelClasses or '' %}
+  {% set referenceClasses = options.referenceClasses or '' %}
   
-  <div class="callout-box {{ classes }}">
-    <p class="callout-box__label govuk-body">{{ label }}</p>
-    <p class="callout-box__number govuk-body">{{ reference }}</p>
+  <div class="{{ classes }}">
+    <p class="{{labelClasses}} govuk-body">{{ label }}</p>
+    <p class="{{referenceClasses}}  govuk-body govuk-!-margin-bottom-0">{{ reference }}</p>
   </div>
 {% endmacro %}

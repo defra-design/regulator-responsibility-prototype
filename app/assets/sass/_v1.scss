@@ -29,15 +29,33 @@
   }
 
   // Application Reference component styles
-.callout-box {
+.callout-box-granted {
   background-color: #cce2d8; // Light green background
   padding: govuk-spacing(4);
   margin-bottom: govuk-spacing(3);
   display: inline-block;
   
   &__label {
-    color: #005a30; // GOV.UK green
     font-weight: 700; // Bold
+    color: #005a30; // GOV.UK green
+    margin-bottom: govuk-spacing(3);
+  }
+  
+  &__number {
+    color: $govuk-text-colour;
+    font-weight: 400;
+    margin: 0;
+  }
+}
+
+.callout-box-refused {
+  background-color: #f4cdc6; // Light green background
+  padding: govuk-spacing(4);
+  display: inline-block;
+  
+  &__label {
+    font-weight: 700; // Bold
+    color: #2a0b06 !important; 
     margin-bottom: govuk-spacing(3);
   }
   

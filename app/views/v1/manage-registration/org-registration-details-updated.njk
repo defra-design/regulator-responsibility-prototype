@@ -1,0 +1,253 @@
+{% extends "layouts/" + version + ".html" %}
+{% set submissionStatusHtml %}<strong class="govuk-tag govuk-tag--{{ submission.statusColour }}"> {{ submission.status }}</strong><br>21 December 2025 11:25:15{% endset %}
+
+{% block content %}
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+            <span class="govuk-caption-xl">Manage registration submissions</span>
+            <h1 class="govuk-heading-xl">{{ submission.name }}</h1>
+
+            <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Registration type</h3>
+            <p class="govuk-body">{{ submission.typeLabel }}</p>
+
+            <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Organisation ID</h3>
+            <p class="govuk-body">ID: {{ submission.orgId }}</p>
+
+            
+
+            {{ calloutBox({
+                classes: "callout-box-updated govuk-!-margin-top-2 govuk-!-margin-bottom-5",
+                labelClasses: "callout-box-updated__label",
+                referenceClasses: "callout-box-updated__reference"
+            }) }}
+
+            <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Registered address</h3>
+            <p class="govuk-body">101 High Street <br>
+            Big City<br>
+            Randomshire <br>
+            A12 3BC</p>
+
+            <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Companies House Number</h3>
+            <p class="govuk-body">08519077<br> <a href="https://find-and-update.company-information.service.gov.uk/company/08519077" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a></p>
+
+            <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Power BI</h3>
+            <p class="govuk-body">To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.</p>
+
+            
+
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Submission details"
+    }
+  },
+  rows: [
+    {
+      key: {
+        text: "Submission status"
+      },
+      value: {
+        html: submissionStatusHtml | safe
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Submitted on time"
+      },
+      value: {
+        html: "Yes"
+      },
+      actions: {
+        items: [
+          {
+            href: "",
+            text: "",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+    {
+      key: {
+        text: "Submitted by"
+      },
+      value: {
+        html: "Sally Smith"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: " ",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+        {
+      key: {
+        text: "Account role"
+      },
+      value: {
+        html: "	Approved person"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: " ",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+            {
+      key: {
+        text: "Telephone"
+      },
+      value: {
+        html: "07553 937 831"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: " ",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+            {
+      key: {
+        text: "Email"
+      },
+      value: {
+        html: "	sally.smith@email.com"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: " ",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+            {
+      key: {
+        text: "Declared by"
+      },
+      value: {
+        html: "Sally Smith"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: " ",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+            {
+      key: {
+        text: "Organisation details"
+      },
+      value: {
+        html: "org.details.acme.csv"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Download",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+            {
+      key: {
+        text: "Brand details"
+      },
+      value: {
+        html: "brand.details.acme.csv"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Download ",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    },
+                {
+      key: {
+        text: "Partner details"
+      },
+      value: {
+        html: "partner.details.acme.csv"
+      },
+      actions: {
+        items: [
+          {
+            href: "#",
+            text: "Download ",
+            visuallyHiddenText: ""
+          }
+        ]
+      }
+    }
+  ]
+}) }}
+
+  {% include "../includes/payment-details.njk" %}
+  </div> 
+
+  {{ summaryCardComments({
+      title: "Producer comments",
+      text: "Producer comments go here"
+    }) 
+  }}
+
+  {{ summaryCardComments({
+      title: "Regulator comments",
+      text: "Regulator comments go here"
+    }) 
+  }}
+
+  <div class="govuk-button-group">
+    {{ govukButton({
+      text: "Accept data"
+    }) }}
+
+      {{ govukButton({
+      text: "Reject data",
+      classes: "govuk-button--warning"
+    }) }}
+
+        {{ govukButton({
+      text: "Cancel registration",
+      classes: "govuk-button--secondary"
+    }) }}
+  </div>
+
+  <p class="govuk-body">
+    <a href="/{{ version }}/manage-registration/manage-registration" class="govuk-link">Go back to all submissions</a>
+  </p>
+</div>
+{% endblock %}
