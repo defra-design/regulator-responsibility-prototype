@@ -3,6 +3,11 @@ const router = govukPrototypeKit.requests.setupRouter("/v1");
 
 const version = "v1";
 
+// Helper function to get version from request, falling back to default
+function getVersion(req) {
+  return req.baseUrl ? req.baseUrl.split('/')[1] : version;
+}
+
 // Import data and filtering logic
 const allSubmissions = require("./registration-submissions-data");
 const {
@@ -24,6 +29,7 @@ function getStatusUrls(version) {
     "Granted": `/${version}/manage-registration/org-registration-details-granted`,
     "Refused": `/${version}/manage-registration/org-registration-details-refused`,
     "Queried": `/${version}/manage-registration/org-registration-details-queried`,
+    "Updated": `/${version}/manage-registration/org-registration-details-updated`,
     "Cancelled": `/${version}/manage-registration/org-registration-details-cancelled`
   }
 }
@@ -31,7 +37,7 @@ function getStatusUrls(version) {
 // Helper function to handle organisation registration details pages
 function handleOrgRegistrationDetails(req, res, templateName) {
   try {
-    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+    const version = getVersion(req)
     const refNumber = req.query.ref
     
     let submission = null
@@ -52,6 +58,7 @@ function handleOrgRegistrationDetails(req, res, templateName) {
         'org-registration-details-granted': 'Granted',
         'org-registration-details-refused': 'Refused',
         'org-registration-details-queried': 'Queried',
+        'org-registration-details-updated': 'Updated',
         'org-registration-details-cancelled': 'Cancelled'
       }
       
@@ -90,7 +97,7 @@ function handleOrgRegistrationDetails(req, res, templateName) {
   } catch (error) {
     console.error('Error rendering org registration details:', error)
     console.error(error.stack)
-    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+    const version = getVersion(req)
     res.redirect(`/${version}/manage-registration/manage-registration`)
   }
 }
@@ -98,7 +105,7 @@ function handleOrgRegistrationDetails(req, res, templateName) {
 // GET - Show submissions list with filters
 router.get('/manage-registration/manage-registration', (req, res) => {
   try {
-  const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+  const version = getVersion(req)
   
   // Get filter values from session
   const filterValues = getRegistrationFilterValues(req.session.data || {})
@@ -124,14 +131,14 @@ router.get('/manage-registration/manage-registration', (req, res) => {
     } catch (error) {
     console.error('Error in manage-registration route:', error)
     console.error(error.stack)
-    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+    const version = getVersion(req)
     res.status(500).send('An error occurred. Please try again.')
   }
 })
 
 // POST - Apply filters (form submission)
 router.post('/manage-registration/manage-registration', (req, res) => {
-  const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+  const version = getVersion(req)
   
   // The checkbox values are automatically stored in req.session.data
   // by the prototype kit, so we just redirect back to show filtered results
@@ -141,7 +148,7 @@ router.post('/manage-registration/manage-registration', (req, res) => {
 
 // Clear filters
 router.get('/manage-registration/manage-registration-clear', (req, res) => {
-  const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+  const version = getVersion(req)
   
   // Clear all filters from session data
   if (req.session && req.session.data) {
@@ -173,6 +180,10 @@ router.get('/manage-registration/org-registration-details-queried', (req, res) =
   handleOrgRegistrationDetails(req, res, 'org-registration-details-queried')
 })
 
+router.get('/manage-registration/org-registration-details-updated', (req, res) => {
+  handleOrgRegistrationDetails(req, res, 'org-registration-details-updated')
+})
+
 router.get('/manage-registration/org-registration-details-cancelled', (req, res) => {
   handleOrgRegistrationDetails(req, res, 'org-registration-details-cancelled')
 })
@@ -181,7 +192,7 @@ router.get('/manage-registration/org-registration-details-cancelled', (req, res)
 
 // Example POST route with branching logic
 router.post('/answer', (req, res) => {
-  const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+  const version = getVersion(req)
   const answer = req.session && req.session.data ? req.session.data['your-question'] : null
   
   // Example branching
