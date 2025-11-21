@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
-{% from "../v1/includes/callout-box.njk" import calloutBox %}
-{% from "../v1/includes/summary-card-comments.njk" import summaryCardComments %}
-{% set bodyClasses = "v1" %}
+{% from "../" ~ version ~ "/includes/callout-box.njk" import calloutBox %}
+{% from "../" ~ version ~ "/includes/summary-card-comments.njk" import summaryCardComments %}
+{% set bodyClasses = version %}
 
 {% block beforeContent %}
     {% set showBackLink = true %}
