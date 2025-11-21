@@ -24,7 +24,6 @@ function getStatusUrls(version) {
     "Granted": `/${version}/manage-registration/org-registration-details-granted`,
     "Refused": `/${version}/manage-registration/org-registration-details-refused`,
     "Queried": `/${version}/manage-registration/org-registration-details-queried`,
-    "Updated": `/${version}/manage-registration/org-registration-details-updated`,
     "Cancelled": `/${version}/manage-registration/org-registration-details-cancelled`
   }
 }
@@ -53,7 +52,6 @@ function handleOrgRegistrationDetails(req, res, templateName) {
         'org-registration-details-granted': 'Granted',
         'org-registration-details-refused': 'Refused',
         'org-registration-details-queried': 'Queried',
-        'org-registration-details-updated': 'Updated',
         'org-registration-details-cancelled': 'Cancelled'
       }
       
@@ -173,10 +171,6 @@ router.get('/manage-registration/org-registration-details-refused', (req, res) =
 
 router.get('/manage-registration/org-registration-details-queried', (req, res) => {
   handleOrgRegistrationDetails(req, res, 'org-registration-details-queried')
-})
-
-router.get('/manage-registration/org-registration-details-updated', (req, res) => {
-  handleOrgRegistrationDetails(req, res, 'org-registration-details-updated')
 })
 
 router.get('/manage-registration/org-registration-details-cancelled', (req, res) => {

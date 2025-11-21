@@ -28,20 +28,74 @@
     }
   }
 
-  // Application Reference component styles
+.callout-box-cancelled {
+  background-color: black; 
+  padding: govuk-spacing(4);
+  display: inline-block;
+  
+  &__label {
+    font-weight: 700; 
+    color: white;
+    margin-bottom: govuk-spacing(3);
+  }
+  
+  &__reference {
+    color: white;
+    font-weight: 400;
+    margin: 0;
+  }
+}
+
+
 .callout-box-granted {
-  background-color: #cce2d8; // Light green background
+  background-color: #cce2d8;
   padding: govuk-spacing(4);
   margin-bottom: govuk-spacing(3);
   display: inline-block;
   
   &__label {
-    font-weight: 700; // Bold
-    color: #005a30; // GOV.UK green
+    font-weight: 700; 
+    color: #005a30; 
     margin-bottom: govuk-spacing(3);
   }
   
-  &__number {
+  &__reference {
+    color: $govuk-text-colour;
+    font-weight: 400;
+    margin: 0;
+  }
+}
+
+.callout-box-pending {
+  background-color: #d2e2f1; 
+  padding: govuk-spacing(4);
+  display: inline-block;
+  
+  &__label {
+    font-weight: 700; 
+    color: #144e81; 
+    margin-bottom: govuk-spacing(3);
+  }
+  
+  &__reference {
+    color: $govuk-text-colour;
+    font-weight: 400;
+    margin: 0;
+  }
+}
+
+.callout-box-queried {
+  background-color: #efdfed;
+  padding: govuk-spacing(4);
+  display: inline-block;
+  
+  &__label {
+    font-weight: 700; 
+    color: #491644; 
+    margin-bottom: govuk-spacing(3);
+  }
+  
+  &__reference {
     color: $govuk-text-colour;
     font-weight: 400;
     margin: 0;
@@ -49,37 +103,41 @@
 }
 
 .callout-box-refused {
-  background-color: #f4cdc6; // Light green background
+  background-color: #f4cdc6; 
   padding: govuk-spacing(4);
   display: inline-block;
   
   &__label {
-    font-weight: 700; // Bold
-    color: #2a0b06 !important; 
+    font-weight: 700; 
+    color: #2a0b06;; 
     margin-bottom: govuk-spacing(3);
   }
   
-  &__number {
+  &__reference {
     color: $govuk-text-colour;
     font-weight: 400;
     margin: 0;
   }
 }
 
-.summary-list {
 
+
+.summary-list {
   &__heading--reset {
   color: black;
   text-decoration: none;
   font-weight: bold;
-}
+  }
 
   &__text--reset {
   color: black;
   text-decoration: none;
-  
+  }
 }
 
+.govuk-tag--black {
+  background-color: black;
+  color: white;
 }
 
 }

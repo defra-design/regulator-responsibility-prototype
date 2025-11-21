@@ -126,8 +126,8 @@ const allSubmissions = [
     date: '6 Nov 2025',
     time: '08:30:00',
     year: '2025',
-    status: 'Updated',
-    statusColour: 'yellow'
+    status: 'Granted',
+    statusColour: 'green'
   },
   { 
     name: 'WasteWise Consultancy', 
@@ -286,8 +286,8 @@ const allSubmissions = [
     date: '24 Oct 2025',
     time: '09:00:00',
     year: '2025',
-    status: 'Updated',
-    statusColour: 'yellow'
+    status: 'Granted',
+    statusColour: 'green'
   },
   { 
     name: 'RecycleRight Services', 
