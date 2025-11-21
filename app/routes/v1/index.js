@@ -35,17 +35,39 @@ function handleOrgRegistrationDetails(req, res, templateName) {
     const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
     const refNumber = req.query.ref
     
-    // If no ref parameter, redirect back to list
-    if (!refNumber) {
-      return res.redirect(`/${version}/manage-registration/manage-registration`)
-    }
+    let submission = null
     
-    // Find the submission by reference number
-    const submission = findSubmissionByRef(refNumber, allSubmissions)
-    
-    // If submission not found, redirect back to list
-    if (!submission) {
-      return res.redirect(`/${version}/manage-registration/manage-registration`)
+    // If ref parameter provided, find that specific submission
+    if (refNumber) {
+      submission = findSubmissionByRef(refNumber, allSubmissions)
+      
+      // If submission not found, redirect back to list
+      if (!submission) {
+        return res.redirect(`/${version}/manage-registration/manage-registration`)
+      }
+    } else {
+      // No ref parameter - find a default submission based on the template name
+      // Map template names to status values
+      const statusMap = {
+        'org-registration-details-pending': 'Pending',
+        'org-registration-details-granted': 'Granted',
+        'org-registration-details-refused': 'Refused',
+        'org-registration-details-queried': 'Queried',
+        'org-registration-details-updated': 'Updated',
+        'org-registration-details-cancelled': 'Cancelled'
+      }
+      
+      const targetStatus = statusMap[templateName]
+      
+      if (targetStatus) {
+        // Find the first submission with matching status
+        submission = allSubmissions.find(sub => sub.status === targetStatus)
+      }
+      
+      // If no matching submission found, redirect back to list
+      if (!submission) {
+        return res.redirect(`/${version}/manage-registration/manage-registration`)
+      }
     }
     
     // Ensure all required fields exist with defaults
@@ -53,7 +75,7 @@ function handleOrgRegistrationDetails(req, res, templateName) {
       name: submission.name || 'Unknown',
       typeLabel: submission.typeLabel || 'Unknown',
       orgId: submission.orgId || 'Unknown',
-      refNumber: submission.refNumber || refNumber,
+      refNumber: submission.refNumber || refNumber || '',
       date: submission.date || '',
       time: submission.time || '',
       year: submission.year || '',
