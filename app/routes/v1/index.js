@@ -52,21 +52,29 @@ function handleOrgRegistrationDetails(req, res, templateName) {
       }
     } else {
       // No ref parameter - find a default submission based on the template name
-      // Map template names to status values
-      const statusMap = {
-        'org-registration-details-pending': 'Pending',
-        'org-registration-details-granted': 'Granted',
-        'org-registration-details-refused': 'Refused',
-        'org-registration-details-queried': 'Queried',
-        'org-registration-details-updated': 'Updated',
-        'org-registration-details-cancelled': 'Cancelled'
-      }
-      
-      const targetStatus = statusMap[templateName]
-      
-      if (targetStatus) {
-        // Find the first submission with matching status
-        submission = allSubmissions.find(sub => sub.status === targetStatus)
+      // Special case for resubmission accepted page
+      if (templateName === 'org-registration-details-granted--resubmission-accepted') {
+        // Find the first submission with Granted status and Accepted resubmission status
+        submission = allSubmissions.find(sub => 
+          sub.status === 'Granted' && sub.resubmissionStatus === 'Accepted'
+        )
+      } else {
+        // Map template names to status values
+        const statusMap = {
+          'org-registration-details-pending': 'Pending',
+          'org-registration-details-granted': 'Granted',
+          'org-registration-details-refused': 'Refused',
+          'org-registration-details-queried': 'Queried',
+          'org-registration-details-updated': 'Updated',
+          'org-registration-details-cancelled': 'Cancelled'
+        }
+        
+        const targetStatus = statusMap[templateName]
+        
+        if (targetStatus) {
+          // Find the first submission with matching status
+          submission = allSubmissions.find(sub => sub.status === targetStatus)
+        }
       }
       
       // If no matching submission found, redirect back to list
@@ -186,6 +194,10 @@ router.get('/manage-registration/org-registration-details-updated', (req, res) =
 
 router.get('/manage-registration/org-registration-details-cancelled', (req, res) => {
   handleOrgRegistrationDetails(req, res, 'org-registration-details-cancelled')
+})
+
+router.get('/manage-registration/org-registration-details-granted--resubmission-accepted', (req, res) => {
+  handleOrgRegistrationDetails(req, res, 'org-registration-details-granted--resubmission-accepted')
 })
 
 
