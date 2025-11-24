@@ -52,12 +52,9 @@ function handleOrgRegistrationDetails(req, res, templateName) {
       }
     } else {
       // No ref parameter - find a default submission based on the template name
-      // Special case for resubmission Pending page
-      if (templateName === 'org-registration-details-granted--resubmission-pending') {
-        // Find the first submission with Granted status and Pending resubmission status
-        submission = allSubmissions.find(sub => 
-          sub.status === 'Granted' && sub.resubmissionStatus === 'Pending'
-        )
+      if (templateName === 'org-registration-details--resubmission') {
+        // Find any submission with resubmission data
+        submission = allSubmissions.find(sub => sub.resubmissionStatus)
       } else {
         // Map template names to status values
         const statusMap = {
@@ -196,8 +193,8 @@ router.get('/manage-registration/org-registration-details-cancelled', (req, res)
   handleOrgRegistrationDetails(req, res, 'org-registration-details-cancelled')
 })
 
-router.get('/manage-registration/org-registration-details-granted--resubmission-pending', (req, res) => {
-  handleOrgRegistrationDetails(req, res, 'org-registration-details-granted--resubmission-pending')
+router.get('/manage-registration/org-registration-details--resubmission', (req, res) => {
+  handleOrgRegistrationDetails(req, res, 'org-registration-details--resubmission')
 })
 
 

@@ -324,8 +324,8 @@ const allSubmissions = [
     year: '2024',
     status: 'Granted',
     statusColour: 'green',
-    resubmissionStatus: '',
-    resubmissionStatusColour: ''
+    resubmissionStatus: 'Rejected',
+    resubmissionStatusColour: 'red'
   },
   { 
     name: 'Metro Convenience Store', 
