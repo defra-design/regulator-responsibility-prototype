@@ -30,8 +30,8 @@ const allSubmissions = [
     year: '2025',
     status: 'Granted',
     statusColour: 'green',
-    resubmissionStatus: 'Accepted',
-    resubmissionStatusColour: 'green'
+    resubmissionStatus: 'Pending',
+    resubmissionStatusColour: 'blue'
   },
   { 
     name: 'Smith & Sons Ltd', 
@@ -152,8 +152,8 @@ const allSubmissions = [
     year: '2025',
     status: 'Granted',
     statusColour: 'green',
-    resubmissionStatus: 'Accepted',
-    resubmissionStatusColour: 'green'
+    resubmissionStatus: 'Pending',
+    resubmissionStatusColour: 'blue'
   },
   { 
     name: 'Premier Recycling Group', 
@@ -226,8 +226,8 @@ const allSubmissions = [
     year: '2025',
     status: 'Granted',
     statusColour: 'green',
-    resubmissionStatus: 'Accepted',
-    resubmissionStatusColour: 'green'
+    resubmissionStatus: 'Pending',
+    resubmissionStatusColour: 'blue'
   },
   { 
     name: 'Northern Manufacturing plc', 

@@ -148,8 +148,8 @@ function formatRegistrationSubmissionsForTable(submissions, version, statusUrls 
     // Check if resubmission status is "Accepted" - route to special page
     // Otherwise, get URL based on status, fallback to default
     let baseUrl
-    if (submission.resubmissionStatus === 'Accepted' && submission.status === 'Granted') {
-      baseUrl = `/${version}/manage-registration/org-registration-details-granted--resubmission-accepted`
+    if (submission.resubmissionStatus === 'Pending' && submission.status === 'Granted') {
+      baseUrl = `/${version}/manage-registration/org-registration-details-granted--resubmission-pending`
     } else {
       baseUrl = statusUrls[submission.status] || defaultUrl
     }
