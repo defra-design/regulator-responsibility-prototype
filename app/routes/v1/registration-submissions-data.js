@@ -287,7 +287,9 @@ const allSubmissions = [
     time: '09:00:00',
     year: '2025',
     status: 'Granted',
-    statusColour: 'green'
+    statusColour: 'green',
+    resubmissionStatus: 'Accepted',
+    resubmissionStatusColour: 'green'
   },
   { 
     name: 'RecycleRight Services', 
