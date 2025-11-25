@@ -35,11 +35,15 @@
         #}
 
         {# TABLE OF SUBMISSIONS #}
-        {% if filteredSubmissions.length > 0 %}
+        {% if submissions and submissions.length > 0 %}
         
         {# COMMENTED OUT - Keep for future use
-        <p class="govuk-body">Showing {{ filteredSubmissions.length }} submission{{ "s" if filteredSubmissions.length != 1 else "" }}</p>
+        <p class="govuk-body">Showing {{ submissions.length }} submission{{ "s" if submissions.length != 1 else "" }}</p>
         #}
+
+        {# Build table rows using versioned template #}
+        {% set tableRows = [] %}
+        {% include "v1/includes/submission-table-rows.njk" %}
 
         {% set tableCaption = "Filtered submissions:" if hasActiveFilters else "Registration submissions:" %}
         {{ govukTable({
@@ -69,7 +73,7 @@
               text: "Resubmission status"
             }
           ],
-          rows: filteredSubmissions
+          rows: tableRows
         }) }}
 
         {% else %}

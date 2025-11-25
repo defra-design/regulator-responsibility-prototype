@@ -1,0 +1,29 @@
+{# Template to build table rows for submissions #}
+{# This can be versioned by creating different versions in v1/, v2/, etc. #}
+{# Usage: {% set tableRows = [] %} then {% include "v1/includes/submission-table-rows.njk" %} #}
+{# The included template will populate the tableRows array #}
+
+{% set defaultUrl = "/" + version + "/manage-registration/manage-registration" %}
+
+{% if submissions and submissions.length > 0 %}
+  {% for submission in submissions %}
+    {% set baseUrl = statusUrls[submission.status] or defaultUrl %}
+    {% set url = baseUrl + "?ref=" + (submission.refNumber | urlencode) %}
+    
+    {% set resubmissionHtml = '' %}
+    {% if submission.resubmissionStatus %}
+      {% set resubmissionHtml = '<strong class="govuk-tag govuk-!-font-size-16 govuk-tag--' + submission.resubmissionStatusColour + '">' + submission.resubmissionStatus + '</strong>' %}
+    {% endif %}
+    
+    {% set row = [
+      { html: '<div class="govuk-!-font-size-16"><a href="' + url + '" class="govuk-link">' + submission.name + '</a></div>' },
+      { html: '<div class="govuk-!-font-size-16">' + submission.typeLabel + '</div>' },
+      { html: '<div class="govuk-!-font-size-16">' + submission.orgId + '<br>' + submission.refNumber + '</div>' },
+      { html: '<div class="govuk-!-font-size-16">' + submission.date + ' ' + submission.time + '</div>' },
+      { html: '<div class="govuk-!-font-size-16"> ' + submission.year + '</div>' },
+      { html: '<strong class="govuk-tag govuk-!-font-size-16 govuk-tag--' + submission.statusColour + '">' + submission.status + '</strong>' },
+      { html: resubmissionHtml }
+    ] %}
+    {% set _ = tableRows.push(row) %}
+  {% endfor %}
+{% endif %}

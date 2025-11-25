@@ -101,12 +101,11 @@ router.get('/manage-registration/manage-registration', (req, res) => {
   // Get status URLs for this version
   const statusUrls = getStatusUrls(version)
   
-  // Convert to table format with status-based URLs
-  const filteredSubmissions = formatRegistrationSubmissionsForTable(filtered, version, statusUrls)
-  
+  // Pass raw submissions to template - formatting happens in template for versioning
   res.render(`${version}/manage-registration/manage-registration`, {
     version: version,
-    filteredSubmissions: filteredSubmissions,
+    submissions: filtered,
+    statusUrls: statusUrls,
     hasActiveFilters: filtersActive
   })
     } catch (error) {
