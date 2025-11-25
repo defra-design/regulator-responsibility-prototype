@@ -149,51 +149,6 @@ router.get('/manage-registration/org-registration-details', (req, res) => {
   handleOrgRegistrationDetails(req, res)
 })
 
-// Legacy routes - redirect to unified route for backwards compatibility
-router.get('/manage-registration/org-registration-details-pending', (req, res) => {
-  const version = getVersion(req)
-  const ref = req.query.ref
-  res.redirect(`/${version}/manage-registration/org-registration-details${ref ? '?ref=' + encodeURIComponent(ref) : ''}`)
-})
-
-router.get('/manage-registration/org-registration-details-granted', (req, res) => {
-  const version = getVersion(req)
-  const ref = req.query.ref
-  res.redirect(`/${version}/manage-registration/org-registration-details${ref ? '?ref=' + encodeURIComponent(ref) : ''}`)
-})
-
-router.get('/manage-registration/org-registration-details-refused', (req, res) => {
-  const version = getVersion(req)
-  const ref = req.query.ref
-  res.redirect(`/${version}/manage-registration/org-registration-details${ref ? '?ref=' + encodeURIComponent(ref) : ''}`)
-})
-
-router.get('/manage-registration/org-registration-details-queried', (req, res) => {
-  const version = getVersion(req)
-  const ref = req.query.ref
-  res.redirect(`/${version}/manage-registration/org-registration-details${ref ? '?ref=' + encodeURIComponent(ref) : ''}`)
-})
-
-router.get('/manage-registration/org-registration-details-updated', (req, res) => {
-  const version = getVersion(req)
-  const ref = req.query.ref
-  res.redirect(`/${version}/manage-registration/org-registration-details${ref ? '?ref=' + encodeURIComponent(ref) : ''}`)
-})
-
-router.get('/manage-registration/org-registration-details-cancelled', (req, res) => {
-  const version = getVersion(req)
-  const ref = req.query.ref
-  res.redirect(`/${version}/manage-registration/org-registration-details${ref ? '?ref=' + encodeURIComponent(ref) : ''}`)
-})
-
-router.get('/manage-registration/org-registration-details--resubmission', (req, res) => {
-  const version = getVersion(req)
-  const ref = req.query.ref
-  res.redirect(`/${version}/manage-registration/org-registration-details${ref ? '?ref=' + encodeURIComponent(ref) : ''}`)
-})
-
-
-
 // Example POST route with branching logic
 router.post('/answer', (req, res) => {
   const version = getVersion(req)
