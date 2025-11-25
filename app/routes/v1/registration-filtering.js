@@ -145,14 +145,9 @@ function formatRegistrationSubmissionsForTable(submissions, version, statusUrls 
   const defaultUrl = `/${version}/manage-registration/manage-registration`
   
   return submissions.map(submission => {
-    // If submission has any resubmission status, route to resubmission page
-    // Otherwise, get URL based on status, fallback to default
-    let baseUrl
-    if (submission.resubmissionStatus) {
-      baseUrl = `/${version}/manage-registration/org-registration-details--resubmission`
-    } else {
-      baseUrl = statusUrls[submission.status] || defaultUrl
-    }
+    // All submissions use the unified template
+    // Get URL based on status, fallback to default
+    const baseUrl = statusUrls[submission.status] || defaultUrl
     
     // Add ref parameter to identify which submission to display
     const url = `${baseUrl}?ref=${encodeURIComponent(submission.refNumber)}`

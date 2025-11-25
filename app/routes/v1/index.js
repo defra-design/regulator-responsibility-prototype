@@ -19,23 +19,23 @@ const {
   findSubmissionByRef
 } = require("./registration-filtering");
 
-// URL mapping based on submission status - easily editable here
-// Change these URLs to route to different pages based on status
-// Note: URLs are constructed dynamically using the version from the request
+// URL mapping based on submission status - all statuses use the unified template
 // The ref parameter will be added to identify which submission to display
 function getStatusUrls(version) {
+  const baseUrl = `/${version}/manage-registration/org-registration-details`
   return {
-    "Pending": `/${version}/manage-registration/org-registration-details-pending`,
-    "Granted": `/${version}/manage-registration/org-registration-details-granted`,
-    "Refused": `/${version}/manage-registration/org-registration-details-refused`,
-    "Queried": `/${version}/manage-registration/org-registration-details-queried`,
-    "Updated": `/${version}/manage-registration/org-registration-details-updated`,
-    "Cancelled": `/${version}/manage-registration/org-registration-details-cancelled`
+    "Pending": baseUrl,
+    "Granted": baseUrl,
+    "Refused": baseUrl,
+    "Queried": baseUrl,
+    "Updated": baseUrl,
+    "Cancelled": baseUrl
   }
 }
 
 // Helper function to handle organisation registration details pages
-function handleOrgRegistrationDetails(req, res, templateName) {
+// Uses a single unified template for all statuses
+function handleOrgRegistrationDetails(req, res) {
   try {
     const version = getVersion(req)
     const refNumber = req.query.ref
@@ -51,33 +51,8 @@ function handleOrgRegistrationDetails(req, res, templateName) {
         return res.redirect(`/${version}/manage-registration/manage-registration`)
       }
     } else {
-      // No ref parameter - find a default submission based on the template name
-      if (templateName === 'org-registration-details--resubmission') {
-        // Find any submission with resubmission data
-        submission = allSubmissions.find(sub => sub.resubmissionStatus)
-      } else {
-        // Map template names to status values
-        const statusMap = {
-          'org-registration-details-pending': 'Pending',
-          'org-registration-details-granted': 'Granted',
-          'org-registration-details-refused': 'Refused',
-          'org-registration-details-queried': 'Queried',
-          'org-registration-details-updated': 'Updated',
-          'org-registration-details-cancelled': 'Cancelled'
-        }
-        
-        const targetStatus = statusMap[templateName]
-        
-        if (targetStatus) {
-          // Find the first submission with matching status
-          submission = allSubmissions.find(sub => sub.status === targetStatus)
-        }
-      }
-      
-      // If no matching submission found, redirect back to list
-      if (!submission) {
-        return res.redirect(`/${version}/manage-registration/manage-registration`)
-      }
+      // No ref parameter - redirect back to list (ref is required)
+      return res.redirect(`/${version}/manage-registration/manage-registration`)
     }
     
     // Ensure all required fields exist with defaults
@@ -95,7 +70,8 @@ function handleOrgRegistrationDetails(req, res, templateName) {
       resubmissionStatusColour: submission.resubmissionStatusColour || null
     }
     
-    res.render(`${version}/manage-registration/${templateName}`, {
+    // Use unified template for all submissions
+    res.render(`${version}/manage-registration/org-registration-details`, {
       version: version,
       submission: safeSubmission
     })
@@ -168,33 +144,52 @@ router.get('/manage-registration/manage-registration-clear', (req, res) => {
   res.redirect(`/${version}/manage-registration/manage-registration`)
 })
 
-// Organisation registration details pages - dynamic routes based on status
+// Organisation registration details page - unified route for all statuses
+router.get('/manage-registration/org-registration-details', (req, res) => {
+  handleOrgRegistrationDetails(req, res)
+})
+
+// Legacy routes - redirect to unified route for backwards compatibility
 router.get('/manage-registration/org-registration-details-pending', (req, res) => {
-  handleOrgRegistrationDetails(req, res, 'org-registration-details-pending')
+  const version = getVersion(req)
+  const ref = req.query.ref
+  res.redirect(`/${version}/manage-registration/org-registration-details${ref ? '?ref=' + encodeURIComponent(ref) : ''}`)
 })
 
 router.get('/manage-registration/org-registration-details-granted', (req, res) => {
-  handleOrgRegistrationDetails(req, res, 'org-registration-details-granted')
+  const version = getVersion(req)
+  const ref = req.query.ref
+  res.redirect(`/${version}/manage-registration/org-registration-details${ref ? '?ref=' + encodeURIComponent(ref) : ''}`)
 })
 
 router.get('/manage-registration/org-registration-details-refused', (req, res) => {
-  handleOrgRegistrationDetails(req, res, 'org-registration-details-refused')
+  const version = getVersion(req)
+  const ref = req.query.ref
+  res.redirect(`/${version}/manage-registration/org-registration-details${ref ? '?ref=' + encodeURIComponent(ref) : ''}`)
 })
 
 router.get('/manage-registration/org-registration-details-queried', (req, res) => {
-  handleOrgRegistrationDetails(req, res, 'org-registration-details-queried')
+  const version = getVersion(req)
+  const ref = req.query.ref
+  res.redirect(`/${version}/manage-registration/org-registration-details${ref ? '?ref=' + encodeURIComponent(ref) : ''}`)
 })
 
 router.get('/manage-registration/org-registration-details-updated', (req, res) => {
-  handleOrgRegistrationDetails(req, res, 'org-registration-details-updated')
+  const version = getVersion(req)
+  const ref = req.query.ref
+  res.redirect(`/${version}/manage-registration/org-registration-details${ref ? '?ref=' + encodeURIComponent(ref) : ''}`)
 })
 
 router.get('/manage-registration/org-registration-details-cancelled', (req, res) => {
-  handleOrgRegistrationDetails(req, res, 'org-registration-details-cancelled')
+  const version = getVersion(req)
+  const ref = req.query.ref
+  res.redirect(`/${version}/manage-registration/org-registration-details${ref ? '?ref=' + encodeURIComponent(ref) : ''}`)
 })
 
 router.get('/manage-registration/org-registration-details--resubmission', (req, res) => {
-  handleOrgRegistrationDetails(req, res, 'org-registration-details--resubmission')
+  const version = getVersion(req)
+  const ref = req.query.ref
+  res.redirect(`/${version}/manage-registration/org-registration-details${ref ? '?ref=' + encodeURIComponent(ref) : ''}`)
 })
 
 
