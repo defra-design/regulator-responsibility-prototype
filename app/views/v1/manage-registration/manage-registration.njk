@@ -43,7 +43,7 @@
 
         {# Build table rows using versioned template #}
         {% set tableRows = [] %}
-        {% include "v1/includes/submission-table-rows.njk" %}
+        {% include version + "/includes/submission-table-rows.njk" %}
 
         {% set tableCaption = "Filtered submissions:" if hasActiveFilters else "Registration submissions:" %}
         {{ govukTable({
