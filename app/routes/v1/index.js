@@ -161,7 +161,15 @@ router.post('/answer', (req, res) => {
   }
 })
 
-// Add your routes here
-// Remember: they're automatically prefixed with your version path
+
+
+router.post("/manage-registration/grant-reg", function (request, response) {
+  var grantRegistration = request.session.data["grantRegistration"];
+  if (grantRegistration == "yes") {
+    response.redirect(`org-registration-details?ref=R25EP1819202122`);
+  } else {
+    response.redirect(`manage-registration`);
+  }
+});
 
 module.exports = router
