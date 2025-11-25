@@ -132,7 +132,8 @@ router.get('/manage-registration/manage-registration-clear', (req, res) => {
   
   // Clear all filters from session data
   if (req.session && req.session.data) {
-    delete req.session.data['organisation-type']
+    delete req.session.data['registration-type']
+    delete req.session.data['producer-size']
     delete req.session.data['submission-status']
     delete req.session.data['relevant-year']
     delete req.session.data['resubmission-status']

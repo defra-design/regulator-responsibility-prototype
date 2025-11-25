@@ -7,7 +7,8 @@
  */
 function getRegistrationFilterValues(sessionData) {
   return {
-    selectedTypes: sessionData['organisation-type'] || [],
+    selectedRegistrationTypes: sessionData['registration-type'] || [],
+    selectedProducerSizes: sessionData['producer-size'] || [],
     selectedStatuses: sessionData['submission-status'] || [],
     selectedYears: sessionData['relevant-year'] || [],
     selectedResubmissionStatuses: sessionData['resubmission-status'] || [],
@@ -29,7 +30,8 @@ function filterRegistrationSubmissions(submissions, filterValues) {
   let filtered = [...submissions] // Create a copy to avoid mutating original
   
   const {
-    selectedTypes,
+    selectedRegistrationTypes,
+    selectedProducerSizes,
     selectedStatuses,
     selectedYears,
     selectedResubmissionStatuses,
@@ -54,12 +56,35 @@ function filterRegistrationSubmissions(submissions, filterValues) {
     })
   }
   
-  // Filter by organisation type (AND logic - must match ALL selected types)
-  if (selectedTypes && selectedTypes.length > 0) {
-    const selectedTypesArray = Array.isArray(selectedTypes) ? selectedTypes : [selectedTypes]
+  // Filter by registration type (OR logic within group - matches ANY selected registration type)
+  if (selectedRegistrationTypes && selectedRegistrationTypes.length > 0) {
+    const selectedRegistrationTypesArray = Array.isArray(selectedRegistrationTypes) ? selectedRegistrationTypes : [selectedRegistrationTypes]
     
     filtered = filtered.filter(submission => {
-      return selectedTypesArray.every(selectedType => submission.type.includes(selectedType))
+      return selectedRegistrationTypesArray.some(selectedType => {
+        if (selectedType === 'compliance-scheme') {
+          return submission.type.includes('compliance-scheme')
+        } else if (selectedType === 'direct-producer') {
+          return !submission.type.includes('compliance-scheme')
+        }
+        return false
+      })
+    })
+  }
+  
+  // Filter by producer size (OR logic within group - matches ANY selected producer size)
+  if (selectedProducerSizes && selectedProducerSizes.length > 0) {
+    const selectedProducerSizesArray = Array.isArray(selectedProducerSizes) ? selectedProducerSizes : [selectedProducerSizes]
+    
+    filtered = filtered.filter(submission => {
+      return selectedProducerSizesArray.some(selectedSize => {
+        if (selectedSize === 'large') {
+          return submission.type.includes('large-producer')
+        } else if (selectedSize === 'small') {
+          return submission.type.includes('small-producer')
+        }
+        return false
+      })
     })
   }
   
@@ -117,7 +142,8 @@ function sortRegistrationSubmissions(submissions) {
  */
 function hasActiveRegistrationFilters(filterValues) {
   const {
-    selectedTypes,
+    selectedRegistrationTypes,
+    selectedProducerSizes,
     selectedStatuses,
     selectedYears,
     selectedResubmissionStatuses,
@@ -126,7 +152,8 @@ function hasActiveRegistrationFilters(filterValues) {
   } = filterValues
   
   return (
-    (selectedTypes && selectedTypes.length > 0) ||
+    (selectedRegistrationTypes && selectedRegistrationTypes.length > 0) ||
+    (selectedProducerSizes && selectedProducerSizes.length > 0) ||
     (selectedStatuses && selectedStatuses.length > 0) ||
     (selectedYears && selectedYears.length > 0) ||
     (selectedResubmissionStatuses && selectedResubmissionStatuses.length > 0) ||

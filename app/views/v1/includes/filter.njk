@@ -4,7 +4,6 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
       <h2 class="govuk-heading-m">Filter options</h2>
-      
       <form class="" method="post" action="/{{ version }}/manage-registration/manage-registration">
         
         {{ govukInput({
@@ -27,41 +26,68 @@
           value: data['organisation-id-ref']
         }) }}
 
-        <h2 class="govuk-heading-s">Registration type</h2>
+<div class="govuk-grid-row">
+      <div class="govuk-grid-column-one-half">
+        <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Registration type</h2>
         
         {{ govukCheckboxes({
-          name: "organisation-type",
-          classes: "display-flex",
+          name: "registration-type",
+          classes: "display-flex govuk-checkboxes--small",
           fieldset: {
             legend: {
-              text: "Select organisation types",
+              text: "Select registration types",
               classes: "govuk-visually-hidden"
             }
           },
           items: [
             {
               value: "compliance-scheme",
-              text: "Compliance Scheme",
-              checked: checked("organisation-type", "compliance-scheme")
+              text: "Compliance scheme",
+              checked: checked("registration-type", "compliance-scheme")
             },
             {
-              value: "large-producer",
-              text: "Large producer",
-              checked: checked("organisation-type", "large-producer")
-            },
-            {
-              value: "small-producer",
-              text: "Small producer",
-              checked: checked("organisation-type", "small-producer")
+              value: "direct-producer",
+              text: "Direct producer",
+              checked: checked("registration-type", "direct-producer")
             }
           ]
         }) }}
+      </div>
 
-        <h2 class="govuk-heading-s">Submission status</h2>
+      <div class="govuk-grid-column-one-half">
+        <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Producer size</h2>
+        
+        {{ govukCheckboxes({
+          name: "producer-size",
+          classes: "display-flex govuk-checkboxes--small",
+          fieldset: {
+            legend: {
+              text: "Select producer sizes",
+              classes: "govuk-visually-hidden"
+            }
+          },
+          items: [
+            {
+              value: "large",
+              text: "Large",
+              checked: checked("producer-size", "large")
+            },
+            {
+              value: "small",
+              text: "Small",
+              checked: checked("producer-size", "small")
+            }
+          ]
+        }) }}
+      </div>
+
+      </div>
+
+        <h2 class="govuk-heading-s govuk-!-margin-bottom-0">Submission status</h2>
         
         {{ govukCheckboxes({
           name: "submission-status",
-          classes: "display-flex",
+          classes: "display-flex govuk-checkboxes--small",
           fieldset: {
             legend: {
               text: "Select submission statuses",
@@ -97,11 +123,11 @@
           ]
         }) }}
 
-        <h2 class="govuk-heading-s">Re-submission status</h2>
+        <h2 class="govuk-heading-s govuk-!-margin-bottom-0">Re-submission status</h2>
         
         {{ govukCheckboxes({
           name: "resubmission-status",
-          classes: "display-flex",
+          classes: "display-flex govuk-checkboxes--small",
           fieldset: {
             legend: {
               text: "Select re-submission statuses",
@@ -127,11 +153,11 @@
           ]
         }) }}
 
-        <h2 class="govuk-heading-s">Relevant year</h2>
+        <h2 class="govuk-heading-s govuk-!-margin-bottom-0">Relevant year</h2>
         
         {{ govukCheckboxes({
           name: "relevant-year",
-          classes: "display-flex",
+          classes: "display-flex govuk-checkboxes--small",
           fieldset: {
             legend: {
               text: "Select relevant years",
@@ -158,9 +184,7 @@
           }) }}
           <a href="/{{ version }}/manage-registration/manage-registration-clear" class="govuk-link">Clear filters</a>
         </div>
-
       </form>
-
     </div>
   </div>
 </div>
