@@ -55,6 +55,22 @@ function handleOrgRegistrationDetails(req, res) {
       return res.redirect(`/${version}/manage-registration/manage-registration`)
     }
     
+    // Check if this submission was just granted (temporary status override)
+    const justGrantedRef = req.session.data && req.session.data["justGrantedRef"];
+    const isJustGranted = justGrantedRef === refNumber;
+    
+    // If just granted, temporarily override status to "Granted"
+    // Otherwise use the original status from the submission data
+    let displayStatus = submission.status || 'Unknown';
+    let displayStatusColour = submission.statusColour || 'blue';
+    
+    if (isJustGranted) {
+      displayStatus = 'Granted';
+      displayStatusColour = 'green';
+      // Clear the flag after using it (so it only persists for this view)
+      delete req.session.data["justGrantedRef"];
+    }
+    
     // Ensure all required fields exist with defaults
     const safeSubmission = {
       name: submission.name || 'Unknown',
@@ -64,8 +80,8 @@ function handleOrgRegistrationDetails(req, res) {
       date: submission.date || '',
       time: submission.time || '',
       year: submission.year || '',
-      status: submission.status || 'Unknown',
-      statusColour: submission.statusColour || 'blue',
+      status: displayStatus,
+      statusColour: displayStatusColour,
       resubmissionStatus: submission.resubmissionStatus || null,
       resubmissionStatusColour: submission.resubmissionStatusColour || null
     }
@@ -164,10 +180,22 @@ router.post('/answer', (req, res) => {
 
 
 
+// POST - Handle grant registration form submission
 router.post("/manage-registration/grant-reg", function (request, response) {
+  // Extract ref from query parameter or referer URL
+  let refNumber = request.query.ref;
+  if (!refNumber && request.headers.referer) {
+    const match = request.headers.referer.match(/[?&]ref=([^&]+)/);
+    refNumber = match ? match[1] : null;
+  }
   var grantRegistration = request.session.data["grantRegistration"];
   if (grantRegistration == "yes") {
-    response.redirect(`org-registration-details?ref=R25EP1819202122`);
+    // Set flag to temporarily show as granted on the details page
+    if (!request.session.data) {
+      request.session.data = {};
+    }
+    request.session.data["justGrantedRef"] = refNumber;
+    response.redirect(`org-registration-details?ref=${refNumber}`);
   } else {
     response.redirect(`manage-registration`);
   }
