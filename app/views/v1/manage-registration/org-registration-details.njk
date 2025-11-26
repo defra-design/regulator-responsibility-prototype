@@ -257,22 +257,53 @@
     }) 
   }}
 
+  {# 
+    Action buttons for managing registration submissions.
+    
+    Conditional rendering logic:
+    - When submission.status is "Granted" AND resubmissionStatus is "Accepted" or not set:
+      Only "Query registration" button is shown
+    - When submission.status is "Granted" BUT resubmissionStatus exists and is NOT "Accepted":
+      All three action buttons are shown (to allow action on the resubmission)
+    - For all other statuses: All three action buttons are shown
+
+    The submission.status value is set in the route handler (app/routes/v1/index.js)
+    and can be "Pending", "Granted", "Refused", "Queried", "Updated", or "Cancelled".
+    
+    The submission.resubmissionStatus can be "Accepted" or other values when a resubmission
+    has been made for a granted registration.
+  #}
   <div class="govuk-button-group">
+    {# 
+      Show Grant and Refuse buttons when:
+      - Status is NOT "Granted", OR
+      - Status IS "Granted" BUT resubmissionStatus exists and is NOT "Accepted"
+    #}
+    {% if submission.status !== "Granted" or (submission.status === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Accepted") %}
     {{ govukButton({
       text: "Grant registration",
       href: "grant-reg?ref=" + submission.refNumber
 
     }) }}
+    {% endif %}
 
-      {{ govukButton({
-      text: "Reject data",
-      classes: "govuk-button--warning"
-    }) }}
-
-        {{ govukButton({
-      text: "Cancel registration",
+    {# Query button is always visible regardless of status #}
+    {{ govukButton({
+      text: "Query registration",
       classes: "govuk-button--secondary"
     }) }}
+
+    {# 
+      Show Grant and Refuse buttons when:
+      - Status is NOT "Granted", OR
+      - Status IS "Granted" BUT resubmissionStatus exists and is NOT "Accepted"
+    #}
+    {% if submission.status !== "Granted" or (submission.status === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Accepted") %}
+    {{ govukButton({
+      text: "Refuse registration",
+      classes: "govuk-button--warning"
+    }) }}
+    {% endif %}
   </div>
 
   <p class="govuk-body">
