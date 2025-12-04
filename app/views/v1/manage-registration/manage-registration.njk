@@ -73,6 +73,17 @@
           rows: tableRows
         }) }}
 
+        {# 
+          Pagination component
+          - Shows 24 results per page (configured in route handler)
+          - Only displays if there's more than one page of results
+          - Pagination object is built in app/routes/v1/index.js
+          - Preserves active filters (stored in session) when navigating between pages
+        #}
+        {% if pagination and totalPages > 1 %}
+        {{ govukPagination(pagination) }}
+        {% endif %}
+
         {% else %}
         
         <p class="govuk-body">No submissions match your filters.</p>

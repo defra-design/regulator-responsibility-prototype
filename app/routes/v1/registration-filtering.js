@@ -47,7 +47,7 @@ function filterRegistrationSubmissions(submissions, filterValues) {
     })
   }
   
-  // Filter by Organisation ID or Reference number (text search - case insensitive, partial match)
+  // Filter by Organisation ID or reference number (text search - case insensitive, partial match)
   if (searchIdRef && searchIdRef.trim() !== '') {
     const searchTerm = searchIdRef.toLowerCase().trim()
     filtered = filtered.filter(submission => {

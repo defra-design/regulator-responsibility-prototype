@@ -114,15 +114,86 @@ router.get('/manage-registration/manage-registration', (req, res) => {
   // Check if any filters are active
   const filtersActive = hasActiveRegistrationFilters(filterValues)
 
+  // Pagination settings
+  const itemsPerPage = 24
+  const totalItems = filtered.length
+  const totalPages = Math.ceil(totalItems / itemsPerPage)
+  
+  // Get current page from query parameter, default to 1
+  const currentPage = Math.max(1, Math.min(parseInt(req.query.page) || 1, totalPages || 1))
+  
+  // Calculate pagination slice
+  const startIndex = (currentPage - 1) * itemsPerPage
+  const endIndex = startIndex + itemsPerPage
+  const paginatedSubmissions = filtered.slice(startIndex, endIndex)
+
   // Get status URLs for this version
   const statusUrls = getStatusUrls(version)
+  
+  // Build pagination object for govukPagination macro
+  const pagination = {
+    previous: currentPage > 1 ? {
+      href: `/${version}/manage-registration/manage-registration?page=${currentPage - 1}`
+    } : null,
+    next: currentPage < totalPages ? {
+      href: `/${version}/manage-registration/manage-registration?page=${currentPage + 1}`
+    } : null,
+    items: []
+  }
+  
+  // Build pagination items (page numbers)
+  // Show up to 5 page numbers around current page
+  const maxVisiblePages = 5
+  let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2))
+  let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1)
+  
+  // Adjust if we're near the end
+  if (endPage - startPage < maxVisiblePages - 1) {
+    startPage = Math.max(1, endPage - maxVisiblePages + 1)
+  }
+  
+  // Add first page if not visible
+  if (startPage > 1) {
+    pagination.items.push({
+      number: 1,
+      href: `/${version}/manage-registration/manage-registration?page=1`
+    })
+    if (startPage > 2) {
+      pagination.items.push({ ellipsis: true })
+    }
+  }
+  
+  // Add visible page numbers
+  for (let i = startPage; i <= endPage; i++) {
+    pagination.items.push({
+      number: i,
+      href: `/${version}/manage-registration/manage-registration?page=${i}`,
+      current: i === currentPage
+    })
+  }
+  
+  // Add last page if not visible
+  if (endPage < totalPages) {
+    if (endPage < totalPages - 1) {
+      pagination.items.push({ ellipsis: true })
+    }
+    pagination.items.push({
+      number: totalPages,
+      href: `/${version}/manage-registration/manage-registration?page=${totalPages}`
+    })
+  }
   
   // Pass raw submissions to template - formatting happens in template for versioning
   res.render(`${version}/manage-registration/manage-registration`, {
     version: version,
-    submissions: filtered,
+    submissions: paginatedSubmissions,
     statusUrls: statusUrls,
-    hasActiveFilters: filtersActive
+    hasActiveFilters: filtersActive,
+    pagination: pagination,
+    currentPage: currentPage,
+    totalPages: totalPages,
+    totalItems: totalItems,
+    itemsPerPage: itemsPerPage
   })
     } catch (error) {
     console.error('Error in manage-registration route:', error)
