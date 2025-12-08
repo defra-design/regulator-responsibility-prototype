@@ -15,7 +15,6 @@ const {
   filterRegistrationSubmissions,
   sortRegistrationSubmissions,
   hasActiveRegistrationFilters,
-  formatRegistrationSubmissionsForTable,
   findSubmissionByRef
 } = require("./registration-filtering");
 
