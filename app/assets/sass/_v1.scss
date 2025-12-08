@@ -14,6 +14,11 @@
     display: inline-flex;
     flex-wrap: wrap;
 
+    @media (max-width:768px) {
+      display: block;
+      
+    }
+
     .govuk-checkboxes__item {
       align-content: baseline;
       flex: 0 0 10rem;
@@ -139,5 +144,86 @@
   background-color: black;
   color: white;
 }
+
+
+// PROD SPECIFIC CLASSES - WILL REFACTOR THESE POST R17
+.epr-filter-panel-checkbox-layout {
+
+  @media (min-width: 769px) {
+    width: 49.5555555555%;
+    float: left;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 1024px) {
+    width: 49.5555555555%;
+    float: left;
+    box-sizing: border-box;
+  }
+}
+
+.epr-filter-panel-checkbox {
+  @media (min-width: 768px) {
+    margin-bottom: 10px;
+  }
+}
+
+
+  .filter-toggle-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .filter-toggle-button {
+    position: relative;
+    width: 60px;
+    height: 32px;
+    background-color: #b1b4b6;
+    border: 2px solid #b1b4b6;
+    border-radius: 16px;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s, border-color 0.2s;
+    outline: none;
+  }
+
+  .filter-toggle-button:hover {
+    background-color: #a0a4a8;
+    border-color: #a0a4a8;
+  }
+
+  .filter-toggle-button:focus {
+    outline: 3px solid #ffdd00;
+    outline-offset: 2px;
+  }
+
+  .filter-toggle-button[aria-checked="true"] {
+    background-color: #00703c;
+    border-color: #00703c;
+  }
+
+  .filter-toggle-button[aria-checked="true"]:hover {
+    background-color: #005a30;
+    border-color: #005a30;
+  }
+
+  .filter-toggle-slider {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .filter-toggle-button[aria-checked="true"] .filter-toggle-slider {
+    transform: translateX(28px);
+  }
+
 
 }
