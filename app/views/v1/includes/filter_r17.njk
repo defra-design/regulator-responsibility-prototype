@@ -1,0 +1,331 @@
+{# Submission filters component - Reusable filter form #}
+
+<div class="govuk-!-padding-4 regulator-filter">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h2 class="govuk-heading-m">Filter options</h2>
+      <form class="" method="post" action="/{{ version }}/manage-registration/manage-registration">
+
+        {{ govukInput({
+          label: {
+            text: "Organisation name",
+            classes: "govuk-label--m"
+          },
+          id: "organisation-name",
+          name: "organisation-name",
+          value: data['organisation-name']
+        }) }}
+
+        {{ govukInput({
+          label: {
+            text: "Organisation ID or reference number",
+            classes: "govuk-label--m"
+          },
+          id: "organisation-id-ref",
+          name: "organisation-id-ref",
+          value: data['organisation-id-ref']
+        }) }}
+
+
+
+            <div class="govuk-form-group">
+            <fieldset class="govuk-fieldset">
+              <legend>
+                <span class="govuk-label govuk-label--m">Registration type</span>
+              </legend>
+              <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+                <div class="epr-filter-panel-checkbox-layout">
+                  <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                    <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsOrganisationComplianceChecked field is required." id="is-organisation-compliance-checked-check" labelledby="is-organisation-compliance-checked-label" name="IsOrganisationComplianceChecked" type="checkbox" value="true">
+                    <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-organisation-compliance-checked-check" id="is-organisation-compliance-checked-label">Compliance Scheme</label>
+                  </div>
+                </div>
+                <div class="epr-filter-panel-checkbox-layout">
+                  <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                    <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsOrganisationLargeChecked field is required." id="is-organisation-large-checked-check" labelledby="is-organisation-large-checked-label" name="IsOrganisationLargeChecked" type="checkbox" value="true">
+                    <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-organisation-large-checked-check" id="is-organisation-large-checked-label">Direct producer</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+            </div>
+
+
+            <div class="govuk-form-group">
+            <fieldset class="govuk-fieldset ">
+              <legend>
+                <span class="govuk-label govuk-label--m">Producer size</span>
+              </legend>
+              <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+                <div class="epr-filter-panel-checkbox-layout">
+                  <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                    <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsOrganisationComplianceChecked field is required." id="is-organisation-compliance-checked-check" labelledby="is-organisation-compliance-checked-label" name="IsOrganisationComplianceChecked" type="checkbox" value="true">
+                    <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-organisation-compliance-checked-check" id="is-organisation-compliance-checked-label">Large</label>
+                  </div>
+                </div>
+                <div class="epr-filter-panel-checkbox-layout">
+                  <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                    <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsOrganisationLargeChecked field is required." id="is-organisation-large-checked-check" labelledby="is-organisation-large-checked-label" name="IsOrganisationLargeChecked" type="checkbox" value="true">
+                    <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-organisation-large-checked-check" id="is-organisation-large-checked-label">Small</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+
+
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset">
+            <legend>
+              <span class="govuk-label govuk-label--m">Submission status</span>
+            </legend>
+            <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+              <div class="epr-filter-panel-checkbox-layout">
+                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsStatusPendingChecked field is required." id="is-status-pending-checked-check" labelledby="is-status-pending-checked-label" name="IsStatusPendingChecked" type="checkbox" value="true">
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-status-pending-checked-check" id="is-status-pending-checked-label">Pending</label>
+                </div>
+              </div>
+              <div class="epr-filter-panel-checkbox-layout">
+                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsStatusGrantedChecked field is required." id="is-status-granted-checked-check" labelledby="is-status-granted-checked-label" name="IsStatusGrantedChecked" type="checkbox" value="true">
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-status-granted-checked-check" id="is-status-granted-checked-label">Granted</label>
+                </div>
+              </div>
+              <div class="epr-filter-panel-checkbox-layout">
+                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsStatusRefusedChecked field is required." id="is-status-refused-checked-check" labelledby="is-status-refused-checked-label" name="IsStatusRefusedChecked" type="checkbox" value="true">
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-status-refused-checked-check" id="is-status-refused-checked-label">Refused</label>
+                </div>
+              </div>
+              <div class="epr-filter-panel-checkbox-layout">
+                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsStatusQueriedChecked field is required." id="is-status-queried-checked-check" labelledby="is-status-queried-checked-label" name="IsStatusQueriedChecked" type="checkbox" value="true">
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-status-queried-checked-check" id="is-status-queried-checked-label">Queried</label>
+                </div>
+              </div>
+              <div class="epr-filter-panel-checkbox-layout">
+                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsStatusCancelledChecked field is required." id="is-status-cancelled-checked-check" labelledby="is-status-cancelled-checked-label" name="IsStatusCancelledChecked" type="checkbox" value="true">
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-status-cancelled-checked-check" id="is-status-cancelled-checked-label">Cancelled</label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset">
+            <legend>
+              <span class="govuk-label govuk-label--m">Resubmission status</span>
+            </legend>
+            <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+              <div class="epr-filter-panel-checkbox-layout">
+                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsResubmissionPendingRegistrationChecked field is required." id="is-pending-resubmission-type-checked-check" labelledby="is-pending-resubmission-type-checked-label" name="IsResubmissionPendingRegistrationChecked" type="checkbox" value="true">
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-pending-resubmission-type-checked-check" id="is-pending-resubmission-type-checked-label">Pending</label>
+                </div>
+              </div>
+              <div class="epr-filter-panel-checkbox-layout">
+                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsResubmissionAcceptedRegistrationChecked field is required." id="is-accepted-resubmission-type-checked-check" labelledby="is-accepted-sreubmission-type-checked-label" name="IsResubmissionAcceptedRegistrationChecked" type="checkbox" value="true">
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-accepted-resubmission-type-checked-check" id="is-accepted-resubmission-type-checked-label">Accepted</label>
+                </div>
+              </div>
+              <div class="epr-filter-panel-checkbox-layout">
+                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsResubmissionRejectedRegistrationChecked field is required." id="is-rejected-resubmission-type-checked-check" labelledby="is-rejected-resubmission-type-checked-label" name="IsResubmissionRejectedRegistrationChecked" type="checkbox" value="true">
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-rejected-resubmission-type-checked-check" id="is-rejected-resubmission-type-checked-label">Rejected</label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset">
+            <legend>
+              <span class="govuk-label govuk-label--m">Relevant year</span>
+            </legend>
+            <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+              <div class="epr-filter-panel-checkbox-layout">
+                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The Is2025Checked field is required." id="is-year-2025-checked-check" labelledby="is-year-2025-checked-label" name="Is2025Checked" type="checkbox" value="true">
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-year-2025-checked-check" id="is-year-2025-checked-label">2025</label>
+                </div>
+              </div>
+              <div class="epr-filter-panel-checkbox-layout">
+                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The Is2026Checked field is required." id="is-year-2026-checked-check" labelledby="is-year-2026-checked-label" name="Is2026Checked" type="checkbox" value="true">
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-year-2026-checked-check" id="is-year-2026-checked-label">2026</label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        {# FUTURE ITERATION - COMMENTING OUT FOR NOW #}
+
+        {# <div class="govuk-grid-row">
+          <div class="govuk-grid-column-one-half">
+            <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Registration type</h2>
+
+            {{ govukCheckboxes({
+          name: "registration-type",
+          classes: "display-flex govuk-checkboxes--small",
+          fieldset: {
+            legend: {
+              text: "Select registration types",
+              classes: "govuk-visually-hidden"
+            }
+          },
+          items: [
+            {
+              value: "compliance-scheme",
+              text: "Compliance scheme",
+              checked: checked("registration-type", "compliance-scheme")
+            },
+            {
+              value: "direct-producer",
+              text: "Direct producer",
+              checked: checked("registration-type", "direct-producer")
+            }
+          ]
+        }) }}
+          </div>
+
+          <div class="govuk-grid-column-one-half">
+            <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Producer size</h2>
+
+            {{ govukCheckboxes({
+          name: "producer-size",
+          classes: "display-flex govuk-checkboxes--small",
+          fieldset: {
+            legend: {
+              text: "Select producer sizes",
+              classes: "govuk-visually-hidden"
+            }
+          },
+          items: [
+            {
+              value: "large",
+              text: "Large",
+              checked: checked("producer-size", "large")
+            },
+            {
+              value: "small",
+              text: "Small",
+              checked: checked("producer-size", "small")
+            }
+          ]
+        }) }}
+          </div>
+
+        </div>
+
+        <h2 class="govuk-heading-s govuk-!-margin-bottom-0">Submission status</h2>
+
+        {{ govukCheckboxes({
+          name: "submission-status",
+          classes: "display-flex govuk-checkboxes--small",
+          fieldset: {
+            legend: {
+              text: "Select submission statuses",
+              classes: "govuk-visually-hidden"
+            }
+          },
+          items: [
+            {
+              value: "Pending",
+              text: "Pending",
+              checked: checked("submission-status", "Pending")
+            },
+            {
+              value: "Granted",
+              text: "Granted",
+              checked: checked("submission-status", "Granted")
+            },
+            {
+              value: "Refused",
+              text: "Refused",
+              checked: checked("submission-status", "Refused")
+            },
+            {
+              value: "Queried",
+              text: "Queried",
+              checked: checked("submission-status", "Queried")
+            },
+            {
+              value: "Cancelled",
+              text: "Cancelled",
+              checked: checked("submission-status", "Cancelled")
+            }
+          ]
+        }) }}
+
+        <h2 class="govuk-heading-s govuk-!-margin-bottom-0">Re-submission status</h2>
+
+        {{ govukCheckboxes({
+          name: "resubmission-status",
+          classes: "display-flex govuk-checkboxes--small",
+          fieldset: {
+            legend: {
+              text: "Select re-submission statuses",
+              classes: "govuk-visually-hidden"
+            }
+          },
+          items: [
+            {
+              value: "Pending",
+              text: "Pending",
+              checked: checked("resubmission-status", "Pending")
+            },
+            {
+              value: "Accepted",
+              text: "Accepted",
+              checked: checked("resubmission-status", "Accepted")
+            },
+            {
+              value: "Rejected",
+              text: "Rejected",
+              checked: checked("resubmission-status", "Rejected")
+            }
+          ]
+        }) }}
+
+        <h2 class="govuk-heading-s govuk-!-margin-bottom-0">Relevant year</h2>
+
+        {{ govukCheckboxes({
+          name: "relevant-year",
+          classes: "display-flex govuk-checkboxes--small",
+          fieldset: {
+            legend: {
+              text: "Select relevant years",
+              classes: "govuk-visually-hidden"
+            }
+          },
+          items: [
+            {
+              value: "2025",
+              text: "2025",
+              checked: checked("relevant-year", "2025")
+            },
+            {
+              value: "2026",
+              text: "2026",
+              checked: checked("relevant-year", "2026")
+            }
+          ]
+        }) }} #}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Apply filters"
+          }) }}
+          <a href="/{{ version }}/manage-registration/manage-registration-clear" class="govuk-link">Clear filters</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
