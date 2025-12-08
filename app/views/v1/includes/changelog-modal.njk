@@ -1,0 +1,66 @@
+{#
+  Changelog Modal Component (Macro)
+  
+  A reusable modal component to display page changes for developer handover.
+  
+  Usage in template:
+  {{ changelogModal({
+    title: "Page changes",
+    content: "<li>Added new filter functionality</li><li>Updated submission table layout</li><li>Fixed pagination bug</li>"
+  }) }}
+  
+  Or with optional parameters:
+  {{ changelogModal({
+    title: "Release 17 Changes",
+    content: "<li>Change 1</li><li>Change 2</li>",
+    id: "custom-modal-id",
+    buttonText: "View changes"
+  }) }}
+#}
+
+{% macro changelogModal(options) %}
+  {% set options = options or {} %}
+  {% set title = options.title or 'ChangeLog' %}
+  {% set content = options.content or '' %}
+  {% set modalId = options.id or 'changelog-modal' %}
+  {% set buttonText = options.buttonText or 'View ChangeLog' %}
+  
+  <div class="govuk-modal-overlay" id="{{ modalId }}-overlay" role="dialog" aria-modal="true" aria-labelledby="{{ modalId }}-title" hidden>
+    <div class="govuk-modal" id="{{ modalId }}">
+      <div class="govuk-modal__content">
+        <div class="govuk-modal__header">
+          <h2 class="govuk-heading-m govuk-modal__title" id="{{ modalId }}-title">
+            {{ title }}
+          </h2>
+          <button type="button" class="govuk-modal__close" aria-label="Close modal" id="{{ modalId }}-close">
+            <svg class="govuk-modal__close-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+              <path d="M13.41 12l5.3-5.29a1 1 0 1 0-1.42-1.42L12 10.59l-5.29-5.3a1 1 0 0 0-1.42 1.42l5.3 5.29-5.3 5.29a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l5.29-5.3 5.29 5.3a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.42z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="govuk-modal__body">
+          {% if content %}
+            <ul class="govuk-list govuk-list--bullet">
+              {{ content | safe }}
+            </ul>
+          {% else %}
+            <p class="govuk-body">No changes documented for this page.</p>
+          {% endif %}
+        </div>
+        <div class="govuk-modal__footer">
+          <button type="button" class="govuk-button govuk-modal__button" id="{{ modalId }}-close-button">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  {# Trigger button - can be hidden if you want to trigger it programmatically #}
+  {% if options.showTrigger !== false %}
+    <button type="button" class="govuk-button govuk-button--secondary govuk-modal__button govuk-!-margin-bottom-4" id="{{ modalId }}-trigger" aria-controls="{{ modalId }}">
+      {{ buttonText }}
+    </button>
+  {% endif %}
+{% endmacro %}
+

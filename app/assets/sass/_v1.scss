@@ -227,5 +227,120 @@
     transform: translateX(24px);
   }
 
+  // Changes Modal Component
+  .govuk-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: govuk-spacing(4);
+    box-sizing: border-box;
+  }
+
+  .govuk-modal-overlay[hidden] {
+    display: none;
+  }
+
+  .govuk-modal {
+    background-color: #ffffff;
+    border: 1px solid $govuk-border-colour;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .govuk-modal__content {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    overflow: hidden;
+  }
+
+  .govuk-modal__button {
+    color: #491644;
+    background-color: #efdfed;
+    box-shadow: 0 2px 0 #491644;
+    font-size: 14px;
+  }
+
+  .govuk-modal__header {
+    padding: govuk-spacing(4);
+    border-bottom: 1px solid $govuk-border-colour;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-shrink: 0;
+  }
+
+  .govuk-modal__title {
+    margin: 0;
+    flex: 1;
+  }
+
+  .govuk-modal__close {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    margin-left: govuk-spacing(3);
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .govuk-modal__close:hover {
+    opacity: 0.7;
+  }
+
+  .govuk-modal__close:focus {
+    outline: 3px solid #ffdd00;
+    outline-offset: 2px;
+  }
+
+  .govuk-modal__close-icon {
+    width: 24px;
+    height: 24px;
+    fill: $govuk-text-colour;
+  }
+
+  .govuk-modal__body {
+    padding: govuk-spacing(4);
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .govuk-modal__footer {
+    padding: govuk-spacing(4);
+    border-top: 1px solid $govuk-border-colour;
+    flex-shrink: 0;
+  }
+
+  .govuk-modal__button {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 640px) {
+    .govuk-modal {
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .govuk-modal-overlay {
+      padding: govuk-spacing(2);
+    }
+  }
 
 }
