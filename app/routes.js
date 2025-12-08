@@ -90,14 +90,14 @@ router.get('/', function (req, res) {
   // Define your versions with descriptions (most recent first)
   const versions = [
     {
-      name: '[V1] Release 17',
+      name: 'Release 17',
       path: 'v1',
-      date: '11/25',
+      date: '12/25',
       description: 'Changes to the Manage Registration submissions pages, previously agreed by Atos.',
       startPage: 'v1/regulator-index'
     },
     {
-      name: '[Baseline] Pre-prod',
+      name: 'Baseline',
       path: 'baseline',
       date: '11/25',
       description: 'This version documents the as-is process for regulators. This will form a baseline to iterate on based on user/business needs.',
