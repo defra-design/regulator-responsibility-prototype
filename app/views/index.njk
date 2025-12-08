@@ -19,9 +19,13 @@
       <div class="index__container">
         <h2 class="govuk-heading-m">
           <a href="{{ currentVersion.startPage }}" class="govuk-link">
-            {{ currentVersion.name }}{% if currentVersion.date %} - {{ currentVersion.date }}{% endif %}
+            {{ currentVersion.name }}
           </a>
         </h2>
+        
+        {% if currentVersion.date %}
+          <p class="govuk-body-s">Last updated: {{ currentVersion.date }}</p>
+        {% endif %}
         
         {% if currentVersion.description %}
           <p class="govuk-body-s">{{ currentVersion.description }}</p>

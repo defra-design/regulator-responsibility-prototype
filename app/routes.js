@@ -143,17 +143,25 @@ router.get('/', function (req, res) {
     // Build accordion item
     const item = {
       heading: {
-        text: version.name + (version.date ? ' - ' + version.date : '')
+        text: version.name
       },
       content: {
         html: pagesHtml
       }
     };
     
-    // Add summary if description exists
+    // Build summary with date and description
+    let summaryParts = [];
+    if (version.date) {
+      summaryParts.push('<span class="govuk-body-s">Last updated: ' + version.date + '</span>');
+    }
     if (version.description) {
+      summaryParts.push(version.description);
+    }
+    
+    if (summaryParts.length > 0) {
       item.summary = {
-        text: version.description
+        html: summaryParts.join('<br>')
       };
     }
     

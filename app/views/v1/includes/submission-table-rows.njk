@@ -7,13 +7,20 @@
 {% if submissions and submissions.length > 0 %}
   {% for submission in submissions %}
     {% set baseUrl = statusUrls[submission.status] or defaultUrl %}
-    {% set url = baseUrl + "?ref=" + (submission.refNumber | urlencode) %}
-    
+    {% set url = baseUrl + "?ref=" + (
+    submission.refNumber | urlencode) %}
+
     {% set resubmissionHtml = '' %}
     {% if submission.resubmissionStatus %}
-      {% set resubmissionHtml = '<strong class=" govuk-!-font-size-16 govuk-tag govuk-tag--' + submission.resubmissionStatusColour + '">' + submission.resubmissionStatus + '</strong>' %}
+      {% set resubmissionHtml = '<strong class="govuk-tag govuk-tag--' + submission.resubmissionStatusColour + '">' + submission.resubmissionStatus + '</strong>' %}
     {% endif %}
-    
+
+    {# ADD BACK IN FOR AFTER R17 #}
+    {# {% set resubmissionHtml = '' %}
+    {% if submission.resubmissionStatus %}
+      {% set resubmissionHtml = '<strong class=" govuk-!-font-size-16 govuk-tag govuk-tag--' + submission.resubmissionStatusColour + '">' + submission.resubmissionStatus + '</strong>' %}
+    {% endif %} #}
+
     {% set row = [
       { html: '<div class=""><a href="' + url + '" class="govuk-link">' + submission.name + '</a> <br>' + submission.typeLabel + '</div>' },
       { html: '<div class="">' + submission.orgId + '<br>' + submission.refNumber + '</div>' },
@@ -24,6 +31,7 @@
     ] %}
     {% set _ = tableRows.push(row) %}
 
+    {# ADD BACK IN FOR AFTER R17 #}
     {# {% set row = [
       { html: '<div class="govuk-!-font-size-16"><a href="' + url + '" class="govuk-link">' + submission.name + '</a></div>' },
       { html: '<div class="govuk-!-font-size-16">' + submission.typeLabel + '</div>' },
