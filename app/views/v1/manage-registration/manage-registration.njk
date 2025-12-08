@@ -2,19 +2,38 @@
 {% set EnvironmentAgency = "Environment Agency (EA)" %}
 
 {% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
 
-        <span class="govuk-caption-xl">{{EnvironmentAgency}}</span>
-        <h1 class="govuk-heading-xl">Manage registration submissions</h1>
-        <p class="govuk-body-m">This list shows the current pending and latest actioned submissions. To view older submissions <a href="#" class="govuk-link govuk-link--no-visited-state"> log in to Power BI</a>. </p>
+      <div class="filter-toggle-wrapper govuk-!-margin-bottom-4">
+        <span class="filter-toggle-label govuk-body-s govuk-!-margin-bottom-0 id="filter-label-old">R17</span>
+        <button type="button" class="filter-toggle-button"  id="filter-version-toggle" role="switch"  aria-checked="false" aria-labelledby="filter-label-old filter-label-new">
+          <span class="filter-toggle-slider"></span>
+        </button>
+        <span class="filter-toggle-label govuk-body-s govuk-!-margin-bottom-0" id="filter-label-new">Future improvements</span>
+      </div>
+
+      <span class="govuk-caption-xl">{{EnvironmentAgency}}</span>
+      <h1 class="govuk-heading-xl">Manage registration submissions</h1>
+      <p class="govuk-body-m">This list shows the current pending and latest actioned submissions. To view older submissions <a href="#" class="govuk-link govuk-link--no-visited-state"> log in to Power BI</a>. </p>
+
+      {# Filter version toggle #}
+      <div class="govuk-!-margin-bottom-4"></div>
+
+      {# Filter containers - only one visible at a time #}
+      <div id="filter-old-container">
+        {% include version ~ "/includes/filter_r17.njk" %}
+      </div>
+
+      <div id="filter-new-container" style="display: none;">
         {% include version ~ "/includes/filter.njk" %}
+      </div>
 
-    {# RESULTS SECTION #}
-    <div class="govuk-grid-row govuk-!-margin-top-6">
-      <div class="govuk-grid-column-full">
-        
-        {# COMMENTED OUT - Show active filters - Keep for future use
+      {# RESULTS SECTION #}
+      <div class="govuk-grid-row govuk-!-margin-top-6">
+        <div class="govuk-grid-column-full">
+
+          {# COMMENTED OUT - Show active filters - Keep for future use
         {% set selectedFilters = data['organisation-type'] %}
         {% if selectedFilters %}
         <div class="govuk-!-margin-bottom-4">
@@ -34,19 +53,20 @@
         {% endif %}
         #}
 
-        {# TABLE OF SUBMISSIONS #}
-        {% if submissions and submissions.length > 0 %}
-        
-        {# COMMENTED OUT - Keep for future use
+          {# TABLE OF SUBMISSIONS #}
+          {% if submissions and submissions.length > 0 %}
+
+            {# COMMENTED OUT - Keep for future use
         <p class="govuk-body">Showing {{ submissions.length }} submission{{ "s" if submissions.length != 1 else "" }}</p>
         #}
 
-        {# Build table rows using versioned template #}
-        {% set tableRows = [] %}
-        {% include version +"/includes/submission-table-rows.njk" %}
+            {# Build table rows using versioned template #}
+            {% set tableRows = [] %}
+            {% include version +"/includes/submission-table-rows.njk" %}
 
-        {% set tableCaption = "Filtered submissions:" if hasActiveFilters else "Registration submissions:" %}
-        {{ govukTable({
+            {% set tableCaption = "Filtered submissions:" if hasActiveFilters else 
+              "Registration submissions:" %}
+            {{ govukTable({
           caption: tableCaption,
           captionClasses: "govuk-table__caption--m",
           firstCellIsHeader: false,
@@ -73,55 +93,110 @@
           rows: tableRows
         }) }}
 
-        {# 
+            {# 
           Pagination component
           - Shows 24 results per page (configured in route handler)
           - Only displays if there's more than one page of results
           - Pagination object is built in app/routes/v1/index.js
           - Preserves active filters (stored in session) when navigating between pages
         #}
-        {% if pagination and totalPages > 1 %}
-        {{ govukPagination(pagination) }}
-        {% endif %}
+            {% if pagination and totalPages > 1 %}
+              {{ govukPagination(pagination) }}
+            {% endif %}
 
-        {% else %}
-        
-        <p class="govuk-body">No submissions match your filters.</p>
-        <p class="govuk-body">
-          <a href= "/{{ version }}/manage-registration/manage-registration" class="govuk-link">Clear filters</a> to see all submissions.
+          {% else %}
+
+            <p class="govuk-body">No submissions match your filters.</p>
+            <p class="govuk-body">
+              <a href= "/{{ version }}/manage-registration/manage-registration" class="govuk-link">Clear filters</a> to see all submissions.
         </p>
 
-        {% endif %}
+          {% endif %}
 
+        </div>
       </div>
-    </div>
 
+    </div>
   </div>
-</div>
 
 {% endblock %}
 
 {% block pageScripts %}
-<script>
-  // Save scroll position before form submit
-  document.addEventListener('DOMContentLoaded', function() {
-    var form = document.querySelector('form');
-    
-    if (form) {
-      form.addEventListener('submit', function() {
-        // Save current scroll position to sessionStorage
-        sessionStorage.setItem('scrollPosition', window.scrollY);
-      });
-    }
-    
-    // Restore scroll position after page load (if it exists)
-    var savedPosition = sessionStorage.getItem('scrollPosition');
-    if (savedPosition !== null) {
-      window.scrollTo(0, parseInt(savedPosition));
-      // Clear the saved position so it doesn't affect other page loads
-      sessionStorage.removeItem('scrollPosition');
-    }
-  });
-</script>
-{% endblock %}
 
+  <script>
+    // Save scroll position before form submit
+    document.addEventListener('DOMContentLoaded', function () {
+      var form = document.querySelector('form');
+
+      if (form) {
+        form.addEventListener('submit', function () {
+          // Save current scroll position to sessionStorage
+          sessionStorage.setItem('scrollPosition', window.scrollY);
+        });
+      }
+
+      // Restore scroll position after page load (if it exists)
+      var savedPosition = sessionStorage.getItem('scrollPosition');
+      if (savedPosition !== null) {
+        window.scrollTo(0, parseInt(savedPosition));
+        // Clear the saved position so it doesn't affect other page loads
+        sessionStorage.removeItem('scrollPosition');
+      }
+
+      // Filter version toggle functionality
+      var filterToggle = document.getElementById('filter-version-toggle');
+      var newFilterContainer = document.getElementById('filter-new-container');
+      var oldFilterContainer = document.getElementById('filter-old-container');
+
+      // Restore saved preference or default to 'old' (shows first)
+      var savedFilterVersion = localStorage.getItem('filterVersion') || 'old';
+
+      // Set the toggle state: false (left) = old filter, true (right) = new filter
+      var isNewFilter = savedFilterVersion === 'new';
+      filterToggle.setAttribute(
+        'aria-checked', isNewFilter
+        ? 'true'
+        : 'false');
+
+      // Show the correct filter based on saved preference
+      if (isNewFilter) {
+        oldFilterContainer.style.display = 'none';
+        newFilterContainer.style.display = 'block';
+      } else {
+        oldFilterContainer.style.display = 'block';
+        newFilterContainer.style.display = 'none';
+      }
+
+      // Handle toggle click
+      filterToggle.addEventListener('click', function () {
+        var isCurrentlyNew = this.getAttribute('aria-checked') === 'true';
+        var newState = !isCurrentlyNew;
+
+        this.setAttribute(
+          'aria-checked', newState
+          ? 'true'
+          : 'false');
+
+        if (newState) {
+          // Toggle is ON (right) - show new filter
+          oldFilterContainer.style.display = 'none';
+          newFilterContainer.style.display = 'block';
+          localStorage.setItem('filterVersion', 'new');
+        } else {
+          // Toggle is OFF (left) - show old filter
+          oldFilterContainer.style.display = 'block';
+          newFilterContainer.style.display = 'none';
+          localStorage.setItem('filterVersion', 'old');
+        }
+      });
+
+      // Handle keyboard interaction (Space and Enter)
+      filterToggle.addEventListener('keydown', function (event) {
+        if (event.key === ' ' || event.key === 'Enter') {
+          event.preventDefault();
+          this.click();
+        }
+      });
+    });
+  </script>
+{% endblock %}
