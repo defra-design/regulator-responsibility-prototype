@@ -1,11 +1,11 @@
 # Changelog Modal Component - Usage Guide
 
 ## Overview
-The changelog modal component is a reusable way to document page changes for developer handover. It displays a modal dialog with a list of changes made to a page.
+The changelog modal component is a reusable way to document page changes for developer handover. It displays a modal dialog with a list of changes made to a page. The "View ChangeLog" button automatically appears in the phase banner only when this macro is called on a page.
 
 ## Usage in Templates
 
-Simply add the modal component directly in your Nunjucks template:
+Simply add the modal component directly in your Nunjucks template. The button will automatically appear in the phase banner:
 
 ```njk
 {% extends "layouts/" + version + ".html" %}
@@ -15,7 +15,6 @@ Simply add the modal component directly in your Nunjucks template:
   
   {# Add the modal anywhere in your content block #}
   {{ changelogModal({
-    title: "Page changes",
     content: "<li>Added new filter functionality</li><li>Updated submission table layout</li><li>Fixed pagination bug</li>"
   }) }}
 {% endblock %}
@@ -25,11 +24,9 @@ Simply add the modal component directly in your Nunjucks template:
 
 The macro accepts the following options:
 
-- `title` (optional): The modal title. Defaults to "Page changes"
 - `content` (required): HTML content with `<li>` elements that will be wrapped in a `<ul>`
+- `title` (optional): The modal title. Defaults to "ChangeLog"
 - `id` (optional): Custom ID for the modal. Defaults to "changelog-modal"
-- `buttonText` (optional): Text for the trigger button. Defaults to "View page changes"
-- `showTrigger` (optional): Whether to show the trigger button. Defaults to `true`. Set to `false` if you want to trigger the modal programmatically
 
 ## Examples
 
@@ -40,12 +37,11 @@ The macro accepts the following options:
 }) }}
 ```
 
-### With Custom Title and Button Text
+### With Custom Title
 ```njk
 {{ changelogModal({
   title: "Release 17 Changes",
-  content: "<li>Implemented new filtering system</li><li>Added pagination to submission list</li>",
-  buttonText: "View changes"
+  content: "<li>Implemented new filtering system</li><li>Added pagination to submission list</li>"
 }) }}
 ```
 
@@ -57,6 +53,14 @@ The macro accepts the following options:
   id: "custom-modal-id"
 }) }}
 ```
+
+## How It Works
+
+- The changelog is **disabled by default** - no button appears in the phase banner
+- When you call the `changelogModal` macro on a page, it:
+  - Renders the modal with your custom content
+  - Automatically shows the "View ChangeLog" button in the phase banner
+- If you don't call the macro, no button appears and no modal is rendered
 
 ## Accessibility
 

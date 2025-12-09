@@ -2,12 +2,13 @@
 {% set EnvironmentAgency = "Environment Agency (EA)" %}
 
 {% block content %}
+
+  {{ changelogModal({
+    content: "<li>Added new filter functionality</li><li>Updated submission table layout</li><li>Fixed pagination bug</li>"
+  }) }}
+
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
-
-      {{ changelogModal({
-      content: "<li>Change 1</li><li>Change 2</li><li>Change 3</li>"
-    }) }}
 
       <p class="govuk-body-s govuk-!-margin-bottom-0 ">Filter toggle:</p>
       <div class="filter-toggle-wrapper govuk-!-margin-bottom-4">

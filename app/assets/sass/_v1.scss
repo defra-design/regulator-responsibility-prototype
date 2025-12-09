@@ -266,13 +266,6 @@
     overflow: hidden;
   }
 
-  .govuk-modal__button {
-    color: #491644;
-    background-color: #efdfed;
-    box-shadow: 0 2px 0 #491644;
-    font-size: 14px;
-  }
-
   .govuk-modal__header {
     padding: govuk-spacing(4);
     border-bottom: 1px solid $govuk-border-colour;
@@ -340,6 +333,28 @@
 
     .govuk-modal-overlay {
       padding: govuk-spacing(2);
+    }
+  }
+
+  // Phase banner ChangeLog button styling
+  .govuk-phase-banner__text-link {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-left: govuk-spacing(2);
+    color: $govuk-link-colour;
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    
+    &:hover {
+      color: $govuk-link-hover-colour;
+    }
+    
+    &:focus {
+      outline: 3px solid #ffdd00;
+      outline-offset: 2px;
     }
   }
 

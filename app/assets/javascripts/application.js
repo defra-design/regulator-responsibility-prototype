@@ -73,4 +73,11 @@ window.GOVUKPrototypeKit.documentReady(() => {
     const modalId = overlay.id.replace('-overlay', '');
     initChangelogModal(modalId);
   });
+
+  // Show ChangeLog button in phase banner only if modal exists
+  const changelogModal = document.querySelector('[data-changelog-exists="true"]');
+  const changelogTrigger = document.getElementById('changelog-modal-trigger');
+  if (changelogModal && changelogTrigger) {
+    changelogTrigger.style.display = 'inline';
+  }
 })
