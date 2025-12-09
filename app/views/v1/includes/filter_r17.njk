@@ -26,7 +26,7 @@
           value: data['organisation-id-ref']
         }) }}
 
-        <div class="govuk-grid-row">
+        {# <div class="govuk-grid-row">
           <div class="govuk-grid-column-one-half">
 
             <div class="govuk-form-group">
@@ -75,6 +75,50 @@
               </fieldset>
             </div>
           </div>
+        </div> #}
+
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset">
+            <legend>
+              <span class="govuk-label govuk-label--m">Registration type</span>
+            </legend>
+            <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+              <div class="epr-filter-panel-checkbox-layout">
+                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsOrganisationComplianceChecked field is required." id="is-organisation-compliance-checked-check" labelledby="is-organisation-compliance-checked-label" name="IsOrganisationComplianceChecked" type="checkbox" value="true">
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-organisation-compliance-checked-check" id="is-organisation-compliance-checked-label">Compliance scheme</label>
+                </div>
+              </div>
+              <div class="epr-filter-panel-checkbox-layout">
+                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsOrganisationLargeChecked field is required." id="is-organisation-large-checked-check" labelledby="is-organisation-large-checked-label" name="IsOrganisationLargeChecked" type="checkbox" value="true">
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-organisation-large-checked-check" id="is-organisation-large-checked-label">Direct producer</label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset ">
+            <legend>
+              <span class="govuk-label govuk-label--m">Producer size</span>
+            </legend>
+            <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+              <div class="epr-filter-panel-checkbox-layout">
+                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsOrganisationComplianceChecked field is required." id="is-organisation-compliance-checked-check" labelledby="is-organisation-compliance-checked-label" name="IsOrganisationComplianceChecked" type="checkbox" value="true">
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-organisation-compliance-checked-check" id="is-organisation-compliance-checked-label">Large</label>
+                </div>
+              </div>
+              <div class="epr-filter-panel-checkbox-layout">
+                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsOrganisationLargeChecked field is required." id="is-organisation-large-checked-check" labelledby="is-organisation-large-checked-label" name="IsOrganisationLargeChecked" type="checkbox" value="true">
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-organisation-large-checked-check" id="is-organisation-large-checked-label">Small</label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
         </div>
 
         <div class="govuk-form-group">
