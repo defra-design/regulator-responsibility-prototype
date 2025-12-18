@@ -29,11 +29,11 @@
 
       {# Filter containers - only one visible at a time #}
       <div id="filter-old-container">
-        {% include version ~ "/includes/filter_r17.njk" %}
+        {% include version ~ "/includes/manage-registration/filter_r17.njk" %}
       </div>
 
       <div id="filter-new-container" style="display: none;">
-        {% include version ~ "/includes/filter.njk" %}
+        {% include version ~ "/includes/manage-registration/filter.njk" %}
       </div>
 
       {# RESULTS SECTION #}
@@ -69,7 +69,7 @@
 
             {# Build table rows using versioned template #}
             {% set tableRows = [] %}
-            {% include version +"/includes/submission-table-rows.njk" %}
+            {% include version +"/includes/manage-registration/submission-table-rows.njk" %}
 
             {% set tableCaption = "Filtered submissions:" if hasActiveFilters else 
               "Registration submissions:" %}
