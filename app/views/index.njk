@@ -18,18 +18,27 @@
       
       <div class="index__container">
         <h2 class="govuk-heading-m">
-          <a href="{{ currentVersion.startPage }}" class="govuk-link">
             {{ currentVersion.name }}
-          </a>
+             {# <a href="{{ currentVersion.startPage }}" class="govuk-link">
+            {{ currentVersion.name }}
+          </a> #}
         </h2>
-        
-        {% if currentVersion.date %}
-          <p class="govuk-body-s">Last updated: {{ currentVersion.date }}</p>
-        {% endif %}
+
+        {{ govukButton({
+          text: "View prototype",
+          href: currentVersion.startPage,
+          isStartButton: false
+        }) }}
         
         {% if currentVersion.description %}
           <p class="govuk-body-s">{{ currentVersion.description }}</p>
         {% endif %}
+
+        {% if currentVersion.date %}
+          <p class="govuk-body-s">Last updated: {{ currentVersion.date }}</p>
+        {% endif %}
+
+        <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
         
         <h3 class="govuk-heading-s govuk-!-margin-top-4">Pages in this version:</h3>
         <ul class="govuk-list govuk-list--bullet">
