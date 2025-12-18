@@ -87,14 +87,14 @@
             <div class="govuk-checkboxes" data-module="govuk-checkboxes">
               <div class="epr-filter-panel-checkbox-layout">
                 <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsOrganisationComplianceChecked field is required." id="is-organisation-compliance-checked-check" labelledby="is-organisation-compliance-checked-label" name="IsOrganisationComplianceChecked" type="checkbox" value="true">
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-organisation-compliance-checked-check" id="is-organisation-compliance-checked-label">Compliance scheme</label>
+                  <input class="govuk-checkboxes__input" id="registration-type-compliance-scheme" name="registration-type" type="checkbox" value="compliance-scheme" {% if data['registration-type'] and "compliance-scheme" in data['registration-type'] %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="registration-type-compliance-scheme">Compliance scheme</label>
                 </div>
               </div>
               <div class="epr-filter-panel-checkbox-layout">
                 <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsOrganisationLargeChecked field is required." id="is-organisation-large-checked-check" labelledby="is-organisation-large-checked-label" name="IsOrganisationLargeChecked" type="checkbox" value="true">
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-organisation-large-checked-check" id="is-organisation-large-checked-label">Direct producer</label>
+                  <input class="govuk-checkboxes__input" id="registration-type-direct-producer" name="registration-type" type="checkbox" value="direct-producer" {% if data['registration-type'] and "direct-producer" in data['registration-type'] %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="registration-type-direct-producer">Direct producer</label>
                 </div>
               </div>
             </div>
@@ -109,14 +109,14 @@
             <div class="govuk-checkboxes" data-module="govuk-checkboxes">
               <div class="epr-filter-panel-checkbox-layout">
                 <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsOrganisationComplianceChecked field is required." id="is-organisation-compliance-checked-check" labelledby="is-organisation-compliance-checked-label" name="IsOrganisationComplianceChecked" type="checkbox" value="true">
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-organisation-compliance-checked-check" id="is-organisation-compliance-checked-label">Large</label>
+                  <input class="govuk-checkboxes__input" id="producer-size-large" name="producer-size" type="checkbox" value="large" {% if data['producer-size'] and "large" in data['producer-size'] %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="producer-size-large">Large</label>
                 </div>
               </div>
               <div class="epr-filter-panel-checkbox-layout">
                 <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsOrganisationLargeChecked field is required." id="is-organisation-large-checked-check" labelledby="is-organisation-large-checked-label" name="IsOrganisationLargeChecked" type="checkbox" value="true">
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-organisation-large-checked-check" id="is-organisation-large-checked-label">Small</label>
+                  <input class="govuk-checkboxes__input" id="producer-size-small" name="producer-size" type="checkbox" value="small" {% if data['producer-size'] and "small" in data['producer-size'] %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="producer-size-small">Small</label>
                 </div>
               </div>
             </div>
@@ -131,32 +131,32 @@
             <div class="govuk-checkboxes" data-module="govuk-checkboxes">
               <div class="epr-filter-panel-checkbox-layout">
                 <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsStatusPendingChecked field is required." id="is-status-pending-checked-check" labelledby="is-status-pending-checked-label" name="IsStatusPendingChecked" type="checkbox" value="true">
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-status-pending-checked-check" id="is-status-pending-checked-label">Pending</label>
+                  <input class="govuk-checkboxes__input" id="submission-status-pending" name="submission-status" type="checkbox" value="Pending" {% if data['submission-status'] and "Pending" in data['submission-status'] %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="submission-status-pending">Pending</label>
                 </div>
               </div>
               <div class="epr-filter-panel-checkbox-layout">
                 <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsStatusGrantedChecked field is required." id="is-status-granted-checked-check" labelledby="is-status-granted-checked-label" name="IsStatusGrantedChecked" type="checkbox" value="true">
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-status-granted-checked-check" id="is-status-granted-checked-label">Granted</label>
+                  <input class="govuk-checkboxes__input" id="submission-status-granted" name="submission-status" type="checkbox" value="Granted" {% if data['submission-status'] and "Granted" in data['submission-status'] %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="submission-status-granted">Granted</label>
                 </div>
               </div>
               <div class="epr-filter-panel-checkbox-layout">
                 <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsStatusRefusedChecked field is required." id="is-status-refused-checked-check" labelledby="is-status-refused-checked-label" name="IsStatusRefusedChecked" type="checkbox" value="true">
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-status-refused-checked-check" id="is-status-refused-checked-label">Refused</label>
+                  <input class="govuk-checkboxes__input" id="submission-status-refused" name="submission-status" type="checkbox" value="Refused" {% if data['submission-status'] and "Refused" in data['submission-status'] %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="submission-status-refused">Refused</label>
                 </div>
               </div>
               <div class="epr-filter-panel-checkbox-layout">
                 <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsStatusQueriedChecked field is required." id="is-status-queried-checked-check" labelledby="is-status-queried-checked-label" name="IsStatusQueriedChecked" type="checkbox" value="true">
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-status-queried-checked-check" id="is-status-queried-checked-label">Queried</label>
+                  <input class="govuk-checkboxes__input" id="submission-status-queried" name="submission-status" type="checkbox" value="Queried" {% if data['submission-status'] and "Queried" in data['submission-status'] %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="submission-status-queried">Queried</label>
                 </div>
               </div>
               <div class="epr-filter-panel-checkbox-layout">
                 <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsStatusCancelledChecked field is required." id="is-status-cancelled-checked-check" labelledby="is-status-cancelled-checked-label" name="IsStatusCancelledChecked" type="checkbox" value="true">
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-status-cancelled-checked-check" id="is-status-cancelled-checked-label">Cancelled</label>
+                  <input class="govuk-checkboxes__input" id="submission-status-cancelled" name="submission-status" type="checkbox" value="Cancelled" {% if data['submission-status'] and "Cancelled" in data['submission-status'] %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="submission-status-cancelled">Cancelled</label>
                 </div>
               </div>
             </div>
@@ -171,20 +171,20 @@
             <div class="govuk-checkboxes" data-module="govuk-checkboxes">
               <div class="epr-filter-panel-checkbox-layout">
                 <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsResubmissionPendingRegistrationChecked field is required." id="is-pending-resubmission-type-checked-check" labelledby="is-pending-resubmission-type-checked-label" name="IsResubmissionPendingRegistrationChecked" type="checkbox" value="true">
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-pending-resubmission-type-checked-check" id="is-pending-resubmission-type-checked-label">Pending</label>
+                  <input class="govuk-checkboxes__input" id="resubmission-status-pending" name="resubmission-status" type="checkbox" value="Pending" {% if data['resubmission-status'] and "Pending" in data['resubmission-status'] %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="resubmission-status-pending">Pending</label>
                 </div>
               </div>
               <div class="epr-filter-panel-checkbox-layout">
                 <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsResubmissionAcceptedRegistrationChecked field is required." id="is-accepted-resubmission-type-checked-check" labelledby="is-accepted-sreubmission-type-checked-label" name="IsResubmissionAcceptedRegistrationChecked" type="checkbox" value="true">
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-accepted-resubmission-type-checked-check" id="is-accepted-resubmission-type-checked-label">Accepted</label>
+                  <input class="govuk-checkboxes__input" id="resubmission-status-accepted" name="resubmission-status" type="checkbox" value="Accepted" {% if data['resubmission-status'] and "Accepted" in data['resubmission-status'] %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="resubmission-status-accepted">Accepted</label>
                 </div>
               </div>
               <div class="epr-filter-panel-checkbox-layout">
                 <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The IsResubmissionRejectedRegistrationChecked field is required." id="is-rejected-resubmission-type-checked-check" labelledby="is-rejected-resubmission-type-checked-label" name="IsResubmissionRejectedRegistrationChecked" type="checkbox" value="true">
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-rejected-resubmission-type-checked-check" id="is-rejected-resubmission-type-checked-label">Rejected</label>
+                  <input class="govuk-checkboxes__input" id="resubmission-status-rejected" name="resubmission-status" type="checkbox" value="Rejected" {% if data['resubmission-status'] and "Rejected" in data['resubmission-status'] %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="resubmission-status-rejected">Rejected</label>
                 </div>
               </div>
             </div>
@@ -199,14 +199,14 @@
             <div class="govuk-checkboxes" data-module="govuk-checkboxes">
               <div class="epr-filter-panel-checkbox-layout">
                 <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The Is2025Checked field is required." id="is-year-2025-checked-check" labelledby="is-year-2025-checked-label" name="Is2025Checked" type="checkbox" value="true">
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-year-2025-checked-check" id="is-year-2025-checked-label">2025</label>
+                  <input class="govuk-checkboxes__input" id="relevant-year-2025" name="relevant-year" type="checkbox" value="2025" {% if data['relevant-year'] and "2025" in data['relevant-year'] %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="relevant-year-2025">2025</label>
                 </div>
               </div>
               <div class="epr-filter-panel-checkbox-layout">
                 <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" data-val="true" data-val-required="The Is2026Checked field is required." id="is-year-2026-checked-check" labelledby="is-year-2026-checked-label" name="Is2026Checked" type="checkbox" value="true">
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-year-2026-checked-check" id="is-year-2026-checked-label">2026</label>
+                  <input class="govuk-checkboxes__input" id="relevant-year-2026" name="relevant-year" type="checkbox" value="2026" {% if data['relevant-year'] and "2026" in data['relevant-year'] %}checked{% endif %}>
+                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="relevant-year-2026">2026</label>
                 </div>
               </div>
             </div>
