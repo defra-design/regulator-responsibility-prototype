@@ -29,17 +29,16 @@
 
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-one-half">
-            <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Registration type</h2>
-
-            {{ govukCheckboxes({
-          name: "registration-type",
-          classes: "display-flex govuk-checkboxes--small",
-          fieldset: {
-            legend: {
-              text: "Select registration types",
-              classes: "govuk-visually-hidden"
-            }
-          },
+          {{ govukCheckboxes({
+            name: "registration-type",
+            classes: "display-flex govuk-checkboxes--small",
+            fieldset: {
+              legend: {
+                text: "Registration type",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--s"
+              }
+            },
           items: [
             {
               value: "compliance-scheme",
@@ -56,16 +55,16 @@
           </div>
 
           <div class="govuk-grid-column-one-half">
-            <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Producer size</h2>
 
-            {{ govukCheckboxes({
-          name: "producer-size",
-          classes: "display-flex govuk-checkboxes--small",
-          fieldset: {
-            legend: {
-              text: "Select producer sizes",
-              classes: "govuk-visually-hidden"
-            }
+          {{ govukCheckboxes({
+            name: "producer-size",
+            classes: "display-flex govuk-checkboxes--small",
+            fieldset: {
+              legend: {
+                text: "Producer size",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--s"
+              }
           },
           items: [
             {
@@ -84,15 +83,14 @@
 
         </div>
 
-        <h2 class="govuk-heading-s govuk-!-margin-bottom-0">Submission status</h2>
-
         {{ govukCheckboxes({
           name: "submission-status",
           classes: "display-flex govuk-checkboxes--small",
           fieldset: {
             legend: {
-              text: "Select submission statuses",
-              classes: "govuk-visually-hidden"
+              text: "Submission status",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--s"
             }
           },
           items: [
@@ -124,15 +122,14 @@
           ]
         }) }}
 
-        <h2 class="govuk-heading-s govuk-!-margin-bottom-0">Re-submission status</h2>
-
         {{ govukCheckboxes({
           name: "resubmission-status",
           classes: "display-flex govuk-checkboxes--small",
           fieldset: {
             legend: {
-              text: "Select re-submission statuses",
-              classes: "govuk-visually-hidden"
+              text: "Re-submission status",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--s"
             }
           },
           items: [
@@ -154,15 +151,14 @@
           ]
         }) }}
 
-        <h2 class="govuk-heading-s govuk-!-margin-bottom-0">Relevant year</h2>
-
         {{ govukCheckboxes({
           name: "relevant-year",
           classes: "display-flex govuk-checkboxes--small",
           fieldset: {
             legend: {
-              text: "Select relevant years",
-              classes: "govuk-visually-hidden"
+              text: "Relevant year",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--s"
             }
           },
           items: [
