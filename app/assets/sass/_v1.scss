@@ -167,6 +167,27 @@
   }
 }
 
+// PROD SPECIFIC CLASSES - WILL REFACTOR THESE POST R17
+.epr-filter-panel-checkboxes {
+  overflow: hidden; // Clear floats
+
+  .govuk-checkboxes__item {
+    @media (min-width: 769px) {
+      width: 49.5555555555%;
+      float: left;
+      box-sizing: border-box;
+    }
+
+    @media (min-width: 1024px) {
+      width: 33%;
+    }
+
+    @media (min-width: 768px) {
+      margin-bottom: 10px;
+    }
+  }
+}
+
 
 
 // FEATURE TOGGLE

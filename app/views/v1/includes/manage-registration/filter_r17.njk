@@ -79,139 +79,154 @@
           </div>
         </div> #}
 
-        <div class="govuk-form-group">
-          <fieldset class="govuk-fieldset">
-            <legend>
-              <span class="govuk-label govuk-label--m">Registration type</span>
-            </legend>
-            <div class="govuk-checkboxes" data-module="govuk-checkboxes">
-              <div class="epr-filter-panel-checkbox-layout">
-                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" id="registration-type-compliance-scheme" name="registration-type" type="checkbox" value="compliance-scheme" {% if data['registration-type'] and "compliance-scheme" in data['registration-type'] %}checked{% endif %}>
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="registration-type-compliance-scheme">Compliance scheme</label>
-                </div>
-              </div>
-              <div class="epr-filter-panel-checkbox-layout">
-                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" id="registration-type-direct-producer" name="registration-type" type="checkbox" value="direct-producer" {% if data['registration-type'] and "direct-producer" in data['registration-type'] %}checked{% endif %}>
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="registration-type-direct-producer">Direct producer</label>
-                </div>
-              </div>
-            </div>
-          </fieldset>
-        </div>
+        {{ govukCheckboxes({
+          name: "registration-type",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Registration type",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              id: "registration-type-compliance-scheme",
+              value: "compliance-scheme",
+              text: "Compliance scheme",
+              checked: checked("registration-type", "compliance-scheme")
+            },
+            {
+              id: "registration-type-direct-producer",
+              value: "direct-producer",
+              text: "Direct producer",
+              checked: checked("registration-type", "direct-producer")
+            }
+          ]
+        }) }}
 
-        <div class="govuk-form-group">
-          <fieldset class="govuk-fieldset ">
-            <legend>
-              <span class="govuk-label govuk-label--m">Producer size</span>
-            </legend>
-            <div class="govuk-checkboxes" data-module="govuk-checkboxes">
-              <div class="epr-filter-panel-checkbox-layout">
-                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" id="producer-size-large" name="producer-size" type="checkbox" value="large" {% if data['producer-size'] and "large" in data['producer-size'] %}checked{% endif %}>
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="producer-size-large">Large</label>
-                </div>
-              </div>
-              <div class="epr-filter-panel-checkbox-layout">
-                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" id="producer-size-small" name="producer-size" type="checkbox" value="small" {% if data['producer-size'] and "small" in data['producer-size'] %}checked{% endif %}>
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="producer-size-small">Small</label>
-                </div>
-              </div>
-            </div>
-          </fieldset>
-        </div>
+        {{ govukCheckboxes({
+          name: "producer-size",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Producer size",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              id: "producer-size-large",
+              value: "large",
+              text: "Large",
+              checked: checked("producer-size", "large")
+            },
+            {
+              id: "producer-size-small",
+              value: "small",
+              text: "Small",
+              checked: checked("producer-size", "small")
+            }
+          ]
+        }) }}
 
-        <div class="govuk-form-group">
-          <fieldset class="govuk-fieldset">
-            <legend>
-              <span class="govuk-label govuk-label--m">Submission status</span>
-            </legend>
-            <div class="govuk-checkboxes" data-module="govuk-checkboxes">
-              <div class="epr-filter-panel-checkbox-layout">
-                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" id="submission-status-pending" name="submission-status" type="checkbox" value="Pending" {% if data['submission-status'] and "Pending" in data['submission-status'] %}checked{% endif %}>
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="submission-status-pending">Pending</label>
-                </div>
-              </div>
-              <div class="epr-filter-panel-checkbox-layout">
-                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" id="submission-status-granted" name="submission-status" type="checkbox" value="Granted" {% if data['submission-status'] and "Granted" in data['submission-status'] %}checked{% endif %}>
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="submission-status-granted">Granted</label>
-                </div>
-              </div>
-              <div class="epr-filter-panel-checkbox-layout">
-                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" id="submission-status-refused" name="submission-status" type="checkbox" value="Refused" {% if data['submission-status'] and "Refused" in data['submission-status'] %}checked{% endif %}>
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="submission-status-refused">Refused</label>
-                </div>
-              </div>
-              <div class="epr-filter-panel-checkbox-layout">
-                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" id="submission-status-queried" name="submission-status" type="checkbox" value="Queried" {% if data['submission-status'] and "Queried" in data['submission-status'] %}checked{% endif %}>
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="submission-status-queried">Queried</label>
-                </div>
-              </div>
-              <div class="epr-filter-panel-checkbox-layout">
-                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" id="submission-status-cancelled" name="submission-status" type="checkbox" value="Cancelled" {% if data['submission-status'] and "Cancelled" in data['submission-status'] %}checked{% endif %}>
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="submission-status-cancelled">Cancelled</label>
-                </div>
-              </div>
-            </div>
-          </fieldset>
-        </div>
+        {{ govukCheckboxes({
+          name: "submission-status",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Submission status",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              id: "submission-status-pending",
+              value: "Pending",
+              text: "Pending",
+              checked: checked("submission-status", "Pending")
+            },
+            {
+              id: "submission-status-granted",
+              value: "Granted",
+              text: "Granted",
+              checked: checked("submission-status", "Granted")
+            },
+            {
+              id: "submission-status-refused",
+              value: "Refused",
+              text: "Refused",
+              checked: checked("submission-status", "Refused")
+            },
+            {
+              id: "submission-status-queried",
+              value: "Queried",
+              text: "Queried",
+              checked: checked("submission-status", "Queried")
+            },
+            {
+              id: "submission-status-cancelled",
+              value: "Cancelled",
+              text: "Cancelled",
+              checked: checked("submission-status", "Cancelled")
+            }
+          ]
+        }) }}
 
-        <div class="govuk-form-group">
-          <fieldset class="govuk-fieldset">
-            <legend>
-              <span class="govuk-label govuk-label--m">Resubmission status</span>
-            </legend>
-            <div class="govuk-checkboxes" data-module="govuk-checkboxes">
-              <div class="epr-filter-panel-checkbox-layout">
-                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" id="resubmission-status-pending" name="resubmission-status" type="checkbox" value="Pending" {% if data['resubmission-status'] and "Pending" in data['resubmission-status'] %}checked{% endif %}>
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="resubmission-status-pending">Pending</label>
-                </div>
-              </div>
-              <div class="epr-filter-panel-checkbox-layout">
-                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" id="resubmission-status-accepted" name="resubmission-status" type="checkbox" value="Accepted" {% if data['resubmission-status'] and "Accepted" in data['resubmission-status'] %}checked{% endif %}>
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="resubmission-status-accepted">Accepted</label>
-                </div>
-              </div>
-              <div class="epr-filter-panel-checkbox-layout">
-                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" id="resubmission-status-rejected" name="resubmission-status" type="checkbox" value="Rejected" {% if data['resubmission-status'] and "Rejected" in data['resubmission-status'] %}checked{% endif %}>
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="resubmission-status-rejected">Rejected</label>
-                </div>
-              </div>
-            </div>
-          </fieldset>
-        </div>
+        {{ govukCheckboxes({
+          name: "resubmission-status",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Resubmission status",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              id: "resubmission-status-pending",
+              value: "Pending",
+              text: "Pending",
+              checked: checked("resubmission-status", "Pending")
+            },
+            {
+              id: "resubmission-status-accepted",
+              value: "Accepted",
+              text: "Accepted",
+              checked: checked("resubmission-status", "Accepted")
+            },
+            {
+              id: "resubmission-status-rejected",
+              value: "Rejected",
+              text: "Rejected",
+              checked: checked("resubmission-status", "Rejected")
+            }
+          ]
+        }) }}
 
-        <div class="govuk-form-group">
-          <fieldset class="govuk-fieldset">
-            <legend>
-              <span class="govuk-label govuk-label--m">Relevant year</span>
-            </legend>
-            <div class="govuk-checkboxes" data-module="govuk-checkboxes">
-              <div class="epr-filter-panel-checkbox-layout">
-                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" id="relevant-year-2025" name="relevant-year" type="checkbox" value="2025" {% if data['relevant-year'] and "2025" in data['relevant-year'] %}checked{% endif %}>
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="relevant-year-2025">2025</label>
-                </div>
-              </div>
-              <div class="epr-filter-panel-checkbox-layout">
-                <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
-                  <input class="govuk-checkboxes__input" id="relevant-year-2026" name="relevant-year" type="checkbox" value="2026" {% if data['relevant-year'] and "2026" in data['relevant-year'] %}checked{% endif %}>
-                  <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="relevant-year-2026">2026</label>
-                </div>
-              </div>
-            </div>
-          </fieldset>
-        </div>
+        {{ govukCheckboxes({
+          name: "relevant-year",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Relevant year",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              id: "relevant-year-2025",
+              value: "2025",
+              text: "2025",
+              checked: checked("relevant-year", "2025")
+            },
+            {
+              id: "relevant-year-2026",
+              value: "2026",
+              text: "2026",
+              checked: checked("relevant-year", "2026")
+            }
+          ]
+        }) }}
 
         {# FUTURE ITERATION - COMMENTING OUT FOR NOW #}
 
