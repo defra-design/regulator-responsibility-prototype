@@ -4,8 +4,16 @@
 //
 
 window.GOVUKPrototypeKit.documentReady(() => {
+  
+  // ============================================
+  // REUSABLE COMPONENTS - Used across multiple pages
+  // ============================================
+
+  // --------------------------------------------
   // Changelog Modal Component
+  // REUSABLE: Works on any page that includes a changelog modal
   // Handles opening and closing of modal dialogs for page changes
+  // --------------------------------------------
   function initChangelogModal(modalId) {
     const overlay = document.getElementById(modalId + '-overlay');
     const trigger = document.getElementById(modalId + '-trigger');
@@ -81,26 +89,64 @@ window.GOVUKPrototypeKit.documentReady(() => {
     changelogTrigger.style.display = 'inline';
   }
 
-  // Scroll position management for form submissions
+  // --------------------------------------------
+  // Scroll Position Management
+  // REUSABLE: Works on any page with forms
   // Saves scroll position before form submit and restores it after page reload
-  const form = document.querySelector('form');
-  if (form) {
+  // --------------------------------------------
+  const forms = document.querySelectorAll('form');
+  forms.forEach(function(form) {
     form.addEventListener('submit', function () {
       // Save current scroll position to sessionStorage
       sessionStorage.setItem('scrollPosition', window.scrollY);
     });
+  });
+
+  // Restore scroll position after page has fully loaded
+  function restoreScrollPosition() {
+    const savedPosition = sessionStorage.getItem('scrollPosition');
+    if (savedPosition !== null) {
+      // Use multiple methods to ensure scroll happens after page is fully rendered
+      // First try with requestAnimationFrame
+      requestAnimationFrame(function() {
+        // Then use setTimeout to ensure content is fully laid out
+        setTimeout(function() {
+          window.scrollTo({
+            top: parseInt(savedPosition),
+            behavior: 'instant'
+          });
+          // Clear the saved position after a short delay to ensure scroll completed
+          setTimeout(function() {
+            sessionStorage.removeItem('scrollPosition');
+          }, 100);
+        }, 0);
+      });
+    }
   }
 
-  // Restore scroll position after page load (if it exists)
-  const savedPosition = sessionStorage.getItem('scrollPosition');
-  if (savedPosition !== null) {
-    window.scrollTo(0, parseInt(savedPosition));
-    // Clear the saved position so it doesn't affect other page loads
-    sessionStorage.removeItem('scrollPosition');
+  // Restore after DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restoreScrollPosition);
+  } else {
+    restoreScrollPosition();
   }
 
-  // Filter version toggle functionality
+  // Also restore after full page load (for slower loads or dynamic content)
+  window.addEventListener('load', function() {
+    // Small delay to ensure all content is rendered
+    setTimeout(restoreScrollPosition, 50);
+  });
+
+  // ============================================
+  // PAGE-SPECIFIC CODE - Only used on specific pages
+  // ============================================
+
+  // --------------------------------------------
+  // Filter Version Toggle
+  // PAGE-SPECIFIC: Only used on /v1/manage-registration/manage-registration
   // Handles switching between R17 and future improvements filter versions
+  // Requires: filter-version-toggle, filter-new-container, filter-old-container
+  // --------------------------------------------
   const filterToggle = document.getElementById('filter-version-toggle');
   const newFilterContainer = document.getElementById('filter-new-container');
   const oldFilterContainer = document.getElementById('filter-old-container');
