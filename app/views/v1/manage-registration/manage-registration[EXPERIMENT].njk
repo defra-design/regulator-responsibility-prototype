@@ -1,0 +1,111 @@
+{% extends "layouts/" + version + ".html" %}
+{% set EnvironmentAgency = "Environment Agency (EA)" %}
+
+{% block content %}
+
+{{ changelogModal({
+  title: "Changes on this page",
+  content: "<li>Addition of 'Registration type' & 'Producer size' checkboxes</li><li>First table column changed to 'Registration'</li><li>Addition of prefix 'Compliance scheme' in the first table column 'Registration'</li>"
+}) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-xl">{{EnvironmentAgency}}</span>
+      <h1 class="govuk-heading-xl">Manage registration submissions</h1>
+      <p class="govuk-body-m">This list shows the current pending and latest actioned submissions. To view older submissions <a href="#" class="govuk-link govuk-link--no-visited-state"> log in to Power BI</a>. </p>
+
+      {% include version ~ "/includes/manage-registration/filter_experiment.njk" %}
+
+      {# RESULTS SECTION #}
+      <div class="govuk-grid-row govuk-!-margin-top-6">
+        <div class="govuk-grid-column-full">
+
+          {# COMMENTED OUT - Show active filters - Keep for future use
+        {% set selectedFilters = data['organisation-type'] %}
+        {% if selectedFilters %}
+        <div class="govuk-!-margin-bottom-4">
+          <h2 class="govuk-heading-s">Active filters</h2>
+          <p class="govuk-body">
+            {% if selectedFilters == "compliance-scheme" or (selectedFilters | length and "compliance-scheme" in selectedFilters) %}
+              <strong class="govuk-tag">Compliance Scheme</strong>
+            {% endif %}
+            {% if selectedFilters == "large-producer" or (selectedFilters | length and "large-producer" in selectedFilters) %}
+              <strong class="govuk-tag">Large Producer</strong>
+            {% endif %}
+            {% if selectedFilters == "small-producer" or (selectedFilters | length and "small-producer" in selectedFilters) %}
+              <strong class="govuk-tag">Small Producer</strong>
+            {% endif %}
+          </p>
+        </div>
+        {% endif %}
+        #}
+
+          {# TABLE OF SUBMISSIONS #}
+          {% if submissions and submissions.length > 0 %}
+
+            {# COMMENTED OUT - Keep for future use
+        <p class="govuk-body">Showing {{ submissions.length }} submission{{ "s" if submissions.length != 1 else "" }}</p>
+        #}
+
+            {# Build table rows using versioned template #}
+            {% set tableRows = [] %}
+            {% include version +"/includes/manage-registration/submission-table-rows.njk" %}
+
+            {% set tableCaption = "Filtered submissions:" if hasActiveFilters else 
+              "Registration submissions:" %}
+            {{ govukTable({
+          caption: tableCaption,
+          captionClasses: "govuk-table__caption--m",
+          firstCellIsHeader: false,
+          head: [
+            {
+              text: "Registration"
+            },
+            {
+              text: "Organisation ID and reference number"
+            },
+            {
+              text: "Submission date and time"
+            },
+            {
+              text: "Relevant year"
+            },
+            {
+              text: "Submission status"
+            },
+            {
+              text: "Resubmission status"
+            }
+          ],
+          rows: tableRows
+        }) }}
+
+            {# 
+          Pagination component
+          - Shows 24 results per page (configured in route handler)
+          - Only displays if there's more than one page of results
+          - Pagination object is built in app/routes/v1/index.js
+          - Preserves active filters (stored in session) when navigating between pages
+        #}
+            {% if pagination and totalPages > 1 %}
+              {{ govukPagination(pagination) }}
+            {% endif %}
+
+          {% else %}
+
+            <p class="govuk-body">No submissions match your filters.</p>
+            <p class="govuk-body">
+              <a href= "/{{ version }}/manage-registration/manage-registration[EXPERIMENT]-clear" class="govuk-link">Clear filters</a> to see all submissions.
+        </p>
+
+          {% endif %}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+{% endblock %}
+
