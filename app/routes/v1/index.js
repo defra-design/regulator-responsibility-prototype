@@ -1,37 +1,62 @@
+// ============================================
+// V1 ROUTING LOGIC - Registration Management
+// ============================================
+// This file defines all routes for version 1 of the prototype.
+// It handles:
+// - Displaying filtered lists of registration submissions (stable and experimental)
+// - Processing filter form submissions
+// - Clearing filters
+// - Showing individual submission details
+// - Granting registrations
+//
+// All filtering logic is consolidated in registration-filtering.js
+// ============================================
+
 const govukPrototypeKit = require("govuk-prototype-kit");
 const router = govukPrototypeKit.requests.setupRouter("/v1");
 
 const version = "v1";
 
-// Helper function to get version from request, falling back to default
+/**
+ * Helper function to extract version from request URL
+ * Falls back to default "v1" if not found in baseUrl
+ * @param {object} req - Express request object
+ * @returns {string} Version string (e.g., "v1")
+ */
 function getVersion(req) {
   return req.baseUrl ? req.baseUrl.split('/')[1] : version;
 }
 
-// Import data and filtering logic
+// Import submission data and filtering logic
+// All filtering, sorting, and pagination logic is in registration-filtering.js
 const allSubmissions = require("./registration-submissions-data");
 const {
   findSubmissionByRef,
   clearRegistrationFilters,
+  getStatusUrls,
   handleManageRegistrationGet
 } = require("./registration-filtering");
 
-// URL mapping based on submission status - all statuses use the unified template
-// The ref parameter will be added to identify which submission to display
-function getStatusUrls(version) {
-  const baseUrl = `/${version}/manage-registration/org-registration-details`
-  return {
-    "Pending": baseUrl,
-    "Granted": baseUrl,
-    "Refused": baseUrl,
-    "Queried": baseUrl,
-    "Updated": baseUrl,
-    "Cancelled": baseUrl
-  }
-}
-
-// Helper function to handle organisation registration details pages
-// Uses a single unified template for all statuses
+/**
+ * Handle organisation registration details page
+ * 
+ * This function displays the details page for a specific submission.
+ * It uses a unified template for all submission statuses (Pending, Granted, Refused, etc.)
+ * 
+ * Flow:
+ * 1. Extracts ref number from query parameter
+ * 2. Finds the submission in the data
+ * 3. Checks if submission was just granted (temporary status override)
+ * 4. Renders the details template with submission data
+ * 
+ * Special handling:
+ * - If submission was just granted via the grant form, temporarily shows "Granted" status
+ * - This allows users to see the updated status immediately after granting
+ * - The flag is cleared after display so it doesn't persist
+ * 
+ * @param {object} req - Express request object
+ * @param {object} res - Express response object
+ */
 function handleOrgRegistrationDetails(req, res) {
   try {
     const version = getVersion(req)
@@ -96,7 +121,28 @@ function handleOrgRegistrationDetails(req, res) {
   }
 }
 
-// GET - Show submissions list with filters
+// ============================================
+// STABLE VERSION ROUTES
+// ============================================
+// These routes handle the production-ready version of the registration management page
+// The page uses filter_r17.njk for filtering UI
+// ============================================
+
+/**
+ * GET /manage-registration/manage-registration
+ * 
+ * Displays the list of registration submissions with filtering and pagination.
+ * 
+ * How it works:
+ * 1. Reads filter values from session data (set by POST route when form is submitted)
+ * 2. Filters submissions based on active filters (registration type, producer size, status, etc.)
+ * 3. Sorts submissions (Pending first, then others)
+ * 4. Paginates results (24 per page)
+ * 5. Renders the manage-registration.njk template with filtered, paginated data
+ * 
+ * Filter values are stored in session, so they persist across page navigation
+ * and pagination clicks.
+ */
 router.get('/manage-registration/manage-registration', (req, res) => {
   const version = getVersion(req)
   handleManageRegistrationGet(
@@ -109,7 +155,19 @@ router.get('/manage-registration/manage-registration', (req, res) => {
   )
 })
 
-// POST - Apply filters (form submission)
+/**
+ * POST /manage-registration/manage-registration
+ * 
+ * Handles form submission when user applies filters.
+ * 
+ * How it works:
+ * 1. User fills out filter form (checkboxes, text inputs) and clicks "Apply filters"
+ * 2. GOV.UK Prototype Kit automatically stores form values in req.session.data
+ * 3. This route simply redirects back to the GET route
+ * 4. The GET route reads the session data and displays filtered results
+ * 
+ * Note: No manual data extraction needed - the prototype kit handles it automatically
+ */
 router.post('/manage-registration/manage-registration', (req, res) => {
   const version = getVersion(req)
   
@@ -119,15 +177,54 @@ router.post('/manage-registration/manage-registration', (req, res) => {
   res.redirect(`/${version}/manage-registration/manage-registration`)
 })
 
-// Clear filters
+/**
+ * GET /manage-registration/manage-registration-clear
+ * 
+ * Clears all active filters and redirects back to the list page.
+ * 
+ * How it works:
+ * 1. Removes all filter-related keys from session data
+ * 2. Redirects to the GET route
+ * 3. GET route displays all submissions (no filters active)
+ * 
+ * Filter keys cleared:
+ * - registration-type
+ * - producer-size
+ * - submission-status
+ * - relevant-year
+ * - resubmission-status
+ * - organisation-name
+ * - organisation-id-ref
+ */
 router.get('/manage-registration/manage-registration-clear', (req, res) => {
   const version = getVersion(req)
   clearRegistrationFilters(req.session.data)
   res.redirect(`/${version}/manage-registration/manage-registration`)
 })
 
-// GET - Show experimental submissions list with filters
-// Uses same logic as stable version but renders experimental template
+// ============================================
+// EXPERIMENTAL VERSION ROUTES
+// ============================================
+// These routes handle the experimental version of the registration management page
+// The page uses filter_experiment.njk for filtering UI (new designs being tested)
+// 
+// IMPORTANT: These routes use the SAME filtering logic as the stable version
+// The only difference is which template is rendered and which filter component is used
+// ============================================
+
+/**
+ * GET /manage-registration/manage-registration_experiment
+ * 
+ * Displays the experimental version of the registration submissions list.
+ * 
+ * How it works:
+ * - Uses the exact same filtering, sorting, and pagination logic as the stable version
+ * - The only difference is it renders manage-registration_experiment.njk instead of manage-registration.njk
+ * - This allows testing new UI designs while maintaining the same functionality
+ * 
+ * Filter values are shared with the stable version (same session data)
+ * This means filters set on one version don't affect the other
+ */
 router.get('/manage-registration/manage-registration_experiment', (req, res) => {
   const version = getVersion(req)
   handleManageRegistrationGet(
@@ -140,7 +237,19 @@ router.get('/manage-registration/manage-registration_experiment', (req, res) => 
   )
 })
 
-// POST - Apply filters for experimental version (form submission)
+/**
+ * POST /manage-registration/manage-registration_experiment
+ * 
+ * Handles form submission for the experimental version's filter form.
+ * 
+ * How it works:
+ * - Same as stable version POST route
+ * - Form values stored in session by prototype kit
+ * - Redirects back to experimental GET route
+ * 
+ * Note: Filter values are stored in the same session keys as stable version
+ * but the routes are separate, so they don't interfere with each other
+ */
 router.post('/manage-registration/manage-registration_experiment', (req, res) => {
   const version = getVersion(req)
   // The checkbox values are automatically stored in req.session.data
@@ -148,34 +257,69 @@ router.post('/manage-registration/manage-registration_experiment', (req, res) =>
   res.redirect(`/${version}/manage-registration/manage-registration_experiment`)
 })
 
-// Clear filters for experimental version
+/**
+ * GET /manage-registration/manage-registration_experiment-clear
+ * 
+ * Clears all filters for the experimental version.
+ * 
+ * How it works:
+ * - Same as stable version clear route
+ * - Removes all filter keys from session
+ * - Redirects to experimental GET route
+ */
 router.get('/manage-registration/manage-registration_experiment-clear', (req, res) => {
   const version = getVersion(req)
   clearRegistrationFilters(req.session.data)
   res.redirect(`/${version}/manage-registration/manage-registration_experiment`)
 })
 
-// Organisation registration details page - unified route for all statuses
+// ============================================
+// SUBMISSION DETAILS ROUTES
+// ============================================
+// These routes handle viewing and updating individual submission details
+// ============================================
+
+/**
+ * GET /manage-registration/org-registration-details
+ * 
+ * Displays the details page for a specific registration submission.
+ * 
+ * How it works:
+ * 1. Requires a ?ref= parameter to identify which submission to display
+ * 2. Looks up the submission in the data by reference number
+ * 3. Checks if this submission was just granted (temporary status override)
+ * 4. Renders the org-registration-details.njk template
+ * 
+ * URL format: /v1/manage-registration/org-registration-details?ref=REF123
+ * 
+ * Special feature:
+ * - If a submission was just granted via the grant form, it temporarily shows
+ *   "Granted" status even if the data hasn't been updated yet
+ * - This provides immediate feedback to the user
+ * - The flag is cleared after display
+ */
 router.get('/manage-registration/org-registration-details', (req, res) => {
   handleOrgRegistrationDetails(req, res)
 })
 
-// Example POST route with branching logic
-router.post('/answer', (req, res) => {
-  const version = getVersion(req)
-  const answer = req.session && req.session.data ? req.session.data['your-question'] : null
-  
-  // Example branching
-  if (answer === 'yes') {
-    res.redirect(`/${version}/yes-page`)
-  } else {
-    res.redirect(`/${version}/no-page`)
-  }
-})
-
-
-
-// POST - Handle grant registration form submission
+/**
+ * POST /manage-registration/grant-reg
+ * 
+ * Handles the "Grant registration" form submission from the details page.
+ * 
+ * How it works:
+ * 1. Extracts the reference number from query parameter or referer URL
+ * 2. Checks if user selected "yes" to grant the registration
+ * 3. If yes: Sets a temporary flag in session to show "Granted" status
+ * 4. Redirects back to details page where the flag is used to override status
+ * 5. If no: Redirects back to the submissions list
+ * 
+ * Flow:
+ * User clicks "Grant" → Form submits here → Flag set → Redirect to details page
+ * → Details page sees flag → Shows "Granted" status → Flag cleared
+ * 
+ * Note: This is a prototype - in production, this would actually update the database
+ */
 router.post("/manage-registration/grant-reg", function (request, response) {
   // Extract ref from query parameter or referer URL
   let refNumber = request.query.ref;
