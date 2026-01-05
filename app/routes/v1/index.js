@@ -128,53 +128,31 @@ router.get('/manage-registration/manage-registration-clear', (req, res) => {
 
 // GET - Show experimental submissions list with filters
 // Uses same logic as stable version but renders experimental template
-router.get('/manage-registration/manage-registration[EXPERIMENT]', (req, res) => {
+router.get('/manage-registration/manage-registration_experiment', (req, res) => {
   const version = getVersion(req)
   handleManageRegistrationGet(
     req,
     res,
-    `${version}/manage-registration/manage-registration[EXPERIMENT]`,
-    `/${version}/manage-registration/manage-registration[EXPERIMENT]`,
+    `${version}/manage-registration/manage-registration_experiment`,
+    `/${version}/manage-registration/manage-registration_experiment`,
     allSubmissions,
     getStatusUrls
   )
 })
 
-// GET - Handle URL-encoded brackets for experimental version (redirect to literal version)
-router.get('/manage-registration/manage-registration%5BEXPERIMENT%5D', (req, res) => {
-  const version = getVersion(req)
-  const query = req.url.includes('?') ? req.url.substring(req.url.indexOf('?')) : ''
-  res.redirect(`/${version}/manage-registration/manage-registration[EXPERIMENT]${query}`)
-})
-
 // POST - Apply filters for experimental version (form submission)
-router.post('/manage-registration/manage-registration[EXPERIMENT]', (req, res) => {
+router.post('/manage-registration/manage-registration_experiment', (req, res) => {
   const version = getVersion(req)
-  
   // The checkbox values are automatically stored in req.session.data
   // by the prototype kit, so we just redirect back to show filtered results
-  
-  res.redirect(`/${version}/manage-registration/manage-registration[EXPERIMENT]`)
-})
-
-// POST - Handle URL-encoded brackets from form submission
-router.post('/manage-registration/manage-registration%5BEXPERIMENT%5D', (req, res) => {
-  const version = getVersion(req)
-  res.redirect(`/${version}/manage-registration/manage-registration[EXPERIMENT]`)
+  res.redirect(`/${version}/manage-registration/manage-registration_experiment`)
 })
 
 // Clear filters for experimental version
-router.get('/manage-registration/manage-registration[EXPERIMENT]-clear', (req, res) => {
+router.get('/manage-registration/manage-registration_experiment-clear', (req, res) => {
   const version = getVersion(req)
   clearRegistrationFilters(req.session.data)
-  res.redirect(`/${version}/manage-registration/manage-registration[EXPERIMENT]`)
-})
-
-// Clear filters - Handle URL-encoded brackets
-router.get('/manage-registration/manage-registration%5BEXPERIMENT%5D-clear', (req, res) => {
-  const version = getVersion(req)
-  clearRegistrationFilters(req.session.data)
-  res.redirect(`/${version}/manage-registration/manage-registration[EXPERIMENT]`)
+  res.redirect(`/${version}/manage-registration/manage-registration_experiment`)
 })
 
 // Organisation registration details page - unified route for all statuses

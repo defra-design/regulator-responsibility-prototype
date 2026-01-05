@@ -8,18 +8,19 @@ const router = govukPrototypeKit.requests.setupRouter();
 const fs = require('fs');
 const path = require('path');
 
-// Helper function to check if a filename has [EXPERIMENT] suffix (case-insensitive)
+// Helper function to check if a filename has experimental suffix (case-insensitive)
+// Supports both [EXPERIMENT] and _experiment patterns
 function isExperimental(filename) {
   const upperFilename = filename.toUpperCase();
-  // Check for [EXPERIMENT] suffix before file extension
-  return upperFilename.includes('[EXPERIMENT]');
+  // Check for [EXPERIMENT] or _EXPERIMENT suffix before file extension
+  return upperFilename.includes('[EXPERIMENT]') || upperFilename.includes('_EXPERIMENT');
 }
 
-// Helper function to remove [EXPERIMENT] suffix from page name for display and URL
+// Helper function to remove experimental suffix from page name for display and URL
 function cleanPageName(pageName) {
-  // Remove [EXPERIMENT] suffix (case-insensitive, with optional separator)
-  // Handles both "name[EXPERIMENT]" and "name-[EXPERIMENT]" patterns
-  const cleaned = pageName.replace(/[-_]?\[experiment\]/i, '');
+  // Remove experimental suffix (case-insensitive, with optional separator)
+  // Handles "name[EXPERIMENT]", "name-[EXPERIMENT]", "name_experiment", and "name-experiment" patterns
+  const cleaned = pageName.replace(/[-_]?\[experiment\]/i, '').replace(/[-_]?experiment/i, '');
   return cleaned
     .split('-')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
