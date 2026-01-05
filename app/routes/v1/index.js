@@ -11,11 +11,9 @@ function getVersion(req) {
 // Import data and filtering logic
 const allSubmissions = require("./registration-submissions-data");
 const {
-  getRegistrationFilterValues,
-  filterRegistrationSubmissions,
-  sortRegistrationSubmissions,
-  hasActiveRegistrationFilters,
-  findSubmissionByRef
+  findSubmissionByRef,
+  clearRegistrationFilters,
+  handleManageRegistrationGet
 } = require("./registration-filtering");
 
 // URL mapping based on submission status - all statuses use the unified template
@@ -100,106 +98,15 @@ function handleOrgRegistrationDetails(req, res) {
 
 // GET - Show submissions list with filters
 router.get('/manage-registration/manage-registration', (req, res) => {
-  try {
   const version = getVersion(req)
-  
-  // Get filter values from session
-  const filterValues = getRegistrationFilterValues(req.session.data || {})
-  
-  // Filter and sort submissions
-  let filtered = filterRegistrationSubmissions(allSubmissions, filterValues)
-  filtered = sortRegistrationSubmissions(filtered)
-  
-  // Check if any filters are active
-  const filtersActive = hasActiveRegistrationFilters(filterValues)
-
-  // Pagination settings
-  const itemsPerPage = 24
-  const totalItems = filtered.length
-  const totalPages = Math.ceil(totalItems / itemsPerPage)
-  
-  // Get current page from query parameter, default to 1
-  const currentPage = Math.max(1, Math.min(parseInt(req.query.page) || 1, totalPages || 1))
-  
-  // Calculate pagination slice
-  const startIndex = (currentPage - 1) * itemsPerPage
-  const endIndex = startIndex + itemsPerPage
-  const paginatedSubmissions = filtered.slice(startIndex, endIndex)
-
-  // Get status URLs for this version
-  const statusUrls = getStatusUrls(version)
-  
-  // Build pagination object for govukPagination macro
-  const pagination = {
-    previous: currentPage > 1 ? {
-      href: `/${version}/manage-registration/manage-registration?page=${currentPage - 1}`
-    } : null,
-    next: currentPage < totalPages ? {
-      href: `/${version}/manage-registration/manage-registration?page=${currentPage + 1}`
-    } : null,
-    items: []
-  }
-  
-  // Build pagination items (page numbers)
-  // Show up to 5 page numbers around current page
-  const maxVisiblePages = 5
-  let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2))
-  let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1)
-  
-  // Adjust if we're near the end
-  if (endPage - startPage < maxVisiblePages - 1) {
-    startPage = Math.max(1, endPage - maxVisiblePages + 1)
-  }
-  
-  // Add first page if not visible
-  if (startPage > 1) {
-    pagination.items.push({
-      number: 1,
-      href: `/${version}/manage-registration/manage-registration?page=1`
-    })
-    if (startPage > 2) {
-      pagination.items.push({ ellipsis: true })
-    }
-  }
-  
-  // Add visible page numbers
-  for (let i = startPage; i <= endPage; i++) {
-    pagination.items.push({
-      number: i,
-      href: `/${version}/manage-registration/manage-registration?page=${i}`,
-      current: i === currentPage
-    })
-  }
-  
-  // Add last page if not visible
-  if (endPage < totalPages) {
-    if (endPage < totalPages - 1) {
-      pagination.items.push({ ellipsis: true })
-    }
-    pagination.items.push({
-      number: totalPages,
-      href: `/${version}/manage-registration/manage-registration?page=${totalPages}`
-    })
-  }
-  
-  // Pass raw submissions to template - formatting happens in template for versioning
-  res.render(`${version}/manage-registration/manage-registration`, {
-    version: version,
-    submissions: paginatedSubmissions,
-    statusUrls: statusUrls,
-    hasActiveFilters: filtersActive,
-    pagination: pagination,
-    currentPage: currentPage,
-    totalPages: totalPages,
-    totalItems: totalItems,
-    itemsPerPage: itemsPerPage
-  })
-    } catch (error) {
-    console.error('Error in manage-registration route:', error)
-    console.error(error.stack)
-    const version = getVersion(req)
-    res.status(500).send('An error occurred. Please try again.')
-  }
+  handleManageRegistrationGet(
+    req,
+    res,
+    `${version}/manage-registration/manage-registration`,
+    `/${version}/manage-registration/manage-registration`,
+    allSubmissions,
+    getStatusUrls
+  )
 })
 
 // POST - Apply filters (form submission)
@@ -215,19 +122,59 @@ router.post('/manage-registration/manage-registration', (req, res) => {
 // Clear filters
 router.get('/manage-registration/manage-registration-clear', (req, res) => {
   const version = getVersion(req)
-  
-  // Clear all filters from session data
-  if (req.session && req.session.data) {
-    delete req.session.data['registration-type']
-    delete req.session.data['producer-size']
-    delete req.session.data['submission-status']
-    delete req.session.data['relevant-year']
-    delete req.session.data['resubmission-status']
-    delete req.session.data['organisation-name']
-    delete req.session.data['organisation-id-ref']
-  }
-  
+  clearRegistrationFilters(req.session.data)
   res.redirect(`/${version}/manage-registration/manage-registration`)
+})
+
+// GET - Show experimental submissions list with filters
+// Uses same logic as stable version but renders experimental template
+router.get('/manage-registration/manage-registration[EXPERIMENT]', (req, res) => {
+  const version = getVersion(req)
+  handleManageRegistrationGet(
+    req,
+    res,
+    `${version}/manage-registration/manage-registration[EXPERIMENT]`,
+    `/${version}/manage-registration/manage-registration[EXPERIMENT]`,
+    allSubmissions,
+    getStatusUrls
+  )
+})
+
+// GET - Handle URL-encoded brackets for experimental version (redirect to literal version)
+router.get('/manage-registration/manage-registration%5BEXPERIMENT%5D', (req, res) => {
+  const version = getVersion(req)
+  const query = req.url.includes('?') ? req.url.substring(req.url.indexOf('?')) : ''
+  res.redirect(`/${version}/manage-registration/manage-registration[EXPERIMENT]${query}`)
+})
+
+// POST - Apply filters for experimental version (form submission)
+router.post('/manage-registration/manage-registration[EXPERIMENT]', (req, res) => {
+  const version = getVersion(req)
+  
+  // The checkbox values are automatically stored in req.session.data
+  // by the prototype kit, so we just redirect back to show filtered results
+  
+  res.redirect(`/${version}/manage-registration/manage-registration[EXPERIMENT]`)
+})
+
+// POST - Handle URL-encoded brackets from form submission
+router.post('/manage-registration/manage-registration%5BEXPERIMENT%5D', (req, res) => {
+  const version = getVersion(req)
+  res.redirect(`/${version}/manage-registration/manage-registration[EXPERIMENT]`)
+})
+
+// Clear filters for experimental version
+router.get('/manage-registration/manage-registration[EXPERIMENT]-clear', (req, res) => {
+  const version = getVersion(req)
+  clearRegistrationFilters(req.session.data)
+  res.redirect(`/${version}/manage-registration/manage-registration[EXPERIMENT]`)
+})
+
+// Clear filters - Handle URL-encoded brackets
+router.get('/manage-registration/manage-registration%5BEXPERIMENT%5D-clear', (req, res) => {
+  const version = getVersion(req)
+  clearRegistrationFilters(req.session.data)
+  res.redirect(`/${version}/manage-registration/manage-registration[EXPERIMENT]`)
 })
 
 // Organisation registration details page - unified route for all statuses

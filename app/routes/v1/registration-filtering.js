@@ -169,12 +169,156 @@ function findSubmissionByRef(refNumber, submissions) {
   return submissions.find(submission => submission.refNumber === refNumber)
 }
 
+/**
+ * Build pagination object for govukPagination macro
+ * @param {number} currentPage - Current page number (1-indexed)
+ * @param {number} totalPages - Total number of pages
+ * @param {string} baseUrl - Base URL for pagination links (e.g., "/v1/manage-registration/manage-registration")
+ * @returns {object} Pagination object for govukPagination macro
+ */
+function buildPagination(currentPage, totalPages, baseUrl) {
+  const pagination = {
+    previous: currentPage > 1 ? {
+      href: `${baseUrl}?page=${currentPage - 1}`
+    } : null,
+    next: currentPage < totalPages ? {
+      href: `${baseUrl}?page=${currentPage + 1}`
+    } : null,
+    items: []
+  }
+  
+  // Build pagination items (page numbers)
+  // Show up to 5 page numbers around current page
+  const maxVisiblePages = 5
+  let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2))
+  let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1)
+  
+  // Adjust if we're near the end
+  if (endPage - startPage < maxVisiblePages - 1) {
+    startPage = Math.max(1, endPage - maxVisiblePages + 1)
+  }
+  
+  // Add first page if not visible
+  if (startPage > 1) {
+    pagination.items.push({
+      number: 1,
+      href: `${baseUrl}?page=1`
+    })
+    if (startPage > 2) {
+      pagination.items.push({ ellipsis: true })
+    }
+  }
+  
+  // Add visible page numbers
+  for (let i = startPage; i <= endPage; i++) {
+    pagination.items.push({
+      number: i,
+      href: `${baseUrl}?page=${i}`,
+      current: i === currentPage
+    })
+  }
+  
+  // Add last page if not visible
+  if (endPage < totalPages) {
+    if (endPage < totalPages - 1) {
+      pagination.items.push({ ellipsis: true })
+    }
+    pagination.items.push({
+      number: totalPages,
+      href: `${baseUrl}?page=${totalPages}`
+    })
+  }
+  
+  return pagination
+}
+
+/**
+ * Clear all registration filter values from session data
+ * @param {object} sessionData - Express session data object
+ */
+function clearRegistrationFilters(sessionData) {
+  if (sessionData) {
+    delete sessionData['registration-type']
+    delete sessionData['producer-size']
+    delete sessionData['submission-status']
+    delete sessionData['relevant-year']
+    delete sessionData['resubmission-status']
+    delete sessionData['organisation-name']
+    delete sessionData['organisation-id-ref']
+  }
+}
+
+/**
+ * Handle GET request for manage registration submissions list
+ * Shared logic for both stable and experimental versions
+ * @param {object} req - Express request object
+ * @param {object} res - Express response object
+ * @param {string} templatePath - Template path to render (e.g., "v1/manage-registration/manage-registration" or "v1/manage-registration/manage-registration[EXPERIMENT]")
+ * @param {string} routePath - Route path for pagination links (e.g., "/v1/manage-registration/manage-registration" or "/v1/manage-registration/manage-registration[EXPERIMENT]")
+ * @param {array} allSubmissions - All submissions data
+ * @param {function} getStatusUrls - Function to get status URLs for the version
+ */
+function handleManageRegistrationGet(req, res, templatePath, routePath, allSubmissions, getStatusUrls) {
+  try {
+    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+    
+    // Get filter values from session
+    const filterValues = getRegistrationFilterValues(req.session.data || {})
+    
+    // Filter and sort submissions
+    let filtered = filterRegistrationSubmissions(allSubmissions, filterValues)
+    filtered = sortRegistrationSubmissions(filtered)
+    
+    // Check if any filters are active
+    const filtersActive = hasActiveRegistrationFilters(filterValues)
+
+    // Pagination settings
+    const itemsPerPage = 24
+    const totalItems = filtered.length
+    const totalPages = Math.ceil(totalItems / itemsPerPage)
+    
+    // Get current page from query parameter, default to 1
+    const currentPage = Math.max(1, Math.min(parseInt(req.query.page) || 1, totalPages || 1))
+    
+    // Calculate pagination slice
+    const startIndex = (currentPage - 1) * itemsPerPage
+    const endIndex = startIndex + itemsPerPage
+    const paginatedSubmissions = filtered.slice(startIndex, endIndex)
+
+    // Get status URLs for this version
+    const statusUrls = getStatusUrls(version)
+    
+    // Build pagination object
+    const pagination = buildPagination(currentPage, totalPages, routePath)
+    
+    // Pass raw submissions to template - formatting happens in template for versioning
+    res.render(templatePath, {
+      version: version,
+      submissions: paginatedSubmissions,
+      statusUrls: statusUrls,
+      hasActiveFilters: filtersActive,
+      pagination: pagination,
+      currentPage: currentPage,
+      totalPages: totalPages,
+      totalItems: totalItems,
+      itemsPerPage: itemsPerPage
+    })
+  } catch (error) {
+    console.error('Error in manage-registration route:', error)
+    console.error(error.stack)
+    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+    res.status(500).send('An error occurred. Please try again.')
+  }
+}
 
 module.exports = {
     getRegistrationFilterValues,
     filterRegistrationSubmissions,
     sortRegistrationSubmissions,
     hasActiveRegistrationFilters,
-    findSubmissionByRef
+    findSubmissionByRef,
+    buildPagination,
+    clearRegistrationFilters,
+    handleManageRegistrationGet
 }
 
