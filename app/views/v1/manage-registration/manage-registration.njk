@@ -11,30 +11,11 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      <p class="govuk-body-s govuk-!-margin-bottom-0 ">Filter toggle:</p>
-      <div class="filter-toggle-wrapper govuk-!-margin-bottom-4">
-        <span class="govuk-!-font-weight-bold govuk-body-s govuk-!-margin-bottom-0" id="filter-label-old">R17</span>
-        <button type="button" class="filter-toggle-button"  id="filter-version-toggle" role="switch"  aria-checked="false" aria-labelledby="filter-label-old filter-label-new">
-          <span class="filter-toggle-slider"></span>
-        </button>
-        <span class="govuk-!-font-weight-bold govuk-body-s govuk-!-margin-bottom-0" id="filter-label-new">Future improvements</span>
-      </div>
-
       <span class="govuk-caption-xl">{{EnvironmentAgency}}</span>
       <h1 class="govuk-heading-xl">Manage registration submissions</h1>
       <p class="govuk-body-m">This list shows the current pending and latest actioned submissions. To view older submissions <a href="#" class="govuk-link govuk-link--no-visited-state"> log in to Power BI</a>. </p>
 
-      {# Filter version toggle #}
-      <div class="govuk-!-margin-bottom-4"></div>
-
-      {# Filter containers - only one visible at a time #}
-      <div id="filter-old-container">
-        {% include version ~ "/includes/manage-registration/filter_r17.njk" %}
-      </div>
-
-      <div id="filter-new-container" style="display: none;">
-        {% include version ~ "/includes/manage-registration/filter.njk" %}
-      </div>
+      {% include version ~ "/includes/manage-registration/filter_r17.njk" %}
 
       {# RESULTS SECTION #}
       <div class="govuk-grid-row govuk-!-margin-top-6">
