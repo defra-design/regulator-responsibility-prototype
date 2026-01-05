@@ -1,4 +1,5 @@
 {% extends "layouts/main.html" %}
+{% from "govuk/components/tabs/macro.njk" import govukTabs %}
 
 {% block beforeContent %}
   {{ govukPhaseBanner({
@@ -40,27 +41,73 @@
 
         <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
         
-        <h3 class="govuk-heading-s govuk-!-margin-top-4">Pages in this version:</h3>
-        <ul class="govuk-list govuk-list--bullet">
+        {# Tabs for stable and experimental pages #}
+        {% set stablePagesHtml %}
+          <h3 class="govuk-heading-s govuk-!-margin-top-4">Pages in this version:</h3>
+          <ul class="govuk-list govuk-list--bullet">
+            {# Root level stable pages #}
+            {% for page in currentVersion.pages.root.stable %}
+              <li><a href="{{ page.url }}" class="govuk-link">{{ page.name }}</a></li>
+            {% endfor %}
+            
+            {# Section stable pages #}
+            {% for sectionName, sectionPages in currentVersion.pages.sections %}
+              {% if sectionPages.stable | length > 0 %}
+                <li>
+                  {{ sectionName }}:
+                  <ul class="govuk-list govuk-list--bullet">
+                    {% for page in sectionPages.stable %}
+                      <li><a href="{{ page.url }}" class="govuk-link">{{ page.name }}</a></li>
+                    {% endfor %}
+                  </ul>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        {% endset %}
         
-        {# Root level pages #}
-        {% for page in currentVersion.pages.root %}
-          <li><a href="{{ page.url }}" class="govuk-link">{{ page.name }}</a></li>
-        {% endfor %}
+        {% set experimentalPagesHtml %}
+          <h3 class="govuk-heading-s govuk-!-margin-top-4">Pages in this version:</h3>
+          <ul class="govuk-list govuk-list--bullet">
+            {# Root level experimental pages #}
+            {% for page in currentVersion.pages.root.experimental %}
+              <li><a href="{{ page.url }}" class="govuk-link">{{ page.name }}</a></li>
+            {% endfor %}
+            
+            {# Section experimental pages #}
+            {% for sectionName, sectionPages in currentVersion.pages.sections %}
+              {% if sectionPages.experimental | length > 0 %}
+                <li>
+                  {{ sectionName }}:
+                  <ul class="govuk-list govuk-list--bullet">
+                    {% for page in sectionPages.experimental %}
+                      <li><a href="{{ page.url }}" class="govuk-link">{{ page.name }}</a></li>
+                    {% endfor %}
+                  </ul>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        {% endset %}
         
-        {# Section pages #}
-        {% for sectionName, sectionPages in currentVersion.pages.sections %}
-          <li>
-            {{ sectionName }}:
-            <ul class="govuk-list govuk-list--bullet">
-              {% for page in sectionPages %}
-                <li><a href="{{ page.url }}" class="govuk-link">{{ page.name }}</a></li>
-              {% endfor %}
-            </ul>
-          </li>
-        {% endfor %}
-        
-      </ul>
+        {{ govukTabs({
+          items: [
+            {
+              label: "Stable",
+              id: "stable",
+              panel: {
+                html: stablePagesHtml
+              }
+            },
+            {
+              label: "Experimental",
+              id: "experimental",
+              panel: {
+                html: experimentalPagesHtml
+              }
+            }
+          ]
+        }) }}
       </div>
       
       {# Previous versions in accordion (without heading) #}
