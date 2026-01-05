@@ -8,10 +8,31 @@ const router = govukPrototypeKit.requests.setupRouter();
 const fs = require('fs');
 const path = require('path');
 
+// Helper function to check if a filename has [EXPERIMENT] suffix (case-insensitive)
+function isExperimental(filename) {
+  const upperFilename = filename.toUpperCase();
+  // Check for [EXPERIMENT] suffix before file extension
+  return upperFilename.includes('[EXPERIMENT]');
+}
+
+// Helper function to remove [EXPERIMENT] suffix from page name for display and URL
+function cleanPageName(pageName) {
+  // Remove [EXPERIMENT] suffix (case-insensitive, with optional separator)
+  // Handles both "name[EXPERIMENT]" and "name-[EXPERIMENT]" patterns
+  const cleaned = pageName.replace(/[-_]?\[experiment\]/i, '');
+  return cleaned
+    .split('-')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
 // Function to scan directories and find all pages
 function getPageList(versionPath) {
   const pages = {
-    root: [],
+    root: {
+      stable: [],
+      experimental: []
+    },
     sections: {}
   };
   
@@ -33,18 +54,25 @@ function getPageList(versionPath) {
       if (stats.isFile() && (item.endsWith('.njk') || item.endsWith('.html'))) {
         // Root level page
         const pageName = item.replace('.njk', '').replace('.html', '');
-        const displayName = pageName
-          .split('-')
-          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-          .join(' ');
+        const isExp = isExperimental(item);
+        const displayName = cleanPageName(pageName);
         
-        pages.root.push({
+        const pageObj = {
           url: `${versionPath}/${pageName}`,
           name: displayName
-        });
+        };
+        
+        if (isExp) {
+          pages.root.experimental.push(pageObj);
+        } else {
+          pages.root.stable.push(pageObj);
+        }
       } else if (stats.isDirectory()) {
         // Section with pages
-        const sectionPages = [];
+        const sectionPages = {
+          stable: [],
+          experimental: []
+        };
         const sectionPath = path.join(itemPath);
         
         try {
@@ -53,19 +81,24 @@ function getPageList(versionPath) {
           sectionFiles.forEach(file => {
             if (file.endsWith('.njk') || file.endsWith('.html')) {
               const pageName = file.replace('.njk', '').replace('.html', '');
-              const displayName = pageName
-                .split('-')
-                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-                .join(' ');
+              const isExp = isExperimental(file);
+              const displayName = cleanPageName(pageName);
               
-              sectionPages.push({
+              const pageObj = {
                 url: `${versionPath}/${item}/${pageName}`,
                 name: displayName
-              });
+              };
+              
+              if (isExp) {
+                sectionPages.experimental.push(pageObj);
+              } else {
+                sectionPages.stable.push(pageObj);
+              }
             }
           });
           
-          if (sectionPages.length > 0) {
+          // Only add section if it has at least one page
+          if (sectionPages.stable.length > 0 || sectionPages.experimental.length > 0) {
             const sectionName = item
               .split('-')
               .map(word => word.charAt(0).toUpperCase() + word.slice(1))
@@ -124,15 +157,33 @@ router.get('/', function (req, res) {
     pagesHtml += '<h3 class="govuk-heading-s govuk-!-margin-top-4">Pages in this version:</h3>';
     pagesHtml += '<ul class="govuk-list govuk-list--bullet">';
     
-    // Add root pages
-    version.pages.root.forEach(page => {
+    // Add root pages (combine stable and experimental for previous versions)
+    const allRootPages = [
+      ...(version.pages.root.stable || []),
+      ...(version.pages.root.experimental || [])
+    ];
+    // Fallback for old structure (if root is an array instead of object)
+    const rootPages = Array.isArray(version.pages.root) ? version.pages.root : allRootPages;
+    rootPages.forEach(page => {
       pagesHtml += '<li><a href="' + page.url + '" class="govuk-link">' + page.name + '</a></li>';
     });
     
-    // Add section pages
+    // Add section pages (combine stable and experimental for previous versions)
     Object.entries(version.pages.sections).forEach(([sectionName, sectionPages]) => {
       pagesHtml += '<li>' + sectionName + ':<ul class="govuk-list govuk-list--bullet">';
-      sectionPages.forEach(page => {
+      
+      // Handle both new structure (object with stable/experimental) and old structure (array)
+      let allSectionPages = [];
+      if (Array.isArray(sectionPages)) {
+        allSectionPages = sectionPages;
+      } else {
+        allSectionPages = [
+          ...(sectionPages.stable || []),
+          ...(sectionPages.experimental || [])
+        ];
+      }
+      
+      allSectionPages.forEach(page => {
         pagesHtml += '<li><a href="' + page.url + '" class="govuk-link">' + page.name + '</a></li>';
       });
       pagesHtml += '</ul></li>';
