@@ -35,11 +35,24 @@ Arguments:
   version        Version folder name (e.g., "v2", "v3")
   displayName    Display name for the version (e.g., "Release 18")
   description    Optional description of changes (default: "New version")
-  sourceVersion  Source version to copy from (default: "v1")
+  sourceVersion  Optional source version to copy from (default: "v1")
+                 Specify this as the 4th argument to copy from a different version
 
 Examples:
+  # Basic usage (create v2 from v1 with description)
+  node scripts/create-version.js v2 "Release 18" "Description of changes"
+  
+  # Create v2 from v1 (default source)
   node scripts/create-version.js v2 "Release 18" "New features and improvements"
+  
+  # Create v3 from v2 (specify source version as 4th argument)
   node scripts/create-version.js v3 "Release 19" "Bug fixes" v2
+  
+  # Create v4 from v3
+  node scripts/create-version.js v4 "Release 20" "Latest updates" v3
+  
+  # Minimal usage (uses defaults: description="New version", sourceVersion="v1")
+  node scripts/create-version.js v2 "Release 18"
 `);
   process.exit(0);
 }
@@ -48,6 +61,8 @@ Examples:
 const version = args[0];
 const displayName = args[1] || version;
 const description = args[2] || 'New version';
+// Source version: Specify as 4th argument (e.g., "v2" to copy from v2 instead of default v1)
+// If not provided, defaults to "v1"
 const sourceVersion = args[3] || 'v1';
 
 // Validate version name format
@@ -149,7 +164,7 @@ function main() {
   console.log(`\n🚀 Creating new version: ${version}`);
   console.log(`   Display name: ${displayName}`);
   console.log(`   Description: ${description}`);
-  console.log(`   Source version: ${sourceVersion}\n`);
+  console.log(`   Source version: ${sourceVersion} (copying from app/views/${sourceVersion} and app/routes/${sourceVersion})\n`);
 
   // Validate inputs
   validateInputs();

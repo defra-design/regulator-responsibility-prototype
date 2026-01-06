@@ -1,5 +1,43 @@
 # Creating a New Version Folder
 
+## TLDR - Quick Start with Automation Script
+
+**Want to create a new version quickly?** Use the automation script:
+
+```bash
+node scripts/create-version.js v2 "Release 18" "Description of changes" v1
+```
+
+**What it does:**
+- ✅ Copies all views and routes from the source version (default: `v1`)
+- ✅ Creates a new SCSS file with the correct version class
+- ✅ Updates all necessary files (`routes.js`, router paths, version constants)
+- ✅ Adds the new version to the index page automatically
+
+**Parameters:**
+1. **Version name** (required): The folder name, e.g., `v2`, `v3`
+2. **Display name** (required): How it appears on the index page, e.g., `"Release 18"`
+3. **Description** (optional): What changed in this version, e.g., `"New features and improvements"`
+4. **Source version** (optional): Version to copy from - default: `v1`
+
+**Examples:**
+```bash
+# Create v2 from v1
+node scripts/create-version.js v2 "Release 18" "New features and improvements"
+
+# Create v3 from v2
+node scripts/create-version.js v3 "Release 19" "Bug fixes" v2
+```
+
+**After running the script:**
+1. Test the new version by visiting: `http://localhost:3000/v2/regulator-index`
+2. Verify all pages load correctly
+3. Check that styles are applied
+4. Test filtering and pagination functionality
+
+That's it! The script handles everything automatically. See the [Manual Steps](#manual-steps) section below if you prefer to do it manually or need to understand what the script does.
+
+
 This guide explains how to create a new version folder for the prototype, ensuring all paths, logic, and functionality work correctly in the new version.
 
 ## Overview
@@ -212,33 +250,6 @@ After creating your new version, verify:
 - The date is automatically detected from folder modification times
 - If showing old date, try modifying a file in the version folder
 - Check that `getVersionDate()` is called correctly in `app/routes.js`
-
-## Using the Automation Script
-
-Instead of manual steps, you can use the automation script:
-
-```bash
-node scripts/create-version.js v2 "Release 18" "Description of changes"
-```
-
-The script will:
-- Copy all necessary folders
-- Create the SCSS file
-- Update all required files automatically
-- Validate the version name
-
-See the script's help for more options:
-```bash
-node scripts/create-version.js --help
-```
-
-## Best Practices
-
-1. **Version Naming**: Use consistent naming (e.g., `v1`, `v2`, `v3`)
-2. **Descriptions**: Write clear descriptions for each version explaining what changed
-3. **Testing**: Always test the new version thoroughly before marking it as current
-4. **Clean Up**: Remove old versions when they're no longer needed
-5. **Documentation**: Update this guide if you discover additional steps needed
 
 ## Related Files
 
