@@ -1,0 +1,293 @@
+#!/usr/bin/env node
+
+/**
+ * Version Creation Script for GOV.UK Prototype Kit
+ * 
+ * Automates the creation of a new version folder by duplicating an existing version
+ * and updating all necessary paths, routes, and configuration files.
+ * 
+ * Usage:
+ *   node scripts/create-version.js <version> <displayName> [description] [sourceVersion]
+ * 
+ * Examples:
+ *   node scripts/create-version.js v2 "Release 18" "New features and improvements"
+ *   node scripts/create-version.js v3 "Release 19" "Bug fixes" v2
+ * 
+ * Parameters:
+ *   version        - Version folder name (e.g., "v2", "v3")
+ *   displayName    - Display name for the version (e.g., "Release 18")
+ *   description    - Optional description of changes (default: "New version")
+ *   sourceVersion  - Source version to copy from (default: "v1")
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+// Get command line arguments
+const args = process.argv.slice(2);
+
+// Show help if no arguments or --help flag
+if (args.length === 0 || args[0] === '--help' || args[0] === '-h') {
+  console.log(`
+Usage: node scripts/create-version.js <version> <displayName> [description] [sourceVersion]
+
+Arguments:
+  version        Version folder name (e.g., "v2", "v3")
+  displayName    Display name for the version (e.g., "Release 18")
+  description    Optional description of changes (default: "New version")
+  sourceVersion  Source version to copy from (default: "v1")
+
+Examples:
+  node scripts/create-version.js v2 "Release 18" "New features and improvements"
+  node scripts/create-version.js v3 "Release 19" "Bug fixes" v2
+`);
+  process.exit(0);
+}
+
+// Parse arguments
+const version = args[0];
+const displayName = args[1] || version;
+const description = args[2] || 'New version';
+const sourceVersion = args[3] || 'v1';
+
+// Validate version name format
+if (!/^[a-z0-9]+$/i.test(version)) {
+  console.error('❌ Error: Version name must contain only letters and numbers (e.g., "v2", "v3")');
+  process.exit(1);
+}
+
+// Get the app directory (parent of scripts directory)
+const appDir = path.join(__dirname, '..', 'app');
+const viewsDir = path.join(appDir, 'views');
+const routesDir = path.join(appDir, 'routes');
+const sassDir = path.join(appDir, 'assets', 'sass');
+const routesJsPath = path.join(appDir, 'routes.js');
+
+// Validation
+function validateInputs() {
+  const errors = [];
+
+  // Check if version already exists
+  const viewsVersionPath = path.join(viewsDir, version);
+  const routesVersionPath = path.join(routesDir, version);
+  if (fs.existsSync(viewsVersionPath)) {
+    errors.push(`Views folder already exists: ${viewsVersionPath}`);
+  }
+  if (fs.existsSync(routesVersionPath)) {
+    errors.push(`Routes folder already exists: ${routesVersionPath}`);
+  }
+
+  // Check if source version exists
+  const sourceViewsPath = path.join(viewsDir, sourceVersion);
+  const sourceRoutesPath = path.join(routesDir, sourceVersion);
+  if (!fs.existsSync(sourceViewsPath)) {
+    errors.push(`Source views folder not found: ${sourceViewsPath}`);
+  }
+  if (!fs.existsSync(sourceRoutesPath)) {
+    errors.push(`Source routes folder not found: ${sourceRoutesPath}`);
+  }
+
+  // Check if source SCSS exists
+  const sourceScssPath = path.join(sassDir, `_${sourceVersion}.scss`);
+  if (!fs.existsSync(sourceScssPath)) {
+    errors.push(`Source SCSS file not found: ${sourceScssPath}`);
+  }
+
+  // Check if routes.js exists
+  if (!fs.existsSync(routesJsPath)) {
+    errors.push(`routes.js not found: ${routesJsPath}`);
+  }
+
+  if (errors.length > 0) {
+    console.error('❌ Validation errors:');
+    errors.forEach(error => console.error(`   - ${error}`));
+    process.exit(1);
+  }
+}
+
+// Recursively copy directory
+function copyDirectory(src, dest) {
+  if (!fs.existsSync(dest)) {
+    fs.mkdirSync(dest, { recursive: true });
+  }
+
+  const entries = fs.readdirSync(src, { withFileTypes: true });
+
+  for (const entry of entries) {
+    const srcPath = path.join(src, entry.name);
+    const destPath = path.join(dest, entry.name);
+
+    if (entry.isDirectory()) {
+      copyDirectory(srcPath, destPath);
+    } else {
+      fs.copyFileSync(srcPath, destPath);
+    }
+  }
+}
+
+// Update file content by replacing strings
+function updateFileContent(filePath, replacements) {
+  let content = fs.readFileSync(filePath, 'utf8');
+  let modified = false;
+
+  for (const [search, replace] of Object.entries(replacements)) {
+    if (content.includes(search)) {
+      content = content.replace(new RegExp(search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), replace);
+      modified = true;
+    }
+  }
+
+  if (modified) {
+    fs.writeFileSync(filePath, content, 'utf8');
+    return true;
+  }
+  return false;
+}
+
+// Main execution
+function main() {
+  console.log(`\n🚀 Creating new version: ${version}`);
+  console.log(`   Display name: ${displayName}`);
+  console.log(`   Description: ${description}`);
+  console.log(`   Source version: ${sourceVersion}\n`);
+
+  // Validate inputs
+  validateInputs();
+
+  const createdFiles = [];
+  const modifiedFiles = [];
+
+  try {
+    // 1. Copy views folder
+    console.log('📁 Copying views folder...');
+    const sourceViewsPath = path.join(viewsDir, sourceVersion);
+    const destViewsPath = path.join(viewsDir, version);
+    copyDirectory(sourceViewsPath, destViewsPath);
+    createdFiles.push(`app/views/${version}/`);
+
+    // 2. Copy routes folder
+    console.log('📁 Copying routes folder...');
+    const sourceRoutesPath = path.join(routesDir, sourceVersion);
+    const destRoutesPath = path.join(routesDir, version);
+    copyDirectory(sourceRoutesPath, destRoutesPath);
+    createdFiles.push(`app/routes/${version}/`);
+
+    // 3. Create SCSS file
+    console.log('🎨 Creating SCSS file...');
+    const sourceScssPath = path.join(sassDir, `_${sourceVersion}.scss`);
+    const destScssPath = path.join(sassDir, `_${version}.scss`);
+    let scssContent = fs.readFileSync(sourceScssPath, 'utf8');
+    
+    // Replace class selector (e.g., .v1 { to .v2 {)
+    scssContent = scssContent.replace(
+      new RegExp(`\\.${sourceVersion}\\s*\\{`, 'g'),
+      `.${version} {`
+    );
+    
+    fs.writeFileSync(destScssPath, scssContent, 'utf8');
+    createdFiles.push(`app/assets/sass/_${version}.scss`);
+
+    // 4. Update routes/index.js
+    console.log('🔧 Updating routes/index.js...');
+    const routesIndexPath = path.join(destRoutesPath, 'index.js');
+    const routerUpdate = updateFileContent(routesIndexPath, {
+      [`setupRouter("/${sourceVersion}")`]: `setupRouter("/${version}")`,
+      [`const version = "${sourceVersion}"`]: `const version = "${version}"`
+    });
+    if (routerUpdate) {
+      modifiedFiles.push(`app/routes/${version}/index.js`);
+    }
+
+    // 5. Update application.scss to import new SCSS
+    console.log('🔧 Updating application.scss...');
+    const applicationScssPath = path.join(sassDir, 'application.scss');
+    let scssAppContent = fs.readFileSync(applicationScssPath, 'utf8');
+    
+    // Check if import already exists
+    const importPattern = new RegExp(`@import\\s+"${version}\\.scss";`, 'g');
+    if (!importPattern.test(scssAppContent)) {
+      // Find the last @import statement and add after it
+      const lastImportMatch = scssAppContent.match(/@import\s+"[^"]+";/g);
+      if (lastImportMatch) {
+        const lastImport = lastImportMatch[lastImportMatch.length - 1];
+        const insertIndex = scssAppContent.indexOf(lastImport) + lastImport.length;
+        scssAppContent = scssAppContent.slice(0, insertIndex) + 
+                        `\n@import "${version}.scss";` + 
+                        scssAppContent.slice(insertIndex);
+        fs.writeFileSync(applicationScssPath, scssAppContent, 'utf8');
+        modifiedFiles.push('app/assets/sass/application.scss');
+      }
+    }
+
+    // 6. Update routes.js
+    console.log('🔧 Updating routes.js...');
+    let routesJsContent = fs.readFileSync(routesJsPath, 'utf8');
+
+    // Add to versions array (at the top, after the opening bracket)
+    const versionsArrayPattern = /const versions = \[/;
+    if (versionsArrayPattern.test(routesJsContent)) {
+      const versionEntry = `  {
+    name: '${displayName}',
+    path: '${version}',
+    date: getVersionDate('${version}', __dirname),
+    description: '${description}',
+    startPage: '${version}/regulator-index'
+  },
+`;
+      routesJsContent = routesJsContent.replace(
+        versionsArrayPattern,
+        `const versions = [\n${versionEntry}`
+      );
+    }
+
+    // Add to validVersions array
+    const validVersionsPattern = /const validVersions = \[([^\]]+)\]/;
+    const validVersionsMatch = routesJsContent.match(validVersionsPattern);
+    if (validVersionsMatch) {
+      const currentVersions = validVersionsMatch[1];
+      if (!currentVersions.includes(`'${version}'`)) {
+        const newValidVersions = currentVersions.trim() + `, '${version}'`;
+        routesJsContent = routesJsContent.replace(
+          validVersionsPattern,
+          `const validVersions = [${newValidVersions}]`
+        );
+      }
+    }
+
+    // Add require statement
+    const requirePattern = /require\(["']\.\/routes\/([^"']+)["']\);/g;
+    const lastRequireMatch = [...routesJsContent.matchAll(requirePattern)].pop();
+    if (lastRequireMatch) {
+      const insertIndex = lastRequireMatch.index + lastRequireMatch[0].length;
+      routesJsContent = routesJsContent.slice(0, insertIndex) + 
+                       `\nrequire("./routes/${version}");` + 
+                       routesJsContent.slice(insertIndex);
+    }
+
+    fs.writeFileSync(routesJsPath, routesJsContent, 'utf8');
+    modifiedFiles.push('app/routes.js');
+
+    // Success message
+    console.log('\n✅ Version created successfully!\n');
+    console.log('Created files:');
+    createdFiles.forEach(file => console.log(`   ✓ ${file}`));
+    console.log('\nModified files:');
+    modifiedFiles.forEach(file => console.log(`   ✓ ${file}`));
+    console.log('\n📝 Next steps:');
+    console.log(`   1. Review the changes in app/routes.js`);
+    console.log(`   2. Test the new version by visiting: http://localhost:3000/${version}/regulator-index`);
+    console.log(`   3. Verify all pages load correctly`);
+    console.log(`   4. Check that styles are applied (verify SCSS is working)`);
+    console.log(`   5. Test filtering and pagination functionality\n`);
+
+  } catch (error) {
+    console.error('\n❌ Error creating version:');
+    console.error(error.message);
+    console.error(error.stack);
+    process.exit(1);
+  }
+}
+
+// Run the script
+main();
+
