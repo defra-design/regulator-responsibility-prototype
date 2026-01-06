@@ -606,8 +606,9 @@ function clearRegistrationFilters(sessionData) {
  */
 function handleManageRegistrationGet(req, res, templatePath, routePath, allSubmissions, getStatusUrls) {
   try {
-    // Extract version from request URL (e.g., "v1" from "/v1/manage-registration/...")
-    const version = req.baseUrl ? req.baseUrl.split('/')[1] : 'v1'
+    // Extract version from routePath parameter first (e.g., "v1" from "/v1/manage-registration/...")
+    // Falls back to req.baseUrl, then to default 'v1' if neither is available
+    const version = routePath.split('/')[1] || (req.baseUrl ? req.baseUrl.split('/')[1] : 'v1')
     
     // ============================================
     // STEP 1: EXTRACT FILTER VALUES FROM SESSION
