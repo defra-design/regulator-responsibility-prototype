@@ -14,14 +14,9 @@
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
-      <div class="govuk-grid-row">
-        <div class="govuk-grid-column-two-thirds">
-          <h1 class="govuk-heading-xl">{{ serviceName }} prototype</h1>
-        </div>
-        <div class="govuk-grid-column-one-third" style="text-align: right;">
-          <a href="/docs" class="govuk-link govuk-!-font-size-19">View documentation</a>
-        </div>
-      </div>
+      <h1 class="govuk-heading-xl">{{ serviceName }} prototype</h1>
+    </div>
+  </div>
  
       
       <div class="index__container">
@@ -127,6 +122,25 @@
  
     </div>
   </div>
+{% endblock %}
+
+{% block footer %}
+  <footer class="govuk-footer" role="contentinfo">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Support links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">
+                View documentation
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
 {% endblock %}
 
 {% block pageScripts %}
