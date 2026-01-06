@@ -16,6 +16,7 @@ const govukPrototypeKit = require("govuk-prototype-kit");
 const router = govukPrototypeKit.requests.setupRouter();
 const fs = require('fs');
 const path = require('path');
+const { marked } = require('marked');
 const { getVersionDate } = require('./utils/date-utils');
 
 // ============================================
@@ -434,6 +435,116 @@ router.use(function (req, res, next) {
   
   // Continue to the next middleware/route handler
   next();
+});
+
+// ============================================
+// DOCUMENTATION ROUTES
+// ============================================
+
+/**
+ * Route to display documentation index page
+ * 
+ * Lists all available markdown documentation files in the docs/ folder
+ * so users can browse and select which documentation to read.
+ * 
+ * Route: GET /docs
+ */
+router.get('/docs', function (req, res) {
+  try {
+    const docsDir = path.join(__dirname, '..', 'docs');
+    const files = fs.readdirSync(docsDir);
+    
+    // Filter for markdown files and extract metadata
+    const docs = files
+      .filter(file => file.endsWith('.md'))
+      .map(file => {
+        const filename = file.replace('.md', '');
+        const filePath = path.join(docsDir, file);
+        const content = fs.readFileSync(filePath, 'utf8');
+        
+        // Extract title from first H1
+        const titleMatch = content.match(/^#\s+(.+)$/m);
+        const title = titleMatch ? titleMatch[1] : filename.replace(/_/g, ' ').replace(/-/g, ' ');
+        
+        // Extract description from first paragraph after title
+        const descriptionMatch = content.match(/^#\s+.+$\n\n(.+?)(?:\n\n|$)/m);
+        const description = descriptionMatch ? descriptionMatch[1].substring(0, 200) : null;
+        
+        // Get file stats for last modified
+        const stats = fs.statSync(filePath);
+        
+        return {
+          filename: filename,
+          title: title,
+          description: description,
+          lastModified: stats.mtime
+        };
+      })
+      .sort((a, b) => b.lastModified - a.lastModified); // Sort by most recent first
+    
+    res.render('docs-index', {
+      docs: docs
+    });
+  } catch (err) {
+    console.error('Error loading documentation index:', err);
+    res.status(500).render('error', {
+      error: 'Error loading documentation',
+      message: err.message
+    });
+  }
+});
+
+/**
+ * Route to display markdown documentation files as HTML
+ * 
+ * This route allows viewing markdown files from the docs/ folder
+ * as formatted HTML pages with GOV.UK styling.
+ * 
+ * Route: GET /docs/:filename
+ * Example: /docs/CREATING_NEW_VERSION
+ */
+router.get('/docs/:filename', function (req, res) {
+  try {
+    const filename = req.params.filename;
+    
+    // Security: Only allow alphanumeric, hyphens, and underscores
+    if (!/^[a-zA-Z0-9_-]+$/.test(filename)) {
+      return res.status(400).send('Invalid filename');
+    }
+    
+    // Construct file path
+    const docsPath = path.join(__dirname, '..', 'docs', `${filename}.md`);
+    
+    // Check if file exists
+    if (!fs.existsSync(docsPath)) {
+      return res.status(404).render('error', {
+        error: 'Documentation not found',
+        message: `The documentation file "${filename}.md" could not be found.`
+      });
+    }
+    
+    // Read markdown file
+    const markdown = fs.readFileSync(docsPath, 'utf8');
+    
+    // Convert markdown to HTML
+    const html = marked.parse(markdown);
+    
+    // Extract title from first H1 or use filename
+    const titleMatch = markdown.match(/^#\s+(.+)$/m);
+    const title = titleMatch ? titleMatch[1] : filename.replace(/_/g, ' ').replace(/-/g, ' ');
+    
+    // Render template
+    res.render('docs', {
+      title: title,
+      content: html
+    });
+  } catch (err) {
+    console.error('Error rendering documentation:', err);
+    res.status(500).render('error', {
+      error: 'Error loading documentation',
+      message: err.message
+    });
+  }
 });
 
 // ============================================
