@@ -1,5 +1,14 @@
+// ============================================
+// MAIN ROUTES FILE - GOV.UK PROTOTYPE KIT
+// ============================================
 //
-// For guidance on how to create routes see:
+// This file handles:
+// 1. Dynamic page discovery and listing for the index page
+// 2. Automatic version detection from URL paths
+// 3. Separation of stable and experimental pages
+// 4. Routing to version-specific route handlers
+//
+// For guidance on creating routes see:
 // https://prototype-kit.service.gov.uk/docs/create-routes
 //
 
@@ -8,27 +17,102 @@ const router = govukPrototypeKit.requests.setupRouter();
 const fs = require('fs');
 const path = require('path');
 
-// Helper function to check if a filename has experimental suffix (case-insensitive)
-// Supports both [EXPERIMENT] and _experiment patterns
+// ============================================
+// HELPER FUNCTIONS - PAGE IDENTIFICATION
+// ============================================
+
+/**
+ * Checks if a filename represents an experimental page
+ * 
+ * Experimental pages are identified by the `_experiment` suffix in their filename.
+ * This allows the system to separate stable (production-ready) pages from
+ * experimental (work-in-progress) pages for display in tabs on the index page.
+ * 
+ * @param {string} filename - The filename to check (e.g., "manage-registration_experiment.njk")
+ * @returns {boolean} - True if the filename contains the `_experiment` suffix
+ * 
+ * @example
+ * isExperimental("manage-registration_experiment.njk") // returns true
+ * isExperimental("manage-registration.njk") // returns false
+ */
 function isExperimental(filename) {
   const upperFilename = filename.toUpperCase();
-  // Check for [EXPERIMENT] or _EXPERIMENT suffix before file extension
-  return upperFilename.includes('[EXPERIMENT]') || upperFilename.includes('_EXPERIMENT');
+  // Check for _EXPERIMENT suffix before file extension
+  return upperFilename.includes('_EXPERIMENT');
 }
 
-// Helper function to remove experimental suffix from page name for display and URL
+/**
+ * Removes experimental suffixes from a page name for clean display
+ * 
+ * This function cleans up page names by removing the `_experiment` marker so they
+ * display nicely in the UI. For example:
+ * - "manage-registration_experiment" becomes "Manage Registration"
+ * 
+ * It also formats the name by capitalizing each word (Title Case).
+ * 
+ * @param {string} pageName - The page name to clean (without file extension)
+ * @returns {string} - The cleaned and formatted page name
+ * 
+ * @example
+ * cleanPageName("manage-registration_experiment") // returns "Manage Registration"
+ * cleanPageName("my-test-page") // returns "My Test Page"
+ */
 function cleanPageName(pageName) {
   // Remove experimental suffix (case-insensitive, with optional separator)
-  // Handles "name[EXPERIMENT]", "name-[EXPERIMENT]", "name_experiment", and "name-experiment" patterns
-  const cleaned = pageName.replace(/[-_]?\[experiment\]/i, '').replace(/[-_]?experiment/i, '');
+  // Handles "name_experiment" and "name-experiment" patterns
+  const cleaned = pageName.replace(/[-_]?experiment/i, '');
   return cleaned
     .split('-')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 }
 
-// Function to scan directories and find all pages
+// ============================================
+// PAGE DISCOVERY FUNCTION
+// ============================================
+
+/**
+ * Scans a version directory and builds a structured list of all pages
+ * 
+ * This function automatically discovers all pages in a version folder by:
+ * 1. Scanning the directory structure
+ * 2. Identifying stable vs experimental pages
+ * 3. Organizing pages into root-level and section-based groups
+ * 4. Building URLs and display names for each page
+ * 
+ * The returned structure separates pages into stable and experimental arrays,
+ * which allows the index page to display them in separate tabs.
+ * 
+ * Directory Structure Example:
+ *   views/v1/
+ *     ├── page.njk                    → root stable page
+ *     ├── page_experiment.njk         → root experimental page
+ *     └── manage-registration/
+ *         ├── manage-registration.njk → section stable page
+ *         └── manage-registration_experiment.njk → section experimental page
+ * 
+ * @param {string} versionPath - The version folder path (e.g., "v1", "baseline")
+ * @returns {Object} - Structured page list with the following format:
+ *   {
+ *     root: {
+ *       stable: [{ url: "v1/page", name: "Page" }, ...],
+ *       experimental: [{ url: "v1/page_experiment", name: "Page" }, ...]
+ *     },
+ *     sections: {
+ *       "Manage Registration": {
+ *         stable: [{ url: "v1/manage-registration/page", name: "Page" }, ...],
+ *         experimental: [{ url: "v1/manage-registration/page_experiment", name: "Page" }, ...]
+ *       },
+ *       ...
+ *     }
+ *   }
+ * 
+ * @example
+ * const pages = getPageList("v1");
+ * // Returns structured object with all discovered pages
+ */
 function getPageList(versionPath) {
+  // Initialize the pages structure with separate arrays for stable and experimental pages
   const pages = {
     root: {
       stable: [],
@@ -38,38 +122,50 @@ function getPageList(versionPath) {
   };
   
   try {
+    // Build the full path to the version's views directory
+    // e.g., /path/to/app/views/v1
     const fullPath = path.join(__dirname, 'views', versionPath);
     
-    // Get all items in the version directory
+    // Get all items (files and folders) in the version directory
     const items = fs.readdirSync(fullPath);
     
+    // Process each item in the directory
     items.forEach(item => {
       const itemPath = path.join(fullPath, item);
       const stats = fs.statSync(itemPath);
       
-      // Skip includes and layouts folders
+      // Skip special folders that aren't pages
+      // - includes: Contains reusable template components
+      // - layouts: Contains base page layouts
       if (item === 'includes' || item === 'layouts') {
         return;
       }
       
+      // Handle root-level page files (files directly in the version folder)
       if (stats.isFile() && (item.endsWith('.njk') || item.endsWith('.html'))) {
-        // Root level page
+        // Extract page name by removing file extension
         const pageName = item.replace('.njk', '').replace('.html', '');
+        // Check if this is an experimental page
         const isExp = isExperimental(item);
+        // Clean the name for display (remove experimental suffix, format nicely)
         const displayName = cleanPageName(pageName);
         
+        // Create page object with URL and display name
         const pageObj = {
           url: `${versionPath}/${pageName}`,
           name: displayName
         };
         
+        // Add to appropriate array (stable or experimental)
         if (isExp) {
           pages.root.experimental.push(pageObj);
         } else {
           pages.root.stable.push(pageObj);
         }
-      } else if (stats.isDirectory()) {
-        // Section with pages
+      } 
+      // Handle section directories (folders containing multiple pages)
+      else if (stats.isDirectory()) {
+        // Initialize section structure with separate arrays for stable/experimental
         const sectionPages = {
           stable: [],
           experimental: []
@@ -77,19 +173,25 @@ function getPageList(versionPath) {
         const sectionPath = path.join(itemPath);
         
         try {
+          // Get all files in the section directory
           const sectionFiles = fs.readdirSync(sectionPath);
           
+          // Process each file in the section
           sectionFiles.forEach(file => {
+            // Only process template files
             if (file.endsWith('.njk') || file.endsWith('.html')) {
+              // Extract page name and determine if experimental
               const pageName = file.replace('.njk', '').replace('.html', '');
               const isExp = isExperimental(file);
               const displayName = cleanPageName(pageName);
               
+              // Create page object with full path including section name
               const pageObj = {
                 url: `${versionPath}/${item}/${pageName}`,
                 name: displayName
               };
               
+              // Add to appropriate array
               if (isExp) {
                 sectionPages.experimental.push(pageObj);
               } else {
@@ -98,30 +200,62 @@ function getPageList(versionPath) {
             }
           });
           
-          // Only add section if it has at least one page
+          // Only add section to the list if it contains at least one page
+          // (avoids empty sections cluttering the index page)
           if (sectionPages.stable.length > 0 || sectionPages.experimental.length > 0) {
+            // Format section name nicely (e.g., "manage-registration" → "Manage Registration")
             const sectionName = item
               .split('-')
               .map(word => word.charAt(0).toUpperCase() + word.slice(1))
               .join(' ');
             
+            // Add section to the pages structure
             pages.sections[sectionName] = sectionPages;
           }
         } catch (err) {
-          // Skip if can't read directory
+          // If we can't read a section directory, skip it silently
+          // (prevents errors from breaking the entire page listing)
         }
       }
     });
   } catch (err) {
+    // Log errors but don't crash - return empty structure if version folder doesn't exist
     console.error(`Error scanning ${versionPath}:`, err.message);
   }
   
   return pages;
 }
 
-// Route for index page with automatic page listing
+// ============================================
+// INDEX PAGE ROUTE
+// ============================================
+
+/**
+ * Main index page route handler
+ * 
+ * This route handles the root path ("/") and displays:
+ * 1. The most recent version (currentVersion) with stable/experimental tabs
+ * 2. Previous versions in an accordion component
+ * 
+ * The route automatically discovers all pages in each version folder and
+ * organizes them for display. The current version shows pages in tabs
+ * (stable vs experimental), while previous versions show all pages together
+ * in an accordion.
+ * 
+ * Route: GET /
+ * Template: views/index.njk
+ */
 router.get('/', function (req, res) {
-  // Define your versions with descriptions (most recent first)
+  // ============================================
+  // STEP 1: Define version metadata
+  // ============================================
+  // Versions are listed in reverse chronological order (most recent first)
+  // Each version needs:
+  //   - name: Display name (e.g., "Release 17")
+  //   - path: Folder name in views directory (e.g., "v1")
+  //   - date: Last update date (display format)
+  //   - description: What changed in this version
+  //   - startPage: Entry point URL for this version
   const versions = [
     {
       name: 'Release 17',
@@ -139,7 +273,11 @@ router.get('/', function (req, res) {
     }
   ];
   
-  // Scan each version and get pages
+  // ============================================
+  // STEP 2: Scan each version folder and discover pages
+  // ============================================
+  // For each version, automatically scan its views folder and build a list
+  // of all pages, separating stable from experimental pages
   const versionsWithPages = versions.map(version => {
     return {
       ...version,
@@ -147,33 +285,47 @@ router.get('/', function (req, res) {
     };
   });
   
-  // Separate first version from the rest for accordion
+  // ============================================
+  // STEP 3: Separate current version from previous versions
+  // ============================================
+  // The first version is displayed prominently with tabs
+  // Previous versions are shown in an accordion (collapsible sections)
   const currentVersion = versionsWithPages[0];
   const previousVersions = versionsWithPages.slice(1);
   
-  // Build accordion items for previous versions
+  // ============================================
+  // STEP 4: Build accordion items for previous versions
+  // ============================================
+  // Each previous version gets its own accordion item containing:
+  // - A link to the version's start page
+  // - A list of all pages in that version (root + sections)
+  // - Version metadata (date, description)
   const accordionItems = previousVersions.map(version => {
-    // Build page list HTML
+    // Build HTML for the page list
     let pagesHtml = '<p class="govuk-body"><a href="' + version.startPage + '" class="govuk-link govuk-!-font-weight-bold">Go to ' + version.name + ' start page</a></p>';
     pagesHtml += '<h3 class="govuk-heading-s govuk-!-margin-top-4">Pages in this version:</h3>';
     pagesHtml += '<ul class="govuk-list govuk-list--bullet">';
     
-    // Add root pages (combine stable and experimental for previous versions)
+    // Add root-level pages (pages directly in the version folder)
+    // For previous versions, we combine stable and experimental pages
+    // (they don't need separate tabs)
     const allRootPages = [
       ...(version.pages.root.stable || []),
       ...(version.pages.root.experimental || [])
     ];
-    // Fallback for old structure (if root is an array instead of object)
+    // Fallback: Handle old data structure where root might be an array
     const rootPages = Array.isArray(version.pages.root) ? version.pages.root : allRootPages;
     rootPages.forEach(page => {
       pagesHtml += '<li><a href="' + page.url + '" class="govuk-link">' + page.name + '</a></li>';
     });
     
-    // Add section pages (combine stable and experimental for previous versions)
+    // Add section pages (pages in subdirectories)
+    // Each section is displayed as a nested list
     Object.entries(version.pages.sections).forEach(([sectionName, sectionPages]) => {
       pagesHtml += '<li>' + sectionName + ':<ul class="govuk-list govuk-list--bullet">';
       
       // Handle both new structure (object with stable/experimental) and old structure (array)
+      // This ensures backward compatibility with older versions
       let allSectionPages = [];
       if (Array.isArray(sectionPages)) {
         allSectionPages = sectionPages;
@@ -184,6 +336,7 @@ router.get('/', function (req, res) {
         ];
       }
       
+      // Add each page in the section as a nested list item
       allSectionPages.forEach(page => {
         pagesHtml += '<li><a href="' + page.url + '" class="govuk-link">' + page.name + '</a></li>';
       });
@@ -192,7 +345,8 @@ router.get('/', function (req, res) {
     
     pagesHtml += '</ul>';
     
-    // Build accordion item
+    // Build the accordion item structure
+    // This matches the GOV.UK Accordion component format
     const item = {
       heading: {
         text: version.name
@@ -202,7 +356,8 @@ router.get('/', function (req, res) {
       }
     };
     
-    // Build summary with date and description
+    // Add summary information (date and description) if available
+    // The summary appears below the accordion heading when expanded
     let summaryParts = [];
     if (version.date) {
       summaryParts.push('<span class="govuk-body-s">Last updated: ' + version.date + '</span>');
@@ -220,31 +375,82 @@ router.get('/', function (req, res) {
     return item;
   });
   
+  // ============================================
+  // STEP 5: Render the index template
+  // ============================================
+  // Pass all the prepared data to the index template
   res.render('index', {
-    currentVersion: currentVersion,
-    accordionItems: accordionItems,
-    hasPreviousVersions: previousVersions.length > 0
+    currentVersion: currentVersion,        // Most recent version (for tabs display)
+    accordionItems: accordionItems,        // Previous versions (for accordion)
+    hasPreviousVersions: previousVersions.length > 0  // Whether to show accordion
   });
 });
 
-// Middleware to automatically detect version from URL path
+// ============================================
+// VERSION DETECTION MIDDLEWARE
+// ============================================
+
+/**
+ * Middleware to automatically detect version from URL path
+ * 
+ * This middleware runs before all routes and extracts the version identifier
+ * from the URL path. It makes the version available to all templates via
+ * res.locals.version, which allows templates to:
+ * - Include version-specific partials
+ * - Build version-aware URLs
+ * - Display version information
+ * 
+ * How it works:
+ * - URL: /v1/manage-registration/page → version = "v1"
+ * - URL: /baseline/page → version = "baseline"
+ * - URL: /page → version = undefined (no version in path)
+ * 
+ * The detected version is stored in res.locals.version, making it available
+ * in all Nunjucks templates as {{ version }}.
+ * 
+ * @param {Object} req - Express request object
+ * @param {Object} res - Express response object
+ * @param {Function} next - Express next middleware function
+ */
 router.use(function (req, res, next) {
-  // Extract version from the URL path (e.g., /baseline/page or /v1/page)
+  // Split the URL path into parts and remove empty strings
+  // Example: "/v1/manage-registration/page" → ["v1", "manage-registration", "page"]
   const pathParts = req.path.split('/').filter(part => part);
   
+  // Check if the first path segment is a version identifier
   if (pathParts.length > 0) {
     const possibleVersion = pathParts[0];
     
-    // List of valid version folders
+    // List of valid version folder names
+    // Add new versions here when creating new version folders
     const validVersions = ['baseline', 'v1', 'v2', 'v3', 'v4', 'v5'];
     
+    // If the first path segment matches a valid version, store it
     if (validVersions.includes(possibleVersion)) {
       res.locals.version = possibleVersion;
     }
   }
   
+  // Continue to the next middleware/route handler
   next();
 });
 
+// ============================================
+// VERSION-SPECIFIC ROUTE HANDLERS
+// ============================================
+
+/**
+ * Load version-specific route handlers
+ * 
+ * Each version folder can have its own routes file that handles
+ * version-specific logic, such as:
+ * - Form submissions
+ * - Data filtering
+ * - Dynamic page rendering
+ * - API endpoints
+ * 
+ * These route files are loaded here so they can use the version
+ * information set by the middleware above.
+ */
 require("./routes/baseline.js");
 require("./routes/v1");
