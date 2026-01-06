@@ -1,5 +1,7 @@
 # Creating a New Version Folder
 
+The version creation tool automates the process of creating a new version of your prototype by duplicating an existing version and updating all necessary configuration files.
+
 ## TLDR - Quick Start with Automation Script
 
 **Want to create a new version quickly?** Use the automation script:
