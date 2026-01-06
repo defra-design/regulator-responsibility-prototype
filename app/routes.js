@@ -16,6 +16,7 @@ const govukPrototypeKit = require("govuk-prototype-kit");
 const router = govukPrototypeKit.requests.setupRouter();
 const fs = require('fs');
 const path = require('path');
+const { getVersionDate } = require('./utils/date-utils');
 
 // ============================================
 // HELPER FUNCTIONS - PAGE IDENTIFICATION
@@ -253,21 +254,21 @@ router.get('/', function (req, res) {
   // Each version needs:
   //   - name: Display name (e.g., "Release 17")
   //   - path: Folder name in views directory (e.g., "v1")
-  //   - date: Last update date (display format)
+  //   - date: Last update date (automatically detected from folder modification time)
   //   - description: What changed in this version
   //   - startPage: Entry point URL for this version
   const versions = [
     {
       name: 'Release 17',
       path: 'v1',
-      date: '12/25',
+      date: getVersionDate('v1', __dirname),
       description: 'Changes to the Manage Registration submissions pages, previously agreed by Atos.',
       startPage: 'v1/regulator-index'
     },
     {
       name: 'Baseline',
       path: 'baseline',
-      date: '11/25',
+      date: getVersionDate('baseline', __dirname), 
       description: 'This version documents the as-is process for regulators. This will form a baseline to iterate on based on user/business needs.',
       startPage: 'baseline/regulator-index'
     }
