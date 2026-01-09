@@ -13,6 +13,7 @@ node scripts/create-version.js v2 "Release 18" "Description of changes" v1
 **What it does:**
 - ✅ Copies all views and routes from the source version (default: `v1`)
 - ✅ Creates a new SCSS file with the correct version class
+- ✅ Creates a new layout file for the version
 - ✅ Updates all necessary files (`routes.js`, router paths, version constants)
 - ✅ Adds the new version to the index page automatically
 
@@ -102,7 +103,20 @@ Create a new SCSS file for your version:
      @import "v2.scss";  // Add this line
      ```
 
-### 4. Update `app/routes.js`
+### 4. Create Layout File
+
+Each version needs its own layout file in `app/views/layouts/`:
+
+1. Copy the source version's layout file:
+   ```bash
+   cp app/views/layouts/v1.njk app/views/layouts/v2.njk
+   ```
+
+2. No content changes needed - the layout file uses the `version` variable dynamically, so it will work automatically with the new version.
+
+**Note:** Views reference layouts using `{% extends "layouts/" + version + ".html" %}`, which means each version must have a corresponding layout file (e.g., `v1.njk` for v1, `v2.njk` for v2).
+
+### 5. Update `app/routes.js`
 
 You need to make three updates to `app/routes.js`:
 
@@ -145,7 +159,7 @@ require("./routes/v1");
 require("./routes/v2");  // Add this line
 ```
 
-### 5. Update Router Base Path
+### 6. Update Router Base Path
 
 In your new routes file (`app/routes/v2/index.js`), update the router setup:
 
@@ -157,7 +171,7 @@ const router = govukPrototypeKit.requests.setupRouter("/v1");
 const router = govukPrototypeKit.requests.setupRouter("/v2");
 ```
 
-### 6. Update Version Constant
+### 7. Update Version Constant
 
 In the same file (`app/routes/v2/index.js`), update the version constant:
 
@@ -177,7 +191,9 @@ When you duplicate the folders, the following structure is copied:
 - All `.njk` template files
 - `includes/` folder with all partial templates
 - All subdirectories (e.g., `manage-registration/`, `manage-account/`)
-- Layout files (if version-specific)
+
+**Layout file (`app/views/layouts/v2.njk`):**
+- Version-specific layout file (copied from source version)
 
 **Routes folder (`app/routes/v2/`):**
 - `index.js` - Main route handler
@@ -198,7 +214,11 @@ After copying, you must manually update:
 3. **`app/assets/sass/application.scss`**:
    - Add import: `@import "v2.scss";`
 
-4. **`app/routes.js`**:
+4. **`app/views/layouts/v2.njk`**:
+   - Copy from source version layout file
+   - No content changes needed (uses `version` variable dynamically)
+
+5. **`app/routes.js`**:
    - Add version to `versions` array
    - Add version to `validVersions` array
    - Add `require("./routes/v2")`

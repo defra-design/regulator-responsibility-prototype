@@ -76,6 +76,7 @@ const appDir = path.join(__dirname, '..', 'app');
 const viewsDir = path.join(appDir, 'views');
 const routesDir = path.join(appDir, 'routes');
 const sassDir = path.join(appDir, 'assets', 'sass');
+const layoutsDir = path.join(viewsDir, 'layouts');
 const routesJsPath = path.join(appDir, 'routes.js');
 
 // Validation
@@ -106,6 +107,12 @@ function validateInputs() {
   const sourceScssPath = path.join(sassDir, `_${sourceVersion}.scss`);
   if (!fs.existsSync(sourceScssPath)) {
     errors.push(`Source SCSS file not found: ${sourceScssPath}`);
+  }
+
+  // Check if source layout file exists
+  const sourceLayoutPath = path.join(layoutsDir, `${sourceVersion}.njk`);
+  if (!fs.existsSync(sourceLayoutPath)) {
+    errors.push(`Source layout file not found: ${sourceLayoutPath}`);
   }
 
   // Check if routes.js exists
@@ -202,7 +209,14 @@ function main() {
     fs.writeFileSync(destScssPath, scssContent, 'utf8');
     createdFiles.push(`app/assets/sass/_${version}.scss`);
 
-    // 4. Update routes/index.js
+    // 4. Copy layout file
+    console.log('📄 Creating layout file...');
+    const sourceLayoutPath = path.join(layoutsDir, `${sourceVersion}.njk`);
+    const destLayoutPath = path.join(layoutsDir, `${version}.njk`);
+    fs.copyFileSync(sourceLayoutPath, destLayoutPath);
+    createdFiles.push(`app/views/layouts/${version}.njk`);
+
+    // 5. Update routes/index.js
     console.log('🔧 Updating routes/index.js...');
     const routesIndexPath = path.join(destRoutesPath, 'index.js');
     const routerUpdate = updateFileContent(routesIndexPath, {
@@ -213,7 +227,7 @@ function main() {
       modifiedFiles.push(`app/routes/${version}/index.js`);
     }
 
-    // 5. Update application.scss to import new SCSS
+    // 6. Update application.scss to import new SCSS
     console.log('🔧 Updating application.scss...');
     const applicationScssPath = path.join(sassDir, 'application.scss');
     let scssAppContent = fs.readFileSync(applicationScssPath, 'utf8');
@@ -234,7 +248,7 @@ function main() {
       }
     }
 
-    // 6. Update routes.js
+    // 7. Update routes.js
     console.log('🔧 Updating routes.js...');
     let routesJsContent = fs.readFileSync(routesJsPath, 'utf8');
 
