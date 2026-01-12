@@ -11,11 +11,15 @@ node scripts/create-version.js v2 "Release 18" "Description of changes" v1
 ```
 
 **What it does:**
-- ✅ Copies all views and routes from the source version (default: `v1`)
+- ✅ Copies all views from the source version (default: `v1`)
+- ✅ Copies routes folder (uses shared filtering library)
 - ✅ Creates a new SCSS file with the correct version class
 - ✅ Creates a new layout file for the version
+- ✅ Adds version configuration to `config.json`
 - ✅ Updates all necessary files (`routes.js`, router paths, version constants)
 - ✅ Adds the new version to the index page automatically
+- ✅ Uses centralized data from `app/data/submissions.json`
+- ✅ Uses shared filtering logic from `app/lib/registration-filtering.js`
 
 **Parameters:**
 1. **Version name** (required): The folder name, e.g., `v2`, `v3`
@@ -33,10 +37,13 @@ node scripts/create-version.js v3 "Release 19" "Bug fixes" v2
 ```
 
 **After running the script:**
-1. Test the new version by visiting: `http://localhost:3000/v2/regulator-index`
-2. Verify all pages load correctly
-3. Check that styles are applied
-4. Test filtering and pagination functionality
+1. Review the changes in `app/routes.js` and `app/config.json`
+2. Note: The new version uses shared filtering logic from `app/lib/registration-filtering.js`
+3. Note: Data is loaded from centralized `app/data/submissions.json`
+4. Test the new version by visiting: `http://localhost:3000/v2/regulator-index`
+5. Verify all pages load correctly
+6. Check that styles are applied
+7. Test filtering and pagination functionality
 
 That's it! The script handles everything automatically. See the [Manual Steps](#manual-steps) section below if you prefer to do it manually or need to understand what the script does.
 
@@ -47,11 +54,19 @@ This guide explains how to create a new version folder for the prototype, ensuri
 
 Version folders allow you to maintain multiple iterations of the prototype simultaneously. Each version has its own:
 - Views (templates and includes)
-- Routes (handling logic)
+- Routes (minimal, version-specific)
 - Styles (SCSS files)
-- Independent functionality
+- Layout file
+- Configuration in `config.json`
+
+**Shared across versions:**
+- Filtering logic (`app/lib/registration-filtering.js`)
+- Data (`app/data/submissions.json`)
+- Utilities (`app/utils/`)
 
 The most recent version appears at the top of the index page with stable/experimental tabs, while previous versions are shown in an accordion.
+
+**Note:** The architecture has been refactored to use shared modules. New versions no longer duplicate filtering logic or data - they use centralized modules instead. This means bug fixes and improvements apply to all versions automatically.
 
 ## Prerequisites
 
@@ -80,6 +95,12 @@ Copy the entire routes folder from your source version:
 ```bash
 cp -r app/routes/v1 app/routes/v2
 ```
+
+**Important:** The copied routes folder will reference shared modules:
+- `app/lib/registration-filtering.js` - Shared filtering logic
+- `app/data/data-loader.js` - Centralized data loading
+
+You don't need to copy or modify any filtering logic or data files.
 
 ### 3. Create New SCSS File
 
@@ -116,32 +137,40 @@ Each version needs its own layout file in `app/views/layouts/`:
 
 **Note:** Views reference layouts using `{% extends "layouts/" + version + ".html" %}`, which means each version must have a corresponding layout file (e.g., `v1.njk` for v1, `v2.njk` for v2).
 
-### 5. Update `app/routes.js`
+### 5. Add Version Configuration
+
+Add your version configuration to `app/config.json`:
+
+```json
+{
+  "versions": {
+    "v2": {
+      "displayName": "Release 18",
+      "description": "Description of changes",
+      "order": 1
+    }
+  }
+}
+```
+
+**Fields:**
+- `displayName`: How the version appears on the index page
+- `description`: Explains what changed in this version
+- `order`: Controls display order (lower = more recent, appears first)
+
+**Note:** This `config.json` is the **single source of truth** for version metadata. The index page automatically loads versions from here - no need to manually update `app/routes.js`.
+
+**Features like filtering and pagination** are determined by what code exists in the version folder, not by configuration flags. If a version has filtering routes and uses the shared filtering library, filtering is available.
+
+### 6. Update `app/routes.js`
 
 You need to make three updates to `app/routes.js`:
 
-#### a. Add Version to `versions` Array
+#### a. Add Version to `validVersions` Array
 
-Add your new version at the **top** of the `versions` array (most recent first):
+**Note:** Version metadata is now loaded automatically from `config.json` - no need to manually add to a versions array!
 
-```javascript
-const versions = [
-  {
-    name: 'Release 18',  // Your display name
-    path: 'v2',          // Your version folder name
-    date: getVersionDate('v2', __dirname),
-    description: 'Your description here',
-    startPage: 'v2/regulator-index'
-  },
-  {
-    name: 'Release 17',
-    path: 'v1',
-    // ... existing versions
-  }
-];
-```
-
-#### b. Add Version to `validVersions` Array
+You only need to add to `validVersions` array:
 
 Add your version to the `validVersions` array:
 
@@ -149,7 +178,7 @@ Add your version to the `validVersions` array:
 const validVersions = ['baseline', 'v1', 'v2', 'v3', 'v4', 'v5'];
 ```
 
-#### c. Add Route Handler
+#### b. Add Route Handler
 
 Add a require statement at the bottom of the file:
 
@@ -159,7 +188,7 @@ require("./routes/v1");
 require("./routes/v2");  // Add this line
 ```
 
-### 6. Update Router Base Path
+### 7. Update Router Base Path
 
 In your new routes file (`app/routes/v2/index.js`), update the router setup:
 
@@ -171,7 +200,7 @@ const router = govukPrototypeKit.requests.setupRouter("/v1");
 const router = govukPrototypeKit.requests.setupRouter("/v2");
 ```
 
-### 7. Update Version Constant
+### 8. Update Version Constant
 
 In the same file (`app/routes/v2/index.js`), update the version constant:
 
@@ -196,9 +225,13 @@ When you duplicate the folders, the following structure is copied:
 - Version-specific layout file (copied from source version)
 
 **Routes folder (`app/routes/v2/`):**
-- `index.js` - Main route handler
-- `registration-filtering.js` - Filtering logic (already uses dynamic paths)
-- `registration-submissions-data.js` - Data file
+- `index.js` - Main route handler (references shared modules)
+- `registration-filtering.js` - Compatibility wrapper (re-exports shared library)
+
+**Shared modules (not copied):**
+- `app/lib/registration-filtering.js` - Shared filtering logic
+- `app/data/submissions.json` - Centralized data
+- `app/data/data-loader.js` - Data loading utility
 
 ## What Needs Manual Updates
 
@@ -207,6 +240,7 @@ After copying, you must manually update:
 1. **`app/routes/v2/index.js`**:
    - Router base path: `setupRouter("/v2")`
    - Version constant: `const version = "v2"`
+   - Already references shared modules (no changes needed to imports)
 
 2. **`app/assets/sass/_v2.scss`**:
    - Class selector: `.v2 {` (instead of `.v1 {`)
@@ -218,12 +252,18 @@ After copying, you must manually update:
    - Copy from source version layout file
    - No content changes needed (uses `version` variable dynamically)
 
-5. **`app/routes.js`**:
-   - Add version to `versions` array
+5. **`app/config.json`**:
+   - Add version configuration with display name, description, and settings
+
+6. **`app/routes.js`**:
    - Add version to `validVersions` array
    - Add `require("./routes/v2")`
+   - Version metadata is loaded automatically from `config.json`
 
-**Note:** The `registration-filtering.js` file already uses dynamic paths, so no changes are needed there.
+**Note:** You do NOT need to modify:
+- Filtering logic (uses shared `app/lib/registration-filtering.js`)
+- Data files (uses centralized `app/data/submissions.json`)
+- The `registration-filtering.js` wrapper (already re-exports shared library)
 
 ## Testing Checklist
 
@@ -275,8 +315,33 @@ After creating your new version, verify:
 
 ## Related Files
 
-- `app/routes.js` - Main routing and version configuration
+**Version-specific:**
+- `app/config.json` - **Single source of truth** for version metadata
+- `app/routes.js` - Main routing (loads versions from config.json)
+- `app/views/layouts/{version}.njk` - Version layout files
+- `app/assets/sass/_{version}.scss` - Version styles
+
+**Shared across versions:**
+- `app/lib/registration-filtering.js` - Shared filtering logic
+- `app/data/submissions.json` - Centralized data
+- `app/data/data-loader.js` - Data loading utility
 - `app/utils/date-utils.js` - Automatic date detection
+
+**Automation:**
+- `scripts/create-version.js` - Version creation script
 - `app/views/index.njk` - Index page template
-- `scripts/create-version.js` - Automation script
+
+## Benefits of Shared Architecture
+
+The new shared module architecture provides:
+
+1. **No Code Duplication:** All versions use the same filtering logic
+2. **Single Source of Truth:** 
+   - Version metadata in `config.json` (not duplicated in routes.js)
+   - Bug fixes apply to all versions automatically
+3. **Easier Maintenance:** Update one place instead of multiple files
+4. **Faster Version Creation:** Script creates minimal version-specific code
+5. **Consistent Behavior:** All versions filter and paginate the same way
+6. **Flexible Data:** Can override data per version if needed (create `submissions-v2.json`)
+7. **Automatic Index Updates:** New versions appear on index page when added to config.json
 

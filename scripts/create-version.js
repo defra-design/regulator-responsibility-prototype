@@ -216,7 +216,31 @@ function main() {
     fs.copyFileSync(sourceLayoutPath, destLayoutPath);
     createdFiles.push(`app/views/layouts/${version}.njk`);
 
-    // 5. Update routes/index.js
+    // 5. Add version configuration to config.json
+    console.log('⚙️  Adding version configuration...');
+    const configPath = path.join(appDir, 'config.json');
+    const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+    
+    if (!config.versions) {
+      config.versions = {};
+    }
+    
+    // Calculate order: Find the lowest order number and subtract 1 to make this the newest
+    // This ensures new versions appear first on the index page
+    const existingOrders = Object.values(config.versions).map(v => v.order || 999);
+    const lowestOrder = Math.min(...existingOrders);
+    const newOrder = lowestOrder > 1 ? lowestOrder - 1 : 1;
+    
+    config.versions[version] = {
+      displayName: displayName,
+      description: description,
+      order: newOrder
+    };
+    
+    fs.writeFileSync(configPath, JSON.stringify(config, null, 2), 'utf8');
+    modifiedFiles.push('app/config.json');
+
+    // 7. Update routes/index.js
     console.log('🔧 Updating routes/index.js...');
     const routesIndexPath = path.join(destRoutesPath, 'index.js');
     const routerUpdate = updateFileContent(routesIndexPath, {
@@ -227,7 +251,7 @@ function main() {
       modifiedFiles.push(`app/routes/${version}/index.js`);
     }
 
-    // 6. Update application.scss to import new SCSS
+    // 8. Update application.scss to import new SCSS
     console.log('🔧 Updating application.scss...');
     const applicationScssPath = path.join(sassDir, 'application.scss');
     let scssAppContent = fs.readFileSync(applicationScssPath, 'utf8');
@@ -248,26 +272,12 @@ function main() {
       }
     }
 
-    // 7. Update routes.js
+    // 10. Update routes.js
     console.log('🔧 Updating routes.js...');
     let routesJsContent = fs.readFileSync(routesJsPath, 'utf8');
 
-    // Add to versions array (at the top, after the opening bracket)
-    const versionsArrayPattern = /const versions = \[/;
-    if (versionsArrayPattern.test(routesJsContent)) {
-      const versionEntry = `  {
-    name: '${displayName}',
-    path: '${version}',
-    date: getVersionDate('${version}', __dirname),
-    description: '${description}',
-    startPage: '${version}/regulator-index'
-  },
-`;
-      routesJsContent = routesJsContent.replace(
-        versionsArrayPattern,
-        `const versions = [\n${versionEntry}`
-      );
-    }
+    // Note: Version metadata is now loaded from config.json automatically in routes.js
+    // The index route reads from config.versions, so no manual array updates needed
 
     // Add to validVersions array
     const validVersionsPattern = /const validVersions = \[([^\]]+)\]/;
@@ -303,11 +313,13 @@ function main() {
     console.log('\nModified files:');
     modifiedFiles.forEach(file => console.log(`   ✓ ${file}`));
     console.log('\n📝 Next steps:');
-    console.log(`   1. Review the changes in app/routes.js`);
-    console.log(`   2. Test the new version by visiting: http://localhost:3000/${version}/regulator-index`);
-    console.log(`   3. Verify all pages load correctly`);
-    console.log(`   4. Check that styles are applied (verify SCSS is working)`);
-    console.log(`   5. Test filtering and pagination functionality\n`);
+    console.log(`   1. Review the changes in app/routes.js and app/config.json`);
+    console.log(`   2. The new version uses shared filtering logic from app/lib/registration-filtering.js`);
+    console.log(`   3. Data is loaded from app/data/submissions.json (centralized)`);
+    console.log(`   4. Test the new version by visiting: http://localhost:3000/${version}/regulator-index`);
+    console.log(`   5. Verify all pages load correctly`);
+    console.log(`   6. Check that styles are applied (verify SCSS is working)`);
+    console.log(`   7. Test filtering and pagination functionality\n`);
 
   } catch (error) {
     console.error('\n❌ Error creating version:');

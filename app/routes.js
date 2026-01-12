@@ -18,6 +18,7 @@ const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
 const { getVersionDate } = require('./utils/date-utils');
+const config = require('./config.json');
 
 // ============================================
 // HELPER FUNCTIONS - PAGE IDENTIFICATION
@@ -249,31 +250,34 @@ function getPageList(versionPath) {
  */
 router.get('/', function (req, res) {
   // ============================================
-  // STEP 1: Define version metadata
+  // STEP 1: Load version metadata from config.json
   // ============================================
-  // Versions are listed in reverse chronological order (most recent first)
-  // Each version needs:
-  //   - name: Display name (e.g., "Release 17")
-  //   - path: Folder name in views directory (e.g., "v1")
-  //   - date: Last update date (automatically detected from folder modification time)
+  // Versions are loaded from config.json (single source of truth) and enhanced
+  // with route-specific data (date, startPage). They're sorted by order field
+  // (lowest order number = most recent, appears first).
+  //
+  // Config.json provides:
+  //   - displayName: Display name (e.g., "Release 17")
   //   - description: What changed in this version
+  //   - order: Sort order (lower = more recent)
+  //
+  // This route adds:
+  //   - path: Folder name (from config key)
+  //   - date: Last update date (automatically detected from folder modification time)
   //   - startPage: Entry point URL for this version
-  const versions = [
-    {
-      name: 'Release 17',
-      path: 'v1',
-      date: getVersionDate('v1', __dirname),
-      description: 'Changes to the Manage Registration submissions pages, previously agreed by Atos.',
-      startPage: 'v1/regulator-index'
-    },
-    {
-      name: 'Baseline',
-      path: 'baseline',
-      date: getVersionDate('baseline', __dirname), 
-      description: 'This version documents the as-is process for regulators. This will form a baseline to iterate on based on user/business needs.',
-      startPage: 'baseline/regulator-index'
-    }
-  ];
+  const versions = Object.entries(config.versions || {})
+    .map(([path, versionConfig]) => {
+      return {
+        name: versionConfig.displayName,
+        path: path,
+        date: getVersionDate(path, __dirname),
+        description: versionConfig.description,
+        startPage: `${path}/regulator-index`,
+        order: versionConfig.order || 999 // Default to high number if not specified
+      };
+    })
+    // Sort by order (ascending - lowest number = most recent = first)
+    .sort((a, b) => a.order - b.order);
   
   // ============================================
   // STEP 2: Scan each version folder and discover pages

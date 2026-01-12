@@ -27,15 +27,21 @@ function getVersion(req) {
   return req.baseUrl ? req.baseUrl.split('/')[1] : version;
 }
 
-// Import submission data and filtering logic
-// All filtering, sorting, and pagination logic is in registration-filtering.js
-const allSubmissions = require("./registration-submissions-data");
+// Import submission data from centralized location
+const { loadSubmissions } = require("../../data/data-loader");
+const config = require("../../config.json");
+
+// Import filtering logic from shared library
 const {
   findSubmissionByRef,
   clearRegistrationFilters,
   getStatusUrls,
   handleManageRegistrationGet
-} = require("./registration-filtering");
+} = require("../../lib/registration-filtering");
+
+// Load version configuration and data
+const versionConfig = config.versions[version];
+const allSubmissions = loadSubmissions(version);
 
 /**
  * Handle organisation registration details page

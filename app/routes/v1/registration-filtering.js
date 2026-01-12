@@ -1,19 +1,29 @@
 // ============================================
-// REGISTRATION SUBMISSIONS FILTERING LOGIC - V1 specific
+// REGISTRATION SUBMISSIONS FILTERING - COMPATIBILITY WRAPPER
 // ============================================
-// This file contains all the filtering, sorting, and pagination logic for
-// registration submissions. It's used by both the stable and experimental
-// versions of the manage-registration page.
 //
-// Key concepts:
-// - Filters use AND logic BETWEEN groups (e.g., registration type AND status)
-// - Filters use OR logic WITHIN groups (e.g., "Pending" OR "Granted" status)
-// - All filters are optional - if none are set, all submissions are shown
-// - Filter values are stored in session data and persist across requests
-// - Results are sorted with "Pending" submissions first
-// - Results are paginated (24 items per page)
+// This file re-exports the shared registration filtering library for
+// backwards compatibility. All logic has been moved to the centralized
+// app/lib/registration-filtering.js module.
+//
+// This wrapper ensures existing code continues to work while we transition
+// to the new shared module structure.
+//
 // ============================================
 
+// Re-export all functions from the shared filtering library
+module.exports = require('../../lib/registration-filtering');
+
+// ============================================
+// LEGACY CODE BELOW - KEPT FOR REFERENCE
+// ============================================
+// The code below has been moved to app/lib/registration-filtering.js
+// This file now serves as a compatibility wrapper that re-exports
+// the shared module. The old code is preserved below for reference
+// but is no longer executed.
+// ============================================
+
+/*
 // ============================================
 // FILTER VALUE EXTRACTION
 // ============================================
@@ -688,15 +698,16 @@ function handleManageRegistrationGet(req, res, templatePath, routePath, allSubmi
   }
 }
 
-module.exports = {
-    getRegistrationFilterValues,
-    filterRegistrationSubmissions,
-    sortRegistrationSubmissions,
-    hasActiveRegistrationFilters,
-    findSubmissionByRef,
-    buildPagination,
-    clearRegistrationFilters,
-    getStatusUrls,
-    handleManageRegistrationGet
-}
-
+// Legacy exports (now handled by module.exports at top of file)
+// module.exports = {
+//     getRegistrationFilterValues,
+//     filterRegistrationSubmissions,
+//     sortRegistrationSubmissions,
+//     hasActiveRegistrationFilters,
+//     findSubmissionByRef,
+//     buildPagination,
+//     clearRegistrationFilters,
+//     getStatusUrls,
+//     handleManageRegistrationGet
+// }
+*/
