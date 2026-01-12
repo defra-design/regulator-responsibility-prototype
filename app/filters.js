@@ -1,10 +1,29 @@
+// ============================================
+// CUSTOM NUNJUCKS FILTERS
+// ============================================
 //
-// For guidance on how to create filters see:
+// This file is for adding custom Nunjucks filters that can be used
+// in your templates (views). Filters transform values in templates.
+//
+// Example filter:
+// addFilter('formatCurrency', function(value) {
+//   return '£' + parseFloat(value).toFixed(2)
+// })
+//
+// Usage in template:
+// {{ amount | formatCurrency }}
+//
+// For guidance on creating filters see:
 // https://prototype-kit.service.gov.uk/docs/filters
 //
+// ============================================
 
 const govukPrototypeKit = require('govuk-prototype-kit')
 const addFilter = govukPrototypeKit.views.addFilter
 
-// Add your filters here
+// Add your custom filters below this line
+// Example:
+// addFilter('myFilter', function(value) {
+//   return value.toUpperCase()
+// })
 

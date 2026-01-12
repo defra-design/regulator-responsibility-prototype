@@ -15,15 +15,59 @@ This repository builds on [defra-design/cpr-prototype](https://github.com/defra-
 - Regulators https://github.com/defra-design/regulator-responsibility-prototype
 - Pack UK (Scheme admin) https://github.com/defra-design/admin-responsibility-prototype
 
-## Creating new versions of the prototype
-The prototype has been set up so you can easily organise and create different versions. This is great for testing different prototypes or documenting releases.
+## Architecture Overview
 
-When you want to create a new version in the prototype, there are a few things you need to change to get it up and running:
+This prototype uses a **versioned architecture** with shared components for maintainability:
 
-- Duplicate the previous version folder and rename it
-- Create a new layout file (this sets the version & class on the page needed for the routing/CSS and allows you to add/remove things in isolation of the main layout). Inside the layout file, change the bodyClass to your new version name.
-- Create a new sass file and reference the name in the application.scss (sets custom css that only applies to this version)
-- Create a new routes file then add this into the routes.js (sets all the custom routes needed for this version). In your new routes.js, change the const version to your new version name.
-- Add the new version into the index.njk
+```
+app/
+├── config.json              # Version metadata (single source of truth)
+├── routes.js                # Main routes & automatic page discovery
+├── routes/                  # Version-specific routes
+│   ├── baseline/index.js
+│   └── v1/index.js
+├── views/                   # Version-specific templates
+│   ├── baseline/
+│   ├── v1/
+│   └── layouts/             # Version layouts (baseline.njk, v1.njk, etc)
+├── lib/                     # Shared reusable code
+│   └── registration-filtering.js
+├── data/                    # Centralized data
+│   ├── submissions.json
+│   └── data-loader.js
+└── utils/                   # Helper utilities
+    └── date-utils.js
+```
 
-The prototype automatically selects the correct layout file using {% extends "layouts/" + version + ".html" %}. This means you don't have to manually set the layout in every page you make - result!
+**Key concepts:**
+- **Shared code** (`lib/`, `data/`, `utils/`) is reused across all versions
+- **Version-specific code** (`routes/{version}/`, `views/{version}/`) is unique to each version
+- **Version metadata** in `config.json` controls what appears on the index page
+- The prototype automatically selects the correct layout using `{% extends "layouts/" + version + ".html" %}`
+
+## Creating New Versions
+
+### Automated Method (Recommended)
+
+Use the automation script to create a new version:
+
+```bash
+node scripts/create-version.js
+```
+
+The script will:
+- Copy views, routes, layout, and SCSS from a source version
+- Create version configuration in `config.json`
+- Update `routes.js` and `application.scss`
+- Guide you through the process
+
+For detailed instructions, see **[docs/CREATING_NEW_VERSION.md](docs/CREATING_NEW_VERSION.md)**
+
+### Manual Method
+
+If you need to create a version manually, follow the step-by-step guide in [docs/CREATING_NEW_VERSION.md](docs/CREATING_NEW_VERSION.md)
+
+## Documentation
+
+- **[Creating New Versions](docs/CREATING_NEW_VERSION.md)** - Complete guide to version creation
+- **[Screenshots](docs/SCREENSHOT.md)** - How to capture screenshots of your prototype
