@@ -1,4 +1,4 @@
-# Architecture Guide
+# Architecture overview and general guidance
 
 This document explains the structure of this GOV.UK prototype and where to add different types of code.
 
@@ -68,7 +68,7 @@ regulator-responsibility-prototype/
 │   └── filters.js               # Custom Nunjucks filters
 │
 ├── docs/                        # Documentation
-│   ├── ARCHITECTURE.md          # This file
+│   ├── OVERVIEW.md          # This file
 │   ├── CREATING_NEW_VERSION.md  # Version creation guide
 │   └── SCREENSHOT.md            # Screenshot guide
 │
