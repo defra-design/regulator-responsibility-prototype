@@ -4,4 +4,20 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 #}
 
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
-{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{% block header %}
+  {% from "govuk/components/header/macro.njk" import govukHeader %}
+  
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/" ~ version ~ "/regulator-index",
+    navigation: [
+      {
+        href: "#",
+        text: "Sign out",
+        active: false
+      }
+    ]
+  }) }}
+{% endblock %}
