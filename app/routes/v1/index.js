@@ -378,6 +378,22 @@ router.post('/manage-account/check-details', function (req, res) {
   // Set flag to show success banner
   req.session.data['invitationSent'] = true;
   
+  // Get the invitation details
+  const email = req.session.data['teamMemberEmail'];
+  const accountType = req.session.data['accountType'];
+  
+  // Initialize invitations array if it doesn't exist
+  if (!req.session.data['invitations']) {
+    req.session.data['invitations'] = [];
+  }
+  
+  // Add the new invitation to the array
+  req.session.data['invitations'].push({
+    email: email,
+    accountType: accountType,
+    status: 'pending'
+  });
+  
   // In a real application, this would send the invitation email
   // Redirect back to manage account (success banner will show)
   res.redirect('manage-account');
