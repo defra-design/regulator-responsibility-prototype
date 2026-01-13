@@ -1,0 +1,53 @@
+{# Approved person applications filter component #}
+
+<div class="govuk-!-padding-4 regulator-filter govuk-!-margin-bottom-4">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h2 class="govuk-heading-m">Filter options</h2>
+      <form class="" method="post" action="/{{ version }}/approved-person-applications/approved-person-submissions">
+
+        {{ govukInput({
+          label: {
+            text: "Organisation name",
+            classes: "govuk-label--m"
+          },
+          id: "organisation-name",
+          name: "organisation-name",
+          value: data['organisation-name']
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "application-type",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Application type",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              id: "application-type-approved-person",
+              value: "approved-person",
+              text: "Approved person",
+              checked: checked("application-type", "approved-person")
+            },
+            {
+              id: "application-type-delegated-person",
+              value: "delegated-person",
+              text: "Delegated person",
+              checked: checked("application-type", "delegated-person")
+            }
+          ]
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Apply filters"
+          }) }}
+          <a href="/{{ version }}/approved-person-applications/approved-person-submissions-clear" class="govuk-link">Clear filters</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -30,6 +30,8 @@ function getVersion(req) {
 // Import submission data from centralized location
 const { loadSubmissions } = require("../../data/data-loader");
 const config = require("../../config.json");
+const fs = require('fs');
+const path = require('path');
 
 // Import filtering logic from shared library
 const {
@@ -415,6 +417,118 @@ router.get('/manage-account/manage-account', function (req, res) {
   
   // Clear the flag after displaying so it doesn't show on refresh
   delete req.session.data['invitationSent'];
+});
+
+/**
+ * GET route for approved person applications
+ * Loads application data from JSON file and applies filters
+ * 
+ * FILTERING LOGIC:
+ * - Name filter: Case-insensitive partial text match
+ * - Type filter: OR logic (show approved OR delegated OR both)
+ * - Filters work independently or together with AND logic between groups
+ * 
+ * EXAMPLES:
+ * 1. No filters → show all 20 applications
+ * 2. Name only → filter by name, show all types
+ * 3. Approved only → show only approved person applications
+ * 4. Delegated only → show only delegated person applications
+ * 5. Both types → show all applications (OR logic)
+ * 6. Name + Approved → show approved applications matching name (AND logic)
+ */
+router.get('/approved-person-applications/approved-person-submissions', function (req, res) {
+  // Load applications data from JSON file
+  const dataPath = path.join(__dirname, '../../data/approved-person-applications.json');
+  const allApplications = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+  
+  // Get filter values from session
+  const organisationName = (req.session.data['organisation-name'] || '').trim();
+  
+  // Ensure application types is always an array (handle single value or array)
+  let applicationTypes = req.session.data['application-type'] || [];
+  if (typeof applicationTypes === 'string') {
+    applicationTypes = [applicationTypes];
+  }
+  
+  // Start with all applications
+  let filteredApplications = [...allApplications];
+  
+  // FILTER 1: Organisation name (case-insensitive partial match)
+  if (organisationName !== '') {
+    const searchTerm = organisationName.toLowerCase();
+    filteredApplications = filteredApplications.filter(app => 
+      app.organisation.toLowerCase().includes(searchTerm)
+    );
+  }
+  
+  // FILTER 2: Application type (OR logic - show if matches any selected type)
+  // If no types selected, show all types
+  if (Array.isArray(applicationTypes) && applicationTypes.length > 0) {
+    console.log('=== FILTERING DEBUG ===');
+    console.log('Selected applicationTypes from filter:', applicationTypes);
+    
+    filteredApplications = filteredApplications.filter(app => {
+      // Convert display type to filter value
+      // Data has: "Approved person" or "Delegated person"
+      // Filter sends: "approved-person" or "delegated-person"
+      let appTypeValue;
+      if (app.type === 'Approved person') {
+        appTypeValue = 'approved-person';
+      } else if (app.type === 'Delegated person') {
+        appTypeValue = 'delegated-person';
+      } else {
+        console.warn('Unknown app type:', app.type);
+        appTypeValue = 'unknown';
+      }
+      
+      const matches = applicationTypes.includes(appTypeValue);
+      console.log(`App: ${app.organisation} | Type: "${app.type}" | Converted: "${appTypeValue}" | Selected: [${applicationTypes}] | Match: ${matches}`);
+      
+      return matches;
+    });
+    
+    console.log('Filtered count:', filteredApplications.length);
+    console.log('=== END DEBUG ===');
+  }
+  
+  // Store filtered results in session data so it's accessible in the template
+  req.session.data['applications'] = filteredApplications;
+  req.session.data['totalApplications'] = allApplications.length;
+  req.session.data['filteredApplicationsCount'] = filteredApplications.length;
+  
+  // Store active filters for debugging/display
+  req.session.data['activeFilters'] = {
+    organisationName: organisationName,
+    applicationTypes: applicationTypes
+  };
+  
+  // Pass data directly to template to avoid session caching issues
+  res.render('v1/approved-person-applications/approved-person-submissions', {
+    applications: filteredApplications,
+    totalApplications: allApplications.length,
+    filteredApplicationsCount: filteredApplications.length
+  });
+});
+
+/**
+ * POST route for approved person applications filter
+ * Processes filter form and redirects back to display results
+ */
+router.post('/approved-person-applications/approved-person-submissions', function (req, res) {
+  // Filter values are automatically stored in req.session.data
+  // Redirect back to the GET route to display filtered results
+  res.redirect('/v1/approved-person-applications/approved-person-submissions');
+});
+
+/**
+ * GET route to clear approved person applications filters
+ */
+router.get('/approved-person-applications/approved-person-submissions-clear', function (req, res) {
+  // Clear filter values
+  delete req.session.data['organisation-name'];
+  delete req.session.data['application-type'];
+  
+  res.redirect('/v1/approved-person-applications/approved-person-submissions');
 });
 
 module.exports = router

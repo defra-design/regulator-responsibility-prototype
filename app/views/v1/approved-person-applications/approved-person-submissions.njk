@@ -1,0 +1,110 @@
+{% extends "layouts/" + version + ".html" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+        <span class="govuk-caption-xl">Environment Agency</span>
+        <h1 class="govuk-heading-xl">Applications for approved and delegated people</h1>
+
+        {# Filter section #}
+        {% include version ~ "/includes/approved-person-applications/filter.njk" %}
+
+        {# Load applications data - use directly passed data first, fallback to session data #}
+        {% set applications = applications or data['applications'] or [] %}
+        {% set totalApplications = totalApplications or data['totalApplications'] or 0 %}
+        {% set filteredCount = filteredApplicationsCount or data['filteredApplicationsCount'] or 0 %}
+        
+        {# Show results count #}
+        {% set hasFilters = (data['organisation-name'] and data['organisation-name'].trim() != '') or (data['application-type'] and data['application-type'].length > 0) %}
+        
+        {# {% if hasFilters %}
+            <p class="govuk-body">
+                <strong>Showing {{ filteredCount }} of {{ totalApplications }} applications</strong>
+            </p>
+            <p class="govuk-body-s govuk-!-margin-top-2">
+                Active filters: 
+                {% if data['organisation-name'] and data['organisation-name'].trim() != '' %}
+                    Organisation name contains "{{ data['organisation-name'] }}"
+                    {% if data['application-type'] and data['application-type'].length > 0 %} | {% endif %}
+                {% endif %}
+                {% if data['application-type'] and data['application-type'].length > 0 %}
+                    Type: 
+                    {% if data['application-type'].includes('approved-person') %}Approved person{% endif %}
+                    {% if data['application-type'].includes('approved-person') and data['application-type'].includes('delegated-person') %} and {% endif %}
+                    {% if data['application-type'].includes('delegated-person') %}Delegated person{% endif %}
+                {% endif %}
+            </p>
+        {% else %}
+            <p class="govuk-body">
+                <strong>Showing all {{ totalApplications }} applications</strong>
+            </p>
+        {% endif %} #}
+        
+        <h2 class="govuk-heading-m">Applications</h2>
+        
+        {# Applications table #}
+        {% if applications.length > 0 %}
+            {% set tableRows = [] %}
+            {% for application in applications %}
+                {% set row = [
+                    { text: application.organisation },
+                    { text: application.applicationDate },
+                    { text: application.type },
+                    { html: '<a href="#" class="govuk-link">View</a>' }
+                ] %}
+                {% set tableRows = (tableRows.push(row), tableRows) %}
+            {% endfor %}
+
+            {{ govukTable({
+                caption: "Applications",
+                captionClasses: "govuk-visually-hidden",
+                firstCellIsHeader: false,
+                head: [
+                    {
+                        text: "Organisation"
+                    },
+                    {
+                        text: "Application date"
+                    },
+                    {
+                        text: "Type"
+                    },
+                    {
+                        text: "Action"
+                    }
+                ],
+                rows: tableRows
+            }) }}
+        {% else %}
+            <p class="govuk-body">No applications match your filters. Try adjusting or <a href="/{{ version }}/approved-person-applications/approved-person-submissions-clear" class="govuk-link">clearing your filters</a>.</p>
+        {% endif %}
+
+        {# Pagination #}
+        {{ govukPagination({
+            items: [
+                {
+                    number: 1,
+                    current: true,
+                    href: "#"
+                },
+                {
+                    number: 2,
+                    href: "#"
+                },
+                {
+                    ellipsis: true
+                },
+                {
+                    number: 483,
+                    href: "#"
+                }
+            ],
+            next: {
+                href: "#"
+            }
+        }) }}
+
+    </div>
+</div>
+{% endblock %}
