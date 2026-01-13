@@ -1,6 +1,13 @@
 {% extends "layouts/" + version + ".html" %}
 {% set EnvironmentAgency = "Environment Agency (EA)" %}
 
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkText = "Back to home" %}
+    {% set backLinkHref = "/" + version + "/regulator-index" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
 {% block content %}
 
 {{ changelogModal({
