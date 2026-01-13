@@ -1,0 +1,44 @@
+{% extends "layouts/" + version + ".html" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+        <form class="form" action="add-account-type" method="post">
+
+            {{ govukRadios({
+                name: "accountType",
+                fieldset: {
+                    legend: {
+                        text: "Which type of account user do you want them to be?",
+                        isPageHeading: true,
+                        classes: "govuk-fieldset__legend--l"
+                    }
+                },
+                items: [
+                    {
+                        value: "basic",
+                        text: "Basic user",
+                        checked: checked("accountType", "basic")
+                    },
+                    {
+                        value: "admin",
+                        text: "Admin user",
+                        hint: {
+                            text: "Admin users can add and remove team members"
+                        },
+                        checked: checked("accountType", "admin")
+                    }
+                ]
+            }) }}
+
+            {{ govukButton({
+                text: "Continue"
+            }) }}
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

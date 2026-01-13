@@ -3,6 +3,14 @@
 {% block content%}
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
+
+        {% if data['invitationSent'] %}
+            {{ govukNotificationBanner({
+                type: "success",
+                text: "You sent an invitation to " + data['teamMemberEmail']
+            }) }}
+        {% endif %}
+
         <h1 class="govuk-heading-xl">
             Manage account details
         </h1>
@@ -33,7 +41,7 @@
                 text: "admin@user.com"
             },
             {
-                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s">Pending invitiation acceptance</strong>'
             },
             {
                 html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a> '
@@ -44,7 +52,7 @@
                 text: "admin@user.com"
             },
             {
-                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s">Pending invitiation acceptance</strong>'
             },
             {
                 html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a>'
@@ -55,7 +63,7 @@
                 text: "admin@user.com"
             },
             {
-                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s">Pending invitiation acceptance</strong>'
             },
             {
                 html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a>'
@@ -66,7 +74,7 @@
                 text: "admin@user.com"
             },
             {
-                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s">Pending invitiation acceptance</strong>'
             },
             {
                 html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a>'
@@ -77,7 +85,7 @@
                 text: "admin@user.com"
             },
             {
-                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s">Pending invitiation acceptance</strong>'
             },
             {
                 html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a>'
@@ -88,7 +96,7 @@
                 text: "admin@user.com"
             },
             {
-                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s">Pending invitiation acceptance</strong>'
             },
             {
                 html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a>'
@@ -99,7 +107,7 @@
                 text: "admin@user.com"
             },
             {
-                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s">Pending invitiation acceptance</strong>'
             },
             {
                 html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a>'
@@ -110,7 +118,7 @@
                 text: "admin@user.com"
             },
             {
-                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-block">PENDING INVITATION ACCEPTANCE</strong>'
+                html: 'Admin user <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s">Pending invitiation acceptance</strong>'
             },
             {
                 html: '<a class="govuk-link govuk-link--no-visited-state" href="#">Remove</a>'

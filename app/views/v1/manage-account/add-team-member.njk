@@ -4,22 +4,31 @@
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-        {{ govukInput({
-        label: {
-            text: "What is their email address?",
-            classes: "govuk-label--l",
-            isPageHeading: true
-        },
-        hint: {
-            text: "We ask for this so we can invite them to join your team"
-        },
-        id: "event-name",
-        name: "eventName"
-        }) }}
+        <form class="form" action="add-team-member" method="post">
 
-        {{ govukButton({
-            text: "Continue"
-        }) }}
+            {{ govukInput({
+                label: {
+                    text: "What is their email address?",
+                    classes: "govuk-label--l",
+                    isPageHeading: true
+                },
+                hint: {
+                    text: "We ask for this so we can invite them to join your team"
+                },
+                id: "team-member-email",
+                name: "teamMemberEmail",
+                type: "email",
+                autocomplete: "email",
+                spellcheck: false,
+                value: data['teamMemberEmail']
+            }) }}
+
+            {{ govukButton({
+                text: "Continue"
+            }) }}
+
+        </form>
+
     </div>
 </div>
 
