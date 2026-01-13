@@ -13,8 +13,8 @@ html: 'This is used to test new ideas and get feedback from users. <button type=
     {% if showBackLink %}
         <div class="govuk-grid-column-one-half">
             {{ govukBackLink({
-                text: "Back",
-                href: "javascript:history.back()",
+                text: backLinkText or "Back",
+                href: backLinkHref or "javascript:history.back()",
                 classes: "govuk-!-display-inline-block"
             }) }} 
         </div>

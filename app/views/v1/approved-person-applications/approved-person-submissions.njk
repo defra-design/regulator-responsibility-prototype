@@ -1,5 +1,12 @@
 {% extends "layouts/" + version + ".html" %}
 
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkText = "Back to home" %}
+    {% set backLinkHref = "/" + version + "/regulator-index" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
 {% block content %}
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
@@ -17,29 +24,6 @@
         
         {# Show results count #}
         {% set hasFilters = (data['organisation-name'] and data['organisation-name'].trim() != '') or (data['application-type'] and data['application-type'].length > 0) %}
-        
-        {# {% if hasFilters %}
-            <p class="govuk-body">
-                <strong>Showing {{ filteredCount }} of {{ totalApplications }} applications</strong>
-            </p>
-            <p class="govuk-body-s govuk-!-margin-top-2">
-                Active filters: 
-                {% if data['organisation-name'] and data['organisation-name'].trim() != '' %}
-                    Organisation name contains "{{ data['organisation-name'] }}"
-                    {% if data['application-type'] and data['application-type'].length > 0 %} | {% endif %}
-                {% endif %}
-                {% if data['application-type'] and data['application-type'].length > 0 %}
-                    Type: 
-                    {% if data['application-type'].includes('approved-person') %}Approved person{% endif %}
-                    {% if data['application-type'].includes('approved-person') and data['application-type'].includes('delegated-person') %} and {% endif %}
-                    {% if data['application-type'].includes('delegated-person') %}Delegated person{% endif %}
-                {% endif %}
-            </p>
-        {% else %}
-            <p class="govuk-body">
-                <strong>Showing all {{ totalApplications }} applications</strong>
-            </p>
-        {% endif %} #}
         
         <h2 class="govuk-heading-m">Applications</h2>
         
