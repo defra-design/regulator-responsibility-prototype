@@ -35,7 +35,7 @@
                     { text: application.organisation },
                     { text: application.applicationDate },
                     { text: application.type },
-                    { html: '<a href="#" class="govuk-link">View</a>' }
+                    { html: '<a href="/' + version + '/approved-person-applications/approved-person-details?id=' + application.id + '" class="govuk-link">View</a>' }
                 ] %}
                 {% set tableRows = (tableRows.push(row), tableRows) %}
             {% endfor %}

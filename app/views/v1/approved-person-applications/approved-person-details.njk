@@ -1,0 +1,138 @@
+{% extends "layouts/" + version + ".html" %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+        
+        {# Organisation heading #}
+        <h1 class="govuk-heading-xl">{{ application.organisation }}</h1>
+
+        {# Set Companies House HTML #}
+        {% if application.companiesHouseNumber and application.companiesHouseNumber != "" %}
+            {% set companiesHouseHtml = application.companiesHouseNumber + "<br><a href=\"https://find-and-update.company-information.service.gov.uk/company/" + application.companiesHouseNumber + "\" class=\"govuk-link govuk-link--no-visited-state\" target=\"_blank\">View on Companies House register</a>" %}
+        {% else %}
+            {% set companiesHouseHtml = "Not applicable" %}
+        {% endif %}
+
+        {# Organisation details #}
+        {{ govukSummaryList({
+            rows: [
+                {
+                    key: {
+                        text: "Organisation type"
+                    },
+                    value: {
+                        text: application.organisationType
+                    }
+                },
+                {
+                    key: {
+                        text: "Registered address"
+                    },
+                    value: {
+                        text: application.registeredAddress
+                    }
+                },
+                {
+                    key: {
+                        text: "Companies House number"
+                    },
+                    value: {
+                        html: companiesHouseHtml
+                    }
+                },
+                {
+                    key: {
+                        text: "Registered nation"
+                    },
+                    value: {
+                        html: application.registeredNation + "<br><a href=\"#\" class=\"govuk-link govuk-link--no-visited-state\">Transfer to another environmental regulator</a>"
+                    }
+                }
+            ]
+        }) }}
+
+        {# Applications section #}
+        <div class="govuk-!-margin-top-6">
+            <h2 class="govuk-heading-l">Applications</h2>
+
+            <h3 class="govuk-heading-m govuk-!-margin-top-4">{{ application.type }}</h3>
+
+            {# Approved person details box #}
+            <div class="govuk-!-padding-4" style="background-color: #f3f2f1; border: 1px solid #b1b4b6;">
+                {{ govukSummaryList({
+                    rows: [
+                        {
+                            key: {
+                                text: "Name"
+                            },
+                            value: {
+                                text: application.name
+                            }
+                        },
+                        {
+                            key: {
+                                text: "Company role"
+                            },
+                            value: {
+                                text: application.companyRole
+                            }
+                        },
+                        {
+                            key: {
+                                text: "Telephone"
+                            },
+                            value: {
+                                text: application.telephone
+                            }
+                        },
+                        {
+                            key: {
+                                text: "Email"
+                            },
+                            value: {
+                                text: application.email
+                            }
+                        }
+                    ]
+                }) }}
+
+                {# Warning box #}
+                {{ govukInsetText({
+                    text: "If you reject the approved person, the organisation will not be able to submit data. It could also result in the deletion of an entire organisation if the request is coming from a CSO with Compliance Schemes in different Nations. Before Rejecting, please check with regulators in all impacted Nations so that they are aware of this application."
+                }) }}
+
+                {# Action buttons #}
+                <form class="form" method="post" action="/{{ version }}/approved-person-applications/approved-person-details?id={{ application.id }}">
+                    <input type="hidden" name="id" value="{{ application.id }}">
+                    <div class="govuk-button-group">
+                        {{ govukButton({
+                            text: "Accept",
+                            classes: "govuk-button--primary",
+                            name: "action",
+                            value: "accept"
+                        }) }}
+                        {{ govukButton({
+                            text: "Reject",
+                            classes: "govuk-button--warning",
+                            name: "action",
+                            value: "reject"
+                        }) }}
+                    </div>
+                </form>
+            </div>
+
+            {# Go back link #}
+            <p class="govuk-body govuk-!-margin-top-4">
+                <a href="/{{ version }}/approved-person-applications/approved-person-submissions" class="govuk-link govuk-link--no-visited-state">Go back to all applications</a>
+            </p>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -531,4 +531,45 @@ router.get('/approved-person-applications/approved-person-submissions-clear', fu
   res.redirect('/v1/approved-person-applications/approved-person-submissions');
 });
 
+/**
+ * GET route for approved person application details
+ * Loads specific application data based on ID from query parameter
+ */
+router.get('/approved-person-applications/approved-person-details', function (req, res) {
+  // Get application ID from query parameter
+  const applicationId = req.query.id;
+  
+  // Load all applications data
+  const dataPath = path.join(__dirname, '../../data/approved-person-applications.json');
+  const allApplications = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+  
+  // Find the specific application
+  const application = allApplications.find(app => app.id === applicationId);
+  
+  if (!application) {
+    // If application not found, redirect back to list
+    return res.redirect('/v1/approved-person-applications/approved-person-submissions');
+  }
+  
+  // Pass application data to template
+  res.render('v1/approved-person-applications/approved-person-details', {
+    application: application
+  });
+});
+
+/**
+ * POST route for approved person application actions (Accept/Reject)
+ */
+router.post('/approved-person-applications/approved-person-details', function (req, res) {
+  const action = req.body.action; // 'accept' or 'reject'
+  const applicationId = req.query.id || req.body.id;
+  
+  // Store action in session for success messages
+  req.session.data['lastAction'] = action;
+  req.session.data['lastApplicationId'] = applicationId;
+  
+  // Redirect back to list with success message
+  res.redirect('/v1/approved-person-applications/approved-person-submissions');
+});
+
 module.exports = router
