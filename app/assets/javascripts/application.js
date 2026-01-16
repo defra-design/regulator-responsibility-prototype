@@ -90,22 +90,56 @@ window.GOVUKPrototypeKit.documentReady(() => {
   }
 
   // --------------------------------------------
-  // Scroll Position Management
-  // REUSABLE: Works on any page with forms
-  // Saves scroll position before form submit and restores it after page reload
+  // Scroll Position Management for Filter Forms
+  // Only applies to filter interactions (forms containing filter elements)
+  // Saves scroll position before filter form submit and restores it after page reload
   // --------------------------------------------
+  
+  // Helper function to check if a form is a filter form
+  function isFilterForm(form) {
+    // Check for filter-specific indicators:
+    // 1. Form with id="filter-form"
+    // 2. Form containing button with id="apply-filters"
+    // 3. Form within an element with class "regulator-filter"
+    return form.id === 'filter-form' ||
+           form.querySelector('#apply-filters') !== null ||
+           form.closest('.regulator-filter') !== null;
+  }
+
+  // Only attach scroll saving to filter forms
   const forms = document.querySelectorAll('form');
   forms.forEach(function(form) {
     form.addEventListener('submit', function () {
-      // Save current scroll position to sessionStorage
-      sessionStorage.setItem('scrollPosition', window.scrollY);
+      // Only save scroll position for filter forms
+      // Skip forms with data-scroll-to-top attribute (should scroll to top)
+      if (isFilterForm(form) && !form.hasAttribute('data-scroll-to-top')) {
+        sessionStorage.setItem('filterScrollPosition', window.scrollY);
+        sessionStorage.setItem('scrollFromFilter', 'true');
+      } else {
+        // Clear any saved filter scroll position for non-filter forms
+        sessionStorage.removeItem('filterScrollPosition');
+        sessionStorage.removeItem('scrollFromFilter');
+      }
     });
   });
 
-  // Restore scroll position after page has fully loaded
+  // Restore scroll position after page has fully loaded (only for filter interactions)
   function restoreScrollPosition() {
-    const savedPosition = sessionStorage.getItem('scrollPosition');
-    if (savedPosition !== null) {
+    // Check if page should scroll to top (e.g., accepted state indicator)
+    const shouldScrollToTop = document.querySelector('[data-scroll-to-top-page]');
+    if (shouldScrollToTop) {
+      // Clear any saved scroll position and scroll to top
+      sessionStorage.removeItem('filterScrollPosition');
+      sessionStorage.removeItem('scrollFromFilter');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    // Only restore scroll if it was saved from a filter form
+    const scrollFromFilter = sessionStorage.getItem('scrollFromFilter');
+    const savedPosition = sessionStorage.getItem('filterScrollPosition');
+    
+    if (scrollFromFilter === 'true' && savedPosition !== null) {
       // Use multiple methods to ensure scroll happens after page is fully rendered
       // First try with requestAnimationFrame
       requestAnimationFrame(function() {
@@ -117,7 +151,8 @@ window.GOVUKPrototypeKit.documentReady(() => {
           });
           // Clear the saved position after a short delay to ensure scroll completed
           setTimeout(function() {
-            sessionStorage.removeItem('scrollPosition');
+            sessionStorage.removeItem('filterScrollPosition');
+            sessionStorage.removeItem('scrollFromFilter');
           }, 100);
         }, 0);
       });

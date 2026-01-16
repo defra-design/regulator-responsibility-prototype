@@ -435,8 +435,12 @@ router.get('/manage-account/manage-account', function (req, res) {
  * 4. Delegated only → show only delegated person applications
  * 5. Both types → show all applications (OR logic)
  * 6. Name + Approved → show approved applications matching name (AND logic)
+ * 
+ * Also clears accepted state when returning to list (for demo purposes)
  */
 router.get('/approved-person-applications/approved-person-submissions', function (req, res) {
+  // Clear accepted state when returning to list (for demo purposes)
+  delete req.session.data['justAcceptedApplicationId'];
   // Load applications data from JSON file
   const dataPath = path.join(__dirname, '../../data/approved-person-applications.json');
   const allApplications = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
@@ -551,10 +555,22 @@ router.get('/approved-person-applications/approved-person-details', function (re
     return res.redirect('/v1/approved-person-applications/approved-person-submissions');
   }
   
-  // Pass application data to template
+  // Check if this application was just accepted
+  const justAcceptedId = req.session.data && req.session.data['justAcceptedApplicationId'];
+  const isJustAccepted = justAcceptedId === applicationId;
+  
+  // Pass application data and accepted state to template
   res.render('v1/approved-person-applications/approved-person-details', {
-    application: application
+    application: application,
+    isAccepted: isJustAccepted
   });
+  
+  // Clear the flag after displaying so it doesn't persist on refresh
+  // But keep it for the current page load
+  if (isJustAccepted) {
+    // Don't delete immediately - let it persist for this page view
+    // It will be cleared when user navigates away
+  }
 });
 
 /**
@@ -564,12 +580,18 @@ router.post('/approved-person-applications/approved-person-details', function (r
   const action = req.body.action; // 'accept' or 'reject'
   const applicationId = req.query.id || req.body.id;
   
-  // Store action in session for success messages
-  req.session.data['lastAction'] = action;
-  req.session.data['lastApplicationId'] = applicationId;
-  
-  // Redirect back to list with success message
-  res.redirect('/v1/approved-person-applications/approved-person-submissions');
+  if (action === 'accept') {
+    // Set flag to show accepted state on the details page
+    if (!req.session.data) {
+      req.session.data = {};
+    }
+    req.session.data['justAcceptedApplicationId'] = applicationId;
+    // Redirect back to details page to show success banner and accepted state
+    res.redirect(`/v1/approved-person-applications/approved-person-details?id=${applicationId}`);
+  } else {
+    // For reject, redirect back to list
+    res.redirect('/v1/approved-person-applications/approved-person-submissions');
+  }
 });
 
 module.exports = router
