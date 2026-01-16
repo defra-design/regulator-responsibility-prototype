@@ -75,7 +75,7 @@
                 </div>
                 <div class="govuk-summary-card__content">
                     {{ govukSummaryList({
-                        
+                        classes: "govuk-!-margin-bottom-6",
                         rows: [
                             {
                                 key: {
@@ -113,24 +113,26 @@
                     }) }}
 
                     {% if not isAccepted %}
-                    {# Warning box #}
-                    {{ govukInsetText({
-                        text: "If you reject the approved person, the organisation will not be able to submit data. It could also result in the deletion of an entire organisation if the request is coming from a CSO with Compliance Schemes in different Nations. Before Rejecting, please check with regulators in all impacted Nations so that they are aware of this application."
-                    }) }}
+                        {% if application.type == "Approved person" %}
+                        {{ govukWarningText({
+                            text: "If you reject the approved person, the organisation will not be able to submit data. It could also result in the deletion of an entire organisation if the request is coming from a CSO with Compliance Schemes in different Nations. Before Rejecting, please check with regulators in all impacted Nations so that they are aware of this application.",
+                            iconFallbackText: "Warning"
+                        }) }}
+                        {% endif %}
 
-                    {# Action buttons #}
-                    <form class="form" method="post" action="/{{ version }}/approved-person-applications/approved-person-details?id={{ application.id }}">
-                        <input type="hidden" name="id" value="{{ application.id }}">
-                        <div class="govuk-button-group">
-                            {{ govukButton({
-                                text: "Accept",
-                                classes: "govuk-button--primary",
-                                name: "action",
-                                value: "accept"
-                            }) }}
-                            <a href="/{{ version }}/approved-person-applications/reject-person-details?id={{ application.id }}" class="govuk-button govuk-button--warning">Reject</a>
-                        </div>
-                    </form>
+                        {# Action buttons #}
+                        <form class="form" method="post" action="/{{ version }}/approved-person-applications/approved-person-details?id={{ application.id }}">
+                            <input type="hidden" name="id" value="{{ application.id }}">
+                            <div class="govuk-button-group">
+                                {{ govukButton({
+                                    text: "Accept",
+                                    classes: "govuk-button--primary",
+                                    name: "action",
+                                    value: "accept"
+                                }) }}
+                                <a href="/{{ version }}/approved-person-applications/reject-person-details?id={{ application.id }}" class="govuk-button govuk-button--warning">Reject</a>
+                            </div>
+                        </form>
                     {% endif %}
                 </div>
             </div>
