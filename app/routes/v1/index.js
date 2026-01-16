@@ -506,12 +506,31 @@ router.get('/approved-person-applications/approved-person-submissions', function
     applicationTypes: applicationTypes
   };
   
+  // Check if rejection banner should be shown
+  const showRejectionBanner = req.session.data && req.session.data['showRejectionBanner'];
+  const rejectedPersonName = req.session.data && req.session.data['rejectedPersonName'];
+  const rejectedOrganisationName = req.session.data && req.session.data['rejectedOrganisationName'];
+  
   // Pass data directly to template to avoid session caching issues
+  const version = getVersion(req);
   res.render('v1/approved-person-applications/approved-person-submissions', {
+    version: version,
     applications: filteredApplications,
     totalApplications: allApplications.length,
-    filteredApplicationsCount: filteredApplications.length
+    filteredApplicationsCount: filteredApplications.length,
+    showRejectionBanner: showRejectionBanner,
+    rejectedPersonName: rejectedPersonName,
+    rejectedOrganisationName: rejectedOrganisationName
   });
+  
+  // Clear the banner flag after displaying so it doesn't persist
+  if (showRejectionBanner) {
+    delete req.session.data['showRejectionBanner'];
+    delete req.session.data['rejectedPersonName'];
+    delete req.session.data['rejectedOrganisationName'];
+    delete req.session.data['rejectedApplicationId'];
+    delete req.session.data['rejectionReason'];
+  }
 });
 
 /**
@@ -574,10 +593,11 @@ router.get('/approved-person-applications/approved-person-details', function (re
 });
 
 /**
- * POST route for approved person application actions (Accept/Reject)
+ * POST route for approved person application actions (Accept only)
+ * Reject action is now handled via separate reject-person-details page
  */
 router.post('/approved-person-applications/approved-person-details', function (req, res) {
-  const action = req.body.action; // 'accept' or 'reject'
+  const action = req.body.action; // 'accept'
   const applicationId = req.query.id || req.body.id;
   
   if (action === 'accept') {
@@ -589,9 +609,68 @@ router.post('/approved-person-applications/approved-person-details', function (r
     // Redirect back to details page to show success banner and accepted state
     res.redirect(`/v1/approved-person-applications/approved-person-details?id=${applicationId}`);
   } else {
-    // For reject, redirect back to list
+    // Fallback - should not happen as Reject button is now a link
     res.redirect('/v1/approved-person-applications/approved-person-submissions');
   }
+});
+
+/**
+ * GET route for reject person details page
+ * Shows the form to collect reason for rejection
+ */
+router.get('/approved-person-applications/reject-person-details', function (req, res) {
+  // Get application ID from query parameter
+  const applicationId = req.query.id;
+  
+  // Load all applications data
+  const dataPath = path.join(__dirname, '../../data/approved-person-applications.json');
+  const allApplications = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+  
+  // Find the specific application
+  const application = allApplications.find(app => app.id === applicationId);
+  
+  if (!application) {
+    // If application not found, redirect back to list
+    return res.redirect('/v1/approved-person-applications/approved-person-submissions');
+  }
+  
+  // Pass application data to template
+  res.render('v1/approved-person-applications/reject-person-details', {
+    application: application,
+    version: getVersion(req)
+  });
+});
+
+/**
+ * POST route for reject person details form submission
+ * Processes the rejection reason and redirects back to list
+ */
+router.post('/approved-person-applications/reject-person-details', function (req, res) {
+  const applicationId = req.query.id || req.body.id;
+  const reasonForRejection = req.body.reasonForRejection;
+  
+  // Load application data to get the person's name
+  const dataPath = path.join(__dirname, '../../data/approved-person-applications.json');
+  const allApplications = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+  const application = allApplications.find(app => app.id === applicationId);
+  
+  // Store rejection info in session for notification banner
+  if (!req.session.data) {
+    req.session.data = {};
+  }
+  req.session.data['rejectedApplicationId'] = applicationId;
+  req.session.data['rejectedPersonName'] = application ? application.name : '';
+  req.session.data['rejectedOrganisationName'] = application ? application.organisation : '';
+  req.session.data['rejectionReason'] = reasonForRejection;
+  req.session.data['showRejectionBanner'] = true;
+  
+  // In a real application, this would:
+  // 1. Update the application status in the database
+  // 2. Send an email to the applicant with the rejection reason
+  // 3. Log the rejection action
+  
+  // For prototype, just redirect back to list
+  res.redirect('/v1/approved-person-applications/approved-person-submissions');
 });
 
 module.exports = router

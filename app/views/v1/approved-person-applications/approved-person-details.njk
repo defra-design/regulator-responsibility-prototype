@@ -120,12 +120,7 @@
                                 name: "action",
                                 value: "accept"
                             }) }}
-                            {{ govukButton({
-                                text: "Reject",
-                                classes: "govuk-button--warning",
-                                name: "action",
-                                value: "reject"
-                            }) }}
+                            <a href="/{{ version }}/approved-person-applications/reject-person-details?id={{ application.id }}" class="govuk-button govuk-button--warning">Reject</a>
                         </div>
                     </form>
                     {% endif %}
