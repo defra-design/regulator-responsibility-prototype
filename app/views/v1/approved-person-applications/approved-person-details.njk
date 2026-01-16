@@ -12,13 +12,6 @@
         {# Organisation heading #}
         <h1 class="govuk-heading-xl">{{ application.organisation }}</h1>
 
-        {# Set Companies House HTML #}
-        {% if application.companiesHouseNumber and application.companiesHouseNumber != "" %}
-            {% set companiesHouseHtml = application.companiesHouseNumber + "<br><a href=\"https://find-and-update.company-information.service.gov.uk/company/" + application.companiesHouseNumber + "\" class=\"govuk-link govuk-link--no-visited-state\" target=\"_blank\">View on Companies House register</a>" %}
-        {% else %}
-            {% set companiesHouseHtml = "Not applicable" %}
-        {% endif %}
-
         {# Organisation details #}
         {{ govukSummaryList({
             rows: [
@@ -43,7 +36,7 @@
                         text: "Companies House number"
                     },
                     value: {
-                        html: companiesHouseHtml
+                        html: "<a href=\"https://find-and-update.company-information.service.gov.uk/company/" + application.companiesHouseNumber + "\" class=\"govuk-link govuk-link--no-visited-state\" target=\"_blank\">" + application.companiesHouseNumber + "</a>"
                     }
                 },
                 {
@@ -51,7 +44,7 @@
                         text: "Registered nation"
                     },
                     value: {
-                        html: application.registeredNation + "<br><a href=\"#\" class=\"govuk-link govuk-link--no-visited-state\">Transfer to another environmental regulator</a>"
+                        html: application.registeredNation + "<br><a href=\"#\" class=\"govuk-body-s govuk-link govuk-link--no-visited-state\">Transfer to another environmental regulator</a>"
                     }
                 }
             ]
