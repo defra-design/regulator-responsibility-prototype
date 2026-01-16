@@ -12,9 +12,11 @@
         
         {# Success banner #}
         {% if isAccepted %}
+            {% set personType = "an approved person" if application.type == "Approved person" else "a delegated person" %}
             {{ govukNotificationBanner({
                 type: "success",
-                html: '<p class="govuk-notification-banner__heading">' ~ application.name ~ ' is now accepted as an approved person</p>'
+                html: '<p class="govuk-notification-banner__heading">' ~ application.name ~ ' is now ' ~ personType ~ '</p>',
+                titleText: "Application has been approved"
             }) }}
         {% endif %}
         

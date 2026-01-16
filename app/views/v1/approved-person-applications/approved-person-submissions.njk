@@ -13,16 +13,18 @@
 
         {# Rejection success banner #}
         {% if showRejectionBanner and rejectedPersonName %}
+            {% set personTypeText = "an approved person" if rejectedPersonType == "Approved person" else "a delegated person" %}
             {% set html %}
                 <h3 class="govuk-notification-banner__heading">
-                    {{ rejectedPersonName }} has been rejected as an approved person for {{ rejectedOrganisationName }}
+                    {{ rejectedPersonName }} has been rejected as {{ personTypeText }} for {{ rejectedOrganisationName }}
                 </h3>
                 <p class="govuk-body">The organisation cannot submit data. An email has been sent to the applicant with the reason for rejection.</p>
             {% endset %}
 
             {{ govukNotificationBanner({
                 html: html,
-                type: "success"
+                type: "success",
+                titleText: "Application has been rejected"
             }) }}
         {% endif %}
 

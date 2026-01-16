@@ -510,6 +510,7 @@ router.get('/approved-person-applications/approved-person-submissions', function
   const showRejectionBanner = req.session.data && req.session.data['showRejectionBanner'];
   const rejectedPersonName = req.session.data && req.session.data['rejectedPersonName'];
   const rejectedOrganisationName = req.session.data && req.session.data['rejectedOrganisationName'];
+  const rejectedPersonType = req.session.data && req.session.data['rejectedPersonType'];
   
   // Pass data directly to template to avoid session caching issues
   const version = getVersion(req);
@@ -520,7 +521,8 @@ router.get('/approved-person-applications/approved-person-submissions', function
     filteredApplicationsCount: filteredApplications.length,
     showRejectionBanner: showRejectionBanner,
     rejectedPersonName: rejectedPersonName,
-    rejectedOrganisationName: rejectedOrganisationName
+    rejectedOrganisationName: rejectedOrganisationName,
+    rejectedPersonType: rejectedPersonType
   });
   
   // Clear the banner flag after displaying so it doesn't persist
@@ -528,6 +530,7 @@ router.get('/approved-person-applications/approved-person-submissions', function
     delete req.session.data['showRejectionBanner'];
     delete req.session.data['rejectedPersonName'];
     delete req.session.data['rejectedOrganisationName'];
+    delete req.session.data['rejectedPersonType'];
     delete req.session.data['rejectedApplicationId'];
     delete req.session.data['rejectionReason'];
   }
@@ -661,6 +664,7 @@ router.post('/approved-person-applications/reject-person-details', function (req
   req.session.data['rejectedApplicationId'] = applicationId;
   req.session.data['rejectedPersonName'] = application ? application.name : '';
   req.session.data['rejectedOrganisationName'] = application ? application.organisation : '';
+  req.session.data['rejectedPersonType'] = application ? application.type : '';
   req.session.data['rejectionReason'] = reasonForRejection;
   req.session.data['showRejectionBanner'] = true;
   
