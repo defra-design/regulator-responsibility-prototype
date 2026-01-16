@@ -65,8 +65,6 @@
         <div class="govuk-!-margin-top-6">
             <h2 class="govuk-heading-l">Applications</h2>
 
-            <h3 class="govuk-heading-m govuk-!-margin-top-4">{{ application.type }}</h3>
-
             {# Approved person details box #}
             <div class="govuk-summary-card">
                 <div class="govuk-summary-card__title-wrapper" style="display: flex; justify-content: space-between; align-items: center;">
@@ -79,6 +77,14 @@
                     {{ govukSummaryList({
                         
                         rows: [
+                            {
+                                key: {
+                                    text: "Application type"
+                                },
+                                value: {
+                                    text: application.type
+                                }
+                            },
                             {
                                 key: {
                                     text: "Company role"
