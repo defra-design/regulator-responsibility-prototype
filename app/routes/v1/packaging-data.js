@@ -23,6 +23,14 @@ function registerPackagingDataRoutes(router) {
    * Loads submission data from JSON file and applies filters
    */
   router.get('/packaging-data/packaging-data-submissions', function (req, res) {
+    // Get accepted/rejected submission IDs BEFORE clearing (for status override)
+    const justAcceptedId = req.session.data && req.session.data['justAcceptedSubmissionId'];
+    const justRejectedId = req.session.data && req.session.data['justRejectedSubmissionId'];
+    
+    // Clear accepted state when returning to list (so banner doesn't persist)
+    delete req.session.data['justAcceptedSubmissionId'];
+    delete req.session.data['justRejectedSubmissionId'];
+    
     // Load submissions data from JSON file
     const dataPath = path.join(__dirname, '../../data/submissions.json');
     const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
@@ -142,6 +150,27 @@ function registerPackagingDataRoutes(router) {
       
       // Sort newest first (descending)
       return dateB - dateA;
+    });
+    
+    // Override status for accepted/rejected submissions before rendering
+    filteredSubmissions = filteredSubmissions.map(submission => {
+      const matchesAcceptedId = justAcceptedId && (submission.orgId === justAcceptedId || submission.refNumber === justAcceptedId);
+      const matchesRejectedId = justRejectedId && (submission.orgId === justRejectedId || submission.refNumber === justRejectedId);
+      
+      if (matchesAcceptedId) {
+        return {
+          ...submission,
+          packagingStatus: 'Accepted',
+          packagingStatusColour: 'green'
+        };
+      } else if (matchesRejectedId) {
+        return {
+          ...submission,
+          packagingStatus: 'Rejected',
+          packagingStatusColour: 'red'
+        };
+      }
+      return submission;
     });
     
     // Check if any filters are active
@@ -288,6 +317,18 @@ function registerPackagingDataRoutes(router) {
       if (!email && primaryPerson.email) email = primaryPerson.email;
     }
     
+    // Override status if submission was just accepted
+    let packagingStatus = submission.packagingStatus || submission.status;
+    let packagingStatusColour = submission.packagingStatusColour || submission.statusColour || 'blue';
+    
+    if (isAccepted) {
+      packagingStatus = 'Accepted';
+      packagingStatusColour = 'green';
+    } else if (isRejected) {
+      packagingStatus = 'Rejected';
+      packagingStatusColour = 'red';
+    }
+    
     // Prepare submission data for template
     const submissionData = {
       ...submission,
@@ -297,7 +338,9 @@ function registerPackagingDataRoutes(router) {
       submittedBy: submittedBy,
       accountRole: accountRole,
       telephone: telephone,
-      email: email
+      email: email,
+      packagingStatus: packagingStatus,
+      packagingStatusColour: packagingStatusColour
     };
     
     // Pass submission data and status to template
@@ -310,35 +353,83 @@ function registerPackagingDataRoutes(router) {
   });
 
   /**
-   * POST route for packaging data submission actions (Accept/Reject)
-   * Handles form submission from details page
+   * GET route for packaging data accept confirmation page
+   * Shows confirmation form before accepting a submission
    */
-  router.post('/packaging-data/packaging-data-details', function (req, res) {
-    const action = req.body.action; // 'accept' or 'reject'
-    const submissionId = req.query.id || req.body.id;
+  router.get('/packaging-data/packaging-data-accept', function (req, res) {
+    const submissionId = req.query.id;
     
-    if (action === 'accept') {
-      // Set flag to show accepted state on the details page
+    if (!submissionId) {
+      const version = getVersion(req) || 'v1';
+      return res.redirect(`/${version}/packaging-data/packaging-data-submissions`);
+    }
+    
+    // Load submissions data from JSON file
+    const dataPath = path.join(__dirname, '../../data/submissions.json');
+    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    
+    // Find the specific submission by orgId or refNumber
+    const submission = allSubmissions.find(sub => 
+      sub.orgId === submissionId || sub.refNumber === submissionId
+    );
+    
+    if (!submission) {
+      const version = getVersion(req) || 'v1';
+      return res.redirect(`/${version}/packaging-data/packaging-data-submissions`);
+    }
+    
+    res.render('v1/packaging-data/packaging-data-accept', {
+      version: getVersion(req) || 'v1',
+      submission: submission
+    });
+  });
+
+  /**
+   * POST route for packaging data accept confirmation
+   * Handles Yes/No selection from confirmation page
+   */
+  router.post('/packaging-data/packaging-data-accept', function (req, res) {
+    const confirmAccept = req.body.confirmAccept; // 'yes' or 'no'
+    const submissionId = req.query.id || req.body.id;
+    const version = getVersion(req) || 'v1';
+    
+    if (confirmAccept === 'no') {
+      // If No selected, return to details page
+      res.redirect(`/${version}/packaging-data/packaging-data-details?id=${submissionId}`);
+    } else if (confirmAccept === 'yes') {
+      // If Yes selected, set flag and redirect to details page with notification banner
       if (!req.session.data) {
         req.session.data = {};
       }
       req.session.data['justAcceptedSubmissionId'] = submissionId;
-      // Redirect back to details page to show success banner and accepted state
-      const version = getVersion(req) || 'v1';
+      // Redirect to details page to show approval notification banner
       res.redirect(`/${version}/packaging-data/packaging-data-details?id=${submissionId}`);
-    } else if (action === 'reject') {
+    } else {
+      // Fallback - redirect back to details page
+      res.redirect(`/${version}/packaging-data/packaging-data-details?id=${submissionId}`);
+    }
+  });
+
+  /**
+   * POST route for packaging data submission actions (Reject only - Accept now goes to confirmation page)
+   * Handles form submission from details page
+   */
+  router.post('/packaging-data/packaging-data-details', function (req, res) {
+    const action = req.body.action; // 'reject'
+    const submissionId = req.query.id || req.body.id;
+    const version = getVersion(req) || 'v1';
+    
+    if (action === 'reject') {
       // Set flag to show rejected state on the details page
       if (!req.session.data) {
         req.session.data = {};
       }
       req.session.data['justRejectedSubmissionId'] = submissionId;
       // Redirect back to details page to show rejection banner
-      const version = getVersion(req) || 'v1';
       res.redirect(`/${version}/packaging-data/packaging-data-details?id=${submissionId}`);
     } else {
-      // Fallback - redirect back to list
-      const version = getVersion(req) || 'v1';
-      res.redirect(`/${version}/packaging-data/packaging-data-submissions`);
+      // Fallback - redirect back to details page
+      res.redirect(`/${version}/packaging-data/packaging-data-details?id=${submissionId}`);
     }
   });
 }

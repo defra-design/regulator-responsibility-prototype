@@ -14,8 +14,8 @@
         {% if isAccepted %}
             {{ govukNotificationBanner({
                 type: "success",
-                html: '<p class="govuk-notification-banner__heading">' ~ submission.name ~ ' submission has been accepted</p>',
-                titleText: "Submission accepted"
+                html: '<p class="govuk-notification-banner__heading">' ~ submission.name ~ '\'s packaging submission has been approved</p>',
+                titleText: "Submission approved"
             }) }}
         {% endif %}
         
@@ -181,12 +181,9 @@
                 <form class="form" method="post" action="/{{ version }}/packaging-data/packaging-data-details?id={{ submission.refNumber if submission.refNumber else submission.orgId }}">
                     <input type="hidden" name="id" value="{{ submission.refNumber if submission.refNumber else submission.orgId }}">
                     <div class="govuk-button-group">
-                        {{ govukButton({
-                            text: "Accept",
-                            classes: "govuk-button--primary",
-                            name: "action",
-                            value: "accept"
-                        }) }}
+                        <a href="/{{ version }}/packaging-data/packaging-data-accept?id={{ submission.refNumber if submission.refNumber else submission.orgId }}" role="button" draggable="false" class="govuk-button govuk-button--primary">
+                            Accept
+                        </a>
                         {{ govukButton({
                             text: "Reject",
                             classes: "govuk-button--warning",
