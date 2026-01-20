@@ -49,16 +49,19 @@
                     value: {
                         text: submission.orgId
                     }
+                },
+                {
+                    key: {
+                        text: "Packaging data"
+                    },
+                    value: {
+                        html: 'To view a summary of the packaging data and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.'
+                    }
                 }
             ]
         }) }}
 
-        {# Packaging data section #}
-        <div class="govuk-!-margin-top-6">
-            <h2 class="govuk-heading-l">Packaging data</h2>
-            <p class="govuk-body">To view a summary of the packaging data and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.</p>
-        </div>
-
+        <h2 class="govuk-heading-l">Submissions</h2>
         {# Submission details card #}
         <div class="govuk-!-margin-top-6">
             {% set submissionStatus = submission.packagingStatus or submission.status %}
@@ -81,9 +84,9 @@
                 {% endif %}
             {% endset %}
             
-            {% set cardTitle = "Submission details" %}
+            {% set cardTitle = "Submission period" %}
             {% if submissionPeriod %}
-                {% set cardTitle = cardTitle + " - " + submissionPeriod + " submission period" %}
+                {% set cardTitle = cardTitle + " - " + submissionPeriod %}
             {% endif %}
             
             {{ govukSummaryList({
