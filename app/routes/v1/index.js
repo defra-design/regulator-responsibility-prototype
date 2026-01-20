@@ -91,8 +91,8 @@ function handleOrgRegistrationDetails(req, res) {
     
     // If just granted, temporarily override status to "Granted"
     // Otherwise use the original status from the submission data
-    let displayStatus = submission.status || 'Unknown';
-    let displayStatusColour = submission.statusColour || 'blue';
+    let displayStatus = submission.registrationStatus || submission.status || 'Unknown';
+    let displayStatusColour = submission.registrationStatusColour || submission.statusColour || 'blue';
     
     if (isJustGranted) {
       displayStatus = 'Granted';
@@ -675,6 +675,133 @@ router.post('/approved-person-applications/reject-person-details', function (req
   
   // For prototype, just redirect back to list
   res.redirect('/v1/approved-person-applications/approved-person-submissions');
+});
+
+/**
+ * GET route for packaging data submissions
+ * Loads submission data from JSON file and applies filters
+ */
+router.get('/packaging-data/packaging-data-submissions', function (req, res) {
+  // Load submissions data from JSON file
+  const dataPath = path.join(__dirname, '../../data/submissions.json');
+  const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+  
+  // Get filter values from session
+  const organisationName = (req.session.data['organisation-name'] || '').trim().toLowerCase();
+  const organisationId = (req.session.data['organisation-id'] || '').trim();
+  const organisationType = req.session.data['organisation-type'] || [];
+  const submissionStatus = req.session.data['submission-status'] || [];
+  const submissionYear = req.session.data['submission-year'] || [];
+  const submissionPeriod = req.session.data['submission-period'] || [];
+  
+  // Apply filters
+  let filteredSubmissions = allSubmissions.filter(submission => {
+    // Organisation name filter (case-insensitive partial match)
+    if (organisationName && !submission.name.toLowerCase().includes(organisationName)) {
+      return false;
+    }
+    
+    // Organisation ID filter (exact match)
+    if (organisationId && submission.orgId !== organisationId) {
+      return false;
+    }
+    
+    // Organisation type filter
+    if (organisationType.length > 0) {
+      const hasComplianceScheme = organisationType.includes('compliance-scheme') && submission.type.includes('compliance-scheme');
+      const hasDirectProducer = organisationType.includes('direct-producer') && 
+        !submission.type.includes('compliance-scheme') && 
+        (submission.type.includes('large-producer') || submission.type.includes('small-producer'));
+      
+      // If neither type matches, filter out
+      if (!hasComplianceScheme && !hasDirectProducer) {
+        return false;
+      }
+    }
+    
+    // Submission status filter (use packagingStatus)
+    const statusToCheck = submission.packagingStatus || submission.status;
+    if (submissionStatus.length > 0 && !submissionStatus.includes(statusToCheck)) {
+      return false;
+    }
+    
+    // Submission year filter
+    if (submissionYear.length > 0 && !submissionYear.includes(submission.year)) {
+      return false;
+    }
+    
+    // Submission period filter
+    if (submissionPeriod.length > 0 && !submissionPeriod.includes(submission.SubmissionPeriod)) {
+      return false;
+    }
+    
+    return true;
+  });
+  
+  // Sort submissions: pending items first, then by date (newest first)
+  filteredSubmissions.sort((a, b) => {
+    const statusA = (a.packagingStatus || a.status || '').toLowerCase();
+    const statusB = (b.packagingStatus || b.status || '').toLowerCase();
+    
+    // If one is pending and the other isn't, pending comes first
+    if (statusA === 'pending' && statusB !== 'pending') {
+      return -1;
+    }
+    if (statusA !== 'pending' && statusB === 'pending') {
+      return 1;
+    }
+    
+    // If both are pending or both are not pending, sort by date (newest first)
+    // Parse date strings (format: "15 Nov 2025 14:32:00")
+    // Convert to comparable format: "15 Nov 2025" -> Date object
+    const parseDate = (dateStr, timeStr) => {
+      // Format: "15 Nov 2025" + "14:32:00"
+      const dateTimeStr = dateStr + ' ' + timeStr;
+      return new Date(dateTimeStr);
+    };
+    
+    const dateA = parseDate(a.date, a.time);
+    const dateB = parseDate(b.date, b.time);
+    
+    // Sort newest first (descending)
+    return dateB - dateA;
+  });
+  
+  res.render('v1/packaging-data/packaging-data-submissions', {
+    submissions: filteredSubmissions
+  });
+});
+
+/**
+ * POST route for packaging data submissions filter
+ * Handles filter form submission
+ */
+router.post('/packaging-data/packaging-data-submissions', function (req, res) {
+  // Store filter values in session
+  req.session.data['organisation-name'] = req.body['organisation-name'];
+  req.session.data['organisation-id'] = req.body['organisation-id'];
+  req.session.data['organisation-type'] = req.body['organisation-type'];
+  req.session.data['submission-status'] = req.body['submission-status'];
+  req.session.data['submission-year'] = req.body['submission-year'];
+  req.session.data['submission-period'] = req.body['submission-period'];
+  
+  // Redirect back to GET route to display filtered results
+  res.redirect('/v1/packaging-data/packaging-data-submissions');
+});
+
+/**
+ * GET route to clear packaging data submissions filters
+ */
+router.get('/packaging-data/packaging-data-submissions-clear', function (req, res) {
+  // Clear filter values
+  delete req.session.data['organisation-name'];
+  delete req.session.data['organisation-id'];
+  delete req.session.data['organisation-type'];
+  delete req.session.data['submission-status'];
+  delete req.session.data['submission-year'];
+  delete req.session.data['submission-period'];
+  
+  res.redirect('/v1/packaging-data/packaging-data-submissions');
 });
 
 module.exports = router
