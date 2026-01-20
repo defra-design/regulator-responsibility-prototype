@@ -184,12 +184,9 @@
                         <a href="/{{ version }}/packaging-data/packaging-data-accept?id={{ submission.refNumber if submission.refNumber else submission.orgId }}" role="button" draggable="false" class="govuk-button govuk-button--primary">
                             Accept
                         </a>
-                        {{ govukButton({
-                            text: "Reject",
-                            classes: "govuk-button--warning",
-                            name: "action",
-                            value: "reject"
-                        }) }}
+                        <a href="/{{ version }}/packaging-data/packaging-data-reject?id={{ submission.refNumber if submission.refNumber else submission.orgId }}" role="button" draggable="false" class="govuk-button govuk-button--warning">
+                            Reject
+                        </a>
                     </div>
                 </form>
             </div>

@@ -12,6 +12,22 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
+          {# Rejection notification banner #}
+      {% if showRejectionBanner and rejectedSubmissionName %}
+          {% set html %}
+              <h3 class="govuk-notification-banner__heading">
+                  {{ rejectedSubmissionName }}'s packaging data submission has been rejected
+              </h3>
+              <p class="govuk-body">An email has been sent to the organisation with the reason for rejection.</p>
+          {% endset %}
+
+          {{ govukNotificationBanner({
+              html: html,
+              type: "information",
+              titleText: "Submission has been rejected"
+          }) }}
+      {% endif %}
+
       <span class="govuk-caption-xl">{{EnvironmentAgency}}</span>
       <h1 class="govuk-heading-xl">Manage packaging data submissions</h1>
       <p class="govuk-body-m">This list shows the current pending submissions and the actioned submissions for the last 6 months. To view older submissions <a href="#" class="govuk-link govuk-link--no-visited-state"> log in to Power BI</a>. </p>
