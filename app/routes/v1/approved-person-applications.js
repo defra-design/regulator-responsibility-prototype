@@ -42,9 +42,34 @@ function registerApprovedPersonApplicationsRoutes(router) {
   router.get('/approved-person-applications/approved-person-submissions', function (req, res) {
     // Clear accepted state when returning to list (for demo purposes)
     delete req.session.data['justAcceptedApplicationId'];
-    // Load applications data from JSON file
-    const dataPath = path.join(__dirname, '../../data/approved-person-applications.json');
-    const allApplications = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    // Load submissions data from JSON file (now contains merged person data)
+    const dataPath = path.join(__dirname, '../../data/submissions.json');
+    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    
+    // Extract all approved person applications from submissions
+    const allApplications = [];
+    allSubmissions.forEach(submission => {
+      if (submission.persons && submission.persons.length > 0) {
+        submission.persons.forEach(person => {
+          allApplications.push({
+            id: person.id,
+            organisation: submission.name,
+            organisationType: submission.organisationType || submission.typeLabel || 'Companies House Company',
+            registeredAddress: submission.registeredAddress || '',
+            companiesHouseNumber: submission.companiesHouseNumber || '',
+            registeredNation: submission.registeredNation || 'England',
+            applicationDate: person.applicationDate || submission.date || '',
+            type: person.type,
+            name: person.name,
+            companyRole: person.role,
+            telephone: person.telephone,
+            email: person.email,
+            submissionId: submission.orgId,
+            submissionRefNumber: submission.refNumber
+          });
+        });
+      }
+    });
     
     // Get filter values from session
     const organisationName = (req.session.data['organisation-name'] || '').trim();
@@ -166,12 +191,36 @@ function registerApprovedPersonApplicationsRoutes(router) {
     // Get application ID from query parameter
     const applicationId = req.query.id;
     
-    // Load all applications data
-    const dataPath = path.join(__dirname, '../../data/approved-person-applications.json');
-    const allApplications = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    // Load submissions data (now contains merged person data)
+    const dataPath = path.join(__dirname, '../../data/submissions.json');
+    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
     
-    // Find the specific application
-    const application = allApplications.find(app => app.id === applicationId);
+    // Find the submission that contains this person application
+    let application = null;
+    for (const submission of allSubmissions) {
+      if (submission.persons && submission.persons.length > 0) {
+        const person = submission.persons.find(p => p.id === applicationId);
+        if (person) {
+          application = {
+            id: person.id,
+            organisation: submission.name,
+            organisationType: submission.organisationType || submission.typeLabel || 'Companies House Company',
+            registeredAddress: submission.registeredAddress || '',
+            companiesHouseNumber: submission.companiesHouseNumber || '',
+            registeredNation: submission.registeredNation || 'England',
+            applicationDate: person.applicationDate || submission.date || '',
+            type: person.type,
+            name: person.name,
+            companyRole: person.role,
+            telephone: person.telephone,
+            email: person.email,
+            submissionId: submission.orgId,
+            submissionRefNumber: submission.refNumber
+          };
+          break;
+        }
+      }
+    }
     
     if (!application) {
       // If application not found, redirect back to list
@@ -226,12 +275,36 @@ function registerApprovedPersonApplicationsRoutes(router) {
     // Get application ID from query parameter
     const applicationId = req.query.id;
     
-    // Load all applications data
-    const dataPath = path.join(__dirname, '../../data/approved-person-applications.json');
-    const allApplications = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    // Load submissions data (now contains merged person data)
+    const dataPath = path.join(__dirname, '../../data/submissions.json');
+    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
     
-    // Find the specific application
-    const application = allApplications.find(app => app.id === applicationId);
+    // Find the submission that contains this person application
+    let application = null;
+    for (const submission of allSubmissions) {
+      if (submission.persons && submission.persons.length > 0) {
+        const person = submission.persons.find(p => p.id === applicationId);
+        if (person) {
+          application = {
+            id: person.id,
+            organisation: submission.name,
+            organisationType: submission.organisationType || submission.typeLabel || 'Companies House Company',
+            registeredAddress: submission.registeredAddress || '',
+            companiesHouseNumber: submission.companiesHouseNumber || '',
+            registeredNation: submission.registeredNation || 'England',
+            applicationDate: person.applicationDate || submission.date || '',
+            type: person.type,
+            name: person.name,
+            companyRole: person.role,
+            telephone: person.telephone,
+            email: person.email,
+            submissionId: submission.orgId,
+            submissionRefNumber: submission.refNumber
+          };
+          break;
+        }
+      }
+    }
     
     if (!application) {
       // If application not found, redirect back to list
@@ -253,10 +326,26 @@ function registerApprovedPersonApplicationsRoutes(router) {
     const applicationId = req.query.id || req.body.id;
     const reasonForRejection = req.body.reasonForRejection;
     
-    // Load application data to get the person's name
-    const dataPath = path.join(__dirname, '../../data/approved-person-applications.json');
-    const allApplications = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
-    const application = allApplications.find(app => app.id === applicationId);
+    // Load submissions data to get the person's name
+    const dataPath = path.join(__dirname, '../../data/submissions.json');
+    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    
+    // Find the submission that contains this person application
+    let application = null;
+    for (const submission of allSubmissions) {
+      if (submission.persons && submission.persons.length > 0) {
+        const person = submission.persons.find(p => p.id === applicationId);
+        if (person) {
+          application = {
+            id: person.id,
+            organisation: submission.name,
+            type: person.type,
+            name: person.name
+          };
+          break;
+        }
+      }
+    }
     
     // Store rejection info in session for notification banner
     if (!req.session.data) {
