@@ -40,8 +40,25 @@ function registerApprovedPersonApplicationsRoutes(router) {
    * Also clears accepted state when returning to list (for demo purposes)
    */
   router.get('/approved-person-applications/approved-person-submissions', function (req, res) {
+    // Get rejection banner data BEFORE clearing (similar to packaging-data pattern)
+    const showRejectionBanner = req.session.data && req.session.data['showRejectionBanner'] === true;
+    const rejectedPersonName = req.session.data && req.session.data['rejectedPersonName'];
+    const rejectedOrganisationName = req.session.data && req.session.data['rejectedOrganisationName'];
+    const rejectedPersonType = req.session.data && req.session.data['rejectedPersonType'];
+    
     // Clear accepted state when returning to list (for demo purposes)
     delete req.session.data['justAcceptedApplicationId'];
+    
+    // Clear rejection banner flags AFTER reading them (so they're only shown once)
+    if (showRejectionBanner) {
+      delete req.session.data['showRejectionBanner'];
+      delete req.session.data['rejectedPersonName'];
+      delete req.session.data['rejectedOrganisationName'];
+      delete req.session.data['rejectedPersonType'];
+      delete req.session.data['rejectedApplicationId'];
+      delete req.session.data['rejectionReason'];
+    }
+    
     // Load submissions data from JSON file (now contains merged person data)
     const dataPath = path.join(__dirname, '../../data/submissions.json');
     const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
@@ -132,34 +149,18 @@ function registerApprovedPersonApplicationsRoutes(router) {
       applicationTypes: applicationTypes
     };
     
-    // Check if rejection banner should be shown
-    const showRejectionBanner = req.session.data && req.session.data['showRejectionBanner'];
-    const rejectedPersonName = req.session.data && req.session.data['rejectedPersonName'];
-    const rejectedOrganisationName = req.session.data && req.session.data['rejectedOrganisationName'];
-    const rejectedPersonType = req.session.data && req.session.data['rejectedPersonType'];
-    
-    // Pass data directly to template to avoid session caching issues
+    // Pass data directly to template (banner data already read and cleared above)
     const version = getVersion(req);
     res.render('v1/approved-person-applications/approved-person-submissions', {
       version: version,
       applications: filteredApplications,
       totalApplications: allApplications.length,
       filteredApplicationsCount: filteredApplications.length,
-      showRejectionBanner: showRejectionBanner,
-      rejectedPersonName: rejectedPersonName,
-      rejectedOrganisationName: rejectedOrganisationName,
-      rejectedPersonType: rejectedPersonType
+      showRejectionBanner: showRejectionBanner || false,
+      rejectedPersonName: rejectedPersonName || '',
+      rejectedOrganisationName: rejectedOrganisationName || '',
+      rejectedPersonType: rejectedPersonType || ''
     });
-    
-    // Clear the banner flag after displaying so it doesn't persist
-    if (showRejectionBanner) {
-      delete req.session.data['showRejectionBanner'];
-      delete req.session.data['rejectedPersonName'];
-      delete req.session.data['rejectedOrganisationName'];
-      delete req.session.data['rejectedPersonType'];
-      delete req.session.data['rejectedApplicationId'];
-      delete req.session.data['rejectionReason'];
-    }
   });
 
   /**
@@ -351,12 +352,16 @@ function registerApprovedPersonApplicationsRoutes(router) {
     if (!req.session.data) {
       req.session.data = {};
     }
-    req.session.data['rejectedApplicationId'] = applicationId;
-    req.session.data['rejectedPersonName'] = application ? application.name : '';
-    req.session.data['rejectedOrganisationName'] = application ? application.organisation : '';
-    req.session.data['rejectedPersonType'] = application ? application.type : '';
-    req.session.data['rejectionReason'] = reasonForRejection;
-    req.session.data['showRejectionBanner'] = true;
+    
+    // Only set banner data if application was found (otherwise banner won't show due to empty name)
+    if (application && application.name && application.organisation) {
+      req.session.data['rejectedApplicationId'] = applicationId;
+      req.session.data['rejectedPersonName'] = application.name;
+      req.session.data['rejectedOrganisationName'] = application.organisation;
+      req.session.data['rejectedPersonType'] = application.type;
+      req.session.data['rejectionReason'] = reasonForRejection;
+      req.session.data['showRejectionBanner'] = true;
+    }
     
     // In a real application, this would:
     // 1. Update the application status in the database
@@ -364,7 +369,8 @@ function registerApprovedPersonApplicationsRoutes(router) {
     // 3. Log the rejection action
     
     // For prototype, just redirect back to list
-    res.redirect('/v1/approved-person-applications/approved-person-submissions');
+    const version = getVersion(req) || 'v1';
+    res.redirect(`/${version}/approved-person-applications/approved-person-submissions`);
   });
 }
 
