@@ -240,15 +240,45 @@ function main() {
     fs.writeFileSync(configPath, JSON.stringify(config, null, 2), 'utf8');
     modifiedFiles.push('app/config.json');
 
-    // 7. Update routes/index.js
-    console.log('🔧 Updating routes/index.js...');
-    const routesIndexPath = path.join(destRoutesPath, 'index.js');
-    const routerUpdate = updateFileContent(routesIndexPath, {
-      [`setupRouter("/${sourceVersion}")`]: `setupRouter("/${version}")`,
-      [`const version = "${sourceVersion}"`]: `const version = "${version}"`
-    });
-    if (routerUpdate) {
-      modifiedFiles.push(`app/routes/${version}/index.js`);
+    // 7. Update all route files to replace version references
+    console.log('🔧 Updating route files...');
+    const routeFiles = fs.readdirSync(destRoutesPath);
+    let updatedRouteFiles = [];
+    
+    for (const file of routeFiles) {
+      if (file.endsWith('.js')) {
+        const routeFilePath = path.join(destRoutesPath, file);
+        const routeUpdate = updateFileContent(routeFilePath, {
+          // Update setupRouter path
+          [`setupRouter("/${sourceVersion}")`]: `setupRouter("/${version}")`,
+          // Update hardcoded version constants
+          [`const version = "${sourceVersion}"`]: `const version = "${version}"`,
+          [`const version = '${sourceVersion}'`]: `const version = '${version}'`,
+          // Update template paths in render calls
+          [`'${sourceVersion}/`]: `'${version}/`,
+          [`"${sourceVersion}/`]: `"${version}/`,
+          // Update URL paths in redirects and routes
+          [`/${sourceVersion}/`]: `/${version}/`,
+          // Update comment references (specific patterns only)
+          [`// ${sourceVersion.toUpperCase()}`]: `// ${version.toUpperCase()}`,
+          [`* ${sourceVersion.toUpperCase()}`]: `* ${version.toUpperCase()}`,
+          [`# ${sourceVersion.toUpperCase()}`]: `# ${version.toUpperCase()}`,
+          // Update loadSubmissions version parameter
+          [`loadSubmissions(${sourceVersion})`]: `loadSubmissions(${version})`,
+          [`loadSubmissions("${sourceVersion}")`]: `loadSubmissions("${version}")`,
+          [`loadSubmissions('${sourceVersion}')`]: `loadSubmissions('${version}')`
+        });
+        if (routeUpdate) {
+          updatedRouteFiles.push(file);
+        }
+      }
+    }
+    
+    if (updatedRouteFiles.length > 0) {
+      updatedRouteFiles.forEach(file => {
+        modifiedFiles.push(`app/routes/${version}/${file}`);
+      });
+      console.log(`   ✓ Updated ${updatedRouteFiles.length} route file(s): ${updatedRouteFiles.join(', ')}`);
     }
 
     // 8. Update application.scss to import new SCSS
