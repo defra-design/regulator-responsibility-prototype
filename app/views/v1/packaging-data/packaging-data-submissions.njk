@@ -22,23 +22,6 @@
       <div class="govuk-grid-row govuk-!-margin-top-6">
         <div class="govuk-grid-column-full">
 
-          {# FILTER RESULTS INFO #}
-          {% if hasActiveFilters %}
-            <div class="govuk-!-margin-bottom-4">
-              <p class="govuk-body">
-                <strong>{{ filteredCount }}</strong> 
-                {% if filteredCount == 1 %}
-                  submission matches your filters
-                {% else %}
-                  submissions match your filters
-                {% endif %}
-                {% if totalSubmissions %}
-                  (of {{ totalSubmissions }} total)
-                {% endif %}
-              </p>
-            </div>
-          {% endif %}
-
           {# TABLE OF SUBMISSIONS #}
           {% if submissions and submissions.length > 0 %}
 
