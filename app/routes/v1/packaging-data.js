@@ -212,6 +212,135 @@ function registerPackagingDataRoutes(router) {
     const version = getVersion(req) || 'v1';
     res.redirect(`/${version}/packaging-data/packaging-data-submissions`);
   });
+
+  /**
+   * GET route for packaging data submission details
+   * Loads specific submission data based on ID/refNumber from query parameter
+   */
+  router.get('/packaging-data/packaging-data-details', function (req, res) {
+    // Get submission identifier from query parameter (can be orgId or refNumber)
+    const submissionId = req.query.id;
+    
+    if (!submissionId) {
+      // If no ID provided, redirect back to list
+      const version = getVersion(req) || 'v1';
+      return res.redirect(`/${version}/packaging-data/packaging-data-submissions`);
+    }
+    
+    // Load submissions data from JSON file
+    const dataPath = path.join(__dirname, '../../data/submissions.json');
+    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    
+    // Find the specific submission by orgId or refNumber
+    const submission = allSubmissions.find(sub => 
+      sub.orgId === submissionId || sub.refNumber === submissionId
+    );
+    
+    if (!submission) {
+      // If submission not found, redirect back to list
+      const version = getVersion(req) || 'v1';
+      return res.redirect(`/${version}/packaging-data/packaging-data-submissions`);
+    }
+    
+    // Check if this submission was just accepted/rejected (temporary status override)
+    const justAcceptedId = req.session.data && req.session.data['justAcceptedSubmissionId'];
+    const justRejectedId = req.session.data && req.session.data['justRejectedSubmissionId'];
+    const isAccepted = justAcceptedId === submissionId || justAcceptedId === submission.orgId || justAcceptedId === submission.refNumber;
+    const isRejected = justRejectedId === submissionId || justRejectedId === submission.orgId || justRejectedId === submission.refNumber;
+    
+    // Format time from 24-hour to 12-hour format (e.g., "14:32:00" -> "2:32pm")
+    let formattedTime = submission.time || '';
+    if (formattedTime.match(/^\d{2}:\d{2}:\d{2}$/)) {
+      const [hours, minutes] = formattedTime.split(':');
+      const hour24 = parseInt(hours);
+      const hour12 = hour24 % 12 || 12;
+      const ampm = hour24 >= 12 ? 'pm' : 'am';
+      formattedTime = `${hour12}:${minutes}${ampm}`;
+    }
+    
+    // Generate packaging data filename if not present
+    let packagingDataFile = submission.packagingDataFile;
+    if (!packagingDataFile && submission.SubmissionPeriod && submission.year && submission.orgId) {
+      // Format: "2025-January-June-pom123456.csv" or similar
+      const periodFormatted = submission.SubmissionPeriod
+        .replace(/\s+/g, '-')
+        .replace(/to/g, '-')
+        .toLowerCase();
+      packagingDataFile = `${submission.year}-${periodFormatted}-pom${submission.orgId}.csv`;
+    }
+    
+    // Use person data if available (from merged data structure)
+    let submittedBy = submission.submittedBy;
+    let accountRole = submission.accountRole;
+    let telephone = submission.telephone;
+    let email = submission.email;
+    
+    // If persons array exists and has data, use first person as primary contact
+    if (submission.persons && submission.persons.length > 0) {
+      const primaryPerson = submission.persons[0];
+      if (!submittedBy) submittedBy = primaryPerson.name;
+      if (!accountRole) {
+        accountRole = primaryPerson.type === 'Approved person' ? 'Approved Person' : 
+                     primaryPerson.type === 'Delegated person' ? 'Delegated Person' : 
+                     'Approved Person';
+      }
+      if (!telephone && primaryPerson.telephone) telephone = primaryPerson.telephone;
+      if (!email && primaryPerson.email) email = primaryPerson.email;
+    }
+    
+    // Prepare submission data for template
+    const submissionData = {
+      ...submission,
+      formattedTime: formattedTime,
+      submissionDateFormatted: `${formattedTime} on ${submission.date}`,
+      packagingDataFile: packagingDataFile,
+      submittedBy: submittedBy,
+      accountRole: accountRole,
+      telephone: telephone,
+      email: email
+    };
+    
+    // Pass submission data and status to template
+    res.render('v1/packaging-data/packaging-data-details', {
+      version: getVersion(req) || 'v1',
+      submission: submissionData,
+      isAccepted: isAccepted,
+      isRejected: isRejected
+    });
+  });
+
+  /**
+   * POST route for packaging data submission actions (Accept/Reject)
+   * Handles form submission from details page
+   */
+  router.post('/packaging-data/packaging-data-details', function (req, res) {
+    const action = req.body.action; // 'accept' or 'reject'
+    const submissionId = req.query.id || req.body.id;
+    
+    if (action === 'accept') {
+      // Set flag to show accepted state on the details page
+      if (!req.session.data) {
+        req.session.data = {};
+      }
+      req.session.data['justAcceptedSubmissionId'] = submissionId;
+      // Redirect back to details page to show success banner and accepted state
+      const version = getVersion(req) || 'v1';
+      res.redirect(`/${version}/packaging-data/packaging-data-details?id=${submissionId}`);
+    } else if (action === 'reject') {
+      // Set flag to show rejected state on the details page
+      if (!req.session.data) {
+        req.session.data = {};
+      }
+      req.session.data['justRejectedSubmissionId'] = submissionId;
+      // Redirect back to details page to show rejection banner
+      const version = getVersion(req) || 'v1';
+      res.redirect(`/${version}/packaging-data/packaging-data-details?id=${submissionId}`);
+    } else {
+      // Fallback - redirect back to list
+      const version = getVersion(req) || 'v1';
+      res.redirect(`/${version}/packaging-data/packaging-data-submissions`);
+    }
+  });
 }
 
 module.exports = {

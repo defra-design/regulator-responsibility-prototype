@@ -1,0 +1,205 @@
+{% extends "layouts/" + version + ".html" %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkHref = "/" + version + "/packaging-data/packaging-data-submissions" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row" {% if isAccepted or isRejected %}data-scroll-to-top-page="true"{% endif %}>
+    <div class="govuk-grid-column-full">
+        
+        {# Success/Rejection banner #}
+        {% if isAccepted %}
+            {{ govukNotificationBanner({
+                type: "success",
+                html: '<p class="govuk-notification-banner__heading">' ~ submission.name ~ ' submission has been accepted</p>',
+                titleText: "Submission accepted"
+            }) }}
+        {% endif %}
+        
+        {% if isRejected %}
+            {{ govukNotificationBanner({
+                type: "error",
+                html: '<p class="govuk-notification-banner__heading">' ~ submission.name ~ ' submission has been rejected</p>',
+                titleText: "Submission rejected"
+            }) }}
+        {% endif %}
+        
+        {# Organisation heading #}
+        <span class="govuk-caption-xl">Manage packaging data submissions</span>
+        <h1 class="govuk-heading-xl">{{ submission.name }}</h1>
+
+        {# Organisation details #}
+        {{ govukSummaryList({
+            rows: [
+                {
+                    key: {
+                        text: "Organisation type"
+                    },
+                    value: {
+                        text: submission.typeLabel
+                    }
+                },
+                {
+                    key: {
+                        text: "Organisation ID"
+                    },
+                    value: {
+                        text: submission.orgId
+                    }
+                }
+            ]
+        }) }}
+
+        {# Packaging data section #}
+        <div class="govuk-!-margin-top-6">
+            <h2 class="govuk-heading-l">Packaging data</h2>
+            <p class="govuk-body">To view a summary of the packaging data and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.</p>
+        </div>
+
+        {# Submission details card #}
+        <div class="govuk-!-margin-top-6">
+            {% set submissionStatus = submission.packagingStatus or submission.status %}
+            {% set submissionStatusColour = submission.packagingStatusColour or submission.statusColour or 'blue' %}
+            {% set submissionPeriod = submission.SubmissionPeriod %}
+            
+            {% set submissionStatusHtml %}
+                <strong class="govuk-tag govuk-tag--{{ submissionStatusColour }} govuk-!-margin-bottom-1">
+                    {{ submissionStatus }}
+                </strong>
+            {% endset %}
+            
+            {% set submissionDateHtml %}
+                {% if submission.submissionDateFormatted %}
+                    {{ submission.submissionDateFormatted }}
+                {% elif submission.formattedTime %}
+                    {{ submission.formattedTime }} on {{ submission.date }}
+                {% else %}
+                    {{ submission.time }} on {{ submission.date }}
+                {% endif %}
+            {% endset %}
+            
+            {% set cardTitle = "Submission details" %}
+            {% if submissionPeriod %}
+                {% set cardTitle = cardTitle + " - " + submissionPeriod + " submission period" %}
+            {% endif %}
+            
+            {{ govukSummaryList({
+                card: {
+                    title: {
+                        text: cardTitle
+                    }
+                },
+                rows: [
+                    {
+                        key: {
+                            text: "Submission status"
+                        },
+                        value: {
+                            html: submissionStatusHtml | safe
+                        }
+                    },
+                    {
+                        key: {
+                            text: "Time and date of submission"
+                        },
+                        value: {
+                            html: submissionDateHtml
+                        }
+                    },
+                    {
+                        key: {
+                            text: "Submitted by"
+                        },
+                        value: {
+                            html: submission.submittedBy if submission.submittedBy else "User " + submission.orgId
+                        }
+                    },
+                    {
+                        key: {
+                            text: "Account role"
+                        },
+                        value: {
+                            html: submission.accountRole if submission.accountRole else "Approved Person"
+                        }
+                    },
+                    {
+                        key: {
+                            text: "Telephone"
+                        },
+                        value: {
+                            text: submission.telephone if submission.telephone else "Not provided"
+                        }
+                    },
+                    {
+                        key: {
+                            text: "Email"
+                        },
+                        value: {
+                            text: submission.email if submission.email else "Not provided"
+                        }
+                    },
+                    {
+                        key: {
+                            text: "Packaging data"
+                        },
+                        value: {
+                            html: submission.packagingDataFile if submission.packagingDataFile else ""
+                        },
+                        actions: {
+                            items: [
+                                {
+                                    href: "/" + version + "/manage-registration/file-download",
+                                    text: "Download",
+                                    visuallyHiddenText: "packaging data file"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }) }}
+        </div>
+
+        {# Info message for pending submissions #}
+        {% if submissionStatus == "Pending" %}
+            <div class="govuk-!-margin-top-6">
+                {{ govukWarningText({
+                    text: submission.name + " cannot resubmit until this submission has been actioned.",
+                    iconFallbackText: "Warning"
+                }) }}
+            </div>
+        {% endif %}
+
+        {# Action buttons - only show if not already accepted/rejected #}
+        {% if submissionStatus == "Pending" %}
+            <div class="govuk-!-margin-top-6">
+                <form class="form" method="post" action="/{{ version }}/packaging-data/packaging-data-details?id={{ submission.refNumber if submission.refNumber else submission.orgId }}">
+                    <input type="hidden" name="id" value="{{ submission.refNumber if submission.refNumber else submission.orgId }}">
+                    <div class="govuk-button-group">
+                        {{ govukButton({
+                            text: "Accept",
+                            classes: "govuk-button--primary",
+                            name: "action",
+                            value: "accept"
+                        }) }}
+                        {{ govukButton({
+                            text: "Reject",
+                            classes: "govuk-button--warning",
+                            name: "action",
+                            value: "reject"
+                        }) }}
+                    </div>
+                </form>
+            </div>
+        {% endif %}
+
+        {# Go back link #}
+        <p class="govuk-body govuk-!-margin-top-4">
+            <a href="/{{ version }}/packaging-data/packaging-data-submissions" class="govuk-link govuk-link--no-visited-state">Go back to all submissions</a>
+        </p>
+
+    </div>
+</div>
+{% endblock %}
