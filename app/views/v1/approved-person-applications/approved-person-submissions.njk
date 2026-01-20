@@ -49,10 +49,9 @@
             {% set tableRows = [] %}
             {% for application in applications %}
                 {% set row = [
-                    { html: '<b>' + application.organisation + '</b>' },
+                    { html: '<a href="/' + version + '/approved-person-applications/approved-person-details?id=' + application.id + '" class="govuk-link govuk-link--no-visited-state">' + application.organisation + '</a>' },
                     { text: application.applicationDate },
-                    { text: application.type },
-                    { html: '<a href="/' + version + '/approved-person-applications/approved-person-details?id=' + application.id + '" class="govuk-link govuk-link--no-visited-state">View</a>' }
+                    { text: application.type }
                 ] %}
                 {% set tableRows = (tableRows.push(row), tableRows) %}
             {% endfor %}
@@ -70,9 +69,6 @@
                     },
                     {
                         text: "Type"
-                    },
-                    {
-                        text: "Action"
                     }
                 ],
                 rows: tableRows
