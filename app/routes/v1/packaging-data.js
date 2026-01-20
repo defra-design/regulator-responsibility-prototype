@@ -1,0 +1,219 @@
+// ============================================
+// PACKAGING DATA ROUTES
+// ============================================
+// Handles all routes related to packaging data submissions:
+// - Displaying filtered lists of packaging data submissions
+// - Processing filter form submissions
+// - Clearing filters
+// - Sorting submissions (pending first, then by date)
+// ============================================
+
+const fs = require('fs');
+const path = require('path');
+const { getVersion } = require('../../utils/route-utils');
+
+/**
+ * Register all packaging-data routes on the router
+ * 
+ * @param {object} router - Express router instance
+ */
+function registerPackagingDataRoutes(router) {
+  /**
+   * GET route for packaging data submissions
+   * Loads submission data from JSON file and applies filters
+   */
+  router.get('/packaging-data/packaging-data-submissions', function (req, res) {
+    // Load submissions data from JSON file
+    const dataPath = path.join(__dirname, '../../data/submissions.json');
+    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    
+    // Helper to ensure checkbox values are always arrays
+    const ensureArray = (value) => {
+      if (!value) return [];
+      return Array.isArray(value) ? value : [value];
+    };
+    
+    // Get filter values from session
+    const organisationName = (req.session.data['organisation-name'] || '').trim().toLowerCase();
+    const organisationId = (req.session.data['organisation-id'] || '').trim();
+    const organisationType = ensureArray(req.session.data['organisation-type']);
+    const submissionStatus = ensureArray(req.session.data['submission-status']);
+    const submissionYear = ensureArray(req.session.data['submission-year']);
+    const submissionPeriod = ensureArray(req.session.data['submission-period']);
+    
+    // Debug logging
+    console.log('=== PACKAGING DATA FILTER DEBUG ===');
+    console.log('Raw session data:', JSON.stringify({
+      'organisation-name': req.session.data['organisation-name'],
+      'organisation-type': req.session.data['organisation-type'],
+      'submission-status': req.session.data['submission-status'],
+      'submission-year': req.session.data['submission-year'],
+      'submission-period': req.session.data['submission-period']
+    }, null, 2));
+    console.log('Parsed filters:', {
+      organisationName,
+      organisationType: Array.isArray(organisationType) ? organisationType : [organisationType],
+      submissionStatus: Array.isArray(submissionStatus) ? submissionStatus : [submissionStatus],
+      submissionYear: Array.isArray(submissionYear) ? submissionYear : [submissionYear],
+      submissionPeriod: Array.isArray(submissionPeriod) ? submissionPeriod : [submissionPeriod]
+    });
+    console.log('Total submissions:', allSubmissions.length);
+    console.log('Sample submission statuses:', allSubmissions.slice(0, 5).map(s => ({
+      name: s.name,
+      packagingStatus: s.packagingStatus,
+      status: s.status
+    })));
+    
+    // Apply filters
+    let filteredSubmissions = allSubmissions.filter(submission => {
+      // Organisation name filter (case-insensitive partial match)
+      if (organisationName && !submission.name.toLowerCase().includes(organisationName)) {
+        return false;
+      }
+      
+      // Organisation ID filter (exact match)
+      if (organisationId && submission.orgId !== organisationId) {
+        return false;
+      }
+      
+      // Organisation type filter
+      if (organisationType.length > 0) {
+        const hasComplianceScheme = organisationType.includes('compliance-scheme') && submission.type.includes('compliance-scheme');
+        const hasDirectProducer = organisationType.includes('direct-producer') && 
+          !submission.type.includes('compliance-scheme') && 
+          (submission.type.includes('large-producer') || submission.type.includes('small-producer'));
+        
+        // If neither type matches, filter out
+        if (!hasComplianceScheme && !hasDirectProducer) {
+          return false;
+        }
+      }
+      
+      // Submission status filter (use packagingStatus, fallback to status)
+      if (submissionStatus.length > 0) {
+        const statusToCheck = submission.packagingStatus || submission.status;
+        // Check if the submission status matches any of the selected filter statuses
+        const matches = submissionStatus.includes(statusToCheck);
+        if (!matches) {
+          return false;
+        }
+      }
+      
+      // Submission year filter
+      if (submissionYear.length > 0 && !submissionYear.includes(submission.year)) {
+        return false;
+      }
+      
+      // Submission period filter
+      if (submissionPeriod.length > 0 && !submissionPeriod.includes(submission.SubmissionPeriod)) {
+        return false;
+      }
+      
+      return true;
+    });
+    
+    console.log('Filtered submissions count:', filteredSubmissions.length);
+    console.log('=== END DEBUG ===\n');
+    
+    // Sort submissions: pending items first, then by date (newest first)
+    filteredSubmissions.sort((a, b) => {
+      const statusA = (a.packagingStatus || a.status || '').toLowerCase();
+      const statusB = (b.packagingStatus || b.status || '').toLowerCase();
+      
+      // If one is pending and the other isn't, pending comes first
+      if (statusA === 'pending' && statusB !== 'pending') {
+        return -1;
+      }
+      if (statusA !== 'pending' && statusB === 'pending') {
+        return 1;
+      }
+      
+      // If both are pending or both are not pending, sort by date (newest first)
+      // Parse date strings (format: "15 Nov 2025 14:32:00")
+      // Convert to comparable format: "15 Nov 2025" -> Date object
+      const parseDate = (dateStr, timeStr) => {
+        // Format: "15 Nov 2025" + "14:32:00"
+        const dateTimeStr = dateStr + ' ' + timeStr;
+        return new Date(dateTimeStr);
+      };
+      
+      const dateA = parseDate(a.date, a.time);
+      const dateB = parseDate(b.date, b.time);
+      
+      // Sort newest first (descending)
+      return dateB - dateA;
+    });
+    
+    // Check if any filters are active
+    const hasActiveFilters = !!(
+      organisationName ||
+      organisationId ||
+      (Array.isArray(organisationType) && organisationType.length > 0) ||
+      (Array.isArray(submissionStatus) && submissionStatus.length > 0) ||
+      (Array.isArray(submissionYear) && submissionYear.length > 0) ||
+      (Array.isArray(submissionPeriod) && submissionPeriod.length > 0)
+    );
+    
+    res.render('v1/packaging-data/packaging-data-submissions', {
+      submissions: filteredSubmissions,
+      totalSubmissions: allSubmissions.length,
+      filteredCount: filteredSubmissions.length,
+      hasActiveFilters: hasActiveFilters
+    });
+  });
+
+  /**
+   * POST route for packaging data submissions filter
+   * Handles filter form submission
+   * 
+   * Note: The GOV.UK Prototype Kit automatically stores form values in req.session.data
+   * We just need to ensure checkbox arrays are handled correctly, then redirect
+   */
+  router.post('/packaging-data/packaging-data-submissions', function (req, res) {
+    // Ensure checkbox values are always arrays (handle single value or array)
+    const ensureArray = (value) => {
+      if (!value) return [];
+      return Array.isArray(value) ? value : [value];
+    };
+    
+    // Normalize checkbox values to arrays (prototype kit may store single values as strings)
+    // The prototype kit stores form values in req.session.data automatically
+    // We just need to ensure checkboxes are arrays
+    if (req.session.data && req.session.data['organisation-type']) {
+      req.session.data['organisation-type'] = ensureArray(req.session.data['organisation-type']);
+    }
+    if (req.session.data && req.session.data['submission-status']) {
+      req.session.data['submission-status'] = ensureArray(req.session.data['submission-status']);
+    }
+    if (req.session.data && req.session.data['submission-year']) {
+      req.session.data['submission-year'] = ensureArray(req.session.data['submission-year']);
+    }
+    if (req.session.data && req.session.data['submission-period']) {
+      req.session.data['submission-period'] = ensureArray(req.session.data['submission-period']);
+    }
+    
+    // Redirect back to GET route to display filtered results
+    const version = getVersion(req) || 'v1';
+    res.redirect(`/${version}/packaging-data/packaging-data-submissions`);
+  });
+
+  /**
+   * GET route to clear packaging data submissions filters
+   */
+  router.get('/packaging-data/packaging-data-submissions-clear', function (req, res) {
+    // Clear filter values
+    delete req.session.data['organisation-name'];
+    delete req.session.data['organisation-id'];
+    delete req.session.data['organisation-type'];
+    delete req.session.data['submission-status'];
+    delete req.session.data['submission-year'];
+    delete req.session.data['submission-period'];
+    
+    const version = getVersion(req) || 'v1';
+    res.redirect(`/${version}/packaging-data/packaging-data-submissions`);
+  });
+}
+
+module.exports = {
+  registerPackagingDataRoutes
+};
