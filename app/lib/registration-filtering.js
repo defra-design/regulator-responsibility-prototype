@@ -211,7 +211,8 @@ function filterRegistrationSubmissions(submissions, filterValues) {
     
     filtered = filtered.filter(submission => {
       // Direct match - submission status must be in selected statuses array
-      return selectedStatusesArray.includes(submission.status)
+      const statusToCheck = submission.registrationStatus || submission.status;
+      return selectedStatusesArray.includes(statusToCheck)
     })
   }
   
