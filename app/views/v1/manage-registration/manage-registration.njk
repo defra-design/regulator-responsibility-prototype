@@ -1,5 +1,5 @@
 {% extends "layouts/" + version + ".html" %}
-{% set EnvironmentAgency = "Environment Agency (EA)" %}
+{% set EnvironmentAgency = "Environment Agency" %}
 
 {% block beforeContent %}
     {% set showBackLink = true %}
@@ -27,26 +27,6 @@
       {# RESULTS SECTION #}
       <div class="govuk-grid-row govuk-!-margin-top-6">
         <div class="govuk-grid-column-full">
-
-          {# COMMENTED OUT - Show active filters - Keep for future use
-        {% set selectedFilters = data['organisation-type'] %}
-        {% if selectedFilters %}
-        <div class="govuk-!-margin-bottom-4">
-          <h2 class="govuk-heading-s">Active filters</h2>
-          <p class="govuk-body">
-            {% if selectedFilters == "compliance-scheme" or (selectedFilters | length and "compliance-scheme" in selectedFilters) %}
-              <strong class="govuk-tag">Compliance Scheme</strong>
-            {% endif %}
-            {% if selectedFilters == "large-producer" or (selectedFilters | length and "large-producer" in selectedFilters) %}
-              <strong class="govuk-tag">Large Producer</strong>
-            {% endif %}
-            {% if selectedFilters == "small-producer" or (selectedFilters | length and "small-producer" in selectedFilters) %}
-              <strong class="govuk-tag">Small Producer</strong>
-            {% endif %}
-          </p>
-        </div>
-        {% endif %}
-        #}
 
           {# TABLE OF SUBMISSIONS #}
           {% if submissions and submissions.length > 0 %}

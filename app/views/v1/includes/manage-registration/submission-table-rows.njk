@@ -6,7 +6,8 @@
 
 {% if submissions and submissions.length > 0 %}
   {% for submission in submissions %}
-    {% set baseUrl = statusUrls[submission.status] or defaultUrl %}
+    {% set registrationStatus = submission.registrationStatus or submission.status %}
+    {% set baseUrl = statusUrls[registrationStatus] or defaultUrl %}
     {% set url = baseUrl + "?ref=" + (
     submission.refNumber | urlencode) %}
 
@@ -26,7 +27,7 @@
       { html: '<div class="">' + submission.orgId + '<br>' + submission.refNumber + '</div>' },
       { html: '<div class="">' + submission.date + ' ' + submission.time + '</div>' },
       { html: '<div class=""> ' + submission.year + '</div>' },
-      { html: '<strong class=" govuk-tag  govuk-tag--' + submission.statusColour + '">' + submission.status + '</strong>' },
+      { html: '<strong class=" govuk-tag  govuk-tag--' + (submission.registrationStatusColour or submission.statusColour) + '">' + (submission.registrationStatus or submission.status) + '</strong>' },
       { html: resubmissionHtml }
     ] %}
     {% set _ = tableRows.push(row) %}
