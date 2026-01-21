@@ -176,11 +176,16 @@
           ]
         }) }}
 
-        <div class="govuk-button-group">
+        <div class="govuk-button-group govuk-!-margin-bottom-0">
           {{ govukButton({
             text: "Apply filters"
           }) }}
-          <a href="/{{ version }}/manage-registration/manage-registration_experiment-clear" class="govuk-link">Clear filters</a>
+          {{ govukButton({
+            text: "Clear filters",
+            href: "/" ~ version ~ "/manage-registration/manage-registration_experiment-clear",
+            classes: "govuk-button--inverse",
+            type: "button"
+          }) }}
         </div>
       </form>
     </div>

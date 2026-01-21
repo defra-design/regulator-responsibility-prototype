@@ -202,12 +202,22 @@
           </fieldset>
         </div>
 
-        <div class="govuk-button-group">
+        <div class="govuk-button-group govuk-!-margin-bottom-0">
           {{ govukButton({
             text: "Apply filters"
           }) }}
-          <a href="#" class="govuk-link">Export</a>
-          <a href="/{{ version }}/packaging-data/packaging-data-submissions-clear" class="govuk-link">Clear filters</a>
+          {{ govukButton({
+            text: "Export",
+            href: "#",
+            classes: "govuk-button--inverse",
+            type: "button"
+          }) }}
+          {{ govukButton({
+            text: "Clear filters",
+            href: "/" ~ version ~ "/packaging-data/packaging-data-submissions-clear",
+            classes: "govuk-button--inverse",
+            type: "button"
+          }) }}
         </div>
       </form>
     </div>
