@@ -91,10 +91,79 @@ function loadSubmissions(version = null) {
     throw new Error('Submissions data must be an array');
   }
   
-  // Cache the loaded data
-  dataCache[cacheKey] = data;
+  // Flatten compliance schemes: expand compliance schemes with largeProducerSubmissions
+  // and smallProducerSubmissions arrays into individual submission entries
+  const flattenedData = [];
   
-  return data;
+  data.forEach(submission => {
+    // Check if this is a compliance scheme with nested submissions
+    if (submission.type && 
+        Array.isArray(submission.type) &&
+        submission.type.includes('compliance-scheme') && 
+        submission.type.length === 1 && // Only "compliance-scheme", not "compliance-scheme" + "large-producer"
+        (submission.largeProducerSubmissions || submission.smallProducerSubmissions)) {
+      
+      // Add large producer submissions
+      if (submission.largeProducerSubmissions && Array.isArray(submission.largeProducerSubmissions)) {
+        submission.largeProducerSubmissions.forEach(largeSub => {
+          // Merge nested submission data with parent scheme data (nested takes precedence)
+          flattenedData.push({
+            ...submission, // Start with parent scheme data
+            ...largeSub,   // Override with nested submission data
+            type: ['compliance-scheme', 'large-producer'],
+            typeLabel: 'Compliance scheme: large producer',
+            // Ensure these fields are set correctly
+            name: largeSub.name || submission.name,
+            orgId: largeSub.orgId || submission.orgId,
+            refNumber: largeSub.refNumber || submission.refNumber,
+            telephone: largeSub.telephone || submission.telephone,
+            email: largeSub.email || submission.email,
+            persons: largeSub.persons || submission.persons || [],
+            // Remove the arrays as they're not needed in flattened structure
+            largeProducerSubmissions: undefined,
+            smallProducerSubmissions: undefined
+          });
+        });
+      }
+      
+      // Add small producer submissions
+      if (submission.smallProducerSubmissions && Array.isArray(submission.smallProducerSubmissions)) {
+        submission.smallProducerSubmissions.forEach(smallSub => {
+          // Merge nested submission data with parent scheme data (nested takes precedence)
+          flattenedData.push({
+            ...submission, // Start with parent scheme data
+            ...smallSub,   // Override with nested submission data
+            type: ['compliance-scheme', 'small-producer'],
+            typeLabel: 'Compliance scheme: small producer',
+            // Ensure these fields are set correctly
+            name: smallSub.name || submission.name,
+            orgId: smallSub.orgId || submission.orgId,
+            refNumber: smallSub.refNumber || submission.refNumber,
+            telephone: smallSub.telephone || submission.telephone,
+            email: smallSub.email || submission.email,
+            persons: smallSub.persons || submission.persons || [],
+            // Remove the arrays as they're not needed in flattened structure
+            largeProducerSubmissions: undefined,
+            smallProducerSubmissions: undefined
+          });
+        });
+      }
+    } else {
+      // Regular submission (direct producer or old-style compliance scheme), add as-is
+      flattenedData.push(submission);
+    }
+  });
+  
+  // Remove undefined fields from flattened data
+  flattenedData.forEach(item => {
+    delete item.largeProducerSubmissions;
+    delete item.smallProducerSubmissions;
+  });
+  
+  // Cache the flattened data
+  dataCache[cacheKey] = flattenedData;
+  
+  return flattenedData;
 }
 
 /**
