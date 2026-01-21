@@ -86,6 +86,14 @@
             {% set submissionRows = [
                 {
                     key: {
+                        text: "Status"
+                    },
+                    value: {
+                        html: '<strong class="govuk-tag govuk-tag--' + submissionStatusColour + '">' + submissionStatus + '</strong>'
+                    }
+                },
+                {
+                    key: {
                         text: "Time and date of submission"
                     },
                     value: {
@@ -197,13 +205,10 @@
                 {% endif %}
             {% endif %}
             
-            {# Submission details card with status badge #}
+            {# Submission details card #}
             <div class="govuk-summary-card">
-                <div class="govuk-summary-card__title-wrapper" style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="govuk-summary-card__title-wrapper">
                     <h2 class="govuk-summary-card__title">{{ cardTitle }}</h2>
-                    <strong class="govuk-tag govuk-tag--{{ submissionStatusColour }}">
-                        {{ submissionStatus | upper }}
-                    </strong>
                 </div>
                 <div class="govuk-summary-card__content">
                     {{ govukSummaryList({

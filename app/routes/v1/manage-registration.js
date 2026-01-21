@@ -106,6 +106,19 @@ function handleOrgRegistrationDetails(req, res) {
       fees.formattedTotalOutstanding = formatCurrency(fees.totalOutstanding);
     }
     
+    // Get telephone from submission or from first person if available
+    let telephone = submission.telephone || null;
+    if (!telephone && submission.persons && submission.persons.length > 0) {
+      telephone = submission.persons[0].telephone || null;
+    }
+    
+    // Generate file names if not present (for demo purposes)
+    const orgIdShort = submission.orgId || submission.refNumber || 'unknown';
+    const submissionPeriodFormatted = (submission.SubmissionPeriod || '')
+      .replace(/\s+/g, '-')
+      .replace(/to/g, '-')
+      .toLowerCase();
+    
     // Ensure all required fields exist with defaults
     const safeSubmission = {
       name: submission.name || 'Unknown',
@@ -120,7 +133,15 @@ function handleOrgRegistrationDetails(req, res) {
       resubmissionStatus: submission.resubmissionStatus || null,
       resubmissionStatusColour: submission.resubmissionStatusColour || null,
       registrationFees: submission.registrationFees || null,
-      email: submission.email || null
+      email: submission.email || null,
+      registeredAddress: submission.registeredAddress || null,
+      companiesHouseNumber: submission.companiesHouseNumber || null,
+      submittedBy: submission.submittedBy || null,
+      accountRole: submission.accountRole || null,
+      telephone: telephone,
+      organisationDetailsFile: submission.organisationDetailsFile || `RegData_${orgIdShort}_${submissionPeriodFormatted}.csv`,
+      brandDetailsFile: submission.brandDetailsFile || `BrandData_${orgIdShort}_${submissionPeriodFormatted}.csv`,
+      partnerDetailsFile: submission.partnerDetailsFile || `PartnerData_${orgIdShort}_${submissionPeriodFormatted}.csv`
     }
     
     // Use unified template for all submissions
