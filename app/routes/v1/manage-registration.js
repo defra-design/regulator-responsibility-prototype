@@ -42,6 +42,12 @@ const allSubmissions = loadSubmissions(version);
  * @param {object} req - Express request object
  * @param {object} res - Express response object
  */
+// Helper function to format currency amounts with commas
+function formatCurrency(amount) {
+  if (typeof amount !== 'number') return amount;
+  return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
 function handleOrgRegistrationDetails(req, res) {
   try {
     const version = getVersion(req)
@@ -78,6 +84,28 @@ function handleOrgRegistrationDetails(req, res) {
       delete req.session.data["justGrantedRef"];
     }
     
+    // Format registration fees amounts if they exist
+    if (submission.registrationFees) {
+      const fees = submission.registrationFees;
+      
+      // Format application fee breakdown
+      if (fees.applicationFee && fees.applicationFee.breakdown) {
+        fees.applicationFee.breakdown.forEach(item => {
+          item.formattedAmount = formatCurrency(item.amount);
+        });
+      }
+      
+      // Format totals
+      if (fees.applicationFee) {
+        fees.applicationFee.formattedTotal = formatCurrency(fees.applicationFee.total);
+      }
+      if (fees.lateFees) {
+        fees.lateFees.formattedTotal = formatCurrency(fees.lateFees.total);
+      }
+      fees.formattedSubTotal = formatCurrency(fees.subTotal);
+      fees.formattedTotalOutstanding = formatCurrency(fees.totalOutstanding);
+    }
+    
     // Ensure all required fields exist with defaults
     const safeSubmission = {
       name: submission.name || 'Unknown',
@@ -90,7 +118,9 @@ function handleOrgRegistrationDetails(req, res) {
       status: displayStatus,
       statusColour: displayStatusColour,
       resubmissionStatus: submission.resubmissionStatus || null,
-      resubmissionStatusColour: submission.resubmissionStatusColour || null
+      resubmissionStatusColour: submission.resubmissionStatusColour || null,
+      registrationFees: submission.registrationFees || null,
+      email: submission.email || null
     }
     
     // Use unified template for all submissions
