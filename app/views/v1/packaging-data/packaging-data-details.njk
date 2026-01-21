@@ -68,12 +68,6 @@
             {% set submissionStatusColour = submission.packagingStatusColour or submission.statusColour or 'blue' %}
             {% set submissionPeriod = submission.SubmissionPeriod %}
             
-            {% set submissionStatusHtml %}
-                <strong class="govuk-tag govuk-tag--{{ submissionStatusColour }} govuk-!-margin-bottom-1">
-                    {{ submissionStatus }}
-                </strong>
-            {% endset %}
-            
             {% set submissionDateHtml %}
                 {% if submission.submissionDateFormatted %}
                     {{ submission.submissionDateFormatted }}
@@ -98,10 +92,10 @@
                 rows: [
                     {
                         key: {
-                            text: "Submission status"
+                            text: "Status"
                         },
                         value: {
-                            html: submissionStatusHtml | safe
+                            html: '<strong class="govuk-tag govuk-tag--' + submissionStatusColour + '">' + submissionStatus + '</strong>'
                         }
                     },
                     {
