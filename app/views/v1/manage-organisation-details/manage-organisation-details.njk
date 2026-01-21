@@ -1,0 +1,246 @@
+{% extends "layouts/" + version + ".html" %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkHref = "/" + version + "/manage-organisation-details/manage-organisation-submissions" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+        
+        {# Page heading #}
+        <span class="govuk-caption-xl">Manage organisation details submissions</span>
+        <h1 class="govuk-heading-xl">{{ submission.name }}</h1>
+
+        {# Organisation details #}
+        {{ govukSummaryList({
+            rows: [
+                {
+                    key: {
+                        text: "Organisation type"
+                    },
+                    value: {
+                        text: submission.typeLabel or "Not provided"
+                    }
+                },
+                {
+                    key: {
+                        text: "Organisation ID"
+                    },
+                    value: {
+                        text: submission.orgId or submission.refNumber or "Not provided"
+                    }
+                },
+                {
+                    key: {
+                        text: "Registered address"
+                    },
+                    value: {
+                        html: submission.registeredAddress if submission.registeredAddress else "Not provided"
+                    }
+                },
+                {
+                    key: {
+                        text: "Companies House number"
+                    },
+                    value: {
+                        text: submission.companiesHouseNumber if submission.companiesHouseNumber else "Not listed"
+                    }
+                },
+                {
+                    key: {
+                        text: "Power BI"
+                    },
+                    value: {
+                        html: 'To view a summary of the organisation details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.'
+                    }
+                }
+            ]
+        }) }}
+
+        {# Submission details card #}
+        <div class="govuk-!-margin-top-6">
+            {% set submissionStatus = submission.status or "Pending" %}
+            {% set submissionStatusColour = submission.statusColour or "blue" %}
+            {% set submissionPeriod = submission.SubmissionPeriod or "" %}
+            
+            {% set submissionDateHtml %}
+                {% if submission.formattedTime %}
+                    {{ submission.formattedTime }} on {{ submission.date }}
+                {% elif submission.time and submission.date %}
+                    {{ submission.time }} on {{ submission.date }}
+                {% elif submission.date %}
+                    {{ submission.date }}
+                {% else %}
+                    Not provided
+                {% endif %}
+            {% endset %}
+            
+            {% set cardTitle = "Submission details" %}
+            {% if submissionPeriod %}
+                {% set cardTitle = cardTitle + " - " + submissionPeriod %}
+            {% endif %}
+            
+            {% set submissionRows = [
+                {
+                    key: {
+                        text: "Time and date of submission"
+                    },
+                    value: {
+                        html: submissionDateHtml
+                    }
+                },
+                {
+                    key: {
+                        text: "Submitted by"
+                    },
+                    value: {
+                        text: submission.submittedBy or "Not provided"
+                    }
+                },
+                {
+                    key: {
+                        text: "Account role"
+                    },
+                    value: {
+                        text: submission.accountRole or "Not provided"
+                    }
+                },
+                {
+                    key: {
+                        text: "Telephone"
+                    },
+                    value: {
+                        text: submission.telephone or "Not provided"
+                    }
+                },
+                {
+                    key: {
+                        text: "Email"
+                    },
+                    value: {
+                        text: submission.email or "Not provided"
+                    }
+                },
+                {
+                    key: {
+                        text: "Declared by"
+                    },
+                    value: {
+                        text: submission.submittedBy or "Not provided"
+                    }
+                }
+            ] %}
+            
+            {# Add file download rows if files exist #}
+            {% if submission.organisationDetailsFile or submission.brandDetailsFile or submission.partnerDetailsFile %}
+                {% if submission.organisationDetailsFile %}
+                    {% set _ = submissionRows.push({
+                        key: {
+                            text: "Organisation details"
+                        },
+                        value: {
+                            html: submission.organisationDetailsFile
+                        },
+                        actions: {
+                            items: [
+                                {
+                                    href: "/" + version + "/manage-registration/file-download?file=organisation-details",
+                                    text: "Download",
+                                    visuallyHiddenText: "organisation details file"
+                                }
+                            ]
+                        }
+                    }) %}
+                {% endif %}
+                
+                {% if submission.brandDetailsFile %}
+                    {% set _ = submissionRows.push({
+                        key: {
+                            text: "Brand details"
+                        },
+                        value: {
+                            html: submission.brandDetailsFile
+                        },
+                        actions: {
+                            items: [
+                                {
+                                    href: "/" + version + "/manage-registration/file-download?file=brand-details",
+                                    text: "Download",
+                                    visuallyHiddenText: "brand details file"
+                                }
+                            ]
+                        }
+                    }) %}
+                {% endif %}
+                
+                {% if submission.partnerDetailsFile %}
+                    {% set _ = submissionRows.push({
+                        key: {
+                            text: "Partner details"
+                        },
+                        value: {
+                            html: submission.partnerDetailsFile
+                        },
+                        actions: {
+                            items: [
+                                {
+                                    href: "/" + version + "/manage-registration/file-download?file=partner-details",
+                                    text: "Download",
+                                    visuallyHiddenText: "partner details file"
+                                }
+                            ]
+                        }
+                    }) %}
+                {% endif %}
+            {% endif %}
+            
+            {# Submission details card with status badge #}
+            <div class="govuk-summary-card">
+                <div class="govuk-summary-card__title-wrapper" style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2 class="govuk-summary-card__title">{{ cardTitle }}</h2>
+                    <strong class="govuk-tag govuk-tag--{{ submissionStatusColour }}">
+                        {{ submissionStatus | upper }}
+                    </strong>
+                </div>
+                <div class="govuk-summary-card__content">
+                    {{ govukSummaryList({
+                        rows: submissionRows
+                    }) }}
+                </div>
+            </div>
+        </div>
+
+        {# Info message for pending submissions #}
+        {% if submissionStatus == "Pending" %}
+            <div class="govuk-!-margin-top-6">
+                {{ govukInsetText({
+                    text: submission.name + " cannot resubmit until this submission has been actioned."
+                }) }}
+            </div>
+        {% endif %}
+
+        {# Action buttons - only show if status is Pending #}
+        {% if submissionStatus == "Pending" %}
+            <div class="govuk-!-margin-top-6">
+                <div class="govuk-button-group">
+                    <a href="/{{ version }}/manage-organisation-details/manage-organisation-details-accept?id={{ submission.refNumber if submission.refNumber else submission.orgId }}" role="button" draggable="false" class="govuk-button govuk-button--primary">
+                        Accept
+                    </a>
+                    <a href="/{{ version }}/manage-organisation-details/manage-organisation-details-reject?id={{ submission.refNumber if submission.refNumber else submission.orgId }}" role="button" draggable="false" class="govuk-button govuk-button--warning">
+                        Reject
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+
+        {# Go back link #}
+        <p class="govuk-body govuk-!-margin-top-4">
+            <a href="/{{ version }}/manage-organisation-details/manage-organisation-submissions" class="govuk-link govuk-link--no-visited-state">Go back to all registrations</a>
+        </p>
+
+    </div>
+</div>
+{% endblock %}

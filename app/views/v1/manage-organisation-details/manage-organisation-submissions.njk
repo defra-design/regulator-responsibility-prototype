@@ -28,7 +28,7 @@
             {# Build table rows #}
             {% set tableRows = [] %}
             {% for submission in submissions %}
-              {% set orgLink = "/" + version + "/manage-organisation-details/org-details?id=" + (submission.refNumber if submission.refNumber else submission.orgId) %}
+              {% set orgLink = "/" + version + "/manage-organisation-details/manage-organisation-details?id=" + (submission.refNumber if submission.refNumber else submission.orgId) %}
               {% set orgTypeHtml %}
                 <a href="{{ orgLink }}" class="govuk-link govuk-link--no-visited-state">{{ submission.name }}</a>
                 {% if submission.typeLabel %}

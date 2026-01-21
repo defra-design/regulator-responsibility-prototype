@@ -231,6 +231,64 @@ function registerManageOrganisationDetailsRoutes(router) {
     
     res.redirect(`/${version}/manage-organisation-details/manage-organisation-submissions`);
   });
+  
+  /**
+   * GET route for organisation details page
+   * Displays detailed information about a specific organisation submission
+   */
+  router.get('/manage-organisation-details/manage-organisation-details', function (req, res) {
+    const version = getVersion(req);
+    const submissionId = req.query.id;
+    
+    if (!submissionId) {
+      return res.redirect(`/${version}/manage-organisation-details/manage-organisation-submissions`);
+    }
+    
+    // Load submissions data
+    const allSubmissions = loadSubmissions(version);
+    
+    // Find the specific submission by orgId or refNumber
+    const submission = allSubmissions.find(sub => 
+      sub.orgId === submissionId || sub.refNumber === submissionId
+    );
+    
+    if (!submission) {
+      // If submission not found, redirect back to list
+      return res.redirect(`/${version}/manage-organisation-details/manage-organisation-submissions`);
+    }
+    
+    // Format time from 24-hour to 12-hour format (e.g., "14:32:00" -> "2:32pm")
+    let formattedTime = submission.time || '';
+    if (formattedTime.match(/^\d{2}:\d{2}:\d{2}$/)) {
+      const [hours, minutes] = formattedTime.split(':');
+      const hour24 = parseInt(hours);
+      const hour12 = hour24 % 12 || 12;
+      const ampm = hour24 >= 12 ? 'pm' : 'am';
+      formattedTime = `${hour12}:${minutes}${ampm}`;
+    }
+    
+    // Generate file names if not present (for demo purposes)
+    const orgIdShort = submission.orgId || submission.refNumber || 'unknown';
+    const submissionPeriodFormatted = (submission.SubmissionPeriod || '')
+      .replace(/\s+/g, '-')
+      .replace(/to/g, '-')
+      .toLowerCase();
+    
+    // Prepare submission data with formatted fields
+    const submissionData = {
+      ...submission,
+      formattedTime: formattedTime,
+      organisationDetailsFile: submission.organisationDetailsFile || `RegData_${orgIdShort}_${submissionPeriodFormatted}.csv`,
+      brandDetailsFile: submission.brandDetailsFile || `BrandData_${orgIdShort}_${submissionPeriodFormatted}.csv`,
+      partnerDetailsFile: submission.partnerDetailsFile || `PartnerData_${orgIdShort}_${submissionPeriodFormatted}.csv`
+    };
+    
+    // Render the template
+    res.render(`${version}/manage-organisation-details/manage-organisation-details`, {
+      version: version,
+      submission: submissionData
+    });
+  });
 }
 
 module.exports = {
