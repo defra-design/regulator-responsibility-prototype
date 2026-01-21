@@ -1,0 +1,99 @@
+{% extends "layouts/" + version + ".html" %}
+{% set EnvironmentAgency = "Environment Agency" %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkText = "Back to home" %}
+    {% set backLinkHref = "/" + version + "/regulator-index" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-xl">{{EnvironmentAgency}}</span>
+      <h1 class="govuk-heading-xl">Manage organisation details submissions</h1>
+      <p class="govuk-body-m">This list shows the current pending submissions and the latest actioned submissions. To view older submissions <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.</p>
+
+      {% include version ~ "/includes/manage-organisation-details/filter.njk" %}
+
+      {# RESULTS SECTION #}
+      <div class="govuk-grid-row govuk-!-margin-top-6">
+        <div class="govuk-grid-column-full">
+
+          {# TABLE OF SUBMISSIONS #}
+          {% if submissions and submissions.length > 0 %}
+
+            {# Build table rows #}
+            {% set tableRows = [] %}
+            {% for submission in submissions %}
+              {% set orgLink = "/" + version + "/manage-organisation-details/org-details?id=" + (submission.refNumber if submission.refNumber else submission.orgId) %}
+              {% set orgTypeHtml %}
+                <a href="{{ orgLink }}" class="govuk-link govuk-link--no-visited-state">{{ submission.name }}</a>
+                {% if submission.typeLabel %}
+                  <p class="govuk-body-s govuk-!-margin-top-1">{{ submission.typeLabel }}</p>
+                {% endif %}
+              {% endset %}
+
+              {% set row = [
+                { html: orgTypeHtml },
+                { text: submission.orgId or submission.refNumber or '' },
+                { text: submission.date + ' ' + submission.time if submission.date and submission.time else (submission.date or submission.time or '') },
+                { text: submission.SubmissionPeriod or '' },
+                { html: '<strong class="govuk-tag govuk-tag--' + (submission.statusColour or 'blue') + '">' + (submission.status or 'PENDING') + '</strong>' }
+              ] %}
+              {% set _ = tableRows.push(row) %}
+            {% endfor %}
+
+            {# Set table caption based on filter status #}
+            {% if hasActiveFilters %}
+              {% set tableCaption = "Filtered organisation submissions:" %}
+            {% else %}
+              {% set tableCaption = "Organisation submissions:" %}
+            {% endif %}
+
+            {{ govukTable({
+              caption: tableCaption,
+              captionClasses: "govuk-visually-hidden",
+              firstCellIsHeader: false,
+              head: [
+                {
+                  text: "Organisation"
+                },
+                {
+                  text: "Organisation ID"
+                },
+                {
+                  text: "Submission date and time"
+                },
+                {
+                  text: "Submission period"
+                },
+                {
+                  text: "Status"
+                }
+              ],
+              rows: tableRows
+            }) }}
+
+            {# Pagination component #}
+            {% if pagination and totalPages > 1 %}
+              {{ govukPagination(pagination) }}
+            {% endif %}
+
+          {% else %}
+
+            <p class="govuk-body">No submissions match your filters.</p>
+            <p class="govuk-body">
+              <a href="/{{ version }}/manage-organisation-details/manage-organisation-submissions-clear" class="govuk-link">Clear filters</a> to see all submissions.
+            </p>
+
+          {% endif %}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+{% endblock %}
