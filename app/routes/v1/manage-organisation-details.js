@@ -1,0 +1,238 @@
+// ============================================
+// MANAGE ORGANISATION DETAILS ROUTES
+// ============================================
+// Handles all routes related to organisation details submissions:
+// - Displaying filtered lists of organisation details submissions
+// - Processing filter form submissions
+// - Clearing filters
+// - Sorting submissions (pending first, then by date)
+// ============================================
+
+const fs = require('fs');
+const path = require('path');
+const { getVersion } = require('../../utils/route-utils');
+const { loadSubmissions } = require("../../data/data-loader");
+
+/**
+ * Register all manage-organisation-details routes on the router
+ * 
+ * @param {object} router - Express router instance
+ */
+function registerManageOrganisationDetailsRoutes(router) {
+  /**
+   * GET route for organisation details submissions
+   * Loads submission data from JSON file and applies filters
+   */
+  router.get('/manage-organisation-details/manage-organisation-submissions', function (req, res) {
+    const version = getVersion(req);
+    
+    // Load submissions data from JSON file (using data-loader which flattens compliance schemes)
+    const allSubmissions = loadSubmissions(version);
+    
+    // Helper to ensure checkbox values are always arrays
+    const ensureArray = (value) => {
+      if (!value) return [];
+      return Array.isArray(value) ? value : [value];
+    };
+    
+    // Get filter values from session
+    const organisationName = (req.session.data['organisation-name'] || '').trim().toLowerCase();
+    const organisationId = (req.session.data['organisation-id'] || '').trim();
+    const organisationType = ensureArray(req.session.data['organisation-type']);
+    const submissionStatus = ensureArray(req.session.data['submission-status']);
+    const submissionYear = ensureArray(req.session.data['submission-year']);
+    const submissionPeriod = ensureArray(req.session.data['submission-period']);
+    
+    // Apply filters
+    let filteredSubmissions = allSubmissions.filter(submission => {
+      // Organisation name filter (case-insensitive partial match)
+      if (organisationName && !submission.name.toLowerCase().includes(organisationName)) {
+        return false;
+      }
+      
+      // Organisation ID filter (exact match)
+      if (organisationId && submission.orgId !== organisationId && submission.refNumber !== organisationId) {
+        return false;
+      }
+      
+      // Organisation type filter
+      if (organisationType.length > 0) {
+        const matchesType = organisationType.some(type => {
+          if (type === 'direct-producer') {
+            return submission.type && 
+                   (submission.type.includes('large-producer') || submission.type.includes('small-producer')) &&
+                   !submission.type.includes('compliance-scheme');
+          }
+          if (type === 'compliance-scheme') {
+            return submission.type && submission.type.includes('compliance-scheme');
+          }
+          return false;
+        });
+        if (!matchesType) {
+          return false;
+        }
+      }
+      
+      // Submission status filter
+      if (submissionStatus.length > 0) {
+        const status = submission.status || 'Pending';
+        if (!submissionStatus.includes(status)) {
+          return false;
+        }
+      }
+      
+      // Submission year filter
+      if (submissionYear.length > 0) {
+        const year = submission.year || '';
+        if (!submissionYear.includes(year)) {
+          return false;
+        }
+      }
+      
+      // Submission period filter
+      if (submissionPeriod.length > 0) {
+        const period = submission.SubmissionPeriod || '';
+        if (!submissionPeriod.includes(period)) {
+          return false;
+        }
+      }
+      
+      return true;
+    });
+    
+    // Sort submissions: Pending first, then by date (newest first)
+    filteredSubmissions.sort((a, b) => {
+      const aStatus = a.status || 'Pending';
+      const bStatus = b.status || 'Pending';
+      
+      // Pending submissions first
+      if (aStatus === 'Pending' && bStatus !== 'Pending') return -1;
+      if (aStatus !== 'Pending' && bStatus === 'Pending') return 1;
+      
+      // Then sort by date (newest first)
+      const aDate = new Date(a.date || 0);
+      const bDate = new Date(b.date || 0);
+      return bDate - aDate;
+    });
+    
+    // Check if any filters are active
+    const hasActiveFilters = !!(
+      organisationName ||
+      organisationId ||
+      organisationType.length > 0 ||
+      submissionStatus.length > 0 ||
+      submissionYear.length > 0 ||
+      submissionPeriod.length > 0
+    );
+    
+    // Pagination setup (24 items per page)
+    const itemsPerPage = 24;
+    const currentPage = parseInt(req.query.page) || 1;
+    const totalPages = Math.ceil(filteredSubmissions.length / itemsPerPage);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const paginatedSubmissions = filteredSubmissions.slice(startIndex, endIndex);
+    
+    // Build pagination object
+    let pagination = null;
+    if (totalPages > 1) {
+      pagination = {
+        previous: currentPage > 1 ? {
+          text: "Previous",
+          href: `/${version}/manage-organisation-details/manage-organisation-submissions?page=${currentPage - 1}`
+        } : null,
+        next: currentPage < totalPages ? {
+          text: "Next",
+          href: `/${version}/manage-organisation-details/manage-organisation-submissions?page=${currentPage + 1}`
+        } : null,
+        items: []
+      };
+      
+      // Add page numbers
+      if (totalPages <= 7) {
+        // Show all pages if 7 or fewer
+        for (let i = 1; i <= totalPages; i++) {
+          pagination.items.push({
+            number: i,
+            current: i === currentPage,
+            href: `/${version}/manage-organisation-details/manage-organisation-submissions?page=${i}`
+          });
+        }
+      } else {
+        // Show first page, current page, and last page with ellipsis
+        pagination.items.push({
+          number: 1,
+          current: currentPage === 1,
+          href: `/${version}/manage-organisation-details/manage-organisation-submissions?page=1`
+        });
+        
+        if (currentPage > 2) {
+          pagination.items.push({ ellipsis: true });
+        }
+        
+        if (currentPage > 1 && currentPage < totalPages) {
+          pagination.items.push({
+            number: currentPage,
+            current: true,
+            href: `/${version}/manage-organisation-details/manage-organisation-submissions?page=${currentPage}`
+          });
+        }
+        
+        if (currentPage < totalPages - 1) {
+          pagination.items.push({ ellipsis: true });
+        }
+        
+        pagination.items.push({
+          number: totalPages,
+          current: currentPage === totalPages,
+          href: `/${version}/manage-organisation-details/manage-organisation-submissions?page=${totalPages}`
+        });
+      }
+    }
+    
+    // Render the template
+    res.render(`${version}/manage-organisation-details/manage-organisation-submissions`, {
+      version: version,
+      submissions: paginatedSubmissions,
+      totalSubmissions: allSubmissions.length,
+      filteredCount: filteredSubmissions.length,
+      hasActiveFilters: hasActiveFilters,
+      pagination: pagination,
+      totalPages: totalPages,
+      data: req.session.data || {}
+    });
+  });
+  
+  /**
+   * POST route for applying filters
+   * Form values are automatically stored in session by GOV.UK Prototype Kit
+   */
+  router.post('/manage-organisation-details/manage-organisation-submissions', function (req, res) {
+    const version = getVersion(req);
+    // Redirect back to GET route - filters are already in session
+    res.redirect(`/${version}/manage-organisation-details/manage-organisation-submissions`);
+  });
+  
+  /**
+   * GET route for clearing filters
+   */
+  router.get('/manage-organisation-details/manage-organisation-submissions-clear', function (req, res) {
+    const version = getVersion(req);
+    
+    // Clear filter-related session data
+    if (req.session.data) {
+      delete req.session.data['organisation-name'];
+      delete req.session.data['organisation-id'];
+      delete req.session.data['organisation-type'];
+      delete req.session.data['submission-status'];
+      delete req.session.data['submission-year'];
+      delete req.session.data['submission-period'];
+    }
+    
+    res.redirect(`/${version}/manage-organisation-details/manage-organisation-submissions`);
+  });
+}
+
+module.exports = {
+  registerManageOrganisationDetailsRoutes
+};
