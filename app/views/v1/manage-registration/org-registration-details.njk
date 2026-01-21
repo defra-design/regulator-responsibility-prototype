@@ -1,7 +1,16 @@
 {% extends "layouts/" + version + ".html" %}
 {% set submissionStatusHtml %}
-<strong class="govuk-tag govuk-tag--{{ submission.statusColour }} govuk-!-margin-bottom-1">
-  {{ submission.status }}</strong><br>21 December 2025 11:25:15{% endset %}
+<strong class="govuk-tag govuk-tag--{{ submission.statusColour }}">
+  {{ submission.status }}</strong>{% endset %}
+{% set submissionDateHtml %}
+  {% if submission.time and submission.date %}
+    {{ submission.time }} on {{ submission.date }}
+  {% elif submission.date %}
+    {{ submission.date }}
+  {% else %}
+    Not provided
+  {% endif %}
+{% endset %}
 {% set resubmissionStatusHtml %}
 <strong class="govuk-tag govuk-tag--{{ submission.resubmissionStatusColour }} govuk-!-margin-bottom-1">
   {{ submission.resubmissionStatus }}</strong><br>21 December 2025 11:25:15{% endset %}
@@ -19,39 +28,84 @@
       <span class="govuk-caption-xl">Manage registration submissions</span>
       <h1 class="govuk-heading-xl">{{ submission.name }}</h1>
 
-      <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Registration type</h3>
-      <p class="govuk-body">{{ submission.typeLabel }}</p>
-
-      <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Organisation ID</h3>
-      <p class="govuk-body">ID: {{ submission.orgId }}</p>
-
-      {{ calloutBox({
-                classes: calloutBoxClass + " govuk-!-margin-top-2 govuk-!-margin-bottom-5",
-                labelClasses: calloutBoxClass + "__label",
-                referenceClasses: calloutBoxClass + "__reference"
-            }) }}
-
-      <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Registered address</h3>
-      <p class="govuk-body">101 High Street <br>
-            Big City<br>
-            Randomshire <br>
-            A12 3BC</p>
-
-      <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Companies House Number</h3>
-      <p class="govuk-body">08519077<br>
-        <a href="https://find-and-update.company-information.service.gov.uk/company/08519077" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>
-      </p>
-
-      <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Power BI</h3>
-      <p class="govuk-body">To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.</p>
+      {# Organisation details #}
+      {{ govukSummaryList({
+          rows: [
+              {
+                  key: {
+                      text: "Registration type"
+                  },
+                  value: {
+                      text: submission.typeLabel or "Not provided"
+                  }
+              },
+              {
+                  key: {
+                      text: "Organisation ID"
+                  },
+                  value: {
+                      text: submission.orgId or "Not provided"
+                  }
+              },
+              {
+                  key: {
+                      text: "Application reference"
+                  },
+                  value: {
+                      text: submission.refNumber or "Not provided"
+                  }
+              },
+              {
+                  key: {
+                      text: "Registered address"
+                  },
+                  value: {
+                      html: submission.registeredAddress if submission.registeredAddress else "Not provided"
+                  }
+              },
+              {
+                  key: {
+                      text: "Companies House number"
+                  },
+                  value: {
+                      html: (submission.companiesHouseNumber if submission.companiesHouseNumber else "Not listed") + ('<br><a href="https://find-and-update.company-information.service.gov.uk/company/' + submission.companiesHouseNumber + '" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>' if submission.companiesHouseNumber else '')
+                  }
+              },
+              {
+                  key: {
+                      text: "Power BI"
+                  },
+                  value: {
+                      html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.'
+                  }
+              }
+          ]
+      }) }}
 
       {% set baseRows = [
   {
     key: {
-      text: "Submission status"
+      text: "Status"
     },
     value: {
       html: submissionStatusHtml | safe
+    },
+    actions: {
+      items: [
+        {
+          href: "#",
+          text: "",
+          visuallyHiddenText: ""
+        }
+      ]
+    }
+  },
+  {
+    key: {
+      text: "Time and date of submission"
+    },
+    value: {
+      html: submissionDateHtml
     },
     actions: {
       items: [
@@ -85,7 +139,7 @@
       text: "Submitted by"
     },
     value: {
-      html: "Sally Smith"
+      html: submission.submittedBy if submission.submittedBy else "Not provided"
     },
     actions: {
       items: [
@@ -102,7 +156,7 @@
       text: "Account role"
     },
     value: {
-      html: "	Approved person"
+      html: submission.accountRole if submission.accountRole else "Not provided"
     },
     actions: {
       items: [
@@ -119,7 +173,7 @@
       text: "Telephone"
     },
     value: {
-      html: "07553 937 831"
+      html: submission.telephone if submission.telephone else "Not provided"
     },
     actions: {
       items: [
@@ -153,7 +207,7 @@
       text: "Declared by"
     },
     value: {
-      html: "Sally Smith"
+      html: submission.submittedBy if submission.submittedBy else "Not provided"
     },
     actions: {
       items: [
@@ -164,59 +218,71 @@
         }
       ]
     }
-  },
-  {
-    key: {
-      text: "Organisation details"
-    },
-    value: {
-      html: "org.details.acme.csv"
-    },
-    actions: {
-      items: [
-        {
-          href: "file-download",
-          text: "Download",
-          visuallyHiddenText: ""
-        }
-      ]
-    }
-  },
-  {
-    key: {
-      text: "Brand details"
-    },
-    value: {
-      html: "brand.details.acme.csv"
-    },
-    actions: {
-      items: [
-        {
-          href: "file-download",
-          text: "Download ",
-          visuallyHiddenText: ""
-        }
-      ]
-    }
-  },
-  {
-    key: {
-      text: "Partner details"
-    },
-    value: {
-      html: "partner.details.acme.csv"
-    },
-    actions: {
-      items: [
-        {
-          href: "file-download",
-          text: "Download ",
-          visuallyHiddenText: ""
-        }
-      ]
-    }
   }
 ] %}
+
+      {# Add file download rows if files exist #}
+      {% if submission.organisationDetailsFile or submission.brandDetailsFile or submission.partnerDetailsFile %}
+        {% if submission.organisationDetailsFile %}
+          {% set _ = baseRows.push({
+            key: {
+              text: "Organisation details"
+            },
+            value: {
+              html: submission.organisationDetailsFile
+            },
+            actions: {
+              items: [
+                {
+                  href: "/" + version + "/manage-registration/file-download?file=organisation-details",
+                  text: "Download",
+                  visuallyHiddenText: "organisation details file"
+                }
+              ]
+            }
+          }) %}
+        {% endif %}
+        
+        {% if submission.brandDetailsFile %}
+          {% set _ = baseRows.push({
+            key: {
+              text: "Brand details"
+            },
+            value: {
+              html: submission.brandDetailsFile
+            },
+            actions: {
+              items: [
+                {
+                  href: "/" + version + "/manage-registration/file-download?file=brand-details",
+                  text: "Download",
+                  visuallyHiddenText: "brand details file"
+                }
+              ]
+            }
+          }) %}
+        {% endif %}
+        
+        {% if submission.partnerDetailsFile %}
+          {% set _ = baseRows.push({
+            key: {
+              text: "Partner details"
+            },
+            value: {
+              html: submission.partnerDetailsFile
+            },
+            actions: {
+              items: [
+                {
+                  href: "/" + version + "/manage-registration/file-download?file=partner-details",
+                  text: "Download",
+                  visuallyHiddenText: "partner details file"
+                }
+              ]
+            }
+          }) %}
+        {% endif %}
+      {% endif %}
 
       {% if submission.resubmissionStatus %}
         {% set summaryRows = [
