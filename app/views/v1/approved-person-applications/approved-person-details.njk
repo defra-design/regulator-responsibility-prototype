@@ -115,8 +115,9 @@
 
                     {% if not isAccepted %}
                         {% if application.type == "Approved person" %}
+                        <p class="govuk-body">An organisation cannot submit data without an approved person.</p>
                         {{ govukWarningText({
-                            text: "If you reject the approved person, the organisation will not be able to submit data. It could also result in the deletion of an entire organisation if the request is coming from a CSO with Compliance Schemes in different Nations. Before Rejecting, please check with regulators in all impacted Nations so that they are aware of this application.",
+                            text: "Sometimes rejecting an approved person can delete the organisation. Check with other nation regulators first.",
                             iconFallbackText: "Warning"
                         }) }}
                         {% endif %}
