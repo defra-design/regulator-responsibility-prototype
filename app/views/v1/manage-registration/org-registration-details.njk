@@ -41,6 +41,22 @@
           }) }}
       {% endif %}
 
+      {# Refusal notification banner #}
+      {% if showRefusalBanner and refusedSubmissionName %}
+          {% set html %}
+              <h3 class="govuk-notification-banner__heading">
+                  {{ refusedSubmissionName }}'s registrationsubmission has been refused
+              </h3>
+              <p class="govuk-body">The organisation has been notified by email.</p>
+          {% endset %}
+
+          {{ govukNotificationBanner({
+              html: html,
+              type: "error",
+              titleText: "Submission has been refused"
+          }) }}
+      {% endif %}
+
       <span class="govuk-caption-xl">Manage registration submissions</span>
       <h1 class="govuk-heading-xl">{{ submission.name }}</h1>
 
@@ -395,7 +411,8 @@
       {% if submission.status !== "Granted" or(submission.status === "Granted" and submission.resubmissionStatus and submission.resubmissionStatus !== "Accepted") %}
         {{ govukButton({
       text: "Refuse registration",
-      classes: "govuk-button--warning"
+      classes: "govuk-button--warning",
+      href: "refuse-reg?ref=" + submission.refNumber
     }) }}
       {% endif %}
     </div>

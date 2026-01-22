@@ -72,7 +72,12 @@ function handleOrgRegistrationDetails(req, res) {
     const justGrantedRef = req.session.data && req.session.data["justGrantedRef"];
     const isJustGranted = justGrantedRef === refNumber;
     
+    // Check if this submission was just refused (temporary status override)
+    const justRefusedRef = req.session.data && req.session.data["justRefusedRef"];
+    const isJustRefused = justRefusedRef === refNumber;
+    
     // If just granted, temporarily override status to "Granted"
+    // If just refused, temporarily override status to "Refused"
     // Otherwise use the original status from the submission data
     let displayStatus = submission.registrationStatus || submission.status || 'Unknown';
     let displayStatusColour = submission.registrationStatusColour || submission.statusColour || 'blue';
@@ -80,15 +85,27 @@ function handleOrgRegistrationDetails(req, res) {
     if (isJustGranted) {
       displayStatus = 'Granted';
       displayStatusColour = 'green';
+    } else if (isJustRefused) {
+      displayStatus = 'Refused';
+      displayStatusColour = 'red';
     }
     
     // Check if we should show the grant notification banner
     const showGrantBanner = isJustGranted;
     const grantedSubmissionName = isJustGranted ? (submission.name || '') : '';
     
-    // Clear the flag after reading it (so banner doesn't persist on refresh)
+    // Check if we should show the refusal notification banner
+    const showRefusalBanner = isJustRefused;
+    const refusedSubmissionName = isJustRefused ? (submission.name || '') : '';
+    const rejectionReason = isJustRefused ? (req.session.data["rejectionReason"] || '') : '';
+    
+    // Clear the flags after reading them (so banners don't persist on refresh)
     if (isJustGranted) {
       delete req.session.data["justGrantedRef"];
+    }
+    if (isJustRefused) {
+      delete req.session.data["justRefusedRef"];
+      delete req.session.data["rejectionReason"];
     }
     
     // Format registration fees amounts if they exist
@@ -156,7 +173,10 @@ function handleOrgRegistrationDetails(req, res) {
       version: version,
       submission: safeSubmission,
       showGrantBanner: showGrantBanner,
-      grantedSubmissionName: grantedSubmissionName
+      grantedSubmissionName: grantedSubmissionName,
+      showRefusalBanner: showRefusalBanner,
+      refusedSubmissionName: refusedSubmissionName,
+      rejectionReason: rejectionReason
     })
   } catch (error) {
     console.error('Error rendering org registration details:', error)
@@ -417,6 +437,71 @@ function registerManageRegistrationRoutes(router) {
       // If no selected, redirect back to the details page
       response.redirect(`/${version}/manage-registration/org-registration-details?ref=${refNumber}`);
     }
+  });
+
+  /**
+   * GET /manage-registration/refuse-reg
+   * 
+   * Displays the refuse registration page.
+   * 
+   * How it works:
+   * 1. Requires a ?ref= parameter to identify which submission to refuse
+   * 2. Renders the refuse-reg.njk template with the ref parameter
+   * 
+   * URL format: /v1/manage-registration/refuse-reg?ref=REF123
+   */
+  router.get('/manage-registration/refuse-reg', (req, res) => {
+    const version = getVersion(req);
+    const refNumber = req.query.ref;
+    
+    if (!refNumber) {
+      // If no ref parameter, redirect back to list
+      return res.redirect(`/${version}/manage-registration/manage-registration`);
+    }
+    
+    res.render(`${version}/manage-registration/refuse-reg`, {
+      version: version,
+      ref: refNumber
+    });
+  });
+
+  /**
+   * POST /manage-registration/refuse-reg
+   * 
+   * Handles the "Refuse registration" form submission.
+   * 
+   * How it works:
+   * 1. Extracts the reference number from query parameter, form body, or referer URL
+   * 2. Gets the rejection reason from the form
+   * 3. Sets a temporary flag in session to show notification banner on details page
+   * 4. Redirects to org-registration-details page where the banner is displayed
+   * 
+   * Flow:
+   * User fills form → Form submits here → Flag set → Redirect to details page
+   * → Details page sees flag → Shows notification banner → Flag cleared
+   * 
+   * Note: This is a prototype - in production, this would actually update the database
+   */
+  router.post("/manage-registration/refuse-reg", function (request, response) {
+    const version = getVersion(request);
+    // Extract ref from query parameter, form body, or referer URL
+    let refNumber = request.query.ref || request.body.ref;
+    if (!refNumber && request.headers.referer) {
+      const match = request.headers.referer.match(/[?&]ref=([^&]+)/);
+      refNumber = match ? match[1] : null;
+    }
+    
+    const rejectionReason = request.body.rejectionReason;
+    
+    // Set flag to show notification banner on the details page
+    if (!request.session.data) {
+      request.session.data = {};
+    }
+    request.session.data["justRefusedRef"] = refNumber;
+    request.session.data["rejectionReason"] = rejectionReason;
+    
+    // Redirect to details page to show refusal notification banner
+    response.redirect(`/${version}/manage-registration/org-registration-details?ref=${refNumber}`);
   });
 }
 
