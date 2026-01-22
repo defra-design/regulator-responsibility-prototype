@@ -11,25 +11,22 @@
 {% block content %}
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        
-        <h1 class="govuk-heading-xl">Reject submission</h1>
-        
-        <p class="govuk-body">We'll use this information in an email to {{ submission.name }} and add it to the submission details.</p>
-        
         <form class="form" method="post" action="/{{ version }}/packaging-data/packaging-data-reject?id={{ submission.refNumber if submission.refNumber else submission.orgId }}">
             <input type="hidden" name="id" value="{{ submission.refNumber if submission.refNumber else submission.orgId }}">
             
-            {# Rejection reason textarea with character count #}
             {{ govukCharacterCount({
                 name: "rejectionReason",
                 id: "rejectionReason",
                 maxlength: 500,
                 label: {
                     text: "Why are you rejecting this submission?",
-                    classes: "govuk-label--m"
+                    classes: "govuk-label--l",
+                    isPageHeading: true
                 },
-                rows: 5
-            }) }}
+                hint: {
+                    html: "We'll use this information in an email to " ~ submission.name ~ " and add it to the submission details."
+                }
+                }) }}
             
             {# Resubmission required radio buttons #}
             {{ govukRadios({
