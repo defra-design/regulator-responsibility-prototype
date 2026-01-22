@@ -26,8 +26,26 @@ function registerManageOrganisationDetailsRoutes(router) {
   router.get('/manage-organisation-details/manage-organisation-submissions', function (req, res) {
     const version = getVersion(req);
     
+    // Get rejected submission ID BEFORE clearing (for status override)
+    const justRejectedId = req.session.data && req.session.data['justRejectedOrganisationDetailsId'];
+    
     // Load submissions data from JSON file (using data-loader which flattens compliance schemes)
     const allSubmissions = loadSubmissions(version);
+    
+    // Get rejected submission name for notification banner (before clearing flag)
+    let rejectedSubmissionName = '';
+    if (justRejectedId) {
+      const rejectedSubmission = allSubmissions.find(sub => 
+        sub.orgId === justRejectedId || sub.refNumber === justRejectedId
+      );
+      if (rejectedSubmission && rejectedSubmission.name) {
+        rejectedSubmissionName = rejectedSubmission.name;
+      }
+    }
+    
+    // Clear rejected state when returning to list (so banner doesn't persist)
+    // But do this AFTER we've read the submission name for the banner
+    delete req.session.data['justRejectedOrganisationDetailsId'];
     
     // Helper to ensure checkbox values are always arrays
     const ensureArray = (value) => {
@@ -199,7 +217,9 @@ function registerManageOrganisationDetailsRoutes(router) {
       hasActiveFilters: hasActiveFilters,
       pagination: pagination,
       totalPages: totalPages,
-      data: req.session.data || {}
+      data: req.session.data || {},
+      showRejectionBanner: !!justRejectedId,
+      rejectedSubmissionName: rejectedSubmissionName
     });
   });
   
@@ -274,20 +294,165 @@ function registerManageOrganisationDetailsRoutes(router) {
       .replace(/to/g, '-')
       .toLowerCase();
     
+    // Check if this submission was just accepted/rejected (temporary status override)
+    const justAcceptedId = req.session.data && req.session.data['justAcceptedOrganisationDetailsId'];
+    const justRejectedId = req.session.data && req.session.data['justRejectedOrganisationDetailsId'];
+    const isAccepted = justAcceptedId === submissionId || justAcceptedId === submission.orgId || justAcceptedId === submission.refNumber;
+    const isRejected = justRejectedId === submissionId || justRejectedId === submission.orgId || justRejectedId === submission.refNumber;
+    
+    // Override status if submission was just accepted/rejected
+    let displayStatus = submission.status || 'Pending';
+    let displayStatusColour = submission.statusColour || 'blue';
+    
+    if (isAccepted) {
+      displayStatus = 'Accepted';
+      displayStatusColour = 'green';
+    } else if (isRejected) {
+      displayStatus = 'Rejected';
+      displayStatusColour = 'red';
+    }
+    
     // Prepare submission data with formatted fields
     const submissionData = {
       ...submission,
+      status: displayStatus,
+      statusColour: displayStatusColour,
       formattedTime: formattedTime,
       organisationDetailsFile: submission.organisationDetailsFile || `RegData_${orgIdShort}_${submissionPeriodFormatted}.csv`,
       brandDetailsFile: submission.brandDetailsFile || `BrandData_${orgIdShort}_${submissionPeriodFormatted}.csv`,
       partnerDetailsFile: submission.partnerDetailsFile || `PartnerData_${orgIdShort}_${submissionPeriodFormatted}.csv`
     };
     
+    // Clear the acceptance flag after displaying (so banner doesn't persist on refresh)
+    // But only if this is the accepted submission
+    if (isAccepted) {
+      delete req.session.data['justAcceptedOrganisationDetailsId'];
+    }
+    
     // Render the template
     res.render(`${version}/manage-organisation-details/manage-organisation-details`, {
       version: version,
-      submission: submissionData
+      submission: submissionData,
+      data: req.session.data || {},
+      showAcceptanceBanner: isAccepted
     });
+  });
+  
+  /**
+   * GET route for organisation details accept confirmation page
+   * Shows confirmation page before accepting a submission
+   */
+  router.get('/manage-organisation-details/manage-organisation-details-accept', function (req, res) {
+    const version = getVersion(req);
+    const submissionId = req.query.id;
+    
+    if (!submissionId) {
+      return res.redirect(`/${version}/manage-organisation-details/manage-organisation-submissions`);
+    }
+    
+    // Load submissions data
+    const allSubmissions = loadSubmissions(version);
+    
+    // Find the specific submission by orgId or refNumber
+    const submission = allSubmissions.find(sub => 
+      sub.orgId === submissionId || sub.refNumber === submissionId
+    );
+    
+    if (!submission) {
+      return res.redirect(`/${version}/manage-organisation-details/manage-organisation-submissions`);
+    }
+    
+    res.render(`${version}/manage-organisation-details/manage-organisation-details-accept`, {
+      version: version,
+      submission: submission
+    });
+  });
+
+  /**
+   * POST route for organisation details accept confirmation
+   * Handles Yes/No selection from confirmation page
+   */
+  router.post('/manage-organisation-details/manage-organisation-details-accept', function (req, res) {
+    const confirmAccept = req.body.confirmAccept; // 'yes' or 'no'
+    const submissionId = req.query.id || req.body.id;
+    const version = getVersion(req);
+    
+    if (confirmAccept === 'no') {
+      // If No selected, return to details page
+      res.redirect(`/${version}/manage-organisation-details/manage-organisation-details?id=${submissionId}`);
+    } else if (confirmAccept === 'yes') {
+      // If Yes selected, set flag and redirect to details page with notification banner
+      if (!req.session.data) {
+        req.session.data = {};
+      }
+      req.session.data['justAcceptedOrganisationDetailsId'] = submissionId;
+      // Redirect to details page to show approval notification banner
+      res.redirect(`/${version}/manage-organisation-details/manage-organisation-details?id=${submissionId}`);
+    } else {
+      // Fallback - redirect back to details page
+      res.redirect(`/${version}/manage-organisation-details/manage-organisation-details?id=${submissionId}`);
+    }
+  });
+
+  /**
+   * GET route for organisation details reject confirmation page
+   * Shows rejection form before rejecting a submission
+   */
+  router.get('/manage-organisation-details/manage-organisation-details-reject', function (req, res) {
+    const version = getVersion(req);
+    const submissionId = req.query.id;
+    
+    if (!submissionId) {
+      return res.redirect(`/${version}/manage-organisation-details/manage-organisation-submissions`);
+    }
+    
+    // Load submissions data
+    const allSubmissions = loadSubmissions(version);
+    
+    // Find the specific submission by orgId or refNumber
+    const submission = allSubmissions.find(sub => 
+      sub.orgId === submissionId || sub.refNumber === submissionId
+    );
+    
+    if (!submission) {
+      return res.redirect(`/${version}/manage-organisation-details/manage-organisation-submissions`);
+    }
+    
+    res.render(`${version}/manage-organisation-details/manage-organisation-details-reject`, {
+      version: version,
+      submission: submission
+    });
+  });
+
+  /**
+   * POST route for organisation details reject confirmation
+   * Handles rejection form submission
+   */
+  router.post('/manage-organisation-details/manage-organisation-details-reject', function (req, res) {
+    const submissionId = req.query.id || req.body.id;
+    const rejectionReason = req.body.rejectionReason;
+    const requireResubmission = req.body.requireResubmission;
+    const version = getVersion(req);
+    
+    // Load submissions data to get submission name for banner
+    const allSubmissions = loadSubmissions(version);
+    const submission = allSubmissions.find(sub => 
+      sub.orgId === submissionId || sub.refNumber === submissionId
+    );
+    
+    // Set flag to show rejected state on the submissions list page
+    if (!req.session.data) {
+      req.session.data = {};
+    }
+    req.session.data['justRejectedOrganisationDetailsId'] = submissionId;
+    
+    // Store rejection reason and resubmission requirement for potential use
+    req.session.data['rejectionReason'] = rejectionReason;
+    req.session.data['requireResubmission'] = requireResubmission;
+    req.session.data['rejectedOrganisationName'] = submission ? submission.name : '';
+    
+    // Redirect to submissions list page to show rejection notification banner
+    res.redirect(`/${version}/manage-organisation-details/manage-organisation-submissions`);
   });
 }
 
