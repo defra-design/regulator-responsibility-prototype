@@ -51,8 +51,8 @@
             
             <div class="govuk-button-group">
                 {{ govukButton({
-                    text: "Continue",
-                    classes: "govuk-button"
+                    text: "Reject submission",
+                    classes: "govuk-button--warning"
                 }) }}
                 
                 <a href="/{{ version }}/packaging-data/packaging-data-details?id={{ submission.refNumber if submission.refNumber else submission.orgId }}" class="govuk-link govuk-link--no-visited-state">Cancel</a>
