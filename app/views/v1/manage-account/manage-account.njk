@@ -32,9 +32,13 @@
     <div class="govuk-grid-column-full">
 
         {% if data['invitationSent'] %}
+            {% set html %}
+                <p class="govuk-notification-banner__heading">You sent an invitation to {{ data['teamMemberEmail'] }}</p>
+                <p class="govuk-body">The organisation has been notified by email.</p>
+            {% endset %}
             {{ govukNotificationBanner({
                 type: "success",
-                text: "You sent an invitation to " + data['teamMemberEmail']
+                html: html
             }) }}
         {% endif %}
 

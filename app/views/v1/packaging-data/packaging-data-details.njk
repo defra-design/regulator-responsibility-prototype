@@ -12,9 +12,13 @@
         
         {# Success/Rejection banner #}
         {% if isAccepted %}
+            {% set html %}
+                <p class="govuk-notification-banner__heading">{{ submission.name }}'s packaging submission has been accepted</p>
+                <p class="govuk-body">The organisation has been notified by email.</p>
+            {% endset %}
             {{ govukNotificationBanner({
                 type: "success",
-                html: '<p class="govuk-notification-banner__heading">' ~ submission.name ~ '\'s packaging submission has been accepted</p>',
+                html: html,
                 titleText: "Submission has been accepted"
             }) }}
         {% endif %}

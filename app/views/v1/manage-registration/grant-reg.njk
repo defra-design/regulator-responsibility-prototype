@@ -1,18 +1,20 @@
 {% extends "layouts/" + version + ".html" %}
 
-
 {% block content %}
 <div class="govuk-grid-row">
-    <div class="govuk-grid-column-full">
+    <div class="govuk-grid-column-two-thirds">
       <span class="govuk-caption-xl">Manage registration submissions</span>
-      <form class="form" action="grant-reg" method="post">
+      <form class="form" action="grant-reg{% if ref %}?ref={{ ref }}{% endif %}" method="post">
+      {% if ref %}
+        <input type="hidden" name="ref" value="{{ ref }}">
+      {% endif %}
       {{ govukRadios({
         name: "grantRegistration",
         fieldset: {
           legend: {
             text: "Are you sure you want to grant this registration?",
             isPageHeading: true,
-            classes: "govuk-fieldset__legend--xl"
+            classes: "govuk-fieldset__legend--l"
           }
         },
         items: [
