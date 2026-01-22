@@ -80,7 +80,14 @@ function handleOrgRegistrationDetails(req, res) {
     if (isJustGranted) {
       displayStatus = 'Granted';
       displayStatusColour = 'green';
-      // Clear the flag after using it (so it only persists for this view)
+    }
+    
+    // Check if we should show the grant notification banner
+    const showGrantBanner = isJustGranted;
+    const grantedSubmissionName = isJustGranted ? (submission.name || '') : '';
+    
+    // Clear the flag after reading it (so banner doesn't persist on refresh)
+    if (isJustGranted) {
       delete req.session.data["justGrantedRef"];
     }
     
@@ -147,7 +154,9 @@ function handleOrgRegistrationDetails(req, res) {
     // Use unified template for all submissions
     res.render(`${version}/manage-registration/org-registration-details`, {
       version: version,
-      submission: safeSubmission
+      submission: safeSubmission,
+      showGrantBanner: showGrantBanner,
+      grantedSubmissionName: grantedSubmissionName
     })
   } catch (error) {
     console.error('Error rendering org registration details:', error)
@@ -345,6 +354,32 @@ function registerManageRegistrationRoutes(router) {
   })
 
   /**
+   * GET /manage-registration/grant-reg
+   * 
+   * Displays the grant registration confirmation page.
+   * 
+   * How it works:
+   * 1. Requires a ?ref= parameter to identify which submission to grant
+   * 2. Renders the grant-reg.njk template with the ref parameter
+   * 
+   * URL format: /v1/manage-registration/grant-reg?ref=REF123
+   */
+  router.get('/manage-registration/grant-reg', (req, res) => {
+    const version = getVersion(req);
+    const refNumber = req.query.ref;
+    
+    if (!refNumber) {
+      // If no ref parameter, redirect back to list
+      return res.redirect(`/${version}/manage-registration/manage-registration`);
+    }
+    
+    res.render(`${version}/manage-registration/grant-reg`, {
+      version: version,
+      ref: refNumber
+    });
+  });
+
+  /**
    * POST /manage-registration/grant-reg
    * 
    * Handles the "Grant registration" form submission from the details page.
@@ -352,33 +387,35 @@ function registerManageRegistrationRoutes(router) {
    * How it works:
    * 1. Extracts the reference number from query parameter or referer URL
    * 2. Checks if user selected "yes" to grant the registration
-   * 3. If yes: Sets a temporary flag in session to show "Granted" status
-   * 4. Redirects back to details page where the flag is used to override status
-   * 5. If no: Redirects back to the submissions list
+   * 3. If yes: Sets a temporary flag in session to show notification banner on details page
+   * 4. Redirects to org-registration-details page where the banner is displayed
+   * 5. If no: Redirects back to the org-registration-details page
    * 
    * Flow:
    * User clicks "Grant" → Form submits here → Flag set → Redirect to details page
-   * → Details page sees flag → Shows "Granted" status → Flag cleared
+   * → Details page sees flag → Shows notification banner → Flag cleared
    * 
    * Note: This is a prototype - in production, this would actually update the database
    */
   router.post("/manage-registration/grant-reg", function (request, response) {
-    // Extract ref from query parameter or referer URL
-    let refNumber = request.query.ref;
+    const version = getVersion(request);
+    // Extract ref from query parameter, form body, or referer URL
+    let refNumber = request.query.ref || request.body.ref;
     if (!refNumber && request.headers.referer) {
       const match = request.headers.referer.match(/[?&]ref=([^&]+)/);
       refNumber = match ? match[1] : null;
     }
     var grantRegistration = request.session.data["grantRegistration"];
     if (grantRegistration == "yes") {
-      // Set flag to temporarily show as granted on the details page
+      // Set flag to show notification banner on the details page
       if (!request.session.data) {
         request.session.data = {};
       }
       request.session.data["justGrantedRef"] = refNumber;
-      response.redirect(`org-registration-details?ref=${refNumber}`);
+      response.redirect(`/${version}/manage-registration/org-registration-details?ref=${refNumber}`);
     } else {
-      response.redirect(`manage-registration`);
+      // If no selected, redirect back to the details page
+      response.redirect(`/${version}/manage-registration/org-registration-details?ref=${refNumber}`);
     }
   });
 }

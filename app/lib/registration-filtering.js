@@ -666,7 +666,26 @@ function handleManageRegistrationGet(req, res, templatePath, routePath, allSubmi
     const pagination = buildPagination(currentPage, totalPages, routePath)
     
     // ============================================
-    // STEP 8: RENDER TEMPLATE
+    // STEP 8: CHECK FOR GRANT NOTIFICATION BANNER
+    // ============================================
+    // Check if a registration was just granted (for notification banner)
+    const justGrantedId = req.session.data && req.session.data['justGrantedSubmissionId'];
+    
+    // Get granted submission name for notification banner (before clearing flag)
+    let grantedSubmissionName = '';
+    if (justGrantedId) {
+      const grantedSubmission = allSubmissions.find(sub => 
+        sub.refNumber === justGrantedId || sub.orgId === justGrantedId
+      );
+      if (grantedSubmission && grantedSubmission.name) {
+        grantedSubmissionName = grantedSubmission.name;
+      }
+      // Clear the flag after reading it (so banner doesn't persist)
+      delete req.session.data['justGrantedSubmissionId'];
+    }
+    
+    // ============================================
+    // STEP 9: RENDER TEMPLATE
     // ============================================
     // Pass all data to template for rendering
     // Template handles formatting and display
@@ -679,7 +698,9 @@ function handleManageRegistrationGet(req, res, templatePath, routePath, allSubmi
       currentPage: currentPage,            // Current page number
       totalPages: totalPages,               // Total number of pages
       totalItems: totalItems,               // Total number of filtered submissions
-      itemsPerPage: itemsPerPage           // Items per page (for display)
+      itemsPerPage: itemsPerPage,          // Items per page (for display)
+      showGrantBanner: !!justGrantedId,    // Whether to show grant notification banner
+      grantedSubmissionName: grantedSubmissionName  // Name for banner display
     })
   } catch (error) {
     // ============================================

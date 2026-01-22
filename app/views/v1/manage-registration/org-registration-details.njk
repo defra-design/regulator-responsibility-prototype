@@ -24,6 +24,23 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
+      
+      {# Grant notification banner #}
+      {% if showGrantBanner and grantedSubmissionName %}
+          {% set html %}
+              <h3 class="govuk-notification-banner__heading">
+                  {{ grantedSubmissionName }}'s submission has been granted
+              </h3>
+              <p class="govuk-body">The organisation has been notified by email.</p>
+          {% endset %}
+
+          {{ govukNotificationBanner({
+              html: html,
+              type: "success",
+              titleText: "Submission has been granted"
+          }) }}
+      {% endif %}
+
       <span class="govuk-caption-xl">Manage registration submissions</span>
       <h1 class="govuk-heading-xl">{{ submission.name }}</h1>
 
