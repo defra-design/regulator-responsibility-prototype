@@ -10,6 +10,22 @@
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
         
+        {# Acceptance notification banner #}
+        {% if showAcceptanceBanner %}
+            {% set html %}
+                <h3 class="govuk-notification-banner__heading">
+                    {{ submission.name }}'s organisation details submission has been accepted
+                </h3>
+                <p class="govuk-body">The organisation has been notified by email.</p>
+            {% endset %}
+
+            {{ govukNotificationBanner({
+                html: html,
+                type: "success",
+                titleText: "Submission has been accepted"
+            }) }}
+        {% endif %}
+        
         {# Page heading #}
         <span class="govuk-caption-xl">Manage organisation details submissions</span>
         <h1 class="govuk-heading-xl">{{ submission.name }}</h1>
@@ -77,8 +93,11 @@
                     Not provided
                 {% endif %}
             {% endset %}
+
+            <h2 class="govuk-heading-m">Submissions</h2>
             
-            {% set cardTitle = "Submission details" %}
+            
+            {% set cardTitle = "Submission period" %}
             {% if submissionPeriod %}
                 {% set cardTitle = cardTitle + " - " + submissionPeriod %}
             {% endif %}
@@ -221,8 +240,9 @@
         {# Info message for pending submissions #}
         {% if submissionStatus == "Pending" %}
             <div class="govuk-!-margin-top-6">
-                {{ govukInsetText({
-                    text: submission.name + " cannot resubmit until this submission has been actioned."
+                {{ govukWarningText({
+                    text: submission.name + " cannot resubmit until this submission has been actioned.",
+                    iconFallbackText: "Warning"
                 }) }}
             </div>
         {% endif %}
@@ -243,7 +263,7 @@
 
         {# Go back link #}
         <p class="govuk-body govuk-!-margin-top-4">
-            <a href="/{{ version }}/manage-organisation-details/manage-organisation-submissions" class="govuk-link govuk-link--no-visited-state">Go back to all registrations</a>
+            <a href="/{{ version }}/manage-organisation-details/manage-organisation-submissions" class="govuk-link govuk-link--no-visited-state">Go back to all submissions</a>
         </p>
 
     </div>
