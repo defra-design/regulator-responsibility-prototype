@@ -40,24 +40,8 @@ function registerApprovedPersonApplicationsRoutes(router) {
    * Also clears accepted state when returning to list (for demo purposes)
    */
   router.get('/approved-person-applications/approved-person-submissions', function (req, res) {
-    // Get rejection banner data BEFORE clearing (similar to packaging-data pattern)
-    const showRejectionBanner = req.session.data && req.session.data['showRejectionBanner'] === true;
-    const rejectedPersonName = req.session.data && req.session.data['rejectedPersonName'];
-    const rejectedOrganisationName = req.session.data && req.session.data['rejectedOrganisationName'];
-    const rejectedPersonType = req.session.data && req.session.data['rejectedPersonType'];
-    
-    // Clear accepted state when returning to list (for demo purposes)
+    // Clear accepted state when returning to list (rejection redirects to details page)
     delete req.session.data['justAcceptedApplicationId'];
-    
-    // Clear rejection banner flags AFTER reading them (so they're only shown once)
-    if (showRejectionBanner) {
-      delete req.session.data['showRejectionBanner'];
-      delete req.session.data['rejectedPersonName'];
-      delete req.session.data['rejectedOrganisationName'];
-      delete req.session.data['rejectedPersonType'];
-      delete req.session.data['rejectedApplicationId'];
-      delete req.session.data['rejectionReason'];
-    }
     
     // Load submissions data from JSON file (now contains merged person data)
     const dataPath = path.join(__dirname, '../../data/submissions.json');
@@ -149,17 +133,12 @@ function registerApprovedPersonApplicationsRoutes(router) {
       applicationTypes: applicationTypes
     };
     
-    // Pass data directly to template (banner data already read and cleared above)
     const version = getVersion(req);
     res.render('v1/approved-person-applications/approved-person-submissions', {
       version: version,
       applications: filteredApplications,
       totalApplications: allApplications.length,
-      filteredApplicationsCount: filteredApplications.length,
-      showRejectionBanner: showRejectionBanner || false,
-      rejectedPersonName: rejectedPersonName || '',
-      rejectedOrganisationName: rejectedOrganisationName || '',
-      rejectedPersonType: rejectedPersonType || ''
+      filteredApplicationsCount: filteredApplications.length
     });
   });
 
@@ -228,22 +207,31 @@ function registerApprovedPersonApplicationsRoutes(router) {
       return res.redirect('/v1/approved-person-applications/approved-person-submissions');
     }
     
-    // Check if this application was just accepted
+    // Check if this application was just accepted or just rejected
     const justAcceptedId = req.session.data && req.session.data['justAcceptedApplicationId'];
+    const justRejectedId = req.session.data && req.session.data['rejectedApplicationId'];
     const isJustAccepted = justAcceptedId === applicationId;
+    const showRejectionBanner = justRejectedId === applicationId && (req.session.data['showRejectionBanner'] === true);
     
-    // Pass application data and accepted state to template
+    // Clear acceptance/rejection flags after displaying (so banners don't persist on refresh)
+    if (isJustAccepted) {
+      delete req.session.data['justAcceptedApplicationId'];
+    }
+    if (showRejectionBanner) {
+      delete req.session.data['showRejectionBanner'];
+      delete req.session.data['rejectedPersonName'];
+      delete req.session.data['rejectedOrganisationName'];
+      delete req.session.data['rejectedPersonType'];
+      delete req.session.data['rejectedApplicationId'];
+      delete req.session.data['rejectionReason'];
+    }
+    
+    // Pass application data and banner state to template
     res.render('v1/approved-person-applications/approved-person-details', {
       application: application,
-      isAccepted: isJustAccepted
+      isAccepted: isJustAccepted,
+      showRejectionBanner: showRejectionBanner
     });
-    
-    // Clear the flag after displaying so it doesn't persist on refresh
-    // But keep it for the current page load
-    if (isJustAccepted) {
-      // Don't delete immediately - let it persist for this page view
-      // It will be cleared when user navigates away
-    }
   });
 
   /**
@@ -368,9 +356,9 @@ function registerApprovedPersonApplicationsRoutes(router) {
     // 2. Send an email to the applicant with the rejection reason
     // 3. Log the rejection action
     
-    // For prototype, just redirect back to list
+    // Redirect to details page to show rejection notification banner
     const version = getVersion(req) || 'v1';
-    res.redirect(`/${version}/approved-person-applications/approved-person-submissions`);
+    res.redirect(`/${version}/approved-person-applications/approved-person-details?id=${applicationId}`);
   });
 }
 

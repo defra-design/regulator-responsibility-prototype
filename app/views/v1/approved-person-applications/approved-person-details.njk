@@ -7,7 +7,7 @@
 {% endblock %}
 
 {% block content %}
-<div class="govuk-grid-row" {% if isAccepted %}data-scroll-to-top-page="true"{% endif %}>
+<div class="govuk-grid-row" {% if isAccepted or showRejectionBanner %}data-scroll-to-top-page="true"{% endif %}>
     <div class="govuk-grid-column-full">
         
         {# Success banner #}
@@ -21,6 +21,22 @@
                 type: "success",
                 html: html,
                 titleText: "Application has been accepted"
+            }) }}
+        {% endif %}
+
+        {# Rejection notification banner #}
+        {% if showRejectionBanner and application.name and application.organisation %}
+            {% set personTypeText = "an approved person" if application.type == "Approved person" else "a delegated person" %}
+            {% set html %}
+                <h3 class="govuk-notification-banner__heading">
+                    {{ application.name }} has been rejected as {{ personTypeText }} for {{ application.organisation }}
+                </h3>
+                <p class="govuk-body">The organisation cannot submit data. An email has been sent to the applicant with the reason for rejection.</p>
+            {% endset %}
+            {{ govukNotificationBanner({
+                html: html,
+                type: "information",
+                titleText: "Application has been rejected"
             }) }}
         {% endif %}
         
@@ -72,52 +88,34 @@
 
             {# Approved person details box #}
             <div class="govuk-summary-card">
-                <div class="govuk-summary-card__title-wrapper" style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="govuk-summary-card__title-wrapper">
                     <h2 class="govuk-summary-card__title">{{ application.name }}</h2>
-                    {% if isAccepted %}
-                        <strong class="govuk-tag govuk-tag--green">Accepted</strong>
-                    {% endif %}
                 </div>
                 <div class="govuk-summary-card__content">
+                    {% set applicationSummaryRows = [] %}
+                    {% if isAccepted %}
+                        {% set _ = applicationSummaryRows.push({
+                            key: { text: "Status" },
+                            value: { html: '<strong class="govuk-tag govuk-tag--green">Accepted</strong>' }
+                        }) %}
+                    {% elif showRejectionBanner %}
+                        {% set _ = applicationSummaryRows.push({
+                            key: { text: "Status" },
+                            value: { html: '<strong class="govuk-tag govuk-tag--red">Rejected</strong>' }
+                        }) %}
+                    {% endif %}
+                    {% set _ = applicationSummaryRows.push(
+                        { key: { text: "Application type" }, value: { text: application.type } },
+                        { key: { text: "Company role" }, value: { text: application.companyRole } },
+                        { key: { text: "Telephone" }, value: { text: application.telephone } },
+                        { key: { text: "Email" }, value: { text: application.email } }
+                    ) %}
                     {{ govukSummaryList({
                         classes: "govuk-!-margin-bottom-6",
-                        rows: [
-                            {
-                                key: {
-                                    text: "Application type"
-                                },
-                                value: {
-                                    text: application.type
-                                }
-                            },
-                            {
-                                key: {
-                                    text: "Company role"
-                                },
-                                value: {
-                                    text: application.companyRole
-                                }
-                            },
-                            {
-                                key: {
-                                    text: "Telephone"
-                                },
-                                value: {
-                                    text: application.telephone
-                                }
-                            },
-                            {
-                                key: {
-                                    text: "Email"
-                                },
-                                value: {
-                                    text: application.email
-                                }
-                            }
-                        ]
+                        rows: applicationSummaryRows
                     }) }}
 
-                    {% if not isAccepted %}
+                    {% if not isAccepted and not showRejectionBanner %}
                         {% if application.type == "Approved person" %}
                         <p class="govuk-body">An organisation cannot submit data without an approved person.</p>
                         {{ govukWarningText({

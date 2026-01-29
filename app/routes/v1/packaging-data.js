@@ -23,29 +23,15 @@ function registerPackagingDataRoutes(router) {
    * Loads submission data from JSON file and applies filters
    */
   router.get('/packaging-data/packaging-data-submissions', function (req, res) {
-    // Get accepted/rejected submission IDs BEFORE clearing (for status override)
+    // Get accepted submission ID BEFORE clearing (for status override on list)
     const justAcceptedId = req.session.data && req.session.data['justAcceptedSubmissionId'];
-    const justRejectedId = req.session.data && req.session.data['justRejectedSubmissionId'];
     
-    // Load submissions data from JSON file (needed to get submission name for banner)
+    // Load submissions data from JSON file
     const dataPath = path.join(__dirname, '../../data/submissions.json');
     const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
     
-    // Get rejected submission name for notification banner (before clearing flag)
-    let rejectedSubmissionName = '';
-    if (justRejectedId) {
-      const rejectedSubmission = allSubmissions.find(sub => 
-        sub.orgId === justRejectedId || sub.refNumber === justRejectedId
-      );
-      if (rejectedSubmission && rejectedSubmission.name) {
-        rejectedSubmissionName = rejectedSubmission.name;
-      }
-    }
-    
-    // Clear accepted/rejected state when returning to list (so banner doesn't persist)
-    // But do this AFTER we've read the submission name for the banner
+    // Clear accepted state when returning to list (rejection redirects to details page)
     delete req.session.data['justAcceptedSubmissionId'];
-    delete req.session.data['justRejectedSubmissionId'];
     
     // Helper to ensure checkbox values are always arrays
     const ensureArray = (value) => {
@@ -164,22 +150,15 @@ function registerPackagingDataRoutes(router) {
       return dateB - dateA;
     });
     
-    // Override status for accepted/rejected submissions before rendering
+    // Override status for accepted submissions before rendering (rejected redirects to details)
     filteredSubmissions = filteredSubmissions.map(submission => {
       const matchesAcceptedId = justAcceptedId && (submission.orgId === justAcceptedId || submission.refNumber === justAcceptedId);
-      const matchesRejectedId = justRejectedId && (submission.orgId === justRejectedId || submission.refNumber === justRejectedId);
       
       if (matchesAcceptedId) {
         return {
           ...submission,
           packagingStatus: 'Accepted',
           packagingStatusColour: 'green'
-        };
-      } else if (matchesRejectedId) {
-        return {
-          ...submission,
-          packagingStatus: 'Rejected',
-          packagingStatusColour: 'red'
         };
       }
       return submission;
@@ -199,9 +178,7 @@ function registerPackagingDataRoutes(router) {
       submissions: filteredSubmissions,
       totalSubmissions: allSubmissions.length,
       filteredCount: filteredSubmissions.length,
-      hasActiveFilters: hasActiveFilters,
-      showRejectionBanner: !!justRejectedId,
-      rejectedSubmissionName: rejectedSubmissionName
+      hasActiveFilters: hasActiveFilters
     });
   });
 
@@ -357,6 +334,14 @@ function registerPackagingDataRoutes(router) {
       packagingStatusColour: packagingStatusColour
     };
     
+    // Clear acceptance/rejection flags after displaying (so banners don't persist on refresh)
+    if (isAccepted) {
+      delete req.session.data['justAcceptedSubmissionId'];
+    }
+    if (isRejected) {
+      delete req.session.data['justRejectedSubmissionId'];
+    }
+    
     // Pass submission data and status to template
     res.render('v1/packaging-data/packaging-data-details', {
       version: getVersion(req) || 'v1',
@@ -477,8 +462,8 @@ function registerPackagingDataRoutes(router) {
     req.session.data['rejectionReason'] = rejectionReason;
     req.session.data['requireResubmission'] = requireResubmission;
     
-    // Redirect to submissions list page to show rejection notification banner
-    res.redirect(`/${version}/packaging-data/packaging-data-submissions`);
+    // Redirect to details page to show rejection notification banner
+    res.redirect(`/${version}/packaging-data/packaging-data-details?id=${submissionId}`);
   });
 }
 

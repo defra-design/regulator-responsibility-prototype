@@ -26,26 +26,8 @@ function registerManageOrganisationDetailsRoutes(router) {
   router.get('/manage-organisation-details/manage-organisation-submissions', function (req, res) {
     const version = getVersion(req);
     
-    // Get rejected submission ID BEFORE clearing (for status override)
-    const justRejectedId = req.session.data && req.session.data['justRejectedOrganisationDetailsId'];
-    
     // Load submissions data from JSON file (using data-loader which flattens compliance schemes)
     const allSubmissions = loadSubmissions(version);
-    
-    // Get rejected submission name for notification banner (before clearing flag)
-    let rejectedSubmissionName = '';
-    if (justRejectedId) {
-      const rejectedSubmission = allSubmissions.find(sub => 
-        sub.orgId === justRejectedId || sub.refNumber === justRejectedId
-      );
-      if (rejectedSubmission && rejectedSubmission.name) {
-        rejectedSubmissionName = rejectedSubmission.name;
-      }
-    }
-    
-    // Clear rejected state when returning to list (so banner doesn't persist)
-    // But do this AFTER we've read the submission name for the banner
-    delete req.session.data['justRejectedOrganisationDetailsId'];
     
     // Helper to ensure checkbox values are always arrays
     const ensureArray = (value) => {
@@ -217,9 +199,7 @@ function registerManageOrganisationDetailsRoutes(router) {
       hasActiveFilters: hasActiveFilters,
       pagination: pagination,
       totalPages: totalPages,
-      data: req.session.data || {},
-      showRejectionBanner: !!justRejectedId,
-      rejectedSubmissionName: rejectedSubmissionName
+      data: req.session.data || {}
     });
   });
   
@@ -323,10 +303,12 @@ function registerManageOrganisationDetailsRoutes(router) {
       partnerDetailsFile: submission.partnerDetailsFile || `PartnerData_${orgIdShort}_${submissionPeriodFormatted}.csv`
     };
     
-    // Clear the acceptance flag after displaying (so banner doesn't persist on refresh)
-    // But only if this is the accepted submission
+    // Clear the acceptance/rejection flags after displaying (so banners don't persist on refresh)
     if (isAccepted) {
       delete req.session.data['justAcceptedOrganisationDetailsId'];
+    }
+    if (isRejected) {
+      delete req.session.data['justRejectedOrganisationDetailsId'];
     }
     
     // Render the template
@@ -334,7 +316,8 @@ function registerManageOrganisationDetailsRoutes(router) {
       version: version,
       submission: submissionData,
       data: req.session.data || {},
-      showAcceptanceBanner: isAccepted
+      showAcceptanceBanner: isAccepted,
+      showRejectionBanner: isRejected
     });
   });
   
@@ -451,8 +434,8 @@ function registerManageOrganisationDetailsRoutes(router) {
     req.session.data['requireResubmission'] = requireResubmission;
     req.session.data['rejectedOrganisationName'] = submission ? submission.name : '';
     
-    // Redirect to submissions list page to show rejection notification banner
-    res.redirect(`/${version}/manage-organisation-details/manage-organisation-submissions`);
+    // Redirect to details page to show rejection notification banner
+    res.redirect(`/${version}/manage-organisation-details/manage-organisation-details?id=${submissionId}`);
   });
 }
 
