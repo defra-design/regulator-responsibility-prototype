@@ -33,7 +33,7 @@
                 { html: '<div class="">' + submission.orgId + '</div>' },
                 { html: '<div class="">' + submission.date + ' ' + submission.time + '</div>' },
                 { html: '<div class="">' + submission.SubmissionPeriod + '</div>' },
-                { html: '<strong class="govuk-tag govuk-tag--' + (submission.packagingStatusColour or submission.statusColour) + '">' + (submission.packagingStatus or submission.status) + '</strong>' }
+                { html: '<strong class="govuk-tag govuk-tag--' + (submission.packagingStatusColour or submission.statusColour) + ' govuk-!-font-size-16">' + (submission.packagingStatus or submission.status) + '</strong>' }
               ] %}
               {% set _ = tableRows.push(row) %}
             {% endfor %}

@@ -32,7 +32,7 @@
               {% set orgTypeHtml %}
                 <a href="{{ orgLink }}" class="govuk-link govuk-link--no-visited-state">{{ submission.name }}</a>
                 {% if submission.typeLabel %}
-                  <p class="govuk-body-s govuk-!-margin-top-1">{{ submission.typeLabel }}</p>
+                  <p class="govuk-!-font-size-16 govuk-!-margin-top-1 govuk-!-margin-bottom-0">{{ submission.typeLabel }}</p>
                 {% endif %}
               {% endset %}
 
@@ -41,7 +41,7 @@
                 { text: submission.orgId or submission.refNumber or '' },
                 { text: submission.date + ' ' + submission.time if submission.date and submission.time else (submission.date or submission.time or '') },
                 { text: submission.SubmissionPeriod or '' },
-                { html: '<strong class="govuk-tag govuk-tag--' + (submission.statusColour or 'blue') + '">' + (submission.status or 'PENDING') + '</strong>' }
+                { html: '<strong class="govuk-tag govuk-tag--' + (submission.statusColour or 'blue') + ' govuk-!-font-size-16">' + (submission.status or 'PENDING') + '</strong>' }
               ] %}
               {% set _ = tableRows.push(row) %}
             {% endfor %}
