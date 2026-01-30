@@ -18,9 +18,7 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `14:32:00` | "Submission date and time" column |
 | `2025` | "Relevant year" column |
 | `Pending` | "Submission status" column |
-| `blue` | Status tag colour |
 | `Accepted` | "Resubmission status" column |
-| `green` | Resubmission status tag colour |
 
 ---
 
@@ -35,7 +33,6 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `52 Acme Recycling Street, London, SW1A 1AA` | "Registered address" |
 | `64794792` | "Companies House number" |
 | `Pending` | "Status" |
-| `blue` | Status tag colour |
 | `15 Nov 2025` | "Time and date of submission" |
 | `14:32:00` | "Time and date of submission" |
 | `Graham King` | "Submitted by" / "Declared by" |
@@ -46,7 +43,6 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `brand-details.csv` | "Brand details" (Download) |
 | `partner-details.csv` | "Partner details" (Download) |
 | `Accepted` | "Resubmission status" |
-| `green` | Resubmission status tag colour |
 | `53 Large producers` | Fee line item label |
 | `89305` | Fee line item amount |
 | `103109` | "Application fees" / "Subtotal" / "Total outstanding" |
@@ -67,7 +63,6 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `14:32:00` | "Submission date and time" column |
 | `January to June 2025` | "Submission period" column |
 | `Pending` | "Status" column |
-| `blue` | Status tag colour |
 
 ---
 
@@ -81,7 +76,6 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `52 Acme Recycling Street, London, SW1A 1AA` | "Registered address" |
 | `64794792` | "Companies House number" |
 | `Pending` | "Status" |
-| `blue` | Status tag colour |
 | `January to June 2025` | Card title suffix |
 | `15 Nov 2025` | "Time and date of submission" |
 | `14:32:00` | "Time and date of submission" |
@@ -108,7 +102,6 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `14:32:00` | "Submission date and time" column |
 | `January to June 2025` | "Submission period" column |
 | `Pending` | "Status" column |
-| `blue` | Status tag colour |
 
 ---
 
@@ -120,7 +113,6 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `Compliance scheme` | "Organisation type" |
 | `123456` | "Organisation ID" |
 | `Pending` | "Status" |
-| `blue` | Status tag colour |
 | `January to June 2025` | Card title suffix |
 | `15 Nov 2025` | "Time and date of submission" |
 | `14:32:00` | "Time and date of submission" |
@@ -183,7 +175,6 @@ Core fields used across all submission types:
   "time": "14:32:00",
   "year": "2025",
   "status": "Pending",
-  "statusColour": "blue",
   "SubmissionPeriod": "January to June 2025",
   "registeredAddress": "52 Acme Recycling Street, London, SW1A 1AA",
   "companiesHouseNumber": "64794792",
@@ -199,9 +190,7 @@ Core fields used across all submission types:
 ```json
 {
   "registrationStatus": "Pending",
-  "registrationStatusColour": "blue",
   "resubmissionStatus": "Accepted",
-  "resubmissionStatusColour": "green",
   "organisationDetailsFile": "organisation-details.csv",
   "brandDetailsFile": "brand-details.csv",
   "partnerDetailsFile": "partner-details.csv",
@@ -226,7 +215,6 @@ Core fields used across all submission types:
 ```json
 {
   "packagingStatus": "Pending",
-  "packagingStatusColour": "blue",
   "packagingDataFile": "packaging-data.csv"
 }
 ```
@@ -279,7 +267,6 @@ Common fallback patterns when data is missing:
 
 - Text fields: `"Not provided"` or `"Not listed"`
 - Status: `"Pending"` (default status)
-- Colour: `"blue"` (default tag colour)
 - Person lookup: Falls back to parent submission data when `persons[]` array is empty
 
 ### 6.3 Data Sources
