@@ -14,7 +14,7 @@
         
         <h1 class="govuk-heading-xl">Reject submission</h1>
         
-        <p class="govuk-body">We'll use this information in an email to {{ submission.name }} and add it to the submission details.</p>
+        <p class="govuk-body">We'll use this information in an email to {{ submission.orgName }} and add it to the submission details.</p>
         
         <form class="form" method="post" action="/{{ version }}/manage-organisation-details/manage-organisation-details-reject?id={{ submission.refNumber if submission.refNumber else submission.orgId }}">
             <input type="hidden" name="id" value="{{ submission.refNumber if submission.refNumber else submission.orgId }}">

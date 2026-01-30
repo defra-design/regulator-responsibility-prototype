@@ -46,7 +46,7 @@ function registerManageOrganisationDetailsRoutes(router) {
     // Apply filters
     let filteredSubmissions = allSubmissions.filter(submission => {
       // Organisation name filter (case-insensitive partial match)
-      if (organisationName && !submission.name.toLowerCase().includes(organisationName)) {
+      if (organisationName && !submission.orgName.toLowerCase().includes(organisationName)) {
         return false;
       }
       
@@ -432,7 +432,7 @@ function registerManageOrganisationDetailsRoutes(router) {
     // Store rejection reason and resubmission requirement for potential use
     req.session.data['rejectionReason'] = rejectionReason;
     req.session.data['requireResubmission'] = requireResubmission;
-    req.session.data['rejectedOrganisationName'] = submission ? submission.name : '';
+    req.session.data['rejectedOrganisationName'] = submission ? submission.orgName : '';
     
     // Redirect to details page to show rejection notification banner
     res.redirect(`/${version}/manage-organisation-details/manage-organisation-details?id=${submissionId}`);

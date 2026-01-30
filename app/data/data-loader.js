@@ -113,7 +113,7 @@ function loadSubmissions(version = null) {
             type: ['compliance-scheme', 'large-producer'],
             typeLabel: 'Compliance scheme: large producer',
             // Ensure these fields are set correctly
-            name: largeSub.name || submission.name,
+            orgName: largeSub.orgName || submission.orgName,
             orgId: largeSub.orgId || submission.orgId,
             refNumber: largeSub.refNumber || submission.refNumber,
             telephone: largeSub.telephone || submission.telephone,
@@ -136,7 +136,7 @@ function loadSubmissions(version = null) {
             type: ['compliance-scheme', 'small-producer'],
             typeLabel: 'Compliance scheme: small producer',
             // Ensure these fields are set correctly
-            name: smallSub.name || submission.name,
+            orgName: smallSub.orgName || submission.orgName,
             orgId: smallSub.orgId || submission.orgId,
             refNumber: smallSub.refNumber || submission.refNumber,
             telephone: smallSub.telephone || submission.telephone,

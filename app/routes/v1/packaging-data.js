@@ -65,7 +65,7 @@ function registerPackagingDataRoutes(router) {
     });
     console.log('Total submissions:', allSubmissions.length);
     console.log('Sample submission statuses:', allSubmissions.slice(0, 5).map(s => ({
-      name: s.name,
+      orgName: s.orgName,
       packagingStatus: s.packagingStatus,
       status: s.status
     })));
@@ -73,7 +73,7 @@ function registerPackagingDataRoutes(router) {
     // Apply filters
     let filteredSubmissions = allSubmissions.filter(submission => {
       // Organisation name filter (case-insensitive partial match)
-      if (organisationName && !submission.name.toLowerCase().includes(organisationName)) {
+      if (organisationName && !submission.orgName.toLowerCase().includes(organisationName)) {
         return false;
       }
       

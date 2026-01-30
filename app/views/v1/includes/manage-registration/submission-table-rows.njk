@@ -23,7 +23,7 @@
     {% endif %} #}
 
     {% set row = [
-      { html: '<div class=""><a href="' + url + '" class="govuk-link">' + submission.name + '</a> <br>' + submission.typeLabel + '</div>' },
+      { html: '<div class=""><a href="' + url + '" class="govuk-link">' + submission.orgName + '</a> <br>' + submission.typeLabel + '</div>' },
       { html: '<div class="">' + submission.orgId + '<br>' + submission.refNumber + '</div>' },
       { html: '<div class="">' + submission.date + ' ' + submission.time + '</div>' },
       { html: '<div class=""> ' + submission.year + '</div>' },
@@ -34,7 +34,7 @@
 
     {# ADD BACK IN FOR AFTER R17 #}
     {# {% set row = [
-      { html: '<div class="govuk-!-font-size-16"><a href="' + url + '" class="govuk-link">' + submission.name + '</a></div>' },
+      { html: '<div class="govuk-!-font-size-16"><a href="' + url + '" class="govuk-link">' + submission.orgName + '</a></div>' },
       { html: '<div class="govuk-!-font-size-16">' + submission.typeLabel + '</div>' },
       { html: '<div class="govuk-!-font-size-16">' + submission.orgId + '<br>' + submission.refNumber + '</div>' },
       { html: '<div class="govuk-!-font-size-16">' + submission.date + ' ' + submission.time + '</div>' },

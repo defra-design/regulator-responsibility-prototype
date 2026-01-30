@@ -13,7 +13,7 @@
         {# Success/Rejection banner #}
         {% if isAccepted %}
             {% set html %}
-                <p class="govuk-notification-banner__heading">{{ submission.name }}'s packaging submission has been accepted</p>
+                <p class="govuk-notification-banner__heading">{{ submission.orgName }}'s packaging submission has been accepted</p>
                 <p class="govuk-body">The organisation has been notified by email.</p>
             {% endset %}
             {{ govukNotificationBanner({
@@ -26,7 +26,7 @@
         {% if isRejected %}
             {% set rejectionHtml %}
                 <h3 class="govuk-notification-banner__heading">
-                    {{ submission.name }}'s packaging data submission has been rejected
+                    {{ submission.orgName }}'s packaging data submission has been rejected
                 </h3>
                 <p class="govuk-body">An email has been sent to the organisation with the reason for rejection.</p>
             {% endset %}
@@ -39,7 +39,7 @@
         
         {# Organisation heading #}
         <span class="govuk-caption-xl">Manage packaging data submissions</span>
-        <h1 class="govuk-heading-xl">{{ submission.name }}</h1>
+        <h1 class="govuk-heading-xl">{{ submission.orgName }}</h1>
 
         {# Organisation details #}
         {{ govukSummaryList({
@@ -173,7 +173,7 @@
         {% if submissionStatus == "Pending" %}
             <div class="govuk-!-margin-top-6">
                 {{ govukWarningText({
-                    text: submission.name + " cannot resubmit until this submission has been actioned.",
+                    text: submission.orgName + " cannot resubmit until this submission has been actioned.",
                     iconFallbackText: "Warning"
                 }) }}
             </div>

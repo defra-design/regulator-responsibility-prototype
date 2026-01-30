@@ -29,7 +29,7 @@
             {% set tableRows = [] %}
             {% for submission in submissions %}
               {% set row = [
-                { html: '<div class=""><a href="/' + version + '/packaging-data/packaging-data-details?id=' + (submission.refNumber or submission.orgId) + '" class="govuk-link govuk-link--no-visited-state">' + submission.name + '</a><br>' + submission.typeLabel + '</div>' },
+                { html: '<div class=""><a href="/' + version + '/packaging-data/packaging-data-details?id=' + (submission.refNumber or submission.orgId) + '" class="govuk-link govuk-link--no-visited-state">' + submission.orgName + '</a><br>' + submission.typeLabel + '</div>' },
                 { html: '<div class="">' + submission.orgId + '</div>' },
                 { html: '<div class="">' + submission.date + ' ' + submission.time + '</div>' },
                 { html: '<div class="">' + submission.SubmissionPeriod + '</div>' },

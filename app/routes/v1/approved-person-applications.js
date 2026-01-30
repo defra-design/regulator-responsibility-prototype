@@ -54,7 +54,7 @@ function registerApprovedPersonApplicationsRoutes(router) {
         submission.persons.forEach(person => {
           allApplications.push({
             id: person.id,
-            organisation: submission.name,
+            organisation: submission.orgName,
             organisationType: submission.organisationType || submission.typeLabel || 'Companies House Company',
             registeredAddress: submission.registeredAddress || '',
             companiesHouseNumber: submission.companiesHouseNumber || '',
@@ -183,7 +183,7 @@ function registerApprovedPersonApplicationsRoutes(router) {
         if (person) {
           application = {
             id: person.id,
-            organisation: submission.name,
+            organisation: submission.orgName,
             organisationType: submission.organisationType || submission.typeLabel || 'Companies House Company',
             registeredAddress: submission.registeredAddress || '',
             companiesHouseNumber: submission.companiesHouseNumber || '',
@@ -276,7 +276,7 @@ function registerApprovedPersonApplicationsRoutes(router) {
         if (person) {
           application = {
             id: person.id,
-            organisation: submission.name,
+            organisation: submission.orgName,
             organisationType: submission.organisationType || submission.typeLabel || 'Companies House Company',
             registeredAddress: submission.registeredAddress || '',
             companiesHouseNumber: submission.companiesHouseNumber || '',
@@ -327,7 +327,7 @@ function registerApprovedPersonApplicationsRoutes(router) {
         if (person) {
           application = {
             id: person.id,
-            organisation: submission.name,
+            organisation: submission.orgName,
             type: person.type,
             name: person.name
           };

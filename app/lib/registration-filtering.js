@@ -137,7 +137,7 @@ function filterRegistrationSubmissions(submissions, filterValues) {
   if (searchName && searchName.trim() !== '') {
     const searchTerm = searchName.toLowerCase().trim()
     filtered = filtered.filter(submission => {
-      return submission.name.toLowerCase().includes(searchTerm)
+      return submission.orgName.toLowerCase().includes(searchTerm)
     })
   }
   
@@ -677,8 +677,8 @@ function handleManageRegistrationGet(req, res, templatePath, routePath, allSubmi
       const grantedSubmission = allSubmissions.find(sub => 
         sub.refNumber === justGrantedId || sub.orgId === justGrantedId
       );
-      if (grantedSubmission && grantedSubmission.name) {
-        grantedSubmissionName = grantedSubmission.name;
+      if (grantedSubmission && grantedSubmission.orgName) {
+        grantedSubmissionName = grantedSubmission.orgName;
       }
       // Clear the flag after reading it (so banner doesn't persist)
       delete req.session.data['justGrantedSubmissionId'];

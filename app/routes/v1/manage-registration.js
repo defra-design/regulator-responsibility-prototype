@@ -92,11 +92,11 @@ function handleOrgRegistrationDetails(req, res) {
     
     // Check if we should show the grant notification banner
     const showGrantBanner = isJustGranted;
-    const grantedSubmissionName = isJustGranted ? (submission.name || '') : '';
+    const grantedSubmissionName = isJustGranted ? (submission.orgName || '') : '';
     
     // Check if we should show the refusal notification banner
     const showRefusalBanner = isJustRefused;
-    const refusedSubmissionName = isJustRefused ? (submission.name || '') : '';
+    const refusedSubmissionName = isJustRefused ? (submission.orgName || '') : '';
     const rejectionReason = isJustRefused ? (req.session.data["rejectionReason"] || '') : '';
     
     // Clear the flags after reading them (so banners don't persist on refresh)
@@ -145,7 +145,7 @@ function handleOrgRegistrationDetails(req, res) {
     
     // Ensure all required fields exist with defaults
     const safeSubmission = {
-      name: submission.name || 'Unknown',
+      orgName: submission.orgName || 'Unknown',
       typeLabel: submission.typeLabel || 'Unknown',
       orgId: submission.orgId || 'Unknown',
       refNumber: submission.refNumber || refNumber || '',
