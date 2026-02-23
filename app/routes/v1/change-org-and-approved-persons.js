@@ -31,6 +31,16 @@ function registerChangeOrgAndApprovedPersonsRoutes(router) {
   // --------------------------------------------------
   router.post('/change-org-and-approved-persons/search-organisation', function (req, res) {
     const version = getVersion(req);
+    const searchTerm = (req.session.data['manage-org-search'] || '').trim();
+
+    if (!searchTerm) {
+      return res.render(version + '/change-org-and-approved-persons/search-organisation', {
+        version: version,
+        errors: { 'manage-org-search': { text: 'Enter an organisation name or ID' } },
+        errorSummary: [{ text: 'Enter an organisation name or ID', href: '#manage-org-search' }]
+      });
+    }
+
     res.redirect(`/${version}/change-org-and-approved-persons/search-results`);
   });
 
@@ -149,6 +159,14 @@ function registerChangeOrgAndApprovedPersonsRoutes(router) {
     const version = getVersion(req);
     const answer = req.session.data['nominated-new-ap'];
 
+    if (!answer) {
+      return res.render(version + '/change-org-and-approved-persons/nominated-new-ap', {
+        version: version,
+        errors: { 'nominated-new-ap': { text: 'Select yes if the organisation has nominated a new approved person' } },
+        errorSummary: [{ text: 'Select yes if the organisation has nominated a new approved person', href: '#nominated-new-ap' }]
+      });
+    }
+
     if (answer === 'yes') {
       res.redirect('/' + version + '/change-org-and-approved-persons/select-new-ap');
     } else {
@@ -206,6 +224,37 @@ function registerChangeOrgAndApprovedPersonsRoutes(router) {
     const version = getVersion(req);
     const selection = req.session.data['new-ap-selection'];
 
+    if (!selection) {
+      // Rebuild radio items for re-render
+      const orgId = req.session.data['selected-org-id'];
+      let radioItems = [];
+
+      if (orgId) {
+        const allSubmissions = loadRawSubmissions();
+        const submission = allSubmissions.find(function (s) {
+          return s.orgId === orgId;
+        });
+
+        if (submission && submission.persons) {
+          const removedPersonId = req.session.data['selected-person-id'];
+          submission.persons.forEach(function (person) {
+            if (person.id !== removedPersonId) {
+              radioItems.push({ value: person.id, text: person.name });
+            }
+          });
+        }
+      }
+
+      radioItems.push({ value: 'someone-new', text: 'Someone new' });
+
+      return res.render(version + '/change-org-and-approved-persons/select-new-ap', {
+        version: version,
+        radioItems: radioItems,
+        errors: { 'new-ap-selection': { text: 'Select who has been nominated as the new approved person' } },
+        errorSummary: [{ text: 'Select who has been nominated as the new approved person', href: '#new-ap-selection' }]
+      });
+    }
+
     if (selection === 'someone-new') {
       res.redirect('/' + version + '/change-org-and-approved-persons/new-ap-name');
     } else {
@@ -239,6 +288,29 @@ function registerChangeOrgAndApprovedPersonsRoutes(router) {
   // --------------------------------------------------
   router.post('/change-org-and-approved-persons/new-ap-name', function (req, res) {
     const version = getVersion(req);
+    const firstName = (req.session.data['new-ap-first-name'] || '').trim();
+    const lastName = (req.session.data['new-ap-last-name'] || '').trim();
+
+    var errors = {};
+    var errorSummary = [];
+
+    if (!firstName) {
+      errors['new-ap-first-name'] = { text: 'Enter a first name' };
+      errorSummary.push({ text: 'Enter a first name', href: '#new-ap-first-name' });
+    }
+
+    if (!lastName) {
+      errors['new-ap-last-name'] = { text: 'Enter a last name' };
+      errorSummary.push({ text: 'Enter a last name', href: '#new-ap-last-name' });
+    }
+
+    if (errorSummary.length > 0) {
+      return res.render(version + '/change-org-and-approved-persons/new-ap-name', {
+        version: version,
+        errors: errors,
+        errorSummary: errorSummary
+      });
+    }
 
     // Support change links from check-answers
     if (req.query.change === 'true' || req.session.data['change']) {
@@ -254,6 +326,23 @@ function registerChangeOrgAndApprovedPersonsRoutes(router) {
   // --------------------------------------------------
   router.post('/change-org-and-approved-persons/new-ap-email', function (req, res) {
     const version = getVersion(req);
+    const email = (req.session.data['new-ap-email'] || '').trim();
+
+    if (!email) {
+      return res.render(version + '/change-org-and-approved-persons/new-ap-email', {
+        version: version,
+        errors: { 'new-ap-email': { text: 'Enter an email address' } },
+        errorSummary: [{ text: 'Enter an email address', href: '#new-ap-email' }]
+      });
+    }
+
+    if (!email.includes('@') || !email.includes('.')) {
+      return res.render(version + '/change-org-and-approved-persons/new-ap-email', {
+        version: version,
+        errors: { 'new-ap-email': { text: 'Enter an email address in the correct format, like name@example.com' } },
+        errorSummary: [{ text: 'Enter an email address in the correct format, like name@example.com', href: '#new-ap-email' }]
+      });
+    }
 
     // Support change links from check-answers
     if (req.query.change === 'true' || req.session.data['change']) {

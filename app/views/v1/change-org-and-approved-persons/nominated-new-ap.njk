@@ -1,7 +1,7 @@
 {% extends "layouts/" + version + ".html" %}
 
 {% block pageTitle %}
-  Has the organisation nominated a new approved person? – pEPR: Regulators' Service – GOV.UK
+  {{ "Error: " if errorSummary }}Has the organisation nominated a new approved person? – pEPR: Regulators' Service – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -12,6 +12,13 @@
 {% block content %}
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+
+        {% if errorSummary %}
+            {{ govukErrorSummary({
+                titleText: "There is a problem",
+                errorList: errorSummary
+            }) }}
+        {% endif %}
 
         <form method="post" action="/{{ version }}/change-org-and-approved-persons/nominated-new-ap">
 
@@ -24,6 +31,7 @@
                         classes: "govuk-fieldset__legend--l"
                     }
                 },
+                errorMessage: errors['nominated-new-ap'] if errors,
                 items: [
                     {
                         value: "yes",

@@ -1,7 +1,7 @@
 {% extends "layouts/" + version + ".html" %}
 
 {% block pageTitle %}
-  Who has been nominated to apply as the new approved person? – pEPR: Regulators' Service – GOV.UK
+  {{ "Error: " if errorSummary }}Who has been nominated to apply as the new approved person? – pEPR: Regulators' Service – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -13,6 +13,13 @@
 {% block content %}
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+
+        {% if errorSummary %}
+            {{ govukErrorSummary({
+                titleText: "There is a problem",
+                errorList: errorSummary
+            }) }}
+        {% endif %}
 
         <form method="post" action="/{{ version }}/change-org-and-approved-persons/select-new-ap">
 
@@ -28,6 +35,7 @@
                 hint: {
                     text: "Select an existing member of this account, or someone new."
                 },
+                errorMessage: errors['new-ap-selection'] if errors,
                 items: radioItems
             }) }}
 
