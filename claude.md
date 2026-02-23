@@ -1,0 +1,582 @@
+# Claude AI Rules for Regulator Responsibility Prototype
+
+## Project Context
+
+This is a **GOV.UK Prototype Kit** application for exploring solutions that support UK regulator agencies in receiving, reviewing, and assessing producer and compliance scheme registration and packaging data.
+
+**User groups:**
+- Information management staff
+- Data analysts
+- Compliance officers
+
+**Developer:** Interaction Designer in a UK government digital delivery team with coding experience, seeking help with complex coding concepts and creating interactive, data-driven prototypes.
+
+---
+
+## Core Technologies
+
+- **Framework:** GOV.UK Prototype Kit v13.18.1
+- **Templating:** Nunjucks (`.njk` files)
+- **Backend:** Node.js with Express.js
+- **Frontend:** GOV.UK Frontend v5.13.0
+- **Styling:** Sass/SCSS
+- **Data:** JSON-based with session management
+- **Markdown:** Marked library for documentation rendering
+
+---
+
+## GOV.UK Design Principles
+
+When building pages, always follow these principles from the GDS Design System and Service Standard:
+
+1. **One thing per page** — Ask one question per page. This reduces cognitive load and makes error handling simpler. It's the single most important pattern in GOV.UK services.
+
+2. **Use the question as the page heading** — The `<h1>` should be the question itself (set via `legend` with `isPageHeading: true` for radio/checkbox groups, or via `label` with `isPageHeading: true` for single inputs).
+
+3. **Progressive disclosure** — Only ask for information you need. Use the Details component to hide supplementary content. Don't front-load users with information.
+
+4. **Consistent component usage** — Always use GOV.UK Nunjucks macros rather than writing raw HTML. The macros handle accessibility, error states, and responsive behaviour correctly. **Macros are globally available in Prototype Kit v13+ — you do NOT need `{% from %}` import statements.**
+
+5. **Accessible by default** — GOV.UK Frontend components meet WCAG 2.2 AA. Don't override component styles or structure unless you have a strong reason. Always include hint text where it helps, always use fieldsets to group related inputs, always provide visible labels.
+
+6. **Use the GOV.UK grid** — Layout uses `govuk-grid-row` and `govuk-grid-column-*` classes. Main content is typically `two-thirds` width. Never use custom CSS grid or flexbox when the GOV.UK grid classes work.
+
+---
+
+## Architecture Principles
+
+### 1. Versioned Architecture
+- Use **versioned routes and views** (`baseline/`, `v1/`, etc.)
+- Keep **shared code** in `lib/`, `data/`, and `utils/` directories
+- Store **version metadata** in `app/config.json`
+- Each version has its own layout file in `views/layouts/`
+
+### 2. Reusable Components
+- Create **Nunjucks includes** for repeated UI patterns
+- Store includes in `views/{version}/includes/`
+- Use parameterized macros from GOV.UK Frontend components
+- Build reusable logic functions in `lib/` and `utils/`
+
+### 3. Data-Driven Design
+- Primary data source: `app/data/submissions.json`
+- Use data loader (`app/data/data-loader.js`) for processing/flattening
+- Reference data via `req.session.data` in routes
+- Store temporary UI state flags in session (e.g., banner displays)
+
+---
+
+## File Organization
+
+```
+app/
+├── config.json              # Version configuration
+├── routes.js                # Main routing & page discovery
+├── routes/{version}/        # Version-specific route handlers
+├── views/{version}/         # Version-specific templates
+├── views/layouts/           # Layout templates per version
+├── lib/                     # Shared reusable logic
+├── data/                    # JSON data & loaders
+├── utils/                   # Helper utilities
+├── assets/sass/             # SCSS with version-specific files
+└── docs/                    # Documentation (markdown)
+```
+
+Key points about Prototype Kit v13+:
+- The kit is an npm package — core files live in `node_modules`, not the project
+- Pages in `app/views/` are automatically served as GET routes — you only need `routes.js` for POST handlers and branching
+- Run with `npm run dev`
+
+---
+
+## Coding Conventions
+
+### Nunjucks Templates
+
+**Page Template Structure:**
+```nunjucks
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Question or page title – Service name – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <!-- Content here -->
+    </div>
+  </div>
+{% endblock %}
+```
+
+**GOV.UK Components:**
+- Always use GOV.UK macros (e.g., `govukButton`, `govukTable`, `govukSummaryList`)
+- Macros are globally available — no imports needed
+- Use utility classes (e.g., `govuk-!-margin-bottom-6`) for spacing/styling overrides
+- Avoid inline styles; prefer utility classes or SCSS
+
+**Question page heading rules:**
+```nunjucks
+{# For single inputs — label IS the heading #}
+{{ govukInput({
+  label: {
+    text: "What is your email address?",
+    isPageHeading: true,
+    classes: "govuk-label--l"
+  },
+  id: "email",
+  name: "email"
+}) }}
+
+{# For radios/checkboxes — legend IS the heading #}
+{{ govukRadios({
+  fieldset: {
+    legend: {
+      text: "Where do you live?",
+      isPageHeading: true,
+      classes: "govuk-fieldset__legend--l"
+    }
+  },
+  name: "where-do-you-live",
+  items: [...]
+}) }}
+```
+
+**Data References:**
+- Use `data` object for form inputs and session data
+- Use `or` for fallbacks: `{{ data['full-name'] or 'Not provided' }}`
+- Loop over arrays with `{% for item in items %}`
+- Use filters sparingly; prefer route-side processing
+
+**Input naming:** Use `lowercase-with-hyphens` for input `name` attributes (e.g., `full-name`, `date-of-birth`). This is how data gets stored in session and referenced via `{{ data['full-name'] }}`.
+
+### Express Routes
+
+**Session Management:**
+- Store form data in `req.session.data`
+- Use temporary flags for one-time displays (clear after showing)
+- Pattern: Check flag → Display → Clear flag
+
+**Route Pattern:**
+```javascript
+router.get('/page-name', function(req, res) {
+  const submissions = req.session.data['submissions'] || [];
+  const id = req.query.id;
+  const submission = submissions.find(s => s.orgId === id);
+
+  res.render('v1/folder/page-name', {
+    submission: submission,
+    // other context
+  });
+});
+```
+
+**POST Handlers and Branching:**
+```javascript
+// Simple redirect after form submission
+router.post('/question-one-answer', function (req, res) {
+  res.redirect('/question-two')
+})
+
+// Branching based on radio button answer
+router.post('/country-answer', function (req, res) {
+  if (req.session.data['country'] === 'uk') {
+    res.redirect('/uk-address')
+  } else {
+    res.redirect('/international-address')
+  }
+})
+```
+
+- Validate required fields
+- Store data in session
+- Redirect with query params or session flags
+- Don't render directly from POST (always redirect)
+
+### Data Structure
+
+**submissions.json:**
+```json
+{
+  "orgName": "Organisation Name",
+  "type": ["compliance-scheme"],
+  "typeLabel": "Compliance scheme",
+  "orgId": "123456",
+  "refNumber": "R25EP1234567891",
+  "date": "15 Nov 2025",
+  "time": "14:32:00",
+  "status": "Pending",
+  "persons": [
+    {
+      "name": "Person Name",
+      "type": "Approved person"
+    }
+  ]
+}
+```
+
+**Key Fields:**
+- `orgName`: Organisation name (use this instead of `name`)
+- `persons[].name`: Person name (nested, stays as `name`)
+- Always check field existence before accessing
+- Use fallback values for optional fields
+
+### SCSS/Styling
+
+**Version-Specific Styles:**
+- Each version has its own SCSS file (e.g., `_v1.scss`)
+- Wrap version styles in version class: `.v1 { ... }`
+- Import in `application.scss`
+
+**GOV.UK Style Classes:**
+- **Grid**: `govuk-grid-row`, `govuk-grid-column-two-thirds`, `govuk-grid-column-one-third`, etc.
+- **Typography**: `govuk-heading-xl/l/m/s`, `govuk-body`, `govuk-body-l/s`
+- **Spacing**: `govuk-!-margin-bottom-6`, `govuk-!-padding-top-4` (scale: 0-9)
+- **Lists**: `govuk-list`, `govuk-list--bullet`, `govuk-list--number`
+- **Input widths**: `govuk-input--width-20/10/5/4/3/2` for fixed character widths
+
+**Override GOV.UK Styles:**
+```scss
+.v1 {
+  .govuk-table .govuk-table__body .govuk-table__cell {
+    font-size: 1rem;
+  }
+}
+```
+
+---
+
+## Error Handling Pattern
+
+Every form page should handle validation errors:
+
+1. Error summary at the top of the page (links to each field with an error)
+2. Inline error message on each field
+3. Red left border on the errored field's form group
+
+```nunjucks
+{% if errorSummary %}
+  {{ govukErrorSummary({
+    titleText: "There is a problem",
+    errorList: [
+      {
+        text: "Enter your full name",
+        href: "#full-name"
+      }
+    ]
+  }) }}
+{% endif %}
+
+{{ govukInput({
+  label: {
+    text: "Full name",
+    isPageHeading: true,
+    classes: "govuk-label--l"
+  },
+  id: "full-name",
+  name: "full-name",
+  errorMessage: {
+    text: "Enter your full name"
+  } if errors['full-name']
+}) }}
+```
+
+---
+
+## GOV.UK Component Quick Reference
+
+| Component | Macro | Common use |
+|-----------|-------|------------|
+| Button | `govukButton` | Form submission, CTAs |
+| Text input | `govukInput` | Single-line text |
+| Textarea | `govukTextarea` | Multi-line text |
+| Radios | `govukRadios` | Single selection |
+| Checkboxes | `govukCheckboxes` | Multiple selection |
+| Select | `govukSelect` | Dropdown (use sparingly — radios preferred) |
+| Date input | `govukDateInput` | Day/month/year entry (never a date picker) |
+| File upload | `govukFileUpload` | File uploads |
+| Character count | `govukCharacterCount` | Text with length limits |
+| Summary list | `govukSummaryList` | Check your answers |
+| Table | `govukTable` | Tabular data |
+| Tabs | `govukTabs` | Organise content |
+| Accordion | `govukAccordion` | Collapsible sections |
+| Details | `govukDetails` | Progressive disclosure |
+| Inset text | `govukInsetText` | Distinguishing information |
+| Warning text | `govukWarningText` | Important warnings |
+| Panel | `govukPanel` | Confirmation pages |
+| Tag | `govukTag` | Status indicators |
+| Phase banner | `govukPhaseBanner` | Alpha/Beta indicator |
+| Notification banner | `govukNotificationBanner` | Important announcements |
+| Error summary | `govukErrorSummary` | Form error list |
+| Breadcrumbs | `govukBreadcrumbs` | Navigation hierarchy |
+| Back link | `govukBackLink` | Previous page link |
+| Pagination | `govukPagination` | Multi-page navigation |
+| Task list | `govukTaskList` | Multi-section services |
+| Exit this page | `govukExitThisPage` | Emergency exit |
+
+**Component guidance:**
+- Use inline radios only for yes/no questions with 2 options
+- Avoid select/dropdown wherever possible — radios are almost always better
+- Never use a date picker — three text inputs are faster and more accessible
+- Always include a `caption` on tables
+- Use `format: "numeric"` for number columns (right-aligns them)
+- Always include `visuallyHiddenText` on summary list change links
+- Use `behaviour: "exclusive"` for "None of the above" checkbox options
+- Always include "Select all that apply" hint text on checkboxes
+
+---
+
+## Common Patterns
+
+### Check Your Answers
+Use `govukSummaryList` with change links before submission. Always include `visuallyHiddenText` on change links for accessibility.
+
+### Confirmation Page
+Use `govukPanel` with reference number and follow with clear next steps.
+
+### Change Links That Return to Check-Your-Answers
+```nunjucks
+{# On check-your-answers page #}
+actions: {
+  items: [{
+    href: "/full-name?change=true",
+    text: "Change",
+    visuallyHiddenText: "name"
+  }]
+}
+```
+```javascript
+// In routes.js
+router.post('/full-name-answer', function (req, res) {
+  if (req.query.change === 'true' || req.session.data['change']) {
+    res.redirect('/check-your-answers')
+  } else {
+    res.redirect('/next-question')
+  }
+})
+```
+
+### Displaying Radio Values as Readable Text
+```nunjucks
+{% set licenceTypes = {
+  "rod": "Rod fishing licence",
+  "net": "Net fishing licence"
+} %}
+{{ licenceTypes[data['licence-type']] or data['licence-type'] }}
+```
+
+### Formatting Dates from Date Input
+```nunjucks
+{# Date inputs store three separate values #}
+{% set months = ['', 'January', 'February', 'March', 'April', 'May', 'June',
+                 'July', 'August', 'September', 'October', 'November', 'December'] %}
+{{ data['dob-day'] }} {{ months[data['dob-month'] | int] }} {{ data['dob-year'] }}
+```
+
+### Session-Based UI Patterns
+**Example: Rejection Flow**
+1. POST to reject endpoint → Set session flags
+2. Redirect to details page with ID
+3. GET details page → Check flags → Show banner
+4. Clear flags immediately after displaying
+
+### Filtering Lists
+```javascript
+let filtered = submissions.filter(s => {
+  if (searchTerm) {
+    return s.orgName.toLowerCase().includes(searchTerm.toLowerCase());
+  }
+  return true;
+});
+```
+
+### Finding by ID
+```javascript
+const submission = submissions.find(s =>
+  s.orgId === id || s.refNumber === id
+);
+```
+
+### Dynamic Table Rows
+Use includes to build table rows dynamically:
+```nunjucks
+{% include "v1/includes/submission-table-rows.njk" %}
+```
+
+---
+
+## Best Practices
+
+### Data Consistency
+- Use `orgName` for organization names in submissions
+- Use `name` for person names in `persons[]` array
+- Keep field names consistent across versions
+- Document data usage (see `docs/DATA_AUDIT.md`)
+
+### Don't Repeat Yourself (DRY)
+- Extract repeated table rows into includes
+- Create shared utility functions for date formatting, filtering
+- Reuse banner patterns across pages
+
+### Forms
+- Always validate required fields
+- Show errors using `govukErrorMessage` with `govukErrorSummary` at the top
+- Store form values in session for persistence
+- Button text is usually "Continue" (not "Next" or "Submit")
+- Final submit button should be "Accept and send" or similar
+
+### Notifications
+- Use `govukNotificationBanner` macro
+- Types: `"success"`, `"information"`, `"error"`
+- Clear session flags after display
+- Include helpful context in banner text
+
+---
+
+## Documentation
+
+- Keep documentation in `docs/` folder as markdown
+- Update `DATA_AUDIT.md` when changing data structure
+- Document new versions in `CREATING_NEW_VERSION.md`
+- Use `marked` library to render markdown as HTML
+
+---
+
+## Development Workflow
+
+### Creating New Pages
+1. Create template in `views/{version}/` (automatically served as GET route)
+2. Add POST route handler in `routes/{version}/` only if needed for form handling or branching
+3. Test with real data from `submissions.json`
+
+### Creating New Versions
+```bash
+node scripts/create-version.js
+```
+Follow prompts to copy from existing version and configure.
+
+### Working with Data
+1. Edit `app/data/submissions.json` directly
+2. Use `data-loader.js` for any data transformation
+3. Access via `req.session.data['submissions']`
+4. Update `DATA_AUDIT.md` when adding/changing fields
+
+### Testing
+- Test all user journeys manually
+- Test with different data scenarios
+- Verify session state management
+- Check responsive design
+
+---
+
+## Analysing Screenshots to Build Flows
+
+When the user provides one or more screenshots of an existing service, design, or Figma frame, use this process to derive the prototype structure before writing any code.
+
+### Step 1: Identify each screen
+
+For each screenshot, extract:
+
+- **Page type** — What GDS pattern does this match? (question page, check your answers, task list, confirmation, etc.)
+- **Page heading (h1)** — What is the question or title being asked?
+- **Components present** — List every GOV.UK component visible (radios, input, date input, summary list, etc.)
+- **Form field names** — Infer the `name` attribute values from labels (e.g. "Full name" → `full-name`)
+- **Content** — Any hint text, body copy, warning text, inset text visible
+- **Actions** — What buttons exist and what do they say? ("Continue", "Save and continue", "Confirm and submit", etc.)
+
+### Step 2: Map the sequence
+
+Once each screen is identified, establish the flow:
+
+- **Order** — What is the likely sequence of screens based on their content and context?
+- **Entry point** — Which screen is the start page or first question?
+- **Branching** — Are there any screens that appear to be conditional routes? Look for: different follow-up questions based on a radio answer, optional screens, error states shown as separate screens, alternative paths (e.g. "UK address" vs "international address")
+- **Terminal screens** — Which screen ends the flow? (confirmation panel, summary, etc.)
+
+### Step 3: Define routes
+
+Translate the flow into route definitions. For each screen, document:
+
+```
+Screen: [page name]
+  File: app/views/[filename].njk
+  Route: POST /[filename]-answer → redirect to [next-screen]
+  Branch: if data['[field-name]'] === '[value]' → redirect to [branch-screen]
+  Session data stored: [field-name-1], [field-name-2]
+```
+
+### Step 4: Output a flow plan
+
+Before writing any code, present a structured summary for the user to confirm:
+
+```
+FLOW PLAN
+─────────────────────────────
+1. [screen-name].njk          Question: "..."    Components: radios
+2. [screen-name].njk          Question: "..."    Components: input (text)
+3. [screen-name].njk          Branch: if [x] → screen 3a, else → screen 4
+   └─ 3a. [screen-name].njk   Question: "..."    Components: date input
+4. check-your-answers.njk     Pattern: Check your answers
+5. confirmation.njk           Pattern: Confirmation panel
+
+Routes required:
+  POST /[name]-answer → /[next]
+  POST /[branch]-answer → branches to /[a] or /[b]
+
+Session data keys: [list all field names]
+```
+
+Ask the user: "Does this flow look right before I build it?" — only proceed to code once confirmed.
+
+### Screenshot analysis tips
+
+- **Radio buttons visible** → infer a branching route is likely needed
+- **Summary list with "Change" links** → this is a check-your-answers page; extract all the keys and values as field names for session data
+- **Green panel with large text** → confirmation page; note the reference number format if visible
+- **Multiple columns or a sidebar** → check if this is a task list pattern
+- **Red border or error summary** → this is an error state of an existing page, not a new screen; map it to the same route with validation logic
+- **"Back" link present** → note what screen it should link back to
+- **Phase banner (Alpha/Beta)** → include `govukPhaseBanner` in the layout
+- If a screen is unclear, state your best interpretation and flag it: "I'm reading this as a [X] page — is that right?"
+
+### Example: Three screenshots → routes.js
+
+Given screenshots of: (1) "Are you a UK resident?" radios, (2) "Enter your UK address" inputs, (3) "Enter your international address" inputs:
+
+```javascript
+router.post('/residency-answer', function (request, response) {
+  if (request.session.data['residency'] === 'uk') {
+    response.redirect('/uk-address')
+  } else {
+    response.redirect('/international-address')
+  }
+})
+
+router.post('/uk-address-answer', function (request, response) {
+  response.redirect('/check-your-answers')
+})
+
+router.post('/international-address-answer', function (request, response) {
+  response.redirect('/check-your-answers')
+})
+```
+
+---
+
+## Reminders
+
+- **Never commit sensitive data** to the repository
+- **Prefer GOV.UK components** over custom HTML — never write raw HTML for things that have a macro
+- **Test on mobile** viewport sizes
+- **Keep it simple** — prototype, don't over-engineer
+- **Use real-looking data** for realistic testing
+- **Set `spellcheck: false`** for names, references, codes, emails
+- **Use `autocomplete` attributes** to help browsers autofill (e.g., `name`, `email`, `tel`, `postal-code`)
+- **Document your decisions** in code comments
