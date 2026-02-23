@@ -1,0 +1,93 @@
+{% extends "layouts/" + version + ".html" %}
+
+{% block pageTitle %}
+  Check the details of the nominated approved person before confirming – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkHref = "/" + version + "/change-org-and-approved-persons/new-ap-email" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+        <h1 class="govuk-heading-l">Check the details of the nominated approved person before confirming</h1>
+
+        {% set nominatedText %}
+            {% if data['nominated-new-ap'] === 'yes' %}Yes{% else %}No{% endif %}
+        {% endset %}
+
+        {% set nameText %}
+            {{ data['new-ap-first-name'] }} {{ data['new-ap-last-name'] }}
+        {% endset %}
+
+        {{ govukSummaryList({
+            rows: [
+                {
+                    key: {
+                        text: "Has a new approved person been nominated?"
+                    },
+                    value: {
+                        text: nominatedText | trim
+                    },
+                    actions: {
+                        items: [
+                            {
+                                href: "/" + version + "/change-org-and-approved-persons/nominated-new-ap?change=true",
+                                text: "Change",
+                                visuallyHiddenText: "whether a new approved person has been nominated"
+                            }
+                        ]
+                    }
+                },
+                {
+                    key: {
+                        text: "Name"
+                    },
+                    value: {
+                        text: nameText | trim
+                    },
+                    actions: {
+                        items: [
+                            {
+                                href: "/" + version + "/change-org-and-approved-persons/new-ap-name?change=true",
+                                text: "Change",
+                                visuallyHiddenText: "name"
+                            }
+                        ]
+                    }
+                },
+                {
+                    key: {
+                        text: "Email address"
+                    },
+                    value: {
+                        text: data['new-ap-email']
+                    },
+                    actions: {
+                        items: [
+                            {
+                                href: "/" + version + "/change-org-and-approved-persons/new-ap-email?change=true",
+                                text: "Change",
+                                visuallyHiddenText: "email address"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }) }}
+
+        <form method="post" action="/{{ version }}/change-org-and-approved-persons/check-answers">
+
+            {{ govukButton({
+                text: "Continue"
+            }) }}
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}

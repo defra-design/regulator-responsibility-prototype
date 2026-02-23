@@ -1,0 +1,51 @@
+{% extends "layouts/" + version + ".html" %}
+
+{% block pageTitle %}
+  What is the name of the nominated approved person? – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkHref = "/" + version + "/change-org-and-approved-persons/select-new-ap" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+        <h1 class="govuk-heading-l">What is the name of the nominated approved person?</h1>
+
+        <form method="post" action="/{{ version }}/change-org-and-approved-persons/new-ap-name">
+
+            {{ govukInput({
+                label: {
+                    text: "First name"
+                },
+                id: "new-ap-first-name",
+                name: "new-ap-first-name",
+                value: data['new-ap-first-name'],
+                autocomplete: "given-name",
+                spellcheck: false
+            }) }}
+
+            {{ govukInput({
+                label: {
+                    text: "Last name"
+                },
+                id: "new-ap-last-name",
+                name: "new-ap-last-name",
+                value: data['new-ap-last-name'],
+                autocomplete: "family-name",
+                spellcheck: false
+            }) }}
+
+            {{ govukButton({
+                text: "Continue"
+            }) }}
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}
