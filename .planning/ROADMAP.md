@@ -29,11 +29,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. The case-management utility accepts a submissions array and returns a flat task array with normalised fields (taskType, orgName, orgId, priority, daysWaiting) across all four task types
   3. Tasks are sorted by urgency tier (overdue first, then approaching SLA, then on track) and within each tier by age descending
   4. Each task has a computed colour-coded urgency tier (red/yellow/blue) derived from submission date and configurable SLA thresholds
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
+- [ ] 01-01-PLAN.md — v2 version scaffold (routes, views, layout, includes, SCSS)
+- [ ] 01-02-PLAN.md — Case-management utility with TDD (task extraction, urgency calculation, sorting)
 
 ### Phase 2: Dashboard
 **Goal**: Regulators land on a single page showing all their pending work grouped by type, sorted by urgency, with counts and SLA indicators
@@ -103,7 +103,7 @@ Phases execute in numeric order: 1 > 2 > 3 > 4 > 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation and Data Layer | 0/0 | Not started | - |
+| 1. Foundation and Data Layer | 0/2 | Planned | - |
 | 2. Dashboard | 0/0 | Not started | - |
 | 3. Organisation View | 0/0 | Not started | - |
 | 4. Task Actions | 0/0 | Not started | - |
