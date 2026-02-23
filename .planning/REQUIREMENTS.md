@@ -1,7 +1,7 @@
 # Requirements: pEPR Case Management Dashboard
 
 **Defined:** 2026-02-23
-**Core Value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks — whether working through their personal queue or focusing on a single organisation.
+**Core Value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks -- whether working through their personal queue or focusing on a single organisation.
 
 ## v1 Requirements
 
@@ -69,7 +69,7 @@ Explicitly excluded. Documented to prevent scope creep.
 | Batch actions (select multiple, action all) | Significant UI complexity. Not a GDS pattern. Unclear if regulators batch-process. |
 | Dashboard customisation / saved views | Production feature, not prototype hypothesis. |
 | Real authentication or login | Prototype uses session data. Simulated user switching for allocation. |
-| Inline quick actions from dashboard | Risky for decision quality — users may need full detail context. |
+| Inline quick actions from dashboard | Risky for decision quality -- users may need full detail context. |
 
 ## Traceability
 
@@ -77,30 +77,30 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01 | — | Pending |
-| FOUND-02 | — | Pending |
-| FOUND-03 | — | Pending |
-| DASH-01 | — | Pending |
-| DASH-02 | — | Pending |
-| DASH-03 | — | Pending |
-| DASH-04 | — | Pending |
-| ORG-01 | — | Pending |
-| ORG-02 | — | Pending |
-| ORG-03 | — | Pending |
-| ORG-04 | — | Pending |
-| TASK-01 | — | Pending |
-| TASK-02 | — | Pending |
-| TASK-03 | — | Pending |
-| ALLOC-01 | — | Pending |
-| ALLOC-02 | — | Pending |
-| ALLOC-03 | — | Pending |
-| ALLOC-04 | — | Pending |
+| FOUND-01 | Phase 1 | Pending |
+| FOUND-02 | Phase 1 | Pending |
+| FOUND-03 | Phase 1 | Pending |
+| DASH-01 | Phase 2 | Pending |
+| DASH-02 | Phase 2 | Pending |
+| DASH-03 | Phase 2 | Pending |
+| DASH-04 | Phase 2 | Pending |
+| TASK-01 | Phase 2 | Pending |
+| ORG-01 | Phase 3 | Pending |
+| ORG-02 | Phase 3 | Pending |
+| ORG-03 | Phase 3 | Pending |
+| ORG-04 | Phase 3 | Pending |
+| TASK-02 | Phase 4 | Pending |
+| TASK-03 | Phase 4 | Pending |
+| ALLOC-01 | Phase 5 | Pending |
+| ALLOC-02 | Phase 5 | Pending |
+| ALLOC-03 | Phase 5 | Pending |
+| ALLOC-04 | Phase 5 | Pending |
 
 **Coverage:**
 - v1 requirements: 18 total
-- Mapped to phases: 0
-- Unmapped: 18
+- Mapped to phases: 18
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-23*
-*Last updated: 2026-02-23 after initial definition*
+*Last updated: 2026-02-23 after roadmap creation*
