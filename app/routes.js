@@ -570,3 +570,4 @@ router.get('/docs/:filename', function (req, res) {
  */
 require("./routes/baseline");
 require("./routes/v1");
+require("./routes/v2");
