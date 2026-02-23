@@ -1,0 +1,16 @@
+{# PHASE BANNER #}
+{{ govukPhaseBanner({
+    tag: {
+    html: "Prototype: &nbsp" ~ version,
+    classes: 'govuk-tag--green'
+},
+html: 'This is used to test new ideas and get feedback from users.'
+}) }}
+
+{# BACK LINK #}
+{% if showBackLink %}
+    {{ govukBackLink({
+        text: backLinkText or "Back",
+        href: backLinkHref or "javascript:history.back()"
+    }) }}
+{% endif %}
