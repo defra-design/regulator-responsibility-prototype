@@ -271,6 +271,32 @@ function registerChangeOrgAndApprovedPersonsRoutes(router) {
     const version = getVersion(req);
     res.redirect('/' + version + '/change-org-and-approved-persons/confirmation');
   });
+
+  // --------------------------------------------------
+  // Clear session data for this flow and redirect home
+  // --------------------------------------------------
+  router.get('/change-org-and-approved-persons/clear', function (req, res) {
+    const version = getVersion(req);
+
+    const keysToDelete = [
+      'manage-org-search',
+      'selected-org-id',
+      'selected-org-name',
+      'selected-person-id',
+      'selected-person-name',
+      'nominated-new-ap',
+      'new-ap-selection',
+      'new-ap-first-name',
+      'new-ap-last-name',
+      'new-ap-email'
+    ];
+
+    keysToDelete.forEach(function (key) {
+      delete req.session.data[key];
+    });
+
+    res.redirect('/' + version + '/regulator-index');
+  });
 }
 
 module.exports = {
