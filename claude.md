@@ -159,6 +159,8 @@ Key points about Prototype Kit v13+:
 
 ### Express Routes
 
+**Separation of concerns:** Routes handle data, logic, and redirects. Templates handle all HTML and presentation. Never build HTML strings in route files — pass data objects to templates and use Nunjucks (`{% set %}`, `{% if %}`, `{% for %}`, macros) to render them. This keeps markup easy to find and update.
+
 **Session Management:**
 - Store form data in `req.session.data`
 - Use temporary flags for one-time displays (clear after showing)
