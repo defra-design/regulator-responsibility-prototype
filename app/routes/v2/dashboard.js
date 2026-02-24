@@ -279,7 +279,8 @@ function registerDashboardRoutes (router) {
       submissionsByRef: submissionsByRef,
       personsByTaskKey: personsByTaskKey,
       taskCount: orgTasks.length,
-      actionBanner: actionBanner
+      actionBanner: actionBanner,
+      activeTab: req.query.tab || null
     })
   })
 

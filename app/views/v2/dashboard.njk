@@ -132,7 +132,7 @@
         {%- macro taskTable(tasks, sectionType) %}
           {% set tableRows = [] %}
           {% for task in tasks %}
-            {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId %}
+            {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=" ~ sectionType %}
             {% set orgCellHtml %}
               <a class="govuk-link govuk-link--no-visited-state" href="{{ orgHref }}">{{ task.orgName }}</a>
               {% if sectionType == 'registration' %}
