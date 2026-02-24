@@ -1,15 +1,61 @@
 // v2 - Case management dashboard styles
 .v2 {
+  .v2-dashboard-hero {
+    background-color: govuk-colour("blue");
+    margin-top: -(govuk-spacing(7));
+    margin-bottom: govuk-spacing(6);
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    padding: govuk-spacing(6) calc(50vw - 50%);
+
+    &__caption {
+      color: govuk-colour("white");
+      @include govuk-font($size: 19);
+    }
+
+    &__heading {
+      color: govuk-colour("white");
+    }
+
+    &__body {
+      color: govuk-colour("white");
+    }
+
+    &__label {
+      color: govuk-colour("white");
+    }
+
+    &__link {
+      color: govuk-colour("white");
+
+      &:link,
+      &:visited {
+        color: govuk-colour("white");
+      }
+
+      &:hover {
+        color: govuk-colour("white");
+      }
+    }
+
+    &__hint {
+      color: govuk-tint(govuk-colour("white"), 30%);
+    }
+  }
+
   .v2-search-box {
-    border: 1px solid $govuk-border-colour;
-    padding: govuk-spacing(6);
+    border: none;
+    padding: 0;
 
     &__inline {
       display: flex;
+      width: 100%;
     }
 
     &__input {
       margin-bottom: 0;
+      flex: 1;
+      width: 100%;
     }
 
     &__icon-button {
@@ -17,7 +63,7 @@
       height: 40px;
       border: 2px solid govuk-colour("black");
       border-left: none;
-      background-color: govuk-colour("blue");
+      background-color: govuk-colour("black");
       color: govuk-colour("white");
       cursor: pointer;
       padding: 0;
@@ -39,8 +85,8 @@
 
   .v2-dashboard-summary {
     margin-bottom: govuk-spacing(6);
-    padding: govuk-spacing(6) govuk-spacing(4);
-    background-color: govuk-colour("light-grey");
+    padding: govuk-spacing(4) 0;
+    background-color: transparent;
 
     &__stats {
       display: flex;
@@ -57,12 +103,24 @@
       display: block;
       @include govuk-font($size: 48, $weight: bold);
       line-height: 1;
+      margin-bottom: 8px;
+      color: govuk-colour("white");
     }
 
     &__label {
       display: block;
       @include govuk-font($size: 16);
-      margin-top: govuk-spacing(1);
+      margin-top: 0;
+      color: govuk-colour("white");
+
+      &:link,
+      &:visited {
+        color: govuk-colour("white");
+      }
+
+      &:hover {
+        color: govuk-colour("white");
+      }
     }
   }
 }

@@ -52,68 +52,69 @@
         {% endif %}
       {% endif %}
 
-      <span class="govuk-caption-xl">{{ userName }}</span>
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Manage EPR submissions</h1>
+      <div class="v2-dashboard-hero">
+        <span class="v2-dashboard-hero__caption">{{ userName }}</span>
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-4 v2-dashboard-hero__heading">Manage pEPR submissions</h1>
 
-      {% if totalCount == 0 %}
-        {{ govukInsetText({
-          text: "You have no pending tasks."
-        }) }}
-      {% else %}
-        {%- set typeLabels = {
-          'registration': 'registrations',
-          'packaging-data': 'packaging data',
-          'approved-person': 'approved persons',
-          'org-details': 'organisation details'
-        } -%}
+        {% if totalCount == 0 %}
+          <p class="govuk-body v2-dashboard-hero__body">You have no pending tasks.</p>
+        {% else %}
+          {%- set typeLabels = {
+            'registration': 'registrations',
+            'packaging-data': 'packaging data',
+            'approved-person': 'approved persons',
+            'org-details': 'organisation details'
+          } -%}
 
-        <div class="v2-dashboard-summary">
-          <div class="v2-dashboard-summary__stats">
-            {%- for typeKey, count in typeCounts -%}
-              <div class="v2-dashboard-summary__stat">
-                <span class="v2-dashboard-summary__number">{{ count }}</span>
-                <a href="#{{ typeKey }}" class="govuk-link govuk-link--no-visited-state v2-dashboard-summary__label">{{ typeLabels[typeKey] }}</a>
-              </div>
-            {%- endfor -%}
-          </div>
-        </div>
-
-        {# Search form #}
-        <div class="v2-search-box govuk-!-margin-bottom-6">
-          <form method="get" action="/v2/dashboard">
-            <label class="govuk-label govuk-label--s" for="search">Search by organisation name, ID, or reference number</label>
-            <div class="v2-search-box__inline">
-              <input class="govuk-input govuk-input--width-20 v2-search-box__input" id="search" name="search" type="text" value="{{ searchTerm }}" spellcheck="false">
-              <button class="v2-search-box__icon-button" type="submit" aria-label="Search">
-                <svg class="v2-search-box__icon" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                  <circle cx="12.0161" cy="11.0161" r="8.51613" stroke="currentColor" stroke-width="3"/>
-                  <line x1="17.8668" y1="17.3587" x2="26.4475" y2="25.9393" stroke="currentColor" stroke-width="3"/>
-                </svg>
-              </button>
+          <div class="v2-dashboard-summary">
+            <div class="v2-dashboard-summary__stats">
+              {%- for typeKey, count in typeCounts -%}
+                <div class="v2-dashboard-summary__stat">
+                  <span class="v2-dashboard-summary__number">{{ count }}</span>
+                  <a href="#{{ typeKey }}" class="govuk-link govuk-link--no-visited-state v2-dashboard-summary__label">{{ typeLabels[typeKey] }}</a>
+                </div>
+              {%- endfor -%}
             </div>
-          </form>
+          </div>
 
-          {# Search results #}
+          {# Search form #}
+          <div class="v2-search-box govuk-!-margin-bottom-0">
+            <form method="get" action="/v2/dashboard">
+              <label class="govuk-label govuk-label--s v2-dashboard-hero__label" for="search">Search by organisation name, ID, or reference number</label>
+              <div class="v2-search-box__inline">
+                <input class="govuk-input v2-search-box__input" id="search" name="search" type="text" value="{{ searchTerm }}" spellcheck="false">
+                <button class="v2-search-box__icon-button" type="submit" aria-label="Search">
+                  <svg class="v2-search-box__icon" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <circle cx="12.0161" cy="11.0161" r="8.51613" stroke="currentColor" stroke-width="3"/>
+                    <line x1="17.8668" y1="17.3587" x2="26.4475" y2="25.9393" stroke="currentColor" stroke-width="3"/>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+
           {% if searchTerm %}
-            <div class="govuk-!-margin-top-4">
+            <div class="v2-dashboard-hero__results govuk-!-margin-top-4">
               {% if searchResults | length > 0 %}
-                <h2 class="govuk-heading-m">{{ searchResults | length }} organisation{{ "s" if searchResults | length != 1 }} found for '{{ searchTerm }}'</h2>
+                <h2 class="govuk-heading-m v2-dashboard-hero__heading">{{ searchResults | length }} organisation{{ "s" if searchResults | length != 1 }} found for '{{ searchTerm }}'</h2>
                 <ul class="govuk-list govuk-!-margin-bottom-0">
                   {% for org in searchResults %}
                     <li class="{% if not loop.last %}govuk-!-margin-bottom-4{% endif %}">
-                      <a class="govuk-link govuk-link--no-visited-state" href="/v2/organisation?orgId={{ org.orgId }}">{{ org.orgName }}</a>
-                      <span class="govuk-hint govuk-!-margin-bottom-0">Organisation ID: {{ org.orgId }} – {{ org.tasks | length }} pending task{{ "s" if org.tasks | length != 1 }}</span>
+                      <a class="govuk-link govuk-link--no-visited-state v2-dashboard-hero__link" href="/v2/organisation?orgId={{ org.orgId }}">{{ org.orgName }}</a>
+                      <span class="govuk-hint govuk-!-margin-bottom-0 v2-dashboard-hero__hint">Organisation ID: {{ org.orgId }} – {{ org.tasks | length }} pending task{{ "s" if org.tasks | length != 1 }}</span>
                     </li>
                   {% endfor %}
                 </ul>
               {% else %}
-                <h2 class="govuk-heading-m">No results found for '{{ searchTerm }}'</h2>
-                <p class="govuk-body govuk-!-margin-bottom-0">Check the spelling or try searching with a different term.</p>
+                <h2 class="govuk-heading-m v2-dashboard-hero__heading">No results found for '{{ searchTerm }}'</h2>
+                <p class="govuk-body govuk-!-margin-bottom-0 v2-dashboard-hero__body">Check the spelling or try searching with a different term.</p>
               {% endif %}
             </div>
           {% endif %}
-        </div>
+        {% endif %}
+      </div>
 
+      {% if totalCount > 0 %}
         {# Tab definitions per section type #}
         {%- set categoryTabs = [
           { key: 'direct-producer', label: 'Direct producer', colour: 'purple' },
@@ -199,6 +200,7 @@
                 {% endfor %}
               </div>
             {% endif %}
+            <a class="govuk-link govuk-link--no-visited-state" href="#main-content">Back to top</a>
           </div>
         {% endfor %}
       {% endif %}
