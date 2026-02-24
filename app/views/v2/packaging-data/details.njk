@@ -6,15 +6,22 @@
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkHref = "/v2/dashboard" %}
-  {% set backLinkText = "Back to dashboard" %}
+  {% if from == 'org' and fromOrgId %}
+    {% set backLinkHref = "/v2/organisation?orgId=" ~ fromOrgId %}
+    {% set backLinkText = "Back" %}
+  {% else %}
+    {% set backLinkHref = "/v2/dashboard" %}
+    {% set backLinkText = "Back to dashboard" %}
+  {% endif %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-l">{{ task.orgName }}</h1>
+    <h1 class="govuk-heading-l">
+      <a href="/v2/organisation?orgId={{ task.orgId }}" class="govuk-link govuk-link--no-visited-state govuk-link--no-underline">{{ task.orgName }}</a>
+    </h1>
 
     {{ govukSummaryList({
       rows: [
