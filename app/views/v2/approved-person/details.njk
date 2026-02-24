@@ -23,23 +23,55 @@
       <a href="/v2/organisation?orgId={{ task.orgId }}" class="govuk-link govuk-link--no-visited-state govuk-link--no-underline">{{ task.orgName }}</a>
     </h1>
 
+    {% set companiesHouseHtml %}
+      {% if submission.companiesHouseNumber %}
+        {{ submission.companiesHouseNumber }}<br>
+        <a href="https://find-and-update.company-information.service.gov.uk/company/{{ submission.companiesHouseNumber }}" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>
+      {% else %}
+        Not listed
+      {% endif %}
+    {% endset %}
+
+    {% set statusHtml %}
+      {{ govukTag({
+        text: task.priority.label,
+        classes: "govuk-tag--" ~ task.priority.colour
+      }) }}
+    {% endset %}
+
     {{ govukSummaryList({
       rows: [
         {
-          key: { text: "Reference" },
-          value: { text: task.refNumber }
-        },
-        {
           key: { text: "Person name" },
-          value: { text: task.personName or "Not available" }
+          value: { text: person.name or task.personName or 'Not provided' }
         },
         {
-          key: { text: "Task type" },
-          value: { text: task.typeLabel or task.taskType }
+          key: { text: "Person type" },
+          value: { text: person.type or 'Not provided' }
+        },
+        {
+          key: { text: "Company role" },
+          value: { text: person.role or 'Not provided' }
+        },
+        {
+          key: { text: "Telephone" },
+          value: { text: person.telephone or submission.telephone or 'Not provided' }
+        },
+        {
+          key: { text: "Email" },
+          value: { text: person.email or submission.email or 'Not provided' }
+        },
+        {
+          key: { text: "Organisation type" },
+          value: { text: submission.typeLabel or task.typeLabel }
+        },
+        {
+          key: { text: "Companies House number" },
+          value: { html: companiesHouseHtml }
         },
         {
           key: { text: "Status" },
-          value: { html: govukTag({ text: task.priority.label, classes: "govuk-tag--" ~ task.priority.colour }) }
+          value: { html: statusHtml }
         },
         {
           key: { text: "Days waiting" },
@@ -48,9 +80,24 @@
       ]
     }) }}
 
-    {{ govukInsetText({
-      text: "Full detail page content and action buttons will be added in Phase 4 (Task Actions)."
-    }) }}
+    {% include version ~ "/includes/comments.njk" %}
+
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Approve",
+        href: "/v2/approved-person/approve?ref=" ~ task.refNumber ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId
+      }) }}
+      {{ govukButton({
+        text: "Query",
+        classes: "govuk-button--secondary",
+        href: "/v2/approved-person/query?ref=" ~ task.refNumber ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId
+      }) }}
+      {{ govukButton({
+        text: "Reject",
+        classes: "govuk-button--warning",
+        href: "/v2/approved-person/reject?ref=" ~ task.refNumber ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId
+      }) }}
+    </div>
   </div>
 </div>
 {% endblock %}

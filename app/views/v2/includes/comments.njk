@@ -1,0 +1,29 @@
+{# Reusable read-only comments section for detail pages #}
+
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Producer comments"
+    }
+  },
+  rows: [
+    {
+      key: { text: "Comment" },
+      value: { text: "We have provided the latest financial reports as requested. Let us know if you need any further information." }
+    }
+  ]
+}) }}
+
+{{ govukSummaryList({
+  card: {
+    title: {
+      text: "Regulator comments"
+    }
+  },
+  rows: [
+    {
+      key: { text: "Comment" },
+      value: { text: "Reviewed the provided documents and financial reports. All requirements appear to be met, but awaiting confirmation of compliance scheme membership. Please update with the latest supporting evidence if available." }
+    }
+  ]
+}) }}

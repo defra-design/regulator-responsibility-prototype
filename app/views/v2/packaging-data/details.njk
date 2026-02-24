@@ -23,23 +23,46 @@
       <a href="/v2/organisation?orgId={{ task.orgId }}" class="govuk-link govuk-link--no-visited-state govuk-link--no-underline">{{ task.orgName }}</a>
     </h1>
 
+    {% set statusHtml %}
+      {{ govukTag({
+        text: task.priority.label,
+        classes: "govuk-tag--" ~ task.priority.colour
+      }) }}
+    {% endset %}
+
     {{ govukSummaryList({
       rows: [
         {
-          key: { text: "Reference" },
+          key: { text: "Organisation type" },
+          value: { text: submission.typeLabel or task.typeLabel }
+        },
+        {
+          key: { text: "Organisation ID" },
+          value: { text: task.orgId }
+        },
+        {
+          key: { text: "Reference number" },
           value: { text: task.refNumber }
         },
         {
-          key: { text: "Task type" },
-          value: { text: task.typeLabel or task.taskType }
+          key: { text: "Power BI" },
+          value: { html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.' }
         },
         {
-          key: { text: "Producer type" },
-          value: { text: task.typeLabel }
+          key: { text: "Submission period" },
+          value: { text: submission.SubmissionPeriod or 'Not provided' }
+        },
+        {
+          key: { text: "Submitted" },
+          value: { text: submission.date or 'Not provided' }
+        },
+        {
+          key: { text: "Submitted by" },
+          value: { text: submission.submittedBy or 'Not provided' }
         },
         {
           key: { text: "Status" },
-          value: { html: govukTag({ text: task.priority.label, classes: "govuk-tag--" ~ task.priority.colour }) }
+          value: { html: statusHtml }
         },
         {
           key: { text: "Days waiting" },
@@ -48,9 +71,24 @@
       ]
     }) }}
 
-    {{ govukInsetText({
-      text: "Full detail page content and action buttons will be added in Phase 4 (Task Actions)."
-    }) }}
+    {% include version ~ "/includes/comments.njk" %}
+
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Approve",
+        href: "/v2/packaging-data/approve?ref=" ~ task.refNumber ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId
+      }) }}
+      {{ govukButton({
+        text: "Query",
+        classes: "govuk-button--secondary",
+        href: "/v2/packaging-data/query?ref=" ~ task.refNumber ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId
+      }) }}
+      {{ govukButton({
+        text: "Reject",
+        classes: "govuk-button--warning",
+        href: "/v2/packaging-data/reject?ref=" ~ task.refNumber ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId
+      }) }}
+    </div>
   </div>
 </div>
 {% endblock %}
