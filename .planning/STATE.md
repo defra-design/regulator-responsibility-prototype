@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-23)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 3 - Organisation View (complete, ready for Phase 4)
+**Current focus:** Phase 4 - Task Actions (04-01 complete, 04-02 next)
 
 ## Current Position
 
-Phase: 3 of 5 (Organisation View)
-Plan: 2 of 2 in current phase (03-02 complete)
-Status: Phase complete
-Last activity: 2026-02-24 -- Completed 03-02 context-aware navigation
+Phase: 4 of 5 (Task Actions)
+Plan: 1 of 2 in current phase (04-01 complete)
+Status: In progress
+Last activity: 2026-02-24 -- Completed 04-01 detail pages with action buttons
 
-Progress: [██████░░░░] 60%
+Progress: [███████░░░] 70%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
-- Average duration: 2.5min
-- Total execution time: 0.25 hours
+- Total plans completed: 7
+- Average duration: 2.4min
+- Total execution time: 0.28 hours
 
 **By Phase:**
 
@@ -30,9 +30,10 @@ Progress: [██████░░░░] 60%
 | 01-foundation | 2 | 6min | 3min |
 | 02-dashboard | 2 | 4min | 2min |
 | 03-organisation-view | 2 | 5min | 2.5min |
+| 04-task-actions | 1 | 2min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 02-01 (3min), 02-02 (1min), 03-01 (2min), 03-02 (3min)
+- Last 5 plans: 02-02 (1min), 03-01 (2min), 03-02 (3min), 04-01 (2min)
 - Trend: Steady
 
 *Updated after each plan completion*
@@ -64,6 +65,10 @@ Recent decisions affecting current work:
 - [03-02]: Org name rendered as govuk-link--no-underline for clean heading appearance
 - [03-02]: Organisation view converted to GOV.UK tabs for task grouping (user feedback)
 - [03-02]: Search UI refined with icon button and bordered container (user feedback)
+- [04-01]: Detail pages receive both task (lightweight) and submission (raw) objects as separate template variables
+- [04-01]: Used submission.date directly (pre-formatted string) rather than formatting task.submissionDate in route handlers
+- [04-01]: Comments include uses hardcoded representative text (no comment data in submissions.json)
+- [04-01]: Action button hrefs carry ref, from, and orgId params for context preservation through action flows
 
 ### Pending Todos
 
@@ -78,5 +83,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Completed 03-02-PLAN.md (Phase 3 complete)
+Stopped at: Completed 04-01-PLAN.md
 Resume file: None

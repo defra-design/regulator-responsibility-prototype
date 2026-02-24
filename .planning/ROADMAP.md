@@ -78,7 +78,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — Full detail page content with action buttons and enriched route handlers
+- [x] 04-01-PLAN.md — Full detail page content with action buttons and enriched route handlers
 - [ ] 04-02-PLAN.md — Action flows (approve/reject/query), success banners, and actioned-task filtering
 
 ### Phase 5: Allocation
@@ -106,5 +106,5 @@ Phases execute in numeric order: 1 > 2 > 3 > 4 > 5
 | 1. Foundation and Data Layer | 0/2 | Complete    | 2026-02-24 |
 | 2. Dashboard | 2/2 | Complete | 2026-02-24 |
 | 3. Organisation View | 2/2 | Complete | 2026-02-24 |
-| 4. Task Actions | 0/0 | Not started | - |
+| 4. Task Actions | 1/2 | In progress | - |
 | 5. Allocation | 0/0 | Not started | - |

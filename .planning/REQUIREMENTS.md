@@ -25,7 +25,7 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 - [x] **TASK-01**: User can click through from dashboard or org view to a detail page for any task type
 - [ ] **TASK-02**: User sees a success notification banner after completing a grant/refuse/accept/reject action
-- [ ] **TASK-03**: Detail pages are simplified compared to v1, with fewer fields and action buttons above the fold
+- [x] **TASK-03**: Detail pages are simplified compared to v1, with fewer fields and action buttons above the fold
 
 ### Allocation
 
@@ -90,7 +90,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ORG-03 | Phase 3 | Complete |
 | ORG-04 | Phase 3 | Complete |
 | TASK-02 | Phase 4 | Pending |
-| TASK-03 | Phase 4 | Pending |
+| TASK-03 | Phase 4 | Complete |
 | ALLOC-01 | Phase 5 | Pending |
 | ALLOC-02 | Phase 5 | Pending |
 | ALLOC-03 | Phase 5 | Pending |
