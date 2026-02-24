@@ -237,6 +237,14 @@ function registerDashboardRoutes (router) {
       var task = orgTasks[k]
       var sub = submissions.find(function (s) { return s.refNumber === task.refNumber })
       if (sub) {
+        // Generate packaging data filename if not present
+        if (task.taskType === 'packaging-data' && !sub.packagingDataFile && sub.SubmissionPeriod && sub.year && sub.orgId) {
+          var periodFormatted = sub.SubmissionPeriod
+            .replace(/\s+/g, '-')
+            .replace(/to/g, '-')
+            .toLowerCase()
+          sub.packagingDataFile = sub.year + '-' + periodFormatted + '-pom' + sub.orgId + '.csv'
+        }
         submissionsByRef[task.refNumber] = sub
         if (task.taskType === 'approved-person' && sub.persons) {
           var person = sub.persons.find(function (p) { return p.id === task.personId })
@@ -260,7 +268,9 @@ function registerDashboardRoutes (router) {
     var org = {
       orgId: allOrgTasks[0].orgId,
       orgName: allOrgTasks[0].orgName,
-      typeLabel: orgTypeLabel
+      typeLabel: orgTypeLabel,
+      registeredAddress: firstSub ? firstSub.registeredAddress : null,
+      companiesHouseNumber: firstSub ? firstSub.companiesHouseNumber : null
     }
 
     res.render('v2/organisation', {

@@ -128,25 +128,31 @@
         ] -%}
 
         {# Macro for rendering a table of tasks inside a tab panel #}
-        {%- macro taskTable(tasks) %}
+        {%- macro taskTable(tasks, sectionType) %}
           {% set tableRows = [] %}
           {% for task in tasks %}
             {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId %}
+            {% set orgCellHtml %}
+              <a class="govuk-link govuk-link--no-visited-state" href="{{ orgHref }}">{{ task.orgName }}</a>
+              {% if sectionType == 'registration' %}
+                <br><span class="govuk-body-s govuk-!-margin-bottom-0 secondary-text"><span class="govuk-visually-hidden">Application reference: </span>{{ task.refNumber }}</span>
+              {% endif %}
+            {% endset %}
             {% set tableRows = (tableRows.push([
-              { html: '<a class="govuk-link govuk-link--no-visited-state" href="' ~ orgHref ~ '">' ~ task.orgName ~ '</a>' },
-              { text: task.refNumber },
+              { html: orgCellHtml },
+              { text: task.orgId },
               { text: task.typeLabel },
               { text: task.submissionDateFormatted },
-              { text: task.daysWaiting ~ " days", format: "numeric" }
+              { html: govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }
             ]), tableRows) %}
           {% endfor %}
           {{ govukTable({
             head: [
               { text: "Organisation" },
-              { text: "Reference" },
+              { text: "Organisation ID" },
               { text: "Type" },
               { text: "Submitted" },
-              { text: "Waiting", format: "numeric" }
+              { text: "Status" }
             ],
             rows: tableRows
           }) }}
@@ -188,7 +194,7 @@
                 </ul>
                 {% for tab in activeTabs %}
                   <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ typeKey }}-{{ tab.key }}">
-                    {{ taskTable(tab.tasks) }}
+                    {{ taskTable(tab.tasks, typeKey) }}
                   </div>
                 {% endfor %}
               </div>

@@ -83,15 +83,32 @@
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ org.orgName }}</h1>
 
+      {% set companiesHouseSummaryHtml %}
+        {% if org.companiesHouseNumber %}
+          {{ org.companiesHouseNumber }}<br>
+          <a href="https://find-and-update.company-information.service.gov.uk/company/{{ org.companiesHouseNumber }}" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>
+        {% else %}
+          Not listed
+        {% endif %}
+      {% endset %}
+
       {{ govukSummaryList({
         rows: [
+          {
+            key: { text: "Organisation type" },
+            value: { text: org.typeLabel }
+          },
           {
             key: { text: "Organisation ID" },
             value: { text: org.orgId }
           },
           {
-            key: { text: "Organisation type" },
-            value: { text: org.typeLabel }
+            key: { text: "Registered address" },
+            value: { text: org.registeredAddress or 'Not provided' }
+          },
+          {
+            key: { text: "Companies House number" },
+            value: { html: companiesHouseSummaryHtml }
           },
           {
             key: { text: "Power BI" },
@@ -115,8 +132,9 @@
       {% endfor %}
 
       {% if activeTabs | length > 0 %}
+        <h2 class="govuk-heading-m">Pending submissions and changes</h2>
         <div class="govuk-tabs" data-module="govuk-tabs">
-          <h2 class="govuk-tabs__title">Tasks</h2>
+          <h2 class="govuk-tabs__title">Pending submissions and changes</h2>
           <ul class="govuk-tabs__list">
             {% for tab in activeTabs %}
               <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
@@ -135,17 +153,8 @@
 
                 {% if tab.key == 'registration' %}
 
-                  {% set companiesHouseHtml %}
-                    {% if submission.companiesHouseNumber %}
-                      {{ submission.companiesHouseNumber }}<br>
-                      <a href="https://find-and-update.company-information.service.gov.uk/company/{{ submission.companiesHouseNumber }}" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>
-                    {% else %}
-                      Not listed
-                    {% endif %}
-                  {% endset %}
-
                   {% set statusHtml %}
-                    {{ govukTag({ text: task.priority.label, classes: "govuk-tag--" ~ task.priority.colour }) }}
+                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                   {% endset %}
 
                   {% set submissionDateHtml %}
@@ -160,36 +169,16 @@
 
                   {{ govukSummaryList({
                     card: {
-                      title: { text: "Registration details" }
-                    },
-                    rows: [
-                      {
-                        key: { text: "Registration type" },
-                        value: { text: submission.typeLabel or task.typeLabel }
-                      },
-                      {
-                        key: { text: "Application reference" },
-                        value: { text: task.refNumber }
-                      },
-                      {
-                        key: { text: "Registered address" },
-                        value: { text: submission.registeredAddress or 'Not provided' }
-                      },
-                      {
-                        key: { text: "Companies House number" },
-                        value: { html: companiesHouseHtml }
-                      }
-                    ]
-                  }) }}
-
-                  {{ govukSummaryList({
-                    card: {
                       title: { text: "Submission details" }
                     },
                     rows: [
                       {
                         key: { text: "Status" },
                         value: { html: statusHtml }
+                      },
+                      {
+                        key: { text: "Application reference" },
+                        value: { text: task.refNumber }
                       },
                       {
                         key: { text: "Time and date of submission" },
@@ -250,43 +239,75 @@
                 {% elif tab.key == 'packaging-data' %}
 
                   {% set statusHtml %}
-                    {{ govukTag({ text: task.priority.label, classes: "govuk-tag--" ~ task.priority.colour }) }}
+                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                   {% endset %}
+
+                  {% set submissionDateHtml %}
+                    {% if submission.time and submission.date %}
+                      {{ submission.time }} on {{ submission.date }}
+                    {% elif submission.date %}
+                      {{ submission.date }}
+                    {% else %}
+                      Not provided
+                    {% endif %}
+                  {% endset %}
+
+                  {% set packagingDataRows = [
+                    {
+                      key: { text: "Status" },
+                      value: { html: statusHtml }
+                    },
+                    {
+                      key: { text: "Time and date of submission" },
+                      value: { html: submissionDateHtml }
+                    },
+                    {
+                      key: { text: "Submitted by" },
+                      value: { text: submission.submittedBy or 'Not provided' }
+                    },
+                    {
+                      key: { text: "Account role" },
+                      value: { text: submission.accountRole or 'Not provided' }
+                    },
+                    {
+                      key: { text: "Telephone" },
+                      value: { text: submission.telephone or 'Not provided' }
+                    },
+                    {
+                      key: { text: "Email" },
+                      value: { text: submission.email or 'Not provided' }
+                    }
+                  ] %}
+
+                  {% if submission.packagingDataFile %}
+                    {% set packagingFileHtml %}
+                      {{ submission.packagingDataFile }}
+                    {% endset %}
+                    {% set packagingDataRows = (packagingDataRows.push({
+                      key: { text: "Packaging data" },
+                      value: { text: submission.packagingDataFile },
+                      actions: {
+                        items: [
+                          {
+                            href: "#",
+                            text: "Download",
+                            visuallyHiddenText: "packaging data file"
+                          }
+                        ]
+                      }
+                    }), packagingDataRows) %}
+                  {% endif %}
 
                   {{ govukSummaryList({
                     card: {
-                      title: { text: task.refNumber }
+                      title: { text: "Submission period - " ~ (submission.SubmissionPeriod or 'Not provided') }
                     },
-                    rows: [
-                      {
-                        key: { text: "Organisation type" },
-                        value: { text: submission.typeLabel or task.typeLabel }
-                      },
-                      {
-                        key: { text: "Organisation ID" },
-                        value: { text: task.orgId }
-                      },
-                      {
-                        key: { text: "Submission period" },
-                        value: { text: submission.SubmissionPeriod or 'Not provided' }
-                      },
-                      {
-                        key: { text: "Submitted" },
-                        value: { text: submission.date or 'Not provided' }
-                      },
-                      {
-                        key: { text: "Submitted by" },
-                        value: { text: submission.submittedBy or 'Not provided' }
-                      },
-                      {
-                        key: { text: "Status" },
-                        value: { html: statusHtml }
-                      },
-                      {
-                        key: { text: "Days waiting" },
-                        value: { text: task.daysWaiting ~ " days" }
-                      }
-                    ]
+                    rows: packagingDataRows
+                  }) }}
+
+                  {{ govukWarningText({
+                    text: org.orgName ~ " cannot resubmit until this submission has been actioned.",
+                    iconFallbackText: "Warning"
                   }) }}
 
                   <div class="govuk-button-group">
@@ -310,17 +331,8 @@
 
                   {% set person = personsByTaskKey[task.refNumber ~ '-' ~ task.personId] %}
 
-                  {% set companiesHouseHtml %}
-                    {% if submission.companiesHouseNumber %}
-                      {{ submission.companiesHouseNumber }}<br>
-                      <a href="https://find-and-update.company-information.service.gov.uk/company/{{ submission.companiesHouseNumber }}" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>
-                    {% else %}
-                      Not listed
-                    {% endif %}
-                  {% endset %}
-
                   {% set statusHtml %}
-                    {{ govukTag({ text: task.priority.label, classes: "govuk-tag--" ~ task.priority.colour }) }}
+                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                   {% endset %}
 
                   {{ govukSummaryList({
@@ -328,6 +340,10 @@
                       title: { text: person.name or task.personName or task.refNumber }
                     },
                     rows: [
+                      {
+                        key: { text: "Status" },
+                        value: { html: statusHtml }
+                      },
                       {
                         key: { text: "Person type" },
                         value: { text: person.type or 'Not provided' }
@@ -343,18 +359,6 @@
                       {
                         key: { text: "Email" },
                         value: { text: person.email or submission.email or 'Not provided' }
-                      },
-                      {
-                        key: { text: "Organisation type" },
-                        value: { text: submission.typeLabel or task.typeLabel }
-                      },
-                      {
-                        key: { text: "Companies House number" },
-                        value: { html: companiesHouseHtml }
-                      },
-                      {
-                        key: { text: "Status" },
-                        value: { html: statusHtml }
                       },
                       {
                         key: { text: "Days waiting" },
@@ -382,17 +386,8 @@
 
                 {% elif tab.key == 'org-details' %}
 
-                  {% set companiesHouseHtml %}
-                    {% if submission.companiesHouseNumber %}
-                      {{ submission.companiesHouseNumber }}<br>
-                      <a href="https://find-and-update.company-information.service.gov.uk/company/{{ submission.companiesHouseNumber }}" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>
-                    {% else %}
-                      Not listed
-                    {% endif %}
-                  {% endset %}
-
                   {% set statusHtml %}
-                    {{ govukTag({ text: task.priority.label, classes: "govuk-tag--" ~ task.priority.colour }) }}
+                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                   {% endset %}
 
                   {{ govukSummaryList({
@@ -401,20 +396,8 @@
                     },
                     rows: [
                       {
-                        key: { text: "Organisation type" },
-                        value: { text: submission.typeLabel or task.typeLabel }
-                      },
-                      {
-                        key: { text: "Organisation ID" },
-                        value: { text: task.orgId }
-                      },
-                      {
-                        key: { text: "Registered address" },
-                        value: { text: submission.registeredAddress or 'Not provided' }
-                      },
-                      {
-                        key: { text: "Companies House number" },
-                        value: { html: companiesHouseHtml }
+                        key: { text: "Status" },
+                        value: { html: statusHtml }
                       },
                       {
                         key: { text: "Submitted" },
@@ -423,10 +406,6 @@
                       {
                         key: { text: "Submitted by" },
                         value: { text: submission.submittedBy or 'Not provided' }
-                      },
-                      {
-                        key: { text: "Status" },
-                        value: { html: statusHtml }
                       },
                       {
                         key: { text: "Days waiting" },
