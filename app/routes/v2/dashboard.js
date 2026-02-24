@@ -209,7 +209,11 @@ function registerDashboardRoutes (router) {
     const task = tasks.find(function (t) { return t.refNumber === ref && t.taskType === 'registration' })
 
     if (!task) return res.redirect('/v2/dashboard')
-    res.render('v2/registration/details', { task: task, from: from, fromOrgId: fromOrgId })
+
+    // Find raw submission for additional detail fields
+    const submission = submissions.find(function (s) { return s.refNumber === ref })
+
+    res.render('v2/registration/details', { task: task, submission: submission, from: from, fromOrgId: fromOrgId })
   })
 
   router.get('/packaging-data/details', function (req, res) {
@@ -223,7 +227,11 @@ function registerDashboardRoutes (router) {
     const task = tasks.find(function (t) { return t.refNumber === ref && t.taskType === 'packaging-data' })
 
     if (!task) return res.redirect('/v2/dashboard')
-    res.render('v2/packaging-data/details', { task: task, from: from, fromOrgId: fromOrgId })
+
+    // Find raw submission for additional detail fields
+    const submission = submissions.find(function (s) { return s.refNumber === ref })
+
+    res.render('v2/packaging-data/details', { task: task, submission: submission, from: from, fromOrgId: fromOrgId })
   })
 
   router.get('/approved-person/details', function (req, res) {
@@ -242,7 +250,17 @@ function registerDashboardRoutes (router) {
     })
 
     if (!task) return res.redirect('/v2/dashboard')
-    res.render('v2/approved-person/details', { task: task, from: from, fromOrgId: fromOrgId })
+
+    // Find raw submission for additional detail fields
+    const submission = submissions.find(function (s) { return s.refNumber === ref })
+
+    // Find the specific person object from the submission
+    var person = null
+    if (submission && submission.persons) {
+      person = submission.persons.find(function (p) { return p.id === (personId || task.personId) })
+    }
+
+    res.render('v2/approved-person/details', { task: task, submission: submission, person: person, from: from, fromOrgId: fromOrgId })
   })
 
   router.get('/org-details/details', function (req, res) {
@@ -256,7 +274,11 @@ function registerDashboardRoutes (router) {
     const task = tasks.find(function (t) { return t.refNumber === ref && t.taskType === 'org-details' })
 
     if (!task) return res.redirect('/v2/dashboard')
-    res.render('v2/org-details/details', { task: task, from: from, fromOrgId: fromOrgId })
+
+    // Find raw submission for additional detail fields
+    const submission = submissions.find(function (s) { return s.refNumber === ref })
+
+    res.render('v2/org-details/details', { task: task, submission: submission, from: from, fromOrgId: fromOrgId })
   })
 }
 
