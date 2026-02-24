@@ -63,7 +63,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — Organisation view page, search on dashboard, and groupTasksByOrg utility
+- [x] 03-01-PLAN.md — Organisation view page, search on dashboard, and groupTasksByOrg utility
 - [ ] 03-02-PLAN.md — Context-aware back links and clickable org name on detail pages
 
 ### Phase 4: Task Actions
@@ -105,6 +105,6 @@ Phases execute in numeric order: 1 > 2 > 3 > 4 > 5
 |-------|----------------|--------|-----------|
 | 1. Foundation and Data Layer | 0/2 | Complete    | 2026-02-24 |
 | 2. Dashboard | 2/2 | Complete | 2026-02-24 |
-| 3. Organisation View | 0/0 | Not started | - |
+| 3. Organisation View | 1/2 | In progress | - |
 | 4. Task Actions | 0/0 | Not started | - |
 | 5. Allocation | 0/0 | Not started | - |

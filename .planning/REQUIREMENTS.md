@@ -16,10 +16,10 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 ### Organisation View
 
-- [ ] **ORG-01**: User can view a single page showing all pending tasks for one organisation across all task types
+- [x] **ORG-01**: User can view a single page showing all pending tasks for one organisation across all task types
 - [ ] **ORG-02**: When clicking into a task from the dashboard, the user sees the org context and any other tasks that also need doing for that org
-- [ ] **ORG-03**: User can search across all task types by organisation name, ID, or reference number
-- [ ] **ORG-04**: User can navigate using breadcrumbs showing context (Dashboard > Task Type > Organisation)
+- [x] **ORG-03**: User can search across all task types by organisation name, ID, or reference number
+- [x] **ORG-04**: User can navigate using breadcrumbs showing context (Dashboard > Task Type > Organisation)
 
 ### Task Actions
 
@@ -85,10 +85,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DASH-03 | Phase 2 | Complete |
 | DASH-04 | Phase 2 | Complete |
 | TASK-01 | Phase 2 | Complete |
-| ORG-01 | Phase 3 | Pending |
+| ORG-01 | Phase 3 | Complete |
 | ORG-02 | Phase 3 | Pending |
-| ORG-03 | Phase 3 | Pending |
-| ORG-04 | Phase 3 | Pending |
+| ORG-03 | Phase 3 | Complete |
+| ORG-04 | Phase 3 | Complete |
 | TASK-02 | Phase 4 | Pending |
 | TASK-03 | Phase 4 | Pending |
 | ALLOC-01 | Phase 5 | Pending |
