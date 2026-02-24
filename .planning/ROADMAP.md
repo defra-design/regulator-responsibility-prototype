@@ -60,11 +60,11 @@ Plans:
   2. When clicking a task from the dashboard, the user sees the organisation context and all other pending tasks for that org
   3. User can search by organisation name, org ID, or reference number and get results across all task types
   4. Breadcrumb navigation shows context trail (Dashboard > Task Type > Organisation) and works correctly from any entry point
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
+- [ ] 03-01-PLAN.md — Organisation view page, search on dashboard, and groupTasksByOrg utility
+- [ ] 03-02-PLAN.md — Context-aware back links and clickable org name on detail pages
 
 ### Phase 4: Task Actions
 **Goal**: Regulators can complete grant/refuse/accept/reject actions from simplified detail pages and see feedback confirming their action
