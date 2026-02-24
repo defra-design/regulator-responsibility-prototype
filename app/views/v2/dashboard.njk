@@ -38,61 +38,82 @@
           </div>
         </div>
 
-        {%- set tiers = [
+        {# Tab definitions per section type #}
+        {%- set categoryTabs = [
+          { key: 'direct-producer', label: 'Direct producer', colour: 'purple' },
+          { key: 'compliance-scheme', label: 'Compliance scheme', colour: 'turquoise' },
+          { key: 'mid-year-changes', label: 'Mid-year changes', colour: 'orange' }
+        ] -%}
+
+        {%- set tierTabs = [
           { key: 'overdue', label: 'Overdue', colour: 'red' },
           { key: 'approaching', label: 'Approaching SLA', colour: 'yellow' },
           { key: 'on-track', label: 'On track', colour: 'blue' }
         ] -%}
 
+        {# Macro for rendering a table of tasks inside a tab panel #}
+        {%- macro taskTable(tasks) %}
+          {% set tableRows = [] %}
+          {% for task in tasks %}
+            {% set detailHref = "/v2/" ~ task.taskType ~ "/details?ref=" ~ task.refNumber %}
+            {% if task.personId %}{% set detailHref = detailHref ~ "&personId=" ~ task.personId %}{% endif %}
+            {% set tableRows = (tableRows.push([
+              { html: '<a class="govuk-link govuk-link--no-visited-state" href="' ~ detailHref ~ '">' ~ task.orgName ~ '</a>' },
+              { text: task.refNumber },
+              { text: task.typeLabel },
+              { text: task.submissionDateFormatted },
+              { text: task.daysWaiting ~ " days", format: "numeric" }
+            ]), tableRows) %}
+          {% endfor %}
+          {{ govukTable({
+            head: [
+              { text: "Organisation" },
+              { text: "Reference" },
+              { text: "Type" },
+              { text: "Submitted" },
+              { text: "Waiting", format: "numeric" }
+            ],
+            rows: tableRows
+          }) }}
+        {%- endmacro -%}
+
         {% for typeKey, group in grouped %}
           <div class="govuk-!-margin-bottom-6" id="{{ typeKey }}">
             <h2 class="govuk-heading-m">{{ group.label }}</h2>
 
-            {# Build tier data for tabs #}
-            {%- set activeTiers = [] -%}
-            {%- for tier in tiers -%}
-              {%- set tierTasks = group.byTier[tier.key] or [] -%}
-              {%- if tierTasks | length > 0 -%}
-                {%- set activeTiers = (activeTiers.push({ key: tier.key, label: tier.label, colour: tier.colour, tasks: tierTasks }), activeTiers) -%}
+            {# Choose tab config based on task type #}
+            {%- if typeKey == 'registration' or typeKey == 'packaging-data' -%}
+              {%- set tabDefs = categoryTabs -%}
+              {%- set dataSource = group.byCategory -%}
+            {%- else -%}
+              {%- set tabDefs = tierTabs -%}
+              {%- set dataSource = group.byTier -%}
+            {%- endif -%}
+
+            {# Build active tabs #}
+            {%- set activeTabs = [] -%}
+            {%- for tab in tabDefs -%}
+              {%- set tabTasks = dataSource[tab.key] or [] -%}
+              {%- if tabTasks | length > 0 -%}
+                {%- set activeTabs = (activeTabs.push({ key: tab.key, label: tab.label, colour: tab.colour, tasks: tabTasks }), activeTabs) -%}
               {%- endif -%}
             {%- endfor -%}
 
-            {% if activeTiers | length > 0 %}
+            {% if activeTabs | length > 0 %}
               <div class="govuk-tabs" data-module="govuk-tabs">
                 <h2 class="govuk-tabs__title">Contents</h2>
                 <ul class="govuk-tabs__list">
-                  {% for tier in activeTiers %}
+                  {% for tab in activeTabs %}
                     <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
-                      <a class="govuk-tabs__tab" href="#{{ typeKey }}-{{ tier.key }}">
-                        {{ tier.label }} {{ govukTag({ text: tier.tasks | length | string, classes: "govuk-tag--" ~ tier.colour ~ " govuk-!-margin-left-1" }) }}
+                      <a class="govuk-tabs__tab" href="#{{ typeKey }}-{{ tab.key }}">
+                        {{ tab.label }} {{ govukTag({ text: tab.tasks | length | string, classes: "govuk-tag--" ~ tab.colour ~ " govuk-!-margin-left-1" }) }}
                       </a>
                     </li>
                   {% endfor %}
                 </ul>
-                {% for tier in activeTiers %}
-                  <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ typeKey }}-{{ tier.key }}">
-                    {% set tableRows = [] %}
-                    {% for task in tier.tasks %}
-                      {% set detailHref = "/v2/" ~ task.taskType ~ "/details?ref=" ~ task.refNumber %}
-                      {% if task.personId %}{% set detailHref = detailHref ~ "&personId=" ~ task.personId %}{% endif %}
-                      {% set tableRows = (tableRows.push([
-                        { html: '<a class="govuk-link govuk-link--no-visited-state" href="' ~ detailHref ~ '">' ~ task.orgName ~ '</a>' },
-                        { text: task.refNumber },
-                        { text: task.typeLabel },
-                        { text: task.submissionDateFormatted },
-                        { text: task.daysWaiting ~ " days", format: "numeric" }
-                      ]), tableRows) %}
-                    {% endfor %}
-                    {{ govukTable({
-                      head: [
-                        { text: "Organisation" },
-                        { text: "Reference" },
-                        { text: "Type" },
-                        { text: "Submitted" },
-                        { text: "Waiting", format: "numeric" }
-                      ],
-                      rows: tableRows
-                    }) }}
+                {% for tab in activeTabs %}
+                  <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ typeKey }}-{{ tab.key }}">
+                    {{ taskTable(tab.tasks) }}
                   </div>
                 {% endfor %}
               </div>

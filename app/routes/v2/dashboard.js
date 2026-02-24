@@ -21,9 +21,13 @@ const TYPE_LABELS = {
   'org-details': 'Organisation details'
 }
 
+// Submission categories for registration and packaging-data tabs
+const SUBMISSION_CATEGORIES = ['direct-producer', 'compliance-scheme', 'mid-year-changes']
+
 /**
  * Group a flat, already-sorted array of tasks by taskType,
- * then sub-group by priority tier for tab display.
+ * then sub-group by priority tier (approved-person, org-details)
+ * or submission category (registration, packaging-data) for tab display.
  * Preserves sort order within each group.
  *
  * Also formats each task's submissionDate to a display string.
@@ -34,6 +38,7 @@ const TYPE_LABELS = {
 function groupTasks (tasks) {
   const grouped = {}
   const typeCounts = {}
+  var categoryCounters = { 'registration': 0, 'packaging-data': 0 }
 
   for (let i = 0; i < tasks.length; i++) {
     const task = tasks[i]
@@ -55,7 +60,8 @@ function groupTasks (tasks) {
       grouped[type] = {
         label: TYPE_LABELS[type] || type,
         tasks: [],
-        byTier: {}
+        byTier: {},
+        byCategory: {}
       }
       typeCounts[type] = 0
     }
@@ -63,12 +69,25 @@ function groupTasks (tasks) {
     grouped[type].tasks.push(task)
     typeCounts[type]++
 
-    // Sub-group by priority tier
+    // Sub-group by priority tier (for approved-person and org-details)
     var tier = task.priority.tier
     if (!grouped[type].byTier[tier]) {
       grouped[type].byTier[tier] = []
     }
     grouped[type].byTier[tier].push(task)
+
+    // Assign submission category for registration and packaging-data
+    if (type === 'registration' || type === 'packaging-data') {
+      var catIndex = categoryCounters[type] % SUBMISSION_CATEGORIES.length
+      var category = SUBMISSION_CATEGORIES[catIndex]
+      task.submissionCategory = category
+      categoryCounters[type]++
+
+      if (!grouped[type].byCategory[category]) {
+        grouped[type].byCategory[category] = []
+      }
+      grouped[type].byCategory[category].push(task)
+    }
   }
 
   return {
