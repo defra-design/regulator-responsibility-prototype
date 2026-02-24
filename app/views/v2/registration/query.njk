@@ -1,0 +1,46 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  What do you want to query about this registration? – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkHref = "/v2/registration/details?ref=" ~ ref ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId %}
+  {% set backLinkText = "Back" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" action="/v2/registration/query">
+      <input type="hidden" name="ref" value="{{ ref }}">
+      <input type="hidden" name="from" value="{{ from }}">
+      <input type="hidden" name="orgId" value="{{ fromOrgId }}">
+
+      {{ govukCharacterCount({
+        name: "queryMessage",
+        id: "queryMessage",
+        maxlength: 500,
+        label: {
+          text: "What do you want to query about this registration?",
+          isPageHeading: true,
+          classes: "govuk-label--l"
+        },
+        hint: {
+          text: "The organisation will be sent this query by email."
+        }
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Send query",
+          classes: "govuk-button--secondary"
+        }) }}
+        <a class="govuk-link" href="/v2/registration/details?ref={{ ref }}&from={{ from }}&orgId={{ fromOrgId }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

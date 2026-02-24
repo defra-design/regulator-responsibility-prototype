@@ -1,0 +1,46 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  Why are you rejecting this packaging data? – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkHref = "/v2/packaging-data/details?ref=" ~ ref ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId %}
+  {% set backLinkText = "Back" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" action="/v2/packaging-data/reject">
+      <input type="hidden" name="ref" value="{{ ref }}">
+      <input type="hidden" name="from" value="{{ from }}">
+      <input type="hidden" name="orgId" value="{{ fromOrgId }}">
+
+      {{ govukCharacterCount({
+        name: "rejectionReason",
+        id: "rejectionReason",
+        maxlength: 500,
+        label: {
+          text: "Why are you rejecting this packaging data?",
+          isPageHeading: true,
+          classes: "govuk-label--l"
+        },
+        hint: {
+          text: "The organisation will be sent this reason by email."
+        }
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Reject packaging data",
+          classes: "govuk-button--warning"
+        }) }}
+        <a class="govuk-link" href="/v2/packaging-data/details?ref={{ ref }}&from={{ from }}&orgId={{ fromOrgId }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -85,17 +85,17 @@
     <div class="govuk-button-group">
       {{ govukButton({
         text: "Approve",
-        href: "/v2/approved-person/approve?ref=" ~ task.refNumber ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId
+        href: "/v2/approved-person/approve?ref=" ~ task.refNumber ~ "&personId=" ~ task.personId ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId
       }) }}
       {{ govukButton({
         text: "Query",
         classes: "govuk-button--secondary",
-        href: "/v2/approved-person/query?ref=" ~ task.refNumber ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId
+        href: "/v2/approved-person/query?ref=" ~ task.refNumber ~ "&personId=" ~ task.personId ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId
       }) }}
       {{ govukButton({
         text: "Reject",
         classes: "govuk-button--warning",
-        href: "/v2/approved-person/reject?ref=" ~ task.refNumber ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId
+        href: "/v2/approved-person/reject?ref=" ~ task.refNumber ~ "&personId=" ~ task.personId ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId
       }) }}
     </div>
   </div>

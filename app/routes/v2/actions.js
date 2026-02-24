@@ -1,0 +1,221 @@
+// ============================================
+// ACTION ROUTE HANDLERS
+// ============================================
+//
+// Provides approve, reject, and query action flows for all
+// four task types in v2 case management.
+//
+// Exports: registerActionRoutes(router)
+//
+// ============================================
+
+const { loadSubmissions } = require('../../data/data-loader')
+const { buildTaskList } = require('../../lib/case-management')
+
+// Human-readable labels for banner messages
+var TASK_TYPE_LABELS = {
+  'registration': 'registration',
+  'packaging-data': 'packaging data',
+  'approved-person': 'approved person application',
+  'org-details': 'organisation details change'
+}
+
+/**
+ * Find a task by ref (and optionally personId for approved-person).
+ *
+ * @param {string} ref - Task reference number
+ * @param {string} taskType - Task type key
+ * @param {string} [personId] - Person ID for approved-person disambiguation
+ * @returns {object|null} Task object or null
+ */
+function findTask (ref, taskType, personId) {
+  var submissions = loadSubmissions('v2')
+  var tasks = buildTaskList(submissions)
+  return tasks.find(function (t) {
+    if (t.refNumber !== ref || t.taskType !== taskType) return false
+    if (taskType === 'approved-person' && personId) return t.personId === personId
+    return true
+  }) || null
+}
+
+/**
+ * Build the back/cancel link URL for a detail page.
+ *
+ * @param {string} taskType - Task type key
+ * @param {string} ref - Reference number
+ * @param {string} from - Origin context ('org' or null)
+ * @param {string} orgId - Organisation ID
+ * @param {string} [personId] - Person ID for approved-person
+ * @returns {string} URL to the detail page
+ */
+function detailPageUrl (taskType, ref, from, orgId, personId) {
+  var url = '/v2/' + taskType + '/details?ref=' + ref
+  if (personId) url += '&personId=' + personId
+  if (from) url += '&from=' + from
+  if (orgId) url += '&orgId=' + orgId
+  return url
+}
+
+/**
+ * Determine the redirect URL after an action is completed.
+ *
+ * @param {string} from - Origin context ('org' or null)
+ * @param {string} orgId - Organisation ID
+ * @returns {string} Redirect URL
+ */
+function redirectUrl (from, orgId) {
+  if (from === 'org' && orgId) {
+    return '/v2/organisation?orgId=' + orgId
+  }
+  return '/v2/dashboard'
+}
+
+/**
+ * Set action session flags and add ref to actioned list.
+ *
+ * @param {object} req - Express request
+ * @param {string} ref - Reference number
+ * @param {string} actionType - 'approved', 'rejected', or 'queried'
+ * @param {object} task - Task object
+ * @param {string} taskType - Task type key
+ */
+function setActionFlags (req, ref, actionType, task, taskType) {
+  req.session.data['v2-action-ref'] = ref
+  req.session.data['v2-action-type'] = actionType
+  req.session.data['v2-action-orgName'] = task.orgName
+  req.session.data['v2-action-taskType'] = TASK_TYPE_LABELS[taskType]
+
+  var actioned = req.session.data['v2-actioned-refs'] || []
+  actioned.push(ref)
+  req.session.data['v2-actioned-refs'] = actioned
+}
+
+/**
+ * Register action routes for all four task types.
+ *
+ * @param {object} router - Express router instance
+ */
+function registerActionRoutes (router) {
+  var taskTypes = ['registration', 'packaging-data', 'approved-person', 'org-details']
+
+  taskTypes.forEach(function (taskType) {
+    var label = TASK_TYPE_LABELS[taskType]
+
+    // ----- GET: Approve confirmation page -----
+    router.get('/' + taskType + '/approve', function (req, res) {
+      var ref = req.query.ref
+      var from = req.query.from
+      var fromOrgId = req.query.orgId
+      var personId = req.query.personId
+      if (!ref) return res.redirect('/v2/dashboard')
+
+      var task = findTask(ref, taskType, personId)
+      if (!task) return res.redirect('/v2/dashboard')
+
+      res.render('v2/' + taskType + '/approve', {
+        ref: ref,
+        from: from,
+        fromOrgId: fromOrgId,
+        personId: personId,
+        orgName: task.orgName,
+        taskTypeLabel: label
+      })
+    })
+
+    // ----- GET: Reject reason page -----
+    router.get('/' + taskType + '/reject', function (req, res) {
+      var ref = req.query.ref
+      var from = req.query.from
+      var fromOrgId = req.query.orgId
+      var personId = req.query.personId
+      if (!ref) return res.redirect('/v2/dashboard')
+
+      var task = findTask(ref, taskType, personId)
+      if (!task) return res.redirect('/v2/dashboard')
+
+      res.render('v2/' + taskType + '/reject', {
+        ref: ref,
+        from: from,
+        fromOrgId: fromOrgId,
+        personId: personId,
+        orgName: task.orgName,
+        taskTypeLabel: label
+      })
+    })
+
+    // ----- GET: Query page -----
+    router.get('/' + taskType + '/query', function (req, res) {
+      var ref = req.query.ref
+      var from = req.query.from
+      var fromOrgId = req.query.orgId
+      var personId = req.query.personId
+      if (!ref) return res.redirect('/v2/dashboard')
+
+      var task = findTask(ref, taskType, personId)
+      if (!task) return res.redirect('/v2/dashboard')
+
+      res.render('v2/' + taskType + '/query', {
+        ref: ref,
+        from: from,
+        fromOrgId: fromOrgId,
+        personId: personId,
+        orgName: task.orgName,
+        taskTypeLabel: label
+      })
+    })
+
+    // ----- POST: Approve -----
+    router.post('/' + taskType + '/approve', function (req, res) {
+      var ref = req.body.ref
+      var from = req.body.from
+      var orgId = req.body.orgId
+      var personId = req.body.personId
+
+      var task = findTask(ref, taskType, personId)
+      if (!task) return res.redirect('/v2/dashboard')
+
+      setActionFlags(req, ref, 'approved', task, taskType)
+      res.redirect(redirectUrl(from, orgId))
+    })
+
+    // ----- POST: Reject -----
+    router.post('/' + taskType + '/reject', function (req, res) {
+      var ref = req.body.ref
+      var from = req.body.from
+      var orgId = req.body.orgId
+      var personId = req.body.personId
+
+      var task = findTask(ref, taskType, personId)
+      if (!task) return res.redirect('/v2/dashboard')
+
+      // Store rejection reason for audit trail
+      if (req.body.rejectionReason) {
+        req.session.data['v2-last-rejection-reason'] = req.body.rejectionReason
+      }
+
+      setActionFlags(req, ref, 'rejected', task, taskType)
+      res.redirect(redirectUrl(from, orgId))
+    })
+
+    // ----- POST: Query -----
+    router.post('/' + taskType + '/query', function (req, res) {
+      var ref = req.body.ref
+      var from = req.body.from
+      var orgId = req.body.orgId
+      var personId = req.body.personId
+
+      var task = findTask(ref, taskType, personId)
+      if (!task) return res.redirect('/v2/dashboard')
+
+      // Store query message for audit trail
+      if (req.body.queryMessage) {
+        req.session.data['v2-last-query-message'] = req.body.queryMessage
+      }
+
+      setActionFlags(req, ref, 'queried', task, taskType)
+      res.redirect(redirectUrl(from, orgId))
+    })
+  })
+}
+
+module.exports = { registerActionRoutes }

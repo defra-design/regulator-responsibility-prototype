@@ -1,0 +1,35 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  Are you sure you want to approve this registration? – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkHref = "/v2/registration/details?ref=" ~ ref ~ "&from=" ~ from ~ "&orgId=" ~ fromOrgId %}
+  {% set backLinkText = "Back" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Are you sure you want to approve this registration?</h1>
+
+    <p class="govuk-body">{{ orgName }} will be notified by email.</p>
+
+    <form method="post" action="/v2/registration/approve">
+      <input type="hidden" name="ref" value="{{ ref }}">
+      <input type="hidden" name="from" value="{{ from }}">
+      <input type="hidden" name="orgId" value="{{ fromOrgId }}">
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Approve registration"
+        }) }}
+        <a class="govuk-link" href="/v2/registration/details?ref={{ ref }}&from={{ from }}&orgId={{ fromOrgId }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
