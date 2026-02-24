@@ -15,6 +15,46 @@
 
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Your tasks, {{ userName }}</h1>
 
+      {# Search form #}
+      <div class="govuk-!-margin-bottom-6">
+        <form method="get" action="/v2/dashboard">
+          {{ govukInput({
+            label: {
+              text: "Search by organisation name, ID, or reference number",
+              classes: "govuk-label--m"
+            },
+            id: "search",
+            name: "search",
+            value: searchTerm,
+            spellcheck: false,
+            classes: "govuk-input--width-20"
+          }) }}
+          {{ govukButton({
+            text: "Search"
+          }) }}
+        </form>
+      </div>
+
+      {# Search results #}
+      {% if searchTerm %}
+        <div class="govuk-!-margin-bottom-8">
+          {% if searchResults | length > 0 %}
+            <h2 class="govuk-heading-m">{{ searchResults | length }} organisation{{ "s" if searchResults | length != 1 }} found for '{{ searchTerm }}'</h2>
+            <ul class="govuk-list">
+              {% for org in searchResults %}
+                <li class="govuk-!-margin-bottom-4">
+                  <a class="govuk-link govuk-link--no-visited-state" href="/v2/organisation?orgId={{ org.orgId }}">{{ org.orgName }}</a>
+                  <span class="govuk-hint govuk-!-margin-bottom-0">Organisation ID: {{ org.orgId }} – {{ org.tasks | length }} pending task{{ "s" if org.tasks | length != 1 }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <h2 class="govuk-heading-m">No results found for '{{ searchTerm }}'</h2>
+            <p class="govuk-body">Check the spelling or try searching with a different term.</p>
+          {% endif %}
+        </div>
+      {% endif %}
+
       {% if totalCount == 0 %}
         {{ govukInsetText({
           text: "You have no pending tasks."

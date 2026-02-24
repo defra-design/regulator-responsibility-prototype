@@ -1,0 +1,107 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  {{ org.orgName }} – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      html: "Prototype: &nbsp" ~ version,
+      classes: 'govuk-tag--green'
+    },
+    html: 'This is used to test new ideas and get feedback from users.'
+  }) }}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Dashboard",
+        href: "/v2/dashboard"
+      },
+      {
+        text: org.orgName
+      }
+    ]
+  }) }}
+{% endblock %}
+
+{% set typeLabels = {
+  'registration': 'Registrations',
+  'packaging-data': 'Packaging data',
+  'approved-person': 'Approved persons',
+  'org-details': 'Organisation details'
+} %}
+
+{% set typeOrder = ['registration', 'packaging-data', 'approved-person', 'org-details'] %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ org.orgName }}</h1>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Organisation ID" },
+            value: { text: org.orgId }
+          },
+          {
+            key: { text: "Organisation type" },
+            value: { text: org.typeLabel }
+          }
+        ]
+      }) }}
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% for typeKey in typeOrder %}
+        {% set tasks = byType[typeKey] %}
+        {% if tasks and tasks | length > 0 %}
+          <h2 class="govuk-heading-m govuk-!-margin-top-6">{{ typeLabels[typeKey] }}</h2>
+
+          {% for task in tasks %}
+            {% set detailHref = "/v2/" ~ task.taskType ~ "/details?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId %}
+            {% if task.personId %}{% set detailHref = detailHref ~ "&personId=" ~ task.personId %}{% endif %}
+
+            {% set rows = [] %}
+
+            {% set rows = (rows.push({
+              key: { text: "Reference" },
+              value: { text: task.refNumber }
+            }), rows) %}
+
+            {% if typeKey == 'approved-person' and task.personName %}
+              {% set rows = (rows.push({
+                key: { text: "Person" },
+                value: { text: task.personName }
+              }), rows) %}
+            {% endif %}
+
+            {% set tagColour = "govuk-tag--" ~ task.priority.colour %}
+            {% set rows = (rows.push({
+              key: { text: "Status" },
+              value: { html: govukTag({ text: task.priority.label, classes: tagColour }) }
+            }), rows) %}
+
+            {% set rows = (rows.push({
+              key: { text: "Days waiting" },
+              value: { text: task.daysWaiting ~ " days" }
+            }), rows) %}
+
+            {% set rows = (rows.push({
+              key: { text: "Action" },
+              value: { html: '<a class="govuk-link" href="' ~ detailHref ~ '">View details</a>' }
+            }), rows) %}
+
+            {{ govukSummaryList({
+              rows: rows
+            }) }}
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

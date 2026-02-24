@@ -11,7 +11,7 @@
 // ============================================
 
 const { loadSubmissions } = require('../../data/data-loader')
-const { buildTaskList } = require('../../lib/case-management')
+const { buildTaskList, groupTasksByOrg } = require('../../lib/case-management')
 
 // Labels for each task type
 const TYPE_LABELS = {
@@ -105,19 +105,92 @@ function groupTasks (tasks) {
  */
 function registerDashboardRoutes (router) {
   router.get('/dashboard', function (req, res) {
-    const submissions = loadSubmissions('v2').slice(0, 10)
+    const submissions = loadSubmissions('v2')
     const tasks = buildTaskList(submissions)
     const result = groupTasks(tasks)
 
     // TODO: Phase 5 will make userName dynamic based on logged-in user
     const userName = 'Sarah'
 
+    // Search functionality
+    const searchTerm = (req.query.search || '').trim()
+    var searchResults = null
+
+    if (searchTerm) {
+      const orgMap = groupTasksByOrg(tasks)
+      const term = searchTerm.toLowerCase()
+      searchResults = Object.values(orgMap).filter(function (org) {
+        if (org.orgName.toLowerCase().includes(term)) return true
+        if (org.orgId.toLowerCase().includes(term)) return true
+        // Check if any task's refNumber matches
+        for (var i = 0; i < org.tasks.length; i++) {
+          if (org.tasks[i].refNumber && org.tasks[i].refNumber.toLowerCase().includes(term)) {
+            return true
+          }
+        }
+        return false
+      })
+    }
+
     res.render('v2/dashboard', {
       grouped: result.grouped,
       totalCount: result.totalCount,
       typeCounts: result.typeCounts,
       groupCount: result.groupCount,
-      userName: userName
+      userName: userName,
+      searchTerm: searchTerm,
+      searchResults: searchResults
+    })
+  })
+
+  // ------------------------------------------
+  // Organisation view route
+  // ------------------------------------------
+
+  router.get('/organisation', function (req, res) {
+    const orgId = req.query.orgId
+    if (!orgId) return res.redirect('/v2/dashboard')
+
+    const submissions = loadSubmissions('v2')
+    const tasks = buildTaskList(submissions)
+    const orgTasks = tasks.filter(function (t) { return t.orgId === orgId })
+
+    if (orgTasks.length === 0) return res.redirect('/v2/dashboard')
+
+    // Format submission dates for display
+    for (var i = 0; i < orgTasks.length; i++) {
+      var task = orgTasks[i]
+      if (task.submissionDate) {
+        task.submissionDateFormatted = task.submissionDate.toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        })
+      } else {
+        task.submissionDateFormatted = 'Date not available'
+      }
+    }
+
+    // Group by type
+    var byType = {}
+    for (var j = 0; j < orgTasks.length; j++) {
+      var t = orgTasks[j]
+      if (!byType[t.taskType]) {
+        byType[t.taskType] = []
+      }
+      byType[t.taskType].push(t)
+    }
+
+    var org = {
+      orgId: orgTasks[0].orgId,
+      orgName: orgTasks[0].orgName,
+      typeLabel: orgTasks[0].typeLabel
+    }
+
+    res.render('v2/organisation', {
+      org: org,
+      byType: byType,
+      taskCount: orgTasks.length
     })
   })
 
