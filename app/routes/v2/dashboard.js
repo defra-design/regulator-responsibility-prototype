@@ -107,17 +107,40 @@ function registerDashboardRoutes (router) {
   router.get('/dashboard', function (req, res) {
     const submissions = loadSubmissions('v2')
     const tasks = buildTaskList(submissions)
-    const result = groupTasks(tasks)
+
+    // Filter out actioned tasks
+    var actionedRefs = (req.session.data && req.session.data['v2-actioned-refs']) || []
+    var pendingTasks = tasks.filter(function (t) {
+      return actionedRefs.indexOf(t.refNumber) === -1
+    })
+
+    const result = groupTasks(pendingTasks)
 
     // TODO: Phase 5 will make userName dynamic based on logged-in user
     const userName = 'Sarah'
+
+    // Check for action banner session flags
+    var actionBanner = null
+    if (req.session.data && req.session.data['v2-action-ref']) {
+      actionBanner = {
+        ref: req.session.data['v2-action-ref'],
+        type: req.session.data['v2-action-type'],
+        orgName: req.session.data['v2-action-orgName'],
+        taskLabel: req.session.data['v2-action-taskType']
+      }
+      // Clear immediately after reading
+      delete req.session.data['v2-action-ref']
+      delete req.session.data['v2-action-type']
+      delete req.session.data['v2-action-orgName']
+      delete req.session.data['v2-action-taskType']
+    }
 
     // Search functionality
     const searchTerm = (req.query.search || '').trim()
     var searchResults = null
 
     if (searchTerm) {
-      const orgMap = groupTasksByOrg(tasks)
+      const orgMap = groupTasksByOrg(pendingTasks)
       const term = searchTerm.toLowerCase()
       searchResults = Object.values(orgMap).filter(function (org) {
         if (org.orgName.toLowerCase().includes(term)) return true
@@ -139,7 +162,8 @@ function registerDashboardRoutes (router) {
       groupCount: result.groupCount,
       userName: userName,
       searchTerm: searchTerm,
-      searchResults: searchResults
+      searchResults: searchResults,
+      actionBanner: actionBanner
     })
   })
 
@@ -153,9 +177,34 @@ function registerDashboardRoutes (router) {
 
     const submissions = loadSubmissions('v2')
     const tasks = buildTaskList(submissions)
-    const orgTasks = tasks.filter(function (t) { return t.orgId === orgId })
+    const allOrgTasks = tasks.filter(function (t) { return t.orgId === orgId })
 
+    if (allOrgTasks.length === 0) return res.redirect('/v2/dashboard')
+
+    // Filter out actioned tasks
+    var actionedRefs = (req.session.data && req.session.data['v2-actioned-refs']) || []
+    var orgTasks = allOrgTasks.filter(function (t) {
+      return actionedRefs.indexOf(t.refNumber) === -1
+    })
+
+    // If all tasks for this org have been actioned, redirect to dashboard
     if (orgTasks.length === 0) return res.redirect('/v2/dashboard')
+
+    // Check for action banner session flags
+    var actionBanner = null
+    if (req.session.data && req.session.data['v2-action-ref']) {
+      actionBanner = {
+        ref: req.session.data['v2-action-ref'],
+        type: req.session.data['v2-action-type'],
+        orgName: req.session.data['v2-action-orgName'],
+        taskLabel: req.session.data['v2-action-taskType']
+      }
+      // Clear immediately after reading
+      delete req.session.data['v2-action-ref']
+      delete req.session.data['v2-action-type']
+      delete req.session.data['v2-action-orgName']
+      delete req.session.data['v2-action-taskType']
+    }
 
     // Format submission dates for display
     for (var i = 0; i < orgTasks.length; i++) {
@@ -182,15 +231,16 @@ function registerDashboardRoutes (router) {
     }
 
     var org = {
-      orgId: orgTasks[0].orgId,
-      orgName: orgTasks[0].orgName,
-      typeLabel: orgTasks[0].typeLabel
+      orgId: allOrgTasks[0].orgId,
+      orgName: allOrgTasks[0].orgName,
+      typeLabel: allOrgTasks[0].typeLabel
     }
 
     res.render('v2/organisation', {
       org: org,
       byType: byType,
-      taskCount: orgTasks.length
+      taskCount: orgTasks.length,
+      actionBanner: actionBanner
     })
   })
 
