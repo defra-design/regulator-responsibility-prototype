@@ -92,6 +92,63 @@ function registerDashboardRoutes (router) {
       userName: userName
     })
   })
+
+  // ------------------------------------------
+  // Detail page routes for each task type
+  // ------------------------------------------
+
+  router.get('/registration/details', function (req, res) {
+    const ref = req.query.ref
+    if (!ref) return res.redirect('/v2/dashboard')
+
+    const submissions = loadSubmissions('v2')
+    const tasks = buildTaskList(submissions)
+    const task = tasks.find(function (t) { return t.refNumber === ref && t.taskType === 'registration' })
+
+    if (!task) return res.redirect('/v2/dashboard')
+    res.render('v2/registration/details', { task: task })
+  })
+
+  router.get('/packaging-data/details', function (req, res) {
+    const ref = req.query.ref
+    if (!ref) return res.redirect('/v2/dashboard')
+
+    const submissions = loadSubmissions('v2')
+    const tasks = buildTaskList(submissions)
+    const task = tasks.find(function (t) { return t.refNumber === ref && t.taskType === 'packaging-data' })
+
+    if (!task) return res.redirect('/v2/dashboard')
+    res.render('v2/packaging-data/details', { task: task })
+  })
+
+  router.get('/approved-person/details', function (req, res) {
+    const ref = req.query.ref
+    const personId = req.query.personId
+    if (!ref) return res.redirect('/v2/dashboard')
+
+    const submissions = loadSubmissions('v2')
+    const tasks = buildTaskList(submissions)
+    const task = tasks.find(function (t) {
+      if (t.refNumber !== ref || t.taskType !== 'approved-person') return false
+      if (personId) return t.personId === personId
+      return true
+    })
+
+    if (!task) return res.redirect('/v2/dashboard')
+    res.render('v2/approved-person/details', { task: task })
+  })
+
+  router.get('/org-details/details', function (req, res) {
+    const ref = req.query.ref
+    if (!ref) return res.redirect('/v2/dashboard')
+
+    const submissions = loadSubmissions('v2')
+    const tasks = buildTaskList(submissions)
+    const task = tasks.find(function (t) { return t.refNumber === ref && t.taskType === 'org-details' })
+
+    if (!task) return res.redirect('/v2/dashboard')
+    res.render('v2/org-details/details', { task: task })
+  })
 }
 
 module.exports = { registerDashboardRoutes, groupTasks }

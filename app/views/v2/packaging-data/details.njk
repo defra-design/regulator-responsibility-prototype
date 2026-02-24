@@ -1,0 +1,49 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  {{ task.orgName }} – Packaging data – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkHref = "/v2/dashboard" %}
+  {% set backLinkText = "Back to dashboard" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ task.orgName }}</h1>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Reference" },
+          value: { text: task.refNumber }
+        },
+        {
+          key: { text: "Task type" },
+          value: { text: task.typeLabel or task.taskType }
+        },
+        {
+          key: { text: "Producer type" },
+          value: { text: task.typeLabel }
+        },
+        {
+          key: { text: "Status" },
+          value: { html: govukTag({ text: task.priority.label, classes: "govuk-tag--" ~ task.priority.colour }) }
+        },
+        {
+          key: { text: "Days waiting" },
+          value: { text: task.daysWaiting ~ " days" }
+        }
+      ]
+    }) }}
+
+    {{ govukInsetText({
+      text: "Full detail page content and action buttons will be added in Phase 4 (Task Actions)."
+    }) }}
+  </div>
+</div>
+{% endblock %}

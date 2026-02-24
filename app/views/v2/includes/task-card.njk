@@ -1,6 +1,7 @@
+{% set detailHref = "/v2/" ~ task.taskType ~ "/details?ref=" ~ task.refNumber %}{% if task.personId %}{% set detailHref = detailHref ~ "&personId=" ~ task.personId %}{% endif %}
 <div class="v2-task-card">
   <div class="v2-task-card__header">
-    <a href="/v2/{{ task.taskType }}/details?ref={{ task.refNumber }}" class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold">
+    <a href="{{ detailHref }}" class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold">
       {{ task.orgName }}
     </a>
     {{ govukTag({
