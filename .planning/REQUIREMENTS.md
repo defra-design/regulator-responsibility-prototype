@@ -17,9 +17,9 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 ### Organisation View
 
 - [x] **ORG-01**: User can view a single page showing all pending tasks for one organisation across all task types
-- [x] **ORG-02**: When clicking into a task from the dashboard, the user sees the org context and any other tasks that also need doing for that org
+- [x] **ORG-02**: User can view organisation context with all pending tasks grouped by type in tabs
 - [x] **ORG-03**: User can search across all task types by organisation name, ID, or reference number
-- [x] **ORG-04**: User can navigate using breadcrumbs showing context (Dashboard > Task Type > Organisation)
+- [x] **ORG-04**: User can navigate using breadcrumbs showing context (Dashboard > Organisation)
 
 ### Task Actions
 

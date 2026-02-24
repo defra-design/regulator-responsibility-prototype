@@ -56,10 +56,10 @@ Plans:
 **Depends on**: Phase 2
 **Requirements**: ORG-01, ORG-02, ORG-03, ORG-04
 **Success Criteria** (what must be TRUE):
-  1. User can view a single page listing all pending tasks for one organisation across all task types
-  2. When clicking a task from the dashboard, the user sees the organisation context and all other pending tasks for that org
+  1. User can view a single page listing all pending tasks for one organisation across all task types, grouped by type in tabs
+  2. User can view organisation context with all pending tasks grouped by type in tabs
   3. User can search by organisation name, org ID, or reference number and get results across all task types
-  4. Breadcrumb navigation shows context trail (Dashboard > Task Type > Organisation) and works correctly from any entry point
+  4. Breadcrumb navigation shows context trail (Dashboard > Organisation) and works correctly
 **Plans**: 2 plans
 
 Plans:
