@@ -20,42 +20,85 @@
           text: "You have no pending tasks."
         }) }}
       {% else %}
+        {%- set typeLabels = {
+          'registration': 'registrations',
+          'packaging-data': 'packaging data',
+          'approved-person': 'approved persons',
+          'org-details': 'organisation details'
+        } -%}
+
         <div class="v2-dashboard-summary">
-          <p class="govuk-body-l govuk-!-margin-bottom-2">You have {{ totalCount }} pending tasks</p>
-          <p class="govuk-body govuk-!-margin-bottom-0">
-            {%- set typeLabels = {
-              'registration': 'registrations',
-              'packaging-data': 'packaging data',
-              'approved-person': 'approved persons',
-              'org-details': 'organisation details'
-            } -%}
-            {%- set parts = [] -%}
+          <div class="v2-dashboard-summary__stats">
             {%- for typeKey, count in typeCounts -%}
-              {%- set parts = (parts.push(count ~ ' ' ~ typeLabels[typeKey]), parts) -%}
+              <div class="v2-dashboard-summary__stat">
+                <span class="v2-dashboard-summary__number">{{ count }}</span>
+                <a href="#{{ typeKey }}" class="govuk-link govuk-link--no-visited-state v2-dashboard-summary__label">{{ typeLabels[typeKey] }}</a>
+              </div>
             {%- endfor -%}
-            {{ parts | join(', ') }}
-          </p>
+          </div>
         </div>
 
-        <div class="govuk-grid-row">
-          {% for typeKey, group in grouped %}
-            <div class="{% if groupCount == 1 %}govuk-grid-column-full{% else %}govuk-grid-column-one-half{% endif %} govuk-!-margin-bottom-6">
+        {%- set tiers = [
+          { key: 'overdue', label: 'Overdue', colour: 'red' },
+          { key: 'approaching', label: 'Approaching SLA', colour: 'yellow' },
+          { key: 'on-track', label: 'On track', colour: 'blue' }
+        ] -%}
 
-              <h2 class="govuk-heading-m">
-                {{ group.label }}
-                {{ govukTag({
-                  text: group.tasks | length | string,
-                  classes: "govuk-tag--grey govuk-!-margin-left-2"
-                }) }}
-              </h2>
+        {% for typeKey, group in grouped %}
+          <div class="govuk-!-margin-bottom-6" id="{{ typeKey }}">
+            <h2 class="govuk-heading-m">{{ group.label }}</h2>
 
-              {% for task in group.tasks %}
-                {% include "v2/includes/task-card.njk" %}
-              {% endfor %}
+            {# Build tier data for tabs #}
+            {%- set activeTiers = [] -%}
+            {%- for tier in tiers -%}
+              {%- set tierTasks = group.byTier[tier.key] or [] -%}
+              {%- if tierTasks | length > 0 -%}
+                {%- set activeTiers = (activeTiers.push({ key: tier.key, label: tier.label, colour: tier.colour, tasks: tierTasks }), activeTiers) -%}
+              {%- endif -%}
+            {%- endfor -%}
 
-            </div>
-          {% endfor %}
-        </div>
+            {% if activeTiers | length > 0 %}
+              <div class="govuk-tabs" data-module="govuk-tabs">
+                <h2 class="govuk-tabs__title">Contents</h2>
+                <ul class="govuk-tabs__list">
+                  {% for tier in activeTiers %}
+                    <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
+                      <a class="govuk-tabs__tab" href="#{{ typeKey }}-{{ tier.key }}">
+                        {{ tier.label }} {{ govukTag({ text: tier.tasks | length | string, classes: "govuk-tag--" ~ tier.colour ~ " govuk-!-margin-left-1" }) }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+                {% for tier in activeTiers %}
+                  <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ typeKey }}-{{ tier.key }}">
+                    {% set tableRows = [] %}
+                    {% for task in tier.tasks %}
+                      {% set detailHref = "/v2/" ~ task.taskType ~ "/details?ref=" ~ task.refNumber %}
+                      {% if task.personId %}{% set detailHref = detailHref ~ "&personId=" ~ task.personId %}{% endif %}
+                      {% set tableRows = (tableRows.push([
+                        { html: '<a class="govuk-link govuk-link--no-visited-state" href="' ~ detailHref ~ '">' ~ task.orgName ~ '</a>' },
+                        { text: task.refNumber },
+                        { text: task.typeLabel },
+                        { text: task.submissionDateFormatted },
+                        { text: task.daysWaiting ~ " days", format: "numeric" }
+                      ]), tableRows) %}
+                    {% endfor %}
+                    {{ govukTable({
+                      head: [
+                        { text: "Organisation" },
+                        { text: "Reference" },
+                        { text: "Type" },
+                        { text: "Submitted" },
+                        { text: "Waiting", format: "numeric" }
+                      ],
+                      rows: tableRows
+                    }) }}
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
       {% endif %}
 
     </div>

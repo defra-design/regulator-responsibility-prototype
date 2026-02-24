@@ -1,28 +1,32 @@
 // v2 - Case management dashboard styles
 .v2 {
-  .v2-task-card {
-    padding: govuk-spacing(3);
-    border: 1px solid $govuk-border-colour;
-    margin-bottom: govuk-spacing(3);
-
-    &__header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: govuk-spacing(2);
-    }
-
-    &__body {
-      margin-top: govuk-spacing(2);
-
-      span {
-        display: block;
-      }
-    }
-  }
-
-  // Dashboard summary spacing
   .v2-dashboard-summary {
     margin-bottom: govuk-spacing(6);
+    padding: govuk-spacing(6) govuk-spacing(4);
+    background-color: govuk-colour("light-grey");
+
+    &__stats {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    &__stat {
+      flex: 1;
+      text-align: center;
+    }
+
+    &__number {
+      display: block;
+      @include govuk-font($size: 48, $weight: bold);
+      line-height: 1;
+    }
+
+    &__label {
+      display: block;
+      @include govuk-font($size: 16);
+      color: $govuk-secondary-text-colour;
+      margin-top: govuk-spacing(1);
+    }
   }
 }

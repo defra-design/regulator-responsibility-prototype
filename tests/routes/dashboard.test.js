@@ -55,6 +55,21 @@ describe('groupTasks', () => {
     expect(regTasks[2].priority.tier).toBe('on-track')
   })
 
+  test('sub-groups tasks by priority tier in byTier', () => {
+    const tasks = [
+      makeTask({ taskType: 'registration', orgName: 'Overdue 1', priority: { tier: 'overdue', colour: 'red', label: 'Overdue' } }),
+      makeTask({ taskType: 'registration', orgName: 'Overdue 2', priority: { tier: 'overdue', colour: 'red', label: 'Overdue' } }),
+      makeTask({ taskType: 'registration', orgName: 'On track', priority: { tier: 'on-track', colour: 'blue', label: 'On track' } })
+    ]
+
+    const result = groupTasks(tasks)
+    const byTier = result.grouped['registration'].byTier
+
+    expect(byTier['overdue']).toHaveLength(2)
+    expect(byTier['on-track']).toHaveLength(1)
+    expect(byTier['approaching']).toBeUndefined()
+  })
+
   test('returns correct summary counts (DASH-04)', () => {
     const tasks = [
       makeTask({ taskType: 'registration' }),

@@ -22,7 +22,8 @@ const TYPE_LABELS = {
 }
 
 /**
- * Group a flat, already-sorted array of tasks by taskType.
+ * Group a flat, already-sorted array of tasks by taskType,
+ * then sub-group by priority tier for tab display.
  * Preserves sort order within each group.
  *
  * Also formats each task's submissionDate to a display string.
@@ -53,13 +54,21 @@ function groupTasks (tasks) {
     if (!grouped[type]) {
       grouped[type] = {
         label: TYPE_LABELS[type] || type,
-        tasks: []
+        tasks: [],
+        byTier: {}
       }
       typeCounts[type] = 0
     }
 
     grouped[type].tasks.push(task)
     typeCounts[type]++
+
+    // Sub-group by priority tier
+    var tier = task.priority.tier
+    if (!grouped[type].byTier[tier]) {
+      grouped[type].byTier[tier] = []
+    }
+    grouped[type].byTier[tier].push(task)
   }
 
   return {
@@ -77,7 +86,7 @@ function groupTasks (tasks) {
  */
 function registerDashboardRoutes (router) {
   router.get('/dashboard', function (req, res) {
-    const submissions = loadSubmissions('v2')
+    const submissions = loadSubmissions('v2').slice(0, 10)
     const tasks = buildTaskList(submissions)
     const result = groupTasks(tasks)
 
