@@ -153,6 +153,19 @@ function getDeadlineBasedUrgency (submissionDate, now, config) {
 // ============================================
 
 /**
+ * Derive a consistent org type label from the submission type array.
+ */
+function getOrgTypeLabel (sub) {
+  if (sub.type && sub.type.indexOf('compliance-scheme') !== -1) {
+    return 'Compliance scheme'
+  }
+  if (sub.type && sub.type.indexOf('producer') !== -1) {
+    return 'Direct producer'
+  }
+  return sub.typeLabel || 'Not provided'
+}
+
+/**
  * Build a registration task from a submission.
  *
  * @param {object} sub - Flattened submission object
@@ -178,7 +191,7 @@ function buildRegistrationTask (sub, now) {
     personName: null,
     personId: null,
     producerType: sub.producerType || null,
-    typeLabel: sub.typeLabel || 'Registration'
+    typeLabel: getOrgTypeLabel(sub)
   }
 }
 
@@ -208,7 +221,7 @@ function buildPackagingTask (sub, now) {
     personName: null,
     personId: null,
     producerType: sub.producerType || null,
-    typeLabel: sub.typeLabel || 'Packaging data'
+    typeLabel: getOrgTypeLabel(sub)
   }
 }
 
@@ -241,7 +254,7 @@ function buildApprovedPersonTask (sub, person, now) {
     personName: person.name || null,
     personId: person.id || null,
     producerType: sub.producerType || null,
-    typeLabel: sub.typeLabel || 'Approved person'
+    typeLabel: getOrgTypeLabel(sub)
   }
 }
 
@@ -271,7 +284,7 @@ function buildOrgDetailsTask (sub, now) {
     personName: null,
     personId: null,
     producerType: sub.producerType || null,
-    typeLabel: sub.typeLabel || 'Organisation details'
+    typeLabel: getOrgTypeLabel(sub)
   }
 }
 

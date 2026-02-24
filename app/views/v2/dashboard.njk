@@ -52,7 +52,8 @@
         {% endif %}
       {% endif %}
 
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Your tasks, {{ userName }}</h1>
+      <span class="govuk-caption-xl">{{ userName }}</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Manage EPR submissions</h1>
 
       {% if totalCount == 0 %}
         {{ govukInsetText({
@@ -130,10 +131,9 @@
         {%- macro taskTable(tasks) %}
           {% set tableRows = [] %}
           {% for task in tasks %}
-            {% set detailHref = "/v2/" ~ task.taskType ~ "/details?ref=" ~ task.refNumber %}
-            {% if task.personId %}{% set detailHref = detailHref ~ "&personId=" ~ task.personId %}{% endif %}
+            {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId %}
             {% set tableRows = (tableRows.push([
-              { html: '<a class="govuk-link govuk-link--no-visited-state" href="' ~ detailHref ~ '">' ~ task.orgName ~ '</a>' },
+              { html: '<a class="govuk-link govuk-link--no-visited-state" href="' ~ orgHref ~ '">' ~ task.orgName ~ '</a>' },
               { text: task.refNumber },
               { text: task.typeLabel },
               { text: task.submissionDateFormatted },

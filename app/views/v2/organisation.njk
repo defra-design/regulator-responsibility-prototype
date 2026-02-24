@@ -92,6 +92,10 @@
           {
             key: { text: "Organisation type" },
             value: { text: org.typeLabel }
+          },
+          {
+            key: { text: "Power BI" },
+            value: { html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.' }
           }
         ]
       }) }}
@@ -144,18 +148,28 @@
                     {{ govukTag({ text: task.priority.label, classes: "govuk-tag--" ~ task.priority.colour }) }}
                   {% endset %}
 
+                  {% set submissionDateHtml %}
+                    {% if submission.time and submission.date %}
+                      {{ submission.time }} on {{ submission.date }}
+                    {% elif submission.date %}
+                      {{ submission.date }}
+                    {% else %}
+                      Not provided
+                    {% endif %}
+                  {% endset %}
+
                   {{ govukSummaryList({
                     card: {
-                      title: { text: task.refNumber }
+                      title: { text: "Registration details" }
                     },
                     rows: [
                       {
-                        key: { text: "Organisation type" },
+                        key: { text: "Registration type" },
                         value: { text: submission.typeLabel or task.typeLabel }
                       },
                       {
-                        key: { text: "Organisation ID" },
-                        value: { text: task.orgId }
+                        key: { text: "Application reference" },
+                        value: { text: task.refNumber }
                       },
                       {
                         key: { text: "Registered address" },
@@ -164,22 +178,46 @@
                       {
                         key: { text: "Companies House number" },
                         value: { html: companiesHouseHtml }
+                      }
+                    ]
+                  }) }}
+
+                  {{ govukSummaryList({
+                    card: {
+                      title: { text: "Submission details" }
+                    },
+                    rows: [
+                      {
+                        key: { text: "Status" },
+                        value: { html: statusHtml }
                       },
                       {
-                        key: { text: "Power BI" },
-                        value: { html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.' }
+                        key: { text: "Time and date of submission" },
+                        value: { html: submissionDateHtml }
                       },
                       {
-                        key: { text: "Submitted" },
-                        value: { text: submission.date or 'Not provided' }
+                        key: { text: "Submitted on time" },
+                        value: { text: "Yes" }
                       },
                       {
                         key: { text: "Submitted by" },
                         value: { text: submission.submittedBy or 'Not provided' }
                       },
                       {
-                        key: { text: "Status" },
-                        value: { html: statusHtml }
+                        key: { text: "Account role" },
+                        value: { text: submission.accountRole or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Telephone" },
+                        value: { text: submission.telephone or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Email" },
+                        value: { text: submission.email or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Declared by" },
+                        value: { text: submission.submittedBy or 'Not provided' }
                       },
                       {
                         key: { text: "Days waiting" },
@@ -187,6 +225,8 @@
                       }
                     ]
                   }) }}
+
+                  {% include version ~ "/includes/payment-details.njk" %}
 
                   {% include version ~ "/includes/comments.njk" %}
 
@@ -225,10 +265,6 @@
                       {
                         key: { text: "Organisation ID" },
                         value: { text: task.orgId }
-                      },
-                      {
-                        key: { text: "Power BI" },
-                        value: { html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.' }
                       },
                       {
                         key: { text: "Submission period" },
@@ -379,10 +415,6 @@
                       {
                         key: { text: "Companies House number" },
                         value: { html: companiesHouseHtml }
-                      },
-                      {
-                        key: { text: "Power BI" },
-                        value: { html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.' }
                       },
                       {
                         key: { text: "Submitted" },
