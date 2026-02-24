@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-23)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 4 - Task Actions (04-01 complete, 04-02 next)
+**Current focus:** Phase 5 - Allocation (Phase 4 complete)
 
 ## Current Position
 
-Phase: 4 of 5 (Task Actions)
-Plan: 1 of 2 in current phase (04-01 complete)
-Status: In progress
-Last activity: 2026-02-24 -- Completed 04-01 detail pages with action buttons
+Phase: 5 of 5 (Allocation)
+Plan: 0 of 0 in current phase (not yet planned)
+Status: Phase 4 complete, Phase 5 not started
+Last activity: 2026-02-24 -- Completed 04-02 action flows with banners and filtering
 
-Progress: [███████░░░] 70%
+Progress: [████████░░] 80%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
-- Average duration: 2.4min
-- Total execution time: 0.28 hours
+- Total plans completed: 8
+- Average duration: 2.5min
+- Total execution time: 0.35 hours
 
 **By Phase:**
 
@@ -30,10 +30,10 @@ Progress: [███████░░░] 70%
 | 01-foundation | 2 | 6min | 3min |
 | 02-dashboard | 2 | 4min | 2min |
 | 03-organisation-view | 2 | 5min | 2.5min |
-| 04-task-actions | 1 | 2min | 2min |
+| 04-task-actions | 2 | 6min | 3min |
 
 **Recent Trend:**
-- Last 5 plans: 02-02 (1min), 03-01 (2min), 03-02 (3min), 04-01 (2min)
+- Last 5 plans: 03-01 (2min), 03-02 (3min), 04-01 (2min), 04-02 (4min)
 - Trend: Steady
 
 *Updated after each plan completion*
@@ -69,6 +69,9 @@ Recent decisions affecting current work:
 - [04-01]: Used submission.date directly (pre-formatted string) rather than formatting task.submissionDate in route handlers
 - [04-01]: Comments include uses hardcoded representative text (no comment data in submissions.json)
 - [04-01]: Action button hrefs carry ref, from, and orgId params for context preservation through action flows
+- [04-02]: Rejection banner uses default (blue) govukNotificationBanner, not type:error (reserved for system errors)
+- [04-02]: Action routes use forEach over task type array for DRY registration of 24 handlers
+- [04-02]: Org view redirects to dashboard when all org tasks have been actioned
 
 ### Pending Todos
 
@@ -83,5 +86,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Completed 04-01-PLAN.md
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None
