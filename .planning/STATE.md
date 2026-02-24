@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-23)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 3 - Organisation View
+**Current focus:** Phase 3 - Organisation View (complete, ready for Phase 4)
 
 ## Current Position
 
 Phase: 3 of 5 (Organisation View)
-Plan: 1 of 2 in current phase (03-01 complete)
-Status: In progress
-Last activity: 2026-02-24 -- Completed 03-01 organisation view and search
+Plan: 2 of 2 in current phase (03-02 complete)
+Status: Phase complete
+Last activity: 2026-02-24 -- Completed 03-02 context-aware navigation
 
-Progress: [█████░░░░░] 50%
+Progress: [██████░░░░] 60%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: 2.4min
-- Total execution time: 0.20 hours
+- Total plans completed: 6
+- Average duration: 2.5min
+- Total execution time: 0.25 hours
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [█████░░░░░] 50%
 |-------|-------|-------|----------|
 | 01-foundation | 2 | 6min | 3min |
 | 02-dashboard | 2 | 4min | 2min |
-| 03-organisation-view | 1 | 2min | 2min |
+| 03-organisation-view | 2 | 5min | 2.5min |
 
 **Recent Trend:**
-- Last 5 plans: 01-02 (5min), 02-01 (3min), 02-02 (1min), 03-01 (2min)
+- Last 5 plans: 02-01 (3min), 02-02 (1min), 03-01 (2min), 03-02 (3min)
 - Trend: Steady
 
 *Updated after each plan completion*
@@ -60,6 +60,10 @@ Recent decisions affecting current work:
 - [03-01]: Search uses GET query params for bookmarkable URLs
 - [03-01]: Organisation view overrides beforeContent for breadcrumbs (no back link)
 - [03-01]: Detail links from org view carry from=org&orgId context params for back navigation
+- [03-02]: Detail pages use from=org query param to determine back link destination
+- [03-02]: Org name rendered as govuk-link--no-underline for clean heading appearance
+- [03-02]: Organisation view converted to GOV.UK tabs for task grouping (user feedback)
+- [03-02]: Search UI refined with icon button and bordered container (user feedback)
 
 ### Pending Todos
 
@@ -74,5 +78,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-24
-Stopped at: Completed 03-01-PLAN.md
+Stopped at: Completed 03-02-PLAN.md (Phase 3 complete)
 Resume file: None

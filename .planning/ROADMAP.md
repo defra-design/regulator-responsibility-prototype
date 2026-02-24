@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation and Data Layer** - v2 scaffold, priority calculation engine, and flat task model (completed 2026-02-24)
 - [x] **Phase 2: Dashboard** - Priority-sorted task dashboard with SLA indicators and workload summary (completed 2026-02-24)
-- [ ] **Phase 3: Organisation View** - Single-page view of all pending tasks for one organisation with navigation
+- [x] **Phase 3: Organisation View** - Single-page view of all pending tasks for one organisation with navigation (completed 2026-02-24)
 - [ ] **Phase 4: Task Actions** - Simplified review and action flows that work within dashboard and org view context
 - [ ] **Phase 5: Allocation** - Personal workqueues, task re-allocation, and admin team view
 
@@ -64,7 +64,7 @@ Plans:
 
 Plans:
 - [x] 03-01-PLAN.md — Organisation view page, search on dashboard, and groupTasksByOrg utility
-- [ ] 03-02-PLAN.md — Context-aware back links and clickable org name on detail pages
+- [x] 03-02-PLAN.md — Context-aware back links and clickable org name on detail pages
 
 ### Phase 4: Task Actions
 **Goal**: Regulators can complete grant/refuse/accept/reject actions from simplified detail pages and see feedback confirming their action
@@ -105,6 +105,6 @@ Phases execute in numeric order: 1 > 2 > 3 > 4 > 5
 |-------|----------------|--------|-----------|
 | 1. Foundation and Data Layer | 0/2 | Complete    | 2026-02-24 |
 | 2. Dashboard | 2/2 | Complete | 2026-02-24 |
-| 3. Organisation View | 1/2 | In progress | - |
+| 3. Organisation View | 2/2 | Complete | 2026-02-24 |
 | 4. Task Actions | 0/0 | Not started | - |
 | 5. Allocation | 0/0 | Not started | - |
