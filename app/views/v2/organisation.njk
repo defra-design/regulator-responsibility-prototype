@@ -167,10 +167,8 @@
                     {% endif %}
                   {% endset %}
 
+                  <h3 class="govuk-heading-s">Submission details</h3>
                   {{ govukSummaryList({
-                    card: {
-                      title: { text: "Submission details" }
-                    },
                     rows: [
                       {
                         key: { text: "Status" },
@@ -215,9 +213,15 @@
                     ]
                   }) }}
 
+                  <hr class="govuk-section-break govuk-section-break--l">
+
                   {% include version ~ "/includes/payment-details.njk" %}
 
+                  <hr class="govuk-section-break govuk-section-break--l">
+
                   {% include version ~ "/includes/comments.njk" %}
+
+                  <hr class="govuk-section-break govuk-section-break--l">
 
                   <div class="govuk-button-group">
                     {{ govukButton({
@@ -298,10 +302,8 @@
                     }), packagingDataRows) %}
                   {% endif %}
 
+                  <h3 class="govuk-heading-s">Submission period - {{ submission.SubmissionPeriod or 'Not provided' }}</h3>
                   {{ govukSummaryList({
-                    card: {
-                      title: { text: "Submission period - " ~ (submission.SubmissionPeriod or 'Not provided') }
-                    },
                     rows: packagingDataRows
                   }) }}
 
@@ -335,10 +337,8 @@
                     {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                   {% endset %}
 
+                  <h3 class="govuk-heading-s">{{ person.name or task.personName or task.refNumber }}</h3>
                   {{ govukSummaryList({
-                    card: {
-                      title: { text: person.name or task.personName or task.refNumber }
-                    },
                     rows: [
                       {
                         key: { text: "Status" },
@@ -390,10 +390,8 @@
                     {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                   {% endset %}
 
+                  <h3 class="govuk-heading-s">{{ task.refNumber }}</h3>
                   {{ govukSummaryList({
-                    card: {
-                      title: { text: task.refNumber }
-                    },
                     rows: [
                       {
                         key: { text: "Status" },
