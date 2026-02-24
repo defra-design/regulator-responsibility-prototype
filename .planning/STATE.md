@@ -5,33 +5,34 @@
 See: .planning/PROJECT.md (updated 2026-02-23)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 1 - Foundation and Data Layer
+**Current focus:** Phase 2 - Dashboard
 
 ## Current Position
 
-Phase: 1 of 5 (Foundation and Data Layer)
-Plan: 2 of 2 in current phase (01-01, 01-02 complete)
-Status: Phase complete — awaiting verification
-Last activity: 2026-02-23 -- Completed 01-02 case management utility
+Phase: 2 of 5 (Dashboard)
+Plan: 1 of 2 in current phase (02-01 complete)
+Status: In progress
+Last activity: 2026-02-24 -- Completed 02-01 dashboard page
 
-Progress: [██░░░░░░░░] 20%
+Progress: [███░░░░░░░] 30%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
+- Total plans completed: 3
 - Average duration: 3min
-- Total execution time: 0.1 hours
+- Total execution time: 0.15 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 2 | 6min | 3min |
+| 02-dashboard | 1 | 3min | 3min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (1min), 01-02 (5min)
-- Trend: Ramping up
+- Last 5 plans: 01-01 (1min), 01-02 (5min), 02-01 (3min)
+- Trend: Steady
 
 *Updated after each plan completion*
 
@@ -49,6 +50,9 @@ Recent decisions affecting current work:
 - [01-02]: Dual urgency model: deadline-based (registration, packaging-data) and age-based (approved-person, org-details)
 - [01-02]: All SLA thresholds configurable via sla-config.json, no magic numbers
 - [01-02]: Deduplication by orgId for registration and packaging tasks
+- [02-01]: Hardcoded userName as 'Sarah' with TODO for Phase 5 dynamic user
+- [02-01]: Pre-format submissionDate in route handler to avoid Date issues in Nunjucks
+- [02-01]: Used for-loop in groupTasks to guarantee sort order preservation
 
 ### Pending Todos
 
@@ -62,6 +66,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-23
-Stopped at: Completed all Phase 1 plans (01-01, 01-02) — awaiting verification
+Last session: 2026-02-24
+Stopped at: Completed 02-01-PLAN.md
 Resume file: None

@@ -48,7 +48,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Dashboard page with task grouping, card layout, urgency tags, and workload summary
+- [x] 02-01-PLAN.md — Dashboard page with task grouping, card layout, urgency tags, and workload summary
 - [ ] 02-02-PLAN.md — Detail page placeholders for all four task types with click-through navigation
 
 ### Phase 3: Organisation View
@@ -104,7 +104,7 @@ Phases execute in numeric order: 1 > 2 > 3 > 4 > 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation and Data Layer | 0/2 | Complete    | 2026-02-24 |
-| 2. Dashboard | 0/2 | Planned | - |
+| 2. Dashboard | 1/2 | In progress | - |
 | 3. Organisation View | 0/0 | Not started | - |
 | 4. Task Actions | 0/0 | Not started | - |
 | 5. Allocation | 0/0 | Not started | - |

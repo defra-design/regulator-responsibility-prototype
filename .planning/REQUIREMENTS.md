@@ -9,10 +9,10 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 ### Dashboard
 
-- [ ] **DASH-01**: User can see a personal dashboard showing their allocated tasks grouped by type (registrations, packaging data, approved persons, org details) as cards with counts
-- [ ] **DASH-02**: Tasks within each group are ordered by priority (oldest/most urgent first based on submission age and SLA proximity)
-- [ ] **DASH-03**: Each task shows an SLA/age indicator with colour-coded tag (red=overdue, yellow=approaching SLA, blue=on track) and text label showing days waiting
-- [ ] **DASH-04**: Dashboard header shows total pending task counts per type as a workload summary
+- [x] **DASH-01**: User can see a personal dashboard showing their allocated tasks grouped by type (registrations, packaging data, approved persons, org details) as cards with counts
+- [x] **DASH-02**: Tasks within each group are ordered by priority (oldest/most urgent first based on submission age and SLA proximity)
+- [x] **DASH-03**: Each task shows an SLA/age indicator with colour-coded tag (red=overdue, yellow=approaching SLA, blue=on track) and text label showing days waiting
+- [x] **DASH-04**: Dashboard header shows total pending task counts per type as a workload summary
 
 ### Organisation View
 
@@ -80,10 +80,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FOUND-01 | Phase 1 | Complete |
 | FOUND-02 | Phase 1 | Pending |
 | FOUND-03 | Phase 1 | Pending |
-| DASH-01 | Phase 2 | Pending |
-| DASH-02 | Phase 2 | Pending |
-| DASH-03 | Phase 2 | Pending |
-| DASH-04 | Phase 2 | Pending |
+| DASH-01 | Phase 2 | Complete |
+| DASH-02 | Phase 2 | Complete |
+| DASH-03 | Phase 2 | Complete |
+| DASH-04 | Phase 2 | Complete |
 | TASK-01 | Phase 2 | Pending |
 | ORG-01 | Phase 3 | Pending |
 | ORG-02 | Phase 3 | Pending |
