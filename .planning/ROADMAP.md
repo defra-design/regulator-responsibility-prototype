@@ -12,7 +12,7 @@ Transform the v1 flat-list regulator interface into a case management dashboard 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation and Data Layer** - v2 scaffold, priority calculation engine, and flat task model
+- [x] **Phase 1: Foundation and Data Layer** - v2 scaffold, priority calculation engine, and flat task model (completed 2026-02-24)
 - [ ] **Phase 2: Dashboard** - Priority-sorted task dashboard with SLA indicators and workload summary
 - [ ] **Phase 3: Organisation View** - Single-page view of all pending tasks for one organisation with navigation
 - [ ] **Phase 4: Task Actions** - Simplified review and action flows that work within dashboard and org view context
@@ -103,7 +103,7 @@ Phases execute in numeric order: 1 > 2 > 3 > 4 > 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation and Data Layer | 0/2 | Planned | - |
+| 1. Foundation and Data Layer | 0/2 | Complete    | 2026-02-24 |
 | 2. Dashboard | 0/0 | Not started | - |
 | 3. Organisation View | 0/0 | Not started | - |
 | 4. Task Actions | 0/0 | Not started | - |
