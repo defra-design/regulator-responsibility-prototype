@@ -15,10 +15,10 @@ const { buildTaskList, groupTasksByOrg } = require('../../lib/case-management')
 
 // Labels for each task type
 const TYPE_LABELS = {
-  'registration': 'Registrations',
-  'packaging-data': 'Packaging data',
-  'approved-person': 'Approved persons',
-  'org-details': 'Organisation details'
+  'registration': 'Registration submissions',
+  'packaging-data': 'Packaging data submissions',
+  'approved-person': 'Applications for approved and delegated people',
+  'org-details': 'Changes to org users'
 }
 
 // Submission categories for registration and packaging-data tabs
