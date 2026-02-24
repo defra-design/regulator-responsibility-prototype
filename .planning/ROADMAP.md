@@ -75,11 +75,11 @@ Plans:
   2. After completing an action, user sees a success notification banner confirming what they did
   3. Detail pages show fewer fields and have action buttons visible without scrolling, compared to v1 equivalents
   4. After completing an action, the user returns to where they came from (dashboard or org view) and the completed task no longer appears in their pending list
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
+- [ ] 04-01-PLAN.md — Full detail page content with action buttons and enriched route handlers
+- [ ] 04-02-PLAN.md — Action flows (approve/reject/query), success banners, and actioned-task filtering
 
 ### Phase 5: Allocation
 **Goal**: Regulators see only their allocated tasks and can manage task ownership across the team
