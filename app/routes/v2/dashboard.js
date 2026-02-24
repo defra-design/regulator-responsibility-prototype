@@ -17,7 +17,7 @@ const { buildTaskList, groupTasksByOrg } = require('../../lib/case-management')
 const TYPE_LABELS = {
   'registration': 'Registration submissions',
   'packaging-data': 'Packaging data submissions',
-  'approved-person': 'Applications for approved and delegated people',
+  'approved-person': 'People applications',
   'org-details': 'Changes to org users'
 }
 
