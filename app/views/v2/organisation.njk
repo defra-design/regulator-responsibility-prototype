@@ -57,51 +57,86 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
+
+      {# Build list of active tabs (only types that have tasks) #}
+      {% set activeTabs = [] %}
       {% for typeKey in typeOrder %}
         {% set tasks = byType[typeKey] %}
         {% if tasks and tasks | length > 0 %}
-          <h2 class="govuk-heading-m govuk-!-margin-top-6">{{ typeLabels[typeKey] }}</h2>
-
-          {% for task in tasks %}
-            {% set detailHref = "/v2/" ~ task.taskType ~ "/details?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId %}
-            {% if task.personId %}{% set detailHref = detailHref ~ "&personId=" ~ task.personId %}{% endif %}
-
-            {% set rows = [] %}
-
-            {% set rows = (rows.push({
-              key: { text: "Reference" },
-              value: { text: task.refNumber }
-            }), rows) %}
-
-            {% if typeKey == 'approved-person' and task.personName %}
-              {% set rows = (rows.push({
-                key: { text: "Person" },
-                value: { text: task.personName }
-              }), rows) %}
-            {% endif %}
-
-            {% set tagColour = "govuk-tag--" ~ task.priority.colour %}
-            {% set rows = (rows.push({
-              key: { text: "Status" },
-              value: { html: govukTag({ text: task.priority.label, classes: tagColour }) }
-            }), rows) %}
-
-            {% set rows = (rows.push({
-              key: { text: "Days waiting" },
-              value: { text: task.daysWaiting ~ " days" }
-            }), rows) %}
-
-            {% set rows = (rows.push({
-              key: { text: "Action" },
-              value: { html: '<a class="govuk-link" href="' ~ detailHref ~ '">View details</a>' }
-            }), rows) %}
-
-            {{ govukSummaryList({
-              rows: rows
-            }) }}
-          {% endfor %}
+          {% set activeTabs = (activeTabs.push({ key: typeKey, label: typeLabels[typeKey], tasks: tasks }), activeTabs) %}
         {% endif %}
       {% endfor %}
+
+      {% if activeTabs | length > 0 %}
+        <div class="govuk-tabs" data-module="govuk-tabs">
+          <h2 class="govuk-tabs__title">Tasks</h2>
+          <ul class="govuk-tabs__list">
+            {% for tab in activeTabs %}
+              <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
+                <a class="govuk-tabs__tab" href="#{{ tab.key }}">
+                  {{ tab.label }} {{ govukTag({ text: tab.tasks | length | string, classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+
+          {% for tab in activeTabs %}
+            <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ tab.key }}">
+
+              {% set tableRows = [] %}
+              {% for task in tab.tasks %}
+                {% set tagColour = "govuk-tag--" ~ task.priority.colour %}
+
+                {% if tab.key == 'approved-person' %}
+                  {% set tableRows = (tableRows.push([
+                    { text: task.refNumber },
+                    { text: task.personName or "Not available" },
+                    { html: govukTag({ text: task.priority.label, classes: tagColour }) },
+                    { text: task.submissionDateFormatted },
+                    { text: task.daysWaiting ~ " days", format: "numeric" }
+                  ]), tableRows) %}
+                {% else %}
+                  {% set tableRows = (tableRows.push([
+                    { text: task.refNumber },
+                    { html: govukTag({ text: task.priority.label, classes: tagColour }) },
+                    { text: task.submissionDateFormatted },
+                    { text: task.daysWaiting ~ " days", format: "numeric" }
+                  ]), tableRows) %}
+                {% endif %}
+              {% endfor %}
+
+              {% if tab.key == 'approved-person' %}
+                {{ govukTable({
+                  head: [
+                    { text: "Reference" },
+                    { text: "Person" },
+                    { text: "Status" },
+                    { text: "Submitted" },
+                    { text: "Waiting", format: "numeric" }
+                  ],
+                  rows: tableRows
+                }) }}
+              {% else %}
+                {{ govukTable({
+                  head: [
+                    { text: "Reference" },
+                    { text: "Status" },
+                    { text: "Submitted" },
+                    { text: "Waiting", format: "numeric" }
+                  ],
+                  rows: tableRows
+                }) }}
+              {% endif %}
+
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        {{ govukInsetText({
+          text: "No pending tasks for this organisation."
+        }) }}
+      {% endif %}
+
     </div>
   </div>
 {% endblock %}

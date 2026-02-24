@@ -15,46 +15,6 @@
 
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Your tasks, {{ userName }}</h1>
 
-      {# Search form #}
-      <div class="govuk-!-margin-bottom-6">
-        <form method="get" action="/v2/dashboard">
-          {{ govukInput({
-            label: {
-              text: "Search by organisation name, ID, or reference number",
-              classes: "govuk-label--m"
-            },
-            id: "search",
-            name: "search",
-            value: searchTerm,
-            spellcheck: false,
-            classes: "govuk-input--width-20"
-          }) }}
-          {{ govukButton({
-            text: "Search"
-          }) }}
-        </form>
-      </div>
-
-      {# Search results #}
-      {% if searchTerm %}
-        <div class="govuk-!-margin-bottom-8">
-          {% if searchResults | length > 0 %}
-            <h2 class="govuk-heading-m">{{ searchResults | length }} organisation{{ "s" if searchResults | length != 1 }} found for '{{ searchTerm }}'</h2>
-            <ul class="govuk-list">
-              {% for org in searchResults %}
-                <li class="govuk-!-margin-bottom-4">
-                  <a class="govuk-link govuk-link--no-visited-state" href="/v2/organisation?orgId={{ org.orgId }}">{{ org.orgName }}</a>
-                  <span class="govuk-hint govuk-!-margin-bottom-0">Organisation ID: {{ org.orgId }} – {{ org.tasks | length }} pending task{{ "s" if org.tasks | length != 1 }}</span>
-                </li>
-              {% endfor %}
-            </ul>
-          {% else %}
-            <h2 class="govuk-heading-m">No results found for '{{ searchTerm }}'</h2>
-            <p class="govuk-body">Check the spelling or try searching with a different term.</p>
-          {% endif %}
-        </div>
-      {% endif %}
-
       {% if totalCount == 0 %}
         {{ govukInsetText({
           text: "You have no pending tasks."
@@ -76,6 +36,42 @@
               </div>
             {%- endfor -%}
           </div>
+        </div>
+
+        {# Search form #}
+        <div class="v2-search-box govuk-!-margin-bottom-6">
+          <form method="get" action="/v2/dashboard">
+            <label class="govuk-label govuk-label--s" for="search">Search by organisation name, ID, or reference number</label>
+            <div class="v2-search-box__inline">
+              <input class="govuk-input govuk-input--width-20 v2-search-box__input" id="search" name="search" type="text" value="{{ searchTerm }}" spellcheck="false">
+              <button class="v2-search-box__icon-button" type="submit" aria-label="Search">
+                <svg class="v2-search-box__icon" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                  <circle cx="12.0161" cy="11.0161" r="8.51613" stroke="currentColor" stroke-width="3"/>
+                  <line x1="17.8668" y1="17.3587" x2="26.4475" y2="25.9393" stroke="currentColor" stroke-width="3"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          {# Search results #}
+          {% if searchTerm %}
+            <div class="govuk-!-margin-top-4">
+              {% if searchResults | length > 0 %}
+                <h2 class="govuk-heading-m">{{ searchResults | length }} organisation{{ "s" if searchResults | length != 1 }} found for '{{ searchTerm }}'</h2>
+                <ul class="govuk-list govuk-!-margin-bottom-0">
+                  {% for org in searchResults %}
+                    <li class="{% if not loop.last %}govuk-!-margin-bottom-4{% endif %}">
+                      <a class="govuk-link govuk-link--no-visited-state" href="/v2/organisation?orgId={{ org.orgId }}">{{ org.orgName }}</a>
+                      <span class="govuk-hint govuk-!-margin-bottom-0">Organisation ID: {{ org.orgId }} – {{ org.tasks | length }} pending task{{ "s" if org.tasks | length != 1 }}</span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <h2 class="govuk-heading-m">No results found for '{{ searchTerm }}'</h2>
+                <p class="govuk-body govuk-!-margin-bottom-0">Check the spelling or try searching with a different term.</p>
+              {% endif %}
+            </div>
+          {% endif %}
         </div>
 
         {# Tab definitions per section type #}

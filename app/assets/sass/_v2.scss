@@ -1,5 +1,42 @@
 // v2 - Case management dashboard styles
 .v2 {
+  .v2-search-box {
+    border: 1px solid $govuk-border-colour;
+    padding: govuk-spacing(6);
+
+    &__inline {
+      display: flex;
+    }
+
+    &__input {
+      margin-bottom: 0;
+    }
+
+    &__icon-button {
+      width: 40px;
+      height: 40px;
+      border: 2px solid govuk-colour("black");
+      border-left: none;
+      background-color: govuk-colour("blue");
+      color: govuk-colour("white");
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+
+      &:hover {
+        background-color: #003078;
+      }
+    }
+
+    &__icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
   .v2-dashboard-summary {
     margin-bottom: govuk-spacing(6);
     padding: govuk-spacing(6) govuk-spacing(4);
