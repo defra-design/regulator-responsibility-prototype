@@ -13,7 +13,7 @@ Transform the v1 flat-list regulator interface into a case management dashboard 
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation and Data Layer** - v2 scaffold, priority calculation engine, and flat task model (completed 2026-02-24)
-- [ ] **Phase 2: Dashboard** - Priority-sorted task dashboard with SLA indicators and workload summary
+- [x] **Phase 2: Dashboard** - Priority-sorted task dashboard with SLA indicators and workload summary (completed 2026-02-24)
 - [ ] **Phase 3: Organisation View** - Single-page view of all pending tasks for one organisation with navigation
 - [ ] **Phase 4: Task Actions** - Simplified review and action flows that work within dashboard and org view context
 - [ ] **Phase 5: Allocation** - Personal workqueues, task re-allocation, and admin team view
@@ -49,7 +49,7 @@ Plans:
 
 Plans:
 - [x] 02-01-PLAN.md — Dashboard page with task grouping, card layout, urgency tags, and workload summary
-- [ ] 02-02-PLAN.md — Detail page placeholders for all four task types with click-through navigation
+- [x] 02-02-PLAN.md — Detail page placeholders for all four task types with click-through navigation
 
 ### Phase 3: Organisation View
 **Goal**: Regulators can see all pending tasks for a single organisation on one page and navigate between dashboard, org view, and detail pages with clear context
@@ -104,7 +104,7 @@ Phases execute in numeric order: 1 > 2 > 3 > 4 > 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation and Data Layer | 0/2 | Complete    | 2026-02-24 |
-| 2. Dashboard | 1/2 | In progress | - |
+| 2. Dashboard | 2/2 | Complete | 2026-02-24 |
 | 3. Organisation View | 0/0 | Not started | - |
 | 4. Task Actions | 0/0 | Not started | - |
 | 5. Allocation | 0/0 | Not started | - |
