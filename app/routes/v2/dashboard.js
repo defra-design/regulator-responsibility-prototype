@@ -230,6 +230,23 @@ function registerDashboardRoutes (router) {
       byType[t.taskType].push(t)
     }
 
+    // Build submission and person lookups for inline detail display
+    var submissionsByRef = {}
+    var personsByTaskKey = {}
+    for (var k = 0; k < orgTasks.length; k++) {
+      var task = orgTasks[k]
+      var sub = submissions.find(function (s) { return s.refNumber === task.refNumber })
+      if (sub) {
+        submissionsByRef[task.refNumber] = sub
+        if (task.taskType === 'approved-person' && sub.persons) {
+          var person = sub.persons.find(function (p) { return p.id === task.personId })
+          if (person) {
+            personsByTaskKey[task.refNumber + '-' + task.personId] = person
+          }
+        }
+      }
+    }
+
     var org = {
       orgId: allOrgTasks[0].orgId,
       orgName: allOrgTasks[0].orgName,
@@ -239,6 +256,8 @@ function registerDashboardRoutes (router) {
     res.render('v2/organisation', {
       org: org,
       byType: byType,
+      submissionsByRef: submissionsByRef,
+      personsByTaskKey: personsByTaskKey,
       taskCount: orgTasks.length,
       actionBanner: actionBanner
     })

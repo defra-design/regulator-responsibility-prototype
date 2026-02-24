@@ -126,50 +126,307 @@
           {% for tab in activeTabs %}
             <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ tab.key }}">
 
-              {% set tableRows = [] %}
               {% for task in tab.tasks %}
-                {% set tagColour = "govuk-tag--" ~ task.priority.colour %}
+                {% set submission = submissionsByRef[task.refNumber] %}
 
-                {% if tab.key == 'approved-person' %}
-                  {% set tableRows = (tableRows.push([
-                    { text: task.refNumber },
-                    { text: task.personName or "Not available" },
-                    { html: govukTag({ text: task.priority.label, classes: tagColour }) },
-                    { text: task.submissionDateFormatted },
-                    { text: task.daysWaiting ~ " days", format: "numeric" }
-                  ]), tableRows) %}
-                {% else %}
-                  {% set tableRows = (tableRows.push([
-                    { text: task.refNumber },
-                    { html: govukTag({ text: task.priority.label, classes: tagColour }) },
-                    { text: task.submissionDateFormatted },
-                    { text: task.daysWaiting ~ " days", format: "numeric" }
-                  ]), tableRows) %}
+                {% if tab.key == 'registration' %}
+
+                  {% set companiesHouseHtml %}
+                    {% if submission.companiesHouseNumber %}
+                      {{ submission.companiesHouseNumber }}<br>
+                      <a href="https://find-and-update.company-information.service.gov.uk/company/{{ submission.companiesHouseNumber }}" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>
+                    {% else %}
+                      Not listed
+                    {% endif %}
+                  {% endset %}
+
+                  {% set statusHtml %}
+                    {{ govukTag({ text: task.priority.label, classes: "govuk-tag--" ~ task.priority.colour }) }}
+                  {% endset %}
+
+                  {{ govukSummaryList({
+                    card: {
+                      title: { text: task.refNumber }
+                    },
+                    rows: [
+                      {
+                        key: { text: "Organisation type" },
+                        value: { text: submission.typeLabel or task.typeLabel }
+                      },
+                      {
+                        key: { text: "Organisation ID" },
+                        value: { text: task.orgId }
+                      },
+                      {
+                        key: { text: "Registered address" },
+                        value: { text: submission.registeredAddress or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Companies House number" },
+                        value: { html: companiesHouseHtml }
+                      },
+                      {
+                        key: { text: "Power BI" },
+                        value: { html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.' }
+                      },
+                      {
+                        key: { text: "Submitted" },
+                        value: { text: submission.date or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Submitted by" },
+                        value: { text: submission.submittedBy or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Status" },
+                        value: { html: statusHtml }
+                      },
+                      {
+                        key: { text: "Days waiting" },
+                        value: { text: task.daysWaiting ~ " days" }
+                      }
+                    ]
+                  }) }}
+
+                  {% include version ~ "/includes/comments.njk" %}
+
+                  <div class="govuk-button-group">
+                    {{ govukButton({
+                      text: "Approve",
+                      href: "/v2/registration/approve?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
+                    {{ govukButton({
+                      text: "Query",
+                      classes: "govuk-button--secondary",
+                      href: "/v2/registration/query?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
+                    {{ govukButton({
+                      text: "Reject",
+                      classes: "govuk-button--warning",
+                      href: "/v2/registration/reject?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
+                  </div>
+
+                {% elif tab.key == 'packaging-data' %}
+
+                  {% set statusHtml %}
+                    {{ govukTag({ text: task.priority.label, classes: "govuk-tag--" ~ task.priority.colour }) }}
+                  {% endset %}
+
+                  {{ govukSummaryList({
+                    card: {
+                      title: { text: task.refNumber }
+                    },
+                    rows: [
+                      {
+                        key: { text: "Organisation type" },
+                        value: { text: submission.typeLabel or task.typeLabel }
+                      },
+                      {
+                        key: { text: "Organisation ID" },
+                        value: { text: task.orgId }
+                      },
+                      {
+                        key: { text: "Power BI" },
+                        value: { html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.' }
+                      },
+                      {
+                        key: { text: "Submission period" },
+                        value: { text: submission.SubmissionPeriod or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Submitted" },
+                        value: { text: submission.date or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Submitted by" },
+                        value: { text: submission.submittedBy or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Status" },
+                        value: { html: statusHtml }
+                      },
+                      {
+                        key: { text: "Days waiting" },
+                        value: { text: task.daysWaiting ~ " days" }
+                      }
+                    ]
+                  }) }}
+
+                  <div class="govuk-button-group">
+                    {{ govukButton({
+                      text: "Approve",
+                      href: "/v2/packaging-data/approve?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
+                    {{ govukButton({
+                      text: "Query",
+                      classes: "govuk-button--secondary",
+                      href: "/v2/packaging-data/query?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
+                    {{ govukButton({
+                      text: "Reject",
+                      classes: "govuk-button--warning",
+                      href: "/v2/packaging-data/reject?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
+                  </div>
+
+                {% elif tab.key == 'approved-person' %}
+
+                  {% set person = personsByTaskKey[task.refNumber ~ '-' ~ task.personId] %}
+
+                  {% set companiesHouseHtml %}
+                    {% if submission.companiesHouseNumber %}
+                      {{ submission.companiesHouseNumber }}<br>
+                      <a href="https://find-and-update.company-information.service.gov.uk/company/{{ submission.companiesHouseNumber }}" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>
+                    {% else %}
+                      Not listed
+                    {% endif %}
+                  {% endset %}
+
+                  {% set statusHtml %}
+                    {{ govukTag({ text: task.priority.label, classes: "govuk-tag--" ~ task.priority.colour }) }}
+                  {% endset %}
+
+                  {{ govukSummaryList({
+                    card: {
+                      title: { text: person.name or task.personName or task.refNumber }
+                    },
+                    rows: [
+                      {
+                        key: { text: "Person type" },
+                        value: { text: person.type or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Company role" },
+                        value: { text: person.role or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Telephone" },
+                        value: { text: person.telephone or submission.telephone or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Email" },
+                        value: { text: person.email or submission.email or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Organisation type" },
+                        value: { text: submission.typeLabel or task.typeLabel }
+                      },
+                      {
+                        key: { text: "Companies House number" },
+                        value: { html: companiesHouseHtml }
+                      },
+                      {
+                        key: { text: "Status" },
+                        value: { html: statusHtml }
+                      },
+                      {
+                        key: { text: "Days waiting" },
+                        value: { text: task.daysWaiting ~ " days" }
+                      }
+                    ]
+                  }) }}
+
+                  <div class="govuk-button-group">
+                    {{ govukButton({
+                      text: "Approve",
+                      href: "/v2/approved-person/approve?ref=" ~ task.refNumber ~ "&personId=" ~ task.personId ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
+                    {{ govukButton({
+                      text: "Query",
+                      classes: "govuk-button--secondary",
+                      href: "/v2/approved-person/query?ref=" ~ task.refNumber ~ "&personId=" ~ task.personId ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
+                    {{ govukButton({
+                      text: "Reject",
+                      classes: "govuk-button--warning",
+                      href: "/v2/approved-person/reject?ref=" ~ task.refNumber ~ "&personId=" ~ task.personId ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
+                  </div>
+
+                {% elif tab.key == 'org-details' %}
+
+                  {% set companiesHouseHtml %}
+                    {% if submission.companiesHouseNumber %}
+                      {{ submission.companiesHouseNumber }}<br>
+                      <a href="https://find-and-update.company-information.service.gov.uk/company/{{ submission.companiesHouseNumber }}" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>
+                    {% else %}
+                      Not listed
+                    {% endif %}
+                  {% endset %}
+
+                  {% set statusHtml %}
+                    {{ govukTag({ text: task.priority.label, classes: "govuk-tag--" ~ task.priority.colour }) }}
+                  {% endset %}
+
+                  {{ govukSummaryList({
+                    card: {
+                      title: { text: task.refNumber }
+                    },
+                    rows: [
+                      {
+                        key: { text: "Organisation type" },
+                        value: { text: submission.typeLabel or task.typeLabel }
+                      },
+                      {
+                        key: { text: "Organisation ID" },
+                        value: { text: task.orgId }
+                      },
+                      {
+                        key: { text: "Registered address" },
+                        value: { text: submission.registeredAddress or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Companies House number" },
+                        value: { html: companiesHouseHtml }
+                      },
+                      {
+                        key: { text: "Power BI" },
+                        value: { html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.' }
+                      },
+                      {
+                        key: { text: "Submitted" },
+                        value: { text: submission.date or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Submitted by" },
+                        value: { text: submission.submittedBy or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Status" },
+                        value: { html: statusHtml }
+                      },
+                      {
+                        key: { text: "Days waiting" },
+                        value: { text: task.daysWaiting ~ " days" }
+                      }
+                    ]
+                  }) }}
+
+                  <div class="govuk-button-group">
+                    {{ govukButton({
+                      text: "Approve",
+                      href: "/v2/org-details/approve?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
+                    {{ govukButton({
+                      text: "Query",
+                      classes: "govuk-button--secondary",
+                      href: "/v2/org-details/query?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
+                    {{ govukButton({
+                      text: "Reject",
+                      classes: "govuk-button--warning",
+                      href: "/v2/org-details/reject?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
+                  </div>
+
                 {% endif %}
-              {% endfor %}
 
-              {% if tab.key == 'approved-person' %}
-                {{ govukTable({
-                  head: [
-                    { text: "Reference" },
-                    { text: "Person" },
-                    { text: "Status" },
-                    { text: "Submitted" },
-                    { text: "Waiting", format: "numeric" }
-                  ],
-                  rows: tableRows
-                }) }}
-              {% else %}
-                {{ govukTable({
-                  head: [
-                    { text: "Reference" },
-                    { text: "Status" },
-                    { text: "Submitted" },
-                    { text: "Waiting", format: "numeric" }
-                  ],
-                  rows: tableRows
-                }) }}
-              {% endif %}
+                {% if not loop.last %}
+                  <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+                {% endif %}
+
+              {% endfor %}
 
             </div>
           {% endfor %}
