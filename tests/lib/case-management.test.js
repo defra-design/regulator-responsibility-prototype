@@ -1,4 +1,4 @@
-const { buildTaskList } = require('../../app/lib/case-management')
+const { buildTaskList, groupTasksByOrg } = require('../../app/lib/case-management')
 
 // Fixed date for deterministic testing
 const NOW = new Date('2026-02-23T12:00:00Z')
@@ -406,5 +406,103 @@ describe('buildTaskList', () => {
       expect(result[1].personName).toBe('Newer Person')
       expect(result[0].daysWaiting).toBeGreaterThan(result[1].daysWaiting)
     })
+  })
+})
+
+// ============================================
+// groupTasksByOrg tests
+// ============================================
+
+// Helper to create a minimal task object (not a submission)
+function makeTask (overrides = {}) {
+  return {
+    taskType: 'registration',
+    orgName: 'Test Org',
+    orgId: '111111',
+    refNumber: 'R25EP1111111111',
+    submissionDate: new Date('2025-11-15'),
+    daysWaiting: 100,
+    priority: { tier: 'on-track', colour: 'blue', label: 'On track' },
+    personName: null,
+    personId: null,
+    producerType: 'large',
+    typeLabel: 'Large producer',
+    ...overrides
+  }
+}
+
+describe('groupTasksByOrg', () => {
+  test('returns empty object for empty array', () => {
+    const result = groupTasksByOrg([])
+    expect(result).toEqual({})
+  })
+
+  test('groups tasks by orgId correctly', () => {
+    const tasks = [
+      makeTask({ orgId: '111111', orgName: 'Org A' }),
+      makeTask({ orgId: '222222', orgName: 'Org B' }),
+      makeTask({ orgId: '111111', orgName: 'Org A', taskType: 'packaging-data' })
+    ]
+    const result = groupTasksByOrg(tasks)
+
+    expect(Object.keys(result)).toHaveLength(2)
+    expect(result['111111'].orgName).toBe('Org A')
+    expect(result['111111'].tasks).toHaveLength(2)
+    expect(result['222222'].orgName).toBe('Org B')
+    expect(result['222222'].tasks).toHaveLength(1)
+  })
+
+  test('creates byType sub-groups', () => {
+    const tasks = [
+      makeTask({ orgId: '111111', taskType: 'registration' }),
+      makeTask({ orgId: '111111', taskType: 'packaging-data' }),
+      makeTask({ orgId: '111111', taskType: 'registration' })
+    ]
+    const result = groupTasksByOrg(tasks)
+
+    expect(result['111111'].byType['registration']).toHaveLength(2)
+    expect(result['111111'].byType['packaging-data']).toHaveLength(1)
+  })
+
+  test('preserves all tasks (no tasks lost)', () => {
+    const tasks = [
+      makeTask({ orgId: '111111' }),
+      makeTask({ orgId: '222222' }),
+      makeTask({ orgId: '111111', taskType: 'approved-person' }),
+      makeTask({ orgId: '333333' }),
+      makeTask({ orgId: '222222', taskType: 'org-details' })
+    ]
+    const result = groupTasksByOrg(tasks)
+
+    const totalTasks = Object.values(result).reduce((sum, org) => sum + org.tasks.length, 0)
+    expect(totalTasks).toBe(5)
+  })
+
+  test('multiple task types for same org appear in correct byType keys', () => {
+    const tasks = [
+      makeTask({ orgId: '111111', taskType: 'registration' }),
+      makeTask({ orgId: '111111', taskType: 'packaging-data' }),
+      makeTask({ orgId: '111111', taskType: 'approved-person' }),
+      makeTask({ orgId: '111111', taskType: 'org-details' })
+    ]
+    const result = groupTasksByOrg(tasks)
+
+    const org = result['111111']
+    expect(Object.keys(org.byType)).toHaveLength(4)
+    expect(org.byType['registration']).toHaveLength(1)
+    expect(org.byType['packaging-data']).toHaveLength(1)
+    expect(org.byType['approved-person']).toHaveLength(1)
+    expect(org.byType['org-details']).toHaveLength(1)
+  })
+
+  test('stores orgId, orgName, and typeLabel from first task', () => {
+    const tasks = [
+      makeTask({ orgId: '111111', orgName: 'First Org', typeLabel: 'Large producer' })
+    ]
+    const result = groupTasksByOrg(tasks)
+
+    expect(result['111111'].orgId).toBe('111111')
+    expect(result['111111'].orgName).toBe('First Org')
+    expect(result['111111'].typeLabel).toBe('Large producer')
   })
 })

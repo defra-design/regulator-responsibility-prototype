@@ -345,11 +345,45 @@ function buildTaskList (submissions, now) {
 }
 
 // ============================================
+// ORGANISATION GROUPING
+// ============================================
+
+/**
+ * Group a flat sorted task array by organisation.
+ * Returns an object keyed by orgId, each containing org metadata,
+ * a flat tasks array, and a byType sub-grouping.
+ *
+ * @param {object[]} tasks - Sorted array of task objects from buildTaskList()
+ * @returns {object} Object keyed by orgId
+ */
+function groupTasksByOrg (tasks) {
+  const orgs = {}
+  for (const task of tasks) {
+    if (!orgs[task.orgId]) {
+      orgs[task.orgId] = {
+        orgId: task.orgId,
+        orgName: task.orgName,
+        typeLabel: task.typeLabel,
+        tasks: [],
+        byType: {}
+      }
+    }
+    orgs[task.orgId].tasks.push(task)
+    if (!orgs[task.orgId].byType[task.taskType]) {
+      orgs[task.orgId].byType[task.taskType] = []
+    }
+    orgs[task.orgId].byType[task.taskType].push(task)
+  }
+  return orgs
+}
+
+// ============================================
 // EXPORTS
 // ============================================
 
 module.exports = {
   buildTaskList,
+  groupTasksByOrg,
   // Exported for testing/reuse
   parseSubmissionDate,
   daysBetween,
