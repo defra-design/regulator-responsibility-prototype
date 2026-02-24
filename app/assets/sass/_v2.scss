@@ -1,4 +1,28 @@
 // v2 - Case management dashboard styles
 .v2 {
-  // Version-specific style overrides go here
+  .v2-task-card {
+    padding: govuk-spacing(3);
+    border: 1px solid $govuk-border-colour;
+    margin-bottom: govuk-spacing(3);
+
+    &__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: govuk-spacing(2);
+    }
+
+    &__body {
+      margin-top: govuk-spacing(2);
+
+      span {
+        display: block;
+      }
+    }
+  }
+
+  // Dashboard summary spacing
+  .v2-dashboard-summary {
+    margin-bottom: govuk-spacing(6);
+  }
 }

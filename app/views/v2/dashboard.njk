@@ -1,0 +1,63 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  Your tasks – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include "v2/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Your tasks, {{ userName }}</h1>
+
+      {% if totalCount == 0 %}
+        {{ govukInsetText({
+          text: "You have no pending tasks."
+        }) }}
+      {% else %}
+        <div class="v2-dashboard-summary">
+          <p class="govuk-body-l govuk-!-margin-bottom-2">You have {{ totalCount }} pending tasks</p>
+          <p class="govuk-body govuk-!-margin-bottom-0">
+            {%- set typeLabels = {
+              'registration': 'registrations',
+              'packaging-data': 'packaging data',
+              'approved-person': 'approved persons',
+              'org-details': 'organisation details'
+            } -%}
+            {%- set parts = [] -%}
+            {%- for typeKey, count in typeCounts -%}
+              {%- set parts = (parts.push(count ~ ' ' ~ typeLabels[typeKey]), parts) -%}
+            {%- endfor -%}
+            {{ parts | join(', ') }}
+          </p>
+        </div>
+
+        <div class="govuk-grid-row">
+          {% for typeKey, group in grouped %}
+            <div class="{% if groupCount == 1 %}govuk-grid-column-full{% else %}govuk-grid-column-one-half{% endif %} govuk-!-margin-bottom-6">
+
+              <h2 class="govuk-heading-m">
+                {{ group.label }}
+                {{ govukTag({
+                  text: group.tasks | length | string,
+                  classes: "govuk-tag--grey govuk-!-margin-left-2"
+                }) }}
+              </h2>
+
+              {% for task in group.tasks %}
+                {% include "v2/includes/task-card.njk" %}
+              {% endfor %}
+
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}
