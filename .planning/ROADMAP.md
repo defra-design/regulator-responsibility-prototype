@@ -45,11 +45,11 @@ Plans:
   3. Each task displays a colour-coded tag (red/yellow/blue) and a text label showing days waiting (e.g. "23 days")
   4. Dashboard header shows total pending task counts per type as a workload summary
   5. User can click any task to navigate to its detail page
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
+- [ ] 02-01-PLAN.md — Dashboard page with task grouping, card layout, urgency tags, and workload summary
+- [ ] 02-02-PLAN.md — Detail page placeholders for all four task types with click-through navigation
 
 ### Phase 3: Organisation View
 **Goal**: Regulators can see all pending tasks for a single organisation on one page and navigate between dashboard, org view, and detail pages with clear context
@@ -104,7 +104,7 @@ Phases execute in numeric order: 1 > 2 > 3 > 4 > 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation and Data Layer | 0/2 | Complete    | 2026-02-24 |
-| 2. Dashboard | 0/0 | Not started | - |
+| 2. Dashboard | 0/2 | Planned | - |
 | 3. Organisation View | 0/0 | Not started | - |
 | 4. Task Actions | 0/0 | Not started | - |
 | 5. Allocation | 0/0 | Not started | - |
