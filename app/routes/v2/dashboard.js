@@ -10,6 +10,9 @@
 //
 // ============================================
 
+const { loadSubmissions } = require('../../data/data-loader')
+const { buildTaskList } = require('../../lib/case-management')
+
 // Labels for each task type
 const TYPE_LABELS = {
   'registration': 'Registrations',
@@ -67,4 +70,28 @@ function groupTasks (tasks) {
   }
 }
 
-module.exports = { groupTasks }
+/**
+ * Register dashboard routes on the v2 router.
+ *
+ * @param {object} router - Express router instance
+ */
+function registerDashboardRoutes (router) {
+  router.get('/dashboard', function (req, res) {
+    const submissions = loadSubmissions('v2')
+    const tasks = buildTaskList(submissions)
+    const result = groupTasks(tasks)
+
+    // TODO: Phase 5 will make userName dynamic based on logged-in user
+    const userName = 'Sarah'
+
+    res.render('v2/dashboard', {
+      grouped: result.grouped,
+      totalCount: result.totalCount,
+      typeCounts: result.typeCounts,
+      groupCount: result.groupCount,
+      userName: userName
+    })
+  })
+}
+
+module.exports = { registerDashboardRoutes, groupTasks }
