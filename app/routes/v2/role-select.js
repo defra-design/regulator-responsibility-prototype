@@ -15,6 +15,16 @@
  * @param {object} router - Express router instance
  */
 function registerRoleSelectRoutes (router) {
+  router.get('/role-select', function (req, res) {
+    var currentTeam = (req.session.data && req.session.data['v2-team']) || null
+    var currentRole = (req.session.data && req.session.data['v2-role']) || null
+
+    res.render('v2/role-select', {
+      currentTeam: currentTeam,
+      currentRole: currentRole
+    })
+  })
+
   router.post('/role-select', function (req, res) {
     var role = req.session.data['v2-role']
 

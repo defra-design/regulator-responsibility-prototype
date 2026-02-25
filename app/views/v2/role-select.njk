@@ -29,9 +29,9 @@
           },
           name: "v2-team",
           items: [
-            { value: "compliance-schemes", text: "Compliance Schemes" },
-            { value: "direct-producers", text: "Direct Producers" },
-            { value: "enrolment", text: "Enrolment" }
+            { value: "compliance-schemes", text: "Compliance Schemes", checked: currentTeam == "compliance-schemes" },
+            { value: "direct-producers", text: "Direct Producers", checked: currentTeam == "direct-producers" },
+            { value: "enrolment", text: "Enrolment", checked: currentTeam == "enrolment" }
           ]
         }) }}
 
@@ -44,8 +44,8 @@
           },
           name: "v2-role",
           items: [
-            { value: "caseworker", text: "Caseworker" },
-            { value: "team-lead", text: "Team Lead" }
+            { value: "caseworker", text: "Caseworker", checked: currentRole == "caseworker" },
+            { value: "team-lead", text: "Team Lead", checked: currentRole == "team-lead" }
           ]
         }) }}
 

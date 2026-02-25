@@ -1,7 +1,7 @@
 {% extends "layouts/" ~ version ~ ".njk" %}
 
 {% block pageTitle %}
-  {{ task.orgName }} – Organisation details – pEPR case management – GOV.UK
+  {{ task.orgName }} – Manage organisation details – pEPR case management – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -37,6 +37,10 @@
         text: task.priority.label,
         classes: "govuk-tag--" ~ task.priority.colour
       }) }}
+      {% if task.isResubmission %}
+        <span style="display:block;height:8px"></span>
+        {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+      {% endif %}
     {% endset %}
 
     {{ govukSummaryList({

@@ -192,7 +192,8 @@ function buildRegistrationTask (sub, now) {
     personName: null,
     personId: null,
     producerType: sub.producerType || null,
-    typeLabel: getOrgTypeLabel(sub)
+    typeLabel: getOrgTypeLabel(sub),
+    isResubmission: sub.isResubmission || false
   }
 }
 
@@ -223,7 +224,8 @@ function buildPackagingTask (sub, now) {
     personName: null,
     personId: null,
     producerType: sub.producerType || null,
-    typeLabel: getOrgTypeLabel(sub)
+    typeLabel: getOrgTypeLabel(sub),
+    isResubmission: sub.isResubmission || false
   }
 }
 
@@ -331,6 +333,7 @@ function buildTaskList (submissions, now) {
   const tasks = []
   const seenRegistration = new Set()
   const seenPackaging = new Set()
+  const seenOrgDetails = new Set()
 
   for (const sub of submissions) {
     // Registration task: pending only, deduplicate by orgId
@@ -352,8 +355,9 @@ function buildTaskList (submissions, now) {
       }
     }
 
-    // Org details task: only when resubmissionStatus is Pending
-    if (sub.resubmissionStatus === 'Pending') {
+    // Org details task: only when resubmissionStatus is Pending, deduplicate by orgId
+    if (sub.resubmissionStatus === 'Pending' && !seenOrgDetails.has(sub.orgId)) {
+      seenOrgDetails.add(sub.orgId)
       tasks.push(buildOrgDetailsTask(sub, now))
     }
   }

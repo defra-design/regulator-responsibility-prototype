@@ -19,11 +19,8 @@ const TYPE_LABELS = {
   'registration': 'Registration submissions',
   'packaging-data': 'Packaging data submissions',
   'approved-person': 'People applications',
-  'org-details': "Changes to organisation's users"
+  'org-details': 'Manage organisation details'
 }
-
-// Submission categories for registration and packaging-data tabs
-const SUBMISSION_CATEGORIES = ['direct-producer', 'compliance-scheme', 'mid-year-changes']
 
 /**
  * Group a flat, already-sorted array of tasks by taskType,
@@ -39,7 +36,6 @@ const SUBMISSION_CATEGORIES = ['direct-producer', 'compliance-scheme', 'mid-year
 function groupTasks (tasks) {
   const grouped = {}
   const typeCounts = {}
-  var categoryCounters = { 'registration': 0, 'packaging-data': 0 }
 
   for (let i = 0; i < tasks.length; i++) {
     const task = tasks[i]
@@ -83,12 +79,15 @@ function groupTasks (tasks) {
     }
     grouped[type].byTier[tier].push(task)
 
-    // Assign submission category for registration and packaging-data
+    // Assign submission category based on typeLabel
     if (type === 'registration' || type === 'packaging-data') {
-      var catIndex = categoryCounters[type] % SUBMISSION_CATEGORIES.length
-      var category = SUBMISSION_CATEGORIES[catIndex]
+      var category
+      if (task.typeLabel && task.typeLabel.indexOf('Compliance scheme') === 0) {
+        category = 'compliance-scheme'
+      } else {
+        category = 'direct-producer'
+      }
       task.submissionCategory = category
-      categoryCounters[type]++
 
       if (!grouped[type].byCategory[category]) {
         grouped[type].byCategory[category] = []

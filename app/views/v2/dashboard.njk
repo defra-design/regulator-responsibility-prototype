@@ -53,7 +53,7 @@
       {% endif %}
 
       <div class="v2-dashboard-hero">
-        <span class="v2-dashboard-hero__caption">{{ userName }}</span>
+        <span class="v2-dashboard-hero__caption">{{ userName }}{% if currentUser and currentUser.teamLabel %} – {{ currentUser.teamLabel }} team{% endif %}</span>
         <h1 class="govuk-heading-xl govuk-!-margin-bottom-4 v2-dashboard-hero__heading">Manage pEPR submissions</h1>
 
         {% if totalCount == 0 %}
@@ -63,7 +63,7 @@
             'registration': 'Registration submissions',
             'packaging-data': 'Packaging data submissions',
             'approved-person': 'People applications',
-            'org-details': "Changes to organisation's users"
+            'org-details': 'Manage organisation details'
           } -%}
 
           <div class="v2-dashboard-summary">
@@ -128,94 +128,71 @@
       </div>
 
       {% if totalCount > 0 %}
-        {# Tab definitions per section type #}
-        {%- set categoryTabs = [
-          { key: 'direct-producer', label: 'Direct producer', colour: 'purple' },
-          { key: 'compliance-scheme', label: 'Compliance scheme', colour: 'turquoise' },
-          { key: 'mid-year-changes', label: 'Mid-year changes', colour: 'orange' }
-        ] -%}
+        {%- set typeOrder = ['registration', 'packaging-data', 'approved-person', 'org-details'] -%}
 
-        {%- set tierTabs = [
-          { key: 'overdue', label: 'Overdue', colour: 'red' },
-          { key: 'approaching', label: 'Approaching SLA', colour: 'yellow' },
-          { key: 'on-track', label: 'On track', colour: 'blue' }
-        ] -%}
-
-        {# Macro for rendering a table of tasks inside a tab panel #}
-        {%- macro taskTable(tasks, sectionType) %}
-          {% set tableRows = [] %}
-          {% for task in tasks %}
-            {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=" ~ sectionType %}
-            {% set orgCellHtml %}
-              <a class="govuk-link govuk-link--no-visited-state" href="{{ orgHref }}">{{ task.orgName }}</a>
-              {% if sectionType == 'registration' %}
-                <br><span class="govuk-body-s govuk-!-margin-bottom-0 secondary-text"><span class="govuk-visually-hidden">Application reference: </span>{{ task.refNumber }}</span>
-              {% endif %}
-            {% endset %}
-            {% set tableRows = (tableRows.push([
-              { html: orgCellHtml },
-              { text: task.orgId },
-              { text: task.typeLabel },
-              { text: task.submissionDateFormatted },
-              { html: govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }
-            ]), tableRows) %}
-          {% endfor %}
-          {{ govukTable({
-            head: [
-              { text: "Organisation" },
-              { text: "Organisation ID" },
-              { text: "Type" },
-              { text: "Time and date of submission" },
-              { text: "Status" }
-            ],
-            rows: tableRows
-          }) }}
-        {%- endmacro -%}
-
-        {% for typeKey, group in grouped %}
-          <div class="govuk-!-margin-bottom-6" id="{{ typeKey }}">
-            <h2 class="govuk-heading-m">{{ group.label }}</h2>
-
-            {# Choose tab config based on task type #}
-            {%- if typeKey == 'registration' or typeKey == 'packaging-data' -%}
-              {%- set tabDefs = categoryTabs -%}
-              {%- set dataSource = group.byCategory -%}
-            {%- else -%}
-              {%- set tabDefs = tierTabs -%}
-              {%- set dataSource = group.byTier -%}
-            {%- endif -%}
-
-            {# Build active tabs #}
-            {%- set activeTabs = [] -%}
-            {%- for tab in tabDefs -%}
-              {%- set tabTasks = dataSource[tab.key] or [] -%}
-              {%- if tabTasks | length > 0 -%}
-                {%- set activeTabs = (activeTabs.push({ key: tab.key, label: tab.label, colour: tab.colour, tasks: tabTasks }), activeTabs) -%}
-              {%- endif -%}
-            {%- endfor -%}
-
-            {% if activeTabs | length > 0 %}
-              <div class="govuk-tabs" data-module="govuk-tabs">
-                <h2 class="govuk-tabs__title">Contents</h2>
-                <ul class="govuk-tabs__list">
-                  {% for tab in activeTabs %}
-                    <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
-                      <a class="govuk-tabs__tab" href="#{{ typeKey }}-{{ tab.key }}">
-                        {{ tab.label }} {{ govukTag({ text: tab.tasks | length | string, classes: "govuk-tag--" ~ tab.colour ~ " govuk-!-margin-left-1" }) }}
-                      </a>
-                    </li>
-                  {% endfor %}
-                </ul>
-                {% for tab in activeTabs %}
-                  <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ typeKey }}-{{ tab.key }}">
-                    {{ taskTable(tab.tasks, typeKey) }}
-                  </div>
-                {% endfor %}
-              </div>
-            {% endif %}
-            <a class="govuk-link govuk-link--no-visited-state" href="#main-content">Back to top</a>
-          </div>
+        {# Build active tabs (only types that have tasks) #}
+        {% set activeTabs = [] %}
+        {% for typeKey in typeOrder %}
+          {% set group = grouped[typeKey] %}
+          {% if group and group.tasks | length > 0 %}
+            {% set activeTabs = (activeTabs.push({ key: typeKey, label: group.label, tasks: group.tasks }), activeTabs) %}
+          {% endif %}
         {% endfor %}
+
+        {% if activeTabs | length > 0 %}
+          <div class="govuk-tabs" data-module="govuk-tabs">
+            <h2 class="govuk-tabs__title">Submissions</h2>
+            <ul class="govuk-tabs__list">
+              {% for tab in activeTabs %}
+                <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
+                  <a class="govuk-tabs__tab" href="#{{ tab.key }}">
+                    {{ tab.label }} {{ govukTag({ text: tab.tasks | length | string, classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+
+            {% for tab in activeTabs %}
+              <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ tab.key }}">
+                {% set tableRows = [] %}
+                {% for task in tab.tasks %}
+                  {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=" ~ tab.key %}
+                  {% set orgCellHtml %}
+                    <a class="govuk-link govuk-link--no-visited-state" href="{{ orgHref }}">{{ task.orgName }}</a>
+                    {% if tab.key == 'registration' %}
+                      <br><span class="govuk-body-s govuk-!-margin-bottom-0 secondary-text"><span class="govuk-visually-hidden">Application reference: </span>{{ task.refNumber }}</span>
+                    {% endif %}
+                  {% endset %}
+                  {% set statusHtml %}
+                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                    {% if task.isResubmission %}
+                      <span style="display:block;height:8px"></span>
+                      {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+                    {% endif %}
+                  {% endset %}
+                  {% set tableRows = (tableRows.push([
+                    { html: orgCellHtml },
+                    { text: task.orgId },
+                    { text: task.typeLabel },
+                    { text: task.submissionDateFormatted },
+                    { html: statusHtml }
+                  ]), tableRows) %}
+                {% endfor %}
+
+                {{ govukTable({
+                  head: [
+                    { text: "Organisation" },
+                    { text: "Organisation ID" },
+                    { text: "Type" },
+                    { text: "Time and date of submission" },
+                    { text: "Status", classes: "v2-width-one-fifth" }
+                  ],
+                  rows: tableRows
+                }) }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
       {% endif %}
 
     </div>
