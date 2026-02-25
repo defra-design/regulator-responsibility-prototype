@@ -102,25 +102,16 @@
 </dl>
 
 <div class="govuk-!-margin-top-7">
-  {{ govukInput({
-    id: "offline-payment-" ~ task.refNumber,
-    name: "offline-payment",
-    classes: "govuk-input--width-20",
-    label: {
-      text: "Offline payment details",
-      isPageHeading: true,
-      classes: "govuk-label--s"
-    },
-    hint: {
-      text: "Include details of any offline payments. For example, £600.00 or £193.54. Adjustments can also be added, including negative amounts."
-    },
-    prefix: {
-      text: "£"
-    },
-    value: "",
-    spellcheck: false
-  }) }}
-  {{ govukButton({
-    text: "Submit offline payment"
-  }) }}
+  <label class="govuk-label govuk-label--s" for="offline-payment-{{ task.refNumber }}">Offline payment details</label>
+  <div id="offline-payment-{{ task.refNumber }}-hint" class="govuk-hint">Include details of any offline payments. For example, £600.00 or £193.54. Adjustments can also be added, including negative amounts.</div>
+  <div class="v2-inline-input-button">
+    <div class="govuk-input__wrapper">
+      <div class="govuk-input__prefix" aria-hidden="true">£</div>
+      <input class="govuk-input govuk-input--width-20" id="offline-payment-{{ task.refNumber }}" name="offline-payment" type="text" value="" spellcheck="false" aria-describedby="offline-payment-{{ task.refNumber }}-hint">
+    </div>
+    {{ govukButton({
+      text: "Submit offline payment",
+      classes: "govuk-!-margin-bottom-0"
+    }) }}
+  </div>
 </div>

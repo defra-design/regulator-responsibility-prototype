@@ -43,13 +43,19 @@ function groupTasks (tasks) {
   for (let i = 0; i < tasks.length; i++) {
     const task = tasks[i]
 
-    // Format submissionDate for display
+    // Format submissionDate for display (include time if available)
     if (task.submissionDate) {
-      task.submissionDateFormatted = task.submissionDate.toLocaleDateString('en-GB', {
+      var dateStr = task.submissionDate.toLocaleDateString('en-GB', {
         day: 'numeric',
         month: 'short',
         year: 'numeric'
       })
+      if (task.submissionTime) {
+        var timeParts = task.submissionTime.split(':')
+        task.submissionDateFormatted = timeParts[0] + ':' + timeParts[1] + ' on ' + dateStr
+      } else {
+        task.submissionDateFormatted = dateStr
+      }
     } else {
       task.submissionDateFormatted = 'Date not available'
     }

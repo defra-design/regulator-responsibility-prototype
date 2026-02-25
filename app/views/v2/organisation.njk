@@ -95,7 +95,7 @@
       {{ govukSummaryList({
         rows: [
           {
-            key: { text: "Organisation type" },
+            key: { text: "Registration type" },
             value: { text: org.typeLabel }
           },
           {
@@ -219,10 +219,6 @@
                       {
                         key: { text: "Declared by" },
                         value: { text: submission.submittedBy or 'Not provided' }
-                      },
-                      {
-                        key: { text: "Days waiting" },
-                        value: { text: task.daysWaiting ~ " days" }
                       },
                       {
                         key: { text: "Organisation details" },
@@ -400,10 +396,6 @@
                       {
                         key: { text: "Email" },
                         value: { text: person.email or submission.email or 'Not provided' }
-                      },
-                      {
-                        key: { text: "Days waiting" },
-                        value: { text: task.daysWaiting ~ " days" }
                       }
                     ]
                   }) }}
