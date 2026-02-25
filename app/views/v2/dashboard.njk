@@ -90,6 +90,19 @@
                   </svg>
                 </button>
               </div>
+              {% if currentUser and currentUser.role == 'caseworker' %}
+                {{ govukCheckboxes({
+                  name: "search-all-teams",
+                  classes: "govuk-checkboxes--small govuk-!-margin-top-2",
+                  items: [
+                    {
+                      value: "yes",
+                      text: "Search across all teams",
+                      checked: searchAllTeams == 'yes'
+                    }
+                  ]
+                }) }}
+              {% endif %}
             </form>
           </div>
 

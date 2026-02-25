@@ -13,6 +13,15 @@
     html: 'This is used to test new ideas and get feedback from users.'
   }) }}
 
+  {% if currentUser %}
+    <div class="v2-user-context">
+      <span class="govuk-body-s govuk-!-margin-bottom-0">
+        {{ currentUser.userName }} &mdash; {{ currentUser.teamLabel }}, {{ currentUser.roleLabel }}
+      </span>
+      <a href="/v2/role-select" class="govuk-link govuk-body-s">Change role</a>
+    </div>
+  {% endif %}
+
   {{ govukBreadcrumbs({
     items: [
       {

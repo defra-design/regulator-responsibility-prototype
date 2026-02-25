@@ -12,6 +12,7 @@
 
 const { loadSubmissions } = require('../../data/data-loader')
 const { buildTaskList, groupTasksByOrg } = require('../../lib/case-management')
+const { filterTasksForTeam } = require('../../lib/rbac')
 
 // Labels for each task type
 const TYPE_LABELS = {
@@ -120,10 +121,16 @@ function registerDashboardRoutes (router) {
       return actionedRefs.indexOf(t.refNumber) === -1
     })
 
+    // Apply team filter for caseworkers; team leads see all
+    var currentUser = res.locals.currentUser
+    if (currentUser && currentUser.role === 'caseworker') {
+      pendingTasks = filterTasksForTeam(pendingTasks, currentUser.team)
+    }
+
     const result = groupTasks(pendingTasks)
 
-    // TODO: Phase 5 will make userName dynamic based on logged-in user
-    const userName = 'Sarah Sheridan'
+    // Dynamic userName from session-based role selection
+    const userName = currentUser ? currentUser.userName : 'Sarah Sheridan'
 
     // Check for action banner session flags
     var actionBanner = null
@@ -144,9 +151,19 @@ function registerDashboardRoutes (router) {
     // Search functionality
     const searchTerm = (req.query.search || '').trim()
     var searchResults = null
+    var searchAllTeams = (req.query['search-all-teams'] === 'yes') ? 'yes' : ''
 
     if (searchTerm) {
-      const orgMap = groupTasksByOrg(pendingTasks)
+      // For caseworkers, filter search results by team unless searching all teams
+      var searchableTasks = pendingTasks
+      if (currentUser && currentUser.role === 'caseworker' && searchAllTeams === 'yes') {
+        // Re-derive unfiltered pending tasks for cross-team search
+        searchableTasks = tasks.filter(function (t) {
+          return actionedRefs.indexOf(t.refNumber) === -1
+        })
+      }
+
+      const orgMap = groupTasksByOrg(searchableTasks)
       const term = searchTerm.toLowerCase()
       searchResults = Object.values(orgMap).filter(function (org) {
         if (org.orgName.toLowerCase().includes(term)) return true
@@ -169,6 +186,8 @@ function registerDashboardRoutes (router) {
       userName: userName,
       searchTerm: searchTerm,
       searchResults: searchResults,
+      searchAllTeams: searchAllTeams,
+      currentUser: currentUser,
       actionBanner: actionBanner
     })
   })
@@ -193,7 +212,13 @@ function registerDashboardRoutes (router) {
       return actionedRefs.indexOf(t.refNumber) === -1
     })
 
-    // If all tasks for this org have been actioned, redirect to dashboard
+    // Apply team filter for caseworkers; team leads see all task types
+    var currentUser = res.locals.currentUser
+    if (currentUser && currentUser.role === 'caseworker') {
+      orgTasks = filterTasksForTeam(orgTasks, currentUser.team)
+    }
+
+    // If all tasks for this org have been actioned or filtered out, redirect to dashboard
     if (orgTasks.length === 0) return res.redirect('/v2/dashboard')
 
     // Check for action banner session flags
