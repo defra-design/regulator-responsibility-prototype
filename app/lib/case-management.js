@@ -261,6 +261,9 @@ function buildApprovedPersonTask (sub, person, now) {
     personName: person.name || null,
     personId: person.id || null,
     personType: person.type || null,
+    personRole: person.role || null,
+    personTelephone: person.telephone || null,
+    personEmail: person.email || null,
     producerType: sub.producerType || null,
     typeLabel: getOrgTypeLabel(sub)
   }

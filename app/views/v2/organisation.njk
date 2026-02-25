@@ -395,19 +395,19 @@
                       },
                       {
                         key: { text: "Person type" },
-                        value: { text: person.type or 'Not provided' }
+                        value: { text: person.type or task.personType or 'Not provided' }
                       },
                       {
                         key: { text: "Company role" },
-                        value: { text: person.role or 'Not provided' }
+                        value: { text: person.role or task.personRole or 'Not provided' }
                       },
                       {
                         key: { text: "Telephone" },
-                        value: { text: person.telephone or submission.telephone or 'Not provided' }
+                        value: { text: person.telephone or task.personTelephone or submission.telephone or 'Not provided' }
                       },
                       {
                         key: { text: "Email" },
-                        value: { text: person.email or submission.email or 'Not provided' }
+                        value: { text: person.email or task.personEmail or submission.email or 'Not provided' }
                       }
                     ]
                   }) }}
