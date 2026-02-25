@@ -108,6 +108,9 @@ Phases execute in numeric order: 1 > 2 > 3 > 4 > 5
 | 3. Organisation View | 2/2 | Complete | 2026-02-24 |
 | 4. Task Actions | 2/2 | Complete | 2026-02-24 |
 | 5. Allocation | 0/0 | Not started | - |
+| 6. RBAC | 2/2 | Complete | 2026-02-25 |
+
+**Note:** Phase 5 (Allocation) remains undelivered. Phase 6 (RBAC) was prioritised and delivered first.
 
 ### Phase 6: RBAC - ability to change the view based on the team using the tool
 

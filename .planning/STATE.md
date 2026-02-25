@@ -5,14 +5,14 @@
 See: .planning/PROJECT.md (updated 2026-02-23)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 6 - RBAC (Plan 02 complete, pending human verification)
+**Current focus:** Phase 6 - RBAC (Complete)
 
 ## Current Position
 
 Phase: 6 of 6 (RBAC)
 Plan: 2 of 2 in current phase
-Status: Phase 6 Plan 02 complete, awaiting checkpoint verification
-Last activity: 2026-02-25 -- Management view with allocation, cross-team requests, alternative layout
+Status: Phase 6 complete. Iterative refinements applied post-phase: dashboard table columns (submission period, relevant year, font sizing), team-specific headings, enrolment-specific layout (no tabs, no summary stats), person data on approved-person tasks.
+Last activity: 2026-02-25 -- Phase 6 wrap-up and post-phase refinements
 
 Progress: [██████████] 100%
 
@@ -99,5 +99,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 06-02-PLAN.md (awaiting checkpoint:human-verify for Task 3)
+Stopped at: Phase 6 complete. Phase 5 (Allocation) not yet delivered.
 Resume file: None

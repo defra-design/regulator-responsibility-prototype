@@ -125,6 +125,55 @@
     margin-bottom: govuk-spacing(4);
   }
 
+  .v2-management-stats {
+    display: flex;
+    gap: govuk-spacing(4);
+    margin-bottom: govuk-spacing(6);
+
+    &__stat {
+      flex: 1;
+      padding: govuk-spacing(4);
+      border: 1px solid govuk-colour("mid-grey");
+      text-align: center;
+    }
+
+    &__number {
+      display: block;
+      @include govuk-font($size: 48, $weight: bold);
+      line-height: 1;
+      margin-bottom: govuk-spacing(1);
+    }
+
+    &__label {
+      display: block;
+      @include govuk-font($size: 19);
+      color: $govuk-secondary-text-colour;
+    }
+
+    &__number--orange {
+      color: govuk-colour("orange");
+    }
+
+    &__number--green {
+      color: govuk-colour("green");
+    }
+
+    &__stat--clickable {
+      text-decoration: none;
+      cursor: pointer;
+
+      &:hover {
+        border-color: govuk-colour("orange");
+        background-color: #fdf2e9;
+      }
+
+      &:focus {
+        outline: 3px solid $govuk-focus-colour;
+        outline-offset: 0;
+      }
+    }
+  }
+
   .v2-dashboard-summary {
     margin-top: govuk-spacing(6);
     margin-bottom: govuk-spacing(6);
