@@ -62,7 +62,7 @@
           {%- set typeLabels = {
             'registration': 'Registration submissions',
             'packaging-data': 'Packaging data submissions',
-            'approved-person': 'People applications',
+            'approved-person': 'Approved and delegated person applications',
             'org-details': 'Manage organisation details'
           } -%}
 
@@ -170,25 +170,45 @@
                       {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
                     {% endif %}
                   {% endset %}
-                  {% set tableRows = (tableRows.push([
-                    { html: orgCellHtml },
-                    { text: task.orgId },
-                    { text: task.typeLabel },
-                    { text: task.submissionDateFormatted },
-                    { html: statusHtml }
-                  ]), tableRows) %}
+
+                  {% if tab.key == 'approved-person' %}
+                    {% set tableRows = (tableRows.push([
+                      { html: orgCellHtml },
+                      { text: task.submissionDateFormatted },
+                      { text: task.personType or 'Not provided' }
+                    ]), tableRows) %}
+                  {% else %}
+                    {% set tableRows = (tableRows.push([
+                      { html: orgCellHtml },
+                      { text: task.orgId },
+                      { text: task.typeLabel },
+                      { text: task.submissionDateFormatted },
+                      { html: statusHtml }
+                    ]), tableRows) %}
+                  {% endif %}
                 {% endfor %}
 
-                {{ govukTable({
-                  head: [
-                    { text: "Organisation" },
-                    { text: "Organisation ID" },
-                    { text: "Type" },
-                    { text: "Time and date of submission" },
-                    { text: "Status", classes: "v2-width-one-fifth" }
-                  ],
-                  rows: tableRows
-                }) }}
+                {% if tab.key == 'approved-person' %}
+                  {{ govukTable({
+                    head: [
+                      { text: "Organisation" },
+                      { text: "Application date" },
+                      { text: "Type" }
+                    ],
+                    rows: tableRows
+                  }) }}
+                {% else %}
+                  {{ govukTable({
+                    head: [
+                      { text: "Organisation" },
+                      { text: "Organisation ID" },
+                      { text: "Type" },
+                      { text: "Time and date of submission" },
+                      { text: "Status", classes: "v2-width-one-fifth" }
+                    ],
+                    rows: tableRows
+                  }) }}
+                {% endif %}
               </div>
             {% endfor %}
           </div>

@@ -258,6 +258,7 @@ function buildApprovedPersonTask (sub, person, now) {
     priority: priority,
     personName: person.name || null,
     personId: person.id || null,
+    personType: person.type || null,
     producerType: sub.producerType || null,
     typeLabel: getOrgTypeLabel(sub)
   }
@@ -348,10 +349,13 @@ function buildTaskList (submissions, now) {
       tasks.push(buildPackagingTask(sub, now))
     }
 
-    // Approved person tasks: one per person in persons array
+    // Approved person tasks: only pending approved/delegated persons
     if (Array.isArray(sub.persons)) {
       for (const person of sub.persons) {
-        tasks.push(buildApprovedPersonTask(sub, person, now))
+        if (person.applicationStatus === 'Pending' &&
+            (person.type === 'Approved person' || person.type === 'Delegated person')) {
+          tasks.push(buildApprovedPersonTask(sub, person, now))
+        }
       }
     }
 

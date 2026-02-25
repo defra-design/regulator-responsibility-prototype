@@ -29,7 +29,7 @@
 {% set typeLabels = {
   'registration': 'Registration submissions',
   'packaging-data': 'Packaging data submissions',
-  'approved-person': 'People applications',
+  'approved-person': 'Approved and delegated person applications',
   'org-details': 'Manage organisation details'
 } %}
 
@@ -562,6 +562,86 @@
         }) }}
       {% endif %}
 
+    </div>
+  </div>
+
+  {# Roles and permissions section #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">Roles and permissions</h2>
+
+      {# Group persons by type #}
+      {% set approvedPersons = [] %}
+      {% set delegatedPersons = [] %}
+      {% set adminUsers = [] %}
+      {% set basicUsers = [] %}
+      {% for person in orgPersons %}
+        {% if person.type == 'Approved person' %}
+          {% set approvedPersons = (approvedPersons.push(person), approvedPersons) %}
+        {% elif person.type == 'Delegated person' %}
+          {% set delegatedPersons = (delegatedPersons.push(person), delegatedPersons) %}
+        {% elif person.type == 'Admin user' %}
+          {% set adminUsers = (adminUsers.push(person), adminUsers) %}
+        {% elif person.type == 'Basic user' %}
+          {% set basicUsers = (basicUsers.push(person), basicUsers) %}
+        {% endif %}
+      {% endfor %}
+
+      {% set personTabs = [
+        { key: 'approved-persons', label: 'Approved person', persons: approvedPersons },
+        { key: 'delegated-persons', label: 'Delegated persons', persons: delegatedPersons },
+        { key: 'admin-users', label: 'Admin users', persons: adminUsers },
+        { key: 'basic-users', label: 'Basic users', persons: basicUsers }
+      ] %}
+
+      <div class="govuk-tabs" data-module="govuk-tabs">
+        <h2 class="govuk-tabs__title">Roles and permissions</h2>
+        <ul class="govuk-tabs__list">
+          {% for tab in personTabs %}
+            <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
+              <a class="govuk-tabs__tab" href="#people-{{ tab.key }}">
+                {{ tab.label }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+
+        {% for tab in personTabs %}
+          <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="people-{{ tab.key }}">
+            {% if tab.persons | length > 0 %}
+              {% for person in tab.persons %}
+                <h3 class="govuk-heading-s">{{ person.name }}</h3>
+                {{ govukSummaryList({
+                  rows: [
+                    {
+                      key: { text: "Company role" },
+                      value: { text: person.role or 'Not provided' }
+                    },
+                    {
+                      key: { text: "Telephone" },
+                      value: { text: person.telephone or 'Not provided' }
+                    },
+                    {
+                      key: { text: "Email" },
+                      value: { text: person.email or 'Not provided' }
+                    }
+                  ]
+                }) }}
+                {{ govukButton({
+                  text: "Remove",
+                  classes: "govuk-button--warning",
+                  href: "#"
+                }) }}
+                {% if not loop.last %}
+                  <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+                {% endif %}
+              {% endfor %}
+            {% else %}
+              <p class="govuk-body">No {{ tab.label | lower }}.</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
     </div>
   </div>
 

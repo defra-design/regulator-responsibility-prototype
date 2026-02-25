@@ -18,7 +18,7 @@ const { filterTasksForTeam } = require('../../lib/rbac')
 const TYPE_LABELS = {
   'registration': 'Registration submissions',
   'packaging-data': 'Packaging data submissions',
-  'approved-person': 'People applications',
+  'approved-person': 'Approved and delegated person applications',
   'org-details': 'Manage organisation details'
 }
 
@@ -295,6 +295,22 @@ function registerDashboardRoutes (router) {
         orgTypeLabel = 'Direct producer'
       }
     }
+    // Collect unique accepted persons for this org (deduplicate by person id)
+    // Only accepted persons appear in the People section; pending ones show as tasks
+    var seenPersonIds = {}
+    var orgPersons = []
+    for (var p = 0; p < submissions.length; p++) {
+      if (submissions[p].orgId === orgId && Array.isArray(submissions[p].persons)) {
+        for (var q = 0; q < submissions[p].persons.length; q++) {
+          var person = submissions[p].persons[q]
+          if (person.id && !seenPersonIds[person.id] && person.applicationStatus === 'Accepted') {
+            seenPersonIds[person.id] = true
+            orgPersons.push(person)
+          }
+        }
+      }
+    }
+
     var org = {
       orgId: allOrgTasks[0].orgId,
       orgName: allOrgTasks[0].orgName,
@@ -308,6 +324,7 @@ function registerDashboardRoutes (router) {
       byType: byType,
       submissionsByRef: submissionsByRef,
       personsByTaskKey: personsByTaskKey,
+      orgPersons: orgPersons,
       taskCount: orgTasks.length,
       actionBanner: actionBanner,
       activeTab: req.query.tab || null
