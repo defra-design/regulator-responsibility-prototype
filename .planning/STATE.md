@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-23)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 5 - Allocation (Phase 4 complete)
+**Current focus:** Phase 6 - RBAC (Plan 01 complete, Plan 02 pending)
 
 ## Current Position
 
-Phase: 5 of 6 (Allocation)
-Plan: 0 of 0 in current phase (not yet planned)
-Status: Phase 4 verified, Phase 5 not started
-Last activity: 2026-02-24 -- Phase 4 gaps closed: inline org view with action buttons, dashboard hero redesign
+Phase: 6 of 6 (RBAC)
+Plan: 1 of 2 in current phase
+Status: Phase 6 Plan 01 complete, Plan 02 pending
+Last activity: 2026-02-25 -- RBAC foundation: role selector, team-filtered dashboard/org view/search
 
-Progress: [████████░░] 80%
+Progress: [█████████░] 90%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
-- Average duration: 2.5min
-- Total execution time: 0.35 hours
+- Total plans completed: 9
+- Average duration: 2.7min
+- Total execution time: 0.4 hours
 
 **By Phase:**
 
@@ -31,9 +31,10 @@ Progress: [████████░░] 80%
 | 02-dashboard | 2 | 4min | 2min |
 | 03-organisation-view | 2 | 5min | 2.5min |
 | 04-task-actions | 2 | 6min | 3min |
+| 06-rbac | 1 | 4min | 4min |
 
 **Recent Trend:**
-- Last 5 plans: 03-01 (2min), 03-02 (3min), 04-01 (2min), 04-02 (4min)
+- Last 5 plans: 03-02 (3min), 04-01 (2min), 04-02 (4min), 06-01 (4min)
 - Trend: Steady
 
 *Updated after each plan completion*
@@ -72,6 +73,10 @@ Recent decisions affecting current work:
 - [04-02]: Rejection banner uses default (blue) govukNotificationBanner, not type:error (reserved for system errors)
 - [04-02]: Action routes use forEach over task type array for DRY registration of 24 handlers
 - [04-02]: Org view redirects to dashboard when all org tasks have been actioned
+- [06-01]: filterTasksForTeam uses typeLabel prefix matching for CS/DP distinction
+- [06-01]: requireRole middleware skips paths ending in /role-select and /regulator-index
+- [06-01]: Cross-team search re-derives unfiltered pending tasks from full task list
+- [06-01]: Organisation view includes inline user context bar (custom beforeContent block)
 
 ### Roadmap Evolution
 
@@ -89,6 +94,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-24
-Stopped at: Phase 4 verified, ready for Phase 5
+Last session: 2026-02-25
+Stopped at: Completed 06-01-PLAN.md
 Resume file: None
