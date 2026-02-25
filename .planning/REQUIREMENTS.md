@@ -44,11 +44,11 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 - [x] **RBAC-01**: User can select a team and role on a landing page before accessing the dashboard
 - [x] **RBAC-02**: Caseworker dashboard shows only task groups relevant to their team's domain
-- [ ] **RBAC-03**: Team Lead sees all tasks across all three workstreams
+- [x] **RBAC-03**: Team Lead sees all tasks across all three workstreams
 - [x] **RBAC-04**: User's team and role displayed next to their name in the UI header
 - [x] **RBAC-05**: Caseworker search defaults to own domain only
 - [x] **RBAC-06**: Cross-team search toggle allows caseworkers to search across all teams
-- [ ] **RBAC-07**: Team Lead has a separate management view with task allocation and team workload distribution
+- [x] **RBAC-07**: Team Lead has a separate management view with task allocation and team workload distribution
 - [x] **RBAC-08**: Users without a role selection are redirected to the role selector landing page
 
 ## v2 Requirements
@@ -108,11 +108,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ALLOC-04 | Phase 5 | Pending |
 | RBAC-01 | Phase 6 | Complete |
 | RBAC-02 | Phase 6 | Complete |
-| RBAC-03 | Phase 6 | Pending |
+| RBAC-03 | Phase 6 | Complete |
 | RBAC-04 | Phase 6 | Complete |
 | RBAC-05 | Phase 6 | Complete |
 | RBAC-06 | Phase 6 | Complete |
-| RBAC-07 | Phase 6 | Pending |
+| RBAC-07 | Phase 6 | Complete |
 | RBAC-08 | Phase 6 | Complete |
 
 **Coverage:**

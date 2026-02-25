@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-23)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 6 - RBAC (Plan 01 complete, Plan 02 pending)
+**Current focus:** Phase 6 - RBAC (Plan 02 complete, pending human verification)
 
 ## Current Position
 
 Phase: 6 of 6 (RBAC)
-Plan: 1 of 2 in current phase
-Status: Phase 6 Plan 01 complete, Plan 02 pending
-Last activity: 2026-02-25 -- RBAC foundation: role selector, team-filtered dashboard/org view/search
+Plan: 2 of 2 in current phase
+Status: Phase 6 Plan 02 complete, awaiting checkpoint verification
+Last activity: 2026-02-25 -- Management view with allocation, cross-team requests, alternative layout
 
-Progress: [█████████░] 90%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9
+- Total plans completed: 10
 - Average duration: 2.7min
-- Total execution time: 0.4 hours
+- Total execution time: 0.45 hours
 
 **By Phase:**
 
@@ -31,10 +31,10 @@ Progress: [█████████░] 90%
 | 02-dashboard | 2 | 4min | 2min |
 | 03-organisation-view | 2 | 5min | 2.5min |
 | 04-task-actions | 2 | 6min | 3min |
-| 06-rbac | 1 | 4min | 4min |
+| 06-rbac | 2 | 7min | 3.5min |
 
 **Recent Trend:**
-- Last 5 plans: 03-02 (3min), 04-01 (2min), 04-02 (4min), 06-01 (4min)
+- Last 5 plans: 04-01 (2min), 04-02 (4min), 06-01 (4min), 06-02 (3min)
 - Trend: Steady
 
 *Updated after each plan completion*
@@ -77,6 +77,10 @@ Recent decisions affecting current work:
 - [06-01]: requireRole middleware skips paths ending in /role-select and /regulator-index
 - [06-01]: Cross-team search re-derives unfiltered pending tasks from full task list
 - [06-01]: Organisation view includes inline user context bar (custom beforeContent block)
+- [06-02]: Simulated allocation uses deterministic index pattern for predictable prototype behaviour
+- [06-02]: getTaskTeam reverse-lookup mirrors filterTasksForTeam logic for team attribution
+- [06-02]: View and action links go to organisation view, consistent with caseworker navigation
+- [06-02]: All management routes co-located in single management.js file
 
 ### Roadmap Evolution
 
@@ -95,5 +99,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 06-01-PLAN.md
+Stopped at: Completed 06-02-PLAN.md (awaiting checkpoint:human-verify for Task 3)
 Resume file: None

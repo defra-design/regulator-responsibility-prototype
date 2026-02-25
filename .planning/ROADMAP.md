@@ -125,4 +125,4 @@ Phases execute in numeric order: 1 > 2 > 3 > 4 > 5
 
 Plans:
 - [x] 06-01-PLAN.md -- RBAC foundation: role selector, user context middleware, team-filtered dashboard/org view/search
-- [ ] 06-02-PLAN.md -- Team Lead management view with allocation interface and cross-team request queue
+- [x] 06-02-PLAN.md -- Team Lead management view with allocation interface and cross-team request queue
