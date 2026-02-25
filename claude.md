@@ -155,6 +155,30 @@ Key points about Prototype Kit v13+:
 - Loop over arrays with `{% for item in items %}`
 - Use filters sparingly; prefer route-side processing
 
+**Nunjucks Limitations — Array/Object Manipulation:**
+Nunjucks does NOT have `merge`, `concat`, `slice`, or `filter` array filters. When you need to build arrays dynamically in templates, use the `.push()` pattern:
+```nunjucks
+{# Building an array dynamically #}
+{% set items = [] %}
+{% for thing in allThings %}
+  {% if thing.type == 'wanted' %}
+    {% set items = (items.push(thing), items) %}
+  {% endif %}
+{% endfor %}
+
+{# Building ordered arrays (e.g., current team first) #}
+{% set orderedKeys = [] %}
+{% if currentUser.team in allKeys %}
+  {% set orderedKeys = (orderedKeys.push(currentUser.team), orderedKeys) %}
+{% endif %}
+{% for key in allKeys %}
+  {% if key != currentUser.team %}
+    {% set orderedKeys = (orderedKeys.push(key), orderedKeys) %}
+  {% endif %}
+{% endfor %}
+```
+**Never use** `| merge()`, `| concat()`, `| filter()` — they will cause template render errors.
+
 **Input naming:** Use `lowercase-with-hyphens` for input `name` attributes (e.g., `full-name`, `date-of-birth`). This is how data gets stored in session and referenced via `{{ data['full-name'] }}`.
 
 ### Express Routes
@@ -243,6 +267,9 @@ router.post('/country-answer', function (req, res) {
 - **Spacing**: `govuk-!-margin-bottom-6`, `govuk-!-padding-top-4` (scale: 0-9)
 - **Lists**: `govuk-list`, `govuk-list--bullet`, `govuk-list--number`
 - **Input widths**: `govuk-input--width-20/10/5/4/3/2` for fixed character widths
+- **Table column widths**: `govuk-!-width-one-quarter`, `govuk-!-width-one-third`, `govuk-!-width-one-half`, `govuk-!-width-two-thirds`, `govuk-!-width-three-quarters`, `govuk-!-width-full` — apply to header cells via `classes` to control column width. **Prefer these over custom CSS** like `table-layout: fixed`.
+
+**Prefer GOV.UK utility classes over custom CSS.** Before writing a new SCSS rule, check if a GOV.UK utility class already exists (spacing, width, typography, visibility). Only write custom SCSS for genuinely new visual patterns that have no GOV.UK equivalent.
 
 **Override GOV.UK Styles:**
 ```scss
@@ -328,7 +355,7 @@ Every form page should handle validation errors:
 - Avoid select/dropdown wherever possible — radios are almost always better
 - Never use a date picker — three text inputs are faster and more accessible
 - Always include a `caption` on tables
-- Use `format: "numeric"` for number columns (right-aligns them)
+- Use `format: "numeric"` on header and cell objects for number columns (right-aligns them) — but **only for purely numeric data** like currency or totals. Don't use it for text that happens to contain numbers (e.g., "14 days")
 - Always include `visuallyHiddenText` on summary list change links
 - Use `behaviour: "exclusive"` for "None of the above" checkbox options
 - Always include "Select all that apply" hint text on checkboxes
@@ -410,6 +437,59 @@ const submission = submissions.find(s =>
 Use includes to build table rows dynamically:
 ```nunjucks
 {% include "v1/includes/submission-table-rows.njk" %}
+```
+
+### Building govukTable Rows Dynamically
+When table rows need conditional content, build the rows array with `.push()`:
+```nunjucks
+{% set tableRows = [] %}
+{% for task in tasks %}
+  {% set statusHtml %}
+    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+    {% if task.isResubmission %}
+      <span style="display:block;height:8px"></span>
+      {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+    {% endif %}
+  {% endset %}
+  {% set tableRows = (tableRows.push([
+    { text: task.orgName },
+    { html: statusHtml, classes: "v2-status-column" },
+    { html: actionHtml }
+  ]), tableRows) %}
+{% endfor %}
+
+{{ govukTable({
+  head: [
+    { text: "Organisation", classes: "govuk-!-width-one-quarter" },
+    { text: "Status" },
+    { text: "Actions" }
+  ],
+  rows: tableRows
+}) }}
+```
+
+### Grouping Data by Category in Templates
+When you need to display items grouped by a key (e.g., tasks by team), collect unique keys first, then filter items per key:
+```nunjucks
+{# Step 1: Collect unique keys #}
+{% set teamKeys = [] %}
+{% for task in allTasks %}
+  {% if task.teamKey not in teamKeys %}
+    {% set teamKeys = (teamKeys.push(task.teamKey), teamKeys) %}
+  {% endif %}
+{% endfor %}
+
+{# Step 2: Render per group with heading + table #}
+{% for key in teamKeys %}
+  {% set groupTasks = [] %}
+  {% for task in allTasks %}
+    {% if task.teamKey == key %}
+      {% set groupTasks = (groupTasks.push(task), groupTasks) %}
+    {% endif %}
+  {% endfor %}
+  <h3 class="govuk-heading-m">{{ groupTasks[0].teamLabel }}</h3>
+  {# ... build table from groupTasks ... #}
+{% endfor %}
 ```
 
 ---
