@@ -18,7 +18,7 @@ const TYPE_LABELS = {
   'registration': 'Registration submissions',
   'packaging-data': 'Packaging data submissions',
   'approved-person': 'People applications',
-  'org-details': 'Changes to org users'
+  'org-details': "Changes to organisation's users"
 }
 
 // Submission categories for registration and packaging-data tabs
