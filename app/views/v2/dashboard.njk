@@ -184,7 +184,7 @@
                       { text: task.typeLabel },
                       { text: task.submissionDateFormatted },
                       { text: task.year or 'Not provided' },
-                      { html: statusHtml }
+                      { html: statusHtml, classes: "v2-status-column" }
                     ]), tableRows) %}
                   {% elif tab.key == 'packaging-data' or tab.key == 'org-details' %}
                     {% set tableRows = (tableRows.push([
@@ -193,7 +193,7 @@
                       { text: task.typeLabel },
                       { text: task.submissionDateFormatted },
                       { text: task.submissionPeriod or 'Not provided' },
-                      { html: statusHtml }
+                      { html: statusHtml, classes: "v2-status-column" }
                     ]), tableRows) %}
                   {% endif %}
                 {% endfor %}
@@ -216,7 +216,7 @@
                       { text: "Type" },
                       { text: "Time and date of submission" },
                       { text: "Relevant year" },
-                      { text: "Status" }
+                      { text: "Status", classes: "v2-status-column" }
                     ],
                     rows: tableRows,
                     classes: "govuk-body-s"
@@ -229,7 +229,7 @@
                       { text: "Type" },
                       { text: "Time and date of submission" },
                       { text: "Submission period" },
-                      { text: "Status" }
+                      { text: "Status", classes: "v2-status-column" }
                     ],
                     rows: tableRows,
                     classes: "govuk-body-s"
