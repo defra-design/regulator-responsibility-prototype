@@ -193,7 +193,8 @@ function buildRegistrationTask (sub, now) {
     personId: null,
     producerType: sub.producerType || null,
     typeLabel: getOrgTypeLabel(sub),
-    isResubmission: sub.isResubmission || false
+    isResubmission: sub.isResubmission || false,
+    year: sub.year || null
   }
 }
 
@@ -225,7 +226,8 @@ function buildPackagingTask (sub, now) {
     personId: null,
     producerType: sub.producerType || null,
     typeLabel: getOrgTypeLabel(sub),
-    isResubmission: sub.isResubmission || false
+    isResubmission: sub.isResubmission || false,
+    submissionPeriod: sub.SubmissionPeriod || null
   }
 }
 
@@ -291,7 +293,8 @@ function buildOrgDetailsTask (sub, now) {
     personName: null,
     personId: null,
     producerType: sub.producerType || null,
-    typeLabel: getOrgTypeLabel(sub)
+    typeLabel: getOrgTypeLabel(sub),
+    submissionPeriod: sub.SubmissionPeriod || null
   }
 }
 

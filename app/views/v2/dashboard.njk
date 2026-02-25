@@ -177,12 +177,22 @@
                       { text: task.submissionDateFormatted },
                       { text: task.personType or 'Not provided' }
                     ]), tableRows) %}
-                  {% else %}
+                  {% elif tab.key == 'registration' %}
                     {% set tableRows = (tableRows.push([
                       { html: orgCellHtml },
                       { text: task.orgId },
                       { text: task.typeLabel },
                       { text: task.submissionDateFormatted },
+                      { text: task.year or 'Not provided' },
+                      { html: statusHtml }
+                    ]), tableRows) %}
+                  {% elif tab.key == 'packaging-data' or tab.key == 'org-details' %}
+                    {% set tableRows = (tableRows.push([
+                      { html: orgCellHtml },
+                      { text: task.orgId },
+                      { text: task.typeLabel },
+                      { text: task.submissionDateFormatted },
+                      { text: task.submissionPeriod or 'Not provided' },
                       { html: statusHtml }
                     ]), tableRows) %}
                   {% endif %}
@@ -195,18 +205,34 @@
                       { text: "Application date" },
                       { text: "Type" }
                     ],
-                    rows: tableRows
+                    rows: tableRows,
+                    classes: "govuk-body-s"
                   }) }}
-                {% else %}
+                {% elif tab.key == 'registration' %}
                   {{ govukTable({
                     head: [
                       { text: "Organisation" },
                       { text: "Organisation ID" },
                       { text: "Type" },
                       { text: "Time and date of submission" },
-                      { text: "Status", classes: "v2-width-one-fifth" }
+                      { text: "Relevant year" },
+                      { text: "Status" }
                     ],
-                    rows: tableRows
+                    rows: tableRows,
+                    classes: "govuk-body-s"
+                  }) }}
+                {% elif tab.key == 'packaging-data' or tab.key == 'org-details' %}
+                  {{ govukTable({
+                    head: [
+                      { text: "Organisation" },
+                      { text: "Organisation ID" },
+                      { text: "Type" },
+                      { text: "Time and date of submission" },
+                      { text: "Submission period" },
+                      { text: "Status" }
+                    ],
+                    rows: tableRows,
+                    classes: "govuk-body-s"
                   }) }}
                 {% endif %}
               </div>
