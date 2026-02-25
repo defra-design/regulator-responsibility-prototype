@@ -1,54 +1,12 @@
 // v2 - Case management dashboard styles
 .v2 {
   .v2-dashboard-hero {
-    background-color: govuk-colour("blue");
-    margin-top: -(govuk-spacing(7));
     margin-bottom: govuk-spacing(6);
-    margin-left: calc(-50vw + 50%);
-    margin-right: calc(-50vw + 50%);
-    padding: govuk-spacing(6) calc(50vw - 50%);
 
     &__caption {
-      color: govuk-colour("white");
       @include govuk-font($size: 19);
+      color: $govuk-secondary-text-colour;
     }
-
-    &__heading {
-      color: govuk-colour("white");
-    }
-
-    &__body {
-      color: govuk-colour("white");
-    }
-
-    &__label {
-      color: govuk-colour("white");
-    }
-
-    &__link {
-      color: govuk-colour("white");
-
-      &:link,
-      &:visited {
-        color: govuk-colour("white");
-      }
-
-      &:hover {
-        color: govuk-colour("white");
-      }
-    }
-
-    &__hint {
-      color: govuk-tint(govuk-colour("white"), 30%);
-    }
-  }
-
-  .v2-dashboard-hero .govuk-checkboxes__label {
-    color: govuk-colour("white");
-  }
-
-  .v2-dashboard-hero .govuk-checkboxes__input:focus + .govuk-checkboxes__label::before {
-    border-color: govuk-colour("white");
   }
 
   .v2-search-box {
@@ -69,9 +27,9 @@
     &__icon-button {
       width: 40px;
       height: 40px;
-      border: 2px solid govuk-colour("black");
+      border: 2px solid govuk-colour("blue");
       border-left: none;
-      background-color: govuk-colour("black");
+      background-color: govuk-colour("blue");
       color: govuk-colour("white");
       cursor: pointer;
       padding: 0;
@@ -175,44 +133,42 @@
   }
 
   .v2-dashboard-summary {
-    margin-top: govuk-spacing(6);
+    display: flex;
+    gap: govuk-spacing(4);
+    margin-top: 30px;
     margin-bottom: govuk-spacing(6);
-    padding: govuk-spacing(4) 0;
-    background-color: transparent;
-
-    &__stats {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
 
     &__stat {
       flex: 1;
+      padding: 24px govuk-spacing(4);
+      border: 1px solid govuk-colour("mid-grey");
       text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+
+      &:hover {
+        border-color: govuk-colour("blue");
+        background-color: #e8f0fe;
+      }
+
+      &:focus {
+        outline: 3px solid $govuk-focus-colour;
+        outline-offset: 0;
+      }
     }
 
     &__number {
       display: block;
       @include govuk-font($size: 48, $weight: bold);
       line-height: 1;
-      margin-bottom: 8px;
-      color: govuk-colour("white");
+      margin-bottom: govuk-spacing(1);
+      color: govuk-colour("blue");
     }
 
     &__label {
       display: block;
-      @include govuk-font($size: 16);
-      margin-top: 0;
-      color: govuk-colour("white");
-
-      &:link,
-      &:visited {
-        color: govuk-colour("white");
-      }
-
-      &:hover {
-        color: govuk-colour("white");
-      }
+      @include govuk-font($size: 19);
+      color: $govuk-secondary-text-colour;
     }
   }
 }

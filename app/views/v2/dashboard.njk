@@ -68,14 +68,12 @@
 
           {% if not currentUser or currentUser.team != 'enrolment' %}
             <div class="v2-dashboard-summary">
-              <div class="v2-dashboard-summary__stats">
-                {%- for typeKey, count in typeCounts -%}
-                  <div class="v2-dashboard-summary__stat">
-                    <span class="v2-dashboard-summary__number">{{ count }}</span>
-                    <a href="#{{ typeKey }}" class="govuk-link govuk-link--no-visited-state v2-dashboard-summary__label">{{ typeLabels[typeKey] }}</a>
-                  </div>
-                {%- endfor -%}
-              </div>
+              {%- for typeKey, count in typeCounts -%}
+                <a class="v2-dashboard-summary__stat" href="#{{ typeKey }}">
+                  <span class="v2-dashboard-summary__number">{{ count }}</span>
+                  <span class="v2-dashboard-summary__label">{{ typeLabels[typeKey] }}</span>
+                </a>
+              {%- endfor -%}
             </div>
           {% endif %}
 
@@ -184,7 +182,7 @@
                 {% for tab in activeTabs %}
                   <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
                     <a class="govuk-tabs__tab" href="#{{ tab.key }}">
-                      {{ tab.label }} {{ govukTag({ text: tab.tasks | length | string, classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
+                      {{ tab.label }}
                     </a>
                   </li>
                 {% endfor %}
