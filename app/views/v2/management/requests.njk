@@ -1,0 +1,90 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  Request cross-team allocation – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      html: "Prototype: &nbsp" ~ version,
+      classes: 'govuk-tag--green'
+    },
+    html: 'This is used to test new ideas and get feedback from users.'
+  }) }}
+
+  {% if currentUser %}
+    <div class="v2-user-context">
+      <span class="govuk-body-s govuk-!-margin-bottom-0">
+        {{ currentUser.userName }} &mdash; {{ currentUser.teamLabel }}, {{ currentUser.roleLabel }}
+      </span>
+      <a href="/v2/role-select" class="govuk-link govuk-body-s">Change role</a>
+    </div>
+  {% endif %}
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "/v2/management"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">Request cross-team allocation</h1>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Organisation" },
+            value: { text: task.orgName }
+          },
+          {
+            key: { text: "Task type" },
+            value: { text: typeLabel }
+          },
+          {
+            key: { text: "Reference number" },
+            value: { text: task.refNumber }
+          },
+          {
+            key: { text: "Current team" },
+            value: { text: taskTeamLabel }
+          },
+          {
+            key: { text: "Days waiting" },
+            value: { text: task.daysWaiting | string + " days" }
+          },
+          {
+            key: { text: "Priority" },
+            value: { html: govukTag({ text: task.priority.label, classes: "govuk-tag--" ~ task.priority.colour }) }
+          }
+        ]
+      }) }}
+
+      <form action="/v2/management/request-allocation" method="post">
+
+        {{ govukTextarea({
+          name: "v2-request-reason",
+          id: "v2-request-reason",
+          label: {
+            text: "Reason for request",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "Explain why this task should be allocated to another team (optional)"
+          }
+        }) }}
+
+        <input type="hidden" name="v2-request-ref" value="{{ task.refNumber }}">
+
+        {{ govukButton({
+          text: "Send request"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}
