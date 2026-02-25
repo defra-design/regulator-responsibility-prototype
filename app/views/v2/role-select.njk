@@ -1,0 +1,56 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  Which team are you in? – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      html: "Prototype: &nbsp" ~ version,
+      classes: 'govuk-tag--green'
+    },
+    html: 'This is used to test new ideas and get feedback from users.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form method="post" action="/v2/role-select">
+
+        {{ govukRadios({
+          fieldset: {
+            legend: {
+              text: "Which team are you in?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          name: "v2-team",
+          items: [
+            { value: "compliance-schemes", text: "Compliance Schemes" },
+            { value: "direct-producers", text: "Direct Producers" },
+            { value: "enrolment", text: "Enrolment" }
+          ]
+        }) }}
+
+        {{ govukRadios({
+          fieldset: {
+            legend: {
+              text: "What is your role?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          name: "v2-role",
+          items: [
+            { value: "caseworker", text: "Caseworker" },
+            { value: "team-lead", text: "Team Lead" }
+          ]
+        }) }}
+
+        {{ govukButton({ text: "Continue" }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}
