@@ -108,3 +108,21 @@ Phases execute in numeric order: 1 > 2 > 3 > 4 > 5
 | 3. Organisation View | 2/2 | Complete | 2026-02-24 |
 | 4. Task Actions | 2/2 | Complete | 2026-02-24 |
 | 5. Allocation | 0/0 | Not started | - |
+
+### Phase 6: RBAC - ability to change the view based on the team using the tool
+
+**Goal:** Dashboard, org view, and task pages adapt based on the user's team (Compliance Schemes, Direct Producers, Enrolment) and role (Caseworker, Team Lead), with caseworkers seeing streamlined domain-specific views and team leads accessing a dedicated management view for allocation and workload oversight
+**Depends on:** Phase 5
+**Requirements:** RBAC-01, RBAC-02, RBAC-03, RBAC-04, RBAC-05, RBAC-06, RBAC-07, RBAC-08
+**Success Criteria** (what must be TRUE):
+  1. User can select a team and role on a landing page, and the dashboard/management view adapts accordingly
+  2. Caseworker dashboard shows only task groups relevant to their team's domain (e.g. Compliance Schemes caseworker sees only CS registrations and packaging data)
+  3. Team Lead is directed to a separate management view showing all tasks across all workstreams with allocation and workload distribution
+  4. User's team and role are displayed in the header area with a link to change role
+  5. Caseworker search defaults to own domain with a toggle to search across all teams
+  6. Team Lead can allocate tasks to caseworkers and send cross-team allocation requests
+**Plans**: 2 plans
+
+Plans:
+- [ ] 06-01-PLAN.md -- RBAC foundation: role selector, user context middleware, team-filtered dashboard/org view/search
+- [ ] 06-02-PLAN.md -- Team Lead management view with allocation interface and cross-team request queue

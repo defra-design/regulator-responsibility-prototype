@@ -40,6 +40,17 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 - [ ] **FOUND-02**: Priority/SLA calculation utility computes task age and urgency tier from submission dates
 - [ ] **FOUND-03**: Submission data is transformed into a flat task model with normalised fields across all task types
 
+### RBAC
+
+- [ ] **RBAC-01**: User can select a team and role on a landing page before accessing the dashboard
+- [ ] **RBAC-02**: Caseworker dashboard shows only task groups relevant to their team's domain
+- [ ] **RBAC-03**: Team Lead sees all tasks across all three workstreams
+- [ ] **RBAC-04**: User's team and role displayed next to their name in the UI header
+- [ ] **RBAC-05**: Caseworker search defaults to own domain only
+- [ ] **RBAC-06**: Cross-team search toggle allows caseworkers to search across all teams
+- [ ] **RBAC-07**: Team Lead has a separate management view with task allocation and team workload distribution
+- [ ] **RBAC-08**: Users without a role selection are redirected to the role selector landing page
+
 ## v2 Requirements
 
 Deferred to future iteration. Tracked but not in current roadmap.
@@ -95,12 +106,20 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ALLOC-02 | Phase 5 | Pending |
 | ALLOC-03 | Phase 5 | Pending |
 | ALLOC-04 | Phase 5 | Pending |
+| RBAC-01 | Phase 6 | Pending |
+| RBAC-02 | Phase 6 | Pending |
+| RBAC-03 | Phase 6 | Pending |
+| RBAC-04 | Phase 6 | Pending |
+| RBAC-05 | Phase 6 | Pending |
+| RBAC-06 | Phase 6 | Pending |
+| RBAC-07 | Phase 6 | Pending |
+| RBAC-08 | Phase 6 | Pending |
 
 **Coverage:**
-- v1 requirements: 18 total
-- Mapped to phases: 18
+- v1 requirements: 26 total
+- Mapped to phases: 26
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-23*
-*Last updated: 2026-02-23 after roadmap creation*
+*Last updated: 2026-02-25 after Phase 6 planning*
