@@ -335,6 +335,7 @@ function buildTaskList (submissions, now) {
   const seenRegistration = new Set()
   const seenPackaging = new Set()
   const seenOrgDetails = new Set()
+  const seenPersons = new Set()
 
   for (const sub of submissions) {
     // Registration task: pending only, deduplicate by orgId
@@ -349,11 +350,13 @@ function buildTaskList (submissions, now) {
       tasks.push(buildPackagingTask(sub, now))
     }
 
-    // Approved person tasks: only pending approved/delegated persons
+    // Approved person tasks: only pending approved/delegated persons, deduplicate by person id
     if (Array.isArray(sub.persons)) {
       for (const person of sub.persons) {
         if (person.applicationStatus === 'Pending' &&
-            (person.type === 'Approved person' || person.type === 'Delegated person')) {
+            (person.type === 'Approved person' || person.type === 'Delegated person') &&
+            person.id && !seenPersons.has(person.id)) {
+          seenPersons.add(person.id)
           tasks.push(buildApprovedPersonTask(sub, person, now))
         }
       }
