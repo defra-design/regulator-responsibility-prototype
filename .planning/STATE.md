@@ -9,7 +9,7 @@ See: .planning/PROJECT.md (updated 2026-02-23)
 
 ## Current Position
 
-Phase: 5 of 5 (Allocation)
+Phase: 5 of 6 (Allocation)
 Plan: 0 of 0 in current phase (not yet planned)
 Status: Phase 4 verified, Phase 5 not started
 Last activity: 2026-02-24 -- Phase 4 gaps closed: inline org view with action buttons, dashboard hero redesign
@@ -72,6 +72,10 @@ Recent decisions affecting current work:
 - [04-02]: Rejection banner uses default (blue) govukNotificationBanner, not type:error (reserved for system errors)
 - [04-02]: Action routes use forEach over task type array for DRY registration of 24 handlers
 - [04-02]: Org view redirects to dashboard when all org tasks have been actioned
+
+### Roadmap Evolution
+
+- Phase 6 added: RBAC - ability to change the view based on the team using the tool
 
 ### Pending Todos
 
