@@ -71,33 +71,49 @@
             {% endif %}
           {% endfor %}
 
-          {# ---- Other teams (secondary) ---- #}
-          <h2 class="govuk-heading-m govuk-!-margin-top-6">Other teams</h2>
+          {# ---- Team member workload (your team) ---- #}
           {% for team in teamWorkload %}
-            {% if team.teamKey != currentUser.team %}
-              {{ govukSummaryList({
-                card: {
-                  title: {
-                    text: team.teamLabel
-                  }
-                },
-                rows: [
-                  {
-                    key: { text: "Total tasks" },
-                    value: { text: team.totalTasks | string }
-                  },
-                  {
-                    key: { text: "Allocated" },
-                    value: { text: team.allocatedCount | string }
-                  },
-                  {
-                    key: { text: "Unallocated" },
-                    value: { html: '<strong class="govuk-tag govuk-tag--' + ('orange' if team.unallocatedCount > 0 else 'green') + '">' + team.unallocatedCount | string + '</strong>' }
-                  }
-                ]
+            {% if team.teamKey == currentUser.team and team.memberWorkload | length > 0 %}
+              <h2 class="govuk-heading-m govuk-!-margin-top-6">Team member workload</h2>
+
+              {%- set typeLabels = {
+                'registration': 'Registration',
+                'packaging-data': 'Packaging data',
+                'approved-person': 'Approved person',
+                'org-details': 'Organisation details'
+              } -%}
+
+              {% set memberRows = [] %}
+              {% for member in team.memberWorkload %}
+                {% set roleTag = '' %}
+                {% if member.role == 'Team Lead' %}
+                  {% set roleTag = ' <span class="govuk-body-s govuk-!-margin-bottom-0" style="color: #505a5f">(Team Lead)</span>' %}
+                {% endif %}
+
+                {% set breakdownParts = [] %}
+                {% for typeKey, count in member.byType %}
+                  {% set breakdownParts = (breakdownParts.push(count ~ " " ~ (typeLabels[typeKey] or typeKey)), breakdownParts) %}
+                {% endfor %}
+                {% set breakdownText = breakdownParts | join(", ") if breakdownParts | length > 0 else "—" %}
+
+                {% set memberRows = (memberRows.push([
+                  { html: member.name ~ roleTag },
+                  { text: member.total | string, format: "numeric" },
+                  { text: breakdownText }
+                ]), memberRows) %}
+              {% endfor %}
+
+              {{ govukTable({
+                head: [
+                  { text: "Team member" },
+                  { text: "Allocated tasks", format: "numeric" },
+                  { text: "Breakdown" }
+                ],
+                rows: memberRows
               }) }}
             {% endif %}
           {% endfor %}
+
         </div>
 
         {# ---- UNALLOCATED TASKS TAB ---- #}
@@ -234,6 +250,69 @@
         </div>
 
       </div>
+
+      {# ---- Other teams (collapsed by default) ---- #}
+      {% set otherTeams = [] %}
+      {% for team in teamWorkload %}
+        {% if team.teamKey != currentUser.team %}
+          {% set otherTeams = (otherTeams.push(team), otherTeams) %}
+        {% endif %}
+      {% endfor %}
+
+      {% if otherTeams | length > 0 %}
+        {% set accordionItems = [] %}
+        {% for team in otherTeams %}
+          {% set teamContentHtml %}
+            {% set membersHtml %}
+              {% if team.memberWorkload | length > 0 %}
+                {% for member in team.memberWorkload %}
+                  {% if member.role == 'Team Lead' %}
+                    {{ member.name }} (Team Lead)
+                  {% else %}
+                    {{ member.name }}: <strong>{{ member.total }}</strong> tasks
+                  {% endif %}
+                  {% if not loop.last %}<br>{% endif %}
+                {% endfor %}
+              {% else %}
+                No members
+              {% endif %}
+            {% endset %}
+
+            {{ govukSummaryList({
+              rows: [
+                {
+                  key: { text: "Total tasks" },
+                  value: { text: team.totalTasks | string }
+                },
+                {
+                  key: { text: "Allocated" },
+                  value: { text: team.allocatedCount | string }
+                },
+                {
+                  key: { text: "Unallocated" },
+                  value: { html: '<strong class="govuk-tag govuk-tag--' + ('orange' if team.unallocatedCount > 0 else 'green') + '">' + team.unallocatedCount | string + '</strong>' }
+                },
+                {
+                  key: { text: "Team members" },
+                  value: { html: membersHtml | trim }
+                }
+              ]
+            }) }}
+          {% endset %}
+
+          {% set accordionItems = (accordionItems.push({
+            heading: { text: team.teamLabel },
+            content: { html: teamContentHtml }
+          }), accordionItems) %}
+        {% endfor %}
+
+        <h2 class="govuk-heading-m govuk-!-margin-top-6">Other teams</h2>
+        {{ govukAccordion({
+          id: "other-teams",
+          items: accordionItems
+        }) }}
+      {% endif %}
+
     </div>
   </div>
 {% endblock %}

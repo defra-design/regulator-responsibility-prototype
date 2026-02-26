@@ -155,12 +155,50 @@ function registerManagementRoutes (router) {
       var caseworkers = (config.members && config.members.caseworker) || []
       var allocation = simulateAllocation(teamTasks, caseworkers)
 
+      // Build per-member workload breakdown
+      var memberWorkload = {}
+      for (var m = 0; m < caseworkers.length; m++) {
+        memberWorkload[caseworkers[m].name] = {
+          name: caseworkers[m].name,
+          id: caseworkers[m].id,
+          total: 0,
+          byType: {}
+        }
+      }
+      for (var a = 0; a < allocation.allocated.length; a++) {
+        var allocTask = allocation.allocated[a]
+        if (memberWorkload[allocTask.allocatedTo]) {
+          memberWorkload[allocTask.allocatedTo].total++
+          var typeKey = allocTask.taskType
+          if (!memberWorkload[allocTask.allocatedTo].byType[typeKey]) {
+            memberWorkload[allocTask.allocatedTo].byType[typeKey] = 0
+          }
+          memberWorkload[allocTask.allocatedTo].byType[typeKey]++
+        }
+      }
+
+      // Convert to array preserving caseworker order, then add team leads
+      var memberWorkloadList = caseworkers.map(function (cw) {
+        return memberWorkload[cw.name] || { name: cw.name, id: cw.id, total: 0, byType: {} }
+      })
+      var teamLeads = (config.members && config.members['team-lead']) || []
+      for (var tl = 0; tl < teamLeads.length; tl++) {
+        memberWorkloadList.push({
+          name: teamLeads[tl].name,
+          id: teamLeads[tl].id,
+          role: 'Team Lead',
+          total: 0,
+          byType: {}
+        })
+      }
+
       teamWorkload.push({
         teamKey: teamKey,
         teamLabel: config.label,
         totalTasks: teamTasks.length,
         allocatedCount: allocation.allocated.length,
-        unallocatedCount: allocation.unallocated.length
+        unallocatedCount: allocation.unallocated.length,
+        memberWorkload: memberWorkloadList
       })
 
       // Tag unallocated tasks with their team info
