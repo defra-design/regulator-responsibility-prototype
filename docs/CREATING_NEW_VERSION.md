@@ -1,8 +1,8 @@
-# Creating a New Version Folder
+# Creating a new version folder
 
 The version creation tool automates the process of creating a new version of your prototype by duplicating an existing version and updating all necessary configuration files.
 
-## TLDR - Quick Start with Automation Script
+## TLDR - Quick start with automation script
 
 **Want to create a new version quickly?** Use the automation script:
 
@@ -76,9 +76,9 @@ Before creating a new version, ensure you have:
 - A source version to copy from (typically `v1`)
 - Understanding of what changes you want to make in the new version
 
-## Manual Steps
+## Manual steps
 
-### 1. Duplicate Views Folder
+### 1. Duplicate views folder
 
 Copy the entire views folder from your source version:
 
@@ -88,7 +88,7 @@ cp -r app/views/v1 app/views/v2
 
 Replace `v1` with your source version and `v2` with your new version name.
 
-### 2. Duplicate Routes Folder
+### 2. Duplicate routes folder
 
 Copy the entire routes folder from your source version:
 
@@ -102,7 +102,7 @@ cp -r app/routes/v1 app/routes/v2
 
 You don't need to copy or modify any filtering logic or data files.
 
-### 3. Create New SCSS File
+### 3. Create new SCSS file
 
 Create a new SCSS file for your version:
 
@@ -124,7 +124,7 @@ Create a new SCSS file for your version:
      @import "v2.scss";  // Add this line
      ```
 
-### 4. Create Layout File
+### 4. Create layout file
 
 Each version needs its own layout file in `app/views/layouts/`:
 
@@ -137,7 +137,7 @@ Each version needs its own layout file in `app/views/layouts/`:
 
 **Note:** Views reference layouts using `{% extends "layouts/" + version + ".html" %}`, which means each version must have a corresponding layout file (e.g., `v1.njk` for v1, `v2.njk` for v2).
 
-### 5. Add Version Configuration
+### 5. Add version configuration
 
 Add your version configuration to `app/config.json`:
 
@@ -188,7 +188,7 @@ require("./routes/v1");
 require("./routes/v2");  // Add this line
 ```
 
-### 7. Update Router Base Path
+### 7. Update router base path
 
 In your new routes file (`app/routes/v2/index.js`), update the router setup:
 
@@ -200,7 +200,7 @@ const router = govukPrototypeKit.requests.setupRouter("/v1");
 const router = govukPrototypeKit.requests.setupRouter("/v2");
 ```
 
-### 8. Update Version Constant
+### 8. Update version constant
 
 In the same file (`app/routes/v2/index.js`), update the version constant:
 
@@ -212,7 +212,7 @@ const version = "v1";
 const version = "v2";
 ```
 
-## What Gets Copied
+## What gets copied
 
 When you duplicate the folders, the following structure is copied:
 
@@ -233,7 +233,7 @@ When you duplicate the folders, the following structure is copied:
 - `app/data/submissions.json` - Centralized data
 - `app/data/data-loader.js` - Data loading utility
 
-## What Needs Manual Updates
+## What needs manual updates
 
 After copying, you must manually update:
 
@@ -265,7 +265,7 @@ After copying, you must manually update:
 - Data files (uses centralized `app/data/submissions.json`)
 - The `registration-filtering.js` wrapper (already re-exports shared library)
 
-## Testing Checklist
+## Testing checklist
 
 After creating your new version, verify:
 
@@ -282,19 +282,19 @@ After creating your new version, verify:
 
 ## Troubleshooting
 
-### Version Not Appearing on Index Page
+### Version not appearing on index page
 
 - Check that you added the version to the `versions` array in `app/routes.js`
 - Verify the version folder exists in `app/views/`
 - Check the `path` property matches the folder name exactly
 
-### Routes Not Working
+### Routes not working
 
 - Verify the router base path matches the version name: `setupRouter("/v2")`
 - Check that you added `require("./routes/v2")` in `app/routes.js`
 - Ensure the version is in the `validVersions` array
 
-### Styles Not Loading
+### Styles not loading
 
 - Verify the SCSS file exists: `app/assets/sass/_v2.scss`
 - Check the import is added to `application.scss`
@@ -307,13 +307,13 @@ After creating your new version, verify:
 - Check that includes use: `{% include version ~ "/includes/..." %}`
 - Ensure template paths in routes use the version variable
 
-### Date Not Updating
+### Date not updating
 
 - The date is automatically detected from folder modification times
 - If showing old date, try modifying a file in the version folder
 - Check that `getVersionDate()` is called correctly in `app/routes.js`
 
-## Related Files
+## Related files
 
 **Version-specific:**
 - `app/config.json` - **Single source of truth** for version metadata
@@ -331,7 +331,7 @@ After creating your new version, verify:
 - `scripts/create-version.js` - Version creation script
 - `app/views/index.njk` - Index page template
 
-## Benefits of Shared Architecture
+## Benefits of shared architecture
 
 The new shared module architecture provides:
 

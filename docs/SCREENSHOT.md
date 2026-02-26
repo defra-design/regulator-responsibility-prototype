@@ -1,4 +1,4 @@
-# Screenshot Capture Tool
+# Screenshot capture tool
 
 A tool for automatically capturing screenshots of all pages in a GOV.UK Prototype Kit version folder. Useful for documenting prototypes, creating visual change logs, and quality assurance.
 
@@ -34,7 +34,7 @@ npx playwright install chromium
 
 ## Usage
 
-### Start the Prototype Server
+### Start the prototype server
 
 **Important:** The prototype server must be running before capturing screenshots.
 
@@ -44,7 +44,7 @@ npm run dev
 
 The server will start at `http://localhost:3000` (default).
 
-### Capture Screenshots
+### Capture screenshots
 
 #### Option 1: Using npm scripts (recommended)
 
@@ -204,9 +204,9 @@ You can modify these in `scripts/screenshot.js`:
 2. Check if the page has slow-loading content
 3. Verify the page renders correctly in a browser
 
-## Advanced Usage
+## Advanced usage
 
-### Custom Viewport Sizes
+### Custom viewport sizes
 
 Edit `scripts/screenshot.js` to change viewport dimensions:
 
@@ -215,7 +215,7 @@ const VIEWPORT_WIDTH = 1920;  // Desktop
 const VIEWPORT_HEIGHT = 1080;
 ```
 
-### Handling Pages with Query Parameters
+### Handling pages with query parameters
 
 Some pages require query parameters. You can extend the script to handle these:
 
@@ -230,7 +230,7 @@ if (pageName === 'org-registration-details') {
 }
 ```
 
-### Batch Processing Multiple Versions
+### Batch processing multiple versions
 
 Create a simple script to capture all versions:
 
@@ -248,7 +248,7 @@ done
 - **Review before committing**: Use `changed` mode to see what's different
 - **Full page capture**: Screenshots include all scrollable content automatically
 
-## File Structure
+## File structure
 
 ```
 scripts/

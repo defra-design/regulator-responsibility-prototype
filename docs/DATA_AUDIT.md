@@ -1,12 +1,12 @@
-# Data Audit: submissions.json Field Usage Across Application Pages
+# Data audit: submissions.json field usage across application pages
 
 This document maps all data fields from `app/data/submissions.json` to their usage across the v1 application pages, including the UI labels displayed to users.
 
 ---
 
-## 1. Manage Registration
+## 1. Manage registration
 
-### 1.1 Manage Registration List (`manage-registration.njk`)
+### 1.1 Manage registration list (`manage-registration.njk`)
 
 | Example | UI Label |
 |---------|----------|
@@ -22,7 +22,7 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 
 ---
 
-### 1.2 Organisation Registration Details (`org-registration-details.njk`)
+### 1.2 Organisation registration details (`org-registration-details.njk`)
 
 | Example | UI Label |
 |---------|----------|
@@ -50,9 +50,9 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 
 ---
 
-## 2. Manage Organisation Details
+## 2. Manage organisation details
 
-### 2.1 Organisation Submissions List (`manage-organisation-submissions.njk`)
+### 2.1 Organisation submissions list (`manage-organisation-submissions.njk`)
 
 | Example | UI Label |
 |---------|----------|
@@ -66,7 +66,7 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 
 ---
 
-### 2.2 Organisation Details Page (`manage-organisation-details.njk`)
+### 2.2 Organisation details page (`manage-organisation-details.njk`)
 
 | Example | UI Label |
 |---------|----------|
@@ -89,9 +89,9 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 
 ---
 
-## 3. Packaging Data
+## 3. Packaging data
 
-### 3.1 Packaging Data Submissions List (`packaging-data-submissions.njk`)
+### 3.1 Packaging data submissions list (`packaging-data-submissions.njk`)
 
 | Example | UI Label |
 |---------|----------|
@@ -105,7 +105,7 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 
 ---
 
-### 3.2 Packaging Data Details (`packaging-data-details.njk`)
+### 3.2 Packaging data details (`packaging-data-details.njk`)
 
 | Example | UI Label |
 |---------|----------|
@@ -124,9 +124,9 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 
 ---
 
-## 4. Approved Person Applications
+## 4. Approved person applications
 
-### 4.1 Approved Person Submissions List (`approved-person-submissions.njk`)
+### 4.1 Approved person submissions list (`approved-person-submissions.njk`)
 
 *Uses nested `persons` array from submissions*
 
@@ -138,7 +138,7 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 
 ---
 
-### 4.2 Approved Person Details (`approved-person-details.njk`)
+### 4.2 Approved person details (`approved-person-details.njk`)
 
 *Uses nested `persons` array from submissions*
 
@@ -158,9 +158,9 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 
 ---
 
-## 5. Data Structure Reference
+## 5. Data structure reference
 
-### 5.1 Main Submission Object
+### 5.1 Main submission object
 
 Core fields used across all submission types:
 
@@ -185,7 +185,7 @@ Core fields used across all submission types:
 }
 ```
 
-### 5.2 Registration-Specific Fields
+### 5.2 Registration-specific fields
 
 ```json
 {
@@ -210,7 +210,7 @@ Core fields used across all submission types:
 }
 ```
 
-### 5.3 Packaging Data-Specific Fields
+### 5.3 Packaging data-specific fields
 
 ```json
 {
@@ -219,7 +219,7 @@ Core fields used across all submission types:
 }
 ```
 
-### 5.4 Person Applications (Nested Array)
+### 5.4 Person applications (nested array)
 
 ```json
 {
@@ -237,7 +237,7 @@ Core fields used across all submission types:
 }
 ```
 
-### 5.5 Organisation Details Fields
+### 5.5 Organisation details fields
 
 Used specifically for organisation details submissions (same as main submission object but focuses on organisational changes rather than registration or packaging):
 
@@ -251,9 +251,9 @@ Used specifically for organisation details submissions (same as main submission 
 
 ---
 
-## 6. Additional Notes
+## 6. Additional notes
 
-### 6.1 Computed/Formatted Fields
+### 6.1 Computed/formatted fields
 
 Some pages use computed or formatted versions of data fields:
 
@@ -261,7 +261,7 @@ Some pages use computed or formatted versions of data fields:
 - **submissionDateFormatted**: Pre-formatted combination of time and date
 - **formattedAmount**: Currency amounts formatted with commas (e.g., 103,109)
 
-### 6.2 Fallback Values
+### 6.2 Fallback values
 
 Common fallback patterns when data is missing:
 
@@ -269,7 +269,7 @@ Common fallback patterns when data is missing:
 - Status: `"Pending"` (default status)
 - Person lookup: Falls back to parent submission data when `persons[]` array is empty
 
-### 6.3 Data Sources
+### 6.3 Data sources
 
 - **Primary source**: `app/data/submissions.json`
 - **Data loader**: `app/data/data-loader.js` flattens compliance scheme nested submissions
@@ -277,9 +277,9 @@ Common fallback patterns when data is missing:
 
 ---
 
-## 7. Summary Statistics
+## 7. Summary statistics
 
-### Fields Usage Count
+### Fields usage count
 
 | Field | Usage Count | Pages |
 |-------|-------------|-------|

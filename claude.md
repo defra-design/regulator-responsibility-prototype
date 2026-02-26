@@ -1,6 +1,6 @@
 # Claude AI Rules for Regulator Responsibility Prototype
 
-## Project Context
+## Project context
 
 This is a **GOV.UK Prototype Kit** application for exploring solutions that support UK regulator agencies in receiving, reviewing, and assessing producer and compliance scheme registration and packaging data.
 
@@ -13,7 +13,7 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 
 ---
 
-## Core Technologies
+## Core technologies
 
 - **Framework:** GOV.UK Prototype Kit v13.18.1
 - **Templating:** Nunjucks (`.njk` files)
@@ -25,7 +25,7 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 
 ---
 
-## GOV.UK Design Principles
+## GOV.UK design principles
 
 When building pages, always follow these principles from the GDS Design System and Service Standard:
 
@@ -41,23 +41,25 @@ When building pages, always follow these principles from the GDS Design System a
 
 6. **Use the GOV.UK grid** — Layout uses `govuk-grid-row` and `govuk-grid-column-*` classes. Main content is typically `two-thirds` width. Never use custom CSS grid or flexbox when the GOV.UK grid classes work.
 
+7. **Sentence case for headings** — Follow the GDS content style guide: use sentence case for all headings, titles, and labels. Only capitalise the first letter and proper nouns. For example, "Check your answers" not "Check Your Answers". This applies to page headings, section titles, navigation links, and documentation.
+
 ---
 
-## Architecture Principles
+## Architecture principles
 
-### 1. Versioned Architecture
+### 1. Versioned architecture
 - Use **versioned routes and views** (`baseline/`, `v1/`, etc.)
 - Keep **shared code** in `lib/`, `data/`, and `utils/` directories
 - Store **version metadata** in `app/config.json`
 - Each version has its own layout file in `views/layouts/`
 
-### 2. Reusable Components
+### 2. Reusable components
 - Create **Nunjucks includes** for repeated UI patterns
 - Store includes in `views/{version}/includes/`
 - Use parameterized macros from GOV.UK Frontend components
 - Build reusable logic functions in `lib/` and `utils/`
 
-### 3. Data-Driven Design
+### 3. Data-driven design
 - Primary data source: `app/data/submissions.json`
 - Use data loader (`app/data/data-loader.js`) for processing/flattening
 - Reference data via `req.session.data` in routes
@@ -65,7 +67,7 @@ When building pages, always follow these principles from the GDS Design System a
 
 ---
 
-## File Organization
+## File organization
 
 ```
 app/
@@ -88,9 +90,9 @@ Key points about Prototype Kit v13+:
 
 ---
 
-## Coding Conventions
+## Coding conventions
 
-### Nunjucks Templates
+### Nunjucks templates
 
 **Page Template Structure:**
 ```nunjucks
@@ -181,7 +183,7 @@ Nunjucks does NOT have `merge`, `concat`, `slice`, or `filter` array filters. Wh
 
 **Input naming:** Use `lowercase-with-hyphens` for input `name` attributes (e.g., `full-name`, `date-of-birth`). This is how data gets stored in session and referenced via `{{ data['full-name'] }}`.
 
-### Express Routes
+### Express routes
 
 **Separation of concerns:** Routes handle data, logic, and redirects. Templates handle all HTML and presentation. Never build HTML strings in route files — pass data objects to templates and use Nunjucks (`{% set %}`, `{% if %}`, `{% for %}`, macros) to render them. This keeps markup easy to find and update.
 
@@ -226,7 +228,7 @@ router.post('/country-answer', function (req, res) {
 - Redirect with query params or session flags
 - Don't render directly from POST (always redirect)
 
-### Data Structure
+### Data structure
 
 **submissions.json:**
 ```json
@@ -305,7 +307,7 @@ router.post('/country-answer', function (req, res) {
 
 ---
 
-## Error Handling Pattern
+## Error handling pattern
 
 Every form page should handle validation errors:
 
@@ -342,7 +344,7 @@ Every form page should handle validation errors:
 
 ---
 
-## GOV.UK Component Quick Reference
+## GOV.UK component quick reference
 
 | Component | Macro | Common use |
 |-----------|-------|------------|
@@ -385,15 +387,15 @@ Every form page should handle validation errors:
 
 ---
 
-## Common Patterns
+## Common patterns
 
-### Check Your Answers
+### Check your answers
 Use `govukSummaryList` with change links before submission. Always include `visuallyHiddenText` on change links for accessibility.
 
-### Confirmation Page
+### Confirmation page
 Use `govukPanel` with reference number and follow with clear next steps.
 
-### Change Links That Return to Check-Your-Answers
+### Change links that return to check-your-answers
 ```nunjucks
 {# On check-your-answers page #}
 actions: {
@@ -415,7 +417,7 @@ router.post('/full-name-answer', function (req, res) {
 })
 ```
 
-### Displaying Radio Values as Readable Text
+### Displaying radio values as readable text
 ```nunjucks
 {% set licenceTypes = {
   "rod": "Rod fishing licence",
@@ -424,7 +426,7 @@ router.post('/full-name-answer', function (req, res) {
 {{ licenceTypes[data['licence-type']] or data['licence-type'] }}
 ```
 
-### Formatting Dates from Date Input
+### Formatting dates from date input
 ```nunjucks
 {# Date inputs store three separate values #}
 {% set months = ['', 'January', 'February', 'March', 'April', 'May', 'June',
@@ -432,14 +434,14 @@ router.post('/full-name-answer', function (req, res) {
 {{ data['dob-day'] }} {{ months[data['dob-month'] | int] }} {{ data['dob-year'] }}
 ```
 
-### Session-Based UI Patterns
+### Session-based UI patterns
 **Example: Rejection Flow**
 1. POST to reject endpoint → Set session flags
 2. Redirect to details page with ID
 3. GET details page → Check flags → Show banner
 4. Clear flags immediately after displaying
 
-### Filtering Lists
+### Filtering lists
 ```javascript
 let filtered = submissions.filter(s => {
   if (searchTerm) {
@@ -456,13 +458,13 @@ const submission = submissions.find(s =>
 );
 ```
 
-### Dynamic Table Rows
+### Dynamic table rows
 Use includes to build table rows dynamically:
 ```nunjucks
 {% include "v1/includes/submission-table-rows.njk" %}
 ```
 
-### Building govukTable Rows Dynamically
+### Building govukTable rows dynamically
 When table rows need conditional content, build the rows array with `.push()`:
 ```nunjucks
 {% set tableRows = [] %}
@@ -491,7 +493,7 @@ When table rows need conditional content, build the rows array with `.push()`:
 }) }}
 ```
 
-### Grouping Data by Category in Templates
+### Grouping data by category in templates
 When you need to display items grouped by a key (e.g., tasks by team), collect unique keys first, then filter items per key:
 ```nunjucks
 {# Step 1: Collect unique keys #}
@@ -517,15 +519,15 @@ When you need to display items grouped by a key (e.g., tasks by team), collect u
 
 ---
 
-## Best Practices
+## Best practices
 
-### Data Consistency
+### Data consistency
 - Use `orgName` for organization names in submissions
 - Use `name` for person names in `persons[]` array
 - Keep field names consistent across versions
 - Document data usage (see `docs/DATA_AUDIT.md`)
 
-### Don't Repeat Yourself (DRY)
+### Don't repeat yourself (DRY)
 - Extract repeated table rows into includes
 - Create shared utility functions for date formatting, filtering
 - Reuse banner patterns across pages
@@ -554,20 +556,20 @@ When you need to display items grouped by a key (e.g., tasks by team), collect u
 
 ---
 
-## Development Workflow
+## Development workflow
 
-### Creating New Pages
+### Creating new pages
 1. Create template in `views/{version}/` (automatically served as GET route)
 2. Add POST route handler in `routes/{version}/` only if needed for form handling or branching
 3. Test with real data from `submissions.json`
 
-### Creating New Versions
+### Creating new versions
 ```bash
 node scripts/create-version.js
 ```
 Follow prompts to copy from existing version and configure.
 
-### Working with Data
+### Working with data
 1. Edit `app/data/submissions.json` directly
 2. Use `data-loader.js` for any data transformation
 3. Access via `req.session.data['submissions']`
@@ -581,7 +583,7 @@ Follow prompts to copy from existing version and configure.
 
 ---
 
-## Analysing Screenshots to Build Flows
+## Analysing screenshots to build flows
 
 When the user provides one or more screenshots of an existing service, design, or Figma frame, use this process to derive the prototype structure before writing any code.
 

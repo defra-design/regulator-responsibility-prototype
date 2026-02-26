@@ -2,7 +2,7 @@
 
 This document explains the structure of this GOV.UK prototype and where to add different types of code.
 
-## Quick Reference
+## Quick reference
 
 | I want to... | Where to put it |
 |-------------|----------------|
@@ -15,7 +15,7 @@ This document explains the structure of this GOV.UK prototype and where to add d
 | Add a custom Nunjucks filter | `app/filters.js` |
 | Update version metadata | `app/config.json` |
 
-## Folder Structure
+## Folder structure
 
 ```
 regulator-responsibility-prototype/
@@ -80,9 +80,9 @@ regulator-responsibility-prototype/
 
 ```
 
-## Core Concepts
+## Core concepts
 
-### 1. Version-Based Architecture
+### 1. Version-based architecture
 
 This prototype uses a **version-based architecture** where each version has its own:
 - Routes (`app/routes/{version}/index.js`)
@@ -95,7 +95,7 @@ This allows you to:
 - Document release iterations
 - Make changes to one version without affecting others
 
-### 2. Shared Code
+### 2. Shared code
 
 Code that's reused across versions lives in:
 - **`app/lib/`** - Shared business logic (filtering, calculations, etc.)
@@ -107,7 +107,7 @@ Code that's reused across versions lives in:
 - No code duplication
 - Easy to maintain and test
 
-### 3. Single Source of Truth
+### 3. Single source of truth
 
 **`app/config.json`** is the single source of truth for version metadata:
 
@@ -127,7 +127,7 @@ Code that's reused across versions lives in:
 - The automation script adds new versions here
 - Lower `order` = more recent (appears first)
 
-### 4. Automatic Page Discovery
+### 4. Automatic page discovery
 
 The index page (`/`) automatically discovers all pages in each version:
 - Scans `app/views/{version}/` folders
@@ -137,7 +137,7 @@ The index page (`/`) automatically discovers all pages in each version:
 
 **No manual updates needed** - just add a `.njk` file to a version folder!
 
-## Data Flow
+## Data flow
 
 ```mermaid
 graph LR
@@ -158,9 +158,9 @@ graph LR
     Template -->|HTML| User
 ```
 
-## Adding Code
+## Adding code
 
-### Adding a New Page
+### Adding a new page
 
 **Steps:**
 
@@ -183,7 +183,7 @@ graph LR
 - Add `_experiment` suffix: `my-new-page_experiment.njk`
 - It will appear in the "Experimental" tab
 
-### Adding Version-Specific Logic
+### Adding version-specific logic
 
 Add routes in the version's route file:
 
@@ -205,7 +205,7 @@ router.post('/v1/my-form', function (req, res) {
 })
 ```
 
-### Adding Shared Logic
+### Adding shared logic
 
 Create a module in `app/lib/`:
 
@@ -234,7 +234,7 @@ router.get('/v1/basket', function (req, res) {
 })
 ```
 
-### Adding Data
+### Adding data
 
 **For shared data:**
 
@@ -256,7 +256,7 @@ router.get('/v1/basket', function (req, res) {
 
 Create `app/data/submissions-v1.json` - the data loader will automatically use it for v1.
 
-### Adding Styles
+### Adding styles
 
 **Version-specific styles:**
 
@@ -274,7 +274,7 @@ Edit the version's SCSS file:
 
 Edit `app/assets/sass/application.scss`
 
-### Adding Custom Filters
+### Adding custom filters
 
 Create Nunjucks filters in `app/filters.js`:
 
@@ -292,7 +292,7 @@ Use in templates:
 {{ amount | formatCurrency }}
 ```
 
-## Creating a New Version
+## Creating a new version
 
 ### Automated (Recommended)
 
@@ -302,7 +302,7 @@ node scripts/create-version.js
 
 Follow the prompts. The script creates all necessary files and folders.
 
-### What Gets Created
+### What gets created
 
 When you create a new version (e.g., `v2`), you get:
 
@@ -328,9 +328,9 @@ Plus:
 
 For detailed instructions, see [CREATING_NEW_VERSION.md](CREATING_NEW_VERSION.md)
 
-## Common Patterns
+## Common patterns
 
-### Pattern: Filtering and Pagination
+### Pattern: filtering and pagination
 
 Use the shared filtering library:
 
@@ -353,7 +353,7 @@ handleManageRegistrationGet(
 )
 ```
 
-### Pattern: Form Branching
+### Pattern: form branching
 
 ```javascript
 router.post('/v1/question', function (req, res) {
@@ -367,7 +367,7 @@ router.post('/v1/question', function (req, res) {
 })
 ```
 
-### Pattern: Check Your Answers
+### Pattern: check your answers
 
 ```javascript
 router.get('/v1/check-answers', function (req, res) {
@@ -380,7 +380,7 @@ router.get('/v1/check-answers', function (req, res) {
 })
 ```
 
-## Best Practices
+## Best practices
 
 ### Do ✅
 
@@ -428,7 +428,7 @@ router.get('/v1/check-answers', function (req, res) {
 - Check you're using `require()` with the right relative path
 - For version-specific data, name it `{name}-{version}.json`
 
-## Further Reading
+## Further reading
 
 - [Creating New Versions](CREATING_NEW_VERSION.md) - Complete version creation guide
 - [GOV.UK Prototype Kit Docs](https://prototype-kit.service.gov.uk/docs) - Official documentation
