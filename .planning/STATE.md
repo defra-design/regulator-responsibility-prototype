@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-23)
 ## Current Position
 
 Phase: 5 of 6 (Allocation)
-Plan: 2 of 3 in current phase
-Status: Plan 05-01 complete (allocation model + workqueue). Proceeding to 05-02 (team lead management).
-Last activity: 2026-02-26 -- Phase 5 plan 01 complete
+Plan: 3 of 3 in current phase
+Status: Plan 05-02 complete (team lead management with real allocation + auto-distribute). Proceeding to 05-03.
+Last activity: 2026-02-26 -- Phase 5 plan 02 complete
 
 Progress: [██████████] 100% (Phases 1-4, 6 complete; Phase 5 in progress)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
-- Average duration: 2.6min
-- Total execution time: 0.47 hours
+- Total plans completed: 13
+- Average duration: 2.7min
+- Total execution time: 0.55 hours
 
 **By Phase:**
 
@@ -32,10 +32,10 @@ Progress: [██████████] 100% (Phases 1-4, 6 complete; Phase 5
 | 03-organisation-view | 2 | 5min | 2.5min |
 | 04-task-actions | 2 | 6min | 3min |
 | 06-rbac | 2 | 7min | 3.5min |
-| 05-allocation | 2 | 7min | 3.5min |
+| 05-allocation | 3 | 12min | 4min |
 
 **Recent Trend:**
-- Last 5 plans: 04-02 (4min), 06-01 (4min), 06-02 (3min), 05-00 (1min), 05-01 (6min)
+- Last 5 plans: 06-01 (4min), 06-02 (3min), 05-00 (1min), 05-01 (6min), 05-02 (5min)
 - Trend: Steady
 
 *Updated after each plan completion*
@@ -88,6 +88,11 @@ Recent decisions affecting current work:
 - [05-01]: initSeedAllocations only runs when v2-allocations is undefined to preserve user actions
 - [05-01]: Unassign redirect checks remaining org tasks for context-aware return
 - [05-01]: Allocation cleanup in setActionFlags prevents stale counts after task actions
+- [05-02]: Removed simulateAllocation entirely; management view reads real v2-allocations session map
+- [05-02]: Allocation radio values use member ID (not name) for reliable composite key persistence
+- [05-02]: Auto-distribute stores proposed allocations in v2-proposed-allocations session key until confirmed
+- [05-02]: Reassign from distribute-review carries returnTo param for context-aware redirect back
+- [05-02]: Cap configuration uses govukDetails progressive disclosure
 
 ### Roadmap Evolution
 
@@ -106,5 +111,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 05-01-PLAN.md
+Stopped at: Completed 05-02-PLAN.md
 Resume file: None
