@@ -119,8 +119,13 @@ function registerManagementRoutes (router) {
     // Group all pending tasks (team leads see everything)
     var result = groupTasks(pendingTasks)
 
+    // Initialise allocations as empty object on first visit
+    if (req.session.data['v2-allocations'] === undefined) {
+      req.session.data['v2-allocations'] = {}
+    }
+
     // Read real allocations from session
-    var allocations = (req.session.data && req.session.data['v2-allocations']) || {}
+    var allocations = req.session.data['v2-allocations']
     var maxAllocation = (req.session.data && req.session.data['v2-max-allocation']) || teamConfig.defaultMaxAllocation || 15
 
     // Check for proposed allocations (auto-distributed but unconfirmed)

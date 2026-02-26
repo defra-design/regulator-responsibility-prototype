@@ -303,13 +303,11 @@
             {% set orgCellHtml %}
               <a class="govuk-link govuk-link--no-visited-state" href="/v2/organisation?orgId={{ task.orgId }}">{{ task.orgName }}</a>
             {% endset %}
-            {% set slaHtml %}
-              {% if task.priority and task.priority.tier == 'overdue' %}
-                {{ govukTag({ text: "Overdue", classes: "govuk-tag--red" }) }}
-              {% elif task.priority and task.priority.tier == 'due-soon' %}
-                {{ govukTag({ text: "Due soon", classes: "govuk-tag--yellow" }) }}
-              {% else %}
-                {{ govukTag({ text: "On track", classes: "govuk-tag--green" }) }}
+            {% set statusHtml %}
+              {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+              {% if task.isResubmission %}
+                <span style="display:block;height:8px"></span>
+                {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
               {% endif %}
             {% endset %}
             {% set assignHtml %}
@@ -321,8 +319,8 @@
             {% set unallocatedRows = (unallocatedRows.push([
               { html: orgCellHtml },
               { text: typeLabels[task.taskType] or task.taskType },
-              { text: task.priority.daysWaiting | string ~ " days" if task.priority and task.priority.daysWaiting is defined else "N/A" },
-              { html: slaHtml },
+              { text: task.submissionDateFormatted },
+              { html: statusHtml, classes: "v2-status-column" },
               { html: assignHtml }
             ]), unallocatedRows) %}
           {% endfor %}
@@ -331,8 +329,8 @@
             head: [
               { text: "Organisation" },
               { text: "Type" },
-              { text: "Days waiting" },
-              { text: "SLA" },
+              { text: "Time and date of submission" },
+              { text: "Status", classes: "v2-status-column" },
               { text: "Action" }
             ],
             rows: unallocatedRows,

@@ -73,7 +73,9 @@
   }
 
   .govuk-table.govuk-body-s {
-    .govuk-table__header,
+    .govuk-table__header {
+      @include govuk-font($size: 16, $weight: bold);
+    }
     .govuk-table__cell {
       @include govuk-font($size: 16);
     }

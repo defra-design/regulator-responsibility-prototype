@@ -14,7 +14,7 @@ const path = require('path')
 const { loadSubmissions } = require('../../data/data-loader')
 const { buildTaskList, groupTasksByOrg } = require('../../lib/case-management')
 const { filterTasksForTeam } = require('../../lib/rbac')
-const { allocationKey, getAllocation, getMemberIdForUser, initSeedAllocations, getMemberWorkload, setAllocation, removeAllocation } = require('../../lib/allocation')
+const { allocationKey, getAllocation, getMemberIdForUser, getMemberWorkload, setAllocation, removeAllocation } = require('../../lib/allocation')
 const teamConfig = require('../../data/team-config.json')
 const previousSubmissionsData = require('../../data/previous-submissions.json')
 
@@ -146,10 +146,10 @@ function registerDashboardRoutes (router) {
     var myTypeCounts = {}
 
     if (currentUser && currentUser.role === 'caseworker') {
-      // Seed allocations on first visit
-      var teamConfigEntry = teamConfig.teams[currentUser.team]
-      var caseworkerMembers = (teamConfigEntry && teamConfigEntry.members && teamConfigEntry.members['caseworker']) || []
-      initSeedAllocations(req.session.data, pendingTasks, caseworkerMembers)
+      // Initialise allocations as empty object on first visit (team lead distributes work)
+      if (req.session.data['v2-allocations'] === undefined) {
+        req.session.data['v2-allocations'] = {}
+      }
 
       var memberId = currentUser.memberId
       for (var i = 0; i < pendingTasks.length; i++) {
@@ -159,7 +159,20 @@ function registerDashboardRoutes (router) {
           var tt = pendingTasks[i].taskType
           myTypeCounts[tt] = (myTypeCounts[tt] || 0) + 1
         } else if (!allocatedTo) {
-          unallocatedTasks.push(pendingTasks[i])
+          // Format submission date for unallocated tasks (not processed by groupTasks)
+          var task = pendingTasks[i]
+          if (task.submissionDate) {
+            var dateStr = task.submissionDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+            if (task.submissionTime) {
+              var timeParts = task.submissionTime.split(':')
+              task.submissionDateFormatted = timeParts[0] + ':' + timeParts[1] + ' on ' + dateStr
+            } else {
+              task.submissionDateFormatted = dateStr
+            }
+          } else {
+            task.submissionDateFormatted = 'Date not available'
+          }
+          unallocatedTasks.push(task)
         }
       }
     }
