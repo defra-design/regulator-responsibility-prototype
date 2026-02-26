@@ -29,10 +29,10 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 ### Allocation
 
-- [ ] **ALLOC-01**: User sees only their allocated tasks on their dashboard (personal workqueue, not shared)
-- [ ] **ALLOC-02**: User can re-allocate a task from their queue to another team member
-- [ ] **ALLOC-03**: Admin user can view all unallocated and allocated tasks across the team
-- [ ] **ALLOC-04**: Admin user can allocate tasks to specific team members
+- [x] **ALLOC-01**: User sees only their allocated tasks on their dashboard (personal workqueue, not shared)
+- [x] **ALLOC-02**: User can re-allocate a task from their queue to another team member
+- [x] **ALLOC-03**: Admin user can view all unallocated and allocated tasks across the team
+- [x] **ALLOC-04**: Admin user can allocate tasks to specific team members
 
 ### Foundation
 
@@ -102,10 +102,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ORG-04 | Phase 3 | Complete |
 | TASK-02 | Phase 4 | Complete |
 | TASK-03 | Phase 4 | Complete |
-| ALLOC-01 | Phase 5 | Pending |
-| ALLOC-02 | Phase 5 | Pending |
-| ALLOC-03 | Phase 5 | Pending |
-| ALLOC-04 | Phase 5 | Pending |
+| ALLOC-01 | Phase 5 | Complete |
+| ALLOC-02 | Phase 5 | Complete |
+| ALLOC-03 | Phase 5 | Complete |
+| ALLOC-04 | Phase 5 | Complete |
 | RBAC-01 | Phase 6 | Complete |
 | RBAC-02 | Phase 6 | Complete |
 | RBAC-03 | Phase 6 | Complete |

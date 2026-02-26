@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-23)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 6 - RBAC (Complete)
+**Current focus:** Phase 5 - Allocation (In Progress)
 
 ## Current Position
 
-Phase: 6 of 6 (RBAC)
-Plan: 2 of 2 in current phase
-Status: Phase 6 complete. Iterative refinements applied post-phase: dashboard table columns (submission period, relevant year, font sizing), team-specific headings, enrolment-specific layout (no tabs, no summary stats), person data on approved-person tasks.
-Last activity: 2026-02-25 -- Phase 6 wrap-up and post-phase refinements
+Phase: 5 of 6 (Allocation)
+Plan: 1 of 3 in current phase
+Status: Plan 05-00 complete (test scaffold). Proceeding to 05-01 (implementation).
+Last activity: 2026-02-26 -- Phase 5 plan 00 complete
 
-Progress: [██████████] 100%
+Progress: [██████████] 100% (Phases 1-4, 6 complete; Phase 5 in progress)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
-- Average duration: 2.7min
-- Total execution time: 0.45 hours
+- Total plans completed: 11
+- Average duration: 2.5min
+- Total execution time: 0.47 hours
 
 **By Phase:**
 
@@ -32,9 +32,10 @@ Progress: [██████████] 100%
 | 03-organisation-view | 2 | 5min | 2.5min |
 | 04-task-actions | 2 | 6min | 3min |
 | 06-rbac | 2 | 7min | 3.5min |
+| 05-allocation | 1 | 1min | 1min |
 
 **Recent Trend:**
-- Last 5 plans: 04-01 (2min), 04-02 (4min), 06-01 (4min), 06-02 (3min)
+- Last 5 plans: 04-02 (4min), 06-01 (4min), 06-02 (3min), 05-00 (1min)
 - Trend: Steady
 
 *Updated after each plan completion*
@@ -81,6 +82,8 @@ Recent decisions affecting current work:
 - [06-02]: getTaskTeam reverse-lookup mirrors filterTasksForTeam logic for team attribution
 - [06-02]: View and action links go to organisation view, consistent with caseworker navigation
 - [06-02]: All management routes co-located in single management.js file
+- [05-00]: Used try/catch guard for require so Jest recognises tests even before allocation.js exists
+- [05-00]: Round-robin seed assertion uses index % memberCount pattern matching 05-RESEARCH.md spec
 
 ### Roadmap Evolution
 
@@ -98,6 +101,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-25
-Stopped at: Phase 6 complete. Phase 5 (Allocation) not yet delivered.
+Last session: 2026-02-26
+Stopped at: Completed 05-00-PLAN.md
 Resume file: None
