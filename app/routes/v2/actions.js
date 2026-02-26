@@ -64,7 +64,7 @@ function detailPageUrl (taskType, ref, from, orgId, personId) {
  * @returns {string} Redirect URL
  */
 function redirectUrl (from, orgId) {
-  if (from === 'org' && orgId) {
+  if (orgId) {
     return '/v2/organisation?orgId=' + orgId
   }
   return '/v2/dashboard'
@@ -85,8 +85,13 @@ function setActionFlags (req, ref, actionType, task, taskType) {
   req.session.data['v2-action-orgName'] = task.orgName
   req.session.data['v2-action-taskType'] = TASK_TYPE_LABELS[taskType]
 
+  // Use composite key (ref:taskType:personId) so actioning one task
+  // for an org doesn't filter out other tasks sharing the same refNumber
+  var taskKey = ref + ':' + taskType
+  if (task.personId) taskKey += ':' + task.personId
+
   var actioned = req.session.data['v2-actioned-refs'] || []
-  actioned.push(ref)
+  actioned.push(taskKey)
   req.session.data['v2-actioned-refs'] = actioned
 }
 
@@ -175,7 +180,7 @@ function registerActionRoutes (router) {
       if (!task) return res.redirect('/v2/dashboard')
 
       setActionFlags(req, ref, 'approved', task, taskType)
-      res.redirect(redirectUrl(from, orgId))
+      res.redirect(redirectUrl(from, orgId || task.orgId))
     })
 
     // ----- POST: Reject -----
@@ -194,7 +199,7 @@ function registerActionRoutes (router) {
       }
 
       setActionFlags(req, ref, 'rejected', task, taskType)
-      res.redirect(redirectUrl(from, orgId))
+      res.redirect(redirectUrl(from, orgId || task.orgId))
     })
 
     // ----- POST: Query -----
@@ -213,7 +218,7 @@ function registerActionRoutes (router) {
       }
 
       setActionFlags(req, ref, 'queried', task, taskType)
-      res.redirect(redirectUrl(from, orgId))
+      res.redirect(redirectUrl(from, orgId || task.orgId))
     })
   })
 

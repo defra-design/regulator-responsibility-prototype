@@ -14,6 +14,16 @@ const { loadSubmissions } = require('../../data/data-loader')
 const { buildTaskList, groupTasksByOrg } = require('../../lib/case-management')
 const { filterTasksForTeam } = require('../../lib/rbac')
 
+/**
+ * Build a composite key for a task (ref:taskType:personId).
+ * Must match the key format used in actions.js setActionFlags.
+ */
+function taskKey (t) {
+  var key = t.refNumber + ':' + t.taskType
+  if (t.personId) key += ':' + t.personId
+  return key
+}
+
 // Labels for each task type
 const TYPE_LABELS = {
   'registration': 'Registration submissions',
@@ -117,7 +127,7 @@ function registerDashboardRoutes (router) {
     // Filter out actioned tasks
     var actionedRefs = (req.session.data && req.session.data['v2-actioned-refs']) || []
     var pendingTasks = tasks.filter(function (t) {
-      return actionedRefs.indexOf(t.refNumber) === -1
+      return actionedRefs.indexOf(taskKey(t)) === -1
     })
 
     // Apply team filter for caseworkers; team leads see all
@@ -131,22 +141,6 @@ function registerDashboardRoutes (router) {
     // Dynamic userName from session-based role selection
     const userName = currentUser ? currentUser.userName : 'Sarah Sheridan'
 
-    // Check for action banner session flags
-    var actionBanner = null
-    if (req.session.data && req.session.data['v2-action-ref']) {
-      actionBanner = {
-        ref: req.session.data['v2-action-ref'],
-        type: req.session.data['v2-action-type'],
-        orgName: req.session.data['v2-action-orgName'],
-        taskLabel: req.session.data['v2-action-taskType']
-      }
-      // Clear immediately after reading
-      delete req.session.data['v2-action-ref']
-      delete req.session.data['v2-action-type']
-      delete req.session.data['v2-action-orgName']
-      delete req.session.data['v2-action-taskType']
-    }
-
     // Search functionality
     const searchTerm = (req.query.search || '').trim()
     var searchResults = null
@@ -158,7 +152,7 @@ function registerDashboardRoutes (router) {
       if (currentUser && currentUser.role === 'caseworker' && searchAllTeams === 'yes') {
         // Re-derive unfiltered pending tasks for cross-team search
         searchableTasks = tasks.filter(function (t) {
-          return actionedRefs.indexOf(t.refNumber) === -1
+          return actionedRefs.indexOf(taskKey(t)) === -1
         })
       }
 
@@ -186,8 +180,7 @@ function registerDashboardRoutes (router) {
       searchTerm: searchTerm,
       searchResults: searchResults,
       searchAllTeams: searchAllTeams,
-      currentUser: currentUser,
-      actionBanner: actionBanner
+      currentUser: currentUser
     })
   })
 
@@ -208,7 +201,7 @@ function registerDashboardRoutes (router) {
     // Filter out actioned tasks
     var actionedRefs = (req.session.data && req.session.data['v2-actioned-refs']) || []
     var orgTasks = allOrgTasks.filter(function (t) {
-      return actionedRefs.indexOf(t.refNumber) === -1
+      return actionedRefs.indexOf(taskKey(t)) === -1
     })
 
     // Apply team filter for caseworkers; team leads see all task types
@@ -216,9 +209,6 @@ function registerDashboardRoutes (router) {
     if (currentUser && currentUser.role === 'caseworker') {
       orgTasks = filterTasksForTeam(orgTasks, currentUser.team)
     }
-
-    // If all tasks for this org have been actioned or filtered out, redirect to dashboard
-    if (orgTasks.length === 0) return res.redirect('/v2/dashboard')
 
     // Check for action banner session flags
     var actionBanner = null
@@ -241,6 +231,12 @@ function registerDashboardRoutes (router) {
     if (req.session.data && req.session.data['v2-remove-banner']) {
       removeBanner = req.session.data['v2-remove-banner']
       delete req.session.data['v2-remove-banner']
+    }
+
+    // If all tasks for this org have been actioned or filtered out, redirect to dashboard
+    // (unless we have a banner to show)
+    if (orgTasks.length === 0 && !actionBanner && !removeBanner) {
+      return res.redirect('/v2/dashboard')
     }
 
     // Format submission dates for display
