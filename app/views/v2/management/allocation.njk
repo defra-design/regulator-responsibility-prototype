@@ -64,8 +64,8 @@
         {% set memberItems = [] %}
         {% for member in teamMembers %}
           {% set memberItems = (memberItems.push({
-            value: member.name,
-            text: member.name
+            value: member.id,
+            text: member.name ~ " (" ~ (memberWorkload[member.id] or 0) ~ " tasks)"
           }), memberItems) %}
         {% endfor %}
 
@@ -82,6 +82,13 @@
         }) }}
 
         <input type="hidden" name="v2-allocate-ref" value="{{ task.refNumber }}">
+        <input type="hidden" name="v2-allocate-type" value="{{ task.taskType }}">
+        {% if task.personId %}
+          <input type="hidden" name="v2-allocate-personId" value="{{ task.personId }}">
+        {% endif %}
+        {% if returnTo %}
+          <input type="hidden" name="v2-allocate-returnTo" value="{{ returnTo }}">
+        {% endif %}
 
         {{ govukButton({
           text: "Allocate task"

@@ -14,6 +14,7 @@ var { loadSubmissions } = require('../../data/data-loader')
 var { buildTaskList } = require('../../lib/case-management')
 var { groupTasks } = require('./dashboard')
 var { filterTasksForTeam } = require('../../lib/rbac')
+var { allocationKey, getMemberWorkload, autoDistribute } = require('../../lib/allocation')
 var teamConfig = require('../../data/team-config.json')
 
 // Detail page URL mapping by task type
@@ -58,32 +59,6 @@ function getTaskTeam (task) {
     }
   }
   return null
-}
-
-/**
- * Simulate allocation by assigning tasks deterministically.
- * Tasks at index 0,3,6... allocated to first caseworker,
- * 1,4,7... to second, rest unallocated.
- *
- * @param {object[]} tasks - Array of tasks
- * @param {object[]} caseworkers - Array of caseworker objects with name and id
- * @returns {object} { allocated: [...], unallocated: [...] }
- */
-function simulateAllocation (tasks, caseworkers) {
-  var allocated = []
-  var unallocated = []
-
-  for (var i = 0; i < tasks.length; i++) {
-    if (caseworkers.length > 0 && i % 3 < caseworkers.length) {
-      var task = Object.assign({}, tasks[i])
-      task.allocatedTo = caseworkers[i % 3].name
-      allocated.push(task)
-    } else {
-      unallocated.push(tasks[i])
-    }
-  }
-
-  return { allocated: allocated, unallocated: unallocated }
 }
 
 /**
@@ -132,10 +107,11 @@ function registerManagementRoutes (router) {
     var submissions = loadSubmissions('v2')
     var tasks = buildTaskList(submissions)
 
-    // Filter out actioned tasks
+    // Filter out actioned tasks (using composite key like dashboard.js)
     var actionedRefs = (req.session.data && req.session.data['v2-actioned-refs']) || []
     var pendingTasks = tasks.filter(function (t) {
-      return actionedRefs.indexOf(t.refNumber) === -1
+      var key = allocationKey(t)
+      return actionedRefs.indexOf(key) === -1
     })
 
     var currentUser = res.locals.currentUser
@@ -143,7 +119,15 @@ function registerManagementRoutes (router) {
     // Group all pending tasks (team leads see everything)
     var result = groupTasks(pendingTasks)
 
-    // Build team workload summary
+    // Read real allocations from session
+    var allocations = (req.session.data && req.session.data['v2-allocations']) || {}
+    var maxAllocation = (req.session.data && req.session.data['v2-max-allocation']) || teamConfig.defaultMaxAllocation || 15
+
+    // Check for proposed allocations (auto-distributed but unconfirmed)
+    var proposedAllocations = (req.session.data && req.session.data['v2-proposed-allocations']) || {}
+    var proposedCount = Object.keys(proposedAllocations).length
+
+    // Build team workload summary using real allocations
     var teamWorkload = []
     var teamKeys = Object.keys(teamConfig.teams)
     var allUnallocated = []
@@ -153,34 +137,50 @@ function registerManagementRoutes (router) {
       var config = teamConfig.teams[teamKey]
       var teamTasks = filterTasksForTeam(pendingTasks, teamKey)
       var caseworkers = (config.members && config.members.caseworker) || []
-      var allocation = simulateAllocation(teamTasks, caseworkers)
 
-      // Build per-member workload breakdown
-      var memberWorkload = {}
+      // Get real workload counts from session allocations
+      var workload = getMemberWorkload(req.session.data || {}, teamTasks)
+
+      // Split into allocated and unallocated using real allocations
+      var allocatedCount = 0
+      var unallocatedTasks = []
+      var memberIds = caseworkers.map(function (cw) { return cw.id })
+
+      for (var t = 0; t < teamTasks.length; t++) {
+        var key = allocationKey(teamTasks[t])
+        var memberId = allocations[key]
+        if (memberId && memberIds.indexOf(memberId) !== -1) {
+          allocatedCount++
+        } else {
+          unallocatedTasks.push(teamTasks[t])
+        }
+      }
+
+      // Build per-member workload breakdown from real data
+      var memberWorkloadList = []
       for (var m = 0; m < caseworkers.length; m++) {
-        memberWorkload[caseworkers[m].name] = {
-          name: caseworkers[m].name,
-          id: caseworkers[m].id,
-          total: 0,
-          byType: {}
-        }
-      }
-      for (var a = 0; a < allocation.allocated.length; a++) {
-        var allocTask = allocation.allocated[a]
-        if (memberWorkload[allocTask.allocatedTo]) {
-          memberWorkload[allocTask.allocatedTo].total++
-          var typeKey = allocTask.taskType
-          if (!memberWorkload[allocTask.allocatedTo].byType[typeKey]) {
-            memberWorkload[allocTask.allocatedTo].byType[typeKey] = 0
+        var cwId = caseworkers[m].id
+        var total = workload[cwId] || 0
+
+        // Count by type for this member
+        var byType = {}
+        for (var bt = 0; bt < teamTasks.length; bt++) {
+          var btKey = allocationKey(teamTasks[bt])
+          if (allocations[btKey] === cwId) {
+            var typeKey = teamTasks[bt].taskType
+            byType[typeKey] = (byType[typeKey] || 0) + 1
           }
-          memberWorkload[allocTask.allocatedTo].byType[typeKey]++
         }
+
+        memberWorkloadList.push({
+          name: caseworkers[m].name,
+          id: cwId,
+          total: total,
+          byType: byType
+        })
       }
 
-      // Convert to array preserving caseworker order, then add team leads
-      var memberWorkloadList = caseworkers.map(function (cw) {
-        return memberWorkload[cw.name] || { name: cw.name, id: cw.id, total: 0, byType: {} }
-      })
+      // Add team leads with zero workload
       var teamLeads = (config.members && config.members['team-lead']) || []
       for (var tl = 0; tl < teamLeads.length; tl++) {
         memberWorkloadList.push({
@@ -196,15 +196,14 @@ function registerManagementRoutes (router) {
         teamKey: teamKey,
         teamLabel: config.label,
         totalTasks: teamTasks.length,
-        allocatedCount: allocation.allocated.length,
-        unallocatedCount: allocation.unallocated.length,
+        allocatedCount: allocatedCount,
+        unallocatedCount: unallocatedTasks.length,
         memberWorkload: memberWorkloadList
       })
 
       // Tag unallocated tasks with their team info
-      // Use a seeded hash to pseudo-randomly mark ~25% as "Queried"
-      for (var j = 0; j < allocation.unallocated.length; j++) {
-        var unTask = Object.assign({}, allocation.unallocated[j])
+      for (var j = 0; j < unallocatedTasks.length; j++) {
+        var unTask = Object.assign({}, unallocatedTasks[j])
         unTask.belongsToTeam = teamKey
         unTask.belongsToTeamLabel = config.label
         // Format submission date and time for display
@@ -257,6 +256,12 @@ function registerManagementRoutes (router) {
         taskRef: req.session.data['v2-request-sent'].taskRef
       }
       delete req.session.data['v2-request-sent']
+    } else if (req.session.data && req.session.data['v2-distribute-success']) {
+      banner = {
+        type: 'distribute',
+        count: req.session.data['v2-distribute-success'].count
+      }
+      delete req.session.data['v2-distribute-success']
     }
 
     // Get team members for current user's team (for allocation)
@@ -275,7 +280,9 @@ function registerManagementRoutes (router) {
       allUnallocated: allUnallocated,
       allocationRequests: allocationRequests,
       currentTeamMembers: currentTeamMembers,
-      banner: banner
+      banner: banner,
+      proposedCount: proposedCount,
+      maxAllocation: maxAllocation
     })
   })
 
@@ -289,13 +296,17 @@ function registerManagementRoutes (router) {
 
     var actionedRefs = (req.session.data && req.session.data['v2-actioned-refs']) || []
     var pendingTasks = tasks.filter(function (t) {
-      return actionedRefs.indexOf(t.refNumber) === -1
+      var key = allocationKey(t)
+      return actionedRefs.indexOf(key) === -1
     })
 
     var currentUser = res.locals.currentUser
     var result = groupTasks(pendingTasks)
 
-    // Build team workload and unallocated tasks per team
+    // Read real allocations from session
+    var allocations = (req.session.data && req.session.data['v2-allocations']) || {}
+
+    // Build team workload and unallocated tasks per team using real allocations
     var teamWorkload = []
     var unallocatedByTeam = {}
     var teamKeys = Object.keys(teamConfig.teams)
@@ -305,19 +316,31 @@ function registerManagementRoutes (router) {
       var config = teamConfig.teams[teamKey]
       var teamTasks = filterTasksForTeam(pendingTasks, teamKey)
       var caseworkers = (config.members && config.members.caseworker) || []
-      var allocation = simulateAllocation(teamTasks, caseworkers)
+      var memberIds = caseworkers.map(function (cw) { return cw.id })
+
+      var allocatedCount = 0
+      var unallocatedTasks = []
+      for (var t = 0; t < teamTasks.length; t++) {
+        var key = allocationKey(teamTasks[t])
+        var memberId = allocations[key]
+        if (memberId && memberIds.indexOf(memberId) !== -1) {
+          allocatedCount++
+        } else {
+          unallocatedTasks.push(teamTasks[t])
+        }
+      }
 
       teamWorkload.push({
         teamKey: teamKey,
         teamLabel: config.label,
         totalTasks: teamTasks.length,
-        allocatedCount: allocation.allocated.length,
-        unallocatedCount: allocation.unallocated.length
+        allocatedCount: allocatedCount,
+        unallocatedCount: unallocatedTasks.length
       })
 
       unallocatedByTeam[teamKey] = {
         teamLabel: config.label,
-        tasks: allocation.unallocated
+        tasks: unallocatedTasks
       }
     }
 
@@ -340,11 +363,21 @@ function registerManagementRoutes (router) {
 
   router.get('/management/allocate', function (req, res) {
     var ref = req.query.ref
+    var taskType = req.query.taskType
+    var personId = req.query.personId
+    var returnTo = req.query.returnTo
     if (!ref) return res.redirect('/v2/management')
 
     var submissions = loadSubmissions('v2')
     var tasks = buildTaskList(submissions)
-    var task = tasks.find(function (t) { return t.refNumber === ref })
+
+    // Find task matching ref, taskType, and personId if provided
+    var task = tasks.find(function (t) {
+      if (t.refNumber !== ref) return false
+      if (taskType && t.taskType !== taskType) return false
+      if (personId && t.personId !== personId) return false
+      return true
+    })
 
     if (!task) return res.redirect('/v2/management')
 
@@ -364,17 +397,60 @@ function registerManagementRoutes (router) {
       teamMembers = teamConfig.teams[currentUser.team].members.caseworker || []
     }
 
+    // Get real workload counts for team members
+    var teamTasks = filterTasksForTeam(
+      tasks.filter(function (t) {
+        var actionedRefs = (req.session.data && req.session.data['v2-actioned-refs']) || []
+        return actionedRefs.indexOf(allocationKey(t)) === -1
+      }),
+      currentUser.team
+    )
+    var memberWorkload = getMemberWorkload(req.session.data || {}, teamTasks)
+
     res.render('v2/management/allocation', {
       task: task,
       teamMembers: teamMembers,
+      memberWorkload: memberWorkload,
       currentUser: currentUser,
-      typeLabel: TYPE_LABELS[task.taskType] || task.taskType
+      typeLabel: TYPE_LABELS[task.taskType] || task.taskType,
+      returnTo: returnTo || ''
     })
   })
 
   router.post('/management/allocate', function (req, res) {
-    var memberName = req.session.data['v2-allocate-to']
+    var memberId = req.session.data['v2-allocate-to']
     var taskRef = req.session.data['v2-allocate-ref']
+    var taskType = req.session.data['v2-allocate-type']
+    var personId = req.session.data['v2-allocate-personId']
+    var returnTo = req.session.data['v2-allocate-returnTo']
+
+    // Build composite key
+    var compositeKey = taskRef + ':' + taskType
+    if (personId) compositeKey += ':' + personId
+
+    // Persist real allocation
+    var allocations = req.session.data['v2-allocations'] || {}
+    allocations[compositeKey] = memberId
+    req.session.data['v2-allocations'] = allocations
+
+    // Also update proposed allocations if this was a reassignment from distribute-review
+    var proposed = req.session.data['v2-proposed-allocations']
+    if (proposed && proposed[compositeKey]) {
+      proposed[compositeKey] = memberId
+    }
+
+    // Resolve member name for banner
+    var currentUser = res.locals.currentUser
+    var memberName = memberId
+    if (currentUser && currentUser.team && teamConfig.teams[currentUser.team]) {
+      var caseworkers = teamConfig.teams[currentUser.team].members.caseworker || []
+      for (var i = 0; i < caseworkers.length; i++) {
+        if (caseworkers[i].id === memberId) {
+          memberName = caseworkers[i].name
+          break
+        }
+      }
+    }
 
     req.session.data['v2-allocation-success'] = {
       memberName: memberName,
@@ -384,8 +460,16 @@ function registerManagementRoutes (router) {
     // Clean up form data
     delete req.session.data['v2-allocate-to']
     delete req.session.data['v2-allocate-ref']
+    delete req.session.data['v2-allocate-type']
+    delete req.session.data['v2-allocate-personId']
+    delete req.session.data['v2-allocate-returnTo']
 
-    res.redirect('/v2/management')
+    // Redirect based on returnTo
+    if (returnTo === 'distribute-review') {
+      res.redirect('/v2/management/distribute-review')
+    } else {
+      res.redirect('/v2/management')
+    }
   })
 
   // ------------------------------------------
@@ -436,6 +520,17 @@ function registerManagementRoutes (router) {
     delete req.session.data['v2-request-reason']
     delete req.session.data['v2-request-ref']
 
+    res.redirect('/v2/management')
+  })
+
+  // ------------------------------------------
+  // Set max allocation cap
+  // ------------------------------------------
+
+  router.post('/management/set-cap', function (req, res) {
+    var cap = parseInt(req.session.data['v2-max-allocation'], 10)
+    if (isNaN(cap) || cap < 1) cap = teamConfig.defaultMaxAllocation || 15
+    req.session.data['v2-max-allocation'] = cap
     res.redirect('/v2/management')
   })
 }

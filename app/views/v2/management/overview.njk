@@ -33,6 +33,31 @@
       <span class="govuk-caption-xl">{{ currentUser.teamLabel }} &mdash; {{ currentUser.roleLabel }}</span>
       <h1 class="govuk-heading-xl">Team management</h1>
 
+      {% if banner %}
+        {% if banner.type == 'allocation' %}
+          {{ govukNotificationBanner({
+            type: "success",
+            html: '<h3 class="govuk-notification-banner__heading">Task ' + banner.taskRef + ' has been allocated to ' + banner.memberName + '</h3>'
+          }) }}
+        {% elif banner.type == 'request' %}
+          {{ govukNotificationBanner({
+            type: "success",
+            html: '<h3 class="govuk-notification-banner__heading">Allocation request sent for task ' + banner.taskRef + '</h3>'
+          }) }}
+        {% elif banner.type == 'distribute' %}
+          {{ govukNotificationBanner({
+            type: "success",
+            html: '<h3 class="govuk-notification-banner__heading">' + banner.count + ' tasks have been distributed to team members</h3>'
+          }) }}
+        {% endif %}
+      {% endif %}
+
+      {% if proposedCount > 0 %}
+        {{ govukNotificationBanner({
+          html: '<h3 class="govuk-notification-banner__heading">' + proposedCount + ' new tasks have been auto-distributed. <a class="govuk-notification-banner__link" href="/v2/management/distribute-review">Review and confirm allocation</a>.</h3>'
+        }) }}
+      {% endif %}
+
       <div class="govuk-tabs" data-module="govuk-tabs">
         <h2 class="govuk-tabs__title">Contents</h2>
         <ul class="govuk-tabs__list">
@@ -70,6 +95,45 @@
               </div>
             {% endif %}
           {% endfor %}
+
+          {# ---- Distribute and cap controls ---- #}
+          {% for team in teamWorkload %}
+            {% if team.teamKey == currentUser.team and team.unallocatedCount > 0 %}
+              <div class="govuk-!-margin-top-4 govuk-!-margin-bottom-6">
+                <form action="/v2/management/distribute" method="post" style="display: inline-block">
+                  {{ govukButton({
+                    text: "Distribute all unallocated tasks",
+                    classes: "govuk-button--secondary govuk-!-margin-right-3"
+                  }) }}
+                </form>
+              </div>
+            {% endif %}
+          {% endfor %}
+
+          <details class="govuk-details govuk-!-margin-bottom-6" data-module="govuk-details">
+            <summary class="govuk-details__summary">
+              <span class="govuk-details__summary-text">
+                Maximum allocation cap (currently {{ maxAllocation }})
+              </span>
+            </summary>
+            <div class="govuk-details__text">
+              <form action="/v2/management/set-cap" method="post">
+                {{ govukInput({
+                  label: {
+                    text: "Maximum tasks per team member"
+                  },
+                  id: "v2-max-allocation",
+                  name: "v2-max-allocation",
+                  value: maxAllocation,
+                  classes: "govuk-input--width-3"
+                }) }}
+                {{ govukButton({
+                  text: "Save",
+                  classes: "govuk-button--secondary"
+                }) }}
+              </form>
+            </div>
+          </details>
 
           {# ---- Team member workload (your team) ---- #}
           {% for team in teamWorkload %}
@@ -167,7 +231,10 @@
                 {% for task in teamTasks %}
                   {% set viewHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=" ~ task.taskType %}
                   {% if currentUser and task.belongsToTeam == currentUser.team %}
-                    {% set allocateHref = "/v2/management/allocate?ref=" ~ task.refNumber %}
+                    {% set allocateHref = "/v2/management/allocate?ref=" ~ task.refNumber ~ "&taskType=" ~ task.taskType %}
+                    {% if task.personId %}
+                      {% set allocateHref = allocateHref ~ "&personId=" ~ task.personId %}
+                    {% endif %}
                     {% set allocateText = "Allocate" %}
                   {% else %}
                     {% set allocateHref = "/v2/management/request-allocation?ref=" ~ task.refNumber %}
