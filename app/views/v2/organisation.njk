@@ -664,6 +664,55 @@
     </div>
   </div>
 
+  {# Previous submissions section #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">Previous submissions</h2>
+
+      {% if previousSubmissions and previousSubmissions | length > 0 %}
+        {% set statusClasses = {
+          'Accepted': 'govuk-tag--green',
+          'Rejected': 'govuk-tag--red',
+          'Cancelled': 'govuk-tag--grey'
+        } %}
+
+        {% set tableRows = [] %}
+        {% for sub in previousSubmissions %}
+          {% set statusHtml %}
+            {{ govukTag({ text: sub.status, classes: statusClasses[sub.status] or '' }) }}
+          {% endset %}
+          {% set linkHtml %}
+            <a href="/v2/previous-submission?orgId={{ org.orgId }}&id={{ sub.id }}" class="govuk-link govuk-link--no-visited-state">View details</a>
+          {% endset %}
+          {% set tableRows = (tableRows.push([
+            { text: sub.type },
+            { text: sub.submissionPeriod },
+            { text: sub.dateSubmitted },
+            { text: sub.dateActioned },
+            { html: statusHtml },
+            { html: linkHtml }
+          ]), tableRows) %}
+        {% endfor %}
+
+        {{ govukTable({
+          head: [
+            { text: "Type" },
+            { text: "Period" },
+            { text: "Submitted" },
+            { text: "Actioned" },
+            { text: "Status" },
+            { text: "Action" }
+          ],
+          rows: tableRows
+        }) }}
+      {% else %}
+        {{ govukInsetText({
+          text: "No previous submissions for this organisation."
+        }) }}
+      {% endif %}
+    </div>
+  </div>
+
 {% endblock %}
 
 {% block head %}

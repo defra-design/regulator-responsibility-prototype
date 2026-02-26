@@ -1,0 +1,98 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  {{ submission.type }} – {{ submission.submissionPeriod }} – {{ orgName }} – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      html: "Prototype: &nbsp" ~ version,
+      classes: 'govuk-tag--green'
+    },
+    html: 'This is used to test new ideas and get feedback from users.'
+  }) }}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Dashboard",
+        href: "/v2/dashboard"
+      },
+      {
+        text: orgName,
+        href: "/v2/organisation?orgId=" ~ orgId
+      },
+      {
+        text: submission.type ~ " – " ~ submission.submissionPeriod
+      }
+    ]
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">{{ submission.type }} submission</h1>
+      <p class="govuk-body-l govuk-!-margin-bottom-6">{{ orgName }}</p>
+
+      {% set statusClasses = {
+        'Accepted': 'govuk-tag--green',
+        'Rejected': 'govuk-tag--red',
+        'Cancelled': 'govuk-tag--grey'
+      } %}
+
+      {% set statusHtml %}
+        {{ govukTag({ text: submission.status, classes: statusClasses[submission.status] or '' }) }}
+      {% endset %}
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Status" },
+            value: { html: statusHtml }
+          },
+          {
+            key: { text: "Submission type" },
+            value: { text: submission.type }
+          },
+          {
+            key: { text: "Submission period" },
+            value: { text: submission.submissionPeriod }
+          },
+          {
+            key: { text: "Date submitted" },
+            value: { text: submission.dateSubmitted }
+          },
+          {
+            key: { text: "Submitted by" },
+            value: { text: submission.submittedBy }
+          },
+          {
+            key: { text: "Account role" },
+            value: { text: submission.accountRole }
+          },
+          {
+            key: { text: "Date actioned" },
+            value: { text: submission.dateActioned }
+          },
+          {
+            key: { text: "Actioned by" },
+            value: { text: submission.actionedBy }
+          }
+        ]
+      }) }}
+
+      {% if submission.notes %}
+        <h2 class="govuk-heading-m">Notes</h2>
+        {{ govukInsetText({
+          text: submission.notes
+        }) }}
+      {% endif %}
+
+    </div>
+  </div>
+
+{% endblock %}

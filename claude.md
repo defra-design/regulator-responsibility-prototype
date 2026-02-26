@@ -251,6 +251,7 @@ router.post('/country-answer', function (req, res) {
 **Key Fields:**
 - `orgName`: Organisation name (use this instead of `name`)
 - `persons[].name`: Person name (nested, stays as `name`)
+- `refNumber` / Application reference only applies to Registration submissions — do not display it for other submission types (e.g., Packaging data)
 - Always check field existence before accessing
 - Use fallback values for optional fields
 

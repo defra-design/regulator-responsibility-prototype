@@ -10,9 +10,11 @@
 //
 // ============================================
 
+const path = require('path')
 const { loadSubmissions } = require('../../data/data-loader')
 const { buildTaskList, groupTasksByOrg } = require('../../lib/case-management')
 const { filterTasksForTeam } = require('../../lib/rbac')
+const previousSubmissionsData = require('../../data/previous-submissions.json')
 
 /**
  * Build a composite key for a task (ref:taskType:personId).
@@ -331,6 +333,9 @@ function registerDashboardRoutes (router) {
       companiesHouseNumber: firstSub ? firstSub.companiesHouseNumber : null
     }
 
+    // Load previous submissions for this organisation
+    var previousSubmissions = previousSubmissionsData[orgId] || []
+
     res.render('v2/organisation', {
       org: org,
       byType: byType,
@@ -341,7 +346,33 @@ function registerDashboardRoutes (router) {
       taskCount: orgTasks.length,
       actionBanner: actionBanner,
       removeBanner: removeBanner,
-      activeTab: req.query.tab || null
+      activeTab: req.query.tab || null,
+      previousSubmissions: previousSubmissions
+    })
+  })
+
+  // ------------------------------------------
+  // Previous submission detail page
+  // ------------------------------------------
+
+  router.get('/previous-submission', function (req, res) {
+    var orgId = req.query.orgId
+    var submissionId = req.query.id
+    if (!orgId || !submissionId) return res.redirect('/v2/dashboard')
+
+    var orgPreviousSubmissions = previousSubmissionsData[orgId] || []
+    var submission = orgPreviousSubmissions.find(function (s) { return s.id === submissionId })
+    if (!submission) return res.redirect('/v2/organisation?orgId=' + orgId)
+
+    // Get org name from submissions data
+    var submissions = loadSubmissions('v2')
+    var firstSub = submissions.find(function (s) { return s.orgId === orgId })
+    var orgName = firstSub ? firstSub.orgName : 'Unknown organisation'
+
+    res.render('v2/previous-submission', {
+      submission: submission,
+      orgId: orgId,
+      orgName: orgName
     })
   })
 
