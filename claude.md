@@ -179,13 +179,15 @@ Nunjucks does NOT have `merge`, `concat`, `slice`, or `filter` array filters. Wh
   {% endif %}
 {% endfor %}
 ```
-**Never use** `| merge()`, `| concat()`, `| filter()` — they will cause template render errors.
+**Never use** `| merge()`, `| concat()`, `| filter()`, `| map()`, `| slice()` — they will cause template render errors.
+
+**`govukTabs` macro does NOT support HTML in labels** — the `label` property renders via `{{ item.label }}` without `| safe`, so HTML gets escaped. If you need HTML inside tab labels (e.g., `govukTag` components), build the tabs markup manually using the `govuk-tabs` CSS classes and structure.
 
 **Input naming:** Use `lowercase-with-hyphens` for input `name` attributes (e.g., `full-name`, `date-of-birth`). This is how data gets stored in session and referenced via `{{ data['full-name'] }}`.
 
 ### Express routes
 
-**Separation of concerns:** Routes handle data, logic, and redirects. Templates handle all HTML and presentation. Never build HTML strings in route files — pass data objects to templates and use Nunjucks (`{% set %}`, `{% if %}`, `{% for %}`, macros) to render them. This keeps markup easy to find and update.
+**Separation of concerns — HARD RULE:** Routes handle data, logic, and redirects. Templates handle ALL HTML and presentation. **NEVER build HTML strings in route files** — not even small fragments like links, tags, or summary list rows. Always pass raw data objects to the template and use Nunjucks (`{% set %}`, `{% if %}`, `{% for %}`, macros) to render them. This keeps markup easy to find and update for non-developers on the team.
 
 **Session Management:**
 - Store form data in `req.session.data`
@@ -538,6 +540,7 @@ When you need to display items grouped by a key (e.g., tasks by team), collect u
 - Store form values in session for persistence
 - Button text is usually "Continue" (not "Next" or "Submit")
 - Final submit button should be "Accept and send" or similar
+- **Always clear session data after multi-step flow completion** — create a GET route (e.g., `/flow-name/clear`) that deletes all session keys used by that flow and redirects to the landing page. Link the confirmation page's exit action through this clear route.
 
 ### Notifications
 - Use `govukNotificationBanner` macro
@@ -674,6 +677,25 @@ router.post('/international-address-answer', function (request, response) {
   response.redirect('/check-your-answers')
 })
 ```
+
+---
+
+## Prototype UI defaults
+
+These defaults reflect established preferences. Follow them unless the user explicitly asks for something different.
+
+### Layout
+- **Stack dashboard sections vertically** (full width) by default — do not use multi-column grids for section layout. Full-width stacked sections give more room for tables and are easier to scan.
+- **Use `govukTable` for lists of items** (organisations, tasks, submissions) — not card layouts. Cards take too much vertical space. Cards are only appropriate for summary/stat sections or single-item detail views.
+- **Limit displayed data to 15–25 items** in list/table views. Use `.slice()` in the route handler. Prototypes need enough data to look realistic, not exhaustive.
+
+### Spacing and links
+- **Apply generous spacing by default** — use `govuk-spacing(4)` to `govuk-spacing(6)` for padding on custom containers. Don't deliver visually cramped output that needs multiple rounds of correction.
+- **When placing tags or badges next to text**, add spacing (e.g., `govuk-!-margin-left-1`).
+- **Always apply `govuk-link` class** to links in custom components. Never create an unstyled `<a>` element.
+
+### Search boxes
+- Use the **GOV.UK search pattern**: an input field with an icon-only search button (magnifying glass SVG) sitting flush against the right edge of the input with no gap or border between them. Do not use a standard `govukButton` with text for search.
 
 ---
 
