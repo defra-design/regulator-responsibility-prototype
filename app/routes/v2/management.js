@@ -533,6 +533,147 @@ function registerManagementRoutes (router) {
     req.session.data['v2-max-allocation'] = cap
     res.redirect('/v2/management')
   })
+
+  // ------------------------------------------
+  // Auto-distribute flow
+  // ------------------------------------------
+
+  router.post('/management/distribute', function (req, res) {
+    var submissions = loadSubmissions('v2')
+    var tasks = buildTaskList(submissions)
+    var actionedRefs = (req.session.data && req.session.data['v2-actioned-refs']) || []
+    var pendingTasks = tasks.filter(function (t) {
+      return actionedRefs.indexOf(allocationKey(t)) === -1
+    })
+
+    // Get current user's team tasks
+    var currentUser = res.locals.currentUser
+    var teamTasks = filterTasksForTeam(pendingTasks, currentUser.team)
+
+    // Find unallocated tasks for this team
+    var allocations = req.session.data['v2-allocations'] || {}
+    var teamMembers = teamConfig.teams[currentUser.team].members.caseworker || []
+    var memberIds = teamMembers.map(function (m) { return m.id })
+
+    var unallocatedTasks = teamTasks.filter(function (t) {
+      var key = allocationKey(t)
+      var mid = allocations[key]
+      return !mid || memberIds.indexOf(mid) === -1
+    })
+
+    // Get current workload and distribute
+    var workload = getMemberWorkload(req.session.data || {}, teamTasks)
+    var maxCap = req.session.data['v2-max-allocation'] || teamConfig.defaultMaxAllocation || 15
+
+    var proposed = autoDistribute(unallocatedTasks, workload, teamMembers, maxCap)
+    req.session.data['v2-proposed-allocations'] = proposed
+
+    res.redirect('/v2/management/distribute-review')
+  })
+
+  router.get('/management/distribute-review', function (req, res) {
+    var proposed = (req.session.data && req.session.data['v2-proposed-allocations']) || {}
+    var proposedKeys = Object.keys(proposed)
+
+    if (proposedKeys.length === 0) {
+      return res.redirect('/v2/management')
+    }
+
+    var currentUser = res.locals.currentUser
+    var teamMembers = teamConfig.teams[currentUser.team].members.caseworker || []
+
+    // Get real workload for current totals
+    var submissions = loadSubmissions('v2')
+    var tasks = buildTaskList(submissions)
+    var actionedRefs = (req.session.data && req.session.data['v2-actioned-refs']) || []
+    var pendingTasks = tasks.filter(function (t) {
+      return actionedRefs.indexOf(allocationKey(t)) === -1
+    })
+    var teamTasks = filterTasksForTeam(pendingTasks, currentUser.team)
+    var workload = getMemberWorkload(req.session.data || {}, teamTasks)
+
+    // Group proposed by member, resolve task details
+    var memberProposed = {}
+    for (var i = 0; i < teamMembers.length; i++) {
+      memberProposed[teamMembers[i].id] = {
+        name: teamMembers[i].name,
+        id: teamMembers[i].id,
+        currentCount: workload[teamMembers[i].id] || 0,
+        proposedTasks: []
+      }
+    }
+
+    // Build task lookup from all tasks for detail resolution
+    var taskLookup = {}
+    for (var t = 0; t < tasks.length; t++) {
+      taskLookup[allocationKey(tasks[t])] = tasks[t]
+    }
+
+    for (var k = 0; k < proposedKeys.length; k++) {
+      var taskKeyStr = proposedKeys[k]
+      var memberId = proposed[taskKeyStr]
+      var task = taskLookup[taskKeyStr]
+
+      if (memberProposed[memberId] && task) {
+        memberProposed[memberId].proposedTasks.push({
+          orgName: task.orgName,
+          taskType: task.taskType,
+          refNumber: task.refNumber,
+          personId: task.personId || '',
+          typeLabel: TYPE_LABELS[task.taskType] || task.taskType
+        })
+      }
+    }
+
+    // Convert to array, only include members with proposed tasks
+    var memberList = []
+    for (var j = 0; j < teamMembers.length; j++) {
+      var mp = memberProposed[teamMembers[j].id]
+      if (mp.proposedTasks.length > 0) {
+        mp.proposedTotal = mp.currentCount + mp.proposedTasks.length
+        memberList.push(mp)
+      }
+    }
+
+    // Count remaining unallocated (tasks not proposed and not allocated)
+    var allocations = req.session.data['v2-allocations'] || {}
+    var memberIdsArr = teamMembers.map(function (m) { return m.id })
+    var remainingUnallocated = 0
+    for (var u = 0; u < teamTasks.length; u++) {
+      var uKey = allocationKey(teamTasks[u])
+      var uMid = allocations[uKey]
+      var isAllocated = uMid && memberIdsArr.indexOf(uMid) !== -1
+      var isProposed = proposed[uKey] !== undefined
+      if (!isAllocated && !isProposed) {
+        remainingUnallocated++
+      }
+    }
+
+    res.render('v2/management/distribute-review', {
+      currentUser: currentUser,
+      memberList: memberList,
+      totalProposed: proposedKeys.length,
+      totalMembers: memberList.length,
+      remainingUnallocated: remainingUnallocated
+    })
+  })
+
+  router.post('/management/distribute-confirm', function (req, res) {
+    var proposed = req.session.data['v2-proposed-allocations'] || {}
+    var allocations = req.session.data['v2-allocations'] || {}
+    Object.assign(allocations, proposed)
+    req.session.data['v2-allocations'] = allocations
+    delete req.session.data['v2-proposed-allocations']
+
+    var count = Object.keys(proposed).length
+    req.session.data['v2-distribute-success'] = { count: count }
+    res.redirect('/v2/management')
+  })
+
+  router.get('/management/distribute-cancel', function (req, res) {
+    delete req.session.data['v2-proposed-allocations']
+    res.redirect('/v2/management')
+  })
 }
 
 module.exports = { registerManagementRoutes }
