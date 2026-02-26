@@ -10,17 +10,17 @@ See: .planning/PROJECT.md (updated 2026-02-23)
 ## Current Position
 
 Phase: 5 of 6 (Allocation)
-Plan: 1 of 3 in current phase
-Status: Plan 05-00 complete (test scaffold). Proceeding to 05-01 (implementation).
-Last activity: 2026-02-26 -- Phase 5 plan 00 complete
+Plan: 2 of 3 in current phase
+Status: Plan 05-01 complete (allocation model + workqueue). Proceeding to 05-02 (team lead management).
+Last activity: 2026-02-26 -- Phase 5 plan 01 complete
 
 Progress: [██████████] 100% (Phases 1-4, 6 complete; Phase 5 in progress)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
-- Average duration: 2.5min
+- Total plans completed: 12
+- Average duration: 2.6min
 - Total execution time: 0.47 hours
 
 **By Phase:**
@@ -32,10 +32,10 @@ Progress: [██████████] 100% (Phases 1-4, 6 complete; Phase 5
 | 03-organisation-view | 2 | 5min | 2.5min |
 | 04-task-actions | 2 | 6min | 3min |
 | 06-rbac | 2 | 7min | 3.5min |
-| 05-allocation | 1 | 1min | 1min |
+| 05-allocation | 2 | 7min | 3.5min |
 
 **Recent Trend:**
-- Last 5 plans: 04-02 (4min), 06-01 (4min), 06-02 (3min), 05-00 (1min)
+- Last 5 plans: 04-02 (4min), 06-01 (4min), 06-02 (3min), 05-00 (1min), 05-01 (6min)
 - Trend: Steady
 
 *Updated after each plan completion*
@@ -84,6 +84,10 @@ Recent decisions affecting current work:
 - [06-02]: All management routes co-located in single management.js file
 - [05-00]: Used try/catch guard for require so Jest recognises tests even before allocation.js exists
 - [05-00]: Round-robin seed assertion uses index % memberCount pattern matching 05-RESEARCH.md spec
+- [05-01]: Round-robin seed allocation assigns tasks by index modulo member count for deterministic demo
+- [05-01]: initSeedAllocations only runs when v2-allocations is undefined to preserve user actions
+- [05-01]: Unassign redirect checks remaining org tasks for context-aware return
+- [05-01]: Allocation cleanup in setActionFlags prevents stale counts after task actions
 
 ### Roadmap Evolution
 
@@ -102,5 +106,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 05-00-PLAN.md
+Stopped at: Completed 05-01-PLAN.md
 Resume file: None
