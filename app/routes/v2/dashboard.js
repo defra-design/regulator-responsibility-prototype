@@ -14,7 +14,7 @@ const path = require('path')
 const { loadSubmissions } = require('../../data/data-loader')
 const { buildTaskList, groupTasksByOrg } = require('../../lib/case-management')
 const { filterTasksForTeam } = require('../../lib/rbac')
-const { allocationKey, getAllocation, getMemberIdForUser, initSeedAllocations, getMemberWorkload, setAllocation } = require('../../lib/allocation')
+const { allocationKey, getAllocation, getMemberIdForUser, initSeedAllocations, getMemberWorkload, setAllocation, removeAllocation } = require('../../lib/allocation')
 const teamConfig = require('../../data/team-config.json')
 const previousSubmissionsData = require('../../data/previous-submissions.json')
 
@@ -263,6 +263,95 @@ function registerDashboardRoutes (router) {
   })
 
   // ------------------------------------------
+  // Unassign routes
+  // ------------------------------------------
+
+  router.get('/unassign', function (req, res) {
+    var ref = req.query.ref
+    var taskType = req.query.taskType
+    var orgId = req.query.orgId
+    var personId = req.query.personId
+    if (!ref || !taskType || !orgId) return res.redirect('/v2/dashboard')
+
+    var currentUser = res.locals.currentUser
+    if (!currentUser || !currentUser.memberId) return res.redirect('/v2/dashboard')
+
+    // Find the task
+    var submissions = loadSubmissions('v2')
+    var tasks = buildTaskList(submissions)
+    var task = tasks.find(function (t) {
+      if (t.refNumber !== ref || t.taskType !== taskType) return false
+      if (taskType === 'approved-person' && personId) return t.personId === personId
+      return true
+    })
+
+    if (!task) return res.redirect('/v2/organisation?orgId=' + orgId)
+
+    // Verify task is allocated to current user
+    var allocated = getAllocation(req.session.data, task)
+    if (allocated !== currentUser.memberId) {
+      return res.redirect('/v2/organisation?orgId=' + orgId)
+    }
+
+    var taskKeyValue = allocationKey(task)
+    var taskTypeLabels = {
+      'registration': 'Registration submission',
+      'packaging-data': 'Packaging data submission',
+      'approved-person': 'Approved person application',
+      'org-details': 'Organisation details change'
+    }
+
+    res.render('v2/unassign', {
+      ref: ref,
+      taskType: taskType,
+      taskKey: taskKeyValue,
+      orgId: orgId,
+      orgName: task.orgName,
+      taskTypeLabel: taskTypeLabels[taskType] || taskType
+    })
+  })
+
+  router.post('/unassign', function (req, res) {
+    var taskKeyValue = req.body['task-key']
+    var orgId = req.body['org-id']
+    if (!taskKeyValue || !orgId) return res.redirect('/v2/dashboard')
+
+    var currentUser = res.locals.currentUser
+    if (!currentUser || !currentUser.memberId) return res.redirect('/v2/dashboard')
+
+    // Remove the allocation
+    removeAllocation(req.session.data, taskKeyValue)
+
+    // Determine redirect: check if user still has tasks for this org
+    var allocations = req.session.data['v2-allocations'] || {}
+    var memberId = currentUser.memberId
+    var remainingForOrg = 0
+
+    // Load tasks to check which allocations belong to this org
+    var submissions = loadSubmissions('v2')
+    var tasks = buildTaskList(submissions)
+    var actionedRefs = (req.session.data && req.session.data['v2-actioned-refs']) || []
+
+    for (var i = 0; i < tasks.length; i++) {
+      var t = tasks[i]
+      if (t.orgId !== orgId) continue
+      var key = allocationKey(t)
+      if (actionedRefs.indexOf(key) !== -1) continue
+      if (allocations[key] === memberId) {
+        remainingForOrg++
+      }
+    }
+
+    req.session.data['v2-unassign-success'] = true
+
+    if (remainingForOrg > 0) {
+      res.redirect('/v2/organisation?orgId=' + orgId)
+    } else {
+      res.redirect('/v2/dashboard')
+    }
+  })
+
+  // ------------------------------------------
   // Organisation view route
   // ------------------------------------------
 
@@ -311,6 +400,13 @@ function registerDashboardRoutes (router) {
       delete req.session.data['v2-remove-banner']
     }
 
+    // Check for unassign success banner
+    var unassignBanner = false
+    if (req.session.data && req.session.data['v2-unassign-success']) {
+      unassignBanner = true
+      delete req.session.data['v2-unassign-success']
+    }
+
     // Load previous submissions early so we can check before redirecting
     var previousSubmissions = (previousSubmissionsData[orgId] || []).slice()
     var actionedSubmissions = (req.session.data && req.session.data['v2-actioned-submissions']) || []
@@ -337,6 +433,14 @@ function registerDashboardRoutes (router) {
         })
       } else {
         task.submissionDateFormatted = 'Date not available'
+      }
+    }
+
+    // Mark tasks allocated to current caseworker (for unassign button visibility)
+    if (currentUser && currentUser.role === 'caseworker' && currentUser.memberId) {
+      for (var m = 0; m < orgTasks.length; m++) {
+        var allocatedTo = getAllocation(req.session.data, orgTasks[m])
+        orgTasks[m].isMyTask = (allocatedTo === currentUser.memberId)
       }
     }
 
@@ -428,6 +532,7 @@ function registerDashboardRoutes (router) {
       taskCount: orgTasks.length,
       actionBanner: actionBanner,
       removeBanner: removeBanner,
+      unassignBanner: unassignBanner,
       activeTab: req.query.tab || null,
       previousSubmissions: previousSubmissions
     })

@@ -11,6 +11,7 @@
 
 const { loadSubmissions } = require('../../data/data-loader')
 const { buildTaskList } = require('../../lib/case-management')
+const { removeAllocation } = require('../../lib/allocation')
 
 // Human-readable labels for banner messages
 var TASK_TYPE_LABELS = {
@@ -108,6 +109,9 @@ function setActionFlags (req, ref, actionType, task, taskType) {
   var actioned = req.session.data['v2-actioned-refs'] || []
   actioned.push(taskKey)
   req.session.data['v2-actioned-refs'] = actioned
+
+  // Clean up allocation for the actioned task (prevents stale counts)
+  removeAllocation(req.session.data, taskKey)
 
   // Store actioned submission in session so it appears in previous submissions
   var today = new Date()

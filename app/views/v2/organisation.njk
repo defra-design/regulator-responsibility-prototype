@@ -96,6 +96,23 @@
     </div>
   {% endif %}
 
+  {% if unassignBanner %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {% set unassignBannerHtml %}
+          <h3 class="govuk-notification-banner__heading">
+            Task unassigned and returned to the unallocated pool
+          </h3>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: unassignBannerHtml,
+          type: "success",
+          titleText: "Success"
+        }) }}
+      </div>
+    </div>
+  {% endif %}
+
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ org.orgName }}</h1>
@@ -296,6 +313,13 @@
                       classes: "govuk-button--warning",
                       href: "/v2/registration/reject?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
                     }) }}
+                    {% if task.isMyTask %}
+                      {{ govukButton({
+                        text: "Unassign",
+                        classes: "govuk-button--secondary",
+                        href: "/v2/unassign?ref=" ~ task.refNumber ~ "&taskType=registration&orgId=" ~ org.orgId
+                      }) }}
+                    {% endif %}
                   </div>
 
                 {% elif tab.key == 'packaging-data' %}
@@ -389,6 +413,13 @@
                       classes: "govuk-button--warning",
                       href: "/v2/packaging-data/reject?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
                     }) }}
+                    {% if task.isMyTask %}
+                      {{ govukButton({
+                        text: "Unassign",
+                        classes: "govuk-button--secondary",
+                        href: "/v2/unassign?ref=" ~ task.refNumber ~ "&taskType=packaging-data&orgId=" ~ org.orgId
+                      }) }}
+                    {% endif %}
                   </div>
 
                 {% elif tab.key == 'approved-person' %}
@@ -444,6 +475,13 @@
                       classes: "govuk-button--warning",
                       href: "/v2/approved-person/reject?ref=" ~ task.refNumber ~ "&personId=" ~ task.personId ~ "&from=org&orgId=" ~ org.orgId
                     }) }}
+                    {% if task.isMyTask %}
+                      {{ govukButton({
+                        text: "Unassign",
+                        classes: "govuk-button--secondary",
+                        href: "/v2/unassign?ref=" ~ task.refNumber ~ "&taskType=approved-person&orgId=" ~ org.orgId ~ "&personId=" ~ task.personId
+                      }) }}
+                    {% endif %}
                   </div>
 
                 {% elif tab.key == 'org-details' %}
@@ -560,6 +598,13 @@
                       classes: "govuk-button--warning",
                       href: "/v2/org-details/reject?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
                     }) }}
+                    {% if task.isMyTask %}
+                      {{ govukButton({
+                        text: "Unassign",
+                        classes: "govuk-button--secondary",
+                        href: "/v2/unassign?ref=" ~ task.refNumber ~ "&taskType=org-details&orgId=" ~ org.orgId
+                      }) }}
+                    {% endif %}
                   </div>
 
                 {% endif %}

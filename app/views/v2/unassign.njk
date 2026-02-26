@@ -1,0 +1,57 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  Why are you unassigning this task? – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/v2/organisation?orgId=" ~ orgId
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <span class="govuk-caption-l">{{ orgName }}</span>
+      <h1 class="govuk-heading-l">Why are you unassigning this task?</h1>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Task type" },
+            value: { text: taskTypeLabel }
+          },
+          {
+            key: { text: "Reference" },
+            value: { text: ref }
+          }
+        ]
+      }) }}
+
+      <form method="post" action="/v2/unassign">
+        <input type="hidden" name="task-key" value="{{ taskKey }}">
+        <input type="hidden" name="org-id" value="{{ orgId }}">
+
+        {{ govukTextarea({
+          name: "v2-unassign-reason",
+          id: "v2-unassign-reason",
+          label: {
+            text: "Reason for unassigning",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "Explain why you are returning this task to the unallocated pool."
+          }
+        }) }}
+
+        {{ govukButton({
+          text: "Unassign task"
+        }) }}
+      </form>
+
+    </div>
+  </div>
+{% endblock %}
