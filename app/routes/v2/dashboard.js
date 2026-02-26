@@ -235,9 +235,18 @@ function registerDashboardRoutes (router) {
       delete req.session.data['v2-remove-banner']
     }
 
+    // Load previous submissions early so we can check before redirecting
+    var previousSubmissions = (previousSubmissionsData[orgId] || []).slice()
+    var actionedSubmissions = (req.session.data && req.session.data['v2-actioned-submissions']) || []
+    for (var a = 0; a < actionedSubmissions.length; a++) {
+      if (actionedSubmissions[a].orgId === orgId) {
+        previousSubmissions.unshift(actionedSubmissions[a])
+      }
+    }
+
     // If all tasks for this org have been actioned or filtered out, redirect to dashboard
-    // (unless we have a banner to show)
-    if (orgTasks.length === 0 && !actionBanner && !removeBanner) {
+    // (unless we have a banner to show or previous submissions to display)
+    if (orgTasks.length === 0 && !actionBanner && !removeBanner && previousSubmissions.length === 0) {
       return res.redirect('/v2/dashboard')
     }
 
@@ -333,9 +342,6 @@ function registerDashboardRoutes (router) {
       companiesHouseNumber: firstSub ? firstSub.companiesHouseNumber : null
     }
 
-    // Load previous submissions for this organisation
-    var previousSubmissions = previousSubmissionsData[orgId] || []
-
     res.render('v2/organisation', {
       org: org,
       byType: byType,
@@ -360,8 +366,13 @@ function registerDashboardRoutes (router) {
     var submissionId = req.query.id
     if (!orgId || !submissionId) return res.redirect('/v2/dashboard')
 
+    // Check static data first, then session-actioned submissions
     var orgPreviousSubmissions = previousSubmissionsData[orgId] || []
     var submission = orgPreviousSubmissions.find(function (s) { return s.id === submissionId })
+    if (!submission) {
+      var actionedSubmissions = (req.session.data && req.session.data['v2-actioned-submissions']) || []
+      submission = actionedSubmissions.find(function (s) { return s.id === submissionId && s.orgId === orgId })
+    }
     if (!submission) return res.redirect('/v2/organisation?orgId=' + orgId)
 
     // Get org name from submissions data

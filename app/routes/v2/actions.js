@@ -79,6 +79,21 @@ function redirectUrl (from, orgId) {
  * @param {object} task - Task object
  * @param {string} taskType - Task type key
  */
+// Map action types to display statuses for previous submissions
+var ACTION_TO_STATUS = {
+  'approved': 'Accepted',
+  'rejected': 'Rejected',
+  'queried': 'Queried'
+}
+
+// Map task type keys to readable submission type labels
+var TASK_TYPE_SUBMISSION_LABELS = {
+  'registration': 'Registration',
+  'packaging-data': 'Packaging data',
+  'approved-person': 'Approved person',
+  'org-details': 'Organisation details'
+}
+
 function setActionFlags (req, ref, actionType, task, taskType) {
   req.session.data['v2-action-ref'] = ref
   req.session.data['v2-action-type'] = actionType
@@ -93,6 +108,47 @@ function setActionFlags (req, ref, actionType, task, taskType) {
   var actioned = req.session.data['v2-actioned-refs'] || []
   actioned.push(taskKey)
   req.session.data['v2-actioned-refs'] = actioned
+
+  // Store actioned submission in session so it appears in previous submissions
+  var today = new Date()
+  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  var todayFormatted = today.getDate() + ' ' + months[today.getMonth()] + ' ' + today.getFullYear()
+
+  var dateSubmitted = 'Not available'
+  if (task.submissionDate) {
+    dateSubmitted = task.submissionDate.toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    })
+  }
+
+  // Look up the original submission for submittedBy / accountRole
+  var submissions = loadSubmissions('v2')
+  var originalSub = submissions.find(function (s) { return s.refNumber === ref })
+
+  var currentUser = req.session.data['current-user'] || {}
+
+  var actionedSubmission = {
+    id: 'session-' + taskKey.replace(/:/g, '-'),
+    type: TASK_TYPE_SUBMISSION_LABELS[taskType] || taskType,
+    refNumber: ref,
+    submissionPeriod: taskType === 'registration'
+      ? (task.year || (originalSub && originalSub.year) || 'Not provided')
+      : (task.submissionPeriod || (originalSub && originalSub.SubmissionPeriod) || 'Not provided'),
+    dateSubmitted: dateSubmitted,
+    dateActioned: todayFormatted,
+    status: ACTION_TO_STATUS[actionType] || actionType,
+    submittedBy: (originalSub && originalSub.submittedBy) || task.personName || 'Not provided',
+    accountRole: (originalSub && originalSub.accountRole) || 'Not provided',
+    actionedBy: currentUser.userName || 'Caseworker',
+    notes: actionType === 'rejected' ? (req.body.rejectionReason || '') : '',
+    orgId: task.orgId
+  }
+
+  var actionedSubmissions = req.session.data['v2-actioned-submissions'] || []
+  actionedSubmissions.push(actionedSubmission)
+  req.session.data['v2-actioned-submissions'] = actionedSubmissions
 }
 
 /**
