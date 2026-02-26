@@ -261,15 +261,37 @@ router.post('/country-answer', function (req, res) {
 - Wrap version styles in version class: `.v1 { ... }`
 - Import in `application.scss`
 
-**GOV.UK Style Classes:**
-- **Grid**: `govuk-grid-row`, `govuk-grid-column-two-thirds`, `govuk-grid-column-one-third`, etc.
-- **Typography**: `govuk-heading-xl/l/m/s`, `govuk-body`, `govuk-body-l/s`
-- **Spacing**: `govuk-!-margin-bottom-6`, `govuk-!-padding-top-4` (scale: 0-9)
-- **Lists**: `govuk-list`, `govuk-list--bullet`, `govuk-list--number`
-- **Input widths**: `govuk-input--width-20/10/5/4/3/2` for fixed character widths
-- **Table column widths**: `govuk-!-width-one-quarter`, `govuk-!-width-one-third`, `govuk-!-width-one-half`, `govuk-!-width-two-thirds`, `govuk-!-width-three-quarters`, `govuk-!-width-full` — apply to header cells via `classes` to control column width. **Prefer these over custom CSS** like `table-layout: fixed`.
+**STRICT RULE: Always use GOV.UK Design System classes, mixins, and utilities before writing ANY custom CSS.** This is the single most important styling rule. Custom SCSS should be a last resort — only for genuinely novel visual patterns that have zero GOV.UK equivalent. If you find yourself writing custom CSS, stop and check the lists below first.
 
-**Prefer GOV.UK utility classes over custom CSS.** Before writing a new SCSS rule, check if a GOV.UK utility class already exists (spacing, width, typography, visibility). Only write custom SCSS for genuinely new visual patterns that have no GOV.UK equivalent.
+**GOV.UK Utility Classes (use these in templates via `classes` property or directly in HTML):**
+- **Grid**: `govuk-grid-row`, `govuk-grid-column-two-thirds`, `govuk-grid-column-one-third`, `govuk-grid-column-full`, etc.
+- **Typography**: `govuk-heading-xl/l/m/s`, `govuk-body`, `govuk-body-l/s`, `govuk-body-xs`
+- **Spacing**: `govuk-!-margin-bottom-6`, `govuk-!-padding-top-4` (scale: 0-9) — covers margin/padding for all sides
+- **Width**: `govuk-!-width-one-quarter`, `govuk-!-width-one-third`, `govuk-!-width-one-half`, `govuk-!-width-two-thirds`, `govuk-!-width-three-quarters`, `govuk-!-width-full` — use on table header cells via `classes` to control column width
+- **Display**: `govuk-!-display-none`, `govuk-!-display-inline`, `govuk-!-display-inline-block`, `govuk-!-display-block`
+- **Font**: `govuk-!-font-weight-bold`, `govuk-!-font-weight-regular`, `govuk-!-font-size-14/16/19/24/27/36/48/80`
+- **Text alignment**: `govuk-!-text-align-left`, `govuk-!-text-align-centre`, `govuk-!-text-align-right`
+- **Lists**: `govuk-list`, `govuk-list--bullet`, `govuk-list--number`, `govuk-list--spaced`
+- **Links**: `govuk-link`, `govuk-link--no-visited-state`, `govuk-link--no-underline`, `govuk-link--inverse`
+- **Visibility**: `govuk-visually-hidden`, `govuk-!-static-margin-0`
+- **Input widths**: `govuk-input--width-20/10/5/4/3/2` for fixed character widths
+
+**GOV.UK Sass Mixins (use these when you MUST write custom SCSS):**
+- `@include govuk-font($size: 19, $weight: bold)` — typography (never set `font-family` or `font-size` directly)
+- `@include govuk-link-common` + `@include govuk-link-style-default` — link underline/hover behaviour
+- `@include govuk-link-style-no-visited-state` — prevent visited colour
+- `@include govuk-link-style-no-underline` — remove default underline
+- `@include govuk-media-query($from: tablet)` — responsive breakpoints
+- `@include govuk-focusable` — standard focus styles
+- `govuk-spacing(4)` — spacing scale function (use instead of hardcoded px/rem values)
+- `govuk-colour("blue")`, `govuk-colour("mid-grey")`, etc. — colour palette (never use hex colours that exist in the palette)
+- `$govuk-focus-colour`, `$govuk-secondary-text-colour` — design tokens
+
+**Checklist before writing custom CSS:**
+1. Can this be achieved with a GOV.UK utility class in the template? → Use the class
+2. Can this be achieved with a GOV.UK Sass mixin? → Use the mixin
+3. Can this be achieved by combining existing GOV.UK classes? → Combine them
+4. Is this a genuinely new visual pattern? → Only then write custom SCSS, and use GOV.UK mixins/functions within it
 
 **Override GOV.UK Styles:**
 ```scss
