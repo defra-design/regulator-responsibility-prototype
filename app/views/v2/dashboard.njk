@@ -13,21 +13,62 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
+      {# Success banners #}
+      {% if selfAssignBanner %}
+        {% set selfAssignHtml %}
+          <h3 class="govuk-notification-banner__heading">
+            Task assigned to you successfully
+          </h3>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: selfAssignHtml,
+          type: "success",
+          titleText: "Success"
+        }) }}
+      {% endif %}
+
+      {% if unassignBanner %}
+        {% set unassignHtml %}
+          <h3 class="govuk-notification-banner__heading">
+            Task unassigned and returned to the unallocated pool
+          </h3>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: unassignHtml,
+          type: "success",
+          titleText: "Success"
+        }) }}
+      {% endif %}
+
       <div class="v2-dashboard-hero">
         <span class="v2-dashboard-hero__caption">{{ userName }}{% if currentUser and currentUser.teamLabel %} – {{ currentUser.teamLabel }} team{% endif %}</span>
         <h1 class="govuk-heading-xl govuk-!-margin-bottom-4 v2-dashboard-hero__heading">Manage pEPR submissions</h1>
 
-        {% if totalCount == 0 %}
-          <p class="govuk-body v2-dashboard-hero__body">You have no pending tasks.</p>
-        {% else %}
-          {%- set typeLabels = {
-            'registration': 'Registration submissions',
-            'packaging-data': 'Packaging data submissions',
-            'approved-person': 'Approved and delegated person applications',
-            'org-details': 'Manage organisation details'
-          } -%}
+        {%- set typeLabels = {
+          'registration': 'Registration submissions',
+          'packaging-data': 'Packaging data submissions',
+          'approved-person': 'Approved and delegated person applications',
+          'org-details': 'Manage organisation details'
+        } -%}
 
+        {% if currentUser and currentUser.role == 'caseworker' %}
+          {# Caseworker: personal stat cards from myTypeCounts #}
           {% if not currentUser or currentUser.team != 'enrolment' %}
+            {%- set statOrder = ['registration', 'packaging-data', 'org-details'] -%}
+            <div class="v2-dashboard-summary">
+              {%- for typeKey in statOrder -%}
+                {% if myTypeCounts[typeKey] is defined %}
+                  <a class="v2-dashboard-summary__stat govuk-link govuk-link--no-visited-state govuk-link--no-underline" href="#{{ typeKey }}">
+                    <span class="v2-dashboard-summary__number">{{ myTypeCounts[typeKey] }}</span>
+                    <span class="v2-dashboard-summary__label">{{ typeLabels[typeKey] }}</span>
+                  </a>
+                {% endif %}
+              {%- endfor -%}
+            </div>
+          {% endif %}
+        {% else %}
+          {# Team lead: show total typeCounts #}
+          {% if totalCount > 0 and (not currentUser or currentUser.team != 'enrolment') %}
             {%- set statOrder = ['registration', 'packaging-data', 'org-details'] -%}
             <div class="v2-dashboard-summary">
               {%- for typeKey in statOrder -%}
@@ -40,206 +81,424 @@
               {%- endfor -%}
             </div>
           {% endif %}
-
-          {# Search form #}
-          <div class="v2-search-box govuk-!-margin-bottom-0">
-            <form method="get" action="/v2/dashboard">
-              <label class="govuk-label govuk-label--s v2-dashboard-hero__label" for="search">Search by organisation name, ID, or reference number</label>
-              <div class="v2-search-box__inline">
-                <input class="govuk-input v2-search-box__input" id="search" name="search" type="text" value="{{ searchTerm }}" spellcheck="false">
-                <button class="v2-search-box__icon-button" type="submit" aria-label="Search">
-                  <svg class="v2-search-box__icon" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <circle cx="12.0161" cy="11.0161" r="8.51613" stroke="currentColor" stroke-width="3"/>
-                    <line x1="17.8668" y1="17.3587" x2="26.4475" y2="25.9393" stroke="currentColor" stroke-width="3"/>
-                  </svg>
-                </button>
-              </div>
-              {% if currentUser and currentUser.role == 'caseworker' %}
-                {{ govukCheckboxes({
-                  name: "search-all-teams",
-                  classes: "govuk-checkboxes--small govuk-!-margin-top-2",
-                  items: [
-                    {
-                      value: "yes",
-                      text: "Search across all teams",
-                      checked: searchAllTeams == 'yes'
-                    }
-                  ]
-                }) }}
-              {% endif %}
-            </form>
-          </div>
-
-          {% if searchTerm %}
-            <div class="v2-dashboard-hero__results govuk-!-margin-top-4">
-              {% if searchResults | length > 0 %}
-                <h2 class="govuk-heading-m v2-dashboard-hero__heading">{{ searchResults | length }} organisation{{ "s" if searchResults | length != 1 }} found for '{{ searchTerm }}'</h2>
-                <ul class="govuk-list govuk-!-margin-bottom-0">
-                  {% for org in searchResults %}
-                    <li class="{% if not loop.last %}govuk-!-margin-bottom-4{% endif %}">
-                      <a class="govuk-link govuk-link--no-visited-state v2-dashboard-hero__link" href="/v2/organisation?orgId={{ org.orgId }}">{{ org.orgName }}</a>
-                      <span class="govuk-hint govuk-!-margin-bottom-0 v2-dashboard-hero__hint">Organisation ID: {{ org.orgId }} – {{ org.tasks | length }} pending task{{ "s" if org.tasks | length != 1 }}</span>
-                    </li>
-                  {% endfor %}
-                </ul>
-              {% else %}
-                <h2 class="govuk-heading-m v2-dashboard-hero__heading">No results found for '{{ searchTerm }}'</h2>
-                <p class="govuk-body govuk-!-margin-bottom-0 v2-dashboard-hero__body">Check the spelling or try searching with a different term.</p>
-              {% endif %}
-            </div>
-          {% endif %}
         {% endif %}
-      </div>
 
-      {% if totalCount > 0 %}
-        {%- set typeOrder = ['registration', 'packaging-data', 'approved-person', 'org-details'] -%}
-
-        {# Build active tabs (only types that have tasks) #}
-        {% set activeTabs = [] %}
-        {% for typeKey in typeOrder %}
-          {% set group = grouped[typeKey] %}
-          {% if group and group.tasks | length > 0 %}
-            {% set activeTabs = (activeTabs.push({ key: typeKey, label: group.label, tasks: group.tasks }), activeTabs) %}
-          {% endif %}
-        {% endfor %}
-
-        {% if activeTabs | length > 0 %}
-
-          {% if currentUser and currentUser.team == 'enrolment' %}
-            {# Enrolment team: no tabs, just heading + table #}
-            {% set enrolmentTasks = grouped['approved-person'].tasks if grouped['approved-person'] else [] %}
-            {% if enrolmentTasks | length > 0 %}
-              <h2 class="govuk-heading-m">Approved and delegated person applications {{ govukTag({ text: enrolmentTasks | length | string, classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}</h2>
-              {% set tableRows = [] %}
-              {% for task in enrolmentTasks %}
-                {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=approved-person" %}
-                {% set orgCellHtml %}
-                  <a class="govuk-link govuk-link--no-visited-state" href="{{ orgHref }}">{{ task.orgName }}</a>
-                {% endset %}
-                {% set tableRows = (tableRows.push([
-                  { html: orgCellHtml },
-                  { text: task.submissionDateFormatted },
-                  { text: task.personType or 'Not provided' }
-                ]), tableRows) %}
-              {% endfor %}
-              {{ govukTable({
-                head: [
-                  { text: "Organisation" },
-                  { text: "Application date" },
-                  { text: "Type" }
-                ],
-                rows: tableRows,
-                classes: "govuk-body-s"
+        {# Search form #}
+        <div class="v2-search-box govuk-!-margin-bottom-0">
+          <form method="get" action="/v2/dashboard">
+            <label class="govuk-label govuk-label--s v2-dashboard-hero__label" for="search">Search by organisation name, ID, or reference number</label>
+            <div class="v2-search-box__inline">
+              <input class="govuk-input v2-search-box__input" id="search" name="search" type="text" value="{{ searchTerm }}" spellcheck="false">
+              <button class="v2-search-box__icon-button" type="submit" aria-label="Search">
+                <svg class="v2-search-box__icon" width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                  <circle cx="12.0161" cy="11.0161" r="8.51613" stroke="currentColor" stroke-width="3"/>
+                  <line x1="17.8668" y1="17.3587" x2="26.4475" y2="25.9393" stroke="currentColor" stroke-width="3"/>
+                </svg>
+              </button>
+            </div>
+            {% if currentUser and currentUser.role == 'caseworker' %}
+              {{ govukCheckboxes({
+                name: "search-all-teams",
+                classes: "govuk-checkboxes--small govuk-!-margin-top-2",
+                items: [
+                  {
+                    value: "yes",
+                    text: "Search across all teams",
+                    checked: searchAllTeams == 'yes'
+                  }
+                ]
               }) }}
             {% endif %}
+          </form>
+        </div>
 
-          {% else %}
-            {# Other teams: tabbed layout #}
-            {% if currentUser and currentUser.team == 'compliance-schemes' %}
-              <h2 class="govuk-heading-m">Compliance Scheme submissions</h2>
-            {% elif currentUser and currentUser.team == 'direct-producers' %}
-              <h2 class="govuk-heading-m">Direct Producers submissions</h2>
-            {% endif %}
-            <div class="govuk-tabs" data-module="govuk-tabs">
-              <h2 class="govuk-tabs__title">Submissions</h2>
-              <ul class="govuk-tabs__list">
-                {% for tab in activeTabs %}
-                  <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
-                    <a class="govuk-tabs__tab" href="#{{ tab.key }}">
-                      {{ tab.label }}
-                    </a>
+        {% if searchTerm %}
+          <div class="v2-dashboard-hero__results govuk-!-margin-top-4">
+            {% if searchResults | length > 0 %}
+              <h2 class="govuk-heading-m v2-dashboard-hero__heading">{{ searchResults | length }} organisation{{ "s" if searchResults | length != 1 }} found for '{{ searchTerm }}'</h2>
+              <ul class="govuk-list govuk-!-margin-bottom-0">
+                {% for org in searchResults %}
+                  <li class="{% if not loop.last %}govuk-!-margin-bottom-4{% endif %}">
+                    <a class="govuk-link govuk-link--no-visited-state v2-dashboard-hero__link" href="/v2/organisation?orgId={{ org.orgId }}">{{ org.orgName }}</a>
+                    <span class="govuk-hint govuk-!-margin-bottom-0 v2-dashboard-hero__hint">Organisation ID: {{ org.orgId }} – {{ org.tasks | length }} pending task{{ "s" if org.tasks | length != 1 }}</span>
                   </li>
                 {% endfor %}
               </ul>
+            {% else %}
+              <h2 class="govuk-heading-m v2-dashboard-hero__heading">No results found for '{{ searchTerm }}'</h2>
+              <p class="govuk-body govuk-!-margin-bottom-0 v2-dashboard-hero__body">Check the spelling or try searching with a different term.</p>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
 
-              {% for tab in activeTabs %}
-                <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ tab.key }}">
-                  {% set tableRows = [] %}
-                  {% for task in tab.tasks %}
-                    {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=" ~ tab.key %}
-                    {% set orgCellHtml %}
-                      <a class="govuk-link govuk-link--no-visited-state" href="{{ orgHref }}">{{ task.orgName }}</a>
-                      {% if tab.key == 'registration' %}
-                        <br><span class="govuk-body-s govuk-!-margin-bottom-0 secondary-text"><span class="govuk-visually-hidden">Application reference: </span>{{ task.refNumber }}</span>
+      {# ============================================ #}
+      {# CASEWORKER VIEW: My tasks + Unallocated tasks #}
+      {# ============================================ #}
+      {% if currentUser and currentUser.role == 'caseworker' %}
+
+        {# My tasks section #}
+        <h2 class="govuk-heading-m govuk-!-margin-top-4">My tasks</h2>
+
+        {% if myTasks | length == 0 %}
+          {{ govukInsetText({
+            text: "You have no tasks allocated. You can self-assign tasks from the unallocated list below."
+          }) }}
+        {% else %}
+          {%- set typeOrder = ['registration', 'packaging-data', 'approved-person', 'org-details'] -%}
+
+          {# Build active tabs from my tasks #}
+          {% set myActiveTabs = [] %}
+          {% for typeKey in typeOrder %}
+            {% set group = grouped[typeKey] %}
+            {% if group and group.tasks | length > 0 %}
+              {% set myActiveTabs = (myActiveTabs.push({ key: typeKey, label: group.label, tasks: group.tasks }), myActiveTabs) %}
+            {% endif %}
+          {% endfor %}
+
+          {% if myActiveTabs | length > 0 %}
+            {% if currentUser and currentUser.team == 'enrolment' %}
+              {# Enrolment team: no tabs, just heading + table #}
+              {% set enrolmentTasks = grouped['approved-person'].tasks if grouped['approved-person'] else [] %}
+              {% if enrolmentTasks | length > 0 %}
+                {% set tableRows = [] %}
+                {% for task in enrolmentTasks %}
+                  {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=approved-person" %}
+                  {% set orgCellHtml %}
+                    <a class="govuk-link govuk-link--no-visited-state" href="{{ orgHref }}">{{ task.orgName }}</a>
+                  {% endset %}
+                  {% set tableRows = (tableRows.push([
+                    { html: orgCellHtml },
+                    { text: task.submissionDateFormatted },
+                    { text: task.personType or 'Not provided' }
+                  ]), tableRows) %}
+                {% endfor %}
+                {{ govukTable({
+                  head: [
+                    { text: "Organisation" },
+                    { text: "Application date" },
+                    { text: "Type" }
+                  ],
+                  rows: tableRows,
+                  classes: "govuk-body-s"
+                }) }}
+              {% endif %}
+            {% else %}
+              {# Tabbed layout for my tasks #}
+              <div class="govuk-tabs" data-module="govuk-tabs">
+                <h2 class="govuk-tabs__title">My tasks</h2>
+                <ul class="govuk-tabs__list">
+                  {% for tab in myActiveTabs %}
+                    <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
+                      <a class="govuk-tabs__tab" href="#my-{{ tab.key }}">
+                        {{ tab.label }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+
+                {% for tab in myActiveTabs %}
+                  <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="my-{{ tab.key }}">
+                    {% set tableRows = [] %}
+                    {% for task in tab.tasks %}
+                      {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=" ~ tab.key %}
+                      {% set orgCellHtml %}
+                        <a class="govuk-link govuk-link--no-visited-state" href="{{ orgHref }}">{{ task.orgName }}</a>
+                        {% if tab.key == 'registration' %}
+                          <br><span class="govuk-body-s govuk-!-margin-bottom-0 secondary-text"><span class="govuk-visually-hidden">Application reference: </span>{{ task.refNumber }}</span>
+                        {% endif %}
+                      {% endset %}
+                      {% set statusHtml %}
+                        {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                        {% if task.isResubmission %}
+                          <span style="display:block;height:8px"></span>
+                          {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+                        {% endif %}
+                      {% endset %}
+
+                      {% if tab.key == 'approved-person' %}
+                        {% set tableRows = (tableRows.push([
+                          { html: orgCellHtml },
+                          { text: task.submissionDateFormatted },
+                          { text: task.personType or 'Not provided' }
+                        ]), tableRows) %}
+                      {% elif tab.key == 'registration' %}
+                        {% set tableRows = (tableRows.push([
+                          { html: orgCellHtml },
+                          { text: task.orgId },
+                          { text: task.typeLabel },
+                          { text: task.submissionDateFormatted },
+                          { text: task.year or 'Not provided' },
+                          { html: statusHtml, classes: "v2-status-column" }
+                        ]), tableRows) %}
+                      {% elif tab.key == 'packaging-data' or tab.key == 'org-details' %}
+                        {% set tableRows = (tableRows.push([
+                          { html: orgCellHtml },
+                          { text: task.orgId },
+                          { text: task.typeLabel },
+                          { text: task.submissionDateFormatted },
+                          { text: task.submissionPeriod or 'Not provided' },
+                          { html: statusHtml, classes: "v2-status-column" }
+                        ]), tableRows) %}
                       {% endif %}
-                    {% endset %}
-                    {% set statusHtml %}
-                      {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
-                      {% if task.isResubmission %}
-                        <span style="display:block;height:8px"></span>
-                        {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
-                      {% endif %}
-                    {% endset %}
+                    {% endfor %}
 
                     {% if tab.key == 'approved-person' %}
-                      {% set tableRows = (tableRows.push([
-                        { html: orgCellHtml },
-                        { text: task.submissionDateFormatted },
-                        { text: task.personType or 'Not provided' }
-                      ]), tableRows) %}
+                      {{ govukTable({
+                        head: [
+                          { text: "Organisation" },
+                          { text: "Application date" },
+                          { text: "Type" }
+                        ],
+                        rows: tableRows,
+                        classes: "govuk-body-s"
+                      }) }}
                     {% elif tab.key == 'registration' %}
-                      {% set tableRows = (tableRows.push([
-                        { html: orgCellHtml },
-                        { text: task.orgId },
-                        { text: task.typeLabel },
-                        { text: task.submissionDateFormatted },
-                        { text: task.year or 'Not provided' },
-                        { html: statusHtml, classes: "v2-status-column" }
-                      ]), tableRows) %}
+                      {{ govukTable({
+                        head: [
+                          { text: "Organisation" },
+                          { text: "Organisation ID" },
+                          { text: "Type" },
+                          { text: "Time and date of submission" },
+                          { text: "Relevant year" },
+                          { text: "Status", classes: "v2-status-column" }
+                        ],
+                        rows: tableRows,
+                        classes: "govuk-body-s"
+                      }) }}
                     {% elif tab.key == 'packaging-data' or tab.key == 'org-details' %}
-                      {% set tableRows = (tableRows.push([
-                        { html: orgCellHtml },
-                        { text: task.orgId },
-                        { text: task.typeLabel },
-                        { text: task.submissionDateFormatted },
-                        { text: task.submissionPeriod or 'Not provided' },
-                        { html: statusHtml, classes: "v2-status-column" }
-                      ]), tableRows) %}
+                      {{ govukTable({
+                        head: [
+                          { text: "Organisation" },
+                          { text: "Organisation ID" },
+                          { text: "Type" },
+                          { text: "Time and date of submission" },
+                          { text: "Submission period" },
+                          { text: "Status", classes: "v2-status-column" }
+                        ],
+                        rows: tableRows,
+                        classes: "govuk-body-s"
+                      }) }}
                     {% endif %}
-                  {% endfor %}
-
-                  {% if tab.key == 'approved-person' %}
-                    {{ govukTable({
-                      head: [
-                        { text: "Organisation" },
-                        { text: "Application date" },
-                        { text: "Type" }
-                      ],
-                      rows: tableRows,
-                      classes: "govuk-body-s"
-                    }) }}
-                  {% elif tab.key == 'registration' %}
-                    {{ govukTable({
-                      head: [
-                        { text: "Organisation" },
-                        { text: "Organisation ID" },
-                        { text: "Type" },
-                        { text: "Time and date of submission" },
-                        { text: "Relevant year" },
-                        { text: "Status", classes: "v2-status-column" }
-                      ],
-                      rows: tableRows,
-                      classes: "govuk-body-s"
-                    }) }}
-                  {% elif tab.key == 'packaging-data' or tab.key == 'org-details' %}
-                    {{ govukTable({
-                      head: [
-                        { text: "Organisation" },
-                        { text: "Organisation ID" },
-                        { text: "Type" },
-                        { text: "Time and date of submission" },
-                        { text: "Submission period" },
-                        { text: "Status", classes: "v2-status-column" }
-                      ],
-                      rows: tableRows,
-                      classes: "govuk-body-s"
-                    }) }}
-                  {% endif %}
-                </div>
-              {% endfor %}
-            </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
           {% endif %}
         {% endif %}
+
+        {# Divider between sections #}
+        <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+        {# Unallocated tasks section #}
+        <h2 class="govuk-heading-m">Unallocated tasks ({{ unallocatedTasks | length }})</h2>
+
+        {% if unallocatedTasks | length == 0 %}
+          {{ govukInsetText({
+            text: "There are no unallocated tasks."
+          }) }}
+        {% else %}
+          {% set unallocatedRows = [] %}
+          {% for task in unallocatedTasks %}
+            {% set orgCellHtml %}
+              <a class="govuk-link govuk-link--no-visited-state" href="/v2/organisation?orgId={{ task.orgId }}">{{ task.orgName }}</a>
+            {% endset %}
+            {% set slaHtml %}
+              {% if task.priority and task.priority.tier == 'overdue' %}
+                {{ govukTag({ text: "Overdue", classes: "govuk-tag--red" }) }}
+              {% elif task.priority and task.priority.tier == 'due-soon' %}
+                {{ govukTag({ text: "Due soon", classes: "govuk-tag--yellow" }) }}
+              {% else %}
+                {{ govukTag({ text: "On track", classes: "govuk-tag--green" }) }}
+              {% endif %}
+            {% endset %}
+            {% set assignHtml %}
+              <form method="post" action="/v2/self-assign" class="govuk-!-margin-bottom-0">
+                <input type="hidden" name="task-key" value="{{ task.refNumber }}:{{ task.taskType }}{% if task.personId %}:{{ task.personId }}{% endif %}">
+                <button type="submit" class="govuk-link govuk-body-s govuk-!-margin-bottom-0" style="border:none;background:none;cursor:pointer;padding:0;text-decoration:underline;color:#1d70b8">Self-assign</button>
+              </form>
+            {% endset %}
+            {% set unallocatedRows = (unallocatedRows.push([
+              { html: orgCellHtml },
+              { text: typeLabels[task.taskType] or task.taskType },
+              { text: task.priority.daysWaiting | string ~ " days" if task.priority and task.priority.daysWaiting is defined else "N/A" },
+              { html: slaHtml },
+              { html: assignHtml }
+            ]), unallocatedRows) %}
+          {% endfor %}
+
+          {{ govukTable({
+            head: [
+              { text: "Organisation" },
+              { text: "Type" },
+              { text: "Days waiting" },
+              { text: "SLA" },
+              { text: "Action" }
+            ],
+            rows: unallocatedRows,
+            classes: "govuk-body-s"
+          }) }}
+        {% endif %}
+
+      {% else %}
+
+        {# ============================================ #}
+        {# TEAM LEAD VIEW: All tasks (unchanged) #}
+        {# ============================================ #}
+
+        {% if totalCount == 0 %}
+          <p class="govuk-body v2-dashboard-hero__body">You have no pending tasks.</p>
+        {% elif totalCount > 0 %}
+          {%- set typeOrder = ['registration', 'packaging-data', 'approved-person', 'org-details'] -%}
+
+          {# Build active tabs (only types that have tasks) #}
+          {% set activeTabs = [] %}
+          {% for typeKey in typeOrder %}
+            {% set group = grouped[typeKey] %}
+            {% if group and group.tasks | length > 0 %}
+              {% set activeTabs = (activeTabs.push({ key: typeKey, label: group.label, tasks: group.tasks }), activeTabs) %}
+            {% endif %}
+          {% endfor %}
+
+          {% if activeTabs | length > 0 %}
+
+            {% if currentUser and currentUser.team == 'enrolment' %}
+              {# Enrolment team: no tabs, just heading + table #}
+              {% set enrolmentTasks = grouped['approved-person'].tasks if grouped['approved-person'] else [] %}
+              {% if enrolmentTasks | length > 0 %}
+                <h2 class="govuk-heading-m">Approved and delegated person applications {{ govukTag({ text: enrolmentTasks | length | string, classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}</h2>
+                {% set tableRows = [] %}
+                {% for task in enrolmentTasks %}
+                  {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=approved-person" %}
+                  {% set orgCellHtml %}
+                    <a class="govuk-link govuk-link--no-visited-state" href="{{ orgHref }}">{{ task.orgName }}</a>
+                  {% endset %}
+                  {% set tableRows = (tableRows.push([
+                    { html: orgCellHtml },
+                    { text: task.submissionDateFormatted },
+                    { text: task.personType or 'Not provided' }
+                  ]), tableRows) %}
+                {% endfor %}
+                {{ govukTable({
+                  head: [
+                    { text: "Organisation" },
+                    { text: "Application date" },
+                    { text: "Type" }
+                  ],
+                  rows: tableRows,
+                  classes: "govuk-body-s"
+                }) }}
+              {% endif %}
+
+            {% else %}
+              {# Other teams: tabbed layout #}
+              {% if currentUser and currentUser.team == 'compliance-schemes' %}
+                <h2 class="govuk-heading-m">Compliance Scheme submissions</h2>
+              {% elif currentUser and currentUser.team == 'direct-producers' %}
+                <h2 class="govuk-heading-m">Direct Producers submissions</h2>
+              {% endif %}
+              <div class="govuk-tabs" data-module="govuk-tabs">
+                <h2 class="govuk-tabs__title">Submissions</h2>
+                <ul class="govuk-tabs__list">
+                  {% for tab in activeTabs %}
+                    <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
+                      <a class="govuk-tabs__tab" href="#{{ tab.key }}">
+                        {{ tab.label }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+
+                {% for tab in activeTabs %}
+                  <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ tab.key }}">
+                    {% set tableRows = [] %}
+                    {% for task in tab.tasks %}
+                      {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=" ~ tab.key %}
+                      {% set orgCellHtml %}
+                        <a class="govuk-link govuk-link--no-visited-state" href="{{ orgHref }}">{{ task.orgName }}</a>
+                        {% if tab.key == 'registration' %}
+                          <br><span class="govuk-body-s govuk-!-margin-bottom-0 secondary-text"><span class="govuk-visually-hidden">Application reference: </span>{{ task.refNumber }}</span>
+                        {% endif %}
+                      {% endset %}
+                      {% set statusHtml %}
+                        {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                        {% if task.isResubmission %}
+                          <span style="display:block;height:8px"></span>
+                          {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+                        {% endif %}
+                      {% endset %}
+
+                      {% if tab.key == 'approved-person' %}
+                        {% set tableRows = (tableRows.push([
+                          { html: orgCellHtml },
+                          { text: task.submissionDateFormatted },
+                          { text: task.personType or 'Not provided' }
+                        ]), tableRows) %}
+                      {% elif tab.key == 'registration' %}
+                        {% set tableRows = (tableRows.push([
+                          { html: orgCellHtml },
+                          { text: task.orgId },
+                          { text: task.typeLabel },
+                          { text: task.submissionDateFormatted },
+                          { text: task.year or 'Not provided' },
+                          { html: statusHtml, classes: "v2-status-column" }
+                        ]), tableRows) %}
+                      {% elif tab.key == 'packaging-data' or tab.key == 'org-details' %}
+                        {% set tableRows = (tableRows.push([
+                          { html: orgCellHtml },
+                          { text: task.orgId },
+                          { text: task.typeLabel },
+                          { text: task.submissionDateFormatted },
+                          { text: task.submissionPeriod or 'Not provided' },
+                          { html: statusHtml, classes: "v2-status-column" }
+                        ]), tableRows) %}
+                      {% endif %}
+                    {% endfor %}
+
+                    {% if tab.key == 'approved-person' %}
+                      {{ govukTable({
+                        head: [
+                          { text: "Organisation" },
+                          { text: "Application date" },
+                          { text: "Type" }
+                        ],
+                        rows: tableRows,
+                        classes: "govuk-body-s"
+                      }) }}
+                    {% elif tab.key == 'registration' %}
+                      {{ govukTable({
+                        head: [
+                          { text: "Organisation" },
+                          { text: "Organisation ID" },
+                          { text: "Type" },
+                          { text: "Time and date of submission" },
+                          { text: "Relevant year" },
+                          { text: "Status", classes: "v2-status-column" }
+                        ],
+                        rows: tableRows,
+                        classes: "govuk-body-s"
+                      }) }}
+                    {% elif tab.key == 'packaging-data' or tab.key == 'org-details' %}
+                      {{ govukTable({
+                        head: [
+                          { text: "Organisation" },
+                          { text: "Organisation ID" },
+                          { text: "Type" },
+                          { text: "Time and date of submission" },
+                          { text: "Submission period" },
+                          { text: "Status", classes: "v2-status-column" }
+                        ],
+                        rows: tableRows,
+                        classes: "govuk-body-s"
+                      }) }}
+                    {% endif %}
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endif %}
+        {% endif %}
+
       {% endif %}
 
     </div>

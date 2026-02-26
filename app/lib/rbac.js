@@ -78,12 +78,19 @@ function attachCurrentUser (req, res, next) {
       userName = config.members[role][0].name
     }
 
+    // Look up member ID for allocation
+    var memberId = null
+    if (config && config.members && config.members[role] && config.members[role].length > 0) {
+      memberId = config.members[role][0].id
+    }
+
     res.locals.currentUser = {
       team: team,
       role: role,
       teamLabel: teamLabel,
       roleLabel: roleLabel,
-      userName: userName
+      userName: userName,
+      memberId: memberId
     }
   }
 

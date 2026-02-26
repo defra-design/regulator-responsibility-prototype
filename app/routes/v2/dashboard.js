@@ -14,6 +14,8 @@ const path = require('path')
 const { loadSubmissions } = require('../../data/data-loader')
 const { buildTaskList, groupTasksByOrg } = require('../../lib/case-management')
 const { filterTasksForTeam } = require('../../lib/rbac')
+const { allocationKey, getAllocation, getMemberIdForUser, initSeedAllocations, getMemberWorkload, setAllocation } = require('../../lib/allocation')
+const teamConfig = require('../../data/team-config.json')
 const previousSubmissionsData = require('../../data/previous-submissions.json')
 
 /**
@@ -138,10 +140,48 @@ function registerDashboardRoutes (router) {
       pendingTasks = filterTasksForTeam(pendingTasks, currentUser.team)
     }
 
-    const result = groupTasks(pendingTasks)
+    // Allocation: split tasks for caseworkers into myTasks and unallocatedTasks
+    var myTasks = []
+    var unallocatedTasks = []
+    var myTypeCounts = {}
+
+    if (currentUser && currentUser.role === 'caseworker') {
+      // Seed allocations on first visit
+      var teamConfigEntry = teamConfig.teams[currentUser.team]
+      var caseworkerMembers = (teamConfigEntry && teamConfigEntry.members && teamConfigEntry.members['caseworker']) || []
+      initSeedAllocations(req.session.data, pendingTasks, caseworkerMembers)
+
+      var memberId = currentUser.memberId
+      for (var i = 0; i < pendingTasks.length; i++) {
+        var allocatedTo = getAllocation(req.session.data, pendingTasks[i])
+        if (allocatedTo === memberId) {
+          myTasks.push(pendingTasks[i])
+          var tt = pendingTasks[i].taskType
+          myTypeCounts[tt] = (myTypeCounts[tt] || 0) + 1
+        } else if (!allocatedTo) {
+          unallocatedTasks.push(pendingTasks[i])
+        }
+      }
+    }
+
+    const result = groupTasks(currentUser && currentUser.role === 'caseworker' ? myTasks : pendingTasks)
 
     // Dynamic userName from session-based role selection
     const userName = currentUser ? currentUser.userName : 'Sarah Sheridan'
+
+    // Read and clear self-assign success banner
+    var selfAssignBanner = false
+    if (req.session.data && req.session.data['v2-self-assign-success']) {
+      selfAssignBanner = true
+      delete req.session.data['v2-self-assign-success']
+    }
+
+    // Read and clear unassign success banner
+    var unassignBanner = false
+    if (req.session.data && req.session.data['v2-unassign-success']) {
+      unassignBanner = true
+      delete req.session.data['v2-unassign-success']
+    }
 
     // Search functionality
     const searchTerm = (req.query.search || '').trim()
@@ -182,8 +222,44 @@ function registerDashboardRoutes (router) {
       searchTerm: searchTerm,
       searchResults: searchResults,
       searchAllTeams: searchAllTeams,
-      currentUser: currentUser
+      currentUser: currentUser,
+      myTasks: myTasks,
+      unallocatedTasks: unallocatedTasks,
+      myTypeCounts: myTypeCounts,
+      selfAssignBanner: selfAssignBanner,
+      unassignBanner: unassignBanner
     })
+  })
+
+  // ------------------------------------------
+  // Self-assign route
+  // ------------------------------------------
+
+  router.post('/self-assign', function (req, res) {
+    var taskKeyValue = req.body['task-key']
+    var currentUser = res.locals.currentUser
+    if (!taskKeyValue || !currentUser || !currentUser.memberId) {
+      return res.redirect('/v2/dashboard')
+    }
+
+    // Check cap
+    var maxAllocation = (req.session.data && req.session.data['v2-max-allocation']) || teamConfig.defaultMaxAllocation
+    var allocations = req.session.data['v2-allocations'] || {}
+    var currentCount = 0
+    var keys = Object.keys(allocations)
+    for (var i = 0; i < keys.length; i++) {
+      if (allocations[keys[i]] === currentUser.memberId) {
+        currentCount++
+      }
+    }
+
+    if (currentCount >= maxAllocation) {
+      return res.redirect('/v2/dashboard')
+    }
+
+    setAllocation(req.session.data, taskKeyValue, currentUser.memberId)
+    req.session.data['v2-self-assign-success'] = true
+    res.redirect('/v2/dashboard')
   })
 
   // ------------------------------------------
