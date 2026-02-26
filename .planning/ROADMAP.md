@@ -90,11 +90,11 @@ Plans:
   2. User can re-allocate a task from their queue to another team member
   3. Admin user can view all tasks across the team, both allocated and unallocated
   4. Admin user can allocate unallocated tasks to specific team members
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 05-01: TBD
-- [ ] 05-02: TBD
+- [ ] 05-01-PLAN.md — Allocation utility, caseworker personal workqueue (My tasks / Unallocated), self-assign, and unassign flow
+- [ ] 05-02-PLAN.md — Team lead management with real allocations, auto-distribute preview/confirm, and max cap config
 
 ## Progress
 
@@ -107,7 +107,7 @@ Phases execute in numeric order: 1 > 2 > 3 > 4 > 5
 | 2. Dashboard | 2/2 | Complete | 2026-02-24 |
 | 3. Organisation View | 2/2 | Complete | 2026-02-24 |
 | 4. Task Actions | 2/2 | Complete | 2026-02-24 |
-| 5. Allocation | 0/0 | Not started | - |
+| 5. Allocation | 0/2 | Planned | - |
 | 6. RBAC | 2/2 | Complete | 2026-02-25 |
 
 **Note:** Phase 5 (Allocation) remains undelivered. Phase 6 (RBAC) was prioritised and delivered first.
