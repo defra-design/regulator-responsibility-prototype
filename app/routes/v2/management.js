@@ -381,13 +381,18 @@ function registerManagementRoutes (router) {
 
     if (!task) return res.redirect('/v2/management')
 
-    // Format submission date for display
+    // Format submission date and time for display
     if (task.submissionDate) {
       task.submissionDateFormatted = task.submissionDate.toLocaleDateString('en-GB', {
         day: 'numeric',
         month: 'short',
         year: 'numeric'
       })
+    }
+    if (task.submissionTime) {
+      var timeParts = task.submissionTime.split(':')
+      task.submissionTimeFormatted = timeParts[0] + ':' + timeParts[1]
+      task.submissionDateFormatted = task.submissionTimeFormatted + ' on ' + task.submissionDateFormatted
     }
 
     // Get team members for allocation
@@ -439,7 +444,7 @@ function registerManagementRoutes (router) {
       proposed[compositeKey] = memberId
     }
 
-    // Resolve member name for banner
+    // Resolve member name and task details for banner
     var currentUser = res.locals.currentUser
     var memberName = memberId
     if (currentUser && currentUser.team && teamConfig.teams[currentUser.team]) {
@@ -452,9 +457,20 @@ function registerManagementRoutes (router) {
       }
     }
 
+    // Resolve org name for banner
+    var submissions = loadSubmissions('v2')
+    var allTasks = buildTaskList(submissions)
+    var allocatedTask = allTasks.find(function (t) {
+      if (t.refNumber !== taskRef) return false
+      if (taskType && t.taskType !== taskType) return false
+      if (personId && t.personId !== personId) return false
+      return true
+    })
+    var taskLabel = allocatedTask ? allocatedTask.orgName : taskRef
+
     req.session.data['v2-allocation-success'] = {
       memberName: memberName,
-      taskRef: taskRef
+      taskRef: taskLabel
     }
 
     // Clean up form data
@@ -486,13 +502,18 @@ function registerManagementRoutes (router) {
 
     if (!task) return res.redirect('/v2/management')
 
-    // Format submission date for display
+    // Format submission date and time for display
     if (task.submissionDate) {
       task.submissionDateFormatted = task.submissionDate.toLocaleDateString('en-GB', {
         day: 'numeric',
         month: 'short',
         year: 'numeric'
       })
+    }
+    if (task.submissionTime) {
+      var timeParts = task.submissionTime.split(':')
+      task.submissionTimeFormatted = timeParts[0] + ':' + timeParts[1]
+      task.submissionDateFormatted = task.submissionTimeFormatted + ' on ' + task.submissionDateFormatted
     }
 
     // Determine which team this task belongs to
@@ -512,8 +533,14 @@ function registerManagementRoutes (router) {
   router.post('/management/request-allocation', function (req, res) {
     var taskRef = req.session.data['v2-request-ref']
 
+    // Resolve org name for banner
+    var submissions = loadSubmissions('v2')
+    var allTasks = buildTaskList(submissions)
+    var requestedTask = allTasks.find(function (t) { return t.refNumber === taskRef })
+    var taskLabel = requestedTask ? requestedTask.orgName : taskRef
+
     req.session.data['v2-request-sent'] = {
-      taskRef: taskRef
+      taskRef: taskLabel
     }
 
     // Clean up form data
@@ -615,12 +642,29 @@ function registerManagementRoutes (router) {
       var task = taskLookup[taskKeyStr]
 
       if (memberProposed[memberId] && task) {
+        // Format submission date and time for display
+        var formattedDate = ''
+        var formattedTime = ''
+        if (task.submissionDate) {
+          formattedDate = task.submissionDate.toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+          })
+        }
+        if (task.submissionTime) {
+          var tp = task.submissionTime.split(':')
+          formattedTime = tp[0] + ':' + tp[1]
+        }
+
         memberProposed[memberId].proposedTasks.push({
           orgName: task.orgName,
           taskType: task.taskType,
           refNumber: task.refNumber,
           personId: task.personId || '',
-          typeLabel: TYPE_LABELS[task.taskType] || task.taskType
+          typeLabel: TYPE_LABELS[task.taskType] || task.taskType,
+          submissionDateFormatted: formattedDate,
+          submissionTimeFormatted: formattedTime
         })
       }
     }

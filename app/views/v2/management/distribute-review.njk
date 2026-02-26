@@ -51,10 +51,19 @@
               {% set reassignHref = reassignHref ~ "&personId=" ~ task.personId %}
             {% endif %}
             {% set reassignHref = reassignHref ~ "&returnTo=distribute-review" %}
+            {% set submittedText %}
+              {% if task.submissionTimeFormatted and task.submissionDateFormatted %}
+                {{ task.submissionTimeFormatted }} on {{ task.submissionDateFormatted }}
+              {% elif task.submissionDateFormatted %}
+                {{ task.submissionDateFormatted }}
+              {% else %}
+                Not provided
+              {% endif %}
+            {% endset %}
             {% set taskRows = (taskRows.push([
               { text: task.orgName },
               { text: task.typeLabel },
-              { text: task.refNumber },
+              { text: submittedText | trim },
               { html: '<a class="govuk-link govuk-link--no-visited-state" href="' ~ reassignHref ~ '">Reassign</a>' }
             ]), taskRows) %}
           {% endfor %}
@@ -63,7 +72,7 @@
             head: [
               { text: "Organisation" },
               { text: "Task type" },
-              { text: "Reference" },
+              { text: "Submitted" },
               { text: "Actions" }
             ],
             rows: taskRows

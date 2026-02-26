@@ -37,12 +37,12 @@
         {% if banner.type == 'allocation' %}
           {{ govukNotificationBanner({
             type: "success",
-            html: '<h3 class="govuk-notification-banner__heading">Task ' + banner.taskRef + ' has been allocated to ' + banner.memberName + '</h3>'
+            html: '<h3 class="govuk-notification-banner__heading">' + banner.taskRef + ' task has been allocated to ' + banner.memberName + '</h3>'
           }) }}
         {% elif banner.type == 'request' %}
           {{ govukNotificationBanner({
             type: "success",
-            html: '<h3 class="govuk-notification-banner__heading">Allocation request sent for task ' + banner.taskRef + '</h3>'
+            html: '<h3 class="govuk-notification-banner__heading">Allocation request sent for ' + banner.taskRef + '</h3>'
           }) }}
         {% elif banner.type == 'distribute' %}
           {{ govukNotificationBanner({
