@@ -177,16 +177,29 @@
                     <a class="govuk-link govuk-link--no-visited-state" href="{{ viewHref }}">View</a> | <a class="govuk-link govuk-link--no-visited-state" href="{{ allocateHref }}">Allocate</a>
                   {% endset %}
                   {% set statusHtml %}
-                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                    {% if task.status == 'Queried' %}
+                      {{ govukTag({ text: "Queried", classes: "govuk-tag--grey" }) }}
+                    {% else %}
+                      {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                    {% endif %}
                     {% if task.isResubmission %}
                       <span style="display:block;height:8px"></span>
                       {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
                     {% endif %}
                   {% endset %}
+                  {% set submissionDateTimeText %}
+                    {% if task.submissionTimeFormatted and task.submissionDateFormatted %}
+                      {{ task.submissionTimeFormatted }} on {{ task.submissionDateFormatted }}
+                    {% elif task.submissionDateFormatted %}
+                      {{ task.submissionDateFormatted }}
+                    {% else %}
+                      Not provided
+                    {% endif %}
+                  {% endset %}
                   {% set tableRows = (tableRows.push([
                     { text: task.orgName },
                     { text: typeLabels[task.taskType] or task.taskType },
-                    { text: task.daysWaiting | string + " days" },
+                    { text: submissionDateTimeText | trim },
                     { html: statusHtml, classes: "v2-status-column" },
                     { html: actionHtml }
                   ]), tableRows) %}
@@ -196,7 +209,7 @@
                   head: [
                     { text: "Organisation", classes: "govuk-!-width-one-quarter" },
                     { text: "Task type" },
-                    { text: "Days waiting" },
+                    { text: "Time and date of submission" },
                     { text: "Status" },
                     { text: "Actions" }
                   ],

@@ -202,13 +202,43 @@ function registerManagementRoutes (router) {
       })
 
       // Tag unallocated tasks with their team info
+      // Use a seeded hash to pseudo-randomly mark ~25% as "Queried"
       for (var j = 0; j < allocation.unallocated.length; j++) {
         var unTask = Object.assign({}, allocation.unallocated[j])
         unTask.belongsToTeam = teamKey
         unTask.belongsToTeamLabel = config.label
+        // Format submission date and time for display
+        if (unTask.submissionDate) {
+          unTask.submissionDateFormatted = unTask.submissionDate.toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+          })
+        }
+        if (unTask.submissionTime) {
+          var timeParts = unTask.submissionTime.split(':')
+          unTask.submissionTimeFormatted = timeParts[0] + ':' + timeParts[1]
+        }
+        // Simple hash from refNumber characters to get a stable pseudo-random value
+        var hash = 0
+        var ref = unTask.refNumber || ''
+        for (var c = 0; c < ref.length; c++) {
+          hash = ((hash << 5) - hash) + ref.charCodeAt(c)
+          hash = hash & hash
+        }
+        if (Math.abs(hash) % 4 === 0) {
+          unTask.status = 'Queried'
+        }
         allUnallocated.push(unTask)
       }
     }
+
+    // Sort unallocated tasks by submission date, oldest first
+    allUnallocated.sort(function (a, b) {
+      var dateA = a.submissionDate ? a.submissionDate.getTime() : 0
+      var dateB = b.submissionDate ? b.submissionDate.getTime() : 0
+      return dateA - dateB
+    })
 
     var allocationRequests = buildAllocationRequests()
 
