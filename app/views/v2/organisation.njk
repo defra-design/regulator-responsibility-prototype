@@ -79,6 +79,23 @@
     </div>
   {% endif %}
 
+  {% if removeBanner %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {% set removeBannerHtml %}
+          <h3 class="govuk-notification-banner__heading">
+            {{ removeBanner.personName }} has been removed as an approved person
+          </h3>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: removeBannerHtml,
+          type: "success",
+          titleText: "Success"
+        }) }}
+      </div>
+    </div>
+  {% endif %}
+
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ org.orgName }}</h1>
@@ -627,11 +644,13 @@
                     }
                   ]
                 }) }}
-                {{ govukButton({
-                  text: "Remove",
-                  classes: "govuk-button--warning",
-                  href: "#"
-                }) }}
+                {% if tab.key == 'approved-persons' and approvedPersonCount > 1 %}
+                  {{ govukButton({
+                    text: "Remove",
+                    classes: "govuk-button--warning",
+                    href: "/v2/approved-person/remove?orgId=" ~ org.orgId ~ "&personId=" ~ person.id
+                  }) }}
+                {% endif %}
                 {% if not loop.last %}
                   <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
                 {% endif %}

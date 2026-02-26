@@ -216,6 +216,127 @@ function registerActionRoutes (router) {
       res.redirect(redirectUrl(from, orgId))
     })
   })
+
+  // ----- Remove approved person flow (outside taskType loop) -----
+  // This targets accepted persons in Roles & permissions, not pending tasks.
+
+  /**
+   * Find an accepted approved person by orgId and personId.
+   * Returns { person, orgName, acceptedApprovedCount } or null.
+   */
+  function findAcceptedPerson (orgId, personId) {
+    var submissions = loadSubmissions('v2')
+    var removedPersons = []
+    var orgName = null
+    var person = null
+    var acceptedApproved = []
+
+    for (var i = 0; i < submissions.length; i++) {
+      var sub = submissions[i]
+      if (sub.orgId !== orgId) continue
+      if (!orgName) orgName = sub.orgName
+      if (!Array.isArray(sub.persons)) continue
+
+      for (var j = 0; j < sub.persons.length; j++) {
+        var p = sub.persons[j]
+        if (p.applicationStatus === 'Accepted' && p.type === 'Approved person') {
+          acceptedApproved.push(p)
+          if (p.id === personId) person = p
+        }
+      }
+    }
+
+    if (!person) return null
+    return { person: person, orgName: orgName, acceptedApprovedCount: acceptedApproved.length }
+  }
+
+  // GET: Remove reason page
+  router.get('/approved-person/remove', function (req, res) {
+    var orgId = req.query.orgId
+    var personId = req.query.personId
+    if (!orgId || !personId) return res.redirect('/v2/dashboard')
+
+    // Account for already-removed persons in this session
+    var removedPersons = (req.session.data && req.session.data['v2-removed-persons']) || []
+
+    var result = findAcceptedPerson(orgId, personId)
+    if (!result) return res.redirect('/v2/organisation?orgId=' + orgId)
+
+    // Count remaining (not yet removed) accepted approved persons
+    var remainingCount = result.acceptedApprovedCount - removedPersons.filter(function (id) {
+      return id !== personId // don't count the current person as removed yet
+    }).length
+
+    // Safety guard: cannot remove the only approved person
+    if (remainingCount <= 1) return res.redirect('/v2/organisation?orgId=' + orgId)
+
+    res.render('v2/approved-person/remove', {
+      orgId: orgId,
+      personId: personId,
+      person: result.person,
+      orgName: result.orgName
+    })
+  })
+
+  // POST: Store reason, redirect to confirm
+  router.post('/approved-person/remove', function (req, res) {
+    var orgId = req.body.orgId
+    var personId = req.body.personId
+
+    req.session.data['v2-remove-reason'] = req.body.removeReason || ''
+    req.session.data['v2-remove-orgId'] = orgId
+    req.session.data['v2-remove-personId'] = personId
+
+    res.redirect('/v2/approved-person/remove-confirm?orgId=' + orgId + '&personId=' + personId)
+  })
+
+  // GET: Confirm removal page
+  router.get('/approved-person/remove-confirm', function (req, res) {
+    var orgId = req.query.orgId
+    var personId = req.query.personId
+    if (!orgId || !personId) return res.redirect('/v2/dashboard')
+
+    var result = findAcceptedPerson(orgId, personId)
+    if (!result) return res.redirect('/v2/organisation?orgId=' + orgId)
+
+    var reason = req.session.data['v2-remove-reason'] || ''
+
+    res.render('v2/approved-person/remove-confirm', {
+      orgId: orgId,
+      personId: personId,
+      person: result.person,
+      orgName: result.orgName,
+      reason: reason
+    })
+  })
+
+  // POST: Execute removal
+  router.post('/approved-person/remove-confirm', function (req, res) {
+    var orgId = req.body.orgId
+    var personId = req.body.personId
+
+    var result = findAcceptedPerson(orgId, personId)
+    var personName = result ? result.person.name : 'Unknown'
+    var orgName = result ? result.orgName : ''
+
+    // Track removal in session
+    var removedPersons = req.session.data['v2-removed-persons'] || []
+    removedPersons.push(personId)
+    req.session.data['v2-removed-persons'] = removedPersons
+
+    // Set banner flag
+    req.session.data['v2-remove-banner'] = {
+      personName: personName,
+      orgName: orgName
+    }
+
+    // Clear temporary session data
+    delete req.session.data['v2-remove-reason']
+    delete req.session.data['v2-remove-orgId']
+    delete req.session.data['v2-remove-personId']
+
+    res.redirect('/v2/organisation?orgId=' + orgId)
+  })
 }
 
 module.exports = { registerActionRoutes }

@@ -1,0 +1,51 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  Are you sure you want to remove this approved person? – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkHref = "/v2/approved-person/remove?orgId=" ~ orgId ~ "&personId=" ~ personId %}
+  {% set backLinkText = "Back" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Are you sure you want to remove this approved person?</h1>
+
+    {{ govukWarningText({
+      text: "This will remove " ~ person.name ~ " from " ~ orgName ~ ". They will no longer be able to act as an approved person.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Person name" },
+          value: { text: person.name }
+        },
+        {
+          key: { text: "Reason for removal" },
+          value: { text: reason }
+        }
+      ]
+    }) }}
+
+    <form method="post" action="/v2/approved-person/remove-confirm">
+      <input type="hidden" name="orgId" value="{{ orgId }}">
+      <input type="hidden" name="personId" value="{{ personId }}">
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Remove approved person",
+          classes: "govuk-button--warning"
+        }) }}
+        <a class="govuk-link" href="/v2/organisation?orgId={{ orgId }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

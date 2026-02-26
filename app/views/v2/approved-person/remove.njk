@@ -1,0 +1,45 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  Why are you removing this approved person? – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkHref = "/v2/organisation?orgId=" ~ orgId %}
+  {% set backLinkText = "Back" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" action="/v2/approved-person/remove">
+      <input type="hidden" name="orgId" value="{{ orgId }}">
+      <input type="hidden" name="personId" value="{{ personId }}">
+
+      {{ govukCharacterCount({
+        name: "removal-reason",
+        id: "removal-reason",
+        maxlength: 500,
+        label: {
+          text: "Why are you removing this approved person?",
+          isPageHeading: true,
+          classes: "govuk-label--l"
+        },
+        hint: {
+          text: "Provide a reason for removing " ~ personName ~ " from " ~ orgName ~ "."
+        }
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Continue",
+          classes: "govuk-button--warning"
+        }) }}
+        <a class="govuk-link" href="/v2/organisation?orgId={{ orgId }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

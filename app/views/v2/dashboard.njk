@@ -67,12 +67,15 @@
           } -%}
 
           {% if not currentUser or currentUser.team != 'enrolment' %}
+            {%- set statOrder = ['registration', 'packaging-data', 'org-details'] -%}
             <div class="v2-dashboard-summary">
-              {%- for typeKey, count in typeCounts -%}
-                <a class="v2-dashboard-summary__stat" href="#{{ typeKey }}">
-                  <span class="v2-dashboard-summary__number">{{ count }}</span>
-                  <span class="v2-dashboard-summary__label">{{ typeLabels[typeKey] }}</span>
-                </a>
+              {%- for typeKey in statOrder -%}
+                {% if typeCounts[typeKey] is defined %}
+                  <a class="v2-dashboard-summary__stat govuk-link govuk-link--no-visited-state govuk-link--no-underline" href="#{{ typeKey }}">
+                    <span class="v2-dashboard-summary__number">{{ typeCounts[typeKey] }}</span>
+                    <span class="v2-dashboard-summary__label">{{ typeLabels[typeKey] }}</span>
+                  </a>
+                {% endif %}
               {%- endfor -%}
             </div>
           {% endif %}

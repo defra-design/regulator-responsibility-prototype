@@ -236,6 +236,13 @@ function registerDashboardRoutes (router) {
       delete req.session.data['v2-action-taskType']
     }
 
+    // Check for remove banner session flag
+    var removeBanner = null
+    if (req.session.data && req.session.data['v2-remove-banner']) {
+      removeBanner = req.session.data['v2-remove-banner']
+      delete req.session.data['v2-remove-banner']
+    }
+
     // Format submission dates for display
     for (var i = 0; i < orgTasks.length; i++) {
       var task = orgTasks[i]
@@ -297,17 +304,26 @@ function registerDashboardRoutes (router) {
     }
     // Collect unique accepted persons for this org (deduplicate by person id)
     // Only accepted persons appear in the People section; pending ones show as tasks
+    var removedPersons = req.session.data['v2-removed-persons'] || []
     var seenPersonIds = {}
     var orgPersons = []
     for (var p = 0; p < submissions.length; p++) {
       if (submissions[p].orgId === orgId && Array.isArray(submissions[p].persons)) {
         for (var q = 0; q < submissions[p].persons.length; q++) {
           var person = submissions[p].persons[q]
-          if (person.id && !seenPersonIds[person.id] && person.applicationStatus === 'Accepted') {
+          if (person.id && !seenPersonIds[person.id] && person.applicationStatus === 'Accepted' && removedPersons.indexOf(person.id) === -1) {
             seenPersonIds[person.id] = true
             orgPersons.push(person)
           }
         }
+      }
+    }
+
+    // Count accepted approved persons (for conditional Remove button)
+    var approvedPersonCount = 0
+    for (var r = 0; r < orgPersons.length; r++) {
+      if (orgPersons[r].type === 'Approved person') {
+        approvedPersonCount++
       }
     }
 
@@ -325,8 +341,10 @@ function registerDashboardRoutes (router) {
       submissionsByRef: submissionsByRef,
       personsByTaskKey: personsByTaskKey,
       orgPersons: orgPersons,
+      approvedPersonCount: approvedPersonCount,
       taskCount: orgTasks.length,
       actionBanner: actionBanner,
+      removeBanner: removeBanner,
       activeTab: req.query.tab || null
     })
   })

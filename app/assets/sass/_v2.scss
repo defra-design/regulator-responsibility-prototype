@@ -11,7 +11,12 @@
 
   .v2-search-box {
     border: none;
-    padding: 0;
+    padding: govuk-spacing(4);
+    background-color: govuk-colour("light-grey");
+
+    .govuk-form-group {
+      margin-bottom: 0;
+    }
 
     &__inline {
       display: flex;
@@ -141,14 +146,16 @@
     &__stat {
       flex: 1;
       padding: 24px govuk-spacing(4);
-      border: 1px solid govuk-colour("mid-grey");
+      background-color: #e8f0fe;
       text-align: center;
-      text-decoration: none;
       cursor: pointer;
 
       &:hover {
-        border-color: govuk-colour("blue");
-        background-color: #e8f0fe;
+        .v2-dashboard-summary__label {
+          text-decoration: underline;
+          text-decoration-thickness: max(3px, .1875rem, .12em);
+          text-underline-offset: .1578em;
+        }
       }
 
       &:focus {
@@ -168,7 +175,6 @@
     &__label {
       display: block;
       @include govuk-font($size: 19);
-      color: $govuk-secondary-text-colour;
     }
   }
 }
