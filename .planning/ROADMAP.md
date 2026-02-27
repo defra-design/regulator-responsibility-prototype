@@ -137,19 +137,17 @@ Plans:
 **Plans**: TBD
 
 ### Phase 10: v1.0 Integration Fixes
-**Goal**: Three integration bugs identified by the v1.0 milestone audit are fixed: allocation seeding works on fresh sessions, action audit trail reflects the logged-in user, and SLA colour tags appear on dashboard and org view task tables
+**Goal**: Two integration bugs identified by the v1.0 milestone audit are fixed: allocation seeding works on fresh sessions and action audit trail reflects the logged-in user
 **Depends on**: Phase 6
-**Requirements**: ALLOC-01, TASK-02, DASH-03
+**Requirements**: ALLOC-01, TASK-02
 **Gap Closure:** Closes gaps from v1.0-MILESTONE-AUDIT.md
 **Success Criteria** (what must be TRUE):
   1. On a fresh session, the caseworker dashboard shows pre-allocated tasks in "My tasks" (initSeedAllocations called)
   2. After completing an action, the actionedBy field in the submission record reflects the currently logged-in user's name (not hardcoded 'Caseworker')
-  3. Dashboard and org view task tables display colour-coded SLA tags (red/yellow/blue) matching the priority tier computed by case-management.js
-**Plans**: 2 plans
+**Plans**: 1 plan
 
 Plans:
 - [ ] 10-01-PLAN.md — Wire initSeedAllocations on fresh session, pass currentUser to setActionFlags for actionedBy
-- [ ] 10-02-PLAN.md — Add SLA colour tags to dashboard task tables and org view summary lists
 
 ## Progress
 
