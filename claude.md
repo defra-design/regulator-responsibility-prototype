@@ -699,6 +699,18 @@ These defaults reflect established preferences. Follow them unless the user expl
 
 ---
 
+## Quality agents
+
+After completing work that touches relevant files, proactively run the appropriate quality agent to catch issues early:
+
+- **design-reviewer** — Run after creating or modifying `.njk` template files. Checks GOV.UK Design System compliance, accessibility, component usage, and project conventions.
+- **data-auditor** — Run after modifying JSON data files (`submissions.json`, `team-config.json`, etc.) or adding new submission records. Checks structural consistency, required fields, and format correctness.
+- **route-checker** — Run after adding or modifying Express route files in `app/routes/`. Checks POST/redirect pattern, session management, separation of concerns, and cleanup routes.
+
+These agents live in `.claude/agents/` and use the `haiku` model for fast, cheap audits. Spawn them in the background where possible so they don't block ongoing work.
+
+---
+
 ## Reminders
 
 - **Never commit sensitive data** to the repository
