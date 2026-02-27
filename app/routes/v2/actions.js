@@ -95,7 +95,7 @@ var TASK_TYPE_SUBMISSION_LABELS = {
   'org-details': 'Organisation details'
 }
 
-function setActionFlags (req, ref, actionType, task, taskType) {
+function setActionFlags (req, ref, actionType, task, taskType, currentUser) {
   req.session.data['v2-action-ref'] = ref
   req.session.data['v2-action-type'] = actionType
   req.session.data['v2-action-orgName'] = task.orgName
@@ -131,8 +131,6 @@ function setActionFlags (req, ref, actionType, task, taskType) {
   var submissions = loadSubmissions('v2')
   var originalSub = submissions.find(function (s) { return s.refNumber === ref })
 
-  var currentUser = req.session.data['current-user'] || {}
-
   var actionedSubmission = {
     id: 'session-' + taskKey.replace(/:/g, '-'),
     type: TASK_TYPE_SUBMISSION_LABELS[taskType] || taskType,
@@ -145,7 +143,7 @@ function setActionFlags (req, ref, actionType, task, taskType) {
     status: ACTION_TO_STATUS[actionType] || actionType,
     submittedBy: (originalSub && originalSub.submittedBy) || task.personName || 'Not provided',
     accountRole: (originalSub && originalSub.accountRole) || 'Not provided',
-    actionedBy: currentUser.userName || 'Caseworker',
+    actionedBy: (currentUser && currentUser.userName) || 'Caseworker',
     notes: actionType === 'rejected' ? (req.body.rejectionReason || '') : '',
     orgId: task.orgId
   }
@@ -239,7 +237,7 @@ function registerActionRoutes (router) {
       var task = findTask(ref, taskType, personId)
       if (!task) return res.redirect('/v2/dashboard')
 
-      setActionFlags(req, ref, 'approved', task, taskType)
+      setActionFlags(req, ref, 'approved', task, taskType, res.locals.currentUser)
       res.redirect(redirectUrl(from, orgId || task.orgId))
     })
 
@@ -258,7 +256,7 @@ function registerActionRoutes (router) {
         req.session.data['v2-last-rejection-reason'] = req.body.rejectionReason
       }
 
-      setActionFlags(req, ref, 'rejected', task, taskType)
+      setActionFlags(req, ref, 'rejected', task, taskType, res.locals.currentUser)
       res.redirect(redirectUrl(from, orgId || task.orgId))
     })
 
@@ -277,7 +275,7 @@ function registerActionRoutes (router) {
         req.session.data['v2-last-query-message'] = req.body.queryMessage
       }
 
-      setActionFlags(req, ref, 'queried', task, taskType)
+      setActionFlags(req, ref, 'queried', task, taskType, res.locals.currentUser)
       res.redirect(redirectUrl(from, orgId || task.orgId))
     })
   })
