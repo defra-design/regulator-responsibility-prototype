@@ -51,6 +51,30 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 - [x] **RBAC-07**: Team Lead has a separate management view with task allocation and team workload distribution
 - [x] **RBAC-08**: Users without a role selection are redirected to the role selector landing page
 
+### Companies House API
+
+- [ ] **CHAPI-01**: System can look up a company profile from Companies House using the company registration number
+- [ ] **CHAPI-02**: System can fetch the list of current officers for a company from Companies House
+- [ ] **CHAPI-03**: API key is managed via environment variable and never committed to the repository
+- [ ] **CHAPI-04**: System handles API errors gracefully (timeout, unavailable, invalid company number) without breaking the workflow
+
+### Validation Logic
+
+- [ ] **CHVAL-01**: System can match a submitted person name against Companies House officer names despite format differences ("Forename Surname" vs "SURNAME, Forename")
+- [ ] **CHVAL-02**: System can map submitted person roles to Companies House officer roles via a lookup table
+- [ ] **CHVAL-03**: System checks whether the company is active (not dissolved/liquidated) on Companies House
+- [ ] **CHVAL-04**: System identifies partial matches where name matches but role differs and flags them as amber/warning state
+- [ ] **CHVAL-05**: Validation only runs for Approved person and Delegated person types (not Admin or Basic users)
+
+### Validation UI
+
+- [ ] **CHUI-01**: Regulator sees a success confirmation ("Details match Companies House") with expandable details when person data matches
+- [ ] **CHUI-02**: Regulator sees a warning banner with side-by-side comparison of submitted vs Companies House data when a mismatch is found
+- [ ] **CHUI-03**: Regulator sees the full list of current Companies House officers for the company when a mismatch is found
+- [ ] **CHUI-04**: Regulator sees a warning when the company is shown as dissolved or inactive on Companies House
+- [ ] **CHUI-05**: Validation results appear on the approved person detail page within the existing review workflow
+- [ ] **CHUI-06**: Validation results appear when reviewing add-person requests within the existing workflow
+
 ## v2 Requirements
 
 Deferred to future iteration. Tracked but not in current roadmap.
@@ -68,6 +92,12 @@ Deferred to future iteration. Tracked but not in current roadmap.
 
 - **RPT-01**: Admin can see team workload distribution across members
 
+### Validation Enhancements
+
+- **CHUI-07**: Dashboard task cards show validation status indicator (green tick/amber warning) for approved person tasks
+- **CHUI-08**: Validation timestamp shows when Companies House data was last fetched
+- **CHVAL-06**: Match confidence indicator shows whether match is exact or fuzzy
+
 ## Out of Scope
 
 Explicitly excluded. Documented to prevent scope creep.
@@ -81,6 +111,11 @@ Explicitly excluded. Documented to prevent scope creep.
 | Dashboard customisation / saved views | Production feature, not prototype hypothesis. |
 | Real authentication or login | Prototype uses session data. Simulated user switching for allocation. |
 | Inline quick actions from dashboard | Risky for decision quality -- users may need full detail context. |
+| Auto-reject on Companies House mismatch | Regulator retains final decision authority -- automation supports, doesn't replace |
+| Companies House validation for person removal | Removal reduces access, doesn't grant it -- no external verification needed |
+| Validation for Admin/Basic user types | Operational roles not on CH register -- would produce 100% false negatives |
+| Date of birth matching | CH only has month/year, submissions don't include DOB at all |
+| Historical/resigned officer search | Production concern, not prototype hypothesis |
 
 ## Traceability
 
