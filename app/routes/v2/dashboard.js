@@ -14,7 +14,7 @@ const path = require('path')
 const { loadSubmissions } = require('../../data/data-loader')
 const { buildTaskList, groupTasksByOrg } = require('../../lib/case-management')
 const { filterTasksForTeam } = require('../../lib/rbac')
-const { allocationKey, getAllocation, getMemberIdForUser, getMemberWorkload, setAllocation, removeAllocation } = require('../../lib/allocation')
+const { allocationKey, getAllocation, getMemberIdForUser, getMemberWorkload, setAllocation, removeAllocation, initSeedAllocations } = require('../../lib/allocation')
 const teamConfig = require('../../data/team-config.json')
 const previousSubmissionsData = require('../../data/previous-submissions.json')
 
@@ -146,9 +146,12 @@ function registerDashboardRoutes (router) {
     var myTypeCounts = {}
 
     if (currentUser && currentUser.role === 'caseworker') {
-      // Initialise allocations as empty object on first visit (team lead distributes work)
+      // Seed allocations on first visit so caseworker workqueue is pre-populated
       if (req.session.data['v2-allocations'] === undefined) {
-        req.session.data['v2-allocations'] = {}
+        var teamCaseworkers = (teamConfig.teams[currentUser.team]
+          && teamConfig.teams[currentUser.team].members
+          && teamConfig.teams[currentUser.team].members['caseworker']) || []
+        initSeedAllocations(req.session.data, pendingTasks, teamCaseworkers)
       }
 
       var memberId = currentUser.memberId
