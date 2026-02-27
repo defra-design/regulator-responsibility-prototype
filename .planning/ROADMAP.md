@@ -92,7 +92,7 @@ Plans:
 **Milestone Goal:** Automate cross-referencing of approved/delegated person data against the Companies House API during review, reducing manual work and increasing compliance confidence while keeping the regulator as final decision-maker.
 
 - [x] **Phase 7: API Client and Environment** - Companies House API client with auth, caching, error handling, and company number normalisation (2 plans) (completed 2026-02-27)
-- [ ] **Phase 8: Validation Logic** - Name matching, role mapping, company status checks, and partial match detection as pure functions
+- [x] **Phase 8: Validation Logic** - Name matching, role mapping, company status checks, and partial match detection as pure functions (completed 2026-02-27)
 - [ ] **Phase 9: Route Integration and Validation UI** - Wire validation into review workflow with match/mismatch/unavailable UI states
 
 ## Phase Details
@@ -126,7 +126,7 @@ Plans:
 
 Plans:
 - [x] 08-00-PLAN.md — Test scaffold for person-validator (TDD RED phase)
-- [ ] 08-01-PLAN.md — Person validation module: name matching, role mapping, company status, partial match detection
+- [x] 08-01-PLAN.md — Person validation module: name matching, role mapping, company status, partial match detection
 
 ### Phase 9: Route Integration and Validation UI
 **Goal**: Regulators see Companies House validation results inline during their existing review workflow, with clear visual distinction between match, mismatch, and unavailable states
@@ -167,6 +167,6 @@ Phases execute in numeric order: 7 > 8 > 9 (Phase 10 is independent v1.0 gap clo
 | 5. Allocation | v1.0 | 3/3 | Complete | 2026-02-25 |
 | 6. RBAC | v1.0 | 2/2 | Complete | 2026-02-25 |
 | 7. API Client and Environment | v1.1 | 2/2 | Complete | 2026-02-27 |
-| 8. Validation Logic | v1.1 | 1/2 | In progress | - |
+| 8. Validation Logic | v1.1 | 2/2 | Complete | 2026-02-27 |
 | 9. Route Integration and Validation UI | v1.1 | 0/TBD | Not started | - |
 | 10. v1.0 Integration Fixes | 1/1 | Complete    | 2026-02-27 | - |
