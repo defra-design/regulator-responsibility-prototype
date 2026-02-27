@@ -145,7 +145,11 @@ Plans:
   1. On a fresh session, the caseworker dashboard shows pre-allocated tasks in "My tasks" (initSeedAllocations called)
   2. After completing an action, the actionedBy field in the submission record reflects the currently logged-in user's name (not hardcoded 'Caseworker')
   3. Dashboard and org view task tables display colour-coded SLA tags (red/yellow/blue) matching the priority tier computed by case-management.js
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 10-01-PLAN.md — Wire initSeedAllocations on fresh session, pass currentUser to setActionFlags for actionedBy
+- [ ] 10-02-PLAN.md — Add SLA colour tags to dashboard task tables and org view summary lists
 
 ## Progress
 
@@ -163,4 +167,4 @@ Phases execute in numeric order: 7 > 8 > 9 (Phase 10 is independent v1.0 gap clo
 | 7. API Client and Environment | v1.1 | 2/2 | Complete | 2026-02-27 |
 | 8. Validation Logic | v1.1 | 0/TBD | Not started | - |
 | 9. Route Integration and Validation UI | v1.1 | 0/TBD | Not started | - |
-| 10. v1.0 Integration Fixes | v1.0 | 0/TBD | Not started | - |
+| 10. v1.0 Integration Fixes | v1.0 | 0/2 | Not started | - |
