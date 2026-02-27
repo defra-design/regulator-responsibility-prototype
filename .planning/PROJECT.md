@@ -12,7 +12,7 @@ Regulators can see everything they need to do, in priority order, and complete t
 
 ### Validated
 
-<!-- Existing v1 capabilities that work and are carried forward conceptually -->
+<!-- Shipped and confirmed valuable -->
 
 - ✓ Registration submission review, grant and refuse — v1
 - ✓ Packaging data submission review, accept and reject — v1
@@ -20,16 +20,22 @@ Regulators can see everything they need to do, in priority order, and complete t
 - ✓ Organisation details submission review, accept and reject — v1
 - ✓ Filtering and searching submissions — v1
 - ✓ Organisation and approved person management (search, remove, invite) — v1
+- ✓ Task-based dashboard with priority ordering and SLA indicators — v1.0
+- ✓ Organisation-centric view with tabs and cross-type search — v1.0
+- ✓ Simplified review workflows with fewer clicks — v1.0
+- ✓ Full end-to-end journey: dashboard → task → action → update — v1.0
+- ✓ Personal workqueues, task allocation, and auto-distribute — v1.0
+- ✓ RBAC: team/role-based filtering, team lead management view — v1.0
 
 ### Active
 
-<!-- New capabilities for v2 case management prototype -->
+<!-- v1.1 — Companies House Validation -->
 
-- [ ] Task-based dashboard showing grouped cards by type with counts and priority indicators
-- [ ] Priority ordering based on submission age / SLA proximity
-- [ ] Organisation-centric view showing all pending tasks for a single org on one page
-- [ ] Simplified review workflows with fewer clicks to grant/refuse/accept/reject
-- [ ] Full end-to-end journey: arrive at dashboard, pick task, complete it, see update
+- [ ] Automated Companies House validation for approved/delegated person reviews
+- [ ] Automated Companies House validation for add person requests
+- [ ] Match confirmation UI (simple success message with expandable details)
+- [ ] Mismatch warning UI (warning banner with side-by-side comparison)
+- [ ] Company registration number added to submission data for reliable lookup
 
 ### Out of Scope
 
@@ -37,20 +43,32 @@ Regulators can see everything they need to do, in priority order, and complete t
 - Real authentication or login — prototype uses session data only
 - Notifications or alerts — focus is on the dashboard and task flow
 - Reporting or analytics dashboards — this is about task completion, not oversight
-- Changes to the data model beyond what's needed for priority/SLA — use existing submissions.json structure
+- Companies House validation for person removal requests — removal doesn't need external verification
+- Auto-reject on mismatch — regulator always makes the final decision
+
+## Current Milestone: v1.1 Companies House Validation
+
+**Goal:** Automate cross-referencing of approved/delegated person data against the Companies House API, reducing manual work and increasing compliance.
+
+**Target features:**
+- Real Companies House API integration (company number lookup, officer search)
+- Automated validation on existing approved person reviews and add person requests
+- Match: simple confirmation with expandable details
+- Mismatch: warning banner with side-by-side comparison of submitted vs Companies House data
+- Regulator retains final decision authority (no auto-reject)
 
 ## Context
 
-- **Existing codebase:** GOV.UK Prototype Kit v13 with baseline and v1 versions. v1 has working workflows for registration, packaging data, approved persons, organisation details, and org/person management.
+- **Existing codebase:** GOV.UK Prototype Kit v13 with baseline, v1, and v2 versions. v2 has a fully working case management dashboard with priority ordering, org views, task actions, allocation, and RBAC.
 - **Architecture:** Versioned routes and views. Each version has its own folder under `app/views/{version}/` and `app/routes/{version}/`. Shared data in `app/data/submissions.json`. Shared logic in `app/lib/` and `app/utils/`.
-- **Problem being solved:** Current v1 regulator index page is a flat list of links to separate workflows. Users can't see what needs doing first, can't see the full picture for one organisation, and have to navigate too many pages to complete simple tasks.
+- **Problem being solved:** Regulators currently validate approved/delegated person data manually by cross-referencing Companies House. This is slow, error-prone, and doesn't scale.
 - **User groups:** Information management staff, data analysts, compliance officers at UK regulator agencies.
-- **This work lives in v2:** New version folder (`app/views/v2/`, `app/routes/v2/`) to keep it separate from v1. Experimental prototype — doesn't need production patterns.
+- **This work lives in v2:** Continues in the existing v2 version folder. Extends the approved person detail pages and adds a new Companies House integration layer.
 
 ## Constraints
 
 - **Tech stack**: GOV.UK Prototype Kit v13, Nunjucks, Express, GOV.UK Frontend v5 — no changes to the stack
-- **Data**: Use existing `submissions.json` structure. Add fields for priority/SLA if needed, but don't restructure
+- **Data**: Use existing `submissions.json` structure. Add company registration number field for Companies House lookup
 - **Versioning**: All new work in `v2/` folder. Do not modify v1 files
 - **Scope**: Prototype for user research, not production code. Keep it simple and testable
 
@@ -58,11 +76,14 @@ Regulators can see everything they need to do, in priority order, and complete t
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Case management over task lists | Current flat link list prevents prioritisation and cross-task visibility | — Pending |
-| Age/SLA-based priority | Simpler than manual assignment, testable hypothesis about what regulators need | — Pending |
-| Single org page (not tabbed) | Users want to see everything for an org at once without switching tabs | — Pending |
-| Simplify detail pages | Too many clicks in v1 to complete a task — reduce steps | — Pending |
-| New v2 version folder | Keep experimental work separate from validated v1 prototype | — Pending |
+| Case management over task lists | Current flat link list prevents prioritisation and cross-task visibility | ✓ Good |
+| Age/SLA-based priority | Simpler than manual assignment, testable hypothesis about what regulators need | ✓ Good |
+| Single org page (not tabbed) | Users want to see everything for an org at once without switching tabs | ✓ Good |
+| Simplify detail pages | Too many clicks in v1 to complete a task — reduce steps | ✓ Good |
+| New v2 version folder | Keep experimental work separate from validated v1 prototype | ✓ Good |
+| Real Companies House API | Free public API, more realistic than stubbed data for user research | — Pending |
+| Company number for lookup | More reliable than name search — exact match on company number | — Pending |
+| Flag mismatches, don't auto-reject | Regulator retains decision authority — automation supports, doesn't replace | — Pending |
 
 ---
-*Last updated: 2026-02-23 after initialization*
+*Last updated: 2026-02-27 after milestone v1.1 started*
