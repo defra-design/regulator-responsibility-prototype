@@ -2,11 +2,11 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Companies House Validation
-status: in-progress
-last_updated: "2026-02-27T22:20:46Z"
+status: unknown
+last_updated: "2026-02-27T22:24:44.180Z"
 progress:
-  total_phases: 8
-  completed_phases: 8
+  total_phases: 9
+  completed_phases: 9
   total_plans: 18
   completed_plans: 18
 ---
