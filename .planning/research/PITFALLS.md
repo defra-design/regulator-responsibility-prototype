@@ -1,220 +1,302 @@
 # Domain Pitfalls
 
-**Domain:** Case management dashboard for GOV.UK regulator prototype (pEPR)
-**Researched:** 2026-02-23
-**Overall confidence:** MEDIUM (based on codebase analysis + GOV.UK design system knowledge; web search unavailable for external validation)
+**Domain:** Companies House API integration for GOV.UK regulator prototype (pEPR v1.1)
+**Researched:** 2026-02-27
+**Overall confidence:** MEDIUM (based on Companies House API documentation knowledge, GOV.UK service patterns, and codebase analysis; web search unavailable for real-time verification of current rate limits)
 
 ## Critical Pitfalls
 
-Mistakes that cause rewrites or fundamentally break the user research sessions.
+Mistakes that cause rewrites, break user research sessions, or produce misleading validation results.
 
-### Pitfall 1: Flat Data Model Pretending to Be Relational
+### Pitfall 1: Name Matching That Produces False Mismatches
 
-**What goes wrong:** The existing `submissions.json` stores each organisation as a flat object with nested arrays (`largeProducerSubmissions`, `smallProducerSubmissions`, `persons`). Building a dashboard that aggregates tasks across these nested structures without a proper indexing/lookup layer leads to increasingly tangled Nunjucks templates full of nested loops and brittle `find()` chains. Every new view (by priority, by org, by type) requires re-traversing the same data differently.
+**What goes wrong:** The prototype compares person names from submission data against Companies House officer records using simple string equality. This produces false mismatches constantly because:
+- Companies House stores names in uppercase: "GRAHAM KING" vs submitted "Graham King"
+- Middle names may or may not be included: "Graham A King" vs "Graham King"
+- Name ordering varies: Companies House returns surname and forenames as separate fields, not a single full name
+- Titles and suffixes differ: "Mr Graham King" vs "Graham King", "Graham King OBE" vs "Graham King"
+- Maiden/former names appear in some records
+- Companies House uses the name at time of appointment -- people change names
 
-**Why it happens:** The v1 data model was designed for separate list pages -- each workflow (registration, packaging data, approved persons) queries a different slice of the same objects. A dashboard needs cross-cutting views that the flat structure was never designed for.
+**Why it happens:** Developers default to exact string matching because it is simple. The Companies House officer search endpoint returns `name` as a formatted string (typically "SURNAME, Forename") and also provides `surname` and `forename` separately in some response contexts. The format difference is easy to miss in initial testing.
 
-**Consequences:** Templates become unreadable. Route files balloon with data transformation logic that belongs in a utility layer. Priority sorting requires parsing date strings ("15 Nov 2025") that aren't machine-sortable. Session state mutations become unpredictable when the same submission appears in multiple dashboard sections.
+**Consequences:** Every single person validation shows a "mismatch" warning during user research, even when the person genuinely is a director. Regulators lose trust in the tool immediately. The user research session tests "how do users respond to constant false warnings" rather than "does automated validation help".
 
 **Prevention:**
-- Build a `dashboard-data.js` utility in `app/lib/` that transforms `submissions.json` into dashboard-ready structures at load time -- a flat array of "tasks" with normalised fields (`taskType`, `orgId`, `orgName`, `submittedDate` as ISO string, `daysOld`, `priorityLevel`)
-- Never transform data in Nunjucks templates -- do all aggregation and sorting in routes/lib, pass pre-computed arrays to templates
-- Add a `parseDateToISO()` utility immediately -- the existing "15 Nov 2025" format cannot be sorted correctly without conversion
+- Normalise before comparing: lowercase, trim whitespace, remove titles (Mr/Mrs/Ms/Dr/Prof), remove suffixes (OBE, CBE, MBE, Jr, Sr)
+- Compare surname separately from forenames -- Companies House provides these as distinct fields in the officer detail response
+- Use fuzzy/contains matching, not exact equality: check whether the submitted surname appears in the Companies House name field and vice versa
+- Build a `normalisePersonName(name)` utility in `app/lib/companies-house.js` that strips titles, lowercases, and trims
+- Display the raw Companies House name alongside the submitted name in the comparison UI so the regulator can see exactly what differs
+- Accept partial matches as "likely match" (green with details) rather than binary match/mismatch
 
-**Detection:** Warning signs include: Nunjucks templates with more than one level of `{% for %}` nesting; route handlers longer than 30 lines of data manipulation; dates being compared as strings.
+**Detection:** If your comparison logic is `submittedName === chName`, this pitfall is active. Test with at least 5 real company numbers on the live API before user research.
 
-**Phase:** Must be addressed in Phase 1 (data layer) before any dashboard views are built.
+**Phase:** Must be addressed in the validation logic phase, before any UI work. Get the matching algorithm right first.
 
 ---
 
-### Pitfall 2: Dashboard That Shows Everything, Prioritises Nothing
+### Pitfall 2: Treating the Companies House API as Always Available
 
-**What goes wrong:** The dashboard becomes a wall of cards/rows showing all tasks across all types with no visual hierarchy. Users cannot tell what needs attention first. Priority indicators are added as coloured tags but the actual ordering remains alphabetical or by submission date, not by urgency. During user research, participants say "I don't know where to start" -- which is the exact problem v1 already has.
+**What goes wrong:** The prototype makes synchronous API calls when loading the person detail page. When the Companies House API is slow (common -- response times of 2-5 seconds are normal) or down (happens during maintenance windows), the page either hangs, shows an Express error, or crashes the prototype entirely.
 
-**Why it happens:** Designers add priority labels (red/amber/green tags) but forget that priority must drive the sort order, grouping, and information density. A "High priority" tag on the 15th item in a list is functionally invisible.
+**Why it happens:** In development, the API responds quickly and reliably. No error handling is added because "it works on my machine." The Companies House API does not have a published SLA for the free public data API, and it has periodic maintenance windows that are not always announced far in advance.
 
-**Consequences:** The prototype fails to test its core hypothesis -- that age/SLA-based prioritisation improves regulator efficiency. User research produces no useful signal because the dashboard doesn't actually behave differently from a filtered list.
+**Consequences:** During a user research session, the API goes slow or unresponsive. The prototype breaks. The session is wasted. Or worse: the prototype silently fails and shows no validation data, confusing both the facilitator and participant.
 
 **Prevention:**
-- Sort tasks by priority first, then by age within each priority level -- never alphabetically or by submission date alone
-- Group cards by priority band (Overdue / Due soon / On track) with clear visual separation using `govuk-heading-m` group headings, not just tag colours
-- Show counts per group so users can see the shape of their workload at a glance ("3 overdue, 12 due this week, 45 on track")
-- Limit what's visible on first load -- show overdue and due-soon items; put on-track items behind a "Show all" or separate tab
+- Set explicit HTTP timeouts on all API calls: 5 seconds maximum. Use `AbortController` with `setTimeout` if using `fetch`, or `timeout` option if using `node-fetch`/`axios`
+- Build a graceful degradation path: if the API call fails or times out, render the page WITHOUT validation data and show a clear "Companies House check unavailable" message using `govukInsetText`
+- Cache successful API responses in session (`req.session.data['v2-ch-cache-' + companyNumber]`) so repeat views of the same organisation do not re-call the API
+- Consider pre-fetching: call the API when the task list loads (in the background) rather than when the user clicks into the detail page
+- For user research resilience, prepare a fallback: pre-populate session cache with expected API responses for the test organisations, so if the API is down, the prototype still works
 
-**Detection:** If the dashboard has a single flat list of cards with no groupings, this pitfall is active. If priority is only expressed through tag colour, this pitfall is active.
+**Detection:** If there is no `try/catch` or `.catch()` around every API call, this pitfall is active. If there is no timeout set, this pitfall is active.
 
-**Phase:** Phase 2 (dashboard views). The data layer from Phase 1 must produce priority groupings, not just priority values.
+**Phase:** Must be addressed in the API integration layer phase, before building any UI that depends on API data.
 
 ---
 
-### Pitfall 3: Organisation View That Duplicates Rather Than Aggregates
+### Pitfall 3: Rate Limiting Causing Prototype Failures During Research
 
-**What goes wrong:** The "organisation-centric view" ends up being a page with separate sections that each look like miniature versions of the existing v1 list pages -- a registration table, a packaging data table, an approved persons table -- all under one org heading. Users still have to mentally aggregate across sections. It's the v1 index page reorganised by org rather than a genuinely unified view.
+**What goes wrong:** The Companies House REST API enforces rate limits on the free API key. The documented limit is 600 requests per 5 minutes per API key. In a prototype with realistic data (60+ organisations, each needing at least 2 API calls -- company profile + officer list), loading the dashboard or multiple detail pages in quick succession exhausts the rate limit. The API returns HTTP 429 and the prototype breaks.
 
-**Why it happens:** The existing v1 architecture has completely separate routes and templates for each task type. The path of least resistance is to include those same templates/partials on one page. But this produces a page that's long, repetitive, and fails to surface relationships between tasks (e.g., "this org's registration is pending AND their approved person was rejected -- these are related").
+**Why it happens:** Developers test with one or two companies and never hit the limit. During user research, the facilitator clicks through multiple organisations rapidly, or reloads pages, or multiple sessions run simultaneously with the same API key.
 
-**Consequences:** User research shows no improvement over v1. The org page is too long for users to scan. Related tasks that should inform each other are visually separated.
+**Consequences:** The prototype stops showing Companies House data mid-session. 429 errors appear. If not handled, Express crashes or shows raw error pages.
 
 **Prevention:**
-- Design the org view as a single unified task list (one `govukSummaryList` or card list) where each row is a task regardless of type, sorted by priority
-- Use task type as a secondary label (tag), not as a grouping mechanism
-- Surface cross-task signals explicitly: "2 tasks pending for this organisation" with a combined status summary at the top
-- Keep the org page to one screen height for the common case (3-5 tasks per org)
+- Cache aggressively: store API responses in session or in-memory (a simple object in the route module). Company officer data does not change minute-to-minute -- cache for the entire session lifetime
+- Never call the API on every page load. Check cache first: `if (req.session.data['v2-ch-' + companyNumber]) return cached`
+- Do NOT call the API from the dashboard or list views. Only call when the user drills into a specific person's detail page
+- If rate limited (429 response), show a clear "too many requests" message and use cached data if available, or show "unavailable" state
+- Register a dedicated API key for the prototype at `https://developer.company-information.service.gov.uk/` -- do not share keys across projects
+- For user research: pre-warm the cache by hitting the API for all test organisations before the session starts
 
-**Detection:** If the org page has more than 2 horizontal rules or section headings, it's probably duplicating rather than aggregating.
+**Detection:** If API calls happen on list/dashboard pages, this pitfall is active. If there is no caching layer, this pitfall is active. If the 429 status code is not explicitly handled, this pitfall is active.
 
-**Phase:** Phase 3 (organisation view). Requires the unified task data model from Phase 1.
+**Phase:** API integration layer phase. Caching architecture must be designed before any API calls are made.
 
 ---
 
-### Pitfall 4: Session State Collisions Between Dashboard and Detail Views
+### Pitfall 4: Resigned Officers Showing as Mismatches
 
-**What goes wrong:** The v1 pattern of using session flags for temporary UI state (`justGrantedRef`, `justRefusedRef`, filter values) collides when the dashboard introduces new navigation paths. A user grants a registration from the dashboard, gets redirected to the detail page with a success banner, clicks "Back to dashboard", and now the dashboard's filter state has been silently modified by the detail page interaction. Or worse: two tasks for the same org get their session flags confused.
+**What goes wrong:** The Companies House officer list for a company includes ALL officers -- current and resigned. The prototype checks whether the submitted person appears in the officer list and reports a match. But the person resigned 3 years ago and is no longer a legitimate officer. Or conversely: the prototype finds the person in the list but they have a `resigned_on` date, triggering a mismatch warning when the person was actually a current officer at the time of submission.
 
-**Why it happens:** The Prototype Kit stores everything in a flat `req.session.data` namespace. v1 works because each workflow is isolated -- you enter registrations, do things, leave. A dashboard creates cross-cutting navigation paths where session keys from different workflows coexist and can interfere.
+**Why it happens:** The Companies House `/company/{number}/officers` endpoint returns both active and resigned officers by default. The `resigned_on` field is present on resigned officers but absent on active ones. Developers who don't check for this field treat all returned officers as current.
 
-**Consequences:** Banners appear on wrong pages. Filters reset unexpectedly. "Back" navigation shows stale data. Users during research sessions hit confusing states that waste research time.
+**Consequences:** A resigned director shows as "matched" -- the validation gives false confidence. Or a person who resigned after submitting their application shows as "mismatched" -- creating unnecessary work for the regulator.
 
 **Prevention:**
-- Namespace all v2 session keys with a prefix: `v2-dashboard-` for dashboard state, `v2-task-` for task interaction state
-- Clear task-specific session state when returning to dashboard, not when showing the detail page
-- Use query parameters instead of session for one-time display flags (e.g., `?granted=REF123`) -- parse on the detail page, show banner, no cleanup needed
-- Test the full loop: dashboard -> detail -> action -> detail (with banner) -> back to dashboard -> detail again (no banner)
+- Filter officers by status: only consider officers where `resigned_on` is absent or null as current officers
+- The API supports a `register_view=true` parameter that can filter to current appointments -- use it if available, but verify it works as expected
+- Display the officer's appointment date and resignation date (if any) in the comparison UI so the regulator can judge
+- For the "person was officer at time of submission but has since resigned" case: compare the submission date against `resigned_on` and flag appropriately ("Was officer at time of submission, since resigned")
+- Build officer filtering into the API utility layer, not in the template
 
-**Detection:** Any session key that doesn't have a `v2-` prefix is a collision risk. Any "back" navigation that shows unexpected banners or filter states.
+**Detection:** If the code does not check `resigned_on` when processing officer results, this pitfall is active. Test with a company that has resigned directors.
 
-**Phase:** Phase 1 (route architecture). Must be established before any v2 routes are written.
+**Phase:** Validation logic phase. Must be part of the officer matching algorithm.
 
 ---
 
-### Pitfall 5: Dates That Cannot Be Sorted or Calculated Against
+### Pitfall 5: Company Number Format Mismatches Causing Silent Lookup Failures
 
-**What goes wrong:** The existing data uses human-readable date strings ("15 Nov 2025") which cannot be sorted, compared, or used to calculate age/SLA proximity without parsing. Priority calculation requires knowing "how many days since submission" and "how many days until SLA deadline" -- neither is possible with the current date format.
+**What goes wrong:** Companies House numbers have specific formats: 8 digits for England/Wales companies (e.g., "08519077"), prefixed with "SC" for Scotland, "NI" for Northern Ireland, "OC" for LLPs. The submission data may store these with or without leading zeros, with or without the prefix. The API requires the exact format. A lookup for "8519077" (missing leading zero) returns a 404, and the prototype reports "company not found" even though it exists.
 
-**Why it happens:** In v1, dates are display-only. They appear in tables and detail pages but are never compared or calculated against. The format was chosen for readability, not computation.
+**Why it happens:** The existing `submissions.json` already has company numbers in mixed formats (e.g., "64794792" as 8 digits, "SC527979" with prefix, "OC644806" with prefix). If a user submits a registration with a company number entered without a leading zero, or if data is imported from another system that strips leading zeros, the lookup silently fails.
 
-**Consequences:** Priority sorting produces wrong results (string sort puts "9 Jan" after "15 Nov"). SLA calculations require fragile date parsing. Prototype shows incorrect priority ordering during user research, undermining the hypothesis being tested.
+**Consequences:** Valid companies appear as "not found." Regulators see a warning for a perfectly legitimate company. The validation feature actively hinders rather than helps.
 
 **Prevention:**
-- Add ISO date fields to submissions data (`submittedDateISO: "2025-11-15"`) alongside existing display dates -- do not replace the human-readable format as v1 depends on it
-- Build a `calculatePriority(submittedDateISO, taskType)` function in `app/lib/` that returns a priority object: `{ level: "overdue"|"due-soon"|"on-track", daysOld: 42, slaDaysRemaining: -5 }`
-- Define SLA thresholds per task type in a config object, not hardcoded in route logic
-- Use the data-loader to compute priority at load time, so templates and routes never do date arithmetic
+- Normalise company numbers before API calls: pad numeric-only numbers to 8 digits with leading zeros (`"8519077"` becomes `"08519077"`)
+- Preserve prefixes (SC, NI, OC, etc.) -- these are part of the company number, not decorative
+- Validate the format before calling the API: if the number does not match expected patterns, show "invalid company number format" rather than calling the API and getting a 404
+- Build a `normaliseCompanyNumber(number)` utility in the API layer
+- Store the normalised version back into session data so it is consistent across views
 
-**Detection:** Any code that calls `new Date("15 Nov 2025")` or tries to sort on the existing `date` field. Any priority display that doesn't match expected ordering.
+**Detection:** If there is no company number normalisation before the API call, this pitfall is active. Check the existing data: some entries have 8-digit numbers that may be missing leading zeros.
 
-**Phase:** Phase 1 (data layer). Blocks all priority features.
+**Phase:** API integration layer phase. Must be the first thing the API utility does before making any call.
+
+---
+
+### Pitfall 6: Exposing API Keys in Client-Side Code or Git
+
+**What goes wrong:** The Companies House API key is hardcoded in a route file or, worse, in a client-side JavaScript file. It gets committed to the Git repository. Since this is a GOV.UK Prototype Kit project that may be shared or deployed, the key is now public.
+
+**Why it happens:** The Prototype Kit is a rapid prototyping tool. Developers move fast. Environment variable configuration feels like overkill for a prototype. The key gets put directly in the code "just for now" and committed.
+
+**Consequences:** The API key is exposed. Companies House may revoke it. If the repo is public or shared broadly, anyone can use the key and exhaust the rate limit.
+
+**Prevention:**
+- Store the API key in a `.env` file at the project root (which is already in `.gitignore` for Prototype Kit projects)
+- Use `dotenv` package to load it: `require('dotenv').config()` and then `process.env.COMPANIES_HOUSE_API_KEY`
+- Add `.env` to `.gitignore` if not already present
+- Document the setup: developers need to create their own `.env` file with their own API key
+- Never pass the API key to the frontend -- all Companies House calls must happen in Express route handlers (server-side)
+- Add a check at startup: if the key is missing, log a clear warning but don't crash -- allow the prototype to run without Companies House features
+
+**Detection:** If `grep -r "COMPANIES_HOUSE" app/` returns results in `.js` files that contain an actual key value (not `process.env`), this pitfall is active.
+
+**Phase:** First thing to set up before writing any API integration code.
 
 ## Moderate Pitfalls
 
-### Pitfall 6: Overbuilt Dashboard That Cannot Be Changed Between Research Rounds
+### Pitfall 7: Trading Names vs Registered Names Causing Confusion
 
-**What goes wrong:** The dashboard is built with complex, tightly coupled templates that make it hard to change the layout, grouping, or information shown on cards between user research sessions. The designer runs a round of research, learns that users want different information on the cards, and it takes days to restructure because the template logic is tangled.
+**What goes wrong:** The submission data contains `orgName` which is the trading name the organisation uses. Companies House returns the registered company name, which is often different. "Acme Recycling Ltd" might be registered as "ACME RECYCLING SERVICES LIMITED." The prototype shows these side by side and the regulator cannot tell if they are the same company or not.
 
 **Prevention:**
-- Build dashboard cards as a single Nunjucks include (`includes/task-card.njk`) that accepts a flat task object -- changing what's displayed means editing one file
-- Keep card content minimal: org name, task type tag, submission date, priority indicator, action link. Resist adding detail fields to cards
-- Use the GOV.UK summary card pattern (`govukSummaryList` with card headings) rather than custom HTML -- it's designed for exactly this use case
-- Structure routes so swapping between card layout and table layout is a template change, not a data change
+- Do NOT match on company name. Use the company number for lookup -- this is the whole point of having `companiesHouseNumber` in the data. The company number is the reliable identifier
+- When displaying Companies House data, show both the registered name from Companies House AND the submitted trading name, clearly labelled ("Registered name" vs "Trading name / submitted name")
+- Do not flag a name difference as a mismatch -- it is expected and normal. Only flag person-level mismatches (officer not found, name differences on officers)
+- Consider showing the Companies House registered name as additional context rather than as a comparison point
 
-**Detection:** If changing what appears on a dashboard card requires editing more than 2 files, the coupling is too tight.
+**Detection:** If the UI shows company name comparison with match/mismatch indicators, this pitfall is active. Company name differences are normal, not warnings.
 
-**Phase:** Phase 2 (dashboard views). Architectural decision that affects iteration speed.
+**Phase:** UI design phase. The comparison layout must be designed to avoid this confusion.
 
 ---
 
-### Pitfall 7: Not Testing With Realistic Data Volumes
+### Pitfall 8: Multiple Appointments Causing Duplicate Matches
 
-**What goes wrong:** The prototype is built and tested with 5-10 submissions. During user research, the facilitator says "imagine there are 200 items here" but the participant can only see 8 neatly fitting on screen. The dashboard's value proposition (prioritisation, grouping) is invisible at small data volumes. Priority grouping with 2 items per group looks pointless.
+**What goes wrong:** A person may hold multiple roles at the same company (e.g., both Director and Secretary) or be an officer at multiple companies. The Companies House officer list returns one entry per appointment, not per person. Searching for "Graham King" may return 3 results for the same person with different roles. The prototype either shows 3 separate "match" results (confusing) or picks the first one arbitrarily.
 
 **Prevention:**
-- Populate `submissions.json` with at least 40-60 entries across different task types, statuses, and date ranges before user research
-- Include realistic distribution: mostly on-track (70%), some due-soon (20%), a few overdue (10%)
-- Include multiple tasks per organisation for the org-centric view to be meaningful (at least 5 orgs with 3+ tasks each)
-- Build a simple data generation script or manually duplicate/vary existing entries
+- When matching an officer, collect ALL appointments for that person at the company and display the most relevant one (active director appointment takes priority)
+- De-duplicate by person: if the same person name appears multiple times, group them and show the primary appointment with a note like "Also appointed as: Secretary"
+- Use the officer `links.self` field to identify unique officers (same link = same person, different appointment)
+- For the prototype, keep it simple: show the first active appointment that matches the person name, with a note showing how many total appointments they have
 
-**Detection:** If `submissions.json` has fewer than 30 entries, data volume is too low for meaningful dashboard testing.
+**Detection:** If officer results are displayed as a flat list without de-duplication, this pitfall is active. Test with a company where someone holds multiple roles.
 
-**Phase:** Phase 1 (data layer) for structure; Phase 2 (pre-research) for volume.
+**Phase:** Validation logic phase. Part of the officer matching algorithm.
 
 ---
 
-### Pitfall 8: Ignoring the "Back to Dashboard" Navigation Problem
+### Pitfall 9: Blocking the Express Event Loop with Synchronous API Calls
 
-**What goes wrong:** Users drill into a task detail page from the dashboard, complete an action (grant/refuse), and the back link takes them to `javascript:window.history.back()` which goes to the confirmation page, not the dashboard. Or the back link goes to the v1-style list page instead of the v2 dashboard. Navigation loops form.
+**What goes wrong:** The developer uses a synchronous HTTP library or `await` in a way that blocks the Express server while waiting for the Companies House API response. With a 2-5 second API response time, the entire prototype becomes unresponsive for all users during each API call.
 
 **Prevention:**
-- Never use `javascript:window.history.back()` for back links from detail pages reached via the dashboard -- always use explicit URLs
-- Pass a `returnTo` query parameter when navigating from dashboard to detail: `?ref=REF123&returnTo=dashboard`
-- After completing an action (grant/refuse), redirect to the detail page with success banner, and set that page's back link to the dashboard
-- Test the full navigation cycle: dashboard -> detail -> action confirmation -> detail (with banner) -> back to dashboard
+- Use `async/await` with `node-fetch` or the built-in `fetch` (available in Node 18+, which Prototype Kit v13 uses)
+- Make route handlers `async function` and `await` the API call -- this is non-blocking in Express
+- Never use synchronous HTTP libraries (like `sync-request`)
+- If multiple API calls are needed (company profile + officer list), use `Promise.all()` to run them in parallel rather than sequentially
+- Pattern:
+```javascript
+router.get('/person-details', async function (req, res) {
+  try {
+    const [company, officers] = await Promise.all([
+      fetchCompanyProfile(companyNumber),
+      fetchOfficerList(companyNumber)
+    ])
+    res.render('v2/approved-person/details', { company, officers })
+  } catch (err) {
+    res.render('v2/approved-person/details', { chUnavailable: true })
+  }
+})
+```
 
-**Detection:** Any back link using `window.history.back()` on a page reachable from multiple entry points (dashboard AND list page).
+**Detection:** If route handlers are not `async` or if HTTP calls are made without `await`/`.then()`, this pitfall is active.
 
-**Phase:** Phase 2 (dashboard views) and Phase 3 (action flows).
+**Phase:** API integration layer phase.
 
 ---
 
-### Pitfall 9: Custom CSS That Fights GOV.UK Frontend
+### Pitfall 10: Not Handling API Authentication Correctly
 
-**What goes wrong:** Dashboard layouts require card grids, priority colour coding, and information density that doesn't exist in standard GOV.UK components. The developer writes custom CSS that breaks responsive behaviour, conflicts with GOV.UK spacing scale, or introduces non-standard colour usage that confuses research participants about what's "real" GOV.UK.
+**What goes wrong:** The Companies House API uses HTTP Basic Authentication where the API key is the username and the password is empty. Developers unfamiliar with this pattern try to pass the key as a query parameter, a Bearer token, or a custom header. The API returns 401 and the developer thinks their key is invalid.
 
 **Prevention:**
-- Use GOV.UK grid classes (`govuk-grid-column-one-third`) for card layouts, not CSS grid or flexbox
-- Use only GOV.UK tag colours for priority: `govuk-tag--red` (overdue), `govuk-tag--yellow` (due soon), `govuk-tag--blue` (on track) -- these are established conventions
-- Wrap all v2 custom styles in `.v2 { }` scope in a `_v2.scss` file
-- Test at mobile viewport -- if cards stack badly, the custom CSS is fighting the grid
+- Companies House API authentication: set the `Authorization` header to `Basic ` + base64 encode of `API_KEY:` (note the colon after the key, with empty password)
+- In Node.js: `headers: { 'Authorization': 'Basic ' + Buffer.from(apiKey + ':').toString('base64') }`
+- Or use the `fetch` API with a URL like `https://API_KEY:@api.company-information.service.gov.uk/...` -- but the header approach is cleaner
+- Test authentication independently before building any integration: a simple `curl` with `-u API_KEY:` should return company data
+- The API key is obtained from `https://developer.company-information.service.gov.uk/` -- you need to register an application and create a REST API key (not a streaming key)
 
-**Detection:** Any CSS that uses `display: grid`, `display: flex`, or colour values not from the GOV.UK colour palette.
+**Detection:** If the code uses Bearer auth, query parameters, or any auth method other than HTTP Basic, this pitfall is active.
 
-**Phase:** Phase 2 (dashboard views). CSS decisions that are hard to undo later.
+**Phase:** API integration layer phase. First thing to verify when setting up the API client.
+
+---
+
+### Pitfall 11: Not Handling Dissolved or Inactive Companies
+
+**What goes wrong:** The Companies House company profile includes a `company_status` field that can be "active", "dissolved", "liquidation", "receivership", "converted-closed", etc. The prototype looks up the company, finds it, and proceeds to validate officers -- but the company was dissolved 2 years ago. Showing officer data for a dissolved company is misleading.
+
+**Prevention:**
+- Check `company_status` in the company profile response before proceeding to officer validation
+- If the company is dissolved or in liquidation, show a prominent warning: "This company is [status] as of [date]" using `govukWarningText`
+- Still show the officer data (regulators need to see it) but contextualise it: "Officers listed below were appointed when the company was active"
+- Consider making company status a top-level validation check that appears before person-level checks
+
+**Detection:** If the code does not check `company_status` from the company profile response, this pitfall is active.
+
+**Phase:** Validation logic phase. Should be the first check after retrieving company data.
 
 ## Minor Pitfalls
 
-### Pitfall 10: Count Badges That Don't Update After Actions
+### Pitfall 12: API Response Structure Changes Between Endpoints
 
-**What goes wrong:** The dashboard shows "Registration submissions (12)" but after granting one, the count still shows 12 because the session data hasn't actually changed the submission status in the underlying data array.
+**What goes wrong:** The Companies House API returns slightly different data structures for different endpoints. The company search endpoint returns results in a different format than the company profile endpoint. Officer search returns data structured differently from the officer list for a specific company. The developer builds parsing logic for one endpoint format and it breaks when used with another.
 
-**Prevention:** In the dashboard route, always recount from the current session data state, never cache counts. Accept that in a prototype, counts may be approximate -- document this for research facilitators.
+**Prevention:**
+- Use the company number lookup endpoint (`/company/{number}`) not the search endpoint (`/search/companies`) -- the lookup returns a single, well-structured response
+- Use the company officer list endpoint (`/company/{number}/officers`) not the officer search endpoint (`/search/officers`) -- searching by name is unreliable and returns global results
+- Build dedicated parsing functions for each endpoint response, not a generic parser
+- Document the expected response structure in code comments
 
-**Phase:** Phase 2 (dashboard views).
-
----
-
-### Pitfall 11: Filter State Leaking Between v1 and v2
-
-**What goes wrong:** v1 filter session keys (`registration-type`, `submission-status`) are the same keys that v2 might use, causing filters set in v1 to appear active in v2 or vice versa.
-
-**Prevention:** Prefix all v2 filter keys: `v2-registration-type`, `v2-submission-status`. Or use a nested object: `req.session.data.v2Filters = {}`.
-
-**Phase:** Phase 1 (route architecture).
+**Phase:** API integration layer phase.
 
 ---
 
-### Pitfall 12: Accessibility Gaps in Priority Indicators
+### Pitfall 13: Not Handling Pagination in Officer Results
 
-**What goes wrong:** Priority is conveyed only through colour (red/amber/green tags). Screen reader users and colour-blind users get no priority information. This is a WCAG 2.2 AA failure and will be flagged in any accessibility review.
+**What goes wrong:** The Companies House officer list endpoint paginates results. By default it returns up to 35 officers per page. For large companies with many current and former officers, the target person may be on page 2 or beyond. The prototype only checks the first page and reports "officer not found."
 
-**Prevention:** Always include text in priority tags ("Overdue", "Due soon", "On track") -- never colour-only. Use `govukTag` macro which handles this correctly. Add visually hidden text if additional context is needed: "Overdue -- submitted 42 days ago".
+**Prevention:**
+- Check the `total_results` and `items_per_page` fields in the response to determine if pagination is needed
+- For the prototype, 35 results per page is likely sufficient -- most pEPR organisations will not have 35+ officers. But handle the edge case: if `total_results > items_per_page`, fetch additional pages using the `start_index` parameter
+- Alternatively, accept the limitation and document it: "Validation checks the first 35 officers listed at Companies House. Large companies with many historical officers may require manual verification."
 
-**Phase:** Phase 2 (dashboard views). Must be correct from the start.
+**Phase:** API integration layer phase. Low priority but should be documented as a known limitation.
+
+---
+
+### Pitfall 14: Prototype Session Size Growing from Cached API Data
+
+**What goes wrong:** Each Companies House API response is cached in `req.session.data` to avoid repeat calls. With 60+ organisations in the prototype, each with a company profile (1-2KB) and officer list (5-20KB), the session grows to several megabytes. The Prototype Kit's default session store (in-memory) can handle this, but session serialisation slows down, and if using cookie-based sessions, it will exceed cookie size limits.
+
+**Prevention:**
+- Cache selectively: only store the extracted/parsed data you need (company name, status, list of officer names with appointment dates), not the raw API response
+- Build a `extractRelevantData(apiResponse)` function that returns a minimal object
+- Consider using module-level caching (a simple `Map` object in the route module) instead of session storage for API data -- this survives across requests without bloating the session
+- Clear cache on session reset (when the prototype is restarted)
+
+**Phase:** API integration layer phase. Design the caching strategy before storing any data.
 
 ## Phase-Specific Warnings
 
 | Phase Topic | Likely Pitfall | Mitigation |
 |-------------|---------------|------------|
-| Data layer (Phase 1) | Date format prevents sorting (Pitfall 5) | Add ISO dates and priority calculator before any views |
-| Data layer (Phase 1) | Session namespace collisions (Pitfall 4) | Establish v2 key prefix convention before writing routes |
-| Dashboard views (Phase 2) | Flat list with no visual hierarchy (Pitfall 2) | Group by priority band, not just sort |
-| Dashboard views (Phase 2) | Custom CSS breaking GOV.UK patterns (Pitfall 9) | Use only GOV.UK grid and tag components |
-| Dashboard views (Phase 2) | Low data volume hides dashboard value (Pitfall 7) | Populate 40+ submissions before research |
-| Organisation view (Phase 3) | Duplicated sections not unified view (Pitfall 3) | Single task list per org, type as label not grouping |
-| Action flows (Phase 3) | Navigation loops after grant/refuse (Pitfall 8) | Explicit returnTo parameter, never history.back() |
-| Iteration (ongoing) | Tightly coupled templates slow changes (Pitfall 6) | Single card include, minimal card content |
+| API setup (Phase 1) | API key exposure in code (Pitfall 6) | Use `.env` file + `dotenv` from the start |
+| API setup (Phase 1) | Wrong auth method (Pitfall 10) | HTTP Basic auth with API key as username, empty password |
+| API integration (Phase 1) | Company number format mismatches (Pitfall 5) | Normalise company numbers (pad zeros, preserve prefixes) before any call |
+| API integration (Phase 1) | No error handling for API downtime (Pitfall 2) | Timeout, try/catch, graceful degradation on every call |
+| API integration (Phase 1) | Rate limiting not handled (Pitfall 3) | Cache responses in session/memory, never call from list views |
+| Validation logic (Phase 2) | Name matching false mismatches (Pitfall 1) | Normalise names, compare surname/forename separately, fuzzy matching |
+| Validation logic (Phase 2) | Resigned officers included (Pitfall 4) | Filter by `resigned_on` field, show appointment context |
+| Validation logic (Phase 2) | Dissolved companies not flagged (Pitfall 11) | Check `company_status` before officer validation |
+| Validation logic (Phase 2) | Duplicate appointments confusing results (Pitfall 8) | De-duplicate officers, show primary appointment |
+| UI design (Phase 3) | Trading name vs registered name confusion (Pitfall 7) | Use company number for lookup, don't flag name differences |
+| UI design (Phase 3) | Session bloat from cached API data (Pitfall 14) | Cache minimal extracted data, not raw responses |
 
 ## Sources
 
-- Direct analysis of existing codebase: `app/data/submissions.json`, `app/routes/v1/manage-registration.js`, `app/views/v1/regulator-index.njk`
-- GOV.UK Design System component guidance (training data, MEDIUM confidence)
-- GOV.UK Prototype Kit v13 session management patterns (observed in codebase, HIGH confidence)
-- Case management dashboard anti-patterns from government digital service community (training data, MEDIUM confidence)
+- Companies House REST API documentation at `https://developer-specs.company-information.service.gov.uk/` (MEDIUM confidence -- based on training data knowledge of the API; current rate limits and response formats should be verified against live documentation)
+- Companies House developer hub at `https://developer.company-information.service.gov.uk/` (MEDIUM confidence -- registration and key creation process based on training data)
+- Direct analysis of existing codebase: `app/data/submissions.json` company number formats, `app/routes/v2/actions.js` person matching patterns (HIGH confidence)
+- GOV.UK service patterns for external API integration (MEDIUM confidence -- based on training data knowledge of government service patterns)
+- Companies House API rate limit of 600 requests per 5 minutes (LOW confidence -- this was the documented limit as of training data; verify against current documentation before relying on this number)

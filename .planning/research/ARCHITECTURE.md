@@ -1,486 +1,562 @@
 # Architecture Patterns
 
-**Domain:** GOV.UK Case Management Dashboard for pEPR Regulator Service
-**Researched:** 2026-02-23
+**Domain:** Companies House API integration into GOV.UK Case Management Prototype
+**Researched:** 2026-02-27
 
 ## Recommended Architecture
 
-The v2 case management dashboard integrates into the existing versioned architecture as a new version folder (`v2/`) with its own routes, views, includes, and styles. It reuses the shared data layer (`submissions.json` via `data-loader.js`) and extends the shared business logic in `app/lib/` with new aggregation and priority functions.
+Add a Companies House API client as a new shared library (`app/lib/companies-house.js`) that is called from the existing v2 route handlers. Validation results are computed in the route, stored in session for the page lifecycle, and passed as plain data objects to Nunjucks templates. No new route files needed -- the existing `dashboard.js` (organisation view) and `actions.js` detail page patterns are extended.
 
-### High-Level Structure
+### High-Level Integration
 
 ```
-HTTP Request → /v2/*
-    ↓
-Version Middleware (already exists in routes.js, v2 already in validVersions)
-    ↓
-v2 Router (app/routes/v2/index.js)
-    ↓
-Feature Routes: dashboard.js, organisation-view.js, task-actions.js
-    ↓
-Shared Logic: data-loader.js → NEW: case-management.js (aggregation + priority)
-    ↓
-Views: app/views/v2/dashboard/, organisation/, task/
+User opens approved person detail (existing flow)
+    |
+v2 Route Handler (dashboard.js - organisation view, or actions.js detail redirect)
+    |
+Calls companies-house.js with companiesHouseNumber from submission
+    |
+companies-house.js calls Companies House REST API
+    |
+Returns { company, officers } or { error }
+    |
+Route calls validation logic: comparePersonToOfficers(person, officers)
+    |
+Returns { matched: true/false, matchedOfficer: {...}, differences: [...] }
+    |
+Route passes validationResult to template alongside existing task/person data
+    |
+Template renders match confirmation or mismatch warning
 ```
 
 ### Component Boundaries
 
 | Component | Responsibility | Communicates With | New or Modified |
 |-----------|---------------|-------------------|-----------------|
-| `app/routes/v2/index.js` | Register v2 router, load route modules | All v2 route modules | **NEW** |
-| `app/routes/v2/dashboard.js` | Dashboard page: load tasks, apply priority sort, render cards | `case-management.js`, `data-loader.js` | **NEW** |
-| `app/routes/v2/organisation-view.js` | Org-centric page: aggregate all tasks for one org | `case-management.js`, `data-loader.js` | **NEW** |
-| `app/routes/v2/task-actions.js` | Grant/refuse/accept/reject actions with fewer steps | `data-loader.js`, session data | **NEW** |
-| `app/lib/case-management.js` | Priority calculation, task aggregation, org grouping | `data-loader.js` | **NEW** |
-| `app/data/data-loader.js` | Load and flatten submissions | `submissions.json` | **EXISTING** (no changes needed) |
-| `app/lib/registration-filtering.js` | Filtering, sorting, pagination | Called by route handlers | **EXISTING** (reuse where applicable) |
-| `app/views/v2/` | All v2 templates | Route context data | **NEW** |
-| `app/views/layouts/v2.njk` | V2 layout extending main | `main.html` | **NEW** |
-| `app/assets/sass/_v2.scss` | V2-specific styles | Imported by `application.scss` | **NEW** |
-| `app/config.json` | Version metadata | Read by `routes.js` | **MODIFIED** (add v2 entry) |
-| `app/routes.js` | Main router, loads v2 routes | `app/routes/v2/` | **MODIFIED** (add `require("./routes/v2")`) |
+| `app/lib/companies-house.js` | API client: fetch company profile, fetch officers | Companies House REST API | **NEW** |
+| `app/lib/companies-house-validation.js` | Compare submitted person data against CH officers | `companies-house.js` return values | **NEW** |
+| `app/routes/v2/dashboard.js` | Organisation view: add CH validation to approved-person inline display | `companies-house.js`, `companies-house-validation.js` | **MODIFIED** |
+| `app/views/v2/organisation.njk` | Render match/mismatch UI in approved-person task sections | Route context data | **MODIFIED** |
+| `app/views/v2/includes/ch-match.njk` | Reusable match confirmation component | Included by organisation.njk | **NEW** |
+| `app/views/v2/includes/ch-mismatch.njk` | Reusable mismatch warning with side-by-side comparison | Included by organisation.njk | **NEW** |
+| `app/data/submissions.json` | Already has `companiesHouseNumber` on all submissions | Read by data-loader.js | **NO CHANGE** |
+| `app/data/data-loader.js` | Already flattens and caches submissions | Read by route handlers | **NO CHANGE** |
+| `app/lib/case-management.js` | Task extraction and priority -- no CH awareness needed | Called by routes | **NO CHANGE** |
+| `app/routes/v2/actions.js` | Approve/reject/query flows -- no CH changes needed here | Session data, redirects | **NO CHANGE** |
+
+## Companies House API Details
+
+**Confidence: MEDIUM** -- Based on training data; official docs should be verified before implementation.
+
+### Authentication
+
+The Companies House API uses HTTP Basic Auth with an API key as the username and an empty password. Register for a free API key at `https://developer.company-information.service.gov.uk/`. The key is sent as a Base64-encoded `Authorization: Basic <key>:` header.
+
+### Relevant Endpoints
+
+| Endpoint | Purpose | Response |
+|----------|---------|----------|
+| `GET /company/{company_number}` | Company profile lookup | Company name, status, registered address, type |
+| `GET /company/{company_number}/officers` | List company officers | Array of officers with name, role, appointment date, resigned date |
+
+### Rate Limits
+
+The API allows 600 requests per 5-minute window per API key. For a prototype with single-user testing, this is not a concern. No throttling logic needed.
+
+### Key Response Fields
+
+**Company profile** (`/company/{number}`):
+- `company_name` -- official registered name
+- `company_status` -- "active", "dissolved", etc.
+- `registered_office_address` -- structured address object
+- `type` -- "ltd", "plc", "llp", etc.
+
+**Officers** (`/company/{number}/officers`):
+- `items[]` -- array of officer objects
+- Each officer: `name`, `officer_role` ("director", "secretary", etc.), `appointed_on`, `resigned_on`
+- Officer names are in "SURNAME, Forename" format (all caps surname)
 
 ## Data Flow
 
-### Dashboard Data Flow
+### Validation Flow (Per Approved Person Task)
 
 ```
-submissions.json
-    ↓
-loadSubmissions('v2')  [data-loader.js - existing, returns flattened array]
-    ↓
-extractTasks(submissions)  [case-management.js - NEW]
-  → For each submission, extract discrete tasks:
-    - Registration task (if registrationStatus === 'Pending')
-    - Packaging data task (if packagingStatus === 'Pending')
-    - Approved person tasks (for each person with pending application)
-    - Organisation details task (if org details status pending)
-    ↓
-calculatePriority(task)  [case-management.js - NEW]
-  → Parse submission date string ("15 Nov 2025")
-  → Calculate age in days from today
-  → Assign priority band: Overdue (>30d) / Urgent (15-30d) / Normal (<15d)
-  → Return { ...task, ageDays, priorityBand, priorityLabel, priorityColour }
-    ↓
-groupTasksByType(tasks)  [case-management.js - NEW]
-  → Group into: { registrations: [...], packagingData: [...], approvedPersons: [...], orgDetails: [...] }
-  → Each group sorted by priority (oldest first)
-  → Each group includes count and counts-by-priority-band
-    ↓
-dashboard.js route handler
-  → Pass grouped tasks to template
-  → Template renders task type cards with counts and priority indicators
+Organisation view loads (GET /v2/organisation?orgId=xxx)
+    |
+Route handler finds approved-person tasks for this org (existing logic)
+    |
+For each pending approved-person task:
+    |
+    1. Get companiesHouseNumber from submission (already in submissionsByRef)
+    |
+    2. Call getCompanyOfficers(companiesHouseNumber)
+       - Returns { officers: [...], company: {...} } or { error: "..." }
+    |
+    3. Call validatePerson(person, officers)
+       - Normalise names (strip titles, lowercase, handle SURNAME/Forename format)
+       - Compare person.name against each officer name
+       - Compare person.role against officer_role
+       - Return { matched, matchedOfficer, confidence, differences }
+    |
+    4. Attach validationResult to the task object
+       - task.chValidation = { matched, matchedOfficer, company, differences, error }
+    |
+Route passes enriched tasks to template (same render call, extra data)
+    |
+Template checks task.chValidation and renders appropriate include
 ```
 
-### Organisation View Data Flow
+### Session Caching Strategy
 
-```
-loadSubmissions('v2')
-    ↓
-findSubmissionsByOrgId(orgId, submissions)  [case-management.js - NEW]
-  → Filter submissions where orgId matches (handles compliance scheme nesting)
-  → Return all submissions for that org
-    ↓
-extractTasks(orgSubmissions)  [reuse from above]
-    ↓
-calculatePriority(each task)  [reuse from above]
-    ↓
-organisation-view.js route handler
-  → Build org summary: orgName, orgId, type, total pending tasks
-  → Pass tasks grouped by type to template
-  → Template renders single page with all pending work for that org
+Cache Companies House API responses in `req.session.data` keyed by company number. This avoids repeated API calls when the user navigates between the organisation page and action pages during a single session.
+
+```javascript
+// In companies-house.js
+async function getCompanyOfficers(companyNumber, sessionData) {
+  var cacheKey = 'ch-cache-' + companyNumber
+  if (sessionData[cacheKey] && !isStale(sessionData[cacheKey])) {
+    return sessionData[cacheKey].data
+  }
+
+  var result = await fetchFromApi('/company/' + companyNumber + '/officers')
+
+  sessionData[cacheKey] = {
+    data: result,
+    timestamp: Date.now()
+  }
+
+  return result
+}
 ```
 
-### Task Action Data Flow (Simplified Review)
+Cache TTL should be generous (30 minutes). Companies House data changes rarely and the prototype is for user research sessions, not continuous monitoring.
 
-```
-User clicks "Grant" / "Refuse" / "Accept" / "Reject" on task
-    ↓
-POST /v2/task/[action]
-  → req.body contains: refNumber, action, reason (if refuse/reject)
-  → Store action result in session: req.session.data['taskAction'] = { ref, action, orgName }
-  → Redirect back to source page (dashboard or org view)
-    ↓
-GET handler checks session flag
-  → Display success banner: "Registration for [orgName] granted"
-  → Clear flag immediately
-```
+**Why session cache, not in-memory cache:** The existing `data-loader.js` uses in-memory caching for static JSON files. But CH API responses are per-organisation and should not persist across different user research sessions. Session-scoped caching means each tester starts fresh, and the cache clears when the session resets.
 
 ## Patterns to Follow
 
-### Pattern 1: Task Extraction from Submissions
+### Pattern 1: API Client as Shared Library
 
-Each submission in `submissions.json` contains multiple potential tasks. The v2 architecture needs a function that decomposes submissions into discrete actionable tasks.
+**What:** A single `app/lib/companies-house.js` module that wraps all Companies House API calls. Returns plain objects, never throws -- returns `{ error: "message" }` on failure.
 
-**What:** A single submission has `registrationStatus`, `packagingStatus`, and `persons[]` array. Each of these represents a separate task if its status is actionable (Pending, Queried).
-
-**When:** Every dashboard load, every org view load.
+**Why:** Keeps API concerns out of route handlers. Same client can be used from organisation view, detail pages, or any future route.
 
 **Example:**
 ```javascript
-// app/lib/case-management.js
+// app/lib/companies-house.js
+var https = require('https')
 
-function extractTasks(submissions) {
-  const tasks = [];
+var API_BASE = 'https://api.company-information.service.gov.uk'
 
-  submissions.forEach(submission => {
-    // Registration task
-    if (['Pending', 'Queried'].includes(submission.registrationStatus)) {
-      tasks.push({
-        taskType: 'registration',
-        taskLabel: 'Registration',
-        orgName: submission.orgName,
-        orgId: submission.orgId,
-        refNumber: submission.refNumber,
-        status: submission.registrationStatus,
-        statusColour: submission.registrationStatusColour,
-        date: submission.date,
-        typeLabel: submission.typeLabel
-      });
-    }
-
-    // Packaging data task
-    if (['Pending', 'Queried'].includes(submission.packagingStatus)) {
-      tasks.push({
-        taskType: 'packaging-data',
-        taskLabel: 'Packaging data',
-        orgName: submission.orgName,
-        orgId: submission.orgId,
-        refNumber: submission.refNumber,
-        status: submission.packagingStatus,
-        statusColour: submission.packagingStatusColour,
-        date: submission.date,
-        submissionPeriod: submission.SubmissionPeriod
-      });
-    }
-
-    // Approved person tasks
-    if (submission.persons && submission.persons.length > 0) {
-      submission.persons.forEach(person => {
-        tasks.push({
-          taskType: 'approved-person',
-          taskLabel: 'Approved person application',
-          orgName: submission.orgName,
-          orgId: submission.orgId,
-          refNumber: submission.refNumber,
-          personId: person.id,
-          personName: person.name,
-          personType: person.type,
-          date: person.applicationDate || submission.date,
-          status: 'Pending' // persons in data are pending by default
-        });
-      });
-    }
-  });
-
-  return tasks;
+function getApiKey () {
+  return process.env.COMPANIES_HOUSE_API_KEY || ''
 }
+
+function fetchFromApi (path) {
+  return new Promise(function (resolve) {
+    var apiKey = getApiKey()
+    if (!apiKey) {
+      return resolve({ error: 'No API key configured' })
+    }
+
+    var options = {
+      hostname: 'api.company-information.service.gov.uk',
+      path: path,
+      headers: {
+        'Authorization': 'Basic ' + Buffer.from(apiKey + ':').toString('base64')
+      }
+    }
+
+    https.get(options, function (res) {
+      var body = ''
+      res.on('data', function (chunk) { body += chunk })
+      res.on('end', function () {
+        if (res.statusCode === 200) {
+          try {
+            resolve(JSON.parse(body))
+          } catch (e) {
+            resolve({ error: 'Invalid JSON response' })
+          }
+        } else if (res.statusCode === 404) {
+          resolve({ error: 'Company not found' })
+        } else {
+          resolve({ error: 'API error: ' + res.statusCode })
+        }
+      })
+    }).on('error', function (err) {
+      resolve({ error: 'Network error: ' + err.message })
+    })
+  })
+}
+
+async function getCompanyProfile (companyNumber, sessionData) {
+  var cacheKey = 'ch-company-' + companyNumber
+  if (sessionData && sessionData[cacheKey]) {
+    return sessionData[cacheKey]
+  }
+
+  var result = await fetchFromApi('/company/' + companyNumber)
+
+  if (sessionData && !result.error) {
+    sessionData[cacheKey] = result
+  }
+
+  return result
+}
+
+async function getCompanyOfficers (companyNumber, sessionData) {
+  var cacheKey = 'ch-officers-' + companyNumber
+  if (sessionData && sessionData[cacheKey]) {
+    return sessionData[cacheKey]
+  }
+
+  var result = await fetchFromApi('/company/' + companyNumber + '/officers')
+
+  if (sessionData && !result.error) {
+    sessionData[cacheKey] = result
+  }
+
+  return result
+}
+
+module.exports = { getCompanyProfile, getCompanyOfficers }
 ```
 
-### Pattern 2: Priority Calculation from Date Age
+### Pattern 2: Validation Logic Separated from API Client
 
-**What:** Parse the human-readable date string from submissions and calculate days elapsed. Assign a priority band based on configurable thresholds.
+**What:** A pure function module (`companies-house-validation.js`) that compares submitted person data against Companies House officer data. No API calls, no session access -- just data in, result out.
 
-**When:** After task extraction, before rendering.
+**Why:** Testable independently. Can write Jest tests with fixture data. Keeps name-matching logic (which is the tricky part) isolated and iterable.
 
 **Example:**
 ```javascript
-// app/lib/case-management.js
+// app/lib/companies-house-validation.js
 
-const PRIORITY_BANDS = {
-  overdue: { minDays: 30, label: 'Overdue', colour: 'red' },
-  urgent: { minDays: 15, label: 'Urgent', colour: 'orange' },
-  normal: { minDays: 0, label: 'Normal', colour: 'blue' }
-};
+/**
+ * Normalise a name for comparison.
+ * CH returns "SURNAME, Forename Middlename"
+ * Submissions store "Forename Surname"
+ */
+function normaliseName (name) {
+  if (!name) return ''
+  // Handle CH format: "SURNAME, Forename"
+  if (name.indexOf(',') !== -1) {
+    var parts = name.split(',').map(function (s) { return s.trim() })
+    name = parts[1] + ' ' + parts[0]
+  }
+  return name.toLowerCase().replace(/\s+/g, ' ').trim()
+}
 
-function calculatePriority(task) {
-  const submissionDate = parseSubmissionDate(task.date);
-  const now = new Date();
-  const ageDays = Math.floor((now - submissionDate) / (1000 * 60 * 60 * 24));
+/**
+ * Compare a submitted person against a list of CH officers.
+ * Returns { matched, matchedOfficer, differences }
+ */
+function validatePerson (person, officers) {
+  if (!officers || !officers.items || officers.items.length === 0) {
+    return { matched: false, error: 'No officers found', differences: [] }
+  }
 
-  let priorityBand = 'normal';
-  if (ageDays >= PRIORITY_BANDS.overdue.minDays) {
-    priorityBand = 'overdue';
-  } else if (ageDays >= PRIORITY_BANDS.urgent.minDays) {
-    priorityBand = 'urgent';
+  var submittedName = normaliseName(person.name)
+  var activeOfficers = officers.items.filter(function (o) {
+    return !o.resigned_on
+  })
+
+  for (var i = 0; i < activeOfficers.length; i++) {
+    var officer = activeOfficers[i]
+    var officerName = normaliseName(officer.name)
+
+    if (submittedName === officerName) {
+      // Name matches -- check role
+      var differences = []
+      if (person.role && officer.officer_role) {
+        var submittedRole = person.role.toLowerCase()
+        var chRole = officer.officer_role.toLowerCase()
+        if (submittedRole !== chRole) {
+          differences.push({
+            field: 'Role',
+            submitted: person.role,
+            companiesHouse: officer.officer_role
+          })
+        }
+      }
+      return {
+        matched: true,
+        matchedOfficer: officer,
+        differences: differences
+      }
+    }
   }
 
   return {
-    ...task,
-    ageDays,
-    priorityBand,
-    priorityLabel: PRIORITY_BANDS[priorityBand].label,
-    priorityColour: PRIORITY_BANDS[priorityBand].colour
-  };
+    matched: false,
+    matchedOfficer: null,
+    differences: [{
+      field: 'Name',
+      submitted: person.name,
+      companiesHouse: 'Not found in active officers'
+    }]
+  }
 }
 
-function parseSubmissionDate(dateStr) {
-  // Handles "15 Nov 2025" format
-  return new Date(dateStr);
+module.exports = { validatePerson, normaliseName }
+```
+
+### Pattern 3: Enriching Existing Route Data (Not New Routes)
+
+**What:** The organisation view route in `dashboard.js` already builds `personsByTaskKey` and `submissionsByRef` lookups. Add CH validation results to the same data flow -- do not create separate routes.
+
+**Why:** The organisation page already renders approved person tasks inline. Adding a new route or page would break the existing "everything on one page" pattern that was validated in v1.0.
+
+**Where to modify in `dashboard.js`:**
+
+```javascript
+// In the organisation view route, after building personsByTaskKey:
+
+// Fetch CH validation for approved-person tasks
+var chValidations = {}
+if (byType['approved-person'] && byType['approved-person'].length > 0) {
+  var companyNumber = org.companiesHouseNumber
+  if (companyNumber) {
+    var officers = await getCompanyOfficers(companyNumber, req.session.data)
+    if (!officers.error) {
+      for (var v = 0; v < byType['approved-person'].length; v++) {
+        var apTask = byType['approved-person'][v]
+        var personKey = apTask.refNumber + '-' + apTask.personId
+        var person = personsByTaskKey[personKey]
+        if (person) {
+          chValidations[personKey] = validatePerson(person, officers)
+        }
+      }
+    }
+  }
 }
+
+// Pass to template
+res.render('v2/organisation', {
+  // ...existing context...
+  chValidations: chValidations,
+  chCompany: companyProfile  // optional: for displaying registered company name
+})
 ```
 
-### Pattern 3: Reuse Existing Route Registration Pattern
+**Important:** This requires making the route handler `async`. The existing handlers use `function(req, res)` -- change to `async function(req, res)`. Express 4 (used by Prototype Kit) supports async handlers, but unhandled rejections crash the server. Wrap the body in try/catch or use a wrapper.
 
-**What:** Follow the exact pattern from `app/routes/v1/index.js` for registering v2 routes.
+### Pattern 4: Nunjucks Includes for Match/Mismatch UI
 
-**When:** Setting up the v2 router.
+**What:** Two reusable includes that render validation results using standard GOV.UK components.
 
-**Example:**
-```javascript
-// app/routes/v2/index.js
-const govukPrototypeKit = require("govuk-prototype-kit");
-const router = govukPrototypeKit.requests.setupRouter("/v2");
+**Match -- simple confirmation:**
+```nunjucks
+{# app/views/v2/includes/ch-match.njk #}
+{# Expects: chResult (validation result object) #}
 
-const { registerDashboardRoutes } = require('./dashboard');
-const { registerOrganisationViewRoutes } = require('./organisation-view');
-const { registerTaskActionRoutes } = require('./task-actions');
-
-registerDashboardRoutes(router);
-registerOrganisationViewRoutes(router);
-registerTaskActionRoutes(router);
-
-module.exports = router;
+{{ govukDetails({
+  summaryText: "Companies House check: confirmed",
+  html: '<p class="govuk-body">This person was found as an active officer on the Companies House register.</p>
+  <dl class="govuk-summary-list govuk-summary-list--no-border">
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Officer name</dt>
+      <dd class="govuk-summary-list__value">' + chResult.matchedOfficer.name + '</dd>
+    </div>
+    <div class="govuk-summary-list__row">
+      <dt class="govuk-summary-list__key">Role</dt>
+      <dd class="govuk-summary-list__value">' + chResult.matchedOfficer.officer_role + '</dd>
+    </div>
+  </dl>'
+}) }}
 ```
 
-### Pattern 4: Session Flag for Action Feedback
+**Mismatch -- warning with comparison:**
+```nunjucks
+{# app/views/v2/includes/ch-mismatch.njk #}
+{# Expects: chResult, person #}
 
-**What:** Reuse the existing set-flag-then-redirect pattern from v1 for showing success banners after task actions.
+{{ govukWarningText({
+  text: "This person could not be matched against the Companies House register",
+  iconFallbackText: "Warning"
+}) }}
 
-**When:** After any grant/refuse/accept/reject action.
-
-**Example:**
-```javascript
-// In task-actions.js
-router.post('/task/grant-registration', function(req, res) {
-  const refNumber = req.body.refNumber;
-  const submission = findSubmissionByRef(refNumber, allSubmissions);
-
-  req.session.data['taskActionType'] = 'granted';
-  req.session.data['taskActionOrgName'] = submission.orgName;
-  req.session.data['taskActionRef'] = refNumber;
-
-  // Redirect back to where user came from
-  const returnTo = req.body.returnTo || '/v2/dashboard/dashboard';
-  res.redirect(returnTo);
-});
+{{ govukTable({
+  caption: "Comparison of submitted data with Companies House",
+  captionClasses: "govuk-table__caption--s",
+  head: [
+    { text: "Field" },
+    { text: "Submitted" },
+    { text: "Companies House" }
+  ],
+  rows: chDifferenceRows
+}) }}
 ```
+
+**Template logic belongs in the template (per CLAUDE.md rules).** The route passes raw `chValidations` data; the template decides what to render. Never build the warning HTML in the route handler.
 
 ## Anti-Patterns to Avoid
 
-### Anti-Pattern 1: Reading JSON Directly in Routes
+### Anti-Pattern 1: Calling the API from Templates
 
-**What:** Several v1 routes read `submissions.json` directly with `fs.readFileSync` instead of using `data-loader.js`.
+**What:** Using a Nunjucks async extension or custom filter to make API calls during template rendering.
 
-**Why bad:** Bypasses the flattening logic, misses cache, duplicates file reading code.
+**Why bad:** Prototype Kit Nunjucks is synchronous. Even if you could hack in async rendering, it makes templates unpredictable and impossible to debug.
 
-**Instead:** Always use `loadSubmissions(version)` from `data-loader.js`. The approved-person and packaging-data v1 routes read the raw JSON directly -- v2 should not repeat this mistake. If v2 needs the raw (unflattened) data for any reason, add a method to the data loader rather than reading the file directly.
+**Instead:** All API calls happen in the route handler. Templates only receive resolved data objects.
 
-### Anti-Pattern 2: Duplicating Business Logic in Route Handlers
+### Anti-Pattern 2: Blocking the Page Load on API Failure
 
-**What:** The v1 approved-person route handler contains ~80 lines of inline filtering logic rather than extracting it to `app/lib/`.
+**What:** If the Companies House API is down or the API key is missing, showing an error page or preventing the task from rendering.
 
-**Why bad:** Can't reuse the logic across routes. Dashboard and org view both need task extraction.
+**Why bad:** The validation is supplementary. The regulator needs to see the task regardless. Manual verification is the fallback.
 
-**Instead:** Put all task extraction, priority calculation, and aggregation logic in `app/lib/case-management.js`. Route handlers should call library functions, not implement business logic.
+**Instead:** If the API call fails, pass `chValidation: { error: "Could not reach Companies House" }` to the template. The template shows a grey "Could not verify" message. The approve/reject/query buttons remain fully functional.
 
-### Anti-Pattern 3: Building HTML in Route Handlers
+### Anti-Pattern 3: Storing Validation Results Permanently
 
-**What:** Constructing display strings or HTML in JavaScript rather than passing raw data to templates.
+**What:** Writing CH validation results back to `submissions.json` or a separate file.
 
-**Why bad:** Mixes presentation with logic. Hard to maintain.
+**Why bad:** Prototype Kit data files are static assets. Writing to them causes cache invalidation issues and data corruption across sessions.
 
-**Instead:** Pass data objects to templates. Let Nunjucks handle all display formatting. For example, pass `ageDays` and `priorityBand` to the template and let it decide how to render the tag colour and text.
+**Instead:** Validation results live only in the route response context (passed to template) and optionally in session cache (for navigation within a session). They are recomputed fresh on each page load if not cached.
 
-## New Files Required (Build Order)
+### Anti-Pattern 4: Creating Separate Detail Pages for CH Validation
 
-The build order is driven by dependencies. Each phase below depends on the one before it.
+**What:** Building a `/v2/approved-person/ch-validation` page that shows CH results separately from the task detail.
 
-### Phase 1: Foundation (No UI Dependencies)
+**Why bad:** Adds clicks. The whole point of v2 was fewer clicks. The regulator should see the validation result on the same page as the task details and action buttons.
 
-These files are needed before any pages can render.
+**Instead:** Embed the match/mismatch UI directly in the organisation view's approved-person task section, between the person summary list and the action buttons.
 
-| File | Type | Purpose |
-|------|------|---------|
-| `app/config.json` | MODIFY | Add v2 version entry |
-| `app/routes.js` | MODIFY | Add `require("./routes/v2")` |
-| `app/views/layouts/v2.njk` | NEW | V2 layout extending `main.html` |
-| `app/assets/sass/_v2.scss` | NEW | V2 styles (initially empty) |
-| `app/assets/sass/application.scss` | MODIFY | Import `_v2.scss` |
-| `app/routes/v2/index.js` | NEW | V2 router setup |
+## New and Modified Files (Build Order)
 
-### Phase 2: Data Layer (No View Dependencies)
+Build order follows dependency chain. Each phase depends on the previous.
 
-Business logic that routes will depend on.
+### Phase 1: API Client (No Dependencies on Existing Code)
 
 | File | Type | Purpose |
 |------|------|---------|
-| `app/lib/case-management.js` | NEW | `extractTasks()`, `calculatePriority()`, `groupTasksByType()`, `findSubmissionsByOrgId()` |
+| `app/lib/companies-house.js` | **NEW** | API client: `getCompanyProfile()`, `getCompanyOfficers()`, session caching |
 
-### Phase 3: Dashboard (Depends on Phase 1 + 2)
-
-The main entry point for v2.
+### Phase 2: Validation Logic (Depends on Phase 1 Design, Not Code)
 
 | File | Type | Purpose |
 |------|------|---------|
-| `app/routes/v2/dashboard.js` | NEW | Dashboard route handler |
-| `app/views/v2/dashboard/dashboard.njk` | NEW | Dashboard page with task type cards |
-| `app/views/v2/includes/task-card.njk` | NEW | Reusable card component for task type group |
-| `app/views/v2/includes/priority-tag.njk` | NEW | Priority indicator tag component |
-| `app/views/v2/regulator-index.njk` | NEW | V2 index page (redirects to or is the dashboard) |
+| `app/lib/companies-house-validation.js` | **NEW** | `validatePerson()`, `normaliseName()` -- pure functions, no API calls |
 
-### Phase 4: Organisation View (Depends on Phase 2 + 3)
-
-Organisation-centric aggregation page.
+### Phase 3: Data Integration (Depends on Phase 1 + 2)
 
 | File | Type | Purpose |
 |------|------|---------|
-| `app/routes/v2/organisation-view.js` | NEW | Org view route handler |
-| `app/views/v2/organisation/organisation-overview.njk` | NEW | All tasks for one org on a single page |
-| `app/views/v2/includes/org-task-summary.njk` | NEW | Task summary rows for org view |
+| `app/data/submissions.json` | **NO CHANGE** | `companiesHouseNumber` already present on all submissions |
+| `app/routes/v2/dashboard.js` | **MODIFIED** | Make organisation route async, add CH lookup + validation calls, pass results to template |
 
-### Phase 5: Task Actions (Depends on Phase 3 + 4)
-
-Simplified review and action flows.
+### Phase 4: UI Components (Depends on Phase 3)
 
 | File | Type | Purpose |
 |------|------|---------|
-| `app/routes/v2/task-actions.js` | NEW | POST handlers for grant/refuse/accept/reject |
-| `app/views/v2/task/registration-review.njk` | NEW | Simplified registration review page |
-| `app/views/v2/task/packaging-review.njk` | NEW | Simplified packaging data review page |
-| `app/views/v2/task/approved-person-review.njk` | NEW | Simplified approved person review page |
-| `app/views/v2/includes/action-banner.njk` | NEW | Reusable success/action notification banner |
+| `app/views/v2/includes/ch-match.njk` | **NEW** | Match confirmation (govukDetails with expandable officer info) |
+| `app/views/v2/includes/ch-mismatch.njk` | **NEW** | Mismatch warning (govukWarningText + comparison govukTable) |
+| `app/views/v2/organisation.njk` | **MODIFIED** | Include ch-match/ch-mismatch in approved-person task sections |
 
-### Phase 6: Polish (Depends on all above)
+### Phase 5: Environment and Error Handling
 
 | File | Type | Purpose |
 |------|------|---------|
-| `app/assets/sass/_v2.scss` | MODIFY | Dashboard card styles, priority indicators |
-| `app/views/v2/includes/before-content.njk` | NEW | Shared before-content include (back link, phase banner) |
+| `.env` (or server environment) | **NEW** | `COMPANIES_HOUSE_API_KEY` environment variable |
+| `app/views/v2/includes/ch-unavailable.njk` | **NEW** | Graceful fallback when API is unreachable or key missing |
 
 ## Integration Points with Existing Architecture
 
-### 1. Data Layer (No Changes Needed)
+### 1. Organisation View Route (dashboard.js lines 371-552)
 
-`data-loader.js` already supports version-specific data files and falls through to shared `submissions.json`. The v2 routes call `loadSubmissions('v2')` which will use the shared data. If v2 needs different test data later, create `submissions-v2.json` and the loader handles it automatically.
+This is the primary integration point. The route already:
+- Loads submissions and builds task lists
+- Groups tasks by type (`byType`)
+- Builds `submissionsByRef` and `personsByTaskKey` lookups
+- Passes `org.companiesHouseNumber` to the template
 
-### 2. Version Detection Middleware (Already Configured)
+**Change required:** Add async CH lookup after building `personsByTaskKey`, before `res.render()`. Pass `chValidations` object to template.
 
-The `validVersions` array in `app/routes.js` already includes `'v2'`. No change needed for middleware. `res.locals.version` will be set to `'v2'` automatically for all `/v2/*` requests.
+### 2. Approved Person Detail Page (views/v2/approved-person/details.njk)
 
-### 3. Route Registration (One Line Change)
+This page already displays `companiesHouseNumber` with a link to the CH register (lines 26-33). It currently serves as a standalone detail page accessed from the old task-based flow.
 
-Add to `app/routes.js` at the bottom:
-```javascript
-require("./routes/v2");
-```
+**Change required:** Add ch-match/ch-mismatch include between the summary list and the action buttons. The route handler for this page needs the same CH lookup logic. However -- note that `dashboard.js` lines 588-602 show that detail page routes currently redirect to the organisation view. If this redirect pattern remains, the CH integration only needs to happen in the organisation route.
 
-### 4. Config Registration (Add v2 Entry)
+### 3. Session Data (Namespaced with `ch-` prefix)
 
-Add to `app/config.json`:
-```json
-"v2": {
-  "displayName": "Case Management Dashboard",
-  "description": "Unified task dashboard with priority ordering and organisation-centric views.",
-  "order": 0
-}
-```
-Order `0` makes it appear as the current/latest version on the index page.
+New session keys:
+- `ch-company-{number}` -- cached company profile
+- `ch-officers-{number}` -- cached officers list
 
-### 5. Shared Library Extension
+These follow the existing `v2-` prefix convention. They are separate from `v2-` action flags because CH data is keyed by company number, not by task.
 
-The new `app/lib/case-management.js` sits alongside `app/lib/registration-filtering.js`. It can import functions from the existing filtering library if needed (e.g., `findSubmissionByRef`). The existing library remains untouched.
+### 4. Action Routes (actions.js) -- No Changes
 
-### 6. Session Data Namespace
+The approve/reject/query flow does not need CH data. The regulator sees the CH validation on the organisation page, makes their decision, and clicks the action button. The action POST handlers work exactly as they do now.
 
-V2 task actions should use distinct session keys to avoid conflicts with v1:
-- `v2-taskActionType` instead of `justGrantedRef`
-- Or prefix all v2 session keys with `v2-`
+### 5. Task Model (case-management.js) -- No Changes
 
-This prevents switching between v1 and v2 during testing from causing ghost banners.
+The task model is about priority and SLA. Companies House validation is a presentation concern that sits between the task model and the template. It should not be baked into `buildTaskList()`.
 
-## Template Structure for Key Pages
+### 6. Data Loader (data-loader.js) -- No Changes
 
-### Dashboard Page (`dashboard.njk`)
+The loader already passes `companiesHouseNumber` through as part of the flattened submission object. No enrichment at the data layer.
 
-```
-┌─────────────────────────────────────────────┐
-│ pEPR: Regulators' Service                   │
-│ Case Management Dashboard                    │
-├─────────────────────────────────────────────┤
-│ [Success banner if task just completed]      │
-├─────────────────────────────────────────────┤
-│ ┌─────────────────┐ ┌─────────────────┐    │
-│ │ Registrations    │ │ Packaging Data   │    │
-│ │ 12 pending       │ │ 8 pending        │    │
-│ │ 3 overdue (red)  │ │ 1 overdue (red)  │    │
-│ │ [View all →]     │ │ [View all →]     │    │
-│ └─────────────────┘ └─────────────────┘    │
-│ ┌─────────────────┐ ┌─────────────────┐    │
-│ │ Approved Persons │ │ Org Details      │    │
-│ │ 5 pending        │ │ 3 pending        │    │
-│ │ 0 overdue        │ │ 0 overdue        │    │
-│ │ [View all →]     │ │ [View all →]     │    │
-│ └─────────────────┘ └─────────────────┘    │
-├─────────────────────────────────────────────┤
-│ Recent organisations with pending work       │
-│ ┌───────────────────────────────────────┐   │
-│ │ Org Name  │ Tasks │ Oldest │ [View →] │   │
-│ │ Acme Ltd  │ 4     │ 32d    │          │   │
-│ │ Beta Corp │ 2     │ 18d    │          │   │
-│ └───────────────────────────────────────┘   │
-└─────────────────────────────────────────────┘
-```
+## Template Integration Detail
 
-### Organisation View (`organisation-overview.njk`)
+### Where CH Results Appear in Organisation View
+
+The organisation page groups tasks by type. For `approved-person` tasks, each task currently renders a summary list row with person details and action links. The CH validation UI slots in after the person details, before the action buttons:
 
 ```
-┌─────────────────────────────────────────────┐
-│ ← Back to dashboard                          │
-│ Acme Recycling Ltd                           │
-│ Compliance scheme · Org ID: 123456           │
-├─────────────────────────────────────────────┤
-│ Registration                                 │
-│ ┌───────────────────────────────────────┐   │
-│ │ Ref: R25EP1234567891                   │   │
-│ │ Status: Pending  Priority: Overdue     │   │
-│ │ Submitted: 15 Nov 2025 (32 days ago)   │   │
-│ │ [Review registration →]                │   │
-│ └───────────────────────────────────────┘   │
-│                                              │
-│ Packaging Data                               │
-│ ┌───────────────────────────────────────┐   │
-│ │ Period: January to June 2025           │   │
-│ │ Status: Pending  Priority: Overdue     │   │
-│ │ [Review packaging data →]              │   │
-│ └───────────────────────────────────────┘   │
-│                                              │
-│ Approved Person Applications                 │
-│ ┌───────────────────────────────────────┐   │
-│ │ Graham King · Director                 │   │
-│ │ Applied: 15 Nov 2025                   │   │
-│ │ [Review application →]                 │   │
-│ └───────────────────────────────────────┘   │
-└─────────────────────────────────────────────┘
+Approved and delegated person applications
+|
++-- Person: Rachel Edwards
+|   Summary list: name, type, role, telephone, email, status, days waiting
+|   [CH VALIDATION RESULT HERE]  <-- NEW
+|   Buttons: Approve | Query | Reject
+|
++-- Person: Harry Lewis
+    Summary list: ...
+    [CH VALIDATION RESULT HERE]  <-- NEW
+    Buttons: Approve | Query | Reject
+```
+
+### Template Conditional Logic
+
+```nunjucks
+{# Inside the approved-person task loop in organisation.njk #}
+{% set personKey = task.refNumber + '-' + task.personId %}
+{% set chResult = chValidations[personKey] if chValidations else null %}
+
+{% if chResult %}
+  {% if chResult.error %}
+    {% include version ~ "/includes/ch-unavailable.njk" %}
+  {% elif chResult.matched and chResult.differences | length == 0 %}
+    {% include version ~ "/includes/ch-match.njk" %}
+  {% elif chResult.matched and chResult.differences | length > 0 %}
+    {# Partial match: name found but role differs #}
+    {% include version ~ "/includes/ch-mismatch.njk" %}
+  {% else %}
+    {% include version ~ "/includes/ch-mismatch.njk" %}
+  {% endif %}
+{% endif %}
 ```
 
 ## Scalability Considerations
 
-| Concern | Current (~50 submissions) | At 500 submissions | At 5000 submissions |
-|---------|--------------------------|--------------------|--------------------|
-| Data loading | In-memory cache, fast | Still fine, JSON fits in memory | Would need pagination at data layer |
-| Task extraction | Loop once per load | Add caching to `extractTasks` | Pre-compute on server start |
-| Priority sort | Sort in memory | Fine | Fine (JS sort handles 5000 items trivially) |
-| Org aggregation | Filter in memory | Fine | Index by orgId in cache |
-
-For a prototype, none of these are concerns. The existing data has ~30 top-level submissions that flatten to ~50-60 records. All operations are sub-millisecond.
+| Concern | Current (prototype) | At 10 orgs per session | At 50 orgs per session |
+|---------|--------------------|-----------------------|----------------------|
+| API calls per page load | 1 call (officers for 1 company) | 1 call (cached after first) | Session cache handles it |
+| Session size | ~2KB per cached response | ~20KB total | ~100KB -- still fine for prototype |
+| API rate limit | 600/5min -- not a concern | Not a concern | Not a concern |
+| Name matching accuracy | Exact match after normalisation | Good enough for prototype | Would need fuzzy matching for production |
 
 ## Sources
 
-- Existing codebase analysis (HIGH confidence): `app/routes/v1/index.js`, `app/data/data-loader.js`, `app/lib/registration-filtering.js`, `app/routes.js`, `app/config.json`
-- GOV.UK Prototype Kit v13 patterns (HIGH confidence): Versioned routing, auto-served GET routes, session data management
-- GOV.UK Design System component patterns (HIGH confidence): Cards, tags, summary lists, notification banners
+- Existing codebase analysis (HIGH confidence): `app/routes/v2/dashboard.js`, `app/routes/v2/actions.js`, `app/lib/case-management.js`, `app/views/v2/approved-person/details.njk`, `app/views/v2/organisation.njk`, `app/data/submissions.json`
+- Companies House API structure (MEDIUM confidence): Based on training data. Key details (auth method, endpoint paths, response format, officer name format) should be verified against official documentation at `https://developer-specs.company-information.service.gov.uk/` before implementation
+- GOV.UK Prototype Kit async route handling (HIGH confidence): Express 4 supports async handlers; Prototype Kit v13 uses Express 4
+- GOV.UK Design System components (HIGH confidence): govukDetails, govukWarningText, govukTable, govukSummaryList patterns per CLAUDE.md
 
 ---
 
-*Architecture research: 2026-02-23*
+*Architecture research: 2026-02-27 -- v1.1 Companies House Validation milestone*
