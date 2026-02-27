@@ -2,7 +2,7 @@
 
 ## Milestones
 
-- **v1.0 Case Management Dashboard** - Phases 1-6 (shipped 2026-02-25)
+- **v1.0 Case Management Dashboard** - Phases 1-6, 10 (shipped 2026-02-25, gap closure in progress)
 - **v1.1 Companies House Validation** - Phases 7-9 (in progress)
 
 ## Phases
@@ -22,6 +22,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 4: Task Actions** - Simplified review and action flows that work within dashboard and org view context (completed 2026-02-24)
 - [x] **Phase 5: Allocation** - Personal workqueues, task re-allocation, and admin team view (completed 2026-02-25)
 - [x] **Phase 6: RBAC** - Team/role-based filtering, team lead management view (completed 2026-02-25)
+- [ ] **Phase 10: v1.0 Integration Fixes** - Wire initSeedAllocations, connect actionedBy to RBAC, render SLA colour tags on task tables
 
 ### Phase 1: Foundation and Data Layer
 **Goal**: The v2 version exists as an independent scaffold and raw submission data can be transformed into priority-sorted, type-normalised tasks
@@ -135,10 +136,21 @@ Plans:
   5. When the Companies House API is unavailable, the regulator sees an informational message and can still approve or reject normally
 **Plans**: TBD
 
+### Phase 10: v1.0 Integration Fixes
+**Goal**: Three integration bugs identified by the v1.0 milestone audit are fixed: allocation seeding works on fresh sessions, action audit trail reflects the logged-in user, and SLA colour tags appear on dashboard and org view task tables
+**Depends on**: Phase 6
+**Requirements**: ALLOC-01, TASK-02, DASH-03
+**Gap Closure:** Closes gaps from v1.0-MILESTONE-AUDIT.md
+**Success Criteria** (what must be TRUE):
+  1. On a fresh session, the caseworker dashboard shows pre-allocated tasks in "My tasks" (initSeedAllocations called)
+  2. After completing an action, the actionedBy field in the submission record reflects the currently logged-in user's name (not hardcoded 'Caseworker')
+  3. Dashboard and org view task tables display colour-coded SLA tags (red/yellow/blue) matching the priority tier computed by case-management.js
+**Plans**: TBD
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 7 > 8 > 9
+Phases execute in numeric order: 7 > 8 > 9 (Phase 10 is independent v1.0 gap closure)
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
@@ -151,3 +163,4 @@ Phases execute in numeric order: 7 > 8 > 9
 | 7. API Client and Environment | v1.1 | 2/2 | Complete | 2026-02-27 |
 | 8. Validation Logic | v1.1 | 0/TBD | Not started | - |
 | 9. Route Integration and Validation UI | v1.1 | 0/TBD | Not started | - |
+| 10. v1.0 Integration Fixes | v1.0 | 0/TBD | Not started | - |

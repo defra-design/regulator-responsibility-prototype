@@ -37,8 +37,8 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 ### Foundation
 
 - [x] **FOUND-01**: v2 version scaffold exists with its own routes, views, layout, and SCSS (separate from v1)
-- [ ] **FOUND-02**: Priority/SLA calculation utility computes task age and urgency tier from submission dates
-- [ ] **FOUND-03**: Submission data is transformed into a flat task model with normalised fields across all task types
+- [x] **FOUND-02**: Priority/SLA calculation utility computes task age and urgency tier from submission dates
+- [x] **FOUND-03**: Submission data is transformed into a flat task model with normalised fields across all task types
 
 ### RBAC
 
@@ -124,8 +124,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | FOUND-01 | Phase 1 | Complete |
-| FOUND-02 | Phase 1 | Pending |
-| FOUND-03 | Phase 1 | Pending |
+| FOUND-02 | Phase 1 | Complete |
+| FOUND-03 | Phase 1 | Complete |
 | DASH-01 | Phase 2 | Complete |
 | DASH-02 | Phase 2 | Complete |
 | DASH-03 | Phase 2 | Complete |
