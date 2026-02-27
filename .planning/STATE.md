@@ -2,10 +2,10 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Companies House Validation
-status: defining_requirements
+status: ready_to_plan
 last_updated: "2026-02-27"
 progress:
-  total_phases: 0
+  total_phases: 3
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -18,14 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-27)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Defining requirements for v1.1
+**Current focus:** Phase 7 - API Client and Environment
 
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: 7 of 9 (API Client and Environment) — first phase of v1.1
 Plan: —
-Status: Defining requirements
-Last activity: 2026-02-27 — Milestone v1.1 started
+Status: Ready to plan
+Last activity: 2026-02-27 — Roadmap created for v1.1
+
+Progress (v1.1): [░░░░░░░░░░] 0%
 
 ## Performance Metrics
 
@@ -40,10 +42,14 @@ Last activity: 2026-02-27 — Milestone v1.1 started
 
 Decisions are logged in PROJECT.md Key Decisions table.
 
+- v1.1: Real Companies House API (not stubbed) — more realistic for user research
+- v1.1: Company number for lookup — more reliable than name search
+- v1.1: Flag mismatches, don't auto-reject — regulator retains decision authority
+
 ### Roadmap Evolution
 
 - v1.0: 6 phases (Foundation, Dashboard, Org View, Task Actions, Allocation, RBAC) — all complete
-- v1.1: Companies House Validation — defining requirements
+- v1.1: 3 phases (API Client, Validation Logic, Route Integration + UI) — ready to plan
 
 ### Pending Todos
 
@@ -51,10 +57,11 @@ None yet.
 
 ### Blockers/Concerns
 
-None yet.
+- API key registration needed before Phase 7 can be completed (verify developer portal is current)
+- Company numbers in submissions.json may include fictitious numbers — verify against live API early
 
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Milestone v1.1 initialization
+Stopped at: Roadmap created for v1.1 Companies House Validation
 Resume file: None

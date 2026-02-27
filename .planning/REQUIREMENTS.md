@@ -149,12 +149,28 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RBAC-06 | Phase 6 | Complete |
 | RBAC-07 | Phase 6 | Complete |
 | RBAC-08 | Phase 6 | Complete |
+| CHAPI-01 | Phase 7 | Pending |
+| CHAPI-02 | Phase 7 | Pending |
+| CHAPI-03 | Phase 7 | Pending |
+| CHAPI-04 | Phase 7 | Pending |
+| CHVAL-01 | Phase 8 | Pending |
+| CHVAL-02 | Phase 8 | Pending |
+| CHVAL-03 | Phase 8 | Pending |
+| CHVAL-04 | Phase 8 | Pending |
+| CHVAL-05 | Phase 8 | Pending |
+| CHUI-01 | Phase 9 | Pending |
+| CHUI-02 | Phase 9 | Pending |
+| CHUI-03 | Phase 9 | Pending |
+| CHUI-04 | Phase 9 | Pending |
+| CHUI-05 | Phase 9 | Pending |
+| CHUI-06 | Phase 9 | Pending |
 
 **Coverage:**
-- v1 requirements: 26 total
-- Mapped to phases: 26
+- v1.0 requirements: 26 total (all complete)
+- v1.1 requirements: 15 total
+- Mapped to phases: 15
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-23*
-*Last updated: 2026-02-25 after Phase 6 planning*
+*Last updated: 2026-02-27 after v1.1 roadmap creation*
