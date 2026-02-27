@@ -8,7 +8,7 @@ progress:
   total_phases: 3
   completed_phases: 0
   total_plans: 2
-  completed_plans: 1
+  completed_plans: 2
 ---
 
 # Project State
@@ -22,12 +22,12 @@ See: .planning/PROJECT.md (updated 2026-02-27)
 
 ## Current Position
 
-Phase: 7 of 9 (API Client and Environment) — first phase of v1.1
-Plan: 07-02 (wave 2) — next to execute
-Status: In progress — 07-01 complete
-Last activity: 2026-02-27 — 07-01 API client module complete (3 min)
+Phase: 7 of 9 (API Client and Environment) — first phase of v1.1 — COMPLETE
+Plan: 07-02 (wave 2) — complete
+Status: Phase 7 complete — ready for Phase 8 planning
+Last activity: 2026-02-27 — 07-02 data bridge complete (1 min)
 
-Progress (v1.1): [█████░░░░░] 50% (1/2 plans in Phase 7)
+Progress (v1.1): [██████████] 100% (2/2 plans in Phase 7)
 
 ## Performance Metrics
 
@@ -41,6 +41,7 @@ Progress (v1.1): [█████░░░░░] 50% (1/2 plans in Phase 7)
 | Phase | Plan | Duration | Tasks | Files |
 |-------|------|----------|-------|-------|
 | 07 | 01 | 3min | 2 | 5 |
+| 07 | 02 | 1min | 2 | 1 |
 
 ## Accumulated Context
 
@@ -53,6 +54,8 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - v1.1: Flag mismatches, don't auto-reject — regulator retains decision authority
 - v1.1: Mock mode auto-activates when API key absent — prototype works without setup
 - v1.1: Response wrapper pattern { success, data, error, meta } — consistent across all modes
+- v1.1: companyNumber field separate from orgId — bridges submission data to CH API lookups
+- v1.1: Sequential company numbers from 70000001 for non-mapped orgs
 
 ### Roadmap Evolution
 
@@ -71,5 +74,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Completed 07-01-PLAN.md
+Stopped at: Completed 07-02-PLAN.md — Phase 7 complete
 Resume file: None
