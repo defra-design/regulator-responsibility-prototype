@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Companies House Validation
-status: unknown
-last_updated: "2026-02-27T20:00:18.771Z"
+status: in-progress
+last_updated: "2026-02-27T22:17:20Z"
 progress:
   total_phases: 8
   completed_phases: 8
-  total_plans: 16
-  completed_plans: 16
+  total_plans: 18
+  completed_plans: 17
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-27)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 10 - v1.0 Integration Fixes (gap closure)
+**Current focus:** Phase 08 - Validation Logic (TDD test scaffold + implementation)
 
 ## Current Position
 
-Phase: 10 (v1.0 Integration Fixes) — gap closure — COMPLETE
-Plan: 10-01 (wave 1) — complete
-Status: Phase 10 complete — route integration bugs fixed
-Last activity: 2026-02-27 — 10-01 route integration fixes (2 min)
+Phase: 08 (Validation Logic)
+Plan: 08-01 (wave 1) — next
+Status: 08-00 test scaffold complete — 50 tests ready for implementation
+Last activity: 2026-02-27 — 08-00 person-validator test scaffold (2 min)
 
-Progress (Phase 10): [██████████] 100% (1/1 plans)
+Progress (Phase 08): [█████-----] 50% (1/2 plans)
 
 ## Performance Metrics
 
@@ -43,6 +43,7 @@ Progress (Phase 10): [██████████] 100% (1/1 plans)
 | 07 | 01 | 3min | 2 | 5 |
 | 07 | 02 | 1min | 2 | 1 |
 | 10 | 01 | 2min | 2 | 2 |
+| 08 | 00 | 2min | 1 | 1 |
 
 ## Accumulated Context
 
@@ -76,5 +77,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Completed 10-01-PLAN.md — Phase 10 complete
+Stopped at: Completed 08-00-PLAN.md — test scaffold ready for 08-01
 Resume file: None

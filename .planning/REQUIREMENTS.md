@@ -60,11 +60,11 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 ### Validation Logic
 
-- [ ] **CHVAL-01**: System can match a submitted person name against Companies House officer names despite format differences ("Forename Surname" vs "SURNAME, Forename")
-- [ ] **CHVAL-02**: System can map submitted person roles to Companies House officer roles via a lookup table
-- [ ] **CHVAL-03**: System checks whether the company is active (not dissolved/liquidated) on Companies House
-- [ ] **CHVAL-04**: System identifies partial matches where name matches but role differs and flags them as amber/warning state
-- [ ] **CHVAL-05**: Validation only runs for Approved person and Delegated person types (not Admin or Basic users)
+- [x] **CHVAL-01**: System can match a submitted person name against Companies House officer names despite format differences ("Forename Surname" vs "SURNAME, Forename")
+- [x] **CHVAL-02**: System can map submitted person roles to Companies House officer roles via a lookup table
+- [x] **CHVAL-03**: System checks whether the company is active (not dissolved/liquidated) on Companies House
+- [x] **CHVAL-04**: System identifies partial matches where name matches but role differs and flags them as amber/warning state
+- [x] **CHVAL-05**: Validation only runs for Approved person and Delegated person types (not Admin or Basic users)
 
 ### Validation UI
 
@@ -153,11 +153,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CHAPI-02 | Phase 7 | Complete |
 | CHAPI-03 | Phase 7 | Complete |
 | CHAPI-04 | Phase 7 | Complete |
-| CHVAL-01 | Phase 8 | Pending |
-| CHVAL-02 | Phase 8 | Pending |
-| CHVAL-03 | Phase 8 | Pending |
-| CHVAL-04 | Phase 8 | Pending |
-| CHVAL-05 | Phase 8 | Pending |
+| CHVAL-01 | Phase 8 | Complete |
+| CHVAL-02 | Phase 8 | Complete |
+| CHVAL-03 | Phase 8 | Complete |
+| CHVAL-04 | Phase 8 | Complete |
+| CHVAL-05 | Phase 8 | Complete |
 | CHUI-01 | Phase 9 | Pending |
 | CHUI-02 | Phase 9 | Pending |
 | CHUI-03 | Phase 9 | Pending |

@@ -122,7 +122,11 @@ Plans:
   3. When the company is dissolved or inactive on Companies House, the system flags this as a separate warning distinct from person-level matching
   4. When a person's name matches but their role differs, the system produces a partial-match (amber) result rather than a full mismatch
   5. Validation only runs for persons with type "Approved person" or "Delegated person" and is skipped for Admin and Basic users
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [x] 08-00-PLAN.md — Test scaffold for person-validator (TDD RED phase)
+- [ ] 08-01-PLAN.md — Person validation module: name matching, role mapping, company status, partial match detection
 
 ### Phase 9: Route Integration and Validation UI
 **Goal**: Regulators see Companies House validation results inline during their existing review workflow, with clear visual distinction between match, mismatch, and unavailable states
@@ -163,6 +167,6 @@ Phases execute in numeric order: 7 > 8 > 9 (Phase 10 is independent v1.0 gap clo
 | 5. Allocation | v1.0 | 3/3 | Complete | 2026-02-25 |
 | 6. RBAC | v1.0 | 2/2 | Complete | 2026-02-25 |
 | 7. API Client and Environment | v1.1 | 2/2 | Complete | 2026-02-27 |
-| 8. Validation Logic | v1.1 | 0/TBD | Not started | - |
+| 8. Validation Logic | v1.1 | 1/2 | In progress | - |
 | 9. Route Integration and Validation UI | v1.1 | 0/TBD | Not started | - |
 | 10. v1.0 Integration Fixes | 1/1 | Complete    | 2026-02-27 | - |
