@@ -22,7 +22,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 4: Task Actions** - Simplified review and action flows that work within dashboard and org view context (completed 2026-02-24)
 - [x] **Phase 5: Allocation** - Personal workqueues, task re-allocation, and admin team view (completed 2026-02-25)
 - [x] **Phase 6: RBAC** - Team/role-based filtering, team lead management view (completed 2026-02-25)
-- [ ] **Phase 10: v1.0 Integration Fixes** - Wire initSeedAllocations, connect actionedBy to RBAC, render SLA colour tags on task tables
+- [x] **Phase 10: v1.0 Integration Fixes** - Wire initSeedAllocations, connect actionedBy to RBAC, render SLA colour tags on task tables (completed 2026-02-27)
 
 ### Phase 1: Foundation and Data Layer
 **Goal**: The v2 version exists as an independent scaffold and raw submission data can be transformed into priority-sorted, type-normalised tasks
@@ -165,4 +165,4 @@ Phases execute in numeric order: 7 > 8 > 9 (Phase 10 is independent v1.0 gap clo
 | 7. API Client and Environment | v1.1 | 2/2 | Complete | 2026-02-27 |
 | 8. Validation Logic | v1.1 | 0/TBD | Not started | - |
 | 9. Route Integration and Validation UI | v1.1 | 0/TBD | Not started | - |
-| 10. v1.0 Integration Fixes | v1.0 | 0/2 | Not started | - |
+| 10. v1.0 Integration Fixes | 1/1 | Complete   | 2026-02-27 | - |

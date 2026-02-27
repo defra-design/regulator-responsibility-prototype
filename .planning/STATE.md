@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Companies House Validation
 status: unknown
-last_updated: "2026-02-27T19:12:12.657Z"
+last_updated: "2026-02-27T19:57:38.772Z"
 progress:
-  total_phases: 7
-  completed_phases: 7
-  total_plans: 15
-  completed_plans: 15
+  total_phases: 8
+  completed_phases: 8
+  total_plans: 16
+  completed_plans: 16
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-27)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 7 - API Client and Environment
+**Current focus:** Phase 10 - v1.0 Integration Fixes (gap closure)
 
 ## Current Position
 
-Phase: 7 of 9 (API Client and Environment) — first phase of v1.1 — COMPLETE
-Plan: 07-02 (wave 2) — complete
-Status: Phase 7 complete — ready for Phase 8 planning
-Last activity: 2026-02-27 — 07-02 data bridge complete (1 min)
+Phase: 10 (v1.0 Integration Fixes) — gap closure — COMPLETE
+Plan: 10-01 (wave 1) — complete
+Status: Phase 10 complete — route integration bugs fixed
+Last activity: 2026-02-27 — 10-01 route integration fixes (2 min)
 
-Progress (v1.1): [██████████] 100% (2/2 plans in Phase 7)
+Progress (Phase 10): [██████████] 100% (1/1 plans)
 
 ## Performance Metrics
 
@@ -42,6 +42,7 @@ Progress (v1.1): [██████████] 100% (2/2 plans in Phase 7)
 |-------|------|----------|-------|-------|
 | 07 | 01 | 3min | 2 | 5 |
 | 07 | 02 | 1min | 2 | 1 |
+| 10 | 01 | 2min | 2 | 2 |
 
 ## Accumulated Context
 
@@ -56,6 +57,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - v1.1: Response wrapper pattern { success, data, error, meta } — consistent across all modes
 - v1.1: companyNumber field separate from orgId — bridges submission data to CH API lookups
 - v1.1: Sequential company numbers from 70000001 for non-mapped orgs
+- [Phase 10]: Keep Caseworker fallback in actionedBy for safety when currentUser is undefined
 
 ### Roadmap Evolution
 
@@ -74,5 +76,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Completed 07-02-PLAN.md — Phase 7 complete
+Stopped at: Completed 10-01-PLAN.md — Phase 10 complete
 Resume file: None
