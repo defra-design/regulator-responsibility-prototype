@@ -90,7 +90,7 @@ Plans:
 
 **Milestone Goal:** Automate cross-referencing of approved/delegated person data against the Companies House API during review, reducing manual work and increasing compliance confidence while keeping the regulator as final decision-maker.
 
-- [ ] **Phase 7: API Client and Environment** - Companies House API client with auth, caching, error handling, and company number normalisation
+- [ ] **Phase 7: API Client and Environment** - Companies House API client with auth, caching, error handling, and company number normalisation (2 plans)
 - [ ] **Phase 8: Validation Logic** - Name matching, role mapping, company status checks, and partial match detection as pure functions
 - [ ] **Phase 9: Route Integration and Validation UI** - Wire validation into review workflow with match/mismatch/unavailable UI states
 
@@ -105,7 +105,11 @@ Plans:
   2. System can fetch the list of current officers for a company and return structured data (names, roles, appointment dates)
   3. API key is loaded from a .env file and never appears in committed code; the prototype starts without errors when no API key is present
   4. When the Companies House API is unavailable, times out, or returns an error, the system returns a structured error object instead of crashing, and existing prototype functionality continues working
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [x] 07-01-PLAN.md — API client module with mock fallback, caching, rate limiting, error handling, and unit tests
+- [ ] 07-02-PLAN.md — Add companyNumber field to submissions.json and verify full test suite
 
 ### Phase 8: Validation Logic
 **Goal**: Submitted person data can be automatically compared against Companies House officer records, producing match/mismatch/partial-match results despite format differences between the two data sources
@@ -144,6 +148,6 @@ Phases execute in numeric order: 7 > 8 > 9
 | 4. Task Actions | v1.0 | 2/2 | Complete | 2026-02-24 |
 | 5. Allocation | v1.0 | 3/3 | Complete | 2026-02-25 |
 | 6. RBAC | v1.0 | 2/2 | Complete | 2026-02-25 |
-| 7. API Client and Environment | v1.1 | 0/TBD | Not started | - |
+| 7. API Client and Environment | v1.1 | 1/2 | In Progress | - |
 | 8. Validation Logic | v1.1 | 0/TBD | Not started | - |
 | 9. Route Integration and Validation UI | v1.1 | 0/TBD | Not started | - |

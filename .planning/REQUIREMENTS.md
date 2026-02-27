@@ -53,10 +53,10 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 ### Companies House API
 
-- [ ] **CHAPI-01**: System can look up a company profile from Companies House using the company registration number
-- [ ] **CHAPI-02**: System can fetch the list of current officers for a company from Companies House
-- [ ] **CHAPI-03**: API key is managed via environment variable and never committed to the repository
-- [ ] **CHAPI-04**: System handles API errors gracefully (timeout, unavailable, invalid company number) without breaking the workflow
+- [x] **CHAPI-01**: System can look up a company profile from Companies House using the company registration number
+- [x] **CHAPI-02**: System can fetch the list of current officers for a company from Companies House
+- [x] **CHAPI-03**: API key is managed via environment variable and never committed to the repository
+- [x] **CHAPI-04**: System handles API errors gracefully (timeout, unavailable, invalid company number) without breaking the workflow
 
 ### Validation Logic
 
@@ -149,10 +149,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RBAC-06 | Phase 6 | Complete |
 | RBAC-07 | Phase 6 | Complete |
 | RBAC-08 | Phase 6 | Complete |
-| CHAPI-01 | Phase 7 | Pending |
-| CHAPI-02 | Phase 7 | Pending |
-| CHAPI-03 | Phase 7 | Pending |
-| CHAPI-04 | Phase 7 | Pending |
+| CHAPI-01 | Phase 7 | Complete |
+| CHAPI-02 | Phase 7 | Complete |
+| CHAPI-03 | Phase 7 | Complete |
+| CHAPI-04 | Phase 7 | Complete |
 | CHVAL-01 | Phase 8 | Pending |
 | CHVAL-02 | Phase 8 | Pending |
 | CHVAL-03 | Phase 8 | Pending |
