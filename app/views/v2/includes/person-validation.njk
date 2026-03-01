@@ -1,0 +1,187 @@
+{#
+  Person Validation Include
+  =========================
+  Renders Companies House validation results for a single person.
+
+  Expected variables:
+  - personResult: single person's validation result from validationResult.personResults[]
+  - validationResult: full validation result (for company status)
+  - formattedOfficers: array of { formattedName, role, appointedOn } objects
+  - showCompanyWarning: boolean — set by parent template, controls company status warning
+#}
+
+{# Company status warning — shown once at org level, controlled by parent #}
+{% if showCompanyWarning and validationResult and validationResult.companyStatus and validationResult.companyStatus.status == 'warning' and validationResult.companyStatus.chStatus %}
+  {{ govukWarningText({
+    text: "This company is shown as '" ~ validationResult.companyStatus.chStatus ~ "' on Companies House. It may not be currently active.",
+    iconFallbackText: "Warning"
+  }) }}
+{% endif %}
+
+{# Person-level validation #}
+{% if personResult %}
+
+  {# GREEN — Verified match #}
+  {% if personResult.status == 'green' %}
+    {{ govukTag({ text: "Verified", classes: "govuk-tag--green govuk-!-margin-left-2" }) }}
+
+    {% set matchDetailsHtml %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-half">
+          <h4 class="govuk-heading-s">Submitted data</h4>
+          {{ govukSummaryList({
+            rows: [
+              {
+                key: { text: "Name" },
+                value: { text: personResult.personName }
+              },
+              {
+                key: { text: "Role" },
+                value: { text: personResult.submittedRole or 'Not provided' }
+              }
+            ]
+          }) }}
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <h4 class="govuk-heading-s">Companies House data</h4>
+          {{ govukSummaryList({
+            rows: [
+              {
+                key: { text: "Name" },
+                value: { text: personResult.formattedMatchedName or personResult.matchedOfficer.name }
+              },
+              {
+                key: { text: "Role" },
+                value: { text: personResult.matchedOfficer.role or 'Not provided' }
+              }
+            ]
+          }) }}
+        </div>
+      </div>
+    {% endset %}
+
+    {{ govukDetails({
+      summaryText: "View Companies House match details",
+      html: matchDetailsHtml
+    }) }}
+
+  {# AMBER — Partial match #}
+  {% elif personResult.status == 'amber' %}
+
+    {% set amberBannerHtml %}
+      <p class="govuk-body">This person's name matches Companies House records but their role differs. Review the comparison below.</p>
+    {% endset %}
+
+    {{ govukNotificationBanner({
+      titleText: "Partial match",
+      html: amberBannerHtml
+    }) }}
+
+    {% if personResult.matchedOfficer %}
+      <div class="govuk-grid-row govuk-!-margin-bottom-6">
+        <div class="govuk-grid-column-one-half">
+          <h4 class="govuk-heading-s">Submitted data</h4>
+          {{ govukSummaryList({
+            rows: [
+              {
+                key: { text: "Name" },
+                value: { text: personResult.personName }
+              },
+              {
+                key: { text: "Role" },
+                value: { text: personResult.submittedRole or 'Not provided', classes: "govuk-!-font-weight-bold" }
+              }
+            ]
+          }) }}
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <h4 class="govuk-heading-s">Companies House data</h4>
+          {{ govukSummaryList({
+            rows: [
+              {
+                key: { text: "Name" },
+                value: { text: personResult.formattedMatchedName or personResult.matchedOfficer.name }
+              },
+              {
+                key: { text: "Role" },
+                value: { text: personResult.matchedOfficer.role or 'Not provided', classes: "govuk-!-font-weight-bold" }
+              }
+            ]
+          }) }}
+        </div>
+      </div>
+    {% endif %}
+
+    {# Officer list table for amber #}
+    {% if formattedOfficers and formattedOfficers | length > 0 %}
+      {% set officerRows = [] %}
+      {% for officer in formattedOfficers %}
+        {% set isMatchedOfficer = personResult.formattedMatchedName and officer.formattedName == personResult.formattedMatchedName %}
+        {% set boldClass = "govuk-!-font-weight-bold" if isMatchedOfficer else "" %}
+        {% set officerRows = (officerRows.push([
+          { text: officer.formattedName, classes: boldClass },
+          { text: officer.role, classes: boldClass },
+          { text: officer.appointedOn, classes: boldClass }
+        ]), officerRows) %}
+      {% endfor %}
+
+      {{ govukTable({
+        caption: "Current Companies House officers",
+        captionClasses: "govuk-table__caption--s",
+        head: [
+          { text: "Name" },
+          { text: "Role" },
+          { text: "Appointed" }
+        ],
+        rows: officerRows
+      }) }}
+    {% endif %}
+
+  {# RED — No match #}
+  {% elif personResult.status == 'red' %}
+
+    {% set redBannerHtml %}
+      <p class="govuk-body">This person could not be matched to any current officer on Companies House. Review the full officer list below.</p>
+    {% endset %}
+
+    {{ govukNotificationBanner({
+      titleText: "No match found",
+      html: redBannerHtml
+    }) }}
+
+    {# Officer list table for red #}
+    {% if formattedOfficers and formattedOfficers | length > 0 %}
+      {% set officerRows = [] %}
+      {% for officer in formattedOfficers %}
+        {% set officerRows = (officerRows.push([
+          { text: officer.formattedName },
+          { text: officer.role },
+          { text: officer.appointedOn }
+        ]), officerRows) %}
+      {% endfor %}
+
+      {{ govukTable({
+        caption: "Current Companies House officers",
+        captionClasses: "govuk-table__caption--s",
+        head: [
+          { text: "Name" },
+          { text: "Role" },
+          { text: "Appointed" }
+        ],
+        rows: officerRows
+      }) }}
+    {% endif %}
+
+  {# NOT-CHECKED — skip validation display #}
+  {% elif personResult.status == 'not-checked' %}
+    {# No validation UI rendered for non-validated person types #}
+
+  {% endif %}
+
+{% elif not validationResult and showCompanyWarning is not defined %}
+  {# API unavailable — validation could not be completed #}
+  {{ govukInsetText({
+    text: "Companies House check could not be completed. You can still review and action this person."
+  }) }}
+
+{% endif %}
