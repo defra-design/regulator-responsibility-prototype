@@ -150,6 +150,13 @@
           }
         ]
       }) }}
+
+      {% if validationResult and validationResult.companyStatus and validationResult.companyStatus.status == 'warning' and validationResult.companyStatus.chStatus %}
+        {{ govukWarningText({
+          text: "This company is shown as '" ~ validationResult.companyStatus.chStatus ~ "' on Companies House. It may not be currently active.",
+          iconFallbackText: "Warning"
+        }) }}
+      {% endif %}
     </div>
   </div>
 
@@ -426,6 +433,16 @@
 
                   {% set person = personsByTaskKey[task.refNumber ~ '-' ~ task.personId] %}
 
+                  {# Look up person validation result #}
+                  {% set personResult = null %}
+                  {% if validationResult and validationResult.personResults %}
+                    {% for pr in validationResult.personResults %}
+                      {% if pr.personId == task.personId %}
+                        {% set personResult = pr %}
+                      {% endif %}
+                    {% endfor %}
+                  {% endif %}
+
                   {% set statusHtml %}
                     {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                     {% if task.isResubmission %}
@@ -434,7 +451,16 @@
                     {% endif %}
                   {% endset %}
 
-                  <h3 class="govuk-heading-s">{{ person.name or task.personName or task.refNumber }}</h3>
+                  <h3 class="govuk-heading-s">
+                    {{ person.name or task.personName or task.refNumber }}
+                    {% if personResult and personResult.status == 'green' %}
+                      {{ govukTag({ text: "Verified", classes: "govuk-tag--green govuk-!-margin-left-2" }) }}
+                    {% elif personResult and personResult.status == 'amber' %}
+                      {{ govukTag({ text: "Partial match", classes: "govuk-tag--yellow govuk-!-margin-left-2" }) }}
+                    {% elif personResult and personResult.status == 'red' %}
+                      {{ govukTag({ text: "No match", classes: "govuk-tag--red govuk-!-margin-left-2" }) }}
+                    {% endif %}
+                  </h3>
                   {{ govukSummaryList({
                     rows: [
                       {
@@ -459,6 +485,15 @@
                       }
                     ]
                   }) }}
+
+                  {# Companies House validation details #}
+                  {% if validationResult %}
+                    {% set showCompanyWarning = false %}
+                    {% include version ~ "/includes/person-validation.njk" %}
+                  {% elif byType['approved-person'] %}
+                    {% set showCompanyWarning = false %}
+                    {% include version ~ "/includes/person-validation.njk" %}
+                  {% endif %}
 
                   <div class="govuk-button-group">
                     {{ govukButton({
