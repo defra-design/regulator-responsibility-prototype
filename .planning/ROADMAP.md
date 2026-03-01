@@ -138,7 +138,11 @@ Plans:
   3. When the company is dissolved or inactive, the regulator sees a distinct warning about company status on the review page
   4. Validation results appear on the approved person detail page and the add-person request review page within the existing workflow, without changing the approve/reject action flow
   5. When the Companies House API is unavailable, the regulator sees an informational message and can still approve or reject normally
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 09-01-PLAN.md — Async route handler with CH validation, session caching, officer formatting + shared person-validation.njk include
+- [ ] 09-02-PLAN.md — Wire validation UI into organisation template + visual verification checkpoint
 
 ### Phase 10: v1.0 Integration Fixes
 **Goal**: Two integration bugs identified by the v1.0 milestone audit are fixed: allocation seeding works on fresh sessions and action audit trail reflects the logged-in user
