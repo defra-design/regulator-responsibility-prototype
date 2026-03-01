@@ -68,12 +68,12 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 ### Validation UI
 
-- [ ] **CHUI-01**: Regulator sees a success confirmation ("Details match Companies House") with expandable details when person data matches
-- [ ] **CHUI-02**: Regulator sees a warning banner with side-by-side comparison of submitted vs Companies House data when a mismatch is found
-- [ ] **CHUI-03**: Regulator sees the full list of current Companies House officers for the company when a mismatch is found
-- [ ] **CHUI-04**: Regulator sees a warning when the company is shown as dissolved or inactive on Companies House
-- [ ] **CHUI-05**: Validation results appear on the approved person detail page within the existing review workflow
-- [ ] **CHUI-06**: Validation results appear when reviewing add-person requests within the existing workflow
+- [x] **CHUI-01**: Regulator sees a success confirmation ("Details match Companies House") with expandable details when person data matches
+- [x] **CHUI-02**: Regulator sees a warning banner with side-by-side comparison of submitted vs Companies House data when a mismatch is found
+- [x] **CHUI-03**: Regulator sees the full list of current Companies House officers for the company when a mismatch is found
+- [x] **CHUI-04**: Regulator sees a warning when the company is shown as dissolved or inactive on Companies House
+- [x] **CHUI-05**: Validation results appear on the approved person detail page within the existing review workflow
+- [x] **CHUI-06**: Validation results appear when reviewing add-person requests within the existing workflow
 
 ## v2 Requirements
 
@@ -158,12 +158,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CHVAL-03 | Phase 8 | Complete |
 | CHVAL-04 | Phase 8 | Complete |
 | CHVAL-05 | Phase 8 | Complete |
-| CHUI-01 | Phase 9 | Pending |
-| CHUI-02 | Phase 9 | Pending |
-| CHUI-03 | Phase 9 | Pending |
-| CHUI-04 | Phase 9 | Pending |
-| CHUI-05 | Phase 9 | Pending |
-| CHUI-06 | Phase 9 | Pending |
+| CHUI-01 | Phase 9 | Complete |
+| CHUI-02 | Phase 9 | Complete |
+| CHUI-03 | Phase 9 | Complete |
+| CHUI-04 | Phase 9 | Complete |
+| CHUI-05 | Phase 9 | Complete |
+| CHUI-06 | Phase 9 | Complete |
 
 **Coverage:**
 - v1.0 requirements: 26 total (all complete)

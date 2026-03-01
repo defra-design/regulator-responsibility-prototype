@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Companies House Validation
 status: unknown
-last_updated: "2026-02-27T22:24:44.180Z"
+last_updated: "2026-03-01T21:05:38Z"
 progress:
   total_phases: 9
   completed_phases: 9
-  total_plans: 18
-  completed_plans: 18
+  total_plans: 19
+  completed_plans: 19
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-27)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 08 - Validation Logic (complete)
+**Current focus:** Phase 09 - Route Integration and Validation UI (in progress)
 
 ## Current Position
 
-Phase: 08 (Validation Logic) — complete
-Plan: 08-01 (wave 1) — complete
-Status: All validation logic implemented, 50/50 tests passing
-Last activity: 2026-02-27 — 08-01 person-validator implementation (2 min)
+Phase: 09 (Route Integration and Validation UI) — in progress
+Plan: 09-01 (wave 1) — complete
+Status: Async CH validation wired into organisation route, shared validation include created
+Last activity: 2026-03-01 — 09-01 route integration and validation UI (3 min)
 
-Progress (Phase 08): [██████████] 100% (2/2 plans)
+Progress (Phase 09): [█████░░░░░] 50% (1/2 plans)
 
 ## Performance Metrics
 
@@ -45,6 +45,7 @@ Progress (Phase 08): [██████████] 100% (2/2 plans)
 | 10 | 01 | 2min | 2 | 2 |
 | 08 | 00 | 2min | 1 | 1 |
 | 08 | 01 | 2min | 2 | 1 |
+| 09 | 01 | 3min | 2 | 2 |
 
 ## Accumulated Context
 
@@ -62,6 +63,8 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 10]: Keep Caseworker fallback in actionedBy for safety when currentUser is undefined
 - [Phase 08]: buildCompanyStatus takes (profileResult, submittedName) to match test contract
 - [Phase 08]: Unmapped roles produce amber with descriptive reason rather than red
+- [Phase 09]: Try/catch wraps validation block only, not entire handler — graceful degradation
+- [Phase 09]: formattedMatchedName pre-computed in route handler for template simplicity
 
 ### Roadmap Evolution
 
@@ -79,6 +82,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-27
-Stopped at: Completed 08-01-PLAN.md — person-validator module implemented
+Last session: 2026-03-01
+Stopped at: Completed 09-01-PLAN.md — route integration and validation include
 Resume file: None
