@@ -17,6 +17,8 @@ const { filterTasksForTeam } = require('../../lib/rbac')
 const { allocationKey, getAllocation, getMemberIdForUser, getMemberWorkload, setAllocation, removeAllocation, initSeedAllocations } = require('../../lib/allocation')
 const teamConfig = require('../../data/team-config.json')
 const previousSubmissionsData = require('../../data/previous-submissions.json')
+const { getCompanyProfile, getCompanyOfficers } = require('../../lib/companies-house')
+const { validateSubmission } = require('../../lib/person-validator')
 
 /**
  * Build a composite key for a task (ref:taskType:personId).
@@ -34,6 +36,22 @@ const TYPE_LABELS = {
   'packaging-data': 'Packaging data submissions',
   'approved-person': 'Approved and delegated person applications',
   'org-details': 'Manage organisation details'
+}
+
+/**
+ * Format a Companies House officer name from "SURNAME, Forename" to "Forename Surname".
+ *
+ * @param {string} chName - Officer name in CH format
+ * @returns {string} Readable name
+ */
+function formatOfficerName (chName) {
+  if (!chName) return ''
+  var parts = chName.split(',')
+  if (parts.length < 2) return chName
+  var surname = parts[0].trim()
+  var forename = parts[1].trim()
+  surname = surname.charAt(0).toUpperCase() + surname.slice(1).toLowerCase()
+  return forename + ' ' + surname
 }
 
 /**
@@ -371,7 +389,7 @@ function registerDashboardRoutes (router) {
   // Organisation view route
   // ------------------------------------------
 
-  router.get('/organisation', function (req, res) {
+  router.get('/organisation', async function (req, res) {
     const orgId = req.query.orgId
     if (!orgId) return res.redirect('/v2/dashboard')
 
@@ -530,6 +548,65 @@ function registerDashboardRoutes (router) {
       }
     }
 
+    // Companies House validation for approved-person tasks
+    var validationResult = null
+    var formattedOfficers = []
+
+    var hasApprovedPersonTasks = byType['approved-person'] && byType['approved-person'].length > 0
+    var companyNumber = firstSub ? firstSub.companiesHouseNumber : null
+
+    if (hasApprovedPersonTasks && companyNumber) {
+      try {
+        var cachedResults = req.session.data['v2-validation-results'] || {}
+
+        if (cachedResults[orgId]) {
+          // Cache hit
+          validationResult = cachedResults[orgId].validation
+          formattedOfficers = cachedResults[orgId].officers
+        } else {
+          // Cache miss — fetch from CH API
+          var profileResult = await getCompanyProfile(companyNumber)
+          var officersResult = await getCompanyOfficers(companyNumber)
+
+          validationResult = validateSubmission(firstSub, profileResult, officersResult)
+
+          // Format officers for template display
+          var rawOfficers = (officersResult.success && officersResult.data && officersResult.data.officers) ? officersResult.data.officers : []
+          for (var fo = 0; fo < rawOfficers.length; fo++) {
+            formattedOfficers.push({
+              formattedName: formatOfficerName(rawOfficers[fo].name),
+              role: rawOfficers[fo].role,
+              appointedOn: rawOfficers[fo].appointedOn
+            })
+          }
+
+          // Cache both validation result and formatted officers
+          if (!req.session.data['v2-validation-results']) {
+            req.session.data['v2-validation-results'] = {}
+          }
+          req.session.data['v2-validation-results'][orgId] = {
+            validation: validationResult,
+            officers: formattedOfficers
+          }
+        }
+
+        // Add formattedMatchedName to each personResult for template use
+        if (validationResult && validationResult.personResults) {
+          for (var pr = 0; pr < validationResult.personResults.length; pr++) {
+            if (validationResult.personResults[pr].matchedOfficer) {
+              validationResult.personResults[pr].formattedMatchedName =
+                formatOfficerName(validationResult.personResults[pr].matchedOfficer.name)
+            }
+          }
+        }
+      } catch (validationErr) {
+        // Validation failed — page still renders without validation data
+        console.error('Companies House validation error:', validationErr.message)
+        validationResult = null
+        formattedOfficers = []
+      }
+    }
+
     var org = {
       orgId: allOrgTasks[0].orgId,
       orgName: allOrgTasks[0].orgName,
@@ -550,7 +627,9 @@ function registerDashboardRoutes (router) {
       removeBanner: removeBanner,
       unassignBanner: unassignBanner,
       activeTab: req.query.tab || null,
-      previousSubmissions: previousSubmissions
+      previousSubmissions: previousSubmissions,
+      validationResult: validationResult,
+      formattedOfficers: formattedOfficers
     })
   })
 
