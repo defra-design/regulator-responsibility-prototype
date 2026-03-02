@@ -333,7 +333,7 @@
                 { text: task.personType or 'Not provided' },
                 { text: task.submissionDateFormatted },
                 { html: statusHtml, classes: "v2-status-column" },
-                { html: assignHtml }
+                { html: assignHtml, classes: "v2-action-column" }
               ]), unallocatedRows) %}
             {% else %}
               {% set unallocatedRows = (unallocatedRows.push([
@@ -341,7 +341,7 @@
                 { text: typeLabels[task.taskType] or task.taskType },
                 { text: task.submissionDateFormatted },
                 { html: statusHtml, classes: "v2-status-column" },
-                { html: assignHtml }
+                { html: assignHtml, classes: "v2-action-column" }
               ]), unallocatedRows) %}
             {% endif %}
           {% endfor %}
@@ -353,7 +353,7 @@
                 { text: "Person type" },
                 { text: "Submitted" },
                 { text: "Status", classes: "v2-status-column" },
-                { text: "Action" }
+                { text: "Action", classes: "v2-action-column" }
               ],
               rows: unallocatedRows,
               classes: "govuk-body-s"
@@ -365,7 +365,7 @@
                 { text: "Type" },
                 { text: "Time and date of submission" },
                 { text: "Status", classes: "v2-status-column" },
-                { text: "Action" }
+                { text: "Action", classes: "v2-action-column" }
               ],
               rows: unallocatedRows,
               classes: "govuk-body-s"

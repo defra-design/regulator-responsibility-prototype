@@ -732,14 +732,14 @@
                       { text: uPerson.type if uPerson else (uTask.personType or 'Not provided') },
                       { text: uDateText | trim },
                       { html: uStatusHtml, classes: "v2-status-column" },
-                      { html: assignHtml }
+                      { html: assignHtml, classes: "v2-action-column" }
                     ]), unassignedRows) %}
                   {% else %}
                     {% set unassignedRows = (unassignedRows.push([
                       { text: uTask.refNumber },
                       { text: uDateText | trim },
                       { html: uStatusHtml, classes: "v2-status-column" },
-                      { html: assignHtml }
+                      { html: assignHtml, classes: "v2-action-column" }
                     ]), unassignedRows) %}
                   {% endif %}
                 {% endfor %}
@@ -751,7 +751,7 @@
                       { text: "Person type" },
                       { text: "Submitted" },
                       { text: "Status", classes: "v2-status-column" },
-                      { text: "Action" }
+                      { text: "Action", classes: "v2-action-column" }
                     ],
                     rows: unassignedRows,
                     classes: "govuk-body-s"
@@ -762,7 +762,7 @@
                       { text: "Reference" },
                       { text: "Submitted" },
                       { text: "Status", classes: "v2-status-column" },
-                      { text: "Action" }
+                      { text: "Action", classes: "v2-action-column" }
                     ],
                     rows: unassignedRows,
                     classes: "govuk-body-s"
