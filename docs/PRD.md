@@ -77,7 +77,21 @@ Caseworkers can approve, reject, or query any task from its detail page. Each ac
 
 **Why this matters:** Structured decision-making with confirmation steps reduces mistakes. Written reasons create an audit trail.
 
-### 6. Team lead management view
+### 6. Companies House validation
+
+When reviewing an approved or delegated person, the system automatically cross-references the submitted person name and role against the Companies House officer register. The result appears inline on the organisation page:
+
+- **Match** — a green "Verified" tag next to the person's name, with expandable details showing the matched officer record
+- **Partial match** — a yellow "Partial match" tag with a side-by-side comparison of submitted data versus Companies House data (e.g. name matches but role differs), plus a table of all current officers
+- **No match** — a red "No match" tag with a warning banner and the full officer list so the regulator can check manually
+- **Company status warning** — if the company is dissolved or inactive on Companies House, a separate warning appears in the organisation summary regardless of person match status
+- **Unavailable** — if the Companies House API cannot be reached, an informational message appears and the regulator can still approve or reject normally
+
+The regulator always makes the final decision. Validation is informational — it supports the decision, it does not make it.
+
+**Why this matters:** Caseworkers currently cross-reference Companies House manually for every approved person review. Automating this check saves time, reduces errors, and increases confidence in compliance decisions.
+
+### 7. Team lead management view
 
 Team leads see workload across their whole team: how many tasks each person has, what's unallocated, and where the pressure points are. They can:
 
@@ -88,7 +102,7 @@ Team leads see workload across their whole team: how many tasks each person has,
 
 **Why this matters:** Managers can balance workload proactively rather than reactively, and have visibility of their team's capacity at all times.
 
-### 7. Cross-team collaboration
+### 8. Cross-team collaboration
 
 Caseworkers can search outside their team's domain when they have spare capacity. Team leads can send and receive allocation requests across teams.
 
@@ -103,10 +117,20 @@ Caseworkers can search outside their team's domain when they have spare capacity
 1. Signs in and sees their personal dashboard filtered to their team
 2. Scans the summary: 3 overdue tasks, 2 approaching deadline, 5 on track
 3. Opens the most urgent task — a registration that's been waiting 45 days
-4. Reviews the submission details, checks the Companies House link
+4. Reviews the submission details
 5. Clicks "Approve", confirms on the next page
 6. Sees a success banner, task disappears from the queue
 7. Moves to the next task
+
+### A caseworker reviews an approved person with Companies House validation
+
+1. Opens an organisation with a pending approved person task
+2. Sees a green "Verified" tag next to the person's name — Companies House confirms they are a current officer
+3. Expands the match details to see the matched officer record and role
+4. Confident in the match, clicks "Approve" and confirms
+5. Alternatively, sees a yellow "Partial match" — the name matches but the role differs
+6. Reviews the side-by-side comparison and checks the officer table
+7. Decides to query the applicant for clarification, writes a reason, and submits
 
 ### A caseworker investigates an organisation
 
@@ -167,6 +191,8 @@ Two calculation methods are used depending on the task type:
 | Cross-team search | Yes (toggle) | Yes (always) |
 | Cross-team allocation requests | -- | Yes |
 | Workload overview | -- | Yes |
+| Companies House person validation | Yes | Yes |
+| Company status warning (dissolved/inactive) | Yes | Yes |
 
 ---
 
@@ -181,6 +207,31 @@ This is a design concept to explore the value of a case management approach. It 
 - Notifications or email alerts
 - Audit logging
 - Service manager or administrator roles
+- Companies House validation for person removal requests (removal does not need external verification)
+- Auto-reject on mismatch (the regulator always makes the final decision)
+
+---
+
+## Companies House validation model
+
+When a regulator opens an organisation page that has approved or delegated person tasks, the system automatically:
+
+1. Looks up the organisation's company registration number against Companies House
+2. Fetches the list of current officers for that company
+3. Compares each submitted person's name and role against the officer list
+4. Produces a match result for each person: match (green), partial match (amber), or no match (red)
+
+**Note:** The prototype uses mock Companies House data to demonstrate the validation flow.
+
+| Validation state | What the regulator sees |
+|-----------------|------------------------|
+| **Match** | Green "Verified" tag + expandable details showing matched officer |
+| **Partial match** | Yellow tag + side-by-side comparison + full officer table |
+| **No match** | Red tag + warning banner + full officer table |
+| **Company dissolved** | Warning text in organisation summary |
+| **API unavailable** | Informational inset text, review continues normally |
+
+Validation only runs for approved person and delegated person tasks. Other person types (Admin, Basic) are not checked.
 
 ---
 
