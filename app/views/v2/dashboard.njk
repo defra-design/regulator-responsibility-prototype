@@ -172,7 +172,7 @@
                   {% set statusHtml %}
                     {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                     {% if task.isResubmission %}
-                      <span style="display:block;height:8px"></span>
+                      <span class="v2-tag-spacer"></span>
                       {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
                     {% endif %}
                   {% endset %}
@@ -216,13 +216,13 @@
                       {% set orgCellHtml %}
                         <a class="govuk-link govuk-link--no-visited-state" href="{{ orgHref }}">{{ task.orgName }}</a>
                         {% if tab.key == 'registration' %}
-                          <br><span class="govuk-body-s govuk-!-margin-bottom-0 secondary-text"><span class="govuk-visually-hidden">Application reference: </span>{{ task.refNumber }}</span>
+                          <br><span class="govuk-body-s govuk-!-margin-bottom-0 v2-secondary-text"><span class="govuk-visually-hidden">Application reference: </span>{{ task.refNumber }}</span>
                         {% endif %}
                       {% endset %}
                       {% set statusHtml %}
                         {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                         {% if task.isResubmission %}
-                          <span style="display:block;height:8px"></span>
+                          <span class="v2-tag-spacer"></span>
                           {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
                         {% endif %}
                       {% endset %}
@@ -317,14 +317,14 @@
             {% set statusHtml %}
               {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
               {% if task.isResubmission %}
-                <span style="display:block;height:8px"></span>
+                <span class="v2-tag-spacer"></span>
                 {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
               {% endif %}
             {% endset %}
             {% set assignHtml %}
               <form method="post" action="/v2/self-assign" class="govuk-!-margin-bottom-0">
                 <input type="hidden" name="task-key" value="{{ task.refNumber }}:{{ task.taskType }}{% if task.personId %}:{{ task.personId }}{% endif %}">
-                <button type="submit" class="govuk-link govuk-body-s govuk-!-margin-bottom-0" style="border:none;background:none;cursor:pointer;padding:0;text-decoration:underline;color:#1d70b8">Self-assign</button>
+                <button type="submit" class="v2-link-button govuk-body-s govuk-!-margin-bottom-0">Self-assign</button>
               </form>
             {% endset %}
             {% if currentUser and currentUser.team == 'enrolment' %}
@@ -409,7 +409,7 @@
                   {% set statusHtml %}
                     {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                     {% if task.isResubmission %}
-                      <span style="display:block;height:8px"></span>
+                      <span class="v2-tag-spacer"></span>
                       {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
                     {% endif %}
                   {% endset %}
@@ -459,13 +459,13 @@
                       {% set orgCellHtml %}
                         <a class="govuk-link govuk-link--no-visited-state" href="{{ orgHref }}">{{ task.orgName }}</a>
                         {% if tab.key == 'registration' %}
-                          <br><span class="govuk-body-s govuk-!-margin-bottom-0 secondary-text"><span class="govuk-visually-hidden">Application reference: </span>{{ task.refNumber }}</span>
+                          <br><span class="govuk-body-s govuk-!-margin-bottom-0 v2-secondary-text"><span class="govuk-visually-hidden">Application reference: </span>{{ task.refNumber }}</span>
                         {% endif %}
                       {% endset %}
                       {% set statusHtml %}
                         {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                         {% if task.isResubmission %}
-                          <span style="display:block;height:8px"></span>
+                          <span class="v2-tag-spacer"></span>
                           {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
                         {% endif %}
                       {% endset %}

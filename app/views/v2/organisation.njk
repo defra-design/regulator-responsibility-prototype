@@ -203,7 +203,7 @@
                   {% set statusHtml %}
                     {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                     {% if task.isResubmission %}
-                      <span style="display:block;height:8px"></span>
+                      <span class="v2-tag-spacer"></span>
                       {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
                     {% endif %}
                   {% endset %}
@@ -338,7 +338,7 @@
                   {% set statusHtml %}
                     {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                     {% if task.isResubmission %}
-                      <span style="display:block;height:8px"></span>
+                      <span class="v2-tag-spacer"></span>
                       {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
                     {% endif %}
                   {% endset %}
@@ -450,7 +450,7 @@
                   {% set statusHtml %}
                     {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                     {% if task.isResubmission %}
-                      <span style="display:block;height:8px"></span>
+                      <span class="v2-tag-spacer"></span>
                       {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
                     {% endif %}
                   {% endset %}
@@ -701,7 +701,7 @@
                   {% set uStatusHtml %}
                     {{ govukTag({ text: uPersonStatus, classes: uStatusTagClasses[uPersonStatus] or 'govuk-tag--blue' }) }}
                     {% if uTask.isResubmission %}
-                      <span style="display:block;height:8px"></span>
+                      <span class="v2-tag-spacer"></span>
                       {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
                     {% endif %}
                   {% endset %}
@@ -722,7 +722,7 @@
                     <form method="post" action="/v2/self-assign" class="govuk-!-margin-bottom-0">
                       <input type="hidden" name="task-key" value="{{ uTask.refNumber }}:{{ uTask.taskType }}{% if uTask.personId %}:{{ uTask.personId }}{% endif %}">
                       <input type="hidden" name="from-org" value="{{ org.orgId }}">
-                      <button type="submit" class="govuk-link govuk-body-s govuk-!-margin-bottom-0" style="border:none;background:none;cursor:pointer;padding:0;text-decoration:underline;color:#1d70b8">Self-assign</button>
+                      <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Self-assign</button>
                     </form>
                   {% endset %}
 
@@ -753,8 +753,7 @@
                       { text: "Status", classes: "v2-status-column" },
                       { text: "Action", classes: "v2-action-column" }
                     ],
-                    rows: unassignedRows,
-                    classes: "govuk-body-s"
+                    rows: unassignedRows
                   }) }}
                 {% else %}
                   {{ govukTable({
@@ -764,8 +763,7 @@
                       { text: "Status", classes: "v2-status-column" },
                       { text: "Action", classes: "v2-action-column" }
                     ],
-                    rows: unassignedRows,
-                    classes: "govuk-body-s"
+                    rows: unassignedRows
                   }) }}
                 {% endif %}
               {% endif %}

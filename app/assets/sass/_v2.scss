@@ -44,7 +44,7 @@
       flex-shrink: 0;
 
       &:hover {
-        background-color: #003078;
+        background-color: govuk-colour("dark-blue");
       }
     }
 
@@ -71,6 +71,24 @@
   .v2-status-column,
   .v2-action-column {
     white-space: nowrap;
+  }
+
+  .v2-link-button {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    @include govuk-link-common;
+    @include govuk-link-style-default;
+  }
+
+  .v2-tag-spacer {
+    display: block;
+    height: govuk-spacing(2);
+  }
+
+  .v2-secondary-text {
+    color: $govuk-secondary-text-colour;
   }
 
   .govuk-table.govuk-body-s {
