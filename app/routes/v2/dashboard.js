@@ -293,7 +293,14 @@ function registerDashboardRoutes (router) {
 
     setAllocation(req.session.data, taskKeyValue, currentUser.memberId)
     req.session.data['v2-self-assign-success'] = true
-    res.redirect('/v2/dashboard')
+
+    // Redirect back to org page if self-assigned from there
+    var fromOrg = req.body['from-org']
+    if (fromOrg) {
+      res.redirect('/v2/organisation?orgId=' + fromOrg)
+    } else {
+      res.redirect('/v2/dashboard')
+    }
   })
 
   // ------------------------------------------
@@ -478,14 +485,23 @@ function registerDashboardRoutes (router) {
       }
     }
 
-    // Group by type
+    // Group by type — for caseworkers, split into assigned (myTasks) and unassigned
     var byType = {}
+    var unassignedByType = {}
     for (var j = 0; j < orgTasks.length; j++) {
       var t = orgTasks[j]
-      if (!byType[t.taskType]) {
-        byType[t.taskType] = []
+      if (currentUser && currentUser.role === 'caseworker' && !t.isMyTask) {
+        // Unassigned task for caseworker view
+        if (!unassignedByType[t.taskType]) {
+          unassignedByType[t.taskType] = []
+        }
+        unassignedByType[t.taskType].push(t)
+      } else {
+        if (!byType[t.taskType]) {
+          byType[t.taskType] = []
+        }
+        byType[t.taskType].push(t)
       }
-      byType[t.taskType].push(t)
     }
 
     // Build submission and person lookups for inline detail display
@@ -618,6 +634,7 @@ function registerDashboardRoutes (router) {
     res.render('v2/organisation', {
       org: org,
       byType: byType,
+      unassignedByType: unassignedByType,
       submissionsByRef: submissionsByRef,
       personsByTaskKey: personsByTaskKey,
       orgPersons: orgPersons,

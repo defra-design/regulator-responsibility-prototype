@@ -25,13 +25,13 @@ describe('groupTasks', () => {
 
     const result = groupTasks(tasks)
 
-    expect(result.grouped['registration'].label).toBe('Registrations')
+    expect(result.grouped['registration'].label).toBe('Registration submissions')
     expect(result.grouped['registration'].tasks).toHaveLength(2)
-    expect(result.grouped['packaging-data'].label).toBe('Packaging data')
+    expect(result.grouped['packaging-data'].label).toBe('Packaging data submissions')
     expect(result.grouped['packaging-data'].tasks).toHaveLength(1)
-    expect(result.grouped['approved-person'].label).toBe('Approved persons')
+    expect(result.grouped['approved-person'].label).toBe('Approved and delegated person applications')
     expect(result.grouped['approved-person'].tasks).toHaveLength(1)
-    expect(result.grouped['org-details'].label).toBe('Organisation details')
+    expect(result.grouped['org-details'].label).toBe('Manage organisation details')
     expect(result.grouped['org-details'].tasks).toHaveLength(1)
 
     // Each group only contains tasks of that type

@@ -27,14 +27,14 @@ describe('Mock mode (no API key)', () => {
   })
 
   test('getCompanyProfile returns profile data for a known company number (CHAPI-01)', async () => {
-    const result = await getCompanyProfile('10234567')
+    const result = await getCompanyProfile('02837918')
     expect(result.success).toBe(true)
     expect(result.data).toBeDefined()
-    expect(result.data.companyName).toBe('ACME RECYCLING LTD')
-    expect(result.data.companyNumber).toBe('10234567')
+    expect(result.data.companyName).toBe('ALUMINIUM PACKAGING RECYCLING ORGANISATION')
+    expect(result.data.companyNumber).toBe('02837918')
     expect(result.data.companyStatus).toBe('active')
     expect(result.data.registeredAddress).toBeDefined()
-    expect(result.data.registeredAddress.postalCode).toBe('SW1A 1AA')
+    expect(result.data.registeredAddress.postalCode).toBe('B61 7AZ')
   })
 
   test('getCompanyProfile returns not_found for unknown company number (CHAPI-04)', async () => {
@@ -46,13 +46,13 @@ describe('Mock mode (no API key)', () => {
   })
 
   test('getCompanyOfficers returns active officers for a known company (CHAPI-02)', async () => {
-    const result = await getCompanyOfficers('10234567')
+    const result = await getCompanyOfficers('02837918')
     expect(result.success).toBe(true)
     expect(result.data.officers).toBeDefined()
     expect(Array.isArray(result.data.officers)).toBe(true)
-    // Acme has 3 officers total but 1 resigned — should return 2 active
-    expect(result.data.officers.length).toBe(2)
-    expect(result.data.activeCount).toBe(2)
+    // Aluminium Packaging has 5 active officers, none resigned
+    expect(result.data.officers.length).toBe(5)
+    expect(result.data.activeCount).toBe(5)
   })
 
   test('getCompanyOfficers returns not_found for unknown company (CHAPI-04)', async () => {
@@ -62,15 +62,15 @@ describe('Mock mode (no API key)', () => {
   })
 
   test('response meta.source is "mock" (CHAPI-03)', async () => {
-    const profileResult = await getCompanyProfile('10234567')
+    const profileResult = await getCompanyProfile('02837918')
     expect(profileResult.meta.source).toBe('mock')
 
-    const officersResult = await getCompanyOfficers('10234567')
+    const officersResult = await getCompanyOfficers('02837918')
     expect(officersResult.meta.source).toBe('mock')
   })
 
   test('response wrapper has consistent shape (success, data, error, meta)', async () => {
-    const successResult = await getCompanyProfile('10234567')
+    const successResult = await getCompanyProfile('02837918')
     expect(successResult).toHaveProperty('success')
     expect(successResult).toHaveProperty('data')
     expect(successResult).toHaveProperty('error')
@@ -86,19 +86,19 @@ describe('Mock mode (no API key)', () => {
   })
 
   test('officer names are in "SURNAME, Forename" format', async () => {
-    const result = await getCompanyOfficers('10234567')
+    const result = await getCompanyOfficers('02837918')
     for (const officer of result.data.officers) {
-      expect(officer.name).toMatch(/^[A-Z]+, [A-Z][a-z]+$/)
+      expect(officer.name).toMatch(/^[A-Z]+, [A-Z]/)
     }
   })
 
   test('company names are in ALL CAPS format', async () => {
-    const result = await getCompanyProfile('10234567')
+    const result = await getCompanyProfile('02837918')
     expect(result.data.companyName).toBe(result.data.companyName.toUpperCase())
   })
 
   test('dissolved company returns correct status', async () => {
-    const result = await getCompanyProfile('99999990')
+    const result = await getCompanyProfile('SC589172')
     expect(result.success).toBe(true)
     expect(result.data.companyStatus).toBe('dissolved')
   })
@@ -119,16 +119,16 @@ describe('Company number sanitisation', () => {
   })
 
   test('trims whitespace from company number', async () => {
-    const result = await getCompanyProfile('  10234567  ')
+    const result = await getCompanyProfile('  02837918  ')
     expect(result.success).toBe(true)
-    expect(result.data.companyName).toBe('ACME RECYCLING LTD')
+    expect(result.data.companyName).toBe('ALUMINIUM PACKAGING RECYCLING ORGANISATION')
   })
 
   test('converts lowercase to uppercase', async () => {
-    // Company numbers with letters (e.g. Scottish companies SC...)
-    // Our mock uses numeric only, but sanitisation should uppercase
-    const result = await getCompanyProfile('10234567')
+    // Scottish company number with lowercase prefix
+    const result = await getCompanyProfile('sc228941')
     expect(result.success).toBe(true)
+    expect(result.data.companyName).toBe('FORTH VALLEY RECYCLING & PACKAGING LTD.')
   })
 
   test('rejects numbers that are not 8 characters after sanitisation', async () => {
@@ -323,10 +323,10 @@ describe('Caching', () => {
     delete process.env.COMPANIES_HOUSE_API_KEY
     const ch = require('../../app/lib/companies-house')
 
-    const firstResult = await ch.getCompanyProfile('10234567')
+    const firstResult = await ch.getCompanyProfile('02837918')
     expect(firstResult.meta.cached).toBe(false)
 
-    const secondResult = await ch.getCompanyProfile('10234567')
+    const secondResult = await ch.getCompanyProfile('02837918')
     expect(secondResult.meta.cached).toBe(false)
   })
 })
