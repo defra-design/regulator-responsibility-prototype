@@ -22,7 +22,8 @@ function makeSubmission (overrides = {}) {
         name: 'Jane Smith',
         type: 'Approved person',
         role: 'Director',
-        applicationDate: '15 Nov 2025'
+        applicationDate: '15 Nov 2025',
+        applicationStatus: 'Pending'
       }
     ],
     ...overrides
@@ -135,8 +136,8 @@ describe('buildTaskList', () => {
         registrationStatus: 'Granted',
         packagingStatus: 'Accepted',
         persons: [
-          { id: 'app-1000', name: 'Jane Smith', type: 'Approved person', applicationDate: '15 Nov 2025' },
-          { id: 'app-1001', name: 'John Doe', type: 'Delegated person', applicationDate: '20 Nov 2025' }
+          { id: 'app-1000', name: 'Jane Smith', type: 'Approved person', applicationDate: '15 Nov 2025', applicationStatus: 'Pending' },
+          { id: 'app-1001', name: 'John Doe', type: 'Delegated person', applicationDate: '20 Nov 2025', applicationStatus: 'Pending' }
         ]
       })
     ]
@@ -152,7 +153,7 @@ describe('buildTaskList', () => {
         registrationStatus: 'Granted',
         packagingStatus: 'Accepted',
         persons: [
-          { id: 'app-5000', name: 'Alice Brown', type: 'Approved person', applicationDate: '1 Dec 2025' }
+          { id: 'app-5000', name: 'Alice Brown', type: 'Approved person', applicationDate: '1 Dec 2025', applicationStatus: 'Pending' }
         ]
       })
     ]
@@ -235,7 +236,7 @@ describe('buildTaskList', () => {
           registrationStatus: 'Granted',
           packagingStatus: 'Accepted',
           persons: [
-            { id: 'app-1000', name: 'Jane Smith', type: 'Approved person', applicationDate: '15 Nov 2025' }
+            { id: 'app-1000', name: 'Jane Smith', type: 'Approved person', applicationDate: '15 Nov 2025', applicationStatus: 'Pending' }
           ]
         })
       ]
@@ -253,7 +254,7 @@ describe('buildTaskList', () => {
           registrationStatus: 'Granted',
           packagingStatus: 'Accepted',
           persons: [
-            { id: 'app-1000', name: 'Jane Smith', type: 'Approved person', applicationDate: '15 Nov 2025' }
+            { id: 'app-1000', name: 'Jane Smith', type: 'Approved person', applicationDate: '15 Nov 2025', applicationStatus: 'Pending' }
           ]
         })
       ]
@@ -271,7 +272,7 @@ describe('buildTaskList', () => {
           registrationStatus: 'Granted',
           packagingStatus: 'Accepted',
           persons: [
-            { id: 'app-1000', name: 'Jane Smith', type: 'Approved person', applicationDate: '15 Nov 2025' }
+            { id: 'app-1000', name: 'Jane Smith', type: 'Approved person', applicationDate: '15 Nov 2025', applicationStatus: 'Pending' }
           ]
         })
       ]
@@ -345,7 +346,7 @@ describe('buildTaskList', () => {
           registrationStatus: 'Granted',
           packagingStatus: 'Accepted',
           persons: [
-            { id: 'app-a', name: 'Person A', type: 'Approved person', applicationDate: '20 Feb 2026' }
+            { id: 'app-a', name: 'Person A', type: 'Approved person', applicationDate: '20 Feb 2026', applicationStatus: 'Pending' }
           ]
         }),
         // overdue: submitted long ago, 28-day SLA
@@ -355,7 +356,7 @@ describe('buildTaskList', () => {
           registrationStatus: 'Granted',
           packagingStatus: 'Accepted',
           persons: [
-            { id: 'app-b', name: 'Person B', type: 'Approved person', applicationDate: '1 Jan 2026' }
+            { id: 'app-b', name: 'Person B', type: 'Approved person', applicationDate: '1 Jan 2026', applicationStatus: 'Pending' }
           ]
         }),
         // approaching: submitted 22 days ago, 28-day SLA
@@ -365,7 +366,7 @@ describe('buildTaskList', () => {
           registrationStatus: 'Granted',
           packagingStatus: 'Accepted',
           persons: [
-            { id: 'app-c', name: 'Person C', type: 'Approved person', applicationDate: '1 Feb 2026' }
+            { id: 'app-c', name: 'Person C', type: 'Approved person', applicationDate: '1 Feb 2026', applicationStatus: 'Pending' }
           ]
         })
       ]
@@ -386,7 +387,7 @@ describe('buildTaskList', () => {
           registrationStatus: 'Granted',
           packagingStatus: 'Accepted',
           persons: [
-            { id: 'app-a', name: 'Newer Person', type: 'Approved person', applicationDate: '18 Feb 2026' }
+            { id: 'app-a', name: 'Newer Person', type: 'Approved person', applicationDate: '18 Feb 2026', applicationStatus: 'Pending' }
           ]
         }),
         makeSubmission({
@@ -395,7 +396,7 @@ describe('buildTaskList', () => {
           registrationStatus: 'Granted',
           packagingStatus: 'Accepted',
           persons: [
-            { id: 'app-b', name: 'Older Person', type: 'Approved person', applicationDate: '10 Feb 2026' }
+            { id: 'app-b', name: 'Older Person', type: 'Approved person', applicationDate: '10 Feb 2026', applicationStatus: 'Pending' }
           ]
         })
       ]
