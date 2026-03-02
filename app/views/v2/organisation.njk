@@ -447,15 +447,8 @@
                     {% endfor %}
                   {% endif %}
 
-                  {% set personStatus = person.applicationStatus if person else 'Pending' %}
-                  {% set statusTagClasses = {
-                    'Pending': 'govuk-tag--blue',
-                    'Accepted': 'govuk-tag--green',
-                    'Rejected': 'govuk-tag--red',
-                    'Queried': 'govuk-tag--yellow'
-                  } %}
                   {% set statusHtml %}
-                    {{ govukTag({ text: personStatus, classes: statusTagClasses[personStatus] or 'govuk-tag--blue' }) }}
+                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
                     {% if task.isResubmission %}
                       <span style="display:block;height:8px"></span>
                       {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
@@ -498,12 +491,16 @@
                       {
                         key: { text: "Email" },
                         value: { text: person.email or task.personEmail or submission.email or 'Not provided' }
-                      },
-                      {
-                        key: { text: "Companies House match" },
-                        value: { html: chMatchHtml }
                       }
                     ] %}
+
+                  {% set personType = person.type or task.personType %}
+                  {% if personType == 'Approved person' or personType == 'Delegated person' %}
+                    {% set summaryRows = (summaryRows.push({
+                      key: { text: "Companies House match" },
+                      value: { html: chMatchHtml }
+                    }), summaryRows) %}
+                  {% endif %}
 
                   {{ govukSummaryList({
                     rows: summaryRows
