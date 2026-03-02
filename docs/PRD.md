@@ -1,5 +1,7 @@
 # Product requirements document
 
+> **This is a design concept to explore how a case management dashboard could improve regulator workflows.** We're sharing it to gather feedback on the approach, validate user needs, and inform prioritisation. It does not represent a committed delivery roadmap.
+
 ## Regulator case management dashboard
 
 **Prototype for the packaging Extended Producer Responsibility (pEPR) programme**
@@ -17,12 +19,15 @@ The RPD system does not have the features regulators need to do their jobs effec
 
 ## The opportunity
 
-A case management dashboard gives regulators a single place to see all their work, in priority order, with clear ownership and simple actions. It also embeds data validation inside the RPD system, so regulators do not need to check other systems. This tool becomes where regulators check compliance for the pEPR scheme.
+Regulators need to:
 
-This design concept explores how such a system could:
+- **See what to work on next** — a prioritised, personally relevant task list so they can start working immediately
+- **Make confident decisions faster** — compliance data and external validation in context, without switching tools
+- **Coordinate as a team** — clear ownership of tasks, balanced workloads, and visibility of who is doing what
 
-- **Improve team coordination** by enabling work allocation inside the RPD system
-- **Increase productivity** by automating manual compliance checks
+A case management dashboard built into RPD gives regulators a single place to do all of this. This design concept explores how that dashboard could work for the pEPR scheme.
+
+**Relationship to RPD:** This is the evolution of RPD, not a separate tool. These features would be built into the existing RPD system so regulators work in one place.
 
 ---
 
@@ -32,6 +37,8 @@ This design concept explores how such a system could:
 |------|-------------|
 | **Caseworker** | Reviews submissions and approves or rejects decisions day to day |
 | **Team Lead** | Manages a team of caseworkers, distributes work, monitors workload |
+
+The primary user is the caseworker. The prototype optimises for caseworkers first. Team lead features are important but secondary.
 
 **This prototype focuses on 3 teams (this will increase over time):**
 
@@ -45,15 +52,19 @@ This design concept explores how such a system could:
 
 ### 1. Case management and compliance information in one place
 
-Caseworkers can view all their work in a single page, automatically sorted by most recent submission. This is based on current working practices and will change as the concept develops.
+Caseworkers can view all their work in a single page, automatically sorted oldest first (the longest-waiting submission appears at the top). Each submission type has a 28-day review period. The task list shows the number of days remaining for each submission so caseworkers can see at a glance what needs attention.
 
-**Why this matters:** Staff no longer need to check spreadsheets or copy and paste information from RPD. They can open their dashboard and begin working through their allocations.
+**Note:** The SLA model is an area for further research. The 28-day review period is a starting assumption — the actual model may evolve based on submission windows, volume patterns, and policy requirements.
+
+**Why this matters:** Staff no longer need to check spreadsheets or copy and paste information from RPD. They can open their dashboard and begin working through their allocations in priority order.
 
 ### 2. Personal workqueue
 
 Each caseworker sees only the tasks allocated to them, with unallocated work shown separately below. They can pick up unallocated tasks when they have capacity.
 
-**Why this matters:** Clear ownership means no duplication of effort and no tasks sitting untouched because everyone assumed someone else was handling them.
+Caseworkers can also unassign tasks back to the unallocated pool if they cannot complete them — for example, if they are going on leave or need a colleague with different expertise to review the case.
+
+**Why this matters:** Clear ownership means no duplication of effort and no tasks sitting untouched because everyone assumed someone else was handling them. The ability to unassign prevents tasks from getting stuck with someone who is unavailable.
 
 ### 3. Team-filtered views
 
@@ -63,15 +74,18 @@ Caseworkers only see work relevant to their team. A Compliance Schemes caseworke
 
 ### 4. Organisation view
 
-Selecting an organisation name shows every pending task for that organisation in one place, grouped by type. Search lets staff find an organisation by name, ID, or reference number.
+Selecting an organisation name shows every pending task for that organisation in one place, grouped by type. Caseworkers can take actions (approve, reject, query) directly from this view without returning to the main task list. Search lets staff find an organisation by name, ID, or reference number.
 
-**Why this matters:** When reviewing a task, regulators often need to understand the full picture. This view means staff do not need to search across multiple systems to see what else is pending for the same organisation.
+**Why this matters:** When reviewing a task, regulators often need to understand the full picture. This view lets staff see everything pending for an organisation and action tasks in context, without switching between screens or systems.
 
-### 5. Task actions with confirmation
+### 5. Task actions
 
-Caseworkers can approve, reject, or query any task from its detail page. Each action has a confirmation step. Rejections and queries require a written reason. A success message confirms the action was taken.
+Caseworkers can approve, reject, or query any task from its detail page:
 
-**Why this matters:** Structured decision-making with confirmation steps reduces mistakes. Written reasons create an audit trail.
+- **Approvals** are a single action — the caseworker selects "Approve" and sees a success banner with an "Undo" link, allowing them to reverse the decision immediately if needed
+- **Rejections and queries** have a confirmation step where the caseworker writes a reason before submitting
+
+**Why this matters:** Approvals are fast (one click) because they are the most common action. Rejections and queries require a written reason, creating an audit trail and ensuring the applicant understands the decision.
 
 ### 6. Companies House validation
 
@@ -94,15 +108,8 @@ Team leads see workload across their whole team: how many tasks each person has,
 - **Allocate individual tasks** to specific team members
 - **Auto-distribute** all unallocated tasks evenly, with a preview before confirming
 - **Set a maximum cap** per person to prevent overload
-- **View cross-team requests** when another team needs help
 
 **Why this matters:** Managers can balance workload proactively rather than reactively, and have visibility of their team's capacity at all times.
-
-### 8. Cross-team collaboration
-
-Caseworkers can search outside their team's domain when they have spare capacity. Team leads can send and receive allocation requests across teams.
-
-**Why this matters:** Work does not get stuck in one team when another team has availability. The system supports flexible resourcing without losing accountability.
 
 ---
 
@@ -132,12 +139,11 @@ Validation only runs for approved person and delegated person tasks. Other perso
 ### A caseworker processes their daily queue
 
 1. Signs in and sees their personal dashboard filtered to their team
-2. Scans the summary: 3 overdue tasks, 2 approaching deadline, 5 on track
-3. Opens the most urgent task — a registration that's been waiting 45 days
+2. Scans the task list — tasks are sorted oldest first, each showing days remaining in the 28-day review period
+3. Opens the top task — a registration with 3 days remaining
 4. Reviews the submission details
-5. Selects "Approve", confirms on the next page
-6. Sees a success banner, task disappears from the queue
-7. Moves to the next task
+5. Selects "Approve" and sees a success banner with an "Undo" link
+6. Task disappears from the queue, moves to the next task
 
 ### A caseworker reviews an approved person with Companies House validation
 
@@ -165,35 +171,47 @@ Validation only runs for approved person and delegated person tasks. Other perso
 4. Adjusts the cap, redistributes, and confirms
 5. All tasks now appear in the relevant caseworkers' personal queues
 
-### A team lead handles a cross-team request
-
-1. Sees a notification that the Compliance Schemes team has requested help with 3 approved person tasks
-2. Reviews the request and accepts it
-3. The tasks appear in their team's unallocated pool for distribution
-
 ---
 
 
 ## Summary of features
 
-| Feature | Caseworker | Team Lead |
-|---------|-----------|-----------|
-| Priority-sorted task list | Yes | Yes |
-| Personal workqueue (my tasks) | Yes | No |
-| Team-filtered view | Yes (own team) | Yes (all teams) |
-| Search by organisation | Yes | Yes |
-| Organisation view (all tasks for one org) | Yes | Yes |
-| Approve / reject / query tasks | Yes | Yes |
-| Self-assign unallocated tasks | Yes | No |
-| Unassign tasks back to pool | Yes | No |
-| Allocate tasks to team members | No | Yes |
-| Auto-distribute unallocated work | No | Yes |
-| Set maximum allocation cap | No | Yes |
-| Cross-team search | Yes (toggle) | Yes (always) |
-| Cross-team allocation requests | No | Yes |
-| Workload overview | No | Yes |
-| Companies House person validation | Yes | Yes |
-| Company status warning (dissolved/inactive) | Yes | Yes |
+| Feature | Caseworker | Team Lead | Phase |
+|---------|-----------|-----------|-------|
+| Priority-sorted task list | Yes | Yes | MVP |
+| Personal workqueue (my tasks) | Yes | No | MVP |
+| Team-filtered view | Yes (own team) | Yes (all teams) | MVP |
+| Search by organisation | Yes | Yes | MVP |
+| Organisation view (all tasks for one org) | Yes | Yes | MVP |
+| Approve / reject / query tasks | Yes | Yes | MVP |
+| Self-assign unallocated tasks | Yes | No | MVP |
+| Unassign tasks back to pool | Yes | No | MVP |
+| Companies House person validation | Yes | Yes | MVP |
+| Company status warning (dissolved/inactive) | Yes | Yes | MVP |
+| Allocate tasks to team members | No | Yes | Next |
+| Auto-distribute unallocated work | No | Yes | Next |
+| Set maximum allocation cap | No | Yes | Next |
+| Workload overview | No | Yes | Next |
+| Cross-team search | Yes (toggle) | Yes (always) | Later |
+| Cross-team allocation requests | No | Yes | Later |
+
+---
+
+## Success metrics
+
+These are the long-term outcomes this work aims to influence. They are not measurable in a prototype but define what success looks like if this concept moves to production.
+
+| Journey | Metric | Target |
+|---------|--------|--------|
+| Daily queue | Time from sign-in to first task action | Reduce |
+| Daily queue | Tasks processed per session | Increase |
+| Task review | Time to complete a single review | Reduce vs. current RPD + spreadsheet |
+| Task review | Decisions reversed or queried after action | Reduce |
+| Companies House checks | Time spent on approved person checks | Significantly reduce |
+| Companies House checks | Confidence in decision (self-reported) | Increase |
+| Work allocation | Time to distribute daily incoming work | Reduce |
+| Self-assign | Unallocated tasks remaining at end of day | Reduce |
+| Overall | Number of external tools used alongside RPD | Reduce to zero |
 
 ---
 
