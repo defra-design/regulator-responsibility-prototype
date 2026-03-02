@@ -25,7 +25,7 @@ See: .planning/PROJECT.md (updated 2026-02-27)
 Phase: 09 (Route Integration and Validation UI) — in progress
 Plan: 09-01 (wave 1) — complete
 Status: Async CH validation wired into organisation route, shared validation include created
-Last activity: 2026-03-02 - Completed quick task 1: Fix person status tag on organisation page to show review status instead of submission status
+Last activity: 2026-03-02 - Completed quick task 2: Fix org page submission status and conditional CH match row
 
 Progress (Phase 09): [█████░░░░░] 50% (1/2 plans)
 
@@ -85,9 +85,10 @@ None yet.
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
 | 1 | Fix person status tag on organisation page to show review status instead of submission status | 2026-03-02 | 84ce057 | [1-fix-person-status-tag-on-organisation-pa](./quick/1-fix-person-status-tag-on-organisation-pa/) |
+| 2 | Fix org page submission status shows per-person applicationStatus; CH match row shown for all person types | 2026-03-02 | d4f4d49 | [2-fix-org-page-submission-status-shows-per](./quick/2-fix-org-page-submission-status-shows-per/) |
 
 ## Session Continuity
 
 Last session: 2026-03-02
-Stopped at: Completed quick task 1 — person status tag fix
+Stopped at: Completed quick task 2 — org page status and CH match row fix
 Resume file: None
