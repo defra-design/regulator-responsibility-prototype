@@ -165,11 +165,17 @@ function registerDashboardRoutes (router) {
 
     if (currentUser && currentUser.role === 'caseworker') {
       // Seed allocations on first visit so caseworker workqueue is pre-populated
+      // Enrolment team starts with no allocations — team lead allocates or caseworkers self-assign
       if (req.session.data['v2-allocations'] === undefined) {
-        var teamCaseworkers = (teamConfig.teams[currentUser.team]
-          && teamConfig.teams[currentUser.team].members
-          && teamConfig.teams[currentUser.team].members['caseworker']) || []
-        initSeedAllocations(req.session.data, pendingTasks, teamCaseworkers)
+        if (currentUser.team === 'enrolment') {
+          // Initialise empty allocations map so seed doesn't re-run on next visit
+          req.session.data['v2-allocations'] = {}
+        } else {
+          var teamCaseworkers = (teamConfig.teams[currentUser.team]
+            && teamConfig.teams[currentUser.team].members
+            && teamConfig.teams[currentUser.team].members['caseworker']) || []
+          initSeedAllocations(req.session.data, pendingTasks, teamCaseworkers)
+        }
       }
 
       var memberId = currentUser.memberId

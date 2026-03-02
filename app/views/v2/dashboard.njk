@@ -53,19 +53,21 @@
 
         {% if currentUser and currentUser.role == 'caseworker' %}
           {# Caseworker: personal stat cards from myTypeCounts #}
-          {% if not currentUser or currentUser.team != 'enrolment' %}
+          {% if currentUser and currentUser.team == 'enrolment' %}
+            {%- set statOrder = ['approved-person'] -%}
+          {% else %}
             {%- set statOrder = ['registration', 'packaging-data', 'org-details'] -%}
-            <div class="v2-dashboard-summary">
-              {%- for typeKey in statOrder -%}
-                {% if myTypeCounts[typeKey] is defined %}
-                  <a class="v2-dashboard-summary__stat govuk-link govuk-link--no-visited-state govuk-link--no-underline" href="#{{ typeKey }}">
-                    <span class="v2-dashboard-summary__number">{{ myTypeCounts[typeKey] }}</span>
-                    <span class="v2-dashboard-summary__label">{{ typeLabels[typeKey] }}</span>
-                  </a>
-                {% endif %}
-              {%- endfor -%}
-            </div>
           {% endif %}
+          <div class="v2-dashboard-summary">
+            {%- for typeKey in statOrder -%}
+              {% if myTypeCounts[typeKey] is defined %}
+                <a class="v2-dashboard-summary__stat govuk-link govuk-link--no-visited-state govuk-link--no-underline" href="#my-{{ typeKey }}">
+                  <span class="v2-dashboard-summary__number">{{ myTypeCounts[typeKey] }}</span>
+                  <span class="v2-dashboard-summary__label">{{ typeLabels[typeKey] }}</span>
+                </a>
+              {% endif %}
+            {%- endfor -%}
+          </div>
         {% else %}
           {# Team lead: show total typeCounts #}
           {% if totalCount > 0 and (not currentUser or currentUser.team != 'enrolment') %}
@@ -167,17 +169,26 @@
                   {% set orgCellHtml %}
                     <a class="govuk-link govuk-link--no-visited-state" href="{{ orgHref }}">{{ task.orgName }}</a>
                   {% endset %}
+                  {% set statusHtml %}
+                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                    {% if task.isResubmission %}
+                      <span style="display:block;height:8px"></span>
+                      {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+                    {% endif %}
+                  {% endset %}
                   {% set tableRows = (tableRows.push([
                     { html: orgCellHtml },
                     { text: task.submissionDateFormatted },
-                    { text: task.personType or 'Not provided' }
+                    { text: task.personType or 'Not provided' },
+                    { html: statusHtml, classes: "v2-status-column" }
                   ]), tableRows) %}
                 {% endfor %}
                 {{ govukTable({
                   head: [
                     { text: "Organisation" },
-                    { text: "Application date" },
-                    { text: "Type" }
+                    { text: "Submitted" },
+                    { text: "Person type" },
+                    { text: "Status", classes: "v2-status-column" }
                   ],
                   rows: tableRows,
                   classes: "govuk-body-s"
@@ -247,7 +258,7 @@
                       {{ govukTable({
                         head: [
                           { text: "Organisation" },
-                          { text: "Application date" },
+                          { text: "Submitted" },
                           { text: "Type" }
                         ],
                         rows: tableRows,
@@ -316,26 +327,50 @@
                 <button type="submit" class="govuk-link govuk-body-s govuk-!-margin-bottom-0" style="border:none;background:none;cursor:pointer;padding:0;text-decoration:underline;color:#1d70b8">Self-assign</button>
               </form>
             {% endset %}
-            {% set unallocatedRows = (unallocatedRows.push([
-              { html: orgCellHtml },
-              { text: typeLabels[task.taskType] or task.taskType },
-              { text: task.submissionDateFormatted },
-              { html: statusHtml, classes: "v2-status-column" },
-              { html: assignHtml }
-            ]), unallocatedRows) %}
+            {% if currentUser and currentUser.team == 'enrolment' %}
+              {% set unallocatedRows = (unallocatedRows.push([
+                { html: orgCellHtml },
+                { text: task.personType or 'Not provided' },
+                { text: task.submissionDateFormatted },
+                { html: statusHtml, classes: "v2-status-column" },
+                { html: assignHtml }
+              ]), unallocatedRows) %}
+            {% else %}
+              {% set unallocatedRows = (unallocatedRows.push([
+                { html: orgCellHtml },
+                { text: typeLabels[task.taskType] or task.taskType },
+                { text: task.submissionDateFormatted },
+                { html: statusHtml, classes: "v2-status-column" },
+                { html: assignHtml }
+              ]), unallocatedRows) %}
+            {% endif %}
           {% endfor %}
 
-          {{ govukTable({
-            head: [
-              { text: "Organisation" },
-              { text: "Type" },
-              { text: "Time and date of submission" },
-              { text: "Status", classes: "v2-status-column" },
-              { text: "Action" }
-            ],
-            rows: unallocatedRows,
-            classes: "govuk-body-s"
-          }) }}
+          {% if currentUser and currentUser.team == 'enrolment' %}
+            {{ govukTable({
+              head: [
+                { text: "Organisation" },
+                { text: "Person type" },
+                { text: "Submitted" },
+                { text: "Status", classes: "v2-status-column" },
+                { text: "Action" }
+              ],
+              rows: unallocatedRows,
+              classes: "govuk-body-s"
+            }) }}
+          {% else %}
+            {{ govukTable({
+              head: [
+                { text: "Organisation" },
+                { text: "Type" },
+                { text: "Time and date of submission" },
+                { text: "Status", classes: "v2-status-column" },
+                { text: "Action" }
+              ],
+              rows: unallocatedRows,
+              classes: "govuk-body-s"
+            }) }}
+          {% endif %}
         {% endif %}
 
       {% else %}
@@ -371,17 +406,26 @@
                   {% set orgCellHtml %}
                     <a class="govuk-link govuk-link--no-visited-state" href="{{ orgHref }}">{{ task.orgName }}</a>
                   {% endset %}
+                  {% set statusHtml %}
+                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                    {% if task.isResubmission %}
+                      <span style="display:block;height:8px"></span>
+                      {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+                    {% endif %}
+                  {% endset %}
                   {% set tableRows = (tableRows.push([
                     { html: orgCellHtml },
                     { text: task.submissionDateFormatted },
-                    { text: task.personType or 'Not provided' }
+                    { text: task.personType or 'Not provided' },
+                    { html: statusHtml, classes: "v2-status-column" }
                   ]), tableRows) %}
                 {% endfor %}
                 {{ govukTable({
                   head: [
                     { text: "Organisation" },
-                    { text: "Application date" },
-                    { text: "Type" }
+                    { text: "Submitted" },
+                    { text: "Person type" },
+                    { text: "Status", classes: "v2-status-column" }
                   ],
                   rows: tableRows,
                   classes: "govuk-body-s"
@@ -457,7 +501,7 @@
                       {{ govukTable({
                         head: [
                           { text: "Organisation" },
-                          { text: "Application date" },
+                          { text: "Submitted" },
                           { text: "Type" }
                         ],
                         rows: tableRows,
