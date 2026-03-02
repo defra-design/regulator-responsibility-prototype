@@ -49,15 +49,195 @@
         {{ govukTag({ text: submission.status, classes: statusClasses[submission.status] or '' }) }}
       {% endset %}
 
-      {{ govukSummaryList({
-        rows: [
+      {# ────────────────────────────────────────── #}
+      {# Registration submission                    #}
+      {# ────────────────────────────────────────── #}
+      {% if submission.type == 'Registration' %}
+
+        {% set filePeriod = (submission.submissionPeriod or '2024') | lower | replace(' to ', '--') | replace(' ', '-') %}
+
+        {% set regDataHtml %}
+          RegData_{{ orgId }}_{{ filePeriod }}.csv
+        {% endset %}
+        {% set brandDataHtml %}
+          BrandData_{{ orgId }}_{{ filePeriod }}.csv
+        {% endset %}
+        {% set partnerDataHtml %}
+          PartnerData_{{ orgId }}_{{ filePeriod }}.csv
+        {% endset %}
+
+        <h2 class="govuk-heading-s">Submission details</h2>
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: { text: "Status" },
+              value: { html: statusHtml }
+            },
+            {
+              key: { text: "Application reference" },
+              value: { text: submission.refNumber }
+            },
+            {
+              key: { text: "Submission period" },
+              value: { text: submission.submissionPeriod }
+            },
+            {
+              key: { text: "Date submitted" },
+              value: { text: submission.dateSubmitted }
+            },
+            {
+              key: { text: "Submitted by" },
+              value: { text: submission.submittedBy }
+            },
+            {
+              key: { text: "Account role" },
+              value: { text: submission.accountRole }
+            },
+            {
+              key: { text: "Telephone" },
+              value: { text: submission.telephone or 'Not provided' }
+            },
+            {
+              key: { text: "Email" },
+              value: { text: submission.email or 'Not provided' }
+            },
+            {
+              key: { text: "Declared by" },
+              value: { text: submission.submittedBy }
+            },
+            {
+              key: { text: "Organisation details" },
+              value: { text: regDataHtml | trim },
+              actions: {
+                items: [
+                  { href: "#", text: "Download", visuallyHiddenText: "organisation details file" }
+                ]
+              }
+            },
+            {
+              key: { text: "Brand details" },
+              value: { text: brandDataHtml | trim },
+              actions: {
+                items: [
+                  { href: "#", text: "Download", visuallyHiddenText: "brand details file" }
+                ]
+              }
+            },
+            {
+              key: { text: "Partner details" },
+              value: { text: partnerDataHtml | trim },
+              actions: {
+                items: [
+                  { href: "#", text: "Download", visuallyHiddenText: "partner details file" }
+                ]
+              }
+            }
+          ]
+        }) }}
+
+        {# Payment summary (read-only, no offline payment input) #}
+        {% if submission.registrationFees %}
+          {% set fees = submission.registrationFees %}
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <h2 class="govuk-heading-s">Payment details</h2>
+          <dl class="govuk-summary-list">
+
+            {# Header row #}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">Items</dt>
+              <dd class="govuk-summary-list__value"><strong>Description</strong></dd>
+              <dd class="govuk-summary-list__actions">
+                <strong>Amount</strong>
+              </dd>
+            </div>
+
+            {# Application fee row #}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">Application fee</dt>
+              <dd class="govuk-summary-list__value">
+                {% if fees.applicationFee.breakdown and fees.applicationFee.breakdown.length > 0 %}
+                  {% for item in fees.applicationFee.breakdown %}
+                    {{ item.label }}{% if not loop.last %}<br>{% endif %}
+                  {% endfor %}
+                {% else %}
+                  {{ fees.applicationFee.description }}
+                {% endif %}
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                {% if fees.applicationFee.breakdown and fees.applicationFee.breakdown.length > 0 %}
+                  {% for item in fees.applicationFee.breakdown %}
+                    £{{ item.formattedAmount or item.amount }}{% if not loop.last %}<br>{% endif %}
+                  {% endfor %}
+                {% else %}
+                  £{{ fees.applicationFee.formattedTotal or fees.applicationFee.total }}
+                {% endif %}
+              </dd>
+            </div>
+
+            {# Late fees row (only show if there are late fees) #}
+            {% if fees.lateFees.count > 0 %}
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key"></dt>
+                <dd class="govuk-summary-list__value">
+                  {{ fees.lateFees.count }} late producer {{ 'fee' if fees.lateFees.count == 1 else 'fees' }}
+                </dd>
+                <dd class="govuk-summary-list__actions">
+                  £{{ fees.lateFees.formattedTotal or fees.lateFees.total }}
+                </dd>
+              </div>
+            {% endif %}
+
+            {# Sub-total row #}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">Sub-total</dt>
+              <dd class="govuk-summary-list__value"></dd>
+              <dd class="govuk-summary-list__actions">
+                <strong>£{{ fees.formattedSubTotal or fees.subTotal }}</strong>
+              </dd>
+            </div>
+
+            {# Total paid row #}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">Total paid</dt>
+              <dd class="govuk-summary-list__value"></dd>
+              <dd class="govuk-summary-list__actions">
+                <strong>£{{ fees.formattedTotalPaid or fees.formattedSubTotal or fees.subTotal }}</strong>
+              </dd>
+            </div>
+
+          </dl>
+        {% endif %}
+
+        <hr class="govuk-section-break govuk-section-break--l">
+
+        {# Actioned details #}
+        <h2 class="govuk-heading-s">Review details</h2>
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: { text: "Date actioned" },
+              value: { text: submission.dateActioned }
+            },
+            {
+              key: { text: "Actioned by" },
+              value: { text: submission.actionedBy }
+            }
+          ]
+        }) }}
+
+      {# ────────────────────────────────────────── #}
+      {# Packaging data submission                  #}
+      {# ────────────────────────────────────────── #}
+      {% elif submission.type == 'Packaging data' %}
+
+        <h2 class="govuk-heading-s">Submission details</h2>
+
+        {% set packagingRows = [
           {
             key: { text: "Status" },
             value: { html: statusHtml }
-          },
-          {
-            key: { text: "Submission type" },
-            value: { text: submission.type }
           },
           {
             key: { text: "Submission period" },
@@ -76,18 +256,118 @@
             value: { text: submission.accountRole }
           },
           {
-            key: { text: "Date actioned" },
-            value: { text: submission.dateActioned }
+            key: { text: "Telephone" },
+            value: { text: submission.telephone or 'Not provided' }
           },
           {
-            key: { text: "Actioned by" },
-            value: { text: submission.actionedBy }
+            key: { text: "Email" },
+            value: { text: submission.email or 'Not provided' }
           }
-        ]
-      }) }}
+        ] %}
 
+        {% if submission.packagingDataFile %}
+          {% set packagingRows = (packagingRows.push({
+            key: { text: "Packaging data" },
+            value: { text: submission.packagingDataFile },
+            actions: {
+              items: [
+                {
+                  href: "#",
+                  text: "Download",
+                  visuallyHiddenText: "packaging data file"
+                }
+              ]
+            }
+          }), packagingRows) %}
+        {% endif %}
+
+        {{ govukSummaryList({
+          rows: packagingRows
+        }) }}
+
+        <hr class="govuk-section-break govuk-section-break--l">
+
+        {# Actioned details #}
+        <h2 class="govuk-heading-s">Review details</h2>
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: { text: "Date actioned" },
+              value: { text: submission.dateActioned }
+            },
+            {
+              key: { text: "Actioned by" },
+              value: { text: submission.actionedBy }
+            }
+          ]
+        }) }}
+
+      {# ────────────────────────────────────────── #}
+      {# Other submission types (fallback)          #}
+      {# ────────────────────────────────────────── #}
+      {% else %}
+
+        <h2 class="govuk-heading-s">Submission details</h2>
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: { text: "Status" },
+              value: { html: statusHtml }
+            },
+            {
+              key: { text: "Submission type" },
+              value: { text: submission.type }
+            },
+            {
+              key: { text: "Submission period" },
+              value: { text: submission.submissionPeriod }
+            },
+            {
+              key: { text: "Date submitted" },
+              value: { text: submission.dateSubmitted }
+            },
+            {
+              key: { text: "Submitted by" },
+              value: { text: submission.submittedBy }
+            },
+            {
+              key: { text: "Account role" },
+              value: { text: submission.accountRole }
+            },
+            {
+              key: { text: "Telephone" },
+              value: { text: submission.telephone or 'Not provided' }
+            },
+            {
+              key: { text: "Email" },
+              value: { text: submission.email or 'Not provided' }
+            }
+          ]
+        }) }}
+
+        <hr class="govuk-section-break govuk-section-break--l">
+
+        {# Actioned details #}
+        <h2 class="govuk-heading-s">Review details</h2>
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: { text: "Date actioned" },
+              value: { text: submission.dateActioned }
+            },
+            {
+              key: { text: "Actioned by" },
+              value: { text: submission.actionedBy }
+            }
+          ]
+        }) }}
+
+      {% endif %}
+
+      {# Notes section (shared across all types) #}
       {% if submission.notes %}
-        <h2 class="govuk-heading-m">Notes</h2>
+        <hr class="govuk-section-break govuk-section-break--l">
+        <h2 class="govuk-heading-s">Notes</h2>
         {{ govukInsetText({
           text: submission.notes
         }) }}
