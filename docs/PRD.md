@@ -2,27 +2,27 @@
 
 ## Regulator case management dashboard
 
-**Prototype for the Extended Producer Responsibility (pEPR) programme**
+**Prototype for the packaging Extended Producer Responsibility (pEPR) programme**
 
 ---
 
 ## The problem
 
-The RPD system lacks critical functionality that enables Regulators to do their jobs effectively. As a result of this, they have created their own grey IT to meet these needs. The two main categories for this are:
+The RPD system does not have the features regulators need to do their jobs effectively. As a result, they have created their own unofficial tools and workarounds. The two main categories are:
 
-- **Case management tools** - Teams create their own tracking spreadsheets to understand allocation, status and priority of work.
-- **Compliance tools** - Teams have to manually verify company data to check for compliance. This includes things like Companies House lookup & reviewing packaging and registration data manually to ensure there is compliance with the scheme.
+- **Case management tools** — teams create their own tracking spreadsheets to track who is doing what, the status of each task, and what to work on first
+- **Compliance tools** — teams manually verify company data against Companies House and review packaging and registration data to check compliance, all outside the RPD system
 
 ---
 
 ## The opportunity
 
-A case management dashboard gives regulators a single place to see everything they need to do, in priority order, with clear ownership and simple actions. It also embeds data validation inside the RPD system, so that regulators don't have to retrieve this in other systems. This internal tool becomes the central place for checking compliance for the pEPR scheme.
+A case management dashboard gives regulators a single place to see all their work, in priority order, with clear ownership and simple actions. It also embeds data validation inside the RPD system, so regulators do not need to check other systems. This tool becomes where regulators check compliance for the pEPR scheme.
 
 This design concept explores how such a system could:
 
 - **Improve team coordination** by enabling work allocation inside the RPD system
-- **Increading productivity** by automating manual compliance checks
+- **Increase productivity** by automating manual compliance checks
 
 ---
 
@@ -30,10 +30,10 @@ This design concept explores how such a system could:
 
 | Role | What they do |
 |------|-------------|
-| **Caseworker** | Reviews submissions and approved/rejects decisions day-to-day |
+| **Caseworker** | Reviews submissions and approves or rejects decisions day to day |
 | **Team Lead** | Manages a team of caseworkers, distributes work, monitors workload |
 
-**For the purpose of this prototype I have focussed on 3 teams (this will increase over time):**
+**This prototype focuses on 3 teams (this will increase over time):**
 
 - **Compliance Schemes** — handles compliance scheme registrations and packaging data
 - **Direct Producers** — handles direct producer registrations and packaging data
@@ -45,9 +45,9 @@ This design concept explores how such a system could:
 
 ### 1. Case management and compliance information in one place
 
-Caseworkers can view all their work in a single page, automatically sorted by most recent submission (this is based on current working practices and will evolve as this concept progresses).
+Caseworkers can view all their work in a single page, automatically sorted by most recent submission. This is based on current working practices and will change as the concept develops.
 
-**Why this matters:** Staff no longer need to check spreadsheets/copy and paste information across from RPD. They can open their dashboard and begin working through their allocations. 
+**Why this matters:** Staff no longer need to check spreadsheets or copy and paste information from RPD. They can open their dashboard and begin working through their allocations.
 
 ### 2. Personal workqueue
 
@@ -59,13 +59,13 @@ Each caseworker sees only the tasks allocated to them, with unallocated work sho
 
 Caseworkers only see work relevant to their team. A Compliance Schemes caseworker sees compliance scheme registrations and packaging data. An Enrolment caseworker sees approved person applications and organisational changes.
 
-**Why this matters:** Staff aren't overwhelmed by work outside their area. They see a focused, relevant view of their domain.
+**Why this matters:** Staff are not overwhelmed by work outside their area. They see a focused, relevant view of their domain.
 
 ### 4. Organisation view
 
-Clicking an organisation name shows every pending task for that organisation in one place, grouped by type. Search lets staff find an organisation by name, ID, or reference number.
+Selecting an organisation name shows every pending task for that organisation in one place, grouped by type. Search lets staff find an organisation by name, ID, or reference number.
 
-**Why this matters:** When reviewing a task, regulators often need to understand the full picture. This view prevents the need to search across multiple systems to see what else is pending for the same organisation.
+**Why this matters:** When reviewing a task, regulators often need to understand the full picture. This view means staff do not need to search across multiple systems to see what else is pending for the same organisation.
 
 ### 5. Task actions with confirmation
 
@@ -78,18 +78,18 @@ Caseworkers can approve, reject, or query any task from its detail page. Each ac
 When reviewing an approved or delegated person, the system automatically cross-references the submitted person name and role against the Companies House officer register. The result appears inline on the organisation page:
 
 - **Match** — a green "Verified" tag next to the person's name, with expandable details showing the matched officer record
-- **Partial match** — a yellow "Partial match" tag with a side-by-side comparison of submitted data versus Companies House data (e.g. name matches but role differs), plus a table of all current officers
+- **Partial match** — a yellow "Partial match" tag with a side-by-side comparison of submitted data and Companies House data, for example where the name matches but the role differs. A table of all current officers is also shown
 - **No match** — a red "No match" tag with a warning banner and the full officer list so the regulator can check manually
 - **Company status warning** — if the company is dissolved or inactive on Companies House, a separate warning appears in the organisation summary regardless of person match status
 - **Unavailable** — if the Companies House API cannot be reached, an informational message appears and the regulator can still approve or reject normally
 
-The regulator always makes the final decision. Validation is informational — it supports the decision, it does not make it.
+The regulator always makes the final decision. Validation supports the decision but does not replace it.
 
 **Why this matters:** Caseworkers currently cross-reference Companies House manually for every approved person review. Automating this check saves time, reduces errors, and increases confidence in compliance decisions.
 
 ### 7. Team lead management view
 
-Team leads see workload across their whole team: how many tasks each person has, what's unallocated, and where the pressure points are. They can:
+Team leads see workload across their whole team: how many tasks each person has, what is unallocated, and where the pressure points are. They can:
 
 - **Allocate individual tasks** to specific team members
 - **Auto-distribute** all unallocated tasks evenly, with a preview before confirming
@@ -102,7 +102,7 @@ Team leads see workload across their whole team: how many tasks each person has,
 
 Caseworkers can search outside their team's domain when they have spare capacity. Team leads can send and receive allocation requests across teams.
 
-**Why this matters:** Work doesn't get stuck in one team when another team has availability. The system supports flexible resourcing without losing accountability.
+**Why this matters:** Work does not get stuck in one team when another team has availability. The system supports flexible resourcing without losing accountability.
 
 ---
 
@@ -127,7 +127,7 @@ Validation only runs for approved person and delegated person tasks. Other perso
 
 ---
 
-## Key scenarios
+## Example scenarios
 
 ### A caseworker processes their daily queue
 
@@ -135,7 +135,7 @@ Validation only runs for approved person and delegated person tasks. Other perso
 2. Scans the summary: 3 overdue tasks, 2 approaching deadline, 5 on track
 3. Opens the most urgent task — a registration that's been waiting 45 days
 4. Reviews the submission details
-5. Clicks "Approve", confirms on the next page
+5. Selects "Approve", confirms on the next page
 6. Sees a success banner, task disappears from the queue
 7. Moves to the next task
 
@@ -144,7 +144,7 @@ Validation only runs for approved person and delegated person tasks. Other perso
 1. Opens an organisation with a pending approved person task
 2. Sees a green "Verified" tag next to the person's name — Companies House confirms they are a current officer
 3. Expands the match details to see the matched officer record and role
-4. Confident in the match, clicks "Approve" and confirms
+4. Confident in the match, selects "Approve" and confirms
 5. Alternatively, sees a yellow "Partial match" — the name matches but the role differs
 6. Reviews the side-by-side comparison and checks the officer table
 7. Decides to query the applicant for clarification, writes a reason, and submits
@@ -160,7 +160,7 @@ Validation only runs for approved person and delegated person tasks. Other perso
 ### A team lead distributes new work
 
 1. Opens the management view and sees 12 unallocated tasks
-2. Clicks "Distribute all" — the system proposes an even split across 4 team members
+2. Selects "Distribute all" — the system proposes an even split across 4 team members
 3. Reviews the preview: notices one person is already at capacity
 4. Adjusts the cap, redistributes, and confirms
 5. All tasks now appear in the relevant caseworkers' personal queues
@@ -179,19 +179,19 @@ Validation only runs for approved person and delegated person tasks. Other perso
 | Feature | Caseworker | Team Lead |
 |---------|-----------|-----------|
 | Priority-sorted task list | Yes | Yes |
-| Personal workqueue (my tasks) | Yes | -- |
+| Personal workqueue (my tasks) | Yes | No |
 | Team-filtered view | Yes (own team) | Yes (all teams) |
 | Search by organisation | Yes | Yes |
 | Organisation view (all tasks for one org) | Yes | Yes |
 | Approve / reject / query tasks | Yes | Yes |
-| Self-assign unallocated tasks | Yes | -- |
-| Unassign tasks back to pool | Yes | -- |
-| Allocate tasks to team members | -- | Yes |
-| Auto-distribute unallocated work | -- | Yes |
-| Set maximum allocation cap | -- | Yes |
+| Self-assign unallocated tasks | Yes | No |
+| Unassign tasks back to pool | Yes | No |
+| Allocate tasks to team members | No | Yes |
+| Auto-distribute unallocated work | No | Yes |
+| Set maximum allocation cap | No | Yes |
 | Cross-team search | Yes (toggle) | Yes (always) |
-| Cross-team allocation requests | -- | Yes |
-| Workload overview | -- | Yes |
+| Cross-team allocation requests | No | Yes |
+| Workload overview | No | Yes |
 | Companies House person validation | Yes | Yes |
 | Company status warning (dissolved/inactive) | Yes | Yes |
 
@@ -201,7 +201,7 @@ Validation only runs for approved person and delegated person tasks. Other perso
 
 This is a design concept to explore the value of a case management approach. It does not include:
 
-- Real user authentication or login
+- Real user authentication or sign in
 - Live data connections to pEPR systems
 - Reporting or analytics dashboards
 - Batch actions (selecting and actioning multiple tasks at once)
@@ -209,7 +209,7 @@ This is a design concept to explore the value of a case management approach. It 
 - Audit logging
 - Service manager or administrator roles
 - Companies House validation for person removal requests (removal does not need external verification)
-- Auto-reject on mismatch (the regulator always makes the final decision)
+- Automatic rejection when data does not match (the regulator always makes the final decision)
 
 ---
 
@@ -217,6 +217,6 @@ This is a design concept to explore the value of a case management approach. It 
 
 This prototype is ready for:
 
-1. **Stakeholder review** — to validate the approach and gather feedback on the concept
+1. **Policy and delivery team review** — to validate the approach and gather feedback on the concept
 2. **User research** — to test with real regulators and understand whether the design meets their needs
 3. **Prioritisation** — to decide which features should move into production development first
