@@ -8,25 +8,21 @@
 
 ## The problem
 
-Regulators currently manage producer registrations, packaging data submissions, approved persons, and organisational changes through disconnected, flat lists with no sense of priority or ownership. This makes it difficult to:
+The RPD system lacks critical functionality that enables Regulators to do their jobs effectively. As a result of this, they have created their own grey IT to meet these needs. The two main categories for this are:
 
-- Know what work is most urgent
-- See the full picture for a single organisation
-- Distribute work fairly across a team
-- Track what has and hasn't been actioned
-
-Staff waste time switching between screens, manually tracking deadlines, and coordinating work through emails or spreadsheets.
+- **Case management tools** - Teams create their own tracking spreadsheets to understand allocation, status and priority of work.
+- **Compliance tools** - Teams have to manually verify company data to check for compliance. This includes things like Companies House lookup & reviewing packaging and registration data manually to ensure there is compliance with the scheme.
 
 ---
 
 ## The opportunity
 
-A case management dashboard gives regulators a single place to see everything they need to do, in priority order, with clear ownership and simple actions. This design concept explores how such a system could:
+A case management dashboard gives regulators a single place to see everything they need to do, in priority order, with clear ownership and simple actions. It also embeds data validation inside the RPD system, so that regulators don't have to retrieve this in other systems. This internal tool becomes the central place for checking compliance for the pEPR scheme.
 
-- **Save time** by surfacing the most urgent work first
-- **Increase compliance** by ensuring nothing falls through the cracks
-- **Improve team coordination** by making workload visible and distributable
-- **Reduce errors** by providing full organisational context before decisions
+This design concept explores how such a system could:
+
+- **Improve team coordination** by enabling work allocation inside the RPD system
+- **Increading productivity** by automating manual compliance checks
 
 ---
 
@@ -34,10 +30,10 @@ A case management dashboard gives regulators a single place to see everything th
 
 | Role | What they do |
 |------|-------------|
-| **Caseworker** | Reviews submissions and makes grant/refuse/query decisions day-to-day |
+| **Caseworker** | Reviews submissions and approved/rejects decisions day-to-day |
 | **Team Lead** | Manages a team of caseworkers, distributes work, monitors workload |
 
-These users sit across three operational teams:
+**For the purpose of this prototype I have focussed on 3 teams (this will increase over time):**
 
 - **Compliance Schemes** — handles compliance scheme registrations and packaging data
 - **Direct Producers** — handles direct producer registrations and packaging data
@@ -47,11 +43,11 @@ These users sit across three operational teams:
 
 ## What the prototype demonstrates
 
-### 1. Priority-sorted dashboard
+### 1. Case management and compliance information in one place
 
-Caseworkers see all their pending work on a single page, automatically sorted by urgency. Each task shows how long it has been waiting and whether it is overdue, approaching its deadline, or on track.
+Caseworkers can view all their work in a single page, automatically sorted by most recent submission (this is based on current working practices and will evolve as this concept progresses).
 
-**Why this matters:** Staff no longer need to manually check dates or remember which tasks are most urgent. The system tells them.
+**Why this matters:** Staff no longer need to check spreadsheets/copy and paste information across from RPD. They can open their dashboard and begin working through their allocations. 
 
 ### 2. Personal workqueue
 
@@ -110,6 +106,27 @@ Caseworkers can search outside their team's domain when they have spare capacity
 
 ---
 
+## Companies House validation model
+
+When a regulator opens an organisation page that has approved or delegated person tasks, the system automatically:
+
+1. Looks up the organisation's company registration number against Companies House
+2. Fetches the list of current officers for that company
+3. Compares each submitted person's name and role against the officer list
+4. Produces a match result for each person: match (green), partial match (amber), or no match (red)
+
+| Validation state | What the regulator sees |
+|-----------------|------------------------|
+| **Match** | Green "Verified" tag + expandable details showing matched officer |
+| **Partial match** | Yellow tag + side-by-side comparison + full officer table |
+| **No match** | Red tag + warning banner + full officer table |
+| **Company dissolved** | Warning text in organisation summary |
+| **API unavailable** | Informational inset text, review continues normally |
+
+Validation only runs for approved person and delegated person tasks. Other person types (Admin, Basic) are not checked.
+
+---
+
 ## Key scenarios
 
 ### A caseworker processes their daily queue
@@ -156,22 +173,6 @@ Caseworkers can search outside their team's domain when they have spare capacity
 
 ---
 
-## Urgency model
-
-The dashboard uses a simple colour-coded system so staff can immediately see what needs attention:
-
-| Colour | Meaning | When it applies |
-|--------|---------|-----------------|
-| **Red** | Overdue | Past the deadline or SLA |
-| **Amber** | Approaching | Within 75% of the deadline or SLA |
-| **Blue** | On track | Plenty of time remaining |
-
-Two calculation methods are used depending on the task type:
-
-- **Registrations and packaging data** have fixed regulatory deadlines (1 April and 1 October each year)
-- **Approved persons and organisational changes** have a 28-day service level agreement from the date of submission
-
----
 
 ## Summary of features
 
@@ -209,29 +210,6 @@ This is a design concept to explore the value of a case management approach. It 
 - Service manager or administrator roles
 - Companies House validation for person removal requests (removal does not need external verification)
 - Auto-reject on mismatch (the regulator always makes the final decision)
-
----
-
-## Companies House validation model
-
-When a regulator opens an organisation page that has approved or delegated person tasks, the system automatically:
-
-1. Looks up the organisation's company registration number against Companies House
-2. Fetches the list of current officers for that company
-3. Compares each submitted person's name and role against the officer list
-4. Produces a match result for each person: match (green), partial match (amber), or no match (red)
-
-**Note:** The prototype uses mock Companies House data to demonstrate the validation flow.
-
-| Validation state | What the regulator sees |
-|-----------------|------------------------|
-| **Match** | Green "Verified" tag + expandable details showing matched officer |
-| **Partial match** | Yellow tag + side-by-side comparison + full officer table |
-| **No match** | Red tag + warning banner + full officer table |
-| **Company dissolved** | Warning text in organisation summary |
-| **API unavailable** | Informational inset text, review continues normally |
-
-Validation only runs for approved person and delegated person tasks. Other person types (Admin, Basic) are not checked.
 
 ---
 
