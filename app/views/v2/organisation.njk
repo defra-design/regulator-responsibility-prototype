@@ -163,12 +163,16 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      {# Build list of active tabs (only types that have tasks) #}
+      {# Build list of active tabs (only types that have tasks — assigned or unassigned) #}
       {% set activeTabs = [] %}
       {% for typeKey in typeOrder %}
-        {% set tasks = byType[typeKey] %}
-        {% if tasks and tasks | length > 0 %}
-          {% set activeTabs = (activeTabs.push({ key: typeKey, label: typeLabels[typeKey], tasks: tasks }), activeTabs) %}
+        {% set assignedTasks = byType[typeKey] %}
+        {% set unassignedTasks = unassignedByType[typeKey] if unassignedByType else null %}
+        {% set assignedCount = assignedTasks | length if assignedTasks else 0 %}
+        {% set unassignedCount = unassignedTasks | length if unassignedTasks else 0 %}
+        {% set totalCount = assignedCount + unassignedCount %}
+        {% if totalCount > 0 %}
+          {% set activeTabs = (activeTabs.push({ key: typeKey, label: typeLabels[typeKey], tasks: assignedTasks or [], unassigned: unassignedTasks or [], totalCount: totalCount }), activeTabs) %}
         {% endif %}
       {% endfor %}
 
@@ -181,7 +185,7 @@
               {% set isActive = (activeTab and activeTab == tab.key) or (not activeTab and loop.first) %}
               <li class="govuk-tabs__list-item{% if isActive %} govuk-tabs__list-item--selected{% endif %}">
                 <a class="govuk-tabs__tab" href="#{{ tab.key }}">
-                  {{ tab.label }} {{ govukTag({ text: tab.tasks | length | string, classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
+                  {{ tab.label }} {{ govukTag({ text: tab.totalCount | string, classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
                 </a>
               </li>
             {% endfor %}
@@ -443,8 +447,15 @@
                     {% endfor %}
                   {% endif %}
 
+                  {% set personStatus = person.applicationStatus if person else 'Pending' %}
+                  {% set statusTagClasses = {
+                    'Pending': 'govuk-tag--blue',
+                    'Accepted': 'govuk-tag--green',
+                    'Rejected': 'govuk-tag--red',
+                    'Queried': 'govuk-tag--yellow'
+                  } %}
                   {% set statusHtml %}
-                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                    {{ govukTag({ text: personStatus, classes: statusTagClasses[personStatus] or 'govuk-tag--blue' }) }}
                     {% if task.isResubmission %}
                       <span style="display:block;height:8px"></span>
                       {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
@@ -453,16 +464,21 @@
 
                   <h3 class="govuk-heading-s">
                     {{ person.name or task.personName or task.refNumber }}
-                    {% if personResult and personResult.status == 'green' %}
-                      {{ govukTag({ text: "Verified", classes: "govuk-tag--green govuk-!-margin-left-2" }) }}
-                    {% elif personResult and personResult.status == 'amber' %}
-                      {{ govukTag({ text: "Partial match", classes: "govuk-tag--yellow govuk-!-margin-left-2" }) }}
-                    {% elif personResult and personResult.status == 'red' %}
-                      {{ govukTag({ text: "No match", classes: "govuk-tag--red govuk-!-margin-left-2" }) }}
-                    {% endif %}
                   </h3>
-                  {{ govukSummaryList({
-                    rows: [
+
+                  {% set chMatchHtml %}
+                    {% if personResult and personResult.status == 'green' %}
+                      {{ govukTag({ text: "Verified", classes: "govuk-tag--green" }) }}
+                    {% elif personResult and personResult.status == 'amber' %}
+                      {{ govukTag({ text: "Partial match", classes: "govuk-tag--yellow" }) }}
+                    {% elif personResult and personResult.status == 'red' %}
+                      {{ govukTag({ text: "No match", classes: "govuk-tag--red" }) }}
+                    {% else %}
+                      Not checked
+                    {% endif %}
+                  {% endset %}
+
+                  {% set summaryRows = [
                       {
                         key: { text: "Status" },
                         value: { html: statusHtml }
@@ -482,8 +498,15 @@
                       {
                         key: { text: "Email" },
                         value: { text: person.email or task.personEmail or submission.email or 'Not provided' }
+                      },
+                      {
+                        key: { text: "Companies House match" },
+                        value: { html: chMatchHtml }
                       }
-                    ]
+                    ] %}
+
+                  {{ govukSummaryList({
+                    rows: summaryRows
                   }) }}
 
                   {# Companies House validation details #}
@@ -649,6 +672,106 @@
                 {% endif %}
 
               {% endfor %}
+
+              {# Unassigned tasks table (caseworker view) #}
+              {% if tab.unassigned and tab.unassigned | length > 0 %}
+                {% if tab.tasks | length > 0 %}
+                  <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+                {% endif %}
+
+                <h3 class="govuk-heading-s">Unallocated ({{ tab.unassigned | length }})</h3>
+
+                {% set unassignedRows = [] %}
+                {% for uTask in tab.unassigned %}
+                  {% set uSubmission = submissionsByRef[uTask.refNumber] %}
+                  {% set uPerson = personsByTaskKey[uTask.refNumber ~ '-' ~ uTask.personId] if uTask.personId else null %}
+
+                  {# First column: person name or ref #}
+                  {% set nameText = uPerson.name if uPerson else (uTask.personName or uTask.refNumber) %}
+
+                  {# Status tags — person tabs use individual applicationStatus #}
+                  {% if tab.key == 'approved-person' and uPerson %}
+                    {% set uPersonStatus = uPerson.applicationStatus or 'Pending' %}
+                  {% else %}
+                    {% set uPersonStatus = 'Pending' %}
+                  {% endif %}
+                  {% set uStatusTagClasses = {
+                    'Pending': 'govuk-tag--blue',
+                    'Accepted': 'govuk-tag--green',
+                    'Rejected': 'govuk-tag--red',
+                    'Queried': 'govuk-tag--yellow'
+                  } %}
+                  {% set uStatusHtml %}
+                    {{ govukTag({ text: uPersonStatus, classes: uStatusTagClasses[uPersonStatus] or 'govuk-tag--blue' }) }}
+                    {% if uTask.isResubmission %}
+                      <span style="display:block;height:8px"></span>
+                      {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+                    {% endif %}
+                  {% endset %}
+
+                  {# Date #}
+                  {% set uDateText %}
+                    {% if uSubmission and uSubmission.time and uSubmission.date %}
+                      {{ uSubmission.time }} on {{ uSubmission.date }}
+                    {% elif uSubmission and uSubmission.date %}
+                      {{ uSubmission.date }}
+                    {% else %}
+                      Date not available
+                    {% endif %}
+                  {% endset %}
+
+                  {# Self-assign form #}
+                  {% set assignHtml %}
+                    <form method="post" action="/v2/self-assign" class="govuk-!-margin-bottom-0">
+                      <input type="hidden" name="task-key" value="{{ uTask.refNumber }}:{{ uTask.taskType }}{% if uTask.personId %}:{{ uTask.personId }}{% endif %}">
+                      <input type="hidden" name="from-org" value="{{ org.orgId }}">
+                      <button type="submit" class="govuk-link govuk-body-s govuk-!-margin-bottom-0" style="border:none;background:none;cursor:pointer;padding:0;text-decoration:underline;color:#1d70b8">Self-assign</button>
+                    </form>
+                  {% endset %}
+
+                  {% if tab.key == 'approved-person' %}
+                    {% set unassignedRows = (unassignedRows.push([
+                      { text: nameText },
+                      { text: uPerson.type if uPerson else (uTask.personType or 'Not provided') },
+                      { text: uDateText | trim },
+                      { html: uStatusHtml, classes: "v2-status-column" },
+                      { html: assignHtml }
+                    ]), unassignedRows) %}
+                  {% else %}
+                    {% set unassignedRows = (unassignedRows.push([
+                      { text: uTask.refNumber },
+                      { text: uDateText | trim },
+                      { html: uStatusHtml, classes: "v2-status-column" },
+                      { html: assignHtml }
+                    ]), unassignedRows) %}
+                  {% endif %}
+                {% endfor %}
+
+                {% if tab.key == 'approved-person' %}
+                  {{ govukTable({
+                    head: [
+                      { text: "Name" },
+                      { text: "Person type" },
+                      { text: "Submitted" },
+                      { text: "Status", classes: "v2-status-column" },
+                      { text: "Action" }
+                    ],
+                    rows: unassignedRows,
+                    classes: "govuk-body-s"
+                  }) }}
+                {% else %}
+                  {{ govukTable({
+                    head: [
+                      { text: "Reference" },
+                      { text: "Submitted" },
+                      { text: "Status", classes: "v2-status-column" },
+                      { text: "Action" }
+                    ],
+                    rows: unassignedRows,
+                    classes: "govuk-body-s"
+                  }) }}
+                {% endif %}
+              {% endif %}
 
             </div>
           {% endfor %}
