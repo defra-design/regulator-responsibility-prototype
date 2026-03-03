@@ -13,16 +13,9 @@
     html: 'This is used to test new ideas and get feedback from users.'
   }) }}
 
-  {{ govukBreadcrumbs({
-    items: [
-      {
-        text: "Dashboard",
-        href: "/v2/dashboard"
-      },
-      {
-        text: org.orgName
-      }
-    ]
+  {{ govukBackLink({
+    text: "Back to dashboard",
+    href: "/v2/dashboard"
   }) }}
 {% endblock %}
 
