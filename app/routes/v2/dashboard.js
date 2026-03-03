@@ -455,6 +455,13 @@ function registerDashboardRoutes (router) {
       delete req.session.data['v2-remove-banner']
     }
 
+    // Check for self-assign success banner (when self-assigned from org page)
+    var selfAssignBanner = false
+    if (req.session.data && req.session.data['v2-self-assign-success']) {
+      selfAssignBanner = true
+      delete req.session.data['v2-self-assign-success']
+    }
+
     // Check for unassign success banner
     var unassignBanner = false
     if (req.session.data && req.session.data['v2-unassign-success']) {
@@ -664,6 +671,7 @@ function registerDashboardRoutes (router) {
       actionBanner: actionBanner,
       removeBanner: removeBanner,
       unassignBanner: unassignBanner,
+      selfAssignBanner: selfAssignBanner,
       undoAvailable: undoAvailable,
       undoSuccessBanner: undoSuccessBanner,
       activeTab: req.query.tab || null,

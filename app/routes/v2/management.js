@@ -249,10 +249,12 @@ function registerManagementRoutes (router) {
     // Check for success banners
     var banner = null
     if (req.session.data && req.session.data['v2-allocation-success']) {
+      var allocationData = req.session.data['v2-allocation-success']
       banner = {
-        type: 'allocation',
-        memberName: req.session.data['v2-allocation-success'].memberName,
-        taskRef: req.session.data['v2-allocation-success'].taskRef
+        type: allocationData.isReassignment ? 'reassignment' : 'allocation',
+        memberName: allocationData.memberName,
+        previousMemberName: allocationData.previousMemberName || null,
+        taskRef: allocationData.taskRef
       }
       delete req.session.data['v2-allocation-success']
     } else if (req.session.data && req.session.data['v2-request-sent']) {
@@ -438,8 +440,12 @@ function registerManagementRoutes (router) {
     var compositeKey = taskRef + ':' + taskType
     if (personId) compositeKey += ':' + personId
 
-    // Persist real allocation
+    // Check if this task was already allocated (reassignment vs fresh allocation)
     var allocations = req.session.data['v2-allocations'] || {}
+    var previousMemberId = allocations[compositeKey] || null
+    var isReassignment = previousMemberId && previousMemberId !== memberId
+
+    // Persist real allocation
     allocations[compositeKey] = memberId
     req.session.data['v2-allocations'] = allocations
 
@@ -449,15 +455,18 @@ function registerManagementRoutes (router) {
       proposed[compositeKey] = memberId
     }
 
-    // Resolve member name and task details for banner
+    // Resolve member names and task details for banner
     var currentUser = res.locals.currentUser
     var memberName = memberId
+    var previousMemberName = previousMemberId
     if (currentUser && currentUser.team && teamConfig.teams[currentUser.team]) {
       var caseworkers = teamConfig.teams[currentUser.team].members.caseworker || []
       for (var i = 0; i < caseworkers.length; i++) {
         if (caseworkers[i].id === memberId) {
           memberName = caseworkers[i].name
-          break
+        }
+        if (isReassignment && caseworkers[i].id === previousMemberId) {
+          previousMemberName = caseworkers[i].name
         }
       }
     }
@@ -473,9 +482,18 @@ function registerManagementRoutes (router) {
     })
     var taskLabel = allocatedTask ? allocatedTask.orgName : taskRef
 
-    req.session.data['v2-allocation-success'] = {
-      memberName: memberName,
-      taskRef: taskLabel
+    if (isReassignment) {
+      req.session.data['v2-allocation-success'] = {
+        memberName: memberName,
+        previousMemberName: previousMemberName,
+        taskRef: taskLabel,
+        isReassignment: true
+      }
+    } else {
+      req.session.data['v2-allocation-success'] = {
+        memberName: memberName,
+        taskRef: taskLabel
+      }
     }
 
     // Clean up form data

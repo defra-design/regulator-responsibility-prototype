@@ -129,6 +129,23 @@
     </div>
   {% endif %}
 
+  {% if selfAssignBanner %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {% set selfAssignHtml %}
+          <h3 class="govuk-notification-banner__heading">
+            Task has been added to your task allocation
+          </h3>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: selfAssignHtml,
+          type: "success",
+          titleText: "Success"
+        }) }}
+      </div>
+    </div>
+  {% endif %}
+
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ org.orgName }}</h1>

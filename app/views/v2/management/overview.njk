@@ -23,19 +23,28 @@
       <h1 class="govuk-heading-xl">Team management</h1>
 
       {% if banner %}
-        {% if banner.type == 'allocation' %}
+        {% if banner.type == 'reassignment' %}
           {{ govukNotificationBanner({
             type: "success",
-            html: '<h3 class="govuk-notification-banner__heading">' + banner.taskRef + ' task has been allocated to ' + banner.memberName + '</h3>'
+            titleText: "Success",
+            html: '<h3 class="govuk-notification-banner__heading">' + banner.taskRef + ' has been reassigned to ' + banner.memberName + '</h3><p class="govuk-body">This task has been added to ' + banner.memberName + '&rsquo;s task allocation and removed from ' + banner.previousMemberName + '&rsquo;s.</p>'
+          }) }}
+        {% elif banner.type == 'allocation' %}
+          {{ govukNotificationBanner({
+            type: "success",
+            titleText: "Success",
+            html: '<h3 class="govuk-notification-banner__heading">' + banner.taskRef + ' has been added to ' + banner.memberName + '&rsquo;s task allocation</h3>'
           }) }}
         {% elif banner.type == 'request' %}
           {{ govukNotificationBanner({
             type: "success",
+            titleText: "Success",
             html: '<h3 class="govuk-notification-banner__heading">Allocation request sent for ' + banner.taskRef + '</h3>'
           }) }}
         {% elif banner.type == 'distribute' %}
           {{ govukNotificationBanner({
             type: "success",
+            titleText: "Success",
             html: '<h3 class="govuk-notification-banner__heading">' + banner.count + ' tasks have been distributed to team members</h3>'
           }) }}
         {% endif %}
