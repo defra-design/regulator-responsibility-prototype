@@ -255,12 +255,12 @@ function registerActionRoutes (router) {
       })
     })
 
-    // ----- POST: Approve -----
-    router.post('/' + taskType + '/approve', function (req, res) {
-      var ref = req.body.ref
-      var from = req.body.from
-      var orgId = req.body.orgId
-      var personId = req.body.personId
+    // ----- GET: Approve (direct action, no confirmation page) -----
+    router.get('/' + taskType + '/approve', function (req, res) {
+      var ref = req.query.ref
+      var from = req.query.from
+      var orgId = req.query.orgId
+      var personId = req.query.personId
 
       var task = findTask(ref, taskType, personId)
       if (!task) return res.redirect('/v2/dashboard')

@@ -326,12 +326,10 @@
                   <hr class="govuk-section-break govuk-section-break--l">
 
                   <div class="govuk-button-group">
-                    <form method="post" action="/v2/registration/approve" class="govuk-!-margin-bottom-0" style="display:inline">
-                      <input type="hidden" name="ref" value="{{ task.refNumber }}">
-                      <input type="hidden" name="from" value="org">
-                      <input type="hidden" name="orgId" value="{{ org.orgId }}">
-                      {{ govukButton({ text: "Approve" }) }}
-                    </form>
+                    {{ govukButton({
+                      text: "Approve",
+                      href: "/v2/registration/approve?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
                     {{ govukButton({
                       text: "Reject",
                       classes: "govuk-button--warning",
@@ -428,12 +426,10 @@
                   }) }}
 
                   <div class="govuk-button-group">
-                    <form method="post" action="/v2/packaging-data/approve" class="govuk-!-margin-bottom-0" style="display:inline">
-                      <input type="hidden" name="ref" value="{{ task.refNumber }}">
-                      <input type="hidden" name="from" value="org">
-                      <input type="hidden" name="orgId" value="{{ org.orgId }}">
-                      {{ govukButton({ text: "Approve" }) }}
-                    </form>
+                    {{ govukButton({
+                      text: "Approve",
+                      href: "/v2/packaging-data/approve?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
                     {{ govukButton({
                       text: "Reject",
                       classes: "govuk-button--warning",
@@ -536,13 +532,10 @@
                   {% endif %}
 
                   <div class="govuk-button-group">
-                    <form method="post" action="/v2/approved-person/approve" class="govuk-!-margin-bottom-0" style="display:inline">
-                      <input type="hidden" name="ref" value="{{ task.refNumber }}">
-                      <input type="hidden" name="personId" value="{{ task.personId }}">
-                      <input type="hidden" name="from" value="org">
-                      <input type="hidden" name="orgId" value="{{ org.orgId }}">
-                      {{ govukButton({ text: "Approve" }) }}
-                    </form>
+                    {{ govukButton({
+                      text: "Approve",
+                      href: "/v2/approved-person/approve?ref=" ~ task.refNumber ~ "&personId=" ~ task.personId ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
                     {{ govukButton({
                       text: "Reject",
                       classes: "govuk-button--warning",
@@ -662,12 +655,10 @@
                   <hr class="govuk-section-break govuk-section-break--l">
 
                   <div class="govuk-button-group">
-                    <form method="post" action="/v2/org-details/approve" class="govuk-!-margin-bottom-0" style="display:inline">
-                      <input type="hidden" name="ref" value="{{ task.refNumber }}">
-                      <input type="hidden" name="from" value="org">
-                      <input type="hidden" name="orgId" value="{{ org.orgId }}">
-                      {{ govukButton({ text: "Approve" }) }}
-                    </form>
+                    {{ govukButton({
+                      text: "Approve",
+                      href: "/v2/org-details/approve?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+                    }) }}
                     {{ govukButton({
                       text: "Reject",
                       classes: "govuk-button--warning",
@@ -744,7 +735,7 @@
 
                   {# Self-assign form #}
                   {% set assignHtml %}
-                    <form method="post" action="/v2/self-assign" class="govuk-!-margin-bottom-0">
+                    <form method="post" action="/v2/self-assign" >
                       <input type="hidden" name="task-key" value="{{ uTask.refNumber }}:{{ uTask.taskType }}{% if uTask.personId %}:{{ uTask.personId }}{% endif %}">
                       <input type="hidden" name="from-org" value="{{ org.orgId }}">
                       <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Self-assign</button>
