@@ -3,7 +3,7 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Companies House Validation
 status: unknown
-last_updated: "2026-03-01T21:05:38Z"
+last_updated: "2026-03-03T15:56:13Z"
 progress:
   total_phases: 9
   completed_phases: 9
@@ -25,7 +25,7 @@ See: .planning/PROJECT.md (updated 2026-02-27)
 Phase: 09 (Route Integration and Validation UI) — in progress
 Plan: 09-01 (wave 1) — complete
 Status: Async CH validation wired into organisation route, shared validation include created
-Last activity: 2026-03-02 - Completed quick task 2: Fix org page submission status and conditional CH match row
+Last activity: 2026-03-03 - Completed quick task 3: Replace approval confirmation pages with direct-action approve + undo
 
 Progress (Phase 09): [█████░░░░░] 50% (1/2 plans)
 
@@ -86,9 +86,10 @@ None yet.
 |---|-------------|------|--------|-----------|
 | 1 | Fix person status tag on organisation page to show review status instead of submission status | 2026-03-02 | 84ce057 | [1-fix-person-status-tag-on-organisation-pa](./quick/1-fix-person-status-tag-on-organisation-pa/) |
 | 2 | Fix org page submission status shows per-person applicationStatus; CH match row shown for all person types | 2026-03-02 | d4f4d49 | [2-fix-org-page-submission-status-shows-per](./quick/2-fix-org-page-submission-status-shows-per/) |
+| 3 | Replace approval confirmation pages with direct-action approve + undo banner | 2026-03-03 | 08bd56d | [3-replace-approval-confirmation-pages-with](./quick/3-replace-approval-confirmation-pages-with/) |
 
 ## Session Continuity
 
-Last session: 2026-03-02
-Stopped at: Completed quick task 2 — org page status and CH match row fix
+Last session: 2026-03-03
+Stopped at: Completed quick task 3 — direct-action approve with undo banner
 Resume file: None
