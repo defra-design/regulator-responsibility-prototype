@@ -440,6 +440,14 @@ function registerDashboardRoutes (router) {
       delete req.session.data['v2-action-taskType']
     }
 
+    // Check if undo is available for this approval
+    var undoAvailable = false
+    var undoData = req.session.data['v2-undo-data']
+    if (actionBanner && actionBanner.type === 'approved' && undoData) {
+      undoAvailable = true
+      actionBanner.undoTaskType = undoData.taskType
+    }
+
     // Check for remove banner session flag
     var removeBanner = null
     if (req.session.data && req.session.data['v2-remove-banner']) {
@@ -452,6 +460,13 @@ function registerDashboardRoutes (router) {
     if (req.session.data && req.session.data['v2-unassign-success']) {
       unassignBanner = true
       delete req.session.data['v2-unassign-success']
+    }
+
+    // Check for undo success banner
+    var undoSuccessBanner = false
+    if (req.session.data && req.session.data['v2-undo-success']) {
+      undoSuccessBanner = true
+      delete req.session.data['v2-undo-success']
     }
 
     // Load previous submissions early so we can check before redirecting
@@ -649,6 +664,8 @@ function registerDashboardRoutes (router) {
       actionBanner: actionBanner,
       removeBanner: removeBanner,
       unassignBanner: unassignBanner,
+      undoAvailable: undoAvailable,
+      undoSuccessBanner: undoSuccessBanner,
       activeTab: req.query.tab || null,
       previousSubmissions: previousSubmissions,
       validationResult: validationResult,

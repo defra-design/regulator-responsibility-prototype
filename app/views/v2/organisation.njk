@@ -38,6 +38,11 @@
               {{ actionBanner.orgName }}'s {{ actionBanner.taskLabel }} has been approved
             </h3>
             <p class="govuk-body">The organisation has been notified by email.</p>
+            {% if undoAvailable %}
+              <p class="govuk-body">
+                <a href="/v2/{{ actionBanner.undoTaskType }}/undo-approve" class="govuk-link govuk-link--no-visited-state">Undo this approval</a>
+              </p>
+            {% endif %}
           {% endset %}
           {{ govukNotificationBanner({
             html: bannerHtml,
@@ -99,6 +104,24 @@
         {% endset %}
         {{ govukNotificationBanner({
           html: unassignBannerHtml,
+          type: "success",
+          titleText: "Success"
+        }) }}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if undoSuccessBanner %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {% set undoBannerHtml %}
+          <h3 class="govuk-notification-banner__heading">
+            Approval has been undone
+          </h3>
+          <p class="govuk-body">The task has been restored to the pending list.</p>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: undoBannerHtml,
           type: "success",
           titleText: "Success"
         }) }}
@@ -303,10 +326,12 @@
                   <hr class="govuk-section-break govuk-section-break--l">
 
                   <div class="govuk-button-group">
-                    {{ govukButton({
-                      text: "Approve",
-                      href: "/v2/registration/approve?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
-                    }) }}
+                    <form method="post" action="/v2/registration/approve" class="govuk-!-margin-bottom-0" style="display:inline">
+                      <input type="hidden" name="ref" value="{{ task.refNumber }}">
+                      <input type="hidden" name="from" value="org">
+                      <input type="hidden" name="orgId" value="{{ org.orgId }}">
+                      {{ govukButton({ text: "Approve" }) }}
+                    </form>
                     {{ govukButton({
                       text: "Reject",
                       classes: "govuk-button--warning",
@@ -403,10 +428,12 @@
                   }) }}
 
                   <div class="govuk-button-group">
-                    {{ govukButton({
-                      text: "Approve",
-                      href: "/v2/packaging-data/approve?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
-                    }) }}
+                    <form method="post" action="/v2/packaging-data/approve" class="govuk-!-margin-bottom-0" style="display:inline">
+                      <input type="hidden" name="ref" value="{{ task.refNumber }}">
+                      <input type="hidden" name="from" value="org">
+                      <input type="hidden" name="orgId" value="{{ org.orgId }}">
+                      {{ govukButton({ text: "Approve" }) }}
+                    </form>
                     {{ govukButton({
                       text: "Reject",
                       classes: "govuk-button--warning",
@@ -509,10 +536,13 @@
                   {% endif %}
 
                   <div class="govuk-button-group">
-                    {{ govukButton({
-                      text: "Approve",
-                      href: "/v2/approved-person/approve?ref=" ~ task.refNumber ~ "&personId=" ~ task.personId ~ "&from=org&orgId=" ~ org.orgId
-                    }) }}
+                    <form method="post" action="/v2/approved-person/approve" class="govuk-!-margin-bottom-0" style="display:inline">
+                      <input type="hidden" name="ref" value="{{ task.refNumber }}">
+                      <input type="hidden" name="personId" value="{{ task.personId }}">
+                      <input type="hidden" name="from" value="org">
+                      <input type="hidden" name="orgId" value="{{ org.orgId }}">
+                      {{ govukButton({ text: "Approve" }) }}
+                    </form>
                     {{ govukButton({
                       text: "Reject",
                       classes: "govuk-button--warning",
@@ -632,10 +662,12 @@
                   <hr class="govuk-section-break govuk-section-break--l">
 
                   <div class="govuk-button-group">
-                    {{ govukButton({
-                      text: "Approve",
-                      href: "/v2/org-details/approve?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
-                    }) }}
+                    <form method="post" action="/v2/org-details/approve" class="govuk-!-margin-bottom-0" style="display:inline">
+                      <input type="hidden" name="ref" value="{{ task.refNumber }}">
+                      <input type="hidden" name="from" value="org">
+                      <input type="hidden" name="orgId" value="{{ org.orgId }}">
+                      {{ govukButton({ text: "Approve" }) }}
+                    </form>
                     {{ govukButton({
                       text: "Reject",
                       classes: "govuk-button--warning",
