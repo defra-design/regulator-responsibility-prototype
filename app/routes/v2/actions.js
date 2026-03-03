@@ -151,6 +151,17 @@ function setActionFlags (req, ref, actionType, task, taskType, currentUser) {
   var actionedSubmissions = req.session.data['v2-actioned-submissions'] || []
   actionedSubmissions.push(actionedSubmission)
   req.session.data['v2-actioned-submissions'] = actionedSubmissions
+
+  // Store undo data for approved actions only (most recent approval is undoable)
+  if (actionType === 'approved') {
+    req.session.data['v2-undo-data'] = {
+      ref: ref,
+      taskType: taskType,
+      personId: task.personId || null,
+      taskKey: taskKey,
+      orgId: task.orgId
+    }
+  }
 }
 
 /**
@@ -164,25 +175,42 @@ function registerActionRoutes (router) {
   taskTypes.forEach(function (taskType) {
     var label = TASK_TYPE_LABELS[taskType]
 
-    // ----- GET: Approve confirmation page -----
-    router.get('/' + taskType + '/approve', function (req, res) {
-      var ref = req.query.ref
-      var from = req.query.from
-      var fromOrgId = req.query.orgId
-      var personId = req.query.personId
-      if (!ref) return res.redirect('/v2/dashboard')
+    // ----- GET: Undo approve -----
+    router.get('/' + taskType + '/undo-approve', function (req, res) {
+      var undoData = req.session.data['v2-undo-data']
+      if (!undoData || undoData.taskType !== taskType) {
+        return res.redirect('/v2/dashboard')
+      }
 
-      var task = findTask(ref, taskType, personId)
-      if (!task) return res.redirect('/v2/dashboard')
+      var orgId = undoData.orgId
 
-      res.render('v2/' + taskType + '/approve', {
-        ref: ref,
-        from: from,
-        fromOrgId: fromOrgId,
-        personId: personId,
-        orgName: task.orgName,
-        taskTypeLabel: label
+      // Remove the task key from actioned refs
+      var actionedRefs = req.session.data['v2-actioned-refs'] || []
+      var idx = actionedRefs.indexOf(undoData.taskKey)
+      if (idx !== -1) {
+        actionedRefs.splice(idx, 1)
+        req.session.data['v2-actioned-refs'] = actionedRefs
+      }
+
+      // Remove the corresponding actioned submission
+      var actionedSubmissions = req.session.data['v2-actioned-submissions'] || []
+      req.session.data['v2-actioned-submissions'] = actionedSubmissions.filter(function (s) {
+        return !(s.refNumber === undoData.ref && s.orgId === orgId)
       })
+
+      // Clear undo data (one-time use)
+      delete req.session.data['v2-undo-data']
+
+      // Clear any lingering action banner flags so the approval banner doesn't re-show
+      delete req.session.data['v2-action-ref']
+      delete req.session.data['v2-action-type']
+      delete req.session.data['v2-action-orgName']
+      delete req.session.data['v2-action-taskType']
+
+      // Set undo-success banner flag
+      req.session.data['v2-undo-success'] = true
+
+      res.redirect('/v2/organisation?orgId=' + orgId)
     })
 
     // ----- GET: Reject reason page -----
