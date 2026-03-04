@@ -78,7 +78,24 @@ Selecting an organisation name shows every pending task for that organisation in
 
 **Why this matters:** When reviewing a task, regulators often need to understand the full picture. This view lets staff see everything pending for an organisation and action tasks in context, without switching between screens or systems.
 
-### 5. Task actions
+### 5. Roles and permissions
+
+The organisation page includes a "Roles and permissions" section showing all people associated with the organisation, grouped by type in tabs: Approved person, Delegated persons, Admin users, and Basic users.
+
+**Self-managed person types:** Delegated persons, admin users, and basic users are all self-managed by the producer organisation. Regulators can view these people but have no add or remove actions — changes come through as submissions from the producer.
+
+**Approved person management:** Approved persons are also added by the producer (arriving as pending submissions for regulator review), so there is no "Add" button. However, regulators can remove an approved person — but only when the organisation has more than one. If the organisation has a single approved person, the "Remove" button is disabled, because every organisation must retain at least one approved person.
+
+| Person type | Add | Remove | Rationale |
+|-------------|-----|--------|-----------|
+| Approved person | No (self-managed, arrives as submission) | Yes, if more than one exists | Organisation must always have at least one |
+| Delegated person | No (self-managed) | No (self-managed) | Producer manages their own delegated persons |
+| Admin user | No (self-managed) | No (self-managed) | Producer manages their own admin users |
+| Basic user | No (self-managed) | No (self-managed) | Producer manages their own basic users |
+
+**Why this matters:** This reflects the real-world responsibility model — producers manage their own account users, while regulators only intervene on approved persons where compliance oversight is needed.
+
+### 6. Task actions
 
 Caseworkers can approve, reject, or query any task from its detail page:
 
@@ -87,7 +104,7 @@ Caseworkers can approve, reject, or query any task from its detail page:
 
 **Why this matters:** Approvals are fast (one click) because they are the most common action. Rejections and queries require a written reason, creating an audit trail and ensuring the applicant understands the decision.
 
-### 6. Companies House validation
+### 7. Companies House validation
 
 When reviewing an approved or delegated person, the system automatically cross-references the submitted person name and role against the Companies House officer register. The result appears inline on the organisation page:
 
@@ -101,7 +118,7 @@ The regulator always makes the final decision. Validation supports the decision 
 
 **Why this matters:** Caseworkers currently cross-reference Companies House manually for every approved person review. Automating this check saves time, reduces errors, and increases confidence in compliance decisions.
 
-### 7. Team lead management view
+### 8. Team lead management view
 
 Team leads see workload across their whole team: how many tasks each person has, what is unallocated, and where the pressure points are. They can:
 

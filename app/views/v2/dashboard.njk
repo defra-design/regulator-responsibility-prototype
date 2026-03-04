@@ -16,9 +16,9 @@
       {# Success banners #}
       {% if selfAssignBanner %}
         {% set selfAssignHtml %}
-          <h3 class="govuk-notification-banner__heading">
+          <h2 class="govuk-notification-banner__heading">
             Task has been added to your task allocation
-          </h3>
+          </h2>
         {% endset %}
         {{ govukNotificationBanner({
           html: selfAssignHtml,
@@ -29,9 +29,9 @@
 
       {% if unassignBanner %}
         {% set unassignHtml %}
-          <h3 class="govuk-notification-banner__heading">
+          <h2 class="govuk-notification-banner__heading">
             Task unassigned and returned to the unallocated pool
-          </h3>
+          </h2>
         {% endset %}
         {{ govukNotificationBanner({
           html: unassignHtml,
@@ -196,7 +196,7 @@
 
                 {% for tab in myActiveTabs %}
                   <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="my-{{ tab.key }}">
-                    <h3 class="govuk-heading-s">{{ tab.label }}</h3>
+                    <h3 class="govuk-heading-m">{{ tab.label }}</h3>
                     {% set tableRows = [] %}
                     {% for task in tab.tasks %}
                       {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=" ~ tab.key %}
@@ -257,7 +257,7 @@
                           { text: "Organisation" },
                           { text: "Organisation ID" },
                           { text: "Type" },
-                          { text: "Time and date of submission" },
+                          { text: "Submitted" },
                           { text: "Relevant year" },
                           { text: "Status", classes: "v2-status-column" }
                         ],
@@ -270,7 +270,7 @@
                           { text: "Organisation" },
                           { text: "Organisation ID" },
                           { text: "Type" },
-                          { text: "Time and date of submission" },
+                          { text: "Submitted" },
                           { text: "Submission period" },
                           { text: "Status", classes: "v2-status-column" }
                         ],
@@ -332,7 +332,7 @@
               head: [
                 { text: "Organisation" },
                 { text: "Type" },
-                { text: "Time and date of submission" },
+                { text: "Submitted" },
                 { text: "Status", classes: "v2-status-column" }
               ],
               rows: queriedRows,
@@ -406,7 +406,7 @@
               head: [
                 { text: "Organisation" },
                 { text: "Type" },
-                { text: "Time and date of submission" },
+                { text: "Submitted" },
                 { text: "Status", classes: "v2-status-column" },
                 { text: "Action", classes: "v2-action-column" }
               ],
@@ -478,9 +478,9 @@
             {% else %}
               {# Other teams: tabbed layout #}
               {% if currentUser and currentUser.team == 'compliance-schemes' %}
-                <h2 class="govuk-heading-m">Compliance Scheme submissions</h2>
+                <h2 class="govuk-heading-m">Compliance scheme submissions</h2>
               {% elif currentUser and currentUser.team == 'direct-producers' %}
-                <h2 class="govuk-heading-m">Direct Producers submissions</h2>
+                <h2 class="govuk-heading-m">Direct producers submissions</h2>
               {% endif %}
               <div class="govuk-tabs" data-module="govuk-tabs">
                 <h2 class="govuk-tabs__title">Submissions</h2>
@@ -496,6 +496,7 @@
 
                 {% for tab in activeTabs %}
                   <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ tab.key }}">
+                    <h3 class="govuk-heading-m">{{ tab.label }}</h3>
                     {% set tableRows = [] %}
                     {% for task in tab.tasks %}
                       {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=" ~ tab.key %}
@@ -556,7 +557,7 @@
                           { text: "Organisation" },
                           { text: "Organisation ID" },
                           { text: "Type" },
-                          { text: "Time and date of submission" },
+                          { text: "Submitted" },
                           { text: "Relevant year" },
                           { text: "Status", classes: "v2-status-column" }
                         ],
@@ -569,7 +570,7 @@
                           { text: "Organisation" },
                           { text: "Organisation ID" },
                           { text: "Type" },
-                          { text: "Time and date of submission" },
+                          { text: "Submitted" },
                           { text: "Submission period" },
                           { text: "Status", classes: "v2-status-column" }
                         ],
@@ -630,7 +631,7 @@
                 head: [
                   { text: "Organisation" },
                   { text: "Type" },
-                  { text: "Time and date of submission" },
+                  { text: "Submitted" },
                   { text: "Status", classes: "v2-status-column" }
                 ],
                 rows: queriedRows,

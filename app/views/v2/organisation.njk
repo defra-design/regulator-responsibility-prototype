@@ -227,6 +227,7 @@
           {% for tab in activeTabs %}
             {% set isActive = (activeTab and activeTab == tab.key) or (not activeTab and loop.first) %}
             <div class="govuk-tabs__panel{% if not isActive %} govuk-tabs__panel--hidden{% endif %}" id="{{ tab.key }}">
+              <h3 class="govuk-heading-m govuk-!-margin-bottom-8">{{ tab.label }}</h3>
 
               {% for task in tab.tasks %}
                 {% set submission = submissionsByRef[task.refNumber] %}
@@ -872,6 +873,7 @@
 
         {% for tab in personTabs %}
           <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="people-{{ tab.key }}">
+            <h3 class="govuk-heading-m govuk-!-margin-bottom-8">{{ tab.label }}</h3>
             {% if tab.persons | length > 0 %}
               {% for person in tab.persons %}
                 <h3 class="govuk-heading-s">{{ person.name }}</h3>
