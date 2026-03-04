@@ -136,16 +136,40 @@ function initSeedAllocations (sessionData, tasks, members) {
 }
 
 /**
+ * Find the team member with the lowest workload under the cap.
+ *
+ * @param {object} workload - Map of memberId to current count
+ * @param {object[]} members - Array of { name, id } member objects
+ * @param {number} maxCap - Maximum tasks per member
+ * @returns {string|null} Member ID or null if all at cap
+ */
+function findLowestWorkloadMember (workload, members, maxCap) {
+  var bestMember = null
+  var bestCount = Infinity
+  for (var k = 0; k < members.length; k++) {
+    var mid = members[k].id
+    if (workload[mid] < maxCap && workload[mid] < bestCount) {
+      bestMember = mid
+      bestCount = workload[mid]
+    }
+  }
+  return bestMember
+}
+
+/**
  * Auto-distribute unallocated tasks to team members using lowest-workload-first.
+ * For compliance-schemes and direct-producers teams, groups tasks by orgId so
+ * all tasks from the same producer are assigned to the same caseworker.
  * Does not mutate currentWorkload.
  *
  * @param {object[]} unallocated - Array of unallocated task objects
  * @param {object} currentWorkload - Map of memberId to current count
  * @param {object[]} members - Array of { name, id } member objects
  * @param {number} maxCap - Maximum tasks per member
+ * @param {string} [teamKey] - Optional team key (e.g. 'compliance-schemes')
  * @returns {object} Map of taskKey to memberId for new allocations
  */
-function autoDistribute (unallocated, currentWorkload, members, maxCap) {
+function autoDistribute (unallocated, currentWorkload, members, maxCap, teamKey) {
   if (!unallocated || unallocated.length === 0) return {}
 
   // Clone workload to avoid mutation
@@ -155,22 +179,45 @@ function autoDistribute (unallocated, currentWorkload, members, maxCap) {
   }
 
   var result = {}
-  for (var j = 0; j < unallocated.length; j++) {
-    // Find member with lowest workload under cap
-    var bestMember = null
-    var bestCount = Infinity
-    for (var k = 0; k < members.length; k++) {
-      var mid = members[k].id
-      if (workload[mid] < maxCap && workload[mid] < bestCount) {
-        bestMember = mid
-        bestCount = workload[mid]
+
+  // For compliance-schemes and direct-producers, group by orgId so the same
+  // caseworker handles all tasks from the same producer
+  var groupByOrg = (teamKey === 'compliance-schemes' || teamKey === 'direct-producers')
+
+  if (groupByOrg) {
+    // Group tasks by orgId, preserving order of first appearance
+    var orgOrder = []
+    var orgGroups = {}
+    for (var g = 0; g < unallocated.length; g++) {
+      var oid = unallocated[g].orgId
+      if (!orgGroups[oid]) {
+        orgGroups[oid] = []
+        orgOrder.push(oid)
       }
+      orgGroups[oid].push(unallocated[g])
     }
 
-    if (bestMember) {
-      var key = allocationKey(unallocated[j])
-      result[key] = bestMember
-      workload[bestMember]++
+    // Assign each org's tasks to the same member (lowest workload at time of assignment)
+    for (var o = 0; o < orgOrder.length; o++) {
+      var orgTasks = orgGroups[orgOrder[o]]
+      var member = findLowestWorkloadMember(workload, members, maxCap)
+      if (member) {
+        for (var t = 0; t < orgTasks.length; t++) {
+          var key = allocationKey(orgTasks[t])
+          result[key] = member
+          workload[member]++
+        }
+      }
+    }
+  } else {
+    // Default: assign tasks individually using lowest-workload-first
+    for (var j = 0; j < unallocated.length; j++) {
+      var bestMember = findLowestWorkloadMember(workload, members, maxCap)
+      if (bestMember) {
+        var taskKey = allocationKey(unallocated[j])
+        result[taskKey] = bestMember
+        workload[bestMember]++
+      }
     }
   }
 

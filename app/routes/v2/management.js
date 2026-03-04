@@ -615,7 +615,7 @@ function registerManagementRoutes (router) {
     var workload = getMemberWorkload(req.session.data || {}, teamTasks)
     var maxCap = req.session.data['v2-max-allocation'] || teamConfig.defaultMaxAllocation || 15
 
-    var proposed = autoDistribute(unallocatedTasks, workload, teamMembers, maxCap)
+    var proposed = autoDistribute(unallocatedTasks, workload, teamMembers, maxCap, currentUser.team)
     req.session.data['v2-proposed-allocations'] = proposed
 
     res.redirect('/v2/management/distribute-review')
