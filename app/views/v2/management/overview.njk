@@ -19,8 +19,8 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      <span class="govuk-caption-xl">{{ currentUser.teamLabel }} &mdash; {{ currentUser.roleLabel }}</span>
-      <h1 class="govuk-heading-xl">Team management</h1>
+      <span class="v2-dashboard-hero__caption">{{ currentUser.userName }} – {{ currentUser.teamLabel }} team</span>
+      <h1 class="govuk-heading-xl">Team overview</h1>
 
       {% if banner %}
         {% if banner.type == 'reassignment' %}
@@ -56,135 +56,71 @@
         }) }}
       {% endif %}
 
-      <div class="govuk-tabs" data-module="govuk-tabs">
-        <h2 class="govuk-tabs__title">Contents</h2>
-        <ul class="govuk-tabs__list">
-          <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
-            <a class="govuk-tabs__tab" href="#overview">Team workload</a>
-          </li>
-          <li class="govuk-tabs__list-item">
-            <a class="govuk-tabs__tab" href="#unallocated">Unallocated tasks</a>
-          </li>
-          <li class="govuk-tabs__list-item">
-            <a class="govuk-tabs__tab" href="#requests">Requests</a>
-          </li>
-        </ul>
+      {# ---- TEAM WORKLOAD SECTION ---- #}
+      <div class="v2-management-section govuk-!-margin-bottom-6">
+        <h2 class="govuk-heading-m">Team workload</h2>
 
-        {# ---- OVERVIEW TAB ---- #}
-        <div class="govuk-tabs__panel" id="overview">
-
-          {# ---- Your team (prominent) ---- #}
-          {% for team in teamWorkload %}
-            {% if team.teamKey == currentUser.team %}
-              <h2 class="govuk-heading-m">{{ team.teamLabel }}</h2>
-              <div class="v2-management-stats">
-                <div class="v2-management-stats__stat">
-                  <span class="v2-management-stats__number">{{ team.totalTasks }}</span>
-                  <span class="v2-management-stats__label">Total tasks</span>
-                </div>
-                <div class="v2-management-stats__stat">
-                  <span class="v2-management-stats__number">{{ team.allocatedCount }}</span>
-                  <span class="v2-management-stats__label">Allocated</span>
-                </div>
-                <a class="v2-management-stats__stat v2-management-stats__stat--clickable" href="#unallocated">
-                  <span class="v2-management-stats__number v2-management-stats__number--{{ 'orange' if team.unallocatedCount > 0 else 'green' }}">{{ team.unallocatedCount }}</span>
-                  <span class="v2-management-stats__label">Unallocated</span>
-                </a>
+        {% for team in teamWorkload %}
+          {% if team.teamKey == currentUser.team %}
+            <div class="v2-management-stats">
+              <div class="v2-management-stats__stat">
+                <span class="v2-management-stats__number">{{ team.totalTasks }}</span>
+                <span class="v2-management-stats__label">Total tasks</span>
               </div>
-            {% endif %}
-          {% endfor %}
-
-          {# ---- Distribute and cap controls ---- #}
-          {% for team in teamWorkload %}
-            {% if team.teamKey == currentUser.team and team.unallocatedCount > 0 %}
-              <div class="govuk-!-margin-top-4 govuk-!-margin-bottom-6">
-                <form action="/v2/management/distribute" method="post" style="display: inline-block">
-                  {{ govukButton({
-                    text: "Distribute all unallocated tasks",
-                    classes: "govuk-button--secondary govuk-!-margin-right-3"
-                  }) }}
-                </form>
+              <div class="v2-management-stats__stat">
+                <span class="v2-management-stats__number">{{ team.allocatedCount }}</span>
+                <span class="v2-management-stats__label">Allocated</span>
               </div>
-            {% endif %}
-          {% endfor %}
+              <div class="v2-management-stats__stat">
+                <span class="v2-management-stats__number v2-management-stats__number--{{ 'orange' if team.unallocatedCount > 0 else 'green' }}">{{ team.unallocatedCount }}</span>
+                <span class="v2-management-stats__label">Unallocated</span>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
 
-          <details class="govuk-details govuk-!-margin-bottom-6" data-module="govuk-details">
-            <summary class="govuk-details__summary">
-              <span class="govuk-details__summary-text">
-                Maximum allocation cap (currently {{ maxAllocation }})
-              </span>
-            </summary>
-            <div class="govuk-details__text">
-              <form action="/v2/management/set-cap" method="post">
-                {{ govukInput({
-                  label: {
-                    text: "Maximum tasks per team member"
-                  },
-                  id: "v2-max-allocation",
-                  name: "v2-max-allocation",
-                  value: maxAllocation,
-                  classes: "govuk-input--width-3"
-                }) }}
+        {% for team in teamWorkload %}
+          {% if team.teamKey == currentUser.team and team.unallocatedCount > 0 %}
+            <div class="govuk-!-margin-top-4 govuk-!-margin-bottom-6">
+              <form action="/v2/management/distribute" method="post" style="display: inline-block">
                 {{ govukButton({
-                  text: "Save",
-                  classes: "govuk-button--secondary"
+                  text: "Distribute all unallocated tasks",
+                  classes: "govuk-button--secondary govuk-!-margin-right-3 govuk-!-margin-bottom-0"
                 }) }}
               </form>
             </div>
-          </details>
+          {% endif %}
+        {% endfor %}
 
-          {# ---- Team member workload (your team) ---- #}
-          {% for team in teamWorkload %}
-            {% if team.teamKey == currentUser.team and team.memberWorkload | length > 0 %}
-              <h2 class="govuk-heading-m govuk-!-margin-top-6">Team member workload</h2>
-
-              {%- set typeLabels = {
-                'registration': 'Registration',
-                'packaging-data': 'Packaging data',
-                'approved-person': 'Approved person',
-                'org-details': 'Organisation details'
-              } -%}
-
-              {% set memberRows = [] %}
-              {% for member in team.memberWorkload %}
-                {% set roleTag = '' %}
-                {% if member.role == 'Team Lead' %}
-                  {% set roleTag = ' <span class="govuk-body-s govuk-!-margin-bottom-0" style="color: #505a5f">(Team Lead)</span>' %}
-                {% endif %}
-
-                {% set breakdownParts = [] %}
-                {% for typeKey, count in member.byType %}
-                  {% set breakdownParts = (breakdownParts.push(count ~ " " ~ (typeLabels[typeKey] or typeKey)), breakdownParts) %}
-                {% endfor %}
-                {% set breakdownText = breakdownParts | join(", ") if breakdownParts | length > 0 else "—" %}
-
-                {% set memberRows = (memberRows.push([
-                  { html: member.name ~ roleTag },
-                  { text: member.total | string, format: "numeric" },
-                  { text: breakdownText }
-                ]), memberRows) %}
-              {% endfor %}
-
-              {{ govukTable({
-                head: [
-                  { text: "Team member" },
-                  { text: "Allocated tasks", format: "numeric" },
-                  { text: "Breakdown" }
-                ],
-                rows: memberRows
+        <details class="govuk-details govuk-!-margin-bottom-0" data-module="govuk-details">
+          <summary class="govuk-details__summary">
+            <span class="govuk-details__summary-text">
+              Maximum allocation cap (currently {{ maxAllocation }})
+            </span>
+          </summary>
+          <div class="govuk-details__text">
+            <form action="/v2/management/set-cap" method="post">
+              {{ govukInput({
+                label: {
+                  text: "Maximum tasks per team member"
+                },
+                id: "v2-max-allocation",
+                name: "v2-max-allocation",
+                value: maxAllocation,
+                classes: "govuk-input--width-3"
               }) }}
-            {% endif %}
-          {% endfor %}
+              {{ govukButton({
+                text: "Save",
+                classes: "govuk-button--secondary"
+              }) }}
+            </form>
+          </div>
+        </details>
 
-        </div>
+        {% for team in teamWorkload %}
+          {% if team.teamKey == currentUser.team and team.memberWorkload | length > 0 %}
+            <h3 class="govuk-heading-s govuk-!-margin-top-6">Team member workload</h3>
 
-        {# ---- UNALLOCATED TASKS TAB ---- #}
-        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="unallocated">
-          <h2 class="govuk-heading-l">Unallocated tasks</h2>
-
-          {% if allUnallocated | length == 0 %}
-            <p class="govuk-body">All tasks have been allocated.</p>
-          {% else %}
             {%- set typeLabels = {
               'registration': 'Registration',
               'packaging-data': 'Packaging data',
@@ -192,204 +128,152 @@
               'org-details': 'Organisation details'
             } -%}
 
-            {# Collect unique team keys in order, current user's team first #}
-            {% set teamKeys = [] %}
-            {% for task in allUnallocated %}
-              {% if task.belongsToTeam not in teamKeys %}
-                {% set teamKeys = (teamKeys.push(task.belongsToTeam), teamKeys) %}
+            {% set memberRows = [] %}
+            {% for member in team.memberWorkload %}
+              {% set roleTag = '' %}
+              {% if member.role == 'Team Lead' %}
+                {% set roleTag = ' <span class="govuk-body-s govuk-!-margin-bottom-0" style="color: #505a5f">(Team Lead)</span>' %}
               {% endif %}
-            {% endfor %}
 
-            {% set orderedKeys = [] %}
-            {% if currentUser.team in teamKeys %}
-              {% set orderedKeys = (orderedKeys.push(currentUser.team), orderedKeys) %}
-            {% endif %}
-            {% for key in teamKeys %}
-              {% if key != currentUser.team %}
-                {% set orderedKeys = (orderedKeys.push(key), orderedKeys) %}
-              {% endif %}
-            {% endfor %}
-
-            {% for teamKey in orderedKeys %}
-              {% set teamTasks = [] %}
-              {% set teamLabel = '' %}
-              {% for task in allUnallocated %}
-                {% if task.belongsToTeam == teamKey %}
-                  {% set teamTasks = (teamTasks.push(task), teamTasks) %}
-                  {% if not teamLabel %}
-                    {% set teamLabel = task.belongsToTeamLabel %}
-                  {% endif %}
-                {% endif %}
+              {% set breakdownParts = [] %}
+              {% for typeKey, count in member.byType %}
+                {% set breakdownParts = (breakdownParts.push(count ~ " " ~ (typeLabels[typeKey] or typeKey)), breakdownParts) %}
               {% endfor %}
+              {% set breakdownText = breakdownParts | join(", ") if breakdownParts | length > 0 else "—" %}
 
-              {% if teamTasks | length > 0 %}
-                <h3 class="govuk-heading-m">{{ teamLabel }}</h3>
-
-                {% set tableRows = [] %}
-                {% for task in teamTasks %}
-                  {% set viewHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=" ~ task.taskType %}
-                  {% if currentUser and task.belongsToTeam == currentUser.team %}
-                    {% set allocateHref = "/v2/management/allocate?ref=" ~ task.refNumber ~ "&taskType=" ~ task.taskType %}
-                    {% if task.personId %}
-                      {% set allocateHref = allocateHref ~ "&personId=" ~ task.personId %}
-                    {% endif %}
-                    {% set allocateText = "Allocate" %}
-                  {% else %}
-                    {% set allocateHref = "/v2/management/request-allocation?ref=" ~ task.refNumber %}
-                    {% set allocateText = "Request allocation" %}
-                  {% endif %}
-                  {% set actionHtml %}
-                    <a class="govuk-link govuk-link--no-visited-state" href="{{ viewHref }}">View</a> | <a class="govuk-link govuk-link--no-visited-state" href="{{ allocateHref }}">Allocate</a>
-                  {% endset %}
-                  {% set statusHtml %}
-                    {% if task.status == 'Queried' %}
-                      {{ govukTag({ text: "Queried", classes: "govuk-tag--grey" }) }}
-                    {% else %}
-                      {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
-                    {% endif %}
-                    {% if task.isResubmission %}
-                      <span class="v2-tag-spacer"></span>
-                      {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
-                    {% endif %}
-                  {% endset %}
-                  {% set submissionDateTimeText %}
-                    {% if task.submissionTimeFormatted and task.submissionDateFormatted %}
-                      {{ task.submissionTimeFormatted }} on {{ task.submissionDateFormatted }}
-                    {% elif task.submissionDateFormatted %}
-                      {{ task.submissionDateFormatted }}
-                    {% else %}
-                      Not provided
-                    {% endif %}
-                  {% endset %}
-                  {% set tableRows = (tableRows.push([
-                    { text: task.orgName },
-                    { text: typeLabels[task.taskType] or task.taskType },
-                    { text: submissionDateTimeText | trim },
-                    { html: statusHtml, classes: "v2-status-column" },
-                    { html: actionHtml }
-                  ]), tableRows) %}
-                {% endfor %}
-
-                {{ govukTable({
-                  head: [
-                    { text: "Organisation", classes: "govuk-!-width-one-quarter" },
-                    { text: "Task type" },
-                    { text: "Time and date of submission" },
-                    { text: "Status" },
-                    { text: "Actions" }
-                  ],
-                  rows: tableRows
-                }) }}
-              {% endif %}
-            {% endfor %}
-          {% endif %}
-        </div>
-
-        {# ---- REQUESTS TAB ---- #}
-        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="requests">
-          <h2 class="govuk-heading-l">Cross-team allocation requests</h2>
-
-          {% if allocationRequests | length == 0 %}
-            <p class="govuk-body">No allocation requests.</p>
-          {% else %}
-            {% set requestRows = [] %}
-            {% for request in allocationRequests %}
-              {% set statusHtml %}
-                {{ govukTag({ text: request.status, classes: "govuk-tag--" ~ request.statusColour }) }}
-              {% endset %}
-              {% set actionHtml %}
-                {% if request.status == 'Pending' %}
-                  <a class="govuk-link govuk-link--no-visited-state" href="#">Accept</a> |
-                  <a class="govuk-link govuk-link--no-visited-state" href="#">Decline</a>
-                {% else %}
-                  &mdash;
-                {% endif %}
-              {% endset %}
-              {% set requestRows = (requestRows.push([
-                { text: request.description },
-                { text: request.from },
-                { text: request.date },
-                { html: statusHtml },
-                { html: actionHtml }
-              ]), requestRows) %}
+              {% set memberRows = (memberRows.push([
+                { html: member.name ~ roleTag },
+                { text: member.total | string, format: "numeric" },
+                { text: breakdownText }
+              ]), memberRows) %}
             {% endfor %}
 
             {{ govukTable({
               head: [
-                { text: "Request" },
-                { text: "From" },
-                { text: "Date" },
-                { text: "Status" },
-                { text: "Actions" }
+                { text: "Team member" },
+                { text: "Allocated tasks", format: "numeric" },
+                { text: "Breakdown" }
               ],
-              rows: requestRows
+              rows: memberRows
             }) }}
           {% endif %}
-        </div>
-
+        {% endfor %}
       </div>
 
-      {# ---- Other teams (collapsed by default) ---- #}
-      {% set otherTeams = [] %}
-      {% for team in teamWorkload %}
-        {% if team.teamKey != currentUser.team %}
-          {% set otherTeams = (otherTeams.push(team), otherTeams) %}
-        {% endif %}
-      {% endfor %}
+      {# ---- UNALLOCATED TASKS SECTION ---- #}
+      <div class="v2-management-section govuk-!-margin-bottom-6">
+        <h2 class="govuk-heading-m">Unallocated tasks</h2>
 
-      {% if otherTeams | length > 0 %}
-        {% set accordionItems = [] %}
-        {% for team in otherTeams %}
-          {% set teamContentHtml %}
-            {% set membersHtml %}
-              {% if team.memberWorkload | length > 0 %}
-                {% for member in team.memberWorkload %}
-                  {% if member.role == 'Team Lead' %}
-                    {{ member.name }} (Team Lead)
-                  {% else %}
-                    {{ member.name }}: <strong>{{ member.total }}</strong> tasks
-                  {% endif %}
-                  {% if not loop.last %}<br>{% endif %}
-                {% endfor %}
-              {% else %}
-                No members
-              {% endif %}
-            {% endset %}
-
-            {{ govukSummaryList({
-              rows: [
-                {
-                  key: { text: "Total tasks" },
-                  value: { text: team.totalTasks | string }
-                },
-                {
-                  key: { text: "Allocated" },
-                  value: { text: team.allocatedCount | string }
-                },
-                {
-                  key: { text: "Unallocated" },
-                  value: { html: '<strong class="govuk-tag govuk-tag--' + ('orange' if team.unallocatedCount > 0 else 'green') + '">' + team.unallocatedCount | string + '</strong>' }
-                },
-                {
-                  key: { text: "Team members" },
-                  value: { html: membersHtml | trim }
-                }
-              ]
-            }) }}
-          {% endset %}
-
-          {% set accordionItems = (accordionItems.push({
-            heading: { text: team.teamLabel },
-            content: { html: teamContentHtml }
-          }), accordionItems) %}
+        {% set myTeamUnallocated = [] %}
+        {% for task in allUnallocated %}
+          {% if task.belongsToTeam == currentUser.team %}
+            {% set myTeamUnallocated = (myTeamUnallocated.push(task), myTeamUnallocated) %}
+          {% endif %}
         {% endfor %}
 
-        <h2 class="govuk-heading-m govuk-!-margin-top-6">Other teams</h2>
-        {{ govukAccordion({
-          id: "other-teams",
-          items: accordionItems
-        }) }}
-      {% endif %}
+        {% if myTeamUnallocated | length == 0 %}
+          <p class="govuk-body">All tasks have been allocated.</p>
+        {% else %}
+          {%- set typeLabels = {
+            'registration': 'Registration',
+            'packaging-data': 'Packaging data',
+            'approved-person': 'Approved person',
+            'org-details': 'Organisation details'
+          } -%}
+
+          {% set tableRows = [] %}
+          {% for task in myTeamUnallocated %}
+            {% set viewHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=" ~ task.taskType %}
+            {% set allocateHref = "/v2/management/allocate?ref=" ~ task.refNumber ~ "&taskType=" ~ task.taskType %}
+            {% if task.personId %}
+              {% set allocateHref = allocateHref ~ "&personId=" ~ task.personId %}
+            {% endif %}
+            {% set actionHtml %}
+              <a class="govuk-link govuk-link--no-visited-state" href="{{ viewHref }}">View</a> | <a class="govuk-link govuk-link--no-visited-state" href="{{ allocateHref }}">Allocate</a>
+            {% endset %}
+            {% set statusHtml %}
+              {% if task.status == 'Queried' %}
+                {{ govukTag({ text: "Queried", classes: "govuk-tag--grey" }) }}
+              {% else %}
+                {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+              {% endif %}
+              {% if task.isResubmission %}
+                <span class="v2-tag-spacer"></span>
+                {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+              {% endif %}
+            {% endset %}
+            {% set submissionDateTimeText %}
+              {% if task.submissionTimeFormatted and task.submissionDateFormatted %}
+                {{ task.submissionTimeFormatted }} on {{ task.submissionDateFormatted }}
+              {% elif task.submissionDateFormatted %}
+                {{ task.submissionDateFormatted }}
+              {% else %}
+                Not provided
+              {% endif %}
+            {% endset %}
+            {% set tableRows = (tableRows.push([
+              { text: task.orgName },
+              { text: typeLabels[task.taskType] or task.taskType },
+              { text: submissionDateTimeText | trim },
+              { html: statusHtml, classes: "v2-status-column" },
+              { html: actionHtml }
+            ]), tableRows) %}
+          {% endfor %}
+
+          {{ govukTable({
+            head: [
+              { text: "Organisation", classes: "govuk-!-width-one-quarter" },
+              { text: "Task type" },
+              { text: "Time and date of submission" },
+              { text: "Status" },
+              { text: "Actions" }
+            ],
+            rows: tableRows
+          }) }}
+        {% endif %}
+      </div>
+
+      {# ---- REQUESTS SECTION ---- #}
+      <div class="v2-management-section govuk-!-margin-bottom-6">
+        <h2 class="govuk-heading-m">Cross-team allocation requests</h2>
+
+        {% if allocationRequests | length == 0 %}
+          <p class="govuk-body">No allocation requests.</p>
+        {% else %}
+          {% set requestRows = [] %}
+          {% for request in allocationRequests %}
+            {% set statusHtml %}
+              {{ govukTag({ text: request.status, classes: "govuk-tag--" ~ request.statusColour }) }}
+            {% endset %}
+            {% set actionHtml %}
+              {% if request.status == 'Pending' %}
+                <a class="govuk-link govuk-link--no-visited-state" href="#">Accept</a> |
+                <a class="govuk-link govuk-link--no-visited-state" href="#">Decline</a>
+              {% else %}
+                &mdash;
+              {% endif %}
+            {% endset %}
+            {% set requestRows = (requestRows.push([
+              { text: request.description },
+              { text: request.from },
+              { text: request.date },
+              { html: statusHtml },
+              { html: actionHtml }
+            ]), requestRows) %}
+          {% endfor %}
+
+          {{ govukTable({
+            head: [
+              { text: "Request" },
+              { text: "From" },
+              { text: "Date" },
+              { text: "Status" },
+              { text: "Actions" }
+            ],
+            rows: requestRows
+          }) }}
+        {% endif %}
+      </div>
 
     </div>
   </div>
