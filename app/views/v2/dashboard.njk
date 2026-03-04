@@ -102,7 +102,7 @@
         {% if searchTerm %}
           <div class="v2-dashboard-hero__results govuk-!-margin-top-4">
             {% if searchResults | length > 0 %}
-              <h2 class="govuk-heading-m v2-dashboard-hero__heading">{{ searchResults | length }} organisation{{ "s" if searchResults | length != 1 }} found for '{{ searchTerm }}'</h2>
+              <h2 class="govuk-heading-l v2-dashboard-hero__heading">{{ searchResults | length }} organisation{{ "s" if searchResults | length != 1 }} found for '{{ searchTerm }}'</h2>
               <ul class="govuk-list govuk-!-margin-bottom-0">
                 {% for org in searchResults %}
                   <li class="{% if not loop.last %}govuk-!-margin-bottom-4{% endif %}">
@@ -112,7 +112,7 @@
                 {% endfor %}
               </ul>
             {% else %}
-              <h2 class="govuk-heading-m v2-dashboard-hero__heading">No results found for '{{ searchTerm }}'</h2>
+              <h2 class="govuk-heading-l v2-dashboard-hero__heading">No results found for '{{ searchTerm }}'</h2>
               <p class="govuk-body govuk-!-margin-bottom-0 v2-dashboard-hero__body">Check the spelling or try searching with a different term.</p>
             {% endif %}
           </div>
@@ -125,7 +125,7 @@
       {% if currentUser and currentUser.role == 'caseworker' %}
 
         {# Allocated tasks section #}
-        <h2 class="govuk-heading-m govuk-!-margin-top-4">Allocated tasks</h2>
+        <h2 class="govuk-heading-l govuk-!-margin-top-4">Allocated tasks</h2>
 
         {% if myTasks | length == 0 %}
           {{ govukInsetText({
@@ -289,7 +289,7 @@
         {% if queriedTasks | length > 0 %}
           <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
-          <h2 class="govuk-heading-m">Queried submissions ({{ queriedTasks | length }})</h2>
+          <h2 class="govuk-heading-l">Queried submissions ({{ queriedTasks | length }})</h2>
 
           {% set queriedRows = [] %}
           {% for task in queriedTasks %}
@@ -345,7 +345,7 @@
         <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
         {# Unallocated tasks section #}
-        <h2 class="govuk-heading-m">Unallocated tasks ({{ unallocatedTasks | length }})</h2>
+        <h2 class="govuk-heading-l">Unallocated tasks ({{ unallocatedTasks | length }})</h2>
 
         {% if unallocatedTasks | length == 0 %}
           {{ govukInsetText({
@@ -442,7 +442,7 @@
               {# Enrolment team: no tabs, just heading + table #}
               {% set enrolmentTasks = grouped['approved-person'].tasks if grouped['approved-person'] else [] %}
               {% if enrolmentTasks | length > 0 %}
-                <h2 class="govuk-heading-m">Approved and delegated person applications {{ govukTag({ text: enrolmentTasks | length | string, classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}</h2>
+                <h2 class="govuk-heading-l">Approved and delegated person applications {{ govukTag({ text: enrolmentTasks | length | string, classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}</h2>
                 {% set tableRows = [] %}
                 {% for task in enrolmentTasks %}
                   {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=approved-person" %}
@@ -478,9 +478,9 @@
             {% else %}
               {# Other teams: tabbed layout #}
               {% if currentUser and currentUser.team == 'compliance-schemes' %}
-                <h2 class="govuk-heading-m">Compliance scheme submissions</h2>
+                <h2 class="govuk-heading-l">Compliance scheme submissions</h2>
               {% elif currentUser and currentUser.team == 'direct-producers' %}
-                <h2 class="govuk-heading-m">Direct producers submissions</h2>
+                <h2 class="govuk-heading-l">Direct producers submissions</h2>
               {% endif %}
               <div class="govuk-tabs" data-module="govuk-tabs">
                 <h2 class="govuk-tabs__title">Submissions</h2>
@@ -588,7 +588,7 @@
           {% if queriedTasks | length > 0 %}
             <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
 
-            <h2 class="govuk-heading-m">Queried submissions ({{ queriedTasks | length }})</h2>
+            <h2 class="govuk-heading-l">Queried submissions ({{ queriedTasks | length }})</h2>
 
             {% set queriedRows = [] %}
             {% for task in queriedTasks %}

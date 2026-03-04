@@ -58,7 +58,7 @@
 
       {# ---- TEAM WORKLOAD SECTION ---- #}
       <div class="v2-management-section govuk-!-margin-bottom-6">
-        <h2 class="govuk-heading-m">Team workload</h2>
+        <h2 class="govuk-heading-l">Team workload</h2>
 
         {% for team in teamWorkload %}
           {% if team.teamKey == currentUser.team %}
@@ -162,7 +162,7 @@
 
       {# ---- UNALLOCATED TASKS SECTION ---- #}
       <div class="v2-management-section govuk-!-margin-bottom-6">
-        <h2 class="govuk-heading-m">Unallocated tasks</h2>
+        <h2 class="govuk-heading-l">Unallocated tasks</h2>
 
         {% set myTeamUnallocated = [] %}
         {% for task in allUnallocated %}
@@ -235,7 +235,7 @@
 
       {# ---- REQUESTS SECTION ---- #}
       <div class="v2-management-section govuk-!-margin-bottom-6">
-        <h2 class="govuk-heading-m">Cross-team allocation requests</h2>
+        <h2 class="govuk-heading-l">Cross-team allocation requests</h2>
 
         {% if allocationRequests | length == 0 %}
           <p class="govuk-body">No allocation requests.</p>
