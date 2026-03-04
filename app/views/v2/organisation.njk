@@ -234,7 +234,11 @@
                 {% if tab.key == 'registration' %}
 
                   {% set statusHtml %}
-                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                    {% if task.isQueried %}
+                      {{ govukTag({ text: "Queried", classes: "govuk-tag--purple" }) }}
+                    {% else %}
+                      {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                    {% endif %}
                     {% if task.isResubmission %}
                       <span class="v2-tag-spacer"></span>
                       {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
@@ -369,7 +373,11 @@
                 {% elif tab.key == 'packaging-data' %}
 
                   {% set statusHtml %}
-                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                    {% if task.isQueried %}
+                      {{ govukTag({ text: "Queried", classes: "govuk-tag--purple" }) }}
+                    {% else %}
+                      {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                    {% endif %}
                     {% if task.isResubmission %}
                       <span class="v2-tag-spacer"></span>
                       {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
@@ -481,7 +489,11 @@
                   {% endif %}
 
                   {% set statusHtml %}
-                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                    {% if task.isQueried %}
+                      {{ govukTag({ text: "Queried", classes: "govuk-tag--purple" }) }}
+                    {% else %}
+                      {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                    {% endif %}
                     {% if task.isResubmission %}
                       <span class="v2-tag-spacer"></span>
                       {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
@@ -575,7 +587,11 @@
                 {% elif tab.key == 'org-details' %}
 
                   {% set statusHtml %}
-                    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                    {% if task.isQueried %}
+                      {{ govukTag({ text: "Queried", classes: "govuk-tag--purple" }) }}
+                    {% else %}
+                      {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                    {% endif %}
                   {% endset %}
 
                   {% set submissionDateHtml %}
@@ -875,13 +891,6 @@
                     }
                   ]
                 }) }}
-                {% if tab.persons | length > 1 %}
-                  {{ govukButton({
-                    text: "Remove",
-                    classes: "govuk-button--warning",
-                    href: "/v2/" ~ tab.key ~ "/remove?orgId=" ~ org.orgId ~ "&personId=" ~ person.id
-                  }) }}
-                {% endif %}
                 {% if not loop.last %}
                   <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
                 {% endif %}
@@ -889,19 +898,23 @@
             {% else %}
               <p class="govuk-body">No {{ tab.label | lower }}.</p>
             {% endif %}
-            <div class="govuk-button-group govuk-!-margin-top-4">
-              {{ govukButton({
-                text: "Add " + tab.label | lower,
-                href: "/v2/" ~ tab.key ~ "/add?orgId=" ~ org.orgId
-              }) }}
-              {% if tab.persons | length == 1 %}
-                {{ govukButton({
-                  text: "Remove " + tab.label | lower,
-                  classes: "govuk-button--warning",
-                  href: "/v2/" ~ tab.key ~ "/remove?orgId=" ~ org.orgId ~ "&personId=" ~ tab.persons[0].id
-                }) }}
-              {% endif %}
-            </div>
+            {% if tab.key == 'approved-persons' %}
+              <div class="govuk-button-group govuk-!-margin-top-4">
+                {% if tab.persons | length <= 1 %}
+                  {{ govukButton({
+                    text: "Remove " + tab.label | lower,
+                    classes: "govuk-button--warning",
+                    disabled: true
+                  }) }}
+                {% else %}
+                  {{ govukButton({
+                    text: "Remove " + tab.label | lower,
+                    classes: "govuk-button--warning",
+                    href: "/v2/" ~ tab.key ~ "/remove?orgId=" ~ org.orgId
+                  }) }}
+                {% endif %}
+              </div>
+            {% endif %}
           </div>
         {% endfor %}
       </div>
