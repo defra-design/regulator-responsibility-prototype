@@ -13,15 +13,6 @@
     html: 'This is used to test new ideas and get feedback from users.'
   }) }}
 
-  {% if currentUser %}
-    <div class="v2-user-context">
-      <span class="govuk-body-s govuk-!-margin-bottom-0">
-        {{ currentUser.userName }} &mdash; {{ currentUser.teamLabel }}, {{ currentUser.roleLabel }}
-      </span>
-      <a href="/v2/role-select" class="govuk-link govuk-body-s">Change role</a>
-    </div>
-  {% endif %}
-
   {{ govukBackLink({
     text: "Back",
     href: "/v2/management"
@@ -30,7 +21,7 @@
 
 {% block content %}
   <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
+    <div class="govuk-grid-column-full">
 
       <h1 class="govuk-heading-l">Review proposed task allocation</h1>
 
@@ -42,47 +33,52 @@
         }) }}
       {% endif %}
 
-      {% for member in memberList %}
-        {% set memberDetailHtml %}
-          {% set taskRows = [] %}
-          {% for task in member.proposedTasks %}
-            {% set reassignHref = "/v2/management/allocate?ref=" ~ task.refNumber ~ "&taskType=" ~ task.taskType %}
-            {% if task.personId %}
-              {% set reassignHref = reassignHref ~ "&personId=" ~ task.personId %}
-            {% endif %}
-            {% set reassignHref = reassignHref ~ "&returnTo=distribute-review" %}
-            {% set submittedText %}
-              {% if task.submissionTimeFormatted and task.submissionDateFormatted %}
-                {{ task.submissionTimeFormatted }} on {{ task.submissionDateFormatted }}
-              {% elif task.submissionDateFormatted %}
-                {{ task.submissionDateFormatted }}
-              {% else %}
-                Not provided
-              {% endif %}
-            {% endset %}
-            {% set taskRows = (taskRows.push([
-              { text: task.orgName },
-              { text: task.typeLabel },
-              { text: submittedText | trim },
-              { html: '<a class="govuk-link govuk-link--no-visited-state" href="' ~ reassignHref ~ '">Reassign</a>' }
-            ]), taskRows) %}
-          {% endfor %}
-
-          {{ govukTable({
-            head: [
-              { text: "Organisation" },
-              { text: "Task type" },
-              { text: "Submitted" },
-              { text: "Actions" }
-            ],
-            rows: taskRows
-          }) }}
-        {% endset %}
-
-        {{ govukDetails({
-          summaryText: member.name ~ " — " ~ member.proposedTasks | length ~ " new tasks (currently " ~ member.currentCount ~ ", proposed total " ~ member.proposedTotal ~ ")",
-          html: memberDetailHtml
+      <form action="/v2/management/distribute-confirm" method="post" class="govuk-!-margin-bottom-6">
+        {{ govukButton({
+          text: "Confirm allocation",
+          classes: "govuk-!-margin-bottom-0"
         }) }}
+      </form>
+
+      {% for member in memberList %}
+        <div class="v2-member-card govuk-!-margin-bottom-6">
+        <h2 class="govuk-heading-m govuk-!-margin-bottom-1">{{ member.name }}</h2>
+        <p class="govuk-body-s" style="color: #505a5f">{{ member.proposedTasks | length }} new tasks — currently {{ member.currentCount }}, proposed total {{ member.proposedTotal }}</p>
+
+        {% set taskRows = [] %}
+        {% for task in member.proposedTasks %}
+          {% set reassignHref = "/v2/management/allocate?ref=" ~ task.refNumber ~ "&taskType=" ~ task.taskType %}
+          {% if task.personId %}
+            {% set reassignHref = reassignHref ~ "&personId=" ~ task.personId %}
+          {% endif %}
+          {% set reassignHref = reassignHref ~ "&returnTo=distribute-review" %}
+          {% set submittedText %}
+            {% if task.submissionTimeFormatted and task.submissionDateFormatted %}
+              {{ task.submissionTimeFormatted }} on {{ task.submissionDateFormatted }}
+            {% elif task.submissionDateFormatted %}
+              {{ task.submissionDateFormatted }}
+            {% else %}
+              Not provided
+            {% endif %}
+          {% endset %}
+          {% set taskRows = (taskRows.push([
+            { text: task.orgName },
+            { text: task.typeLabel },
+            { text: submittedText | trim },
+            { html: '<a class="govuk-link govuk-link--no-visited-state" href="' ~ reassignHref ~ '">Reassign</a>' }
+          ]), taskRows) %}
+        {% endfor %}
+
+        {{ govukTable({
+          head: [
+            { text: "Organisation" },
+            { text: "Task type" },
+            { text: "Submitted" },
+            { text: "Actions" }
+          ],
+          rows: taskRows
+        }) }}
+        </div>
       {% endfor %}
 
       <form action="/v2/management/distribute-confirm" method="post" class="govuk-!-margin-top-6">
