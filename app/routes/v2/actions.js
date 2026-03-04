@@ -303,7 +303,22 @@ function registerActionRoutes (router) {
         req.session.data['v2-last-query-message'] = req.body.queryMessage
       }
 
-      setActionFlags(req, ref, 'queried', task, taskType, res.locals.currentUser)
+      // Queried tasks stay in the workload — store separately from actioned refs
+      var queryKey = ref + ':' + taskType
+      if (task.personId) queryKey += ':' + task.personId
+
+      var queriedRefs = req.session.data['v2-queried-refs'] || []
+      if (queriedRefs.indexOf(queryKey) === -1) {
+        queriedRefs.push(queryKey)
+      }
+      req.session.data['v2-queried-refs'] = queriedRefs
+
+      // Set banner flags (same pattern as other actions)
+      req.session.data['v2-action-ref'] = ref
+      req.session.data['v2-action-type'] = 'queried'
+      req.session.data['v2-action-orgName'] = task.orgName
+      req.session.data['v2-action-taskType'] = TASK_TYPE_LABELS[taskType]
+
       res.redirect(redirectUrl(from, orgId || task.orgId))
     })
   })

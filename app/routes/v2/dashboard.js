@@ -146,16 +146,22 @@ function registerDashboardRoutes (router) {
     const submissions = loadSubmissions('v2')
     const tasks = buildTaskList(submissions)
 
-    // Filter out actioned tasks
+    // Filter out actioned tasks and separate queried tasks
     var actionedRefs = (req.session.data && req.session.data['v2-actioned-refs']) || []
+    var queriedRefs = (req.session.data && req.session.data['v2-queried-refs']) || []
     var pendingTasks = tasks.filter(function (t) {
-      return actionedRefs.indexOf(taskKey(t)) === -1
+      var key = taskKey(t)
+      return actionedRefs.indexOf(key) === -1 && queriedRefs.indexOf(key) === -1
+    })
+    var queriedTasks = tasks.filter(function (t) {
+      return queriedRefs.indexOf(taskKey(t)) !== -1
     })
 
     // Apply team filter for caseworkers; team leads see all
     var currentUser = res.locals.currentUser
     if (currentUser && currentUser.role === 'caseworker') {
       pendingTasks = filterTasksForTeam(pendingTasks, currentUser.team)
+      queriedTasks = filterTasksForTeam(queriedTasks, currentUser.team)
     }
 
     // Allocation: split tasks for caseworkers into myTasks and unallocatedTasks
@@ -197,6 +203,36 @@ function registerDashboardRoutes (router) {
       }
     }
 
+    // For caseworkers, filter queried tasks to only show their allocated ones
+    var myQueriedTasks = []
+    if (currentUser && currentUser.role === 'caseworker') {
+      var memberId = currentUser.memberId
+      for (var q = 0; q < queriedTasks.length; q++) {
+        var allocatedToQ = getAllocation(req.session.data, queriedTasks[q])
+        if (allocatedToQ === memberId) {
+          myQueriedTasks.push(queriedTasks[q])
+        }
+      }
+    } else {
+      myQueriedTasks = queriedTasks
+    }
+
+    // Format dates on queried tasks
+    for (var qd = 0; qd < myQueriedTasks.length; qd++) {
+      var qt = myQueriedTasks[qd]
+      if (qt.submissionDate) {
+        var qDateStr = qt.submissionDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+        if (qt.submissionTime) {
+          var qTimeParts = qt.submissionTime.split(':')
+          qt.submissionDateFormatted = qTimeParts[0] + ':' + qTimeParts[1] + ' on ' + qDateStr
+        } else {
+          qt.submissionDateFormatted = qDateStr
+        }
+      } else {
+        qt.submissionDateFormatted = 'Date not available'
+      }
+    }
+
     const result = groupTasks(currentUser && currentUser.role === 'caseworker' ? myTasks : pendingTasks)
 
     // Dynamic userName from session-based role selection
@@ -227,7 +263,8 @@ function registerDashboardRoutes (router) {
       if (currentUser && currentUser.role === 'caseworker' && searchAllTeams === 'yes') {
         // Re-derive unfiltered pending tasks for cross-team search
         searchableTasks = tasks.filter(function (t) {
-          return actionedRefs.indexOf(taskKey(t)) === -1
+          var key = taskKey(t)
+          return actionedRefs.indexOf(key) === -1 && queriedRefs.indexOf(key) === -1
         })
       }
 
@@ -259,6 +296,7 @@ function registerDashboardRoutes (router) {
       myTasks: myTasks,
       unallocatedTasks: unallocatedTasks,
       myTypeCounts: myTypeCounts,
+      queriedTasks: myQueriedTasks,
       selfAssignBanner: selfAssignBanner,
       unassignBanner: unassignBanner
     })
@@ -405,8 +443,9 @@ function registerDashboardRoutes (router) {
 
     if (allOrgTasks.length === 0) return res.redirect('/v2/dashboard')
 
-    // Filter out actioned tasks
+    // Filter out actioned tasks (but keep queried tasks)
     var actionedRefs = (req.session.data && req.session.data['v2-actioned-refs']) || []
+    var queriedRefs = (req.session.data && req.session.data['v2-queried-refs']) || []
     var orgTasks = allOrgTasks.filter(function (t) {
       return actionedRefs.indexOf(taskKey(t)) === -1
     })
@@ -498,9 +537,10 @@ function registerDashboardRoutes (router) {
       }
     }
 
-    // Mark tasks allocated to current caseworker (for unassign button visibility)
-    if (currentUser && currentUser.role === 'caseworker' && currentUser.memberId) {
-      for (var m = 0; m < orgTasks.length; m++) {
+    // Mark queried tasks and tasks allocated to current caseworker
+    for (var m = 0; m < orgTasks.length; m++) {
+      orgTasks[m].isQueried = (queriedRefs.indexOf(taskKey(orgTasks[m])) !== -1)
+      if (currentUser && currentUser.role === 'caseworker' && currentUser.memberId) {
         var allocatedTo = getAllocation(req.session.data, orgTasks[m])
         orgTasks[m].isMyTask = (allocatedTo === currentUser.memberId)
       }
