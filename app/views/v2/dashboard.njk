@@ -84,26 +84,26 @@
               </button>
             </div>
           </form>
-        </div>
 
-        {% if searchTerm %}
-          <div class="v2-dashboard-hero__results govuk-!-margin-top-4">
-            {% if searchResults | length > 0 %}
-              <h2 class="govuk-heading-l v2-dashboard-hero__heading">{{ searchResults | length }} organisation{{ "s" if searchResults | length != 1 }} found for '{{ searchTerm }}'</h2>
-              <ul class="govuk-list govuk-!-margin-bottom-0">
-                {% for org in searchResults %}
-                  <li class="{% if not loop.last %}govuk-!-margin-bottom-4{% endif %}">
-                    <a class="govuk-link govuk-link--no-visited-state v2-dashboard-hero__link" href="/v2/organisation?orgId={{ org.orgId }}">{{ org.orgName }}</a>
-                    <span class="govuk-hint govuk-!-margin-bottom-0 v2-dashboard-hero__hint">Organisation ID: {{ org.orgId }} – {{ org.tasks | length }} pending task{{ "s" if org.tasks | length != 1 }}</span>
-                  </li>
-                {% endfor %}
-              </ul>
-            {% else %}
-              <h2 class="govuk-heading-l v2-dashboard-hero__heading">No results found for '{{ searchTerm }}'</h2>
-              <p class="govuk-body govuk-!-margin-bottom-0 v2-dashboard-hero__body">Check the spelling or try searching with a different term.</p>
-            {% endif %}
-          </div>
-        {% endif %}
+          {% if searchTerm %}
+            <div class="v2-dashboard-hero__results govuk-!-margin-top-4">
+              {% if searchResults | length > 0 %}
+                <h3 class="govuk-heading-m v2-dashboard-hero__heading">{{ searchResults | length }} organisation{{ "s" if searchResults | length != 1 }} found for '{{ searchTerm }}'</h3>
+                <ul class="govuk-list govuk-!-margin-bottom-0">
+                  {% for org in searchResults %}
+                    <li class="{% if not loop.last %}govuk-!-margin-bottom-4{% endif %}">
+                      <a class="govuk-link govuk-link--no-visited-state v2-dashboard-hero__link" href="/v2/organisation?orgId={{ org.orgId }}">{{ org.orgName }}</a>
+                      <span class="govuk-hint govuk-!-margin-bottom-0 v2-dashboard-hero__hint">Organisation ID: {{ org.orgId }} – {{ org.tasks | length }} pending task{{ "s" if org.tasks | length != 1 }}</span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <h3 class="govuk-heading-m v2-dashboard-hero__heading">No results found for '{{ searchTerm }}'</h3>
+                <p class="govuk-body govuk-!-margin-bottom-0 v2-dashboard-hero__body">Check the spelling or try searching with a different term.</p>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
       </div>
 
       {# ============================================ #}
