@@ -1,0 +1,139 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  How do you want to distribute tasks? – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      html: "Prototype: &nbsp" ~ version,
+      classes: 'govuk-tag--green'
+    },
+    html: 'This is used to test new ideas and get feedback from users.'
+  }) }}
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "/v2/management"
+  }) }}
+{% endblock %}
+
+{% block pageScripts %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var total = {{ unallocatedCount }}
+      var inputs = document.querySelectorAll('[id^="v2-custom-count-"]')
+      var remainingEl = document.getElementById('js-remaining-count')
+
+      function updateCounter () {
+        var assigned = 0
+        inputs.forEach(function (input) {
+          var val = parseInt(input.value, 10)
+          if (!isNaN(val) && val > 0) assigned += val
+        })
+        var remaining = Math.max(0, total - assigned)
+        remainingEl.textContent = remaining
+      }
+
+      inputs.forEach(function (input) {
+        input.addEventListener('input', updateCounter)
+      })
+    })
+  </script>
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form action="/v2/management/distribute-settings" method="post">
+
+        {% set customConditionalHtml %}
+          <table class="govuk-table">
+            <caption class="govuk-visually-hidden">Enter the number of tasks to assign to each team member</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th class="govuk-table__header" scope="col">Team member</th>
+                <th class="govuk-table__header govuk-table__header--numeric" scope="col">Current tasks</th>
+                <th class="govuk-table__header govuk-!-width-one-quarter" scope="col">New tasks to assign</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              {% for member in teamMembers %}
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">{{ member.name }}</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">{{ memberWorkload[member.id] or 0 }}</td>
+                  <td class="govuk-table__cell">
+                    {{ govukInput({
+                      label: {
+                        text: "Tasks for " ~ member.name,
+                        classes: "govuk-visually-hidden"
+                      },
+                      id: "v2-custom-count-" ~ member.id,
+                      name: "v2-custom-count-" ~ member.id,
+                      value: data['v2-custom-count-' ~ member.id] or "0",
+                      classes: "govuk-input--width-3",
+                      spellcheck: false
+                    }) }}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          <p class="govuk-body govuk-!-font-weight-bold" id="js-task-counter">
+            <span id="js-remaining-count">{{ unallocatedCount }}</span> of {{ unallocatedCount }} tasks remaining to assign
+          </p>
+        {% endset %}
+
+        {% set hintHtml %}
+          {{ govukTag({
+            text: "Total unallocated tasks: " ~ unallocatedCount,
+            classes: "govuk-tag--blue v2-tag--no-max-width govuk-!-margin-bottom-2"
+          }) }}
+        {% endset %}
+
+        {{ govukRadios({
+          fieldset: {
+            legend: {
+              text: "How do you want to distribute unallocated tasks?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            html: hintHtml
+          },
+          name: "v2-distribute-method",
+          items: [
+            {
+              value: "evenly",
+              text: "Distribute evenly across team members",
+              hint: {
+                text: "Tasks are assigned to the team member with the fewest tasks, keeping workloads balanced"
+              },
+              checked: data['v2-distribute-method'] == 'evenly'
+            },
+            {
+              value: "custom",
+              text: "Set a custom amount for each team member",
+              hint: {
+                text: "Choose how many tasks each team member receives"
+              },
+              conditional: {
+                html: customConditionalHtml
+              },
+              checked: data['v2-distribute-method'] == 'custom'
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

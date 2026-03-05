@@ -80,44 +80,6 @@
         {% endfor %}
 
         {% for team in teamWorkload %}
-          {% if team.teamKey == currentUser.team and team.unallocatedCount > 0 %}
-            <div class="govuk-!-margin-top-4 govuk-!-margin-bottom-6">
-              <form action="/v2/management/distribute" method="post" style="display: inline-block">
-                {{ govukButton({
-                  text: "Distribute all unallocated tasks",
-                  classes: "govuk-button--secondary govuk-!-margin-right-3 govuk-!-margin-bottom-0"
-                }) }}
-              </form>
-            </div>
-          {% endif %}
-        {% endfor %}
-
-        <details class="govuk-details govuk-!-margin-bottom-0" data-module="govuk-details">
-          <summary class="govuk-details__summary">
-            <span class="govuk-details__summary-text">
-              Maximum allocation cap (currently {{ maxAllocation }})
-            </span>
-          </summary>
-          <div class="govuk-details__text">
-            <form action="/v2/management/set-cap" method="post">
-              {{ govukInput({
-                label: {
-                  text: "Maximum tasks per team member"
-                },
-                id: "v2-max-allocation",
-                name: "v2-max-allocation",
-                value: maxAllocation,
-                classes: "govuk-input--width-3"
-              }) }}
-              {{ govukButton({
-                text: "Save",
-                classes: "govuk-button--secondary"
-              }) }}
-            </form>
-          </div>
-        </details>
-
-        {% for team in teamWorkload %}
           {% if team.teamKey == currentUser.team and team.memberWorkload | length > 0 %}
             <h3 class="govuk-heading-s govuk-!-margin-top-6">Team member workload</h3>
 
@@ -156,6 +118,14 @@
               ],
               rows: memberRows
             }) }}
+
+            {% if team.unallocatedCount > 0 %}
+              <form action="/v2/management/distribute" method="post" class="govuk-!-margin-top-4">
+                {{ govukButton({
+                  text: "Distribute unallocated tasks"
+                }) }}
+              </form>
+            {% endif %}
           {% endif %}
         {% endfor %}
       </div>
@@ -224,7 +194,7 @@
             head: [
               { text: "Organisation", classes: "govuk-!-width-one-quarter" },
               { text: "Task type" },
-              { text: "Time and date of submission" },
+              { text: "Submitted" },
               { text: "Status" },
               { text: "Actions" }
             ],

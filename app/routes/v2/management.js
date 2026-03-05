@@ -126,7 +126,6 @@ function registerManagementRoutes (router) {
 
     // Read real allocations from session
     var allocations = req.session.data['v2-allocations']
-    var maxAllocation = (req.session.data && req.session.data['v2-max-allocation']) || teamConfig.defaultMaxAllocation || 15
 
     // Check for proposed allocations (auto-distributed but unconfirmed)
     var proposedAllocations = (req.session.data && req.session.data['v2-proposed-allocations']) || {}
@@ -288,8 +287,7 @@ function registerManagementRoutes (router) {
       allocationRequests: allocationRequests,
       currentTeamMembers: currentTeamMembers,
       banner: banner,
-      proposedCount: proposedCount,
-      maxAllocation: maxAllocation
+      proposedCount: proposedCount
     })
   })
 
@@ -574,21 +572,14 @@ function registerManagementRoutes (router) {
   })
 
   // ------------------------------------------
-  // Set max allocation cap
-  // ------------------------------------------
-
-  router.post('/management/set-cap', function (req, res) {
-    var cap = parseInt(req.session.data['v2-max-allocation'], 10)
-    if (isNaN(cap) || cap < 1) cap = teamConfig.defaultMaxAllocation || 15
-    req.session.data['v2-max-allocation'] = cap
-    res.redirect('/v2/management')
-  })
-
-  // ------------------------------------------
   // Auto-distribute flow
   // ------------------------------------------
 
   router.post('/management/distribute', function (req, res) {
+    res.redirect('/v2/management/distribute-settings')
+  })
+
+  router.get('/management/distribute-settings', function (req, res) {
     var submissions = loadSubmissions('v2')
     var tasks = buildTaskList(submissions)
     var actionedRefs = (req.session.data && req.session.data['v2-actioned-refs']) || []
@@ -596,11 +587,9 @@ function registerManagementRoutes (router) {
       return actionedRefs.indexOf(allocationKey(t)) === -1
     })
 
-    // Get current user's team tasks
     var currentUser = res.locals.currentUser
     var teamTasks = filterTasksForTeam(pendingTasks, currentUser.team)
 
-    // Find unallocated tasks for this team
     var allocations = req.session.data['v2-allocations'] || {}
     var teamMembers = teamConfig.teams[currentUser.team].members.caseworker || []
     var memberIds = teamMembers.map(function (m) { return m.id })
@@ -611,12 +600,78 @@ function registerManagementRoutes (router) {
       return !mid || memberIds.indexOf(mid) === -1
     })
 
-    // Get current workload and distribute
     var workload = getMemberWorkload(req.session.data || {}, teamTasks)
-    var maxCap = req.session.data['v2-max-allocation'] || teamConfig.defaultMaxAllocation || 15
+    var maxAllocation = req.session.data['v2-max-allocation'] || teamConfig.defaultMaxAllocation || 15
 
-    var proposed = autoDistribute(unallocatedTasks, workload, teamMembers, maxCap, currentUser.team)
-    req.session.data['v2-proposed-allocations'] = proposed
+    res.render('v2/management/distribute-settings', {
+      currentUser: currentUser,
+      teamMembers: teamMembers,
+      memberWorkload: workload,
+      unallocatedCount: unallocatedTasks.length,
+      maxAllocation: maxAllocation
+    })
+  })
+
+  router.post('/management/distribute-settings', function (req, res) {
+    var method = req.session.data['v2-distribute-method']
+
+    var submissions = loadSubmissions('v2')
+    var tasks = buildTaskList(submissions)
+    var actionedRefs = (req.session.data && req.session.data['v2-actioned-refs']) || []
+    var pendingTasks = tasks.filter(function (t) {
+      return actionedRefs.indexOf(allocationKey(t)) === -1
+    })
+
+    var currentUser = res.locals.currentUser
+    var teamTasks = filterTasksForTeam(pendingTasks, currentUser.team)
+
+    var allocations = req.session.data['v2-allocations'] || {}
+    var teamMembers = teamConfig.teams[currentUser.team].members.caseworker || []
+    var memberIds = teamMembers.map(function (m) { return m.id })
+
+    // Sort unallocated tasks oldest first
+    var unallocatedTasks = teamTasks.filter(function (t) {
+      var key = allocationKey(t)
+      var mid = allocations[key]
+      return !mid || memberIds.indexOf(mid) === -1
+    })
+    unallocatedTasks.sort(function (a, b) {
+      var dateA = a.submissionDate ? a.submissionDate.getTime() : 0
+      var dateB = b.submissionDate ? b.submissionDate.getTime() : 0
+      return dateA - dateB
+    })
+
+    var workload = getMemberWorkload(req.session.data || {}, teamTasks)
+
+    if (method === 'custom') {
+      // Build proposed allocations from per-member custom counts
+      var proposed = {}
+      var taskIndex = 0
+      for (var m = 0; m < teamMembers.length; m++) {
+        var memberId = teamMembers[m].id
+        var count = parseInt(req.session.data['v2-custom-count-' + memberId], 10) || 0
+        var assigned = 0
+        while (assigned < count && taskIndex < unallocatedTasks.length) {
+          var key = allocationKey(unallocatedTasks[taskIndex])
+          proposed[key] = memberId
+          taskIndex++
+          assigned++
+        }
+      }
+      req.session.data['v2-proposed-allocations'] = proposed
+    } else {
+      // Evenly distribute with max cap
+      var maxCap = parseInt(req.session.data['v2-max-allocation'], 10)
+      if (isNaN(maxCap) || maxCap < 1) maxCap = 999
+      var proposed = autoDistribute(unallocatedTasks, workload, teamMembers, maxCap, currentUser.team)
+      req.session.data['v2-proposed-allocations'] = proposed
+    }
+
+    // Clean up form data
+    delete req.session.data['v2-distribute-method']
+    for (var c = 0; c < teamMembers.length; c++) {
+      delete req.session.data['v2-custom-count-' + teamMembers[c].id]
+    }
 
     res.redirect('/v2/management/distribute-review')
   })
