@@ -1,0 +1,79 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% set version = "v2" %}
+
+{% block pageTitle %}
+  Add a note – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/v2/organisation--sub-navigation_experiment?orgId=" + data['note-orgId'] + "&section=notes"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Add a note</h1>
+
+      <form method="post" action="/v2/notes/add">
+        {{ govukInput({
+          label: {
+            text: "Subject",
+            classes: "govuk-label--m"
+          },
+          id: "note-subject",
+          name: "note-subject",
+          value: data['note-subject'],
+          spellcheck: false
+        }) }}
+
+        {{ govukTextarea({
+          label: {
+            text: "Note",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "Include any relevant details about the interaction or decision."
+          },
+          id: "note-body",
+          name: "note-body",
+          value: data['note-body']
+        }) }}
+
+        {{ govukRadios({
+          fieldset: {
+            legend: {
+              text: "Do you want to send this note to the producer?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          hint: {
+            text: "If you select yes, the producer will receive a copy of this note."
+          },
+          classes: "govuk-radios--inline",
+          id: "note-send-to-producer",
+          name: "note-send-to-producer",
+          items: [
+            {
+              value: "yes",
+              text: "Yes",
+              checked: data['note-send-to-producer'] === "yes"
+            },
+            {
+              value: "no",
+              text: "No",
+              checked: data['note-send-to-producer'] === "no"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Add note"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

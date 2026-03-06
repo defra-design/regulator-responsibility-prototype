@@ -17,6 +17,7 @@ const { filterTasksForTeam } = require('../../lib/rbac')
 const { allocationKey, getAllocation, getMemberIdForUser, getMemberWorkload, setAllocation, removeAllocation, initSeedAllocations } = require('../../lib/allocation')
 const teamConfig = require('../../data/team-config.json')
 const previousSubmissionsData = require('../../data/previous-submissions.json')
+const notesData = require('../../data/notes.json')
 const { getCompanyProfile, getCompanyOfficers } = require('../../lib/companies-house')
 const { validateSubmission } = require('../../lib/person-validator')
 
@@ -692,6 +693,22 @@ function registerDashboardRoutes (router) {
       companiesHouseNumber: firstSub ? firstSub.companiesHouseNumber : null
     }
 
+    // Load notes for this org
+    var staticNotes = notesData[orgId] || []
+    var sessionNotes = (req.session.data && req.session.data['v2-session-notes'] || []).filter(function (n) { return n.orgId === orgId })
+    var allNotes = staticNotes.concat(sessionNotes)
+    // Sort newest first
+    allNotes.sort(function (a, b) {
+      if (a.date !== b.date) return b.date.localeCompare(a.date)
+      return (b.time || '').localeCompare(a.time || '')
+    })
+
+    // Check for note success banner
+    var noteBanner = req.session.data && req.session.data['v2-note-banner']
+    if (noteBanner) {
+      delete req.session.data['v2-note-banner']
+    }
+
     var template = 'v2/organisation'
     if (req.path.indexOf('organisation--tabbed_experiment') !== -1) template = 'v2/organisation--tabbed_experiment'
     else if (req.path.indexOf('organisation--sub-navigation_experiment') !== -1) template = 'v2/organisation--sub-navigation_experiment'
@@ -717,7 +734,9 @@ function registerDashboardRoutes (router) {
       activeSection: req.query.section || 'submissions',
       previousSubmissions: previousSubmissions,
       validationResult: validationResult,
-      formattedOfficers: formattedOfficers
+      formattedOfficers: formattedOfficers,
+      notes: allNotes,
+      noteBanner: noteBanner
     })
   })
 

@@ -6,6 +6,7 @@ const { attachCurrentUser, requireRole } = require('../../lib/rbac')
 const { registerDashboardRoutes } = require('./dashboard')
 const { registerActionRoutes } = require('./actions')
 const { registerManagementRoutes } = require('./management')
+const { registerNotesRoutes } = require('./notes')
 
 // Register role-select routes BEFORE middleware (so the page is accessible without a role)
 registerRoleSelectRoutes(router)
@@ -18,5 +19,6 @@ router.use(requireRole)
 registerDashboardRoutes(router)
 registerManagementRoutes(router)
 registerActionRoutes(router)
+registerNotesRoutes(router)
 
 module.exports = router;

@@ -1,0 +1,57 @@
+{% set months = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] %}
+
+{% if noteBanner %}
+  {{ govukNotificationBanner({
+    type: "success",
+    text: "Note added successfully"
+  }) }}
+{% endif %}
+
+{% if notes and notes.length > 0 %}
+  {% set tableRows = [] %}
+  {% for note in notes %}
+    {% set dateParts = note.date.split('-') %}
+    {% set displayDate = dateParts[2] | int ~ ' ' ~ months[dateParts[1] | int] ~ ' ' ~ dateParts[0] ~ ' at ' ~ note.time %}
+
+    {% set subjectHtml %}
+      <a class="govuk-link" href="/v2/notes/view?orgId={{ org.orgId }}&noteId={{ note.id }}">{{ note.subject }}</a>
+    {% endset %}
+
+    {% set sentHtml %}
+      {% if note.sentToProducer %}
+        {{ govukTag({ text: "Yes", classes: "govuk-tag--green" }) }}
+      {% else %}
+        {{ govukTag({ text: "No", classes: "govuk-tag--grey" }) }}
+      {% endif %}
+    {% endset %}
+
+    {% set tableRows = (tableRows.push([
+      { text: displayDate },
+      { html: subjectHtml },
+      { text: note.author },
+      { html: sentHtml }
+    ]), tableRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    caption: "Notes for this organisation",
+    captionClasses: "govuk-visually-hidden",
+    head: [
+      { text: "Date and time" },
+      { text: "Subject" },
+      { text: "Author" },
+      { text: "Sent to producer" }
+    ],
+    rows: tableRows
+  }) }}
+{% else %}
+  {{ govukInsetText({
+    text: "No notes have been added for this organisation."
+  }) }}
+{% endif %}
+
+{{ govukButton({
+  text: "Add a note",
+  classes: "govuk-button--secondary",
+  href: "/v2/notes/add?orgId=" + org.orgId
+}) }}

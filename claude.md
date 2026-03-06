@@ -34,9 +34,9 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 
 When building pages, always follow these principles from the GDS Design System and Service Standard:
 
-1. **One thing per page** — Ask one question per page. This reduces cognitive load and makes error handling simpler. It's the single most important pattern in GOV.UK services.
+1. **Efficiency over simplicity** — This is an internal tool for power users (caseworkers, compliance officers). **Do not follow the one-thing-per-page pattern.** Group related fields on a single page where it makes sense. Users value speed and fewer clicks over step-by-step hand-holding. Use section headings, fieldsets, and spacing to organise multi-field pages clearly.
 
-2. **Use the question as the page heading** — The `<h1>` should be the question itself (set via `legend` with `isPageHeading: true` for radio/checkbox groups, or via `label` with `isPageHeading: true` for single inputs).
+2. **Use clear labels and legends** — Use `label` or `legend` with appropriate heading classes (`govuk-label--m`, `govuk-fieldset__legend--m`) for field groups within a page. Reserve `isPageHeading: true` with `govuk-label--l` / `govuk-fieldset__legend--l` for the single main `<h1>` on the page, not for every field.
 
 3. **Progressive disclosure** — Only ask for information you need. Use the Details component to hide supplementary content. Don't front-load users with information.
 

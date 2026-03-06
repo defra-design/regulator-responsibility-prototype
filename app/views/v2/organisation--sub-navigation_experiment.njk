@@ -537,15 +537,7 @@
       {# ===== NOTES ===== #}
       {% elif activeSection == 'notes' %}
         <h2 class="govuk-heading-m">Notes</h2>
-
-        {{ govukInsetText({
-          text: "No notes have been added for this organisation."
-        }) }}
-
-        {{ govukButton({
-          text: "Add a note",
-          classes: "govuk-button--secondary"
-        }) }}
+        {% include version ~ "/includes/org-notes.njk" %}
 
       {# ===== TIMELINE ===== #}
       {% elif activeSection == 'timeline' %}
