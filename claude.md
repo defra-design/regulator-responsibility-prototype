@@ -14,6 +14,7 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 **Domain references:**
 - `docs/PEPR_GUIDANCE.md` — pEPR submission rules, reporting frequencies, key dates, and typical organisation lifecycle. Use when building timeline data, setting realistic submission periods, or creating prototype content.
 - `docs/PEPR_REGULATIONS.md` — Summary of The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024. The statutory instrument governing pEPR. Use when checking regulatory accuracy, understanding producer classes, compliance scheme rules, approved person requirements, enforcement powers, and how prototype features map to specific regulations.
+- `docs/MOJ_FRONTEND.md` — MoJ Frontend v8 component reference. Lists all available components, when to use MoJ over GDS equivalents, overlapping component comparison, and setup requirements. Prefer MoJ components for internal staff-facing patterns (sortable tables, filters, sub-navigation, identity bars, timelines). Check this before building custom components.
 
 ---
 
@@ -22,7 +23,7 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 - **Framework:** GOV.UK Prototype Kit v13.18.1
 - **Templating:** Nunjucks (`.njk` files)
 - **Backend:** Node.js with Express.js
-- **Frontend:** GOV.UK Frontend v5.13.0
+- **Frontend:** GOV.UK Frontend v5.13.0, MoJ Frontend v8
 - **Styling:** Sass/SCSS
 - **Data:** JSON-based with session management
 - **Markdown:** Marked library for documentation rendering
