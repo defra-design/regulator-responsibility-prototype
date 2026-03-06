@@ -1,0 +1,239 @@
+{#
+  Design variant: Tabbed single-page workspace
+  =============================================
+  All sections in a single govukTabs component with mojIdentityBar
+  anchoring org context at the top. Everything on one URL.
+
+  Exploration rationale: Tests whether caseworkers prefer all sections
+  accessible via horizontal tabs without navigating away. Uses
+  mojIdentityBar for persistent org identity with action buttons.
+
+  Trade-offs:
+  + Everything on one URL — no navigation away until action taken
+  + Familiar GOV.UK tabs pattern
+  - 6 tabs can feel crowded at narrow desktop widths
+  - Cannot deep-link to a specific section from external tools
+  - Tab labels built manually (govukTabs macro does not support HTML in labels)
+#}
+
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  {{ org.orgName }} – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      html: "Prototype: &nbsp" ~ version ~ " (tabbed variant)",
+      classes: 'govuk-tag--green'
+    },
+    html: 'Design exploration — tabbed single-page workspace.'
+  }) }}
+
+  {{ govukBackLink({
+    text: "Back to dashboard",
+    href: "/v2/dashboard"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% include version ~ "/includes/org-banners.njk" %}
+
+  {# Identity bar — org context always visible #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <div class="v2-identity-bar">
+        <div class="v2-identity-bar__container">
+          <div class="v2-identity-bar__title">
+            <h1 class="govuk-heading-xl govuk-!-margin-bottom-0">{{ org.orgName }}</h1>
+            <p class="govuk-body govuk-!-margin-top-1 govuk-!-margin-bottom-0 v2-secondary-text">
+              {{ org.typeLabel }} &middot; ID: {{ org.orgId }}
+              {% if org.companiesHouseNumber %}
+                &middot; CH: {{ org.companiesHouseNumber }}
+              {% endif %}
+            </p>
+          </div>
+          <div class="v2-identity-bar__actions">
+            {% if org.companiesHouseNumber %}
+              {{ govukButton({
+                text: "Companies House",
+                classes: "govuk-button--secondary govuk-!-margin-bottom-0",
+                href: "https://find-and-update.company-information.service.gov.uk/company/" ~ org.companiesHouseNumber,
+                attributes: { target: "_blank" }
+              }) }}
+            {% endif %}
+            {{ govukButton({
+              text: "Power BI",
+              classes: "govuk-button--secondary govuk-!-margin-bottom-0",
+              href: "#"
+            }) }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if validationResult and validationResult.companyStatus and validationResult.companyStatus.status == 'warning' and validationResult.companyStatus.chStatus %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {{ govukWarningText({
+          text: "This company is shown as '" ~ validationResult.companyStatus.chStatus ~ "' on Companies House. It may not be currently active.",
+          iconFallbackText: "Warning"
+        }) }}
+      </div>
+    </div>
+  {% endif %}
+
+  {# Count tasks for badge #}
+  {% set totalTasks = 0 %}
+  {% set typeOrder = ['registration', 'packaging-data', 'approved-person', 'org-details'] %}
+  {% for typeKey in typeOrder %}
+    {% set assignedCount = (byType[typeKey] | length) if byType[typeKey] else 0 %}
+    {% set unassignedCount = (unassignedByType[typeKey] | length) if unassignedByType and unassignedByType[typeKey] else 0 %}
+    {% set totalTasks = totalTasks + assignedCount + unassignedCount %}
+  {% endfor %}
+
+  {# Manual tabs — built with govuk-tabs CSS classes to support HTML in labels #}
+  <div class="govuk-grid-row govuk-!-margin-top-4">
+    <div class="govuk-grid-column-full">
+      <div class="govuk-tabs" data-module="govuk-tabs">
+        <h2 class="govuk-tabs__title">Organisation sections</h2>
+        <ul class="govuk-tabs__list">
+          <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+            <a class="govuk-tabs__tab" href="#tasks">
+              Tasks
+              {% if totalTasks > 0 %}
+                {{ govukTag({ text: totalTasks | string, classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
+              {% endif %}
+            </a>
+          </li>
+          <li class="govuk-tabs__list-item">
+            <a class="govuk-tabs__tab" href="#payments">Payments and fees</a>
+          </li>
+          <li class="govuk-tabs__list-item">
+            <a class="govuk-tabs__tab" href="#submissions">Past submissions</a>
+          </li>
+          <li class="govuk-tabs__list-item">
+            <a class="govuk-tabs__tab" href="#roles">
+              Roles
+              {% if orgPersons | length > 0 %}
+                {{ govukTag({ text: orgPersons | length | string, classes: "govuk-tag--grey govuk-!-margin-left-1" }) }}
+              {% endif %}
+            </a>
+          </li>
+          <li class="govuk-tabs__list-item">
+            <a class="govuk-tabs__tab" href="#obligations">Obligations</a>
+          </li>
+          <li class="govuk-tabs__list-item">
+            <a class="govuk-tabs__tab" href="#activity">Activity</a>
+          </li>
+        </ul>
+
+        {# ===== TASKS TAB ===== #}
+        <div class="govuk-tabs__panel" id="tasks">
+          <h2 class="govuk-heading-l">Tasks</h2>
+          {% include version ~ "/includes/org-tasks-table.njk" %}
+        </div>
+
+        {# ===== PAYMENTS TAB ===== #}
+        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="payments">
+          <h2 class="govuk-heading-l">Payments and fees</h2>
+          {% include version ~ "/includes/org-payments.njk" %}
+        </div>
+
+        {# ===== SUBMISSIONS TAB ===== #}
+        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="submissions">
+          <h2 class="govuk-heading-l">Past submissions</h2>
+          {% include version ~ "/includes/org-submissions.njk" %}
+        </div>
+
+        {# ===== ROLES TAB ===== #}
+        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="roles">
+          <h2 class="govuk-heading-l">Roles and permissions</h2>
+          {% include version ~ "/includes/org-roles-list.njk" %}
+        </div>
+
+        {# ===== OBLIGATIONS TAB ===== #}
+        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="obligations">
+          <h2 class="govuk-heading-l">Obligations</h2>
+
+          <h3 class="govuk-heading-s">PRN obligations</h3>
+          {{ govukSummaryList({
+            rows: [
+              {
+                key: { text: "Obligation status" },
+                value: { html: govukTag({ text: "On track", classes: "govuk-tag--green" }) }
+              },
+              {
+                key: { text: "Reporting period" },
+                value: { text: "January to June 2025" }
+              },
+              {
+                key: { text: "PRN target" },
+                value: { text: "85% recovery rate" }
+              },
+              {
+                key: { text: "Current recovery" },
+                value: { text: "78% (data as of last submission)" }
+              },
+              {
+                key: { text: "Deadline" },
+                value: { text: "31 July 2025" }
+              }
+            ]
+          }) }}
+
+          {{ govukInsetText({
+            text: "Obligation details are derived from the organisation's packaging data submissions and PRN purchases."
+          }) }}
+        </div>
+
+        {# ===== ACTIVITY TAB ===== #}
+        <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="activity">
+          <h2 class="govuk-heading-l">Activity</h2>
+
+          <div class="moj-timeline">
+            <div class="moj-timeline__item">
+              <div class="moj-timeline__header">
+                <h3 class="moj-timeline__title">Packaging data submission approved</h3>
+              </div>
+              <p class="moj-timeline__date">
+                <time datetime="2025-12-15">15 December 2025 at 14:32</time>
+              </p>
+              <div class="moj-timeline__description">
+                <p class="govuk-body">July to December 2024 submission approved by Sarah Sheridan.</p>
+              </div>
+            </div>
+
+            <div class="moj-timeline__item">
+              <div class="moj-timeline__header">
+                <h3 class="moj-timeline__title">Registration granted</h3>
+              </div>
+              <p class="moj-timeline__date">
+                <time datetime="2025-11-20">20 November 2025 at 09:15</time>
+              </p>
+              <div class="moj-timeline__description">
+                <p class="govuk-body">Organisation registered as compliance scheme. Approved by James Walker.</p>
+              </div>
+            </div>
+
+            <div class="moj-timeline__item">
+              <div class="moj-timeline__header">
+                <h3 class="moj-timeline__title">Approved person added</h3>
+              </div>
+              <p class="moj-timeline__date">
+                <time datetime="2025-11-18">18 November 2025 at 11:45</time>
+              </p>
+              <div class="moj-timeline__description">
+                <p class="govuk-body">Margaret Chen added as approved person. Companies House check: verified.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

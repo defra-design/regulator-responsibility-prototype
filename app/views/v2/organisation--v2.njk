@@ -1,0 +1,1006 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  {{ org.orgName }} – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      html: "Prototype: &nbsp" ~ version,
+      classes: 'govuk-tag--green'
+    },
+    html: 'This is used to test new ideas and get feedback from users.'
+  }) }}
+
+  {{ govukBackLink({
+    text: "Back to dashboard",
+    href: "/v2/dashboard"
+  }) }}
+{% endblock %}
+
+{% set sections = [
+  { key: 'company-info', label: 'Overview' },
+  { key: 'packaging-data', label: 'Submissions' },
+  { key: 'roles', label: 'Company roles' },
+  { key: 'prn-obligations', label: 'Obligations' },
+  { key: 'payments', label: 'Payments' }
+] %}
+
+{% block content %}
+  {% if actionBanner %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {% if actionBanner.type == 'approved' %}
+          {% set bannerHtml %}
+            <h3 class="govuk-notification-banner__heading">
+              {{ actionBanner.orgName }}'s {{ actionBanner.taskLabel }} has been approved
+            </h3>
+            <p class="govuk-body">The organisation has been notified by email.</p>
+            {% if undoAvailable %}
+              <p class="govuk-body">
+                <a href="/v2/{{ actionBanner.undoTaskType }}/undo-approve" class="govuk-link govuk-link--no-visited-state">Undo this approval</a>
+              </p>
+            {% endif %}
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: bannerHtml,
+            type: "success",
+            titleText: "Success"
+          }) }}
+        {% elif actionBanner.type == 'rejected' %}
+          {% set bannerHtml %}
+            <h3 class="govuk-notification-banner__heading">
+              {{ actionBanner.orgName }}'s {{ actionBanner.taskLabel }} has been rejected
+            </h3>
+            <p class="govuk-body">The organisation has been notified by email.</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: bannerHtml,
+            titleText: "Important"
+          }) }}
+        {% elif actionBanner.type == 'queried' %}
+          {% set bannerHtml %}
+            <h3 class="govuk-notification-banner__heading">
+              A query has been sent to {{ actionBanner.orgName }} about their {{ actionBanner.taskLabel }}
+            </h3>
+            <p class="govuk-body">The organisation has been notified by email.</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: bannerHtml,
+            type: "success",
+            titleText: "Success"
+          }) }}
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if removeBanner %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {% set removeBannerHtml %}
+          <h3 class="govuk-notification-banner__heading">
+            {{ removeBanner.personName }} has been removed as an approved person
+          </h3>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: removeBannerHtml,
+          type: "success",
+          titleText: "Success"
+        }) }}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if unassignBanner %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {% set unassignBannerHtml %}
+          <h3 class="govuk-notification-banner__heading">
+            Task unassigned and returned to the unallocated pool
+          </h3>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: unassignBannerHtml,
+          type: "success",
+          titleText: "Success"
+        }) }}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if undoSuccessBanner %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {% set undoBannerHtml %}
+          <h3 class="govuk-notification-banner__heading">
+            Approval has been undone
+          </h3>
+          <p class="govuk-body">The task has been restored to the pending list.</p>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: undoBannerHtml,
+          type: "success",
+          titleText: "Success"
+        }) }}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if selfAssignBanner %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {% set selfAssignHtml %}
+          <h3 class="govuk-notification-banner__heading">
+            Task has been added to your task allocation
+          </h3>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: selfAssignHtml,
+          type: "success",
+          titleText: "Success"
+        }) }}
+      </div>
+    </div>
+  {% endif %}
+
+  {# Organisation details #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ org.orgName }}</h1>
+
+      {% set companiesHouseSummaryHtml %}
+        {% if org.companiesHouseNumber %}
+          {{ org.companiesHouseNumber }}<br>
+          <a href="https://find-and-update.company-information.service.gov.uk/company/{{ org.companiesHouseNumber }}" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>
+        {% else %}
+          Not listed
+        {% endif %}
+      {% endset %}
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Organisation type" },
+            value: { text: org.typeLabel }
+          },
+          {
+            key: { text: "Organisation ID" },
+            value: { text: org.orgId }
+          },
+          {
+            key: { text: "Registered address" },
+            value: { text: org.registeredAddress or 'Not provided' }
+          },
+          {
+            key: { text: "Companies House number" },
+            value: { html: companiesHouseSummaryHtml }
+          },
+          {
+            key: { text: "Power BI" },
+            value: { html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.' }
+          }
+        ]
+      }) }}
+
+      {% if validationResult and validationResult.companyStatus and validationResult.companyStatus.status == 'warning' and validationResult.companyStatus.chStatus %}
+        {{ govukWarningText({
+          text: "This company is shown as '" ~ validationResult.companyStatus.chStatus ~ "' on Companies House. It may not be currently active.",
+          iconFallbackText: "Warning"
+        }) }}
+      {% endif %}
+    </div>
+  </div>
+
+  {# MoJ sub-navigation #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <nav class="moj-sub-navigation" aria-label="Organisation sections">
+        <ul class="moj-sub-navigation__list">
+          {% for section in sections %}
+            <li class="moj-sub-navigation__item">
+              <a class="moj-sub-navigation__link" {% if activeSection == section.key %}aria-current="page"{% endif %} href="/v2/organisation--v2?orgId={{ org.orgId }}&section={{ section.key }}">{{ section.label }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  {# Section content #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {# ===== PACKAGING DATA SUBMISSIONS ===== #}
+      {% if activeSection == 'packaging-data' %}
+
+        {% set packagingTasks = byType['packaging-data'] or [] %}
+        {% set packagingUnassigned = unassignedByType['packaging-data'] if unassignedByType else [] %}
+
+        {% if packagingTasks | length > 0 or (packagingUnassigned and packagingUnassigned | length > 0) %}
+
+          {% for task in packagingTasks %}
+            {% set submission = submissionsByRef[task.refNumber] %}
+
+            {% set statusHtml %}
+              {% if task.isQueried %}
+                {{ govukTag({ text: "Queried", classes: "govuk-tag--purple" }) }}
+              {% else %}
+                {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+              {% endif %}
+              {% if task.isResubmission %}
+                <span class="v2-tag-spacer"></span>
+                {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+              {% endif %}
+            {% endset %}
+
+            {% set submissionDateHtml %}
+              {% if submission.time and submission.date %}
+                {{ submission.time }} on {{ submission.date }}
+              {% elif submission.date %}
+                {{ submission.date }}
+              {% else %}
+                Not provided
+              {% endif %}
+            {% endset %}
+
+            {% set packagingDataRows = [
+              {
+                key: { text: "Status" },
+                value: { html: statusHtml }
+              },
+              {
+                key: { text: "Submitted" },
+                value: { html: submissionDateHtml }
+              },
+              {
+                key: { text: "Submitted by" },
+                value: { text: submission.submittedBy or 'Not provided' }
+              },
+              {
+                key: { text: "Account role" },
+                value: { text: submission.accountRole or 'Not provided' }
+              },
+              {
+                key: { text: "Telephone" },
+                value: { text: submission.telephone or 'Not provided' }
+              },
+              {
+                key: { text: "Email" },
+                value: { text: submission.email or 'Not provided' }
+              }
+            ] %}
+
+            {% if submission.packagingDataFile %}
+              {% set packagingDataRows = (packagingDataRows.push({
+                key: { text: "Packaging data" },
+                value: { text: submission.packagingDataFile },
+                actions: {
+                  items: [
+                    {
+                      href: "#",
+                      text: "Download",
+                      visuallyHiddenText: "packaging data file"
+                    }
+                  ]
+                }
+              }), packagingDataRows) %}
+            {% endif %}
+
+            <h2 class="govuk-heading-m">Submission period - {{ submission.SubmissionPeriod or 'Not provided' }}</h2>
+            {{ govukSummaryList({
+              rows: packagingDataRows
+            }) }}
+
+            {{ govukWarningText({
+              text: org.orgName ~ " cannot resubmit until this submission has been actioned.",
+              iconFallbackText: "Warning"
+            }) }}
+
+            <div class="govuk-button-group">
+              {{ govukButton({
+                text: "Approve",
+                href: "/v2/packaging-data/approve?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+              }) }}
+              {{ govukButton({
+                text: "Reject",
+                classes: "govuk-button--warning",
+                href: "/v2/packaging-data/reject?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+              }) }}
+              {{ govukButton({
+                text: "Query",
+                classes: "govuk-button--secondary",
+                href: "/v2/packaging-data/query?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+              }) }}
+              {% if task.isMyTask %}
+                {{ govukButton({
+                  text: "Unassign",
+                  classes: "govuk-button--secondary",
+                  href: "/v2/unassign?ref=" ~ task.refNumber ~ "&taskType=packaging-data&orgId=" ~ org.orgId
+                }) }}
+              {% endif %}
+            </div>
+
+            {% if not loop.last %}
+              <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            {% endif %}
+          {% endfor %}
+
+          {# Unassigned packaging data tasks #}
+          {% if packagingUnassigned and packagingUnassigned | length > 0 %}
+            {% if packagingTasks | length > 0 %}
+              <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            {% endif %}
+
+            <h3 class="govuk-heading-s">Unallocated ({{ packagingUnassigned | length }})</h3>
+
+            {% set unassignedRows = [] %}
+            {% for uTask in packagingUnassigned %}
+              {% set uSubmission = submissionsByRef[uTask.refNumber] %}
+              {% set uStatusHtml %}
+                {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                {% if uTask.isResubmission %}
+                  <span class="v2-tag-spacer"></span>
+                  {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+                {% endif %}
+              {% endset %}
+              {% set uDateText %}
+                {% if uSubmission and uSubmission.time and uSubmission.date %}
+                  {{ uSubmission.time }} on {{ uSubmission.date }}
+                {% elif uSubmission and uSubmission.date %}
+                  {{ uSubmission.date }}
+                {% else %}
+                  Date not available
+                {% endif %}
+              {% endset %}
+              {% set assignHtml %}
+                <form method="post" action="/v2/self-assign">
+                  <input type="hidden" name="task-key" value="{{ uTask.refNumber }}:{{ uTask.taskType }}">
+                  <input type="hidden" name="from-org" value="{{ org.orgId }}">
+                  <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Self-assign</button>
+                </form>
+              {% endset %}
+              {% set unassignedRows = (unassignedRows.push([
+                { text: uTask.refNumber },
+                { text: uDateText | trim },
+                { html: uStatusHtml, classes: "v2-status-column" },
+                { html: assignHtml, classes: "v2-action-column" }
+              ]), unassignedRows) %}
+            {% endfor %}
+
+            {{ govukTable({
+              head: [
+                { text: "Reference" },
+                { text: "Submitted" },
+                { text: "Status", classes: "v2-status-column" },
+                { text: "Action", classes: "v2-action-column" }
+              ],
+              rows: unassignedRows
+            }) }}
+          {% endif %}
+
+        {% else %}
+          {{ govukInsetText({
+            text: "No pending packaging data submissions for this organisation."
+          }) }}
+        {% endif %}
+
+        {# Previous packaging data submissions #}
+        {% set prevPackaging = [] %}
+        {% for sub in previousSubmissions %}
+          {% if sub.type == 'Packaging data' %}
+            {% set prevPackaging = (prevPackaging.push(sub), prevPackaging) %}
+          {% endif %}
+        {% endfor %}
+
+        {% if prevPackaging | length > 0 %}
+          <h2 class="govuk-heading-m govuk-!-margin-top-6">Previous submissions</h2>
+          {% set statusClasses = {
+            'Accepted': 'govuk-tag--green',
+            'Rejected': 'govuk-tag--red',
+            'Cancelled': 'govuk-tag--grey',
+            'Queried': 'govuk-tag--yellow'
+          } %}
+          {% set tableRows = [] %}
+          {% for sub in prevPackaging %}
+            {% set statusHtml %}
+              {{ govukTag({ text: sub.status, classes: statusClasses[sub.status] or '' }) }}
+            {% endset %}
+            {% set linkHtml %}
+              <a href="/v2/previous-submission?orgId={{ org.orgId }}&id={{ sub.id }}" class="govuk-link govuk-link--no-visited-state">View details</a>
+            {% endset %}
+            {% set tableRows = (tableRows.push([
+              { text: sub.submissionPeriod },
+              { text: sub.dateSubmitted },
+              { text: sub.dateActioned },
+              { html: statusHtml },
+              { html: linkHtml }
+            ]), tableRows) %}
+          {% endfor %}
+
+          {{ govukTable({
+            head: [
+              { text: "Period" },
+              { text: "Submitted" },
+              { text: "Actioned" },
+              { text: "Status" },
+              { text: "Action" }
+            ],
+            rows: tableRows
+          }) }}
+        {% endif %}
+
+      {# ===== CHANGE IN COMPANY INFORMATION ===== #}
+      {% elif activeSection == 'company-info' %}
+
+        {% set registrationTasks = byType['registration'] or [] %}
+        {% set orgDetailsTasks = byType['org-details'] or [] %}
+        {% set companyInfoTasks = [] %}
+        {% for task in registrationTasks %}
+          {% set companyInfoTasks = (companyInfoTasks.push(task), companyInfoTasks) %}
+        {% endfor %}
+        {% for task in orgDetailsTasks %}
+          {% set companyInfoTasks = (companyInfoTasks.push(task), companyInfoTasks) %}
+        {% endfor %}
+
+        {% set regUnassigned = unassignedByType['registration'] if unassignedByType else [] %}
+        {% set orgDetailsUnassigned = unassignedByType['org-details'] if unassignedByType else [] %}
+
+        {% if companyInfoTasks | length > 0 or (regUnassigned and regUnassigned | length > 0) or (orgDetailsUnassigned and orgDetailsUnassigned | length > 0) %}
+
+          {% for task in companyInfoTasks %}
+            {% set submission = submissionsByRef[task.refNumber] %}
+
+            {% set statusHtml %}
+              {% if task.isQueried %}
+                {{ govukTag({ text: "Queried", classes: "govuk-tag--purple" }) }}
+              {% else %}
+                {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+              {% endif %}
+              {% if task.isResubmission %}
+                <span class="v2-tag-spacer"></span>
+                {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+              {% endif %}
+            {% endset %}
+
+            {% set submissionDateHtml %}
+              {% if submission.time and submission.date %}
+                {{ submission.time }} on {{ submission.date }}
+              {% elif submission.date %}
+                {{ submission.date }}
+              {% else %}
+                Not provided
+              {% endif %}
+            {% endset %}
+
+            {% set filePeriod = (submission.SubmissionPeriod or 'january-june-2025') | lower | replace(' to ', '--') | replace(' ', '-') %}
+
+            {% set regDataHtml %}
+              RegData_{{ org.orgId }}_{{ filePeriod }}.csv
+            {% endset %}
+            {% set brandDataHtml %}
+              BrandData_{{ org.orgId }}_{{ filePeriod }}.csv
+            {% endset %}
+            {% set partnerDataHtml %}
+              PartnerData_{{ org.orgId }}_{{ filePeriod }}.csv
+            {% endset %}
+
+            <h2 class="govuk-heading-m">Submission details</h2>
+            {{ govukSummaryList({
+              rows: [
+                {
+                  key: { text: "Status" },
+                  value: { html: statusHtml }
+                },
+                {
+                  key: { text: "Application reference" },
+                  value: { text: task.refNumber }
+                },
+                {
+                  key: { text: "Submitted" },
+                  value: { html: submissionDateHtml }
+                },
+                {
+                  key: { text: "Submitted on time" },
+                  value: { text: "Yes" if task.taskType == 'registration' else "No" }
+                },
+                {
+                  key: { text: "Submitted by" },
+                  value: { text: submission.submittedBy or 'Not provided' }
+                },
+                {
+                  key: { text: "Account role" },
+                  value: { text: submission.accountRole or 'Not provided' }
+                },
+                {
+                  key: { text: "Telephone" },
+                  value: { text: submission.telephone or 'Not provided' }
+                },
+                {
+                  key: { text: "Email" },
+                  value: { text: submission.email or 'Not provided' }
+                },
+                {
+                  key: { text: "Declared by" },
+                  value: { text: submission.submittedBy or 'Not provided' }
+                },
+                {
+                  key: { text: "Organisation details" },
+                  value: { text: regDataHtml | trim },
+                  actions: {
+                    items: [
+                      { href: "#", text: "Download", visuallyHiddenText: "organisation details file" }
+                    ]
+                  }
+                },
+                {
+                  key: { text: "Brand details" },
+                  value: { text: brandDataHtml | trim },
+                  actions: {
+                    items: [
+                      { href: "#", text: "Download", visuallyHiddenText: "brand details file" }
+                    ]
+                  }
+                },
+                {
+                  key: { text: "Partner details" },
+                  value: { text: partnerDataHtml | trim },
+                  actions: {
+                    items: [
+                      { href: "#", text: "Download", visuallyHiddenText: "partner details file" }
+                    ]
+                  }
+                }
+              ]
+            }) }}
+
+            <hr class="govuk-section-break govuk-section-break--l">
+
+            {% include version ~ "/includes/payment-details.njk" %}
+
+            <hr class="govuk-section-break govuk-section-break--l">
+
+            {% include version ~ "/includes/comments.njk" %}
+
+            <hr class="govuk-section-break govuk-section-break--l">
+
+            {% set taskTypeForAction = task.taskType %}
+            <div class="govuk-button-group">
+              {{ govukButton({
+                text: "Approve",
+                href: "/v2/" ~ taskTypeForAction ~ "/approve?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+              }) }}
+              {{ govukButton({
+                text: "Reject",
+                classes: "govuk-button--warning",
+                href: "/v2/" ~ taskTypeForAction ~ "/reject?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+              }) }}
+              {{ govukButton({
+                text: "Query",
+                classes: "govuk-button--secondary",
+                href: "/v2/" ~ taskTypeForAction ~ "/query?ref=" ~ task.refNumber ~ "&from=org&orgId=" ~ org.orgId
+              }) }}
+              {% if task.isMyTask %}
+                {{ govukButton({
+                  text: "Unassign",
+                  classes: "govuk-button--secondary",
+                  href: "/v2/unassign?ref=" ~ task.refNumber ~ "&taskType=" ~ taskTypeForAction ~ "&orgId=" ~ org.orgId
+                }) }}
+              {% endif %}
+            </div>
+
+            {% if not loop.last %}
+              <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            {% endif %}
+          {% endfor %}
+
+          {# Unassigned company info tasks #}
+          {% set allUnassigned = [] %}
+          {% if regUnassigned %}
+            {% for u in regUnassigned %}
+              {% set allUnassigned = (allUnassigned.push(u), allUnassigned) %}
+            {% endfor %}
+          {% endif %}
+          {% if orgDetailsUnassigned %}
+            {% for u in orgDetailsUnassigned %}
+              {% set allUnassigned = (allUnassigned.push(u), allUnassigned) %}
+            {% endfor %}
+          {% endif %}
+
+          {% if allUnassigned | length > 0 %}
+            {% if companyInfoTasks | length > 0 %}
+              <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            {% endif %}
+
+            <h3 class="govuk-heading-s">Unallocated ({{ allUnassigned | length }})</h3>
+
+            {% set unassignedRows = [] %}
+            {% for uTask in allUnassigned %}
+              {% set uSubmission = submissionsByRef[uTask.refNumber] %}
+              {% set uStatusHtml %}
+                {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                {% if uTask.isResubmission %}
+                  <span class="v2-tag-spacer"></span>
+                  {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+                {% endif %}
+              {% endset %}
+              {% set uDateText %}
+                {% if uSubmission and uSubmission.time and uSubmission.date %}
+                  {{ uSubmission.time }} on {{ uSubmission.date }}
+                {% elif uSubmission and uSubmission.date %}
+                  {{ uSubmission.date }}
+                {% else %}
+                  Date not available
+                {% endif %}
+              {% endset %}
+              {% set assignHtml %}
+                <form method="post" action="/v2/self-assign">
+                  <input type="hidden" name="task-key" value="{{ uTask.refNumber }}:{{ uTask.taskType }}">
+                  <input type="hidden" name="from-org" value="{{ org.orgId }}">
+                  <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Self-assign</button>
+                </form>
+              {% endset %}
+              {% set unassignedRows = (unassignedRows.push([
+                { text: uTask.refNumber },
+                { text: uDateText | trim },
+                { html: uStatusHtml, classes: "v2-status-column" },
+                { html: assignHtml, classes: "v2-action-column" }
+              ]), unassignedRows) %}
+            {% endfor %}
+
+            {{ govukTable({
+              head: [
+                { text: "Reference" },
+                { text: "Submitted" },
+                { text: "Status", classes: "v2-status-column" },
+                { text: "Action", classes: "v2-action-column" }
+              ],
+              rows: unassignedRows
+            }) }}
+          {% endif %}
+
+        {% else %}
+          {{ govukInsetText({
+            text: "No pending company information changes for this organisation."
+          }) }}
+        {% endif %}
+
+        {# Previous company info submissions #}
+        {% set prevCompanyInfo = [] %}
+        {% for sub in previousSubmissions %}
+          {% if sub.type == 'Registration' or sub.type == 'Organisation details' %}
+            {% set prevCompanyInfo = (prevCompanyInfo.push(sub), prevCompanyInfo) %}
+          {% endif %}
+        {% endfor %}
+
+        {% if prevCompanyInfo | length > 0 %}
+          <h2 class="govuk-heading-m govuk-!-margin-top-6">Previous submissions</h2>
+          {% set statusClasses = {
+            'Accepted': 'govuk-tag--green',
+            'Rejected': 'govuk-tag--red',
+            'Cancelled': 'govuk-tag--grey',
+            'Queried': 'govuk-tag--yellow'
+          } %}
+          {% set tableRows = [] %}
+          {% for sub in prevCompanyInfo %}
+            {% set statusHtml %}
+              {{ govukTag({ text: sub.status, classes: statusClasses[sub.status] or '' }) }}
+            {% endset %}
+            {% set linkHtml %}
+              <a href="/v2/previous-submission?orgId={{ org.orgId }}&id={{ sub.id }}" class="govuk-link govuk-link--no-visited-state">View details</a>
+            {% endset %}
+            {% set tableRows = (tableRows.push([
+              { text: sub.type },
+              { text: sub.submissionPeriod },
+              { text: sub.dateSubmitted },
+              { text: sub.dateActioned },
+              { html: statusHtml },
+              { html: linkHtml }
+            ]), tableRows) %}
+          {% endfor %}
+
+          {{ govukTable({
+            head: [
+              { text: "Type" },
+              { text: "Period" },
+              { text: "Submitted" },
+              { text: "Actioned" },
+              { text: "Status" },
+              { text: "Action" }
+            ],
+            rows: tableRows
+          }) }}
+        {% endif %}
+
+      {# ===== ROLES AND PERMISSIONS ===== #}
+      {% elif activeSection == 'roles' %}
+
+        {# Pending approved person tasks #}
+        {% set approvedPersonTasks = byType['approved-person'] or [] %}
+        {% set approvedPersonUnassigned = unassignedByType['approved-person'] if unassignedByType else [] %}
+
+        {% if approvedPersonTasks | length > 0 or (approvedPersonUnassigned and approvedPersonUnassigned | length > 0) %}
+          <h2 class="govuk-heading-m">Pending applications</h2>
+
+          {% for task in approvedPersonTasks %}
+            {% set submission = submissionsByRef[task.refNumber] %}
+            {% set person = personsByTaskKey[task.refNumber ~ '-' ~ task.personId] %}
+
+            {% set personResult = null %}
+            {% if validationResult and validationResult.personResults %}
+              {% for pr in validationResult.personResults %}
+                {% if pr.personId == task.personId %}
+                  {% set personResult = pr %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+
+            {% set statusHtml %}
+              {% if task.isQueried %}
+                {{ govukTag({ text: "Queried", classes: "govuk-tag--purple" }) }}
+              {% else %}
+                {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+              {% endif %}
+              {% if task.isResubmission %}
+                <span class="v2-tag-spacer"></span>
+                {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+              {% endif %}
+            {% endset %}
+
+            <h3 class="govuk-heading-s">
+              {{ person.name or task.personName or task.refNumber }}
+            </h3>
+
+            {% set chMatchHtml %}
+              {% if personResult and personResult.status == 'green' %}
+                {{ govukTag({ text: "Verified", classes: "govuk-tag--green" }) }}
+              {% elif personResult and personResult.status == 'amber' %}
+                {{ govukTag({ text: "Partial match", classes: "govuk-tag--yellow" }) }}
+              {% elif personResult and personResult.status == 'red' %}
+                {{ govukTag({ text: "No match", classes: "govuk-tag--red" }) }}
+              {% else %}
+                Not checked
+              {% endif %}
+            {% endset %}
+
+            {% set summaryRows = [
+                {
+                  key: { text: "Status" },
+                  value: { html: statusHtml }
+                },
+                {
+                  key: { text: "Person type" },
+                  value: { text: person.type or task.personType or 'Not provided' }
+                },
+                {
+                  key: { text: "Company role" },
+                  value: { text: person.role or task.personRole or 'Not provided' }
+                },
+                {
+                  key: { text: "Telephone" },
+                  value: { text: person.telephone or task.personTelephone or submission.telephone or 'Not provided' }
+                },
+                {
+                  key: { text: "Email" },
+                  value: { text: person.email or task.personEmail or submission.email or 'Not provided' }
+                }
+              ] %}
+
+            {% set personType = person.type or task.personType %}
+            {% if personType == 'Approved person' or personType == 'Delegated person' %}
+              {% set summaryRows = (summaryRows.push({
+                key: { text: "Companies House match" },
+                value: { html: chMatchHtml }
+              }), summaryRows) %}
+            {% endif %}
+
+            {{ govukSummaryList({
+              rows: summaryRows
+            }) }}
+
+            {% if validationResult %}
+              {% set showCompanyWarning = false %}
+              {% include version ~ "/includes/person-validation.njk" %}
+            {% elif byType['approved-person'] %}
+              {% set showCompanyWarning = false %}
+              {% include version ~ "/includes/person-validation.njk" %}
+            {% endif %}
+
+            <div class="govuk-button-group">
+              {{ govukButton({
+                text: "Approve",
+                href: "/v2/approved-person/approve?ref=" ~ task.refNumber ~ "&personId=" ~ task.personId ~ "&from=org&orgId=" ~ org.orgId
+              }) }}
+              {{ govukButton({
+                text: "Reject",
+                classes: "govuk-button--warning",
+                href: "/v2/approved-person/reject?ref=" ~ task.refNumber ~ "&personId=" ~ task.personId ~ "&from=org&orgId=" ~ org.orgId
+              }) }}
+              {{ govukButton({
+                text: "Query",
+                classes: "govuk-button--secondary",
+                href: "/v2/approved-person/query?ref=" ~ task.refNumber ~ "&personId=" ~ task.personId ~ "&from=org&orgId=" ~ org.orgId
+              }) }}
+              {% if task.isMyTask %}
+                {{ govukButton({
+                  text: "Unassign",
+                  classes: "govuk-button--secondary",
+                  href: "/v2/unassign?ref=" ~ task.refNumber ~ "&taskType=approved-person&orgId=" ~ org.orgId ~ "&personId=" ~ task.personId
+                }) }}
+              {% endif %}
+            </div>
+
+            {% if not loop.last %}
+              <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            {% endif %}
+          {% endfor %}
+
+          {# Unassigned approved person tasks #}
+          {% if approvedPersonUnassigned and approvedPersonUnassigned | length > 0 %}
+            {% if approvedPersonTasks | length > 0 %}
+              <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            {% endif %}
+
+            <h3 class="govuk-heading-s">Unallocated ({{ approvedPersonUnassigned | length }})</h3>
+
+            {% set unassignedRows = [] %}
+            {% for uTask in approvedPersonUnassigned %}
+              {% set uSubmission = submissionsByRef[uTask.refNumber] %}
+              {% set uPerson = personsByTaskKey[uTask.refNumber ~ '-' ~ uTask.personId] if uTask.personId else null %}
+              {% set nameText = uPerson.name if uPerson else (uTask.personName or uTask.refNumber) %}
+              {% set uPersonStatus = uPerson.applicationStatus or 'Pending' if uPerson else 'Pending' %}
+              {% set uStatusTagClasses = {
+                'Pending': 'govuk-tag--blue',
+                'Accepted': 'govuk-tag--green',
+                'Rejected': 'govuk-tag--red',
+                'Queried': 'govuk-tag--yellow'
+              } %}
+              {% set uStatusHtml %}
+                {{ govukTag({ text: uPersonStatus, classes: uStatusTagClasses[uPersonStatus] or 'govuk-tag--blue' }) }}
+                {% if uTask.isResubmission %}
+                  <span class="v2-tag-spacer"></span>
+                  {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+                {% endif %}
+              {% endset %}
+              {% set uDateText %}
+                {% if uSubmission and uSubmission.time and uSubmission.date %}
+                  {{ uSubmission.time }} on {{ uSubmission.date }}
+                {% elif uSubmission and uSubmission.date %}
+                  {{ uSubmission.date }}
+                {% else %}
+                  Date not available
+                {% endif %}
+              {% endset %}
+              {% set assignHtml %}
+                <form method="post" action="/v2/self-assign">
+                  <input type="hidden" name="task-key" value="{{ uTask.refNumber }}:{{ uTask.taskType }}{% if uTask.personId %}:{{ uTask.personId }}{% endif %}">
+                  <input type="hidden" name="from-org" value="{{ org.orgId }}">
+                  <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Self-assign</button>
+                </form>
+              {% endset %}
+              {% set unassignedRows = (unassignedRows.push([
+                { text: nameText },
+                { text: uPerson.type if uPerson else (uTask.personType or 'Not provided') },
+                { text: uDateText | trim },
+                { html: uStatusHtml, classes: "v2-status-column" },
+                { html: assignHtml, classes: "v2-action-column" }
+              ]), unassignedRows) %}
+            {% endfor %}
+
+            {{ govukTable({
+              head: [
+                { text: "Name" },
+                { text: "Person type" },
+                { text: "Submitted" },
+                { text: "Status", classes: "v2-status-column" },
+                { text: "Action", classes: "v2-action-column" }
+              ],
+              rows: unassignedRows
+            }) }}
+          {% endif %}
+
+          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+        {% endif %}
+
+        {# Current roles and permissions #}
+        <h2 class="govuk-heading-m">Current roles</h2>
+
+        {% set approvedPersons = [] %}
+        {% set delegatedPersons = [] %}
+        {% set adminUsers = [] %}
+        {% set basicUsers = [] %}
+        {% for person in orgPersons %}
+          {% if person.type == 'Approved person' %}
+            {% set approvedPersons = (approvedPersons.push(person), approvedPersons) %}
+          {% elif person.type == 'Delegated person' %}
+            {% set delegatedPersons = (delegatedPersons.push(person), delegatedPersons) %}
+          {% elif person.type == 'Admin user' %}
+            {% set adminUsers = (adminUsers.push(person), adminUsers) %}
+          {% elif person.type == 'Basic user' %}
+            {% set basicUsers = (basicUsers.push(person), basicUsers) %}
+          {% endif %}
+        {% endfor %}
+
+        {% set personGroups = [
+          { key: 'approved-persons', label: 'Approved persons', persons: approvedPersons },
+          { key: 'delegated-persons', label: 'Delegated persons', persons: delegatedPersons },
+          { key: 'admin-users', label: 'Admin users', persons: adminUsers },
+          { key: 'basic-users', label: 'Basic users', persons: basicUsers }
+        ] %}
+
+        {% for group in personGroups %}
+          <h3 class="govuk-heading-s">{{ group.label }}</h3>
+          {% if group.persons | length > 0 %}
+            {% for person in group.persons %}
+              {{ govukSummaryList({
+                rows: [
+                  {
+                    key: { text: "Name" },
+                    value: { text: person.name }
+                  },
+                  {
+                    key: { text: "Company role" },
+                    value: { text: person.role or 'Not provided' }
+                  },
+                  {
+                    key: { text: "Telephone" },
+                    value: { text: person.telephone or 'Not provided' }
+                  },
+                  {
+                    key: { text: "Email" },
+                    value: { text: person.email or 'Not provided' }
+                  }
+                ]
+              }) }}
+              {% if not loop.last %}
+                <hr class="govuk-section-break govuk-section-break--m">
+              {% endif %}
+            {% endfor %}
+
+            {% if group.key == 'approved-persons' %}
+              <div class="govuk-button-group govuk-!-margin-top-4">
+                {% if group.persons | length <= 1 %}
+                  {{ govukButton({
+                    text: "Remove approved person",
+                    classes: "govuk-button--warning",
+                    disabled: true
+                  }) }}
+                {% else %}
+                  {{ govukButton({
+                    text: "Remove approved person",
+                    classes: "govuk-button--warning",
+                    href: "/v2/" ~ group.key ~ "/remove?orgId=" ~ org.orgId
+                  }) }}
+                {% endif %}
+              </div>
+            {% endif %}
+          {% else %}
+            <p class="govuk-body">No {{ group.label | lower }}.</p>
+          {% endif %}
+
+          {% if not loop.last %}
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+          {% endif %}
+        {% endfor %}
+
+      {# ===== PRN OBLIGATIONS ===== #}
+      {% elif activeSection == 'prn-obligations' %}
+
+        {{ govukInsetText({
+          text: "PRN obligations information will appear here."
+        }) }}
+
+      {# ===== PAYMENTS ===== #}
+      {% elif activeSection == 'payments' %}
+
+        {{ govukInsetText({
+          text: "Payments information will appear here."
+        }) }}
+
+      {% endif %}
+
+    </div>
+  </div>
+
+{% endblock %}

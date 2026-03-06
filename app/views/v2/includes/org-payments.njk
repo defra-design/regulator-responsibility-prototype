@@ -1,0 +1,41 @@
+{# Shared payments and fees section for organisation page variants #}
+{# Expects: byType, submissionsByRef, org #}
+
+{% set registrationTasks = byType['registration'] or [] %}
+{% set hasPaymentData = false %}
+
+{% for task in registrationTasks %}
+  {% set submission = submissionsByRef[task.refNumber] %}
+  {% if submission %}
+    {% set hasPaymentData = true %}
+    <h3 class="govuk-heading-s">Registration fees — {{ task.refNumber }}</h3>
+    {% include version ~ "/includes/payment-details.njk" %}
+    {% if not loop.last %}
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+{% if not hasPaymentData %}
+  {{ govukInsetText({
+    text: "No outstanding fees for this organisation."
+  }) }}
+{% endif %}
+
+<h3 class="govuk-heading-s govuk-!-margin-top-6">Fee schedule</h3>
+{{ govukSummaryList({
+  rows: [
+    {
+      key: { text: "Registration fee" },
+      value: { text: "Determined by organisation type and size" }
+    },
+    {
+      key: { text: "Late submission penalty" },
+      value: { text: "Applied per producer for submissions after the deadline" }
+    },
+    {
+      key: { text: "Annual compliance fee" },
+      value: { text: "Due annually on registration anniversary" }
+    }
+  ]
+}) }}

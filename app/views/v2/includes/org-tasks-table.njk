@@ -1,0 +1,146 @@
+{# Shared tasks table for organisation page variants #}
+{# Shows all pending tasks as a summary table with links to action #}
+{# Expects: byType, unassignedByType, submissionsByRef, personsByTaskKey, org, validationResult #}
+
+{% set typeLabels = {
+  'registration': 'Registration',
+  'packaging-data': 'Packaging data',
+  'approved-person': 'Person application',
+  'org-details': 'Organisation details'
+} %}
+
+{% set typeOrder = ['registration', 'packaging-data', 'approved-person', 'org-details'] %}
+
+{# Build flat task list from byType (my assigned tasks) #}
+{% set allMyTasks = [] %}
+{% for typeKey in typeOrder %}
+  {% set typeTasks = byType[typeKey] or [] %}
+  {% for task in typeTasks %}
+    {% set allMyTasks = (allMyTasks.push(task), allMyTasks) %}
+  {% endfor %}
+{% endfor %}
+
+{% if allMyTasks | length > 0 %}
+  <h3 class="govuk-heading-s">My tasks ({{ allMyTasks | length }})</h3>
+
+  {% set taskRows = [] %}
+  {% for task in allMyTasks %}
+    {% set submission = submissionsByRef[task.refNumber] %}
+    {% set person = personsByTaskKey[task.refNumber ~ '-' ~ task.personId] if task.personId else null %}
+
+    {% set statusHtml %}
+      {% if task.isQueried %}
+        {{ govukTag({ text: "Queried", classes: "govuk-tag--purple" }) }}
+      {% else %}
+        {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+      {% endif %}
+      {% if task.isResubmission %}
+        <span class="v2-tag-spacer"></span>
+        {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+      {% endif %}
+    {% endset %}
+
+    {% set nameOrRef = person.name if person else task.refNumber %}
+
+    {% set submittedText %}
+      {% if submission and submission.date %}
+        {{ submission.date }}
+      {% else %}
+        Not available
+      {% endif %}
+    {% endset %}
+
+    {% set actionHtml %}
+      <a href="/v2/{{ task.taskType }}/details?ref={{ task.refNumber }}&from=org&orgId={{ org.orgId }}" class="govuk-link govuk-link--no-visited-state">Review</a>
+    {% endset %}
+
+    {% set taskRows = (taskRows.push([
+      { text: typeLabels[task.taskType] or task.taskType },
+      { text: nameOrRef },
+      { text: submittedText | trim },
+      { html: statusHtml, classes: "v2-status-column" },
+      { html: actionHtml, classes: "v2-action-column" }
+    ]), taskRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    head: [
+      { text: "Type" },
+      { text: "Reference" },
+      { text: "Submitted" },
+      { text: "Status", classes: "v2-status-column" },
+      { text: "Action", classes: "v2-action-column" }
+    ],
+    rows: taskRows,
+    attributes: { "data-module": "moj-sortable-table" }
+  }) }}
+{% else %}
+  {{ govukInsetText({
+    text: "No tasks assigned to you for this organisation."
+  }) }}
+{% endif %}
+
+{# Unassigned tasks #}
+{% set allUnassigned = [] %}
+{% for typeKey in typeOrder %}
+  {% set uTasks = unassignedByType[typeKey] if unassignedByType else [] %}
+  {% if uTasks %}
+    {% for task in uTasks %}
+      {% set allUnassigned = (allUnassigned.push(task), allUnassigned) %}
+    {% endfor %}
+  {% endif %}
+{% endfor %}
+
+{% if allUnassigned | length > 0 %}
+  <h3 class="govuk-heading-s govuk-!-margin-top-6">Unallocated ({{ allUnassigned | length }})</h3>
+
+  {% set unassignedRows = [] %}
+  {% for uTask in allUnassigned %}
+    {% set uSubmission = submissionsByRef[uTask.refNumber] %}
+    {% set uPerson = personsByTaskKey[uTask.refNumber ~ '-' ~ uTask.personId] if uTask.personId else null %}
+    {% set nameOrRef = uPerson.name if uPerson else uTask.refNumber %}
+
+    {% set uStatusHtml %}
+      {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+      {% if uTask.isResubmission %}
+        <span class="v2-tag-spacer"></span>
+        {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+      {% endif %}
+    {% endset %}
+
+    {% set uDateText %}
+      {% if uSubmission and uSubmission.date %}
+        {{ uSubmission.date }}
+      {% else %}
+        Not available
+      {% endif %}
+    {% endset %}
+
+    {% set assignHtml %}
+      <form method="post" action="/v2/self-assign">
+        <input type="hidden" name="task-key" value="{{ uTask.refNumber }}:{{ uTask.taskType }}{% if uTask.personId %}:{{ uTask.personId }}{% endif %}">
+        <input type="hidden" name="from-org" value="{{ org.orgId }}">
+        <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Self-assign</button>
+      </form>
+    {% endset %}
+
+    {% set unassignedRows = (unassignedRows.push([
+      { text: typeLabels[uTask.taskType] or uTask.taskType },
+      { text: nameOrRef },
+      { text: uDateText | trim },
+      { html: uStatusHtml, classes: "v2-status-column" },
+      { html: assignHtml, classes: "v2-action-column" }
+    ]), unassignedRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    head: [
+      { text: "Type" },
+      { text: "Reference" },
+      { text: "Submitted" },
+      { text: "Status", classes: "v2-status-column" },
+      { text: "Action", classes: "v2-action-column" }
+    ],
+    rows: unassignedRows
+  }) }}
+{% endif %}

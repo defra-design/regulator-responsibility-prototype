@@ -433,9 +433,9 @@ function registerDashboardRoutes (router) {
   // Organisation view route
   // ------------------------------------------
 
-  router.get('/organisation', async function (req, res) {
-    const orgId = req.query.orgId
-    if (!orgId) return res.redirect('/v2/dashboard')
+  router.get(['/organisation', '/organisation--v2', '/organisation--tabbed_experiment', '/organisation--sub-navigation_experiment', '/organisation--accordion_experiment'], async function (req, res) {
+    const orgId = req.query.orgId || '123456'
+    if (!req.query.orgId && req.path.indexOf('_experiment') === -1) return res.redirect('/v2/dashboard')
 
     const submissions = loadSubmissions('v2')
     const tasks = buildTaskList(submissions)
@@ -692,7 +692,13 @@ function registerDashboardRoutes (router) {
       companiesHouseNumber: firstSub ? firstSub.companiesHouseNumber : null
     }
 
-    res.render('v2/organisation', {
+    var template = 'v2/organisation'
+    if (req.path.indexOf('organisation--tabbed_experiment') !== -1) template = 'v2/organisation--tabbed_experiment'
+    else if (req.path.indexOf('organisation--sub-navigation_experiment') !== -1) template = 'v2/organisation--sub-navigation_experiment'
+    else if (req.path.indexOf('organisation--accordion_experiment') !== -1) template = 'v2/organisation--accordion_experiment'
+    else if (req.path.indexOf('organisation--v2') !== -1) template = 'v2/organisation--v2'
+
+    res.render(template, {
       org: org,
       byType: byType,
       unassignedByType: unassignedByType,
@@ -708,6 +714,7 @@ function registerDashboardRoutes (router) {
       undoAvailable: undoAvailable,
       undoSuccessBanner: undoSuccessBanner,
       activeTab: req.query.tab || null,
+      activeSection: req.query.section || 'submissions',
       previousSubmissions: previousSubmissions,
       validationResult: validationResult,
       formattedOfficers: formattedOfficers

@@ -1,0 +1,74 @@
+{# Shared roles list for organisation page variants #}
+{# Expects: orgPersons, org #}
+
+{% set approvedPersons = [] %}
+{% set delegatedPersons = [] %}
+{% set adminUsers = [] %}
+{% set basicUsers = [] %}
+{% for person in orgPersons %}
+  {% if person.type == 'Approved person' %}
+    {% set approvedPersons = (approvedPersons.push(person), approvedPersons) %}
+  {% elif person.type == 'Delegated person' %}
+    {% set delegatedPersons = (delegatedPersons.push(person), delegatedPersons) %}
+  {% elif person.type == 'Admin user' %}
+    {% set adminUsers = (adminUsers.push(person), adminUsers) %}
+  {% elif person.type == 'Basic user' %}
+    {% set basicUsers = (basicUsers.push(person), basicUsers) %}
+  {% endif %}
+{% endfor %}
+
+{% set personGroups = [
+  { key: 'approved-persons', label: 'Approved persons', persons: approvedPersons },
+  { key: 'delegated-persons', label: 'Delegated persons', persons: delegatedPersons },
+  { key: 'admin-users', label: 'Admin users', persons: adminUsers },
+  { key: 'basic-users', label: 'Basic users', persons: basicUsers }
+] %}
+
+{% for group in personGroups %}
+  <h3 class="govuk-heading-s">{{ group.label }} ({{ group.persons | length }})</h3>
+  {% if group.persons | length > 0 %}
+    {% set roleRows = [] %}
+    {% for person in group.persons %}
+      {% set roleRows = (roleRows.push([
+        { text: person.name },
+        { text: person.role or 'Not provided' },
+        { text: person.telephone or 'Not provided' },
+        { text: person.email or 'Not provided' }
+      ]), roleRows) %}
+    {% endfor %}
+
+    {{ govukTable({
+      head: [
+        { text: "Name" },
+        { text: "Company role" },
+        { text: "Telephone" },
+        { text: "Email" }
+      ],
+      rows: roleRows
+    }) }}
+
+    {% if group.key == 'approved-persons' %}
+      <div class="govuk-button-group">
+        {% if group.persons | length <= 1 %}
+          {{ govukButton({
+            text: "Remove approved person",
+            classes: "govuk-button--warning",
+            disabled: true
+          }) }}
+        {% else %}
+          {{ govukButton({
+            text: "Remove approved person",
+            classes: "govuk-button--warning",
+            href: "/v2/" ~ group.key ~ "/remove?orgId=" ~ org.orgId
+          }) }}
+        {% endif %}
+      </div>
+    {% endif %}
+  {% else %}
+    <p class="govuk-body">No {{ group.label | lower }}.</p>
+  {% endif %}
+
+  {% if not loop.last %}
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+  {% endif %}
+{% endfor %}

@@ -711,6 +711,84 @@ These agents live in `.claude/agents/` and use the `haiku` model for fast, cheap
 
 ---
 
+## Design exploration variants
+
+When exploring different design approaches for a page or feature, create **design variant files** rather than overwriting existing work. This documents the design thinking and provides evidence of exploration for GDS assessments.
+
+### Naming convention
+
+Use a double-dash suffix on the base filename:
+
+```
+app/views/{version}/{page-name}--{variant-name}.njk
+```
+
+Examples:
+- `organisation--tabbed.njk` — Tabbed workspace layout
+- `organisation--sidenav.njk` — Left sidebar navigation layout
+- `organisation--accordion.njk` — Accordion with sticky summary panel
+
+### Variant file structure
+
+Each variant file must include a **comment block at the top** documenting:
+1. **Design variant name** and one-sentence summary
+2. **Exploration rationale** — What hypothesis this variant tests
+3. **Trade-offs** — Pros and cons of this approach
+
+```nunjucks
+{#
+  Design variant: [Name]
+  ======================
+  [One-sentence summary of the layout approach]
+
+  Exploration rationale: [What this tests / why it exists]
+
+  Trade-offs:
+  + [Pro 1]
+  + [Pro 2]
+  - [Con 1]
+  - [Con 2]
+#}
+```
+
+### Route handler pattern
+
+Add variant paths to the existing route handler array and detect the template via `req.path`:
+
+```javascript
+router.get(['/page', '/page--variant-a', '/page--variant-b'], function (req, res) {
+  var template = 'v2/page'
+  if (req.path.indexOf('page--variant-a') !== -1) template = 'v2/page--variant-a'
+  else if (req.path.indexOf('page--variant-b') !== -1) template = 'v2/page--variant-b'
+  res.render(template, { /* same data for all variants */ })
+})
+```
+
+All variants receive the **same data** — only the presentation differs. This ensures fair comparison.
+
+### Shared includes
+
+Extract repeated section content into `includes/` files to avoid duplicating logic across variants:
+- `includes/org-banners.njk` — Notification banners
+- `includes/org-tasks-table.njk` — Tasks summary table
+- `includes/org-roles-list.njk` — Roles and permissions
+- `includes/org-payments.njk` — Payment details
+- `includes/org-submissions.njk` — Previous submissions table
+
+### Current design explorations
+
+| Page | Variants | Purpose |
+|------|----------|---------|
+| Organisation | `--tabbed`, `--sidenav`, `--accordion` | Exploring layouts for complete org snapshot (tasks, payments, submissions, roles, obligations, activity) |
+
+### When to create variants vs iterate
+
+- **Create variants** when exploring fundamentally different layouts or information architecture (tabs vs sidebar vs accordion)
+- **Iterate in place** when refining content, spacing, or component choices within an established layout
+- **Keep variants** even after choosing a direction — they're evidence of design exploration for assessments
+
+---
+
 ## Reminders
 
 - **Never commit sensitive data** to the repository

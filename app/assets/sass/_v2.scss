@@ -78,8 +78,18 @@
     background: none;
     padding: 0;
     cursor: pointer;
+    color: $govuk-link-colour;
     @include govuk-link-common;
     @include govuk-link-style-default;
+    @include govuk-font($size: 19);
+
+    &:hover {
+      color: $govuk-link-hover-colour;
+    }
+
+    &:visited {
+      color: $govuk-link-colour;
+    }
   }
 
   .v2-tag-spacer {
@@ -217,6 +227,280 @@
 
     .govuk-table {
       margin-bottom: 0;
+    }
+  }
+
+  // MoJ sub-navigation (used on organisation--v2)
+  .moj-sub-navigation {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .moj-sub-navigation__list {
+    margin: 0;
+    padding: 0;
+    font-size: 0;
+    list-style: none;
+
+    @include govuk-media-query($from: tablet) {
+      width: 100%;
+      box-shadow: inset 0 -1px 0 $govuk-border-colour;
+    }
+  }
+
+  .moj-sub-navigation__item {
+    display: block;
+    margin-top: -1px;
+    box-shadow: inset 0 -1px 0 $govuk-border-colour;
+    @include govuk-font(19);
+
+    &:last-child {
+      box-shadow: none;
+    }
+
+    @include govuk-media-query($from: tablet) {
+      display: inline-block;
+      margin-top: 0;
+      margin-right: govuk-spacing(4);
+      box-shadow: none;
+    }
+  }
+
+  .moj-sub-navigation__link {
+    display: block;
+    position: relative;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: govuk-spacing(3);
+    @include govuk-link-common;
+    @include govuk-link-style-default;
+
+    @include govuk-media-query($from: tablet) {
+      padding-left: 0;
+    }
+
+    &:link,
+    &:visited,
+    &:hover,
+    &:active {
+      text-decoration: none;
+    }
+
+    &:link,
+    &:visited {
+      color: $govuk-link-colour;
+    }
+
+    &:hover {
+      color: $govuk-link-hover-colour;
+    }
+
+    &:focus {
+      position: relative;
+      color: govuk-colour("black");
+      box-shadow: none;
+    }
+
+    &:focus::before {
+      content: "";
+      display: block;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background-color: govuk-colour("black");
+
+      @include govuk-media-query($from: tablet) {
+        width: 100%;
+        height: 5px;
+      }
+    }
+  }
+
+  // Identity bar (tabbed variant)
+  .v2-identity-bar {
+    padding: govuk-spacing(4) 0;
+    border-bottom: 1px solid $govuk-border-colour;
+    margin-bottom: govuk-spacing(4);
+
+    &__container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: govuk-spacing(4);
+    }
+
+    &__actions {
+      display: flex;
+      gap: govuk-spacing(2);
+      flex-shrink: 0;
+    }
+  }
+
+  // Side navigation (sidenav variant)
+  .v2-side-navigation {
+    &__list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    &__item {
+      border-left: 4px solid transparent;
+      margin-bottom: 1px;
+    }
+
+    &__item--active {
+      border-left-color: $govuk-link-colour;
+      background-color: govuk-colour("light-grey");
+    }
+
+    &__link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: govuk-spacing(2) govuk-spacing(3);
+      @include govuk-font(19);
+      text-decoration: none;
+
+      &:hover {
+        background-color: govuk-colour("light-grey");
+      }
+    }
+
+    &__badge {
+      display: inline-block;
+      min-width: 20px;
+      padding: 2px 8px;
+      @include govuk-font(16, $weight: bold);
+      text-align: center;
+      color: govuk-colour("white");
+      background-color: $govuk-link-colour;
+      border-radius: 2px;
+    }
+
+    &__badge--grey {
+      background-color: govuk-colour("dark-grey");
+    }
+  }
+
+  // Sticky summary panel (accordion variant)
+  .v2-sticky-panel {
+    position: sticky;
+    top: govuk-spacing(4);
+    padding: govuk-spacing(4);
+    border: 1px solid $govuk-border-colour;
+    background-color: govuk-colour("light-grey");
+
+    &__stats {
+      margin: 0;
+      padding: 0;
+    }
+
+    &__stat {
+      margin-bottom: govuk-spacing(3);
+
+      dt, dd {
+        margin: 0;
+        padding: 0;
+      }
+    }
+  }
+
+  // MOJ timeline (matches @ministryofjustice/frontend pattern)
+  .moj-timeline {
+    position: relative;
+    margin-bottom: govuk-spacing(4);
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: govuk-spacing(2);
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background-color: $govuk-brand-colour;
+    }
+
+    &__item {
+      position: relative;
+      padding-bottom: govuk-spacing(6);
+      padding-left: govuk-spacing(4);
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: govuk-spacing(2);
+        left: 0;
+        width: 15px;
+        height: 5px;
+        background-color: $govuk-brand-colour;
+      }
+    }
+
+    &__header {
+      margin-bottom: govuk-spacing(1);
+    }
+
+    &__title {
+      display: inline;
+      @include govuk-font(19, $weight: bold);
+      margin: 0;
+    }
+
+    &__byline {
+      display: inline;
+      margin: 0;
+      color: $govuk-secondary-text-colour;
+      @include govuk-font(19);
+    }
+
+    &__date {
+      margin-top: govuk-spacing(1);
+      margin-bottom: 0;
+      @include govuk-font(16);
+      color: $govuk-secondary-text-colour;
+    }
+
+    &__description {
+      margin-top: govuk-spacing(4);
+      @include govuk-font(19);
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .moj-sub-navigation__link[aria-current="page"] {
+    position: relative;
+    color: $govuk-link-active-colour;
+    text-decoration: none;
+
+    &::before {
+      content: "";
+      display: block;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background-color: $govuk-link-colour;
+
+      @include govuk-media-query($from: tablet) {
+        width: 100%;
+        height: 5px;
+      }
+    }
+
+    &:hover {
+      color: $govuk-link-hover-colour;
+    }
+
+    &:focus::before {
+      background-color: govuk-colour("black");
     }
   }
 }

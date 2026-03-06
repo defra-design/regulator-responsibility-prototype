@@ -1,0 +1,287 @@
+{#
+  Design variant: Horizontal sub-navigation with compact header
+  ==============================================================
+  Compact org summary header at top, then MOJ-style horizontal
+  sub-navigation to browse detailed sections. GDS tabs used
+  within sections to organise related content. Section driven
+  by ?section= query param.
+
+  Exploration rationale: Tests whether a compact identity header
+  plus horizontal nav gives caseworkers quick context and easy
+  switching between org detail sections without sacrificing
+  content width.
+
+  Trade-offs:
+  + Full-width content area for tables and detail views
+  + Compact header keeps key org info visible without scrolling
+  + Horizontal nav is familiar from GOV.UK tabs pattern
+  + GDS tabs within sections organise related content cleanly
+  - Header takes vertical space on every section
+  - Many tabs may wrap on narrow screens
+#}
+
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  {{ org.orgName }} – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to dashboard",
+    href: "/v2/dashboard"
+  }) }}
+{% endblock %}
+
+{% set sections = [
+  { key: 'submissions', label: 'Submissions' },
+  { key: 'packaging-data', label: 'Historical data' },
+  { key: 'roles', label: 'Roles' },
+  { key: 'obligations', label: 'Obligations' },
+  { key: 'notes', label: 'Notes' },
+  { key: 'timeline', label: 'Timeline' }
+] %}
+
+{% block content %}
+  {% include version ~ "/includes/org-banners.njk" %}
+
+  {# Compact org header #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">{{ org.orgName }}</h1>
+
+      {% set orgDetailsHtml %}
+        {{ govukSummaryList({
+          classes: "govuk-summary-list--no-border govuk-!-margin-bottom-0",
+          rows: [
+            {
+              key: { text: "Type" },
+              value: { text: org.typeLabel }
+            },
+            {
+              key: { text: "Organisation ID" },
+              value: { text: org.orgId }
+            },
+            {
+              key: { text: "Registered address" },
+              value: { text: org.registeredAddress or 'Not provided' }
+            },
+            {
+              key: { text: "Companies House" },
+              value: { html: '<a href="https://find-and-update.company-information.service.gov.uk/company/' ~ org.companiesHouseNumber ~ '" class="govuk-link govuk-link--no-visited-state">' ~ org.companiesHouseNumber ~ '</a>' if org.companiesHouseNumber else 'Not listed' }
+            }
+          ]
+        }) }}
+
+        {% if validationResult and validationResult.companyStatus and validationResult.companyStatus.status == 'warning' and validationResult.companyStatus.chStatus %}
+          {{ govukWarningText({
+            text: "This company is shown as '" ~ validationResult.companyStatus.chStatus ~ "' on Companies House. It may not be currently active.",
+            iconFallbackText: "Warning"
+          }) }}
+        {% endif %}
+      {% endset %}
+
+      {{ govukDetails({
+        summaryText: "View organisation details",
+        html: orgDetailsHtml
+      }) }}
+    </div>
+  </div>
+
+  {# Horizontal sub-navigation #}
+  <nav class="moj-sub-navigation govuk-!-margin-top-0 govuk-!-margin-bottom-6" aria-label="Organisation sections">
+    <ul class="moj-sub-navigation__list">
+      {% for section in sections %}
+        {% set isActive = (activeSection == section.key) %}
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link govuk-link govuk-link--no-visited-state"
+            {% if isActive %}aria-current="page"{% endif %}
+            href="/v2/organisation--sub-navigation_experiment?orgId={{ org.orgId }}&section={{ section.key }}">
+            {{ section.label }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  {# Section content — full width #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {# ===== SUBMISSIONS ===== #}
+      {% if activeSection == 'submissions' %}
+        <h2 class="govuk-heading-m">Submissions</h2>
+        {% include version ~ "/includes/org-tasks-table.njk" %}
+
+      {# ===== PACKAGING DATA ===== #}
+      {% elif activeSection == 'packaging-data' %}
+        <h2 class="govuk-heading-m">Historical data</h2>
+
+        {% set statusClasses = {
+          'Accepted': 'govuk-tag--green',
+          'Rejected': 'govuk-tag--red',
+          'Cancelled': 'govuk-tag--grey',
+          'Queried': 'govuk-tag--yellow'
+        } %}
+
+        {% set pdRows = [] %}
+        {% for sub in previousSubmissions %}
+          {% if sub.type == 'Packaging data' %}
+            {% set statusHtml %}
+              {{ govukTag({ text: sub.status, classes: statusClasses[sub.status] or '' }) }}
+            {% endset %}
+            {% set complianceHtml %}
+              {% if sub.status == 'Accepted' %}
+                {{ govukTag({ text: "Compliant", classes: "govuk-tag--green" }) }}
+              {% elif sub.status == 'Rejected' %}
+                {{ govukTag({ text: "Non-compliant", classes: "govuk-tag--red" }) }}
+              {% elif sub.status == 'Cancelled' %}
+                {{ govukTag({ text: "N/A", classes: "govuk-tag--grey" }) }}
+              {% else %}
+                {{ govukTag({ text: "Under review", classes: "govuk-tag--yellow" }) }}
+              {% endif %}
+            {% endset %}
+            {% set linkHtml %}
+              <a href="/v2/previous-submission?orgId={{ org.orgId }}&id={{ sub.id }}" class="govuk-link govuk-link--no-visited-state">View details</a>
+            {% endset %}
+            {% set pdRows = (pdRows.push([
+              { text: sub.submissionPeriod },
+              { text: sub.dateSubmitted },
+              { html: statusHtml, classes: "v2-status-column" },
+              { html: complianceHtml, classes: "v2-status-column" },
+              { html: linkHtml, classes: "v2-action-column" }
+            ]), pdRows) %}
+          {% endif %}
+        {% endfor %}
+
+        {% if pdRows | length > 0 %}
+          {{ govukTable({
+            head: [
+              { text: "Period" },
+              { text: "Submitted" },
+              { text: "Status" },
+              { text: "Compliance" },
+              { text: "Action" }
+            ],
+            rows: pdRows
+          }) }}
+        {% else %}
+          {{ govukInsetText({
+            text: "No packaging data submissions for this organisation."
+          }) }}
+        {% endif %}
+
+      {# ===== ROLES ===== #}
+      {% elif activeSection == 'roles' %}
+        <h2 class="govuk-heading-m">Roles and permissions</h2>
+        {% include version ~ "/includes/org-roles-list.njk" %}
+
+      {# ===== OBLIGATIONS ===== #}
+      {% elif activeSection == 'obligations' %}
+        <h2 class="govuk-heading-m">Obligations</h2>
+
+        <h3 class="govuk-heading-s">PRN obligations</h3>
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: { text: "Obligation status" },
+              value: { html: govukTag({ text: "On track", classes: "govuk-tag--green" }) }
+            },
+            {
+              key: { text: "Reporting period" },
+              value: { text: "January to June 2025" }
+            },
+            {
+              key: { text: "PRN target" },
+              value: { text: "85% recovery rate" }
+            },
+            {
+              key: { text: "Current recovery" },
+              value: { text: "78% (data as of last submission)" }
+            },
+            {
+              key: { text: "Deadline" },
+              value: { text: "31 July 2025" }
+            }
+          ]
+        }) }}
+
+        {{ govukInsetText({
+          text: "Obligation details are derived from the organisation's packaging data submissions and PRN purchases."
+        }) }}
+
+      {# ===== NOTES ===== #}
+      {% elif activeSection == 'notes' %}
+        <h2 class="govuk-heading-m">Notes</h2>
+
+        {{ govukInsetText({
+          text: "No notes have been added for this organisation."
+        }) }}
+
+        {{ govukButton({
+          text: "Add a note",
+          classes: "govuk-button--secondary"
+        }) }}
+
+      {# ===== TIMELINE ===== #}
+      {% elif activeSection == 'timeline' %}
+        <h2 class="govuk-heading-m">Timeline</h2>
+
+        <div class="moj-timeline">
+          <div class="moj-timeline__item">
+            <div class="moj-timeline__header">
+              <h3 class="moj-timeline__title">Packaging data submission approved</h3>
+              <p class="moj-timeline__byline">by Sarah Sheridan</p>
+            </div>
+            <p class="moj-timeline__date">
+              <time datetime="2025-12-15T14:32:00.000Z">15 December 2025 at 14:32</time>
+            </p>
+            <div class="moj-timeline__description">
+              <p class="govuk-body">July to December 2024 submission approved.</p>
+            </div>
+          </div>
+
+          <div class="moj-timeline__item">
+            <div class="moj-timeline__header">
+              <h3 class="moj-timeline__title">Registration granted</h3>
+              <p class="moj-timeline__byline">by James Walker</p>
+            </div>
+            <p class="moj-timeline__date">
+              <time datetime="2025-11-20T09:15:00.000Z">20 November 2025 at 09:15</time>
+            </p>
+            <div class="moj-timeline__description">
+              <p class="govuk-body">Organisation registered as compliance scheme.</p>
+            </div>
+          </div>
+
+          <div class="moj-timeline__item">
+            <div class="moj-timeline__header">
+              <h3 class="moj-timeline__title">Approved person added</h3>
+              <p class="moj-timeline__byline">by James Walker</p>
+            </div>
+            <p class="moj-timeline__date">
+              <time datetime="2025-11-18T11:45:00.000Z">18 November 2025 at 11:45</time>
+            </p>
+            <div class="moj-timeline__description">
+              <p class="govuk-body">Margaret Chen added as approved person. Companies House check: verified.</p>
+            </div>
+          </div>
+
+          <div class="moj-timeline__item">
+            <div class="moj-timeline__header">
+              <h3 class="moj-timeline__title">Organisation enrolled</h3>
+            </div>
+            <p class="moj-timeline__date">
+              <time datetime="2025-10-01T10:00:00.000Z">1 October 2025 at 10:00</time>
+            </p>
+            <div class="moj-timeline__description">
+              <p class="govuk-body">Organisation enrolled in pEPR as compliance scheme.</p>
+            </div>
+          </div>
+        </div>
+
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

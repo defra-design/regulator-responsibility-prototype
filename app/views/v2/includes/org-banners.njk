@@ -1,0 +1,119 @@
+{# Shared notification banners for organisation page variants #}
+{# Expects: actionBanner, undoAvailable, removeBanner, unassignBanner, undoSuccessBanner, selfAssignBanner #}
+
+{% if actionBanner %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% if actionBanner.type == 'approved' %}
+        {% set bannerHtml %}
+          <h3 class="govuk-notification-banner__heading">
+            {{ actionBanner.orgName }}'s {{ actionBanner.taskLabel }} has been approved
+          </h3>
+          <p class="govuk-body">The organisation has been notified by email.</p>
+          {% if undoAvailable %}
+            <p class="govuk-body">
+              <a href="/v2/{{ actionBanner.undoTaskType }}/undo-approve" class="govuk-link govuk-link--no-visited-state">Undo this approval</a>
+            </p>
+          {% endif %}
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: bannerHtml,
+          type: "success",
+          titleText: "Success"
+        }) }}
+      {% elif actionBanner.type == 'rejected' %}
+        {% set bannerHtml %}
+          <h3 class="govuk-notification-banner__heading">
+            {{ actionBanner.orgName }}'s {{ actionBanner.taskLabel }} has been rejected
+          </h3>
+          <p class="govuk-body">The organisation has been notified by email.</p>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: bannerHtml,
+          titleText: "Important"
+        }) }}
+      {% elif actionBanner.type == 'queried' %}
+        {% set bannerHtml %}
+          <h3 class="govuk-notification-banner__heading">
+            A query has been sent to {{ actionBanner.orgName }} about their {{ actionBanner.taskLabel }}
+          </h3>
+          <p class="govuk-body">The organisation has been notified by email.</p>
+        {% endset %}
+        {{ govukNotificationBanner({
+          html: bannerHtml,
+          type: "success",
+          titleText: "Success"
+        }) }}
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% if removeBanner %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% set removeBannerHtml %}
+        <h3 class="govuk-notification-banner__heading">
+          {{ removeBanner.personName }} has been removed as an approved person
+        </h3>
+      {% endset %}
+      {{ govukNotificationBanner({
+        html: removeBannerHtml,
+        type: "success",
+        titleText: "Success"
+      }) }}
+    </div>
+  </div>
+{% endif %}
+
+{% if unassignBanner %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% set unassignBannerHtml %}
+        <h3 class="govuk-notification-banner__heading">
+          Task unassigned and returned to the unallocated pool
+        </h3>
+      {% endset %}
+      {{ govukNotificationBanner({
+        html: unassignBannerHtml,
+        type: "success",
+        titleText: "Success"
+      }) }}
+    </div>
+  </div>
+{% endif %}
+
+{% if undoSuccessBanner %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% set undoBannerHtml %}
+        <h3 class="govuk-notification-banner__heading">
+          Approval has been undone
+        </h3>
+        <p class="govuk-body">The task has been restored to the pending list.</p>
+      {% endset %}
+      {{ govukNotificationBanner({
+        html: undoBannerHtml,
+        type: "success",
+        titleText: "Success"
+      }) }}
+    </div>
+  </div>
+{% endif %}
+
+{% if selfAssignBanner %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% set selfAssignHtml %}
+        <h3 class="govuk-notification-banner__heading">
+          Task has been added to your task allocation
+        </h3>
+      {% endset %}
+      {{ govukNotificationBanner({
+        html: selfAssignHtml,
+        type: "success",
+        titleText: "Success"
+      }) }}
+    </div>
+  </div>
+{% endif %}
