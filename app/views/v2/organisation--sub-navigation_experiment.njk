@@ -35,7 +35,7 @@
 
 {% set sections = [
   { key: 'submissions', label: 'Submissions' },
-  { key: 'packaging-data', label: 'Historical data' },
+  { key: 'packaging-data', label: 'Packaging data' },
   { key: 'roles', label: 'Roles' },
   { key: 'obligations', label: 'Obligations' },
   { key: 'notes', label: 'Notes' },
@@ -115,7 +115,7 @@
 
       {# ===== PACKAGING DATA ===== #}
       {% elif activeSection == 'packaging-data' %}
-        <h2 class="govuk-heading-m">Historical data</h2>
+        <h2 class="govuk-heading-m">Packaging data</h2>
 
         {% set statusClasses = {
           'Accepted': 'govuk-tag--green',
@@ -174,7 +174,172 @@
       {# ===== ROLES ===== #}
       {% elif activeSection == 'roles' %}
         <h2 class="govuk-heading-m">Roles and permissions</h2>
-        {% include version ~ "/includes/org-roles-list.njk" %}
+
+        {# Split persons into groups for tabs #}
+        {% set approvedPersons = [] %}
+        {% set delegatedPersons = [] %}
+        {% set adminUsers = [] %}
+        {% set basicUsers = [] %}
+        {% for person in orgPersons %}
+          {% if person.type == 'Approved person' %}
+            {% set approvedPersons = (approvedPersons.push(person), approvedPersons) %}
+          {% elif person.type == 'Delegated person' %}
+            {% set delegatedPersons = (delegatedPersons.push(person), delegatedPersons) %}
+          {% elif person.type == 'Admin user' %}
+            {% set adminUsers = (adminUsers.push(person), adminUsers) %}
+          {% elif person.type == 'Basic user' %}
+            {% set basicUsers = (basicUsers.push(person), basicUsers) %}
+          {% endif %}
+        {% endfor %}
+
+        {# Macro-like block to render a person table #}
+        {% set approvedPanelHtml %}
+          {% if approvedPersons | length > 0 %}
+            {% set apRows = [] %}
+            {% for person in approvedPersons %}
+              {% set apRows = (apRows.push([
+                { text: person.name },
+                { text: person.role or 'Not provided' },
+                { text: person.telephone or 'Not provided' },
+                { text: person.email or 'Not provided' }
+              ]), apRows) %}
+            {% endfor %}
+            {{ govukTable({
+              head: [
+                { text: "Name" },
+                { text: "Company role" },
+                { text: "Telephone" },
+                { text: "Email" }
+              ],
+              rows: apRows
+            }) }}
+            <div class="govuk-button-group">
+              {% if approvedPersons | length <= 1 %}
+                {{ govukButton({
+                  text: "Remove approved person",
+                  classes: "govuk-button--warning",
+                  disabled: true
+                }) }}
+              {% else %}
+                {{ govukButton({
+                  text: "Remove approved person",
+                  classes: "govuk-button--warning",
+                  href: "/v2/approved-persons/remove?orgId=" ~ org.orgId
+                }) }}
+              {% endif %}
+            </div>
+          {% else %}
+            <p class="govuk-body">No approved persons.</p>
+          {% endif %}
+        {% endset %}
+
+        {% set delegatedPanelHtml %}
+          {% if delegatedPersons | length > 0 %}
+            {% set dpRows = [] %}
+            {% for person in delegatedPersons %}
+              {% set dpRows = (dpRows.push([
+                { text: person.name },
+                { text: person.role or 'Not provided' },
+                { text: person.telephone or 'Not provided' },
+                { text: person.email or 'Not provided' }
+              ]), dpRows) %}
+            {% endfor %}
+            {{ govukTable({
+              head: [
+                { text: "Name" },
+                { text: "Company role" },
+                { text: "Telephone" },
+                { text: "Email" }
+              ],
+              rows: dpRows
+            }) }}
+          {% else %}
+            <p class="govuk-body">No delegated persons.</p>
+          {% endif %}
+        {% endset %}
+
+        {% set adminPanelHtml %}
+          {% if adminUsers | length > 0 %}
+            {% set auRows = [] %}
+            {% for person in adminUsers %}
+              {% set auRows = (auRows.push([
+                { text: person.name },
+                { text: person.role or 'Not provided' },
+                { text: person.telephone or 'Not provided' },
+                { text: person.email or 'Not provided' }
+              ]), auRows) %}
+            {% endfor %}
+            {{ govukTable({
+              head: [
+                { text: "Name" },
+                { text: "Company role" },
+                { text: "Telephone" },
+                { text: "Email" }
+              ],
+              rows: auRows
+            }) }}
+          {% else %}
+            <p class="govuk-body">No admin users.</p>
+          {% endif %}
+        {% endset %}
+
+        {% set basicPanelHtml %}
+          {% if basicUsers | length > 0 %}
+            {% set buRows = [] %}
+            {% for person in basicUsers %}
+              {% set buRows = (buRows.push([
+                { text: person.name },
+                { text: person.role or 'Not provided' },
+                { text: person.telephone or 'Not provided' },
+                { text: person.email or 'Not provided' }
+              ]), buRows) %}
+            {% endfor %}
+            {{ govukTable({
+              head: [
+                { text: "Name" },
+                { text: "Company role" },
+                { text: "Telephone" },
+                { text: "Email" }
+              ],
+              rows: buRows
+            }) }}
+          {% else %}
+            <p class="govuk-body">No basic users.</p>
+          {% endif %}
+        {% endset %}
+
+        {{ govukTabs({
+          items: [
+            {
+              label: "Approved persons (" ~ approvedPersons | length ~ ")",
+              id: "approved-persons",
+              panel: {
+                html: approvedPanelHtml
+              }
+            },
+            {
+              label: "Delegated persons (" ~ delegatedPersons | length ~ ")",
+              id: "delegated-persons",
+              panel: {
+                html: delegatedPanelHtml
+              }
+            },
+            {
+              label: "Admin users (" ~ adminUsers | length ~ ")",
+              id: "admin-users",
+              panel: {
+                html: adminPanelHtml
+              }
+            },
+            {
+              label: "Basic users (" ~ basicUsers | length ~ ")",
+              id: "basic-users",
+              panel: {
+                html: basicPanelHtml
+              }
+            }
+          ]
+        }) }}
 
       {# ===== OBLIGATIONS ===== #}
       {% elif activeSection == 'obligations' %}
@@ -227,57 +392,113 @@
       {% elif activeSection == 'timeline' %}
         <h2 class="govuk-heading-m">Timeline</h2>
 
+        {# Tick icon SVG #}
+        {% set tickIcon %}<svg class="moj-timeline__status-icon moj-timeline__status-icon--approved" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>{% endset %}
+
+        {# Cross icon SVG #}
+        {% set crossIcon %}<svg class="moj-timeline__status-icon moj-timeline__status-icon--rejected" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></svg>{% endset %}
+
+        {# Neutral icon SVG #}
+        {% set neutralIcon %}<svg class="moj-timeline__status-icon moj-timeline__status-icon--neutral" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>{% endset %}
+
         <div class="moj-timeline">
+
+          {# H2 2024 packaging data #}
           <div class="moj-timeline__item">
             <div class="moj-timeline__header">
-              <h3 class="moj-timeline__title">Packaging data submission approved</h3>
+              <h3 class="moj-timeline__title">{{ tickIcon | safe }} Packaging data: July to December 2024</h3>
               <p class="moj-timeline__byline">by Sarah Sheridan</p>
             </div>
             <p class="moj-timeline__date">
               <time datetime="2025-12-15T14:32:00.000Z">15 December 2025 at 14:32</time>
             </p>
             <div class="moj-timeline__description">
-              <p class="govuk-body">July to December 2024 submission approved.</p>
+              {% set h2Subs = [] %}
+              {% for sub in previousSubmissions %}
+                {% if sub.type == 'Packaging data' and sub.submissionPeriod == 'July to December 2024' %}
+                  {% set h2Subs = (h2Subs.push(sub), h2Subs) %}
+                {% endif %}
+              {% endfor %}
+              {% for sub in h2Subs %}
+                {% set linkText = "View re-submission" if loop.first and h2Subs | length > 1 else "View submission" %}
+                <p class="govuk-body"><a href="/v2/previous-submission?orgId={{ org.orgId }}&id={{ sub.id }}" class="govuk-link govuk-link--no-visited-state">{{ linkText }}</a></p>
+              {% endfor %}
             </div>
           </div>
 
+          {# H1 2024 packaging data #}
           <div class="moj-timeline__item">
             <div class="moj-timeline__header">
-              <h3 class="moj-timeline__title">Registration granted</h3>
+              <h3 class="moj-timeline__title">{{ tickIcon | safe }} Packaging data: January to June 2024</h3>
+              <p class="moj-timeline__byline">by Sarah Sheridan</p>
+            </div>
+            <p class="moj-timeline__date">
+              <time datetime="2025-08-20T10:15:00.000Z">20 August 2025 at 10:15</time>
+            </p>
+            <div class="moj-timeline__description">
+              {% set h1Subs = [] %}
+              {% for sub in previousSubmissions %}
+                {% if sub.type == 'Packaging data' and sub.submissionPeriod == 'January to June 2024' %}
+                  {% set h1Subs = (h1Subs.push(sub), h1Subs) %}
+                {% endif %}
+              {% endfor %}
+              {% for sub in h1Subs %}
+                {% set linkText = "View re-submission" if loop.first and h1Subs | length > 1 else "View submission" %}
+                <p class="govuk-body"><a href="/v2/previous-submission?orgId={{ org.orgId }}&id={{ sub.id }}" class="govuk-link govuk-link--no-visited-state">{{ linkText }}</a></p>
+              {% endfor %}
+            </div>
+          </div>
+
+          {# Registration #}
+          <div class="moj-timeline__item">
+            <div class="moj-timeline__header">
+              <h3 class="moj-timeline__title">{{ tickIcon | safe }} 2025 registration granted</h3>
               <p class="moj-timeline__byline">by James Walker</p>
             </div>
             <p class="moj-timeline__date">
-              <time datetime="2025-11-20T09:15:00.000Z">20 November 2025 at 09:15</time>
+              <time datetime="2025-03-20T09:15:00.000Z">20 March 2025 at 09:15</time>
             </p>
             <div class="moj-timeline__description">
-              <p class="govuk-body">Organisation registered as compliance scheme.</p>
+              {% set regSubs = [] %}
+              {% for sub in previousSubmissions %}
+                {% if sub.type == 'Registration' %}
+                  {% set regSubs = (regSubs.push(sub), regSubs) %}
+                {% endif %}
+              {% endfor %}
+              {% for sub in regSubs %}
+                {% set linkText = "View re-submission" if loop.first and regSubs | length > 1 else "View submission" %}
+                <p class="govuk-body"><a href="/v2/previous-submission?orgId={{ org.orgId }}&id={{ sub.id }}" class="govuk-link govuk-link--no-visited-state">{{ linkText }}</a></p>
+              {% endfor %}
             </div>
           </div>
 
+          {# Approved person #}
           <div class="moj-timeline__item">
             <div class="moj-timeline__header">
-              <h3 class="moj-timeline__title">Approved person added</h3>
+              <h3 class="moj-timeline__title">{{ tickIcon | safe }} Approved person: Margaret Chen</h3>
               <p class="moj-timeline__byline">by James Walker</p>
             </div>
             <p class="moj-timeline__date">
-              <time datetime="2025-11-18T11:45:00.000Z">18 November 2025 at 11:45</time>
+              <time datetime="2024-11-18T11:45:00.000Z">18 November 2024 at 11:45</time>
             </p>
             <div class="moj-timeline__description">
-              <p class="govuk-body">Margaret Chen added as approved person. Companies House check: verified.</p>
+              <p class="govuk-body">Companies House directorship verified.</p>
             </div>
           </div>
 
+          {# Organisation enrolled #}
           <div class="moj-timeline__item">
             <div class="moj-timeline__header">
-              <h3 class="moj-timeline__title">Organisation enrolled</h3>
+              <h3 class="moj-timeline__title">{{ neutralIcon | safe }} Organisation enrolled</h3>
             </div>
             <p class="moj-timeline__date">
-              <time datetime="2025-10-01T10:00:00.000Z">1 October 2025 at 10:00</time>
+              <time datetime="2024-10-01T10:00:00.000Z">1 October 2024 at 10:00</time>
             </p>
             <div class="moj-timeline__description">
-              <p class="govuk-body">Organisation enrolled in pEPR as compliance scheme.</p>
+              <p class="govuk-body">Account created and enrolled in pEPR as {{ org.typeLabel | lower }}.</p>
             </div>
           </div>
+
         </div>
 
       {% endif %}
