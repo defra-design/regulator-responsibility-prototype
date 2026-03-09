@@ -15,7 +15,6 @@ const { loadSubmissions } = require('../../data/data-loader')
 const { buildTaskList, groupTasksByOrg } = require('../../lib/case-management')
 const { filterTasksForTeam } = require('../../lib/rbac')
 const { allocationKey, getAllocation, getMemberIdForUser, getMemberWorkload, setAllocation, removeAllocation, initSeedAllocations } = require('../../lib/allocation')
-const teamConfig = require('../../data/team-config.json')
 const previousSubmissionsData = require('../../data/previous-submissions.json')
 const notesData = require('../../data/notes.json')
 const { getCompanyProfile, getCompanyOfficers } = require('../../lib/companies-house')
@@ -315,32 +314,24 @@ function registerDashboardRoutes (router) {
     var rawKeys = req.body['task-key']
     var currentUser = res.locals.currentUser
     if (!rawKeys || !currentUser || !currentUser.memberId) {
-      return res.redirect('/v2/dashboard')
+      // No tasks selected or no user — redirect back to unallocated view
+      return res.redirect('/v2/dashboard?view=unallocated')
     }
 
     // Normalise to array (single checkbox sends string, multiple sends array)
     var taskKeys = Array.isArray(rawKeys) ? rawKeys : [rawKeys]
 
-    // Check cap
-    var maxAllocation = (req.session.data && req.session.data['v2-max-allocation']) || teamConfig.defaultMaxAllocation
-    var allocations = req.session.data['v2-allocations'] || {}
-    var currentCount = 0
-    var keys = Object.keys(allocations)
-    for (var i = 0; i < keys.length; i++) {
-      if (allocations[keys[i]] === currentUser.memberId) {
-        currentCount++
-      }
+    // Ensure allocations map exists
+    if (!req.session.data['v2-allocations']) {
+      req.session.data['v2-allocations'] = {}
     }
 
-    // Assign as many as the cap allows
-    var assigned = 0
+    // Assign all selected tasks
     for (var j = 0; j < taskKeys.length; j++) {
-      if (currentCount + assigned >= maxAllocation) break
       setAllocation(req.session.data, taskKeys[j], currentUser.memberId)
-      assigned++
     }
 
-    if (assigned > 0) {
+    if (taskKeys.length > 0) {
       req.session.data['v2-self-assign-success'] = true
     }
 
@@ -360,7 +351,8 @@ function registerDashboardRoutes (router) {
         res.redirect('/v2/organisation?orgId=' + fromOrg)
       }
     } else {
-      res.redirect('/v2/dashboard')
+      // Redirect to allocated view to show the newly assigned tasks
+      res.redirect('/v2/dashboard?view=allocated')
     }
   })
 
