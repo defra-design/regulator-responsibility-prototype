@@ -111,12 +111,34 @@
       {# ============================================ #}
       {% if currentUser and currentUser.role == 'caseworker' %}
 
-        {# Allocated tasks section #}
-        <h2 class="govuk-heading-l govuk-!-margin-top-4">Allocated tasks</h2>
+        {# Sub-navigation #}
+        <nav class="moj-sub-navigation govuk-!-margin-top-4 govuk-!-margin-bottom-6" aria-label="Task views">
+          <ul class="moj-sub-navigation__list">
+            <li class="moj-sub-navigation__item">
+              <a class="moj-sub-navigation__link govuk-link govuk-link--no-visited-state"
+                {% if activeView == 'allocated' %}aria-current="page"{% endif %}
+                href="/v2/dashboard?view=allocated">
+                My tasks ({{ myTasks | length }})
+              </a>
+            </li>
+            <li class="moj-sub-navigation__item">
+              <a class="moj-sub-navigation__link govuk-link govuk-link--no-visited-state"
+                {% if activeView == 'unallocated' %}aria-current="page"{% endif %}
+                href="/v2/dashboard?view=unallocated">
+                Unallocated tasks ({{ unallocatedTasks | length }})
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        {% if activeView == 'allocated' %}
+
+        {# My tasks section #}
+        <h2 class="govuk-heading-l">My tasks</h2>
 
         {% if myTasks | length == 0 %}
           {{ govukInsetText({
-            text: "You have no tasks allocated. You can assign tasks to yourself from the unallocated list below."
+            text: "You have no tasks allocated. You can assign tasks to yourself from the unallocated tasks view."
           }) }}
         {% else %}
           {%- set typeOrder = ['registration', 'packaging-data', 'approved-person', 'org-details'] -%}
@@ -180,7 +202,7 @@
             {% else %}
               {# Tabbed layout for my tasks #}
               <div class="govuk-tabs" data-module="govuk-tabs">
-                <h2 class="govuk-tabs__title">Allocated tasks</h2>
+                <h2 class="govuk-tabs__title">My tasks</h2>
                 <ul class="govuk-tabs__list">
                   {% for tab in myActiveTabs %}
                     <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
@@ -351,8 +373,12 @@
           {% endif %}
         {% endif %}
 
+        {% endif %}{# end activeView == 'allocated' #}
+
+        {% if activeView == 'unallocated' %}
+
         {# Unallocated tasks section #}
-        <h2 class="govuk-heading-l govuk-!-margin-top-9">Unallocated tasks ({{ unallocatedTasks | length }})</h2>
+        <h2 class="govuk-heading-l">Unallocated tasks</h2>
 
         {% if unallocatedTasks | length == 0 %}
           {{ govukInsetText({
@@ -421,7 +447,9 @@
               classes: "govuk-body-s"
             }) }}
           {% endif %}
+
         {% endif %}
+        {% endif %}{# end activeView == 'unallocated' #}
 
       {% else %}
 

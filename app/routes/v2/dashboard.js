@@ -253,6 +253,9 @@ function registerDashboardRoutes (router) {
       delete req.session.data['v2-unassign-success']
     }
 
+    // Active view for caseworker sub-navigation (allocated or unallocated)
+    var activeView = req.query.view || 'allocated'
+
     // Search functionality
     const searchTerm = (req.query.search || '').trim()
     var searchResults = null
@@ -299,7 +302,8 @@ function registerDashboardRoutes (router) {
       myTypeCounts: myTypeCounts,
       queriedTasks: myQueriedTasks,
       selfAssignBanner: selfAssignBanner,
-      unassignBanner: unassignBanner
+      unassignBanner: unassignBanner,
+      activeView: activeView
     })
   })
 
