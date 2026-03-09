@@ -336,7 +336,7 @@ function registerDashboardRoutes (router) {
     var fromOrg = req.body['from-org']
     if (fromOrg) {
       var fromPage = req.body['from-page']
-      var validVariants = ['organisation--v2', 'organisation--tabbed_experiment', 'organisation--sub-navigation_experiment']
+      var validVariants = ['organisation--v2', 'organisation--tabbed_experiment']
       if (fromPage && validVariants.indexOf(fromPage) !== -1) {
         res.redirect('/v2/' + fromPage + '?orgId=' + fromOrg)
       } else {
@@ -372,7 +372,7 @@ function registerDashboardRoutes (router) {
 
     // Validate from-page against allowlist
     var fromPage = req.query['from-page']
-    var validVariants = ['organisation--v2', 'organisation--tabbed_experiment', 'organisation--sub-navigation_experiment']
+    var validVariants = ['organisation--v2', 'organisation--tabbed_experiment']
     if (fromPage && validVariants.indexOf(fromPage) === -1) {
       fromPage = null
     }
@@ -443,7 +443,7 @@ function registerDashboardRoutes (router) {
 
     // Validate from-page against allowlist
     var fromPage = req.body['from-page']
-    var validVariants = ['organisation--v2', 'organisation--tabbed_experiment', 'organisation--sub-navigation_experiment']
+    var validVariants = ['organisation--v2', 'organisation--tabbed_experiment']
     if (fromPage && validVariants.indexOf(fromPage) === -1) {
       fromPage = null
     }
@@ -463,9 +463,9 @@ function registerDashboardRoutes (router) {
   // Organisation view route
   // ------------------------------------------
 
-  router.get(['/organisation', '/organisation--v2', '/organisation--tabbed_experiment', '/organisation--sub-navigation_experiment'], async function (req, res) {
+  router.get(['/organisation', '/organisation--v2', '/organisation--tabbed_experiment', '/organisation-OLD'], async function (req, res) {
     const orgId = req.query.orgId || '123456'
-    if (!req.query.orgId && req.path.indexOf('_experiment') === -1) return res.redirect('/v2/dashboard')
+    if (!req.query.orgId && req.path.indexOf('_experiment') === -1 && req.path.indexOf('organisation-OLD') === -1) return res.redirect('/v2/dashboard')
 
     const submissions = loadSubmissions('v2')
     const tasks = buildTaskList(submissions)
@@ -740,8 +740,8 @@ function registerDashboardRoutes (router) {
 
     var template = 'v2/organisation'
     if (req.path.indexOf('organisation--tabbed_experiment') !== -1) template = 'v2/organisation--tabbed_experiment'
-    else if (req.path.indexOf('organisation--sub-navigation_experiment') !== -1) template = 'v2/organisation--sub-navigation_experiment'
     else if (req.path.indexOf('organisation--v2') !== -1) template = 'v2/organisation--v2'
+    else if (req.path.indexOf('organisation-OLD') !== -1) template = 'v2/organisation-OLD'
 
     res.render(template, {
       org: org,

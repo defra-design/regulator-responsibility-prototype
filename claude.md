@@ -831,7 +831,7 @@ Extract repeated section content into `includes/` files to avoid duplicating log
 
 | Page | Variants | Purpose |
 |------|----------|---------|
-| Organisation | `--tabbed`, `--sidenav` | Exploring layouts for complete org snapshot (tasks, payments, submissions, roles, obligations, activity) |
+| Organisation | `--tabbed_experiment`, `--v2` | Sub-navigation layout was chosen and promoted to the main `organisation.njk`. Original long-page design archived to `archive/organisation.html`. |
 
 ### When to create variants vs iterate
 

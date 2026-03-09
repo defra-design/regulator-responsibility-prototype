@@ -47,7 +47,7 @@ function registerNotesRoutes (router) {
     delete req.session.data['note-send-to-producer']
     delete req.session.data['note-orgId']
 
-    res.redirect('/v2/organisation--sub-navigation_experiment?orgId=' + orgId + '&section=notes')
+    res.redirect('/v2/organisation?orgId=' + orgId + '&section=notes')
   })
 }
 
