@@ -21,7 +21,7 @@
 {% endfor %}
 
 {% if allMyTasks | length > 0 %}
-  <h3 class="govuk-heading-s">My tasks ({{ allMyTasks | length }})</h3>
+  <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Assigned to me ({{ allMyTasks | length }})</h3>
 
   {% set taskRows = [] %}
   {% for task in allMyTasks %}
@@ -50,26 +50,35 @@
       {% endif %}
     {% endset %}
 
-    {% set actionHtml %}
-      <a href="/v2/{{ task.taskType }}/details?ref={{ task.refNumber }}&from=org&orgId={{ org.orgId }}" class="govuk-link govuk-link--no-visited-state">Review</a>
+    {% set taskLinkHtml %}
+      <a href="/v2/{{ task.taskType }}/details?ref={{ task.refNumber }}&from=org&orgId={{ org.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ typeLabels[task.taskType] or task.taskType }}</a>
+    {% endset %}
+
+    {% set unassignHtml %}
+      <form method="post" action="/v2/unassign">
+        <input type="hidden" name="task-key" value="{{ task.refNumber }}:{{ task.taskType }}{% if task.personId %}:{{ task.personId }}{% endif %}">
+        <input type="hidden" name="org-id" value="{{ org.orgId }}">
+        <input type="hidden" name="from-page" value="{{ orgPageVariant or '' }}">
+        <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Unassign</button>
+      </form>
     {% endset %}
 
     {% set taskRows = (taskRows.push([
-      { text: typeLabels[task.taskType] or task.taskType },
+      { html: taskLinkHtml },
       { text: nameOrRef },
       { text: submittedText | trim },
-      { html: statusHtml, classes: "v2-status-column" },
-      { html: actionHtml, classes: "v2-action-column" }
+      { html: statusHtml },
+      { html: unassignHtml }
     ]), taskRows) %}
   {% endfor %}
 
   {{ govukTable({
     head: [
-      { text: "Type" },
-      { text: "Reference" },
-      { text: "Submitted" },
-      { text: "Status", classes: "v2-status-column" },
-      { text: "Action", classes: "v2-action-column" }
+      { text: "Task", classes: "v2-table-col-one-fifth" },
+      { text: "Reference", classes: "v2-table-col-one-fifth" },
+      { text: "Submitted", classes: "v2-table-col-one-fifth" },
+      { text: "Status", classes: "v2-table-col-one-fifth" },
+      { text: "Action", classes: "v2-table-col-one-fifth" }
     ],
     rows: taskRows,
     attributes: { "data-module": "moj-sortable-table" }
@@ -92,7 +101,7 @@
 {% endfor %}
 
 {% if allUnassigned | length > 0 %}
-  <h3 class="govuk-heading-s govuk-!-margin-top-6">Unallocated ({{ allUnassigned | length }})</h3>
+  <h3 class="govuk-heading-s govuk-!-margin-top-9 govuk-!-margin-bottom-2">Unallocated ({{ allUnassigned | length }})</h3>
 
   {% set unassignedRows = [] %}
   {% for uTask in allUnassigned %}
@@ -116,17 +125,21 @@
       {% endif %}
     {% endset %}
 
+    {% set uTaskLinkHtml %}
+      <a href="/v2/{{ uTask.taskType }}/details?ref={{ uTask.refNumber }}&from=org&orgId={{ org.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ typeLabels[uTask.taskType] or uTask.taskType }}</a>
+    {% endset %}
+
     {% set assignHtml %}
       <form method="post" action="/v2/self-assign">
         <input type="hidden" name="task-key" value="{{ uTask.refNumber }}:{{ uTask.taskType }}{% if uTask.personId %}:{{ uTask.personId }}{% endif %}">
         <input type="hidden" name="from-org" value="{{ org.orgId }}">
         <input type="hidden" name="from-page" value="{{ orgPageVariant or '' }}">
-        <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Self-assign</button>
+        <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Assign to me</button>
       </form>
     {% endset %}
 
     {% set unassignedRows = (unassignedRows.push([
-      { text: typeLabels[uTask.taskType] or uTask.taskType },
+      { html: uTaskLinkHtml },
       { text: nameOrRef },
       { text: uDateText | trim },
       { html: uStatusHtml, classes: "v2-status-column" },
@@ -136,12 +149,13 @@
 
   {{ govukTable({
     head: [
-      { text: "Type" },
-      { text: "Reference" },
-      { text: "Submitted" },
-      { text: "Status", classes: "v2-status-column" },
-      { text: "Action", classes: "v2-action-column" }
+      { text: "Task", classes: "v2-table-col-one-fifth" },
+      { text: "Reference", classes: "v2-table-col-one-fifth" },
+      { text: "Submitted", classes: "v2-table-col-one-fifth" },
+      { text: "Status", classes: "v2-table-col-one-fifth" },
+      { text: "Action", classes: "v2-table-col-one-fifth" }
     ],
-    rows: unassignedRows
+    rows: unassignedRows,
+    attributes: { "data-module": "moj-sortable-table" }
   }) }}
 {% endif %}
