@@ -74,6 +74,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 ### Pending Todos
 
 1. Explore organisation-level allocation model (ui) — investigate allocating all tasks for an org to one caseworker vs current individual task allocation
+2. Improve task grouping and priority visual design in org submissions view (ui) — better visual hierarchy for allocated vs unallocated tasks, priority indicators, summary strips
 
 ### Blockers/Concerns
 
