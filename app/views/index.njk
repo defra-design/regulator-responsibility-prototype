@@ -38,15 +38,20 @@
          ========================================================= #}
       {% if journeys and journeys.workstreams %}
         <div class="govuk-grid-row">
+          {% set cardColours = {
+            "compliance-schemes": "blue",
+            "direct-producers": "turquoise",
+            "enrolment": "purple"
+          } %}
           {% for workstream in journeys.workstreams %}
             <div class="govuk-grid-column-one-third">
-              <div class="index__card">
+              <div class="index__card index__card--{{ cardColours[workstream.key] or 'blue' }}">
                 <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ workstream.name }}</h3>
                 <p class="govuk-body-s govuk-!-margin-bottom-4">{{ workstream.description }}</p>
 
                 {% for scenario in journeys.scenarios %}
                   {{ govukButton({
-                    text: scenario.roleLabel,
+                    html: scenario.roleLabel + ' <svg class="index__card-button-icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 15 15" aria-hidden="true" focusable="false"><path d="M8.44 7.28l-5.63 6.2.98.9L10.57 7.3 3.8.22l-.98.9z" fill="currentColor"/></svg>',
                     href: "/v2/enter?team=" + workstream.key + "&role=" + scenario.role + "&allocated=" + scenario.allocated,
                     classes: "govuk-button--inverse govuk-!-margin-bottom-2 index__card-button"
                   }) }}
