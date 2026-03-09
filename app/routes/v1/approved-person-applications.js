@@ -95,9 +95,6 @@ function registerApprovedPersonApplicationsRoutes(router) {
     // FILTER 2: Application type (OR logic - show if matches any selected type)
     // If no types selected, show all types
     if (Array.isArray(applicationTypes) && applicationTypes.length > 0) {
-      console.log('=== FILTERING DEBUG ===');
-      console.log('Selected applicationTypes from filter:', applicationTypes);
-      
       filteredApplications = filteredApplications.filter(app => {
         // Convert display type to filter value
         // Data has: "Approved person" or "Delegated person"
@@ -108,18 +105,11 @@ function registerApprovedPersonApplicationsRoutes(router) {
         } else if (app.type === 'Delegated person') {
           appTypeValue = 'delegated-person';
         } else {
-          console.warn('Unknown app type:', app.type);
           appTypeValue = 'unknown';
         }
-        
-        const matches = applicationTypes.includes(appTypeValue);
-        console.log(`App: ${app.organisation} | Type: "${app.type}" | Converted: "${appTypeValue}" | Selected: [${applicationTypes}] | Match: ${matches}`);
-        
-        return matches;
+
+        return applicationTypes.includes(appTypeValue);
       });
-      
-      console.log('Filtered count:', filteredApplications.length);
-      console.log('=== END DEBUG ===');
     }
     
     // Store filtered results in session data so it's accessible in the template

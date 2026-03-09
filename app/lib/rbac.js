@@ -36,19 +36,19 @@ function filterTasksForTeam (tasks, team) {
 
   return tasks.filter(function (task) {
     // Task type must be in the team's allowed list
-    if (allowedTaskTypes.indexOf(task.taskType) === -1) return false
+    if (!allowedTaskTypes.includes(task.taskType)) return false
 
     // For enrolment team, no org type filter needed
     if (config.orgTypeFilter === null) return true
 
     // For compliance-schemes: typeLabel must start with "Compliance scheme"
     if (config.orgTypeFilter === 'compliance-scheme') {
-      return task.typeLabel && task.typeLabel.indexOf('Compliance scheme') === 0
+      return task.typeLabel && task.typeLabel.startsWith('Compliance scheme')
     }
 
     // For direct-producers: typeLabel must NOT start with "Compliance scheme"
     if (config.orgTypeFilter === 'producer') {
-      return !task.typeLabel || task.typeLabel.indexOf('Compliance scheme') !== 0
+      return !task.typeLabel || !task.typeLabel.startsWith('Compliance scheme')
     }
 
     return true
@@ -73,16 +73,9 @@ function attachCurrentUser (req, res, next) {
     var roleLabel = teamConfig.roleLabels[role] || role
 
     // Look up the first member matching this role in the team
-    var userName = 'Unknown User'
-    if (config && config.members && config.members[role] && config.members[role].length > 0) {
-      userName = config.members[role][0].name
-    }
-
-    // Look up member ID for allocation
-    var memberId = null
-    if (config && config.members && config.members[role] && config.members[role].length > 0) {
-      memberId = config.members[role][0].id
-    }
+    var member = (config && config.members && config.members[role] && config.members[role][0]) || null
+    var userName = member ? member.name : 'Unknown User'
+    var memberId = member ? member.id : null
 
     res.locals.currentUser = {
       team: team,

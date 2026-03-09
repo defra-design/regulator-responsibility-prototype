@@ -47,29 +47,6 @@ function registerPackagingDataRoutes(router) {
     const submissionYear = ensureArray(req.session.data['submission-year']);
     const submissionPeriod = ensureArray(req.session.data['submission-period']);
     
-    // Debug logging
-    console.log('=== PACKAGING DATA FILTER DEBUG ===');
-    console.log('Raw session data:', JSON.stringify({
-      'organisation-name': req.session.data['organisation-name'],
-      'organisation-type': req.session.data['organisation-type'],
-      'submission-status': req.session.data['submission-status'],
-      'submission-year': req.session.data['submission-year'],
-      'submission-period': req.session.data['submission-period']
-    }, null, 2));
-    console.log('Parsed filters:', {
-      organisationName,
-      organisationType: Array.isArray(organisationType) ? organisationType : [organisationType],
-      submissionStatus: Array.isArray(submissionStatus) ? submissionStatus : [submissionStatus],
-      submissionYear: Array.isArray(submissionYear) ? submissionYear : [submissionYear],
-      submissionPeriod: Array.isArray(submissionPeriod) ? submissionPeriod : [submissionPeriod]
-    });
-    console.log('Total submissions:', allSubmissions.length);
-    console.log('Sample submission statuses:', allSubmissions.slice(0, 5).map(s => ({
-      orgName: s.orgName,
-      packagingStatus: s.packagingStatus,
-      status: s.status
-    })));
-    
     // Apply filters
     let filteredSubmissions = allSubmissions.filter(submission => {
       // Organisation name filter (case-insensitive partial match)
@@ -117,9 +94,6 @@ function registerPackagingDataRoutes(router) {
       
       return true;
     });
-    
-    console.log('Filtered submissions count:', filteredSubmissions.length);
-    console.log('=== END DEBUG ===\n');
     
     // Sort submissions: pending items first, then by date (newest first)
     filteredSubmissions.sort((a, b) => {
