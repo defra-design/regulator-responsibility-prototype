@@ -81,6 +81,25 @@
       {% endif %}
 
       {# =========================================================
+         ARCHIVED PAGES
+         ========================================================= #}
+      {% if archivedPages and archivedPages | length > 0 %}
+        {% set archivedHtml %}
+          <ul class="govuk-list govuk-list--bullet">
+            {% for page in archivedPages %}
+              <li>
+                <a href="/{{ page.url }}" class="govuk-link">{{ page.name }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endset %}
+        {{ govukDetails({
+          summaryText: "View archived pages",
+          html: archivedHtml
+        }) }}
+      {% endif %}
+
+      {# =========================================================
          PREVIOUS VERSIONS ACCORDION
          ========================================================= #}
       {% if hasPreviousVersions %}

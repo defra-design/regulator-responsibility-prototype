@@ -1,6 +1,7 @@
 const govukPrototypeKit = require("govuk-prototype-kit");
 const router = govukPrototypeKit.requests.setupRouter("/v2");
 
+const path = require('path')
 const { registerRoleSelectRoutes } = require('./role-select')
 const { attachCurrentUser, requireRole } = require('../../lib/rbac')
 const { registerDashboardRoutes } = require('./dashboard')
@@ -8,6 +9,12 @@ const { registerActionRoutes } = require('./actions')
 const { registerManagementRoutes } = require('./management')
 const { registerNotesRoutes } = require('./notes')
 const journeys = require('../../data/journeys.json')
+
+// Serve archive pages as static HTML (before auth middleware)
+router.get('/archive/:page', function (req, res) {
+  var filePath = path.join(__dirname, '..', '..', 'views', 'v2', 'archive', req.params.page + '.html')
+  res.sendFile(filePath)
+})
 
 // Register role-select routes BEFORE middleware (so the page is accessible without a role)
 registerRoleSelectRoutes(router)

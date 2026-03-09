@@ -141,7 +141,8 @@ function getPageList(versionPath) {
       // Skip special folders that aren't pages
       // - includes: Contains reusable template components
       // - layouts: Contains base page layouts
-      if (item === 'includes' || item === 'layouts') {
+      // - archive: Contains retired experiment/variant files
+      if (item === 'includes' || item === 'layouts' || item === 'archive') {
         return;
       }
       
@@ -249,7 +250,7 @@ function getPageList(versionPath) {
  * Route: GET /
  * Template: views/index.njk
  */
-router.get(['/', '/index--cards', '/index--tabs', '/index--accordion'], function (req, res) {
+router.get('/', function (req, res) {
   // ============================================
   // STEP 1: Load version metadata from config.json
   // ============================================
@@ -424,20 +425,46 @@ router.get(['/', '/index--cards', '/index--tabs', '/index--accordion'], function
   }
 
   // ============================================
-  // STEP 6: Render the index template
+  // STEP 6: Scan archive folders for retired pages
   // ============================================
-  // Detect variant template from path
-  var template = 'index';
-  if (req.path.indexOf('index--cards') !== -1) template = 'index--cards';
-  else if (req.path.indexOf('index--tabs') !== -1) template = 'index--tabs';
-  else if (req.path.indexOf('index--accordion') !== -1) template = 'index--accordion';
+  const archivedPages = [];
+  if (currentVersion) {
+    const archivePath = path.join(__dirname, 'views', currentVersion.path, 'archive');
+    try {
+      const archiveFiles = fs.readdirSync(archivePath);
+      archiveFiles.forEach(function (file) {
+        if (file.endsWith('.njk') || file.endsWith('.html')) {
+          const pageName = file.replace('.njk', '').replace('.html', '');
+          var archived = { url: currentVersion.path + '/archive/' + pageName, name: cleanPageName(pageName) };
+          // Try to extract description from comment block
+          try {
+            var content = fs.readFileSync(path.join(archivePath, file), 'utf8');
+            var commentMatch = content.match(/\{#([\s\S]*?)#\}/);
+            if (commentMatch) {
+              var variantMatch = commentMatch[1].match(/Design variant:\s*(.+)/);
+              if (variantMatch) archived.name = variantMatch[1].trim();
+            }
+          } catch (err) {
+            // File not readable — use defaults
+          }
+          archivedPages.push(archived);
+        }
+      });
+    } catch (err) {
+      // No archive folder — that's fine
+    }
+  }
 
-  res.render(template, {
+  // ============================================
+  // STEP 7: Render the index template
+  // ============================================
+  res.render('index', {
     currentVersion: currentVersion,
     accordionItems: accordionItems,
     hasPreviousVersions: previousVersions.length > 0,
     journeys: journeys,
-    experiments: experiments
+    experiments: experiments,
+    archivedPages: archivedPages
   });
 });
 
