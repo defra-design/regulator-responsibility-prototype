@@ -19,6 +19,7 @@ const path = require('path');
 const { marked } = require('marked');
 const { getVersionDate } = require('./utils/date-utils');
 const config = require('./config.json');
+const journeys = require('./data/journeys.json');
 
 // ============================================
 // HELPER FUNCTIONS - PAGE IDENTIFICATION
@@ -248,7 +249,7 @@ function getPageList(versionPath) {
  * Route: GET /
  * Template: views/index.njk
  */
-router.get('/', function (req, res) {
+router.get(['/', '/index--cards', '/index--tabs', '/index--accordion'], function (req, res) {
   // ============================================
   // STEP 1: Load version metadata from config.json
   // ============================================
@@ -382,13 +383,61 @@ router.get('/', function (req, res) {
   });
   
   // ============================================
-  // STEP 5: Render the index template
+  // STEP 5: Parse experiment files for descriptions
   // ============================================
-  // Pass all the prepared data to the index template
-  res.render('index', {
-    currentVersion: currentVersion,        // Most recent version (for tabs display)
-    accordionItems: accordionItems,        // Previous versions (for accordion)
-    hasPreviousVersions: previousVersions.length > 0  // Whether to show accordion
+  const experiments = [];
+  if (currentVersion) {
+    const experimentPages = [
+      ...(currentVersion.pages.root.experimental || []),
+    ];
+    // Also gather section experiments
+    Object.values(currentVersion.pages.sections || {}).forEach(function (sectionPages) {
+      if (sectionPages.experimental) {
+        sectionPages.experimental.forEach(function (p) { experimentPages.push(p); });
+      }
+    });
+
+    experimentPages.forEach(function (page) {
+      // Try to read the file and extract comment block
+      var experiment = { url: page.url, name: page.name, description: '', rationale: '', tradeoffs: [] };
+      try {
+        var filePath = path.join(__dirname, 'views', page.url + '.njk');
+        var content = fs.readFileSync(filePath, 'utf8');
+        var commentMatch = content.match(/\{#([\s\S]*?)#\}/);
+        if (commentMatch) {
+          var block = commentMatch[1];
+          // Extract variant name
+          var variantMatch = block.match(/Design variant:\s*(.+)/);
+          if (variantMatch) experiment.name = variantMatch[1].trim();
+          // Extract rationale
+          var rationaleMatch = block.match(/Exploration rationale:\s*([\s\S]*?)(?=Trade-offs:|$)/);
+          if (rationaleMatch) experiment.rationale = rationaleMatch[1].trim();
+          // Extract trade-offs
+          var tradeoffMatches = block.match(/[+-]\s+.+/g);
+          if (tradeoffMatches) experiment.tradeoffs = tradeoffMatches.map(function (t) { return t.trim(); });
+        }
+      } catch (err) {
+        // File not readable — use defaults
+      }
+      experiments.push(experiment);
+    });
+  }
+
+  // ============================================
+  // STEP 6: Render the index template
+  // ============================================
+  // Detect variant template from path
+  var template = 'index';
+  if (req.path.indexOf('index--cards') !== -1) template = 'index--cards';
+  else if (req.path.indexOf('index--tabs') !== -1) template = 'index--tabs';
+  else if (req.path.indexOf('index--accordion') !== -1) template = 'index--accordion';
+
+  res.render(template, {
+    currentVersion: currentVersion,
+    accordionItems: accordionItems,
+    hasPreviousVersions: previousVersions.length > 0,
+    journeys: journeys,
+    experiments: experiments
   });
 });
 

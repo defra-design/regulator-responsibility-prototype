@@ -711,8 +711,55 @@ After completing work that touches relevant files, proactively run the appropria
 - **design-reviewer** — Run after creating or modifying `.njk` template files. Checks GOV.UK Design System compliance, accessibility, component usage, and project conventions.
 - **data-auditor** — Run after modifying JSON data files (`submissions.json`, `team-config.json`, etc.) or adding new submission records. Checks structural consistency, required fields, and format correctness.
 - **route-checker** — Run after adding or modifying Express route files in `app/routes/`. Checks POST/redirect pattern, session management, separation of concerns, and cleanup routes.
+- **qa-reviewer** — Run after completing a set of feature implementations. Verifies requirements, tests cross-feature integration, and fixes bugs. Uses sonnet for deeper analysis.
+- **doc-reviewer** — Run after an implementation + QA cycle. Verifies CLAUDE.md, REQUIREMENTS.md, and memory files match the actual codebase. Uses sonnet.
 
-These agents live in `.claude/agents/` and use the `haiku` model for fast, cheap audits. Spawn them in the background where possible so they don't block ongoing work.
+The audit agents (design-reviewer, data-auditor, route-checker) live in `.claude/agents/` and use the `haiku` model for fast, cheap audits. Spawn them in the background where possible so they don't block ongoing work. The qa-reviewer and doc-reviewer use `sonnet` for deeper analysis and should run sequentially as part of the pipeline.
+
+---
+
+## Development workflow — agent team pipeline
+
+When implementing new features, use a structured pipeline of specialized sub-agents that research, build, test, and document in sequence.
+
+### 1. Requirements first
+
+Before any code is written, document the features as numbered requirements in a REQUIREMENTS.md. Each requirement gets a unique ID (e.g., FR-01, VA-07) for traceability. Ask clarifying questions until you have a complete picture.
+
+### 2. Parallel implementation agents
+
+Launch one agent per independent feature. Each agent:
+- Reads the existing codebase to understand conventions
+- Implements its feature end-to-end (shared logic + platform UI)
+- Verifies its own build compiles
+
+Features that touch different files can run in parallel. If agents touch shared files, a post-merge build verification is required.
+
+### 3. QA agent (`qa-reviewer`)
+
+After all implementation agents complete, spawn the **qa-reviewer** agent. It:
+- Reads every modified file
+- Walks through each requirement checking correctness
+- Tests edge cases and cross-feature integration (e.g., Feature A + Feature B interacting)
+- Reports PASS/FAIL/WARNING with file:line references
+- Fixes any bugs it finds, then rebuilds to confirm
+
+This is where most integration bugs are caught — individual agents don't see how their work interacts with other agents' changes.
+
+### 4. Documentation review agent (`doc-reviewer`)
+
+After QA passes, spawn the **doc-reviewer** agent. It:
+- Reads all project docs (CLAUDE.md, REQUIREMENTS.md, memory files)
+- Reads the actual code to verify docs match implementation
+- Updates any outdated sections, adds missing information
+- Ensures future agents will have accurate context
+
+### Key principles
+
+- **CLAUDE.md** is the primary context file — it must always reflect the true state of the architecture, patterns, and conventions
+- **REQUIREMENTS.md** tracks what the app is supposed to do — updated when features are added or behaviour changes
+- **Memory files** (`.claude/projects/*/memory/MEMORY.md`) persist lessons learned, gotchas, and quick-reference notes across sessions
+- After any implementation + QA cycle, always run the documentation review pass to keep all three in sync
 
 ---
 
@@ -731,7 +778,7 @@ app/views/{version}/{page-name}--{variant-name}.njk
 Examples:
 - `organisation--tabbed.njk` — Tabbed workspace layout
 - `organisation--sidenav.njk` — Left sidebar navigation layout
-- `organisation--accordion.njk` — Accordion with sticky summary panel
+- `organisation--accordion.njk` — Accordion layout
 
 ### Variant file structure
 
@@ -784,7 +831,7 @@ Extract repeated section content into `includes/` files to avoid duplicating log
 
 | Page | Variants | Purpose |
 |------|----------|---------|
-| Organisation | `--tabbed`, `--sidenav`, `--accordion` | Exploring layouts for complete org snapshot (tasks, payments, submissions, roles, obligations, activity) |
+| Organisation | `--tabbed`, `--sidenav` | Exploring layouts for complete org snapshot (tasks, payments, submissions, roles, obligations, activity) |
 
 ### When to create variants vs iterate
 

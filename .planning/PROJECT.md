@@ -29,13 +29,13 @@ Regulators can see everything they need to do, in priority order, and complete t
 
 ### Active
 
-<!-- v1.1 — Companies House Validation -->
+<!-- v1.1 — Companies House Validation — COMPLETE -->
 
-- [ ] Automated Companies House validation for approved/delegated person reviews
-- [ ] Automated Companies House validation for add person requests
-- [ ] Match confirmation UI (simple success message with expandable details)
-- [ ] Mismatch warning UI (warning banner with side-by-side comparison)
-- [ ] Company registration number added to submission data for reliable lookup
+- [x] Automated Companies House validation for approved/delegated person reviews
+- [x] Automated Companies House validation for add person requests
+- [x] Match confirmation UI (simple success message with expandable details)
+- [x] Mismatch warning UI (warning banner with side-by-side comparison)
+- [x] Company registration number added to submission data for reliable lookup
 
 ### Out of Scope
 
@@ -81,9 +81,12 @@ Regulators can see everything they need to do, in priority order, and complete t
 | Single org page (not tabbed) | Users want to see everything for an org at once without switching tabs | ✓ Good |
 | Simplify detail pages | Too many clicks in v1 to complete a task — reduce steps | ✓ Good |
 | New v2 version folder | Keep experimental work separate from validated v1 prototype | ✓ Good |
-| Real Companies House API | Free public API, more realistic than stubbed data for user research | — Pending |
-| Company number for lookup | More reliable than name search — exact match on company number | — Pending |
-| Flag mismatches, don't auto-reject | Regulator retains decision authority — automation supports, doesn't replace | — Pending |
+| Real Companies House API | Free public API, more realistic than stubbed data for user research | ✓ Good |
+| Company number for lookup | More reliable than name search — exact match on company number | ✓ Good |
+| Flag mismatches, don't auto-reject | Regulator retains decision authority — automation supports, doesn't replace | ✓ Good |
+| Mock mode when no API key | Prototype works without CH API setup — auto-activates when key absent | ✓ Good |
+| Design exploration variants | Test different org page layouts (tabs, sidenav, accordion) side by side | — In progress |
+| Notes feature | Case notes for audit trail during review workflow | ✓ Good |
 
 ---
-*Last updated: 2026-02-27 after milestone v1.1 started*
+*Last updated: 2026-03-08 — v1.1 milestone complete, post-milestone iteration*

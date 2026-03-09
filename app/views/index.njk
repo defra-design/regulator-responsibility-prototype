@@ -1,13 +1,17 @@
 {% extends "layouts/main.html" %}
-{% from "govuk/components/tabs/macro.njk" import govukTabs %}
+
+{% block pageTitle %}
+  {{ serviceName }} prototype
+{% endblock %}
 
 {% block beforeContent %}
   {{ govukPhaseBanner({
-      tag: {
+    tag: {
       html: "Prototype",
-      classes: 'govuk-tag--green' 
-  },
-  text: 'This is used to test new ideas and get feedback from users.'
+      classes: "govuk-tag--green"
+    },
+    html: '<span>This is used to test new ideas and get feedback from users.</span> <a class="govuk-link index__clear-data" href="/manage-prototype/clear-data">Clear session data</a>',
+    classes: "index__phase-banner"
   }) }}
 {% endblock %}
 
@@ -15,111 +19,80 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-xl">{{ serviceName }} prototype</h1>
-    </div>
-  </div>
- 
-      
-      <div class="index__container">
-        <h2 class="govuk-heading-m">
-            {{ currentVersion.name }}
-        </h2>
 
-        {{ govukButton({
-          text: "View prototype",
-          href: currentVersion.startPage,
-          isStartButton: false
-        }) }}
-        
+      {# =========================================================
+         VERSION HEADER
+         ========================================================= #}
+      {% if currentVersion %}
+        <h2 class="govuk-heading-l">{{ currentVersion.name }}</h2>
         {% if currentVersion.description %}
-          <p class="govuk-body-s">{{ currentVersion.description }}</p>
+          <p class="govuk-body govuk-!-margin-bottom-1">{{ currentVersion.description }}</p>
         {% endif %}
-
         {% if currentVersion.date %}
-          <p class="govuk-body-s">Last updated: {{ currentVersion.date }}</p>
+          <p class="govuk-body-s govuk-!-font-weight-bold ">Last updated: {{ currentVersion.date }}</p>
         {% endif %}
+      {% endif %}
 
-        <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
-        
-        {# Tabs for stable and experimental pages #}
-        {% set stablePagesHtml %}
-          <h3 class="govuk-heading-s govuk-!-margin-top-4">Pages in this version:</h3>
-          <ul class="govuk-list govuk-list--bullet">
-            {# Root level stable pages #}
-            {% for page in currentVersion.pages.root.stable %}
-              <li><a href="{{ page.url }}" class="govuk-link">{{ page.name }}</a></li>
-            {% endfor %}
-            
-            {# Section stable pages #}
-            {% for sectionName, sectionPages in currentVersion.pages.sections %}
-              {% if sectionPages.stable | length > 0 %}
-                <li>
-                  {{ sectionName }}:
-                  <ul class="govuk-list govuk-list--bullet">
-                    {% for page in sectionPages.stable %}
-                      <li><a href="{{ page.url }}" class="govuk-link">{{ page.name }}</a></li>
-                    {% endfor %}
-                  </ul>
-                </li>
-              {% endif %}
-            {% endfor %}
-          </ul>
-        {% endset %}
-        
-        {% set experimentalPagesHtml %}
-          <h3 class="govuk-heading-s govuk-!-margin-top-4">Pages in this version:</h3>
-          <ul class="govuk-list govuk-list--bullet">
-            {# Root level experimental pages #}
-            {% for page in currentVersion.pages.root.experimental %}
-              <li><a href="{{ page.url }}" class="govuk-link">{{ page.name }}</a></li>
-            {% endfor %}
-            
-            {# Section experimental pages #}
-            {% for sectionName, sectionPages in currentVersion.pages.sections %}
-              {% if sectionPages.experimental | length > 0 %}
-                <li>
-                  {{ sectionName }}:
-                  <ul class="govuk-list govuk-list--bullet">
-                    {% for page in sectionPages.experimental %}
-                      <li><a href="{{ page.url }}" class="govuk-link">{{ page.name }}</a></li>
-                    {% endfor %}
-                  </ul>
-                </li>
-              {% endif %}
+      {# =========================================================
+         WORKSTREAM CARDS — 3-column grid with buttons
+         ========================================================= #}
+      {% if journeys and journeys.workstreams %}
+        <div class="govuk-grid-row">
+          {% for workstream in journeys.workstreams %}
+            <div class="govuk-grid-column-one-third">
+              <div class="index__card">
+                <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ workstream.name }}</h3>
+                <p class="govuk-body-s govuk-!-margin-bottom-4">{{ workstream.description }}</p>
+
+                {% for scenario in journeys.scenarios %}
+                  {{ govukButton({
+                    text: scenario.roleLabel,
+                    href: "/v2/enter?team=" + workstream.key + "&role=" + scenario.role + "&allocated=" + scenario.allocated,
+                    classes: "govuk-button--inverse govuk-!-margin-bottom-2 index__card-button"
+                  }) }}
+                {% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {# =========================================================
+         DESIGN EXPERIMENTS
+         ========================================================= #}
+      {% if experiments and experiments | length > 0 %}
+        <div class="index__container--experiments">
+          <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Design experiments</h2>
+          <p class="govuk-body-s">Layout alternatives being tested — these affect all workstreams.</p>
+
+          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Organisation pages</h3>
+          <ul class="govuk-list govuk-list--spaced">
+            {% for experiment in experiments %}
+              <li>
+                <a href="/{{ experiment.url }}" class="govuk-link">{{ experiment.name }}</a>
+                {% if experiment.rationale %}
+                  <br>
+                  <span class="govuk-body-s">{{ experiment.rationale }}</span>
+                {% endif %}
+              </li>
             {% endfor %}
           </ul>
-        {% endset %}
-        
-        {{ govukTabs({
-          items: [
-            {
-              label: "Stable",
-              id: "stable",
-              panel: {
-                html: stablePagesHtml
-              }
-            },
-            {
-              label: "Experimental",
-              id: "experimental",
-              panel: {
-                html: experimentalPagesHtml
-              }
-            }
-          ]
-        }) }}
-      </div>
-      
-      {# Previous versions in accordion (without heading) #}
+        </div>
+      {% endif %}
+
+      {# =========================================================
+         PREVIOUS VERSIONS ACCORDION
+         ========================================================= #}
       {% if hasPreviousVersions %}
+        <h2 class="govuk-heading-l govuk-!-margin-top-9">Previous versions</h2>
         <div class="previous-versions-accordion">
           {{ govukAccordion({
             id: "previous-versions",
-            hideAllSectionsText: false,
             items: accordionItems
           }) }}
         </div>
       {% endif %}
- 
+
     </div>
   </div>
 {% endblock %}
@@ -151,7 +124,7 @@
 {% block pageScripts %}
 <script>
   // Hide the "Show all sections" controls on the accordion
-  document.addEventListener('DOMContentLoaded', function() {
+  document.addEventListener('DOMContentLoaded', function () {
     var accordionControls = document.querySelector('.govuk-accordion__controls');
     if (accordionControls) {
       accordionControls.style.display = 'none';

@@ -93,7 +93,7 @@ Plans:
 
 - [x] **Phase 7: API Client and Environment** - Companies House API client with auth, caching, error handling, and company number normalisation (2 plans) (completed 2026-02-27)
 - [x] **Phase 8: Validation Logic** - Name matching, role mapping, company status checks, and partial match detection as pure functions (completed 2026-02-27)
-- [ ] **Phase 9: Route Integration and Validation UI** - Wire validation into review workflow with match/mismatch/unavailable UI states
+- [x] **Phase 9: Route Integration and Validation UI** - Wire validation into review workflow with match/mismatch/unavailable UI states (completed 2026-03-01)
 
 ## Phase Details
 
@@ -141,8 +141,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 09-01-PLAN.md — Async route handler with CH validation, session caching, officer formatting + shared person-validation.njk include
-- [ ] 09-02-PLAN.md — Wire validation UI into organisation template + visual verification checkpoint
+- [x] 09-01-PLAN.md — Async route handler with CH validation, session caching, officer formatting + shared person-validation.njk include
+- [x] 09-02-PLAN.md — Wire validation UI into organisation template + visual verification checkpoint
 
 ### Phase 10: v1.0 Integration Fixes
 **Goal**: Two integration bugs identified by the v1.0 milestone audit are fixed: allocation seeding works on fresh sessions and action audit trail reflects the logged-in user
@@ -155,7 +155,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 10-01-PLAN.md — Wire initSeedAllocations on fresh session, pass currentUser to setActionFlags for actionedBy
+- [x] 10-01-PLAN.md — Wire initSeedAllocations on fresh session, pass currentUser to setActionFlags for actionedBy
 
 ## Progress
 
@@ -172,5 +172,5 @@ Phases execute in numeric order: 7 > 8 > 9 (Phase 10 is independent v1.0 gap clo
 | 6. RBAC | v1.0 | 2/2 | Complete | 2026-02-25 |
 | 7. API Client and Environment | v1.1 | 2/2 | Complete | 2026-02-27 |
 | 8. Validation Logic | v1.1 | 2/2 | Complete | 2026-02-27 |
-| 9. Route Integration and Validation UI | 1/2 | In Progress|  | - |
-| 10. v1.0 Integration Fixes | 1/1 | Complete    | 2026-02-27 | - |
+| 9. Route Integration and Validation UI | v1.1 | 2/2 | Complete | 2026-03-01 |
+| 10. v1.0 Integration Fixes | v1.0 | 1/1 | Complete | 2026-02-27 |

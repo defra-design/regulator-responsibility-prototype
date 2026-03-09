@@ -1,0 +1,199 @@
+{#
+  Design variant: Workstream tabs
+  ================================
+  Workstreams (direct producers, compliance schemes, enrolment) are presented as
+  tabs. Scenarios for each workstream are listed inside the relevant tab panel,
+  grouped by role (caseworker, team lead).
+
+  Exploration rationale: Tests whether surfacing the workstream choice as a top-level
+  tab navigation reduces the number of decisions a user has to make on the index page,
+  compared to a flat card or accordion layout. The hypothesis is that users who belong
+  to a single team will scan to their tab and ignore the rest, reducing cognitive load.
+
+  Trade-offs:
+  + Clearly separates three distinct workstreams into their own space
+  + Familiar tab pattern — no need to expand or scroll past irrelevant content
+  + All entry points one click away after tab selection
+  - Hides two-thirds of content by default — users unaware of other workstreams may not explore
+  - Three tabs is close to the usable limit; adding a fourth would be awkward
+  - Does not scale well if workstream count grows beyond four
+#}
+
+{% extends "layouts/main.html" %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      html: "Prototype",
+      classes: "govuk-tag--green"
+    },
+    text: "This is used to test new ideas and get feedback from users."
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">{{ serviceName }} prototype</h1>
+
+      {# Utility bar #}
+      <p class="govuk-body-s govuk-!-margin-bottom-6">
+        <a href="/v2/role-select" class="govuk-link govuk-link--no-visited-state">Change role or team</a>
+        <span aria-hidden="true" class="govuk-!-margin-left-2 govuk-!-margin-right-2">·</span>
+        <a href="/manage-prototype/clear-data" class="govuk-link govuk-link--no-visited-state">Clear session data</a>
+        <span aria-hidden="true" class="govuk-!-margin-left-2 govuk-!-margin-right-2">·</span>
+        <span class="govuk-body-s">View other designs:
+          <a href="/index--cards" class="govuk-link govuk-link--no-visited-state">Cards</a>
+          <span aria-hidden="true"> · </span>
+          <strong>Tabs (current)</strong>
+          <span aria-hidden="true"> · </span>
+          <a href="/index--accordion" class="govuk-link govuk-link--no-visited-state">Accordion</a>
+        </span>
+      </p>
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {# Version header #}
+      <h2 class="govuk-heading-m govuk-!-margin-bottom-1">{{ currentVersion.name }}</h2>
+      {% if currentVersion.description %}
+        <p class="govuk-body govuk-!-margin-bottom-6">{{ currentVersion.description }}</p>
+      {% endif %}
+
+      {# Workstream tabs — built manually because govukTabs does not support dynamic tab data reliably #}
+      <div class="govuk-tabs" data-module="govuk-tabs">
+        <h2 class="govuk-tabs__title">Workstreams</h2>
+
+        <ul class="govuk-tabs__list" role="tablist">
+          {% for workstream in journeys.workstreams %}
+            <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}" role="presentation">
+              <a class="govuk-tabs__tab" href="#{{ workstream.key }}" id="tab_{{ workstream.key }}" role="tab" aria-controls="{{ workstream.key }}"{% if loop.first %} aria-selected="true"{% else %} aria-selected="false" tabindex="-1"{% endif %}>
+                {{ workstream.name }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+
+        {% for workstream in journeys.workstreams %}
+          <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ workstream.key }}" role="tabpanel" aria-labelledby="tab_{{ workstream.key }}">
+
+            <h3 class="govuk-heading-m">{{ workstream.name }}</h3>
+            {% if workstream.description %}
+              <p class="govuk-body">{{ workstream.description }}</p>
+            {% endif %}
+
+            {# Caseworker scenarios #}
+            <h4 class="govuk-heading-s">Caseworker</h4>
+            <ul class="govuk-list govuk-list--spaced">
+              {% for scenario in journeys.scenarios %}
+                {% if scenario.role == "caseworker" %}
+                  <li>
+                    <a href="/v2/enter?team={{ workstream.key }}&role={{ scenario.role }}&allocated={{ scenario.allocated }}" class="govuk-link govuk-link--no-visited-state">{{ scenario.label }}</a>
+                    <br>
+                    <span class="govuk-hint govuk-!-margin-bottom-0">{{ scenario.description }}</span>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+
+            <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+
+            {# Team lead scenarios #}
+            <h4 class="govuk-heading-s">Team lead</h4>
+            <ul class="govuk-list govuk-list--spaced">
+              {% for scenario in journeys.scenarios %}
+                {% if scenario.role == "team-lead" %}
+                  <li>
+                    <a href="/v2/enter?team={{ workstream.key }}&role={{ scenario.role }}&allocated={{ scenario.allocated }}" class="govuk-link govuk-link--no-visited-state">{{ scenario.label }}</a>
+                    <br>
+                    <span class="govuk-hint govuk-!-margin-bottom-0">{{ scenario.description }}</span>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+
+          </div>
+        {% endfor %}
+
+      </div>
+
+    </div>
+  </div>
+
+  {# Design experiments — always visible, below tabs #}
+  {% if experiments and experiments.length %}
+    <div class="govuk-grid-row govuk-!-margin-top-6">
+      <div class="govuk-grid-column-two-thirds">
+        <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+        <h2 class="govuk-heading-m">Design experiments</h2>
+        <p class="govuk-body">Layout alternatives being tested — these affect all workstreams.</p>
+        <ul class="govuk-list govuk-list--spaced">
+          {% for experiment in experiments %}
+            <li>
+              <a href="/{{ experiment.url }}" class="govuk-link govuk-link--no-visited-state">{{ experiment.name }}</a>
+              {% if experiment.rationale %}
+                <br>
+                <span class="govuk-body-s">{{ experiment.rationale }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endif %}
+
+  {# Previous versions accordion #}
+  {% if hasPreviousVersions %}
+    <div class="govuk-grid-row govuk-!-margin-top-4">
+      <div class="govuk-grid-column-two-thirds">
+        <div class="previous-versions-accordion">
+          {{ govukAccordion({
+            id: "previous-versions",
+            hideAllSectionsText: false,
+            items: accordionItems
+          }) }}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+{% endblock %}
+
+{% block footer %}
+  <footer class="govuk-footer" role="contentinfo">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Support links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">
+                View documentation
+              </a>
+            </li>
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/manage-prototype/clear-data">
+                Clear session data
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  // Hide the "Show all sections" controls on the accordion
+  document.addEventListener('DOMContentLoaded', function() {
+    var accordionControls = document.querySelector('.govuk-accordion__controls');
+    if (accordionControls) {
+      accordionControls.style.display = 'none';
+    }
+  });
+</script>
+{% endblock %}
