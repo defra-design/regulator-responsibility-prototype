@@ -335,7 +335,13 @@ function registerDashboardRoutes (router) {
     // Redirect back to org page if self-assigned from there
     var fromOrg = req.body['from-org']
     if (fromOrg) {
-      res.redirect('/v2/organisation?orgId=' + fromOrg)
+      var fromPage = req.body['from-page']
+      var validVariants = ['organisation--v2', 'organisation--tabbed_experiment', 'organisation--sub-navigation_experiment', 'organisation--accordion_experiment']
+      if (fromPage && validVariants.indexOf(fromPage) !== -1) {
+        res.redirect('/v2/' + fromPage + '?orgId=' + fromOrg)
+      } else {
+        res.redirect('/v2/organisation?orgId=' + fromOrg)
+      }
     } else {
       res.redirect('/v2/dashboard')
     }
@@ -364,12 +370,23 @@ function registerDashboardRoutes (router) {
       return true
     })
 
-    if (!task) return res.redirect('/v2/organisation?orgId=' + orgId)
+    // Validate from-page against allowlist
+    var fromPage = req.query['from-page']
+    var validVariants = ['organisation--v2', 'organisation--tabbed_experiment', 'organisation--sub-navigation_experiment', 'organisation--accordion_experiment']
+    if (fromPage && validVariants.indexOf(fromPage) === -1) {
+      fromPage = null
+    }
+
+    if (!task) {
+      var taskRedirect = fromPage ? '/v2/' + fromPage + '?orgId=' + orgId : '/v2/organisation?orgId=' + orgId
+      return res.redirect(taskRedirect)
+    }
 
     // Verify task is allocated to current user
     var allocated = getAllocation(req.session.data, task)
     if (allocated !== currentUser.memberId) {
-      return res.redirect('/v2/organisation?orgId=' + orgId)
+      var allocRedirect = fromPage ? '/v2/' + fromPage + '?orgId=' + orgId : '/v2/organisation?orgId=' + orgId
+      return res.redirect(allocRedirect)
     }
 
     var taskKeyValue = allocationKey(task)
@@ -386,7 +403,8 @@ function registerDashboardRoutes (router) {
       taskKey: taskKeyValue,
       orgId: orgId,
       orgName: task.orgName,
-      taskTypeLabel: taskTypeLabels[taskType] || taskType
+      taskTypeLabel: taskTypeLabels[taskType] || taskType,
+      fromPage: fromPage || ''
     })
   })
 
@@ -423,8 +441,19 @@ function registerDashboardRoutes (router) {
 
     req.session.data['v2-unassign-success'] = true
 
+    // Validate from-page against allowlist
+    var fromPage = req.body['from-page']
+    var validVariants = ['organisation--v2', 'organisation--tabbed_experiment', 'organisation--sub-navigation_experiment', 'organisation--accordion_experiment']
+    if (fromPage && validVariants.indexOf(fromPage) === -1) {
+      fromPage = null
+    }
+
     if (remainingForOrg > 0) {
-      res.redirect('/v2/organisation?orgId=' + orgId)
+      if (fromPage) {
+        res.redirect('/v2/' + fromPage + '?orgId=' + orgId)
+      } else {
+        res.redirect('/v2/organisation?orgId=' + orgId)
+      }
     } else {
       res.redirect('/v2/dashboard')
     }

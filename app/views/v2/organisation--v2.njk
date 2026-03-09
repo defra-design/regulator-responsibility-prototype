@@ -317,7 +317,7 @@
                 {{ govukButton({
                   text: "Unassign",
                   classes: "govuk-button--secondary",
-                  href: "/v2/unassign?ref=" ~ task.refNumber ~ "&taskType=packaging-data&orgId=" ~ org.orgId
+                  href: "/v2/unassign?ref=" ~ task.refNumber ~ "&taskType=packaging-data&orgId=" ~ org.orgId ~ "&from-page=organisation--v2"
                 }) }}
               {% endif %}
             </div>
@@ -358,6 +358,7 @@
                 <form method="post" action="/v2/self-assign">
                   <input type="hidden" name="task-key" value="{{ uTask.refNumber }}:{{ uTask.taskType }}">
                   <input type="hidden" name="from-org" value="{{ org.orgId }}">
+                  <input type="hidden" name="from-page" value="organisation--v2">
                   <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Self-assign</button>
                 </form>
               {% endset %}
@@ -585,7 +586,7 @@
                 {{ govukButton({
                   text: "Unassign",
                   classes: "govuk-button--secondary",
-                  href: "/v2/unassign?ref=" ~ task.refNumber ~ "&taskType=" ~ taskTypeForAction ~ "&orgId=" ~ org.orgId
+                  href: "/v2/unassign?ref=" ~ task.refNumber ~ "&taskType=" ~ taskTypeForAction ~ "&orgId=" ~ org.orgId ~ "&from-page=organisation--v2"
                 }) }}
               {% endif %}
             </div>
@@ -638,6 +639,7 @@
                 <form method="post" action="/v2/self-assign">
                   <input type="hidden" name="task-key" value="{{ uTask.refNumber }}:{{ uTask.taskType }}">
                   <input type="hidden" name="from-org" value="{{ org.orgId }}">
+                  <input type="hidden" name="from-page" value="organisation--v2">
                   <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Self-assign</button>
                 </form>
               {% endset %}
@@ -826,7 +828,7 @@
                 {{ govukButton({
                   text: "Unassign",
                   classes: "govuk-button--secondary",
-                  href: "/v2/unassign?ref=" ~ task.refNumber ~ "&taskType=approved-person&orgId=" ~ org.orgId ~ "&personId=" ~ task.personId
+                  href: "/v2/unassign?ref=" ~ task.refNumber ~ "&taskType=approved-person&orgId=" ~ org.orgId ~ "&personId=" ~ task.personId ~ "&from-page=organisation--v2"
                 }) }}
               {% endif %}
             </div>
@@ -876,6 +878,7 @@
                 <form method="post" action="/v2/self-assign">
                   <input type="hidden" name="task-key" value="{{ uTask.refNumber }}:{{ uTask.taskType }}{% if uTask.personId %}:{{ uTask.personId }}{% endif %}">
                   <input type="hidden" name="from-org" value="{{ org.orgId }}">
+                  <input type="hidden" name="from-page" value="organisation--v2">
                   <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Self-assign</button>
                 </form>
               {% endset %}
