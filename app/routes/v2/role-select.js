@@ -28,6 +28,14 @@ function registerRoleSelectRoutes (router) {
   router.post('/role-select', function (req, res) {
     var role = req.session.data['v2-role']
 
+    // Clear allocations and related state when switching teams
+    // so stale assignments from a previous team don't bleed through
+    delete req.session.data['v2-allocations']
+    delete req.session.data['v2-proposed-allocations']
+    delete req.session.data['v2-allocation-success']
+    delete req.session.data['v2-self-assign-success']
+    delete req.session.data['v2-unassign-success']
+
     if (role === 'team-lead') {
       res.redirect('/v2/management')
     } else {

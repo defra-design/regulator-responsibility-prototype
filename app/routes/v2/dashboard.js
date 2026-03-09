@@ -332,6 +332,11 @@ function registerDashboardRoutes (router) {
     setAllocation(req.session.data, taskKeyValue, currentUser.memberId)
     req.session.data['v2-self-assign-success'] = true
 
+    // Clear auto-stored form fields to prevent session pollution
+    delete req.session.data['task-key']
+    delete req.session.data['from-org']
+    delete req.session.data['from-page']
+
     // Redirect back to org page if self-assigned from there
     var fromOrg = req.body['from-org']
     if (fromOrg) {
@@ -418,6 +423,11 @@ function registerDashboardRoutes (router) {
 
     // Remove the allocation
     removeAllocation(req.session.data, taskKeyValue)
+
+    // Clear auto-stored form fields to prevent session pollution
+    delete req.session.data['task-key']
+    delete req.session.data['org-id']
+    delete req.session.data['from-page']
 
     // Determine redirect: check if user still has tasks for this org
     var allocations = req.session.data['v2-allocations'] || {}

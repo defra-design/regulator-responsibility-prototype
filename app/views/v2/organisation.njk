@@ -303,38 +303,59 @@
           {% endif %}
         {% endset %}
 
-        {{ govukTabs({
-          items: [
-            {
-              label: "Approved persons (" ~ approvedPersons | length ~ ")",
-              id: "approved-persons",
-              panel: {
-                html: approvedPanelHtml
-              }
-            },
-            {
-              label: "Delegated persons (" ~ delegatedPersons | length ~ ")",
-              id: "delegated-persons",
-              panel: {
-                html: delegatedPanelHtml
-              }
-            },
-            {
-              label: "Admin users (" ~ adminUsers | length ~ ")",
-              id: "admin-users",
-              panel: {
-                html: adminPanelHtml
-              }
-            },
-            {
-              label: "Basic users (" ~ basicUsers | length ~ ")",
-              id: "basic-users",
-              panel: {
-                html: basicPanelHtml
-              }
-            }
-          ]
-        }) }}
+        <div class="govuk-tabs" data-module="govuk-tabs">
+          <h2 class="govuk-tabs__title">People</h2>
+          <ul class="govuk-tabs__list">
+            <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+              <a class="govuk-tabs__tab" href="#approved-persons">
+                Approved persons
+                <span class="moj-notification-badge">
+                  <span aria-hidden="true">{{ approvedPersons | length }}</span>
+                  <span class="govuk-visually-hidden">({{ approvedPersons | length }} people)</span>
+                </span>
+              </a>
+            </li>
+            <li class="govuk-tabs__list-item">
+              <a class="govuk-tabs__tab" href="#delegated-persons">
+                Delegated persons
+                <span class="moj-notification-badge">
+                  <span aria-hidden="true">{{ delegatedPersons | length }}</span>
+                  <span class="govuk-visually-hidden">({{ delegatedPersons | length }} people)</span>
+                </span>
+              </a>
+            </li>
+            <li class="govuk-tabs__list-item">
+              <a class="govuk-tabs__tab" href="#admin-users">
+                Admin users
+                <span class="moj-notification-badge">
+                  <span aria-hidden="true">{{ adminUsers | length }}</span>
+                  <span class="govuk-visually-hidden">({{ adminUsers | length }} people)</span>
+                </span>
+              </a>
+            </li>
+            <li class="govuk-tabs__list-item">
+              <a class="govuk-tabs__tab" href="#basic-users">
+                Basic users
+                <span class="moj-notification-badge">
+                  <span aria-hidden="true">{{ basicUsers | length }}</span>
+                  <span class="govuk-visually-hidden">({{ basicUsers | length }} people)</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+          <div class="govuk-tabs__panel" id="approved-persons">
+            {{ approvedPanelHtml | safe }}
+          </div>
+          <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="delegated-persons">
+            {{ delegatedPanelHtml | safe }}
+          </div>
+          <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="admin-users">
+            {{ adminPanelHtml | safe }}
+          </div>
+          <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="basic-users">
+            {{ basicPanelHtml | safe }}
+          </div>
+        </div>
 
       {# ===== OBLIGATIONS ===== #}
       {% elif activeSection == 'obligations' %}

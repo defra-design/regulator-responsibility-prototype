@@ -116,7 +116,7 @@
 
         {% if myTasks | length == 0 %}
           {{ govukInsetText({
-            text: "You have no tasks allocated. You can self-assign tasks from the unallocated list below."
+            text: "You have no tasks allocated. You can assign tasks to yourself from the unallocated list below."
           }) }}
         {% else %}
           {%- set typeOrder = ['registration', 'packaging-data', 'approved-person', 'org-details'] -%}
@@ -135,7 +135,12 @@
               {# Enrolment team: no tabs, just heading + table #}
               {% set enrolmentTasks = grouped['approved-person'].tasks if grouped['approved-person'] else [] %}
               {% if enrolmentTasks | length > 0 %}
-                <h3 class="govuk-heading-s">Approved and delegated person applications {{ govukTag({ text: enrolmentTasks | length | string, classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}</h3>
+                <h3 class="govuk-heading-s">Approved and delegated person applications
+                  <span class="moj-notification-badge">
+                    <span aria-hidden="true">{{ enrolmentTasks | length }}</span>
+                    <span class="govuk-visually-hidden">({{ enrolmentTasks | length }} tasks)</span>
+                  </span>
+                </h3>
                 {% set tableRows = [] %}
                 {% for task in enrolmentTasks %}
                   {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=approved-person" %}
@@ -175,7 +180,11 @@
                   {% for tab in myActiveTabs %}
                     <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
                       <a class="govuk-tabs__tab" href="#my-{{ tab.key }}">
-                        {{ tab.label }} {{ govukTag({ text: tab.tasks | length | string, classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
+                        {{ tab.label }}
+                        <span class="moj-notification-badge">
+                          <span aria-hidden="true">{{ tab.tasks | length }}</span>
+                          <span class="govuk-visually-hidden">({{ tab.tasks | length }} tasks)</span>
+                        </span>
                       </a>
                     </li>
                   {% endfor %}
@@ -354,7 +363,7 @@
             {% set assignHtml %}
               <form method="post" action="/v2/self-assign" class="govuk-!-margin-bottom-0">
                 <input type="hidden" name="task-key" value="{{ task.refNumber }}:{{ task.taskType }}{% if task.personId %}:{{ task.personId }}{% endif %}">
-                <button type="submit" class="v2-link-button govuk-body-s govuk-!-margin-bottom-0">Self-assign</button>
+                <button type="submit" class="v2-link-button govuk-body-s govuk-!-margin-bottom-0">Assign to me</button>
               </form>
             {% endset %}
             {% if currentUser and currentUser.team == 'enrolment' %}
@@ -429,7 +438,12 @@
               {# Enrolment team: no tabs, just heading + table #}
               {% set enrolmentTasks = grouped['approved-person'].tasks if grouped['approved-person'] else [] %}
               {% if enrolmentTasks | length > 0 %}
-                <h2 class="govuk-heading-l">Approved and delegated person applications {{ govukTag({ text: enrolmentTasks | length | string, classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}</h2>
+                <h2 class="govuk-heading-l">Approved and delegated person applications
+                  <span class="moj-notification-badge">
+                    <span aria-hidden="true">{{ enrolmentTasks | length }}</span>
+                    <span class="govuk-visually-hidden">({{ enrolmentTasks | length }} tasks)</span>
+                  </span>
+                </h2>
                 {% set tableRows = [] %}
                 {% for task in enrolmentTasks %}
                   {% set orgHref = "/v2/organisation?orgId=" ~ task.orgId ~ "&tab=approved-person" %}

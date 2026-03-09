@@ -52,7 +52,17 @@
         {% endif %}
       {% endset %}
 
-      {% set nameOrRef = person.name if person else task.refNumber %}
+      {% set referenceText %}
+        {% if task.taskType == 'packaging-data' and submission and submission.SubmissionPeriod %}
+          {{ submission.SubmissionPeriod }}
+        {% elif task.taskType == 'registration' and submission and submission.year %}
+          {{ submission.year }}
+        {% elif task.taskType == 'approved-person' and task.personName %}
+          {{ task.personName }}
+        {% else %}
+          {{ task.refNumber }}
+        {% endif %}
+      {% endset %}
 
       {% set submittedText %}
         {% if submission and submission.date %}
@@ -71,13 +81,13 @@
           <input type="hidden" name="task-key" value="{{ task.refNumber }}:{{ task.taskType }}{% if task.personId %}:{{ task.personId }}{% endif %}">
           <input type="hidden" name="org-id" value="{{ org.orgId }}">
           <input type="hidden" name="from-page" value="{{ orgPageVariant or '' }}">
-          <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Unassign</button>
+          <button type="submit" class="v2-link-button govuk-body-s govuk-!-margin-bottom-0">Unassign</button>
         </form>
       {% endset %}
 
       {% set taskRows = (taskRows.push([
         { html: taskLinkHtml },
-        { text: nameOrRef },
+        { text: referenceText | trim },
         { text: submittedText | trim },
         { html: statusHtml },
         { html: unassignHtml }
@@ -110,7 +120,18 @@
     {% for uTask in allUnassigned %}
       {% set uSubmission = submissionsByRef[uTask.refNumber] %}
       {% set uPerson = personsByTaskKey[uTask.refNumber ~ '-' ~ uTask.personId] if uTask.personId else null %}
-      {% set nameOrRef = uPerson.name if uPerson else uTask.refNumber %}
+
+      {% set uReferenceText %}
+        {% if uTask.taskType == 'packaging-data' and uSubmission and uSubmission.SubmissionPeriod %}
+          {{ uSubmission.SubmissionPeriod }}
+        {% elif uTask.taskType == 'registration' and uSubmission and uSubmission.year %}
+          {{ uSubmission.year }}
+        {% elif uTask.taskType == 'approved-person' and uTask.personName %}
+          {{ uTask.personName }}
+        {% else %}
+          {{ uTask.refNumber }}
+        {% endif %}
+      {% endset %}
 
       {% set uStatusHtml %}
         {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
@@ -137,13 +158,13 @@
           <input type="hidden" name="task-key" value="{{ uTask.refNumber }}:{{ uTask.taskType }}{% if uTask.personId %}:{{ uTask.personId }}{% endif %}">
           <input type="hidden" name="from-org" value="{{ org.orgId }}">
           <input type="hidden" name="from-page" value="{{ orgPageVariant or '' }}">
-          <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Assign to me</button>
+          <button type="submit" class="v2-link-button govuk-body-s govuk-!-margin-bottom-0">Assign to me</button>
         </form>
       {% endset %}
 
       {% set unassignedRows = (unassignedRows.push([
         { html: uTaskLinkHtml },
-        { text: nameOrRef },
+        { text: uReferenceText | trim },
         { text: uDateText | trim },
         { html: uStatusHtml },
         { html: assignHtml }
@@ -168,21 +189,32 @@
   {% endif %}
 {% endset %}
 
-{{ govukTabs({
-  items: [
-    {
-      label: "Assigned to me (" + (allMyTasks | length) + ")",
-      id: "assigned",
-      panel: {
-        html: assignedPanelHtml
-      }
-    },
-    {
-      label: "Unallocated (" + (allUnassigned | length) + ")",
-      id: "unallocated",
-      panel: {
-        html: unallocatedPanelHtml
-      }
-    }
-  ]
-}) }}
+<div class="govuk-tabs" data-module="govuk-tabs">
+  <h2 class="govuk-tabs__title">Tasks</h2>
+  <ul class="govuk-tabs__list">
+    <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+      <a class="govuk-tabs__tab" href="#assigned">
+        Assigned to me
+        <span class="moj-notification-badge">
+          <span aria-hidden="true">{{ allMyTasks | length }}</span>
+          <span class="govuk-visually-hidden">({{ allMyTasks | length }} tasks)</span>
+        </span>
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item">
+      <a class="govuk-tabs__tab" href="#unallocated">
+        Unallocated
+        <span class="moj-notification-badge">
+          <span aria-hidden="true">{{ allUnassigned | length }}</span>
+          <span class="govuk-visually-hidden">({{ allUnassigned | length }} tasks)</span>
+        </span>
+      </a>
+    </li>
+  </ul>
+  <div class="govuk-tabs__panel" id="assigned">
+    {{ assignedPanelHtml | safe }}
+  </div>
+  <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="unallocated">
+    {{ unallocatedPanelHtml | safe }}
+  </div>
+</div>
