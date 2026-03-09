@@ -73,7 +73,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 
 ### Pending Todos
 
-None yet.
+1. Explore organisation-level allocation model (ui) — investigate allocating all tasks for an org to one caseworker vs current individual task allocation
 
 ### Blockers/Concerns
 
