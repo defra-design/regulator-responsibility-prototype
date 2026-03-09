@@ -1,33 +1,32 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.0
+milestone: v1.1
 milestone_name: Companies House Validation
-status: unknown
-last_updated: "2026-03-03T15:56:13Z"
+status: complete
+last_updated: "2026-03-08T00:00:00Z"
 progress:
-  total_phases: 9
-  completed_phases: 9
-  total_plans: 19
-  completed_plans: 19
+  total_phases: 10
+  completed_phases: 10
+  total_plans: 20
+  completed_plans: 20
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-02-27)
+See: .planning/PROJECT.md (updated 2026-03-08)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 09 - Route Integration and Validation UI (in progress)
+**Current focus:** v1.1 milestone complete — iterating on design exploration and new features
 
 ## Current Position
 
-Phase: 09 (Route Integration and Validation UI) — in progress
-Plan: 09-01 (wave 1) — complete
-Status: Async CH validation wired into organisation route, shared validation include created
-Last activity: 2026-03-03 - Completed quick task 3: Replace approval confirmation pages with direct-action approve + undo
+Phase: All phases complete (1-10)
+Status: v1.1 Companies House Validation milestone complete. Post-milestone iteration in progress (design exploration variants, notes feature, MoJ Frontend integration).
+Last activity: 2026-03-08 - Notes feature added, organisation design exploration variants (sub-nav, tabbed, accordion), MoJ Frontend v8 integrated, agent team expanded
 
-Progress (Phase 09): [█████░░░░░] 50% (1/2 plans)
+Progress (v1.1): [██████████] 100% (all phases complete)
 
 ## Performance Metrics
 
@@ -46,6 +45,7 @@ Progress (Phase 09): [█████░░░░░] 50% (1/2 plans)
 | 08 | 00 | 2min | 1 | 1 |
 | 08 | 01 | 2min | 2 | 1 |
 | 09 | 01 | 3min | 2 | 2 |
+| 09 | 02 | 4min | 2 | 2 |
 
 ## Accumulated Context
 
@@ -69,7 +69,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 ### Roadmap Evolution
 
 - v1.0: 6 phases (Foundation, Dashboard, Org View, Task Actions, Allocation, RBAC) — all complete
-- v1.1: 3 phases (API Client, Validation Logic, Route Integration + UI) — ready to plan
+- v1.1: 3 phases (API Client, Validation Logic, Route Integration + UI) — all complete
 
 ### Pending Todos
 
@@ -77,8 +77,7 @@ None yet.
 
 ### Blockers/Concerns
 
-- API key registration needed before Phase 7 can be completed (verify developer portal is current)
-- Company numbers in submissions.json may include fictitious numbers — verify against live API early
+None — v1.1 milestone complete. API key works, company numbers validated against live API.
 
 ### Quick Tasks Completed
 
@@ -87,9 +86,20 @@ None yet.
 | 1 | Fix person status tag on organisation page to show review status instead of submission status | 2026-03-02 | 84ce057 | [1-fix-person-status-tag-on-organisation-pa](./quick/1-fix-person-status-tag-on-organisation-pa/) |
 | 2 | Fix org page submission status shows per-person applicationStatus; CH match row shown for all person types | 2026-03-02 | d4f4d49 | [2-fix-org-page-submission-status-shows-per](./quick/2-fix-org-page-submission-status-shows-per/) |
 | 3 | Replace approval confirmation pages with direct-action approve + undo banner | 2026-03-03 | 08bd56d | [3-replace-approval-confirmation-pages-with](./quick/3-replace-approval-confirmation-pages-with/) |
+| 4 | Implement user journey screenshot system (Playwright + markdown journey definitions) | 2026-03-03 | 5b7906d | [4-implement-user-journey-screenshot-system](./quick/4-implement-user-journey-screenshot-system/) |
+| 5 | Fix self-assign/unassign redirect on organisation page variants | 2026-03-09 | 2bfb803 | [5-fix-self-assign-redirect-on-sub-navigati](./quick/5-fix-self-assign-redirect-on-sub-navigati/) |
+
+### Post-Milestone Work (after v1.1)
+
+Work done outside the GSD phase system:
+- Organisation design exploration variants: sub-navigation, tabbed, accordion experiments
+- MoJ Frontend v8 integration
+- Notes feature with single-page add flow
+- Agent team expansion (front-end-engineer, business-analyst, context-police)
+- pEPR domain reference docs added
 
 ## Session Continuity
 
-Last session: 2026-03-03
-Stopped at: Completed quick task 3 — direct-action approve with undo banner
+Last session: 2026-03-09
+Stopped at: Completed quick-5 (fix self-assign redirect on variants)
 Resume file: None
