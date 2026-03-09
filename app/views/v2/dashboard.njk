@@ -118,14 +118,22 @@
               <a class="moj-sub-navigation__link govuk-link govuk-link--no-visited-state"
                 {% if activeView == 'allocated' %}aria-current="page"{% endif %}
                 href="/v2/dashboard?view=allocated">
-                My tasks ({{ myTasks | length }})
+                My tasks
+                <span class="moj-notification-badge">
+                  <span aria-hidden="true">{{ myTasks | length }}</span>
+                  <span class="govuk-visually-hidden">({{ myTasks | length }} tasks)</span>
+                </span>
               </a>
             </li>
             <li class="moj-sub-navigation__item">
               <a class="moj-sub-navigation__link govuk-link govuk-link--no-visited-state"
                 {% if activeView == 'unallocated' %}aria-current="page"{% endif %}
                 href="/v2/dashboard?view=unallocated">
-                Unallocated tasks ({{ unallocatedTasks | length }})
+                Unallocated tasks
+                <span class="moj-notification-badge">
+                  <span aria-hidden="true">{{ unallocatedTasks | length }}</span>
+                  <span class="govuk-visually-hidden">({{ unallocatedTasks | length }} tasks)</span>
+                </span>
               </a>
             </li>
           </ul>
@@ -385,70 +393,85 @@
             text: "There are no unallocated tasks."
           }) }}
         {% else %}
-          {% set unallocatedRows = [] %}
-          {% for task in unallocatedTasks %}
-            {% set orgCellHtml %}
-              <a class="govuk-link govuk-link--no-visited-state" href="/v2/organisation?orgId={{ task.orgId }}">{{ task.orgName }}</a>
-            {% endset %}
-            {% set statusHtml %}
-              {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
-              {% if task.isResubmission %}
-                <span class="v2-tag-spacer"></span>
-                {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
-              {% endif %}
-            {% endset %}
-            {% set assignHtml %}
-              <form method="post" action="/v2/self-assign" class="govuk-!-margin-bottom-0">
-                <input type="hidden" name="task-key" value="{{ task.refNumber }}:{{ task.taskType }}{% if task.personId %}:{{ task.personId }}{% endif %}">
-                <button type="submit" class="v2-link-button govuk-body-s govuk-!-margin-bottom-0">Assign to me</button>
-              </form>
-            {% endset %}
-            {% if currentUser and currentUser.team == 'enrolment' %}
-              {% set unallocatedRows = (unallocatedRows.push([
-                { html: orgCellHtml },
-                { text: task.personType or 'Not provided' },
-                { text: task.submissionDateFormatted },
-                { html: statusHtml, classes: "v2-status-column" },
-                { html: assignHtml, classes: "v2-action-column" }
-              ]), unallocatedRows) %}
-            {% else %}
-              {% set unallocatedRows = (unallocatedRows.push([
-                { html: orgCellHtml },
-                { text: typeLabels[task.taskType] or task.taskType },
-                { text: task.submissionDateFormatted },
-                { html: statusHtml, classes: "v2-status-column" },
-                { html: assignHtml, classes: "v2-action-column" }
-              ]), unallocatedRows) %}
-            {% endif %}
-          {% endfor %}
+          <form method="post" action="/v2/self-assign">
+            <div class="moj-action-bar govuk-!-margin-bottom-4">
+              {{ govukButton({
+                text: "Assign to me",
+                classes: "govuk-button--secondary govuk-!-margin-bottom-0"
+              }) }}
+            </div>
 
-          {% if currentUser and currentUser.team == 'enrolment' %}
-            {{ govukTable({
-              head: [
-                { text: "Organisation" },
-                { text: "Person type" },
-                { text: "Submitted" },
-                { text: "Status", classes: "v2-status-column" },
-                { text: "Action", classes: "v2-action-column" }
-              ],
-              rows: unallocatedRows,
-              classes: "govuk-body-s"
-            }) }}
-          {% else %}
-            {{ govukTable({
-              head: [
-                { text: "Organisation" },
-                { text: "Type" },
-                { text: "Submitted" },
-                { text: "Status", classes: "v2-status-column" },
-                { text: "Action", classes: "v2-action-column" }
-              ],
-              rows: unallocatedRows,
-              classes: "govuk-body-s"
-            }) }}
-          {% endif %}
+            <table class="govuk-table govuk-body-s" data-module="moj-multi-select" data-moj-multi-select-id-prefix="unallocated-">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th class="govuk-table__header" id="unallocated-select-all" scope="col">
+                    <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+                      <input type="checkbox" class="govuk-checkboxes__input" id="select-all-unallocated" aria-label="Select all">
+                      <label class="govuk-label govuk-checkboxes__label" for="select-all-unallocated">
+                        <span class="govuk-visually-hidden">Select all</span>
+                      </label>
+                    </div>
+                  </th>
+                  <th class="govuk-table__header" scope="col">Organisation</th>
+                  {% if currentUser and currentUser.team == 'enrolment' %}
+                    <th class="govuk-table__header" scope="col">Person type</th>
+                  {% else %}
+                    <th class="govuk-table__header" scope="col">Type</th>
+                  {% endif %}
+                  <th class="govuk-table__header" scope="col">Submitted</th>
+                  <th class="govuk-table__header v2-status-column" scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                {% for task in unallocatedTasks %}
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">
+                      <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+                        <input type="checkbox" class="govuk-checkboxes__input" id="unallocated-task-{{ loop.index }}" name="task-key" value="{{ task.refNumber }}:{{ task.taskType }}{% if task.personId %}:{{ task.personId }}{% endif %}">
+                        <label class="govuk-label govuk-checkboxes__label" for="unallocated-task-{{ loop.index }}">
+                          <span class="govuk-visually-hidden">Select {{ task.orgName }}</span>
+                        </label>
+                      </div>
+                    </td>
+                    <td class="govuk-table__cell">
+                      <a class="govuk-link govuk-link--no-visited-state" href="/v2/organisation?orgId={{ task.orgId }}">{{ task.orgName }}</a>
+                    </td>
+                    {% if currentUser and currentUser.team == 'enrolment' %}
+                      <td class="govuk-table__cell">{{ task.personType or 'Not provided' }}</td>
+                    {% else %}
+                      <td class="govuk-table__cell">{{ typeLabels[task.taskType] or task.taskType }}</td>
+                    {% endif %}
+                    <td class="govuk-table__cell">{{ task.submissionDateFormatted }}</td>
+                    <td class="govuk-table__cell v2-status-column">
+                      {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+                      {% if task.isResubmission %}
+                        <span class="v2-tag-spacer"></span>
+                        {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </form>
 
+          <script>
+            (function () {
+              var selectAll = document.getElementById('select-all-unallocated')
+              if (!selectAll) return
+              var checkboxes = document.querySelectorAll('input[name="task-key"]')
+              selectAll.addEventListener('click', function () {
+                checkboxes.forEach(function (cb) { cb.checked = selectAll.checked })
+              })
+              checkboxes.forEach(function (cb) {
+                cb.addEventListener('click', function () {
+                  selectAll.checked = Array.from(checkboxes).every(function (c) { return c.checked })
+                })
+              })
+            })()
+          </script>
         {% endif %}
+
         {% endif %}{# end activeView == 'unallocated' #}
 
       {% else %}

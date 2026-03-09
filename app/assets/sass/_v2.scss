@@ -73,6 +73,47 @@
     white-space: nowrap;
   }
 
+  // Compact checkboxes inside tables (unallocated tasks)
+  // Keep 44px touch target on the input but collapse visual height
+  table .govuk-table__cell,
+  table .govuk-table__header {
+    vertical-align: middle;
+  }
+
+  .moj-multi-select__checkbox {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+    min-height: 0;
+    padding-left: 36px;
+
+    .govuk-checkboxes__label {
+      padding: 0;
+
+      // Visual checkbox box — centre vertically
+      &::before {
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      // Tick mark — centre vertically
+      &::after {
+        top: 50%;
+        transform: translateY(-50%) rotate(-45deg);
+      }
+    }
+
+    // 44px touch target centred over the visible checkbox
+    .govuk-checkboxes__input {
+      width: 44px;
+      height: 44px;
+      top: 50%;
+      left: -4px;
+      transform: translateY(-50%);
+    }
+  }
+
   .v2-table-col-one-fifth {
     width: 20%;
   }

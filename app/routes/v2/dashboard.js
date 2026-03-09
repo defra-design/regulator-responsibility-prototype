@@ -312,11 +312,14 @@ function registerDashboardRoutes (router) {
   // ------------------------------------------
 
   router.post('/self-assign', function (req, res) {
-    var taskKeyValue = req.body['task-key']
+    var rawKeys = req.body['task-key']
     var currentUser = res.locals.currentUser
-    if (!taskKeyValue || !currentUser || !currentUser.memberId) {
+    if (!rawKeys || !currentUser || !currentUser.memberId) {
       return res.redirect('/v2/dashboard')
     }
+
+    // Normalise to array (single checkbox sends string, multiple sends array)
+    var taskKeys = Array.isArray(rawKeys) ? rawKeys : [rawKeys]
 
     // Check cap
     var maxAllocation = (req.session.data && req.session.data['v2-max-allocation']) || teamConfig.defaultMaxAllocation
@@ -329,12 +332,17 @@ function registerDashboardRoutes (router) {
       }
     }
 
-    if (currentCount >= maxAllocation) {
-      return res.redirect('/v2/dashboard')
+    // Assign as many as the cap allows
+    var assigned = 0
+    for (var j = 0; j < taskKeys.length; j++) {
+      if (currentCount + assigned >= maxAllocation) break
+      setAllocation(req.session.data, taskKeys[j], currentUser.memberId)
+      assigned++
     }
 
-    setAllocation(req.session.data, taskKeyValue, currentUser.memberId)
-    req.session.data['v2-self-assign-success'] = true
+    if (assigned > 0) {
+      req.session.data['v2-self-assign-success'] = true
+    }
 
     // Clear auto-stored form fields to prevent session pollution
     delete req.session.data['task-key']
