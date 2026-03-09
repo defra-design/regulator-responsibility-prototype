@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/v2/" ~ (fromPage if fromPage else "organisation") ~ "?orgId=" ~ orgId
+    href: "/v2/dashboard" if from == "dashboard" else "/v2/" ~ (fromPage if fromPage else "organisation") ~ "?orgId=" ~ orgId
   }) }}
 {% endblock %}
 
@@ -35,6 +35,7 @@
         <input type="hidden" name="task-key" value="{{ taskKey }}">
         <input type="hidden" name="org-id" value="{{ orgId }}">
         <input type="hidden" name="from-page" value="{{ fromPage }}">
+        <input type="hidden" name="from" value="{{ from }}">
 
         {{ govukTextarea({
           name: "v2-unassign-reason",

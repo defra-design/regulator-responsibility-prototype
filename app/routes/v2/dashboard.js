@@ -402,6 +402,9 @@ function registerDashboardRoutes (router) {
       'org-details': 'Organisation details change'
     }
 
+    // Track where the user came from (dashboard or org page)
+    var from = req.query.from || ''
+
     res.render('v2/unassign', {
       ref: ref,
       taskType: taskType,
@@ -409,7 +412,8 @@ function registerDashboardRoutes (router) {
       orgId: orgId,
       orgName: task.orgName,
       taskTypeLabel: taskTypeLabels[taskType] || taskType,
-      fromPage: fromPage || ''
+      fromPage: fromPage || '',
+      from: from
     })
   })
 
@@ -428,6 +432,15 @@ function registerDashboardRoutes (router) {
     delete req.session.data['task-key']
     delete req.session.data['org-id']
     delete req.session.data['from-page']
+    delete req.session.data['from']
+
+    req.session.data['v2-unassign-success'] = true
+
+    // If user came from the dashboard, always return there
+    var from = req.body['from']
+    if (from === 'dashboard') {
+      return res.redirect('/v2/dashboard')
+    }
 
     // Determine redirect: check if user still has tasks for this org
     var allocations = req.session.data['v2-allocations'] || {}
@@ -448,8 +461,6 @@ function registerDashboardRoutes (router) {
         remainingForOrg++
       }
     }
-
-    req.session.data['v2-unassign-success'] = true
 
     // Validate from-page against allowlist
     var fromPage = req.body['from-page']

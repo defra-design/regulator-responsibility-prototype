@@ -154,11 +154,15 @@
                       {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
                     {% endif %}
                   {% endset %}
+                  {% set unassignHtml %}
+                    <a class="govuk-link govuk-link--no-visited-state govuk-body-s" href="/v2/unassign?ref={{ task.refNumber }}&taskType={{ task.taskType }}&orgId={{ task.orgId }}{% if task.personId %}&personId={{ task.personId }}{% endif %}&from=dashboard">Unassign</a>
+                  {% endset %}
                   {% set tableRows = (tableRows.push([
                     { html: orgCellHtml },
                     { text: task.submissionDateFormatted },
                     { text: task.personType or 'Not provided' },
-                    { html: statusHtml, classes: "v2-status-column" }
+                    { html: statusHtml, classes: "v2-status-column" },
+                    { html: unassignHtml, classes: "v2-action-column" }
                   ]), tableRows) %}
                 {% endfor %}
                 {{ govukTable({
@@ -166,7 +170,8 @@
                     { text: "Organisation" },
                     { text: "Submitted" },
                     { text: "Person type" },
-                    { text: "Status", classes: "v2-status-column" }
+                    { text: "Status", classes: "v2-status-column" },
+                    { text: "Action", classes: "v2-action-column" }
                   ],
                   rows: tableRows,
                   classes: "govuk-body-s"
@@ -209,12 +214,16 @@
                           {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
                         {% endif %}
                       {% endset %}
+                      {% set unassignHtml %}
+                        <a class="govuk-link govuk-link--no-visited-state govuk-body-s" href="/v2/unassign?ref={{ task.refNumber }}&taskType={{ task.taskType }}&orgId={{ task.orgId }}{% if task.personId %}&personId={{ task.personId }}{% endif %}&from=dashboard">Unassign</a>
+                      {% endset %}
 
                       {% if tab.key == 'approved-person' %}
                         {% set tableRows = (tableRows.push([
                           { html: orgCellHtml },
                           { text: task.submissionDateFormatted },
-                          { text: task.personType or 'Not provided' }
+                          { text: task.personType or 'Not provided' },
+                          { html: unassignHtml, classes: "v2-action-column" }
                         ]), tableRows) %}
                       {% elif tab.key == 'registration' %}
                         {% set tableRows = (tableRows.push([
@@ -223,7 +232,8 @@
                           { text: task.typeLabel },
                           { text: task.submissionDateFormatted },
                           { text: task.year or 'Not provided' },
-                          { html: statusHtml, classes: "v2-status-column" }
+                          { html: statusHtml, classes: "v2-status-column" },
+                          { html: unassignHtml, classes: "v2-action-column" }
                         ]), tableRows) %}
                       {% elif tab.key == 'packaging-data' or tab.key == 'org-details' %}
                         {% set tableRows = (tableRows.push([
@@ -232,7 +242,8 @@
                           { text: task.typeLabel },
                           { text: task.submissionDateFormatted },
                           { text: task.submissionPeriod or 'Not provided' },
-                          { html: statusHtml, classes: "v2-status-column" }
+                          { html: statusHtml, classes: "v2-status-column" },
+                          { html: unassignHtml, classes: "v2-action-column" }
                         ]), tableRows) %}
                       {% endif %}
                     {% endfor %}
@@ -242,7 +253,8 @@
                         head: [
                           { text: "Organisation" },
                           { text: "Submitted" },
-                          { text: "Type" }
+                          { text: "Type" },
+                          { text: "Action", classes: "v2-action-column" }
                         ],
                         rows: tableRows,
                         classes: "govuk-body-s"
@@ -255,7 +267,8 @@
                           { text: "Type" },
                           { text: "Submitted" },
                           { text: "Relevant year" },
-                          { text: "Status", classes: "v2-status-column" }
+                          { text: "Status", classes: "v2-status-column" },
+                          { text: "Action", classes: "v2-action-column" }
                         ],
                         rows: tableRows,
                         classes: "govuk-body-s"
@@ -268,7 +281,8 @@
                           { text: "Type" },
                           { text: "Submitted" },
                           { text: "Submission period" },
-                          { text: "Status", classes: "v2-status-column" }
+                          { text: "Status", classes: "v2-status-column" },
+                          { text: "Action", classes: "v2-action-column" }
                         ],
                         rows: tableRows,
                         classes: "govuk-body-s"
@@ -337,11 +351,8 @@
           {% endif %}
         {% endif %}
 
-        {# Divider between sections #}
-        <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-
         {# Unallocated tasks section #}
-        <h2 class="govuk-heading-l">Unallocated tasks ({{ unallocatedTasks | length }})</h2>
+        <h2 class="govuk-heading-l govuk-!-margin-top-9">Unallocated tasks ({{ unallocatedTasks | length }})</h2>
 
         {% if unallocatedTasks | length == 0 %}
           {{ govukInsetText({
