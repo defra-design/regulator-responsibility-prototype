@@ -4,49 +4,48 @@ title: Redesign index page with journey-based navigation and experiment labellin
 area: ui
 files:
   - app/views/index.njk
+  - app/data/journeys.json
   - docs/USER-JOURNEYS.md
 ---
 
 ## Problem
 
-The current index page (`app/views/index.njk`) organises the prototype by version and lists static page links. This doesn't reflect how the prototype is actually used:
+The current index page (`app/views/index.njk`) lists every page in the prototype. This doesn't reflect how the prototype is actually used:
 
-1. **No journey context** — Pages are listed individually but users (designers, researchers, stakeholders) want to follow complete user journeys, not click random pages. A journey like "caseworker reviews approved person and approves" spans multiple pages but there's no way to see that flow.
+1. **No user context** — Researchers and stakeholders need to enter the prototype as a specific user (caseworker or team lead) with a specific system state (allocated or unallocated work). Currently they have to navigate through the role selector first.
 
-2. **No experiment vs stable distinction** — Design exploration variants (e.g., `--sub-navigation_experiment`, `--tabbed_experiment`) sit alongside stable pages with no visual cue about which are experiments and which are the current working version.
+2. **No experiment discovery** — Design exploration variants (e.g., `--sub-navigation_experiment`) sit alongside stable pages with no visual cue about what's being explored or why.
 
-3. **Hard to find work** — As the prototype grows with more variants and versions, the flat page list becomes unwieldy. Researchers and designers need to quickly find "the journey I want to test" or "the experiment I want to compare".
+3. **Too much noise** — A full page listing is useful for developers but overwhelming for researchers and stakeholders who just want to get into the prototype.
 
 ## Solution
 
-Redesign the index page with two tabs:
+Replace the auto-generated index page with a curated two-tab layout:
 
-### Tab 1: Pages
-- Current page listing but with visual labels:
-  - **Stable** pages (default, no label needed or subtle green tag)
-  - **Experiment** pages (tagged with `govukTag` in yellow/orange, e.g., "Experiment")
-  - Group by version (v2, v1, baseline) with v2 first
+### Tab 1: Entry points (default)
+Four "front door" cards, each representing a different user context:
 
-### Tab 2: Journeys
-- List complete user journeys as clickable flows, e.g.:
-  - "Caseworker reviews and approves a registration" → links to starting page with pre-set session data
-  - "Team lead distributes tasks across team" → links to management entry point
-  - "Caseworker self-assigns from unallocated pool" → links to dashboard
-- Each journey shows:
-  - Journey name (heading)
-  - Brief description (1 line)
-  - Steps as a visual flow (numbered list or breadcrumb-style)
-  - Entry point link ("Start this journey")
-  - Tags: which version, experiment/stable
+1. **Caseworker — unallocated view** — No work distributed yet, sees unallocated task pool
+2. **Team lead — unallocated view** — No work distributed, ready to allocate
+3. **Caseworker — allocated view** — Work distributed, sees personal workqueue
+4. **Team lead — allocated view** — Work distributed, sees current allocations
 
-### Visual style for journeys
-- Consider bordered cards or summary list rows for each journey
-- Step indicators (numbered circles or simple ordered list)
-- Colour coding: stable journeys vs experimental explorations
-- Could reference `docs/USER-JOURNEYS.md` for journey definitions if it exists
+Each entry point pre-sets session data (role, team, allocation state) and drops the user straight onto the dashboard. No role selector detour.
 
-### Implementation notes
-- Use `govukTabs` for Pages/Journeys split
-- Journey data could be defined in a JSON file or inline in the template
-- Experiment detection: pages with `--` in the filename are experiments
-- Consider auto-discovery of experiment pages via route patterns
+### Tab 2: Experiments
+Auto-detected experiment files (pages with `--` in filename). Each experiment shows:
+- Page name / link
+- Description extracted from the comment block at the top of the file (the `Design variant:` / `Exploration rationale:` block)
+- Version tag
+
+This is the "what are we exploring" view for stakeholders and researchers.
+
+### What's NOT on the index page
+The full page listing is removed. A separate sitemap page (see todo) will serve technical architects who need the complete reference view.
+
+### Implementation
+- **`app/data/journeys.json`** — four entry point definitions (label, description, role, team, session keys to pre-set)
+- **`docs/USER-JOURNEYS.md`** — human-readable documentation of entry points
+- **Custom `app/views/index.njk`** — two tabs (Entry points / Experiments)
+- **Route handler** — entry point links hit a route that sets session data and redirects to dashboard
+- **Experiment detection** — auto-detect `--` files, parse comment block for description
