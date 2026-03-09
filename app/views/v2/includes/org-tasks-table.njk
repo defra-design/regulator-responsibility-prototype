@@ -1,5 +1,5 @@
 {# Shared tasks table for organisation page variants #}
-{# Shows all pending tasks as a summary table with links to action #}
+{# Shows all pending tasks as a tabbed summary with links to action #}
 {# Expects: byType, unassignedByType, submissionsByRef, personsByTaskKey, org, validationResult #}
 
 {% set typeLabels = {
@@ -20,76 +20,7 @@
   {% endfor %}
 {% endfor %}
 
-{% if allMyTasks | length > 0 %}
-  <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Assigned to me ({{ allMyTasks | length }})</h3>
-
-  {% set taskRows = [] %}
-  {% for task in allMyTasks %}
-    {% set submission = submissionsByRef[task.refNumber] %}
-    {% set person = personsByTaskKey[task.refNumber ~ '-' ~ task.personId] if task.personId else null %}
-
-    {% set statusHtml %}
-      {% if task.isQueried %}
-        {{ govukTag({ text: "Queried", classes: "govuk-tag--purple" }) }}
-      {% else %}
-        {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
-      {% endif %}
-      {% if task.isResubmission %}
-        <span class="v2-tag-spacer"></span>
-        {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
-      {% endif %}
-    {% endset %}
-
-    {% set nameOrRef = person.name if person else task.refNumber %}
-
-    {% set submittedText %}
-      {% if submission and submission.date %}
-        {{ submission.date }}
-      {% else %}
-        Not available
-      {% endif %}
-    {% endset %}
-
-    {% set taskLinkHtml %}
-      <a href="/v2/{{ task.taskType }}/details?ref={{ task.refNumber }}&from=org&orgId={{ org.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ typeLabels[task.taskType] or task.taskType }}</a>
-    {% endset %}
-
-    {% set unassignHtml %}
-      <form method="post" action="/v2/unassign">
-        <input type="hidden" name="task-key" value="{{ task.refNumber }}:{{ task.taskType }}{% if task.personId %}:{{ task.personId }}{% endif %}">
-        <input type="hidden" name="org-id" value="{{ org.orgId }}">
-        <input type="hidden" name="from-page" value="{{ orgPageVariant or '' }}">
-        <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Unassign</button>
-      </form>
-    {% endset %}
-
-    {% set taskRows = (taskRows.push([
-      { html: taskLinkHtml },
-      { text: nameOrRef },
-      { text: submittedText | trim },
-      { html: statusHtml },
-      { html: unassignHtml }
-    ]), taskRows) %}
-  {% endfor %}
-
-  {{ govukTable({
-    head: [
-      { text: "Task", classes: "v2-table-col-one-fifth" },
-      { text: "Reference", classes: "v2-table-col-one-fifth" },
-      { text: "Submitted", classes: "v2-table-col-one-fifth" },
-      { text: "Status", classes: "v2-table-col-one-fifth" },
-      { text: "Action", classes: "v2-table-col-one-fifth" }
-    ],
-    rows: taskRows,
-    attributes: { "data-module": "moj-sortable-table" }
-  }) }}
-{% else %}
-  {{ govukInsetText({
-    text: "No tasks assigned to you for this organisation."
-  }) }}
-{% endif %}
-
-{# Unassigned tasks #}
+{# Build flat unassigned task list #}
 {% set allUnassigned = [] %}
 {% for typeKey in typeOrder %}
   {% set uTasks = unassignedByType[typeKey] if unassignedByType else [] %}
@@ -100,62 +31,158 @@
   {% endif %}
 {% endfor %}
 
-{% if allUnassigned | length > 0 %}
-  <h3 class="govuk-heading-s govuk-!-margin-top-9 govuk-!-margin-bottom-2">Unallocated ({{ allUnassigned | length }})</h3>
+{# --- Assigned to me panel --- #}
+{% set assignedPanelHtml %}
+  <h3 class="govuk-heading-s">Assigned to me</h3>
+  {% if allMyTasks | length > 0 %}
+    {% set taskRows = [] %}
+    {% for task in allMyTasks %}
+      {% set submission = submissionsByRef[task.refNumber] %}
+      {% set person = personsByTaskKey[task.refNumber ~ '-' ~ task.personId] if task.personId else null %}
 
-  {% set unassignedRows = [] %}
-  {% for uTask in allUnassigned %}
-    {% set uSubmission = submissionsByRef[uTask.refNumber] %}
-    {% set uPerson = personsByTaskKey[uTask.refNumber ~ '-' ~ uTask.personId] if uTask.personId else null %}
-    {% set nameOrRef = uPerson.name if uPerson else uTask.refNumber %}
+      {% set statusHtml %}
+        {% if task.isQueried %}
+          {{ govukTag({ text: "Queried", classes: "govuk-tag--purple" }) }}
+        {% else %}
+          {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+        {% endif %}
+        {% if task.isResubmission %}
+          <span class="v2-tag-spacer"></span>
+          {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+        {% endif %}
+      {% endset %}
 
-    {% set uStatusHtml %}
-      {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
-      {% if uTask.isResubmission %}
-        <span class="v2-tag-spacer"></span>
-        {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
-      {% endif %}
-    {% endset %}
+      {% set nameOrRef = person.name if person else task.refNumber %}
 
-    {% set uDateText %}
-      {% if uSubmission and uSubmission.date %}
-        {{ uSubmission.date }}
-      {% else %}
-        Not available
-      {% endif %}
-    {% endset %}
+      {% set submittedText %}
+        {% if submission and submission.date %}
+          {{ submission.date }}
+        {% else %}
+          Not available
+        {% endif %}
+      {% endset %}
 
-    {% set uTaskLinkHtml %}
-      <a href="/v2/{{ uTask.taskType }}/details?ref={{ uTask.refNumber }}&from=org&orgId={{ org.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ typeLabels[uTask.taskType] or uTask.taskType }}</a>
-    {% endset %}
+      {% set taskLinkHtml %}
+        <a href="/v2/{{ task.taskType }}/details?ref={{ task.refNumber }}&from=org&orgId={{ org.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ typeLabels[task.taskType] or task.taskType }}</a>
+      {% endset %}
 
-    {% set assignHtml %}
-      <form method="post" action="/v2/self-assign">
-        <input type="hidden" name="task-key" value="{{ uTask.refNumber }}:{{ uTask.taskType }}{% if uTask.personId %}:{{ uTask.personId }}{% endif %}">
-        <input type="hidden" name="from-org" value="{{ org.orgId }}">
-        <input type="hidden" name="from-page" value="{{ orgPageVariant or '' }}">
-        <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Assign to me</button>
-      </form>
-    {% endset %}
+      {% set unassignHtml %}
+        <form method="post" action="/v2/unassign">
+          <input type="hidden" name="task-key" value="{{ task.refNumber }}:{{ task.taskType }}{% if task.personId %}:{{ task.personId }}{% endif %}">
+          <input type="hidden" name="org-id" value="{{ org.orgId }}">
+          <input type="hidden" name="from-page" value="{{ orgPageVariant or '' }}">
+          <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Unassign</button>
+        </form>
+      {% endset %}
 
-    {% set unassignedRows = (unassignedRows.push([
-      { html: uTaskLinkHtml },
-      { text: nameOrRef },
-      { text: uDateText | trim },
-      { html: uStatusHtml, classes: "v2-status-column" },
-      { html: assignHtml, classes: "v2-action-column" }
-    ]), unassignedRows) %}
-  {% endfor %}
+      {% set taskRows = (taskRows.push([
+        { html: taskLinkHtml },
+        { text: nameOrRef },
+        { text: submittedText | trim },
+        { html: statusHtml },
+        { html: unassignHtml }
+      ]), taskRows) %}
+    {% endfor %}
 
-  {{ govukTable({
-    head: [
-      { text: "Task", classes: "v2-table-col-one-fifth" },
-      { text: "Reference", classes: "v2-table-col-one-fifth" },
-      { text: "Submitted", classes: "v2-table-col-one-fifth" },
-      { text: "Status", classes: "v2-table-col-one-fifth" },
-      { text: "Action", classes: "v2-table-col-one-fifth" }
-    ],
-    rows: unassignedRows,
-    attributes: { "data-module": "moj-sortable-table" }
-  }) }}
-{% endif %}
+    {{ govukTable({
+      head: [
+        { text: "Task", classes: "v2-table-col-one-fifth" },
+        { text: "Reference", classes: "v2-table-col-one-fifth" },
+        { text: "Submitted", classes: "v2-table-col-one-fifth" },
+        { text: "Status", classes: "v2-table-col-one-fifth" },
+        { text: "Action", classes: "v2-table-col-one-fifth" }
+      ],
+      rows: taskRows,
+      attributes: { "data-module": "moj-sortable-table" }
+    }) }}
+  {% else %}
+    {{ govukInsetText({
+      text: "No tasks assigned to you for this organisation."
+    }) }}
+  {% endif %}
+{% endset %}
+
+{# --- Unallocated panel --- #}
+{% set unallocatedPanelHtml %}
+  <h3 class="govuk-heading-s">Unallocated</h3>
+  {% if allUnassigned | length > 0 %}
+    {% set unassignedRows = [] %}
+    {% for uTask in allUnassigned %}
+      {% set uSubmission = submissionsByRef[uTask.refNumber] %}
+      {% set uPerson = personsByTaskKey[uTask.refNumber ~ '-' ~ uTask.personId] if uTask.personId else null %}
+      {% set nameOrRef = uPerson.name if uPerson else uTask.refNumber %}
+
+      {% set uStatusHtml %}
+        {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+        {% if uTask.isResubmission %}
+          <span class="v2-tag-spacer"></span>
+          {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+        {% endif %}
+      {% endset %}
+
+      {% set uDateText %}
+        {% if uSubmission and uSubmission.date %}
+          {{ uSubmission.date }}
+        {% else %}
+          Not available
+        {% endif %}
+      {% endset %}
+
+      {% set uTaskLinkHtml %}
+        <a href="/v2/{{ uTask.taskType }}/details?ref={{ uTask.refNumber }}&from=org&orgId={{ org.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ typeLabels[uTask.taskType] or uTask.taskType }}</a>
+      {% endset %}
+
+      {% set assignHtml %}
+        <form method="post" action="/v2/self-assign">
+          <input type="hidden" name="task-key" value="{{ uTask.refNumber }}:{{ uTask.taskType }}{% if uTask.personId %}:{{ uTask.personId }}{% endif %}">
+          <input type="hidden" name="from-org" value="{{ org.orgId }}">
+          <input type="hidden" name="from-page" value="{{ orgPageVariant or '' }}">
+          <button type="submit" class="v2-link-button govuk-body govuk-!-margin-bottom-0">Assign to me</button>
+        </form>
+      {% endset %}
+
+      {% set unassignedRows = (unassignedRows.push([
+        { html: uTaskLinkHtml },
+        { text: nameOrRef },
+        { text: uDateText | trim },
+        { html: uStatusHtml },
+        { html: assignHtml }
+      ]), unassignedRows) %}
+    {% endfor %}
+
+    {{ govukTable({
+      head: [
+        { text: "Task", classes: "v2-table-col-one-fifth" },
+        { text: "Reference", classes: "v2-table-col-one-fifth" },
+        { text: "Submitted", classes: "v2-table-col-one-fifth" },
+        { text: "Status", classes: "v2-table-col-one-fifth" },
+        { text: "Action", classes: "v2-table-col-one-fifth" }
+      ],
+      rows: unassignedRows,
+      attributes: { "data-module": "moj-sortable-table" }
+    }) }}
+  {% else %}
+    {{ govukInsetText({
+      text: "No unallocated tasks for this organisation."
+    }) }}
+  {% endif %}
+{% endset %}
+
+{{ govukTabs({
+  items: [
+    {
+      label: "Assigned to me (" + (allMyTasks | length) + ")",
+      id: "assigned",
+      panel: {
+        html: assignedPanelHtml
+      }
+    },
+    {
+      label: "Unallocated (" + (allUnassigned | length) + ")",
+      id: "unallocated",
+      panel: {
+        html: unallocatedPanelHtml
+      }
+    }
+  ]
+}) }}
