@@ -18,103 +18,126 @@
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
-      <h1 class="govuk-heading-xl">{{ serviceName }} prototype</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">{{ serviceName }} prototype</h1>
 
       {# =========================================================
-         VERSION HEADER
+         MoJ SUB-NAVIGATION
          ========================================================= #}
-      {% if currentVersion %}
-        <h2 class="govuk-heading-l">{{ currentVersion.name }}</h2>
-        {% if currentVersion.description %}
-          <p class="govuk-body govuk-!-margin-bottom-1">{{ currentVersion.description }}</p>
-        {% endif %}
-        {% if currentVersion.date %}
-          <p class="govuk-body-s govuk-!-font-weight-bold ">Last updated: {{ currentVersion.date }}</p>
-        {% endif %}
-      {% endif %}
+      <nav class="moj-sub-navigation" aria-label="Prototype versions">
+        <ul class="moj-sub-navigation__list">
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if activeTab == 'current' %}aria-current="page"{% endif %}
+              href="/?tab=current">Current version</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if activeTab == 'previous' %}aria-current="page"{% endif %}
+              href="/?tab=previous">Previous versions</a>
+          </li>
+        </ul>
+      </nav>
 
       {# =========================================================
-         WORKSTREAM CARDS — 3-column grid with buttons
+         TAB: CURRENT VERSION
          ========================================================= #}
-      {% if journeys and journeys.workstreams %}
-        <div class="govuk-grid-row">
-          {% set cardColours = {
-            "compliance-schemes": "blue",
-            "direct-producers": "turquoise",
-            "enrolment": "purple"
-          } %}
-          {% for workstream in journeys.workstreams %}
-            <div class="govuk-grid-column-one-third">
-              <div class="index__card index__card--{{ cardColours[workstream.key] or 'blue' }}">
-                <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ workstream.name }}</h3>
-                <p class="govuk-body-s govuk-!-margin-bottom-4">{{ workstream.description }}</p>
+      {% if activeTab == 'current' %}
 
-                {% for scenario in journeys.scenarios %}
-                  {{ govukButton({
-                    html: scenario.roleLabel + ' <svg class="index__card-button-icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 15 15" aria-hidden="true" focusable="false"><path d="M8.44 7.28l-5.63 6.2.98.9L10.57 7.3 3.8.22l-.98.9z" fill="currentColor"/></svg>',
-                    href: "/v2/enter?team=" + workstream.key + "&role=" + scenario.role + "&allocated=" + scenario.allocated,
-                    classes: "govuk-button--inverse govuk-!-margin-bottom-2 index__card-button"
-                  }) }}
-                {% endfor %}
+        {# Version header #}
+        {% if currentVersion %}
+          <h2 class="govuk-heading-l govuk-!-margin-top-4">{{ currentVersion.name }}</h2>
+          {% if currentVersion.description %}
+            <p class="govuk-body govuk-!-margin-bottom-1">{{ currentVersion.description }}</p>
+          {% endif %}
+          {% if currentVersion.date %}
+            <p class="govuk-body-s govuk-!-font-weight-bold">Last updated: {{ currentVersion.date }}</p>
+          {% endif %}
+        {% endif %}
+
+        {# Workstream cards #}
+        {% if journeys and journeys.workstreams %}
+          <h2 class="govuk-heading-m govuk-!-margin-bottom-4">User journeys</h2>
+          <div class="govuk-grid-row">
+            {% set cardColours = {
+              "compliance-schemes": "blue",
+              "direct-producers": "turquoise",
+              "enrolment": "purple"
+            } %}
+            {% for workstream in journeys.workstreams %}
+              <div class="govuk-grid-column-one-third">
+                <div class="index__card index__card--{{ cardColours[workstream.key] or 'blue' }}">
+                  <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ workstream.name }}</h3>
+                  <p class="govuk-body-s govuk-!-margin-bottom-4">{{ workstream.description }}</p>
+
+                  {% for scenario in journeys.scenarios %}
+                    {{ govukButton({
+                      html: scenario.roleLabel + ' <svg class="index__card-button-icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 15 15" aria-hidden="true" focusable="false"><path d="M8.44 7.28l-5.63 6.2.98.9L10.57 7.3 3.8.22l-.98.9z" fill="currentColor"/></svg>',
+                      href: "/v2/enter?team=" + workstream.key + "&role=" + scenario.role + "&allocated=" + scenario.allocated,
+                      classes: "govuk-button--inverse govuk-!-margin-bottom-2 index__card-button"
+                    }) }}
+                  {% endfor %}
+                </div>
               </div>
-            </div>
-          {% endfor %}
-        </div>
-      {% endif %}
-
-      {# =========================================================
-         DESIGN EXPERIMENTS
-         ========================================================= #}
-      {% if experiments and experiments | length > 0 %}
-        <div class="index__container--experiments">
-          <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Design experiments</h2>
-          <p class="govuk-body-s">Layout alternatives being tested — these affect all workstreams.</p>
-
-          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Organisation pages</h3>
-          <ul class="govuk-list govuk-list--spaced">
-            {% for experiment in experiments %}
-              <li>
-                <a href="/{{ experiment.url }}" class="govuk-link">{{ experiment.name }}</a>
-                {% if experiment.rationale %}
-                  <br>
-                  <span class="govuk-body-s">{{ experiment.rationale }}</span>
-                {% endif %}
-              </li>
             {% endfor %}
-          </ul>
-        </div>
-      {% endif %}
+          </div>
+        {% endif %}
 
-      {# =========================================================
-         ARCHIVED PAGES
-         ========================================================= #}
-      {% if archivedPages and archivedPages | length > 0 %}
-        {% set archivedHtml %}
-          <ul class="govuk-list govuk-list--bullet">
-            {% for page in archivedPages %}
-              <li>
-                <a href="/{{ page.url }}" class="govuk-link">{{ page.name }}</a>
-              </li>
-            {% endfor %}
-          </ul>
-        {% endset %}
-        {{ govukDetails({
-          summaryText: "View archived pages",
-          html: archivedHtml
-        }) }}
-      {% endif %}
+        {# Design experiments #}
+        {% if experiments and experiments | length > 0 %}
+          <h2 class="govuk-heading-m govuk-!-margin-bottom-4">Design experiments</h2>
+          <div class="index__container--experiments">
+            <p class="govuk-body-s govuk-!-margin-bottom-2">Layout alternatives being tested — these affect all workstreams.</p>
 
-      {# =========================================================
-         PREVIOUS VERSIONS ACCORDION
-         ========================================================= #}
-      {% if hasPreviousVersions %}
-        <h2 class="govuk-heading-l govuk-!-margin-top-9">Previous versions</h2>
-        <div class="previous-versions-accordion">
-          {{ govukAccordion({
-            id: "previous-versions",
-            items: accordionItems
+            <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Organisation pages</h3>
+            <ul class="govuk-list govuk-list--spaced">
+              {% for experiment in experiments %}
+                <li>
+                  <a href="/{{ experiment.url }}" class="govuk-link">{{ experiment.name }}</a>
+                  {% if experiment.rationale %}
+                    <br>
+                    <span class="govuk-body-s">{{ experiment.rationale }}</span>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        {# Archived pages #}
+        {% if archivedPages and archivedPages | length > 0 %}
+          {% set archivedHtml %}
+            <ul class="govuk-list govuk-list--bullet">
+              {% for page in archivedPages %}
+                <li>
+                  <a href="/{{ page.url }}" class="govuk-link">{{ page.name }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endset %}
+          {{ govukDetails({
+            summaryText: "View archived pages",
+            html: archivedHtml
           }) }}
-        </div>
+        {% endif %}
+
+      {% endif %}
+
+      {# =========================================================
+         TAB: PREVIOUS VERSIONS
+         ========================================================= #}
+      {% if activeTab == 'previous' %}
+
+        {% if hasPreviousVersions %}
+          <div class="govuk-!-margin-top-4">
+            {{ govukAccordion({
+              id: "previous-versions",
+              items: accordionItems
+            }) }}
+          </div>
+        {% else %}
+          <p class="govuk-body govuk-!-margin-top-4">No previous versions yet.</p>
+        {% endif %}
+
       {% endif %}
 
     </div>

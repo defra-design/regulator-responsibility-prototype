@@ -458,7 +458,10 @@ router.get('/', function (req, res) {
   // ============================================
   // STEP 7: Render the index template
   // ============================================
+  var activeTab = req.query.tab || 'current';
+
   res.render('index', {
+    activeTab: activeTab,
     currentVersion: currentVersion,
     accordionItems: accordionItems,
     hasPreviousVersions: previousVersions.length > 0,
