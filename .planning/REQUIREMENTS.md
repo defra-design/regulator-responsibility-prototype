@@ -77,9 +77,9 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 ### PRN Data Foundation
 
-- [ ] **PRN-DATA-01**: Mock obligation data file (`obligations.json`) with per-material tonnages for 15-25 orgs linked by orgId
+- [x] **PRN-DATA-01**: Mock obligation data file (`obligations.json`) with per-material tonnages for 15-25 orgs linked by orgId
 - [ ] **PRN-DATA-02**: RAG calculation module (`lib/prn-obligations.js`) using timeline-based algorithm (progress vs expected pace, factoring in days to 31 Jan deadline)
-- [ ] **PRN-DATA-03**: SLA config extension adding `prn-evidence` deadline and RAG threshold config to `sla-config.json`
+- [x] **PRN-DATA-03**: SLA config extension adding `prn-evidence` deadline and RAG threshold config to `sla-config.json`
 
 ### PRN Dashboard
 
@@ -213,9 +213,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CHUI-04 | Phase 9 | Complete |
 | CHUI-05 | Phase 9 | Complete |
 | CHUI-06 | Phase 9 | Complete |
-| PRN-DATA-01 | Phase 11 | Pending |
+| PRN-DATA-01 | Phase 11 | Complete |
 | PRN-DATA-02 | Phase 11 | Pending |
-| PRN-DATA-03 | Phase 11 | Pending |
+| PRN-DATA-03 | Phase 11 | Complete |
 | PRN-INT-01 | Phase 12 | Pending |
 | PRN-INT-02 | Phase 12 | Pending |
 | PRN-DASH-01 | Phase 12 | Pending |
