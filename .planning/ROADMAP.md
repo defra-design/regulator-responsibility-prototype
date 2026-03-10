@@ -169,7 +169,11 @@ Plans:
   1. A mock obligations data file exists with 15-25 organisations spanning all six material types (plastic, paper/board, glass, aluminium, steel, wood) and all three RAG states (red, amber, green)
   2. A calculator module takes an organisation's obligation data and a reference date, and returns per-material and overall RAG status with percentage-met and days-to-deadline values
   3. SLA config includes PRN evidence thresholds so RAG boundaries are configurable without code changes
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 11-01-PLAN.md — SLA config extension and pruned obligation data (20 orgs with prnAcquired tonnages)
+- [ ] 11-02-PLAN.md — RAG calculator module with TDD (calculateMaterialRAG, getOrgObligations, getObligationSummary)
 
 ### Phase 12: Pipeline Integration and Dashboard
 **Goal**: PRN chase tasks flow through the existing task pipeline and appear on team lead and caseworker dashboards with correct filtering and priority
@@ -219,7 +223,7 @@ Phases 11 first, then 12 and 13 can run in parallel, then 14 after both complete
 | 8. Validation Logic | v1.1 | 2/2 | Complete | 2026-02-27 |
 | 9. Route Integration and Validation UI | v1.1 | 2/2 | Complete | 2026-03-01 |
 | 10. v1.0 Integration Fixes | v1.0 | 1/1 | Complete | 2026-02-27 |
-| 11. PRN Data Foundation | v1.2 | 0/? | Not started | - |
+| 11. PRN Data Foundation | v1.2 | 0/2 | Planning | - |
 | 12. Pipeline Integration and Dashboard | v1.2 | 0/? | Not started | - |
 | 13. Organisation Obligations View | v1.2 | 0/? | Not started | - |
 | 14. Chase Action Flows | v1.2 | 0/? | Not started | - |
