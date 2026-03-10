@@ -26,16 +26,18 @@ Regulators can see everything they need to do, in priority order, and complete t
 - ✓ Full end-to-end journey: dashboard → task → action → update — v1.0
 - ✓ Personal workqueues, task allocation, and auto-distribute — v1.0
 - ✓ RBAC: team/role-based filtering, team lead management view — v1.0
+- ✓ Automated Companies House validation for approved/delegated person reviews — v1.1
+- ✓ Automated Companies House validation for add person requests — v1.1
+- ✓ Match/mismatch UI for Companies House validation — v1.1
 
 ### Active
 
-<!-- v1.1 — Companies House Validation — COMPLETE -->
+<!-- v1.2 — PRN Obligation Tracking -->
 
-- [x] Automated Companies House validation for approved/delegated person reviews
-- [x] Automated Companies House validation for add person requests
-- [x] Match confirmation UI (simple success message with expandable details)
-- [x] Mismatch warning UI (warning banner with side-by-side comparison)
-- [x] Company registration number added to submission data for reliable lookup
+- [ ] PRN obligation status surfaced on regulator/team lead dashboard
+- [ ] Timeline-based RAG thresholds flagging organisations needing contact about PRN evidence
+- [ ] Mock PRN data based on marketplace guidance (material types, tonnages, recycling evidence)
+- [ ] New "Chase PRN evidence" task category driven by RAG status
 
 ### Out of Scope
 
@@ -45,17 +47,18 @@ Regulators can see everything they need to do, in priority order, and complete t
 - Reporting or analytics dashboards — this is about task completion, not oversight
 - Companies House validation for person removal requests — removal doesn't need external verification
 - Auto-reject on mismatch — regulator always makes the final decision
+- Real PRN marketplace integration — prototype uses mock data to simulate obligations
+- PRN purchasing/trading functionality — prototype shows obligation status only, not transactions
 
-## Current Milestone: v1.1 Companies House Validation
+## Current Milestone: v1.2 PRN Obligation Tracking
 
-**Goal:** Automate cross-referencing of approved/delegated person data against the Companies House API, reducing manual work and increasing compliance.
+**Goal:** Surface PRN (Packaging Recovery Note) obligation status across the case management prototype so regulators can identify and chase organisations that haven't met their recycling evidence requirements.
 
 **Target features:**
-- Real Companies House API integration (company number lookup, officer search)
-- Automated validation on existing approved person reviews and add person requests
-- Match: simple confirmation with expandable details
-- Mismatch: warning banner with side-by-side comparison of submitted vs Companies House data
-- Regulator retains final decision authority (no auto-reject)
+- PRN obligation status on regulator/team lead dashboard with RAG indicators
+- Timeline-based thresholds that flag organisations needing contact about PRN evidence
+- Mock PRN data based on gov.uk marketplace guidance (material types, tonnages, recycling evidence)
+- New "Chase PRN evidence" task category that appears in caseworker task lists based on RAG status
 
 ## Context
 
@@ -89,4 +92,4 @@ Regulators can see everything they need to do, in priority order, and complete t
 | Notes feature | Case notes for audit trail during review workflow | ✓ Good |
 
 ---
-*Last updated: 2026-03-08 — v1.1 milestone complete, post-milestone iteration*
+*Last updated: 2026-03-10 — v1.2 milestone started (PRN Obligation Tracking)*

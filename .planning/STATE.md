@@ -1,32 +1,31 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.1
-milestone_name: Companies House Validation
-status: complete
-last_updated: "2026-03-08T00:00:00Z"
+milestone: v1.2
+milestone_name: PRN Obligation Tracking
+status: defining-requirements
+last_updated: "2026-03-10T00:00:00Z"
 progress:
-  total_phases: 10
-  completed_phases: 10
-  total_plans: 20
-  completed_plans: 20
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-03-08)
+See: .planning/PROJECT.md (updated 2026-03-10)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** v1.1 milestone complete — iterating on design exploration and new features
+**Current focus:** v1.2 PRN Obligation Tracking — defining requirements
 
 ## Current Position
 
-Phase: All phases complete (1-10)
-Status: v1.1 Companies House Validation milestone complete. Post-milestone iteration in progress (design exploration variants, notes feature, MoJ Frontend integration).
-Last activity: 2026-03-08 - Notes feature added, organisation design exploration variants (sub-nav, tabbed, accordion), MoJ Frontend v8 integrated, agent team expanded
-
-Progress (v1.1): [██████████] 100% (all phases complete)
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-03-10 — Milestone v1.2 started
 
 ## Performance Metrics
 
@@ -57,29 +56,22 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - v1.1: Company number for lookup — more reliable than name search
 - v1.1: Flag mismatches, don't auto-reject — regulator retains decision authority
 - v1.1: Mock mode auto-activates when API key absent — prototype works without setup
-- v1.1: Response wrapper pattern { success, data, error, meta } — consistent across all modes
-- v1.1: companyNumber field separate from orgId — bridges submission data to CH API lookups
-- v1.1: Sequential company numbers from 70000001 for non-mapped orgs
-- [Phase 10]: Keep Caseworker fallback in actionedBy for safety when currentUser is undefined
-- [Phase 08]: buildCompanyStatus takes (profileResult, submittedName) to match test contract
-- [Phase 08]: Unmapped roles produce amber with descriptive reason rather than red
-- [Phase 09]: Try/catch wraps validation block only, not entire handler — graceful degradation
-- [Phase 09]: formattedMatchedName pre-computed in route handler for template simplicity
 
 ### Roadmap Evolution
 
 - v1.0: 6 phases (Foundation, Dashboard, Org View, Task Actions, Allocation, RBAC) — all complete
-- v1.1: 3 phases (API Client, Validation Logic, Route Integration + UI) — all complete
+- v1.1: 4 phases (API Client, Validation Logic, Route Integration + UI, Integration Fixes) — all complete
 
 ### Pending Todos
 
-1. Explore organisation-level allocation model (ui) — investigate allocating all tasks for an org to one caseworker vs current individual task allocation
-2. Improve task grouping and priority visual design in org submissions view (ui) — better visual hierarchy for allocated vs unallocated tasks, priority indicators, summary strips
-3. Redesign index page with journey-based navigation and experiment labelling (ui) — tabs for Pages/Journeys, experiment vs stable tags, visual journey flows
+1. Explore organisation-level allocation model (ui)
+2. Improve task grouping and priority visual design in org submissions view (ui)
+3. Redesign index page with journey-based navigation and experiment labelling (ui)
+4. Add PRN obligation tracking and dashboard integration (ui) — captured as v1.2 milestone
 
 ### Blockers/Concerns
 
-None — v1.1 milestone complete. API key works, company numbers validated against live API.
+None
 
 ### Quick Tasks Completed
 
@@ -91,17 +83,8 @@ None — v1.1 milestone complete. API key works, company numbers validated again
 | 4 | Implement user journey screenshot system (Playwright + markdown journey definitions) | 2026-03-03 | 5b7906d | [4-implement-user-journey-screenshot-system](./quick/4-implement-user-journey-screenshot-system/) |
 | 5 | Fix self-assign/unassign redirect on organisation page variants | 2026-03-09 | 2bfb803 | [5-fix-self-assign-redirect-on-sub-navigati](./quick/5-fix-self-assign-redirect-on-sub-navigati/) |
 
-### Post-Milestone Work (after v1.1)
-
-Work done outside the GSD phase system:
-- Organisation design exploration variants: sub-navigation, tabbed, accordion experiments
-- MoJ Frontend v8 integration
-- Notes feature with single-page add flow
-- Agent team expansion (front-end-engineer, business-analyst, context-police)
-- pEPR domain reference docs added
-
 ## Session Continuity
 
-Last session: 2026-03-09
-Stopped at: Completed quick-5 (fix self-assign redirect on variants)
+Last session: 2026-03-10
+Stopped at: Starting v1.2 milestone — defining requirements
 Resume file: None
