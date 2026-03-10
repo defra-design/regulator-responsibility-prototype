@@ -1,168 +1,242 @@
-# Feature Landscape: Companies House Validation
+# Feature Landscape
 
-**Domain:** Automated external data validation for UK regulator case management
-**Researched:** 2026-02-27
-**Mode:** Ecosystem research for Companies House API integration features
-**Milestone:** v1.1 -- Companies House validation for approved/delegated person reviews
-
-## Companies House API: Available Data
-
-The Companies House public REST API (free, no authentication required for read-only public data) provides two key endpoints relevant to this milestone:
-
-### Company Profile (`/company/{company_number}`)
-Returns: `company_name`, `company_number`, `company_status` (active/dissolved/liquidation/etc.), `type` (ltd/plc/llp/etc.), `registered_office_address`, `date_of_creation`, `sic_codes`, `has_been_liquidated`, `has_charges`, `has_insolvency_history`.
-
-### Company Officers (`/company/{company_number}/officers`)
-Returns a list of officers with: `name` (formatted as "SURNAME, Forename Middlename"), `officer_role` (director/secretary/llp-member/etc.), `appointed_on`, `resigned_on` (null if current), `date_of_birth` (month/year only -- no day), `nationality`, `country_of_residence`, `occupation`, `links`.
-
-**Key matching fields:**
-- `name`: Always uppercase surname first, e.g. "KING, Graham". This format difference from submitted data ("Graham King") is the primary matching challenge.
-- `officer_role`: Values like `director`, `secretary`, `corporate-director`, `llp-member`, `corporate-llp-member`, `judicial-factor`. These do NOT map 1:1 to the roles in submissions (e.g. "Company Secretary" vs `secretary`, "Director" vs `director`).
-- `resigned_on`: If present, officer is no longer active. Must check this to avoid matching against resigned officers.
-
-### Officer Search (`/search/officers?q={name}`)
-Free-text search across all officers. Less useful than the company-specific endpoint because it searches globally rather than within a specific company. The company-specific officer list is the correct endpoint for validation.
-
-**Confidence:** MEDIUM -- based on established knowledge of Companies House API structure. The API has been stable for years but exact field names should be verified against current documentation during implementation.
-
-## Matchable Fields: Submitted vs Companies House
-
-| Submitted Field | CH Field | Match Type | Difficulty |
-|----------------|----------|------------|------------|
-| `person.name` ("Graham King") | `officers[].name` ("KING, Graham") | Name parsing -- split/reverse/case-normalize | Medium |
-| `person.role` ("Director") | `officers[].officer_role` ("director") | Role mapping via lookup table | Low |
-| `orgName` ("Acme Recycling Ltd") | `company_name` | String comparison (fuzzy -- "Ltd" vs "Limited") | Low |
-| `companiesHouseNumber` | `company_number` | Exact match (used as lookup key) | None |
-| (not submitted) | `officers[].resigned_on` | Check officer is current | Low |
-| (not submitted) | `company_status` | Check company is active | Low |
+**Domain:** PRN obligation tracking for pEPR regulator case management prototype
+**Researched:** 2026-03-10
+**Milestone:** v1.2 -- PRN Obligation Tracking
 
 ## Table Stakes
 
-Features that are the minimum viable implementation for this milestone. Without these, the validation adds no value to the regulator workflow.
+Features that regulators expect from any PRN obligation monitoring tool. Missing these means the prototype cannot meaningfully demonstrate the workflow.
 
-| Feature | Why Expected | Complexity | Dependencies |
-|---------|--------------|------------|--------------|
-| **Company profile lookup by number** | The foundation -- use `companiesHouseNumber` (already in data) to fetch company details. Without this, nothing else works. Exact match means no ambiguity. | Low | Existing `companiesHouseNumber` field on all 125 submissions |
-| **Officer list fetch for company** | Fetch all current officers for the company. This is the data source for person validation. Filter out resigned officers (where `resigned_on` is set). | Low | Company profile lookup |
-| **Name matching logic** | Parse CH name format ("SURNAME, Forename") and compare against submitted name ("Forename Surname"). Must handle: case normalization, name order reversal, common variations (hyphenated names, middle names). Use fuzzy matching -- exact string match will miss too many valid matches. | Medium | Officer list fetch |
-| **Role matching logic** | Map submitted roles ("Director", "Company Secretary") to CH officer roles ("director", "secretary"). Build a lookup table. Flag when submitted role has no CH equivalent (e.g. "Compliance Manager" is not a CH officer role -- that is fine, not all persons need to be CH officers). | Low | Officer list fetch |
-| **Match result: person found as officer** | When the submitted person matches a current CH officer by name and role, show a success confirmation. This is the happy path -- regulator sees "Validated against Companies House" and can approve with confidence. | Low | Name matching, role matching |
-| **Mismatch result: person not found** | When no matching officer is found, show a warning. This is the key value -- flags submissions that need closer scrutiny. Regulator still makes the decision, but is alerted to investigate. | Low | Name matching, role matching |
-| **Side-by-side comparison on mismatch** | Show submitted data alongside Companies House data so the regulator can visually compare and make an informed decision. Use a two-column layout or GOV.UK summary list with "Submitted" vs "Companies House" columns. | Medium | Mismatch detection, existing detail page |
-| **Company status check** | Verify the company is active (not dissolved/liquidated). Flag if inactive -- a person cannot be approved for a dissolved company. | Low | Company profile lookup |
-| **Validation on approved person detail page** | Display validation results on the existing `approved-person/details.njk` page. This is where regulators already review person applications. The validation results appear above the action buttons. | Medium | All matching logic, existing detail page layout |
-| **Validation on add-person requests** | Same validation logic applies when reviewing "add person" requests (new persons being added to an existing organisation). Uses the same detail page pattern. | Low | Validation on detail page (same code, different trigger) |
+| Feature | Why Expected | Complexity | Dependencies | Notes |
+|---------|--------------|------------|--------------|-------|
+| Per-material obligation summary | PRN obligations are calculated and enforced per material -- you cannot offset glass shortfall with excess paper PRNs (Schedule 5 of the 2024 Regulations). Regulators need a per-material breakdown to assess compliance. | Medium | Requires mock obligation data per org | 6 material categories: plastic, paper/board, glass, aluminium, steel, wood |
+| RAG status per organisation | Regulators use risk-based RAG scoring to prioritise monitoring. The Environment Agency restructured to a national compliance monitoring system using RAG scoring. This is the core hypothesis of the milestone. | Medium | Obligation data + threshold logic | RAG = timeline-based, not just "have they met it yet" |
+| Obligation progress (PRNs acquired vs required) | Regulators need to see how much evidence an org has collected against their target. A simple "tonnes acquired / tonnes required" per material. | Low | Obligation data + mock PRN acquisition data | Show as fraction or percentage per material row |
+| Annual deadline awareness | The compliance deadline is 31 January following the obligation year (e.g., 31 Jan 2026 for 2025 obligations). This is the anchor point for all RAG calculations. | Low | Date logic in route | Single fixed deadline, not per-material |
+| "Chase PRN evidence" task type | A new task category that appears in caseworker task lists when an org's RAG status is amber or red. This is the actionable output of the monitoring. | Medium | RAG calculation, task system integration | Must integrate with existing `buildTaskList()` and `groupTasks()` |
+| Dashboard PRN stats section | Team leads need an overview: how many orgs are red/amber/green, total obligations outstanding. Fits the existing stat cards pattern. | Low | RAG calculation across all orgs | Extend existing `v2-dashboard-summary` pattern |
 
 ## Differentiators
 
-Features that improve the experience beyond basic validation. Not strictly required for the milestone but valuable for user research.
+Features that go beyond basic monitoring and would make the prototype more compelling for user research -- testing whether regulators value these patterns.
 
-| Feature | Value Proposition | Complexity | Dependencies |
-|---------|-------------------|------------|--------------|
-| **Expandable match details** | On successful match, show a "Details" expandable section with full CH officer data (appointment date, nationality, date of birth month/year). Lets regulators verify without leaving the page. PROJECT.md specifies "expandable details" for matches. | Low | Match result display |
-| **Partial match handling** | Name matches but role does not (e.g. person submitted as "Compliance Manager" but is listed as "Director" on CH). Show as amber/yellow -- not a failure, but worth noting. Many submitted roles are operational titles, not CH officer roles. | Medium | Name matching, role matching |
-| **Officer list display** | Show the full list of current CH officers for the company, so the regulator can manually check if the person appears under a different name or role. Useful when automated matching fails. | Low | Officer list fetch |
-| **Match confidence indicator** | Show whether the match is exact ("Graham King" = "KING, Graham") or fuzzy ("G. King" partially matches "KING, Graham James"). Helps regulators assess trust in the automated result. | Medium | Name matching logic |
-| **Validation timestamp** | Show when the CH data was last fetched. Since this is a prototype, data may be stubbed -- but showing "Checked: 27 Feb 2026 at 14:32" establishes the pattern that validation is point-in-time, not live. | Low | Validation execution |
-| **Link to Companies House register** | Already partially implemented (the detail page has a link to `find-and-update.company-information.service.gov.uk`). Ensure it works consistently and opens in a new tab for reference. | Low | Company number field |
-| **Bulk validation status on dashboard** | Show a validation indicator on dashboard task cards -- green tick for validated, amber warning for mismatch, grey dash for not yet checked. Lets regulators prioritise which person reviews to look at first. | Medium | Dashboard task cards, validation results stored in session |
+| Feature | Value Proposition | Complexity | Dependencies | Notes |
+|---------|-------------------|------------|--------------|-------|
+| Material-level RAG breakdown on org page | Instead of just one RAG per org, show which specific materials are behind. A regulator can then advise the org exactly what evidence they need. | Low | Per-material obligation data already needed for table stakes | Natural extension of the per-material summary |
+| Timeline visualisation of obligation progress | Show a horizontal bar or timeline for each org indicating where they are in the obligation year relative to evidence gathered. More intuitive than numbers alone. | Medium | Date calculations, custom SCSS | Could use simple progress bar with GOV.UK colours |
+| Compliance scheme roll-up view | Compliance schemes obtain PRNs on behalf of their members (Reg 42-56). Regulators need to see scheme-level aggregate obligations. | High | Requires scheme-member relationship in data model | Important because compliance schemes are a major org type in the existing data |
+| Obligation history / trend | Show whether an org met obligations in previous years. Repeat offenders need different regulatory treatment than first-time shortfalls. | Medium | Requires mock historical data | Useful for user research to test whether regulators want trend context |
+| Bulk chase action | Select multiple amber/red orgs and trigger a batch "chase" action rather than one at a time. | Medium | Multi-select pattern (already built for unallocated tasks) | Reuse existing multi-select checkbox pattern from task allocation |
+| December carry-over indicator | PRNs from December waste can be applied to either the current or following year's obligations. Flag orgs that may benefit from this flexibility. | Low | Data attribute on PRN records | Niche but regulatory-accurate detail from official guidance |
+| PRN evidence detail view | Drill into individual PRN/PERN records for an org -- showing issuer (reprocessor/exporter), material, tonnage, date accepted. Gives regulators confidence the evidence is legitimate. | Medium | Mock PRN evidence records | Extends the org page with a detailed evidence table |
 
 ## Anti-Features
 
-Features to explicitly NOT build. These add complexity without testing the milestone hypothesis.
+Features to explicitly NOT build. These are out of scope per PROJECT.md or would overcomplicate the prototype.
 
 | Anti-Feature | Why Avoid | What to Do Instead |
 |--------------|-----------|-------------------|
-| **Auto-reject on mismatch** | PROJECT.md explicitly rules this out. The regulator retains final decision authority. Automation supports human judgment, does not replace it. | Show mismatch as a warning. Keep approve/reject buttons available regardless of validation result. |
-| **Real-time API calls to Companies House** | The prototype should stub the API responses using local JSON data that mimics CH format. Real API calls add network dependencies, rate limiting concerns, and API key management to a prototype. | Create a `lib/companies-house.js` module that returns stubbed data matching the CH API response format. If time allows, add a config toggle for real API calls. |
-| **Person validation for removal requests** | PROJECT.md explicitly out of scope. Removing a person does not need external verification -- the org is reducing access, not granting it. | Only validate on approved/delegated person reviews and add-person requests. |
-| **Validation for admin users and basic users** | Admin and basic users are internal operational roles, not statutory officer positions. They would never appear on the Companies House register. Validating them would produce 100% false mismatches. | Only validate "Approved person" and "Delegated person" types. Skip validation entirely for "Admin user" and "Basic user". |
-| **Fuzzy company name matching** | The `companiesHouseNumber` field provides exact lookup. There is no need to search by company name. Name-based search introduces ambiguity ("Acme Ltd" vs "Acme Limited" vs "ACME Recycling Limited"). | Always use company number for lookup. Display the CH company name alongside the submitted org name as a secondary confirmation. |
-| **Date of birth matching** | CH only provides month/year of birth, and the submission data does not include DOB at all. Adding DOB collection to submissions is a data model change outside this milestone. | Rely on name + role matching. Note DOB as a potential future enhancement if false positive matches become a concern. |
-| **Historical officer search** | Searching through resigned officers to check if someone was previously an officer is a production concern, not a prototype need. | Only match against current officers (where `resigned_on` is null). |
-| **Companies House webhook/streaming integration** | CH offers a streaming API for change notifications. Completely inappropriate for a prototype. | Point-in-time lookup only. |
+| Real PRN marketplace integration | Out of scope -- prototype uses mock data. The real NPWD (National Packaging Waste Database) is a separate Environment Agency system. | Generate realistic mock PRN data in JSON with material types, tonnages, dates, and issuer names |
+| PRN purchasing/trading | The prototype shows obligation status from the regulator's perspective, not transactions. Trading is a producer-side concern. | Show the result (PRNs acquired) not the process (how they were bought) |
+| Automated enforcement actions | Regulators retain decision authority. The prototype flags risk; it does not auto-send notices or penalties. PROJECT.md established this pattern with "flag mismatches, don't auto-reject". | Surface RAG status and provide a "chase" task; the regulator decides what action to take |
+| Waste disposal fee calculation | Part 5 of the regulations covers disposal costs (Reg 57-83), but this is a separate workflow from PRN evidence tracking. Mixing them dilutes the prototype focus. | Keep disposal fees as a future milestone if needed |
+| Reprocessor/exporter accreditation management | Part 6 of the regulations. This is a different user group and workflow entirely. | Only reference reprocessors as the source name on mock PRN evidence records |
+| Individual producer drill-down within schemes | While compliance schemes act for members, modelling the full scheme-member hierarchy is a large data modelling effort for a prototype. | Show scheme-level obligations only. If user research reveals demand, add member drill-down later |
+| Nation-specific obligation splits | PRN obligations apply UK-wide. Nation data is a separate reporting requirement with its own deadline (1 October). | Keep nation data reporting as its existing separate concern |
+| Glass re-melt sub-target tracking | Schedule 5 includes a separate glass re-melt target (75% in 2025). This is a sub-category within glass. Too granular for a prototype. | Treat glass as a single material category |
+| PRN price/market data | PRN prices fluctuate on the open market. This is commercially sensitive information irrelevant to the regulator's compliance monitoring role. | Show tonnage only, not financial value of PRNs |
 
 ## Feature Dependencies
 
 ```
-companiesHouseNumber on submissions (ALREADY EXISTS) → Company profile lookup
-Company profile lookup → Company status check
-Company profile lookup → Officer list fetch
-Officer list fetch → Name matching logic
-Officer list fetch → Role matching logic
-Name matching logic + Role matching logic → Match/mismatch determination
-Match/mismatch determination → Match result display (success confirmation)
-Match/mismatch determination → Mismatch result display (warning + side-by-side)
-Match result display → Expandable match details (differentiator)
-Mismatch result display → Officer list display (differentiator)
-Match/mismatch determination → Validation on approved person detail page
-Validation on detail page → Validation on add-person requests (same pattern)
-Validation on detail page → Bulk validation status on dashboard (differentiator)
+Mock obligation data (new JSON file, keyed by orgId)
+  |
+  +---> Per-material obligation summary (org page)
+  |       |
+  |       +---> RAG status per organisation (calculated from progress + time)
+  |               |
+  |               +---> Dashboard PRN stats section (counts of red/amber/green)
+  |               |
+  |               +---> "Chase PRN evidence" task type (amber/red orgs become tasks)
+  |               |       |
+  |               |       +---> Bulk chase action (differentiator)
+  |               |
+  |               +---> Material-level RAG breakdown on org page (differentiator)
+  |
+  +---> Annual deadline awareness (31 Jan cutoff)
+          |
+          +---> RAG status per organisation (timeline-based thresholds)
+
+Mock PRN evidence records (separate JSON)
+  |
+  +---> PRN evidence detail view (differentiator)
+  |
+  +---> December carry-over indicator (differentiator)
 ```
 
-**Critical path:** The Companies House data module (stubbed or real) is the foundational dependency. Name parsing/matching is the highest-complexity piece. Everything else flows from having matchable data.
+Key dependency: everything flows from the mock obligation data. This must be designed first.
 
-## UI Pattern Recommendations
+## RAG Status Calculation Logic
 
-Based on GOV.UK Design System patterns and government service conventions for presenting validation results:
+This is the core algorithm for the milestone. Based on research into Environment Agency RAG scoring practices and the existing SLA tier pattern in `sla-config.json`.
 
-### Match (success)
-Use `govukNotificationBanner` with type `"success"` at the top of the detail page:
-> "This person's details match the Companies House register"
-Followed by a `govukDetails` expandable section showing CH officer data.
+### Inputs per organisation per material
 
-### Mismatch (warning)
-Use `govukWarningText` or a notification banner (no `type`, which renders as the blue "Important" banner -- or use the orange pattern the user prefers per MEMORY.md):
-> "This person was not found on the Companies House register for this company"
-Followed by a two-row `govukSummaryList` comparing "Submitted" vs "Companies House" values.
+- `obligationTonnes` -- tonnes of PRN evidence required (derived from packaging data x material target %)
+- `acquiredTonnes` -- tonnes of PRN/PERN evidence obtained so far
+- `deadlineDate` -- always 31 January following the obligation year
+- `currentDate` -- today (for time-elapsed calculation)
 
-### Company inactive
-Use `govukWarningText` with the warning icon:
-> "This company is shown as [dissolved/liquidated] on the Companies House register"
+### RAG thresholds (timeline-based, not just progress-based)
 
-### Not applicable
-For admin users and basic users, show nothing -- no validation section at all. Do not show "Validation skipped" as that implies something should have happened.
+The RAG status should factor in BOTH how much evidence is gathered AND how much time remains. An org at 30% progress in March is fine; at 30% progress in December is alarming. This mirrors how regulators actually think about compliance risk.
+
+**Proposed algorithm:**
+
+```
+progressPercent = acquiredTonnes / obligationTonnes
+timeElapsedPercent = days since 1 Jan / days to 31 Jan following year (396 days)
+expectedProgressPercent = timeElapsedPercent (linear expectation)
+```
+
+| Condition | RAG | Tag colour | Meaning |
+|-----------|-----|------------|---------|
+| progressPercent >= 1.0 | GREEN | green | Obligation fully met |
+| progressPercent >= expectedProgressPercent * 0.75 | GREEN | green | Gathering evidence at a reasonable pace |
+| progressPercent >= expectedProgressPercent * 0.5 | AMBER | yellow | Falling behind expected pace, may need prompting |
+| progressPercent < expectedProgressPercent * 0.5 | RED | red | Significantly behind, needs regulator contact |
+| deadline passed AND progressPercent < 1.0 | RED | red | Deadline missed, enforcement consideration |
+
+This mirrors the existing `sla-config.json` pattern (using `yellowPercent: 0.75` for threshold tiers) and can be added as a new config section.
+
+### Org-level RAG (aggregate)
+
+Take the worst RAG status across all materials for that org. If any material is RED, the org is RED. This determines whether a "Chase PRN evidence" task is generated.
+
+### Chase task generation rule
+
+- RED org --> "Chase PRN evidence" task with `tier: 'overdue'` (appears at top of queue)
+- AMBER org --> "Chase PRN evidence" task with `tier: 'approaching'` (appears in middle)
+- GREEN org --> no chase task generated
+
+## Material Categories and Recycling Targets
+
+From Schedule 5 of The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024:
+
+| Material | 2025 Target | 2026 Target | 2027 Target | Notes |
+|----------|-------------|-------------|-------------|-------|
+| Plastic | 55% | 57% | 59% | Largest public/political attention |
+| Paper/board/fibre | 75% | 77% | 79% | Typically highest volume |
+| Glass | 74% | 76% | 78% | Separate re-melt sub-target exists (not modelled) |
+| Aluminium | 61% | 62% | 63% | Lower volumes, specialist reprocessors |
+| Steel | 80% | 81% | 82% | Highest target percentage |
+| Wood | 45% | 46% | 47% | Lowest target, smallest volumes typically |
+
+For mock data, use these percentages against each org's notional packaging tonnage per material to derive obligation amounts.
+
+## Mock Data Structure Recommendation
+
+### New file: `app/data/obligations.json`
+
+Keyed by orgId, containing per-material obligation and evidence data.
+
+```json
+{
+  "123456": {
+    "orgName": "Aluminium Packaging Recycling Organisation",
+    "obligationYear": "2025",
+    "deadline": "2026-01-31",
+    "materials": {
+      "plastic": { "obligationTonnes": 120.5, "acquiredTonnes": 88.2 },
+      "paper": { "obligationTonnes": 340.0, "acquiredTonnes": 340.0 },
+      "glass": { "obligationTonnes": 95.0, "acquiredTonnes": 42.0 },
+      "aluminium": { "obligationTonnes": 18.5, "acquiredTonnes": 12.1 },
+      "steel": { "obligationTonnes": 45.0, "acquiredTonnes": 38.0 },
+      "wood": { "obligationTonnes": 22.0, "acquiredTonnes": 22.0 }
+    }
+  }
+}
+```
+
+### New file: `app/data/prn-evidence.json` (for detail views)
+
+```json
+[
+  {
+    "prnId": "PRN-2025-001234",
+    "orgId": "123456",
+    "material": "plastic",
+    "tonnes": 15.5,
+    "issuer": "Greenway Reprocessors Ltd",
+    "issueDate": "2025-03-15",
+    "type": "PRN",
+    "status": "Accepted"
+  }
+]
+```
+
+### Generate data for 15-25 organisations
+
+Mix of compliance schemes and direct producers, with a realistic spread:
+- 3-5 orgs with all materials GREEN (obligation met or on track)
+- 5-8 orgs with some AMBER materials (behind pace)
+- 3-5 orgs with RED materials (significantly behind)
+- 2-3 orgs with obligation fully met across all materials
+- Not all orgs have all 6 materials -- smaller producers may only handle 2-3 material types
+
+## Integration Points with Existing Codebase
+
+| Existing Component | How PRN Features Integrate |
+|-------------------|---------------------------|
+| `buildTaskList()` in `lib/case-management.js` | Add new task type `'prn-evidence'` for chase tasks. New urgency calculation using RAG status (red = overdue tier, amber = approaching tier) instead of SLA days. |
+| `groupTasks()` in `routes/v2/dashboard.js` | Add `'prn-evidence'` to `TYPE_LABELS` map ("Chase PRN evidence"). New section on dashboard. |
+| `TYPE_LABELS` in `routes/v2/dashboard.js` | Add entry: `'prn-evidence': 'Chase PRN evidence'` |
+| `team-config.json` | Add `'prn-evidence'` to `taskTypes` for `compliance-schemes` and `direct-producers` teams. NOT for `enrolment` team (PRN obligations are not person-related). |
+| `sla-config.json` | Add RAG threshold config for `'prn-evidence'` task type, using deadline-based pattern. |
+| Organisation view (`organisation.njk`) | Add new tab or section showing obligation summary table with per-material progress and RAG tag indicators. |
+| Dashboard stat cards (`v2-dashboard-summary`) | Add PRN obligation stat card(s) showing count of red/amber/green orgs alongside existing submission type counts. |
+| `submissions.json` | No changes needed -- obligations are a separate data concern linked by `orgId`. |
+| `filterTasksForTeam()` in `lib/rbac.js` | Already filters by `taskTypes` from team config. Adding `'prn-evidence'` to team config is sufficient. |
+| Allocation system (`lib/allocation.js`) | Chase tasks can be allocated/self-assigned using existing allocation infrastructure. No changes needed to allocation logic. |
 
 ## MVP Recommendation
 
-**Build in this order:**
+Prioritise these for v1.2:
 
-### Phase 1: Data layer and matching logic
-1. **Companies House data module** (`app/lib/companies-house.js`) -- stubbed responses matching CH API format, keyed by company number
-2. **Name matching utility** (`app/utils/name-matcher.js`) -- parse "SURNAME, Forename" format, normalize, compare with fuzzy tolerance
-3. **Role mapping table** -- lookup from submitted roles to CH officer roles
-4. **Add stub CH data** to match existing submissions.json companies (at least 5-10 companies with officers that match/mismatch submitted persons)
+1. **Mock obligation data** (`obligations.json`) -- everything depends on this
+2. **RAG calculation module** (`lib/prn-obligations.js`) -- new utility following pattern of `lib/case-management.js`
+3. **Per-material obligation summary on org page** -- new tab or section showing material breakdown with progress bars/percentages and RAG tags
+4. **Dashboard PRN stats** -- extend existing stat cards to show red/amber/green org counts
+5. **"Chase PRN evidence" task type** -- integrate into `buildTaskList()` so it appears in caseworker queues with correct priority ordering
+6. **Material-level RAG on org page** -- low effort once per-material data exists, and directly demonstrates the value proposition
 
-### Phase 2: UI integration
-5. **Validation result on approved person detail page** -- call CH module, run matching, display result banner
-6. **Side-by-side comparison for mismatches** -- summary list with submitted vs CH data
-7. **Expandable details for matches** -- GOV.UK Details component with full CH officer info
-8. **Company status warning** -- check and display if company is inactive
-
-### Phase 3: Polish (if time allows)
-9. **Partial match handling** -- amber state for name-match-but-role-differs
-10. **Full officer list display** -- show all CH officers on mismatch for manual checking
-11. **Validation status on dashboard task cards** -- visual indicator in task list
-12. **Validation timestamp** -- "Checked on [date]" display
-
-**Defer entirely:** Real API integration (keep stubbed), DOB matching, historical officer search, auto-reject logic.
+Defer:
+- **Compliance scheme roll-up**: High complexity, test whether regulators ask for it in research first
+- **Timeline visualisation**: Nice-to-have, test with simple numbers and tags first
+- **Obligation history**: Requires additional mock data; defer unless user research specifically calls for trend context
+- **Bulk chase action**: Reuses existing multi-select pattern but adds complexity to the chase workflow; defer to see if one-at-a-time chase is sufficient
+- **PRN evidence detail view**: Useful but secondary to the overview/RAG workflow; can be added quickly if research shows demand
+- **December carry-over**: Edge case detail, defer
 
 ## Confidence Assessment
 
 | Area | Confidence | Reason |
 |------|------------|--------|
-| Table stakes features | HIGH | Directly derived from PROJECT.md requirements and existing codebase analysis |
-| CH API data structure | MEDIUM | Based on established knowledge of the API; field names and format should be verified against current docs during implementation |
-| Name matching complexity | HIGH | The "SURNAME, Forename" format is well-documented and the parsing challenge is straightforward but must account for edge cases |
-| UI patterns | HIGH | GOV.UK notification banner, warning text, summary list, and details components are standard patterns already used in v2 |
-| Differentiators | MEDIUM | Value assumptions based on regulator workflow analysis; user research will validate |
-| Anti-features | HIGH | Directly aligned with PROJECT.md out-of-scope list |
+| Material categories and targets | HIGH | Directly from Schedule 5 of the 2024 Regulations (legislation.gov.uk) |
+| Annual deadline (31 Jan) | HIGH | Confirmed on GOV.UK guidance page |
+| RAG scoring approach | MEDIUM | Environment Agency uses RAG scoring for compliance monitoring (confirmed via multiple sources), but the specific threshold algorithm is a prototype design decision, not a regulatory requirement |
+| Per-material enforcement (no cross-subsidy) | HIGH | Explicitly stated in GOV.UK guidance: "You cannot use excess PRNs or PERNs acquired for one material to substitute meeting your obligation in another material" |
+| Integration with existing codebase | HIGH | Based on direct analysis of `case-management.js`, `sla-config.json`, `team-config.json`, and dashboard route handler |
+| December carry-over rule | HIGH | Explicitly documented in GOV.UK guidance |
+| Chase task workflow | MEDIUM | Logical extension of existing task system, but the trigger conditions (which RAG threshold generates a task) are design decisions to validate in research |
 
 ## Sources
 
-- PROJECT.md milestone requirements and out-of-scope list
-- Existing `submissions.json` data analysis: 125 submissions, all with `companiesHouseNumber`, 692 persons (192 pending), 4 person types
-- Existing `app/views/v2/approved-person/details.njk` -- current detail page structure
-- Companies House API documentation (developer.company-information.service.gov.uk) -- MEDIUM confidence, based on established API knowledge
-- GOV.UK Design System component patterns (notification banner, warning text, summary list, details)
-- MEMORY.md user preferences (orange for warnings, blue for informational)
+- [Extended producer responsibility for packaging: recycling obligations and waste disposal fees - GOV.UK](https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees) -- official guidance on PRN obligations, deadlines, material rules
+- [Schedule 5 -- Recycling obligation targets by material (2024 Regulations)](https://www.legislation.gov.uk/uksi/2024/1332/schedule/5/made) -- statutory recycling targets by material and year
+- [National Packaging Waste Database (NPWD)](https://npwd.environment-agency.gov.uk/) -- existing EA system for PRN tracking
+- [Agency highlights enforcement amid PRN compliance fears - letsrecycle.com](https://www.letsrecycle.com/news/agency-highlights-enforcement-amid-prn-compliance-fears/) -- EA enforcement context
+- [Packaging Recovery Note system guide - British Glass](https://www.britglass.org.uk/knowledge-base/resources-and-publications/packaging-waste-recovery-note-system-guide) -- industry perspective on PRN system
+- [Packaging EPR explained - Clarity Environmental](https://clarity.eco/knowledge/extended-producer-responsibility-the-complete-guide/) -- overview of EPR obligations
+- Existing codebase analysis: `sla-config.json`, `case-management.js`, `team-config.json`, `dashboard.js`

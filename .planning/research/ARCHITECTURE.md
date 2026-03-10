@@ -1,562 +1,482 @@
 # Architecture Patterns
 
-**Domain:** Companies House API integration into GOV.UK Case Management Prototype
-**Researched:** 2026-02-27
+**Domain:** PRN obligation tracking integrated into pEPR case management prototype
+**Researched:** 2026-03-10
 
 ## Recommended Architecture
 
-Add a Companies House API client as a new shared library (`app/lib/companies-house.js`) that is called from the existing v2 route handlers. Validation results are computed in the route, stored in session for the page lifecycle, and passed as plain data objects to Nunjucks templates. No new route files needed -- the existing `dashboard.js` (organisation view) and `actions.js` detail page patterns are extended.
+PRN obligation tracking integrates as a **new data layer and task type** alongside the existing four task types (registration, packaging-data, approved-person, org-details). It follows every established pattern: separate data file, shared lib for calculation, route registration via `index.js`, and includes for template composition.
 
-### High-Level Integration
+The key architectural insight is that PRN obligations differ from existing tasks in one fundamental way: existing tasks are **submission-driven** (a user submits something, creating a pending task). PRN tasks are **threshold-driven** (the system detects that an organisation has not met its recycling evidence requirements, creating a proactive chase task). This means the task generation logic works differently, but the resulting tasks feed into the exact same dashboard pipeline.
+
+### High-level integration map
 
 ```
-User opens approved person detail (existing flow)
-    |
-v2 Route Handler (dashboard.js - organisation view, or actions.js detail redirect)
-    |
-Calls companies-house.js with companiesHouseNumber from submission
-    |
-companies-house.js calls Companies House REST API
-    |
-Returns { company, officers } or { error }
-    |
-Route calls validation logic: comparePersonToOfficers(person, officers)
-    |
-Returns { matched: true/false, matchedOfficer: {...}, differences: [...] }
-    |
-Route passes validationResult to template alongside existing task/person data
-    |
-Template renders match confirmation or mismatch warning
+NEW FILES                          MODIFIED FILES
+------------------------------     --------------------------------
+app/data/prn-obligations.json      app/lib/case-management.js
+app/lib/prn-calculator.js          app/data/sla-config.json
+app/routes/v2/obligations.js       app/data/team-config.json
+app/views/v2/includes/             app/routes/v2/index.js
+  org-obligations.njk              app/routes/v2/dashboard.js
+  obligation-detail.njk            app/routes/v2/management.js
+app/assets/sass/_v2.scss           app/views/v2/organisation.njk
+                                   app/views/v2/dashboard.njk
+                                   app/views/v2/management/*.njk
 ```
 
 ### Component Boundaries
 
-| Component | Responsibility | Communicates With | New or Modified |
-|-----------|---------------|-------------------|-----------------|
-| `app/lib/companies-house.js` | API client: fetch company profile, fetch officers | Companies House REST API | **NEW** |
-| `app/lib/companies-house-validation.js` | Compare submitted person data against CH officers | `companies-house.js` return values | **NEW** |
-| `app/routes/v2/dashboard.js` | Organisation view: add CH validation to approved-person inline display | `companies-house.js`, `companies-house-validation.js` | **MODIFIED** |
-| `app/views/v2/organisation.njk` | Render match/mismatch UI in approved-person task sections | Route context data | **MODIFIED** |
-| `app/views/v2/includes/ch-match.njk` | Reusable match confirmation component | Included by organisation.njk | **NEW** |
-| `app/views/v2/includes/ch-mismatch.njk` | Reusable mismatch warning with side-by-side comparison | Included by organisation.njk | **NEW** |
-| `app/data/submissions.json` | Already has `companiesHouseNumber` on all submissions | Read by data-loader.js | **NO CHANGE** |
-| `app/data/data-loader.js` | Already flattens and caches submissions | Read by route handlers | **NO CHANGE** |
-| `app/lib/case-management.js` | Task extraction and priority -- no CH awareness needed | Called by routes | **NO CHANGE** |
-| `app/routes/v2/actions.js` | Approve/reject/query flows -- no CH changes needed here | Session data, redirects | **NO CHANGE** |
+| Component | Responsibility | Communicates With |
+|-----------|---------------|-------------------|
+| `prn-obligations.json` | Static mock data: material tonnages, PRN evidence acquired, obligation year | `prn-calculator.js`, route handlers |
+| `prn-calculator.js` | RAG calculation per material and overall, days-to-deadline, percentage met | `case-management.js` (via task builder), `sla-config.json` |
+| `obligations.js` (routes) | Chase PRN action POST handler | `prn-obligations.json`, session data (action flags) |
+| `org-obligations.njk` | Organisation page obligations section: material table with RAG tags | Organisation route handler data |
+| `case-management.js` (modified) | New `buildPrnTask()` builder, PRN tasks in `buildTaskList()` | `prn-calculator.js`, `sla-config.json` |
+| `dashboard.js` (modified) | Load obligations data, pass to `buildTaskList()`, add type label | `case-management.js` output |
+| `team-config.json` (modified) | `'prn-chase'` added to compliance-schemes and direct-producers taskTypes | `rbac.js` (reads config dynamically, no code change) |
 
-## Companies House API Details
-
-**Confidence: MEDIUM** -- Based on training data; official docs should be verified before implementation.
-
-### Authentication
-
-The Companies House API uses HTTP Basic Auth with an API key as the username and an empty password. Register for a free API key at `https://developer.company-information.service.gov.uk/`. The key is sent as a Base64-encoded `Authorization: Basic <key>:` header.
-
-### Relevant Endpoints
-
-| Endpoint | Purpose | Response |
-|----------|---------|----------|
-| `GET /company/{company_number}` | Company profile lookup | Company name, status, registered address, type |
-| `GET /company/{company_number}/officers` | List company officers | Array of officers with name, role, appointment date, resigned date |
-
-### Rate Limits
-
-The API allows 600 requests per 5-minute window per API key. For a prototype with single-user testing, this is not a concern. No throttling logic needed.
-
-### Key Response Fields
-
-**Company profile** (`/company/{number}`):
-- `company_name` -- official registered name
-- `company_status` -- "active", "dissolved", etc.
-- `registered_office_address` -- structured address object
-- `type` -- "ltd", "plc", "llp", etc.
-
-**Officers** (`/company/{number}/officers`):
-- `items[]` -- array of officer objects
-- Each officer: `name`, `officer_role` ("director", "secretary", etc.), `appointed_on`, `resigned_on`
-- Officer names are in "SURNAME, Forename" format (all caps surname)
-
-## Data Flow
-
-### Validation Flow (Per Approved Person Task)
+### Data Flow
 
 ```
-Organisation view loads (GET /v2/organisation?orgId=xxx)
-    |
-Route handler finds approved-person tasks for this org (existing logic)
-    |
-For each pending approved-person task:
-    |
-    1. Get companiesHouseNumber from submission (already in submissionsByRef)
-    |
-    2. Call getCompanyOfficers(companiesHouseNumber)
-       - Returns { officers: [...], company: {...} } or { error: "..." }
-    |
-    3. Call validatePerson(person, officers)
-       - Normalise names (strip titles, lowercase, handle SURNAME/Forename format)
-       - Compare person.name against each officer name
-       - Compare person.role against officer_role
-       - Return { matched, matchedOfficer, confidence, differences }
-    |
-    4. Attach validationResult to the task object
-       - task.chValidation = { matched, matchedOfficer, company, differences, error }
-    |
-Route passes enriched tasks to template (same render call, extra data)
-    |
-Template checks task.chValidation and renders appropriate include
+1. prn-obligations.json loaded by route handler
+   Keyed by orgId, contains per-material obligation data per year
+
+2. Route handler calls buildTaskList(submissions, now, prnObligations)
+   buildTaskList() calls prn-calculator for each org with obligations
+
+3. prn-calculator.calculateObligationStatus(orgObligation, now)
+   Returns per-material RAG + overall org RAG
+   Considers both % evidence acquired AND days to 31 January deadline
+
+4. For orgs with red/amber overall RAG:
+   buildPrnTask() creates a 'prn-chase' task object
+   Priority tier maps: red -> 'overdue', amber -> 'approaching'
+
+5. PRN chase tasks enter the same sorted task array as all other types
+   Filtered by team (rbac.js reads taskTypes from team-config.json)
+   Grouped by type in groupTasks() for dashboard display
+   Grouped by org in groupTasksByOrg() for search results
+
+6. Organisation page loads prn-obligations.json for specific orgId
+   Calculates per-material RAG for detailed display
+   Renders org-obligations.njk with material breakdown table
 ```
 
-### Session Caching Strategy
+## New Components (detailed)
 
-Cache Companies House API responses in `req.session.data` keyed by company number. This avoids repeated API calls when the user navigates between the organisation page and action pages during a single session.
+### 1. `app/data/prn-obligations.json` -- Mock PRN data
 
-```javascript
-// In companies-house.js
-async function getCompanyOfficers(companyNumber, sessionData) {
-  var cacheKey = 'ch-cache-' + companyNumber
-  if (sessionData[cacheKey] && !isStale(sessionData[cacheKey])) {
-    return sessionData[cacheKey].data
-  }
+**Pattern:** Follows `notes.json` and `previous-submissions.json` -- a JSON object keyed by `orgId`.
 
-  var result = await fetchFromApi('/company/' + companyNumber + '/officers')
-
-  sessionData[cacheKey] = {
-    data: result,
-    timestamp: Date.now()
-  }
-
-  return result
-}
-```
-
-Cache TTL should be generous (30 minutes). Companies House data changes rarely and the prototype is for user research sessions, not continuous monitoring.
-
-**Why session cache, not in-memory cache:** The existing `data-loader.js` uses in-memory caching for static JSON files. But CH API responses are per-organisation and should not persist across different user research sessions. Session-scoped caching means each tester starts fresh, and the cache clears when the session resets.
-
-## Patterns to Follow
-
-### Pattern 1: API Client as Shared Library
-
-**What:** A single `app/lib/companies-house.js` module that wraps all Companies House API calls. Returns plain objects, never throws -- returns `{ error: "message" }` on failure.
-
-**Why:** Keeps API concerns out of route handlers. Same client can be used from organisation view, detail pages, or any future route.
-
-**Example:**
-```javascript
-// app/lib/companies-house.js
-var https = require('https')
-
-var API_BASE = 'https://api.company-information.service.gov.uk'
-
-function getApiKey () {
-  return process.env.COMPANIES_HOUSE_API_KEY || ''
-}
-
-function fetchFromApi (path) {
-  return new Promise(function (resolve) {
-    var apiKey = getApiKey()
-    if (!apiKey) {
-      return resolve({ error: 'No API key configured' })
-    }
-
-    var options = {
-      hostname: 'api.company-information.service.gov.uk',
-      path: path,
-      headers: {
-        'Authorization': 'Basic ' + Buffer.from(apiKey + ':').toString('base64')
+```json
+{
+  "123456": {
+    "obligationYear": "2025",
+    "materials": [
+      {
+        "material": "Plastic",
+        "obligationTonnes": 142.5,
+        "evidenceTonnes": 78.4,
+        "target": 0.55,
+        "evidenceType": "PRN",
+        "lastUpdated": "15 Jan 2026"
+      },
+      {
+        "material": "Paper/board",
+        "obligationTonnes": 310.0,
+        "evidenceTonnes": 280.0,
+        "target": 0.75,
+        "evidenceType": "PRN",
+        "lastUpdated": "20 Jan 2026"
+      },
+      {
+        "material": "Glass",
+        "obligationTonnes": 85.0,
+        "evidenceTonnes": 85.0,
+        "target": 0.74,
+        "evidenceType": "PERN",
+        "lastUpdated": "10 Jan 2026"
+      },
+      {
+        "material": "Aluminium",
+        "obligationTonnes": 12.0,
+        "evidenceTonnes": 0,
+        "target": 0.61,
+        "evidenceType": null,
+        "lastUpdated": null
+      },
+      {
+        "material": "Steel",
+        "obligationTonnes": 45.0,
+        "evidenceTonnes": 36.0,
+        "target": 0.80,
+        "evidenceType": "PRN",
+        "lastUpdated": "8 Jan 2026"
+      },
+      {
+        "material": "Wood",
+        "obligationTonnes": 20.0,
+        "evidenceTonnes": 20.0,
+        "target": 0.45,
+        "evidenceType": "PRN",
+        "lastUpdated": "5 Jan 2026"
       }
-    }
-
-    https.get(options, function (res) {
-      var body = ''
-      res.on('data', function (chunk) { body += chunk })
-      res.on('end', function () {
-        if (res.statusCode === 200) {
-          try {
-            resolve(JSON.parse(body))
-          } catch (e) {
-            resolve({ error: 'Invalid JSON response' })
-          }
-        } else if (res.statusCode === 404) {
-          resolve({ error: 'Company not found' })
-        } else {
-          resolve({ error: 'API error: ' + res.statusCode })
-        }
-      })
-    }).on('error', function (err) {
-      resolve({ error: 'Network error: ' + err.message })
-    })
-  })
+    ]
+  }
 }
-
-async function getCompanyProfile (companyNumber, sessionData) {
-  var cacheKey = 'ch-company-' + companyNumber
-  if (sessionData && sessionData[cacheKey]) {
-    return sessionData[cacheKey]
-  }
-
-  var result = await fetchFromApi('/company/' + companyNumber)
-
-  if (sessionData && !result.error) {
-    sessionData[cacheKey] = result
-  }
-
-  return result
-}
-
-async function getCompanyOfficers (companyNumber, sessionData) {
-  var cacheKey = 'ch-officers-' + companyNumber
-  if (sessionData && sessionData[cacheKey]) {
-    return sessionData[cacheKey]
-  }
-
-  var result = await fetchFromApi('/company/' + companyNumber + '/officers')
-
-  if (sessionData && !result.error) {
-    sessionData[cacheKey] = result
-  }
-
-  return result
-}
-
-module.exports = { getCompanyProfile, getCompanyOfficers }
 ```
 
-### Pattern 2: Validation Logic Separated from API Client
+**Key design decisions:**
+- **Separate file, not embedded in `submissions.json`.** PRN obligations are per-org-per-year, not per-submission. Submissions represent events (a registration, a packaging data upload). Obligations represent ongoing compliance state. Different lifecycle, different file
+- **Six material types** match the regulatory categories from Regulation 40 and Schedule 5: Plastic, Paper/board, Glass, Aluminium, Steel, Wood
+- **`target`** is the regulatory recycling percentage for 2025 (e.g. 0.55 = 55% for plastic). Source: Schedule 5 of the Regulations
+- **`evidenceTonnes`** represents PRNs/PERNs acquired. The gap between `evidenceTonnes` and `obligationTonnes * target` drives the RAG calculation
+- **Populate 10-15 organisations** with varied profiles: some fully met (all green), some partial (mix of amber/green), some with zero evidence on one or more materials (red), some with no obligations at all (small producers don't have recycling obligations)
+- **Only large producers have recycling obligations** -- small producers and compliance schemes acting on behalf of small producers are exempt. The mock data should only include organisations whose type includes `large-producer`
 
-**What:** A pure function module (`companies-house-validation.js`) that compares submitted person data against Companies House officer data. No API calls, no session access -- just data in, result out.
+### 2. `app/lib/prn-calculator.js` -- RAG calculation engine
 
-**Why:** Testable independently. Can write Jest tests with fixture data. Keeps name-matching logic (which is the tricky part) isolated and iterable.
+**Pattern:** Follows `person-validator.js` -- a pure function module with no side effects, no session access, no API calls.
 
-**Example:**
+Core logic:
+
 ```javascript
-// app/lib/companies-house-validation.js
+var slaConfig = require('../data/sla-config.json')
 
 /**
- * Normalise a name for comparison.
- * CH returns "SURNAME, Forename Middlename"
- * Submissions store "Forename Surname"
+ * Calculate obligation status for a single material.
+ *
+ * @param {object} material - Material object from prn-obligations.json
+ * @param {number} obligationYear - The obligation year (e.g. 2025)
+ * @param {Date} now - Current date
+ * @returns {object} { material, required, evidenceTonnes, percentMet, rag, daysToDeadline }
  */
-function normaliseName (name) {
-  if (!name) return ''
-  // Handle CH format: "SURNAME, Forename"
-  if (name.indexOf(',') !== -1) {
-    var parts = name.split(',').map(function (s) { return s.trim() })
-    name = parts[1] + ' ' + parts[0]
-  }
-  return name.toLowerCase().replace(/\s+/g, ' ').trim()
-}
+function getMaterialStatus(material, obligationYear, now) {
+  var required = material.obligationTonnes * material.target
+  var percentMet = required > 0 ? material.evidenceTonnes / required : 1
 
-/**
- * Compare a submitted person against a list of CH officers.
- * Returns { matched, matchedOfficer, differences }
- */
-function validatePerson (person, officers) {
-  if (!officers || !officers.items || officers.items.length === 0) {
-    return { matched: false, error: 'No officers found', differences: [] }
-  }
+  // Deadline: 31 January following the obligation year
+  var deadline = new Date(obligationYear + 1, 0, 31)
+  var daysToDeadline = Math.floor((deadline - now) / (1000 * 60 * 60 * 24))
 
-  var submittedName = normaliseName(person.name)
-  var activeOfficers = officers.items.filter(function (o) {
-    return !o.resigned_on
-  })
+  var thresholds = slaConfig.prnObligation.ragThresholds
+  var rag = 'green'
 
-  for (var i = 0; i < activeOfficers.length; i++) {
-    var officer = activeOfficers[i]
-    var officerName = normaliseName(officer.name)
-
-    if (submittedName === officerName) {
-      // Name matches -- check role
-      var differences = []
-      if (person.role && officer.officer_role) {
-        var submittedRole = person.role.toLowerCase()
-        var chRole = officer.officer_role.toLowerCase()
-        if (submittedRole !== chRole) {
-          differences.push({
-            field: 'Role',
-            submitted: person.role,
-            companiesHouse: officer.officer_role
-          })
-        }
-      }
-      return {
-        matched: true,
-        matchedOfficer: officer,
-        differences: differences
-      }
-    }
+  if (daysToDeadline <= 0) {
+    // Past deadline
+    rag = percentMet >= 1.0 ? 'green' : 'red'
+  } else if (percentMet < thresholds.red.percentBelow && daysToDeadline <= thresholds.red.daysWithin) {
+    rag = 'red'
+  } else if (percentMet < thresholds.amber.percentBelow && daysToDeadline <= thresholds.amber.daysWithin) {
+    rag = 'amber'
   }
 
   return {
-    matched: false,
-    matchedOfficer: null,
-    differences: [{
-      field: 'Name',
-      submitted: person.name,
-      companiesHouse: 'Not found in active officers'
-    }]
+    material: material.material,
+    required: required,
+    evidenceTonnes: material.evidenceTonnes,
+    percentMet: percentMet,
+    rag: rag,
+    daysToDeadline: daysToDeadline,
+    evidenceType: material.evidenceType,
+    lastUpdated: material.lastUpdated
   }
 }
 
-module.exports = { validatePerson, normaliseName }
+/**
+ * Calculate overall obligation status for an organisation.
+ *
+ * @param {object} orgObligation - Obligation object from prn-obligations.json
+ * @param {Date} now - Current date
+ * @returns {object} { overallRag, materialStatuses, daysToDeadline, obligationYear }
+ */
+function calculateObligationStatus(orgObligation, now) {
+  var year = parseInt(orgObligation.obligationYear)
+  var materialStatuses = orgObligation.materials.map(function(m) {
+    return getMaterialStatus(m, year, now)
+  })
+
+  // Overall RAG = worst material RAG
+  var overallRag = 'green'
+  for (var i = 0; i < materialStatuses.length; i++) {
+    if (materialStatuses[i].rag === 'red') { overallRag = 'red'; break }
+    if (materialStatuses[i].rag === 'amber') overallRag = 'amber'
+  }
+
+  var deadline = new Date(year + 1, 0, 31)
+  var daysToDeadline = Math.floor((deadline - now) / (1000 * 60 * 60 * 24))
+
+  return {
+    overallRag: overallRag,
+    materialStatuses: materialStatuses,
+    daysToDeadline: daysToDeadline,
+    obligationYear: orgObligation.obligationYear
+  }
+}
 ```
 
-### Pattern 3: Enriching Existing Route Data (Not New Routes)
+**RAG threshold design rationale:**
+- The thresholds combine **two dimensions**: percentage of evidence acquired AND time remaining to deadline. This prevents false alarms early in the year when organisations reasonably have not yet started acquiring PRNs
+- Red: less than 50% evidence AND fewer than 60 days to deadline (urgent -- likely to miss)
+- Amber: less than 80% evidence AND fewer than 90 days to deadline (needs monitoring)
+- Green: on track (either enough evidence acquired or plenty of time remaining)
+- These thresholds are configurable via `sla-config.json`, not hardcoded
 
-**What:** The organisation view route in `dashboard.js` already builds `personsByTaskKey` and `submissionsByRef` lookups. Add CH validation results to the same data flow -- do not create separate routes.
-
-**Why:** The organisation page already renders approved person tasks inline. Adding a new route or page would break the existing "everything on one page" pattern that was validated in v1.0.
-
-**Where to modify in `dashboard.js`:**
-
-```javascript
-// In the organisation view route, after building personsByTaskKey:
-
-// Fetch CH validation for approved-person tasks
-var chValidations = {}
-if (byType['approved-person'] && byType['approved-person'].length > 0) {
-  var companyNumber = org.companiesHouseNumber
-  if (companyNumber) {
-    var officers = await getCompanyOfficers(companyNumber, req.session.data)
-    if (!officers.error) {
-      for (var v = 0; v < byType['approved-person'].length; v++) {
-        var apTask = byType['approved-person'][v]
-        var personKey = apTask.refNumber + '-' + apTask.personId
-        var person = personsByTaskKey[personKey]
-        if (person) {
-          chValidations[personKey] = validatePerson(person, officers)
-        }
-      }
+**Add to `sla-config.json`:**
+```json
+{
+  "prnObligation": {
+    "deadline": "01-31",
+    "ragThresholds": {
+      "red": { "percentBelow": 0.50, "daysWithin": 60 },
+      "amber": { "percentBelow": 0.80, "daysWithin": 90 }
     }
   }
 }
-
-// Pass to template
-res.render('v2/organisation', {
-  // ...existing context...
-  chValidations: chValidations,
-  chCompany: companyProfile  // optional: for displaying registered company name
-})
 ```
 
-**Important:** This requires making the route handler `async`. The existing handlers use `function(req, res)` -- change to `async function(req, res)`. Express 4 (used by Prototype Kit) supports async handlers, but unhandled rejections crash the server. Wrap the body in try/catch or use a wrapper.
+### 3. `app/routes/v2/obligations.js` -- Route handler
 
-### Pattern 4: Nunjucks Includes for Match/Mismatch UI
+**Pattern:** Follows `notes.js` -- exports `registerObligationRoutes(router)`, called from `index.js`.
 
-**What:** Two reusable includes that render validation results using standard GOV.UK components.
+This route file handles PRN-specific **actions** only. The obligation data loading and display happens in the existing organisation route (in `dashboard.js`).
 
-**Match -- simple confirmation:**
-```nunjucks
-{# app/views/v2/includes/ch-match.njk #}
-{# Expects: chResult (validation result object) #}
+```javascript
+var prnObligations = require('../../data/prn-obligations.json')
 
-{{ govukDetails({
-  summaryText: "Companies House check: confirmed",
-  html: '<p class="govuk-body">This person was found as an active officer on the Companies House register.</p>
-  <dl class="govuk-summary-list govuk-summary-list--no-border">
-    <div class="govuk-summary-list__row">
-      <dt class="govuk-summary-list__key">Officer name</dt>
-      <dd class="govuk-summary-list__value">' + chResult.matchedOfficer.name + '</dd>
-    </div>
-    <div class="govuk-summary-list__row">
-      <dt class="govuk-summary-list__key">Role</dt>
-      <dd class="govuk-summary-list__value">' + chResult.matchedOfficer.officer_role + '</dd>
-    </div>
-  </dl>'
-}) }}
+function registerObligationRoutes(router) {
+  // POST: Record a chase action
+  router.post('/chase-prn', function(req, res) {
+    var orgId = req.body['org-id']
+    var material = req.body['material']
+
+    // Set session flag for success banner
+    req.session.data['v2-chase-success'] = {
+      orgId: orgId,
+      material: material
+    }
+
+    // Clean up auto-stored form fields
+    delete req.session.data['org-id']
+    delete req.session.data['material']
+
+    // Redirect back to org page
+    res.redirect('/v2/organisation?orgId=' + orgId + '&section=obligations')
+  })
+}
+
+module.exports = { registerObligationRoutes }
 ```
 
-**Mismatch -- warning with comparison:**
-```nunjucks
-{# app/views/v2/includes/ch-mismatch.njk #}
-{# Expects: chResult, person #}
+### 4. Template includes
 
-{{ govukWarningText({
-  text: "This person could not be matched against the Companies House register",
-  iconFallbackText: "Warning"
-}) }}
+**`org-obligations.njk`** -- Renders on the organisation page as a section (or tab in the tabbed variant):
 
-{{ govukTable({
-  caption: "Comparison of submitted data with Companies House",
-  captionClasses: "govuk-table__caption--s",
-  head: [
-    { text: "Field" },
-    { text: "Submitted" },
-    { text: "Companies House" }
-  ],
-  rows: chDifferenceRows
-}) }}
+- Overall RAG indicator (govukTag with red/amber/green)
+- Obligation year and days to deadline
+- Table of materials: Material | Obligation (tonnes) | Evidence (tonnes) | Target % | % met | Status (RAG tag) | Last updated
+- "Record chase action" button for materials with red/amber status (links to POST /chase-prn)
+- Uses standard `govukTable` and `govukTag` components
+
+**`obligation-detail.njk`** -- Optional inline detail within the table (could use `govukDetails` for expandable rows showing evidence type and suggested chase action).
+
+## Modified Components (detailed)
+
+### 1. `app/lib/case-management.js`
+
+**What changes:**
+- New `buildPrnTask(orgId, orgName, typeLabel, obligationStatus, now)` function
+- `buildTaskList()` signature gains optional third parameter: `buildTaskList(submissions, now, prnObligations)`
+- New deduplication set: `seenPrnChase` keyed by orgId
+- For each org in `prnObligations` with red or amber overall RAG, creates one `'prn-chase'` task
+- Priority mapping: red -> `{ tier: 'overdue', colour: 'red', label: 'PRN evidence overdue' }`, amber -> `{ tier: 'approaching', colour: 'yellow', label: 'PRN evidence needed' }`
+
+**What does NOT change:**
+- Existing task builders (buildRegistrationTask, buildPackagingTask, etc.) remain untouched
+- `sortByUrgency()` works unchanged (PRN tasks use the same tier system)
+- `groupTasksByOrg()` works unchanged (groups by orgId)
+- Existing exports remain backwards-compatible (prnObligations parameter is optional)
+
+**PRN task object shape** (matches existing task shape for dashboard compatibility):
+```javascript
+{
+  taskType: 'prn-chase',
+  orgName: 'Aluminium Packaging Recycling Organisation',
+  orgId: '123456',
+  refNumber: 'PRN-2025-123456',  // Synthetic ref for allocation key
+  submissionDate: null,           // No submission date (threshold-driven)
+  submissionTime: null,
+  daysWaiting: 45,                // Days to deadline (inverted meaning)
+  priority: { tier: 'overdue', colour: 'red', label: 'PRN evidence overdue' },
+  personName: null,
+  personId: null,
+  typeLabel: 'Compliance scheme',
+  prnStatus: {                    // Extra field for org page detail
+    overallRag: 'red',
+    materialCount: 6,
+    materialsNotMet: 2,
+    daysToDeadline: 45
+  }
+}
 ```
 
-**Template logic belongs in the template (per CLAUDE.md rules).** The route passes raw `chValidations` data; the template decides what to render. Never build the warning HTML in the route handler.
+**Note on `refNumber`:** Existing tasks use the submission reference number as part of the allocation key. PRN tasks have no submission, so we generate a synthetic reference: `'PRN-' + obligationYear + '-' + orgId`. This ensures the allocation system works without modification.
+
+### 2. `app/data/sla-config.json`
+
+Add `prnObligation` key at the top level alongside `deadlineBased` and `ageBased`. No structural changes to existing keys.
+
+### 3. `app/data/team-config.json`
+
+Add `'prn-chase'` to `taskTypes` arrays:
+
+- `compliance-schemes.taskTypes`: add `'prn-chase'`
+- `direct-producers.taskTypes`: add `'prn-chase'`
+- `enrolment.taskTypes`: unchanged (enrolment handles approved persons only)
+
+**No code changes needed in `rbac.js`** -- `filterTasksForTeam()` reads `taskTypes` from config dynamically.
+
+### 4. `app/routes/v2/dashboard.js`
+
+Changes needed:
+- Load `prn-obligations.json` at the top: `var prnObligations = require('../../data/prn-obligations.json')`
+- Pass obligations to `buildTaskList()`: `buildTaskList(submissions, undefined, prnObligations)`
+- Add `'prn-chase': 'PRN obligation chasers'` to `TYPE_LABELS`
+- **Organisation route:** load PRN obligations for current org, call `calculateObligationStatus()`, pass to template as `obligationStatus` and `prnMaterials`
+- Add chase success banner handling (same pattern as existing banners)
+
+### 5. `app/routes/v2/management.js`
+
+Add `'prn-chase'` to `DETAIL_URLS` and `TYPE_LABELS`. No other changes -- management view uses `groupTasks()` which handles any task type generically.
+
+### 6. `app/routes/v2/index.js`
+
+Add two lines:
+```javascript
+const { registerObligationRoutes } = require('./obligations')
+// After other route registrations:
+registerObligationRoutes(router)
+```
+
+### 7. `app/views/v2/organisation.njk` (and variants)
+
+Add obligations section with `{% include "v2/includes/org-obligations.njk" %}`. Position: after the existing submissions section, before notes. The section is conditionally rendered only when the org has obligation data.
+
+### 8. `app/views/v2/dashboard.njk`
+
+- Add `'prn-chase'` to `typeLabels` map and `statOrder` array
+- PRN chase tasks render using the existing task table/card pattern -- no new card design needed. The task card shows org name, overall RAG tag, materials not met count, and days to deadline
+
+## Patterns to Follow
+
+### Pattern 1: Separate data file per domain concept
+**What:** PRN obligations live in `prn-obligations.json`, not in `submissions.json`
+**When:** Data has a different lifecycle or granularity than existing data
+**Example:** `notes.json` is keyed by orgId with arrays of note objects. `previous-submissions.json` is keyed by orgId with arrays of historical submissions. `prn-obligations.json` follows this same pattern.
+
+### Pattern 2: Pure calculation in lib/, side-effect-free
+**What:** `prn-calculator.js` takes data in, returns results. No session access, no req/res.
+**When:** Any business logic that determines status, priority, or derived values
+**Example:**
+```javascript
+// Pure function -- testable with fixture data
+var status = calculateObligationStatus(orgObligation, new Date('2026-01-15'))
+// status.overallRag === 'red'
+// status.materialStatuses[0].percentMet === 0.55
+```
+
+### Pattern 3: Task type as first-class citizen
+**What:** PRN chase tasks flow through `buildTaskList()` -> `groupTasks()` -> template, exactly like registration or packaging-data tasks
+**When:** Adding any new work item type to the dashboard
+**Why:** Leverages existing sorting, grouping, allocation, team filtering, search, and action patterns with zero special-casing in templates.
+
+### Pattern 4: Config-driven team assignment
+**What:** Adding `'prn-chase'` to `team-config.json` taskTypes arrays controls which teams see PRN tasks
+**When:** Any new task type
+**Why:** `rbac.js` reads config dynamically. Zero code changes for team filtering.
+
+### Pattern 5: Session flags for action feedback
+**What:** POST `/chase-prn` sets session flag, redirects to org page, banner reads and clears the flag
+**When:** Any user action that needs confirmation feedback
+**Why:** Established pattern used by grant, refuse, accept, reject, self-assign, unassign, and notes throughout the codebase.
 
 ## Anti-Patterns to Avoid
 
-### Anti-Pattern 1: Calling the API from Templates
+### Anti-Pattern 1: Embedding obligation data in submissions.json
+**What:** Adding `prnObligations: [...]` arrays inside each submission record
+**Why bad:** Submissions are per-event. Obligations are per-org-per-year. The cardinality mismatch means duplicating obligation data across multiple submissions for the same org, creating sync issues in the mock data and making updates painful.
+**Instead:** Separate `prn-obligations.json` keyed by orgId.
 
-**What:** Using a Nunjucks async extension or custom filter to make API calls during template rendering.
+### Anti-Pattern 2: Building a separate obligations dashboard
+**What:** Creating a new `/v2/obligations` page with its own table, search, and filters
+**Why bad:** Fragments the caseworker workflow. The entire value proposition of v2 is a unified dashboard. A separate page means context-switching.
+**Instead:** PRN chase tasks appear as a task type in the existing dashboard. Obligation detail lives on the organisation page as a section/tab.
 
-**Why bad:** Prototype Kit Nunjucks is synchronous. Even if you could hack in async rendering, it makes templates unpredictable and impossible to debug.
+### Anti-Pattern 3: Complex RAG with too many states
+**What:** Having red/amber/yellow/light-green/green or percentage-based granularity
+**Why bad:** GOV.UK tag component has limited colour options (red, yellow/orange, blue, green, grey). More states means more cognitive load for caseworkers with no clear action difference between adjacent states.
+**Instead:** Three states: Red (needs immediate chase), Amber (needs monitoring), Green (on track). Maps directly to the existing priority tier system (overdue, approaching, on-track).
 
-**Instead:** All API calls happen in the route handler. Templates only receive resolved data objects.
+### Anti-Pattern 4: Making PRN data part of the task model
+**What:** Storing per-material breakdown inside the task object in `buildTaskList()`
+**Why bad:** The task model is intentionally flat and uniform across types. Adding material arrays to one task type breaks the pattern and complicates `groupTasks()`.
+**Instead:** The task object carries a summary (`prnStatus.materialsNotMet`, `prnStatus.daysToDeadline`). The full material breakdown is loaded separately on the organisation page.
 
-### Anti-Pattern 2: Blocking the Page Load on API Failure
+## Suggested Build Order
 
-**What:** If the Companies House API is down or the API key is missing, showing an error page or preventing the task from rendering.
+Build order follows dependency chains. Each phase produces a testable increment.
 
-**Why bad:** The validation is supplementary. The regulator needs to see the task regardless. Manual verification is the fallback.
+### Phase 1: Data and calculation (no UI changes)
+1. Create `prn-obligations.json` with 10-15 orgs, varied profiles
+2. Create `prn-calculator.js` with RAG calculation logic
+3. Add `prnObligation` config to `sla-config.json`
+4. **Testable:** Run calculator against mock data in Node REPL to verify RAG thresholds
 
-**Instead:** If the API call fails, pass `chValidation: { error: "Could not reach Companies House" }` to the template. The template shows a grey "Could not verify" message. The approve/reject/query buttons remain fully functional.
+### Phase 2: Task pipeline integration (dashboard tasks appear)
+5. Add `buildPrnTask()` to `case-management.js`
+6. Modify `buildTaskList()` to accept and process PRN obligations
+7. Add `'prn-chase'` to `team-config.json`
+8. Update `dashboard.js` to load obligations and pass to `buildTaskList()`
+9. Add `'prn-chase'` to `TYPE_LABELS` in `dashboard.js` and `management.js`
+10. **Testable:** PRN chase tasks appear on dashboard, sorted by priority, filtered by team
 
-### Anti-Pattern 3: Storing Validation Results Permanently
+### Phase 3: Organisation page obligations section
+11. Update organisation route to load PRN obligations for current org
+12. Call `calculateObligationStatus()` and pass results to template
+13. Create `org-obligations.njk` include with material breakdown table
+14. Add obligations section to `organisation.njk` (and variants)
+15. **Testable:** Organisation page shows material breakdown with RAG indicators
 
-**What:** Writing CH validation results back to `submissions.json` or a separate file.
+### Phase 4: Chase action flow
+16. Create `obligations.js` route with POST `/chase-prn`
+17. Register in `index.js`
+18. Add chase button to `org-obligations.njk`
+19. Add success banner pattern for chase confirmation on org page
+20. **Testable:** Full flow: dashboard -> org page -> chase -> banner
 
-**Why bad:** Prototype Kit data files are static assets. Writing to them causes cache invalidation issues and data corruption across sessions.
+### Phase 5: Dashboard polish
+21. Add PRN chase count to dashboard stat cards
+22. Update `statOrder` array in dashboard template
+23. Add PRN chase task card rendering (org name, RAG tag, materials count)
+24. Style adjustments in `_v2.scss` if needed
+25. **Testable:** Complete end-to-end flow with stat cards and full styling
 
-**Instead:** Validation results live only in the route response context (passed to template) and optionally in session cache (for navigation within a session). They are recomputed fresh on each page load if not cached.
-
-### Anti-Pattern 4: Creating Separate Detail Pages for CH Validation
-
-**What:** Building a `/v2/approved-person/ch-validation` page that shows CH results separately from the task detail.
-
-**Why bad:** Adds clicks. The whole point of v2 was fewer clicks. The regulator should see the validation result on the same page as the task details and action buttons.
-
-**Instead:** Embed the match/mismatch UI directly in the organisation view's approved-person task section, between the person summary list and the action buttons.
-
-## New and Modified Files (Build Order)
-
-Build order follows dependency chain. Each phase depends on the previous.
-
-### Phase 1: API Client (No Dependencies on Existing Code)
-
-| File | Type | Purpose |
-|------|------|---------|
-| `app/lib/companies-house.js` | **NEW** | API client: `getCompanyProfile()`, `getCompanyOfficers()`, session caching |
-
-### Phase 2: Validation Logic (Depends on Phase 1 Design, Not Code)
-
-| File | Type | Purpose |
-|------|------|---------|
-| `app/lib/companies-house-validation.js` | **NEW** | `validatePerson()`, `normaliseName()` -- pure functions, no API calls |
-
-### Phase 3: Data Integration (Depends on Phase 1 + 2)
-
-| File | Type | Purpose |
-|------|------|---------|
-| `app/data/submissions.json` | **NO CHANGE** | `companiesHouseNumber` already present on all submissions |
-| `app/routes/v2/dashboard.js` | **MODIFIED** | Make organisation route async, add CH lookup + validation calls, pass results to template |
-
-### Phase 4: UI Components (Depends on Phase 3)
-
-| File | Type | Purpose |
-|------|------|---------|
-| `app/views/v2/includes/ch-match.njk` | **NEW** | Match confirmation (govukDetails with expandable officer info) |
-| `app/views/v2/includes/ch-mismatch.njk` | **NEW** | Mismatch warning (govukWarningText + comparison govukTable) |
-| `app/views/v2/organisation.njk` | **MODIFIED** | Include ch-match/ch-mismatch in approved-person task sections |
-
-### Phase 5: Environment and Error Handling
-
-| File | Type | Purpose |
-|------|------|---------|
-| `.env` (or server environment) | **NEW** | `COMPANIES_HOUSE_API_KEY` environment variable |
-| `app/views/v2/includes/ch-unavailable.njk` | **NEW** | Graceful fallback when API is unreachable or key missing |
-
-## Integration Points with Existing Architecture
-
-### 1. Organisation View Route (dashboard.js lines 371-552)
-
-This is the primary integration point. The route already:
-- Loads submissions and builds task lists
-- Groups tasks by type (`byType`)
-- Builds `submissionsByRef` and `personsByTaskKey` lookups
-- Passes `org.companiesHouseNumber` to the template
-
-**Change required:** Add async CH lookup after building `personsByTaskKey`, before `res.render()`. Pass `chValidations` object to template.
-
-### 2. Approved Person Detail Page (views/v2/approved-person/details.njk)
-
-This page already displays `companiesHouseNumber` with a link to the CH register (lines 26-33). It currently serves as a standalone detail page accessed from the old task-based flow.
-
-**Change required:** Add ch-match/ch-mismatch include between the summary list and the action buttons. The route handler for this page needs the same CH lookup logic. However -- note that `dashboard.js` lines 588-602 show that detail page routes currently redirect to the organisation view. If this redirect pattern remains, the CH integration only needs to happen in the organisation route.
-
-### 3. Session Data (Namespaced with `ch-` prefix)
-
-New session keys:
-- `ch-company-{number}` -- cached company profile
-- `ch-officers-{number}` -- cached officers list
-
-These follow the existing `v2-` prefix convention. They are separate from `v2-` action flags because CH data is keyed by company number, not by task.
-
-### 4. Action Routes (actions.js) -- No Changes
-
-The approve/reject/query flow does not need CH data. The regulator sees the CH validation on the organisation page, makes their decision, and clicks the action button. The action POST handlers work exactly as they do now.
-
-### 5. Task Model (case-management.js) -- No Changes
-
-The task model is about priority and SLA. Companies House validation is a presentation concern that sits between the task model and the template. It should not be baked into `buildTaskList()`.
-
-### 6. Data Loader (data-loader.js) -- No Changes
-
-The loader already passes `companiesHouseNumber` through as part of the flattened submission object. No enrichment at the data layer.
-
-## Template Integration Detail
-
-### Where CH Results Appear in Organisation View
-
-The organisation page groups tasks by type. For `approved-person` tasks, each task currently renders a summary list row with person details and action links. The CH validation UI slots in after the person details, before the action buttons:
-
-```
-Approved and delegated person applications
-|
-+-- Person: Rachel Edwards
-|   Summary list: name, type, role, telephone, email, status, days waiting
-|   [CH VALIDATION RESULT HERE]  <-- NEW
-|   Buttons: Approve | Query | Reject
-|
-+-- Person: Harry Lewis
-    Summary list: ...
-    [CH VALIDATION RESULT HERE]  <-- NEW
-    Buttons: Approve | Query | Reject
-```
-
-### Template Conditional Logic
-
-```nunjucks
-{# Inside the approved-person task loop in organisation.njk #}
-{% set personKey = task.refNumber + '-' + task.personId %}
-{% set chResult = chValidations[personKey] if chValidations else null %}
-
-{% if chResult %}
-  {% if chResult.error %}
-    {% include version ~ "/includes/ch-unavailable.njk" %}
-  {% elif chResult.matched and chResult.differences | length == 0 %}
-    {% include version ~ "/includes/ch-match.njk" %}
-  {% elif chResult.matched and chResult.differences | length > 0 %}
-    {# Partial match: name found but role differs #}
-    {% include version ~ "/includes/ch-mismatch.njk" %}
-  {% else %}
-    {% include version ~ "/includes/ch-mismatch.njk" %}
-  {% endif %}
-{% endif %}
-```
-
-## Scalability Considerations
-
-| Concern | Current (prototype) | At 10 orgs per session | At 50 orgs per session |
-|---------|--------------------|-----------------------|----------------------|
-| API calls per page load | 1 call (officers for 1 company) | 1 call (cached after first) | Session cache handles it |
-| Session size | ~2KB per cached response | ~20KB total | ~100KB -- still fine for prototype |
-| API rate limit | 600/5min -- not a concern | Not a concern | Not a concern |
-| Name matching accuracy | Exact match after normalisation | Good enough for prototype | Would need fuzzy matching for production |
+**Phase ordering rationale:**
+- Phase 1 has zero dependencies on existing code (all new files). Lowest risk, establishes data foundation
+- Phase 2 touches shared code (`case-management.js`) -- this is the riskiest integration point. Doing it early surfaces any issues with the task model before investing in UI
+- Phase 3 is organisation-page UI only, depends on calculator (Phase 1) and benefits from dashboard tasks existing (Phase 2) for navigation
+- Phase 4 depends on Phase 3 (chase button lives on org page obligations section)
+- Phase 5 is cosmetic refinement, can be done last or in parallel with Phase 4
 
 ## Sources
 
-- Existing codebase analysis (HIGH confidence): `app/routes/v2/dashboard.js`, `app/routes/v2/actions.js`, `app/lib/case-management.js`, `app/views/v2/approved-person/details.njk`, `app/views/v2/organisation.njk`, `app/data/submissions.json`
-- Companies House API structure (MEDIUM confidence): Based on training data. Key details (auth method, endpoint paths, response format, officer name format) should be verified against official documentation at `https://developer-specs.company-information.service.gov.uk/` before implementation
-- GOV.UK Prototype Kit async route handling (HIGH confidence): Express 4 supports async handlers; Prototype Kit v13 uses Express 4
-- GOV.UK Design System components (HIGH confidence): govukDetails, govukWarningText, govukTable, govukSummaryList patterns per CLAUDE.md
+- Existing codebase analysis (HIGH confidence): `app/lib/case-management.js`, `app/data/data-loader.js`, `app/routes/v2/dashboard.js`, `app/routes/v2/index.js`, `app/routes/v2/notes.js`, `app/data/team-config.json`, `app/data/sla-config.json`, `app/lib/rbac.js`, `app/lib/allocation.js`
+- Domain context (HIGH confidence): `docs/PEPR_GUIDANCE.md` (PRN/PERN obligations section), `docs/PEPR_REGULATIONS.md` (Part 3 Chapter 3: Regulations 40-41 on recycling obligations, Schedule 5 targets)
+- [GOV.UK: Extended producer responsibility for packaging - recycling obligations and waste disposal fees](https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees) -- material types, targets by material, 31 January deadline, per-material independence
+- [House of Commons Library: Packaging extended producer responsibility](https://commonslibrary.parliament.uk/research-briefings/cbp-10352/) -- 2025 recycling targets: Plastic 55%, Paper/board 75%, Glass 74%, Aluminium 61%, Steel 80%, Wood 45%
 
 ---
 
-*Architecture research: 2026-02-27 -- v1.1 Companies House Validation milestone*
+*Architecture research: 2026-03-10 -- v1.2 PRN Obligation Tracking milestone*

@@ -1,340 +1,254 @@
-# Technology Stack: Companies House API Integration
+# Technology Stack
 
-**Project:** pEPR Regulator Case Management Prototype (v1.1)
-**Researched:** 2026-02-27
-**Scope:** Stack additions for Companies House API integration only. Existing stack (GOV.UK Prototype Kit v13, Nunjucks, Express, GOV.UK Frontend v5, session data, versioned routes/views, priority/SLA engine, RBAC, allocation) is validated and unchanged.
+**Project:** pEPR Regulator Prototype v1.2 -- PRN Obligation Tracking
+**Researched:** 2026-03-10
+**Scope:** New dependencies and utilities needed for PRN obligation tracking features ONLY
 
-## Recommended Stack Additions
+## Recommendation: No New Dependencies
 
-### HTTP Client: Native `fetch` (Node.js built-in)
+The existing stack already contains everything needed for PRN obligation tracking. Adding dependencies to a GOV.UK Prototype Kit project increases maintenance burden and risks compatibility issues with the kit's build pipeline. The features required (date arithmetic, RAG thresholds, task generation) are well within what plain JavaScript and the existing utility patterns already handle.
 
-| Technology | Version | Purpose | Why |
-|------------|---------|---------|-----|
-| Native `fetch` | Built into Node.js 20 | HTTP requests to Companies House API | Zero dependencies. Node 20.19.5 (the project's runtime) ships with stable `fetch`. No npm install needed. Works with `async/await` natively. |
+## Existing Stack (validated, not changing)
 
-**Do NOT install `axios`, `node-fetch`, `got`, or `undici` directly.** Native `fetch` in Node 20 is built on `undici` internally and provides the same Fetch API available in browsers. For a prototype making simple GET requests with Basic Auth, it is more than sufficient.
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| GOV.UK Prototype Kit | 13.18.1 | Application framework |
+| GOV.UK Frontend | 5.13.0 | UI components (tags for RAG, tables, summary lists) |
+| MoJ Frontend | 8.0.1 | Internal staff patterns (sortable tables, sub-navigation, timelines) |
+| Express.js | (bundled) | Route handling |
+| Nunjucks | (bundled) | Templating |
+| Node.js | (system) | Runtime |
 
-**Confidence:** HIGH -- verified `fetch` is available in the project's Node 20.19.5 runtime.
+## What Already Exists (reuse, do not rebuild)
 
-### API Key Management: `.env` file (already supported)
+### Date manipulation -- `app/lib/case-management.js`
 
-| Technology | Version | Purpose | Why |
-|------------|---------|---------|-----|
-| `.env` file | N/A (dotenv loaded by Prototype Kit) | Store Companies House API key | The Prototype Kit's `server.js` already calls `dotenv.config()` on startup. Create a `.env` file in the project root and access keys via `process.env.COMPANIES_HOUSE_API_KEY`. No new packages needed. |
+The codebase already has date utilities that cover PRN timeline needs:
 
-**Confidence:** HIGH -- verified by reading `node_modules/govuk-prototype-kit/server.js` line 16: `dotenv.config()`.
+| Function | What it does | PRN use case |
+|----------|-------------|--------------|
+| `parseSubmissionDate(dateString)` | Parses "15 Nov 2025" format strings to Date objects | Parse PRN obligation dates, deadline dates |
+| `daysBetween(from, to)` | Calculates whole days between two dates | Days until PRN evidence deadline |
+| `findNextDeadline(date, deadlines, now)` | Finds next applicable deadline from MM-DD array | Next PRN evidence submission deadline |
+| `getDeadlineBasedUrgency(date, now, config)` | Returns tier/colour/label based on deadline proximity | RAG status for PRN obligations |
+| `getAgeBasedUrgency(date, now, config)` | Returns tier/colour/label based on age vs SLA | Fallback for obligations without fixed deadlines |
 
-### Companies House API Client: Custom module in `app/lib/`
+These are already exported and tested. PRN features should call them directly.
 
-| Technology | Version | Purpose | Why |
-|------------|---------|---------|-----|
-| `app/lib/companies-house.js` | N/A (custom) | Wrapper around Companies House REST API | A thin wrapper (50-80 lines) encapsulates auth, base URL, error handling, and the two endpoints needed. No npm package exists that is worth adding -- the API is simple REST with Basic Auth. |
+### SLA/threshold config -- `app/data/sla-config.json`
 
-**Confidence:** HIGH -- standard pattern for prototype-level API integration.
+Existing pattern for configurable thresholds:
 
-## Companies House API Details
-
-### Base URL
-
-```
-https://api.company-information.service.gov.uk
-```
-
-**Confidence:** HIGH -- verified by making a request and receiving a `401` with `ch-authentication-error` header.
-
-### Authentication
-
-HTTP Basic Auth with the API key as the username and an empty password.
-
-```javascript
-const apiKey = process.env.COMPANIES_HOUSE_API_KEY
-const headers = {
-  'Authorization': 'Basic ' + Buffer.from(apiKey + ':').toString('base64')
-}
-```
-
-**Confidence:** HIGH -- the `www-authenticate` response header and `ch-authentication-error: "Empty Authorization header"` confirm Basic Auth. The API key-as-username pattern is the documented Companies House approach (training data, verified consistent with observed auth error behaviour).
-
-### API Key Registration
-
-Register at https://developer.company-information.service.gov.uk/ to get a free REST API key. No approval process -- instant registration with a GOV.UK account.
-
-**Confidence:** MEDIUM -- based on training data. The registration URL and process should be verified.
-
-### Rate Limits
-
-The Companies House API enforces rate limiting (600 requests per 5 minutes per API key, based on training data). For a prototype used in user research sessions, this is not a concern -- a session might make 5-10 requests total.
-
-**Confidence:** LOW -- rate limit numbers from training data. Verify at registration time. Irrelevant for prototype usage volumes.
-
-### Endpoints Needed
-
-Only two endpoints are required for this milestone:
-
-| Endpoint | Method | Purpose | Response |
-|----------|--------|---------|----------|
-| `/company/{company_number}` | GET | Look up company by registration number | Company profile: name, status, registered address, officers link |
-| `/company/{company_number}/officers` | GET | List company officers (directors, secretaries) | Array of officers with name, role, appointed date, resignation date |
-
-**Not needed:** Search endpoints (we have company numbers), filing history, charges, insolvency. The company number field is being added to submission data specifically to enable exact lookups rather than fuzzy name search.
-
-**Confidence:** MEDIUM -- endpoint paths and response shapes based on training data. Verify against live API response once API key is obtained.
-
-### Example API Response Shapes
-
-**Company profile** (`/company/{number}`):
 ```json
 {
-  "company_name": "ACME RECYCLING LTD",
-  "company_number": "12345678",
-  "company_status": "active",
-  "type": "ltd",
-  "registered_office_address": {
-    "address_line_1": "123 High Street",
-    "locality": "London",
-    "postal_code": "EC1A 1BB"
+  "deadlineBased": {
+    "registration": { "deadlines": ["04-01", "10-01"], "yellowPercent": 0.75 }
+  },
+  "ageBased": {
+    "approved-person": { "slaDays": 28, "yellowPercent": 0.75 }
   }
 }
 ```
 
-**Officers** (`/company/{number}/officers`):
+PRN obligations should add a new entry here (see New Utilities section below).
+
+### Task builder pattern -- `app/lib/case-management.js`
+
+The `buildTaskList()` function iterates submissions, builds normalised task objects, deduplicates by ID, and sorts by urgency. PRN "Chase evidence" tasks follow this exact same pattern -- add a `buildPrnChaseTask()` function and integrate it into `buildTaskList()`.
+
+### RAG tag rendering -- GOV.UK Frontend `govukTag`
+
+RAG status already renders via `govukTag` with colour classes:
+- Red: `govuk-tag--red` (overdue)
+- Yellow/amber: `govuk-tag--yellow` (approaching)
+- Blue: `govuk-tag--blue` (on track)
+- Green: `govuk-tag--green` (met/complete)
+
+No custom components needed.
+
+## New Utilities to Build (no external dependencies)
+
+### 1. PRN obligation calculator -- `app/lib/prn-obligations.js`
+
+**Purpose:** Calculate RAG status for PRN obligations based on evidence deadlines and tonnage thresholds.
+
+**Why a new file:** Keeps PRN domain logic separate from general case management. The file should export pure functions that `case-management.js` can call.
+
+**Key functions to build:**
+
+| Function | Input | Output | Notes |
+|----------|-------|--------|-------|
+| `calculateObligationStatus(obligation, now)` | PRN obligation record, current date | `{ tier, colour, label, percentMet }` | Combines deadline urgency with evidence progress |
+| `shouldGenerateChaseTask(obligation, now)` | PRN obligation record, current date | `boolean` | True when RAG is yellow/red AND evidence < target |
+| `getObligationSummary(obligations)` | Array of obligation records | `{ total, met, partial, unmet }` | Aggregates for dashboard stats |
+
+**Implementation approach:** These are plain JavaScript functions. Date arithmetic uses the existing `daysBetween` and `parseSubmissionDate` from `case-management.js`. No date library needed -- the calculations are simple deadline comparisons, not timezone-sensitive or locale-dependent formatting.
+
+**RAG logic specifics:**
+
+The PRN RAG status is a two-dimensional check -- time AND progress:
+
+1. **Green (met):** `evidenceTonnes >= obligationTonnes` for all materials. Obligation fully met regardless of timeline.
+2. **Blue (on track):** Evidence progress is proportional to time elapsed (or ahead), and deadline is not approaching. Calculated as `evidencePercent >= timeElapsedPercent`.
+3. **Yellow (approaching):** Deadline is within the amber threshold (75%+ of window elapsed) AND evidence is incomplete. OR evidence is significantly behind schedule (`evidencePercent < timeElapsedPercent * 0.5`).
+4. **Red (overdue):** Past deadline with incomplete evidence. OR well within the window but evidence is critically low (`evidencePercent < timeElapsedPercent * 0.25`).
+
+This two-dimensional approach means an organisation that is 90% of the way through the year with only 10% of evidence will show red immediately, rather than waiting until January.
+
+### 2. PRN SLA config addition -- `app/data/sla-config.json`
+
+Add a new `deadlineBased` entry:
+
 ```json
 {
-  "items": [
-    {
-      "name": "KING, Graham",
-      "officer_role": "director",
-      "appointed_on": "2020-01-15",
-      "resigned_on": null,
-      "date_of_birth": { "month": 3, "year": 1975 }
+  "deadlineBased": {
+    "prn-evidence": {
+      "deadlines": ["01-31"],
+      "yellowPercent": 0.75
     }
-  ],
-  "total_results": 2,
-  "active_count": 1
-}
-```
-
-**Key detail:** Officer names from Companies House are in `SURNAME, Forename` format (uppercase surname). The comparison logic must normalise names before matching against the `persons[].name` field in submissions data (which uses `Forename Surname` format).
-
-**Confidence:** MEDIUM -- response shape based on training data. The `SURNAME, Forename` format is a well-known Companies House convention.
-
-## Integration Architecture
-
-### New Files
-
-```
-app/
-  lib/
-    companies-house.js       # API client wrapper (fetch + auth + error handling)
-  utils/
-    person-matching.js        # Name normalisation and comparison logic
-.env                          # API key (gitignored)
-.env.example                  # Template showing required env vars (committed)
-```
-
-### `companies-house.js` -- Recommended Structure
-
-```javascript
-// app/lib/companies-house.js
-const API_BASE = 'https://api.company-information.service.gov.uk'
-
-function getAuthHeader() {
-  const apiKey = process.env.COMPANIES_HOUSE_API_KEY
-  if (!apiKey) {
-    throw new Error('COMPANIES_HOUSE_API_KEY not set in .env')
   }
-  return 'Basic ' + Buffer.from(apiKey + ':').toString('base64')
 }
-
-async function getCompany(companyNumber) {
-  const response = await fetch(`${API_BASE}/company/${companyNumber}`, {
-    headers: { 'Authorization': getAuthHeader() }
-  })
-  if (!response.ok) {
-    if (response.status === 404) return null
-    throw new Error(`Companies House API error: ${response.status}`)
-  }
-  return response.json()
-}
-
-async function getOfficers(companyNumber) {
-  const response = await fetch(`${API_BASE}/company/${companyNumber}/officers`, {
-    headers: { 'Authorization': getAuthHeader() }
-  })
-  if (!response.ok) {
-    if (response.status === 404) return null
-    throw new Error(`Companies House API error: ${response.status}`)
-  }
-  return response.json()
-}
-
-module.exports = { getCompany, getOfficers }
 ```
 
-### `person-matching.js` -- Recommended Structure
+**Rationale:** PRN evidence must be obtained by 31 January following the obligation year (per Reg 40-41). Single annual deadline. The 75% yellow threshold means the amber warning triggers roughly early-mid November, giving regulators approximately 10 weeks to chase.
 
-```javascript
-// app/utils/person-matching.js
+### 3. Mock PRN data -- `app/data/prn-obligations.json`
 
-// Companies House returns "SURNAME, Forename" -- normalise to "Forename Surname"
-function normaliseChName(chName) {
-  if (!chName) return ''
-  const parts = chName.split(',').map(p => p.trim())
-  if (parts.length === 2) {
-    // "KING, Graham" -> "Graham King"
-    return `${parts[1]} ${parts[0]}`.replace(/\s+/g, ' ').trim()
-  }
-  return chName.trim()
-}
+**Purpose:** Static JSON file with mock obligation records per organisation.
 
-function namesMatch(submittedName, chName) {
-  const normSubmitted = submittedName.toLowerCase().trim()
-  const normCh = normaliseChName(chName).toLowerCase()
-  return normSubmitted === normCh
-}
+**Structure rationale:** Each obligation record ties to an `orgId` from `submissions.json` and contains material-level targets and evidence. This mirrors the real-world structure where obligations are calculated per material type per organisation.
 
-function findMatchingOfficer(personName, officers) {
-  if (!officers || !officers.items) return null
-  return officers.items.find(officer =>
-    namesMatch(personName, officer.name) && !officer.resigned_on
-  )
-}
-
-module.exports = { normaliseChName, namesMatch, findMatchingOfficer }
-```
-
-### Route Integration Pattern
-
-The API calls should happen in Express route handlers (not in templates). Use `async` route handlers:
-
-```javascript
-// In app/routes/v2/approved-persons.js
-const { getCompany, getOfficers } = require('../../lib/companies-house')
-const { findMatchingOfficer, normaliseChName } = require('../../utils/person-matching')
-
-router.get('/person-detail', async function (req, res) {
-  const person = /* ... get person from session data ... */
-  const companyNumber = /* ... get from submission data ... */
-
-  let chValidation = null
-
-  if (companyNumber) {
-    try {
-      const [company, officers] = await Promise.all([
-        getCompany(companyNumber),
-        getOfficers(companyNumber)
-      ])
-
-      const matchingOfficer = findMatchingOfficer(person.name, officers)
-
-      chValidation = {
-        company: company,
-        officers: officers,
-        matchingOfficer: matchingOfficer,
-        isMatch: !!matchingOfficer,
-        checkedAt: new Date().toISOString()
+```json
+[
+  {
+    "orgId": "123456",
+    "obligationYear": 2025,
+    "materials": [
+      {
+        "material": "Glass",
+        "obligationTonnes": 120.5,
+        "evidenceTonnes": 95.0,
+        "evidenceType": "PRN",
+        "lastEvidenceDate": "15 Sep 2025"
+      },
+      {
+        "material": "Paper",
+        "obligationTonnes": 200.0,
+        "evidenceTonnes": 200.0,
+        "evidenceType": "PRN",
+        "lastEvidenceDate": "10 Oct 2025"
       }
-    } catch (error) {
-      chValidation = { error: error.message }
-    }
+    ]
   }
-
-  res.render('v2/person-detail', {
-    person: person,
-    chValidation: chValidation
-  })
-})
+]
 ```
 
-### Data Addition to `submissions.json`
+**Fields explained:**
 
-Add `companyNumber` to each organisation in the submissions data:
+| Field | Purpose |
+|-------|---------|
+| `orgId` | Links to organisation in `submissions.json` |
+| `obligationYear` | The compliance year (obligations apply from 2025 based on 2024 data) |
+| `material` | Packaging material category: Glass, Paper, Plastic, Aluminium, Steel, Wood |
+| `obligationTonnes` | Target tonnage the org must evidence recycling for |
+| `evidenceTonnes` | How much recycling evidence (PRN/PERN) has been obtained so far |
+| `evidenceType` | PRN (domestic reprocessor) or PERN (export) |
+| `lastEvidenceDate` | When the most recent evidence was submitted -- used for "last activity" display |
 
-```json
-{
-  "orgName": "Acme Recycling Ltd",
-  "companyNumber": "12345678",
-  "orgId": "123456",
-  ...
-}
-```
+**Material categories from regulations (Reg 40, Schedule 5):** Glass, Paper/card, Plastic, Aluminium, Steel, Wood, Other. The mock data should include a realistic spread -- most organisations will not have obligations across all materials.
 
-Use realistic 8-digit company numbers. These will be used for live API lookups during user research, so they should correspond to real (active) companies, or the prototype should handle 404s gracefully.
+**No separate data loader needed.** The existing pattern loads JSON via `require()` or session data. PRN data follows the same approach.
 
-## What NOT to Add
+### 4. Task type addition in `case-management.js`
 
-| Package | Why Not |
-|---------|---------|
-| `axios` | Native `fetch` does everything needed. Adding axios for 2 GET requests is unnecessary. |
-| `node-fetch` | Only needed for Node < 18. This project runs Node 20. |
-| `got` | Overkill for simple GET requests with Basic Auth. |
-| `dotenv` | Already loaded by Prototype Kit. Do not add it to `package.json`. |
-| `companies-house-api` (npm) | No well-maintained official npm package. The REST API is simple enough to call directly. |
-| `express-async-errors` | Not needed -- wrap route handlers in try/catch or use a simple async wrapper. The prototype does not need production-grade error handling middleware. |
-| Any caching library | Prototype scale. If the same company is looked up twice in a session, the second request takes <200ms. Not worth caching complexity. |
+Add `buildPrnChaseTask()` following the exact pattern of `buildRegistrationTask()`, `buildPackagingTask()`, etc. The new task type `prn-chase` integrates into `buildTaskList()` with a new deduplication set.
+
+The task builder needs access to PRN obligation data, so `buildTaskList()` should accept an optional `prnObligations` parameter (or the PRN data can be joined to submissions in the route handler before passing to `buildTaskList()`). The latter approach is cleaner -- it keeps `buildTaskList()` focused on submissions and lets the route handler merge PRN data.
+
+**Recommended approach:** A new function `buildPrnChaseTasks(submissions, prnObligations, now)` in `prn-obligations.js` that returns an array of chase tasks. The route handler calls both `buildTaskList()` and `buildPrnChaseTasks()`, concatenates and re-sorts. This avoids modifying `buildTaskList()`'s signature.
 
 ## Alternatives Considered
 
-| Category | Recommended | Alternative | Why Not |
-|----------|-------------|-------------|---------|
-| HTTP client | Native `fetch` | `axios` | Zero-dependency wins for a prototype. `fetch` is standard, stable in Node 20, and the team does not need axios's interceptors/transforms for 2 simple GET calls. |
-| API key storage | `.env` file | Hardcoded in config | Security practice even in prototypes. `.env` is gitignored. Prototype Kit already loads it. |
-| API wrapper | Custom `app/lib/companies-house.js` | Inline fetch calls in routes | Encapsulation. One place to update auth, base URL, error handling. Two routes will call the same API. |
-| Name matching | Custom `person-matching.js` | Inline string comparison | Name normalisation (`SURNAME, Forename` to `Forename Surname`) is non-trivial and reused across person types. |
-| Error handling | Try/catch in route with fallback UI | Middleware-level error handling | Prototype simplicity. Show "Could not check Companies House" in the UI rather than crashing. |
+| Need | Recommended | Alternative | Why Not |
+|------|-------------|-------------|---------|
+| Date arithmetic | Native `Date` + existing helpers | `date-fns` or `dayjs` | Existing helpers already handle all needed operations. Adding a date library for 3-4 simple calculations is unnecessary overhead in a prototype |
+| RAG calculation | Custom pure functions in `prn-obligations.js` | Configurable rules engine | Over-engineering for a prototype. Simple threshold logic is readable, testable, and matches the existing urgency pattern |
+| Mock data | Static JSON file | Programmatic data generation | Static JSON is easier to hand-tune for specific user research scenarios. Regulators need to see realistic specific examples, not random data |
+| Data visualisation | GOV.UK tags + stat cards | Chart.js or similar | GOV.UK prototypes should not use charts that are not in the design system. RAG tags and numeric summaries are the established pattern for status dashboards |
+| PRN API integration | Mock data only | Real NPWD API | Out of scope per PROJECT.md. Mock data is sufficient for user research |
+| Task integration | Separate `buildPrnChaseTasks()` function | Modify `buildTaskList()` to accept PRN data | Keeps `buildTaskList()` backwards compatible. PRN tasks are conceptually different -- they are generated from obligation status, not from pending submissions |
 
-## Environment Setup
+## What NOT to Add
 
-### .env file (gitignored, not committed)
+| Technology | Why Not |
+|------------|---------|
+| `date-fns` / `dayjs` / `moment` | Existing date helpers in `case-management.js` cover all PRN needs (parse, diff, deadline comparison). Adding a date library for a handful of calculations adds a dependency for no benefit |
+| `chart.js` / `d3` | GOV.UK Design System does not include charts. Dashboard should use stat cards, tags, and tables -- all already available |
+| Database (SQLite, etc.) | This is a prototype using JSON and session data. Adding a DB layer is over-engineering |
+| Cron / scheduled tasks | PRN RAG status is calculated on each page load from current date vs deadlines. No background processing needed in a prototype |
+| State management library | Express session + JSON data is the established pattern. PRN data fits the same model |
+| Testing framework additions | Jest is already installed at v30.2.0. PRN utility functions are pure functions -- testable with the existing setup |
 
-```bash
-COMPANIES_HOUSE_API_KEY=your_api_key_here
+## Integration Points
+
+### Where PRN features connect to existing code
+
+| Existing file | What changes | Type of change |
+|---------------|-------------|----------------|
+| `app/data/sla-config.json` | Add `prn-evidence` deadline config | Addition (new key) |
+| `app/routes/v2/` | New route handlers for PRN obligation views, chase task flow | New files |
+| `app/views/v2/` | New templates for PRN dashboard sections and obligation detail views | New files |
+| `app/views/v2/includes/` | New includes for PRN status tags, obligation summary tables, material breakdown | New files |
+| `app/assets/sass/_v2.scss` | Minimal styling for any PRN-specific layout (stat cards pattern already exists) | Extension |
+
+### Files that should NOT change
+
+| File | Why leave it alone |
+|------|-------------------|
+| `app/lib/case-management.js` | PRN chase tasks should be built in `prn-obligations.js` and merged in the route handler. Avoids changing the existing task builder signature |
+| `app/data/submissions.json` | PRN obligation data lives in its own file. Submissions represent incoming work items; obligations are a different data domain |
+| `app/lib/companies-house.js` | PRN features have no Companies House dependency |
+| `app/lib/person-validator.js` | PRN features have no person validation dependency |
+
+### Data flow
+
 ```
-
-### .env.example (committed, shows required vars)
-
-```bash
-# Companies House REST API key
-# Register at https://developer.company-information.service.gov.uk/
-COMPANIES_HOUSE_API_KEY=
+prn-obligations.json (static mock data)
+       |
+       v
+prn-obligations.js (calculateObligationStatus, shouldGenerateChaseTask, buildPrnChaseTasks)
+       |
+       v
+v2 route handlers (merge PRN chase tasks with buildTaskList output, pass both to templates)
+       |
+       v
+v2 templates (render RAG tags, obligation tables, chase task rows, dashboard stat cards)
 ```
-
-### .gitignore addition
-
-```
-.env
-```
-
-Verify `.env` is already in `.gitignore` (Prototype Kit typically includes this). If not, add it.
 
 ## Installation
 
+No new packages to install. All PRN features are built with existing dependencies.
+
 ```bash
-# No new npm packages needed.
-# The only setup is:
+# Nothing to install. Create these new files:
+# app/lib/prn-obligations.js       -- obligation status calculator + chase task builder
+# app/data/prn-obligations.json    -- mock PRN obligation data
+# (Plus new routes, views, and includes in v2/)
 
-# 1. Create .env file with API key
-echo "COMPANIES_HOUSE_API_KEY=your_key_here" > .env
-
-# 2. Create .env.example for the team
-echo "COMPANIES_HOUSE_API_KEY=" > .env.example
-
-# 3. New files to create (no packages):
-# app/lib/companies-house.js     -- API client
-# app/utils/person-matching.js   -- Name matching logic
+# Update this existing file:
+# app/data/sla-config.json         -- add prn-evidence deadline entry
 ```
 
 ## Sources
 
-- Companies House API base URL: verified by direct HTTP request returning `401` with `ch-authentication-error` header (HIGH confidence)
-- Authentication method (HTTP Basic Auth, API key as username): verified by `www-authenticate` response header behaviour (HIGH confidence)
-- `.env` / `dotenv` support: verified by reading `node_modules/govuk-prototype-kit/server.js` line 16 (HIGH confidence)
-- Native `fetch` availability: verified by runtime check in Node.js 20.19.5 (HIGH confidence)
-- API endpoint paths (`/company/{number}`, `/company/{number}/officers`): training data (MEDIUM confidence -- verify against live API)
-- Response shapes and name format convention: training data (MEDIUM confidence -- verify against live API)
-- Rate limits (600/5min): training data (LOW confidence -- verify at registration)
-- API key registration process: training data (MEDIUM confidence -- URL likely correct)
+- Existing codebase: `app/lib/case-management.js` -- date helpers, urgency calculation, task builder pattern (HIGH confidence)
+- Existing codebase: `app/data/sla-config.json` -- threshold configuration pattern (HIGH confidence)
+- Existing codebase: `package.json` -- current dependency list (HIGH confidence)
+- `docs/PEPR_REGULATIONS.md` -- Reg 40-41 (recycling obligations), Schedule 5 (material targets) (HIGH confidence)
+- `docs/PEPR_GUIDANCE.md` -- PRN/PERN obligation timeline, key dates (HIGH confidence)
+- `.planning/PROJECT.md` -- v1.2 scope and constraints (HIGH confidence)
+- PRN evidence deadline of 31 January -- based on training data knowledge of NPWD/EA guidance (MEDIUM confidence, verify with domain expert)
 
 ---
 
-*Stack research for v1.1 milestone: 2026-02-27*
+*Stack research for v1.2 milestone: 2026-03-10*
