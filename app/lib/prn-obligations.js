@@ -1,0 +1,209 @@
+// ============================================
+// PRN OBLIGATION RAG CALCULATOR
+// ============================================
+//
+// Calculates Red/Amber/Green status for PRN (Packaging Recovery Note)
+// obligations based on time-weighted gap between expected and actual
+// evidence acquisition progress.
+//
+// Exports: calculateMaterialRAG, getOrgObligations, getObligationSummary
+//
+// ============================================
+
+const slaConfig = require('../data/sla-config.json')
+const prnData = require('../data/prn-obligations.json')
+const { daysBetween } = require('./case-management')
+
+// ============================================
+// CORE RAG CALCULATION
+// ============================================
+
+/**
+ * Calculate RAG status for a single material obligation.
+ *
+ * Uses a time-weighted gap: compares the percentage of obligation met
+ * against the percentage of the obligation year elapsed. The gap between
+ * these two percentages determines the RAG status.
+ *
+ * @param {object} materialData - { totalTonnes, prnAcquiredTonnes }
+ * @param {number} recyclingTarget - Decimal target (e.g. 0.55 for 55%)
+ * @param {Date} referenceDate - Current/reference date for calculation
+ * @param {object} [config] - Config with obligationYear, deadline, thresholds
+ * @returns {object} { status, gap, obligationTonnes, acquiredTonnes, percentageMet }
+ */
+function calculateMaterialRAG (materialData, recyclingTarget, referenceDate, config) {
+  if (!config) config = slaConfig.prnBased
+
+  const obligationTonnes = Math.round(materialData.totalTonnes * recyclingTarget)
+  const acquiredTonnes = materialData.prnAcquiredTonnes || 0
+
+  // Zero obligation edge case
+  if (obligationTonnes === 0) {
+    return {
+      status: 'green',
+      gap: 0,
+      obligationTonnes: 0,
+      acquiredTonnes: acquiredTonnes,
+      percentageMet: 100
+    }
+  }
+
+  const percentageMet = Math.min((acquiredTonnes / obligationTonnes) * 100, 100)
+
+  // Parse deadline from config
+  const obligationYear = parseInt(config.obligationYear)
+  const [deadlineMonth, deadlineDay] = config.deadline.split('-').map(Number)
+  const deadlineDate = new Date(obligationYear + 1, deadlineMonth - 1, deadlineDay)
+
+  // Post-deadline override
+  if (referenceDate > deadlineDate) {
+    if (percentageMet >= 100) {
+      return {
+        status: 'green',
+        gap: 0,
+        obligationTonnes: obligationTonnes,
+        acquiredTonnes: acquiredTonnes,
+        percentageMet: 100
+      }
+    }
+    return {
+      status: 'red',
+      gap: 100 - percentageMet,
+      obligationTonnes: obligationTonnes,
+      acquiredTonnes: acquiredTonnes,
+      percentageMet: Math.round(percentageMet * 100) / 100
+    }
+  }
+
+  // Time-weighted gap calculation
+  const yearStart = new Date(obligationYear, 0, 1)
+  const totalDays = daysBetween(yearStart, deadlineDate)
+  const elapsedDays = daysBetween(yearStart, referenceDate)
+  const expectedPercent = Math.min((elapsedDays / totalDays) * 100, 100)
+
+  const gap = Math.max(expectedPercent - percentageMet, 0)
+
+  // Classify using thresholds
+  const amberThreshold = config.amberGapThreshold * 100  // 10
+  const redThreshold = config.redGapThreshold * 100       // 25
+
+  let status
+  if (gap > redThreshold) {
+    status = 'red'
+  } else if (gap > amberThreshold) {
+    status = 'amber'
+  } else {
+    status = 'green'
+  }
+
+  return {
+    status: status,
+    gap: Math.round(gap * 100) / 100,
+    obligationTonnes: obligationTonnes,
+    acquiredTonnes: acquiredTonnes,
+    percentageMet: Math.round(percentageMet * 100) / 100
+  }
+}
+
+// ============================================
+// PER-ORG OBLIGATIONS
+// ============================================
+
+/**
+ * Get per-material RAG obligations for a specific organisation.
+ *
+ * @param {string} orgId - Organisation ID to look up
+ * @param {Date} referenceDate - Current/reference date for calculation
+ * @returns {object|null} Org obligations or null if not found
+ */
+function getOrgObligations (orgId, referenceDate) {
+  const org = prnData.obligations[orgId]
+  if (!org) return null
+
+  const obligationYear = org.obligationYear || slaConfig.prnBased.obligationYear
+  const targets = prnData.recyclingTargets[obligationYear]
+  if (!targets) return null
+
+  const materials = []
+  const packaging = org.packagingPlacedOnMarket || {}
+
+  for (const materialKey of Object.keys(packaging)) {
+    const materialInfo = packaging[materialKey]
+    const recyclingTarget = targets[materialKey]
+    if (recyclingTarget === undefined) continue
+
+    const prnAcquired = (org.prnAcquired && org.prnAcquired[materialKey]) || {}
+    const acquiredTonnes = prnAcquired.acquiredTonnes || 0
+
+    const rag = calculateMaterialRAG(
+      { totalTonnes: materialInfo.totalTonnes, prnAcquiredTonnes: acquiredTonnes },
+      recyclingTarget,
+      referenceDate,
+      slaConfig.prnBased
+    )
+
+    materials.push({
+      materialKey: materialKey,
+      materialLabel: materialInfo.material,
+      status: rag.status,
+      gap: rag.gap,
+      obligationTonnes: rag.obligationTonnes,
+      acquiredTonnes: rag.acquiredTonnes,
+      percentageMet: rag.percentageMet
+    })
+  }
+
+  return {
+    orgId: org.orgId,
+    orgName: org.orgName,
+    producerSize: org.producerSize,
+    materials: materials
+  }
+}
+
+// ============================================
+// SUMMARY ACROSS ALL ORGS
+// ============================================
+
+/**
+ * Get obligation summary counts across all organisations.
+ * Each org is classified by its worst material status.
+ *
+ * @param {Date} referenceDate - Current/reference date for calculation
+ * @returns {object} { red, amber, green, total }
+ */
+function getObligationSummary (referenceDate) {
+  const counts = { red: 0, amber: 0, green: 0, total: 0 }
+  const obligations = prnData.obligations || {}
+
+  for (const orgId of Object.keys(obligations)) {
+    const orgResult = getOrgObligations(orgId, referenceDate)
+    if (!orgResult) continue
+
+    counts.total++
+
+    // Classify by worst material status
+    const hasRed = orgResult.materials.some(m => m.status === 'red')
+    const hasAmber = orgResult.materials.some(m => m.status === 'amber')
+
+    if (hasRed) {
+      counts.red++
+    } else if (hasAmber) {
+      counts.amber++
+    } else {
+      counts.green++
+    }
+  }
+
+  return counts
+}
+
+// ============================================
+// EXPORTS
+// ============================================
+
+module.exports = {
+  calculateMaterialRAG,
+  getOrgObligations,
+  getObligationSummary
+}

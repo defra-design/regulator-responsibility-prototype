@@ -45,11 +45,11 @@ describe('calculateMaterialRAG', () => {
 
   test('returns amber when gap is between 10% and 25%', () => {
     // 1000 * 0.55 = 550 obligation
-    // At Oct 15 (~79%), expected ~79%
-    // Acquired = 350 -> percentageMet = 350/550 * 100 = 63.6%
-    // gap = 79 - 63.6 = 15.4 -> amber (>10, <=25)
+    // At Oct 15: expectedPercent = 72.66%
+    // Acquired = 300 -> percentageMet = 300/550 * 100 = 54.55%
+    // gap = 72.66 - 54.55 = 18.11 -> amber (>10, <=25)
     const result = calculateMaterialRAG(
-      { totalTonnes: 1000, prnAcquiredTonnes: 350 },
+      { totalTonnes: 1000, prnAcquiredTonnes: 300 },
       0.55,
       REF_DATE,
       CONFIG
@@ -134,20 +134,19 @@ describe('calculateMaterialRAG', () => {
     expect(result.status).toBe('green')
   })
 
-  test('boundary: gap exactly 25 returns amber', () => {
-    // gap = 25 means amber (gap > 10 and <= 25)
-    // expectedPercent ~72.47
-    // percentageMet = 72.47 - 25 = 47.47
-    // acquiredTonnes = 550 * 0.4747 = 261 approx
-    // We can test around the boundary
+  test('boundary: gap just under 25 returns amber', () => {
+    // expectedPercent at Oct 15 = 72.66%
+    // Acquired = 263 -> percentageMet = 263/550 * 100 = 47.82%
+    // gap = 72.66 - 47.82 = 24.84 -> amber (>10, <=25)
     const result = calculateMaterialRAG(
-      { totalTonnes: 1000, prnAcquiredTonnes: 261 },
+      { totalTonnes: 1000, prnAcquiredTonnes: 263 },
       0.55,
       REF_DATE,
       CONFIG
     )
-    // gap should be around 25, should be amber
     expect(result.status).toBe('amber')
+    expect(result.gap).toBeGreaterThan(20)
+    expect(result.gap).toBeLessThanOrEqual(25)
   })
 })
 
