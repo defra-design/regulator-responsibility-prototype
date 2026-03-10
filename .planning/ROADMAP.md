@@ -2,8 +2,9 @@
 
 ## Milestones
 
-- **v1.0 Case Management Dashboard** - Phases 1-6, 10 (shipped 2026-02-25, gap closure in progress)
-- **v1.1 Companies House Validation** - Phases 7-9 (in progress)
+- ✅ **v1.0 Case Management Dashboard** - Phases 1-6, 10 (shipped 2026-02-25)
+- ✅ **v1.1 Companies House Validation** - Phases 7-9 (shipped 2026-03-01)
+- 🚧 **v1.2 PRN Obligation Tracking** - Phases 11-14 (in progress)
 
 ## Phases
 
@@ -14,7 +15,7 @@
 Decimal phases appear between their surrounding integers in numeric order.
 
 <details>
-<summary>v1.0 Case Management Dashboard (Phases 1-6) - SHIPPED 2026-02-25</summary>
+<summary>✅ v1.0 Case Management Dashboard (Phases 1-6, 10) - SHIPPED 2026-02-25</summary>
 
 - [x] **Phase 1: Foundation and Data Layer** - v2 scaffold, priority calculation engine, and flat task model (completed 2026-02-24)
 - [x] **Phase 2: Dashboard** - Priority-sorted task dashboard with SLA indicators and workload summary (completed 2026-02-24)
@@ -85,17 +86,20 @@ Plans:
 - [x] 06-01-PLAN.md — RBAC foundation: role selector, user context middleware, team-filtered dashboard/org view/search
 - [x] 06-02-PLAN.md — Team Lead management view with allocation interface and cross-team request queue
 
+### Phase 10: v1.0 Integration Fixes
+**Goal**: Two integration bugs identified by the v1.0 milestone audit are fixed: allocation seeding works on fresh sessions and action audit trail reflects the logged-in user
+**Depends on**: Phase 6
+**Requirements**: ALLOC-01, TASK-02
+**Gap Closure:** Closes gaps from v1.0-MILESTONE-AUDIT.md
+**Plans**: 1 plan
+
+Plans:
+- [x] 10-01-PLAN.md — Wire initSeedAllocations on fresh session, pass currentUser to setActionFlags for actionedBy
+
 </details>
 
-### v1.1 Companies House Validation (In Progress)
-
-**Milestone Goal:** Automate cross-referencing of approved/delegated person data against the Companies House API during review, reducing manual work and increasing compliance confidence while keeping the regulator as final decision-maker.
-
-- [x] **Phase 7: API Client and Environment** - Companies House API client with auth, caching, error handling, and company number normalisation (2 plans) (completed 2026-02-27)
-- [x] **Phase 8: Validation Logic** - Name matching, role mapping, company status checks, and partial match detection as pure functions (completed 2026-02-27)
-- [x] **Phase 9: Route Integration and Validation UI** - Wire validation into review workflow with match/mismatch/unavailable UI states (completed 2026-03-01)
-
-## Phase Details
+<details>
+<summary>✅ v1.1 Companies House Validation (Phases 7-9) - SHIPPED 2026-03-01</summary>
 
 ### Phase 7: API Client and Environment
 **Goal**: The prototype can reliably fetch company profiles and officer lists from the real Companies House API, with graceful handling of errors and API unavailability
@@ -144,23 +148,64 @@ Plans:
 - [x] 09-01-PLAN.md — Async route handler with CH validation, session caching, officer formatting + shared person-validation.njk include
 - [x] 09-02-PLAN.md — Wire validation UI into organisation template + visual verification checkpoint
 
-### Phase 10: v1.0 Integration Fixes
-**Goal**: Two integration bugs identified by the v1.0 milestone audit are fixed: allocation seeding works on fresh sessions and action audit trail reflects the logged-in user
-**Depends on**: Phase 6
-**Requirements**: ALLOC-01, TASK-02
-**Gap Closure:** Closes gaps from v1.0-MILESTONE-AUDIT.md
-**Success Criteria** (what must be TRUE):
-  1. On a fresh session, the caseworker dashboard shows pre-allocated tasks in "My tasks" (initSeedAllocations called)
-  2. After completing an action, the actionedBy field in the submission record reflects the currently logged-in user's name (not hardcoded 'Caseworker')
-**Plans**: 1 plan
+</details>
 
-Plans:
-- [x] 10-01-PLAN.md — Wire initSeedAllocations on fresh session, pass currentUser to setActionFlags for actionedBy
+### 🚧 v1.2 PRN Obligation Tracking (In Progress)
+
+**Milestone Goal:** Surface PRN obligation status across the case management prototype so regulators can identify and chase organisations that have not met their recycling evidence requirements.
+
+- [ ] **Phase 11: PRN Data Foundation** - Mock obligation data, RAG calculator, SLA config extension
+- [ ] **Phase 12: Pipeline Integration and Dashboard** - Chase tasks in pipeline, PRN stats on dashboards
+- [ ] **Phase 13: Organisation Obligations View** - Per-material obligation table with RAG indicators on org page
+- [ ] **Phase 14: Chase Action Flows** - Single and bulk chase actions with undo banner pattern
+
+## Phase Details
+
+### Phase 11: PRN Data Foundation
+**Goal**: Obligation data and RAG calculation engine exist so all downstream features have a reliable data contract
+**Depends on**: Nothing (extends existing v2 infrastructure)
+**Requirements**: PRN-DATA-01, PRN-DATA-02, PRN-DATA-03
+**Success Criteria** (what must be TRUE):
+  1. A mock obligations data file exists with 15-25 organisations spanning all six material types (plastic, paper/board, glass, aluminium, steel, wood) and all three RAG states (red, amber, green)
+  2. A calculator module takes an organisation's obligation data and a reference date, and returns per-material and overall RAG status with percentage-met and days-to-deadline values
+  3. SLA config includes PRN evidence thresholds so RAG boundaries are configurable without code changes
+**Plans**: TBD
+
+### Phase 12: Pipeline Integration and Dashboard
+**Goal**: PRN chase tasks flow through the existing task pipeline and appear on team lead and caseworker dashboards with correct filtering and priority
+**Depends on**: Phase 11
+**Requirements**: PRN-INT-01, PRN-INT-02, PRN-DASH-01, PRN-DASH-02
+**Success Criteria** (what must be TRUE):
+  1. Team lead dashboard shows PRN stat cards with counts of red, amber, and green organisations alongside existing submission stats
+  2. Caseworker task queue for compliance-schemes and direct-producers teams includes "Chase PRN evidence" tasks generated from amber and red RAG organisations, sorted by priority
+  3. PRN chase tasks do not appear for the enrolment team
+  4. PRN chase tasks have synthetic reference numbers so allocation (self-assign, auto-distribute) works without modification
+**Plans**: TBD
+
+### Phase 13: Organisation Obligations View
+**Goal**: Regulators can see an organisation's PRN obligation status at a glance on the organisation page, with per-material detail
+**Depends on**: Phase 11
+**Requirements**: PRN-ORG-01, PRN-ORG-02, PRN-ORG-03
+**Success Criteria** (what must be TRUE):
+  1. Organisation page shows a per-material obligation table displaying obligation tonnes vs acquired tonnes for each material
+  2. Each material row has a RAG tag indicating whether that material is on track, at risk, or behind
+  3. A timeline or progress indicator shows how much evidence has been gathered relative to time remaining in the obligation year
+**Plans**: TBD
+
+### Phase 14: Chase Action Flows
+**Goal**: Regulators can act on PRN obligations by chasing individual or multiple organisations, completing the end-to-end flow from dashboard to action
+**Depends on**: Phase 12, Phase 13
+**Requirements**: PRN-TASK-01, PRN-TASK-02
+**Success Criteria** (what must be TRUE):
+  1. User can click a chase action on an organisation's obligation section and see a success banner with an undo option
+  2. User can select multiple amber/red organisations from a list and trigger a bulk chase action
+  3. Chased organisations are visually distinguished from un-chased ones (e.g., status tag update or visual indicator)
+**Plans**: TBD
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 7 > 8 > 9 (Phase 10 is independent v1.0 gap closure)
+Phases 11 first, then 12 and 13 can run in parallel, then 14 after both complete: 11 → 12 + 13 → 14
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
@@ -174,3 +219,7 @@ Phases execute in numeric order: 7 > 8 > 9 (Phase 10 is independent v1.0 gap clo
 | 8. Validation Logic | v1.1 | 2/2 | Complete | 2026-02-27 |
 | 9. Route Integration and Validation UI | v1.1 | 2/2 | Complete | 2026-03-01 |
 | 10. v1.0 Integration Fixes | v1.0 | 1/1 | Complete | 2026-02-27 |
+| 11. PRN Data Foundation | v1.2 | 0/? | Not started | - |
+| 12. Pipeline Integration and Dashboard | v1.2 | 0/? | Not started | - |
+| 13. Organisation Obligations View | v1.2 | 0/? | Not started | - |
+| 14. Chase Action Flows | v1.2 | 0/? | Not started | - |

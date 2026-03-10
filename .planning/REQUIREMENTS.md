@@ -213,27 +213,26 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CHUI-04 | Phase 9 | Complete |
 | CHUI-05 | Phase 9 | Complete |
 | CHUI-06 | Phase 9 | Complete |
-
-| PRN-DATA-01 | — | Pending |
-| PRN-DATA-02 | — | Pending |
-| PRN-DATA-03 | — | Pending |
-| PRN-DASH-01 | — | Pending |
-| PRN-DASH-02 | — | Pending |
-| PRN-ORG-01 | — | Pending |
-| PRN-ORG-02 | — | Pending |
-| PRN-ORG-03 | — | Pending |
-| PRN-TASK-01 | — | Pending |
-| PRN-TASK-02 | — | Pending |
-| PRN-INT-01 | — | Pending |
-| PRN-INT-02 | — | Pending |
+| PRN-DATA-01 | Phase 11 | Pending |
+| PRN-DATA-02 | Phase 11 | Pending |
+| PRN-DATA-03 | Phase 11 | Pending |
+| PRN-INT-01 | Phase 12 | Pending |
+| PRN-INT-02 | Phase 12 | Pending |
+| PRN-DASH-01 | Phase 12 | Pending |
+| PRN-DASH-02 | Phase 12 | Pending |
+| PRN-ORG-01 | Phase 13 | Pending |
+| PRN-ORG-02 | Phase 13 | Pending |
+| PRN-ORG-03 | Phase 13 | Pending |
+| PRN-TASK-01 | Phase 14 | Pending |
+| PRN-TASK-02 | Phase 14 | Pending |
 
 **Coverage:**
 - v1.0 requirements: 26 total (all complete)
 - v1.1 requirements: 15 total (all complete)
 - v1.2 requirements: 12 total
-- Mapped to phases: 0
-- Unmapped: 12 ⚠️
+- Mapped to phases: 12/12
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-23*
-*Last updated: 2026-03-10 after v1.2 requirements definition*
+*Last updated: 2026-03-10 after v1.2 roadmap creation*
