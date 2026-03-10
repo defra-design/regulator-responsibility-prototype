@@ -154,7 +154,7 @@ Plans:
 
 **Milestone Goal:** Surface PRN obligation status across the case management prototype so regulators can identify and chase organisations that have not met their recycling evidence requirements.
 
-- [ ] **Phase 11: PRN Data Foundation** - Mock obligation data, RAG calculator, SLA config extension
+- [x] **Phase 11: PRN Data Foundation** - Mock obligation data, RAG calculator, SLA config extension (completed 2026-03-10)
 - [ ] **Phase 12: Pipeline Integration and Dashboard** - Chase tasks in pipeline, PRN stats on dashboards
 - [ ] **Phase 13: Organisation Obligations View** - Per-material obligation table with RAG indicators on org page
 - [ ] **Phase 14: Chase Action Flows** - Single and bulk chase actions with undo banner pattern
@@ -223,7 +223,7 @@ Phases 11 first, then 12 and 13 can run in parallel, then 14 after both complete
 | 8. Validation Logic | v1.1 | 2/2 | Complete | 2026-02-27 |
 | 9. Route Integration and Validation UI | v1.1 | 2/2 | Complete | 2026-03-01 |
 | 10. v1.0 Integration Fixes | v1.0 | 1/1 | Complete | 2026-02-27 |
-| 11. PRN Data Foundation | 1/2 | In Progress|  | - |
+| 11. PRN Data Foundation | 2/2 | Complete   | 2026-03-10 | - |
 | 12. Pipeline Integration and Dashboard | v1.2 | 0/? | Not started | - |
 | 13. Organisation Obligations View | v1.2 | 0/? | Not started | - |
 | 14. Chase Action Flows | v1.2 | 0/? | Not started | - |
