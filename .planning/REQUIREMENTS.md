@@ -75,9 +75,36 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 - [x] **CHUI-05**: Validation results appear on the approved person detail page within the existing review workflow
 - [x] **CHUI-06**: Validation results appear when reviewing add-person requests within the existing workflow
 
-## v2 Requirements
+### PRN Data Foundation
 
-Deferred to future iteration. Tracked but not in current roadmap.
+- [ ] **PRN-DATA-01**: Mock obligation data file (`obligations.json`) with per-material tonnages for 15-25 orgs linked by orgId
+- [ ] **PRN-DATA-02**: RAG calculation module (`lib/prn-obligations.js`) using timeline-based algorithm (progress vs expected pace, factoring in days to 31 Jan deadline)
+- [ ] **PRN-DATA-03**: SLA config extension adding `prn-evidence` deadline and RAG threshold config to `sla-config.json`
+
+### PRN Dashboard
+
+- [ ] **PRN-DASH-01**: Team lead dashboard shows PRN stat cards with red/amber/green org counts alongside existing submission stats
+- [ ] **PRN-DASH-02**: Caseworker task queue includes "Chase PRN evidence" tasks generated from amber/red RAG orgs, with correct priority ordering
+
+### PRN Organisation View
+
+- [ ] **PRN-ORG-01**: Organisation page shows per-material obligation table (obligation tonnes vs acquired tonnes per material)
+- [ ] **PRN-ORG-02**: Per-material RAG tags show which specific materials are behind for each org
+- [ ] **PRN-ORG-03**: Timeline/progress indicator showing evidence gathered vs time remaining in the obligation year
+
+### PRN Task Actions
+
+- [ ] **PRN-TASK-01**: Chase action flow — POST endpoint marks an org as chased with session flag and undo banner pattern
+- [ ] **PRN-TASK-02**: Bulk chase action — multi-select amber/red orgs and trigger batch chase using existing multi-select pattern
+
+### PRN Integration
+
+- [ ] **PRN-INT-01**: `team-config.json` updated with `prn-evidence` task type for compliance-schemes and direct-producers teams (not enrolment)
+- [ ] **PRN-INT-02**: `buildTaskList()` generates chase tasks from obligation data with RAG-based priority tiers
+
+## Future Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
 
 ### Dashboard Enhancements
 
@@ -98,6 +125,21 @@ Deferred to future iteration. Tracked but not in current roadmap.
 - **CHUI-08**: Validation timestamp shows when Companies House data was last fetched
 - **CHVAL-06**: Match confidence indicator shows whether match is exact or fuzzy
 
+### PRN Detail Views
+
+- **PRN-DET-01**: PRN evidence detail view — drill into individual PRN/PERN records per org (issuer, material, tonnage, date)
+- **PRN-DET-02**: Obligation history/trend — show whether an org met obligations in previous years
+
+### Compliance Scheme Roll-up
+
+- **PRN-SCH-01**: Compliance scheme aggregate view — show scheme-level obligations across all member producers
+- **PRN-SCH-02**: Per-member obligation breakdown within a compliance scheme
+
+### Advanced PRN Features
+
+- **PRN-ADV-01**: December carry-over indicator — flag orgs that may benefit from December PRN flexibility
+- **PRN-ADV-02**: Obligation year selector — toggle between obligation years (2025, 2026, 2027)
+
 ## Out of Scope
 
 Explicitly excluded. Documented to prevent scope creep.
@@ -107,7 +149,6 @@ Explicitly excluded. Documented to prevent scope creep.
 | Real-time notifications or alerts | Adds complexity (polling/WebSockets) with no prototype value. Dashboard IS the "what needs doing" view. |
 | Reporting or analytics dashboard | Different user need (oversight vs task completion). Link to Power BI placeholder. |
 | Drag-and-drop task reordering | Not a GDS pattern. Accessibility issues. Fixed sort order by priority is the hypothesis. |
-| Batch actions (select multiple, action all) | Significant UI complexity. Not a GDS pattern. Unclear if regulators batch-process. |
 | Dashboard customisation / saved views | Production feature, not prototype hypothesis. |
 | Real authentication or login | Prototype uses session data. Simulated user switching for allocation. |
 | Inline quick actions from dashboard | Risky for decision quality -- users may need full detail context. |
@@ -116,6 +157,14 @@ Explicitly excluded. Documented to prevent scope creep.
 | Validation for Admin/Basic user types | Operational roles not on CH register -- would produce 100% false negatives |
 | Date of birth matching | CH only has month/year, submissions don't include DOB at all |
 | Historical/resigned officer search | Production concern, not prototype hypothesis |
+| Real PRN marketplace integration | Prototype uses mock data — real NPWD is a separate EA system |
+| PRN purchasing/trading functionality | Shows obligation status only, not transactions — regulator perspective |
+| Automated enforcement actions | Regulators retain decision authority — flag risk, don't auto-enforce |
+| Waste disposal fee calculation | Separate EPR mechanism (Part 5 regulations) — dilutes prototype focus |
+| Reprocessor/exporter accreditation | Different user group and workflow (Part 6 regulations) |
+| Nation-specific obligation splits | PRN obligations apply UK-wide — nation data is separate reporting |
+| Glass re-melt sub-target tracking | Too granular for prototype — treat glass as single material |
+| PRN price/market data | Commercially sensitive, irrelevant to regulator compliance monitoring |
 
 ## Traceability
 
@@ -165,12 +214,26 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CHUI-05 | Phase 9 | Complete |
 | CHUI-06 | Phase 9 | Complete |
 
+| PRN-DATA-01 | — | Pending |
+| PRN-DATA-02 | — | Pending |
+| PRN-DATA-03 | — | Pending |
+| PRN-DASH-01 | — | Pending |
+| PRN-DASH-02 | — | Pending |
+| PRN-ORG-01 | — | Pending |
+| PRN-ORG-02 | — | Pending |
+| PRN-ORG-03 | — | Pending |
+| PRN-TASK-01 | — | Pending |
+| PRN-TASK-02 | — | Pending |
+| PRN-INT-01 | — | Pending |
+| PRN-INT-02 | — | Pending |
+
 **Coverage:**
 - v1.0 requirements: 26 total (all complete)
-- v1.1 requirements: 15 total
-- Mapped to phases: 15
-- Unmapped: 0
+- v1.1 requirements: 15 total (all complete)
+- v1.2 requirements: 12 total
+- Mapped to phases: 0
+- Unmapped: 12 ⚠️
 
 ---
 *Requirements defined: 2026-02-23*
-*Last updated: 2026-02-27 after v1.1 roadmap creation*
+*Last updated: 2026-03-10 after v1.2 requirements definition*
