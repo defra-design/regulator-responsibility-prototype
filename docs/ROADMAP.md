@@ -12,6 +12,8 @@ The service supports two fundamentally different kinds of regulatory work:
 
 **Investigative work** — a signal is detected, an analyst gathers context from multiple sources, cross-references data, builds a picture over time, and escalates. Non-linear, collaborative, days to months per case. This is what the Compliance, Data & Risk Profiling, Audits, Civil Sanctions, and Drop-offs & Free Riders teams do.
 
+Transactional teams also do a kind of compliance checking — downloading spreadsheets to review the data inside submissions. This compliance checking is a bridge between the two work modes. It uses investigative patterns (compare data, spot anomalies, cross-reference sources) but sits inside the transactional workflow. Getting this right creates reusable design patterns that investigative teams build on.
+
 The roadmap delivers known value for transactional teams first (shared patterns, high confidence), while running parallel research into investigative teams (less understood, higher risk). Each milestone widens scope only when research confirms the previous milestone works.
 
 **Each milestone answers one question:**
@@ -20,10 +22,11 @@ The roadmap delivers known value for transactional teams first (shared patterns,
 |-----------|----------|
 | 0 | Can caseworkers see and action their work without spreadsheets? |
 | 1 | Can caseworkers make better decisions with contextual data, and can team leads coordinate work? |
-| 2 | Can the tool support all transactional teams using shared patterns? |
-| 3 | Can the tool support proactive compliance monitoring — not just processing what arrives? |
-| 4 | Can the tool support investigative work — audits, risk profiling, enforcement? |
-| 5 | Is this the single system for all regulator teams, replacing all grey IT? |
+| 2 | Can caseworkers check submission data for compliance without downloading spreadsheets? |
+| 3 | Can the shared patterns work for all transactional teams? |
+| 4 | Can the tool support proactive compliance monitoring — not just processing what arrives? |
+| 5 | Can the tool support investigative work — audits, risk profiling, enforcement? |
+| 6 | Is this the single system for all regulator teams, replacing all grey IT? |
 
 ---
 
@@ -62,6 +65,7 @@ These need to be in place from day one — they're harder to retrofit:
 
 - Team lead management view (allocation is self-serve only at this stage)
 - External data validation (Companies House, PRN status)
+- Compliance checking of submission data content (caseworkers still download spreadsheets for this)
 - Notifications
 - Any features for investigative teams
 
@@ -147,16 +151,157 @@ When work arrives that belongs to another team, route it without it getting lost
 - Understand the enforcement decision framework: 9 public interest factors, evidence standards, escalation thresholds
 - Identify which external data sources are essential vs. nice-to-have for each investigative team
 
+**Preparing for Milestone 2:**
+- What specific checks do caseworkers perform when they download packaging data spreadsheets?
+- What anomalies do they look for? How long does it take?
+- What percentage of submissions have data quality issues?
+- Ask investigative teams: "What submission data anomalies would trigger your investigation?" — this shapes what gets flagged in M2
+
 ### Move to Milestone 2 when
 
 - Caseworkers report they have sufficient context to decide without switching tools
 - Team leads are actively using allocation features
-- Companies House validation is demonstrably useful (not just confirming what caseworkers already knew)
+- Companies House validation is demonstrably useful
 - Investigative team research has produced validated design concepts for at least compliance monitoring
+- **Caseworkers report they still download spreadsheets to check data quality** — this is the trigger for M2
 
 ---
 
-## Milestone 2: Scale to all transactional teams
+## Milestone 2: Compliance checking of submission data
+
+**Goal:** Caseworkers can review the data inside submissions — registration details, packaging tonnages, material breakdowns — without downloading spreadsheets. The system highlights anomalies so caseworkers know where to focus.
+
+**User outcome:** "I can see whether this data looks right, spot what's wrong, and raise a query — all in the service."
+
+**Why this is its own milestone:** Task management (M0) and compliance checking are connected but different activities. Task management is about knowing what to work on. Compliance checking is about understanding whether the data in a submission is correct, complete, and plausible. Caseworkers currently do this in spreadsheets — it's the remaining reason they leave the service.
+
+**Why this matters for later milestones:** Compliance checking is the first step in an investigative pattern. The same skills — comparing data across periods, spotting anomalies, cross-referencing sources — are exactly what the Compliance, Audits, and Risk Profiling teams do at scale. Getting the design patterns right here creates a foundation that investigative teams build on.
+
+### What caseworkers currently check in spreadsheets
+
+Packaging data submissions are CSV files with 15 columns per the GOV.UK file specification. Caseworkers download these and manually check for:
+
+**Data completeness and arithmetic:**
+- All required material types reported (plastic, paper/card, glass, aluminium, steel, wood)
+- Packaging class subtotals (primary + secondary + tertiary + shipment) equal the material total
+- Household/non-household split adds up
+- Weight values are non-zero where expected
+- Drinks container unit counts are plausible relative to weight
+
+**Classification correctness:**
+- Organisation size (small/large) matches known turnover and tonnage thresholds
+- Packaging activity codes are consistent with the producer's registered type
+- Household vs. non-household classification is realistic for the sector
+- Plastic has the required rigid/flexible subtype
+- Recyclability assessment (RAM RAG rating) is present where required
+
+**Year-on-year anomalies:**
+- Tonnage changed dramatically (>30-50%) without explanation
+- Materials reported in previous periods are now absent
+- New materials appearing that weren't reported before
+- Total weight dropping below the large producer threshold
+
+**Cross-reference checks:**
+- Companies House details still match (already in M1)
+- Compliance scheme membership matches what the producer reports
+- Nation data is consistent with where the company operates
+
+### Features
+
+#### Data summary view
+When a caseworker opens a packaging data submission, they see an aggregated summary instead of raw CSV data:
+- Total tonnage by material (one row per material)
+- Household vs. non-household split per material
+- Packaging class breakdown per material
+- Nation data distribution
+
+This is the "pivot table" view of the CSV — pre-calculated and readable.
+
+#### Automated anomaly flags
+The system runs validation checks when data is submitted and presents results to the caseworker:
+
+- **Red flag** — critical issue: "Packaging class subtotals do not equal material total for paper (primary 185 + secondary 74 + tertiary 154 + shipment 18 = 431, reported total: 430)"
+- **Amber flag** — needs review: "Plastic tonnage decreased 47% compared to H1 2024 submission"
+- **Amber flag** — unexpected pattern: "No glass reported — glass was reported in all previous periods"
+- **Blue flag** — informational: "First submission from this producer — no comparison data available"
+
+Flags appear as a checklist at the top of the submission detail page, before the data tables.
+
+#### Period-on-period comparison
+Side-by-side or delta view showing this period vs. last period:
+- Absolute change and percentage change per material
+- Highlighted cells where change exceeds a threshold
+- Missing materials that were previously reported
+
+#### Compliance status checks
+Automated checks displayed as a summary:
+- Organisation size confirmed (turnover and tonnage thresholds)
+- Nation data submitted (for orgs supplying to end users)
+- Approved person signed off
+- Recyclability assessments present
+
+#### Structured query reasons
+When a caseworker queries based on a data anomaly, they select from predefined issue categories rather than just free text:
+- Arithmetic error in tonnage figures
+- Missing material category
+- Classification inconsistency
+- Year-on-year change requires explanation
+- Nation data incomplete
+
+This creates structured data about what goes wrong — enabling trend analysis and feeding into risk profiling later.
+
+#### Compliance scheme member drill-down
+For compliance scheme submissions (which aggregate many producers):
+- See aggregate totals
+- Drill into individual member producer data
+- Spot outlier producers within the scheme
+- Compare individual producer data against the scheme's declared member list
+
+### Three reusable design patterns this creates
+
+These patterns are the bridge to investigative work. Build them well here, and Milestones 4-5 reuse them directly:
+
+**Pattern 1: Data quality indicators**
+- M2: Caseworkers see anomaly flags on packaging data
+- M4: Compliance monitoring shows PRN obligation gaps with the same visual language
+- M5: Risk profiling shows data anomalies with familiar flags
+
+**Pattern 2: Anomaly-driven workflows**
+- M2: Caseworker queries an anomaly, system flags org for review
+- M4: System auto-generates chase tasks when obligation gap hits threshold
+- M5: Enforcement system flags orgs with multiple prior anomalies
+
+**Pattern 3: Data cross-reference views**
+- M2: Current submission data alongside previous periods to spot changes
+- M4: PRN obligations vs. PRN acquired over time
+- M5: Historical submissions + audit findings + enforcement actions together
+
+### What to measure
+
+**Productivity:**
+- Time per submission review — baseline (spreadsheet): ~8 min, target (in-service): <4 min
+- Submissions reviewed per caseworker per day — baseline: ~12, target: ~18
+- External tool usage — target: zero spreadsheet downloads for data checking
+
+**Compliance quality:**
+- Anomaly detection rate — of submissions with issues that later cause compliance problems, what percentage were flagged during review?
+- Query precision — do queries based on automated flags result in corrections more often than free-text queries?
+- Time to catch data anomalies — from submission date to caseworker flagging
+
+**User confidence:**
+- Caseworker-reported confidence in data accuracy: baseline ~60% (eyeballing spreadsheets), target >85%
+- Adoption: >95% of caseworkers using in-service review within 4 weeks
+
+### Move to Milestone 3 when
+
+- Caseworkers no longer download spreadsheets to check data (100% in-service review)
+- Anomaly detection is finding real issues (>70% of flagged orgs have actual problems)
+- The data quality patterns (flags, comparison views, structured queries) are proven and ready to reuse
+- Research with investigative teams confirms these patterns translate to their needs
+
+---
+
+## Milestone 3: Scale to all transactional teams
 
 **Goal:** The shared patterns that work for one team now work for all three transactional teams — Enrolment, Direct Producers, and Compliance Schemes.
 
@@ -164,13 +309,14 @@ When work arrives that belongs to another team, route it without it getting lost
 
 ### What changes
 
-The core patterns (dashboard, org view, task actions, allocation) are the same. What differs per team:
+The core patterns (dashboard, org view, task actions, allocation, compliance checking) are the same. What differs per team:
 
 | Aspect | What varies |
 |--------|------------|
-| **Submission types** | Enrolment: approved persons, org details. Direct Producers & Schemes: registrations, packaging data |
+| **Submission types** | Enrolment: approved persons, org details. Direct Producers and Schemes: registrations, packaging data |
 | **SLA thresholds** | Different submission types may have different review deadlines — not a flat 28 days for everything |
-| **Validation rules** | Different data checks per submission type (e.g. packaging data has tonnage validation, registrations have Companies House checks) |
+| **Validation rules** | Different data checks per submission type |
+| **Data volume** | Compliance scheme submissions aggregate many producers — larger datasets, more complex checking |
 | **Team size and cap** | Auto-distribute caps may differ by team capacity |
 
 ### New features
@@ -179,7 +325,7 @@ The core patterns (dashboard, org view, task actions, allocation) are the same. 
 SLA thresholds set per submission type. Registration reviews might have a 28-day window; packaging data might align to reporting deadlines.
 
 #### Batch actions
-Select multiple tasks, approve or reject in one action. Particularly useful for packaging data reviews where a caseworker processes 20+ similar submissions.
+Select multiple tasks, approve or reject in one action. Particularly useful for packaging data reviews where a caseworker processes many similar submissions.
 
 #### Advanced search and filtering
 Filter by submission type, date range, SLA status, organisation type. Search across all teams (with permission) or within own team.
@@ -196,10 +342,10 @@ Filter by submission type, date range, SLA status, organisation type. Search acr
 **Preparing for investigative work:**
 - Validate compliance monitoring design with the Compliance team (show wireframes, test assumptions)
 - Prototype a risk dashboard concept with the Data & Risk Profiling team
-- Document the audit workflow: desktop audit vs. site visit vs. unannounced inspection — what are the steps?
+- Document the audit workflow: desktop audit vs. site visit vs. unannounced inspection
 - Map the handoff from "compliance monitoring identifies a problem" to "enforcement team investigates"
 
-### Move to Milestone 3 when
+### Move to Milestone 4 when
 
 - All three transactional teams are live and off spreadsheets
 - Shared patterns are proven to work across different submission types
@@ -207,13 +353,13 @@ Filter by submission type, date range, SLA status, organisation type. Search acr
 
 ---
 
-## Milestone 3: Proactive compliance monitoring
+## Milestone 4: Proactive compliance monitoring
 
-**Goal:** Move from "process what arrives" to "identify what needs attention." The tool spots organisations falling behind on obligations and prompts caseworkers to act before deadlines pass.
+**Goal:** Move from "process what arrives" to "identify what needs attention." The tool spots organisations falling behind on obligations and prompts action before deadlines pass.
 
 **User outcome:** "I can see which organisations are at risk and take action early — I'm not waiting for problems to arrive in my queue."
 
-This is the first step from transactional work toward investigative work. Compliance monitoring is the bridge — it uses data the transactional teams already process (packaging data, registrations) but adds a **longitudinal view** (tracking organisations over time, not just individual submissions).
+This milestone reuses the design patterns proven in Milestone 2 (anomaly flags, comparison views, structured workflows) and applies them to a longer time horizon. Where M2 checks a single submission, M4 tracks an organisation across reporting periods.
 
 ### Features
 
@@ -224,19 +370,21 @@ Each organisation's progress against packaging recycling targets, by material, w
 - **Amber** — behind schedule, needs monitoring (3+ months before deadline, <50% acquired)
 - **Red** — significantly behind, needs intervention
 
+Uses the same data quality indicator patterns from M2 — caseworkers already understand the visual language.
+
 #### Obligation dashboard
 Team leads see aggregate view: how many organisations are red/amber/green. Drill down by deadline, sector, material type.
 
 #### Chase workflow
-When an organisation enters amber or red, a "Chase PRN evidence" task appears in caseworker queues.
+When an organisation enters amber or red, a "Chase PRN evidence" task appears in caseworker queues. Uses the same anomaly-driven workflow pattern from M2 — a signal triggers an action.
 
-The chase workflow needs to support whatever the real action is — phone call, email, letter. Track: message sent, date acknowledged, follow-up flag if no response within a set period. Support automatic reminders before escalation.
+The chase workflow supports whatever the real action is — phone call, email, letter. Track: message sent, date acknowledged, follow-up flag if no response. Support automatic reminders before escalation.
 
 #### Organisation timeline
-A longitudinal view of the organisation: all submissions, decisions, compliance status changes, and interactions over time. This is the first step toward the "build a picture" view that investigative teams need.
+A longitudinal view of the organisation: all submissions, decisions, compliance status changes, and interactions over time. This extends the period-on-period comparison from M2 into a full timeline — the first view that investigative teams will use directly.
 
 #### Escalation to enforcement
-When compliance monitoring identifies a serious problem, the team lead can mark an org as "refer to enforcement." This creates a handoff record visible to the enforcement team — not a full case management system, just a structured way to pass the problem along.
+When compliance monitoring identifies a serious problem, the team lead can mark an org as "refer to enforcement." This creates a handoff record — not a full case management system, just a structured way to pass the problem along.
 
 ### Platform additions
 
@@ -250,105 +398,100 @@ When compliance monitoring identifies a serious problem, the team lead can mark 
 - Does early chasing improve compliance rates by deadline?
 - What percentage of amber organisations respond to chase within 2 weeks?
 - Is the RAG model accurate — do thresholds match real-world risk?
-- How many referrals to enforcement originate from monitoring? (new signal vs. existing)
+- How many referrals to enforcement originate from monitoring?
 
-### Open questions to resolve
-
-- Are PRN obligations tracked per-organisation or per-compliance-scheme (where schemes report on behalf of members)?
-- What does the Compliance team's quarterly desktop monitoring of compliance schemes look like? Can this tool support it?
-- How does waste disposal fee tracking interact with PRN obligation monitoring?
-
-### Move to Milestone 4 when
+### Move to Milestone 5 when
 
 - Compliance monitoring team is using the tool and catching at-risk orgs earlier
-- The escalation handoff to enforcement is working (even if enforcement's own tools aren't built yet)
-- The organisation timeline view has been tested with investigative teams and they confirm it's useful for their work
+- The escalation handoff to enforcement is working
+- The organisation timeline view has been tested with investigative teams and confirmed useful
+- Research with investigative teams has produced validated designs for their specific workflows
 
 ---
 
-## Milestone 4: Investigative capabilities
+## Milestone 5: Investigative capabilities
 
-**Goal:** Support the teams whose work isn't about processing submissions — it's about analysing organisations, assessing risk, conducting audits, and building enforcement cases.
+**Goal:** Support the teams whose work is about analysing organisations, assessing risk, conducting audits, and building enforcement cases.
 
 **User outcome:** "I can pull together everything I know about an organisation — submissions, history, external data, audit findings, risk factors — in one place."
 
-This is a fundamentally different kind of work from Milestones 0-3. Transactional work is: item arrives > review > decide > next item. Investigative work is: signal detected > gather context > cross-reference > analyse > discuss > recommend > escalate or close > follow up.
+This is fundamentally different work from Milestones 0-4. Transactional work is: item arrives, review, decide, next item. Investigative work is: signal detected, gather context, cross-reference, analyse, discuss, recommend, escalate or close, follow up. The UI patterns are different — investigative work needs comparison views, timelines, linked entity maps, and case workspaces where multiple data sources sit side-by-side.
 
-The UI patterns are different too. Transactional work suits task lists, detail pages, and approve/reject buttons. Investigative work needs comparison views, timeline views, linked entity maps, and case workspaces where multiple data sources sit side-by-side.
+But the design foundations from M2 and M4 carry forward: anomaly flags, data comparison views, cross-reference panels, and structured escalation workflows are all patterns investigative teams recognise from their transactional colleagues' tools.
 
 ### The teams and what they need
 
 #### Data & Risk Profiling
-Risk scoring for organisations based on multiple signals:
+Risk scoring based on multiple signals:
 
-- Data anomalies (tonnage shifts year-on-year without explanation)
+- Data anomalies from submission checking (patterns flagged in M2, escalated)
 - Compliance history (previous breaches, audit findings, enforcement actions)
 - External indicators (Companies House status, SIC codes, turnover near thresholds)
-- Behavioural patterns (frequent scheme-switching, PRN purchases concentrated in December)
+- Behavioural patterns (frequent scheme-switching, PRN purchases concentrated in December, tonnage gaming around the large/small threshold)
 
-The EA already uses a compliance banding system (A-F) based on cumulative points from breach severity. The tool should support a similar model, adapted for pEPR.
+The EA uses a compliance banding system (A-F) based on cumulative points. Band A-B is expected compliance; C-D requires improvement; E-F needs significant improvement. "Persistent poor performers" are D-F for two consecutive years — in 2024 there were 165 such sites.
 
-Risk scores should flow back to transactional teams: when a caseworker opens a task for a high-risk org, they see a flag saying "this organisation is flagged — review carefully."
+Risk scores should flow back to transactional teams: when a caseworker opens a task for a high-risk org, they see a flag.
 
 #### Audits
-Support the audit lifecycle — the EA conducted 430 audits in 2024, up 25% from the previous year:
+The EA conducted 430 audits in 2024 (up 25% from 344 in 2023) — 176 producer audits and 254 accredited operator audits.
 
-- **Audit planning** — select organisations for audit based on risk profile, compliance band, last audit date, or intelligence
+- **Audit planning** — select organisations based on risk profile, compliance band, last audit date, intelligence
 - **Preparation** — auto-assemble an audit pack: registration history, submission data, previous findings, Companies House status, PRN obligations, comparison data for similar-sized organisations
-- **Findings capture** — record findings against compliance criteria (the EA uses 28 sub-criteria across 8 areas), assign severity (Category 1-4)
-- **Scoring** — auto-calculate compliance score and band from findings
-- **Follow-up** — track required corrective actions with deadlines
+- **Findings capture** — record findings against the EA's 28 sub-criteria across 8 compliance areas, assign severity (Category 1-4)
+- **Scoring** — auto-calculate compliance score and band
+- **Follow-up** — track corrective actions with deadlines
 
 #### Civil Sanctions and Enforcement
-The escalation path from lightest to heaviest enforcement action:
+The escalation path from lightest to heaviest:
 
 1. Advice and guidance
 2. Warning letter (stays on record)
-3. Fixed monetary penalty (currently £1,000 per violation)
+3. Fixed monetary penalty (£1,000 per violation, rising to £1,500 if unpaid)
 4. Variable monetary penalty (up to £3 million or 5% of turnover)
-5. Compliance notice (requires corrective action)
-6. Restoration notice (mandates environmental repair)
+5. Compliance notice (corrective action required)
+6. Restoration notice (environmental repair mandated)
 7. Stop notice (immediate cessation)
-8. Enforcement undertaking (voluntary remediation offer)
-9. Criminal prosecution (last resort, requires CPS test)
+8. Enforcement undertaking (voluntary remediation)
+9. Criminal prosecution (last resort, CPS test required)
 
-The tool needs to support:
+In 2024: 23 enforcement undertakings (£1M+ total), 16 warning letters, 20 operator suspensions, 14 accreditation cancellations.
+
+The tool needs:
 - **Case assembly** — gather evidence from across the system (audit findings, monitoring history, submission anomalies, correspondence)
 - **Penalty calculation** — three-step methodology: breach category, organisation size, aggravating/mitigating factors
 - **Procedural tracking** — notice of intent, representation period, final decision, appeal
-- **Defensible audit trail** — every decision documented to a standard that holds up in court
+- **Defensible audit trail** — every decision documented to court standard (civil sanctions use "balance of probabilities"; criminal prosecution uses "beyond reasonable doubt")
 
 #### Drop-offs and Free Riders
-Identifying organisations that should be registered but aren't (free riders) or were registered but stopped (drop-offs):
-
-- **Drop-off detection** — compare current registration list against previous year. After the April 2024 deadline, 977 businesses initially failed to re-register
+- **Drop-off detection** — compare current registration list against previous year (after April 2024 deadline, 977 businesses initially failed to re-register; proactive contact brought all but 52 into compliance)
 - **Free rider identification** — cross-reference Companies House SIC codes and HMRC turnover data against the registration list
-- **Outreach tracking** — record contact attempts, responses, and outcomes
+- **Outreach tracking** — record contact attempts, responses, outcomes
 - **Look-back calculations** — regulators can look back up to 10 years to recover missed obligations
 
 ### Platform additions
 
 - **External data integrations** — HMRC turnover data, trade/import records, waste operator register, intelligence from partner regulators (SEPA, NRW, NIEA)
-- **Case management** — cases that live longer than a single submission cycle, with multiple evidence items, multiple contributors, and status workflows (Open > Investigating > Evidence Gathering > Recommendation > Decision > Closed)
+- **Case management** — cases that live longer than a single submission cycle, with multiple evidence items, multiple contributors, and status workflows
 - **Document management** — evidence cataloguing with chain of custody for enforcement-grade records
-- **Cross-team visibility** — when the Enrolment team approves a new approved person for Org A, the Compliance team sees "this org has a new approved person as of [date]"
+- **Cross-team visibility** — when one team takes action on an org, other teams see it
 
 ### What to measure
 
-- Are risk scores accurate? What percentage of flagged organisations actually have compliance issues? (Target: <20% false positives)
-- Does audit preparation time decrease? (auditors currently assemble packs manually)
-- Are enforcement cases assembled faster? Is the evidence more complete?
-- How many free riders are identified through data matching vs. tips?
+- Are risk scores accurate? (<20% false positives)
+- Does audit preparation time decrease with auto-generated packs?
+- Are enforcement cases assembled faster with complete evidence?
+- How many free riders are identified through data matching vs. tip-offs?
 
-### Move to Milestone 5 when
+### Move to Milestone 6 when
 
 - At least one investigative team is live and finding the tool useful
-- Cross-team handoffs work (monitoring > enforcement, risk flagging > transactional review)
+- Cross-team handoffs work (monitoring to enforcement, risk flagging to transactional review)
 - Evidence and audit trail quality is confirmed defensible
 
 ---
 
-## Milestone 5: Single system, full integration
+## Milestone 6: Single system, full integration
 
 **Goal:** The tool is the single source of truth for all regulator teams. No grey IT, no spreadsheets, no switching between systems.
 
@@ -356,19 +499,19 @@ Identifying organisations that should be registered but aren't (free riders) or 
 
 ### What this looks like
 
-- **Full lifecycle visibility** — a registration approved in Milestone 0 flows into compliance monitoring in Milestone 3, triggers an audit in Milestone 4, and escalates to enforcement if needed. The full story is visible.
-- **Cross-team collaboration** — an enrolment caseworker, a compliance officer, an auditor, and an enforcement officer can all see the same organisation, with role-appropriate views of the data
+- **Full lifecycle visibility** — a registration approved in M0 flows into compliance checking in M2, triggers monitoring in M4, feeds audit selection in M5, and supports enforcement if needed. The full story is visible.
+- **Cross-team collaboration** — an enrolment caseworker, compliance officer, auditor, and enforcement officer can all see the same organisation with role-appropriate views
 - **Stakeholder reporting** — monthly compliance dashboards, annual report data, workload metrics — generated automatically, not manually compiled
-- **Performance at scale** — all regulator teams, thousands of organisations, real-time data sync, sub-second response times
+- **Performance at scale** — all teams, thousands of organisations, real-time data sync, sub-second response times
 
-### Capabilities that become possible
+### Capabilities that become possible with operational data
 
-- **Compliance scheme performance comparison** — "Scheme A's members comply on time; Scheme B's members repeatedly breach"
-- **Sector-level patterns** — "This category of producer always struggles with aluminium obligations"
-- **Seasonal forecasting** — "Q4 always has more breaches — do we need more resource?"
+- **Compliance scheme performance** — "Scheme A's members comply on time; Scheme B's members repeatedly breach"
+- **Sector patterns** — "This category of producer always struggles with aluminium obligations"
+- **Seasonal forecasting** — "Q4 always has more breaches — adjust resource"
 - **Workload modelling** — "If packaging volumes grow 10%, how many staff do we need?"
 
-These require 12+ months of operational data before they're meaningful. Don't build them before you have the data.
+These require 12+ months of operational data. Don't build them before you have the data.
 
 ---
 
@@ -378,9 +521,9 @@ These require 12+ months of operational data before they're meaningful. Don't bu
 
 2. **Measure outcomes, not throughput.** "Tasks processed per hour" is not success. Success is: do caseworkers make better decisions? Do organisations comply? Are enforcement cases stronger?
 
-3. **Support decisions, don't make them.** The tool provides context — Companies House data, PRN status, risk scores, submission history. The regulator decides. No automated approvals, no automated enforcement.
+3. **Support decisions, don't make them.** The tool provides context — Companies House data, anomaly flags, risk scores, submission history. The regulator decides. No automated approvals, no automated enforcement.
 
-4. **Two work modes need two design approaches.** Transactional work suits task lists and approve/reject buttons. Investigative work needs comparison views, timelines, and case workspaces. Don't force investigative work into a transactional UI.
+4. **Two work modes need two design approaches.** Transactional work suits task lists and approve/reject buttons. Investigative work needs comparison views, timelines, and case workspaces. Don't force investigative work into a transactional UI. But build the bridge patterns (M2) that let both sides share a common visual language.
 
 5. **Every action is auditable.** If you can't explain who made a decision, when, and why, you can't defend it in court. This isn't optional — it's a legal requirement for enforcement actions.
 
@@ -390,18 +533,20 @@ These require 12+ months of operational data before they're meaningful. Don't bu
 
 ## Success metrics
 
-### Transactional work (Milestones 0-2)
+### Transactional work (Milestones 0-3)
 
 | Metric | Current baseline | Target |
 |--------|-----------------|--------|
 | Time from sign-in to first task action | ~10 min (spreadsheet + RPD) | < 2 min |
-| Time per submission review | ~8 min | < 4 min |
+| Time per submission review (with data checking) | ~8 min | < 4 min |
 | Tasks processed per caseworker per day | ~12 | ~18 |
 | Unallocated tasks at end of day | ~15% of daily volume | < 5% |
 | Work allocation time (team lead) | ~60 min | < 15 min |
 | External tools used alongside | 3-4 (spreadsheet, CH, email, RPD) | 0 |
+| Anomaly detection rate | Unknown (no formal tracking) | > 70% of real issues caught |
+| Caseworker confidence in data accuracy | ~60% | > 85% |
 
-### Compliance outcomes (Milestones 3-5)
+### Compliance outcomes (Milestones 4-6)
 
 | Metric | Current baseline | Target |
 |--------|-----------------|--------|
@@ -427,13 +572,15 @@ These require 12+ months of operational data before they're meaningful. Don't bu
 
 | Question | Why it matters | When to answer |
 |----------|---------------|----------------|
-| What does "chase" actually mean for compliance teams? | Don't build the wrong workflow | M0 research |
-| Do enforcement teams want a tool, or prefer manual investigation? | Could be a solution looking for a problem | M1 research |
-| Will risk scoring be trusted by regulators? | If not, it's dead in production | M2 research |
+| What specific checks do caseworkers do on downloaded spreadsheets? | Shapes M2 anomaly detection rules | M0-M1 research |
+| What percentage of submissions have data quality issues? | Validates whether M2 is worth building | M0-M1 research |
+| What does "chase" actually mean for compliance teams? | Don't build the wrong workflow | M1 research |
+| Do enforcement teams want a tool, or prefer manual investigation? | Could be a solution looking for a problem | M2-M3 research |
+| Will risk scoring be trusted by regulators? | If not, it's dead in production | M3 research |
 | How often do regulations change? | Affects flexibility and maintenance cost | M0 research |
-| Can we integrate with compliance scheme APIs for PRN data? | Affects data accuracy for obligation tracking | M1 research |
-| What evidence standard is needed for enforcement? | Balance of probabilities vs. beyond reasonable doubt — affects case management design | M3 research |
-| How do free rider identification processes work across devolved regulators? | SEPA, NRW, NIEA may have different approaches | M3 research |
+| Can we integrate with compliance scheme APIs for PRN data? | Affects data accuracy for obligation tracking | M2 research |
+| What evidence standard is needed for enforcement? | Balance of probabilities vs. beyond reasonable doubt — affects case management design | M4 research |
+| What submission data anomalies would trigger an investigation? | Shapes what M2 flags and what flows to investigative teams | M1 research |
 
 ---
 
@@ -445,4 +592,4 @@ These apply at every milestone. Violating them means the service fails.
 2. **Full audit trail.** Every action logged to a standard that holds up in court.
 3. **Data consistency.** If RPD says one thing and this tool says another, regulators lose trust.
 4. **Accessibility.** WCAG 2.2 AA minimum. Internal tools are not exempt.
-5. **Category A stays fast.** Adding investigative features must not slow down submission processing.
+5. **Transactional work stays fast.** Adding investigative features must not slow down submission processing.
