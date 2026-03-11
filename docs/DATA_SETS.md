@@ -10,11 +10,11 @@ What a caseworker sees when they open a single organisation to review and action
 
 | Data group | What it includes |
 |---|---|
-| **Identity and registration** | Name, ID, type, Companies House details, registered address, turnover, tonnage, producer size classification, registration status |
-| **People** | Approved and delegated persons, roles, contact details, application status, Companies House validation, fit and proper person status |
-| **Submissions (pending work)** | Current tasks to action — registration, packaging data, approved person applications, organisation detail changes, certificate of compliance reviews |
+| **Organisation details** | Name, ID, type, Companies House details, registered address, |
+| **People** | Approved and delegated persons, roles, contact details, application status, Companies House validation |
+| **Submissions and tasks** | Current tasks to action — registration, packaging data, approved person applications, organisation detail changes, certificate of compliance reviews |
 | **Submission history** | All previous submissions with status, dates, who submitted, who actioned, re-submission flags, producer and regulator comments |
-| **Packaging data content** | Tonnage by material, household vs non-household split, packaging class breakdown, nation data, activity codes, recyclability assessments |
+| **Packaging data submitted** | Tonnage by material, household vs non-household split, packaging class breakdown, nation data, activity codes, recyclability assessments |
 | **PRN/PERN obligations** | Recycling targets per material, PRNs/PERNs acquired vs obligation, progress percentage, deadline countdown, certificate of compliance status |
 | **Payments and fees** | Registration fees, late fees, waste disposal fee notices, amounts paid vs outstanding, payment deadlines, late interest, compliance scheme administration charges |
 | **Anomalies and data quality** | Year-on-year changes, missing materials, arithmetic errors, classification mismatches, cross-reference inconsistencies |
