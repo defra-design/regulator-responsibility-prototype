@@ -10,7 +10,7 @@
 | 1 | Automated Companies House person checks, submission history, team lead resource planning | Enrolment |
 | 2 | Scale proven patterns to remaining transactional teams, configurable SLAs, batch actions | Enrolment, Direct Producers, Compliance Schemes |
 | 3 | View and validate submission data in-service instead of downloading CSVs, anomaly detection | Direct Producers, then Compliance Schemes |
-| 4 | Proactive compliance monitoring — PRN obligation tracking, chase workflows, organisation timeline | Compliance, Direct Producers, Compliance Schemes |
+| 4 | Proactive monitoring and reporting — spot issues early, understand organisation health, support team-level decisions | Compliance, Direct Producers, Compliance Schemes |
 | 5a | Drop-off detection, free rider identification, outreach tracking | Drop-offs and Free Riders |
 | 5b | Risk profiling, audit management, enforcement case management | Data and Risk Profiling, Audits, Civil Sanctions and Enforcement |
 | 6 | Single system — full lifecycle visibility, cross-team collaboration, stakeholder reporting | All teams |
@@ -33,7 +33,7 @@ The roadmap delivers known value for transactional teams first, while running pa
 | 1 | Can person checks be automated so caseworkers stop cross-referencing manually, and can team leads plan resources around submission periods? |
 | 2 | Can the allocation and task management patterns scale to all three transactional teams? |
 | 3 | Can caseworkers view and validate submission data in the service instead of downloading CSVs? |
-| 4 | Can the tool support proactive compliance monitoring — not just processing what arrives? |
+| 4 | Can the tool give regulators a complete view of each organisation and help teams identify issues before they escalate? |
 | 5a | Can the tool support detection and outreach for non-compliant producers? |
 | 5b | Can the tool support audits, risk profiling, and enforcement case management? |
 | 6 | Is this the single system for all regulator teams, replacing all grey IT? |
@@ -375,59 +375,48 @@ Once proven with Direct Producers, extend to compliance scheme submissions which
 
 ---
 
-## Milestone 4 (M4): Proactive compliance monitoring
+## Milestone 4 (M4): Proactive monitoring and reporting
 
 **Teams affected:** `Compliance` `Direct Producers` `Compliance Schemes`
 
-**Goal:** Move from "process what arrives" to "identify what needs attention." The tool spots organisations falling behind on obligations and prompts action before deadlines pass.
+**Goal:** Move from "process what arrives" to "understand each organisation's status and identify issues early." The tool gives regulators a complete picture of compliance, submissions, obligations, and interactions — supporting both day-to-day decisions and strategic resource planning.
 
-**User outcome:** "I can see which organisations are at risk and take action early — I'm not waiting for problems to arrive in my queue."
+**User outcome (caseworker):** "I can see all the data about an organisation in one place — submissions, compliance status, PRN progress, approved persons, interactions — and spot what needs attention."
+
+**User outcome (team lead):** "I understand which organisations are at risk, what types of issues are most common, and where my team should focus effort."
 
 ### Why this is a significant shift
 
-Milestones 0 to 3 are reactive — a submission arrives and someone reviews it. Milestone 4 is the first time the service proactively identifies work. Instead of processing what's in the queue, the service monitors all organisations against their obligations and surfaces those falling behind.
+Milestones 0 to 3 are reactive — a submission arrives and someone reviews it. Milestone 4 is the first time the service proactively identifies work and surfaces organisational health. Instead of processing what's in the queue, the service monitors all data points and surfaces patterns: organisations falling behind on obligations, late submissions, inconsistent approved person details, or other anomalies that suggest intervention is needed.
 
-This reuses the patterns from M3 (anomaly flags, comparison views, structured workflows) but applies them across reporting periods, not single submissions. It also creates the first view that investigative teams will use directly — the organisation timeline.
+This is a structural shift in how teams work. It moves from case-by-case (one organisation's submission at a time) to cohort-level (all organisations' registration status, PRN progress, submission patterns). Caseworkers stay focused on their queue, but team leads and compliance officers can now see systemic patterns and make strategic decisions about where to allocate resources.
 
-### Features
+The patterns from M3 (anomaly flags, comparison views, structured workflows) carry forward, but applied across time, submission types, and data points — not just single submissions. The monitoring data becomes the foundation for reporting: not just alerts, but dashboards that show leadership where compliance gaps are, which sectors need support, and where effort is paying off. This also creates the first views that investigative teams will use directly in later milestones.
 
-#### PRN obligation tracking
-Each organisation's progress against packaging recycling targets, by material, with RAG status.
+### What's included
 
-- **Red** — significantly behind, needs intervention
-- **Amber** — behind schedule, needs monitoring (thresholds to be validated through research — initial working assumption: 3 or more months before deadline and less than 50% acquired)
-- **Green** — on track to meet obligations
-
-#### Obligation dashboard
-Team leads see aggregate view: how many organisations are red, amber, or green. Drill down by deadline, sector, material type.
-
-#### Chase workflow
-When an organisation enters amber or red, a "Chase PRN evidence" task appears in caseworker queues. The chase workflow supports whatever the real action is — phone call, email, letter — with tracking and automatic reminders before escalation.
-
-#### Organisation timeline
-All submissions, decisions, compliance status changes, and interactions over time — the first view that investigative teams will use directly.
-
-#### Escalation to enforcement
-Team leads can mark an organisation as "refer to enforcement" — creating a structured handoff record, not a full case management system.
-
-#### Caseworker-to-organisation messaging
-Logged and tracked communication between caseworkers and organisations.
-
-#### Compliance reporting
-Regular compliance status summaries (daily, weekly, monthly), exportable for stakeholder reporting.
+- **Organisation timeline and health summary** — a complete view of one organisation's regulatory history, current status across all obligations, interactions, and issues
+- **Team-level monitoring dashboard** — aggregate view of organisations by risk status, with drill-down by obligation type, sector, and team member
+- **Risk flagging across all obligation types** — red/amber/green status covering PRN obligations, submission currency, approved person status, and certificate of compliance reviews
+- **Certificate of compliance reviews** — when organisations submit their annual certificate of compliance (deadline: 31 January), it enters the task queue for caseworkers to review PRN/PERN evidence against calculated obligations per material
+- **Follow-up and chase workflows** — structured tasks when organisations show risk signals, with contact logging and automatic escalation
+- **Escalation to enforcement** — structured handoff record with supporting evidence
+- **Compliance reporting and dashboards** — pre-built views for team leads, compliance officers, and leadership, with daily/weekly/monthly summaries and export
 
 ### What to measure
 
-- Are at-risk organisations identified earlier than without the tool? (Target: 4 or more weeks earlier)
-- Does early chasing improve compliance rates by deadline?
-- What percentage of amber organisations respond to chase within 2 weeks?
-- Is the RAG model accurate — do thresholds match real-world risk?
-- How many referrals to enforcement originate from monitoring?
+- Are at-risk organisations identified earlier? (Target: 4 or more weeks before breach)
+- Does early intervention improve compliance rates by deadline?
+- Is the risk flagging accurate — what percentage of flagged organisations actually breach?
+- Are team leads using monitoring dashboards to inform resource planning?
+- Time to generate compliance reports (target: minutes, not hours)
 
 ### Move to Milestone 5a when
 
-- Compliance monitoring team is using the tool and catching at-risk organisations earlier
-- The escalation handoff to enforcement is working
+- The three transactional teams are using monitoring and reporting features regularly
+- At-risk organisations are being identified consistently and interventions are improving compliance rates
+- The escalation handoff to enforcement is working and documented
+- Team leads are using monitoring dashboards to inform resource planning
 - The organisation timeline view has been tested with investigative teams and confirmed useful
 - Research with investigative teams has produced validated designs for their specific workflows
 
@@ -556,7 +545,7 @@ Key capabilities:
 
 By M5b, individual team capabilities are built. M6 closes the remaining gaps:
 
-- **Full lifecycle visibility** — a registration approved in M0 flows into compliance checking in M3, triggers monitoring in M4, feeds audit selection in M5b, and supports enforcement if needed. The full story is visible in one place
+- **Full lifecycle visibility** — a registration approved in M0 flows through data checking in M3, is continuously monitored in M4 (across compliance, submissions, obligations, and interactions), feeds audit selection in M5b, and supports enforcement if needed. The full story is visible in one place
 - **Cross-team collaboration** — an enrolment caseworker, compliance officer, auditor, and enforcement officer can all see the same organisation with role-appropriate views
 - **Stakeholder reporting** — monthly compliance dashboards, annual report data, workload metrics — generated automatically, not manually compiled
 - **Decommissioning replaced tools** — formal plan to retire the spreadsheets, shared drives, and grey IT that each milestone has progressively replaced
