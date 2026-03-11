@@ -40,11 +40,24 @@ Note: The CoC deadline (31 January) falls before the H2 packaging data deadline 
 
 ---
 
+## Stage summary
+
+| # | Stage | When it starts | What happens |
+|---|-------|----------------|--------------|
+| 1 | Report packaging data and acquire PRNs | January–December cycle begins | Producers report packaging data and acquire PRNs/PERNs each half-year. Regulators review submissions and monitor PRN acquisition progress across all producers. |
+| 2 | Prepare and submit certificate by 31 January | January, ahead of 31 January deadline | Producers compile full-year data, calculate obligations per material, verify PRN/PERN evidence, and have approved person sign certificate. Certificate submitted to regulator. |
+| 3 | Review certificate and verify compliance | Certificate or statement received in RPD | Caseworker verifies obligation calculation, PRN/PERN evidence, and approved person status. Decision: accept, query for more information, or reject. |
+| 4 | Request and receive additional evidence | Regulator sends query to producer | Producer responds with additional evidence or corrected data. If response insufficient, case escalates to enforcement. |
+| 5 | Determine enforcement action | Certificate rejected or obligation not met | Regulator determines enforcement route: compliance notice, fixed or variable penalty, enforcement undertaking, or criminal prosecution. |
+| 6 | Respond to non-submission | 31 January deadline passes with no submission | Regulator identifies non-submission and contacts producer. If late submission received, it enters review (stage 3). If no submission, case escalates to enforcement. |
+
+---
+
 ## Process map
 
-### Phase 1: Compliance year (January–December)
+### Stage 1: Report packaging data and acquire PRNs (January–December)
 
-Phase 1 applies to both large direct producers and compliance schemes. Both paths follow the same annual cycle of reporting data and acquiring PRNs/PERNs.
+Stage 1 applies to both large direct producers and compliance schemes. Both paths follow the same annual cycle of reporting data and acquiring PRNs/PERNs.
 
 #### What producers and schemes do
 
@@ -89,7 +102,7 @@ Phase 1 applies to both large direct producers and compliance schemes. Both path
 
 ---
 
-### Phase 2: Certificate preparation and submission (January)
+### Stage 2: Prepare and submit certificate by 31 January
 
 #### Large direct producer path
 
@@ -135,7 +148,7 @@ Phase 1 applies to both large direct producers and compliance schemes. Both path
 
 ---
 
-### Phase 3: Regulator review (post-31 January)
+### Stage 3: Review certificate and verify compliance (post-31 January)
 
 ```
 3.1  Certificate/statement arrives in RPD
@@ -164,11 +177,11 @@ Phase 1 applies to both large direct producers and compliance schemes. Both path
      ├── Is the signatory a validly appointed approved person?
      └── Companies House check — person holds active directorship?
      ↓
-3.6  Check for related issues
+3.6  Review organisation's compliance history
      │
      ├── Outstanding fees or payments?
-     ├── Previous year certificate issues or patterns?
-     └── Re-submission history — has packaging data changed?
+     ├── Previous year certificate rejections or queries?
+     └── Any re-submissions of packaging data this year?
      ↓
 3.7  Decision
      │
@@ -200,7 +213,9 @@ Phase 1 applies to both large direct producers and compliance schemes. Both path
 
 ---
 
-### Phase 4: Query resolution
+### Stage 4: Request and receive additional evidence
+
+Steps continue from stage 3's review numbering, as query resolution is a branch from step 3.7's "Query" decision.
 
 ```
 3.9   Query sent to producer/scheme
@@ -219,7 +234,7 @@ Phase 1 applies to both large direct producers and compliance schemes. Both path
 
 ---
 
-### Phase 5: Non-compliance and enforcement
+### Stage 5: Determine enforcement action
 
 ```
 3.10  Non-compliance confirmed
@@ -259,7 +274,7 @@ Phase 1 applies to both large direct producers and compliance schemes. Both path
 
 ---
 
-### Phase 6: No certificate submitted by 31 January
+### Stage 6: Respond to non-submission
 
 ```
 4.1  31 January deadline passes
@@ -286,7 +301,7 @@ Phase 1 applies to both large direct producers and compliance schemes. Both path
 
 ## Scheme-specific differences
 
-| Step | Direct producer | Compliance scheme |
+| Area | Direct producer | Compliance scheme |
 |---|---|---|
 | Data scope | Own packaging data only | Aggregated across all members |
 | Obligation calculation | Own tonnage × target | Collective tonnage × target |
@@ -297,9 +312,9 @@ Phase 1 applies to both large direct producers and compliance schemes. Both path
 
 ---
 
-## What the regulator sees at each step
+## What the regulator sees at each stage
 
-| Process step | Data needed | Source ([data sets reference](DATA_SETS)) |
+| Task | Data needed | Source ([data sets reference](DATA_SETS)) |
 |---|---|---|
 | 1.7 Monitor PRN acquisition | PRN/PERN progress per material, all orgs | PRN/PERN obligation progress (aggregate) |
 | 1.8 Proactive outreach | Contact details, case history | Organisation details, Case activity |
@@ -307,7 +322,7 @@ Phase 1 applies to both large direct producers and compliance schemes. Both path
 | 3.3 Obligation calculation | H1 + H2 packaging tonnage by material | Packaging data submitted |
 | 3.4 PRN/PERN evidence | PRNs/PERNs per material vs obligation | PRN/PERN obligations |
 | 3.5 Approved person check | Person details, Companies House status | People |
-| 3.6 Related issues | Fees, previous certificates, re-submissions | Payments and fees, Submission history |
+| 3.6 Compliance history | Fees, previous certificates, re-submissions | Payments and fees, Submission history |
 | 3.7 Decision recording | Decision, grounds, correspondence | Case activity and decisions |
 | 3.12 Enforcement | Sanction type, penalty, outcome | Enforcement escalations |
 
@@ -317,7 +332,7 @@ Phase 1 applies to both large direct producers and compliance schemes. Both path
 
 These are pain points in the live RPD service, identified through research with regulators. For full detail, see the [Grey IT feature gaps](GREY_IT_FEATURE_GAPS) and [regulator teams research](REGULATOR_TEAMS).
 
-| Process step | Pain point | Grey IT feature gap |
+| Task | Pain point | Grey IT feature gap |
 |---|---|---|
 | 3.3 Obligation calculation | RPD calculator insufficient — cannot break down by material correctly | F12: Obligation calculation tool |
 | 3.3 Locate packaging data | RPD deletes data after 6 months — H1 data may be gone | F4: Historical data retention |
