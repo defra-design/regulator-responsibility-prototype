@@ -1,6 +1,6 @@
-# Regulators information needs - organisation vs scheme
+# Regulators' information needs – organisation vs scheme
 
-> What data do regulators need to see, grouped by how it's used? Organisation-level data supports caseworker compliance checks on individual organisations. Scheme-level data supports team reporting and strategic decisions about where to focus effort.
+> What data do regulators need to see, grouped by how it's used? Organisation-level data helps caseworkers check individual organisations for compliance. Scheme-level data helps team leads and officers report on patterns and decide where to focus effort.
 
 ---
 
@@ -8,9 +8,9 @@
 
 What a caseworker sees when they open a single organisation to review and action tasks.
 
-### Active work and status
+### Organisation profile and current tasks
 
-What the organisation looks like right now — identity, people, and tasks that need action.
+The organisation's identity, people, and tasks that need action.
 
 | Data group | What it includes |
 |---|---|
@@ -27,8 +27,8 @@ What the organisation has reported and what they owe — the data caseworkers re
 | **Registration data submitted** | Organisation name, registered address, contact details, business functions (producer class), annual turnover, large/small producer status, brand owner details, compliance scheme membership |
 | **Packaging data submitted** | Tonnage by material, household vs non-household split, packaging class breakdown, nation data, activity codes, recyclability assessments |
 | **PRN/PERN obligations** | Recycling targets per material, PRNs/PERNs acquired vs obligation, progress percentage, deadline countdown, certificate of compliance status |
-| **Payments and fees** | Registration fees, late fees, waste disposal fee notices, amounts paid vs outstanding, payment deadlines, late interest, compliance scheme administration charges. Includes fee calculation breakdowns: calculation inputs, tonnage-weighted allocation, scheme-specific parameters and overrides |
-| **Data quality flags** | System-flagged inconsistencies within submitted data — missing materials, arithmetic errors, classification mismatches, cross-reference issues, year-on-year anomalies |
+| **Payments and fees** | Registration fees, late fees, waste disposal fee notices, amounts paid vs outstanding, payment deadlines, late interest, compliance scheme administration charges. Includes fee calculation breakdowns: calculation inputs, tonnage-weighted allocation, scheme-specific settings |
+| **Data quality flags** | Inconsistencies identified by automated validation and manual review — missing materials, arithmetic errors, classification mismatches, cross-reference issues, year-on-year anomalies |
 
 ### History and paper trail
 
@@ -43,9 +43,9 @@ What happened in the past — submissions, decisions, and the full chronological
 
 ---
 
-## Scheme level — team reporting and strategic focus
+## Scheme level — reporting, compliance oversight, and strategic decisions
 
-Data team leads, compliance officers, and leadership use to identify patterns, assess compliance across organisations, and prioritise where to focus effort.
+Data that team leads, compliance officers, and leadership use to identify patterns, assess compliance across organisations, and prioritise where to focus effort.
 
 | Data group | What it includes |
 |---|---|
@@ -59,9 +59,10 @@ Data team leads, compliance officers, and leadership use to identify patterns, a
 | **Data quality flag trends** | Most common data quality issues by sector and producer type. Trends in flagged issues (detection rate vs resolution rate) over time |
 | **Workload and capacity** | Tasks per caseworker, unallocated count, SLA performance. Upcoming deadline pressure. Chase and follow-up backlog |
 | **External intelligence and leads** | Intelligence on producers who may be liable but are not registered — tip-offs, cross-regulator referrals, Companies House matches against non-registered entities, sector analysis of likely unregistered producers |
-| **Enforcement escalations** | Organisations referred for enforcement. Risk band distribution. Escalation rate from monitoring to enforcement action. Sanction types (fixed monetary penalty, variable monetary penalty, enforcement undertaking, stop notice), case progression, penalty amounts levied vs collected, case outcomes |
+| **Enforcement case tracking** | Organisations referred for enforcement, risk band distribution, escalation rate from monitoring to enforcement action, case progression, case outcomes |
+| **Enforcement sanctions** | Sanction types (fixed monetary penalty, variable monetary penalty, enforcement undertaking, stop notice), penalty amounts levied vs collected |
 | **Public register** | Published register of registered producers and compliance schemes. What triggers inclusion or removal, disclosed information, register update schedule, reporting outputs from register data |
-| **Trend and forecast** | Compliance rates by deadline over time. Seasonal patterns in submissions and breaches. Sector-level trends. Multi-year longitudinal views — not limited to recent snapshots |
+| **Trends and longitudinal views** | Compliance rates by deadline over time. Seasonal patterns in submissions and breaches. Sector-level trends. Multi-year longitudinal views — not limited to recent snapshots |
 
 ---
 
@@ -87,8 +88,11 @@ Data team leads, compliance officers, and leadership use to identify patterns, a
 | **Scheme performance** | — | Not built (M4) |
 | **Workload and capacity** | Partially built (M1) | Not built (M4) |
 | **External intelligence and leads** | — | Not built |
-| **Enforcement escalations** | — | Not built (M5b) |
+| **Enforcement case tracking** | — | Not built (M5b) |
+| **Enforcement sanctions** | — | Not built (M5b) |
 | **Public register** | — | Not built |
-| **Trend and forecast** | — | Not built (M4/M6) |
+| **Trends and longitudinal views** | — | Not built (M4/M6) |
+
+**Key:** Built = fully implemented. Partially built = partial implementation. Not built (Mx) = planned for milestone. — = not applicable at this level.
 
 *M1–M6 refer to project milestones defined in the roadmap.*
