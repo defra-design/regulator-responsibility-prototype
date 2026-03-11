@@ -1,5 +1,7 @@
 # Regulator teams
 
+Documenting the different teams, pain points and needs for Regulators.
+
 ## Direct registrants team
 
 - Work with producers who register themselves (not using a compliance scheme)

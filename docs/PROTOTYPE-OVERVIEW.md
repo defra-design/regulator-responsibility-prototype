@@ -1,6 +1,4 @@
-# Regulator case management prototype
-
-## Goal of the prototype
+# Prototype overview
 
 Explore how a case management system could improve the way regulators work in the pEPR service.
 

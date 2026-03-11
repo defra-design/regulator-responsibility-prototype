@@ -16,6 +16,7 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 - `docs/PEPR_REGULATIONS.md` — Summary of The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024. The statutory instrument governing pEPR. Use when checking regulatory accuracy, understanding producer classes, compliance scheme rules, approved person requirements, enforcement powers, and how prototype features map to specific regulations.
 - `docs/MOJ_FRONTEND.md` — MoJ Frontend v8 component reference. Lists all available components, when to use MoJ over GDS equivalents, overlapping component comparison, and setup requirements. Prefer MoJ components for internal staff-facing patterns (sortable tables, filters, sub-navigation, identity bars, timelines). Check this before building custom components.
 - `docs/PRN_OBLIGATIONS.md` — PRN/PERN obligations under EPR. Covers recycling targets by material (2025–2027), obligation calculation formulas, waste disposal fee rates, key dates/deadlines, compliance scheme responsibilities, and obligation status tracking. Use when building PRN dashboards, obligation tracking features, or compliance views.
+- `docs/CERTIFICATES_OF_COMPLIANCE.md` — Certificate of compliance (CoC) and statement of compliance reference. Covers the statutory basis (Regs 41 and 56), who needs one, what it certifies, recycling targets, the regulator review process, data needed, enforcement consequences, and open questions. Use when building CoC review workflows, obligation verification features, or annual compliance cycle views.
 
 ---
 
@@ -562,6 +563,8 @@ When you need to display items grouped by a key (e.g., tasks by team), collect u
 - Update `DATA_AUDIT.md` when changing data structure
 - Document new versions in `CREATING_NEW_VERSION.md`
 - Use `marked` library to render markdown as HTML
+- **Inter-doc links must omit the `.md` extension** — docs are served at `/docs/FILENAME` (e.g., `/docs/DATA_SETS`), not `/docs/FILENAME.md`. When linking between docs, use `[link text](FILENAME)` or `[link text](FILENAME#heading-anchor)`, never `[link text](FILENAME.md)`. The route handler appends `.md` when reading from disk.
+- **Always include source links** — when creating reference documentation in `docs/` that cites regulations, guidance, or external sources, include inline hyperlinks to the source material throughout the document (not just in a sources section at the end). This ensures transparency and allows readers to verify claims without scrolling to the bottom.
 
 ---
 

@@ -1,0 +1,327 @@
+# Certificate of compliance — process map
+
+End-to-end service design view of the certificate of compliance (CoC) process, covering both the producer journey and the regulator journey side by side.
+
+This map covers two parallel tracks: **large direct producers** submitting certificates under [Regulation 41](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41), and **compliance scheme operators** submitting statements of compliance under [Regulation 56](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56).
+
+For full regulatory detail, see the [certificates of compliance reference](CERTIFICATES_OF_COMPLIANCE).
+
+**Terms used in this map:**
+- **Approved person** — a director or senior officer formally appointed to sign regulatory documents on behalf of the organisation
+- **PRN** — packaging waste recovery note, evidence of UK recycling
+- **PERN** — packaging waste export recovery note, evidence of recycling abroad
+- **Accredited reprocessor** — a facility licensed by the regulator to recycle packaging waste
+- **RPD** — Register for Packaging Data, the digital service producers use to register, report data, and submit certificates
+- **H1 / H2** — first half (January–June) and second half (July–December) reporting periods
+
+---
+
+## Annual timeline
+
+```
+Jan          Apr          Jul          Oct          Jan          Apr
+ |            |            |            |            |            |
+ |--- H1 packaging period ---|            |            |            |
+ |                           |--- H2 packaging period ---|            |
+ |                                        |            |            |
+ |  PRN/PERN acquisition window (full year) -------->  |            |
+ |                                                     |            |
+ |                           H1 data deadline -------> |            |
+ |                                                     |            |
+ |                                        31 Jan: CoC deadline ---> |
+ |                                                     |            |
+ |                                                     | H2 data    |
+ |                                                     | deadline ->|
+ |                                                                  |
+ Year N                                                Year N+1
+```
+
+Note: The CoC deadline (31 January) falls before the H2 packaging data deadline (~April). See [open questions](CERTIFICATES_OF_COMPLIANCE#open-questions).
+
+---
+
+## Process map
+
+### Phase 1: Compliance year (January–December)
+
+Phase 1 applies to both large direct producers and compliance schemes. Both paths follow the same annual cycle of reporting data and acquiring PRNs/PERNs.
+
+#### What producers and schemes do
+
+```
+1.1  Submit H1 packaging data (Jan–Jun period)
+     ↓
+1.2  Submit H2 packaging data (Jul–Dec period)
+     ↓
+1.3  Acquire PRNs/PERNs throughout the year
+     against material-specific recycling targets
+     ↓
+1.4  Monitor own obligation progress per material
+     (paper, glass, aluminium, steel, plastic, wood)
+```
+
+**References:**
+- 1.1–1.2: Large producers report half-yearly — [Regulation 35](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/35)
+- 1.3: Obligation met only through PRNs/PERNs — [Regulation 40](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)
+- 1.4: Target percentages per material — [Schedule 5](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/schedule/5)
+
+#### What the regulator does
+
+```
+1.5  Review H1 packaging data submissions
+     → Accept / query / reject
+     ↓
+1.6  Review H2 packaging data submissions
+     → Accept / query / reject
+     ↓
+1.7  Monitor PRN/PERN acquisition across all producers
+     → Identify producers at risk of non-compliance
+     ↓
+1.8  Proactive outreach to at-risk producers
+     → Contact before 31 January deadline
+     → Record outreach
+```
+
+**References:**
+- 1.5–1.8: The EA describes an "intelligence-led and risk-based approach" to monitoring, including compliance checks on submitted data and proactive contact with at-risk producers — [EA monitoring plan (2024)](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024)
+
+> **Key decision point:** Is this producer on track to meet their obligations? If not, the regulator intervenes before the 31 January deadline.
+
+---
+
+### Phase 2: Certificate preparation and submission (January)
+
+#### Large direct producer path
+
+```
+2.1  Compile full-year packaging data (H1 + H2)
+     ↓
+2.2  Calculate obligation per material
+     (tonnage × Schedule 5 recycling target)
+     ↓
+2.3  Confirm PRNs/PERNs acquired meet obligation
+     per material (no cross-material substitution)
+     ↓
+2.4  Approved person signs certificate
+     ↓
+2.5  Submit certificate of compliance to regulator
+     by 31 January
+```
+
+**References:**
+- 2.2: Recycling targets per material — [Schedule 5](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/schedule/5)
+- 2.4: Must be signed by approved person to verify the statement — [Regulation 41(1)(a)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41)
+- 2.5: Submission deadline — [Regulation 41(2)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41)
+
+#### Compliance scheme path
+
+```
+2.1s  Aggregate packaging data across all members
+      ↓
+2.2s  Calculate collective obligation per material
+      ↓
+2.3s  Confirm PRNs/PERNs acquired cover
+      aggregate obligation per material
+      ↓
+2.4s  Approved person of scheme signs statement
+      ↓
+2.5s  Submit statement of compliance to regulator
+      by 31 January
+```
+
+**References:**
+- 2.4s: Must be signed by scheme's approved person to verify the statement — [Regulation 56(1)(a)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56)
+- 2.5s: Submission deadline — [Regulation 56(2)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56)
+
+---
+
+### Phase 3: Regulator review (post-31 January)
+
+```
+3.1  Certificate/statement arrives in RPD
+     → Enters submission list for the team
+     ↓
+3.2  Caseworker picks up task
+     ↓
+3.3  Verify obligation calculation
+     │
+     ├── Locate packaging data (H1 + H2) for the year
+     ├── Apply Schedule 5 targets per material
+     ├── Calculate expected obligation in tonnes
+     └── Compare against certificate's stated figures
+     ↓
+3.4  Check PRN/PERN evidence per material
+     │
+     ├── PRNs/PERNs acquired vs calculated obligation
+     ├── Each material met independently?
+     ├── PRNs from accredited reprocessors?
+     ├── PERNs from accredited exporters?
+     └── December PRNs: assigned to correct compliance year?
+         (PRNs acquired in December can count toward current or next year)
+     ↓
+3.5  Verify approved person
+     │
+     ├── Is the signatory a validly appointed approved person?
+     └── Companies House check — person holds active directorship?
+     ↓
+3.6  Check for related issues
+     │
+     ├── Outstanding fees or payments?
+     ├── Previous year certificate issues or patterns?
+     └── Re-submission history — has packaging data changed?
+     ↓
+3.7  Decision
+     │
+     ├─→ Accept
+     │   Certificate confirmed. Record outcome.
+     │   → Update organisation compliance status
+     │   → Close task
+     │
+     ├─→ Query
+     │   Request more information from producer/scheme.
+     │   → Specify which material(s) have shortfall
+     │   → Record query
+     │   → Task remains open, awaiting response
+     │   → [Go to 3.9]
+     │
+     └─→ Reject
+         Obligation not met. Record grounds.
+         → Update organisation compliance status
+         → Record rejection with evidence trail
+         → [Go to 3.10]
+```
+
+**References:**
+- 3.2: In the current service, task pickup is tracked via team spreadsheets — [Grey IT feature gaps](GREY_IT_FEATURE_GAPS) F1: Workflow and case management
+- 3.3: Obligation calculation uses [Schedule 5](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/schedule/5) recycling targets per material
+- 3.4: December PRN year assignment — [Regulation 40(4)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)
+- 3.5: Certificate must be signed by approved person — [Regulation 41(1)(a)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41) / [Regulation 56(1)(a)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56). In the current service, Companies House is checked manually via the website
+- 3.6: Review approach is "intelligence-led and risk-based" — [EA monitoring plan (2024)](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024)
+
+---
+
+### Phase 4: Query resolution
+
+```
+3.9   Query sent to producer/scheme
+      ↓
+3.9a  Producer/scheme responds
+      │
+      ├─→ Provides additional PRN/PERN evidence
+      │   → Return to step 3.4
+      │
+      ├─→ Provides corrected packaging data
+      │   → Return to step 3.3
+      │
+      └─→ No response / insufficient response
+          → [Go to 3.10]
+```
+
+---
+
+### Phase 5: Non-compliance and enforcement
+
+```
+3.10  Non-compliance confirmed
+      ↓
+3.11  Determine enforcement route
+      │
+      ├─→ Compliance notice
+      │   Require remediation (acquire missing PRNs/PERNs)
+      │   → Set deadline for compliance
+      │   → Monitor response
+      │
+      ├─→ Fixed monetary penalty
+      │   £1,000–£15,000 per violation
+      │
+      ├─→ Variable monetary penalty
+      │   Up to £50,000
+      │
+      ├─→ Enforcement undertaking
+      │   Producer agrees to remediate
+      │   → Alternative to prosecution
+      │
+      └─→ Criminal prosecution
+          Up to £50,000 fine or imprisonment
+          → Referral to civil sanctions team
+      ↓
+3.12  Record enforcement decision and outcome
+      → Full audit trail linking to original certificate
+      → Update organisation compliance status
+```
+
+**References:**
+- Compliance notice — [Regulation 119](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/119)
+- Fixed monetary penalty (£1,000–£15,000) — [Regulation 120](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/120)
+- Variable monetary penalty (up to £50,000) — [Regulation 121](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/121)
+- Enforcement undertaking — [Regulation 122](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/122)
+- Criminal prosecution — [Regulation 115](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/115)
+
+---
+
+### Phase 6: No certificate submitted by 31 January
+
+```
+4.1  31 January deadline passes
+     → Regulator identifies organisations with no certificate submitted
+     ↓
+4.2  Caseworker contacts producer/scheme
+     → Record outreach attempt
+     ↓
+4.3  Decision
+     │
+     ├─→ Late submission received
+     │   → Enter review at step 3.1
+     │   → Late fee may apply
+     │
+     └─→ No submission forthcoming
+         → Criminal offence — failure to submit certificate
+         → [Go to 3.10 enforcement]
+```
+
+**References:**
+- Failure to submit certificate is a criminal offence — [Regulation 115(3)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/115)
+
+---
+
+## Scheme-specific differences
+
+| Step | Direct producer | Compliance scheme |
+|---|---|---|
+| Data scope | Own packaging data only | Aggregated across all members |
+| Obligation calculation | Own tonnage × target | Collective tonnage × target |
+| Document type | Certificate of compliance (Reg 41) | Statement of compliance (Reg 56) |
+| Signatory | Producer's approved person | Scheme's approved person |
+| Regulator team | Direct registrants team | Schemes team |
+| Member visibility | N/A | Open question: can caseworker drill into per-member breakdown? |
+
+---
+
+## What the regulator sees at each step
+
+| Process step | Data needed | Source ([data sets reference](DATA_SETS)) |
+|---|---|---|
+| 1.7 Monitor PRN acquisition | PRN/PERN progress per material, all orgs | PRN/PERN obligation progress (aggregate) |
+| 1.8 Proactive outreach | Contact details, case history | Organisation details, Case activity |
+| 3.1 Task queue entry | Submission metadata, org identity | Tasks |
+| 3.3 Obligation calculation | H1 + H2 packaging tonnage by material | Packaging data submitted |
+| 3.4 PRN/PERN evidence | PRNs/PERNs per material vs obligation | PRN/PERN obligations |
+| 3.5 Approved person check | Person details, Companies House status | People |
+| 3.6 Related issues | Fees, previous certificates, re-submissions | Payments and fees, Submission history |
+| 3.7 Decision recording | Decision, grounds, correspondence | Case activity and decisions |
+| 3.12 Enforcement | Sanction type, penalty, outcome | Enforcement escalations |
+
+---
+
+## Known pain points in the current service
+
+These are pain points in the live RPD service, identified through research with regulators. For full detail, see the [Grey IT feature gaps](GREY_IT_FEATURE_GAPS) and [regulator teams research](REGULATOR_TEAMS).
+
+| Process step | Pain point | Grey IT feature gap |
+|---|---|---|
+| 3.3 Obligation calculation | RPD calculator insufficient — cannot break down by material correctly | F12: Obligation calculation tool |
+| 3.3 Locate packaging data | RPD deletes data after 6 months — H1 data may be gone | F4: Historical data retention |
+| 3.4 PRN evidence vs packaging data | Re-submitted packaging data overwrites original — obligation figure may not match | F5: Re-submission audit trail |
+| 3.3–3.6 Full review | No single view combining all data needed for review | F3: Organisation overview page |
+| 3.6 Check payments | Payment status in separate system | F6: Payment and finance integration |
+| All steps | Working from stale data snapshots, not live system | F8: Live data and single source of truth |

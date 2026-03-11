@@ -326,7 +326,7 @@ Plus:
 - SCSS imported in `application.scss`
 - Version appears on index page automatically
 
-For detailed instructions, see [CREATING_NEW_VERSION.md](CREATING_NEW_VERSION.md)
+For detailed instructions, see [CREATING_NEW_VERSION.md](CREATING_NEW_VERSION)
 
 ## Common patterns
 
@@ -430,7 +430,7 @@ router.get('/v1/check-answers', function (req, res) {
 
 ## Further reading
 
-- [Creating New Versions](CREATING_NEW_VERSION.md) - Complete version creation guide
+- [Creating New Versions](CREATING_NEW_VERSION) - Complete version creation guide
 - [GOV.UK Prototype Kit Docs](https://prototype-kit.service.gov.uk/docs) - Official documentation
 - [Nunjucks Templating](https://mozilla.github.io/nunjucks/) - Template syntax reference
 

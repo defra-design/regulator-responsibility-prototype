@@ -1,4 +1,4 @@
-# Data sets regulators need per organisation
+# Regulators information needs - organisation vs scheme
 
 > What data do regulators need to see, grouped by how it's used? Organisation-level data supports caseworker compliance checks on individual organisations. Scheme-level data supports team reporting and strategic decisions about where to focus effort.
 

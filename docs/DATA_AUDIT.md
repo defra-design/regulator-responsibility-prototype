@@ -1,4 +1,4 @@
-# Data audit: submissions.json field usage across application pages
+# [Data audit] Data usage across application pages
 
 This document maps all data fields from `app/data/submissions.json` to their usage across the v1 application pages, including the UI labels displayed to users.
 

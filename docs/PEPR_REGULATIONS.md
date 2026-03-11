@@ -89,7 +89,7 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 - Large producers must meet **recycling targets by packaging category** (glass, paper, plastic, metal, wood)
 - Targets set in Schedule 5
 - Met by obtaining PRNs from accredited reprocessors or PERNs from accredited exporters
-- Annual certification obligation via independent auditor (Reg 41)
+- Annual certificate of compliance signed by approved person (Reg 41)
 - **Recycling obligations apply from 2025 onwards** based on 2024 data
 
 ---
@@ -101,7 +101,7 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 - Report packaging data on behalf of members
 - Meet recycling obligations on behalf of members (obtain PRNs/PERNs)
 - Pay disposal fees on behalf of members
-- Obtain annual certification from independent auditor
+- Submit annual statement of compliance signed by approved person (Reg 56)
 
 ### What schemes cannot do
 - Exempt individual producers from liability
@@ -118,7 +118,7 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 
 ### Reporting
 - Annual records compilation from members (Reg 55)
-- Audited statement of compliance (Reg 56)
+- Statement of compliance signed by approved person (Reg 56)
 
 ---
 
