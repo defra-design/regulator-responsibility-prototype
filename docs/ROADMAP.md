@@ -16,21 +16,33 @@ The roadmap delivers known value for transactional teams first, while running pa
 
 | Milestone | Question |
 |-----------|----------|
-| 0 | Can caseworkers see and action their work without spreadsheets? |
-| 1 | Can caseworkers make better decisions with contextual data, and can team leads coordinate work? |
-| 2 | Can caseworkers check submission data for compliance without downloading spreadsheets? |
-| 3 | Can the shared patterns work for all transactional teams? |
+| 0 | Can caseworkers see what's allocated to them and action tasks without the allocation spreadsheet? |
+| 1 | Can person checks be automated so caseworkers stop cross-referencing manually, and can team leads plan resources around submission periods? |
+| 2 | Can the allocation and task management patterns scale to all three transactional teams? |
+| 3 | Can caseworkers view and validate submission data in the service instead of downloading CSVs? |
 | 4 | Can the tool support proactive compliance monitoring — not just processing what arrives? |
 | 5 | Can the tool support investigative work — audits, risk profiling, enforcement? |
 | 6 | Is this the single system for all regulator teams, replacing all grey IT? |
 
 ---
 
-## Milestone 0: Replace the spreadsheet for one team
+## Milestone 0: Replace the allocation spreadsheet for one team
 
-**Goal:** One team can see everything they need to do, in priority order, and complete tasks without leaving the tool.
+**Teams impacted:** `Enrolment`
+
+**Goal:** One team can see what's been allocated to them, pick up unallocated work, and action tasks — without the allocation spreadsheet.
 
 **User outcome:** "I open one tool and know exactly what to work on next."
+
+### Why start here
+
+Regulator teams use several spreadsheets for different purposes — allocation tracking, compliance checking, data verification, reporting. The allocation spreadsheet is where we start because it is **foundational to everything else**.
+
+The allocation spreadsheet tracks who is working on what. Every other activity — reviewing submissions, checking data, making decisions — depends on first knowing which tasks are yours. Without replacing allocation, any other feature we build still requires caseworkers to check the spreadsheet before they can start work. It's the front door.
+
+It's also the highest-frequency touchpoint. Every caseworker checks allocation at the start of every session. Team leads update it constantly. It's the most-used spreadsheet across all teams, and the one most likely to cause problems (version conflicts, stale data, tasks falling through gaps).
+
+Starting with one team keeps the scope small enough to validate quickly. Other spreadsheets (data checking, compliance verification) are tackled in later milestones once the core task management works.
 
 **Start with:** The Enrolment team. They handle approved person applications and org detail changes — a clean, bounded scope with well-understood patterns.
 
@@ -55,9 +67,10 @@ The roadmap delivers known value for transactional teams first, while running pa
 
 ### Not included yet
 
-- Team lead management view (allocation is self-serve only)
-- External data validation (Companies House, PRN status)
-- Compliance checking of submission data content
+- Team lead management view (allocation is self-serve only in M0)
+- Automated person checks against Companies House (M1)
+- Viewing and validating submission data in-service (M3)
+- Resource planning and forecasting (M1)
 - Notifications
 
 ### Research to run alongside
@@ -77,28 +90,36 @@ The roadmap delivers known value for transactional teams first, while running pa
 ### Move to Milestone 1 when
 
 - Pilot team using the tool for 80%+ of their daily work
+- The allocation spreadsheet is no longer needed by the pilot team
 - Platform foundations (auth, audit trail, data sync) are stable
 - Investigative team research has produced initial journey maps and capability needs
 
 ---
 
-## Milestone 1: Decision support and team coordination
+## Milestone 1: Automated person checks and resource planning
 
-**Goal:** Caseworkers make faster, more confident decisions with contextual data. Team leads can see and balance workload.
+**Teams impacted:** `Enrolment`
 
-**User outcome (caseworker):** "I have the information I need to decide — without switching to Companies House or asking my team lead."
+**Goal:** Automate the manual people checks that caseworkers do for every approved/delegated person review, and give team leads the tools to plan resources around busy submission periods.
 
-**User outcome (team lead):** "I know who's doing what, and I can balance work before anyone gets stuck."
+**User outcome (caseworker):** "The system checks Companies House for me — I review the result instead of looking it up myself."
 
-### Decision support features
+**User outcome (team lead):** "I can see workload, plan ahead for submission deadlines, and distribute tasks before people get overloaded."
 
-#### Companies House validation
-Cross-reference submitted persons against the Companies House officer register during review. The regulator always decides — validation supports, never replaces.
+### Automated person checks
+
+Caseworkers currently cross-reference every approved and delegated person against the Companies House officer register manually. This is slow, repetitive, and the most common reason they leave the service during a review.
+
+The service automates this by calling the Companies House API when a caseworker opens a person review. Results appear inline:
 
 - **Verified** (green) — person is a current officer with matching role
 - **Partial match** (amber) — name matches, role differs
 - **No match** (red) — person not found, show officer list
 - **Company status** — flag dissolved/inactive companies
+
+This applies to approved and delegated person checks only — enrolment reviews and the person element of registration submissions. It does not cover the broader submission data verification for registration and packaging data (see M3). The regulator always decides — automation supports, never replaces.
+
+### Case context
 
 #### Case notes
 Caseworkers record notes against an organisation. Notes persist, show author and timestamp, and are visible to other caseworkers who pick up work on the same org.
@@ -110,6 +131,12 @@ Show previous submissions alongside current pending tasks. Surface patterns: "Th
 
 #### Management overview
 Workload across the team — tasks per person, unallocated count, SLA status breakdown.
+
+#### Resource planning
+Submission periods create predictable spikes — registration deadlines, packaging data reporting windows (6-monthly for large producers, annual for small), and year-end compliance deadlines. Team leads need to see what's coming and plan capacity:
+- Forecast view showing expected submission volumes by period
+- Current workload per person against upcoming deadlines
+- Capacity gaps highlighted before they become backlogs
 
 #### Auto-distribute
 Distribute unallocated tasks evenly with preview before confirming. Set a per-person cap to prevent overload.
@@ -127,10 +154,11 @@ When work arrives that belongs to another team, route it without it getting lost
 
 ### What to measure
 
-- Time-per-decision compared to Milestone 0
-- Caseworker-reported confidence in decisions
+- Time spent on person checks (baseline TBD)
+- Caseworker-reported confidence in person decisions
 - Team lead time to distribute a day's incoming work
 - Unallocated tasks remaining at end of day
+- Resource planning accuracy — did the team have enough capacity during submission peaks?
 
 ### Research to run alongside
 
@@ -140,45 +168,134 @@ When work arrives that belongs to another team, route it without it getting lost
 - Understand the enforcement decision framework: 9 public interest factors, evidence standards, escalation thresholds
 - Identify which external data sources are essential vs. nice-to-have for each investigative team
 
-**Preparing for Milestone 2:**
-- What specific checks do caseworkers perform when they download packaging data spreadsheets?
-- What anomalies do they look for? How long does it take?
+**Preparing for Milestone 2 (scaling):**
+- What are the differences in submission types across Direct Producers and Compliance Schemes teams?
+- Do the SLA thresholds need to vary by submission type?
+- What team-specific configuration is needed beyond submission type filtering?
+
+**Preparing for Milestone 3 (compliance data checking):**
+- What specific checks do caseworkers perform when they download registration and packaging data CSVs?
+- What anomalies do they look for? How long does it take per submission type?
 - What percentage of submissions have data quality issues?
-- Ask investigative teams: "What submission data anomalies would trigger your investigation?" — this shapes what gets flagged in M2
+- No API exists for submission data today — caseworkers download CSVs. Building an API (and the producer-facing submission process to populate it) is a significant piece of work. What's the appetite and timeline for this? What can we do with CSV parsing in the meantime?
+- Ask investigative teams: "What submission data anomalies would trigger your investigation?" — this shapes what gets flagged in M3
 
 ### Move to Milestone 2 when
 
-- Caseworkers report they have sufficient context to decide without switching tools
-- Team leads are actively using allocation features
-- Companies House validation is demonstrably useful
-- Investigative team research has produced validated design concepts for at least compliance monitoring
-- **Caseworkers report they still download spreadsheets to check data quality** — this is the trigger for M2
+- Person checks are automated and caseworkers trust the results
+- Team leads are using allocation and resource planning features
+- Submission peak periods are handled without unplanned backlogs
+- The patterns are proven for the Enrolment team and ready to roll out
 
 ---
 
-## Milestone 2: Compliance checking of submission data
+## Milestone 2: Scale allocation and task management to all transactional teams
 
-**Goal:** Caseworkers can review the data inside submissions — registration details, packaging tonnages, material breakdowns — without downloading spreadsheets. The system highlights anomalies so caseworkers know where to focus.
+**Teams impacted:** `Enrolment` `Direct Producers` `Compliance Schemes`
+
+**Goal:** The allocation and task management patterns proven with the Enrolment team now work for all three transactional teams — Enrolment, Direct Producers, and Compliance Schemes.
+
+**User outcome:** "My team uses the same tool as the other teams. It's configured for our submission types, but the patterns are familiar."
+
+### Why scale before compliance checking
+
+M0 and M1 prove the core patterns with one team. Before adding new capabilities (like in-service data checking), we roll out what works to the remaining teams. This means:
+- All transactional caseworkers are off the allocation spreadsheet
+- All team leads have resource planning and distribution tools
+- The platform handles multiple teams, submission types, and SLA configurations
+- We have a stable foundation before adding the complexity of compliance data views
+
+### What changes per team
+
+The core patterns (dashboard, org view, task actions, allocation, person checks, resource planning) are the same. What differs:
+
+| Aspect | What varies |
+|--------|------------|
+| **Submission types** | Enrolment: approved persons, org details. Direct Producers and Schemes: registrations, packaging data |
+| **SLA thresholds** | Different submission types may have different review deadlines — not a flat 28 days for everything |
+| **Person checks** | Companies House validation applies to approved/delegated person reviews across all teams |
+| **Data volume** | Compliance scheme submissions aggregate many producers — higher volume |
+| **Team size and cap** | Auto-distribute caps may differ by team capacity |
+
+### New features
+
+#### Configurable SLAs
+SLA thresholds set per submission type. Registration reviews might have a 28-day window; packaging data might align to reporting deadlines.
+
+#### Batch actions
+Select multiple tasks, approve or reject in one action. Particularly useful for packaging data reviews where a caseworker processes many similar submissions.
+
+#### Advanced search and filtering
+Filter by submission type, date range, SLA status, organisation type. Search across all teams (with permission) or within own team.
+
+### What to measure
+
+- Can a second and third team adopt the tool without significant rework?
+- Do team-specific SLAs better reflect actual deadlines?
+- Does batch processing reduce time-per-task for high-volume submission types?
+- Are all three transactional teams off the allocation spreadsheet?
+
+### Research to run alongside
+
+**Preparing for Milestone 3 (compliance data checking):**
+- Shadow Direct Producers caseworkers checking packaging data CSVs — what do they actually look at?
+- How long does a typical data check take per submission type?
+- What percentage of submissions have data quality issues?
+- What's the appetite and timeline for a submission data API? What can CSV parsing achieve in the meantime?
+
+**Deepening investigative team understanding:**
+- Validate compliance monitoring design with the Compliance team (show wireframes, test assumptions)
+- Prototype a risk dashboard concept with the Data & Risk Profiling team
+- Document the audit workflow: desktop audit vs. site visit vs. unannounced inspection
+- Map the handoff from "compliance monitoring identifies a problem" to "enforcement team investigates"
+
+### Move to Milestone 3 when
+
+- All three transactional teams are live and off the allocation spreadsheet
+- Shared patterns are proven to work across different submission types
+- **Caseworkers still download CSVs to check registration and packaging data** — this is the trigger for M3
+
+---
+
+## Milestone 3: View and validate submission data in the service
+
+**Teams impacted:** `Direct Producers` → `Compliance Schemes`
+
+**Goal:** Caseworkers can review the data inside registration and packaging data submissions without downloading CSV files. The system surfaces the data directly and highlights anomalies so caseworkers know where to focus.
 
 **User outcome:** "I can see whether this data looks right, spot what's wrong, and raise a query — all in the service."
 
-Task management (M0) and compliance checking are connected but different. Task management is about knowing what to work on. Compliance checking is about whether the data in a submission is correct, complete, and plausible. Caseworkers currently do this in spreadsheets — it's the remaining reason they leave the service.
+**Start with:** The Direct Producers team. Their submissions are simpler than compliance scheme data (individual producer, not aggregated members) — a cleaner scope to validate the patterns before tackling scheme-level complexity.
+
+Task management (M0-M2) handles what to work on and who does it. Person checks (M1) verify people. This milestone is about checking the **data** — the registration details, packaging tonnages, and material breakdowns that caseworkers currently verify by downloading spreadsheets. It's the remaining reason they leave the service.
 
 This is also the first step toward investigative work. Comparing data across periods, spotting anomalies, and cross-referencing sources are the same skills the Compliance, Audits, and Risk teams use at scale. The design patterns built here carry forward.
 
-### What caseworkers currently check in spreadsheets
+### The problem: CSV downloads
 
-Packaging data submissions are CSV files with 15 columns. Caseworkers download these and manually check for:
+Registration and packaging data submissions currently arrive as CSV files that caseworkers download and open in spreadsheets to check manually. This is slow, error-prone, and means the service can't help them spot problems.
 
+No API exists for this data — building one would be a major programme-level change to how producers submit data. In the short term, the service should parse the CSV files server-side and display the data in structured views, removing the need for caseworkers to download and check spreadsheets themselves.
+
+### What caseworkers currently check
+
+#### Registration data
+- Organisation details match Companies House records
+- Turnover and tonnage figures determine correct producer size classification (large vs small)
+- Packaging activities declared are consistent with producer type
+- Compliance scheme membership is valid and consistent
+- Approved person details are complete
+
+#### Packaging data (CSV with 15 columns)
 - **Completeness** — all required materials reported, packaging class subtotals equal the material total, household/non-household split adds up
 - **Classification** — organisation size matches turnover/tonnage thresholds, packaging activity codes match the producer type, material-specific requirements are complete
 - **Year-on-year anomalies** — tonnage changed significantly without explanation, materials previously reported are now absent, weight dropping below thresholds
-- **Cross-references** — Companies House details match, compliance scheme membership is consistent, nation data aligns with where the company operates
+- **Cross-references** — compliance scheme membership is consistent, nation data aligns with where the company operates
 
 ### Features
 
-#### Data summary view
-When a caseworker opens a packaging data submission, they see an aggregated summary instead of raw CSV data:
+#### Submission data view
+When a caseworker opens a submission, they see the data inline — not a download link. For registration submissions: a structured summary of the declared details. For packaging data: an aggregated summary instead of raw CSV rows:
 - Total tonnage by material (one row per material)
 - Household vs. non-household split per material
 - Packaging class breakdown per material
@@ -187,11 +304,11 @@ When a caseworker opens a packaging data submission, they see an aggregated summ
 #### Automated anomaly flags
 The system runs checks on submission and presents results to the caseworker:
 
-- **Red** — critical data inconsistency (e.g. arithmetic errors in totals)
+- **Red** — critical data inconsistency (e.g. arithmetic errors in totals, classification mismatch)
 - **Amber** — significant year-on-year change or missing data that was previously reported
 - **Blue** — informational (e.g. first submission, no comparison available)
 
-Flags appear at the top of the submission detail page, before the data tables.
+Flags appear at the top of the submission detail page, before the data.
 
 #### Period-on-period comparison
 Side-by-side or delta view showing this period vs. last period:
@@ -214,18 +331,26 @@ When a caseworker queries based on a data anomaly, they select from predefined i
 - Year-on-year change requires explanation
 - Nation data incomplete
 
-#### Compliance scheme member drill-down
-For compliance scheme submissions (which aggregate many producers):
+#### Compliance scheme member drill-down (later in M3)
+Once proven with Direct Producers, extend to compliance scheme submissions which aggregate many producers:
 - See aggregate totals
 - Drill into individual member producer data
 - Spot outlier producers within the scheme
 - Compare individual producer data against the scheme's declared member list
 
+### Platform considerations
+
+No API exists for submission data today. Building one would require changes to how producers submit data and is a significant piece of work in its own right. M3 should start with what's available now:
+
+- **CSV parsing** — the service parses uploaded CSV files server-side and presents the data in structured views. This removes the need for caseworkers to download and open spreadsheets, even though the underlying data format hasn't changed
+- **Data caching** — historical submission data cached for period-on-period comparison
+- **API as a longer-term goal** — a submission data API would remove file handling entirely and enable real-time data access. This is the right direction but depends on wider programme decisions about producer-facing submission processes
+
 ### What to measure
 
 **Productivity:**
-- Time per submission review — baseline (spreadsheet): ~8 min, target (in-service): <4 min
-- Submissions reviewed per caseworker per day — baseline: ~12, target: ~18
+- Time per submission review (baseline TBD)
+- Submissions reviewed per caseworker per day (baseline TBD)
 - External tool usage — target: zero spreadsheet downloads for data checking
 
 **Compliance quality:**
@@ -234,77 +359,27 @@ For compliance scheme submissions (which aggregate many producers):
 - Time to catch data anomalies — from submission date to caseworker flagging
 
 **User confidence:**
-- Caseworker-reported confidence in data accuracy: baseline ~60% (eyeballing spreadsheets), target >85%
-- Adoption: >95% of caseworkers using in-service review within 4 weeks
+- Caseworker-reported confidence in data accuracy (baseline TBD)
 
-### Move to Milestone 3 when
+### Move to Milestone 4 when
 
-- Caseworkers no longer download spreadsheets to check data (100% in-service review)
-- Anomaly detection is finding real issues (>70% of flagged orgs have actual problems)
+- Direct Producers caseworkers no longer download spreadsheets to check data
+- Compliance scheme data checking is live or in progress
+- Anomaly detection is finding real issues
 - The data quality patterns (flags, comparison views, structured queries) are proven and ready to reuse
 - Research with investigative teams confirms these patterns translate to their needs
 
 ---
 
-## Milestone 3: Scale to all transactional teams
-
-**Goal:** The shared patterns that work for one team now work for all three transactional teams — Enrolment, Direct Producers, and Compliance Schemes.
-
-**User outcome:** "My team uses the same tool as the other teams. It's configured for our submission types, but the patterns are familiar."
-
-### What changes
-
-The core patterns (dashboard, org view, task actions, allocation, compliance checking) are the same. What differs per team:
-
-| Aspect | What varies |
-|--------|------------|
-| **Submission types** | Enrolment: approved persons, org details. Direct Producers and Schemes: registrations, packaging data |
-| **SLA thresholds** | Different submission types may have different review deadlines — not a flat 28 days for everything |
-| **Validation rules** | Different data checks per submission type |
-| **Data volume** | Compliance scheme submissions aggregate many producers — larger datasets, more complex checking |
-| **Team size and cap** | Auto-distribute caps may differ by team capacity |
-
-### New features
-
-#### Configurable SLAs
-SLA thresholds set per submission type. Registration reviews might have a 28-day window; packaging data might align to reporting deadlines.
-
-#### Batch actions
-Select multiple tasks, approve or reject in one action. Particularly useful for packaging data reviews where a caseworker processes many similar submissions.
-
-#### Advanced search and filtering
-Filter by submission type, date range, SLA status, organisation type. Search across all teams (with permission) or within own team.
-
-### What to measure
-
-- Can a second and third team adopt the tool without significant rework?
-- Do team-specific SLAs better reflect actual deadlines?
-- Does batch processing reduce time-per-task for high-volume submission types?
-- Are all three transactional teams off spreadsheets entirely?
-
-### Research to run alongside
-
-**Preparing for investigative work:**
-- Validate compliance monitoring design with the Compliance team (show wireframes, test assumptions)
-- Prototype a risk dashboard concept with the Data & Risk Profiling team
-- Document the audit workflow: desktop audit vs. site visit vs. unannounced inspection
-- Map the handoff from "compliance monitoring identifies a problem" to "enforcement team investigates"
-
-### Move to Milestone 4 when
-
-- All three transactional teams are live and off spreadsheets
-- Shared patterns are proven to work across different submission types
-- Compliance monitoring design is validated and ready to build
-
----
-
 ## Milestone 4: Proactive compliance monitoring
+
+**Teams impacted:** `Compliance` `Direct Producers` `Compliance Schemes`
 
 **Goal:** Move from "process what arrives" to "identify what needs attention." The tool spots organisations falling behind on obligations and prompts action before deadlines pass.
 
 **User outcome:** "I can see which organisations are at risk and take action early — I'm not waiting for problems to arrive in my queue."
 
-This reuses the patterns from M2 (anomaly flags, comparison views, structured workflows) but applies them across reporting periods, not single submissions.
+This reuses the patterns from M3 (anomaly flags, comparison views, structured workflows) but applies them across reporting periods, not single submissions.
 
 ### Features
 
@@ -352,16 +427,18 @@ Team leads can mark an org as "refer to enforcement" — creating a structured h
 
 ## Milestone 5: Investigative capabilities
 
+**Teams impacted:** `Data & Risk Profiling` `Audits` `Civil Sanctions & Enforcement` `Drop-offs & Free Riders`
+
 **Goal:** Support the teams whose work is about analysing organisations, assessing risk, conducting audits, and building enforcement cases.
 
 **User outcome:** "I can pull together everything I know about an organisation — submissions, history, external data, audit findings, risk factors — in one place."
 
-Investigative work is fundamentally different — teams analyse organisations across multiple data sources and time periods, not individual submissions. But the design patterns from M2 and M4 (anomaly flags, comparison views, escalation workflows) carry forward.
+Investigative work is fundamentally different — teams analyse organisations across multiple data sources and time periods, not individual submissions. But the design patterns from M3 and M4 (anomaly flags, comparison views, escalation workflows) carry forward.
 
 ### The teams and what they need
 
 #### Data & Risk Profiling
-Risk scoring based on multiple signals: data anomalies from submission checking (M2), compliance history, external indicators (Companies House, SIC codes, turnover), and behavioural patterns (scheme-switching, last-minute PRN purchases).
+Risk scoring based on multiple signals: data anomalies from submission checking (M3), compliance history, external indicators (Companies House, SIC codes, turnover), and behavioural patterns (scheme-switching, last-minute PRN purchases).
 
 The EA uses a compliance banding system (A-F) based on cumulative breach severity. Risk scores should flow back to transactional teams — when a caseworker opens a task for a high-risk org, they see a flag.
 
@@ -411,13 +488,15 @@ The tool needs to support:
 
 ## Milestone 6: Single system, full integration
 
+**Teams impacted:** `All teams`
+
 **Goal:** The tool is the single source of truth for all regulator teams. No grey IT, no spreadsheets, no switching between systems.
 
 **User outcome:** "Everything about an organisation — from initial registration through to compliance monitoring, audit, and enforcement — is in one place."
 
 ### What this looks like
 
-- **Full lifecycle visibility** — a registration approved in M0 flows into compliance checking in M2, triggers monitoring in M4, feeds audit selection in M5, and supports enforcement if needed. The full story is visible.
+- **Full lifecycle visibility** — a registration approved in M0 flows into compliance checking in M3, triggers monitoring in M4, feeds audit selection in M5, and supports enforcement if needed. The full story is visible.
 - **Cross-team collaboration** — an enrolment caseworker, compliance officer, auditor, and enforcement officer can all see the same organisation with role-appropriate views
 - **Stakeholder reporting** — monthly compliance dashboards, annual report data, workload metrics — generated automatically, not manually compiled
 - **Performance at scale** — all teams, thousands of organisations, real-time data sync, sub-second response times
@@ -438,7 +517,7 @@ These require 12+ months of operational data. Don't build them before you have t
 1. **Deliver known value first, research unknowns in parallel.**
 2. **Measure outcomes, not throughput.** Better decisions matter more than faster processing.
 3. **Support decisions, don't automate them.** The regulator always decides.
-4. **Two work modes need different design approaches.** Build the bridge patterns (M2) that connect them.
+4. **Two work modes need different design approaches.** Build the bridge patterns (M3) that connect them.
 5. **Every action is auditable.** Enforcement decisions must hold up in court.
 6. **Start with one team, widen with evidence.** Don't scale without validation.
 
@@ -446,38 +525,40 @@ These require 12+ months of operational data. Don't build them before you have t
 
 ## Success metrics
 
+We have no current baselines. These will be established through research and observation during early milestones.
+
 ### Transactional work (Milestones 0-3)
 
 | Metric | Current baseline | Target |
 |--------|-----------------|--------|
-| Time from sign-in to first task action | ~10 min (spreadsheet + RPD) | < 2 min |
-| Time per submission review (with data checking) | ~8 min | < 4 min |
-| Tasks processed per caseworker per day | ~12 | ~18 |
-| Unallocated tasks at end of day | ~15% of daily volume | < 5% |
-| Work allocation time (team lead) | ~60 min | < 15 min |
-| External tools used alongside | 3-4 (spreadsheet, CH, email, RPD) | 0 |
-| Anomaly detection rate | Unknown (no formal tracking) | > 70% of real issues caught |
-| Caseworker confidence in data accuracy | ~60% | > 85% |
+| Time from sign-in to first task action | TBD | TBD |
+| Time per submission review (with data checking) | TBD | TBD |
+| Tasks processed per caseworker per day | TBD | TBD |
+| Unallocated tasks at end of day | TBD | TBD |
+| Work allocation time (team lead) | TBD | TBD |
+| External tools used alongside | TBD | TBD |
+| Anomaly detection rate | TBD | TBD |
+| Caseworker confidence in data accuracy | TBD | TBD |
 
 ### Compliance outcomes (Milestones 4-6)
 
 | Metric | Current baseline | Target |
 |--------|-----------------|--------|
-| At-risk orgs identified before breach | ~30% | > 70% |
-| Time to escalate monitoring to enforcement | ~10 days | < 2 days |
-| Compliance rate by deadline | ~85% | > 92% |
-| Audit preparation time | Manual pack assembly | Auto-generated |
-| False-positive risk alerts | Unknown | < 20% |
+| At-risk orgs identified before breach | TBD | TBD |
+| Time to escalate monitoring to enforcement | TBD | TBD |
+| Compliance rate by deadline | TBD | TBD |
+| Audit preparation time | TBD | TBD |
+| False-positive risk alerts | TBD | TBD |
 
 ### Platform health
 
 | Metric | Target |
 |--------|--------|
-| System uptime (business hours) | 99.5% |
-| Page load time (p95) | < 2 seconds |
-| Action latency (approve/reject) | < 500ms |
-| Audit log completeness | 100% |
-| Data sync lag (RPD to tool) | < 5 minutes |
+| System uptime (business hours) | TBD |
+| Page load time (p95) | TBD |
+| Action latency (approve/reject) | TBD |
+| Audit log completeness | TBD |
+| Data sync lag (RPD to tool) | TBD |
 
 ---
 
@@ -485,15 +566,16 @@ These require 12+ months of operational data. Don't build them before you have t
 
 | Question | Why it matters | When |
 |----------|---------------|------|
-| What checks do caseworkers do on downloaded spreadsheets? | Shapes M2 anomaly detection | M0-M1 |
-| What percentage of submissions have data quality issues? | Validates whether M2 is worth building | M0-M1 |
+| What checks do caseworkers do on downloaded registration and packaging data CSVs? | Shapes M3 data views and anomaly detection | M0-M2 |
+| What's the appetite and timeline for a submission data API? | No API exists today. Building one (plus producer-facing submission changes) is a major piece of work. M3 needs to start with CSV parsing, but the long-term goal is API-driven data | M0-M2 |
+| What percentage of submissions have data quality issues? | Validates whether M3 is worth building | M0-M2 |
 | What does "chase" actually mean for compliance teams? | Don't build the wrong workflow | M1 |
-| Do enforcement teams want a tool, or prefer manual investigation? | Could be a solution looking for a problem | M2-M3 |
-| Will risk scoring be trusted by regulators? | If not, it won't be used | M3 |
+| Do enforcement teams want a tool, or prefer manual investigation? | Could be a solution looking for a problem | M3-M4 |
+| Will risk scoring be trusted by regulators? | If not, it won't be used | M4 |
 | How often do regulations change? | Affects flexibility and maintenance | M0 |
-| Can we integrate with compliance scheme APIs? | Affects data accuracy for obligation tracking | M2 |
+| What's the appetite for building APIs with compliance schemes? | No APIs exist today. Better data exchange would improve obligation tracking accuracy, but requires building on both sides | M3-M4 |
 | What evidence standard is needed for enforcement? | Affects case management design | M4 |
-| What submission anomalies would trigger an investigation? | Shapes what M2 flags for investigative teams | M1 |
+| What submission anomalies would trigger an investigation? | Shapes what M3 flags for investigative teams | M1-M2 |
 
 ---
 
