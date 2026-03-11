@@ -450,6 +450,9 @@ Record contact attempts, responses, and outcomes. Track the full outreach journe
 #### Look-back calculations
 Regulators can look back up to 10 years to recover missed obligations. The service should support calculating what a producer would have owed.
 
+#### Reporting
+The team needs reporting that surfaces where to focus: how many drop-offs and free riders have been identified, which sectors have the highest non-registration rates, outreach success rates, and progress toward bringing producers into compliance. Reporting provides the insights for team leads to prioritise effort and for leadership to understand the scale of non-compliance.
+
 ### External data sources
 
 The Drop-offs and Free Riders team relies on external data to identify non-registrants. Which sources are essential and which are useful needs confirming through research (started in M1). Key candidates:
@@ -518,12 +521,23 @@ Key capabilities:
 - **Cross-team visibility** — when one team takes action on an organisation, other teams see it
 - **External data integrations** — additional sources beyond those established in M5a (waste operator register, intelligence from partner regulators such as SEPA, NRW, NIEA)
 
+### Reporting
+
+Each team needs reporting that analyses system data and flags what needs attention:
+
+- **Risk profiling** — which organisations pose the highest risk, which sectors have the most compliance issues, where risk is increasing or decreasing over time
+- **Audit** — audit completion rates, most common findings by severity, corrective action compliance rates, organisations overdue for audit
+- **Enforcement** — cases by stage, average time to resolution, penalty outcomes, escalation rates from monitoring
+
+Reporting gives teams the insights to guide decision-making and focus effort where it has the most impact on compliance across the scheme.
+
 ### What to measure
 
 - Are risk scores accurate? (Less than 20% false positives)
 - Does audit preparation time decrease with auto-generated packs?
 - Are enforcement cases assembled faster with complete evidence?
 - Is the evidence quality sufficient for legal proceedings?
+- Are reporting views being used to inform team priorities and resource allocation?
 
 ### Move to Milestone 6 when
 
