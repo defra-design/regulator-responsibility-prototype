@@ -17,6 +17,23 @@ const router = govukPrototypeKit.requests.setupRouter();
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
+
+// Configure marked to add id attributes to headings for anchor links
+const renderer = new marked.Renderer();
+renderer.heading = function ({ tokens, depth }) {
+  const text = this.parser.parseInline(tokens);
+  const raw = tokens.map(t => t.raw || t.text || '').join('');
+  const slug = raw
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .trim();
+  return `<h${depth} id="${slug}">${text}</h${depth}>`;
+};
+marked.use({ renderer });
+
 const { getVersionDate } = require('./utils/date-utils');
 const config = require('./config.json');
 const journeys = require('./data/journeys.json');
