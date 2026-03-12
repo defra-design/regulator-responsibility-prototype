@@ -1,0 +1,239 @@
+.v3 {
+  // Table body rows: govuk-!-font-size-16 (headings unchanged)
+  .govuk-table .govuk-table__body .govuk-table__cell {
+    font-size: 1rem;
+  }
+
+  // Override GOV.UK tag max-width to fit content
+  .govuk-tag {
+    max-width: none !important;
+    width: auto !important;
+  }
+
+  .flex-right {
+    justify-content: right;
+    display: flex;
+  }
+
+  .regulator-filter {
+    padding: govuk-spacing(3);
+    background-color: govuk-colour("light-grey");
+    border: 1px solid $govuk-border-colour;
+  }
+
+  .display-flex {
+    display: inline-flex;
+    flex-wrap: wrap;
+    width: -webkit-fill-available;
+
+    @media (max-width:768px) {
+      display: block;
+      
+    }
+
+    .govuk-checkboxes__item {
+      align-content: baseline;
+      flex: 0 0 10rem;
+    }
+  }
+
+  .apply-filters {
+    align-items: baseline;
+
+    .govuk-button {
+      margin-right: govuk-spacing(3);
+    }
+  }
+
+.summary-list {
+  &__heading--reset {
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+  }
+
+  &__text--reset {
+  color: black;
+  text-decoration: none;
+  }
+}
+
+.govuk-tag--black {
+  background-color: black;
+  color: white;
+}
+
+
+// PROD SPECIFIC CLASSES - WILL REFACTOR THESE POST R17
+.epr-filter-panel-checkbox-layout {
+
+  @media (min-width: 769px) {
+    width: 49.5555555555%;
+    float: left;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 1024px) {
+    width: 33%;
+  }
+}
+
+.epr-filter-panel-checkbox {
+  @media (min-width: 768px) {
+    margin-bottom: 10px;
+  }
+}
+
+// PROD SPECIFIC CLASSES - WILL REFACTOR THESE POST R17
+.epr-filter-panel-checkboxes {
+  overflow: hidden; // Clear floats
+
+  .govuk-checkboxes__item {
+    @media (min-width: 769px) {
+      width: 49.5555555555%;
+      float: left;
+      box-sizing: border-box;
+    }
+
+    @media (min-width: 1024px) {
+      width: 33%;
+    }
+
+    @media (min-width: 768px) {
+      margin-bottom: 10px;
+    }
+  }
+}
+
+  // Changes Modal Component
+  .govuk-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: govuk-spacing(4);
+    box-sizing: border-box;
+  }
+
+  .govuk-modal-overlay[hidden] {
+    display: none;
+  }
+
+  .govuk-modal {
+    background-color: #ffffff;
+    border: 1px solid $govuk-border-colour;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .govuk-modal__content {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    overflow: hidden;
+  }
+
+  .govuk-modal__header {
+    padding: govuk-spacing(4);
+    border-bottom: 1px solid $govuk-border-colour;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-shrink: 0;
+  }
+
+  .govuk-modal__title {
+    margin: 0;
+    flex: 1;
+  }
+
+  .govuk-modal__close {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    margin-left: govuk-spacing(3);
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .govuk-modal__close:hover {
+    opacity: 0.7;
+  }
+
+  .govuk-modal__close:focus {
+    outline: 3px solid #ffdd00;
+    outline-offset: 2px;
+  }
+
+  .govuk-modal__close-icon {
+    width: 24px;
+    height: 24px;
+    fill: $govuk-text-colour;
+  }
+
+  .govuk-modal__body {
+    padding: govuk-spacing(4);
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .govuk-modal__footer {
+    padding: govuk-spacing(4);
+    border-top: 1px solid $govuk-border-colour;
+    flex-shrink: 0;
+  }
+
+  .govuk-modal__button {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 640px) {
+    .govuk-modal {
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .govuk-modal-overlay {
+      padding: govuk-spacing(2);
+    }
+  }
+
+  // Phase banner ChangeLog button styling
+  .govuk-phase-banner__text-link {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-left: govuk-spacing(2);
+    color: $govuk-link-colour;
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    
+    &:hover {
+      color: $govuk-link-hover-colour;
+    }
+    
+    &:focus {
+      outline: 3px solid #ffdd00;
+      outline-offset: 2px;
+    }
+  }
+
+}

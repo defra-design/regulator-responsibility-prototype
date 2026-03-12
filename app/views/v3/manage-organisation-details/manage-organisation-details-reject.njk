@@ -1,0 +1,68 @@
+{% extends "layouts/" + version + ".html" %}
+{% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkText = "Back" %}
+    {% set backLinkHref = "/" + version + "/manage-organisation-details/manage-organisation-details?id=" + (submission.refNumber if submission.refNumber else submission.orgId) %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        
+        <h1 class="govuk-heading-xl">Reject submission</h1>
+        
+        <p class="govuk-body">We'll use this information in an email to {{ submission.orgName }} and add it to the submission details.</p>
+        
+        <form class="form" method="post" action="/{{ version }}/manage-organisation-details/manage-organisation-details-reject?id={{ submission.refNumber if submission.refNumber else submission.orgId }}">
+            <input type="hidden" name="id" value="{{ submission.refNumber if submission.refNumber else submission.orgId }}">
+            
+            {# Rejection reason textarea with character count #}
+            {{ govukCharacterCount({
+                name: "rejectionReason",
+                id: "rejectionReason",
+                maxlength: 500,
+                label: {
+                    text: "Why are you rejecting this submission?",
+                    classes: "govuk-label--m"
+                },
+                rows: 5
+            }) }}
+            
+            {# Resubmission required radio buttons #}
+            {{ govukRadios({
+                name: "requireResubmission",
+                fieldset: {
+                    legend: {
+                        text: "Do you require a resubmission?",
+                        classes: "govuk-fieldset__legend--m"
+                    }
+                },
+                items: [
+                    {
+                        value: "yes",
+                        text: "Yes"
+                    },
+                    {
+                        value: "no",
+                        text: "No"
+                    }
+                ]
+            }) }}
+            
+            <div class="govuk-button-group">
+                {{ govukButton({
+                    text: "Reject submission",
+                    classes: "govuk-button--warning"
+                }) }}
+                
+                <a href="/{{ version }}/manage-organisation-details/manage-organisation-details?id={{ submission.refNumber if submission.refNumber else submission.orgId }}" class="govuk-link govuk-link--no-visited-state">Cancel</a>
+            </div>
+            
+        </form>
+
+    </div>
+</div>
+{% endblock %}

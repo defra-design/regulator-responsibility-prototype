@@ -1,0 +1,13 @@
+{% extends "layouts/main.html" %}
+{% from "../" ~ version ~ "/includes/manage-registration/summary-card-comments.njk" import summaryCardComments %}
+{% from "../" ~ version ~ "/includes/changelog-modal.njk" import changelogModal %}
+{% set bodyClasses = version %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block footer%}
+  {% include version ~ "/includes/footer.njk" %}
+{% endblock %}

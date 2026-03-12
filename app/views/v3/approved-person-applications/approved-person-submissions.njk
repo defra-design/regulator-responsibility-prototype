@@ -1,0 +1,91 @@
+{% extends "layouts/" + version + ".html" %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkText = "Back to home" %}
+    {% set backLinkHref = "/" + version + "/regulator-index" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+        <span class="govuk-caption-xl">Environment Agency</span>
+        <h1 class="govuk-heading-xl">Applications for approved and delegated people</h1>
+        
+
+        {# Filter section #}
+        {% include version ~ "/includes/approved-person-applications/filter.njk" %}
+
+        {# Load applications data - use directly passed data first, fallback to session data #}
+        {% set applications = applications or data['applications'] or [] %}
+        {% set totalApplications = totalApplications or data['totalApplications'] or 0 %}
+        {% set filteredCount = filteredApplicationsCount or data['filteredApplicationsCount'] or 0 %}
+        
+        {# Show results count #}
+        {% set hasFilters = (data['organisation-name'] and data['organisation-name'].trim() != '') or (data['application-type'] and data['application-type'].length > 0) %}
+        
+        <h2 class="govuk-heading-m">Applications</h2>
+        
+        {# Applications table #}
+        {% if applications.length > 0 %}
+            {% set tableRows = [] %}
+            {% for application in applications %}
+                {% set row = [
+                    { html: '<a href="/' + version + '/approved-person-applications/approved-person-details?id=' + application.id + '" class="govuk-link govuk-link--no-visited-state">' + application.organisation + '</a>' },
+                    { text: application.applicationDate },
+                    { text: application.type }
+                ] %}
+                {% set tableRows = (tableRows.push(row), tableRows) %}
+            {% endfor %}
+
+            {{ govukTable({
+                caption: "Applications",
+                captionClasses: "govuk-visually-hidden",
+                firstCellIsHeader: false,
+                head: [
+                    {
+                        text: "Organisation"
+                    },
+                    {
+                        text: "Application date"
+                    },
+                    {
+                        text: "Type"
+                    }
+                ],
+                rows: tableRows
+            }) }}
+        {% else %}
+            <p class="govuk-body">No applications match your filters. Try adjusting or <a href="/{{ version }}/approved-person-applications/approved-person-submissions-clear" class="govuk-link">clearing your filters</a>.</p>
+        {% endif %}
+
+        {# Pagination #}
+        {{ govukPagination({
+            items: [
+                {
+                    number: 1,
+                    current: true,
+                    href: "#"
+                },
+                {
+                    number: 2,
+                    href: "#"
+                },
+                {
+                    ellipsis: true
+                },
+                {
+                    number: 483,
+                    href: "#"
+                }
+            ],
+            next: {
+                href: "#"
+            }
+        }) }}
+
+    </div>
+</div>
+{% endblock %}

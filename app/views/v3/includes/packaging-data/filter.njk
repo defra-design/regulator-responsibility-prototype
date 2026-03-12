@@ -1,0 +1,225 @@
+{# Packaging data filters component - Reusable filter form #}
+
+<div class="govuk-!-padding-4 regulator-filter">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h2 class="govuk-heading-m">Filter options</h2>
+      <form class="" method="post" action="/{{ version }}/packaging-data/packaging-data-submissions">
+
+        {{ govukInput({
+          label: {
+            text: "Organisation name",
+            classes: "govuk-label--m"
+          },
+          id: "organisation-name",
+          name: "organisation-name",
+          value: data['organisation-name']
+        }) }}
+
+        {{ govukInput({
+          label: {
+            text: "Organisation ID",
+            classes: "govuk-label--m"
+          },
+          id: "organisation-id",
+          name: "organisation-id",
+          value: data['organisation-id']
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "organisation-type",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Organisation type",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              id: "organisation-type-direct-producer",
+              value: "direct-producer",
+              text: "Direct producer",
+              checked: checked("organisation-type", "direct-producer")
+            },
+            {
+              id: "organisation-type-compliance-scheme",
+              value: "compliance-scheme",
+              text: "Compliance scheme",
+              checked: checked("organisation-type", "compliance-scheme")
+            }
+          ]
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "submission-status",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Submission status",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              id: "submission-status-pending",
+              value: "Pending",
+              text: "Pending",
+              checked: checked("submission-status", "Pending")
+            },
+            {
+              id: "submission-status-accepted",
+              value: "Accepted",
+              text: "Accepted",
+              checked: checked("submission-status", "Accepted")
+            },
+            {
+              id: "submission-status-rejected",
+              value: "Rejected",
+              text: "Rejected",
+              checked: checked("submission-status", "Rejected")
+            }
+          ]
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "submission-year",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Submission year",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              id: "submission-year-2023",
+              value: "2023",
+              text: "2023",
+              checked: checked("submission-year", "2023")
+            },
+            {
+              id: "submission-year-2024",
+              value: "2024",
+              text: "2024",
+              checked: checked("submission-year", "2024")
+            },
+            {
+              id: "submission-year-2025",
+              value: "2025",
+              text: "2025",
+              checked: checked("submission-year", "2025")
+            }
+          ]
+        }) }}
+
+        {# Submission period - 3 columns #}
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+              Submission period
+            </legend>
+            <div class="govuk-grid-row">
+              <div class="govuk-grid-column-one-third">
+                <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="submission-period-jan-jun-2023" name="submission-period" type="checkbox" value="January to June 2023" {% if checked("submission-period", "January to June 2023") %}checked{% endif %}>
+                    <label class="govuk-label govuk-checkboxes__label" for="submission-period-jan-jun-2023">
+                      January to June 2023
+                    </label>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="submission-period-jan-jun-2024" name="submission-period" type="checkbox" value="January to June 2024" {% if checked("submission-period", "January to June 2024") %}checked{% endif %}>
+                    <label class="govuk-label govuk-checkboxes__label" for="submission-period-jan-jun-2024">
+                      January to June 2024
+                    </label>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="submission-period-jul-dec-2024" name="submission-period" type="checkbox" value="July to December 2024" {% if checked("submission-period", "July to December 2024") %}checked{% endif %}>
+                    <label class="govuk-label govuk-checkboxes__label" for="submission-period-jul-dec-2024">
+                      July to December 2024
+                    </label>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="submission-period-jul-dec-2025" name="submission-period" type="checkbox" value="July to December 2025" {% if checked("submission-period", "July to December 2025") %}checked{% endif %}>
+                    <label class="govuk-label govuk-checkboxes__label" for="submission-period-jul-dec-2025">
+                      July to December 2025
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="govuk-grid-column-one-third">
+                <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="submission-period-mar-jun-2023" name="submission-period" type="checkbox" value="March to June 2023" {% if checked("submission-period", "March to June 2023") %}checked{% endif %}>
+                    <label class="govuk-label govuk-checkboxes__label" for="submission-period-mar-jun-2023">
+                      March to June 2023
+                    </label>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="submission-period-apr-jun-2024" name="submission-period" type="checkbox" value="April to June 2024" {% if checked("submission-period", "April to June 2024") %}checked{% endif %}>
+                    <label class="govuk-label govuk-checkboxes__label" for="submission-period-apr-jun-2024">
+                      April to June 2024
+                    </label>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="submission-period-jan-dec-2024" name="submission-period" type="checkbox" value="January to December 2024" {% if checked("submission-period", "January to December 2024") %}checked{% endif %}>
+                    <label class="govuk-label govuk-checkboxes__label" for="submission-period-jan-dec-2024">
+                      January to December 2024
+                    </label>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="submission-period-jan-dec-2025" name="submission-period" type="checkbox" value="January to December 2025" {% if checked("submission-period", "January to December 2025") %}checked{% endif %}>
+                    <label class="govuk-label govuk-checkboxes__label" for="submission-period-jan-dec-2025">
+                      January to December 2025
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="govuk-grid-column-one-third">
+                <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="submission-period-jul-dec-2023" name="submission-period" type="checkbox" value="July to December 2023" {% if checked("submission-period", "July to December 2023") %}checked{% endif %}>
+                    <label class="govuk-label govuk-checkboxes__label" for="submission-period-jul-dec-2023">
+                      July to December 2023
+                    </label>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="submission-period-may-jun-2024" name="submission-period" type="checkbox" value="May to June 2024" {% if checked("submission-period", "May to June 2024") %}checked{% endif %}>
+                    <label class="govuk-label govuk-checkboxes__label" for="submission-period-may-jun-2024">
+                      May to June 2024
+                    </label>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="submission-period-jan-jun-2025" name="submission-period" type="checkbox" value="January to June 2025" {% if checked("submission-period", "January to June 2025") %}checked{% endif %}>
+                    <label class="govuk-label govuk-checkboxes__label" for="submission-period-jan-jun-2025">
+                      January to June 2025
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="govuk-button-group govuk-!-margin-bottom-0">
+          {{ govukButton({
+            text: "Apply filters"
+          }) }}
+          {{ govukButton({
+            text: "Export",
+            href: "#",
+            classes: "govuk-button--inverse",
+            type: "button"
+          }) }}
+          {{ govukButton({
+            text: "Clear filters",
+            href: "/" ~ version ~ "/packaging-data/packaging-data-submissions-clear",
+            classes: "govuk-button--inverse",
+            type: "button"
+          }) }}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+{% extends "layouts/" + version + ".html" %}
+
+{% block pageTitle %}
+  {{ "Error: " if errorSummary }}Who has been nominated to apply as the new approved person? – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkHref = "/" + version + "/change-org-and-approved-persons/nominated-new-ap" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+        {% if errorSummary %}
+            {{ govukErrorSummary({
+                titleText: "There is a problem",
+                errorList: errorSummary
+            }) }}
+        {% endif %}
+
+        <form method="post" action="/{{ version }}/change-org-and-approved-persons/select-new-ap">
+
+            {{ govukRadios({
+                name: "new-ap-selection",
+                fieldset: {
+                    legend: {
+                        text: "Who has been nominated to apply as the new approved person?",
+                        isPageHeading: true,
+                        classes: "govuk-fieldset__legend--l"
+                    }
+                },
+                hint: {
+                    text: "Select an existing member of this account, or someone new."
+                },
+                errorMessage: errors['new-ap-selection'] if errors,
+                items: radioItems
+            }) }}
+
+            {{ govukButton({
+                text: "Continue"
+            }) }}
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}

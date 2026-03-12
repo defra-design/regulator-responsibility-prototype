@@ -1,0 +1,193 @@
+{# Submission filters component - Experimental version #}
+{# This filter is specifically for the experimental manage-registration_experiment page #}
+
+<div class="govuk-!-padding-4 regulator-filter">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h2 class="govuk-heading-m">Filter options</h2>
+      <form class="" method="post" action="/{{ version }}/manage-registration/manage-registration_experiment">
+
+        {{ govukInput({
+          label: {
+            text: "Organisation name",
+            classes: "govuk-label--s"
+          },
+          id: "organisation-name",
+          name: "organisation-name",
+          value: data['organisation-name']
+        }) }}
+
+        {{ govukInput({
+          label: {
+            text: "Organisation ID or reference number",
+            classes: "govuk-label--s"
+          },
+          id: "organisation-id-ref",
+          name: "organisation-id-ref",
+          value: data['organisation-id-ref']
+        }) }}
+
+
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-one-half">
+          {{ govukCheckboxes({
+            name: "registration-type",
+            classes: "display-flex govuk-checkboxes--small",
+            fieldset: {
+              legend: {
+                text: "Registration type",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--s"
+              }
+            },
+          items: [
+            {
+              value: "compliance-scheme",
+              text: "Compliance scheme",
+              checked: checked("registration-type", "compliance-scheme")
+            },
+            {
+              value: "direct-producer",
+              text: "Direct producer",
+              checked: checked("registration-type", "direct-producer")
+            }
+          ]
+        }) }}
+          </div>
+
+          <div class="govuk-grid-column-one-half">
+
+          {{ govukCheckboxes({
+            name: "producer-size",
+            classes: "display-flex govuk-checkboxes--small",
+            fieldset: {
+              legend: {
+                text: "Producer size",
+                isPageHeading: true,
+                classes: "govuk-fieldset__legend--s"
+              }
+          },
+          items: [
+            {
+              value: "large",
+              text: "Large",
+              checked: checked("producer-size", "large")
+            },
+            {
+              value: "small",
+              text: "Small",
+              checked: checked("producer-size", "small")
+            }
+          ]
+        }) }}
+          </div>
+
+        </div>
+
+        {{ govukCheckboxes({
+          name: "submission-status",
+          classes: "display-flex govuk-checkboxes--small",
+          fieldset: {
+            legend: {
+              text: "Submission status",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          items: [
+            {
+              value: "Pending",
+              text: "Pending",
+              checked: checked("submission-status", "Pending")
+            },
+            {
+              value: "Granted",
+              text: "Granted",
+              checked: checked("submission-status", "Granted")
+            },
+            {
+              value: "Refused",
+              text: "Refused",
+              checked: checked("submission-status", "Refused")
+            },
+            {
+              value: "Queried",
+              text: "Queried",
+              checked: checked("submission-status", "Queried")
+            },
+            {
+              value: "Cancelled",
+              text: "Cancelled",
+              checked: checked("submission-status", "Cancelled")
+            }
+          ]
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "resubmission-status",
+          classes: "display-flex govuk-checkboxes--small",
+          fieldset: {
+            legend: {
+              text: "Re-submission status",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          items: [
+            {
+              value: "Pending",
+              text: "Pending",
+              checked: checked("resubmission-status", "Pending")
+            },
+            {
+              value: "Accepted",
+              text: "Accepted",
+              checked: checked("resubmission-status", "Accepted")
+            },
+            {
+              value: "Rejected",
+              text: "Rejected",
+              checked: checked("resubmission-status", "Rejected")
+            }
+          ]
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "relevant-year",
+          classes: "display-flex govuk-checkboxes--small",
+          fieldset: {
+            legend: {
+              text: "Relevant year",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          items: [
+            {
+              value: "2025",
+              text: "2025",
+              checked: checked("relevant-year", "2025")
+            },
+            {
+              value: "2026",
+              text: "2026",
+              checked: checked("relevant-year", "2026")
+            }
+          ]
+        }) }}
+
+        <div class="govuk-button-group govuk-!-margin-bottom-0">
+          {{ govukButton({
+            text: "Apply filters"
+          }) }}
+          {{ govukButton({
+            text: "Clear filters",
+            href: "/" ~ version ~ "/manage-registration/manage-registration_experiment-clear",
+            classes: "govuk-button--inverse",
+            type: "button"
+          }) }}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

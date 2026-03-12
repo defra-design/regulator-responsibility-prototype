@@ -1,0 +1,95 @@
+{% extends "layouts/" + version + ".html" %}
+
+{% block beforeContent %}
+    {# PHASE BANNER #}
+    {{ govukPhaseBanner({
+        tag: {
+        html: "Prototype: &nbsp" ~ version,
+        classes: 'govuk-tag--green' 
+    },
+    html: 'This is used to test new ideas and get feedback from users. <button type="button" class="govuk-phase-banner__text-link" id="changelog-modal-trigger" aria-controls="changelog-modal" style="display: none;">View page changes</button>'
+    }) }}
+
+    {# GRID #}
+    <div class="govuk-grid-row">
+        {# BACK TO HOME LINK #}
+        <div class="govuk-grid-column-one-half">
+            {{ govukBackLink({
+                text: "Back to home",
+                href: "/" ~ version ~ "/regulator-index",
+                classes: "govuk-!-display-inline-block"
+            }) }} 
+        </div>
+        {# LANGUAGE SELECTOR #}
+        <div class="govuk-grid-column-one-half">
+            {% include version ~ "/includes/language-selector.njk" %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block content%}
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+        {% if data['invitationSent'] %}
+            {% set html %}
+                <p class="govuk-notification-banner__heading">You sent an invitation to {{ data['teamMemberEmail'] }}</p>
+                <p class="govuk-body">The organisation has been notified by email.</p>
+            {% endset %}
+            {{ govukNotificationBanner({
+                type: "success",
+                html: html
+            }) }}
+        {% endif %}
+
+        <h1 class="govuk-heading-xl">
+            Manage account details
+        </h1>
+        <p class="govuk-body">
+            <a href="add-team-member" class="govuk-link govuk-link--no-visited-state">Add team member</a>
+        </p>
+
+        {% if data['invitations'] and data['invitations'].length > 0 %}
+            {% set tableRows = [] %}
+            {% for invitation in data['invitations'] %}
+                {% set userTypeText = "Admin user" if invitation.accountType == "admin" else "Basic user" %}
+                {% set row = [
+                    {
+                        text: invitation.email
+                    },
+                    {
+                        html: userTypeText + ' <br> <strong class="govuk-tag govuk-tag--yellow govuk-body-s govuk-!-display-inline-block">Pending invitation acceptance</strong>'
+                    },
+                    {
+                        html: '<a class="govuk-link govuk-link--no-visited-state" href="#"></a>'
+                    }
+                ] %}
+                {% set tableRows = (tableRows.push(row), tableRows) %}
+            {% endfor %}
+
+            {{ govukTable({
+                caption: "Your team",
+                captionClasses: "govuk-table__caption--m",
+                firstCellIsHeader: true,
+                head: [
+                {
+                    text: "Team members",
+                    classes: "govuk-!-width-one-third"
+                },
+                {
+                    text: "User type",
+                    classes: "govuk-!-width-one-third"
+                },
+                {
+                    text: "Action",
+                    classes: "govuk-!-width-one-quarter"
+                }
+                ],
+                rows: tableRows
+            }) }}
+        {% else %}
+            <p class="govuk-body">No team members have been invited yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

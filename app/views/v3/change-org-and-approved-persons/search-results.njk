@@ -1,0 +1,48 @@
+{% extends "layouts/" + version + ".html" %}
+
+{% block pageTitle %}
+  Results – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkHref = "/" + version + "/change-org-and-approved-persons/search-organisation" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+        <h1 class="govuk-heading-l">Results</h1>
+
+        {% if results.length > 0 %}
+
+            {% set tableRows = [] %}
+            {% for result in results %}
+                {% set orgLink %}
+                    <a href="/{{ version }}/change-org-and-approved-persons/organisation-details?id={{ result.orgId }}" class="govuk-link">{{ result.orgName }}</a><br>{{ result.typeLabel }}
+                {% endset %}
+                {% set tableRows = (tableRows.push([
+                    { html: orgLink },
+                    { text: result.orgId },
+                    { text: result.companiesHouseNumber or "Not available" }
+                ]), tableRows) %}
+            {% endfor %}
+
+            {{ govukTable({
+                head: [
+                    { text: "Organisation" },
+                    { text: "Organisation ID" },
+                    { text: "Companies House number" }
+                ],
+                rows: tableRows
+            }) }}
+
+        {% else %}
+            <p class="govuk-body">No results found.</p>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

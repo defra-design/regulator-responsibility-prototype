@@ -1,0 +1,86 @@
+{% extends "layouts/" + version + ".html" %}
+{% set EnvironmentAgency = "Environment Agency" %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkText = "Back to home" %}
+    {% set backLinkHref = "/" + version + "/regulator-index" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-xl">{{EnvironmentAgency}}</span>
+      <h1 class="govuk-heading-xl">Manage packaging data submissions</h1>
+      <p class="govuk-body-m">This list shows the current pending submissions and the actioned submissions for the last 6 months. To view older submissions <a href="#" class="govuk-link govuk-link--no-visited-state"> log in to Power BI</a>. </p>
+
+      {% include version ~ "/includes/packaging-data/filter.njk" %}
+
+      {# RESULTS SECTION #}
+      <div class="govuk-grid-row govuk-!-margin-top-6">
+        <div class="govuk-grid-column-full">
+
+          {# TABLE OF SUBMISSIONS #}
+          {% if submissions and submissions.length > 0 %}
+
+            {# Build table rows #}
+            {% set tableRows = [] %}
+            {% for submission in submissions %}
+              {% set row = [
+                { html: '<div class=""><a href="/' + version + '/packaging-data/packaging-data-details?id=' + (submission.refNumber or submission.orgId) + '" class="govuk-link govuk-link--no-visited-state">' + submission.orgName + '</a><br>' + submission.typeLabel + '</div>' },
+                { html: '<div class="">' + submission.orgId + '</div>' },
+                { html: '<div class="">' + submission.date + ' ' + submission.time + '</div>' },
+                { html: '<div class="">' + submission.SubmissionPeriod + '</div>' },
+                { html: '<strong class="govuk-tag govuk-tag--' + (submission.packagingStatusColour or submission.statusColour) + ' govuk-!-font-size-16">' + (submission.packagingStatus or submission.status) + '</strong>' }
+              ] %}
+              {% set _ = tableRows.push(row) %}
+            {% endfor %}
+
+            {# Set table caption based on filter status #}
+            {% if hasActiveFilters %}
+              {% set tableCaption = "Filtered packaging data submissions:" %}
+            {% else %}
+              {% set tableCaption = "Packaging data submissions:" %}
+            {% endif %}
+
+            {{ govukTable({
+              caption: tableCaption,
+              captionClasses: "govuk-table__caption--m",
+              firstCellIsHeader: false,
+              head: [
+                {
+                  text: "Organisation"
+                },
+                {
+                  text: "Organisation ID"
+                },
+                {
+                  text: "Submitted"
+                },
+                {
+                  text: "Submission period"
+                },
+                {
+                  text: "Status"
+                }
+              ],
+              rows: tableRows
+            }) }}
+
+          {% else %}
+
+            <p class="govuk-body">No submissions match your filters.</p>
+            <p class="govuk-body">
+              <a href="/{{ version }}/packaging-data/packaging-data-submissions" class="govuk-link">Clear filters</a> to see all submissions.
+            </p>
+
+          {% endif %}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+{% endblock %}
