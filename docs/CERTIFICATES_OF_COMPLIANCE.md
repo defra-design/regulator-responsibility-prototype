@@ -79,18 +79,27 @@ Glass is further subdivided into remelt and aggregate categories.
 
 ## Timeline and deadlines
 
+Recycling obligations for a given compliance year are based on packaging data from the **preceding** year. The CoC then certifies those obligations in the **following** year. This creates a three-year cycle, similar to corporation tax ([Regulation 41(2)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41)).
+
+### How the years relate
+
+| Year | Role | What happens |
+|---|---|---|
+| **Year Y-1** (data year) | Collect and report packaging data | Producer records packaging supplied. H1 data due 1 October (Y-1). H2 data due ~1 April (Y). |
+| **Year Y** (compliance year) | Meet recycling obligations | Obligations calculated as a percentage of Y-1 packaging data. Producer acquires PRNs/PERNs throughout Y. |
+| **Year Y+1** (certification year) | Certify compliance | Producer submits CoC by 31 January (Y+1) confirming whether Y obligations were met. |
+
+### Example: 2025 recycling obligations
+
 | Date | Event |
 |---|---|
-| 1 January | Start of compliance year |
-| January–December | Acquire PRNs/PERNs against material obligations throughout the year |
-| December (exception) | PRNs/PERNs for packaging waste received in December may be assigned to current or following year ([Regulation 40(4)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)) |
-| **31 January (following year)** | **Certificate of compliance submission deadline** |
-| Post-31 January | Certificate enters regulator task queue for review |
-| ~1 April (following year) | H2 packaging data reporting deadline for large producers |
-
-### Timing anomaly
-
-The certificate deadline (31 January) falls **before** the H2 packaging data reporting deadline (~1 April). This means a producer certifies their full-year obligation before formally submitting their full-year packaging data. See [open questions](#open-questions) below.
+| Jan–Dec 2024 | **Data year** — producer collects packaging data |
+| 1 Oct 2024 | H1 packaging data submission deadline (Jan–Jun 2024) |
+| ~1 Apr 2025 | H2 packaging data submission deadline (Jul–Dec 2024) |
+| Jan–Dec 2025 | **Compliance year** — obligations calculated from 2024 data. Acquire PRNs/PERNs throughout 2025 |
+| Dec 2025 | PRNs/PERNs for waste received in December can count toward 2025 or 2026 ([Regulation 40(4)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)) |
+| **31 Jan 2026** | **Certificate of compliance deadline** for 2025 obligations |
+| Post-31 Jan 2026 | Certificate enters regulator task queue for review |
 
 ---
 
