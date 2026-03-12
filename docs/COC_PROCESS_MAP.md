@@ -1,18 +1,10 @@
-# Certificate of compliance — process map
+# Certificate of compliance — user journeys
 
 End-to-end service design view of the certificate of compliance (CoC) process, covering both the producer journey and the regulator journey side by side.
 
-This map covers two parallel tracks: **large direct producers** submitting certificates under [Regulation 41](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41), and **compliance scheme operators** submitting statements of compliance under [Regulation 56](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56).
+This document covers two parallel tracks: **large direct producers** submitting certificates under [Regulation 41](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41), and **compliance scheme operators** submitting statements of compliance under [Regulation 56](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56).
 
 For full regulatory detail, see the [certificates of compliance reference](CERTIFICATES_OF_COMPLIANCE).
-
-**Terms used in this map:**
-- **Approved person** — a director or senior officer formally appointed to sign regulatory documents on behalf of the organisation
-- **PRN** — packaging waste recovery note, evidence of UK recycling
-- **PERN** — packaging waste export recovery note, evidence of recycling abroad
-- **Accredited reprocessor** — a facility licensed by the regulator to recycle packaging waste
-- **RPD** — Register for Packaging Data, the digital service producers use to register, report data, and submit certificates
-- **H1 / H2** — first half (January–June) and second half (July–December) reporting periods
 
 ---
 
@@ -74,7 +66,7 @@ High-level summary of the backstage work regulators must do to comply with pEPR 
 
 ---
 
-## Process map
+## User journeys
 
 ### Stage summary
 
