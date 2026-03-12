@@ -6,6 +6,21 @@ This document covers two parallel tracks: **large direct producers** submitting 
 
 For full regulatory detail, see the [certificates of compliance reference](CERTIFICATES_OF_COMPLIANCE).
 
+## Contents
+
+- [Annual timeline](#annual-timeline)
+- [Regulator work areas](#regulator-work-areas)
+- [User journeys](#user-journeys)
+  - [Stage 1: Report packaging data and acquire PRNs](#stage-1-report-packaging-data-and-acquire-prns)
+  - [Stage 2: Prepare and submit certificate by 31 January](#stage-2-prepare-and-submit-certificate-by-31-january-y1)
+  - [Stage 3: Review certificate and verify compliance](#stage-3-review-certificate-and-verify-compliance-post-31-january-y1)
+  - [Stage 4: Request and receive additional evidence](#stage-4-request-and-receive-additional-evidence)
+  - [Stage 5: Determine enforcement action](#stage-5-determine-enforcement-action)
+  - [Stage 6: Respond to non-submission](#stage-6-respond-to-non-submission)
+- [Scheme-specific differences](#scheme-specific-differences)
+- [What the regulator sees at each stage](#what-the-regulator-sees-at-each-stage)
+- [Known pain points in the current service](#known-pain-points-in-the-current-service)
+
 ---
 
 ## Annual timeline
