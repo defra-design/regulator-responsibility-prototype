@@ -17,6 +17,17 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 - `docs/MOJ_FRONTEND.md` — MoJ Frontend v8 component reference. Lists all available components, when to use MoJ over GDS equivalents, overlapping component comparison, and setup requirements. Prefer MoJ components for internal staff-facing patterns (sortable tables, filters, sub-navigation, identity bars, timelines). Check this before building custom components.
 - `docs/PRN_OBLIGATIONS.md` — PRN/PERN obligations under EPR. Covers recycling targets by material (2025–2027), obligation calculation formulas, waste disposal fee rates, key dates/deadlines, compliance scheme responsibilities, and obligation status tracking. Use when building PRN dashboards, obligation tracking features, or compliance views.
 - `docs/CERTIFICATES_OF_COMPLIANCE.md` — Certificate of compliance (CoC) and statement of compliance reference. Covers the statutory basis (Regs 41 and 56), who needs one, what it certifies, recycling targets, the regulator review process, data needed, enforcement consequences, and open questions. Use when building CoC review workflows, obligation verification features, or annual compliance cycle views.
+- `docs/COC_PROCESS_MAP.md` — End-to-end process map for certificate of compliance, covering both producer and regulator journeys. Includes regulator work areas, stage-by-stage detail, scheme differences, data needs per task, and known pain points.
+- `docs/notebooklm/epr-regs.md` — EPR regulations reference exported from NotebookLM. Use for any questions about the EPR scheme, regulations, or how the scheme operates.
+- `docs/notebooklm/gov-guidance.md` — Government guidance on EPR exported from NotebookLM. Use for scheme operation details, policy intent, and how guidance applies in practice.
+- `docs/notebooklm/q-and-a.md` — EPR Q&A reference exported from NotebookLM. Use for common questions about how the EPR scheme works, edge cases, and interpretations.
+
+**Key domain timing (pEPR annual cycle):**
+The annual cycle spans three years. Recycling obligations for a compliance year are based on packaging data from the **preceding** year, and certified in the **following** year:
+- **Year Y-1 (data year):** Producer collects and reports packaging data. H1 due 1 Oct (Y-1), H2 due ~1 Apr (Y).
+- **Year Y (compliance year):** Obligations calculated from full-year Y-1 data only after both H1 and H2 submissions are accepted (shows "no data" until then, ~May). Producer acquires PRNs/PERNs during Y.
+- **Year Y+1 (certification):** Producer submits CoC by 31 Jan (Y+1) certifying whether Y obligations were met (Reg 41(2)).
+Example: 2025 obligations are based on 2024 packaging data, and certified by 31 January 2026.
 
 ---
 
