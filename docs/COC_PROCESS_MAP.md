@@ -40,20 +40,34 @@ Note: The CoC deadline (31 January) falls before the H2 packaging data deadline 
 
 ---
 
-## Stage summary
+## Regulator work areas
 
-| # | Stage | When it starts | What happens |
-|---|-------|----------------|--------------|
-| 1 | Report packaging data and acquire PRNs | January–December cycle begins | Producers report packaging data and acquire PRNs/PERNs each half-year. Regulators review submissions and monitor PRN acquisition progress across all producers. |
-| 2 | Prepare and submit certificate by 31 January | January, ahead of 31 January deadline | Producers compile full-year data, calculate obligations per material, verify PRN/PERN evidence, and have approved person sign certificate. Certificate submitted to regulator. |
-| 3 | Review certificate and verify compliance | Certificate or statement received in RPD | Caseworker verifies obligation calculation, PRN/PERN evidence, and approved person status. Decision: accept, query for more information, or reject. |
-| 4 | Request and receive additional evidence | Regulator sends query to producer | Producer responds with additional evidence or corrected data. If response insufficient, case escalates to enforcement. |
-| 5 | Determine enforcement action | Certificate rejected or obligation not met | Regulator determines enforcement route: compliance notice, fixed or variable penalty, enforcement undertaking, or criminal prosecution. |
-| 6 | Respond to non-submission | 31 January deadline passes with no submission | Regulator identifies non-submission and contacts producer. If late submission received, it enters review (stage 3). If no submission, case escalates to enforcement. |
+High-level summary of the backstage work regulators must do to comply with pEPR regulations across the certificate of compliance cycle. These follow the annual timeline: monitoring throughout the year, a review spike after 31 January, then enforcement as needed.
+
+| # | Work area | What it involves |
+|---|-----------|------------------|
+| 1 | Monitor obligation progress | Track PRN/PERN progress across all producers, identify those at risk of non-compliance using dashboards and risk data |
+| 2 | Engage with at-risk producers | Contact producers at risk before 31 January, manage correspondence, and record commitments |
+| 3 | Review and verify certificates | Receive certificates/statements, verify obligation calculations, check PRN/PERN evidence per material, confirm approved person status, and review compliance history |
+| 4 | Manage queries and resubmissions | Request additional evidence or corrected data, chase responses, re-check against requirements, and escalate if insufficient |
+| 5 | Respond to missing submissions | Identify producers with no submission by 31 January, contact them, process late submissions or escalate to enforcement |
+| 6 | Choose and apply enforcement action | Select enforcement route (compliance notice, monetary penalty, enforcement undertaking, or prosecution) and record the decision with a full audit trail |
+| 7 | Record and report *(cross-cutting)* | Keep an audit trail linking each decision to supporting data, update organisation compliance status, and share review progress with the team |
 
 ---
 
 ## Process map
+
+### Stage summary
+
+| # | Stage | When it starts | What happens |
+|---|-------|----------------|--------------|
+| 1 | [Report packaging data and acquire PRNs](#stage-1-report-packaging-data-and-acquire-prns-januarydecember) | January–December cycle begins | Producers report packaging data and acquire PRNs/PERNs each half-year. Regulators review submissions and monitor PRN acquisition progress across all producers. |
+| 2 | [Prepare and submit certificate by 31 January](#stage-2-prepare-and-submit-certificate-by-31-january) | January, ahead of 31 January deadline | Producers compile full-year data, calculate obligations per material, verify PRN/PERN evidence, and have approved person sign certificate. Certificate submitted to regulator. |
+| 3 | [Review certificate and verify compliance](#stage-3-review-certificate-and-verify-compliance-post-31-january) | Certificate or statement received in RPD | Caseworker verifies obligation calculation, PRN/PERN evidence, and approved person status. Decision: accept, query for more information, or reject. |
+| 4 | [Request and receive additional evidence](#stage-4-request-and-receive-additional-evidence) | Regulator sends query to producer | Producer responds with additional evidence or corrected data. If response insufficient, case escalates to enforcement. |
+| 5 | [Determine enforcement action](#stage-5-determine-enforcement-action) | Certificate rejected or obligation not met | Regulator determines enforcement route: compliance notice, fixed or variable penalty, enforcement undertaking, or criminal prosecution. |
+| 6 | [Respond to non-submission](#stage-6-respond-to-non-submission) | 31 January deadline passes with no submission | Regulator identifies non-submission and contacts producer. If late submission received, it enters review (stage 3). If no submission, case escalates to enforcement. |
 
 ### Stage 1: Report packaging data and acquire PRNs (January–December)
 
