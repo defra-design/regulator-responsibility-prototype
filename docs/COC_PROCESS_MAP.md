@@ -49,7 +49,7 @@ gantt
     CoC deadline (31 Jan 2027)             :milestone, crit, 2027-01-31, 0d
 
     section Regulator activity
-    Review packaging data and calculate obligations :active, review, 2025-10-01, 2026-05-01
+    Review packaging data and calculate obligations :active, review, 2026-04-01, 2026-05-01
     Monitor PRN progress and outreach      :active, monitor, 2026-05-01, 2027-01-31
     Review certificates                    :review-coc, 2027-02-01, 2027-04-30
 ```
