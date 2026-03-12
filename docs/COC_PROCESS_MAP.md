@@ -20,34 +20,38 @@ For full regulatory detail, see the [certificates of compliance reference](CERTI
 
 Recycling obligations for a given year are based on packaging data from the **preceding** year. The CoC then certifies those obligations in the **following** year. This creates a three-year cycle ([Regulation 41(2)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41)).
 
-**Example: 2025 recycling obligations**
-- **2024 (data year):** Producer collects and reports packaging data
-- **2025 (compliance year):** Obligations calculated from 2024 data. Producer acquires PRNs/PERNs throughout 2025 to meet them
-- **31 January 2026:** Producer submits CoC certifying whether 2025 obligations were met
+**Example: 2026 recycling obligations (based on 2025 packaging data)**
+- **2025 (data year):** Producer collects and reports packaging data (H1 and H2)
+- **~May 2026:** Obligations calculated and published once both H1 and H2 data have been submitted and accepted. Until then, the system shows "no data"
+- **2026 (compliance year):** Producer acquires PRNs/PERNs to meet obligations calculated from full-year 2025 data
+- **31 January 2027:** Producer submits CoC certifying whether 2026 obligations were met
 
 ```mermaid
 gantt
-    title Certificate of compliance — annual cycle (example: 2025 obligations)
+    title Certificate of compliance — annual cycle (example: 2026 obligations, based on 2025 data)
     dateFormat YYYY-MM-DD
     axisFormat %b %Y
 
-    section Data year (2024)
-    H1 packaging period (Jan–Jun)          :h1, 2024-01-01, 2024-06-30
-    H2 packaging period (Jul–Dec)          :h2, 2024-07-01, 2024-12-31
-    H1 data submission (1 Oct 2024)        :milestone, 2024-10-01, 0d
-    H2 data submission (~1 Apr 2025)       :milestone, 2025-04-01, 0d
+    section Data year (2025)
+    H1 packaging period (Jan–Jun)          :h1, 2025-01-01, 2025-06-30
+    H2 packaging period (Jul–Dec)          :h2, 2025-07-01, 2025-12-31
+    H1 data submission (1 Oct 2025)        :milestone, 2025-10-01, 0d
+    H2 data submission (~1 Apr 2026)       :milestone, 2026-04-01, 0d
 
-    section Compliance year (2025)
-    Acquire PRNs/PERNs against 2024 data   :prn, 2025-01-01, 2025-12-31
+    section Obligation calculation
+    No data — awaiting full year submission :done, nodata, 2025-10-01, 2026-04-30
+    Obligations calculated (full year 2025) :milestone, 2026-05-01, 0d
 
-    section Certification (2026)
-    CoC deadline (31 Jan 2026)             :milestone, crit, 2026-01-31, 0d
+    section Compliance year (2026)
+    Acquire PRNs/PERNs (full year 2025 obligation) :prn, 2026-05-01, 2026-12-31
+
+    section Certification (2027)
+    CoC deadline (31 Jan 2027)             :milestone, crit, 2027-01-31, 0d
 
     section Regulator activity
-    Review 2024 packaging data submissions :active, review-data, 2024-10-01, 2025-04-30
-    Monitor PRN acquisition progress       :active, monitor, 2025-01-01, 2025-12-31
-    Proactive outreach to at-risk producers :outreach, 2025-10-01, 2026-01-31
-    Review 2025 certificates               :review-coc, 2026-02-01, 2026-04-30
+    Review packaging data and calculate obligations :active, review, 2025-10-01, 2026-05-01
+    Monitor PRN progress and outreach      :active, monitor, 2026-05-01, 2027-01-31
+    Review certificates                    :review-coc, 2027-02-01, 2027-04-30
 ```
 
 **December PRN/PERN flexibility:** PRNs/PERNs for packaging waste received by a reprocessor or exporter in December can be assigned to either the current or following compliance year ([Regulation 40(4)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)). Evidence issued for any other month can only count toward that year.
@@ -99,11 +103,14 @@ Data year (Y-1):
 1.3  Submit H2 packaging data (Jul–Dec)
      by ~1 April of the following year
 
-Compliance year (Y):
-1.4  Obligations calculated from Y-1 packaging data
+Obligation calculation (~May, Year Y):
+1.4  Both H1 and H2 data submitted and accepted
+     → System calculates obligations from full-year Y-1 data
      (tonnage × Schedule 5 recycling target per material)
-     ↓
-1.5  Acquire PRNs/PERNs throughout the compliance year
+     → Until this point, obligation status shows "no data"
+
+Compliance year (Y):
+1.5  Acquire PRNs/PERNs to meet calculated obligations
      against material-specific recycling targets
      ↓
 1.6  Monitor own obligation progress per material

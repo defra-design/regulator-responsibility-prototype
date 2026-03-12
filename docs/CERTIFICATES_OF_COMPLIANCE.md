@@ -86,20 +86,22 @@ Recycling obligations for a given compliance year are based on packaging data fr
 | Year | Role | What happens |
 |---|---|---|
 | **Year Y-1** (data year) | Collect and report packaging data | Producer records packaging supplied. H1 data due 1 October (Y-1). H2 data due ~1 April (Y). |
-| **Year Y** (compliance year) | Meet recycling obligations | Obligations calculated as a percentage of Y-1 packaging data. Producer acquires PRNs/PERNs throughout Y. |
+| **Year Y** (compliance year) | Meet recycling obligations | Obligations calculated from **full-year** Y-1 data once both H1 and H2 have been submitted and accepted (system shows "no data" until then). Producer acquires PRNs/PERNs during Y to meet obligations. |
 | **Year Y+1** (certification year) | Certify compliance | Producer submits CoC by 31 January (Y+1) confirming whether Y obligations were met. |
 
-### Example: 2025 recycling obligations
+### Example: 2026 recycling obligations (based on 2025 packaging data)
 
 | Date | Event |
 |---|---|
-| Jan–Dec 2024 | **Data year** — producer collects packaging data |
-| 1 Oct 2024 | H1 packaging data submission deadline (Jan–Jun 2024) |
-| ~1 Apr 2025 | H2 packaging data submission deadline (Jul–Dec 2024) |
-| Jan–Dec 2025 | **Compliance year** — obligations calculated from 2024 data. Acquire PRNs/PERNs throughout 2025 |
-| Dec 2025 | PRNs/PERNs for waste received in December can count toward 2025 or 2026 ([Regulation 40(4)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)) |
-| **31 Jan 2026** | **Certificate of compliance deadline** for 2025 obligations |
-| Post-31 Jan 2026 | Certificate enters regulator task queue for review |
+| Jan–Jun 2025 | **Data year H1** — producer collects packaging data |
+| Jul–Dec 2025 | **Data year H2** — producer collects packaging data |
+| 1 Oct 2025 | H1 packaging data submission deadline (Jan–Jun 2025) |
+| ~1 Apr 2026 | H2 packaging data submission deadline (Jul–Dec 2025) |
+| ~May 2026 | Obligations calculated and published once both H1 and H2 2025 data accepted. Shows "no data" until then |
+| ~May–Dec 2026 | **Compliance year** — acquire PRNs/PERNs to meet obligations based on full-year 2025 data |
+| Dec 2026 | PRNs/PERNs for waste received in December can count toward 2026 or 2027 ([Regulation 40(4)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)) |
+| **31 Jan 2027** | **Certificate of compliance deadline** for 2026 obligations |
+| Post-31 Jan 2027 | Certificate enters regulator task queue for review |
 
 ---
 
