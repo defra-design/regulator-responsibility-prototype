@@ -2,6 +2,8 @@
 
 End-to-end service design view of the certificate of compliance (CoC) process, covering both the producer journey and the regulator journey side by side.
 
+**These journeys document the existing process** as it operates today, based on the current regulations, the live RPD service, and research with regulator teams. They are not proposed or aspirational workflows. Where current tooling falls short, this is captured in [known pain points](#known-pain-points-in-the-current-service) rather than embedded as assumed improvements in the journey steps.
+
 This document covers two parallel tracks: **large direct producers** submitting certificates under [Regulation 41](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41), and **compliance scheme operators** submitting statements of compliance under [Regulation 56](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56).
 
 For full regulatory detail, see the [certificates of compliance reference](CERTIFICATES_OF_COMPLIANCE).
