@@ -542,51 +542,225 @@ router.use(function (req, res, next) {
 // ============================================
 
 /**
+ * Documentation folders — group related docs under a single card on the index page.
+ *
+ * Each folder has:
+ *   slug: URL path segment (used in /docs/folder/:slug)
+ *   title: Display name on the index page
+ *   description: Short summary shown on the folder card
+ *   prefix: Filename prefix to auto-match (e.g., 'COC_' matches all COC_*.md files)
+ *   files: (optional) Additional filenames to include that don't match the prefix
+ */
+const docFolders = [
+  {
+    slug: 'certificates-of-compliance',
+    title: 'Certificates of compliance',
+    description: 'Research findings, requirements, prototyping brief, process maps, and regulatory reference for the CoC feature.',
+    prefix: 'COC_'
+  },
+  {
+    slug: 'caseworking',
+    title: 'Caseworking',
+    description: 'Research, data audits, user journeys, roadmap, and feature gap analysis for the caseworking prototype.',
+    prefix: 'CW_'
+  }
+];
+
+/**
+ * Resolve folder file lists dynamically by scanning docs/ for prefix matches.
+ * Runs once at startup and on each request (to pick up new files without restart).
+ */
+function resolveFolderFiles(docsDir) {
+  const allFiles = fs.readdirSync(docsDir).filter(f => f.endsWith('.md'));
+  docFolders.forEach(folder => {
+    const matched = allFiles
+      .filter(f => folder.prefix && f.startsWith(folder.prefix))
+      .map(f => f.replace('.md', ''));
+    const extra = (folder.files || []).filter(f => !matched.includes(f));
+    folder._resolvedFiles = [...matched, ...extra];
+  });
+}
+
+// Build the set of foldered files for exclusion from the ungrouped list
+function getFolderedFiles() {
+  const set = new Set();
+  docFolders.forEach(folder => {
+    (folder._resolvedFiles || []).forEach(f => set.add(f));
+  });
+  return set;
+}
+
+/**
+ * Helper: extract metadata from a markdown file
+ */
+function extractDocMeta(filePath, filename) {
+  const content = fs.readFileSync(filePath, 'utf8');
+  const titleMatch = content.match(/^#\s+(.+)$/m);
+  const title = titleMatch ? titleMatch[1] : filename.replace(/_/g, ' ').replace(/-/g, ' ');
+  const descriptionMatch = content.match(/^#\s+.+$\n\n(.+?)(?:\n\n|$)/m);
+  const description = descriptionMatch ? descriptionMatch[1].substring(0, 200) : null;
+  const stats = fs.statSync(filePath);
+  return { filename, title, description, lastModified: stats.mtime };
+}
+
+/**
  * Route to display documentation index page
- * 
- * Lists all available markdown documentation files in the docs/ folder
- * so users can browse and select which documentation to read.
- * 
+ *
+ * Shows doc folders first, then ungrouped files below.
+ *
  * Route: GET /docs
  */
 router.get('/docs', function (req, res) {
   try {
     const docsDir = path.join(__dirname, '..', 'docs');
     const files = fs.readdirSync(docsDir);
-    
-    // Filter for markdown files and extract metadata
+
+    // Resolve folder file lists from prefixes (picks up new files each request)
+    resolveFolderFiles(docsDir);
+    const folderedFiles = getFolderedFiles();
+
+    // Build folder cards with doc count and most recent modified date
+    const folders = docFolders.map(folder => {
+      let docCount = 0;
+      let latestModified = new Date(0);
+      folder._resolvedFiles.forEach(f => {
+        const filePath = path.join(docsDir, f + '.md');
+        if (fs.existsSync(filePath)) {
+          docCount++;
+          const stats = fs.statSync(filePath);
+          if (stats.mtime > latestModified) latestModified = stats.mtime;
+        }
+      });
+      return {
+        slug: folder.slug,
+        title: folder.title,
+        description: folder.description,
+        docCount: docCount,
+        lastModified: latestModified
+      };
+    });
+
+    // Filter for ungrouped markdown files
     const docs = files
       .filter(file => file.endsWith('.md'))
+      .filter(file => !folderedFiles.has(file.replace('.md', '')))
       .map(file => {
         const filename = file.replace('.md', '');
         const filePath = path.join(docsDir, file);
-        const content = fs.readFileSync(filePath, 'utf8');
-        
-        // Extract title from first H1
-        const titleMatch = content.match(/^#\s+(.+)$/m);
-        const title = titleMatch ? titleMatch[1] : filename.replace(/_/g, ' ').replace(/-/g, ' ');
-        
-        // Extract description from first paragraph after title
-        const descriptionMatch = content.match(/^#\s+.+$\n\n(.+?)(?:\n\n|$)/m);
-        const description = descriptionMatch ? descriptionMatch[1].substring(0, 200) : null;
-        
-        // Get file stats for last modified
-        const stats = fs.statSync(filePath);
-        
-        return {
-          filename: filename,
-          title: title,
-          description: description,
-          lastModified: stats.mtime
-        };
+        return extractDocMeta(filePath, filename);
       })
-      .sort((a, b) => b.lastModified - a.lastModified); // Sort by most recent first
-    
+      .sort((a, b) => b.lastModified - a.lastModified);
+
     res.render('docs-index', {
+      folders: folders,
       docs: docs
     });
   } catch (err) {
     console.error('Error loading documentation index:', err);
+    res.status(500).render('error', {
+      error: 'Error loading documentation',
+      message: err.message
+    });
+  }
+});
+
+/**
+ * Route to display a documentation folder listing
+ *
+ * Shows all docs belonging to a folder, with back link to /docs.
+ *
+ * Route: GET /docs/folder/:slug
+ */
+router.get('/docs/folder/:slug', function (req, res) {
+  try {
+    const folder = docFolders.find(f => f.slug === req.params.slug);
+    if (!folder) {
+      return res.status(404).render('error', {
+        error: 'Folder not found',
+        message: 'The documentation folder could not be found.'
+      });
+    }
+
+    const docsDir = path.join(__dirname, '..', 'docs');
+    resolveFolderFiles(docsDir);
+    const docs = folder._resolvedFiles
+      .filter(f => fs.existsSync(path.join(docsDir, f + '.md')))
+      .map(f => {
+        const filePath = path.join(docsDir, f + '.md');
+        const meta = extractDocMeta(filePath, f);
+        // For files in subfolders, the link needs the subfolder prefix
+        meta.href = f.includes('/') ? '/docs/folder/' + folder.slug + '/' + f.split('/').pop() : '/docs/' + f;
+        return meta;
+      })
+      .sort((a, b) => b.lastModified - a.lastModified);
+
+    res.render('docs-folder', {
+      folder: folder,
+      docs: docs
+    });
+  } catch (err) {
+    console.error('Error loading documentation folder:', err);
+    res.status(500).render('error', {
+      error: 'Error loading documentation',
+      message: err.message
+    });
+  }
+});
+
+/**
+ * Route to display a doc from within a folder's subfolder
+ *
+ * Handles files that live in subdirectories (e.g., coc_docs/atos_ur_doc.md)
+ * and renders them with a back link to the folder listing.
+ *
+ * Route: GET /docs/folder/:slug/:filename
+ */
+router.get('/docs/folder/:slug/:filename', function (req, res) {
+  try {
+    const folder = docFolders.find(f => f.slug === req.params.slug);
+    const filename = req.params.filename;
+
+    if (!folder || !/^[a-zA-Z0-9_-]+$/.test(filename)) {
+      return res.status(400).send('Invalid request');
+    }
+
+    // Find the matching file in the folder's file list (check subfolder paths)
+    resolveFolderFiles(path.join(__dirname, '..', 'docs'));
+    const matchingFile = folder._resolvedFiles.find(f => {
+      const basename = f.includes('/') ? f.split('/').pop() : f;
+      return basename === filename;
+    });
+
+    if (!matchingFile) {
+      return res.status(404).render('error', {
+        error: 'Documentation not found',
+        message: 'The documentation file could not be found in this folder.'
+      });
+    }
+
+    const docsDir = path.join(__dirname, '..', 'docs');
+    const docsPath = path.join(docsDir, matchingFile + '.md');
+
+    if (!fs.existsSync(docsPath)) {
+      return res.status(404).render('error', {
+        error: 'Documentation not found',
+        message: 'The documentation file could not be found.'
+      });
+    }
+
+    const markdown = fs.readFileSync(docsPath, 'utf8');
+    const html = marked.parse(markdown);
+    const titleMatch = markdown.match(/^#\s+(.+)$/m);
+    const title = titleMatch ? titleMatch[1] : filename.replace(/_/g, ' ').replace(/-/g, ' ');
+
+    res.render('docs', {
+      title: title,
+      content: html,
+      backLink: '/docs/folder/' + folder.slug,
+      backLinkText: folder.title
+    });
+  } catch (err) {
+    console.error('Error rendering documentation:', err);
     res.status(500).render('error', {
       error: 'Error loading documentation',
       message: err.message

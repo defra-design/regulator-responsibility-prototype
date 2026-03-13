@@ -1,0 +1,45 @@
+{% extends "layouts/main.html" %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+      tag: {
+      html: "Documentation",
+      classes: 'govuk-tag--blue'
+  },
+  text: 'Documentation for the prototype.'
+  }) }}
+
+  {{ govukBackLink({
+    text: "Back to all documentation",
+    href: "/docs"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-xl">{{ folder.title }}</h1>
+
+      {% if folder.description %}
+        <p class="govuk-body-l">{{ folder.description }}</p>
+      {% endif %}
+
+      <div class="govuk-!-margin-top-6">
+        <ul class="govuk-list docs-list">
+          {% for doc in docs %}
+            <li class="docs-list__item govuk-!-margin-bottom-3">
+              <h2 class="govuk-heading-m govuk-!-margin-top-0 govuk-!-margin-bottom-3">
+                <a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">
+                  {{ doc.title }}
+                </a>
+              </h2>
+              {% if doc.description %}
+                <p class="govuk-body govuk-!-margin-bottom-3">{{ doc.description }}{% if doc.description | length >= 200 %}...{% endif %}</p>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+{% endblock %}

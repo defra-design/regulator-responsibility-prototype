@@ -1,4 +1,4 @@
-# Architecture overview and general guidance
+# Prototype guidance
 
 This document explains the structure of this GOV.UK prototype and where to add different types of code.
 

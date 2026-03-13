@@ -1,4 +1,4 @@
-# Certificate of compliance — user journeys
+# CoC - User journeys
 
 End-to-end service design view of the certificate of compliance (CoC) process, covering both the producer journey and the regulator journey side by side.
 
@@ -6,7 +6,7 @@ End-to-end service design view of the certificate of compliance (CoC) process, c
 
 This document covers two parallel tracks: **large direct producers** submitting certificates under [Regulation 41](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41), and **compliance scheme operators** submitting statements of compliance under [Regulation 56](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56).
 
-For full regulatory detail, see the [certificates of compliance reference](CERTIFICATES_OF_COMPLIANCE).
+For full regulatory detail, see the [certificates of compliance reference](COC_OVERVIEW).
 
 ## Contents
 

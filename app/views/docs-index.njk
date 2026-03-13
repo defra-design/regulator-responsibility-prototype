@@ -4,7 +4,7 @@
   {{ govukPhaseBanner({
       tag: {
       html: "Documentation",
-      classes: 'govuk-tag--blue' 
+      classes: 'govuk-tag--blue'
   },
   text: 'Documentation for the prototype.'
   }) }}
@@ -14,8 +14,29 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-xl">Documentation</h1>
-      
-    
+
+      {% if folders and folders.length %}
+        <div class="govuk-!-margin-top-6">
+          {% for folder in folders %}
+            <a href="/docs/folder/{{ folder.slug }}" class="docs-folder govuk-!-margin-bottom-4">
+              <div class="docs-folder__icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/>
+                </svg>
+              </div>
+              <div class="docs-folder__content">
+                <h2 class="govuk-heading-m govuk-!-margin-bottom-1">{{ folder.title }}</h2>
+                {% if folder.description %}
+                  <p class="govuk-body govuk-!-margin-bottom-1">{{ folder.description }}</p>
+                {% endif %}
+                <p class="govuk-body-s docs-folder__meta">{{ folder.docCount }} document{{ 's' if folder.docCount != 1 }}</p>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if docs and docs.length %}
         <div class="govuk-!-margin-top-6">
           <ul class="govuk-list docs-list">
             {% for doc in docs %}
@@ -32,7 +53,8 @@
             {% endfor %}
           </ul>
         </div>
-      
+      {% endif %}
+
       <div class="govuk-!-margin-top-6">
         {{ govukButton({
           text: "Back to prototype",
@@ -43,4 +65,3 @@
     </div>
   </div>
 {% endblock %}
-

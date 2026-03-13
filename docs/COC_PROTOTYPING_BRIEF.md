@@ -1,8 +1,8 @@
-# Certificate of compliance — prototyping brief
+# CoC - Prototyping brief
 
 What we're going to build and test in the prototype. This document translates research findings and requirements into actionable design direction — principles, scope decisions, and themed feature areas.
 
-Related documents: [Research findings](COC_RESEARCH_FINDINGS), [Requirements](COC_REQUIREMENTS), [Process map](COC_PROCESS_MAP), [Regulatory reference](CERTIFICATES_OF_COMPLIANCE).
+Related documents: [Research findings](COC_RESEARCH_FINDINGS), [Requirements](COC_REQUIREMENTS), [Process map](COC_PROCESS_MAP), [Regulatory reference](COC_OVERVIEW).
 
 ---
 

@@ -1,3 +1,53 @@
+// Documentation folder cards
+.docs-folder {
+  display: flex;
+  align-items: flex-start;
+  gap: govuk-spacing(4);
+  padding: govuk-spacing(4);
+  border: 2px solid govuk-colour("blue");
+  border-left: 8px solid govuk-colour("blue");
+  background-color: #f0f4f9;
+  text-decoration: none;
+  color: inherit;
+
+  &:hover {
+    background-color: #e2eaf3;
+    border-color: govuk-colour("black");
+  }
+
+  &:focus {
+    @include govuk-focused-text;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    color: govuk-colour("blue");
+    margin-top: 2px;
+  }
+
+  &:hover &__icon {
+    color: govuk-colour("black");
+  }
+
+  &__content {
+    flex-grow: 1;
+
+    h2 {
+      color: $govuk-link-colour;
+    }
+  }
+
+  &:hover &__content h2 {
+    color: $govuk-link-hover-colour;
+    text-decoration: underline;
+  }
+
+  &__meta {
+    color: $govuk-secondary-text-colour;
+    margin-bottom: 0;
+  }
+}
+
 // Documentation index page styles
 .docs-list {
     &__item {
@@ -5,7 +55,7 @@
       padding: govuk-spacing(4);
       background-color: govuk-colour("light-grey");
       margin-bottom: govuk-spacing(4);
-      
+
       &:last-child {
         margin-bottom: 0;
       }

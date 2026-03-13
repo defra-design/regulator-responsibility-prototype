@@ -19,7 +19,11 @@
 
       <div class="govuk-!-margin-top-6">
         <p class="govuk-body">
-          <a href="/docs" class="govuk-link">← Back to documentation index</a>
+          {% if backLink %}
+            <a href="{{ backLink }}" class="govuk-link">← Back to {{ backLinkText or 'folder' }}</a>
+          {% else %}
+            <a href="/docs" class="govuk-link">← Back to documentation index</a>
+          {% endif %}
         </p>
       </div>
     </div>
