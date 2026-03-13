@@ -2,6 +2,12 @@
 
 > **This is a document exploring how we could deliver caseworking capabilities - it is not an approved roadmap. NOT FOR OFFICIAL USE**
 
+---
+
+## Summary
+
+This roadmap is based on [pain points reported by regulator teams](REGULATOR_TEAMS) and the [grey IT feature gaps](GREY_IT_FEATURE_GAPS) they have built to work around them.
+
 This system replaces the spreadsheets and workarounds that Environment Agency (EA) and Northern Ireland Environment Agency (NIEA) staff use to manage extended producer responsibility (EPR) casework. Both regulators are equal users from the start — EA operates team-based task queues across 8+ specialist teams, NIEA is a smaller regulator where caseworkers own individual producers.
 
 The service supports two fundamentally different kinds of regulatory work:
@@ -11,9 +17,6 @@ The service supports two fundamentally different kinds of regulatory work:
 
 The roadmap delivers known value for transactional teams first ([Enrolments](REGULATOR_TEAMS#enrolments), [Direct Producers](REGULATOR_TEAMS#direct-registrants-team), [Schemes](REGULATOR_TEAMS#schemes-team)), while running parallel research into investigative teams. Each milestone widens scope only when the previous one is validated.
 
----
-
-## Summary
 
 | Milestone | What it delivers | Teams affected | Grey IT replaced | Key pain points addressed |
 |-----------|-----------------|----------------|------------------|--------------------------|
