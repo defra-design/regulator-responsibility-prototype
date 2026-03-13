@@ -1,6 +1,6 @@
-# [DETAILED] Caseworking tool roadmap
+# [WIP] Caseworking tool roadmap - full version
 
-> **This is a product roadmap, not a technical specification.** It describes what users need, in what order, and why — not how to build it. Technical architecture, platform choices, and delivery estimates are out of scope here — they follow once priorities are agreed and validated. The milestones are sequenced around user outcomes and validated assumptions, not delivery timelines.
+> **This is a document exploring how we could deliver caseworking capabilities - it is not an approved roadmap. Do not use.** It describes what users need, in what order, and why — not how to build it. Technical architecture, platform choices, and delivery estimates are out of scope here — they follow once priorities are agreed and validated. The milestones are sequenced around user outcomes and validated assumptions, not delivery timelines.
 
 For a scannable summary, see the [executive roadmap](ROADMAP_EXECUTIVE). Research questions and methods are in the [research plan](RESEARCH_PLAN). Risks and mitigations are in the [risk register](RISK_REGISTER).
 
@@ -18,17 +18,6 @@ For a scannable summary, see the [executive roadmap](ROADMAP_EXECUTIVE). Researc
 | 5a | Drop-off detection, free rider identification, outreach tracking | Drop-offs and Free Riders, Compliance | F7, F9 |
 | 5b | Risk profiling, audit management, enforcement case management, public register reporting | Data and Risk Profiling, Audits, Civil Sanctions and Enforcement | F9, F10, F11 |
 | 6 | Single system — full lifecycle visibility, cross-team collaboration, grey IT decommissioning | All teams | All remaining |
-
----
-
-## Principles
-
-1. **Deliver known value first, research unknowns in parallel.**
-2. **Measure outcomes, not throughput.** Better decisions matter more than faster processing.
-3. **Support decisions, don't automate them.** The regulator always decides.
-4. **Two work modes need different design approaches.** Build the bridge patterns (M3) that connect them.
-5. **Every action is auditable.** Enforcement decisions must hold up in court. Enforcement-grade evidence standards (audit trail design, chain of custody) should inform architecture from M0.
-6. **Start with one team, widen with evidence.** Don't scale without validation.
 
 ---
 
@@ -55,17 +44,6 @@ The Environment Agency (EA) and Northern Ireland Environment Agency (NIEA) both 
 | Caseworker model | Team-level task queues across specialist teams | Individual caseworkers owning their producers, with personal spreadsheets and views |
 
 Where features differ between EA and NIEA, each milestone states what EA gets, what NIEA gets, and whether the design approach is progressive disclosure (hide what NIEA does not need) or separate views.
-
-| Milestone | Question |
-|-----------|----------|
-| 0 | Can caseworkers see what's allocated to them and action tasks without the allocation spreadsheet? |
-| 1 | Can person checks be automated so caseworkers stop cross-referencing manually, and can team leads plan resources around submission periods? |
-| 2 | Can the allocation and task management patterns scale to all three transactional teams? |
-| 3 | Can caseworkers view and validate submission data in the service instead of downloading CSVs? |
-| 4 | Can the tool give regulators a complete view of each organisation and help teams identify issues before they escalate? |
-| 5a | Can the tool support detection and outreach for non-compliant producers? |
-| 5b | Can the tool support audits, risk profiling, and enforcement case management? |
-| 6 | Is this the single system for all regulator teams, replacing all grey IT? |
 
 ---
 

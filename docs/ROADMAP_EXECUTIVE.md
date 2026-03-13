@@ -1,4 +1,4 @@
-# [HIGH LEVEL] Caseworking tool roadmap
+# [WIP][HIGH LEVEL] Caseworking tool roadmap
 
 This tool replaces the spreadsheets and workarounds that Environment Agency (EA) and Northern Ireland Environment Agency (NIEA) staff use to manage extended producer responsibility (EPR) casework. It gives caseworkers, team leads, and compliance officers one place to allocate work, review submissions, track compliance, and build enforcement cases. The roadmap starts with the teams that process submissions day to day (Enrolments, Direct Producers, Schemes), runs research with investigative teams in parallel, and widens scope as each milestone proves its value.
 
