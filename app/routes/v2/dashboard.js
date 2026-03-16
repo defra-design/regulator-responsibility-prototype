@@ -20,6 +20,7 @@ const notesData = require('../../data/notes.json')
 const { getCompanyProfile, getCompanyOfficers } = require('../../lib/companies-house')
 const { validateSubmission } = require('../../lib/person-validator')
 const { getObligationSummary, getOrgObligationsList, filterPrnOrgsForTeam } = require('../../lib/prn-obligations')
+const teamConfig = require('../../data/team-config.json')
 
 /**
  * Build a composite key for a task (ref:taskType:personId).
@@ -254,6 +255,20 @@ function registerDashboardRoutes (router) {
       delete req.session.data['v2-unassign-success']
     }
 
+    // Read and clear PRN assign success banner
+    var prnAssignBanner = req.session.data['v2-prn-assign-success'] || false
+    delete req.session.data['v2-prn-assign-success']
+    var prnDistributeBanner = req.session.data['v2-prn-distribute-success'] || false
+    var prnDistributeCount = req.session.data['v2-prn-distribute-count'] || 0
+    delete req.session.data['v2-prn-distribute-success']
+    delete req.session.data['v2-prn-distribute-count']
+
+    // Get team members for PRN assign dropdown (team lead only, non-enrolment)
+    var prnTeamMembers = []
+    if (currentUser && currentUser.role === 'team-lead' && currentUser.team !== 'enrolment') {
+      prnTeamMembers = (teamConfig.teams[currentUser.team] && teamConfig.teams[currentUser.team].members && teamConfig.teams[currentUser.team].members.caseworker) || []
+    }
+
     // Active view for caseworker sub-navigation (allocated or unallocated)
     var activeView = req.query.view || 'allocated'
 
@@ -320,7 +335,11 @@ function registerDashboardRoutes (router) {
       unassignBanner: unassignBanner,
       activeView: activeView,
       prnSummary: prnSummary,
-      prnOrgs: prnOrgs
+      prnOrgs: prnOrgs,
+      prnAssignBanner: prnAssignBanner,
+      prnDistributeBanner: prnDistributeBanner,
+      prnDistributeCount: prnDistributeCount,
+      prnTeamMembers: prnTeamMembers
     })
   })
 
@@ -500,6 +519,101 @@ function registerDashboardRoutes (router) {
     } else {
       res.redirect('/v2/dashboard')
     }
+  })
+
+  // ------------------------------------------
+  // PRN assign route (team lead: single org)
+  // ------------------------------------------
+
+  router.post('/prn-assign', function (req, res) {
+    var orgId = req.body['prn-org-id']
+    var memberId = req.body['prn-assign-to']
+    var refNumber = req.body['prn-ref-number']
+
+    if (!orgId || !memberId || !refNumber) {
+      return res.redirect('/v2/dashboard#prn-obligations')
+    }
+
+    var taskKey = refNumber + ':prn-evidence'
+    setAllocation(req.session.data, taskKey, memberId)
+
+    // Clean up form data
+    delete req.session.data['prn-org-id']
+    delete req.session.data['prn-assign-to']
+    delete req.session.data['prn-ref-number']
+
+    // Set success banner flag
+    req.session.data['v2-prn-assign-success'] = true
+    res.redirect('/v2/dashboard#prn-obligations')
+  })
+
+  // ------------------------------------------
+  // PRN auto-distribute route (team lead: bulk red RAG)
+  // ------------------------------------------
+
+  router.post('/prn-auto-distribute', function (req, res) {
+    // Get current user's team
+    var currentUser = res.locals.currentUser
+    if (!currentUser || currentUser.role !== 'team-lead') {
+      return res.redirect('/v2/dashboard')
+    }
+
+    // Get all red PRN orgs (auto-distribute is red only, per CONTEXT.md)
+    var allPrnOrgs = getOrgObligationsList(new Date())
+    var teamPrnOrgs = filterPrnOrgsForTeam(allPrnOrgs, currentUser.team)
+    var redOrgs = teamPrnOrgs.filter(function (o) { return o.worstStatus === 'red' })
+
+    if (redOrgs.length === 0) {
+      return res.redirect('/v2/dashboard#prn-obligations')
+    }
+
+    // Get team members (caseworkers only)
+    var teamKey = currentUser.team
+    var members = (teamConfig.teams[teamKey] && teamConfig.teams[teamKey].members && teamConfig.teams[teamKey].members.caseworker) || []
+
+    if (members.length === 0) {
+      return res.redirect('/v2/dashboard#prn-obligations')
+    }
+
+    // Shape red orgs as task-like objects for autoDistribute compatibility
+    var taskLikeOrgs = redOrgs.map(function (org) {
+      return {
+        refNumber: org.refNumber,
+        taskType: 'prn-evidence',
+        orgId: org.orgId,
+        orgName: org.orgName
+      }
+    })
+
+    // Build current workload from existing allocations
+    var allocations = req.session.data['v2-allocations'] || {}
+    var workload = {}
+    for (var i = 0; i < members.length; i++) {
+      workload[members[i].id] = 0
+    }
+    // Count existing PRN allocations per member
+    for (var key in allocations) {
+      if (key.indexOf(':prn-evidence') !== -1) {
+        var mid = allocations[key]
+        if (workload[mid] !== undefined) {
+          workload[mid]++
+        }
+      }
+    }
+
+    // Use autoDistribute with no max cap (999)
+    var proposed = autoDistribute(taskLikeOrgs, workload, members, 999, teamKey)
+
+    // Apply all proposed allocations
+    for (var proposedKey in proposed) {
+      setAllocation(req.session.data, proposedKey, proposed[proposedKey])
+    }
+
+    // Set success banner flag with count
+    req.session.data['v2-prn-distribute-success'] = true
+    req.session.data['v2-prn-distribute-count'] = Object.keys(proposed).length
+
+    res.redirect('/v2/dashboard#prn-obligations')
   })
 
   // ------------------------------------------
