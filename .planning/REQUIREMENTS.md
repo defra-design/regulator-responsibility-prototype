@@ -95,7 +95,7 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 ### PRN Task Actions
 
 - [x] **PRN-TASK-01**: Chase action flow — POST endpoint marks an org as chased with session flag and undo banner pattern
-- [ ] **PRN-TASK-02**: Bulk chase action — multi-select amber/red orgs and trigger batch chase using existing multi-select pattern
+- [x] **PRN-TASK-02**: Bulk chase action — multi-select amber/red orgs and trigger batch chase using existing multi-select pattern
 
 ### PRN Integration
 
@@ -306,7 +306,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PRN-ORG-02 | Phase 13 | Complete |
 | PRN-ORG-03 | Phase 13 | Complete |
 | PRN-TASK-01 | Phase 14 | Complete |
-| PRN-TASK-02 | Phase 14 | Pending |
+| PRN-TASK-02 | Phase 14 | Complete |
 | DATA-01 | — | Pending |
 | DATA-02 | — | Pending |
 | DATA-03 | — | Pending |
