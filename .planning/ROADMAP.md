@@ -236,5 +236,5 @@ Phases 11 first, then 12 and 13 can run in parallel, then 14 after both complete
 | 10. v1.0 Integration Fixes | v1.0 | 1/1 | Complete | 2026-02-27 |
 | 11. PRN Data Foundation | 2/2 | Complete    | 2026-03-10 | - |
 | 12. Pipeline Integration and Dashboard | 3/3 | Complete    | 2026-03-16 | - |
-| 13. Organisation Obligations View | 2/2 | Complete   | 2026-03-16 | - |
+| 13. Organisation Obligations View | 2/2 | Complete    | 2026-03-16 | - |
 | 14. Chase Action Flows | v1.2 | 0/? | Not started | - |
