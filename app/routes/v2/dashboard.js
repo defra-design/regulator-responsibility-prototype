@@ -976,6 +976,136 @@ function registerDashboardRoutes (router) {
   })
 
   // ------------------------------------------
+  // Chase routes
+  // ------------------------------------------
+
+  router.get('/chase', function (req, res) {
+    var orgId = req.query.orgId
+    var from = req.query.from || 'dashboard'
+    if (!orgId) return res.redirect('/v2/dashboard#prn-obligations')
+
+    var orgObligations = getOrgObligations(orgId, new Date())
+    if (!orgObligations) return res.redirect('/v2/dashboard#prn-obligations')
+
+    // Filter to red/amber materials only
+    var materials = orgObligations.materials.filter(function (m) {
+      return m.status === 'red' || m.status === 'amber'
+    })
+
+    res.render('v2/chase/chase', {
+      orgId: orgId,
+      orgName: orgObligations.orgName,
+      materials: materials,
+      from: from
+    })
+  })
+
+  router.post('/chase', function (req, res) {
+    var orgId = req.body['chase-org-id']
+    var orgName = req.body['chase-org-name']
+    var from = req.body['chase-from'] || 'dashboard'
+    var reason = req.body['chase-reason']
+    var message = req.body['chase-message']
+
+    // Format current date
+    var now = new Date()
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    var dateFormatted = now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear()
+
+    var currentUser = res.locals.currentUser
+    var userName = currentUser ? currentUser.userName : 'Caseworker'
+
+    var chaseRecord = {
+      orgId: orgId,
+      orgName: orgName,
+      date: dateFormatted,
+      user: userName,
+      reason: reason,
+      message: message
+    }
+
+    // Store in session keyed by orgId
+    if (!req.session.data['v2-chase-history']) {
+      req.session.data['v2-chase-history'] = {}
+    }
+    if (!req.session.data['v2-chase-history'][orgId]) {
+      req.session.data['v2-chase-history'][orgId] = []
+    }
+    req.session.data['v2-chase-history'][orgId].push(chaseRecord)
+
+    // Set undo data
+    req.session.data['v2-chase-undo'] = { orgId: orgId }
+
+    // Set banner data
+    req.session.data['v2-chase-banner'] = { orgName: orgName, count: 1 }
+
+    // Clean up auto-stored form fields
+    delete req.session.data['chase-org-id']
+    delete req.session.data['chase-org-name']
+    delete req.session.data['chase-from']
+    delete req.session.data['chase-reason']
+    delete req.session.data['chase-message']
+
+    if (from === 'org') {
+      res.redirect('/v2/organisation?orgId=' + orgId + '&section=obligations')
+    } else {
+      res.redirect('/v2/dashboard#prn-obligations')
+    }
+  })
+
+  router.get('/chase-undo', function (req, res) {
+    var undoData = req.session.data['v2-chase-undo']
+    if (undoData) {
+      var chaseHistory = req.session.data['v2-chase-history'] || {}
+
+      if (undoData.orgId) {
+        // Single chase undo
+        if (chaseHistory[undoData.orgId] && chaseHistory[undoData.orgId].length > 0) {
+          chaseHistory[undoData.orgId].pop()
+          // Clean up empty arrays
+          if (chaseHistory[undoData.orgId].length === 0) {
+            delete chaseHistory[undoData.orgId]
+          }
+        }
+      } else if (undoData.orgIds) {
+        // Bulk chase undo (for Plan 02)
+        for (var i = 0; i < undoData.orgIds.length; i++) {
+          var oid = undoData.orgIds[i]
+          if (chaseHistory[oid] && chaseHistory[oid].length > 0) {
+            chaseHistory[oid].pop()
+            if (chaseHistory[oid].length === 0) {
+              delete chaseHistory[oid]
+            }
+          }
+        }
+      }
+
+      delete req.session.data['v2-chase-undo']
+    }
+    delete req.session.data['v2-chase-banner']
+
+    res.redirect('/v2/dashboard#prn-obligations')
+  })
+
+  router.get('/chase-history', function (req, res) {
+    var orgId = req.query.orgId
+    if (!orgId) return res.redirect('/v2/dashboard')
+
+    var chaseHistory = (req.session.data['v2-chase-history'] && req.session.data['v2-chase-history'][orgId]) || []
+    // Reverse so newest first
+    var reversed = chaseHistory.slice().reverse()
+
+    var orgObligations = getOrgObligations(orgId, new Date())
+    var orgName = orgObligations ? orgObligations.orgName : 'Unknown organisation'
+
+    res.render('v2/chase/chase-history', {
+      orgId: orgId,
+      orgName: orgName,
+      chaseHistory: reversed
+    })
+  })
+
+  // ------------------------------------------
   // Detail page routes — redirect to org view
   // ------------------------------------------
 

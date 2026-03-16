@@ -1,0 +1,54 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  Chase history for {{ orgName }} – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to organisation",
+    href: "/v2/organisation?orgId=" ~ orgId ~ "&section=obligations"
+  }) }}
+{% endblock %}
+
+{% set reasonLabels = {
+  "request-evidence": "Request PRN evidence",
+  "evidence-shortfall": "Evidence shortfall warning",
+  "deadline-reminder": "Deadline approaching reminder",
+  "follow-up": "Follow-up on previous request"
+} %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">Chase history for {{ orgName }}</h1>
+
+      {% if chaseHistory | length == 0 %}
+        {{ govukInsetText({
+          text: "No chases have been recorded for this organisation."
+        }) }}
+      {% else %}
+        <div class="moj-timeline">
+          {% for chase in chaseHistory %}
+            <div class="moj-timeline__item">
+              <div class="moj-timeline__header">
+                <h2 class="moj-timeline__title">{{ reasonLabels[chase.reason] or chase.reason }}</h2>
+                <p class="moj-timeline__byline">by {{ chase.user }}</p>
+              </div>
+              <p class="moj-timeline__date">
+                <time>{{ chase.date }}</time>
+              </p>
+              {% if chase.message %}
+                <div class="moj-timeline__description">
+                  <p class="govuk-body">{{ chase.message }}</p>
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

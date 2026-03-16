@@ -1,0 +1,98 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  Chase {{ orgName }} – pEPR case management – GOV.UK
+{% endblock %}
+
+{% set cancelUrl = "/v2/organisation?orgId=" ~ orgId ~ "&section=obligations" if from == "org" else "/v2/dashboard#prn-obligations" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Cancel",
+    href: cancelUrl
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">Chase {{ orgName }}</h1>
+
+      {% if materials | length > 0 %}
+        <h2 class="govuk-heading-m">Materials behind or at risk</h2>
+
+        {% set matRows = [] %}
+        {% for mat in materials %}
+          {% set statusHtml %}
+            {% if mat.status == 'red' %}
+              {{ govukTag({ text: "Behind", classes: "govuk-tag--red" }) }}
+            {% elif mat.status == 'amber' %}
+              {{ govukTag({ text: "At risk", classes: "govuk-tag--yellow" }) }}
+            {% endif %}
+          {% endset %}
+          {% set matRows = (matRows.push([
+            { text: mat.materialLabel },
+            { text: mat.percentageMet ~ "% met", format: "numeric" },
+            { text: mat.outstandingFormatted ~ " tonnes", format: "numeric" },
+            { html: statusHtml, classes: "v2-status-column" }
+          ]), matRows) %}
+        {% endfor %}
+
+        {{ govukTable({
+          head: [
+            { text: "Material" },
+            { text: "Progress", format: "numeric" },
+            { text: "Outstanding", format: "numeric" },
+            { text: "Status", classes: "v2-status-column" }
+          ],
+          rows: matRows,
+          classes: "govuk-body-s"
+        }) }}
+      {% endif %}
+
+      <form method="post" action="/v2/chase">
+        <input type="hidden" name="chase-org-id" value="{{ orgId }}">
+        <input type="hidden" name="chase-org-name" value="{{ orgName }}">
+        <input type="hidden" name="chase-from" value="{{ from }}">
+
+        {{ govukSelect({
+          id: "chase-reason",
+          name: "chase-reason",
+          label: {
+            text: "Reason for chasing",
+            classes: "govuk-label--m"
+          },
+          items: [
+            { value: "", text: "Select a reason", selected: true },
+            { value: "request-evidence", text: "Request PRN evidence" },
+            { value: "evidence-shortfall", text: "Evidence shortfall warning" },
+            { value: "deadline-reminder", text: "Deadline approaching reminder" },
+            { value: "follow-up", text: "Follow-up on previous request" }
+          ]
+        }) }}
+
+        {{ govukCharacterCount({
+          name: "chase-message",
+          id: "chase-message",
+          maxlength: 1000,
+          label: {
+            text: "Message",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "Provide context about which materials or evidence are needed"
+          }
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Send chase"
+          }) }}
+          <a class="govuk-link" href="{{ cancelUrl }}">Cancel</a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+{% endblock %}
