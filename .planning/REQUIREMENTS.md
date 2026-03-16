@@ -106,49 +106,56 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 ### CoC Data Foundation
 
-- [ ] **DATA-01**: Mock certificate data exists for 20-30 organisations with per-material obligation breakdown across 6 material types (paper/card, glass, aluminium, steel, plastic, wood)
-- [ ] **DATA-02**: Each organisation has a submission status (submitted / not submitted / late) and an obligation status (met / not met / partial) stored independently as two separate fields
-- [ ] **DATA-03**: Mock data includes realistic edge cases: fully met, partially met (some materials short), not met, late submission, and non-submission organisations
-- [ ] **DATA-04**: Historical certificate data exists for previous compliance years per organisation, accessible from the organisation page
+- [x] **COC-DATA-01**: Mock certificate data (`certificates.json`) exists for 20-30 organisations with per-material obligation breakdown across 6 material types (paper/card, glass, aluminium, steel, plastic, wood), linked by orgId
+- [ ] **COC-DATA-02**: Each organisation has a submission status (submitted / not submitted / late) and an obligation status (met / not met / partial) stored independently as two separate fields
+- [x] **COC-DATA-03**: Mock data includes realistic edge cases: fully met (auto-approve candidates), partially met (some materials short), not met, late submission, non-submission, and near-miss organisations
+- [x] **COC-DATA-04**: Historical certificate data exists for previous compliance years per organisation, enabling compliance history display on the detail page
 
-### CoC Portfolio Dashboard
+### CoC Certificate List and Filtering
 
-- [ ] **PORT-01**: Regulator can view a filterable list of all organisations for a compliance year showing submission status and obligation status side by side (two-status model)
-- [ ] **PORT-02**: Portfolio dashboard shows summary stats at the top: counts of submitted/not submitted, met/not met/partial, reviewed/outstanding
-- [ ] **PORT-03**: Regulator can filter the portfolio list by submission status (submitted, not submitted, late)
-- [ ] **PORT-04**: Regulator can filter the portfolio list by obligation status (met, not met, partial)
-- [ ] **PORT-05**: Regulator can sort the portfolio list by organisation name, submission date, and obligation status
+- [ ] **COC-LIST-01**: "Manage certificates of compliance" link on `regulator-index.njk` following the existing v3 link pattern with description text
+- [ ] **COC-LIST-02**: New feature folder `views/v3/certificates-of-compliance/` and route module `routes/v3/certificates-of-compliance.js` using `registerCocRoutes(router)` modular pattern
+- [ ] **COC-LIST-03**: Filter panel (v3 `regulator-filter` pattern) with checkboxes for obligation status (met/not met/partial), submission status (submitted/not submitted/late), and text search for organisation name/ID
+- [ ] **COC-LIST-04**: MOJ sortable table with columns sortable by organisation name, obligation status, and submission date
+- [ ] **COC-LIST-05**: Tabs or grouped views categorise organisations: auto-approve (all obligations met), needs review (not met/partial), not submitted
+- [ ] **COC-LIST-06**: Shared filtering library `lib/coc-filtering.js` mirroring `registration-filtering.js` patterns (AND between filter groups, OR within groups, session persistence, clear route)
+- [ ] **COC-LIST-07**: During-year PRN obligation progress view integrated as a tab/filter state, showing which organisations need support with PRN acquisition
 
-### CoC Single Organisation Review
+### CoC Certificate Detail Page
 
-- [ ] **REV-01**: Regulator can view a single organisation's certificate review page showing per-material obligation breakdown with obligation tonnes vs acquired tonnes for each of 6 materials
-- [ ] **REV-02**: Each material row shows a met/not met indicator based on whether acquired PRNs/PERNs meet the calculated obligation
-- [ ] **REV-03**: Review page shows the approved person who signed the certificate with Companies House validation status (reusing existing CH validation infrastructure)
-- [ ] **REV-04**: Review page shows compliance history: previous year certificate outcomes (accepted, rejected, queried) for risk context
-- [ ] **REV-05**: Review page shows organisation identity, certificate submission date, and overall met/not met status
-- [ ] **REV-06**: Historical certificates are accessible from the organisation page within the PRN Obligations sub-navigation
+- [ ] **COC-DET-01**: Per-material obligation table showing obligation tonnes vs acquired PRN/PERN tonnes for each of 6 materials, with met/not met indicator per row
+- [ ] **COC-DET-02**: Approved person who signed the certificate displayed with Companies House validation status (reusing shared `lib/person-validator.js` and `lib/companies-house.js`)
+- [ ] **COC-DET-03**: Compliance history section showing previous year certificate outcomes (approved, cancelled, queried) for risk context
+- [ ] **COC-DET-04**: Historical certificates for previous compliance years accessible from the detail page
+- [ ] **COC-DET-05**: Organisation identity, certificate submission date, and overall met/not met status shown in header section
+- [ ] **COC-DET-06**: Auto-approve indicator on certificates where all material obligations are met, distinguishing them from certificates requiring manual review
 
 ### CoC Certificate Actions
 
-- [ ] **ACT-01**: Regulator can accept a certificate, recording who accepted and when, updating the organisation's compliance status
-- [ ] **ACT-02**: Regulator can query a certificate, specifying which material(s) have a shortfall and providing a free-text reason
-- [ ] **ACT-03**: Regulator can reject a certificate with a free-text reason, recording grounds for rejection
-- [ ] **ACT-04**: Certificates where all material obligations are met show an auto-accept indicator, distinguishing auto-accepted from manually reviewed certificates
-- [ ] **ACT-05**: After accept/query/reject, regulator sees a success banner confirming their action and is returned to the portfolio dashboard
-- [ ] **ACT-06**: Accepted and rejected certificates update their review status on the portfolio dashboard
-- [ ] **ACT-07**: Queried certificates show a "Queried" status on the portfolio dashboard with the query visible on the review page
+- [ ] **COC-ACT-01**: Approve action — session flag set (`justApprovedRef`), redirect to detail page with success banner following v3 `justGrantedRef` pattern
+- [ ] **COC-ACT-02**: Query action — notes form specifying which material(s) have a shortfall and free-text reason, session flag, redirect to detail page
+- [ ] **COC-ACT-03**: Cancel action — notes form with free-text reason and option to request re-submission, session flag, redirect to detail page
+- [ ] **COC-ACT-04**: Auto-approve candidates (all obligations met) grouped together on the list page for efficient batch processing
+- [ ] **COC-ACT-05**: After any action, regulator sees status change on detail page then returns to list to continue working
+- [ ] **COC-ACT-06**: Approved, queried, and cancelled certificates show their updated status on the list page
+- [ ] **COC-ACT-07**: Queried certificates show query reason on detail page; cancelled certificates show cancellation reason and re-submission status
 
-### CoC Non-submission Management
+### CoC Non-submission and Outreach
 
-- [ ] **NSUB-01**: After the 31 January deadline, regulator can view a filtered list of organisations that have not submitted a certificate
-- [ ] **NSUB-02**: Regulator can record an outreach attempt against a non-submitting organisation (date, method, response received)
-- [ ] **NSUB-03**: Non-submitters with recorded outreach show their outreach history on the portfolio dashboard and review page
-- [ ] **NSUB-04**: Late submissions from non-submitters enter the normal certificate review flow with a "Late" indicator
+- [ ] **COC-NSUB-01**: "Not submitted" tab or filter state on the certificate list page showing organisations that have not submitted a certificate
+- [ ] **COC-NSUB-02**: Regulator can record an outreach attempt against a non-submitting organisation (date, method, response received)
+- [ ] **COC-NSUB-03**: Non-submitters with recorded outreach show their outreach history on the list page and detail page
+- [ ] **COC-NSUB-04**: Late submissions from non-submitters enter the normal certificate review flow with a "Late" indicator
 
-### V3 Scaffold
+### CoC In-year Tracking
 
-- [ ] **SCAF-01**: v3 version folder exists with its own routes, views, layout, and SCSS, independent from v1 and v2
-- [ ] **SCAF-02**: v3 layout includes GOV.UK Frontend and MoJ Frontend components
+- [ ] **COC-TRACK-01**: During-year PRN obligation progress view showing which organisations are behind on acquiring PRNs relative to their obligation timeline
+- [ ] **COC-TRACK-02**: Organisations needing reminding or support flagged based on obligation progress, enabling regulators to act before the certification deadline
+
+### CoC Allocation
+
+- [ ] **COC-ALLOC-01**: MOJ multi-select pattern for selecting and assigning one or more certificates to a regulator from the list page
+- [ ] **COC-ALLOC-02**: Assigned certificates show their assignee on the list page and detail page
 
 ## Future Requirements
 
@@ -236,7 +243,7 @@ Explicitly excluded. Documented to prevent scope creep.
 | Nation-specific obligation splits | PRN obligations apply UK-wide — nation data is separate reporting |
 | Glass re-melt sub-target tracking | Too granular for prototype — treat glass as single material |
 | PRN price/market data | Commercially sensitive, irrelevant to regulator compliance monitoring |
-| Cancel certificate action | No confirmed use case from DAERA or NRW research — revisit after EA/SEPA |
+| RBAC / role-based views for CoC | v3 has no role system — single regulator perspective, allocation is flat |
 | Public register fields | Public-facing output, not part of regulator prototype |
 | Power BI report | Separate deliverable aligned with data team |
 | Email notifications for CoC | RPD has no notification infrastructure — prototype trigger points only |
@@ -244,7 +251,10 @@ Explicitly excluded. Documented to prevent scope creep.
 | Producer/CS submission journey | Separate workstream — certificates arrive as data |
 | Enforcement workflow detail | Enforcement policy still in development — show escalation points only |
 | Submission lock after 31 January | System constraint, not caseworker workflow — show late indicator instead |
-| Compliance year selector | Historical certificates accessible via org page PRN Obligations sub-nav instead |
+| Compliance year selector | Historical certificates accessible from detail page directly |
+| v3 scaffold creation | v3 already exists with established patterns — CoC extends it, not creates it |
+| Stat cards on CoC list | v3 uses filter panels + tables, not dashboard stat cards — use tabs/filters instead |
+| MoJ sub-navigation for CoC | v3 doesn't use MoJ sub-nav — use tabs or page sections instead |
 
 ## Traceability
 
@@ -307,43 +317,47 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PRN-ORG-03 | Phase 13 | Complete |
 | PRN-TASK-01 | Phase 14 | Complete |
 | PRN-TASK-02 | Phase 14 | Complete |
-| SCAF-01 | Phase 15 | Pending |
-| SCAF-02 | Phase 15 | Pending |
-| DATA-01 | Phase 15 | Pending |
-| DATA-02 | Phase 15 | Pending |
-| DATA-03 | Phase 15 | Pending |
-| PORT-01 | Phase 16 | Pending |
-| PORT-02 | Phase 16 | Pending |
-| PORT-03 | Phase 16 | Pending |
-| PORT-04 | Phase 16 | Pending |
-| PORT-05 | Phase 16 | Pending |
-| REV-01 | Phase 17 | Pending |
-| REV-02 | Phase 17 | Pending |
-| REV-03 | Phase 17 | Pending |
-| REV-04 | Phase 17 | Pending |
-| REV-05 | Phase 17 | Pending |
-| REV-06 | Phase 17 | Pending |
-| DATA-04 | Phase 17 | Pending |
-| ACT-01 | Phase 18 | Pending |
-| ACT-02 | Phase 18 | Pending |
-| ACT-03 | Phase 18 | Pending |
-| ACT-04 | Phase 18 | Pending |
-| ACT-05 | Phase 18 | Pending |
-| ACT-06 | Phase 18 | Pending |
-| ACT-07 | Phase 18 | Pending |
-| NSUB-01 | Phase 19 | Pending |
-| NSUB-02 | Phase 19 | Pending |
-| NSUB-03 | Phase 19 | Pending |
-| NSUB-04 | Phase 19 | Pending |
+| COC-DATA-01 | Phase 15 | Complete |
+| COC-DATA-02 | Phase 15 | Pending |
+| COC-DATA-03 | Phase 15 | Complete |
+| COC-DATA-04 | Phase 15 | Complete |
+| COC-LIST-01 | Phase 16 | Pending |
+| COC-LIST-02 | Phase 16 | Pending |
+| COC-LIST-03 | Phase 16 | Pending |
+| COC-LIST-04 | Phase 16 | Pending |
+| COC-LIST-05 | Phase 16 | Pending |
+| COC-LIST-06 | Phase 16 | Pending |
+| COC-LIST-07 | Phase 16 | Pending |
+| COC-DET-01 | Phase 17 | Pending |
+| COC-DET-02 | Phase 17 | Pending |
+| COC-DET-03 | Phase 17 | Pending |
+| COC-DET-04 | Phase 17 | Pending |
+| COC-DET-05 | Phase 17 | Pending |
+| COC-DET-06 | Phase 17 | Pending |
+| COC-ACT-01 | Phase 18 | Pending |
+| COC-ACT-02 | Phase 18 | Pending |
+| COC-ACT-03 | Phase 18 | Pending |
+| COC-ACT-04 | Phase 18 | Pending |
+| COC-ACT-05 | Phase 18 | Pending |
+| COC-ACT-06 | Phase 18 | Pending |
+| COC-ACT-07 | Phase 18 | Pending |
+| COC-NSUB-01 | Phase 19 | Pending |
+| COC-NSUB-02 | Phase 19 | Pending |
+| COC-NSUB-03 | Phase 19 | Pending |
+| COC-NSUB-04 | Phase 19 | Pending |
+| COC-TRACK-01 | Phase 19 | Pending |
+| COC-TRACK-02 | Phase 19 | Pending |
+| COC-ALLOC-01 | Phase 20 | Pending |
+| COC-ALLOC-02 | Phase 20 | Pending |
 
 **Coverage:**
 - v1.0 requirements: 26 total (all complete)
 - v1.1 requirements: 15 total (all complete)
 - v1.2 requirements: 14 total (all complete)
-- v2.0 requirements: 28 total
-- Mapped to phases: 28/28
+- v2.0 requirements: 32 total
+- Mapped to phases: 32/32
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-23*
-*Last updated: 2026-03-16 after v2.0 roadmap creation*
+*Last updated: 2026-03-16 after v2.0 roadmap and requirements revision (v3 architecture alignment)*

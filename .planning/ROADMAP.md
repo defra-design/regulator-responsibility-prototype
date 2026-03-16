@@ -335,7 +335,7 @@ Plans:
 | 12. Pipeline Integration and Dashboard | v1.2 | 3/3 | Complete | 2026-03-16 |
 | 13. Organisation Obligations View | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 14. Chase Action Flows | v1.2 | 2/2 | Complete | 2026-03-16 |
-| 15. CoC Data Foundation | v2.0 | 0/2 | Planning | - |
+| 15. CoC Data Foundation | 1/2 | In Progress|  | - |
 | 16. Certificate List and Filtering | v2.0 | 0/TBD | Not started | - |
 | 17. Certificate Detail Page | v2.0 | 0/TBD | Not started | - |
 | 18. Certificate Actions | v2.0 | 0/TBD | Not started | - |

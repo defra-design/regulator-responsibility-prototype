@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Certificate of Compliance
-status: planning
-stopped_at: Phase 15 context gathered
-last_updated: "2026-03-16T21:24:13.467Z"
-last_activity: 2026-03-16 — v2.0 roadmap created (Phases 15-19)
+status: executing
+stopped_at: Completed 15-01-PLAN.md
+last_updated: "2026-03-16T21:38:52Z"
+last_activity: 2026-03-16 — Completed 15-01 certificates.json data foundation
 progress:
   total_phases: 20
   completed_phases: 14
-  total_plans: 29
-  completed_plans: 29
+  total_plans: 31
+  completed_plans: 30
 ---
 
 # Project State
@@ -20,14 +20,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-16)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** v2.0 Certificate of Compliance — Ready to plan Phase 15
+**Current focus:** v2.0 Certificate of Compliance — Phase 15 executing
 
 ## Current Position
 
 Phase: 15 of 19 (Data Foundation and v3 Scaffold)
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-03-16 — v2.0 roadmap created (Phases 15-19)
+Plan: 1 of 2 complete
+Status: Executing
+Last activity: 2026-03-16 — Completed 15-01 certificates.json data foundation
 
 ## Performance Metrics
 
@@ -62,6 +62,12 @@ Last activity: 2026-03-16 — v2.0 roadmap created (Phases 15-19)
 | 14 | 01 | 3min | 2 | 5 |
 | 14 | 02 | 3min | 2 | 4 |
 
+**v2.0 Execution:**
+
+| Phase | Plan | Duration | Tasks | Files |
+|-------|------|----------|-------|-------|
+| 15 | 01 | 2min | 1 | 1 |
+
 ## Accumulated Context
 
 ### Decisions
@@ -74,6 +80,8 @@ Recent decisions affecting current work:
 - [v2.0]: Portfolio dashboard entry point, not task queue (cohort review, not case-by-case)
 - [v2.0]: Per-material obligation breakdown — no flat totals (Reg BR8 prohibits cross-material substitution)
 - [v2.0]: Reuse prn-obligations.js, companies-house.js, person-validator.js from v2
+- [15-01]: Embedded pre-calculated obligation tonnes — no target lookup table for 2024
+- [15-01]: Non-submission orgs include obligationTonnes with acquiredTonnes: 0
 
 ### Roadmap Evolution
 
@@ -94,6 +102,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-16T21:24:13.465Z
-Stopped at: Phase 15 context gathered
-Resume file: .planning/phases/15-coc-data-foundation/15-CONTEXT.md
+Last session: 2026-03-16T21:38:52Z
+Stopped at: Completed 15-01-PLAN.md
+Resume file: .planning/phases/15-coc-data-foundation/15-01-SUMMARY.md
