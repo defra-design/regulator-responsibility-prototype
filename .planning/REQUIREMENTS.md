@@ -84,7 +84,7 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 ### PRN Dashboard
 
 - [ ] **PRN-DASH-01**: Team lead dashboard shows PRN stat cards with red/amber/green org counts alongside existing submission stats
-- [ ] **PRN-DASH-02**: Caseworker task queue includes "Chase PRN evidence" tasks generated from amber/red RAG orgs, with correct priority ordering
+- [ ] **PRN-DASH-02**: Both team lead and caseworker dashboards show a PRN obligations table listing amber/red orgs with worst RAG tag and aggregated percentage, filtered by team for caseworkers
 
 ### PRN Organisation View
 
@@ -100,7 +100,9 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 ### PRN Integration
 
 - [ ] **PRN-INT-01**: `team-config.json` updated with `prn-evidence` task type for compliance-schemes and direct-producers teams (not enrolment)
-- [ ] **PRN-INT-02**: `buildTaskList()` generates chase tasks from obligation data with RAG-based priority tiers
+- [ ] **PRN-INT-02**: Helper functions build structured PRN org list for dashboard display — `getOrgObligationsList()` returns red/amber orgs with aggregated percentages, worst RAG status, typeLabel, and synthetic refNumbers; `filterPrnOrgsForTeam()` filters by team
+- [ ] **PRN-INT-03**: Team lead can manually assign a PRN chase org to a specific caseworker using synthetic task keys and per-org assignment pattern
+- [ ] **PRN-INT-04**: Team lead can auto-distribute all red RAG PRN orgs across caseworkers in bulk using existing autoDistribute pattern
 
 ## Future Requirements
 
@@ -218,6 +220,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PRN-DATA-03 | Phase 11 | Complete |
 | PRN-INT-01 | Phase 12 | Pending |
 | PRN-INT-02 | Phase 12 | Pending |
+| PRN-INT-03 | Phase 12 | Pending |
+| PRN-INT-04 | Phase 12 | Pending |
 | PRN-DASH-01 | Phase 12 | Pending |
 | PRN-DASH-02 | Phase 12 | Pending |
 | PRN-ORG-01 | Phase 13 | Pending |
@@ -229,10 +233,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 **Coverage:**
 - v1.0 requirements: 26 total (all complete)
 - v1.1 requirements: 15 total (all complete)
-- v1.2 requirements: 12 total
-- Mapped to phases: 12/12
+- v1.2 requirements: 14 total
+- Mapped to phases: 14/14
 - Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-23*
-*Last updated: 2026-03-10 after v1.2 roadmap creation*
+*Last updated: 2026-03-16 after Phase 12 checker revision*

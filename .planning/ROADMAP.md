@@ -155,7 +155,7 @@ Plans:
 **Milestone Goal:** Surface PRN obligation status across the case management prototype so regulators can identify and chase organisations that have not met their recycling evidence requirements.
 
 - [x] **Phase 11: PRN Data Foundation** - Mock obligation data, RAG calculator, SLA config extension (completed 2026-03-10)
-- [ ] **Phase 12: Pipeline Integration and Dashboard** - Chase tasks in pipeline, PRN stats on dashboards
+- [ ] **Phase 12: Pipeline Integration and Dashboard** - PRN data pipeline, dashboard stats, team lead assignment
 - [ ] **Phase 13: Organisation Obligations View** - Per-material obligation table with RAG indicators on org page
 - [ ] **Phase 14: Chase Action Flows** - Single and bulk chase actions with undo banner pattern
 
@@ -176,19 +176,22 @@ Plans:
 - [ ] 11-02-PLAN.md — RAG calculator module with TDD (calculateMaterialRAG, getOrgObligations, getObligationSummary)
 
 ### Phase 12: Pipeline Integration and Dashboard
-**Goal**: PRN chase tasks flow through the existing task pipeline and appear on team lead and caseworker dashboards with correct filtering and priority
+**Goal**: PRN obligation data surfaces on team lead and caseworker dashboards with stat cards, obligations table, and team lead assignment controls
 **Depends on**: Phase 11
-**Requirements**: PRN-INT-01, PRN-INT-02, PRN-DASH-01, PRN-DASH-02
+**Requirements**: PRN-INT-01, PRN-INT-02, PRN-INT-03, PRN-INT-04, PRN-DASH-01, PRN-DASH-02
 **Success Criteria** (what must be TRUE):
   1. Team lead dashboard shows PRN stat cards with counts of red, amber, and green organisations alongside existing submission stats
-  2. Caseworker task queue for compliance-schemes and direct-producers teams includes "Chase PRN evidence" tasks generated from amber and red RAG organisations, sorted by priority
-  3. PRN chase tasks do not appear for the enrolment team
-  4. PRN chase tasks have synthetic reference numbers so allocation (self-assign, auto-distribute) works without modification
-**Plans**: 2 plans
+  2. Both team lead and caseworker dashboards show a PRN obligations table with red/amber orgs, filtered by team for caseworkers
+  3. PRN section does not appear for the enrolment team
+  4. Team lead can manually assign a PRN chase org to a caseworker via dropdown
+  5. Team lead can auto-distribute all red RAG PRN orgs across caseworkers in bulk
+  6. PRN orgs have synthetic reference numbers (PRN-YYYY-orgId) compatible with existing allocation system
+**Plans**: 3 plans
 
 Plans:
 - [ ] 12-01-PLAN.md — Config update (prn-evidence task type) and PRN data pipeline helpers (getOrgObligationsList, filterPrnOrgsForTeam)
 - [ ] 12-02-PLAN.md — Dashboard route wiring and template (PRN stat cards for team leads, obligations table for both roles)
+- [ ] 12-03-PLAN.md — Team lead PRN assignment (per-org assign dropdown, bulk auto-distribute for red RAG orgs)
 
 ### Phase 13: Organisation Obligations View
 **Goal**: Regulators can see an organisation's PRN obligation status at a glance on the organisation page, with per-material detail
@@ -228,6 +231,6 @@ Phases 11 first, then 12 and 13 can run in parallel, then 14 after both complete
 | 9. Route Integration and Validation UI | v1.1 | 2/2 | Complete | 2026-03-01 |
 | 10. v1.0 Integration Fixes | v1.0 | 1/1 | Complete | 2026-02-27 |
 | 11. PRN Data Foundation | 2/2 | Complete    | 2026-03-10 | - |
-| 12. Pipeline Integration and Dashboard | v1.2 | 0/2 | Not started | - |
+| 12. Pipeline Integration and Dashboard | v1.2 | 0/3 | Not started | - |
 | 13. Organisation Obligations View | v1.2 | 0/? | Not started | - |
 | 14. Chase Action Flows | v1.2 | 0/? | Not started | - |
