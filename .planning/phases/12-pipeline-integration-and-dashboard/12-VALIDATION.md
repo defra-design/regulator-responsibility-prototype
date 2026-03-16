@@ -2,7 +2,7 @@
 phase: 12
 slug: pipeline-integration-and-dashboard
 status: draft
-nyquist_compliant: false
+nyquist_compliant: true
 wave_0_complete: false
 created: 2026-03-16
 ---
@@ -40,8 +40,10 @@ created: 2026-03-16
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
 | 12-01-01 | 01 | 1 | PRN-INT-01 | manual | Inspect team-config.json for prn-evidence taskType | N/A | ⬜ pending |
 | 12-01-02 | 01 | 1 | PRN-INT-02 | manual | Browse /v2/dashboard as CS team lead, verify PRN entries | N/A | ⬜ pending |
-| 12-02-01 | 02 | 1 | PRN-DASH-01 | manual | Browse /v2/dashboard as team lead (CS and DP), verify stat cards | N/A | ⬜ pending |
-| 12-02-02 | 02 | 1 | PRN-DASH-02 | manual | Browse /v2/dashboard as caseworker (CS and DP), verify table; check enrolment sees no PRN | N/A | ⬜ pending |
+| 12-02-01 | 02 | 2 | PRN-DASH-01 | manual | Browse /v2/dashboard as team lead (CS and DP), verify stat cards | N/A | ⬜ pending |
+| 12-02-02 | 02 | 2 | PRN-DASH-02 | manual | Browse /v2/dashboard as caseworker (CS and DP), verify table; check enrolment sees no PRN | N/A | ⬜ pending |
+| 12-03-01 | 03 | 3 | PRN-INT-03 | manual | Browse /v2/dashboard as team lead, verify assign dropdown per org and POST /v2/prn-assign works | N/A | ⬜ pending |
+| 12-03-02 | 03 | 3 | PRN-INT-04 | manual | Browse /v2/dashboard as team lead, verify auto-distribute button for red RAG orgs | N/A | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -61,6 +63,8 @@ Existing infrastructure covers all phase requirements. No test framework to conf
 | PRN obligations generate dashboard entries | PRN-INT-02 | UI rendering check | Browse /v2/dashboard as CS team lead, verify PRN section shows red/amber orgs |
 | Team lead sees PRN stat cards | PRN-DASH-01 | UI rendering check | Browse /v2/dashboard as team lead for CS and DP teams, verify stat cards with red/amber/green counts |
 | Caseworker sees PRN table, not stat cards | PRN-DASH-02 | UI rendering + role check | Browse as caseworker (CS, DP) — verify table visible, stat cards hidden. Browse as enrolment — verify no PRN section |
+| Team lead can assign PRN org to caseworker | PRN-INT-03 | UI interaction check | Browse as team lead, use assign dropdown on a PRN org row, verify POST /v2/prn-assign stores allocation |
+| Team lead can auto-distribute red RAG orgs | PRN-INT-04 | UI interaction check | Browse as team lead, click auto-distribute button, verify all red RAG orgs get allocated across caseworkers |
 
 ---
 
