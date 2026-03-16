@@ -88,8 +88,8 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 ### PRN Organisation View
 
-- [ ] **PRN-ORG-01**: Organisation page shows per-material obligation table (obligation tonnes vs acquired tonnes per material)
-- [ ] **PRN-ORG-02**: Per-material RAG tags show which specific materials are behind for each org
+- [x] **PRN-ORG-01**: Organisation page shows per-material obligation table (obligation tonnes vs acquired tonnes per material)
+- [x] **PRN-ORG-02**: Per-material RAG tags show which specific materials are behind for each org
 - [ ] **PRN-ORG-03**: Timeline/progress indicator showing evidence gathered vs time remaining in the obligation year
 
 ### PRN Task Actions
@@ -224,8 +224,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PRN-INT-04 | Phase 12 | Complete |
 | PRN-DASH-01 | Phase 12 | Complete |
 | PRN-DASH-02 | Phase 12 | Complete |
-| PRN-ORG-01 | Phase 13 | Pending |
-| PRN-ORG-02 | Phase 13 | Pending |
+| PRN-ORG-01 | Phase 13 | Complete |
+| PRN-ORG-02 | Phase 13 | Complete |
 | PRN-ORG-03 | Phase 13 | Pending |
 | PRN-TASK-01 | Phase 14 | Pending |
 | PRN-TASK-02 | Phase 14 | Pending |

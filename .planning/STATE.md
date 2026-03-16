@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: PRN Obligation Tracking
 status: executing
-stopped_at: Phase 13 context gathered
-last_updated: "2026-03-16T14:49:49.732Z"
-last_activity: 2026-03-16 — Completed 12-01 pipeline integration
+stopped_at: Completed 13-01-PLAN.md
+last_updated: "2026-03-16T15:12:10.770Z"
+last_activity: 2026-03-16 — Completed 13-01 data model split
 progress:
   total_phases: 14
   completed_phases: 12
-  total_plans: 25
-  completed_plans: 25
-  percent: 92
+  total_plans: 27
+  completed_plans: 26
+  percent: 96
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-10)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** v1.2 PRN Obligation Tracking — Phase 12 Plan 01 complete
+**Current focus:** v1.2 PRN Obligation Tracking — Phase 13 Plan 01 complete
 
 ## Current Position
 
-Phase: 12 of 14 (Pipeline Integration and Dashboard)
-Plan: 2 of 2
+Phase: 13 of 14 (Organisation Obligations View)
+Plan: 1 of 2
 Status: Executing
-Last activity: 2026-03-16 — Completed 12-01 pipeline integration
+Last activity: 2026-03-16 — Completed 13-01 data model split
 
-Progress: [█████████░] 92%
+Progress: [██████████] 96%
 
 ## Performance Metrics
 
@@ -60,6 +60,7 @@ Progress: [█████████░] 92%
 | Phase 12 P01 | 2min | 2 tasks | 2 files |
 | Phase 12 P02 | 2min | 2 tasks | 2 files |
 | Phase 12 P03 | 2min | 2 tasks | 2 files |
+| Phase 13 P01 | 3min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -76,6 +77,8 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 12]: Green orgs excluded from dashboard list — only red/amber need attention
 - [Phase 12]: PRN section placed after submission content with visible section break
 - [Phase 12]: Auto-distribute filters to team-scoped red orgs only for correctness
+- [Phase 13]: RAG calculation uses acceptedTonnes only (not awaiting+accepted) for compliance status
+- [Phase 13]: Backward-compatible acquiredTonnes alias retained in return objects
 
 ### Roadmap Evolution
 
@@ -95,6 +98,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-16T14:49:49.730Z
-Stopped at: Phase 13 context gathered
-Resume file: .planning/phases/13-organisation-obligations-view/13-CONTEXT.md
+Last session: 2026-03-16T15:12:10.767Z
+Stopped at: Completed 13-01-PLAN.md
+Resume file: None
