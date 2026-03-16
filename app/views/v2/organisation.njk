@@ -31,7 +31,7 @@
   { key: 'submissions', label: 'Submissions' },
   { key: 'packaging-data', label: 'Packaging data' },
   { key: 'roles', label: 'People' },
-  { key: 'obligations', label: 'Obligations' },
+  { key: 'obligations', label: 'PRN obligations' },
   { key: 'notes', label: 'Notes' },
   { key: 'timeline', label: 'Timeline' }
 ] %}
@@ -359,196 +359,51 @@
 
       {# ===== OBLIGATIONS ===== #}
       {% elif activeSection == 'obligations' %}
-        <h2 class="govuk-heading-m">Obligations</h2>
+        {% if orgObligations and orgObligations.materials.length > 0 %}
+          <h2 class="govuk-heading-m">PRN obligations</h2>
 
-        {# --- Scheme approval --- #}
-        <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Scheme approval</h3>
-        <p class="govuk-body govuk-!-margin-bottom-4">Compliance schemes must be approved by the appropriate agency and renew annually. Approval can be withdrawn for non-compliance (Reg 47–49).</p>
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: { text: "Approval status" },
-              value: { html: govukTag({ text: "Approved", classes: "govuk-tag--green" }) }
-            },
-            {
-              key: { text: "Current approval period" },
-              value: { text: "1 January 2026 to 31 December 2026" }
-            },
-            {
-              key: { text: "Next renewal due" },
-              value: { text: "31 October 2026" }
-            },
-            {
-              key: { text: "Operational plan" },
-              value: { html: govukTag({ text: "Submitted", classes: "govuk-tag--green" }) }
-            },
-            {
-              key: { text: "Approved person" },
-              value: { html: govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }
-            }
-          ]
-        }) }}
+          {{ govukInsetText({
+            html: '<strong>' + prnDeadline.year + ' obligation year</strong> — PRN evidence deadline: ' + prnDeadline.dateFormatted + ' (' + prnDeadline.daysRemaining + ' days remaining)'
+          }) }}
 
-        {# --- Reporting deadlines --- #}
-        <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Reporting deadlines</h3>
-        <p class="govuk-body govuk-!-margin-bottom-4">Schemes report packaging data on behalf of members. Large producers report every 6 months; small producers report annually (Reg 33–39, 55).</p>
+          {% set tableRows = [] %}
+          {% for mat in orgObligations.materials %}
+            {% set statusHtml %}
+              {% if mat.status == 'red' %}
+                {{ govukTag({ text: "Behind", classes: "govuk-tag--red" }) }}
+              {% elif mat.status == 'amber' %}
+                {{ govukTag({ text: "At risk", classes: "govuk-tag--orange" }) }}
+              {% else %}
+                {{ govukTag({ text: "On track", classes: "govuk-tag--green" }) }}
+              {% endif %}
+              <div class="v2-progress-bar">
+                <div class="v2-progress-bar__fill v2-progress-bar__fill--{{ mat.status }}" style="width: {{ mat.percentageMet }}%"></div>
+              </div>
+            {% endset %}
+            {% set tableRows = (tableRows.push([
+              { text: mat.materialLabel },
+              { text: mat.obligationFormatted, format: "numeric" },
+              { text: mat.awaitingFormatted, format: "numeric" },
+              { text: mat.acceptedFormatted, format: "numeric" },
+              { text: mat.outstandingFormatted, format: "numeric" },
+              { html: statusHtml }
+            ]), tableRows) %}
+          {% endfor %}
 
-        {{ govukTable({
-          caption: "Upcoming reporting deadlines",
-          captionClasses: "govuk-visually-hidden",
-          head: [
-            { text: "Obligation" },
-            { text: "Period" },
-            { text: "Deadline" },
-            { text: "Status" }
-          ],
-          rows: [
-            [
-              { text: "Large producer packaging data" },
-              { text: "July to December 2025" },
-              { text: "1 April 2026" },
-              { html: govukTag({ text: "Due", classes: "govuk-tag--red" }) }
+          {{ govukTable({
+            caption: prnDeadline.year + " recycling obligations by material",
+            captionClasses: "govuk-visually-hidden",
+            head: [
+              { text: "Material" },
+              { text: "Obligation (tonnes)", format: "numeric" },
+              { text: "Awaiting acceptance (tonnes)", format: "numeric" },
+              { text: "Accepted (tonnes)", format: "numeric" },
+              { text: "Total outstanding (tonnes)", format: "numeric" },
+              { text: "Status" }
             ],
-            [
-              { text: "Small producer packaging data" },
-              { text: "January to December 2025" },
-              { text: "1 April 2026" },
-              { html: govukTag({ text: "Due", classes: "govuk-tag--red" }) }
-            ],
-            [
-              { text: "Large producer packaging data" },
-              { text: "January to June 2025" },
-              { text: "1 October 2025" },
-              { html: govukTag({ text: "Received", classes: "govuk-tag--green" }) }
-            ],
-            [
-              { text: "Nation data" },
-              { text: "January to December 2025" },
-              { text: "1 April 2026" },
-              { html: govukTag({ text: "Not yet due", classes: "govuk-tag--blue" }) }
-            ],
-            [
-              { text: "Audited statement of compliance" },
-              { text: "2025" },
-              { text: "30 June 2026" },
-              { html: govukTag({ text: "Not yet due", classes: "govuk-tag--blue" }) }
-            ]
-          ]
-        }) }}
-
-        {# --- Recycling obligations (PRN/PERN) --- #}
-        <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Recycling obligations (PRN/PERN)</h3>
-        <p class="govuk-body govuk-!-margin-bottom-4">Schemes must meet recycling targets on behalf of members by obtaining PRNs from accredited reprocessors or PERNs from accredited exporters. Targets are set by material category (Reg 40–41, Schedule 5).</p>
-
-        {{ govukTable({
-          caption: "2025 recycling obligation targets",
-          captionClasses: "govuk-visually-hidden",
-          head: [
-            { text: "Material" },
-            { text: "Obligation (tonnes)", format: "numeric" },
-            { text: "PRNs/PERNs held (tonnes)", format: "numeric" },
-            { text: "Progress" },
-            { text: "Status" }
-          ],
-          rows: [
-            [
-              { text: "Aluminium" },
-              { text: "1,240", format: "numeric" },
-              { text: "1,085", format: "numeric" },
-              { text: "87%" },
-              { html: govukTag({ text: "On track", classes: "govuk-tag--green" }) }
-            ],
-            [
-              { text: "Glass" },
-              { text: "3,560", format: "numeric" },
-              { text: "2,670", format: "numeric" },
-              { text: "75%" },
-              { html: govukTag({ text: "On track", classes: "govuk-tag--green" }) }
-            ],
-            [
-              { text: "Paper/card" },
-              { text: "5,890", format: "numeric" },
-              { text: "4,712", format: "numeric" },
-              { text: "80%" },
-              { html: govukTag({ text: "On track", classes: "govuk-tag--green" }) }
-            ],
-            [
-              { text: "Plastic" },
-              { text: "2,780", format: "numeric" },
-              { text: "1,529", format: "numeric" },
-              { text: "55%" },
-              { html: govukTag({ text: "Behind target", classes: "govuk-tag--orange" }) }
-            ],
-            [
-              { text: "Steel" },
-              { text: "890", format: "numeric" },
-              { text: "712", format: "numeric" },
-              { text: "80%" },
-              { html: govukTag({ text: "On track", classes: "govuk-tag--green" }) }
-            ],
-            [
-              { text: "Wood" },
-              { text: "420", format: "numeric" },
-              { text: "378", format: "numeric" },
-              { text: "90%" },
-              { html: govukTag({ text: "On track", classes: "govuk-tag--green" }) }
-            ]
-          ]
-        }) }}
-
-        {{ govukInsetText({
-          text: "Recycling obligations are calculated from 2025 packaging data. PRN/PERN evidence must be obtained by 31 January 2027 for the 2025 obligation year."
-        }) }}
-
-        {# --- Disposal cost payments --- #}
-        <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Disposal cost payments</h3>
-        <p class="govuk-body govuk-!-margin-bottom-4">Individual producers pay annual disposal fees based on household packaging waste costs. Fees are modulated by packaging recyclability — easier to recycle means lower fees (Reg 60–68). Compliance schemes cannot pay disposal fees on behalf of members.</p>
-
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: { text: "2025 disposal fee notices issued" },
-              value: { text: "53 large producers, 14 small producers" }
-            },
-            {
-              key: { text: "Fees paid by members" },
-              value: { text: "41 of 67" }
-            },
-            {
-              key: { text: "Fees outstanding" },
-              value: { html: govukTag({ text: "26 outstanding", classes: "govuk-tag--orange" }) }
-            },
-            {
-              key: { text: "Payment deadline" },
-              value: { text: "90 days from date of notice" }
-            },
-            {
-              key: { text: "Late payment interest" },
-              value: { text: "Charged on overdue amounts (Reg 68)" }
-            }
-          ]
-        }) }}
-
-        {# --- Annual certification --- #}
-        <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Annual certification</h3>
-        <p class="govuk-body govuk-!-margin-bottom-4">Compliance schemes must obtain annual certification from an independent auditor confirming obligations have been met (Reg 41, 56).</p>
-
-        {{ govukSummaryList({
-          rows: [
-            {
-              key: { text: "2025 audit certification" },
-              value: { html: govukTag({ text: "Not yet due", classes: "govuk-tag--blue" }) }
-            },
-            {
-              key: { text: "2024 audit certification" },
-              value: { html: govukTag({ text: "Certified", classes: "govuk-tag--green" }) }
-            },
-            {
-              key: { text: "Auditor" },
-              value: { text: "Grant Thornton UK LLP" }
-            }
-          ]
-        }) }}
+            rows: tableRows
+          }) }}
+        {% endif %}
 
       {# ===== NOTES ===== #}
       {% elif activeSection == 'notes' %}
