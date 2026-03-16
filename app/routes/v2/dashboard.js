@@ -19,8 +19,9 @@ const previousSubmissionsData = require('../../data/previous-submissions.json')
 const notesData = require('../../data/notes.json')
 const { getCompanyProfile, getCompanyOfficers } = require('../../lib/companies-house')
 const { validateSubmission } = require('../../lib/person-validator')
-const { getObligationSummary, getOrgObligationsList, filterPrnOrgsForTeam } = require('../../lib/prn-obligations')
+const { getObligationSummary, getOrgObligationsList, getOrgObligations, filterPrnOrgsForTeam } = require('../../lib/prn-obligations')
 const teamConfig = require('../../data/team-config.json')
+const slaConfig = require('../../data/sla-config.json')
 
 /**
  * Build a composite key for a task (ref:taskType:personId).
@@ -895,6 +896,23 @@ function registerDashboardRoutes (router) {
       delete req.session.data['v2-note-banner']
     }
 
+    // PRN obligation data for organisation
+    var orgObligations = getOrgObligations(orgId, new Date())
+
+    // Compute deadline info from sla-config
+    var prnConfig = slaConfig.prnBased
+    var obligationYear = parseInt(prnConfig.obligationYear)
+    var deadlineMonth = parseInt(prnConfig.deadline.split('-')[0])
+    var deadlineDay = parseInt(prnConfig.deadline.split('-')[1])
+    var deadlineDate = new Date(obligationYear + 1, deadlineMonth - 1, deadlineDay)
+    var now = new Date()
+    var daysRemaining = Math.max(0, Math.ceil((deadlineDate - now) / (1000 * 60 * 60 * 24)))
+    var prnDeadline = {
+      year: prnConfig.obligationYear,
+      dateFormatted: deadlineDay + ' January ' + (obligationYear + 1),
+      daysRemaining: daysRemaining
+    }
+
     var template = 'v2/organisation'
     if (req.path.indexOf('organisation--tabbed_experiment') !== -1) template = 'v2/organisation--tabbed_experiment'
     else if (req.path.indexOf('organisation--v2') !== -1) template = 'v2/organisation--v2'
@@ -921,7 +939,9 @@ function registerDashboardRoutes (router) {
       validationResult: validationResult,
       formattedOfficers: formattedOfficers,
       notes: allNotes,
-      noteBanner: noteBanner
+      noteBanner: noteBanner,
+      orgObligations: orgObligations,
+      prnDeadline: prnDeadline
     })
   })
 
