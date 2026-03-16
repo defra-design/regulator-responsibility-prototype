@@ -231,6 +231,6 @@ Phases 11 first, then 12 and 13 can run in parallel, then 14 after both complete
 | 9. Route Integration and Validation UI | v1.1 | 2/2 | Complete | 2026-03-01 |
 | 10. v1.0 Integration Fixes | v1.0 | 1/1 | Complete | 2026-02-27 |
 | 11. PRN Data Foundation | 2/2 | Complete    | 2026-03-10 | - |
-| 12. Pipeline Integration and Dashboard | 1/3 | In Progress|  | - |
+| 12. Pipeline Integration and Dashboard | 2/3 | In Progress|  | - |
 | 13. Organisation Obligations View | v1.2 | 0/? | Not started | - |
 | 14. Chase Action Flows | v1.2 | 0/? | Not started | - |

@@ -83,8 +83,8 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 ### PRN Dashboard
 
-- [ ] **PRN-DASH-01**: Team lead dashboard shows PRN stat cards with red/amber/green org counts alongside existing submission stats
-- [ ] **PRN-DASH-02**: Both team lead and caseworker dashboards show a PRN obligations table listing amber/red orgs with worst RAG tag and aggregated percentage, filtered by team for caseworkers
+- [x] **PRN-DASH-01**: Team lead dashboard shows PRN stat cards with red/amber/green org counts alongside existing submission stats
+- [x] **PRN-DASH-02**: Both team lead and caseworker dashboards show a PRN obligations table listing amber/red orgs with worst RAG tag and aggregated percentage, filtered by team for caseworkers
 
 ### PRN Organisation View
 
@@ -222,8 +222,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PRN-INT-02 | Phase 12 | Complete |
 | PRN-INT-03 | Phase 12 | Pending |
 | PRN-INT-04 | Phase 12 | Pending |
-| PRN-DASH-01 | Phase 12 | Pending |
-| PRN-DASH-02 | Phase 12 | Pending |
+| PRN-DASH-01 | Phase 12 | Complete |
+| PRN-DASH-02 | Phase 12 | Complete |
 | PRN-ORG-01 | Phase 13 | Pending |
 | PRN-ORG-02 | Phase 13 | Pending |
 | PRN-ORG-03 | Phase 13 | Pending |
