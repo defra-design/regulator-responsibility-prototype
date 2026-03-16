@@ -19,6 +19,7 @@ const previousSubmissionsData = require('../../data/previous-submissions.json')
 const notesData = require('../../data/notes.json')
 const { getCompanyProfile, getCompanyOfficers } = require('../../lib/companies-house')
 const { validateSubmission } = require('../../lib/person-validator')
+const { getObligationSummary, getOrgObligationsList, filterPrnOrgsForTeam } = require('../../lib/prn-obligations')
 
 /**
  * Build a composite key for a task (ref:taskType:personId).
@@ -35,7 +36,8 @@ const TYPE_LABELS = {
   'registration': 'Registration submissions',
   'packaging-data': 'Packaging data submissions',
   'approved-person': 'Approved and delegated person applications',
-  'org-details': 'Manage organisation details'
+  'org-details': 'Manage organisation details',
+  'prn-evidence': 'PRN obligations'
 }
 
 /**
@@ -286,6 +288,20 @@ function registerDashboardRoutes (router) {
       })
     }
 
+    // PRN obligation data (skip for enrolment team)
+    var prnSummary = null
+    var prnOrgs = []
+
+    if (!currentUser || currentUser.team !== 'enrolment') {
+      prnSummary = getObligationSummary(new Date())
+      prnOrgs = getOrgObligationsList(new Date())
+
+      // Filter for caseworker's team
+      if (currentUser && currentUser.role === 'caseworker') {
+        prnOrgs = filterPrnOrgsForTeam(prnOrgs, currentUser.team)
+      }
+    }
+
     res.render('v2/dashboard', {
       grouped: result.grouped,
       totalCount: result.totalCount,
@@ -302,7 +318,9 @@ function registerDashboardRoutes (router) {
       queriedTasks: myQueriedTasks,
       selfAssignBanner: selfAssignBanner,
       unassignBanner: unassignBanner,
-      activeView: activeView
+      activeView: activeView,
+      prnSummary: prnSummary,
+      prnOrgs: prnOrgs
     })
   })
 
