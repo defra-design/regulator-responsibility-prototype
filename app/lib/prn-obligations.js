@@ -6,13 +6,28 @@
 // obligations based on time-weighted gap between expected and actual
 // evidence acquisition progress.
 //
-// Exports: calculateMaterialRAG, getOrgObligations, getObligationSummary
+// Exports: calculateMaterialRAG, getOrgObligations, getObligationSummary,
+//          getOrgObligationsList, filterPrnOrgsForTeam
 //
 // ============================================
 
 const slaConfig = require('../data/sla-config.json')
 const prnData = require('../data/prn-obligations.json')
 const { daysBetween } = require('./case-management')
+
+// ============================================
+// HELPERS
+// ============================================
+
+/**
+ * Format a number with locale-aware thousands separators (en-GB).
+ *
+ * @param {number} n - Number to format
+ * @returns {string} Formatted string (e.g. "1,234")
+ */
+function formatNumber (n) {
+  return n.toLocaleString('en-GB')
+}
 
 // ============================================
 // CORE RAG CALCULATION
@@ -25,17 +40,18 @@ const { daysBetween } = require('./case-management')
  * against the percentage of the obligation year elapsed. The gap between
  * these two percentages determines the RAG status.
  *
- * @param {object} materialData - { totalTonnes, prnAcquiredTonnes }
+ * @param {object} materialData - { totalTonnes, prnAcceptedTonnes }
  * @param {number} recyclingTarget - Decimal target (e.g. 0.55 for 55%)
  * @param {Date} referenceDate - Current/reference date for calculation
  * @param {object} [config] - Config with obligationYear, deadline, thresholds
- * @returns {object} { status, gap, obligationTonnes, acquiredTonnes, percentageMet }
+ * @returns {object} { status, gap, obligationTonnes, acceptedTonnes, acquiredTonnes, percentageMet }
  */
 function calculateMaterialRAG (materialData, recyclingTarget, referenceDate, config) {
   if (!config) config = slaConfig.prnBased
 
   const obligationTonnes = Math.round(materialData.totalTonnes * recyclingTarget)
-  const acquiredTonnes = materialData.prnAcquiredTonnes || 0
+  // Use acceptedTonnes with fallback to acquiredTonnes for backward compatibility
+  const acceptedTonnes = materialData.prnAcceptedTonnes || materialData.prnAcquiredTonnes || 0
 
   // Zero obligation edge case
   if (obligationTonnes === 0) {
@@ -43,12 +59,13 @@ function calculateMaterialRAG (materialData, recyclingTarget, referenceDate, con
       status: 'green',
       gap: 0,
       obligationTonnes: 0,
-      acquiredTonnes: acquiredTonnes,
+      acceptedTonnes: acceptedTonnes,
+      acquiredTonnes: acceptedTonnes,
       percentageMet: 100
     }
   }
 
-  const percentageMet = Math.min((acquiredTonnes / obligationTonnes) * 100, 100)
+  const percentageMet = Math.min((acceptedTonnes / obligationTonnes) * 100, 100)
 
   // Parse deadline from config
   const obligationYear = parseInt(config.obligationYear)
@@ -62,7 +79,8 @@ function calculateMaterialRAG (materialData, recyclingTarget, referenceDate, con
         status: 'green',
         gap: 0,
         obligationTonnes: obligationTonnes,
-        acquiredTonnes: acquiredTonnes,
+        acceptedTonnes: acceptedTonnes,
+        acquiredTonnes: acceptedTonnes,
         percentageMet: 100
       }
     }
@@ -70,7 +88,8 @@ function calculateMaterialRAG (materialData, recyclingTarget, referenceDate, con
       status: 'red',
       gap: 100 - percentageMet,
       obligationTonnes: obligationTonnes,
-      acquiredTonnes: acquiredTonnes,
+      acceptedTonnes: acceptedTonnes,
+      acquiredTonnes: acceptedTonnes,
       percentageMet: Math.round(percentageMet * 100) / 100
     }
   }
@@ -100,7 +119,8 @@ function calculateMaterialRAG (materialData, recyclingTarget, referenceDate, con
     status: status,
     gap: Math.round(gap * 100) / 100,
     obligationTonnes: obligationTonnes,
-    acquiredTonnes: acquiredTonnes,
+    acceptedTonnes: acceptedTonnes,
+    acquiredTonnes: acceptedTonnes,
     percentageMet: Math.round(percentageMet * 100) / 100
   }
 }
@@ -112,9 +132,13 @@ function calculateMaterialRAG (materialData, recyclingTarget, referenceDate, con
 /**
  * Get per-material RAG obligations for a specific organisation.
  *
+ * Returns enriched material objects with awaiting/accepted/outstanding tonnages
+ * and formatted string versions for template display. Materials are sorted
+ * alphabetically by materialLabel.
+ *
  * @param {string} orgId - Organisation ID to look up
  * @param {Date} referenceDate - Current/reference date for calculation
- * @returns {object|null} Org obligations or null if not found
+ * @returns {object|null} Org obligations with enriched materials, or null if not found
  */
 function getOrgObligations (orgId, referenceDate) {
   const org = prnData.obligations[orgId]
@@ -133,14 +157,18 @@ function getOrgObligations (orgId, referenceDate) {
     if (recyclingTarget === undefined) continue
 
     const prnAcquired = (org.prnAcquired && org.prnAcquired[materialKey]) || {}
-    const acquiredTonnes = prnAcquired.acquiredTonnes || 0
+    // Read new split fields with backward-compatible fallback
+    const acceptedTonnes = prnAcquired.acceptedTonnes || prnAcquired.acquiredTonnes || 0
+    const awaitingTonnes = prnAcquired.awaitingTonnes || 0
 
     const rag = calculateMaterialRAG(
-      { totalTonnes: materialInfo.totalTonnes, prnAcquiredTonnes: acquiredTonnes },
+      { totalTonnes: materialInfo.totalTonnes, prnAcceptedTonnes: acceptedTonnes },
       recyclingTarget,
       referenceDate,
       slaConfig.prnBased
     )
+
+    const outstandingTonnes = Math.max(rag.obligationTonnes - acceptedTonnes, 0)
 
     materials.push({
       materialKey: materialKey,
@@ -148,10 +176,20 @@ function getOrgObligations (orgId, referenceDate) {
       status: rag.status,
       gap: rag.gap,
       obligationTonnes: rag.obligationTonnes,
-      acquiredTonnes: rag.acquiredTonnes,
-      percentageMet: rag.percentageMet
+      awaitingTonnes: awaitingTonnes,
+      acceptedTonnes: acceptedTonnes,
+      acquiredTonnes: acceptedTonnes,
+      outstandingTonnes: outstandingTonnes,
+      percentageMet: rag.percentageMet,
+      obligationFormatted: formatNumber(rag.obligationTonnes),
+      awaitingFormatted: formatNumber(awaitingTonnes),
+      acceptedFormatted: formatNumber(acceptedTonnes),
+      outstandingFormatted: formatNumber(outstandingTonnes)
     })
   }
+
+  // Sort materials alphabetically by label
+  materials.sort((a, b) => a.materialLabel.localeCompare(b.materialLabel))
 
   return {
     orgId: org.orgId,
@@ -233,11 +271,11 @@ function getOrgObligationsList (referenceDate) {
     // Skip green orgs — they don't appear in dashboard PRN section
     if (worstStatus === 'green') continue
 
-    // Calculate aggregated percentage across all materials
-    const totalAcquired = orgResult.materials.reduce((sum, m) => sum + m.acquiredTonnes, 0)
+    // Calculate aggregated percentage across all materials using acceptedTonnes
+    const totalAccepted = orgResult.materials.reduce((sum, m) => sum + m.acceptedTonnes, 0)
     const totalObligation = orgResult.materials.reduce((sum, m) => sum + m.obligationTonnes, 0)
     const aggregatedPercent = totalObligation > 0
-      ? Math.round((totalAcquired / totalObligation) * 100)
+      ? Math.round((totalAccepted / totalObligation) * 100)
       : 100
 
     // Derive typeLabel from producerSize
