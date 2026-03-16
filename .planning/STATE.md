@@ -1,36 +1,34 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.2
-milestone_name: PRN Obligation Tracking
-status: executing
-stopped_at: Completed 13-02-PLAN.md
-last_updated: "2026-03-16T15:20:30.827Z"
-last_activity: 2026-03-16 — Completed 13-02 organisation obligations table
+milestone: v2.0
+milestone_name: Certificate of Compliance
+status: defining requirements
+stopped_at: null
+last_updated: "2026-03-16T16:00:00.000Z"
+last_activity: 2026-03-16 — Milestone v2.0 started
 progress:
-  total_phases: 14
-  completed_phases: 13
-  total_plans: 27
-  completed_plans: 27
-  percent: 100
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-03-10)
+See: .planning/PROJECT.md (updated 2026-03-16)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** v1.2 PRN Obligation Tracking — Phase 13 complete
+**Current focus:** v2.0 Certificate of Compliance — Defining requirements
 
 ## Current Position
 
-Phase: 13 of 14 (Organisation Obligations View)
-Plan: 2 of 2
-Status: Executing
-Last activity: 2026-03-16 — Completed 13-02 organisation obligations table
-
-Progress: [██████████] 100%
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-03-16 — Milestone v2.0 started
 
 ## Performance Metrics
 

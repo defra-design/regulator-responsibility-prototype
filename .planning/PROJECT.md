@@ -32,12 +32,12 @@ Regulators can see everything they need to do, in priority order, and complete t
 
 ### Active
 
-<!-- v1.2 — PRN Obligation Tracking -->
+<!-- v2.0 — Certificate of Compliance -->
 
-- [ ] PRN obligation status surfaced on regulator/team lead dashboard
-- [ ] Timeline-based RAG thresholds flagging organisations needing contact about PRN evidence
-- [ ] Mock PRN data based on marketplace guidance (material types, tonnages, recycling evidence)
-- [ ] New "Chase PRN evidence" task category driven by RAG status
+- [ ] Portfolio dashboard showing all organisations for a compliance year with submission and obligation status
+- [ ] Single organisation review page with per-material obligation breakdown and PRN/PERN evidence
+- [ ] Certificate actions: accept, query (material-specific), reject with reason
+- [ ] Non-submission identification and outreach management post-deadline
 
 ### Out of Scope
 
@@ -49,31 +49,39 @@ Regulators can see everything they need to do, in priority order, and complete t
 - Auto-reject on mismatch — regulator always makes the final decision
 - Real PRN marketplace integration — prototype uses mock data to simulate obligations
 - PRN purchasing/trading functionality — prototype shows obligation status only, not transactions
+- Cancel certificate action — no confirmed use case from research (revisit after EA/SEPA research)
+- Public register fields — public-facing output, not part of regulator prototype
+- Power BI report — separate deliverable aligned with data team
+- Email notifications — RPD has no notification infrastructure; prototype trigger points only
+- Scheme per-member drill-down — unknown if member-level data will be available
+- Producer/CS submission journey — separate workstream
 
-## Current Milestone: v1.2 PRN Obligation Tracking
+## Current Milestone: v2.0 Certificate of Compliance
 
-**Goal:** Surface PRN (Packaging Recovery Note) obligation status across the case management prototype so regulators can identify and chase organisations that haven't met their recycling evidence requirements.
+**Goal:** Build a regulator-facing prototype for reviewing certificates and statements of compliance, enabling caseworkers to triage a cohort of organisations, review per-material obligation evidence, and take accept/query/reject actions — all from within a single interface.
 
 **Target features:**
-- PRN obligation status on regulator/team lead dashboard with RAG indicators
-- Timeline-based thresholds that flag organisations needing contact about PRN evidence
-- Mock PRN data based on gov.uk marketplace guidance (material types, tonnages, recycling evidence)
-- New "Chase PRN evidence" task category that appears in caseworker task lists based on RAG status
+- Portfolio dashboard: filterable list of all organisations for a compliance year with two-status model (procedural + substantive compliance)
+- Single organisation review page: per-material obligation breakdown, PRN/PERN evidence, approved person, compliance history, payments — all on one page
+- Certificate actions: accept, query with material-specific detail, reject with reason, resubmission handling
+- Non-submission management: identify non-submitters post-deadline, record outreach, escalate to enforcement
 
 ## Context
 
-- **Existing codebase:** GOV.UK Prototype Kit v13 with baseline, v1, and v2 versions. v2 has a fully working case management dashboard with priority ordering, org views, task actions, allocation, and RBAC.
-- **Architecture:** Versioned routes and views. Each version has its own folder under `app/views/{version}/` and `app/routes/{version}/`. Shared data in `app/data/submissions.json`. Shared logic in `app/lib/` and `app/utils/`.
-- **Problem being solved:** Regulators currently validate approved/delegated person data manually by cross-referencing Companies House. This is slow, error-prone, and doesn't scale.
-- **User groups:** Information management staff, data analysts, compliance officers at UK regulator agencies.
-- **This work lives in v2:** Continues in the existing v2 version folder. Extends the approved person detail pages and adds a new Companies House integration layer.
+- **Existing codebase:** GOV.UK Prototype Kit v13 with baseline, v1, v2, and v3 versions. v2 has a fully working case management dashboard with priority ordering, org views, task actions, allocation, RBAC, and Companies House validation.
+- **Architecture:** Versioned routes and views. Each version has its own folder under `app/views/{version}/` and `app/routes/{version}/`. Shared data in `app/data/`. Shared logic in `app/lib/` and `app/utils/`.
+- **Problem being solved:** Regulators have no single interface for reviewing certificates of compliance. They currently cross-reference multiple systems (RPD, NPWD, spreadsheets) to verify per-material obligations, check PRN evidence, and make accept/reject decisions. The RPD calculator can't break down obligations by material, and data gets deleted after 6 months.
+- **User groups:** Information management staff, data analysts, compliance officers at UK regulator agencies (DAERA, NRW, EA, SEPA).
+- **This work lives in v3:** New version folder for CoC prototype. May reuse shared lib/ utilities from v2 (e.g., Companies House validation) but has its own routes, views, and data.
+- **Domain context:** Extensive documentation in `docs/COC_*.md` covering overview, requirements, process maps, research findings, and prototyping brief. See also `docs/guidance/PRN_OBLIGATIONS.md` for recycling targets and obligation calculations.
 
 ## Constraints
 
-- **Tech stack**: GOV.UK Prototype Kit v13, Nunjucks, Express, GOV.UK Frontend v5 — no changes to the stack
-- **Data**: Use existing `submissions.json` structure. Add company registration number field for Companies House lookup
-- **Versioning**: All new work in `v2/` folder. Do not modify v1 files
-- **Scope**: Prototype for user research, not production code. Keep it simple and testable
+- **Tech stack**: GOV.UK Prototype Kit v13, Nunjucks, Express, GOV.UK Frontend v5, MoJ Frontend v8 — no changes to the stack
+- **Data**: New CoC-specific JSON data files. Mock obligation data with per-material breakdown across 6 material types. Reuse organisation identity data where possible
+- **Versioning**: All new work in `v3/` folder. Do not modify v1 or v2 files
+- **Scope**: Prototype for user research with EA and SEPA regulators (not yet researched), not production code. Keep it simple and testable
+- **Design principles**: Obligation first, certificate second. Two-status model (procedural + substantive). Single review page. Audit trail by default. See `docs/COC_PROTOTYPING_BRIEF.md` for full principles
 
 ## Key Decisions
 
@@ -90,6 +98,9 @@ Regulators can see everything they need to do, in priority order, and complete t
 | Mock mode when no API key | Prototype works without CH API setup — auto-activates when key absent | ✓ Good |
 | Design exploration variants | Test different org page layouts (tabs, sidenav, accordion) side by side | — In progress |
 | Notes feature | Case notes for audit trail during review workflow | ✓ Good |
+| New v3 folder for CoC | CoC is a distinct prototype with its own data model, not an extension of v2 case management | — Pending |
+| Obligation first, certificate second | Research shows certificate is a formality; the real work is obligation verification | — Pending |
+| Two-status model | Procedural (submitted?) and substantive (obligations met?) shown separately | — Pending |
 
 ---
-*Last updated: 2026-03-10 — v1.2 milestone started (PRN Obligation Tracking)*
+*Last updated: 2026-03-16 — v2.0 milestone started (Certificate of Compliance)*
