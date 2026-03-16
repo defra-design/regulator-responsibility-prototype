@@ -150,7 +150,7 @@ Plans:
 
 </details>
 
-### 🚧 v1.2 PRN Obligation Tracking (In Progress)
+### v1.2 PRN Obligation Tracking (In Progress)
 
 **Milestone Goal:** Surface PRN obligation status across the case management prototype so regulators can identify and chase organisations that have not met their recycling evidence requirements.
 
@@ -204,8 +204,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 13-01-PLAN.md — Data model split (awaitingTonnes/acceptedTonnes) and RAG calculator update with enriched return shape
-- [ ] 13-02-PLAN.md — Dynamic obligation table on organisation page with progress bars, RAG tags, and deadline callout
+- [x] 13-01-PLAN.md — Data model split (awaitingTonnes/acceptedTonnes) and RAG calculator update with enriched return shape
+- [x] 13-02-PLAN.md — Dynamic obligation table on organisation page with progress bars, RAG tags, and deadline callout
 
 ### Phase 14: Chase Action Flows
 **Goal**: Regulators can act on PRN obligations by chasing individual or multiple organisations, completing the end-to-end flow from dashboard to action
@@ -215,7 +215,11 @@ Plans:
   1. User can click a chase action on an organisation's obligation section and see a success banner with an undo option
   2. User can select multiple amber/red organisations from a list and trigger a bulk chase action
   3. Chased organisations are visually distinguished from un-chased ones (e.g., status tag update or visual indicator)
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 14-01-PLAN.md — Single chase flow with form page, undo, chase status tags, filter tabs, and org page chase UI
+- [ ] 14-02-PLAN.md — Bulk chase with checkboxes, select-all, review page, batch processing, and Chase all red shortcut
 
 ## Progress
 
@@ -234,7 +238,7 @@ Phases 11 first, then 12 and 13 can run in parallel, then 14 after both complete
 | 8. Validation Logic | v1.1 | 2/2 | Complete | 2026-02-27 |
 | 9. Route Integration and Validation UI | v1.1 | 2/2 | Complete | 2026-03-01 |
 | 10. v1.0 Integration Fixes | v1.0 | 1/1 | Complete | 2026-02-27 |
-| 11. PRN Data Foundation | 2/2 | Complete    | 2026-03-10 | - |
-| 12. Pipeline Integration and Dashboard | 3/3 | Complete    | 2026-03-16 | - |
-| 13. Organisation Obligations View | 2/2 | Complete    | 2026-03-16 | - |
-| 14. Chase Action Flows | v1.2 | 0/? | Not started | - |
+| 11. PRN Data Foundation | v1.2 | 2/2 | Complete | 2026-03-10 |
+| 12. Pipeline Integration and Dashboard | v1.2 | 3/3 | Complete | 2026-03-16 |
+| 13. Organisation Obligations View | v1.2 | 2/2 | Complete | 2026-03-16 |
+| 14. Chase Action Flows | v1.2 | 0/2 | Not started | - |
