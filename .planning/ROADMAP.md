@@ -227,7 +227,7 @@ Plans:
 
 **Architecture:** All work targets `views/v3/` and `routes/v3/`. The v3 version already exists with its own layout, routes, SCSS, and established patterns. No scaffold phase needed.
 
-- [ ] **Phase 15: CoC Data Foundation** - Mock certificate data with two-status model, per-material obligations, and historical certificates
+- [x] **Phase 15: CoC Data Foundation** - Mock certificate data with two-status model, per-material obligations, and historical certificates (completed 2026-03-16)
 - [ ] **Phase 16: Certificate List and Filtering** - Filter panel + MOJ sortable table on v3 index, with tabs for auto-approve/needs review/not submitted/in-year tracking
 - [ ] **Phase 17: Certificate Detail Page** - Company details, approved person with CH validation, per-material obligation breakdown, historical certificates
 - [ ] **Phase 18: Certificate Actions** - Approve, query (with notes + materials), and cancel (with notes + re-submission) using v3 session flag pattern
@@ -335,7 +335,7 @@ Plans:
 | 12. Pipeline Integration and Dashboard | v1.2 | 3/3 | Complete | 2026-03-16 |
 | 13. Organisation Obligations View | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 14. Chase Action Flows | v1.2 | 2/2 | Complete | 2026-03-16 |
-| 15. CoC Data Foundation | 1/2 | In Progress|  | - |
+| 15. CoC Data Foundation | 2/2 | Complete   | 2026-03-16 | - |
 | 16. Certificate List and Filtering | v2.0 | 0/TBD | Not started | - |
 | 17. Certificate Detail Page | v2.0 | 0/TBD | Not started | - |
 | 18. Certificate Actions | v2.0 | 0/TBD | Not started | - |

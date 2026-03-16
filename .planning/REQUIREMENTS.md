@@ -107,7 +107,7 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 ### CoC Data Foundation
 
 - [x] **COC-DATA-01**: Mock certificate data (`certificates.json`) exists for 20-30 organisations with per-material obligation breakdown across 6 material types (paper/card, glass, aluminium, steel, plastic, wood), linked by orgId
-- [ ] **COC-DATA-02**: Each organisation has a submission status (submitted / not submitted / late) and an obligation status (met / not met / partial) stored independently as two separate fields
+- [x] **COC-DATA-02**: Each organisation has a submission status (submitted / not submitted / late) and an obligation status (met / not met / partial) stored independently as two separate fields
 - [x] **COC-DATA-03**: Mock data includes realistic edge cases: fully met (auto-approve candidates), partially met (some materials short), not met, late submission, non-submission, and near-miss organisations
 - [x] **COC-DATA-04**: Historical certificate data exists for previous compliance years per organisation, enabling compliance history display on the detail page
 
@@ -318,7 +318,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PRN-TASK-01 | Phase 14 | Complete |
 | PRN-TASK-02 | Phase 14 | Complete |
 | COC-DATA-01 | Phase 15 | Complete |
-| COC-DATA-02 | Phase 15 | Pending |
+| COC-DATA-02 | Phase 15 | Complete |
 | COC-DATA-03 | Phase 15 | Complete |
 | COC-DATA-04 | Phase 15 | Complete |
 | COC-LIST-01 | Phase 16 | Pending |
