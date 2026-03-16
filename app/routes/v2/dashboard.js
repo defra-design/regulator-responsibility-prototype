@@ -1193,6 +1193,89 @@ function registerDashboardRoutes (router) {
     res.redirect('/v2/chase/bulk-review')
   })
 
+  router.get('/chase/bulk-review', function (req, res) {
+    var pending = req.session.data['v2-chase-pending']
+    if (!pending || pending.length === 0) return res.redirect('/v2/dashboard#prn-obligations')
+    if (typeof pending === 'string') pending = [pending]
+
+    var allOrgs = getOrgObligationsList(new Date())
+    var selectedOrgs = allOrgs.filter(function (o) {
+      return pending.indexOf(o.orgId) !== -1
+    })
+
+    res.render('v2/chase/bulk-review', {
+      selectedOrgs: selectedOrgs
+    })
+  })
+
+  router.get('/chase/bulk-chase', function (req, res) {
+    var pending = req.session.data['v2-chase-pending']
+    if (!pending || pending.length === 0) return res.redirect('/v2/dashboard#prn-obligations')
+    if (typeof pending === 'string') pending = [pending]
+
+    res.render('v2/chase/bulk-chase', {
+      count: pending.length
+    })
+  })
+
+  router.post('/chase-bulk', function (req, res) {
+    var pending = req.session.data['v2-chase-pending']
+    if (!pending || pending.length === 0) return res.redirect('/v2/dashboard#prn-obligations')
+    if (typeof pending === 'string') pending = [pending]
+
+    var reason = req.body['chase-reason']
+    var message = req.body['chase-message']
+
+    // Format current date
+    var now = new Date()
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    var dateFormatted = now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear()
+
+    var currentUser = res.locals.currentUser
+    var userName = currentUser ? currentUser.userName : 'Team lead'
+
+    // Build org name lookup
+    var allOrgs = getOrgObligationsList(new Date())
+    var orgNameMap = {}
+    allOrgs.forEach(function (o) { orgNameMap[o.orgId] = o.orgName })
+
+    // Initialise chase history if needed
+    if (!req.session.data['v2-chase-history']) {
+      req.session.data['v2-chase-history'] = {}
+    }
+
+    // Create chase record for each selected org
+    for (var i = 0; i < pending.length; i++) {
+      var orgId = pending[i]
+      var chaseRecord = {
+        orgId: orgId,
+        orgName: orgNameMap[orgId] || 'Unknown',
+        date: dateFormatted,
+        user: userName,
+        reason: reason,
+        message: message
+      }
+      if (!req.session.data['v2-chase-history'][orgId]) {
+        req.session.data['v2-chase-history'][orgId] = []
+      }
+      req.session.data['v2-chase-history'][orgId].push(chaseRecord)
+    }
+
+    // Set undo data for bulk
+    req.session.data['v2-chase-undo'] = { orgIds: pending }
+
+    // Set banner data
+    req.session.data['v2-chase-banner'] = { orgName: pending.length + ' organisations', count: pending.length }
+
+    // Clean up
+    delete req.session.data['v2-chase-pending']
+    delete req.session.data['chase-select']
+    delete req.session.data['chase-reason']
+    delete req.session.data['chase-message']
+
+    res.redirect('/v2/dashboard#prn-obligations')
+  })
+
   // ------------------------------------------
   // Detail page routes — redirect to org view
   // ------------------------------------------

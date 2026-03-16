@@ -1,0 +1,59 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  Review organisations to chase – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/v2/dashboard#prn-obligations"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">Review organisations to chase</h1>
+      <p class="govuk-body">{{ selectedOrgs | length }} organisation{{ "s" if selectedOrgs | length != 1 }} selected</p>
+
+      {% set reviewRows = [] %}
+      {% for org in selectedOrgs %}
+        {% set statusHtml %}
+          {% if org.worstStatus == 'red' %}
+            {{ govukTag({ text: "Behind target", classes: "govuk-tag--red" }) }}
+          {% elif org.worstStatus == 'amber' %}
+            {{ govukTag({ text: "At risk", classes: "govuk-tag--yellow" }) }}
+          {% endif %}
+        {% endset %}
+        {% set reviewRows = (reviewRows.push([
+          { text: org.orgName },
+          { text: org.typeLabel },
+          { html: statusHtml, classes: "v2-status-column" },
+          { text: org.aggregatedPercent ~ "% met", format: "numeric" }
+        ]), reviewRows) %}
+      {% endfor %}
+
+      {{ govukTable({
+        head: [
+          { text: "Organisation", classes: "govuk-!-width-one-third" },
+          { text: "Type" },
+          { text: "Status", classes: "v2-status-column" },
+          { text: "Obligation met", format: "numeric" }
+        ],
+        rows: reviewRows,
+        classes: "govuk-body-s"
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Continue",
+          href: "/v2/chase/bulk-chase"
+        }) }}
+        <a class="govuk-link" href="/v2/dashboard#prn-obligations">Cancel</a>
+      </div>
+
+    </div>
+  </div>
+{% endblock %}

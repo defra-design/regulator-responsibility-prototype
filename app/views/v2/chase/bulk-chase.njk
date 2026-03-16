@@ -1,0 +1,62 @@
+{% extends "layouts/" ~ version ~ ".njk" %}
+
+{% block pageTitle %}
+  Chase {{ count }} organisations – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/v2/chase/bulk-review"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">Chase {{ count }} organisation{{ "s" if count != 1 }}</h1>
+      <p class="govuk-body">The same message will be sent to all selected organisations.</p>
+
+      <form method="post" action="/v2/chase-bulk">
+
+        {{ govukSelect({
+          id: "chase-reason",
+          name: "chase-reason",
+          label: {
+            text: "Reason for chasing",
+            classes: "govuk-label--m"
+          },
+          items: [
+            { value: "", text: "Select a reason", selected: true },
+            { value: "request-evidence", text: "Request PRN evidence" },
+            { value: "evidence-shortfall", text: "Evidence shortfall warning" },
+            { value: "deadline-reminder", text: "Deadline approaching reminder" },
+            { value: "follow-up", text: "Follow-up on previous request" }
+          ]
+        }) }}
+
+        {{ govukCharacterCount({
+          name: "chase-message",
+          id: "chase-message",
+          maxlength: 1000,
+          label: {
+            text: "Message",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "This message will be sent to all selected organisations."
+          }
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Send chase to " ~ count ~ " organisation" ~ ("s" if count != 1)
+          }) }}
+          <a class="govuk-link" href="/v2/dashboard#prn-obligations">Cancel</a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+{% endblock %}
