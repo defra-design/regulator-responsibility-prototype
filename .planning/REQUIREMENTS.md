@@ -307,43 +307,43 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PRN-ORG-03 | Phase 13 | Complete |
 | PRN-TASK-01 | Phase 14 | Complete |
 | PRN-TASK-02 | Phase 14 | Complete |
-| DATA-01 | — | Pending |
-| DATA-02 | — | Pending |
-| DATA-03 | — | Pending |
-| DATA-04 | — | Pending |
-| PORT-01 | — | Pending |
-| PORT-02 | — | Pending |
-| PORT-03 | — | Pending |
-| PORT-04 | — | Pending |
-| PORT-05 | — | Pending |
-| REV-01 | — | Pending |
-| REV-02 | — | Pending |
-| REV-03 | — | Pending |
-| REV-04 | — | Pending |
-| REV-05 | — | Pending |
-| REV-06 | — | Pending |
-| ACT-01 | — | Pending |
-| ACT-02 | — | Pending |
-| ACT-03 | — | Pending |
-| ACT-04 | — | Pending |
-| ACT-05 | — | Pending |
-| ACT-06 | — | Pending |
-| ACT-07 | — | Pending |
-| NSUB-01 | — | Pending |
-| NSUB-02 | — | Pending |
-| NSUB-03 | — | Pending |
-| NSUB-04 | — | Pending |
-| SCAF-01 | — | Pending |
-| SCAF-02 | — | Pending |
+| SCAF-01 | Phase 15 | Pending |
+| SCAF-02 | Phase 15 | Pending |
+| DATA-01 | Phase 15 | Pending |
+| DATA-02 | Phase 15 | Pending |
+| DATA-03 | Phase 15 | Pending |
+| PORT-01 | Phase 16 | Pending |
+| PORT-02 | Phase 16 | Pending |
+| PORT-03 | Phase 16 | Pending |
+| PORT-04 | Phase 16 | Pending |
+| PORT-05 | Phase 16 | Pending |
+| REV-01 | Phase 17 | Pending |
+| REV-02 | Phase 17 | Pending |
+| REV-03 | Phase 17 | Pending |
+| REV-04 | Phase 17 | Pending |
+| REV-05 | Phase 17 | Pending |
+| REV-06 | Phase 17 | Pending |
+| DATA-04 | Phase 17 | Pending |
+| ACT-01 | Phase 18 | Pending |
+| ACT-02 | Phase 18 | Pending |
+| ACT-03 | Phase 18 | Pending |
+| ACT-04 | Phase 18 | Pending |
+| ACT-05 | Phase 18 | Pending |
+| ACT-06 | Phase 18 | Pending |
+| ACT-07 | Phase 18 | Pending |
+| NSUB-01 | Phase 19 | Pending |
+| NSUB-02 | Phase 19 | Pending |
+| NSUB-03 | Phase 19 | Pending |
+| NSUB-04 | Phase 19 | Pending |
 
 **Coverage:**
 - v1.0 requirements: 26 total (all complete)
 - v1.1 requirements: 15 total (all complete)
-- v1.2 requirements: 14 total (13 complete, 1 pending)
+- v1.2 requirements: 14 total (all complete)
 - v2.0 requirements: 28 total
-- Mapped to phases: 0/28
-- Unmapped: 28
+- Mapped to phases: 28/28
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-23*
-*Last updated: 2026-03-16 after v2.0 milestone requirements definition*
+*Last updated: 2026-03-16 after v2.0 roadmap creation*

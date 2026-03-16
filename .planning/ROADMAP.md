@@ -4,7 +4,8 @@
 
 - ✅ **v1.0 Case Management Dashboard** - Phases 1-6, 10 (shipped 2026-02-25)
 - ✅ **v1.1 Companies House Validation** - Phases 7-9 (shipped 2026-03-01)
-- 🚧 **v1.2 PRN Obligation Tracking** - Phases 11-14 (in progress)
+- ✅ **v1.2 PRN Obligation Tracking** - Phases 11-14 (shipped 2026-03-16)
+- 📋 **v2.0 Certificate of Compliance** - Phases 15-19 (planned)
 
 ## Phases
 
@@ -150,16 +151,13 @@ Plans:
 
 </details>
 
-### v1.2 PRN Obligation Tracking (In Progress)
-
-**Milestone Goal:** Surface PRN obligation status across the case management prototype so regulators can identify and chase organisations that have not met their recycling evidence requirements.
+<details>
+<summary>✅ v1.2 PRN Obligation Tracking (Phases 11-14) - SHIPPED 2026-03-16</summary>
 
 - [x] **Phase 11: PRN Data Foundation** - Mock obligation data, RAG calculator, SLA config extension (completed 2026-03-10)
 - [x] **Phase 12: Pipeline Integration and Dashboard** - PRN data pipeline, dashboard stats, team lead assignment (completed 2026-03-16)
 - [x] **Phase 13: Organisation Obligations View** - Per-material obligation table with RAG indicators on org page (completed 2026-03-16)
 - [x] **Phase 14: Chase Action Flows** - Single and bulk chase actions with undo banner pattern (completed 2026-03-16)
-
-## Phase Details
 
 ### Phase 11: PRN Data Foundation
 **Goal**: Obligation data and RAG calculation engine exist so all downstream features have a reliable data contract
@@ -218,13 +216,84 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 14-01-PLAN.md — Single chase flow with form page, undo, chase status tags, filter tabs, and org page chase UI
-- [ ] 14-02-PLAN.md — Bulk chase with checkboxes, select-all, review page, batch processing, and Chase all red shortcut
+- [x] 14-01-PLAN.md — Single chase flow with form page, undo, chase status tags, filter tabs, and org page chase UI
+- [x] 14-02-PLAN.md — Bulk chase with checkboxes, select-all, review page, batch processing, and Chase all red shortcut
+
+</details>
+
+### v2.0 Certificate of Compliance (Planned)
+
+**Milestone Goal:** Build a regulator-facing prototype for reviewing certificates and statements of compliance, enabling caseworkers to triage a cohort of organisations, review per-material obligation evidence, and take accept/query/reject actions from a single interface.
+
+- [ ] **Phase 15: Data Foundation and v3 Scaffold** - v3 version setup, mock certificate data with two-status model and per-material obligations
+- [ ] **Phase 16: Portfolio Dashboard** - Filterable cohort view of all organisations for a compliance year with two-status model
+- [ ] **Phase 17: Organisation Review Page** - Single-page certificate review with per-material obligation breakdown, PRN evidence, and compliance history
+- [ ] **Phase 18: Certificate Actions** - Accept, query (material-specific), and reject flows with audit trail and status updates
+- [ ] **Phase 19: Non-submission Management** - Post-deadline non-submitter identification, outreach recording, and late submission handling
+
+## Phase Details
+
+### Phase 15: Data Foundation and v3 Scaffold
+**Goal**: The v3 version exists as an independent prototype and realistic mock certificate data supports all downstream CoC features with the two-status model and per-material obligation structure
+**Depends on**: Nothing (new milestone; reuses stable lib/ modules from v2)
+**Requirements**: SCAF-01, SCAF-02, DATA-01, DATA-02, DATA-03
+**Success Criteria** (what must be TRUE):
+  1. A v3 folder exists with its own layout, routes, views, and SCSS that renders a page without affecting v1 or v2
+  2. A certificates data file exists with 20-30 organisations, each having independent submission status (submitted/not submitted/late) and obligation status (met/not met/partial) fields
+  3. Each organisation's data includes per-material obligation breakdown across 6 material types with obligation tonnes and acquired PRN/PERN tonnes per material
+  4. The data includes realistic edge cases: fully met, partially met (some materials short), not met, late submission, non-submission, and at least one near-miss organisation
+**Plans**: TBD
+
+### Phase 16: Portfolio Dashboard
+**Goal**: Regulators can view and triage the full cohort of organisations for a compliance year, filtering and sorting by submission status and obligation status independently
+**Depends on**: Phase 15
+**Requirements**: PORT-01, PORT-02, PORT-03, PORT-04, PORT-05
+**Success Criteria** (what must be TRUE):
+  1. Regulator sees a list of all organisations for a compliance year with submission status and obligation status displayed as separate columns
+  2. Summary stat cards at the top show counts of submitted/not submitted, met/not met/partial, and reviewed/outstanding
+  3. Regulator can filter the list by submission status and obligation status independently, and the filters combine (e.g., "submitted" + "not met")
+  4. Regulator can sort the list by organisation name, submission date, and obligation status
+**Plans**: TBD
+
+### Phase 17: Organisation Review Page
+**Goal**: Regulators can see everything needed to make a certificate decision on one page -- per-material obligation evidence, approved person, compliance history, and overall status
+**Depends on**: Phase 16
+**Requirements**: REV-01, REV-02, REV-03, REV-04, REV-05, REV-06, DATA-04
+**Success Criteria** (what must be TRUE):
+  1. Regulator sees a per-material table with obligation tonnes vs acquired PRN/PERN tonnes for each of 6 materials, with a met/not met indicator per row
+  2. The approved person who signed the certificate is displayed with Companies House validation status (reusing existing v2 infrastructure)
+  3. Previous year certificate outcomes (accepted, rejected, queried) are shown on the review page for risk context
+  4. Historical certificates for previous compliance years are accessible from the organisation page
+  5. The review page shows organisation identity, certificate submission date, and overall met/not met status in a persistent header
+**Plans**: TBD
+
+### Phase 18: Certificate Actions
+**Goal**: Regulators can complete accept, query, and reject actions on certificates with material-specific detail, and see those actions reflected on the portfolio dashboard
+**Depends on**: Phase 17
+**Requirements**: ACT-01, ACT-02, ACT-03, ACT-04, ACT-05, ACT-06, ACT-07
+**Success Criteria** (what must be TRUE):
+  1. Regulator can accept a certificate and is returned to the portfolio dashboard with a success banner confirming the action
+  2. Regulator can query a certificate by specifying which material(s) have a shortfall and providing a free-text reason, and the query appears on both the portfolio dashboard and the review page
+  3. Regulator can reject a certificate with a free-text reason, and the rejection updates the portfolio dashboard status
+  4. Certificates where all material obligations are met show a visual auto-accept indicator that distinguishes them from manually reviewed certificates
+  5. Accepted, queried, and rejected certificates show their updated review status on the portfolio dashboard
+**Plans**: TBD
+
+### Phase 19: Non-submission Management
+**Goal**: Regulators can identify organisations that missed the 31 January deadline, record outreach attempts, and handle late submissions that arrive after the deadline
+**Depends on**: Phase 16
+**Requirements**: NSUB-01, NSUB-02, NSUB-03, NSUB-04
+**Success Criteria** (what must be TRUE):
+  1. After the 31 January deadline, regulator can view a filtered list showing only organisations that have not submitted a certificate
+  2. Regulator can record an outreach attempt against a non-submitting organisation with date, method, and response received
+  3. Non-submitters with recorded outreach show their outreach history on the portfolio dashboard and review page
+  4. When a non-submitter later submits a certificate, it enters the normal review flow with a visible "Late" indicator
+**Plans**: TBD
 
 ## Progress
 
 **Execution Order:**
-Phases 11 first, then 12 and 13 can run in parallel, then 14 after both complete: 11 → 12 + 13 → 14
+- v2.0: 15 → 16 → 17 → 18 (Phase 19 depends on 16 only, can run after 16 completes)
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
@@ -241,4 +310,9 @@ Phases 11 first, then 12 and 13 can run in parallel, then 14 after both complete
 | 11. PRN Data Foundation | v1.2 | 2/2 | Complete | 2026-03-10 |
 | 12. Pipeline Integration and Dashboard | v1.2 | 3/3 | Complete | 2026-03-16 |
 | 13. Organisation Obligations View | v1.2 | 2/2 | Complete | 2026-03-16 |
-| 14. Chase Action Flows | 2/2 | Complete   | 2026-03-16 | - |
+| 14. Chase Action Flows | v1.2 | 2/2 | Complete | 2026-03-16 |
+| 15. Data Foundation and v3 Scaffold | v2.0 | 0/TBD | Not started | - |
+| 16. Portfolio Dashboard | v2.0 | 0/TBD | Not started | - |
+| 17. Organisation Review Page | v2.0 | 0/TBD | Not started | - |
+| 18. Certificate Actions | v2.0 | 0/TBD | Not started | - |
+| 19. Non-submission Management | v2.0 | 0/TBD | Not started | - |
