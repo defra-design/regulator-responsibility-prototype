@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: PRN Obligation Tracking
 status: executing
-stopped_at: Phase 12 context gathered
-last_updated: "2026-03-16T12:25:45.143Z"
-last_activity: 2026-03-10 — Completed 11-01 PRN data foundation
+stopped_at: Completed 12-01-PLAN.md
+last_updated: "2026-03-16T13:57:03.674Z"
+last_activity: 2026-03-16 — Completed 12-01 pipeline integration
 progress:
   total_phases: 14
   completed_phases: 11
-  total_plans: 22
-  completed_plans: 22
-  percent: 95
+  total_plans: 25
+  completed_plans: 23
+  percent: 92
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-10)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** v1.2 PRN Obligation Tracking — Phase 11 Plan 01 complete
+**Current focus:** v1.2 PRN Obligation Tracking — Phase 12 Plan 01 complete
 
 ## Current Position
 
-Phase: 11 of 14 (PRN Data Foundation)
-Plan: 1 of 2
+Phase: 12 of 14 (Pipeline Integration and Dashboard)
+Plan: 2 of 2
 Status: Executing
-Last activity: 2026-03-10 — Completed 11-01 PRN data foundation
+Last activity: 2026-03-16 — Completed 12-01 pipeline integration
 
-Progress: [██████████] 95%
+Progress: [█████████░] 92%
 
 ## Performance Metrics
 
@@ -57,6 +57,7 @@ Progress: [██████████] 95%
 |-------|------|----------|-------|-------|
 | 11 | 01 | 2min | 2 | 2 |
 | Phase 11 P02 | 3min | 2 tasks | 2 files |
+| Phase 12 P01 | 2min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -70,6 +71,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - v1.2: 20-org dataset with 10 CS + 10 DP, 2-6 materials per org, calibrated 8/8/4 red/amber/green
 - [Phase 11]: RAG thresholds read from sla-config.json prnBased section, not hardcoded in calculator
 - [Phase 11]: Reused daysBetween from case-management.js for date arithmetic (no duplication)
+- [Phase 12]: Green orgs excluded from dashboard list — only red/amber need attention
 
 ### Roadmap Evolution
 
@@ -89,6 +91,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-16T12:25:45.141Z
-Stopped at: Phase 12 context gathered
-Resume file: .planning/phases/12-pipeline-integration-and-dashboard/12-CONTEXT.md
+Last session: 2026-03-16T13:57:03.672Z
+Stopped at: Completed 12-01-PLAN.md
+Resume file: None
