@@ -5,7 +5,7 @@
 - ✅ **v1.0 Case Management Dashboard** - Phases 1-6, 10 (shipped 2026-02-25)
 - ✅ **v1.1 Companies House Validation** - Phases 7-9 (shipped 2026-03-01)
 - ✅ **v1.2 PRN Obligation Tracking** - Phases 11-14 (shipped 2026-03-16)
-- 📋 **v2.0 Certificate of Compliance** - Phases 15-19 (planned)
+- 📋 **v2.0 Certificate of Compliance** - Phases 15-20 (planned)
 
 ## Phases
 
@@ -223,77 +223,101 @@ Plans:
 
 ### v2.0 Certificate of Compliance (Planned)
 
-**Milestone Goal:** Build a regulator-facing prototype for reviewing certificates and statements of compliance, enabling caseworkers to triage a cohort of organisations, review per-material obligation evidence, and take accept/query/reject actions from a single interface.
+**Milestone Goal:** Add certificate of compliance management to the existing v3 regulator tool, enabling regulators to review CoC submissions, assess PRN obligation evidence per material, and take approve/query/cancel actions — all following v3's established architecture (modular routes, filter panels, session flag patterns, MOJ sortable tables).
 
-- [ ] **Phase 15: Data Foundation and v3 Scaffold** - v3 version setup, mock certificate data with two-status model and per-material obligations
-- [ ] **Phase 16: Portfolio Dashboard** - Filterable cohort view of all organisations for a compliance year with two-status model
-- [ ] **Phase 17: Organisation Review Page** - Single-page certificate review with per-material obligation breakdown, PRN evidence, and compliance history
-- [ ] **Phase 18: Certificate Actions** - Accept, query (material-specific), and reject flows with audit trail and status updates
-- [ ] **Phase 19: Non-submission Management** - Post-deadline non-submitter identification, outreach recording, and late submission handling
+**Architecture:** All work targets `views/v3/` and `routes/v3/`. The v3 version already exists with its own layout, routes, SCSS, and established patterns. No scaffold phase needed.
+
+- [ ] **Phase 15: CoC Data Foundation** - Mock certificate data with two-status model, per-material obligations, and historical certificates
+- [ ] **Phase 16: Certificate List and Filtering** - Filter panel + MOJ sortable table on v3 index, with tabs for auto-approve/needs review/not submitted/in-year tracking
+- [ ] **Phase 17: Certificate Detail Page** - Company details, approved person with CH validation, per-material obligation breakdown, historical certificates
+- [ ] **Phase 18: Certificate Actions** - Approve, query (with notes + materials), and cancel (with notes + re-submission) using v3 session flag pattern
+- [ ] **Phase 19: Non-submission, Outreach, and In-year Tracking** - Non-submitter tab/filter, outreach recording, late submissions, during-year PRN obligation monitoring
+- [ ] **Phase 20: Simple Allocation** - MOJ multi-select for assigning certificates to regulators
 
 ## Phase Details
 
-### Phase 15: Data Foundation and v3 Scaffold
-**Goal**: The v3 version exists as an independent prototype and realistic mock certificate data supports all downstream CoC features with the two-status model and per-material obligation structure
-**Depends on**: Nothing (new milestone; reuses stable lib/ modules from v2)
-**Requirements**: SCAF-01, SCAF-02, DATA-01, DATA-02, DATA-03
+### Phase 15: CoC Data Foundation
+**Goal**: Realistic mock certificate data exists to support all downstream CoC features, with the two-status model, per-material obligations, and historical records
+**Depends on**: Nothing (extends existing v3 infrastructure and shared lib/ modules)
+**Requirements**: COC-DATA-01, COC-DATA-02, COC-DATA-03, COC-DATA-04
 **Success Criteria** (what must be TRUE):
-  1. A v3 folder exists with its own layout, routes, views, and SCSS that renders a page without affecting v1 or v2
-  2. A certificates data file exists with 20-30 organisations, each having independent submission status (submitted/not submitted/late) and obligation status (met/not met/partial) fields
-  3. Each organisation's data includes per-material obligation breakdown across 6 material types with obligation tonnes and acquired PRN/PERN tonnes per material
-  4. The data includes realistic edge cases: fully met, partially met (some materials short), not met, late submission, non-submission, and at least one near-miss organisation
-**Plans**: TBD
+  1. A `certificates.json` data file exists with 20-30 organisations, each having independent submission status (submitted/not submitted/late) and obligation status (met/not met/partial) as separate fields
+  2. Each organisation's data includes per-material obligation breakdown across 6 material types (paper/card, glass, aluminium, steel, plastic, wood) with obligation tonnes and acquired PRN/PERN tonnes per material
+  3. The data includes realistic edge cases: fully met (auto-approve candidates), partially met (some materials short), not met, late submission, non-submission, and at least one near-miss organisation
+  4. Historical certificate data exists for previous compliance years per organisation, enabling compliance history display
+**Plans**: 2 plans
 
-### Phase 16: Portfolio Dashboard
-**Goal**: Regulators can view and triage the full cohort of organisations for a compliance year, filtering and sorting by submission status and obligation status independently
+Plans:
+- [ ] 15-01-PLAN.md — Mock certificates.json with 25 organisations, per-material obligations, edge cases, and historical records
+- [ ] 15-02-PLAN.md — coc-utils.js obligation status calculator (getObligationStatus, isAutoApproveCandidate, getMaterialBreakdown)
+
+### Phase 16: Certificate List and Filtering
+**Goal**: Regulators can access and triage all CoC submissions from a single list page within the existing v3 regulator tool, using the established filter panel + MOJ sortable table pattern
 **Depends on**: Phase 15
-**Requirements**: PORT-01, PORT-02, PORT-03, PORT-04, PORT-05
+**Requirements**: COC-LIST-01, COC-LIST-02, COC-LIST-03, COC-LIST-04, COC-LIST-05, COC-LIST-06, COC-LIST-07
 **Success Criteria** (what must be TRUE):
-  1. Regulator sees a list of all organisations for a compliance year with submission status and obligation status displayed as separate columns
-  2. Summary stat cards at the top show counts of submitted/not submitted, met/not met/partial, and reviewed/outstanding
-  3. Regulator can filter the list by submission status and obligation status independently, and the filters combine (e.g., "submitted" + "not met")
-  4. Regulator can sort the list by organisation name, submission date, and obligation status
+  1. A "Manage certificates of compliance" link appears on `regulator-index.njk` following the existing link pattern
+  2. A new feature folder `views/v3/certificates-of-compliance/` and route module `routes/v3/certificates-of-compliance.js` exist using the `registerCocRoutes(router)` pattern
+  3. The list page shows a filter panel (following v3's `regulator-filter` pattern) with checkboxes for obligation status (met/not met/partial) and submission status (submitted/not submitted/late), plus organisation name/ID text search
+  4. The table uses MOJ sortable table with columns sortable by organisation name, obligation status, and submission date
+  5. Tabs or grouped views categorise organisations: auto-approve (all obligations met), needs review (not met/partial), not submitted
+  6. A shared filtering library `lib/coc-filtering.js` handles filter logic, mirroring `registration-filtering.js` patterns (AND between groups, OR within)
+  7. A during-year PRN obligation progress view is integrated as a tab/filter state, showing which orgs need support with obligation acquisition
 **Plans**: TBD
 
-### Phase 17: Organisation Review Page
-**Goal**: Regulators can see everything needed to make a certificate decision on one page -- per-material obligation evidence, approved person, compliance history, and overall status
+### Phase 17: Certificate Detail Page
+**Goal**: Regulators can see everything needed to make a certificate decision on one page — company details, approved person, per-material obligation evidence, and compliance history — following v3's unified detail template pattern
 **Depends on**: Phase 16
-**Requirements**: REV-01, REV-02, REV-03, REV-04, REV-05, REV-06, DATA-04
+**Requirements**: COC-DET-01, COC-DET-02, COC-DET-03, COC-DET-04, COC-DET-05, COC-DET-06
 **Success Criteria** (what must be TRUE):
   1. Regulator sees a per-material table with obligation tonnes vs acquired PRN/PERN tonnes for each of 6 materials, with a met/not met indicator per row
-  2. The approved person who signed the certificate is displayed with Companies House validation status (reusing existing v2 infrastructure)
-  3. Previous year certificate outcomes (accepted, rejected, queried) are shown on the review page for risk context
-  4. Historical certificates for previous compliance years are accessible from the organisation page
-  5. The review page shows organisation identity, certificate submission date, and overall met/not met status in a persistent header
+  2. The approved person who signed the certificate is displayed with Companies House validation status (reusing shared `lib/person-validator.js` and `lib/companies-house.js`)
+  3. Previous year certificate outcomes (approved, cancelled, queried) are shown on the detail page for risk context
+  4. Historical certificates for previous compliance years are accessible from the detail page
+  5. The detail page shows organisation identity, certificate submission date, and overall met/not met status in a header section
+  6. Certificates where all material obligations are met show an auto-approve indicator distinguishing them from certificates requiring manual review
 **Plans**: TBD
 
 ### Phase 18: Certificate Actions
-**Goal**: Regulators can complete accept, query, and reject actions on certificates with material-specific detail, and see those actions reflected on the portfolio dashboard
+**Goal**: Regulators can approve, query, or cancel certificates with appropriate notes capture, and see status changes reflected immediately using v3's session flag pattern
 **Depends on**: Phase 17
-**Requirements**: ACT-01, ACT-02, ACT-03, ACT-04, ACT-05, ACT-06, ACT-07
+**Requirements**: COC-ACT-01, COC-ACT-02, COC-ACT-03, COC-ACT-04, COC-ACT-05, COC-ACT-06, COC-ACT-07
 **Success Criteria** (what must be TRUE):
-  1. Regulator can accept a certificate and is returned to the portfolio dashboard with a success banner confirming the action
-  2. Regulator can query a certificate by specifying which material(s) have a shortfall and providing a free-text reason, and the query appears on both the portfolio dashboard and the review page
-  3. Regulator can reject a certificate with a free-text reason, and the rejection updates the portfolio dashboard status
-  4. Certificates where all material obligations are met show a visual auto-accept indicator that distinguishes them from manually reviewed certificates
-  5. Accepted, queried, and rejected certificates show their updated review status on the portfolio dashboard
+  1. Regulator can approve a certificate — session flag set, redirect to detail page with success banner (following v3 `justGrantedRef` pattern)
+  2. Regulator can query a certificate by specifying which material(s) have a shortfall and providing a free-text reason via a notes form
+  3. Regulator can cancel a certificate with a free-text reason via a notes form, with an option to request re-submission
+  4. Auto-approve candidates (all obligations met) are grouped together on the list page for efficient batch processing
+  5. After any action, regulator sees the status change on the detail page then returns to the list to continue working
+  6. Approved, queried, and cancelled certificates show their updated status on the list page
+  7. Queried certificates show the query reason on the detail page; cancelled certificates show cancellation reason and re-submission status
 **Plans**: TBD
 
-### Phase 19: Non-submission Management
-**Goal**: Regulators can identify organisations that missed the 31 January deadline, record outreach attempts, and handle late submissions that arrive after the deadline
+### Phase 19: Non-submission, Outreach, and In-year Tracking
+**Goal**: Regulators can identify non-submitters, record outreach, handle late submissions, and monitor during-year PRN obligation progress — all within the same certificate list interface
 **Depends on**: Phase 16
-**Requirements**: NSUB-01, NSUB-02, NSUB-03, NSUB-04
+**Requirements**: COC-NSUB-01, COC-NSUB-02, COC-NSUB-03, COC-NSUB-04, COC-TRACK-01, COC-TRACK-02
 **Success Criteria** (what must be TRUE):
-  1. After the 31 January deadline, regulator can view a filtered list showing only organisations that have not submitted a certificate
+  1. A "Not submitted" tab or filter state on the certificate list page shows organisations that have not submitted a certificate
   2. Regulator can record an outreach attempt against a non-submitting organisation with date, method, and response received
-  3. Non-submitters with recorded outreach show their outreach history on the portfolio dashboard and review page
+  3. Non-submitters with recorded outreach show their outreach history on the list page and detail page
   4. When a non-submitter later submits a certificate, it enters the normal review flow with a visible "Late" indicator
+  5. A during-year PRN obligation progress view shows which organisations are behind on acquiring PRNs relative to their obligation timeline
+  6. Organisations needing reminding or support are flagged based on obligation progress, enabling regulators to act before the certification deadline
+**Plans**: TBD
+
+### Phase 20: Simple Allocation
+**Goal**: Regulators can assign certificates to themselves or colleagues using a simple MOJ multi-select pattern, without team lead/caseworker role distinctions
+**Depends on**: Phase 18
+**Requirements**: COC-ALLOC-01, COC-ALLOC-02
+**Success Criteria** (what must be TRUE):
+  1. Regulator can select one or more certificates from the list using MOJ multi-select and assign them to a regulator
+  2. Assigned certificates show their assignee on the list page and detail page
 **Plans**: TBD
 
 ## Progress
 
 **Execution Order:**
-- v2.0: 15 → 16 → 17 → 18 (Phase 19 depends on 16 only, can run after 16 completes)
+- v2.0: 15 → 16 → 17 → 18 → 20 (Phase 19 depends on 16 only, can run after 16 completes)
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
@@ -310,9 +334,10 @@ Plans:
 | 11. PRN Data Foundation | v1.2 | 2/2 | Complete | 2026-03-10 |
 | 12. Pipeline Integration and Dashboard | v1.2 | 3/3 | Complete | 2026-03-16 |
 | 13. Organisation Obligations View | v1.2 | 2/2 | Complete | 2026-03-16 |
-| 14. Chase Action Flows | v1.2 | Complete    | 2026-03-16 | 2026-03-16 |
-| 15. Data Foundation and v3 Scaffold | v2.0 | 0/TBD | Not started | - |
-| 16. Portfolio Dashboard | v2.0 | 0/TBD | Not started | - |
-| 17. Organisation Review Page | v2.0 | 0/TBD | Not started | - |
+| 14. Chase Action Flows | v1.2 | 2/2 | Complete | 2026-03-16 |
+| 15. CoC Data Foundation | v2.0 | 0/2 | Planning | - |
+| 16. Certificate List and Filtering | v2.0 | 0/TBD | Not started | - |
+| 17. Certificate Detail Page | v2.0 | 0/TBD | Not started | - |
 | 18. Certificate Actions | v2.0 | 0/TBD | Not started | - |
-| 19. Non-submission Management | v2.0 | 0/TBD | Not started | - |
+| 19. Non-submission, Outreach, and In-year Tracking | v2.0 | 0/TBD | Not started | - |
+| 20. Simple Allocation | v2.0 | 0/TBD | Not started | - |
