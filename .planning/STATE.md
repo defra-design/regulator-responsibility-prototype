@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: PRN Obligation Tracking
 status: executing
-stopped_at: Completed 12-02-PLAN.md
-last_updated: "2026-03-16T14:00:28.175Z"
+stopped_at: Completed 12-03-PLAN.md
+last_updated: "2026-03-16T14:04:03.431Z"
 last_activity: 2026-03-16 — Completed 12-01 pipeline integration
 progress:
   total_phases: 14
-  completed_phases: 11
+  completed_phases: 12
   total_plans: 25
-  completed_plans: 24
+  completed_plans: 25
   percent: 92
 ---
 
@@ -59,6 +59,7 @@ Progress: [█████████░] 92%
 | Phase 11 P02 | 3min | 2 tasks | 2 files |
 | Phase 12 P01 | 2min | 2 tasks | 2 files |
 | Phase 12 P02 | 2min | 2 tasks | 2 files |
+| Phase 12 P03 | 2min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -74,6 +75,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 11]: Reused daysBetween from case-management.js for date arithmetic (no duplication)
 - [Phase 12]: Green orgs excluded from dashboard list — only red/amber need attention
 - [Phase 12]: PRN section placed after submission content with visible section break
+- [Phase 12]: Auto-distribute filters to team-scoped red orgs only for correctness
 
 ### Roadmap Evolution
 
@@ -93,6 +95,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-16T14:00:28.173Z
-Stopped at: Completed 12-02-PLAN.md
+Last session: 2026-03-16T14:04:03.429Z
+Stopped at: Completed 12-03-PLAN.md
 Resume file: None
