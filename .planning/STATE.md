@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: PRN Obligation Tracking
 status: executing
-stopped_at: Completed 13-01-PLAN.md
-last_updated: "2026-03-16T15:12:10.770Z"
+stopped_at: Completed 13-02-PLAN.md
+last_updated: "2026-03-16T15:16:56.394Z"
 last_activity: 2026-03-16 — Completed 13-01 data model split
 progress:
   total_phases: 14
-  completed_phases: 12
+  completed_phases: 13
   total_plans: 27
-  completed_plans: 26
+  completed_plans: 27
   percent: 96
 ---
 
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-10)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** v1.2 PRN Obligation Tracking — Phase 13 Plan 01 complete
+**Current focus:** v1.2 PRN Obligation Tracking — Phase 13 complete
 
 ## Current Position
 
 Phase: 13 of 14 (Organisation Obligations View)
-Plan: 1 of 2
+Plan: 2 of 2
 Status: Executing
-Last activity: 2026-03-16 — Completed 13-01 data model split
+Last activity: 2026-03-16 — Completed 13-02 organisation obligations table
 
-Progress: [██████████] 96%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -61,6 +61,7 @@ Progress: [██████████] 96%
 | Phase 12 P02 | 2min | 2 tasks | 2 files |
 | Phase 12 P03 | 2min | 2 tasks | 2 files |
 | Phase 13 P01 | 3min | 2 tasks | 2 files |
+| Phase 13 P02 | 2min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -79,6 +80,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 12]: Auto-distribute filters to team-scoped red orgs only for correctness
 - [Phase 13]: RAG calculation uses acceptedTonnes only (not awaiting+accepted) for compliance status
 - [Phase 13]: Backward-compatible acquiredTonnes alias retained in return objects
+- [Phase 13]: Progress bar uses pure CSS with no border-radius per GOV.UK style
 
 ### Roadmap Evolution
 
@@ -98,6 +100,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-16T15:12:10.767Z
-Stopped at: Completed 13-01-PLAN.md
+Last session: 2026-03-16T15:16:56.391Z
+Stopped at: Completed 13-02-PLAN.md
 Resume file: None

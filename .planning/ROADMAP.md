@@ -156,7 +156,7 @@ Plans:
 
 - [x] **Phase 11: PRN Data Foundation** - Mock obligation data, RAG calculator, SLA config extension (completed 2026-03-10)
 - [x] **Phase 12: Pipeline Integration and Dashboard** - PRN data pipeline, dashboard stats, team lead assignment (completed 2026-03-16)
-- [ ] **Phase 13: Organisation Obligations View** - Per-material obligation table with RAG indicators on org page
+- [x] **Phase 13: Organisation Obligations View** - Per-material obligation table with RAG indicators on org page (completed 2026-03-16)
 - [ ] **Phase 14: Chase Action Flows** - Single and bulk chase actions with undo banner pattern
 
 ## Phase Details
@@ -236,5 +236,5 @@ Phases 11 first, then 12 and 13 can run in parallel, then 14 after both complete
 | 10. v1.0 Integration Fixes | v1.0 | 1/1 | Complete | 2026-02-27 |
 | 11. PRN Data Foundation | 2/2 | Complete    | 2026-03-10 | - |
 | 12. Pipeline Integration and Dashboard | 3/3 | Complete    | 2026-03-16 | - |
-| 13. Organisation Obligations View | 1/2 | In Progress|  | - |
+| 13. Organisation Obligations View | 2/2 | Complete   | 2026-03-16 | - |
 | 14. Chase Action Flows | v1.2 | 0/? | Not started | - |
