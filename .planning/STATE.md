@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: PRN Obligation Tracking
 status: executing
-stopped_at: Completed 12-03-PLAN.md
-last_updated: "2026-03-16T14:11:45.705Z"
+stopped_at: Phase 13 context gathered
+last_updated: "2026-03-16T14:49:49.732Z"
 last_activity: 2026-03-16 — Completed 12-01 pipeline integration
 progress:
   total_phases: 14
@@ -95,6 +95,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-16T14:04:03.429Z
-Stopped at: Completed 12-03-PLAN.md
-Resume file: None
+Last session: 2026-03-16T14:49:49.730Z
+Stopped at: Phase 13 context gathered
+Resume file: .planning/phases/13-organisation-obligations-view/13-CONTEXT.md
