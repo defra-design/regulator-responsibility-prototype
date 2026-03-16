@@ -891,6 +891,7 @@
             </ul>
 
             {# PRN obligations table #}
+            <form method="post" action="/v2/chase-bulk-select">
             <div id="prn-obligations-table">
               {% if prnOrgs | length == 0 %}
                 {% if chaseFilter == 'not-chased' %}
@@ -909,6 +910,14 @@
               {% else %}
                 {% set prnTableRows = [] %}
                 {% for org in prnOrgs %}
+                  {% set checkboxHtml %}
+                    <div class="govuk-checkboxes govuk-checkboxes--small" style="min-height: auto; padding: 0;">
+                      <div class="govuk-checkboxes__item" style="min-height: auto; padding-left: 24px;">
+                        <input class="govuk-checkboxes__input" type="checkbox" name="chase-select" value="{{ org.orgId }}" id="chase-{{ org.orgId }}">
+                        <label class="govuk-label govuk-checkboxes__label govuk-visually-hidden" for="chase-{{ org.orgId }}">Select {{ org.orgName }}</label>
+                      </div>
+                    </div>
+                  {% endset %}
                   {% set orgHtml %}
                     <a class="govuk-link govuk-link--no-visited-state" href="/v2/organisation?orgId={{ org.orgId }}">{{ org.orgName }}</a>
                   {% endset %}
@@ -944,6 +953,7 @@
                     <a class="govuk-link govuk-link--no-visited-state" href="/v2/chase?orgId={{ org.orgId }}&from=dashboard">{{ "Chase again" if org.hasBeenChased else "Chase" }}</a>
                   {% endset %}
                   {% set prnTableRows = (prnTableRows.push([
+                    { html: checkboxHtml },
                     { html: orgHtml },
                     { text: org.typeLabel },
                     { html: statusHtml, classes: "v2-status-column" },
@@ -953,8 +963,18 @@
                   ]), prnTableRows) %}
                 {% endfor %}
 
+                {% set selectAllHtml %}
+                  <div class="govuk-checkboxes govuk-checkboxes--small" style="min-height: auto; padding: 0;">
+                    <div class="govuk-checkboxes__item" style="min-height: auto; padding-left: 24px;">
+                      <input class="govuk-checkboxes__input" type="checkbox" id="chase-select-all">
+                      <label class="govuk-label govuk-checkboxes__label govuk-visually-hidden" for="chase-select-all">Select all organisations</label>
+                    </div>
+                  </div>
+                {% endset %}
+
                 {{ govukTable({
                   head: [
+                    { html: selectAllHtml },
                     { text: "Organisation", classes: "govuk-!-width-one-quarter" },
                     { text: "Type" },
                     { text: "Status", classes: "v2-status-column" },
@@ -965,8 +985,18 @@
                   rows: prnTableRows,
                   classes: "govuk-body-s"
                 }) }}
+
+                {# Bulk chase action buttons #}
+                <div class="govuk-button-group">
+                  {{ govukButton({
+                    text: "Chase selected",
+                    classes: "govuk-button--secondary"
+                  }) }}
+                  <a href="/v2/chase-all-red" class="govuk-button govuk-button--warning" data-module="govuk-button">Chase all red</a>
+                </div>
               {% endif %}
             </div>
+            </form>
           {% endif %}
         {% endif %}
 
@@ -974,4 +1004,15 @@
 
     </div>
   </div>
+
+  <script>
+  (function () {
+    var selectAll = document.getElementById('chase-select-all')
+    if (!selectAll) return
+    selectAll.addEventListener('change', function () {
+      var boxes = document.querySelectorAll('input[name="chase-select"]')
+      for (var i = 0; i < boxes.length; i++) { boxes[i].checked = selectAll.checked }
+    })
+  })()
+  </script>
 {% endblock %}

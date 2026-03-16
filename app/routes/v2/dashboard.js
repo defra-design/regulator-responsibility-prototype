@@ -1150,6 +1150,50 @@ function registerDashboardRoutes (router) {
   })
 
   // ------------------------------------------
+  // Bulk chase routes
+  // ------------------------------------------
+
+  router.post('/chase-bulk-select', function (req, res) {
+    var selected = req.body['chase-select']
+    if (!selected) return res.redirect('/v2/dashboard#prn-obligations')
+    // Normalise to array (single checkbox submits as string)
+    if (typeof selected === 'string') selected = [selected]
+    if (selected.length === 0) return res.redirect('/v2/dashboard#prn-obligations')
+
+    req.session.data['v2-chase-pending'] = selected
+    // Clean up auto-stored form field
+    delete req.session.data['chase-select']
+    res.redirect('/v2/chase/bulk-review')
+  })
+
+  router.get('/chase-all-red', function (req, res) {
+    var currentUser = res.locals.currentUser
+    var prnOrgs = getOrgObligationsList(new Date())
+
+    // Filter for team lead's team
+    if (currentUser) {
+      prnOrgs = filterPrnOrgsForTeam(prnOrgs, currentUser.team)
+    }
+
+    // Filter to red orgs only
+    var redOrgs = prnOrgs.filter(function (o) { return o.worstStatus === 'red' })
+
+    // Exclude already-chased orgs
+    var chaseHistory = req.session.data['v2-chase-history'] || {}
+    var unchasedRed = redOrgs.filter(function (o) {
+      return !(chaseHistory[o.orgId] && chaseHistory[o.orgId].length > 0)
+    })
+
+    if (unchasedRed.length === 0) {
+      return res.redirect('/v2/dashboard#prn-obligations')
+    }
+
+    var orgIds = unchasedRed.map(function (o) { return o.orgId })
+    req.session.data['v2-chase-pending'] = orgIds
+    res.redirect('/v2/chase/bulk-review')
+  })
+
+  // ------------------------------------------
   // Detail page routes — redirect to org view
   // ------------------------------------------
 
