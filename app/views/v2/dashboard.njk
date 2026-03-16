@@ -759,6 +759,20 @@
 
             <h2 class="govuk-heading-l" id="prn-obligations">PRN obligations</h2>
 
+            {% if prnAssignBanner %}
+              {{ govukNotificationBanner({
+                type: "success",
+                text: "PRN chase organisation assigned successfully."
+              }) }}
+            {% endif %}
+
+            {% if prnDistributeBanner %}
+              {{ govukNotificationBanner({
+                type: "success",
+                text: prnDistributeCount ~ " red RAG organisations distributed across caseworkers."
+              }) }}
+            {% endif %}
+
             {# Stat cards — team lead only #}
             <div class="v2-dashboard-summary govuk-!-margin-bottom-6">
               <a class="v2-dashboard-summary__stat govuk-link govuk-link--no-visited-state govuk-link--no-underline" href="#prn-obligations-table">
@@ -774,6 +788,23 @@
                 <span class="v2-dashboard-summary__label">On track</span>
               </a>
             </div>
+
+            {# Auto-distribute button (red orgs only) #}
+            {% set redOrgs = [] %}
+            {% for org in prnOrgs %}
+              {% if org.worstStatus == 'red' %}
+                {% set redOrgs = (redOrgs.push(org), redOrgs) %}
+              {% endif %}
+            {% endfor %}
+
+            {% if redOrgs | length > 0 %}
+              <form method="post" action="/v2/prn-auto-distribute" class="govuk-!-margin-bottom-4">
+                {{ govukButton({
+                  text: "Auto-distribute " ~ redOrgs.length ~ " red organisations",
+                  classes: "govuk-button--secondary"
+                }) }}
+              </form>
+            {% endif %}
 
             {# PRN obligations table #}
             <div id="prn-obligations-table">
@@ -794,11 +825,29 @@
                       {{ govukTag({ text: "At risk", classes: "govuk-tag--yellow" }) }}
                     {% endif %}
                   {% endset %}
+                  {% set assignHtml %}
+                    {% if prnTeamMembers | length > 0 %}
+                      <form method="post" action="/v2/prn-assign" style="display: inline">
+                        <input type="hidden" name="prn-org-id" value="{{ org.orgId }}">
+                        <input type="hidden" name="prn-ref-number" value="{{ org.refNumber }}">
+                        <select name="prn-assign-to" class="govuk-select govuk-!-width-full" style="min-width: 140px">
+                          <option value="">Assign to...</option>
+                          {% for member in prnTeamMembers %}
+                            <option value="{{ member.id }}">{{ member.name }}</option>
+                          {% endfor %}
+                        </select>
+                        <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 govuk-!-margin-top-1" data-module="govuk-button">
+                          Assign
+                        </button>
+                      </form>
+                    {% endif %}
+                  {% endset %}
                   {% set prnTableRows = (prnTableRows.push([
                     { html: orgHtml },
                     { text: org.typeLabel },
                     { html: statusHtml, classes: "v2-status-column" },
-                    { text: org.aggregatedPercent ~ "% met", format: "numeric" }
+                    { text: org.aggregatedPercent ~ "% met", format: "numeric" },
+                    { html: assignHtml }
                   ]), prnTableRows) %}
                 {% endfor %}
 
@@ -807,7 +856,8 @@
                     { text: "Organisation", classes: "govuk-!-width-one-third" },
                     { text: "Type" },
                     { text: "Status", classes: "v2-status-column" },
-                    { text: "Obligation met", format: "numeric" }
+                    { text: "Obligation met", format: "numeric" },
+                    { text: "Action" }
                   ],
                   rows: prnTableRows,
                   classes: "govuk-body-s"
