@@ -184,7 +184,11 @@ Plans:
   2. Caseworker task queue for compliance-schemes and direct-producers teams includes "Chase PRN evidence" tasks generated from amber and red RAG organisations, sorted by priority
   3. PRN chase tasks do not appear for the enrolment team
   4. PRN chase tasks have synthetic reference numbers so allocation (self-assign, auto-distribute) works without modification
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 12-01-PLAN.md — Config update (prn-evidence task type) and PRN data pipeline helpers (getOrgObligationsList, filterPrnOrgsForTeam)
+- [ ] 12-02-PLAN.md — Dashboard route wiring and template (PRN stat cards for team leads, obligations table for both roles)
 
 ### Phase 13: Organisation Obligations View
 **Goal**: Regulators can see an organisation's PRN obligation status at a glance on the organisation page, with per-material detail
@@ -224,6 +228,6 @@ Phases 11 first, then 12 and 13 can run in parallel, then 14 after both complete
 | 9. Route Integration and Validation UI | v1.1 | 2/2 | Complete | 2026-03-01 |
 | 10. v1.0 Integration Fixes | v1.0 | 1/1 | Complete | 2026-02-27 |
 | 11. PRN Data Foundation | 2/2 | Complete    | 2026-03-10 | - |
-| 12. Pipeline Integration and Dashboard | v1.2 | 0/? | Not started | - |
+| 12. Pipeline Integration and Dashboard | v1.2 | 0/2 | Not started | - |
 | 13. Organisation Obligations View | v1.2 | 0/? | Not started | - |
 | 14. Chase Action Flows | v1.2 | 0/? | Not started | - |
