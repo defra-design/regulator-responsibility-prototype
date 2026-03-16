@@ -172,8 +172,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 11-01-PLAN.md — SLA config extension and pruned obligation data (20 orgs with prnAcquired tonnages)
-- [ ] 11-02-PLAN.md — RAG calculator module with TDD (calculateMaterialRAG, getOrgObligations, getObligationSummary)
+- [x] 11-01-PLAN.md — SLA config extension and pruned obligation data (20 orgs with prnAcquired tonnages)
+- [x] 11-02-PLAN.md — RAG calculator module with TDD (calculateMaterialRAG, getOrgObligations, getObligationSummary)
 
 ### Phase 12: Pipeline Integration and Dashboard
 **Goal**: PRN obligation data surfaces on team lead and caseworker dashboards with stat cards, obligations table, and team lead assignment controls
@@ -189,9 +189,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 12-01-PLAN.md — Config update (prn-evidence task type) and PRN data pipeline helpers (getOrgObligationsList, filterPrnOrgsForTeam)
-- [ ] 12-02-PLAN.md — Dashboard route wiring and template (PRN stat cards for team leads, obligations table for both roles)
-- [ ] 12-03-PLAN.md — Team lead PRN assignment (per-org assign dropdown, bulk auto-distribute for red RAG orgs)
+- [x] 12-01-PLAN.md — Config update (prn-evidence task type) and PRN data pipeline helpers (getOrgObligationsList, filterPrnOrgsForTeam)
+- [x] 12-02-PLAN.md — Dashboard route wiring and template (PRN stat cards for team leads, obligations table for both roles)
+- [x] 12-03-PLAN.md — Team lead PRN assignment (per-org assign dropdown, bulk auto-distribute for red RAG orgs)
 
 ### Phase 13: Organisation Obligations View
 **Goal**: Regulators can see an organisation's PRN obligation status at a glance on the organisation page, with per-material detail
@@ -201,7 +201,11 @@ Plans:
   1. Organisation page shows a per-material obligation table displaying obligation tonnes vs acquired tonnes for each material
   2. Each material row has a RAG tag indicating whether that material is on track, at risk, or behind
   3. A timeline or progress indicator shows how much evidence has been gathered relative to time remaining in the obligation year
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 13-01-PLAN.md — Data model split (awaitingTonnes/acceptedTonnes) and RAG calculator update with enriched return shape
+- [ ] 13-02-PLAN.md — Dynamic obligation table on organisation page with progress bars, RAG tags, and deadline callout
 
 ### Phase 14: Chase Action Flows
 **Goal**: Regulators can act on PRN obligations by chasing individual or multiple organisations, completing the end-to-end flow from dashboard to action
@@ -232,5 +236,5 @@ Phases 11 first, then 12 and 13 can run in parallel, then 14 after both complete
 | 10. v1.0 Integration Fixes | v1.0 | 1/1 | Complete | 2026-02-27 |
 | 11. PRN Data Foundation | 2/2 | Complete    | 2026-03-10 | - |
 | 12. Pipeline Integration and Dashboard | 3/3 | Complete    | 2026-03-16 | - |
-| 13. Organisation Obligations View | v1.2 | 0/? | Not started | - |
+| 13. Organisation Obligations View | v1.2 | 0/2 | Not started | - |
 | 14. Chase Action Flows | v1.2 | 0/? | Not started | - |
