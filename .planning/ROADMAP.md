@@ -310,7 +310,7 @@ Plans:
 | 11. PRN Data Foundation | v1.2 | 2/2 | Complete | 2026-03-10 |
 | 12. Pipeline Integration and Dashboard | v1.2 | 3/3 | Complete | 2026-03-16 |
 | 13. Organisation Obligations View | v1.2 | 2/2 | Complete | 2026-03-16 |
-| 14. Chase Action Flows | v1.2 | 2/2 | Complete | 2026-03-16 |
+| 14. Chase Action Flows | v1.2 | Complete    | 2026-03-16 | 2026-03-16 |
 | 15. Data Foundation and v3 Scaffold | v2.0 | 0/TBD | Not started | - |
 | 16. Portfolio Dashboard | v2.0 | 0/TBD | Not started | - |
 | 17. Organisation Review Page | v2.0 | 0/TBD | Not started | - |
