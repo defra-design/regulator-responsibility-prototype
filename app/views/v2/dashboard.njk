@@ -474,6 +474,54 @@
 
         {% endif %}{# end activeView == 'unallocated' #}
 
+        {# ============================================ #}
+        {# PRN OBLIGATIONS SECTION (caseworker) #}
+        {# ============================================ #}
+        {% if currentUser and currentUser.team != 'enrolment' %}
+          <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+          <h2 class="govuk-heading-l" id="prn-obligations">PRN obligations</h2>
+
+          <div id="prn-obligations-table">
+            {% if prnOrgs | length == 0 %}
+              {{ govukInsetText({
+                text: "All organisations are on track with their PRN obligations."
+              }) }}
+            {% else %}
+              {% set prnCwTableRows = [] %}
+              {% for org in prnOrgs %}
+                {% set orgHtml %}
+                  <a class="govuk-link govuk-link--no-visited-state" href="/v2/organisation?orgId={{ org.orgId }}">{{ org.orgName }}</a>
+                {% endset %}
+                {% set statusHtml %}
+                  {% if org.worstStatus == 'red' %}
+                    {{ govukTag({ text: "Behind target", classes: "govuk-tag--red" }) }}
+                  {% elif org.worstStatus == 'amber' %}
+                    {{ govukTag({ text: "At risk", classes: "govuk-tag--yellow" }) }}
+                  {% endif %}
+                {% endset %}
+                {% set prnCwTableRows = (prnCwTableRows.push([
+                  { html: orgHtml },
+                  { text: org.typeLabel },
+                  { html: statusHtml, classes: "v2-status-column" },
+                  { text: org.aggregatedPercent ~ "% met", format: "numeric" }
+                ]), prnCwTableRows) %}
+              {% endfor %}
+
+              {{ govukTable({
+                head: [
+                  { text: "Organisation", classes: "govuk-!-width-one-third" },
+                  { text: "Type" },
+                  { text: "Status", classes: "v2-status-column" },
+                  { text: "Obligation met", format: "numeric" }
+                ],
+                rows: prnCwTableRows,
+                classes: "govuk-body-s"
+              }) }}
+            {% endif %}
+          </div>
+        {% endif %}
+
       {% else %}
 
         {# ============================================ #}
@@ -701,6 +749,71 @@
                 classes: "govuk-body-s"
               }) }}
             {% endif %}
+          {% endif %}
+
+          {# ============================================ #}
+          {# PRN OBLIGATIONS SECTION (team lead) #}
+          {# ============================================ #}
+          {% if prnSummary and (not currentUser or currentUser.team != 'enrolment') %}
+            <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+            <h2 class="govuk-heading-l" id="prn-obligations">PRN obligations</h2>
+
+            {# Stat cards — team lead only #}
+            <div class="v2-dashboard-summary govuk-!-margin-bottom-6">
+              <a class="v2-dashboard-summary__stat govuk-link govuk-link--no-visited-state govuk-link--no-underline" href="#prn-obligations-table">
+                <span class="v2-dashboard-summary__number" style="color: #d4351c">{{ prnSummary.red }}</span>
+                <span class="v2-dashboard-summary__label">Behind target</span>
+              </a>
+              <a class="v2-dashboard-summary__stat govuk-link govuk-link--no-visited-state govuk-link--no-underline" href="#prn-obligations-table">
+                <span class="v2-dashboard-summary__number" style="color: #b58840">{{ prnSummary.amber }}</span>
+                <span class="v2-dashboard-summary__label">At risk</span>
+              </a>
+              <a class="v2-dashboard-summary__stat govuk-link govuk-link--no-visited-state govuk-link--no-underline" href="#prn-obligations-table">
+                <span class="v2-dashboard-summary__number" style="color: #00703c">{{ prnSummary.green }}</span>
+                <span class="v2-dashboard-summary__label">On track</span>
+              </a>
+            </div>
+
+            {# PRN obligations table #}
+            <div id="prn-obligations-table">
+              {% if prnOrgs | length == 0 %}
+                {{ govukInsetText({
+                  text: "All organisations are on track with their PRN obligations."
+                }) }}
+              {% else %}
+                {% set prnTableRows = [] %}
+                {% for org in prnOrgs %}
+                  {% set orgHtml %}
+                    <a class="govuk-link govuk-link--no-visited-state" href="/v2/organisation?orgId={{ org.orgId }}">{{ org.orgName }}</a>
+                  {% endset %}
+                  {% set statusHtml %}
+                    {% if org.worstStatus == 'red' %}
+                      {{ govukTag({ text: "Behind target", classes: "govuk-tag--red" }) }}
+                    {% elif org.worstStatus == 'amber' %}
+                      {{ govukTag({ text: "At risk", classes: "govuk-tag--yellow" }) }}
+                    {% endif %}
+                  {% endset %}
+                  {% set prnTableRows = (prnTableRows.push([
+                    { html: orgHtml },
+                    { text: org.typeLabel },
+                    { html: statusHtml, classes: "v2-status-column" },
+                    { text: org.aggregatedPercent ~ "% met", format: "numeric" }
+                  ]), prnTableRows) %}
+                {% endfor %}
+
+                {{ govukTable({
+                  head: [
+                    { text: "Organisation", classes: "govuk-!-width-one-third" },
+                    { text: "Type" },
+                    { text: "Status", classes: "v2-status-column" },
+                    { text: "Obligation met", format: "numeric" }
+                  ],
+                  rows: prnTableRows,
+                  classes: "govuk-body-s"
+                }) }}
+              {% endif %}
+            </div>
           {% endif %}
         {% endif %}
 
