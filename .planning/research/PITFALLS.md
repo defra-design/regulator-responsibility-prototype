@@ -1,296 +1,308 @@
-# Pitfalls Research
+# Domain Pitfalls: Certificate of Compliance Feature
 
-**Domain:** Adding PRN obligation tracking to existing pEPR case management prototype
-**Researched:** 2026-03-10
-**Confidence:** HIGH (based on direct codebase analysis of existing patterns, data model, and architecture)
+**Domain:** Regulatory compliance review workflow added to existing GOV.UK Prototype Kit case management prototype
+**Researched:** 2026-03-16
+**Confidence:** HIGH (based on domain documentation, existing codebase analysis, and GOV.UK Prototype Kit patterns)
+
+---
 
 ## Critical Pitfalls
 
-### Pitfall 1: RAG status collision with existing priority tiers
+Mistakes that cause rewrites, block user research, or produce a prototype that misleads stakeholders.
 
-**What goes wrong:**
-The existing system uses a three-tier priority model (`overdue`/red, `approaching`/yellow, `on-track`/blue) derived from SLA age or deadline proximity. PRN obligation RAG status represents something fundamentally different: how close an organisation is to meeting its recycling evidence target by a fixed annual deadline. If PRN RAG uses the same colour scheme and tag patterns, regulators will conflate "this submission is overdue for review" with "this organisation hasn't met its PRN obligation yet." These are different urgency signals requiring different actions (review a submission vs. chase an organisation for evidence).
+### Pitfall 1: Collapsing the two-status model into one
 
-**Why it happens:**
-Both systems use red/amber/green indicators, so the temptation is to reuse `govukTag` with the same `red`/`yellow`/`blue` colour classes and identical visual weight. The existing `priority.tier` and `priority.colour` fields on task objects make it easy to just slot PRN status into the same pattern without thinking about semantic differences.
+**What goes wrong:** The prototype shows a single "status" column on the portfolio dashboard (e.g., "Compliant" / "Non-compliant" / "Pending") that merges procedural compliance (did they submit?) with substantive compliance (did they meet obligations?). This makes it impossible to triage the post-deadline cohort correctly.
 
-**How to avoid:**
-- Use distinct labels that make the signal type obvious: "PRN overdue" vs "Approaching SLA" -- never just "Overdue" for both
-- Consider a different visual pattern for PRN status -- e.g. a summary card with a coloured left border rather than inline tags in a task table, so the two status types are visually distinguishable at a glance
-- In the data model, use a separate field name like `obligationStatus` with its own tier vocabulary (e.g. `met`/`at-risk`/`not-met`) rather than reusing `priority.tier`
-- In templates, never render PRN status using the same `statusHtml` pattern used for submission review status
+**Why it happens:** Every other task type in the v2 case management dashboard uses a single status field (`status` / `statusColour`). The natural instinct is to follow this pattern. A single status is simpler to filter and sort.
 
-**Warning signs:**
-- Templates rendering both submission priority tags and PRN obligation tags in the same table column
-- User research participants saying "I don't know which red thing to look at first"
-- Route handlers merging PRN tasks into the same `buildTaskList()` output without type differentiation
+**Consequences:** Regulators cannot distinguish between a producer who submitted on time but failed obligations (needs query/reject) and a producer who never submitted at all (needs outreach/enforcement). These are fundamentally different workflows. DAERA and NRW both confirmed this distinction matters. Collapsing it hides the most important triage signal.
 
-**Phase to address:**
-Data model design phase (first) -- establish separate status vocabulary before any UI work
+**Prevention:**
+- Model two independent status fields from the start: `submissionStatus` (not-submitted / submitted / late) and `obligationStatus` (met / partial / not-met / no-data)
+- The portfolio dashboard must show both as separate columns or tag pairs
+- Filter controls must allow filtering on each dimension independently
+- Test with regulators: "Show me everyone who submitted but hasn't met obligations" must be answerable in one click
+
+**Detection:** If the data model has a single `cocStatus` field, or the portfolio table has one "Status" column, this pitfall has occurred.
+
+**Phase to address:** Phase 1 (data model design) -- get it wrong here and every view built on top inherits the confusion.
 
 ---
 
-### Pitfall 2: Forcing PRN obligations into the submission-based task model
+### Pitfall 2: Getting the three-year cycle wrong in mock data
 
-**What goes wrong:**
-The entire existing system is built around a `submissions.json` -> `buildTaskList()` -> task pipeline. Every task originates from a submission record with a `refNumber`, `date`, `status`, and an action the regulator takes on that submission (grant, refuse, accept, reject). PRN obligation tracking is not a submission -- it is a derived state calculated from an organisation's packaging data, their material-specific recycling targets, and evidence of PRN acquisition. Trying to make PRN obligations look like submissions creates data model contortions: fake refNumbers, artificial submission dates, status fields that don't map to real submission statuses.
+**What goes wrong:** Mock data shows obligations calculated from the same year's packaging data, or shows a certificate deadline in the same year as the data submission. The prototype tells a story that doesn't match the actual regulatory timeline, and regulators spot it immediately in research.
 
-**Why it happens:**
-The path of least resistance is to add PRN records to `submissions.json` with `taskType: 'prn-obligation'` and let the existing `buildTaskList()` and `groupTasks()` functions handle them. This avoids touching the dashboard route handler, the template includes, the allocation system, and the search functionality. But it makes PRN data pretend to be something it is not.
+**Why it happens:** The three-year relationship (Year Y-1 data feeds Year Y obligations, certified in Year Y+1) is genuinely confusing. Even the domain docs need diagrams to explain it. Developers naturally reach for "2025 packaging data = 2025 obligations" because it's simpler.
 
-**How to avoid:**
-- Create a separate data file (`prn-obligations.json`) with its own structure: `orgId`, `year`, `materials` array (each with `type`, `targetTonnage`, `evidenceTonnage`, `percentMet`), `overallStatus`, `deadlineDate`
-- Build a separate function (e.g. `buildObligationSummary()`) that reads this data and calculates RAG status per organisation
-- Inject obligation summaries into the organisation view alongside -- but separate from -- submission tasks
-- For the "Chase PRN evidence" task that appears in caseworker task lists, create a thin adapter that generates task-shaped objects from obligation data, clearly marked with `taskType: 'prn-chase'` and distinct from submission-derived tasks
+**Consequences:** Regulators lose trust in the prototype. If the mock data gets the years wrong, every label on every page ("Compliance year 2026", "Based on 2025 packaging data", "Certificate deadline: 31 January 2027") is wrong. This undermines research findings because regulators focus on correcting the dates instead of evaluating the workflow.
 
-**Warning signs:**
-- Adding fields like `prnTargetTonnage` or `materialBreakdown` to `submissions.json` records
-- PRN "tasks" having null or dummy values for `refNumber`, `date`, or `status`
-- The `buildTaskList()` function growing special-case branches for PRN records
-- Deduplication sets (`seenRegistration`, `seenPackaging`, etc.) getting a `seenPrn` companion that works on different logic
+**Prevention:**
+- Pick one concrete example and use it consistently: **2025 packaging data drives 2026 obligations, certified by 31 January 2027**
+- Create a reference table in a code comment or data file header documenting the year relationships
+- Label every date-related field explicitly: "Packaging data year: 2025", "Compliance year: 2026", "Certificate submitted: 15 January 2027"
+- Never use a bare year without specifying which role it plays (data/compliance/certification)
 
-**Phase to address:**
-Data model design phase (first) -- separate data structure before any route or template work
+**Detection:** If any mock data record has `obligationYear` equal to the packaging data year, or the certificate deadline is in the same year as the obligation year, this pitfall has occurred.
+
+**Phase to address:** Phase 1 (data model), but verify again in Phase 2 (portfolio view) and Phase 3 (review page) when labels are rendered.
 
 ---
 
-### Pitfall 3: Timeline logic that breaks with prototype date simulation
+### Pitfall 3: Flat list UI that collapses under the review spike
 
-**What goes wrong:**
-PRN obligations have fixed annual deadlines (evidence must be obtained by a specific date each year). The existing system uses `new Date()` as the "now" reference for SLA calculations, which works because SLA urgency is relative (days since submission). PRN RAG thresholds are absolute: "it is March 2026, the deadline is 31 January 2027, the organisation has met 23% of its target." If mock data uses hardcoded dates from 2025 and the prototype is demoed in mid-2026, RAG calculations will show everything as either "plenty of time" or "already past deadline" depending on how dates are set, making the prototype feel unrealistic during user research.
+**What goes wrong:** The portfolio dashboard is a simple paginated table with no summary stats, no grouping, and basic text filters. When all 30-200+ certificates arrive at once after 31 January, the regulator has no way to quickly assess the cohort -- who needs attention, how many are done, what's left.
 
-**Why it happens:**
-Mock data is written with specific dates that make sense at authoring time. PRN deadlines are annual, so the window between "on track" and "overdue" is large. Without a way to simulate "today's date" relative to the obligation cycle, the prototype shows a single static snapshot rather than demonstrating the progression from green to amber to red that makes the feature valuable to users.
+**Why it happens:** The v2 dashboard works well for tasks that arrive throughout the year at varying rates. The CoC review spike is different: everything arrives at once and must be processed as a cohort. A task-at-a-time queue doesn't match the "manage the whole population" mental model.
 
-**How to avoid:**
-- Pin the prototype's "current date" for PRN calculations using a configurable value (e.g. `req.session.data['simulated-date']` or a config constant), not `new Date()`
-- Design mock data around a specific simulated date (e.g. "today is 15 September 2026") and document this assumption
-- Create obligation data that spans the RAG spectrum: some orgs at 95% (green), some at 40% (amber), some at 5% (red), some at 100% (met) -- so all states are visible regardless of the simulated date
-- Use percentage-of-target-met as the primary RAG driver rather than time-remaining, since percentage is date-independent and easier to mock convincingly
+**Consequences:** The prototype fails the "can regulators quickly identify who needs attention?" research question. NRW explicitly described working from a portfolio-level overview first, then drilling in. Without summary stats and status-based grouping, regulators will say "this doesn't help me see the big picture."
 
-**Warning signs:**
-- All PRN obligation cards showing the same RAG colour during a demo
-- Mock data with deadlines that have already passed or are years away
-- RAG calculation using `new Date()` directly instead of an injectable date parameter
-- No documented "simulation date" in the prototype config
+**Prevention:**
+- Lead with summary statistics at the top: total organisations, submitted vs not submitted, obligations met vs not met, certificates reviewed vs outstanding
+- Make stat cards clickable to pre-filter the table below
+- Default sort should surface items needing action (not-submitted first, then not-met, then pending review)
+- Support both DAERA's individual-producer-first approach and NRW's portfolio-report-first approach
 
-**Phase to address:**
-Data model design phase -- define RAG calculation approach and simulation strategy before creating mock data
+**Detection:** If the portfolio view has no summary section above the table, or if there's no way to see aggregate counts without scrolling through records, this pitfall has occurred.
+
+**Phase to address:** Phase 2 (portfolio dashboard).
 
 ---
 
-### Pitfall 4: Compliance scheme vs direct producer obligation confusion
+### Pitfall 4: Mock data that only shows happy paths
 
-**What goes wrong:**
-Under pEPR regulations (Reg 40-41, Part 4), compliance schemes obtain PRNs on behalf of their members. Direct producers obtain PRNs themselves. The obligation sits at the scheme level for scheme members and at the producer level for direct producers. If the prototype shows PRN obligation status at the organisation level without distinguishing these two models, regulators will see confusing data: a compliance scheme with hundreds of tonnes of obligation (aggregated across all members) next to a direct producer with 50 tonnes, displayed in the same table with the same RAG thresholds.
+**What goes wrong:** Every organisation in the mock data has submitted on time with all obligations fully met. There are no partial compliance cases, no late submissions, no resubmissions, no organisations with 5 materials met and 1 short, no non-submitters, no query histories. The prototype looks polished but tests nothing.
 
-**Why it happens:**
-The existing system already distinguishes compliance schemes from direct producers using `typeLabel` and `orgTypeFilter` in team config. It is tempting to assume this existing distinction is sufficient and just add PRN data to all organisations equally. But PRN obligations have fundamentally different scales and regulatory implications for schemes vs producers.
+**Why it happens:** It is much easier to generate 20 records with `status: "met"` than to carefully craft a realistic distribution. The developer doesn't know what the interesting edge cases are without deep domain knowledge.
 
-**How to avoid:**
-- Include an `obligationType` field in PRN data: `'scheme-aggregate'` vs `'producer-direct'`
-- Use different RAG threshold logic for schemes (which may have partial fulfilment across many materials at large volumes) vs producers (which have simpler, smaller obligations)
-- In the organisation view, label PRN sections differently: "Scheme PRN obligations (on behalf of X members)" vs "Producer PRN obligations"
-- Ensure mock data includes both types with realistic tonnage ranges: schemes in hundreds/thousands of tonnes, producers in tens of tonnes
-- Consider whether the "Chase PRN evidence" task should route to different teams (compliance-schemes team vs direct-producers team) following the existing team routing model
+**Consequences:** User research is wasted because regulators can't evaluate the workflows that matter most: triage, query, rejection, enforcement escalation. The prototype shows the easy case (accept) but not the hard cases (partial compliance across materials, the producer who submitted "not met" but is actually close, the scheme that changed members in January).
 
-**Warning signs:**
-- Single PRN data structure that does not distinguish scheme vs producer obligations
-- RAG thresholds that make sense for producers (e.g. 50 tonnes) but are meaningless for schemes (e.g. 5,000 tonnes)
-- Mock data where all organisations have similar tonnage ranges
-- PRN chase tasks not filtered by team in the same way existing tasks are
+**Prevention:** Design mock data with an explicit distribution:
+- 60% fully met (accept is straightforward)
+- 15% partial (some materials met, some short) -- this is the most interesting case
+- 10% not met (clear shortfall across multiple materials)
+- 10% not submitted (non-submitters for outreach flow)
+- 5% resubmissions or queried (returning from a previous query)
+- Include at least one organisation with a single material just barely short (e.g., 98% of obligation met)
+- Include at least one compliance scheme with aggregate obligations
+- Include at least one organisation that declared "not met" on their certificate but actually has met obligations (the certificate is a self-declaration and can be wrong)
 
-**Phase to address:**
-Data model design and mock data creation phases -- must be established before dashboard integration
+**Detection:** If `grep -c '"met"' obligations.json` returns close to 100% of records, this pitfall has occurred.
+
+**Phase to address:** Phase 1 (data model design) -- define the distribution before building any views.
 
 ---
 
-### Pitfall 5: Breaking the existing task count and dashboard summary stats
+### Pitfall 5: Per-material obligation treated as a flat total
 
-**What goes wrong:**
-The dashboard renders summary statistics using `typeCounts` (tasks per type) and `totalCount` (all pending tasks). The management view shows `teamWorkload` with allocated/unallocated counts per team. Adding PRN chase tasks inflates these counts, making the dashboard suddenly show "47 tasks" instead of "35 tasks" without users understanding that 12 of those are a new category they have never seen before. If PRN tasks are mixed into the existing type groups or appear alongside registration/packaging tasks in stat cards, the dashboard feels broken rather than enhanced.
+**What goes wrong:** The review page shows a single "Total obligation: 500 tonnes, PRNs acquired: 480 tonnes" summary instead of the per-material breakdown. Or worse, it shows per-material data but allows mental cross-subsidisation -- presenting a single progress bar that averages across materials.
 
-**Why it happens:**
-The `groupTasks()` function in `dashboard.js` groups by `taskType` and builds `typeCounts`. If PRN chase tasks flow through `buildTaskList()`, they automatically appear in these counts. The `TYPE_LABELS` object and `typeOrder` array in templates control rendering order. Adding a new type without updating every reference point creates orphan data or UI gaps.
+**Why it happens:** Aggregation is simpler than showing 6 independent material rows each with their own obligation, acquired, and status. The data model might store obligations as a single number rather than 6 material-keyed entries.
 
-**How to avoid:**
-- Add `'prn-chase'` to `TYPE_LABELS` in both `dashboard.js` and `management.js`
-- Add `'prn-chase'` to `typeOrder` in `org-tasks-table.njk`
-- Add `'prn-chase'` to `DETAIL_URLS` in `management.js`
-- Add `'prn-chase'` to the `detailTypes` array in the detail page route setup
-- Consider rendering PRN tasks in a visually separate section of the dashboard (e.g. below the existing task groups, with its own heading) rather than as a fifth tab alongside registration, packaging, approved person, and org details
-- Update `team-config.json` to include `'prn-chase'` in the appropriate team's `taskTypes` array
-- Update the `getTaskTeam()` function in `management.js` if PRN tasks have different team routing rules
+**Consequences:** This directly contradicts BR8 ("surplus PRNs for one material cannot substitute for a shortfall in another") and is the single biggest pain point in the current RPD service (the calculator cannot break down by material). Building a prototype that repeats this failure wastes the opportunity.
 
-**Warning signs:**
-- Dashboard total count jumping unexpectedly after adding PRN data
-- "undefined" appearing as a task type label in the dashboard
-- PRN tasks not appearing in search results
-- PRN tasks not respecting team filtering
-- Allocation/self-assign not working for PRN chase tasks because the task key format differs
+**Prevention:**
+- The data model must key obligations by material: `{ paper: { obligationTonnes, acquiredTonnes, status }, glass: { ... }, ... }`
+- The review page must show a table with one row per material, each with independent met/not-met status
+- Never show a single aggregated progress bar or percentage
+- The overall status derives from per-material statuses: "Met" only if ALL materials are met, "Partial" if some are met and some aren't, "Not met" if none are met
+- Glass has sub-categories (remelt and aggregate) -- decide early whether to show these or treat glass as one row
 
-**Phase to address:**
-Dashboard integration phase -- after data model and mock data are stable
+**Detection:** If the data model has `totalObligation` and `totalAcquired` without material keys, or if the review page has a single progress indicator, this pitfall has occurred.
+
+**Phase to address:** Phase 1 (data model), Phase 3 (single organisation review page).
 
 ---
 
-### Pitfall 6: Allocation system not handling PRN chase tasks
+## Moderate Pitfalls
 
-**What goes wrong:**
-The allocation system uses composite keys (`refNumber:taskType:personId`) stored in `req.session.data['v2-allocations']`. PRN chase tasks will not have a `refNumber` in the traditional sense (they are derived from obligation data, not from a submission). If the allocation key format is not adapted, self-assign, unassign, team-lead allocation, and auto-distribute will silently fail or create orphan allocations for PRN tasks.
+### Pitfall 6: Session data bloat from nested obligation data
 
-**Why it happens:**
-The `allocationKey()` function in `app/lib/allocation.js` expects a task with `refNumber` and `taskType`. The `setAllocation()`, `getAllocation()`, and `removeAllocation()` functions all depend on this key format. PRN chase tasks need a different identifier (e.g. `orgId:prn-chase:2026` for "chase PRN evidence for org X for year 2026").
+**What goes wrong:** The prototype loads the full obligation dataset (packaging data, per-material breakdowns, PRN/PERN records, compliance history, query logs) into `req.session.data` for every page load. With 100+ organisations each having 6 materials with multi-field objects, the session cookie or in-memory session store exceeds practical limits. Pages slow down or crash.
 
-**How to avoid:**
-- Give PRN chase task objects a synthetic `refNumber` that follows a predictable pattern (e.g. `PRN-{orgId}-{year}`) so the allocation system works without modification
-- Alternatively, modify `allocationKey()` to handle the new format, but this is riskier since it touches all existing allocation logic
-- Test self-assign, unassign, and auto-distribute with PRN chase tasks specifically
-- Ensure the `taskKey()` function in `dashboard.js` (which mirrors `allocationKey()`) also handles PRN tasks
+**Why it happens:** The v2 prototype loads `submissions.json` into session, which works fine because submissions are flat records with a few fields each. CoC data is nested and much larger per record (6 materials x multiple fields + history + queries).
 
-**Warning signs:**
-- "Assign to me" button on a PRN chase task doing nothing
-- PRN tasks disappearing from the unallocated list after assignment but not appearing in "My tasks"
-- `v2-allocations` session object containing keys with `undefined` segments
+**Prevention:**
+- Keep CoC data in a separate JSON file (`prn-obligations.json` already exists -- extend it rather than embedding obligation data in submissions)
+- Load obligation data in route handlers as needed, not into session wholesale
+- For the portfolio view, load only summary-level data (org name, two statuses, counts)
+- For the single review page, load the full record for one organisation only
+- Keep query/response tracking data per-organisation in a separate structure (like notes.json does for case notes)
 
-**Phase to address:**
-Task generation phase -- when building the adapter that creates task objects from obligation data
+**Detection:** If `req.session.data` contains the full obligation dataset for all organisations, or if page loads take more than 2 seconds, this pitfall has occurred.
+
+**Phase to address:** Phase 1 (data model architecture) -- decide the data loading strategy before building views.
 
 ---
 
-### Pitfall 7: Material-level detail overwhelming the organisation view
+### Pitfall 7: Query/response tracking becomes unmanageable state
 
-**What goes wrong:**
-PRN obligations are per-material: glass, paper/card, plastic, aluminium, steel, wood. Each material has its own target tonnage, evidence acquired, and percentage met. Showing all six materials with full detail on the organisation page creates a data-heavy section that dwarfs the existing task table and person list. The organisation view becomes a PRN obligations page with some task information attached, rather than a balanced overview.
+**What goes wrong:** The prototype tracks query status (sent, awaiting response, received, insufficient) in session flags that get lost on browser refresh, or stores them in a way that doesn't support the query lifecycle (send query -> await response -> re-review -> accept/reject/re-query).
 
-**Why it happens:**
-PRN data is inherently tabular and multi-dimensional. The instinct is to show everything because "regulators need the detail." But the organisation page already contains: tasks table (assigned + unallocated tabs), people list, previous submissions, notes, and validation results. Adding a full material breakdown table pushes the page past usable length.
+**Why it happens:** The v2 prototype uses simple session flags for one-shot actions (approve, reject, show banner). Query tracking is a multi-step, stateful workflow that persists across sessions. The existing patterns don't support this.
 
-**How to avoid:**
-- Show a single summary row on the organisation page: overall obligation percentage, overall RAG status, and a "View PRN details" link
-- Use progressive disclosure: the GOV.UK Details component or a dedicated sub-page for the full material breakdown
-- Design the material breakdown as a separate include (`org-prn-obligations.njk`) that can be iterated on independently
-- Start with the summary view and test with users whether they need the material detail inline or are happy to click through
+**Prevention:**
+- Store query state in the JSON data file, not in session -- it must persist across page loads
+- Model the query lifecycle explicitly: `{ queryId, date, materials: ["plastic", "steel"], question, status: "awaiting-response" | "response-received" | "escalated", response: { date, content }, caseworker }`
+- Keep a query log per organisation (array of queries), not a single query field
+- The review page must show the current query status and allow the caseworker to act on a response
+- Session flags are only for transient UI state (e.g., "show success banner after sending query")
 
-**Warning signs:**
-- Organisation page requiring vertical scrolling past 3 screen heights
-- Six-column material tables appearing inline between the tasks table and the people section
-- User research participants scrolling past PRN data to find the information they came for
-- Template file for the organisation page exceeding 300 lines
+**Detection:** If query state is stored only in `req.session.data` with no file-backed persistence, or if refreshing the browser loses the query history, this pitfall has occurred.
 
-**Phase to address:**
-UI design phase -- after data model is stable but before building organisation view integration
+**Phase to address:** Phase 3 (query action flow).
 
 ---
 
-### Pitfall 8: Mock data that does not tell a coherent story
+### Pitfall 8: Treating compliance schemes identically to direct producers
 
-**What goes wrong:**
-PRN mock data requires internally consistent relationships: an organisation's packaging data submission (already in `submissions.json`) declares material tonnages, and those tonnages drive the PRN obligation targets. If mock PRN data shows an organisation with a 500-tonne plastic obligation but their packaging data submission shows 50 tonnes of plastic, regulators will spot the inconsistency immediately during user research and lose trust in the prototype.
+**What goes wrong:** The portfolio dashboard and review page use the same layout and data for compliance schemes and direct producers. But schemes have aggregate obligations across all members, submit a statement (not a certificate), and have never been known to fail obligations. The prototype doesn't distinguish them.
 
-**Why it happens:**
-Mock data is typically created in isolation: packaging data was authored for the existing prototype, PRN data is authored for the new feature. Nobody cross-references the two because they live in different files and were created at different times.
+**Why it happens:** It is simpler to build one view. The developer may not realise the workflow differences are significant. Research says schemes are a "small admin task" so they seem less important.
 
-**How to avoid:**
-- Select 5-8 organisations from the existing `submissions.json` and create PRN obligation data that is proportional to their implied size (compliance schemes get larger obligations, direct producers get smaller ones)
-- Document the tonnage assumptions in comments or a data dictionary
-- Use the existing `type` field (`compliance-scheme` vs `producer`) to set appropriate tonnage ranges
-- Include at least one organisation with obligations fully met, one partially met, one barely started, and one with no evidence at all -- covering all RAG states
-- Include at least one compliance scheme and one direct producer in each RAG state
+**Consequences:** If tested with regulators who handle schemes (the schemes team), the prototype will feel wrong. Schemes have different data shapes (aggregate vs individual), different risk profiles (near-zero rejection rate), and different regulatory powers. Regulators from the schemes team will spend research time explaining differences instead of testing the workflow.
 
-**Warning signs:**
-- All organisations having identical tonnage values
-- PRN data for organisations that do not exist in `submissions.json`
-- Tonnage values that do not vary between compliance schemes and direct producers
-- No organisation showing the "obligation met" state (all showing chase-needed)
+**Prevention:**
+- Add a `submissionType` field: "certificate" (direct producer) or "statement" (compliance scheme)
+- On the portfolio dashboard, allow filtering by type
+- On the review page, clearly label whether this is a certificate or statement
+- For schemes, consider showing member count alongside aggregate obligation
+- Don't build scheme-specific drill-down into member data (explicitly out of scope) but do label the data as "aggregate across N members"
+- Mock data should include 3-5 compliance schemes alongside direct producers
 
-**Phase to address:**
-Mock data creation phase -- must be done carefully with reference to existing data
+**Detection:** If the data model has no field distinguishing certificates from statements, or if the portfolio view doesn't allow type-based filtering, this pitfall has occurred.
+
+**Phase to address:** Phase 1 (data model), Phase 2 (portfolio view filtering).
 
 ---
 
-## Technical Debt Patterns
+### Pitfall 9: Building enforcement workflows too early
 
-| Shortcut | Immediate Benefit | Long-term Cost | When Acceptable |
-|----------|-------------------|----------------|-----------------|
-| Hardcoding RAG thresholds in route handlers | Quick to implement, easy to demo | Cannot adjust thresholds without code changes; different stakeholders may want different thresholds | Acceptable in prototype if thresholds are extracted to a config file (like `sla-config.json`) |
-| Calculating PRN status on every page load | No caching complexity | Slow page loads with many organisations; recalculates identical data on navigation | Acceptable in prototype -- session caching like the CH validation pattern can be added later if needed |
-| Mixing PRN tasks into `buildTaskList()` | Reuses all existing sorting, filtering, grouping | Couples obligation logic to submission logic; makes both harder to change independently | Never -- use a separate function even if it means duplicating some sorting logic |
-| Storing PRN data in `submissions.json` | Single data file, familiar loading pattern | Conflates two different data domains; makes data auditing harder; breaks DATA_AUDIT.md conventions | Never -- separate file is trivial to create and dramatically clearer |
-| Using `new Date()` for PRN deadline calculations | No config needed | Demo dates drift; all RAG statuses show same state after a few months | Never for PRN -- use injectable simulated date from the start |
+**What goes wrong:** The prototype includes detailed enforcement flows (compliance notices, penalty calculations, prosecution referrals) in the first iteration, taking time away from the core review workflow. The enforcement detail is speculative because enforcement policy under the new civil sanctions is still in development.
 
-## Integration Gotchas
+**Why it happens:** The process map shows enforcement as a stage (Stage 5), and it's tempting to build it out. The developer sees "criminal prosecution, up to 50,000 pounds fine" and thinks this is important to show.
 
-| Integration | Common Mistake | Correct Approach |
-|-------------|----------------|------------------|
-| Team config (`team-config.json`) | Forgetting to add `'prn-chase'` to team `taskTypes` arrays | Add to both `compliance-schemes` and `direct-producers` teams; enrolment team should NOT see PRN tasks |
-| RBAC filtering (`rbac.js`) | PRN chase tasks not filtered by team because `orgTypeFilter` matching fails on new task type | Ensure PRN chase task objects include `typeLabel` matching scheme/producer distinction so `filterTasksForTeam()` works |
-| Search functionality (dashboard route) | Search not finding organisations by PRN status because search only checks `orgName`, `orgId`, and `refNumber` | Either extend search to include obligation status, or accept that PRN tasks appear via org name search only |
-| Actioned refs tracking | `v2-actioned-refs` not clearing PRN chase tasks because the composite key format differs | Verify key format matches between task generation, allocation, and actioning |
-| Detail page routing | `detailTypes` array in dashboard route missing `'prn-chase'`, causing redirect loop or 404 on task click | Add entry and decide whether PRN tasks redirect to org page (like other types) or to a dedicated PRN detail page |
-| `groupTasks()` category logic | The `submissionCategory` assignment only handles `registration` and `packaging-data` task types | PRN chase tasks need their own category logic or they will not appear in `byCategory` sub-groups |
-| Management view `getTaskTeam()` | Function only checks existing task types against team config | Must handle `'prn-chase'` type or tasks will return `null` team, breaking the management workload summary |
+**Consequences:** Time spent on enforcement detail that can't be validated (no enforcement policy exists yet) instead of the core accept/query/reject flows that can be tested immediately. The research finding was clear: "enforcement focuses on the obligation, not the certificate."
 
-## UX Pitfalls
+**Prevention:**
+- Phase 1 should handle enforcement as a simple status change: "Referred to enforcement" with a reason field
+- Don't build separate enforcement screens, penalty calculators, or prosecution workflows
+- The portfolio dashboard needs a filter for "referred to enforcement" to track these cases
+- Park detailed enforcement for a later milestone after EA/SEPA research and after enforcement policy is defined
+- Non-submission management (Stage 6) is more immediately useful than enforcement detail -- build outreach recording before penalty flows
 
-| Pitfall | User Impact | Better Approach |
-|---------|-------------|-----------------|
-| Showing PRN obligations for all organisations regardless of registration status | Regulators see PRN data for organisations whose registration is still pending -- confusing because unregistered orgs should not have obligations yet | Only show PRN obligation data for organisations with `registrationStatus: 'Accepted'` |
-| Using the same "Pending" tag for PRN chase tasks | Regulators cannot distinguish "pending review" from "pending evidence" at a glance | Use a distinct tag: "Chase needed" (orange) or "Evidence outstanding" rather than reusing "Pending" (blue) |
-| Placing the PRN section at the bottom of the organisation page | Regulators who are specifically chasing PRN evidence have to scroll past submissions, people, and notes to find it | Place PRN obligations in the sub-navigation as a tab or as the second section after summary info |
-| Not showing the deadline date alongside RAG status | Regulators see "at risk" but do not know how much time remains to act | Always show "Evidence due by [date]" next to the RAG indicator |
-| Showing percentage-met as the only metric | 40% met sounds bad, but if 8 months remain before the deadline it might be fine | Show both percentage met AND time remaining to give regulators context for the RAG assessment |
-| Creating a separate "PRN obligations" top-level dashboard section | Regulators lose context when switching between reviewing submissions and checking PRN status for the same org | Surface PRN status within the existing organisation view, not in a separate top-level section |
-| Not differentiating PRN chase tasks visually in the task table | New task type blends in with existing types; regulators do not notice it | Use a distinct task type label and consider a different tag colour to visually separate PRN chase from other task types |
+**Detection:** If there are enforcement-specific route files or views with penalty details in Phase 1-3, this pitfall has occurred.
 
-## "Looks Done But Isn't" Checklist
+**Phase to address:** Scope decision before Phase 1 starts. Enforcement is Phase 4 at earliest, as a simple escalation flag.
 
-- [ ] **PRN chase tasks in allocation:** Verify self-assign, unassign, and auto-distribute all work with PRN task objects -- test the full assign-then-unassign cycle, not just "does the task appear in the list"
-- [ ] **Team filtering:** Verify PRN chase tasks appear only for the correct team (compliance-schemes team sees scheme PRN tasks, direct-producers team sees producer PRN tasks, enrolment team sees neither)
-- [ ] **Actioning PRN tasks:** Verify that marking a PRN chase task as "actioned" (contacted org) correctly removes it from the dashboard and does not reappear on page reload
-- [ ] **Search:** Verify organisations with PRN obligations appear in dashboard search results when searching by org name
-- [ ] **Organisation view counts:** Verify the task count badge on the organisation page tabs includes PRN chase tasks in the correct tab
-- [ ] **Management view:** Verify PRN chase tasks appear in the team lead management overview with correct allocated/unallocated counts per team
-- [ ] **Mock data coverage:** Verify at least one organisation exists in each RAG state (met, on-track, at-risk, not-met) and both org types (scheme and producer) are represented
-- [ ] **Date simulation:** Verify changing the simulated date changes RAG statuses -- not everything stuck at one colour
-- [ ] **TYPE_LABELS completeness:** Verify `'prn-chase'` has entries in TYPE_LABELS in `dashboard.js`, `management.js`, and `typeLabels` in `org-tasks-table.njk`
-- [ ] **typeOrder completeness:** Verify `'prn-chase'` is in the `typeOrder` array in `org-tasks-table.njk` so tasks render in the correct position
+---
 
-## Recovery Strategies
+### Pitfall 10: Ignoring the "no data" state before obligation calculation
 
-| Pitfall | Recovery Cost | Recovery Steps |
-|---------|---------------|----------------|
-| RAG status collision | LOW | Rename PRN tag labels, change colour classes, add prefix text -- template-only changes |
-| Forcing PRN into submissions.json | MEDIUM | Extract PRN data to separate file, create new loader function, update route handlers -- templates may not need changing if data shape stays similar |
-| Timeline/date simulation issues | LOW | Add simulated date config, update RAG calculation to use it -- isolated change in one utility function |
-| Scheme vs producer confusion | MEDIUM | Add `obligationType` field to PRN data, update RAG calculation, update templates to show different labels -- touches data + routes + templates |
-| Dashboard count inflation | LOW | Add PRN section separator in dashboard template, update `TYPE_LABELS` and `typeOrder` -- template changes only |
-| Material detail overwhelming org page | LOW | Wrap detail in `govukDetails` component or move to sub-page -- template refactor only |
-| Allocation system failure | MEDIUM | Generate synthetic `refNumber` for PRN tasks or modify `allocationKey()` -- requires testing all allocation flows end-to-end |
-| Incoherent mock data | LOW | Cross-reference existing submissions data, adjust tonnage values -- data file editing only |
+**What goes wrong:** The prototype assumes obligation data always exists. It doesn't handle the period between registration and obligation calculation (~May of the compliance year) when the system should show "no data" or "awaiting packaging data."
 
-## Pitfall-to-Phase Mapping
+**Why it happens:** Mock data is generated with obligations already calculated. The developer doesn't think about the pre-calculation state because they're focused on the review workflow that happens after 31 January.
 
-| Pitfall | Prevention Phase | Verification |
-|---------|------------------|--------------|
-| RAG status collision | Phase 1: Data model design | PRN status fields use distinct vocabulary from `priority.tier`; no reuse of `overdue`/`approaching`/`on-track` |
-| Forcing PRN into submissions | Phase 1: Data model design | Separate `prn-obligations.json` file exists; `buildTaskList()` is not modified |
-| Timeline/date issues | Phase 1: Data model design | RAG calculation function accepts injectable date parameter; config file documents simulated date |
-| Scheme vs producer confusion | Phase 2: Mock data creation | PRN data includes `obligationType` field; tonnage ranges differ between schemes and producers |
-| Incoherent mock data | Phase 2: Mock data creation | PRN org IDs match existing `submissions.json` org IDs; tonnages are proportional to org size |
-| Dashboard count inflation | Phase 3: Dashboard integration | PRN tasks render in a distinct section; `TYPE_LABELS` and `typeOrder` updated; stat cards show PRN count separately |
-| Material detail overload | Phase 3: Dashboard/org view integration | Organisation page uses progressive disclosure for material breakdown; page height remains reasonable |
-| Allocation system failure | Phase 3: Dashboard integration | Self-assign, unassign, auto-distribute tested with PRN chase tasks; allocation keys verified with no `undefined` segments |
+**Consequences:** The portfolio dashboard doesn't work for the monitoring period (December-January) when regulators are checking progress. Some organisations may have "no data" because their H2 packaging submission hasn't been accepted yet. Without this state, the dashboard implies all obligations are known when they aren't.
+
+**Prevention:**
+- Include a "no-data" state in the obligation status model: `obligationStatus: "no-data" | "calculated" | "met" | "partial" | "not-met"`
+- Mock data should include 2-3 organisations where obligations haven't been calculated yet (H2 not submitted or not accepted)
+- The review page should show "Obligations not yet calculated -- awaiting H2 packaging data submission" rather than empty fields
+- The portfolio dashboard should allow filtering to find these organisations
+
+**Detection:** If there is no "no-data" or "awaiting" state in the obligation status enum, or if every mock record has calculated obligations, this pitfall has occurred.
+
+**Phase to address:** Phase 1 (data model), visible in Phase 2 (portfolio view).
+
+---
+
+## Minor Pitfalls
+
+### Pitfall 11: Forgetting glass sub-categories
+
+**What goes wrong:** Glass is shown as a single material row, but the regulations split glass into remelt and aggregate sub-categories with different recycling target implications.
+
+**Prevention:** Decide early whether glass needs sub-rows in the review table. For the prototype, treating glass as one row is acceptable if the sub-categories are flagged as a known simplification. Add a comment in the data model noting the simplification.
+
+**Phase to address:** Phase 1 (data model) -- make the conscious decision and document it.
+
+---
+
+### Pitfall 12: Reusing v2 task allocation patterns without adaptation
+
+**What goes wrong:** The CoC portfolio is modelled as individual tasks in the v2 allocation system (self-assign, auto-distribute, caps). But CoC review is a cohort-based activity, not a queue of independent tasks. Regulators work through a population, not pick from a queue.
+
+**Prevention:** Don't force CoC into the v2 task/allocation model. The portfolio dashboard IS the work management interface. A caseworker might be assigned to review all direct producers, not individual certificates. Keep allocation simple: filter by team, show who reviewed each certificate (audit trail), but don't build task-level allocation.
+
+**Phase to address:** Phase 2 (portfolio dashboard design).
+
+---
+
+### Pitfall 13: Missing the "submitted as not met" edge case
+
+**What goes wrong:** The prototype assumes certificates either declare compliance or are late. But BR7 requires that certificates must be accepted for submission regardless of whether obligation has been met. A producer can submit a certificate saying "I have NOT met my obligations" -- and this is a valid, on-time submission. The prototype doesn't handle this.
+
+**Prevention:**
+- The data model needs a `selfDeclaredStatus` field: "met" or "not-met" (what the producer claimed on the certificate)
+- This is separate from `obligationStatus` (what the data actually shows)
+- The review page should surface any discrepancy between self-declared and calculated status
+- A "not met" self-declaration that matches the data is straightforward to accept (the producer is honest about non-compliance)
+
+**Phase to address:** Phase 1 (data model), Phase 3 (review page).
+
+---
+
+### Pitfall 14: Not designing the v3 folder boundary correctly
+
+**What goes wrong:** The v3 CoC prototype starts importing v2 route handlers, layouts, and includes, creating tight coupling. Changes to v2 (ongoing iteration) break v3, or v3 work accidentally modifies v2 files.
+
+**Prevention:**
+- v3 gets its own layout file: `views/layouts/v3.njk`
+- v3 gets its own routes folder: `routes/v3/`
+- v3 gets its own SCSS: `_v3.scss` wrapped in `.v3 { ... }`
+- Shared logic (like Companies House validation in `app/lib/`) can be imported -- it is stable
+- Data files can be shared or new (`prn-obligations.json` already exists and belongs to v3)
+- Do NOT import v2 Nunjucks includes into v3 views -- the layout patterns will differ
+- CoC-specific data (obligations, certificate status, queries) goes in new JSON files, not appended to `submissions.json`
+
+**Detection:** If v3 templates use `{% include "v2/includes/..." %}` or v3 routes import from `routes/v2/`, the boundary is leaking.
+
+**Phase to address:** Phase 1 (project setup).
+
+---
+
+### Pitfall 15: Audit trail as an afterthought
+
+**What goes wrong:** The accept/query/reject actions update status fields but don't record who took the action, when, or why. The audit trail is a separate feature added later, requiring a retrofit across all action endpoints.
+
+**Prevention:** From the first action implementation, every state change must record: `{ action, caseworker, date, reason, materials (if query), previousStatus }`. Use an array of activity records per organisation (similar to the notes feature pattern in `app/data/notes.json`). Build the activity log rendering once and include it on every review page from the start.
+
+**Phase to address:** Phase 3 (first action implementation).
+
+---
+
+## Phase-Specific Warnings
+
+| Phase Topic | Likely Pitfall | Mitigation |
+|---|---|---|
+| Data model design | Single status field (Pitfall 1), wrong year relationships (Pitfall 2), flat totals (Pitfall 5) | Define two-status model, pick concrete year example, key everything by material |
+| Portfolio dashboard | Flat list (Pitfall 3), no scheme distinction (Pitfall 8), no "no data" state (Pitfall 10) | Lead with stats, support filtering by type and both status dimensions, include empty states |
+| Single review page | Happy path data (Pitfall 4), session bloat (Pitfall 6), missing self-declared status (Pitfall 13) | Craft realistic edge case data, load per-organisation only, model self-declaration separately |
+| Query/action flows | Session-only query state (Pitfall 7), missing audit trail (Pitfall 15) | File-backed query persistence, activity log from day one |
+| Non-submission management | Enforcement over-build (Pitfall 9) | Keep enforcement as a simple flag, focus on outreach recording |
+| v3 project setup | Version boundary leaks (Pitfall 14) | Separate layouts, routes, styles, data; share only stable lib/ code |
+
+---
 
 ## Sources
 
-- Direct analysis of existing codebase: `app/lib/case-management.js` (task pipeline, urgency calculations, deduplication logic), `app/routes/v2/dashboard.js` (grouping, TYPE_LABELS, taskKey format, search, allocation integration), `app/routes/v2/management.js` (team lead view, getTaskTeam function, workload summary), `app/data/sla-config.json` (urgency thresholds and tier vocabulary), `app/data/team-config.json` (team routing, taskTypes arrays, orgTypeFilter)
-- `docs/PEPR_REGULATIONS.md` -- Regulations 40-41 (recycling obligations by material category), Part 4 Regulations 42-56 (compliance scheme obligations on behalf of members)
-- `docs/PEPR_GUIDANCE.md` -- PRN/PERN obligations section, compliance scheme vs direct producer distinction
-- `app/views/v2/includes/org-tasks-table.njk` -- existing task rendering patterns, typeOrder array, status tag HTML patterns
-- `app/lib/allocation.js` -- allocation key format (referenced via usage in dashboard.js and management.js)
-
----
-*Pitfalls research for: PRN obligation tracking integration into pEPR case management prototype*
-*Researched: 2026-03-10*
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/docs/COC_OVERVIEW.md` -- regulatory reference for certificate structure, timeline, and obligations
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/docs/COC_RESEARCH_FINDINGS.md` -- DAERA and NRW research findings on two-status model, review spike, workflow differences
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/docs/COC_PROTOTYPING_BRIEF.md` -- design principles, pain points, scope decisions
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/docs/COC_REQUIREMENTS.md` -- business rules (BR7, BR8), data requirements, certificate actions
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/docs/COC_PROCESS_MAP.md` -- end-to-end user journeys and known pain points
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/.planning/PROJECT.md` -- milestone scope and constraints
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/data/prn-obligations.json` -- existing obligation data structure
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/data/submissions.json` -- existing submission data model (single-status pattern to avoid repeating)

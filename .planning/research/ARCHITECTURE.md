@@ -1,482 +1,526 @@
 # Architecture Patterns
 
-**Domain:** PRN obligation tracking integrated into pEPR case management prototype
-**Researched:** 2026-03-10
+**Domain:** Certificate of Compliance review workflow (GOV.UK Prototype Kit)
+**Researched:** 2026-03-16
+**Overall confidence:** HIGH -- architecture decisions are grounded in existing codebase conventions and comprehensive domain documentation
 
 ## Recommended Architecture
 
-PRN obligation tracking integrates as a **new data layer and task type** alongside the existing four task types (registration, packaging-data, approved-person, org-details). It follows every established pattern: separate data file, shared lib for calculation, route registration via `index.js`, and includes for template composition.
+The CoC feature integrates into the existing versioned prototype as a new workflow within v3. v3 already exists as a copy of v1 (baseline RPD screens). The CoC work adds new route modules, data files, a shared lib utility, and view templates to v3 -- while reusing existing shared infrastructure (`prn-obligations.js`, `companies-house.js`, `case-management.js` date helpers, `rbac.js`, `allocation.js`).
 
-The key architectural insight is that PRN obligations differ from existing tasks in one fundamental way: existing tasks are **submission-driven** (a user submits something, creating a pending task). PRN tasks are **threshold-driven** (the system detects that an organisation has not met its recycling evidence requirements, creating a proactive chase task). This means the task generation logic works differently, but the resulting tasks feed into the exact same dashboard pipeline.
+The key architectural insight: CoC is **not a task type** like registration or packaging data. It is a **cohort review workflow** -- regulators process an entire compliance year's certificates as a batch after 31 January. The entry point is a portfolio dashboard (all orgs for a year), not the existing task-based dashboard. This means CoC gets its own route set and page hierarchy rather than being integrated into the v2 case management pipeline.
 
-### High-level integration map
+### High-level component map
 
 ```
-NEW FILES                          MODIFIED FILES
-------------------------------     --------------------------------
-app/data/prn-obligations.json      app/lib/case-management.js
-app/lib/prn-calculator.js          app/data/sla-config.json
-app/routes/v2/obligations.js       app/data/team-config.json
-app/views/v2/includes/             app/routes/v2/index.js
-  org-obligations.njk              app/routes/v2/dashboard.js
-  obligation-detail.njk            app/routes/v2/management.js
-app/assets/sass/_v2.scss           app/views/v2/organisation.njk
-                                   app/views/v2/dashboard.njk
-                                   app/views/v2/management/*.njk
+NEW FILES                              MODIFIED FILES
+-------------------------------        --------------------------------
+app/data/certificates.json             app/routes/v3/index.js
+app/data/compliance-history.json       app/assets/sass/_v3.scss
+app/lib/coc-portfolio.js
+app/routes/v3/coc-portfolio.js
+app/routes/v3/coc-review.js
+app/routes/v3/coc-actions.js
+app/routes/v3/coc-non-submission.js
+app/views/v3/coc/
+  portfolio.njk
+  review.njk
+  accept.njk
+  query.njk
+  reject.njk
+  non-submission.njk
+  outreach.njk
+app/views/v3/includes/
+  coc-obligation-table.njk
+  coc-prn-evidence.njk
+  coc-compliance-history.njk
+  coc-approved-person.njk
+  coc-portfolio-filters.njk
+  coc-stat-cards.njk
 ```
 
 ### Component Boundaries
 
 | Component | Responsibility | Communicates With |
 |-----------|---------------|-------------------|
-| `prn-obligations.json` | Static mock data: material tonnages, PRN evidence acquired, obligation year | `prn-calculator.js`, route handlers |
-| `prn-calculator.js` | RAG calculation per material and overall, days-to-deadline, percentage met | `case-management.js` (via task builder), `sla-config.json` |
-| `obligations.js` (routes) | Chase PRN action POST handler | `prn-obligations.json`, session data (action flags) |
-| `org-obligations.njk` | Organisation page obligations section: material table with RAG tags | Organisation route handler data |
-| `case-management.js` (modified) | New `buildPrnTask()` builder, PRN tasks in `buildTaskList()` | `prn-calculator.js`, `sla-config.json` |
-| `dashboard.js` (modified) | Load obligations data, pass to `buildTaskList()`, add type label | `case-management.js` output |
-| `team-config.json` (modified) | `'prn-chase'` added to compliance-schemes and direct-producers taskTypes | `rbac.js` (reads config dynamically, no code change) |
+| `coc-portfolio.js` (route) | Load all orgs for a compliance year, calculate two-status model, apply filters, render portfolio | `certificates.json`, `prn-obligations.js`, `coc-portfolio.js` (lib), `rbac.js` |
+| `coc-review.js` (route) | Load single org's full review context (obligation, PRN evidence, approved person, history, payments) | `certificates.json`, `prn-obligations.js`, `companies-house.js`, `compliance-history.json`, `notes.json` |
+| `coc-actions.js` (route) | Handle accept/query/reject POST actions, set session flags, redirect | `certificates.json` (via session), `allocation.js` |
+| `coc-non-submission.js` (route) | Identify non-submitters, record outreach | `certificates.json`, `prn-obligations.json` |
+| `coc-portfolio.js` (lib) | Pure functions: build portfolio list, calculate stats, apply filters/sorts | `certificates.json`, `prn-obligations.js` |
+| `certificates.json` (data) | Certificate submission status, dates, approved person, review status per org | Read by route handlers |
+| `compliance-history.json` (data) | Previous year certificate outcomes | Read by review route |
+| `prn-obligations.js` (lib) | REUSE: per-material obligation calculation, RAG status | `prn-obligations.json`, `sla-config.json` |
+| `companies-house.js` (lib) | REUSE: approved person directorship validation | External API / mock |
+| `rbac.js` (lib) | REUSE: team filtering, user context | `team-config.json` |
 
 ### Data Flow
 
+**Portfolio dashboard flow:**
+
 ```
-1. prn-obligations.json loaded by route handler
-   Keyed by orgId, contains per-material obligation data per year
-
-2. Route handler calls buildTaskList(submissions, now, prnObligations)
-   buildTaskList() calls prn-calculator for each org with obligations
-
-3. prn-calculator.calculateObligationStatus(orgObligation, now)
-   Returns per-material RAG + overall org RAG
-   Considers both % evidence acquired AND days to 31 January deadline
-
-4. For orgs with red/amber overall RAG:
-   buildPrnTask() creates a 'prn-chase' task object
-   Priority tier maps: red -> 'overdue', amber -> 'approaching'
-
-5. PRN chase tasks enter the same sorted task array as all other types
-   Filtered by team (rbac.js reads taskTypes from team-config.json)
-   Grouped by type in groupTasks() for dashboard display
-   Grouped by org in groupTasksByOrg() for search results
-
-6. Organisation page loads prn-obligations.json for specific orgId
-   Calculates per-material RAG for detailed display
-   Renders org-obligations.njk with material breakdown table
+User enters /v3/coc/portfolio
+  --> coc-portfolio.js route
+    --> Load certificates.json (all orgs for compliance year)
+    --> For each org: look up prn-obligations.json via getOrgObligations()
+    --> Calculate two statuses:
+        1. Procedural: certificate submitted? (from certificates.json)
+        2. Substantive: obligations met? (from prn-obligations.js)
+    --> Apply team filter (rbac.js)
+    --> Apply user filters (status, type, search)
+    --> Calculate summary stats
+    --> Render portfolio.njk with filtered list
 ```
 
-## New Components (detailed)
+**Single org review flow:**
 
-### 1. `app/data/prn-obligations.json` -- Mock PRN data
+```
+User clicks org from portfolio --> /v3/coc/review?orgId=XXXX
+  --> coc-review.js route
+    --> Load certificate record (certificates.json)
+    --> Load obligation data (prn-obligations.js getOrgObligations)
+    --> Load approved person + Companies House validation (companies-house.js)
+    --> Load compliance history (compliance-history.json)
+    --> Load notes (notes.json)
+    --> Render review.njk with all context on single page
+```
 
-**Pattern:** Follows `notes.json` and `previous-submissions.json` -- a JSON object keyed by `orgId`.
+**Action flow (accept/query/reject):**
+
+```
+User clicks Accept/Query/Reject on review page
+  --> Renders confirm page (accept.njk / query.njk / reject.njk)
+  --> POST to coc-actions.js
+    --> Update certificate status in session
+    --> Set banner flag in session
+    --> Remove from allocation (if allocated)
+    --> Redirect to portfolio (or review page, depending on from param)
+  --> Portfolio renders with success banner (cleared after display)
+```
+
+## New Data Files
+
+### certificates.json
+
+The central CoC data file. Contains a compliance year and a keyed collection of certificate records, one per organisation.
 
 ```json
 {
-  "123456": {
-    "obligationYear": "2025",
-    "materials": [
-      {
-        "material": "Plastic",
-        "obligationTonnes": 142.5,
-        "evidenceTonnes": 78.4,
-        "target": 0.55,
-        "evidenceType": "PRN",
-        "lastUpdated": "15 Jan 2026"
+  "complianceYear": "2025",
+  "certificates": {
+    "101112": {
+      "orgId": "101112",
+      "orgName": "Waste Management Facilities Limited",
+      "orgType": "large-producer",
+      "typeLabel": "Direct producer",
+      "documentType": "certificate",
+      "submissionStatus": "submitted",
+      "submissionDate": "28 Jan 2026",
+      "approvedPerson": {
+        "name": "Sarah Mitchell",
+        "role": "Approved person",
+        "companyNumber": "12345678"
       },
+      "selfDeclaredStatus": "met",
+      "reviewStatus": "not-started",
+      "reviewedBy": null,
+      "reviewDate": null,
+      "queryHistory": [],
+      "rejectionReason": null,
+      "isResubmission": false,
+      "outreachHistory": []
+    },
+    "999999": {
+      "orgId": "999999",
+      "orgName": "Non-Submitter Ltd",
+      "orgType": "large-producer",
+      "typeLabel": "Direct producer",
+      "documentType": "certificate",
+      "submissionStatus": "not-submitted",
+      "submissionDate": null,
+      "approvedPerson": null,
+      "selfDeclaredStatus": null,
+      "reviewStatus": "not-started",
+      "reviewedBy": null,
+      "reviewDate": null,
+      "queryHistory": [],
+      "rejectionReason": null,
+      "isResubmission": false,
+      "outreachHistory": []
+    }
+  }
+}
+```
+
+**Key design decisions:**
+
+1. **Separate from submissions.json** -- CoC is a different data domain. `submissions.json` tracks registration and packaging data submissions (events). `certificates.json` tracks annual compliance certification (state). Merging them would conflate two distinct lifecycles and break the data-loader's flattening logic.
+
+2. **Linked by orgId** -- The orgId is the join key to `prn-obligations.json` (for per-material obligation data), `submissions.json` (for org identity if needed), and `compliance-history.json` (for previous years).
+
+3. **Two-status model baked in** -- `submissionStatus` (procedural: submitted/not-submitted/late) is stored directly. Substantive status (met/not-met/partial) is computed at runtime from `prn-obligations.js`, not stored. `selfDeclaredStatus` captures what the producer declared; the system independently calculates actual obligation status.
+
+4. **reviewStatus tracks caseworker workflow** -- Values: `not-started`, `in-progress`, `accepted`, `queried`, `rejected`. Separate from both procedural and substantive compliance.
+
+5. **queryHistory is an array** -- Supports multiple query rounds per certificate. Each entry: `{ date, materials, question, responseDate, responseStatus }`.
+
+6. **outreachHistory for non-submitters** -- Records contact attempts: `{ date, method, notes, responseReceived }`.
+
+7. **documentType distinguishes certificates from statements** -- `"certificate"` for direct producers (Regulation 41), `"statement"` for compliance schemes (Regulation 56).
+
+**Mock data population:** Create entries for all orgs already in `prn-obligations.json` (18 orgs), plus 5-8 additional orgs that either have no obligation data (small producers incorrectly included, for edge case testing) or are non-submitters. Target distribution:
+- 8-10 submitted + met (green path)
+- 3-4 submitted + not-met (query/reject path)
+- 2-3 submitted + partial (some materials met, some not)
+- 3-4 not-submitted (non-submission path)
+- 1-2 late submissions
+- 1-2 resubmissions after query
+
+### compliance-history.json
+
+Previous year certificate outcomes for risk context on the review page. Keyed by orgId.
+
+```json
+{
+  "101112": {
+    "orgId": "101112",
+    "orgName": "Waste Management Facilities Limited",
+    "history": [
       {
-        "material": "Paper/board",
-        "obligationTonnes": 310.0,
-        "evidenceTonnes": 280.0,
-        "target": 0.75,
-        "evidenceType": "PRN",
-        "lastUpdated": "20 Jan 2026"
-      },
-      {
-        "material": "Glass",
-        "obligationTonnes": 85.0,
-        "evidenceTonnes": 85.0,
-        "target": 0.74,
-        "evidenceType": "PERN",
-        "lastUpdated": "10 Jan 2026"
-      },
-      {
-        "material": "Aluminium",
-        "obligationTonnes": 12.0,
-        "evidenceTonnes": 0,
-        "target": 0.61,
-        "evidenceType": null,
-        "lastUpdated": null
-      },
-      {
-        "material": "Steel",
-        "obligationTonnes": 45.0,
-        "evidenceTonnes": 36.0,
-        "target": 0.80,
-        "evidenceType": "PRN",
-        "lastUpdated": "8 Jan 2026"
-      },
-      {
-        "material": "Wood",
-        "obligationTonnes": 20.0,
-        "evidenceTonnes": 20.0,
-        "target": 0.45,
-        "evidenceType": "PRN",
-        "lastUpdated": "5 Jan 2026"
+        "complianceYear": "2024",
+        "submissionStatus": "submitted",
+        "submissionDate": "30 Jan 2025",
+        "obligationStatus": "met",
+        "reviewOutcome": "accepted",
+        "notes": null
       }
     ]
   }
 }
 ```
 
-**Key design decisions:**
-- **Separate file, not embedded in `submissions.json`.** PRN obligations are per-org-per-year, not per-submission. Submissions represent events (a registration, a packaging data upload). Obligations represent ongoing compliance state. Different lifecycle, different file
-- **Six material types** match the regulatory categories from Regulation 40 and Schedule 5: Plastic, Paper/board, Glass, Aluminium, Steel, Wood
-- **`target`** is the regulatory recycling percentage for 2025 (e.g. 0.55 = 55% for plastic). Source: Schedule 5 of the Regulations
-- **`evidenceTonnes`** represents PRNs/PERNs acquired. The gap between `evidenceTonnes` and `obligationTonnes * target` drives the RAG calculation
-- **Populate 10-15 organisations** with varied profiles: some fully met (all green), some partial (mix of amber/green), some with zero evidence on one or more materials (red), some with no obligations at all (small producers don't have recycling obligations)
-- **Only large producers have recycling obligations** -- small producers and compliance schemes acting on behalf of small producers are exempt. The mock data should only include organisations whose type includes `large-producer`
+## Integration Points with Existing Code
 
-### 2. `app/lib/prn-calculator.js` -- RAG calculation engine
+### Reuse directly (no modification needed)
 
-**Pattern:** Follows `person-validator.js` -- a pure function module with no side effects, no session access, no API calls.
+| Existing module | How CoC uses it | Confidence |
+|----------------|-----------------|------------|
+| `lib/prn-obligations.js` | `getOrgObligations(orgId, referenceDate)` returns per-material obligation breakdown with RAG status. This is the core data for the review page's obligation table | HIGH |
+| `lib/companies-house.js` | Validate approved person's directorship status. Identical pattern to v2 approved person review | HIGH |
+| `lib/person-validator.js` | Name matching between certificate signatory and Companies House records | HIGH |
+| `lib/rbac.js` | `attachCurrentUser` and `requireRole` middleware for team/role filtering | HIGH |
+| `lib/allocation.js` | Self-assign pattern reusable if allocation is added to CoC review tasks | HIGH |
+| `lib/case-management.js` | `parseSubmissionDate()` and `daysBetween()` date helpers. NOT `buildTaskList()` -- CoC has its own portfolio model | HIGH |
+| `data/prn-obligations.json` | Already contains per-material obligation data for 18 orgs across compliance schemes and direct producers | HIGH |
+| `data/sla-config.json` | PRN deadline and threshold config used by `prn-obligations.js` | HIGH |
+| `data/team-config.json` | Team definitions (compliance-schemes, direct-producers, enrolment) for filtering | HIGH |
+| `data/notes.json` | Case notes reusable for CoC audit trail | HIGH |
 
-Core logic:
+### Modify (minimal changes)
 
-```javascript
-var slaConfig = require('../data/sla-config.json')
+| File | Change | Reason |
+|------|--------|--------|
+| `app/routes/v3/index.js` | Add `require()` and `register*Routes()` calls for 4 new CoC route modules | Wire up new routes alongside existing v3 routes |
+| `app/assets/sass/_v3.scss` | Add CoC-specific styles within `.v3 { }` wrapper (stat cards, obligation table, two-status indicators) | v3 SCSS file already exists; extend it |
 
-/**
- * Calculate obligation status for a single material.
- *
- * @param {object} material - Material object from prn-obligations.json
- * @param {number} obligationYear - The obligation year (e.g. 2025)
- * @param {Date} now - Current date
- * @returns {object} { material, required, evidenceTonnes, percentMet, rag, daysToDeadline }
- */
-function getMaterialStatus(material, obligationYear, now) {
-  var required = material.obligationTonnes * material.target
-  var percentMet = required > 0 ? material.evidenceTonnes / required : 1
+### New files (14 total)
 
-  // Deadline: 31 January following the obligation year
-  var deadline = new Date(obligationYear + 1, 0, 31)
-  var daysToDeadline = Math.floor((deadline - now) / (1000 * 60 * 60 * 24))
-
-  var thresholds = slaConfig.prnObligation.ragThresholds
-  var rag = 'green'
-
-  if (daysToDeadline <= 0) {
-    // Past deadline
-    rag = percentMet >= 1.0 ? 'green' : 'red'
-  } else if (percentMet < thresholds.red.percentBelow && daysToDeadline <= thresholds.red.daysWithin) {
-    rag = 'red'
-  } else if (percentMet < thresholds.amber.percentBelow && daysToDeadline <= thresholds.amber.daysWithin) {
-    rag = 'amber'
-  }
-
-  return {
-    material: material.material,
-    required: required,
-    evidenceTonnes: material.evidenceTonnes,
-    percentMet: percentMet,
-    rag: rag,
-    daysToDeadline: daysToDeadline,
-    evidenceType: material.evidenceType,
-    lastUpdated: material.lastUpdated
-  }
-}
-
-/**
- * Calculate overall obligation status for an organisation.
- *
- * @param {object} orgObligation - Obligation object from prn-obligations.json
- * @param {Date} now - Current date
- * @returns {object} { overallRag, materialStatuses, daysToDeadline, obligationYear }
- */
-function calculateObligationStatus(orgObligation, now) {
-  var year = parseInt(orgObligation.obligationYear)
-  var materialStatuses = orgObligation.materials.map(function(m) {
-    return getMaterialStatus(m, year, now)
-  })
-
-  // Overall RAG = worst material RAG
-  var overallRag = 'green'
-  for (var i = 0; i < materialStatuses.length; i++) {
-    if (materialStatuses[i].rag === 'red') { overallRag = 'red'; break }
-    if (materialStatuses[i].rag === 'amber') overallRag = 'amber'
-  }
-
-  var deadline = new Date(year + 1, 0, 31)
-  var daysToDeadline = Math.floor((deadline - now) / (1000 * 60 * 60 * 24))
-
-  return {
-    overallRag: overallRag,
-    materialStatuses: materialStatuses,
-    daysToDeadline: daysToDeadline,
-    obligationYear: orgObligation.obligationYear
-  }
-}
-```
-
-**RAG threshold design rationale:**
-- The thresholds combine **two dimensions**: percentage of evidence acquired AND time remaining to deadline. This prevents false alarms early in the year when organisations reasonably have not yet started acquiring PRNs
-- Red: less than 50% evidence AND fewer than 60 days to deadline (urgent -- likely to miss)
-- Amber: less than 80% evidence AND fewer than 90 days to deadline (needs monitoring)
-- Green: on track (either enough evidence acquired or plenty of time remaining)
-- These thresholds are configurable via `sla-config.json`, not hardcoded
-
-**Add to `sla-config.json`:**
-```json
-{
-  "prnObligation": {
-    "deadline": "01-31",
-    "ragThresholds": {
-      "red": { "percentBelow": 0.50, "daysWithin": 60 },
-      "amber": { "percentBelow": 0.80, "daysWithin": 90 }
-    }
-  }
-}
-```
-
-### 3. `app/routes/v2/obligations.js` -- Route handler
-
-**Pattern:** Follows `notes.js` -- exports `registerObligationRoutes(router)`, called from `index.js`.
-
-This route file handles PRN-specific **actions** only. The obligation data loading and display happens in the existing organisation route (in `dashboard.js`).
-
-```javascript
-var prnObligations = require('../../data/prn-obligations.json')
-
-function registerObligationRoutes(router) {
-  // POST: Record a chase action
-  router.post('/chase-prn', function(req, res) {
-    var orgId = req.body['org-id']
-    var material = req.body['material']
-
-    // Set session flag for success banner
-    req.session.data['v2-chase-success'] = {
-      orgId: orgId,
-      material: material
-    }
-
-    // Clean up auto-stored form fields
-    delete req.session.data['org-id']
-    delete req.session.data['material']
-
-    // Redirect back to org page
-    res.redirect('/v2/organisation?orgId=' + orgId + '&section=obligations')
-  })
-}
-
-module.exports = { registerObligationRoutes }
-```
-
-### 4. Template includes
-
-**`org-obligations.njk`** -- Renders on the organisation page as a section (or tab in the tabbed variant):
-
-- Overall RAG indicator (govukTag with red/amber/green)
-- Obligation year and days to deadline
-- Table of materials: Material | Obligation (tonnes) | Evidence (tonnes) | Target % | % met | Status (RAG tag) | Last updated
-- "Record chase action" button for materials with red/amber status (links to POST /chase-prn)
-- Uses standard `govukTable` and `govukTag` components
-
-**`obligation-detail.njk`** -- Optional inline detail within the table (could use `govukDetails` for expandable rows showing evidence type and suggested chase action).
-
-## Modified Components (detailed)
-
-### 1. `app/lib/case-management.js`
-
-**What changes:**
-- New `buildPrnTask(orgId, orgName, typeLabel, obligationStatus, now)` function
-- `buildTaskList()` signature gains optional third parameter: `buildTaskList(submissions, now, prnObligations)`
-- New deduplication set: `seenPrnChase` keyed by orgId
-- For each org in `prnObligations` with red or amber overall RAG, creates one `'prn-chase'` task
-- Priority mapping: red -> `{ tier: 'overdue', colour: 'red', label: 'PRN evidence overdue' }`, amber -> `{ tier: 'approaching', colour: 'yellow', label: 'PRN evidence needed' }`
-
-**What does NOT change:**
-- Existing task builders (buildRegistrationTask, buildPackagingTask, etc.) remain untouched
-- `sortByUrgency()` works unchanged (PRN tasks use the same tier system)
-- `groupTasksByOrg()` works unchanged (groups by orgId)
-- Existing exports remain backwards-compatible (prnObligations parameter is optional)
-
-**PRN task object shape** (matches existing task shape for dashboard compatibility):
-```javascript
-{
-  taskType: 'prn-chase',
-  orgName: 'Aluminium Packaging Recycling Organisation',
-  orgId: '123456',
-  refNumber: 'PRN-2025-123456',  // Synthetic ref for allocation key
-  submissionDate: null,           // No submission date (threshold-driven)
-  submissionTime: null,
-  daysWaiting: 45,                // Days to deadline (inverted meaning)
-  priority: { tier: 'overdue', colour: 'red', label: 'PRN evidence overdue' },
-  personName: null,
-  personId: null,
-  typeLabel: 'Compliance scheme',
-  prnStatus: {                    // Extra field for org page detail
-    overallRag: 'red',
-    materialCount: 6,
-    materialsNotMet: 2,
-    daysToDeadline: 45
-  }
-}
-```
-
-**Note on `refNumber`:** Existing tasks use the submission reference number as part of the allocation key. PRN tasks have no submission, so we generate a synthetic reference: `'PRN-' + obligationYear + '-' + orgId`. This ensures the allocation system works without modification.
-
-### 2. `app/data/sla-config.json`
-
-Add `prnObligation` key at the top level alongside `deadlineBased` and `ageBased`. No structural changes to existing keys.
-
-### 3. `app/data/team-config.json`
-
-Add `'prn-chase'` to `taskTypes` arrays:
-
-- `compliance-schemes.taskTypes`: add `'prn-chase'`
-- `direct-producers.taskTypes`: add `'prn-chase'`
-- `enrolment.taskTypes`: unchanged (enrolment handles approved persons only)
-
-**No code changes needed in `rbac.js`** -- `filterTasksForTeam()` reads `taskTypes` from config dynamically.
-
-### 4. `app/routes/v2/dashboard.js`
-
-Changes needed:
-- Load `prn-obligations.json` at the top: `var prnObligations = require('../../data/prn-obligations.json')`
-- Pass obligations to `buildTaskList()`: `buildTaskList(submissions, undefined, prnObligations)`
-- Add `'prn-chase': 'PRN obligation chasers'` to `TYPE_LABELS`
-- **Organisation route:** load PRN obligations for current org, call `calculateObligationStatus()`, pass to template as `obligationStatus` and `prnMaterials`
-- Add chase success banner handling (same pattern as existing banners)
-
-### 5. `app/routes/v2/management.js`
-
-Add `'prn-chase'` to `DETAIL_URLS` and `TYPE_LABELS`. No other changes -- management view uses `groupTasks()` which handles any task type generically.
-
-### 6. `app/routes/v2/index.js`
-
-Add two lines:
-```javascript
-const { registerObligationRoutes } = require('./obligations')
-// After other route registrations:
-registerObligationRoutes(router)
-```
-
-### 7. `app/views/v2/organisation.njk` (and variants)
-
-Add obligations section with `{% include "v2/includes/org-obligations.njk" %}`. Position: after the existing submissions section, before notes. The section is conditionally rendered only when the org has obligation data.
-
-### 8. `app/views/v2/dashboard.njk`
-
-- Add `'prn-chase'` to `typeLabels` map and `statOrder` array
-- PRN chase tasks render using the existing task table/card pattern -- no new card design needed. The task card shows org name, overall RAG tag, materials not met count, and days to deadline
+| File | Type | Purpose |
+|------|------|---------|
+| `app/data/certificates.json` | Data | Certificate submission and review status per org |
+| `app/data/compliance-history.json` | Data | Previous year certificate outcomes |
+| `app/lib/coc-portfolio.js` | Library | Portfolio list building, stats calculation, filtering/sorting |
+| `app/routes/v3/coc-portfolio.js` | Route | Portfolio dashboard GET + filter handling |
+| `app/routes/v3/coc-review.js` | Route | Single org review GET with full data enrichment |
+| `app/routes/v3/coc-actions.js` | Route | Accept/query/reject POST handlers |
+| `app/routes/v3/coc-non-submission.js` | Route | Non-submission list + outreach recording |
+| `app/views/v3/coc/portfolio.njk` | View | Portfolio dashboard page |
+| `app/views/v3/coc/review.njk` | View | Single org review page (all data on one page) |
+| `app/views/v3/coc/accept.njk` | View | Accept confirmation page |
+| `app/views/v3/coc/query.njk` | View | Query form (material-specific) |
+| `app/views/v3/coc/reject.njk` | View | Reject form (with reason) |
+| `app/views/v3/coc/non-submission.njk` | View | Non-submission list page |
+| `app/views/v3/coc/outreach.njk` | View | Outreach recording form |
+| `app/views/v3/includes/coc-obligation-table.njk` | Include | Per-material obligation breakdown table |
+| `app/views/v3/includes/coc-prn-evidence.njk` | Include | PRN/PERN evidence summary per material |
+| `app/views/v3/includes/coc-compliance-history.njk` | Include | Previous year outcomes |
+| `app/views/v3/includes/coc-approved-person.njk` | Include | Signatory verification with CH status |
+| `app/views/v3/includes/coc-portfolio-filters.njk` | Include | Filter controls for portfolio view |
+| `app/views/v3/includes/coc-stat-cards.njk` | Include | Summary stat cards (submitted/outstanding counts) |
 
 ## Patterns to Follow
 
-### Pattern 1: Separate data file per domain concept
-**What:** PRN obligations live in `prn-obligations.json`, not in `submissions.json`
-**When:** Data has a different lifecycle or granularity than existing data
-**Example:** `notes.json` is keyed by orgId with arrays of note objects. `previous-submissions.json` is keyed by orgId with arrays of historical submissions. `prn-obligations.json` follows this same pattern.
+### Pattern 1: Route module registration
 
-### Pattern 2: Pure calculation in lib/, side-effect-free
-**What:** `prn-calculator.js` takes data in, returns results. No session access, no req/res.
-**When:** Any business logic that determines status, priority, or derived values
-**Example:**
+Follow the existing v2/v3 pattern where each route module exports a `register*Routes(router)` function.
+
 ```javascript
-// Pure function -- testable with fixture data
-var status = calculateObligationStatus(orgObligation, new Date('2026-01-15'))
-// status.overallRag === 'red'
-// status.materialStatuses[0].percentMet === 0.55
+// app/routes/v3/coc-portfolio.js
+var { getOrgObligations } = require('../../lib/prn-obligations')
+var certificates = require('../../data/certificates.json')
+
+function registerCocPortfolioRoutes (router) {
+  router.get('/coc/portfolio', function (req, res) {
+    var referenceDate = new Date()
+    var enriched = buildPortfolioList(certificates, referenceDate)
+    // Apply filters, calculate stats...
+    res.render('v3/coc/portfolio', { certificates: enriched, stats: stats })
+  })
+}
+
+module.exports = { registerCocPortfolioRoutes }
 ```
 
-### Pattern 3: Task type as first-class citizen
-**What:** PRN chase tasks flow through `buildTaskList()` -> `groupTasks()` -> template, exactly like registration or packaging-data tasks
-**When:** Adding any new work item type to the dashboard
-**Why:** Leverages existing sorting, grouping, allocation, team filtering, search, and action patterns with zero special-casing in templates.
+```javascript
+// app/routes/v3/index.js (add these lines)
+var { registerCocPortfolioRoutes } = require('./coc-portfolio')
+var { registerCocReviewRoutes } = require('./coc-review')
+var { registerCocActionRoutes } = require('./coc-actions')
+var { registerCocNonSubmissionRoutes } = require('./coc-non-submission')
 
-### Pattern 4: Config-driven team assignment
-**What:** Adding `'prn-chase'` to `team-config.json` taskTypes arrays controls which teams see PRN tasks
-**When:** Any new task type
-**Why:** `rbac.js` reads config dynamically. Zero code changes for team filtering.
+registerCocPortfolioRoutes(router)
+registerCocReviewRoutes(router)
+registerCocActionRoutes(router)
+registerCocNonSubmissionRoutes(router)
+```
 
-### Pattern 5: Session flags for action feedback
-**What:** POST `/chase-prn` sets session flag, redirects to org page, banner reads and clears the flag
-**When:** Any user action that needs confirmation feedback
-**Why:** Established pattern used by grant, refuse, accept, reject, self-assign, unassign, and notes throughout the codebase.
+### Pattern 2: Enrichment at the route level
+
+Combine data from multiple sources in the route handler, pass a single enriched object to the template. Templates never call lib functions directly.
+
+```javascript
+// In coc-review.js route
+var cert = certificates.certificates[orgId]
+var obligations = getOrgObligations(orgId, referenceDate)
+var history = complianceHistory[orgId] || { history: [] }
+
+// Compute substantive status from obligations
+var allMet = obligations && obligations.materials.every(function (m) {
+  return m.percentageMet >= 100
+})
+
+res.render('v3/coc/review', {
+  certificate: cert,
+  obligations: obligations,
+  obligationStatus: allMet ? 'met' : (obligations ? 'not-met' : 'no-data'),
+  complianceHistory: history.history,
+  // ... other context
+})
+```
+
+### Pattern 3: Session-based action flags (from v2 actions.js)
+
+Store one-time banner flags in session, display once, then clear. Use `v3-coc-` prefix to avoid collision with v2 session data.
+
+```javascript
+// In coc-actions.js (POST handler)
+req.session.data['v3-coc-action-type'] = 'accepted'
+req.session.data['v3-coc-action-org'] = cert.orgName
+res.redirect('/v3/coc/portfolio')
+
+// In coc-portfolio.js (GET handler)
+var actionType = req.session.data['v3-coc-action-type']
+var actionOrg = req.session.data['v3-coc-action-org']
+delete req.session.data['v3-coc-action-type']
+delete req.session.data['v3-coc-action-org']
+res.render('v3/coc/portfolio', { actionType: actionType, actionOrg: actionOrg })
+```
+
+### Pattern 4: Certificate status mutation via session
+
+Since JSON files are read-only at runtime, certificate status changes are stored in session data, overlaid on the base JSON data.
+
+```javascript
+// In coc-actions.js POST handler
+var updates = req.session.data['v3-coc-updates'] || {}
+updates[orgId] = {
+  reviewStatus: 'accepted',
+  reviewedBy: req.session.data.currentUser.name,
+  reviewDate: new Date().toISOString()
+}
+req.session.data['v3-coc-updates'] = updates
+
+// In coc-portfolio.js GET handler (merge updates with base data)
+var updates = req.session.data['v3-coc-updates'] || {}
+var cert = Object.assign({}, certificates.certificates[orgId], updates[orgId] || {})
+```
+
+This follows the established prototype convention where session data overlays static JSON.
+
+### Pattern 5: Nunjucks includes for review page sections
+
+The review page is information-dense (design principle 7: single review page). Break it into focused includes, each receiving the same data context from the parent template.
+
+```nunjucks
+{# views/v3/coc/review.njk #}
+{% extends "layouts/v3.njk" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-l">{{ certificate.orgName }}</h1>
+
+    {# Per-material obligation breakdown -- lead section (principle 1) #}
+    {% include "v3/includes/coc-obligation-table.njk" %}
+
+    {# PRN/PERN evidence per material #}
+    {% include "v3/includes/coc-prn-evidence.njk" %}
+
+    {# Approved person verification #}
+    {% include "v3/includes/coc-approved-person.njk" %}
+
+    {# Compliance history #}
+    {% include "v3/includes/coc-compliance-history.njk" %}
+
+    {# Decision actions: accept / query / reject #}
+
+  </div>
+</div>
+{% endblock %}
+```
+
+### Pattern 6: Two-status model in portfolio view
+
+Always show procedural and substantive status as separate columns. Never collapse into a single combined status.
+
+```nunjucks
+{# Two separate tag columns in the portfolio table #}
+{% set submissionTagMap = {
+  "submitted": { text: "Submitted", classes: "govuk-tag--green" },
+  "late": { text: "Late", classes: "govuk-tag--orange" },
+  "not-submitted": { text: "Not submitted", classes: "govuk-tag--red" }
+} %}
+
+{% set obligationTagMap = {
+  "met": { text: "Met", classes: "govuk-tag--green" },
+  "not-met": { text: "Not met", classes: "govuk-tag--red" },
+  "partial": { text: "Partial", classes: "govuk-tag--yellow" },
+  "no-data": { text: "No data", classes: "govuk-tag--grey" }
+} %}
+```
 
 ## Anti-Patterns to Avoid
 
-### Anti-Pattern 1: Embedding obligation data in submissions.json
-**What:** Adding `prnObligations: [...]` arrays inside each submission record
-**Why bad:** Submissions are per-event. Obligations are per-org-per-year. The cardinality mismatch means duplicating obligation data across multiple submissions for the same org, creating sync issues in the mock data and making updates painful.
-**Instead:** Separate `prn-obligations.json` keyed by orgId.
+### Anti-Pattern 1: Merging CoC data into submissions.json
 
-### Anti-Pattern 2: Building a separate obligations dashboard
-**What:** Creating a new `/v2/obligations` page with its own table, search, and filters
-**Why bad:** Fragments the caseworker workflow. The entire value proposition of v2 is a unified dashboard. A separate page means context-switching.
-**Instead:** PRN chase tasks appear as a task type in the existing dashboard. Obligation detail lives on the organisation page as a section/tab.
+**What:** Adding certificate fields to the existing submissions.json records.
+**Why bad:** `submissions.json` tracks registration and packaging data submissions -- per-event data with a different lifecycle. Certificates are annual per-org-per-year records. Merging conflates two data models. The data-loader.js flattening logic (which expands compliance scheme nested submissions) would need modification and would complicate the certificate data model.
+**Instead:** Use a separate `certificates.json` linked by orgId. This follows the `prn-obligations.json` precedent (separate file, orgId key, different concern).
 
-### Anti-Pattern 3: Complex RAG with too many states
-**What:** Having red/amber/yellow/light-green/green or percentage-based granularity
-**Why bad:** GOV.UK tag component has limited colour options (red, yellow/orange, blue, green, grey). More states means more cognitive load for caseworkers with no clear action difference between adjacent states.
-**Instead:** Three states: Red (needs immediate chase), Amber (needs monitoring), Green (on track). Maps directly to the existing priority tier system (overdue, approaching, on-track).
+### Anti-Pattern 2: Building HTML in route files
 
-### Anti-Pattern 4: Making PRN data part of the task model
-**What:** Storing per-material breakdown inside the task object in `buildTaskList()`
-**Why bad:** The task model is intentionally flat and uniform across types. Adding material arrays to one task type breaks the pattern and complicates `groupTasks()`.
-**Instead:** The task object carries a summary (`prnStatus.materialsNotMet`, `prnStatus.daysToDeadline`). The full material breakdown is loaded separately on the organisation page.
+**What:** Constructing tag HTML, status badges, or table rows in JavaScript route handlers.
+**Why bad:** Violates the project's strict separation of concerns rule (CLAUDE.md). Makes markup hard to find and update for non-developers on the team.
+**Instead:** Pass raw data objects (status strings, boolean flags, arrays) to templates. Let Nunjucks handle all presentation with `{% if %}`, `{% set %}`, macros, and includes.
+
+### Anti-Pattern 3: Single monolithic route file
+
+**What:** Putting all CoC routes (portfolio GET, review GET, accept POST, query POST, reject POST, non-submission GET, outreach POST) in one file.
+**Why bad:** v2 demonstrated the value of splitting routes by concern (`dashboard.js`, `actions.js`, `management.js`, `notes.js`). A single file for CoC would grow to 400+ lines and mix read and write concerns.
+**Instead:** Split into 4 focused route modules: portfolio, review, actions, non-submission.
+
+### Anti-Pattern 4: Duplicating obligation calculation logic
+
+**What:** Writing new obligation calculation code for the CoC review page instead of using `prn-obligations.js`.
+**Why bad:** `prn-obligations.js` already correctly calculates per-material obligations with `getOrgObligations(orgId, referenceDate)`. It returns exactly what the review page needs: material label, obligation tonnes, accepted tonnes, outstanding tonnes, percentage met, and formatted strings. Duplicating creates drift risk.
+**Instead:** Call the existing function directly. If CoC needs a post-deadline variant (final pass/fail rather than time-weighted RAG), add a utility function to `prn-obligations.js` rather than reimplementing.
+
+### Anti-Pattern 5: Integrating CoC into the v2 task pipeline
+
+**What:** Making certificates appear as a task type in the v2 `buildTaskList()` case management dashboard.
+**Why bad:** CoC is a cohort review workflow, not a queue of individual tasks. Regulators process all certificates for a compliance year as a batch. The portfolio view (all orgs at a glance) is the primary entry point, not a priority-sorted task list. Forcing CoC into the task model would lose the portfolio-level triage that regulators need during the review spike.
+**Instead:** CoC gets its own portfolio dashboard within v3. The review page links back to the portfolio, not to the v2 dashboard.
 
 ## Suggested Build Order
 
-Build order follows dependency chains. Each phase produces a testable increment.
+Dependencies flow downward -- each phase requires the preceding one.
 
-### Phase 1: Data and calculation (no UI changes)
-1. Create `prn-obligations.json` with 10-15 orgs, varied profiles
-2. Create `prn-calculator.js` with RAG calculation logic
-3. Add `prnObligation` config to `sla-config.json`
-4. **Testable:** Run calculator against mock data in Node REPL to verify RAG thresholds
+### Phase 1: Data foundation and portfolio dashboard
 
-### Phase 2: Task pipeline integration (dashboard tasks appear)
-5. Add `buildPrnTask()` to `case-management.js`
-6. Modify `buildTaskList()` to accept and process PRN obligations
-7. Add `'prn-chase'` to `team-config.json`
-8. Update `dashboard.js` to load obligations and pass to `buildTaskList()`
-9. Add `'prn-chase'` to `TYPE_LABELS` in `dashboard.js` and `management.js`
-10. **Testable:** PRN chase tasks appear on dashboard, sorted by priority, filtered by team
+**Build:**
+- `certificates.json` (mock data for ~25 orgs with varied statuses)
+- `compliance-history.json` (mock previous year data for subset of orgs)
+- `lib/coc-portfolio.js` (portfolio building, filtering, stats functions)
+- `routes/v3/coc-portfolio.js` (portfolio GET route)
+- `views/v3/coc/portfolio.njk` (portfolio page)
+- `views/v3/includes/coc-stat-cards.njk` (summary counts)
+- `views/v3/includes/coc-portfolio-filters.njk` (filter controls)
+- Modify `routes/v3/index.js` to register CoC portfolio routes
 
-### Phase 3: Organisation page obligations section
-11. Update organisation route to load PRN obligations for current org
-12. Call `calculateObligationStatus()` and pass results to template
-13. Create `org-obligations.njk` include with material breakdown table
-14. Add obligations section to `organisation.njk` (and variants)
-15. **Testable:** Organisation page shows material breakdown with RAG indicators
+**Why first:** The portfolio is the entry point (design principle 2). It validates the two-status model and data structure before deeper work. All subsequent features navigate from here. Testable immediately: can regulators triage the cohort?
 
-### Phase 4: Chase action flow
-16. Create `obligations.js` route with POST `/chase-prn`
-17. Register in `index.js`
-18. Add chase button to `org-obligations.njk`
-19. Add success banner pattern for chase confirmation on org page
-20. **Testable:** Full flow: dashboard -> org page -> chase -> banner
+**Depends on:** Existing `prn-obligations.js` (already working).
 
-### Phase 5: Dashboard polish
-21. Add PRN chase count to dashboard stat cards
-22. Update `statOrder` array in dashboard template
-23. Add PRN chase task card rendering (org name, RAG tag, materials count)
-24. Style adjustments in `_v2.scss` if needed
-25. **Testable:** Complete end-to-end flow with stat cards and full styling
+### Phase 2: Single organisation review page
 
-**Phase ordering rationale:**
-- Phase 1 has zero dependencies on existing code (all new files). Lowest risk, establishes data foundation
-- Phase 2 touches shared code (`case-management.js`) -- this is the riskiest integration point. Doing it early surfaces any issues with the task model before investing in UI
-- Phase 3 is organisation-page UI only, depends on calculator (Phase 1) and benefits from dashboard tasks existing (Phase 2) for navigation
-- Phase 4 depends on Phase 3 (chase button lives on org page obligations section)
-- Phase 5 is cosmetic refinement, can be done last or in parallel with Phase 4
+**Build:**
+- `routes/v3/coc-review.js` (review GET route with full data enrichment)
+- `views/v3/coc/review.njk` (review page shell)
+- `views/v3/includes/coc-obligation-table.njk` (per-material breakdown)
+- `views/v3/includes/coc-prn-evidence.njk` (PRN/PERN evidence)
+- `views/v3/includes/coc-approved-person.njk` (signatory verification with CH)
+- `views/v3/includes/coc-compliance-history.njk` (previous years)
+
+**Why second:** This is the core caseworker task (design principle 7: single review page). It must work before actions can be built, because actions are initiated from the review page. Testable: is the information hierarchy correct? What do regulators look at first?
+
+**Depends on:** Phase 1 (navigation from portfolio), existing `companies-house.js`, `prn-obligations.js`.
+
+### Phase 3: Certificate actions (accept/query/reject)
+
+**Build:**
+- `routes/v3/coc-actions.js` (POST handlers for all 3 actions)
+- `views/v3/coc/accept.njk` (confirmation page)
+- `views/v3/coc/query.njk` (material-specific query form)
+- `views/v3/coc/reject.njk` (rejection with reason form)
+- Session flag pattern for success banners on portfolio
+- Session-based certificate status mutation
+
+**Why third:** Actions complete the core review workflow. Portfolio + review + actions = minimum testable prototype for user research. Testable: full review flow from triage to decision.
+
+**Depends on:** Phase 2 (actions initiated from review page).
+
+### Phase 4: Non-submission management
+
+**Build:**
+- `routes/v3/coc-non-submission.js` (filtered list + outreach recording)
+- `views/v3/coc/non-submission.njk` (non-submission list)
+- `views/v3/coc/outreach.njk` (outreach recording form)
+
+**Why last:** Non-submission management is post-deadline functionality. Important but secondary to the core review flow. Can be tested independently once the portfolio exists.
+
+**Depends on:** Phase 1 (non-submitters are a filtered view of the portfolio data).
+
+### Phase ordering rationale
+
+1. **Data first** -- Mock data files must exist before any UI renders. `certificates.json` is the foundation everything else reads. Getting the data model right early prevents rework.
+2. **Outside-in** -- Portfolio (list) before review (detail) before actions (mutations). This matches the user journey and lets each layer be tested independently.
+3. **Core before edge cases** -- Submitted certificates (phases 1-3) before non-submission (phase 4). The review spike (all certificates arriving at once after 31 January) is the primary use case.
+4. **Reuse before build** -- `prn-obligations.js` already calculates per-material obligations. `companies-house.js` already validates approved persons. The architecture leverages these rather than rebuilding.
+
+## Scalability Considerations
+
+| Concern | Prototype (25 orgs) | Future production |
+|---------|---------------------|-------------------|
+| Data loading | JSON files loaded once, cached by `require()` | API calls to RPD backend |
+| Status computation | Calculated per request from JSON + `prn-obligations.js` | Pre-calculated, cached server-side |
+| Session mutations | Express session stores status updates | Persistent database writes |
+| Filtering | In-memory array operations | Database queries with indexes |
+| Compliance year | Single year hardcoded in JSON | Year selector with archived data |
+| Audit trail | Session-only (lost on restart) | Persistent event log |
+
+These are prototype-appropriate trade-offs. The architecture is designed to support user research with EA and SEPA regulators, not production scale.
 
 ## Sources
 
-- Existing codebase analysis (HIGH confidence): `app/lib/case-management.js`, `app/data/data-loader.js`, `app/routes/v2/dashboard.js`, `app/routes/v2/index.js`, `app/routes/v2/notes.js`, `app/data/team-config.json`, `app/data/sla-config.json`, `app/lib/rbac.js`, `app/lib/allocation.js`
-- Domain context (HIGH confidence): `docs/PEPR_GUIDANCE.md` (PRN/PERN obligations section), `docs/PEPR_REGULATIONS.md` (Part 3 Chapter 3: Regulations 40-41 on recycling obligations, Schedule 5 targets)
-- [GOV.UK: Extended producer responsibility for packaging - recycling obligations and waste disposal fees](https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees) -- material types, targets by material, 31 January deadline, per-material independence
-- [House of Commons Library: Packaging extended producer responsibility](https://commonslibrary.parliament.uk/research-briefings/cbp-10352/) -- 2025 recycling targets: Plastic 55%, Paper/board 75%, Glass 74%, Aluminium 61%, Steel 80%, Wood 45%
+- Existing codebase analysis -- HIGH confidence: `app/routes/v2/` (route module pattern, session flags), `app/lib/prn-obligations.js` (obligation calculation reuse), `app/data/prn-obligations.json` (data structure with 18 orgs), `app/lib/companies-house.js` (approved person validation), `app/routes/v3/index.js` (v3 route registration pattern), `app/data/data-loader.js` (data loading conventions)
+- `app/docs/COC_REQUIREMENTS.md` -- data requirements for review and portfolio views, business rules, certificate actions -- HIGH confidence
+- `app/docs/COC_PROCESS_MAP.md` -- user journey stages 1-6 informing route structure and data flow -- HIGH confidence
+- `app/docs/COC_PROTOTYPING_BRIEF.md` -- 8 design principles (obligation first, portfolio entry point, two-status model, single review page, audit trail by default) -- HIGH confidence
+- `app/docs/COC_RESEARCH_FINDINGS.md` -- regulator mental models, cross-regulator differences, scheme specifics informing data model -- HIGH confidence
+- `app/docs/COC_OVERVIEW.md` -- regulatory reference (Regulations 41, 56), recycling targets per material (Schedule 5), timeline -- HIGH confidence
+- GOV.UK Prototype Kit v13 conventions (CLAUDE.md) -- versioned architecture, session management, separation of concerns -- HIGH confidence
 
 ---
 
-*Architecture research: 2026-03-10 -- v1.2 PRN Obligation Tracking milestone*
+*Architecture research: 2026-03-16 -- v2.0 Certificate of Compliance milestone*
