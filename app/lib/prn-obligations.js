@@ -199,11 +199,99 @@ function getObligationSummary (referenceDate) {
 }
 
 // ============================================
+// ORG LIST FOR DASHBOARD
+// ============================================
+
+/**
+ * Get list of red/amber organisations with aggregated obligation data.
+ * Green orgs are excluded — they don't need dashboard attention.
+ *
+ * @param {Date} referenceDate - Current/reference date for calculation
+ * @returns {Array} Array of org objects with worstStatus, aggregatedPercent, etc.
+ */
+function getOrgObligationsList (referenceDate) {
+  const obligations = prnData.obligations || {}
+  const result = []
+
+  for (const orgId of Object.keys(obligations)) {
+    const orgResult = getOrgObligations(orgId, referenceDate)
+    if (!orgResult) continue
+
+    // Determine worst status across all materials
+    const hasRed = orgResult.materials.some(m => m.status === 'red')
+    const hasAmber = orgResult.materials.some(m => m.status === 'amber')
+
+    let worstStatus
+    if (hasRed) {
+      worstStatus = 'red'
+    } else if (hasAmber) {
+      worstStatus = 'amber'
+    } else {
+      worstStatus = 'green'
+    }
+
+    // Skip green orgs — they don't appear in dashboard PRN section
+    if (worstStatus === 'green') continue
+
+    // Calculate aggregated percentage across all materials
+    const totalAcquired = orgResult.materials.reduce((sum, m) => sum + m.acquiredTonnes, 0)
+    const totalObligation = orgResult.materials.reduce((sum, m) => sum + m.obligationTonnes, 0)
+    const aggregatedPercent = totalObligation > 0
+      ? Math.round((totalAcquired / totalObligation) * 100)
+      : 100
+
+    // Derive typeLabel from producerSize
+    const typeLabel = orgResult.producerSize === 'compliance-scheme'
+      ? 'Compliance scheme'
+      : 'Direct producer'
+
+    // Build synthetic refNumber for allocation compatibility
+    const org = obligations[orgId]
+    const obligationYear = org.obligationYear || slaConfig.prnBased.obligationYear || '2025'
+    const refNumber = 'PRN-' + obligationYear + '-' + orgId
+
+    result.push({
+      orgId: orgId,
+      orgName: orgResult.orgName,
+      producerSize: orgResult.producerSize,
+      typeLabel: typeLabel,
+      worstStatus: worstStatus,
+      aggregatedPercent: aggregatedPercent,
+      materialCount: orgResult.materials.length,
+      refNumber: refNumber
+    })
+  }
+
+  return result
+}
+
+// ============================================
+// TEAM FILTERING
+// ============================================
+
+/**
+ * Filter PRN org list by team.
+ *
+ * @param {Array} prnOrgs - Array from getOrgObligationsList
+ * @param {string|null} team - Team key or null for all
+ * @returns {Array} Filtered array
+ */
+function filterPrnOrgsForTeam (prnOrgs, team) {
+  if (!team) return prnOrgs
+  if (team === 'enrolment') return []
+  if (team === 'compliance-schemes') return prnOrgs.filter(o => o.producerSize === 'compliance-scheme')
+  if (team === 'direct-producers') return prnOrgs.filter(o => o.producerSize !== 'compliance-scheme')
+  return prnOrgs
+}
+
+// ============================================
 // EXPORTS
 // ============================================
 
 module.exports = {
   calculateMaterialRAG,
   getOrgObligations,
-  getObligationSummary
+  getObligationSummary,
+  getOrgObligationsList,
+  filterPrnOrgsForTeam
 }
