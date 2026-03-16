@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.2
 milestone_name: PRN Obligation Tracking
 status: Defining requirements
-stopped_at: Phase 14 context gathered
-last_updated: "2026-03-16T15:50:59.028Z"
+stopped_at: Completed 14-01-PLAN.md
+last_updated: "2026-03-16T17:19:08.574Z"
 last_activity: 2026-03-16 — Milestone v2.0 started
 progress:
   total_phases: 14
   completed_phases: 13
-  total_plans: 27
-  completed_plans: 27
+  total_plans: 29
+  completed_plans: 28
 ---
 
 # Project State
@@ -59,6 +59,7 @@ Last activity: 2026-03-16 — Milestone v2.0 started
 | Phase 12 P03 | 2min | 2 tasks | 2 files |
 | Phase 13 P01 | 3min | 2 tasks | 2 files |
 | Phase 13 P02 | 2min | 2 tasks | 3 files |
+| Phase 14 P01 | 3min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -78,6 +79,7 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - [Phase 13]: RAG calculation uses acceptedTonnes only (not awaiting+accepted) for compliance status
 - [Phase 13]: Backward-compatible acquiredTonnes alias retained in return objects
 - [Phase 13]: Progress bar uses pure CSS with no border-radius per GOV.UK style
+- [Phase 14]: Chase records stored in session as v2-chase-history keyed by orgId with undo support for single and bulk
 
 ### Roadmap Evolution
 
@@ -97,6 +99,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-16T15:50:59.024Z
-Stopped at: Phase 14 context gathered
-Resume file: .planning/phases/14-chase-action-flows/14-CONTEXT.md
+Last session: 2026-03-16T17:19:08.572Z
+Stopped at: Completed 14-01-PLAN.md
+Resume file: None

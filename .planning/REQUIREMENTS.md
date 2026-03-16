@@ -94,7 +94,7 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 ### PRN Task Actions
 
-- [ ] **PRN-TASK-01**: Chase action flow — POST endpoint marks an org as chased with session flag and undo banner pattern
+- [x] **PRN-TASK-01**: Chase action flow — POST endpoint marks an org as chased with session flag and undo banner pattern
 - [ ] **PRN-TASK-02**: Bulk chase action — multi-select amber/red orgs and trigger batch chase using existing multi-select pattern
 
 ### PRN Integration
@@ -104,9 +104,78 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 - [x] **PRN-INT-03**: Team lead can manually assign a PRN chase org to a specific caseworker using synthetic task keys and per-org assignment pattern
 - [x] **PRN-INT-04**: Team lead can auto-distribute all red RAG PRN orgs across caseworkers in bulk using existing autoDistribute pattern
 
+### CoC Data Foundation
+
+- [ ] **DATA-01**: Mock certificate data exists for 20-30 organisations with per-material obligation breakdown across 6 material types (paper/card, glass, aluminium, steel, plastic, wood)
+- [ ] **DATA-02**: Each organisation has a submission status (submitted / not submitted / late) and an obligation status (met / not met / partial) stored independently as two separate fields
+- [ ] **DATA-03**: Mock data includes realistic edge cases: fully met, partially met (some materials short), not met, late submission, and non-submission organisations
+- [ ] **DATA-04**: Historical certificate data exists for previous compliance years per organisation, accessible from the organisation page
+
+### CoC Portfolio Dashboard
+
+- [ ] **PORT-01**: Regulator can view a filterable list of all organisations for a compliance year showing submission status and obligation status side by side (two-status model)
+- [ ] **PORT-02**: Portfolio dashboard shows summary stats at the top: counts of submitted/not submitted, met/not met/partial, reviewed/outstanding
+- [ ] **PORT-03**: Regulator can filter the portfolio list by submission status (submitted, not submitted, late)
+- [ ] **PORT-04**: Regulator can filter the portfolio list by obligation status (met, not met, partial)
+- [ ] **PORT-05**: Regulator can sort the portfolio list by organisation name, submission date, and obligation status
+
+### CoC Single Organisation Review
+
+- [ ] **REV-01**: Regulator can view a single organisation's certificate review page showing per-material obligation breakdown with obligation tonnes vs acquired tonnes for each of 6 materials
+- [ ] **REV-02**: Each material row shows a met/not met indicator based on whether acquired PRNs/PERNs meet the calculated obligation
+- [ ] **REV-03**: Review page shows the approved person who signed the certificate with Companies House validation status (reusing existing CH validation infrastructure)
+- [ ] **REV-04**: Review page shows compliance history: previous year certificate outcomes (accepted, rejected, queried) for risk context
+- [ ] **REV-05**: Review page shows organisation identity, certificate submission date, and overall met/not met status
+- [ ] **REV-06**: Historical certificates are accessible from the organisation page within the PRN Obligations sub-navigation
+
+### CoC Certificate Actions
+
+- [ ] **ACT-01**: Regulator can accept a certificate, recording who accepted and when, updating the organisation's compliance status
+- [ ] **ACT-02**: Regulator can query a certificate, specifying which material(s) have a shortfall and providing a free-text reason
+- [ ] **ACT-03**: Regulator can reject a certificate with a free-text reason, recording grounds for rejection
+- [ ] **ACT-04**: Certificates where all material obligations are met show an auto-accept indicator, distinguishing auto-accepted from manually reviewed certificates
+- [ ] **ACT-05**: After accept/query/reject, regulator sees a success banner confirming their action and is returned to the portfolio dashboard
+- [ ] **ACT-06**: Accepted and rejected certificates update their review status on the portfolio dashboard
+- [ ] **ACT-07**: Queried certificates show a "Queried" status on the portfolio dashboard with the query visible on the review page
+
+### CoC Non-submission Management
+
+- [ ] **NSUB-01**: After the 31 January deadline, regulator can view a filtered list of organisations that have not submitted a certificate
+- [ ] **NSUB-02**: Regulator can record an outreach attempt against a non-submitting organisation (date, method, response received)
+- [ ] **NSUB-03**: Non-submitters with recorded outreach show their outreach history on the portfolio dashboard and review page
+- [ ] **NSUB-04**: Late submissions from non-submitters enter the normal certificate review flow with a "Late" indicator
+
+### V3 Scaffold
+
+- [ ] **SCAF-01**: v3 version folder exists with its own routes, views, layout, and SCSS, independent from v1 and v2
+- [ ] **SCAF-02**: v3 layout includes GOV.UK Frontend and MoJ Frontend components
+
 ## Future Requirements
 
 Deferred to future release. Tracked but not in current roadmap.
+
+### CoC Query Response Tracking
+
+- **QRT-01**: Track whether a producer responded to a query
+- **QRT-02**: Route re-review back to the caseworker after response
+
+### CoC Risk-Based Triage
+
+- **RISK-01**: Surface risk signals on portfolio dashboard (obligation size, history, re-submissions)
+- **RISK-02**: Risk-based sorting to prioritise which certificates get deeper scrutiny
+
+### CoC Re-submission History
+
+- **RESUB-01**: Show version history when packaging data has been re-submitted
+- **RESUB-02**: Show original vs current tonnage figures for transparency
+
+### CoC Payment Status
+
+- **PAY-01**: Show outstanding fees alongside obligation compliance on review page
+
+### CoC Progress Tracking
+
+- **PROG-01**: Team lead can see how many certificates have been reviewed vs outstanding
 
 ### Dashboard Enhancements
 
@@ -167,6 +236,15 @@ Explicitly excluded. Documented to prevent scope creep.
 | Nation-specific obligation splits | PRN obligations apply UK-wide — nation data is separate reporting |
 | Glass re-melt sub-target tracking | Too granular for prototype — treat glass as single material |
 | PRN price/market data | Commercially sensitive, irrelevant to regulator compliance monitoring |
+| Cancel certificate action | No confirmed use case from DAERA or NRW research — revisit after EA/SEPA |
+| Public register fields | Public-facing output, not part of regulator prototype |
+| Power BI report | Separate deliverable aligned with data team |
+| Email notifications for CoC | RPD has no notification infrastructure — prototype trigger points only |
+| Scheme per-member drill-down | Unknown if member-level data will be available |
+| Producer/CS submission journey | Separate workstream — certificates arrive as data |
+| Enforcement workflow detail | Enforcement policy still in development — show escalation points only |
+| Submission lock after 31 January | System constraint, not caseworker workflow — show late indicator instead |
+| Compliance year selector | Historical certificates accessible via org page PRN Obligations sub-nav instead |
 
 ## Traceability
 
@@ -227,7 +305,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PRN-ORG-01 | Phase 13 | Complete |
 | PRN-ORG-02 | Phase 13 | Complete |
 | PRN-ORG-03 | Phase 13 | Complete |
-| PRN-TASK-01 | Phase 14 | Pending |
+| PRN-TASK-01 | Phase 14 | Complete |
 | PRN-TASK-02 | Phase 14 | Pending |
 
 **Coverage:**
