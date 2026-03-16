@@ -316,7 +316,31 @@ function registerDashboardRoutes (router) {
       if (currentUser && currentUser.role === 'caseworker') {
         prnOrgs = filterPrnOrgsForTeam(prnOrgs, currentUser.team)
       }
+
+      // Enrich PRN orgs with chase status
+      var chaseHistory = req.session.data['v2-chase-history'] || {}
+      prnOrgs.forEach(function (org) {
+        org.hasBeenChased = !!(chaseHistory[org.orgId] && chaseHistory[org.orgId].length > 0)
+        if (org.hasBeenChased) {
+          org.lastChase = chaseHistory[org.orgId][chaseHistory[org.orgId].length - 1]
+        }
+      })
+
+      // Apply chase filter
+      var chaseFilter = req.query['chase-filter'] || 'all'
+      if (chaseFilter === 'chased') {
+        prnOrgs = prnOrgs.filter(function (o) { return o.hasBeenChased === true })
+      } else if (chaseFilter === 'not-chased') {
+        prnOrgs = prnOrgs.filter(function (o) { return o.hasBeenChased === false })
+      }
     }
+
+    // Read and clear chase banner
+    var chaseBanner = req.session.data['v2-chase-banner'] || false
+    if (chaseBanner) {
+      delete req.session.data['v2-chase-banner']
+    }
+    var chaseUndo = req.session.data['v2-chase-undo'] || false
 
     res.render('v2/dashboard', {
       grouped: result.grouped,
@@ -340,7 +364,10 @@ function registerDashboardRoutes (router) {
       prnAssignBanner: prnAssignBanner,
       prnDistributeBanner: prnDistributeBanner,
       prnDistributeCount: prnDistributeCount,
-      prnTeamMembers: prnTeamMembers
+      prnTeamMembers: prnTeamMembers,
+      chaseBanner: chaseBanner,
+      chaseUndo: chaseUndo,
+      chaseFilter: chaseFilter || 'all'
     })
   })
 
@@ -899,6 +926,18 @@ function registerDashboardRoutes (router) {
     // PRN obligation data for organisation
     var orgObligations = getOrgObligations(orgId, new Date())
 
+    // Chase data for organisation
+    var orgChaseHistoryData = (req.session.data['v2-chase-history'] && req.session.data['v2-chase-history'][orgId]) || []
+    var orgHasBeenChased = orgChaseHistoryData.length > 0
+    var orgLastChase = orgHasBeenChased ? orgChaseHistoryData[orgChaseHistoryData.length - 1] : null
+
+    // Read and clear chase banner for org page
+    var orgChaseBanner = req.session.data['v2-chase-banner'] || false
+    if (orgChaseBanner) {
+      delete req.session.data['v2-chase-banner']
+    }
+    var orgChaseUndo = req.session.data['v2-chase-undo'] || false
+
     // Compute deadline info from sla-config
     var prnConfig = slaConfig.prnBased
     var obligationYear = parseInt(prnConfig.obligationYear)
@@ -941,7 +980,12 @@ function registerDashboardRoutes (router) {
       notes: allNotes,
       noteBanner: noteBanner,
       orgObligations: orgObligations,
-      prnDeadline: prnDeadline
+      prnDeadline: prnDeadline,
+      orgChaseHistory: orgChaseHistoryData,
+      hasBeenChased: orgHasBeenChased,
+      lastChase: orgLastChase,
+      chaseBanner: orgChaseBanner,
+      chaseUndo: orgChaseUndo
     })
   })
 

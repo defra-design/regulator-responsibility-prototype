@@ -362,6 +362,40 @@
         {% if orgObligations and orgObligations.materials.length > 0 %}
           <h2 class="govuk-heading-m">PRN obligations</h2>
 
+          {% if chaseBanner %}
+            {% set chaseBannerOrgHtml %}
+              <h2 class="govuk-notification-banner__heading">
+                {{ chaseBanner.orgName }} has been chased
+              </h2>
+              {% if chaseUndo %}
+                <p class="govuk-body"><a class="govuk-notification-banner__link" href="/v2/chase-undo">Undo</a></p>
+              {% endif %}
+            {% endset %}
+            {{ govukNotificationBanner({
+              html: chaseBannerOrgHtml,
+              type: "success",
+              titleText: "Success"
+            }) }}
+          {% endif %}
+
+          {% set reasonLabels = {
+            "request-evidence": "Request PRN evidence",
+            "evidence-shortfall": "Evidence shortfall warning",
+            "deadline-reminder": "Deadline approaching reminder",
+            "follow-up": "Follow-up on previous request"
+          } %}
+
+          {% if lastChase %}
+            {% set chaseNoticeHtml %}
+              <p class="govuk-body govuk-!-margin-bottom-1">Last chased on {{ lastChase.date }} by {{ lastChase.user }} — {{ reasonLabels[lastChase.reason] or lastChase.reason }}</p>
+              <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-notification-banner__link" href="/v2/chase-history?orgId={{ org.orgId }}">View chase history</a></p>
+            {% endset %}
+            {{ govukNotificationBanner({
+              html: chaseNoticeHtml,
+              titleText: "Chase sent"
+            }) }}
+          {% endif %}
+
           {{ govukInsetText({
             html: '<strong>' + prnDeadline.year + ' obligation year</strong> — PRN evidence deadline: ' + prnDeadline.dateFormatted + ' (' + prnDeadline.daysRemaining + ' days remaining)'
           }) }}
@@ -403,6 +437,14 @@
             ],
             rows: tableRows
           }) }}
+
+          <div class="govuk-button-group">
+            {{ govukButton({
+              text: "Chase again" if hasBeenChased else "Chase",
+              href: "/v2/chase?orgId=" ~ org.orgId ~ "&from=org",
+              classes: "govuk-button--secondary"
+            }) }}
+          </div>
         {% endif %}
 
       {# ===== NOTES ===== #}

@@ -482,11 +482,53 @@
 
           <h2 class="govuk-heading-l" id="prn-obligations">PRN obligations</h2>
 
+          {% if chaseBanner %}
+            {% set chaseBannerHtml %}
+              <h2 class="govuk-notification-banner__heading">
+                {% if chaseBanner.count > 1 %}
+                  {{ chaseBanner.count }} organisations chased
+                {% else %}
+                  {{ chaseBanner.orgName }} has been chased
+                {% endif %}
+              </h2>
+              {% if chaseUndo %}
+                <p class="govuk-body"><a class="govuk-notification-banner__link" href="/v2/chase-undo">Undo</a></p>
+              {% endif %}
+            {% endset %}
+            {{ govukNotificationBanner({
+              html: chaseBannerHtml,
+              type: "success",
+              titleText: "Success"
+            }) }}
+          {% endif %}
+
+          <ul class="govuk-tabs__list govuk-!-margin-bottom-4">
+            <li class="govuk-tabs__list-item{% if chaseFilter == 'all' or not chaseFilter %} govuk-tabs__list-item--selected{% endif %}">
+              <a class="govuk-tabs__tab" href="?chase-filter=all#prn-obligations">All</a>
+            </li>
+            <li class="govuk-tabs__list-item{% if chaseFilter == 'not-chased' %} govuk-tabs__list-item--selected{% endif %}">
+              <a class="govuk-tabs__tab" href="?chase-filter=not-chased#prn-obligations">Not chased</a>
+            </li>
+            <li class="govuk-tabs__list-item{% if chaseFilter == 'chased' %} govuk-tabs__list-item--selected{% endif %}">
+              <a class="govuk-tabs__tab" href="?chase-filter=chased#prn-obligations">Chased</a>
+            </li>
+          </ul>
+
           <div id="prn-obligations-table">
             {% if prnOrgs | length == 0 %}
-              {{ govukInsetText({
-                text: "All organisations are on track with their PRN obligations."
-              }) }}
+              {% if chaseFilter == 'not-chased' %}
+                {{ govukInsetText({
+                  text: "All organisations have been chased."
+                }) }}
+              {% elif chaseFilter == 'chased' %}
+                {{ govukInsetText({
+                  text: "No organisations have been chased yet."
+                }) }}
+              {% else %}
+                {{ govukInsetText({
+                  text: "All organisations are on track with their PRN obligations."
+                }) }}
+              {% endif %}
             {% else %}
               {% set prnCwTableRows = [] %}
               {% for org in prnOrgs %}
@@ -499,12 +541,20 @@
                   {% elif org.worstStatus == 'amber' %}
                     {{ govukTag({ text: "At risk", classes: "govuk-tag--yellow" }) }}
                   {% endif %}
+                  {% if org.hasBeenChased %}
+                    <span class="v2-tag-spacer"></span>
+                    {{ govukTag({ text: "Chased", classes: "govuk-tag--purple" }) }}
+                  {% endif %}
+                {% endset %}
+                {% set actionHtml %}
+                  <a class="govuk-link govuk-link--no-visited-state" href="/v2/chase?orgId={{ org.orgId }}&from=dashboard">{{ "Chase again" if org.hasBeenChased else "Chase" }}</a>
                 {% endset %}
                 {% set prnCwTableRows = (prnCwTableRows.push([
                   { html: orgHtml },
                   { text: org.typeLabel },
                   { html: statusHtml, classes: "v2-status-column" },
-                  { text: org.aggregatedPercent ~ "% met", format: "numeric" }
+                  { text: org.aggregatedPercent ~ "% met", format: "numeric" },
+                  { html: actionHtml }
                 ]), prnCwTableRows) %}
               {% endfor %}
 
@@ -513,7 +563,8 @@
                   { text: "Organisation", classes: "govuk-!-width-one-third" },
                   { text: "Type" },
                   { text: "Status", classes: "v2-status-column" },
-                  { text: "Obligation met", format: "numeric" }
+                  { text: "Obligation met", format: "numeric" },
+                  { text: "Action" }
                 ],
                 rows: prnCwTableRows,
                 classes: "govuk-body-s"
@@ -759,6 +810,26 @@
 
             <h2 class="govuk-heading-l" id="prn-obligations">PRN obligations</h2>
 
+            {% if chaseBanner %}
+              {% set chaseBannerTlHtml %}
+                <h2 class="govuk-notification-banner__heading">
+                  {% if chaseBanner.count > 1 %}
+                    {{ chaseBanner.count }} organisations chased
+                  {% else %}
+                    {{ chaseBanner.orgName }} has been chased
+                  {% endif %}
+                </h2>
+                {% if chaseUndo %}
+                  <p class="govuk-body"><a class="govuk-notification-banner__link" href="/v2/chase-undo">Undo</a></p>
+                {% endif %}
+              {% endset %}
+              {{ govukNotificationBanner({
+                html: chaseBannerTlHtml,
+                type: "success",
+                titleText: "Success"
+              }) }}
+            {% endif %}
+
             {% if prnAssignBanner %}
               {{ govukNotificationBanner({
                 type: "success",
@@ -806,12 +877,35 @@
               </form>
             {% endif %}
 
+            {# Chase filter tabs #}
+            <ul class="govuk-tabs__list govuk-!-margin-bottom-4">
+              <li class="govuk-tabs__list-item{% if chaseFilter == 'all' or not chaseFilter %} govuk-tabs__list-item--selected{% endif %}">
+                <a class="govuk-tabs__tab" href="?chase-filter=all#prn-obligations">All</a>
+              </li>
+              <li class="govuk-tabs__list-item{% if chaseFilter == 'not-chased' %} govuk-tabs__list-item--selected{% endif %}">
+                <a class="govuk-tabs__tab" href="?chase-filter=not-chased#prn-obligations">Not chased</a>
+              </li>
+              <li class="govuk-tabs__list-item{% if chaseFilter == 'chased' %} govuk-tabs__list-item--selected{% endif %}">
+                <a class="govuk-tabs__tab" href="?chase-filter=chased#prn-obligations">Chased</a>
+              </li>
+            </ul>
+
             {# PRN obligations table #}
             <div id="prn-obligations-table">
               {% if prnOrgs | length == 0 %}
-                {{ govukInsetText({
-                  text: "All organisations are on track with their PRN obligations."
-                }) }}
+                {% if chaseFilter == 'not-chased' %}
+                  {{ govukInsetText({
+                    text: "All organisations have been chased."
+                  }) }}
+                {% elif chaseFilter == 'chased' %}
+                  {{ govukInsetText({
+                    text: "No organisations have been chased yet."
+                  }) }}
+                {% else %}
+                  {{ govukInsetText({
+                    text: "All organisations are on track with their PRN obligations."
+                  }) }}
+                {% endif %}
               {% else %}
                 {% set prnTableRows = [] %}
                 {% for org in prnOrgs %}
@@ -823,6 +917,10 @@
                       {{ govukTag({ text: "Behind target", classes: "govuk-tag--red" }) }}
                     {% elif org.worstStatus == 'amber' %}
                       {{ govukTag({ text: "At risk", classes: "govuk-tag--yellow" }) }}
+                    {% endif %}
+                    {% if org.hasBeenChased %}
+                      <span class="v2-tag-spacer"></span>
+                      {{ govukTag({ text: "Chased", classes: "govuk-tag--purple" }) }}
                     {% endif %}
                   {% endset %}
                   {% set assignHtml %}
@@ -842,22 +940,27 @@
                       </form>
                     {% endif %}
                   {% endset %}
+                  {% set chaseHtml %}
+                    <a class="govuk-link govuk-link--no-visited-state" href="/v2/chase?orgId={{ org.orgId }}&from=dashboard">{{ "Chase again" if org.hasBeenChased else "Chase" }}</a>
+                  {% endset %}
                   {% set prnTableRows = (prnTableRows.push([
                     { html: orgHtml },
                     { text: org.typeLabel },
                     { html: statusHtml, classes: "v2-status-column" },
                     { text: org.aggregatedPercent ~ "% met", format: "numeric" },
+                    { html: chaseHtml },
                     { html: assignHtml }
                   ]), prnTableRows) %}
                 {% endfor %}
 
                 {{ govukTable({
                   head: [
-                    { text: "Organisation", classes: "govuk-!-width-one-third" },
+                    { text: "Organisation", classes: "govuk-!-width-one-quarter" },
                     { text: "Type" },
                     { text: "Status", classes: "v2-status-column" },
                     { text: "Obligation met", format: "numeric" },
-                    { text: "Action" }
+                    { text: "Chase" },
+                    { text: "Assign" }
                   ],
                   rows: prnTableRows,
                   classes: "govuk-body-s"
