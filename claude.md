@@ -12,15 +12,25 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 **Developer:** Interaction Designer in a UK government digital delivery team with coding experience, seeking help with complex coding concepts and creating interactive, data-driven prototypes.
 
 **Domain references:**
-- `docs/PEPR_GUIDANCE.md` — pEPR submission rules, reporting frequencies, key dates, and typical organisation lifecycle. Use when building timeline data, setting realistic submission periods, or creating prototype content.
-- `docs/PEPR_REGULATIONS.md` — Summary of The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024. The statutory instrument governing pEPR. Use when checking regulatory accuracy, understanding producer classes, compliance scheme rules, approved person requirements, enforcement powers, and how prototype features map to specific regulations.
-- `docs/MOJ_FRONTEND.md` — MoJ Frontend v8 component reference. Lists all available components, when to use MoJ over GDS equivalents, overlapping component comparison, and setup requirements. Prefer MoJ components for internal staff-facing patterns (sortable tables, filters, sub-navigation, identity bars, timelines). Check this before building custom components.
-- `docs/PRN_OBLIGATIONS.md` — PRN/PERN obligations under EPR. Covers recycling targets by material (2025–2027), obligation calculation formulas, waste disposal fee rates, key dates/deadlines, compliance scheme responsibilities, and obligation status tracking. Use when building PRN dashboards, obligation tracking features, or compliance views.
+
+*Guidance and regulations (`docs/guidance/`):*
+- `docs/guidance/PEPR_GUIDANCE.md` — pEPR submission rules, reporting frequencies, key dates, and typical organisation lifecycle. Use when building timeline data, setting realistic submission periods, or creating prototype content.
+- `docs/guidance/PEPR_REGULATIONS.md` — Summary of The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024. The statutory instrument governing pEPR. Use when checking regulatory accuracy, understanding producer classes, compliance scheme rules, approved person requirements, enforcement powers, and how prototype features map to specific regulations.
+- `docs/guidance/PRN_OBLIGATIONS.md` — PRN/PERN obligations under EPR. Covers recycling targets by material (2025–2027), obligation calculation formulas, waste disposal fee rates, key dates/deadlines, compliance scheme responsibilities, and obligation status tracking. Use when building PRN dashboards, obligation tracking features, or compliance views.
+- `docs/guidance/epr-regs.md` — Full text of The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024 (SI 2024/1332). Use as the authoritative statutory reference when you need to check exact regulation wording.
+- `docs/guidance/gov-guidance.md` — Government guidance on EPR exported from GOV.UK. Covers producers, fees, recycling obligations, compliance schemes, reprocessors, exporters, materials facilities, and online marketplaces. Use for scheme operation details, policy intent, and how guidance applies in practice.
+- `docs/guidance/q-and-a.md` — EPR Q&A reference. Covers common questions about payments, direct debits, registration, and scheme operation. Use for edge cases, practical interpretations, and helpdesk-level answers.
+- `docs/guidance/roles/rpd_roles.md` — RPD roles and permissions matrix. Maps capabilities (inviting users, uploading/submitting data, approving/rejecting) to service roles (approved user, delegated user, admin, basic) and regulator roles (admin, basic). Use when building RBAC features or checking what actions each role can perform.
+
+*Certificates of compliance (`docs/COC_*`):*
 - `docs/COC_OVERVIEW.md` — Certificate of compliance (CoC) and statement of compliance reference. Covers the statutory basis (Regs 41 and 56), who needs one, what it certifies, recycling targets, the regulator review process, data needed, enforcement consequences, and open questions. Use when building CoC review workflows, obligation verification features, or annual compliance cycle views.
 - `docs/COC_PROCESS_MAP.md` — Certificate of compliance user journeys, focused on regulator workload. Covers the annual cycle as context, with detailed regulator stages: review and verification, query handling, enforcement, and non-submission response. Includes regulator work areas, scheme differences, data needs per task, and known pain points.
-- `docs/notebooklm/epr-regs.md` — EPR regulations reference exported from NotebookLM. Use for any questions about the EPR scheme, regulations, or how the scheme operates.
-- `docs/notebooklm/gov-guidance.md` — Government guidance on EPR exported from NotebookLM. Use for scheme operation details, policy intent, and how guidance applies in practice.
-- `docs/notebooklm/q-and-a.md` — EPR Q&A reference exported from NotebookLM. Use for common questions about how the EPR scheme works, edge cases, and interpretations.
+- `docs/COC_RESEARCH_FINDINGS.md` — Research findings from DAERA and NRW regulators. Observed behaviours, mental models, cross-regulator differences, compliance scheme specifics, and enforcement context. Use to understand how regulators actually work with certificates today.
+- `docs/COC_REQUIREMENTS.md` — Functional requirements for the CoC feature. User stories, business rules, certificate actions, data requirements for review and portfolio views, system constraints, and scope. Use when building or checking CoC features.
+- `docs/COC_PROTOTYPING_BRIEF.md` — Design direction for CoC prototyping. Design principles, pain points mapped to prototype responses, scope decisions, and themed feature areas. Use when planning what to build and test.
+
+*Component reference:*
+- `docs/MOJ_FRONTEND.md` — MoJ Frontend v8 component reference. Lists all available components, when to use MoJ over GDS equivalents, overlapping component comparison, and setup requirements. Prefer MoJ components for internal staff-facing patterns (sortable tables, filters, sub-navigation, identity bars, timelines). Check this before building custom components.
 
 **Key domain timing (pEPR annual cycle):**
 The annual cycle spans three years. Recycling obligations for a compliance year are based on packaging data from the **preceding** year, and certified in the **following** year:
