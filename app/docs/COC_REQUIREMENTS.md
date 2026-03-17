@@ -1,6 +1,6 @@
 # CoC - Requirements
 
-Functional requirements, data needs, system constraints, and business rules for the CoC feature. Derived from the [product document](coc_docs/atos_product_doc) ([Confluence source](https://eaflood.atlassian.net/wiki/spaces/MWR/pages/5215617073/Certificates+and+Statements+of+Compliance+-+Regulator+Workflow)), kick-off sessions (September 2025), and the [process map](COC_PROCESS_MAP).
+Functional requirements, data needs, system constraints, and business rules for the CoC feature. Derived from the [product document](/docs/folder/certificates-of-compliance/atos_product_doc) ([Confluence source](https://eaflood.atlassian.net/wiki/spaces/MWR/pages/5215617073/Certificates+and+Statements+of+Compliance+-+Regulator+Workflow)), kick-off sessions (September 2025), and the [process map](COC_PROCESS_MAP).
 
 Related documents: [Research findings](COC_RESEARCH_FINDINGS), [Prototyping brief](COC_PROTOTYPING_BRIEF), [Regulatory reference](COC_OVERVIEW).
 

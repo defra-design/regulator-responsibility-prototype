@@ -2,7 +2,7 @@
 
 What we learned from user research with DAERA and NRW regulators, product kick-off sessions (September 2025), and regulatory analysis. This document captures observed behaviours, mental models, and cross-regulator differences — without interpreting them into design or requirements.
 
-Sources: [User research findings](coc_docs/atos_ur_doc) ([Confluence source](https://eaflood.atlassian.net/wiki/spaces/MWR/pages/6001098753/UR+COC+Certificates+Statement+of+Compliance+User+Research+Discovery)), [product document](coc_docs/atos_product_doc) ([Confluence source](https://eaflood.atlassian.net/wiki/spaces/MWR/pages/5215617073/Certificates+and+Statements+of+Compliance+-+Regulator+Workflow)), [process map](COC_PROCESS_MAP), [regulatory reference](COC_OVERVIEW).
+Sources: [User research findings](/docs/folder/certificates-of-compliance/atos_ur_doc) ([Confluence source](https://eaflood.atlassian.net/wiki/spaces/MWR/pages/6001098753/UR+COC+Certificates+Statement+of+Compliance+User+Research+Discovery)), [product document](/docs/folder/certificates-of-compliance/atos_product_doc) ([Confluence source](https://eaflood.atlassian.net/wiki/spaces/MWR/pages/5215617073/Certificates+and+Statements+of+Compliance+-+Regulator+Workflow)), [process map](COC_PROCESS_MAP), [regulatory reference](COC_OVERVIEW).
 
 Related documents: [Requirements](COC_REQUIREMENTS), [Prototyping brief](COC_PROTOTYPING_BRIEF).
 
