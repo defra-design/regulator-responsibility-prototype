@@ -318,8 +318,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 19-01-PLAN.md — Tracking tab data merge, submission status tags, needs-attention flags, extended filters
-- [ ] 19-02-PLAN.md — Contact producer flow, activity log, late indicators, scenario mode
+- [x] 19-01-PLAN.md — Tracking tab data merge, submission status tags, needs-attention flags, extended filters
+- [x] 19-02-PLAN.md — Contact producer flow, activity log, late indicators, scenario mode
 
 ### Phase 20: Simple Allocation
 **Goal**: Regulators can assign certificates to themselves or colleagues using a simple MOJ multi-select pattern, without team lead/caseworker role distinctions
@@ -331,8 +331,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 19-01-PLAN.md — Tracking tab data merge, submission status tags, needs-attention flags, extended filters
-- [ ] 19-02-PLAN.md — Contact producer flow, activity log, late indicators, scenario mode
+- [ ] 20-01-PLAN.md — Allocation data layer, route handlers, seed allocations, filter extension
+- [ ] 20-02-PLAN.md — Review tab multi-select UI, action bar, Assigned to column, detail page assignee
 
 ### Phase 21: Organisation Notes and Email
 **Goal**: Regulators can track progress on organisations through notes and send templated emails for guidance, reminders, and queries — building an activity timeline per organisation
@@ -348,8 +348,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 19-01-PLAN.md — Tracking tab data merge, submission status tags, needs-attention flags, extended filters
-- [ ] 19-02-PLAN.md — Contact producer flow, activity log, late indicators, scenario mode
+- [ ] 21-01-PLAN.md — [To be planned]
+- [ ] 21-02-PLAN.md — [To be planned]
 
 ## Progress
 
@@ -377,5 +377,5 @@ Plans:
 | 17. Certificate Detail Page | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 18. Certificate Actions | 2/2 | Complete    | 2026-03-17 | - |
 | 19. Non-submission, Outreach, and In-year Tracking | 2/2 | Complete    | 2026-03-17 | - |
-| 20. Simple Allocation | v2.0 | 0/TBD | Not started | - |
+| 20. Simple Allocation | v2.0 | 0/2 | Not started | - |
 | 21. Organisation Notes and Email | v2.0 | 0/TBD | Not started | - |
