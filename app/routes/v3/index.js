@@ -22,6 +22,7 @@ const { registerApprovedPersonApplicationsRoutes } = require('./approved-person-
 const { registerPackagingDataRoutes } = require('./packaging-data');
 const { registerManageOrganisationDetailsRoutes } = require('./manage-organisation-details');
 const { registerChangeOrgAndApprovedPersonsRoutes } = require('./change-org-and-approved-persons');
+const { registerCocRoutes } = require('./certificates-of-compliance');
 
 // Register all route modules
 registerManageRegistrationRoutes(router);
@@ -30,5 +31,6 @@ registerApprovedPersonApplicationsRoutes(router);
 registerPackagingDataRoutes(router);
 registerManageOrganisationDetailsRoutes(router);
 registerChangeOrgAndApprovedPersonsRoutes(router);
+registerCocRoutes(router);
 
 module.exports = router;

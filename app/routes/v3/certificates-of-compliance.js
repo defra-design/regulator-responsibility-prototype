@@ -1,0 +1,288 @@
+// ============================================
+// CERTIFICATES OF COMPLIANCE ROUTES
+// ============================================
+// Handles the CoC list page with three tabs:
+// - Certificates to review (submitted + pending)
+// - Obligation tracking (all orgs from prn-obligations)
+// - Completed reviews (approved/queried/cancelled)
+//
+// Each tab has its own filter set, data source, and enrichment.
+// ============================================
+
+const { getVersion } = require('../../utils/route-utils')
+const certificatesData = require('../../data/certificates.json')
+const prnData = require('../../data/prn-obligations.json')
+const slaConfig = require('../../data/sla-config.json')
+const { getObligationStatus, isAutoApproveCandidate, getMaterialBreakdown } = require('../../lib/coc-utils')
+const { getOrgObligations, getObligationSummary } = require('../../lib/prn-obligations')
+const { buildPagination } = require('../../lib/registration-filtering')
+const {
+  getCocReviewFilterValues,
+  filterCocReviewCertificates,
+  hasActiveCocReviewFilters,
+  clearCocReviewFilters,
+  getCocTrackingFilterValues,
+  filterCocTrackingOrgs,
+  hasActiveCocTrackingFilters,
+  clearCocTrackingFilters,
+  getCocCompletedFilterValues,
+  filterCocCompletedCertificates,
+  hasActiveCocCompletedFilters,
+  clearCocCompletedFilters
+} = require('../../lib/coc-filtering')
+
+const version = 'v3'
+
+// ============================================
+// HELPER: Get review certificates
+// ============================================
+
+/**
+ * Filter and enrich certificates for the review tab.
+ * Shows only submitted (not "Not submitted") certificates with Pending review status.
+ * Enriches each with obligation status, auto-approve flag, and materials summary.
+ * Auto-approve candidates sorted first.
+ *
+ * @param {object} allCerts - Certificates keyed by orgId from certificates.json
+ * @returns {Array} Enriched certificate array, auto-approve first
+ */
+function getReviewCertificates (allCerts) {
+  const certs = Object.values(allCerts)
+
+  // Only submitted/late certs that are still pending review
+  const review = certs.filter(cert =>
+    cert.submissionStatus !== 'Not submitted' &&
+    cert.reviewStatus === 'Pending'
+  )
+
+  // Enrich each certificate
+  const enriched = review.map(cert => {
+    const obligationStatus = getObligationStatus(cert.materials)
+    const autoApprove = isAutoApproveCandidate(cert)
+    const breakdown = getMaterialBreakdown(cert.materials)
+    const metCount = breakdown.filter(m => m.status === 'met').length
+    const totalCount = breakdown.length
+    const materialsSummary = totalCount > 0 ? metCount + ' of ' + totalCount + ' met' : 'No materials'
+
+    return Object.assign({}, cert, {
+      obligationStatus: obligationStatus,
+      isAutoApprove: autoApprove,
+      materialsSummary: materialsSummary
+    })
+  })
+
+  // Sort: auto-approve candidates first, then by submission date
+  enriched.sort((a, b) => {
+    if (a.isAutoApprove && !b.isAutoApprove) return -1
+    if (!a.isAutoApprove && b.isAutoApprove) return 1
+    return 0
+  })
+
+  return enriched
+}
+
+// ============================================
+// HELPER: Get completed certificates
+// ============================================
+
+/**
+ * Filter and enrich certificates for the completed tab.
+ * Shows certificates with Approved, Queried, or Cancelled review status.
+ *
+ * @param {object} allCerts - Certificates keyed by orgId from certificates.json
+ * @returns {Array} Enriched certificate array with reviewOutcome
+ */
+function getCompletedCertificates (allCerts) {
+  const certs = Object.values(allCerts)
+
+  const completed = certs.filter(cert =>
+    cert.reviewStatus === 'Approved' ||
+    cert.reviewStatus === 'Queried' ||
+    cert.reviewStatus === 'Cancelled'
+  )
+
+  return completed.map(cert => {
+    const obligationStatus = getObligationStatus(cert.materials)
+    const breakdown = getMaterialBreakdown(cert.materials)
+    const metCount = breakdown.filter(m => m.status === 'met').length
+    const totalCount = breakdown.length
+    const materialsSummary = totalCount > 0 ? metCount + ' of ' + totalCount + ' met' : 'No materials'
+
+    return Object.assign({}, cert, {
+      obligationStatus: obligationStatus,
+      isAutoApprove: isAutoApproveCandidate(cert),
+      materialsSummary: materialsSummary,
+      reviewOutcome: cert.reviewStatus
+    })
+  })
+}
+
+// ============================================
+// HELPER: Get all org obligations for tracking
+// ============================================
+
+/**
+ * Build obligation tracking list including ALL orgs (green included).
+ * Unlike getOrgObligationsList which excludes green, this includes every
+ * org so regulators can see the full portfolio.
+ *
+ * @param {Date} referenceDate - Current/reference date for RAG calculation
+ * @returns {Array} Array of org objects with worstStatus, aggregatedPercent
+ */
+function getAllOrgObligationsForTracking (referenceDate) {
+  const obligations = prnData.obligations || {}
+  const result = []
+
+  for (const orgId of Object.keys(obligations)) {
+    const orgResult = getOrgObligations(orgId, referenceDate)
+    if (!orgResult) continue
+
+    // Determine worst status across all materials
+    const hasRed = orgResult.materials.some(m => m.status === 'red')
+    const hasAmber = orgResult.materials.some(m => m.status === 'amber')
+
+    let worstStatus
+    if (hasRed) {
+      worstStatus = 'red'
+    } else if (hasAmber) {
+      worstStatus = 'amber'
+    } else {
+      worstStatus = 'green'
+    }
+
+    // Calculate aggregated percentage across all materials
+    const totalAccepted = orgResult.materials.reduce((sum, m) => sum + m.acceptedTonnes, 0)
+    const totalObligation = orgResult.materials.reduce((sum, m) => sum + m.obligationTonnes, 0)
+    const aggregatedPercent = totalObligation > 0
+      ? Math.round((totalAccepted / totalObligation) * 100)
+      : 100
+
+    // Derive typeLabel from producerSize
+    const typeLabel = orgResult.producerSize === 'compliance-scheme'
+      ? 'Compliance scheme'
+      : 'Direct producer'
+
+    result.push({
+      orgId: orgId,
+      orgName: orgResult.orgName,
+      producerSize: orgResult.producerSize,
+      typeLabel: typeLabel,
+      worstStatus: worstStatus,
+      aggregatedPercent: aggregatedPercent,
+      materialCount: orgResult.materials.length
+    })
+  }
+
+  return result
+}
+
+// ============================================
+// ROUTE REGISTRATION
+// ============================================
+
+/**
+ * Register all certificate of compliance routes.
+ *
+ * @param {object} router - Express router instance from v3 index
+ */
+function registerCocRoutes (router) {
+  const basePath = '/certificates-of-compliance/certificates-of-compliance'
+  const clearPath = '/certificates-of-compliance/certificates-of-compliance-clear'
+  const templatePath = version + '/certificates-of-compliance/certificates-of-compliance'
+  const itemsPerPage = 50
+
+  // ============================================
+  // GET: Main list page with tabs
+  // ============================================
+  router.get(basePath, function (req, res) {
+    try {
+      const activeTab = req.query.tab || 'review'
+      const allCerts = certificatesData.certificates || {}
+
+      let tabData = []
+      let hasFilters = false
+      let totalItems = 0
+      let behindCount = 0
+
+      if (activeTab === 'review') {
+        // Review tab: submitted + pending certificates
+        const reviewCerts = getReviewCertificates(allCerts)
+        const filterValues = getCocReviewFilterValues(req.session.data || {})
+        tabData = filterCocReviewCertificates(reviewCerts, filterValues)
+        hasFilters = hasActiveCocReviewFilters(filterValues)
+      } else if (activeTab === 'tracking') {
+        // Tracking tab: all orgs from prn-obligations (including green)
+        const allOrgs = getAllOrgObligationsForTracking(new Date())
+        const filterValues = getCocTrackingFilterValues(req.session.data || {})
+        tabData = filterCocTrackingOrgs(allOrgs, filterValues)
+        hasFilters = hasActiveCocTrackingFilters(filterValues)
+        // Count red orgs for summary line (before filtering)
+        behindCount = allOrgs.filter(org => org.worstStatus === 'red').length
+      } else if (activeTab === 'completed') {
+        // Completed tab: reviewed certificates
+        const completedCerts = getCompletedCertificates(allCerts)
+        const filterValues = getCocCompletedFilterValues(req.session.data || {})
+        tabData = filterCocCompletedCertificates(completedCerts, filterValues)
+        hasFilters = hasActiveCocCompletedFilters(filterValues)
+      }
+
+      totalItems = tabData.length
+
+      // Pagination
+      const totalPages = Math.ceil(totalItems / itemsPerPage) || 1
+      const currentPage = Math.max(1, Math.min(parseInt(req.query.page) || 1, totalPages))
+      const startIndex = (currentPage - 1) * itemsPerPage
+      const paginatedData = tabData.slice(startIndex, startIndex + itemsPerPage)
+      const pagination = buildPagination(currentPage, totalPages, basePath + '?tab=' + activeTab)
+
+      res.render(templatePath, {
+        version: version,
+        activeTab: activeTab,
+        tabData: paginatedData,
+        hasFilters: hasFilters,
+        pagination: pagination,
+        currentPage: currentPage,
+        totalPages: totalPages,
+        totalItems: totalItems,
+        behindCount: behindCount
+      })
+    } catch (error) {
+      console.error('Error in certificates-of-compliance route:', error)
+      console.error(error.stack)
+      res.status(500).send('An error occurred. Please try again.')
+    }
+  })
+
+  // ============================================
+  // POST: Filter form submission
+  // ============================================
+  router.post(basePath, function (req, res) {
+    const tab = req.query.tab || req.body.tab || 'review'
+    res.redirect(basePath + '?tab=' + tab)
+  })
+
+  // ============================================
+  // GET: Clear filters
+  // ============================================
+  router.get(clearPath, function (req, res) {
+    const tab = req.query.tab || 'review'
+
+    if (tab === 'review') {
+      clearCocReviewFilters(req.session.data)
+    } else if (tab === 'tracking') {
+      clearCocTrackingFilters(req.session.data)
+    } else if (tab === 'completed') {
+      clearCocCompletedFilters(req.session.data)
+    }
+
+    res.redirect(basePath + '?tab=' + tab)
+  })
+}
+
+// ============================================
+// EXPORTS
+// ============================================
+
+module.exports = {
+  registerCocRoutes
+}
