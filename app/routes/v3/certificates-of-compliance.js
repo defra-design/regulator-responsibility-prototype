@@ -49,14 +49,18 @@ const version = 'v3'
  * @param {object} allCerts - Certificates keyed by orgId from certificates.json
  * @returns {Array} Enriched certificate array, auto-approve first
  */
-function getReviewCertificates (allCerts) {
+function getReviewCertificates (allCerts, sessionOverrides) {
+  var overrides = sessionOverrides || {}
   const certs = Object.values(allCerts)
 
   // Only submitted/late certs that are still pending review
-  const review = certs.filter(cert =>
-    cert.submissionStatus !== 'Not submitted' &&
-    cert.reviewStatus === 'Pending'
-  )
+  // Exclude certs that have been actioned in session
+  const review = certs.filter(cert => {
+    var override = overrides[cert.orgId]
+    if (override && override.reviewStatus !== 'Pending') return false
+    return cert.submissionStatus !== 'Not submitted' &&
+      cert.reviewStatus === 'Pending'
+  })
 
   // Enrich each certificate
   const enriched = review.map(cert => {
@@ -95,7 +99,8 @@ function getReviewCertificates (allCerts) {
  * @param {object} allCerts - Certificates keyed by orgId from certificates.json
  * @returns {Array} Enriched certificate array with reviewOutcome
  */
-function getCompletedCertificates (allCerts) {
+function getCompletedCertificates (allCerts, sessionOverrides) {
+  var overrides = sessionOverrides || {}
   const certs = Object.values(allCerts)
 
   const completed = certs.filter(cert =>
@@ -103,6 +108,16 @@ function getCompletedCertificates (allCerts) {
     cert.reviewStatus === 'Queried' ||
     cert.reviewStatus === 'Cancelled'
   )
+
+  // Add session-overridden certs (actioned this session)
+  for (var oid in overrides) {
+    if (overrides[oid].reviewStatus !== 'Pending') {
+      var baseCert = allCerts[oid]
+      if (baseCert && !completed.some(c => c.orgId === oid)) {
+        completed.push(Object.assign({}, baseCert, { reviewStatus: overrides[oid].reviewStatus }))
+      }
+    }
+  }
 
   return completed.map(cert => {
     const obligationStatus = getObligationStatus(cert.materials)
@@ -221,6 +236,7 @@ function registerCocRoutes (router) {
     try {
       const activeTab = req.query.tab || 'review'
       const allCerts = certificatesData.certificates || {}
+      var sessionOverrides = req.session.data['coc-status-overrides'] || {}
 
       let tabData = []
       let hasFilters = false
@@ -229,7 +245,7 @@ function registerCocRoutes (router) {
 
       if (activeTab === 'review') {
         // Review tab: submitted + pending certificates
-        const reviewCerts = getReviewCertificates(allCerts)
+        const reviewCerts = getReviewCertificates(allCerts, sessionOverrides)
         const filterValues = getCocReviewFilterValues(req.session.data || {})
         tabData = filterCocReviewCertificates(reviewCerts, filterValues)
         hasFilters = hasActiveCocReviewFilters(filterValues)
@@ -243,7 +259,7 @@ function registerCocRoutes (router) {
         behindCount = allOrgs.filter(org => org.worstStatus === 'red').length
       } else if (activeTab === 'completed') {
         // Completed tab: reviewed certificates
-        const completedCerts = getCompletedCertificates(allCerts)
+        const completedCerts = getCompletedCertificates(allCerts, sessionOverrides)
         const filterValues = getCocCompletedFilterValues(req.session.data || {})
         tabData = filterCocCompletedCertificates(completedCerts, filterValues)
         hasFilters = hasActiveCocCompletedFilters(filterValues)
@@ -315,6 +331,13 @@ function registerCocRoutes (router) {
 
       if (!cert) {
         return res.redirect(basePath)
+      }
+
+      // Apply session status override if actioned this session
+      var sessionOverrides = req.session.data['coc-status-overrides'] || {}
+      var actionData = sessionOverrides[orgId] || null
+      if (actionData) {
+        cert = Object.assign({}, cert, { reviewStatus: actionData.reviewStatus })
       }
 
       // Material breakdown and obligation status
@@ -427,13 +450,150 @@ function registerCocRoutes (router) {
         showCompanyWarning: true,
         showApprovalBanner: showApprovalBanner,
         showQueryBanner: showQueryBanner,
-        showCancelBanner: showCancelBanner
+        showCancelBanner: showCancelBanner,
+        actionData: actionData
       })
     } catch (error) {
       console.error('Error in certificate-details route:', error)
       console.error(error.stack)
       res.status(500).send('An error occurred. Please try again.')
     }
+  })
+
+  // ============================================
+  // GET: Approve certificate confirm page
+  // ============================================
+  var approvePath = '/certificates-of-compliance/approve-certificate'
+  router.get(approvePath, function (req, res) {
+    var orgId = req.query.orgId
+    var allCerts = certificatesData.certificates || {}
+    var cert = allCerts[orgId]
+    if (!cert) {
+      return res.redirect(basePath)
+    }
+    res.render(version + '/certificates-of-compliance/approve-certificate', {
+      version: version,
+      cert: cert,
+      orgId: orgId
+    })
+  })
+
+  // ============================================
+  // POST: Approve certificate
+  // ============================================
+  router.post(approvePath, function (req, res) {
+    var orgId = req.body.orgId
+    req.session.data['coc-just-approved'] = orgId
+    if (!req.session.data['coc-status-overrides']) {
+      req.session.data['coc-status-overrides'] = {}
+    }
+    req.session.data['coc-status-overrides'][orgId] = {
+      reviewStatus: 'Approved',
+      actionDate: '17 March 2026'
+    }
+    res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId)
+  })
+
+  // ============================================
+  // GET: Query certificate form page
+  // ============================================
+  var queryPath = '/certificates-of-compliance/query-certificate'
+  router.get(queryPath, function (req, res) {
+    var orgId = req.query.orgId
+    var allCerts = certificatesData.certificates || {}
+    var cert = allCerts[orgId]
+    if (!cert) {
+      return res.redirect(basePath)
+    }
+    var breakdown = getMaterialBreakdown(cert.materials)
+    var checkboxItems = breakdown.map(function (m) {
+      var label = m.materialLabel
+      if (m.status === 'not-met') {
+        label += ' \u2014 shortfall of ' + m.shortfall + ' tonnes'
+      }
+      return {
+        value: m.materialKey,
+        text: label,
+        checked: m.status === 'not-met'
+      }
+    })
+    res.render(version + '/certificates-of-compliance/query-certificate', {
+      version: version,
+      cert: cert,
+      orgId: orgId,
+      checkboxItems: checkboxItems
+    })
+  })
+
+  // ============================================
+  // POST: Query certificate
+  // ============================================
+  router.post(queryPath, function (req, res) {
+    var orgId = req.body.orgId
+    var queriedMaterials = req.body['queried-materials'] || []
+    if (typeof queriedMaterials === 'string') queriedMaterials = [queriedMaterials]
+    var reason = req.body['query-reason'] || ''
+
+    // Build material labels for display
+    var allCerts = certificatesData.certificates || {}
+    var cert = allCerts[orgId]
+    var breakdown = cert ? getMaterialBreakdown(cert.materials) : []
+    var queriedMaterialLabels = breakdown
+      .filter(function (m) { return queriedMaterials.indexOf(m.materialKey) !== -1 })
+      .map(function (m) { return m.materialLabel })
+      .join(', ')
+
+    req.session.data['coc-just-queried'] = orgId
+    if (!req.session.data['coc-status-overrides']) {
+      req.session.data['coc-status-overrides'] = {}
+    }
+    req.session.data['coc-status-overrides'][orgId] = {
+      reviewStatus: 'Queried',
+      actionDate: '17 March 2026',
+      reason: reason,
+      queriedMaterials: queriedMaterials,
+      queriedMaterialLabels: queriedMaterialLabels
+    }
+    res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId)
+  })
+
+  // ============================================
+  // GET: Cancel certificate form page
+  // ============================================
+  var cancelPath = '/certificates-of-compliance/cancel-certificate'
+  router.get(cancelPath, function (req, res) {
+    var orgId = req.query.orgId
+    var allCerts = certificatesData.certificates || {}
+    var cert = allCerts[orgId]
+    if (!cert) {
+      return res.redirect(basePath)
+    }
+    res.render(version + '/certificates-of-compliance/cancel-certificate', {
+      version: version,
+      cert: cert,
+      orgId: orgId
+    })
+  })
+
+  // ============================================
+  // POST: Cancel certificate
+  // ============================================
+  router.post(cancelPath, function (req, res) {
+    var orgId = req.body.orgId
+    var reason = req.body['cancel-reason'] || ''
+    var resubmission = req.body['resubmission'] === 'yes'
+
+    req.session.data['coc-just-cancelled'] = orgId
+    if (!req.session.data['coc-status-overrides']) {
+      req.session.data['coc-status-overrides'] = {}
+    }
+    req.session.data['coc-status-overrides'][orgId] = {
+      reviewStatus: 'Cancelled',
+      actionDate: '17 March 2026',
+      reason: reason,
+      resubmissionRequested: resubmission
+    }
+    res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId)
   })
 }
 
