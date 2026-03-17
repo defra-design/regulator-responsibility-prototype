@@ -1,0 +1,59 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Query certificate – {{ cert.orgName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/certificate-details?orgId=" + orgId
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Query certificate for {{ cert.orgName }}</h1>
+
+      <form method="post" action="query-certificate">
+        <input type="hidden" name="orgId" value="{{ orgId }}">
+
+        {{ govukCheckboxes({
+          name: "queried-materials",
+          fieldset: {
+            legend: {
+              text: "Which materials are you querying?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          hint: {
+            text: "Select all that apply. Materials not meeting their obligation are pre-selected."
+          },
+          items: checkboxItems
+        }) }}
+
+        {{ govukCharacterCount({
+          name: "query-reason",
+          id: "query-reason",
+          maxlength: 500,
+          label: {
+            text: "Why are you querying this certificate?",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "Describe what information you need from the organisation."
+          }
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Send query",
+            classes: "govuk-button--secondary"
+          }) }}
+          <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ orgId }}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

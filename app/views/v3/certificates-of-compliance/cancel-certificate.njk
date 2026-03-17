@@ -1,0 +1,63 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Cancel certificate – {{ cert.orgName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/certificate-details?orgId=" + orgId
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Cancel certificate for {{ cert.orgName }}</h1>
+
+      <form method="post" action="cancel-certificate">
+        <input type="hidden" name="orgId" value="{{ orgId }}">
+
+        {{ govukCharacterCount({
+          name: "cancel-reason",
+          id: "cancel-reason",
+          maxlength: 500,
+          label: {
+            text: "Why are you cancelling this certificate?",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "This will be recorded and shared with the organisation."
+          }
+        }) }}
+
+        {{ govukRadios({
+          name: "resubmission",
+          fieldset: {
+            legend: {
+              text: "Do you want to request a re-submission?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          hint: {
+            text: "If yes, the organisation will be asked to submit a corrected certificate."
+          },
+          classes: "govuk-radios--inline",
+          items: [
+            { value: "yes", text: "Yes" },
+            { value: "no", text: "No" }
+          ]
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Cancel certificate",
+            classes: "govuk-button--warning"
+          }) }}
+          <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ orgId }}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
