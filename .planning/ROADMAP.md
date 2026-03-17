@@ -353,7 +353,7 @@ Plans:
 | 13. Organisation Obligations View | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 14. Chase Action Flows | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 15. CoC Data Foundation | 2/2 | Complete    | 2026-03-16 | - |
-| 16. Certificate List and Filtering | v2.0 | 0/2 | Not started | - |
+| 16. Certificate List and Filtering | 1/2 | In Progress|  | - |
 | 17. Certificate Detail Page | v2.0 | 0/TBD | Not started | - |
 | 18. Certificate Actions | v2.0 | 0/TBD | Not started | - |
 | 19. Non-submission, Outreach, and In-year Tracking | v2.0 | 0/TBD | Not started | - |

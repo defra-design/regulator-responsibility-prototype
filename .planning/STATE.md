@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Certificate of Compliance
-status: completed
-stopped_at: Phase 16 context gathered
-last_updated: "2026-03-17T08:27:25.719Z"
-last_activity: 2026-03-16 — Completed 15-02 coc-utils obligation calculator
+status: in-progress
+stopped_at: Completed 16-01 backend plumbing
+last_updated: "2026-03-17T08:47:00Z"
+last_activity: 2026-03-17 — Completed 16-01 CoC backend plumbing (filtering + routes)
 progress:
   total_phases: 21
   completed_phases: 15
-  total_plans: 31
-  completed_plans: 31
+  total_plans: 33
+  completed_plans: 32
 ---
 
 # Project State
@@ -20,14 +20,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-16)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** v2.0 Certificate of Compliance — Phase 15 executing
+**Current focus:** v2.0 Certificate of Compliance — Phase 16 executing
 
 ## Current Position
 
-Phase: 15 of 19 (Data Foundation and v3 Scaffold) -- COMPLETE
-Plan: 2 of 2 complete
-Status: Phase complete
-Last activity: 2026-03-16 — Completed 15-02 coc-utils obligation calculator
+Phase: 16 of 20 (Certificate List and Filtering)
+Plan: 1 of 2 complete
+Status: In progress
+Last activity: 2026-03-17 — Completed 16-01 CoC backend plumbing
 
 ## Performance Metrics
 
@@ -68,6 +68,7 @@ Last activity: 2026-03-16 — Completed 15-02 coc-utils obligation calculator
 |-------|------|----------|-------|-------|
 | 15 | 01 | 2min | 1 | 1 |
 | 15 | 02 | 2min | 1 | 2 |
+| 16 | 01 | 3min | 2 | 4 |
 
 ## Accumulated Context
 
@@ -85,6 +86,8 @@ Recent decisions affecting current work:
 - [15-01]: Non-submission orgs include obligationTonnes with acquiredTonnes: 0
 - [15-02]: Pure function utility — obligation status derived at read time, never stored in JSON
 - [15-02]: Late submissions excluded from auto-approve (require manual review)
+- [16-01]: Tab-specific session key prefixes prevent filter state leaking between tabs
+- [16-01]: Tracking tab includes ALL orgs (green included) unlike v2 PRN dashboard
 
 ### Roadmap Evolution
 
@@ -107,6 +110,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-17T08:27:25.716Z
-Stopped at: Phase 16 context gathered
-Resume file: .planning/phases/16-certificate-list-and-filtering/16-CONTEXT.md
+Last session: 2026-03-17T08:47:00Z
+Stopped at: Completed 16-01 backend plumbing
+Resume file: .planning/phases/16-certificate-list-and-filtering/16-01-SUMMARY.md
