@@ -283,8 +283,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 17-01-PLAN.md — Data adjustment (certificates.json surplus fix) and detail route handler with CH validation and signer comparison
-- [ ] 17-02-PLAN.md — Certificate detail page template with header, material table, signer section, and compliance history
+- [x] 17-01-PLAN.md — Data adjustment (certificates.json surplus fix) and detail route handler with CH validation and signer comparison
+- [x] 17-02-PLAN.md — Certificate detail page template with header, material table, signer section, and compliance history
 
 ### Phase 18: Certificate Actions
 **Goal**: Regulators can approve, query, or cancel certificates with appropriate notes capture, and see status changes reflected immediately using v3's session flag pattern
@@ -298,7 +298,11 @@ Plans:
   5. After any action, regulator sees the status change on the detail page then returns to the list to continue working
   6. Approved, queried, and cancelled certificates show their updated status on the list page
   7. Queried certificates show the query reason on the detail page; cancelled certificates show cancellation reason and re-submission status
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 18-01-PLAN.md — Action route handlers (approve/query/cancel GET+POST), session override mechanism, approve confirm page
+- [ ] 18-02-PLAN.md — Query and cancel form templates, detail page action buttons, action details sections, banner text updates
 
 ### Phase 19: Non-submission, Outreach, and In-year Tracking
 **Goal**: Regulators can identify non-submitters, record outreach, handle late submissions, and monitor during-year PRN obligation progress — all within the same certificate list interface
@@ -358,8 +362,8 @@ Plans:
 | 14. Chase Action Flows | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 15. CoC Data Foundation | v2.0 | 2/2 | Complete | 2026-03-16 |
 | 16. Certificate List and Filtering | v2.0 | 2/2 | Complete | 2026-03-17 |
-| 17. Certificate Detail Page | 2/2 | Complete    | 2026-03-17 | - |
-| 18. Certificate Actions | v2.0 | 0/TBD | Not started | - |
+| 17. Certificate Detail Page | v2.0 | 2/2 | Complete | 2026-03-17 |
+| 18. Certificate Actions | v2.0 | 0/2 | Not started | - |
 | 19. Non-submission, Outreach, and In-year Tracking | v2.0 | 0/TBD | Not started | - |
 | 20. Simple Allocation | v2.0 | 0/TBD | Not started | - |
 | 21. Organisation Notes and Email | v2.0 | 0/TBD | Not started | - |
