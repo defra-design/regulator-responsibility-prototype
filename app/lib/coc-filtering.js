@@ -172,7 +172,9 @@ function getCocTrackingFilterValues (sessionData) {
   return {
     selectedRagStatuses: normalise(sessionData['coc-tracking-rag-status']),
     selectedOrgTypes: normalise(sessionData['coc-tracking-org-type']),
-    searchName: sessionData['coc-tracking-organisation-name'] || ''
+    searchName: sessionData['coc-tracking-organisation-name'] || '',
+    selectedSubmissionStatuses: normalise(sessionData['coc-tracking-submission-status']),
+    selectedNeedsAttention: normalise(sessionData['coc-tracking-needs-attention'])
   }
 }
 
@@ -192,7 +194,9 @@ function filterCocTrackingOrgs (orgs, filterValues) {
   const {
     selectedRagStatuses,
     selectedOrgTypes,
-    searchName
+    searchName,
+    selectedSubmissionStatuses,
+    selectedNeedsAttention
   } = filterValues
 
   // Filter 1: Organisation name / ID search
@@ -225,6 +229,18 @@ function filterCocTrackingOrgs (orgs, filterValues) {
     )
   }
 
+  // Filter 4: Submission status (submitted / not-submitted / late)
+  if (selectedSubmissionStatuses.length > 0) {
+    var statusMap = { 'submitted': 'Submitted', 'not-submitted': 'Not submitted', 'late': 'Late' }
+    var mappedStatuses = selectedSubmissionStatuses.map(function (s) { return statusMap[s] || s })
+    filtered = filtered.filter(org => mappedStatuses.includes(org.submissionStatus))
+  }
+
+  // Filter 5: Needs attention flag
+  if (selectedNeedsAttention.length > 0 && selectedNeedsAttention.includes('needs-attention')) {
+    filtered = filtered.filter(org => org.needsAttention === true)
+  }
+
   return filtered
 }
 
@@ -238,13 +254,17 @@ function hasActiveCocTrackingFilters (filterValues) {
   const {
     selectedRagStatuses,
     selectedOrgTypes,
-    searchName
+    searchName,
+    selectedSubmissionStatuses,
+    selectedNeedsAttention
   } = filterValues
 
   return (
     selectedRagStatuses.length > 0 ||
     selectedOrgTypes.length > 0 ||
-    (searchName && searchName.trim() !== '')
+    (searchName && searchName.trim() !== '') ||
+    selectedSubmissionStatuses.length > 0 ||
+    selectedNeedsAttention.length > 0
   )
 }
 
@@ -258,6 +278,8 @@ function clearCocTrackingFilters (sessionData) {
   delete sessionData['coc-tracking-rag-status']
   delete sessionData['coc-tracking-org-type']
   delete sessionData['coc-tracking-organisation-name']
+  delete sessionData['coc-tracking-submission-status']
+  delete sessionData['coc-tracking-needs-attention']
 }
 
 // ============================================

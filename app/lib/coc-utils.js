@@ -117,11 +117,34 @@ function getMaterialBreakdown (materials) {
 }
 
 // ============================================
+// NEEDS ATTENTION FLAG
+// ============================================
+
+/**
+ * Determine whether an organisation needs attention for outreach.
+ *
+ * Returns true when BOTH conditions are met:
+ * 1. Aggregated PRN acquisition is below 50%
+ * 2. Less than 3 months remain until the CoC deadline (31 January 2026)
+ *
+ * @param {number} aggregatedPercent - Overall PRN acquisition percentage (0-100)
+ * @param {Date} referenceDate - Current/reference date
+ * @returns {boolean} True if organisation needs attention
+ */
+function needsAttention (aggregatedPercent, referenceDate) {
+  var deadline = new Date('2026-01-31')
+  var diffMs = deadline - referenceDate
+  var monthsToDeadline = diffMs / (1000 * 60 * 60 * 24 * 30)
+  return aggregatedPercent < 50 && monthsToDeadline < 3
+}
+
+// ============================================
 // EXPORTS
 // ============================================
 
 module.exports = {
   getObligationStatus,
   isAutoApproveCandidate,
-  getMaterialBreakdown
+  getMaterialBreakdown,
+  needsAttention
 }
