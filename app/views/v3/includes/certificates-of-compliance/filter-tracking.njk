@@ -1,0 +1,89 @@
+{# Filter panel for Obligation tracking tab #}
+
+<div class="govuk-!-padding-4 regulator-filter">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h2 class="govuk-heading-m">Filter options</h2>
+      <form class="" method="post" action="/{{ version }}/certificates-of-compliance/certificates-of-compliance?tab=tracking">
+
+        {{ govukInput({
+          label: {
+            text: "Organisation name",
+            classes: "govuk-label--m"
+          },
+          id: "coc-tracking-organisation-name",
+          name: "coc-tracking-organisation-name",
+          value: data['coc-tracking-organisation-name']
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "coc-tracking-rag-status",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Obligation status",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              id: "coc-tracking-rag-status-red",
+              value: "red",
+              text: "Behind",
+              checked: checked("coc-tracking-rag-status", "red")
+            },
+            {
+              id: "coc-tracking-rag-status-amber",
+              value: "amber",
+              text: "At risk",
+              checked: checked("coc-tracking-rag-status", "amber")
+            },
+            {
+              id: "coc-tracking-rag-status-green",
+              value: "green",
+              text: "On track",
+              checked: checked("coc-tracking-rag-status", "green")
+            }
+          ]
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "coc-tracking-org-type",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Organisation type",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              id: "coc-tracking-org-type-compliance-scheme",
+              value: "compliance-scheme",
+              text: "Compliance scheme",
+              checked: checked("coc-tracking-org-type", "compliance-scheme")
+            },
+            {
+              id: "coc-tracking-org-type-direct-producer",
+              value: "direct-producer",
+              text: "Direct producer",
+              checked: checked("coc-tracking-org-type", "direct-producer")
+            }
+          ]
+        }) }}
+
+        <div class="govuk-button-group govuk-!-margin-bottom-0">
+          {{ govukButton({
+            text: "Apply filters"
+          }) }}
+          {{ govukButton({
+            text: "Clear filters",
+            href: "/" ~ version ~ "/certificates-of-compliance/certificates-of-compliance-clear?tab=tracking",
+            classes: "govuk-button--inverse",
+            type: "button"
+          }) }}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

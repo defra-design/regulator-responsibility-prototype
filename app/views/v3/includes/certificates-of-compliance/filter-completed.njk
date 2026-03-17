@@ -1,0 +1,64 @@
+{# Filter panel for Completed reviews tab #}
+
+<div class="govuk-!-padding-4 regulator-filter">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h2 class="govuk-heading-m">Filter options</h2>
+      <form class="" method="post" action="/{{ version }}/certificates-of-compliance/certificates-of-compliance?tab=completed">
+
+        {{ govukInput({
+          label: {
+            text: "Organisation name",
+            classes: "govuk-label--m"
+          },
+          id: "coc-completed-organisation-name",
+          name: "coc-completed-organisation-name",
+          value: data['coc-completed-organisation-name']
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "coc-completed-outcome",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Review outcome",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              id: "coc-completed-outcome-approved",
+              value: "Approved",
+              text: "Approved",
+              checked: checked("coc-completed-outcome", "Approved")
+            },
+            {
+              id: "coc-completed-outcome-queried",
+              value: "Queried",
+              text: "Queried",
+              checked: checked("coc-completed-outcome", "Queried")
+            },
+            {
+              id: "coc-completed-outcome-cancelled",
+              value: "Cancelled",
+              text: "Cancelled",
+              checked: checked("coc-completed-outcome", "Cancelled")
+            }
+          ]
+        }) }}
+
+        <div class="govuk-button-group govuk-!-margin-bottom-0">
+          {{ govukButton({
+            text: "Apply filters"
+          }) }}
+          {{ govukButton({
+            text: "Clear filters",
+            href: "/" ~ version ~ "/certificates-of-compliance/certificates-of-compliance-clear?tab=completed",
+            classes: "govuk-button--inverse",
+            type: "button"
+          }) }}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
