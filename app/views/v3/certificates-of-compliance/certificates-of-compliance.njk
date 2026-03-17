@@ -15,6 +15,17 @@
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Certificates of compliance</h1>
       <p class="govuk-caption-l govuk-!-margin-bottom-6">Compliance year 2024</p>
 
+      {% if scenarioActive %}
+        {% set scenarioBannerHtml %}
+          <p class="govuk-body">Late submissions scenario is active. Some organisations that previously had not submitted now show as late submissions.</p>
+          <p class="govuk-body"><a href="?scenario=clear" class="govuk-link">Clear scenario</a></p>
+        {% endset %}
+        {{ govukNotificationBanner({
+          titleText: "Scenario mode",
+          html: scenarioBannerHtml
+        }) }}
+      {% endif %}
+
       {# ============================================
          MANUAL TAB MARKUP
          Server-driven active tab via activeTab variable.
@@ -88,11 +99,18 @@
                       {% endif %}
                     {% endset %}
 
+                    {% set dateHtml %}
+                      {{ cert.submissionDate }}
+                      {% if cert.submissionStatus == 'Late' %}
+                        {{ govukTag({ text: "Late", classes: "govuk-tag--orange govuk-!-margin-left-1" }) }}
+                      {% endif %}
+                    {% endset %}
+
                     {% set reviewRows = (reviewRows.push([
                       { html: orgHtml },
                       { html: obligationHtml },
                       { text: cert.materialsSummary },
-                      { text: cert.submissionDate },
+                      { html: dateHtml },
                       { html: autoApproveHtml }
                     ]), reviewRows) %}
                   {% endfor %}

@@ -1,0 +1,32 @@
+{% if activityLog and activityLog.length > 0 %}
+  <div class="govuk-!-margin-bottom-6">
+    <h2 class="govuk-heading-m">Activity log</h2>
+
+    {% for entry in activityLog | reverse %}
+      <div class="govuk-!-margin-bottom-4">
+        <p class="govuk-body-s govuk-!-margin-bottom-1" style="color: #505a5f">
+          {{ entry.date }} by {{ entry.user }}
+        </p>
+        {% if entry.type == 'Contact' %}
+          {{ govukTag({ text: "Contact", classes: "govuk-tag--turquoise" }) }}
+        {% elif entry.type == 'Queried' %}
+          {{ govukTag({ text: "Query", classes: "govuk-tag--purple" }) }}
+        {% elif entry.type == 'Cancelled' %}
+          {{ govukTag({ text: "Cancel", classes: "govuk-tag--red" }) }}
+        {% elif entry.type == 'Approved' %}
+          {{ govukTag({ text: "Approve", classes: "govuk-tag--green" }) }}
+        {% endif %}
+        {% if entry.type == 'Contact' and entry.method %}
+          <p class="govuk-body govuk-!-margin-top-1 govuk-!-margin-bottom-1">Contacted by {{ entry.method }}</p>
+        {% endif %}
+        {% if entry.type == 'Queried' and entry.queriedMaterialLabels %}
+          <p class="govuk-body govuk-!-margin-top-1 govuk-!-margin-bottom-1">Materials queried: {{ entry.queriedMaterialLabels }}</p>
+        {% endif %}
+        {% if entry.type == 'Cancelled' and entry.resubmissionRequested %}
+          <p class="govuk-body govuk-!-margin-top-1 govuk-!-margin-bottom-1">Re-submission requested</p>
+        {% endif %}
+        <p class="govuk-body govuk-!-margin-top-1">{{ entry.note }}</p>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}

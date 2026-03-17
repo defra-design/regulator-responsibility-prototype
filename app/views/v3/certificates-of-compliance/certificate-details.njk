@@ -42,6 +42,14 @@
         }) }}
       {% endif %}
 
+      {% if showContactBanner %}
+        {{ govukNotificationBanner({
+          type: "success",
+          titleText: "Success",
+          text: "Outreach recorded for " + cert.orgName + "."
+        }) }}
+      {% endif %}
+
       {# ============================================
          Header
          ============================================ #}
@@ -83,9 +91,19 @@
         key: { text: "Organisation ID" },
         value: { text: cert.orgId }
       }), headerRows) %}
+      {% set submittedValueHtml %}
+        {% if cert.submissionStatus == "Not submitted" %}
+          Not submitted
+        {% elif cert.submissionStatus == "Late" %}
+          {{ cert.submissionDate }}
+          {{ govukTag({ text: "Late", classes: "govuk-tag--orange govuk-!-margin-left-1" }) }}
+        {% else %}
+          {{ cert.submissionDate }}
+        {% endif %}
+      {% endset %}
       {% set headerRows = (headerRows.push({
         key: { text: "Submitted" },
-        value: { text: cert.submissionDate if cert.submissionStatus != "Not submitted" else "Not submitted" }
+        value: { html: submittedValueHtml }
       }), headerRows) %}
       {% set headerRows = (headerRows.push({
         key: { text: "Obligation status" },
@@ -119,6 +137,11 @@
             href: "/" + version + "/certificates-of-compliance/cancel-certificate?orgId=" + cert.orgId,
             classes: "govuk-button--warning"
           }) }}
+          {{ govukButton({
+            text: "Contact producer",
+            href: "/" + version + "/certificates-of-compliance/contact-producer?orgId=" + cert.orgId,
+            classes: "govuk-button--secondary"
+          }) }}
         </div>
       {% elif cert.reviewStatus == 'Queried' %}
         <div class="govuk-button-group govuk-!-margin-bottom-6">
@@ -131,55 +154,34 @@
             href: "/" + version + "/certificates-of-compliance/cancel-certificate?orgId=" + cert.orgId,
             classes: "govuk-button--warning"
           }) }}
+          {{ govukButton({
+            text: "Contact producer",
+            href: "/" + version + "/certificates-of-compliance/contact-producer?orgId=" + cert.orgId,
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+      {% elif cert.reviewStatus == 'Approved' or cert.reviewStatus == 'Cancelled' %}
+        <div class="govuk-button-group govuk-!-margin-bottom-6">
+          {{ govukButton({
+            text: "Contact producer",
+            href: "/" + version + "/certificates-of-compliance/contact-producer?orgId=" + cert.orgId,
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+      {% elif cert.submissionStatus == 'Not submitted' %}
+        <div class="govuk-button-group govuk-!-margin-bottom-6">
+          {{ govukButton({
+            text: "Contact producer",
+            href: "/" + version + "/certificates-of-compliance/contact-producer?orgId=" + cert.orgId,
+            classes: "govuk-button--secondary"
+          }) }}
         </div>
       {% endif %}
 
       {# ============================================
-         Action details (queried/cancelled certificates)
+         Activity log (replaces Phase 18 query/cancel detail sections)
          ============================================ #}
-      {% if actionData and actionData.reviewStatus == 'Queried' %}
-        <div class="govuk-!-margin-bottom-6">
-          <h2 class="govuk-heading-m">Query details</h2>
-          {{ govukSummaryList({
-            rows: [
-              {
-                key: { text: "Queried materials" },
-                value: { text: actionData.queriedMaterialLabels }
-              },
-              {
-                key: { text: "Reason" },
-                value: { text: actionData.reason }
-              },
-              {
-                key: { text: "Date queried" },
-                value: { text: actionData.actionDate }
-              }
-            ]
-          }) }}
-        </div>
-      {% elif actionData and actionData.reviewStatus == 'Cancelled' %}
-        <div class="govuk-!-margin-bottom-6">
-          <h2 class="govuk-heading-m">Cancellation details</h2>
-
-          {% set cancelRows = [] %}
-          {% set cancelRows = (cancelRows.push({
-            key: { text: "Reason" },
-            value: { text: actionData.reason }
-          }), cancelRows) %}
-          {% set cancelRows = (cancelRows.push({
-            key: { text: "Re-submission requested" },
-            value: { text: "Yes" if actionData.resubmissionRequested else "No" }
-          }), cancelRows) %}
-          {% set cancelRows = (cancelRows.push({
-            key: { text: "Date cancelled" },
-            value: { text: actionData.actionDate }
-          }), cancelRows) %}
-
-          {{ govukSummaryList({
-            rows: cancelRows
-          }) }}
-        </div>
-      {% endif %}
+      {% include version + "/includes/certificates-of-compliance/activity-log.njk" %}
 
       {# ============================================
          Material obligations
