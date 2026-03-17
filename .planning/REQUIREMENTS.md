@@ -142,15 +142,15 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 ### CoC Non-submission and Outreach
 
-- [ ] **COC-NSUB-01**: "Not submitted" tab or filter state on the certificate list page showing organisations that have not submitted a certificate
+- [x] **COC-NSUB-01**: "Not submitted" tab or filter state on the certificate list page showing organisations that have not submitted a certificate
 - [ ] **COC-NSUB-02**: Regulator can record an outreach attempt against a non-submitting organisation (date, method, response received)
 - [ ] **COC-NSUB-03**: Non-submitters with recorded outreach show their outreach history on the list page and detail page
 - [ ] **COC-NSUB-04**: Late submissions from non-submitters enter the normal certificate review flow with a "Late" indicator
 
 ### CoC In-year Tracking
 
-- [ ] **COC-TRACK-01**: During-year PRN obligation progress view showing which organisations are behind on acquiring PRNs relative to their obligation timeline
-- [ ] **COC-TRACK-02**: Organisations needing reminding or support flagged based on obligation progress, enabling regulators to act before the certification deadline
+- [x] **COC-TRACK-01**: During-year PRN obligation progress view showing which organisations are behind on acquiring PRNs relative to their obligation timeline
+- [x] **COC-TRACK-02**: Organisations needing reminding or support flagged based on obligation progress, enabling regulators to act before the certification deadline
 - [ ] **COC-SCEN-01**: Toggleable "late submissions" scenario mode that switches the prototype to show late submissions appearing in the review flow after the deadline, activatable via session and clearable by clearing session data
 
 ### CoC Allocation
@@ -352,12 +352,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COC-ACT-05 | Phase 18 | Complete |
 | COC-ACT-06 | Phase 18 | Complete |
 | COC-ACT-07 | Phase 18 | Complete |
-| COC-NSUB-01 | Phase 19 | Pending |
+| COC-NSUB-01 | Phase 19 | Complete |
 | COC-NSUB-02 | Phase 19 | Pending |
 | COC-NSUB-03 | Phase 19 | Pending |
 | COC-NSUB-04 | Phase 19 | Pending |
-| COC-TRACK-01 | Phase 19 | Pending |
-| COC-TRACK-02 | Phase 19 | Pending |
+| COC-TRACK-01 | Phase 19 | Complete |
+| COC-TRACK-02 | Phase 19 | Complete |
 | COC-SCEN-01 | Phase 19 | Pending |
 | COC-ALLOC-01 | Phase 20 | Pending |
 | COC-ALLOC-02 | Phase 20 | Pending |

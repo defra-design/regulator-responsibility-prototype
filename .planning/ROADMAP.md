@@ -376,6 +376,6 @@ Plans:
 | 16. Certificate List and Filtering | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 17. Certificate Detail Page | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 18. Certificate Actions | 2/2 | Complete    | 2026-03-17 | - |
-| 19. Non-submission, Outreach, and In-year Tracking | v2.0 | 0/2 | Not started | - |
+| 19. Non-submission, Outreach, and In-year Tracking | 1/2 | In Progress|  | - |
 | 20. Simple Allocation | v2.0 | 0/TBD | Not started | - |
 | 21. Organisation Notes and Email | v2.0 | 0/TBD | Not started | - |

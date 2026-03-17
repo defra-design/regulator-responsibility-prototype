@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Certificate of Compliance
-status: completed
-stopped_at: Completed 18-02-PLAN.md
-last_updated: "2026-03-17T14:12:30.113Z"
-last_activity: 2026-03-17 — Completed 18-02 certificate action templates
+status: executing
+stopped_at: Completed 19-01 non-submission tracking surface
+last_updated: "2026-03-17T17:51:24.826Z"
+last_activity: 2026-03-17 — Completed 19-01 non-submission tracking surface
 progress:
   total_phases: 7
   completed_phases: 4
-  total_plans: 8
-  completed_plans: 8
+  total_plans: 10
+  completed_plans: 9
 ---
 
 # Project State
@@ -24,10 +24,10 @@ See: .planning/PROJECT.md (updated 2026-03-16)
 
 ## Current Position
 
-Phase: 18 of 20 (Certificate Actions)
-Plan: 2 of 2 complete
-Status: Phase 18 complete
-Last activity: 2026-03-17 — Completed 18-02 certificate action templates
+Phase: 19 of 20 (Non-submission, Outreach, and In-year Tracking)
+Plan: 1 of 1 complete
+Status: Phase 19 complete
+Last activity: 2026-03-17 — Completed 19-01 non-submission tracking surface
 
 ## Performance Metrics
 
@@ -74,6 +74,7 @@ Last activity: 2026-03-17 — Completed 18-02 certificate action templates
 | Phase 17 P02 | 5min | 2 tasks | 4 files |
 | Phase 18 P01 | 3min | 2 tasks | 2 files |
 | Phase 18 P02 | 2min | 2 tasks | 3 files |
+| 19 | 01 | 3min | 2 | 5 |
 
 ## Accumulated Context
 
@@ -103,6 +104,9 @@ Recent decisions affecting current work:
 - [Phase 17]: Auto-approve concept removed from certificate detail header
 - [Phase 18]: Session override mechanism modifies cert display without changing JSON data
 - [Phase 18]: Query button uses secondary style; cancel uses warning; queried certs get re-review buttons
+- [19-01]: Certificates.json is primary data source for tracking (not prn-obligations), ensuring all orgs appear
+- [19-01]: Submission status replaces RAG tags on tracking tab (non-submission focus)
+- [19-01]: needsAttention threshold: <50% acquired AND <3 months to deadline
 
 ### Roadmap Evolution
 
@@ -125,6 +129,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-17T14:09:37.001Z
-Stopped at: Completed 18-02-PLAN.md
-Resume file: None
+Last session: 2026-03-17T17:50:43Z
+Stopped at: Completed 19-01-PLAN.md
+Resume file: .planning/phases/19-non-submission-outreach-and-in-year-tracking/19-01-SUMMARY.md
