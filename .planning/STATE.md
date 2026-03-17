@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Certificate of Compliance
-status: completed
-stopped_at: Phase 20 context gathered
-last_updated: "2026-03-17T18:31:58.008Z"
-last_activity: 2026-03-17 — Completed 19-02 contact producer, activity log, late tags, scenario mode
+status: in-progress
+stopped_at: Completed 20-01 allocation data layer
+last_updated: "2026-03-17T19:28:17.829Z"
+last_activity: 2026-03-17 — Completed 20-01 allocation data layer and filtering
 progress:
   total_phases: 7
   completed_phases: 5
-  total_plans: 10
-  completed_plans: 10
+  total_plans: 12
+  completed_plans: 11
 ---
 
 # Project State
@@ -24,10 +24,10 @@ See: .planning/PROJECT.md (updated 2026-03-16)
 
 ## Current Position
 
-Phase: 19 of 20 (Non-submission, Outreach, and In-year Tracking)
-Plan: 2 of 2 complete
-Status: Phase 19 complete
-Last activity: 2026-03-17 — Completed 19-02 contact producer, activity log, late tags, scenario mode
+Phase: 20 of 20 (Simple Allocation)
+Plan: 1 of 2 complete
+Status: Phase 20 in progress
+Last activity: 2026-03-17 — Completed 20-01 allocation data layer and filtering
 
 ## Performance Metrics
 
@@ -76,6 +76,7 @@ Last activity: 2026-03-17 — Completed 19-02 contact producer, activity log, la
 | Phase 18 P02 | 2min | 2 tasks | 3 files |
 | 19 | 01 | 3min | 2 | 5 |
 | Phase 19 P02 | 4min | 2 tasks | 5 files |
+| 20 | 01 | 2min | 2 | 2 |
 
 ## Accumulated Context
 
@@ -111,6 +112,9 @@ Recent decisions affecting current work:
 - [Phase 19]: Activity log replaces Phase 18 query/cancel detail sections with unified chronological view
 - [Phase 19]: Contact button available on all cert states (Pending, Queried, Approved, Cancelled, Not submitted)
 - [Phase 19]: Scenario mode converts max 2 non-submitters to Late at read time without modifying JSON
+- [20-01]: Allocation stored as orgId-to-regulatorId map in session (v3-coc-allocations), not JSON data
+- [20-01]: Round-robin seeding uses first 3 regulators (modulo 3) across 6 certs on first visit
+- [20-01]: "unassigned" is a filter value alongside regulator IDs in assigned-to filter group
 
 ### Roadmap Evolution
 
@@ -133,6 +137,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-17T18:31:58.003Z
-Stopped at: Phase 20 context gathered
-Resume file: .planning/phases/20-simple-allocation/20-CONTEXT.md
+Last session: 2026-03-17T19:27:38Z
+Stopped at: Completed 20-01 allocation data layer
+Resume file: .planning/phases/20-simple-allocation/20-02-PLAN.md

@@ -155,8 +155,8 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 ### CoC Allocation
 
-- [ ] **COC-ALLOC-01**: MOJ multi-select pattern for selecting and assigning one or more certificates to a regulator from the list page
-- [ ] **COC-ALLOC-02**: Assigned certificates show their assignee on the list page and detail page
+- [x] **COC-ALLOC-01**: MOJ multi-select pattern for selecting and assigning one or more certificates to a regulator from the list page
+- [x] **COC-ALLOC-02**: Assigned certificates show their assignee on the list page and detail page
 
 ### CoC Organisation Notes and Email
 
@@ -359,8 +359,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COC-TRACK-01 | Phase 19 | Complete |
 | COC-TRACK-02 | Phase 19 | Complete |
 | COC-SCEN-01 | Phase 19 | Complete |
-| COC-ALLOC-01 | Phase 20 | Pending |
-| COC-ALLOC-02 | Phase 20 | Pending |
+| COC-ALLOC-01 | Phase 20 | Complete |
+| COC-ALLOC-02 | Phase 20 | Complete |
 | COC-NOTE-01 | Phase 21 | Pending |
 | COC-NOTE-02 | Phase 21 | Pending |
 | COC-NOTE-03 | Phase 21 | Pending |

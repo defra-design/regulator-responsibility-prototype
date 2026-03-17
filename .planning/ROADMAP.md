@@ -377,5 +377,5 @@ Plans:
 | 17. Certificate Detail Page | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 18. Certificate Actions | 2/2 | Complete    | 2026-03-17 | - |
 | 19. Non-submission, Outreach, and In-year Tracking | 2/2 | Complete    | 2026-03-17 | - |
-| 20. Simple Allocation | v2.0 | 0/2 | Not started | - |
+| 20. Simple Allocation | 1/2 | In Progress|  | - |
 | 21. Organisation Notes and Email | v2.0 | 0/TBD | Not started | - |
