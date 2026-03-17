@@ -128,7 +128,7 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 - [x] **COC-DET-03**: Compliance history section showing previous year certificate outcomes (approved, cancelled, queried) for risk context
 - [x] **COC-DET-04**: Historical certificates for previous compliance years accessible from the detail page
 - [x] **COC-DET-05**: Organisation identity, certificate submission date, and overall met/not met status shown in header section
-- [x] **COC-DET-06**: Auto-approve indicator on certificates where all material obligations are met, distinguishing them from certificates requiring manual review
+- [x] **COC-DET-06**: Auto-approve candidates (all obligations met) grouped on list page for efficient processing — detail page relies on obligation status (met/not met) as sufficient for decision-making (auto-approve indicator on detail page removed per user decision)
 
 ### CoC Certificate Actions
 
