@@ -315,7 +315,11 @@ Plans:
   4. When a non-submitter later submits a certificate, it enters the normal review flow with a visible "Late" indicator
   5. A during-year PRN obligation progress view shows which organisations are behind on acquiring PRNs relative to their obligation timeline
   6. Organisations needing reminding or support are flagged based on obligation progress, enabling regulators to act before the certification deadline
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 19-01-PLAN.md — Tracking tab data merge, submission status tags, needs-attention flags, extended filters
+- [ ] 19-02-PLAN.md — Contact producer flow, activity log, late indicators, scenario mode
 
 ### Phase 20: Simple Allocation
 **Goal**: Regulators can assign certificates to themselves or colleagues using a simple MOJ multi-select pattern, without team lead/caseworker role distinctions
@@ -324,7 +328,11 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. Regulator can select one or more certificates from the list using MOJ multi-select and assign them to a regulator
   2. Assigned certificates show their assignee on the list page and detail page
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 19-01-PLAN.md — Tracking tab data merge, submission status tags, needs-attention flags, extended filters
+- [ ] 19-02-PLAN.md — Contact producer flow, activity log, late indicators, scenario mode
 
 ### Phase 21: Organisation Notes and Email
 **Goal**: Regulators can track progress on organisations through notes and send templated emails for guidance, reminders, and queries — building an activity timeline per organisation
@@ -337,7 +345,11 @@ Plans:
   4. Regulator can initiate an "email organisation" flow from the detail page, choosing from templates (guidance, reminder, query, warning) with editable content
   5. Email flow includes a check/confirm step before "sending", with success banner on return
   6. Sent emails appear as entries on the organisation activity timeline alongside notes
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 19-01-PLAN.md — Tracking tab data merge, submission status tags, needs-attention flags, extended filters
+- [ ] 19-02-PLAN.md — Contact producer flow, activity log, late indicators, scenario mode
 
 ## Progress
 
@@ -364,6 +376,6 @@ Plans:
 | 16. Certificate List and Filtering | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 17. Certificate Detail Page | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 18. Certificate Actions | 2/2 | Complete    | 2026-03-17 | - |
-| 19. Non-submission, Outreach, and In-year Tracking | v2.0 | 0/TBD | Not started | - |
+| 19. Non-submission, Outreach, and In-year Tracking | v2.0 | 0/2 | Not started | - |
 | 20. Simple Allocation | v2.0 | 0/TBD | Not started | - |
 | 21. Organisation Notes and Email | v2.0 | 0/TBD | Not started | - |
