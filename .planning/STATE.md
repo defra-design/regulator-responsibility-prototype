@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Certificate of Compliance
 status: executing
-stopped_at: Completed 18-01-PLAN.md
-last_updated: "2026-03-17T14:05:41.151Z"
+stopped_at: Completed 18-02-PLAN.md
+last_updated: "2026-03-17T14:09:37.003Z"
 last_activity: 2026-03-17 — Completed 18-01 certificate action routes
 progress:
   total_phases: 7
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 8
-  completed_plans: 7
+  completed_plans: 8
 ---
 
 # Project State
@@ -25,9 +25,9 @@ See: .planning/PROJECT.md (updated 2026-03-16)
 ## Current Position
 
 Phase: 18 of 20 (Certificate Actions)
-Plan: 1 of 2 complete
-Status: Phase 18 in progress
-Last activity: 2026-03-17 — Completed 18-01 certificate action routes
+Plan: 2 of 2 complete
+Status: Phase 18 complete
+Last activity: 2026-03-17 — Completed 18-02 certificate action templates
 
 ## Performance Metrics
 
@@ -73,6 +73,7 @@ Last activity: 2026-03-17 — Completed 18-01 certificate action routes
 | 17 | 01 | 3min | 2 | 2 |
 | Phase 17 P02 | 5min | 2 tasks | 4 files |
 | Phase 18 P01 | 3min | 2 tasks | 2 files |
+| Phase 18 P02 | 2min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -101,6 +102,7 @@ Recent decisions affecting current work:
 - [Phase 17]: Signer-differs uses govukWarningText for stronger visual emphasis; CH officer table still shows
 - [Phase 17]: Auto-approve concept removed from certificate detail header
 - [Phase 18]: Session override mechanism modifies cert display without changing JSON data
+- [Phase 18]: Query button uses secondary style; cancel uses warning; queried certs get re-review buttons
 
 ### Roadmap Evolution
 
@@ -123,6 +125,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-17T14:05:41.149Z
-Stopped at: Completed 18-01-PLAN.md
+Last session: 2026-03-17T14:09:37.001Z
+Stopped at: Completed 18-02-PLAN.md
 Resume file: None

@@ -230,7 +230,7 @@ Plans:
 - [x] **Phase 15: CoC Data Foundation** - Mock certificate data with two-status model, per-material obligations, and historical certificates (completed 2026-03-16)
 - [x] **Phase 16: Certificate List and Filtering** - Filter panel + MOJ sortable table on v3 index, with tabs for certificates to review/completed/in-year tracking (completed 2026-03-17)
 - [x] **Phase 17: Certificate Detail Page** - Company details, approved person with CH validation, per-material obligation breakdown, historical certificates (completed 2026-03-17)
-- [ ] **Phase 18: Certificate Actions** - Approve, query (with notes + materials), and cancel (with notes + re-submission) using v3 session flag pattern
+- [x] **Phase 18: Certificate Actions** - Approve, query (with notes + materials), and cancel (with notes + re-submission) using v3 session flag pattern (completed 2026-03-17)
 - [ ] **Phase 19: Non-submission, Outreach, and In-year Tracking** - Non-submitter tab/filter, outreach recording, late submissions, during-year PRN obligation monitoring
 - [ ] **Phase 20: Simple Allocation** - MOJ multi-select for assigning certificates to regulators
 
@@ -363,7 +363,7 @@ Plans:
 | 15. CoC Data Foundation | v2.0 | 2/2 | Complete | 2026-03-16 |
 | 16. Certificate List and Filtering | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 17. Certificate Detail Page | v2.0 | 2/2 | Complete | 2026-03-17 |
-| 18. Certificate Actions | 1/2 | In Progress|  | - |
+| 18. Certificate Actions | 2/2 | Complete   | 2026-03-17 | - |
 | 19. Non-submission, Outreach, and In-year Tracking | v2.0 | 0/TBD | Not started | - |
 | 20. Simple Allocation | v2.0 | 0/TBD | Not started | - |
 | 21. Organisation Notes and Email | v2.0 | 0/TBD | Not started | - |
