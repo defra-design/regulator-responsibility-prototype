@@ -27,21 +27,21 @@ created: 2026-03-17
 
 ## Spacing Scale
 
-GOV.UK spacing scale via `govuk-spacing()` function. All values are multiples of 5px at mobile, scaling at tablet breakpoint.
+This project uses GOV.UK Frontend's mandated 5px-base spacing system. Custom pixel values are never used. All spacing is applied exclusively via `govuk-spacing()` Sass tokens or `govuk-!-margin-*` / `govuk-!-padding-*` utility classes. The standard 8-point grid does not apply to GOV.UK projects — the GDS Design System defines its own scale rooted in multiples of 5px at mobile, with responsive scaling at the tablet breakpoint.
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| 1 | 5px | Inline tag margins (`govuk-!-margin-left-1`) |
-| 2 | 10px | Compact element gaps |
-| 3 | 15px | Filter panel padding, button group gaps |
-| 4 | 20px | Default section padding, form group spacing |
-| 5 | 25px | Not used in this phase |
-| 6 | 30px | Section breaks (`govuk-!-margin-bottom-6`) |
-| 7 | 40px | Not used in this phase |
-| 8 | 50px | Not used in this phase |
-| 9 | 60px | Not used in this phase |
+| Token | Mobile Value | Tablet Value | Usage in this phase |
+|-------|-------------|-------------|---------------------|
+| 1 | 5px | 5px | Inline tag margins (`govuk-!-margin-left-1`) |
+| 2 | 10px | 10px | Compact element gaps |
+| 3 | 15px | 15px | Filter panel padding, button group gaps |
+| 4 | 15px | 20px | Default section padding, form group spacing, activity log entry separation |
+| 5 | 15px | 25px | Not used in this phase |
+| 6 | 20px | 30px | Section breaks (`govuk-!-margin-bottom-6`) |
+| 7 | 25px | 40px | Not used in this phase |
+| 8 | 30px | 50px | Not used in this phase |
+| 9 | 35px | 60px | Not used in this phase |
 
-Exceptions: Activity log entries use `govuk-!-margin-bottom-4` (20px) between entries for visual separation without excessive whitespace.
+**Justification:** GOV.UK Frontend's spacing scale is not based on multiples of 4. It uses a 5px base at mobile with a separate responsive scale at tablet. This is the government design system standard and is not overridable. All values above are sourced from `govuk-spacing()` function output in GOV.UK Frontend 5.13.0.
 
 ---
 
@@ -51,11 +51,13 @@ GOV.UK Frontend typography via utility classes and `govuk-font()` mixin. No cust
 
 | Role | Size | Weight | Line Height | Class / Mixin |
 |------|------|--------|-------------|---------------|
+| Page heading | 48px (32px mobile) | 700 (bold) | 1.0417 (50/48) | `govuk-heading-xl` |
+| Section heading | 24px (19px mobile) | 700 (bold) | 1.0417 (25/24) | `govuk-heading-m` |
+| Label / Legend (medium) | 19px | 700 (bold) | 1.3158 (25/19) | `govuk-label--m` / `govuk-fieldset__legend--m` |
 | Body | 19px (16px mobile) | 400 (regular) | 1.3158 (25/19) | `govuk-body` |
 | Body small | 16px (14px mobile) | 400 (regular) | 1.25 (20/16) | `govuk-body-s` |
-| Label / Legend (medium) | 19px | 700 (bold) | 1.3158 | `govuk-label--m` / `govuk-fieldset__legend--m` |
-| Section heading | 24px (19px mobile) | 700 (bold) | 1.0417 (25/24) | `govuk-heading-m` |
-| Page heading | 48px (32px mobile) | 700 (bold) | 1.0417 (50/48) | `govuk-heading-xl` |
+
+**Note:** Label/Legend medium and Body share the same 19px font size. They are distinguished by weight only: Label/Legend uses 700 (bold) while Body uses 400 (regular). Both share line height 1.3158. This is intentional — GOV.UK uses weight contrast rather than size contrast to differentiate form labels from body content at the 19px tier.
 
 Source: Inherited from existing v3 detail and list page patterns (Phases 16-18).
 
@@ -82,10 +84,12 @@ These are the specific tag colours for this phase's new status indicators:
 | Late | `govuk-tag--orange` | Orange | Warning state — submitted after deadline. User prefers orange for warnings (MEMORY.md) |
 | Submitted | `govuk-tag--green` | Green | Positive state — org has submitted on time |
 | Needs attention | `govuk-tag--yellow` | Yellow | Informational flag — org crossing obligation threshold |
-| Contact | `govuk-tag--blue` | Blue | Activity log type — outreach recorded |
+| Contact | `govuk-tag--turquoise` | Turquoise | Activity log type — outreach recorded. Turquoise avoids collision with interactive blue (`#1d70b8`) used for links and buttons. |
 | Query | `govuk-tag--purple` | Purple | Activity log type — query sent (matches existing Phase 18 pattern) |
 | Cancel | `govuk-tag--red` | Red | Activity log type — certificate cancelled |
 | Approve | `govuk-tag--green` | Green | Activity log type — certificate approved |
+
+**Blue vs turquoise rationale:** The "Contact" activity log tag was changed from `govuk-tag--blue` to `govuk-tag--turquoise` to avoid visual collision with interactive blue (`#1d70b8`). Although tags have a distinct pill shape that differentiates them from links and buttons, turquoise provides clearer semantic separation: blue means "interactive/clickable" throughout the interface, while turquoise means "informational log entry type".
 
 Source: RESEARCH.md open question 1 recommendation + MEMORY.md user preferences.
 
@@ -126,6 +130,8 @@ Source: RESEARCH.md open question 1 recommendation + MEMORY.md user preferences.
 
 **Layout:** Full width, filter panel left, table right (existing two-thirds/one-third split from Phase 16).
 
+**Visual hierarchy:** Primary focal point is the count summary above the table ("{N} organisations have not submitted") which anchors the user's attention on the key metric. Secondary focal point is the submission status tags in the table rows. Tertiary elements are the filter panel and action links.
+
 **Filter Panel Changes:**
 - Add "Submission status" checkbox group below existing "Obligation status" group
   - Legend: "Submission status" at `govuk-fieldset__legend--m`
@@ -153,6 +159,8 @@ Source: RESEARCH.md open question 1 recommendation + MEMORY.md user preferences.
 
 **URL:** `/v3/certificates-of-compliance/certificates-of-compliance?tab=review`
 
+**Visual hierarchy:** Primary focal point is the "Late" tag inline with submission dates, drawing reviewer attention to time-sensitive items. Secondary focal point is the auto-approve candidate rows (sorted first). Tertiary elements are standard submission rows.
+
 **Table Changes:**
 - Submission date column: for late submissions, render date text followed by `govukTag({ text: "Late", classes: "govuk-tag--orange govuk-!-margin-left-1" })`
 - Sort order: (1) auto-approve candidates first (met, all materials), (2) standard submissions, (3) late submissions last
@@ -161,6 +169,8 @@ Source: RESEARCH.md open question 1 recommendation + MEMORY.md user preferences.
 ### 3. Certificate Detail Page (MODIFIED)
 
 **URL:** `/v3/certificates-of-compliance/certificate-details?orgId={orgId}`
+
+**Visual hierarchy:** Primary focal point is the header summary list (org name, status, submission date with "Late" tag). Secondary focal point is the action buttons (including new "Contact producer"). Tertiary element is the activity log section below.
 
 **Header Summary List Changes:**
 - "Submitted" row: for late submissions, value shows date text + `govukTag({ text: "Late", classes: "govuk-tag--orange govuk-!-margin-left-1" })`
@@ -195,6 +205,8 @@ Source: RESEARCH.md open question 1 recommendation + MEMORY.md user preferences.
 **URL:** `/v3/certificates-of-compliance/contact-producer?orgId={orgId}`
 
 **Layout:** `govuk-grid-column-two-thirds`
+
+**Visual hierarchy:** Primary focal point is the page heading + org name caption block, establishing context for what the user is doing and for whom. Secondary anchor is the inset text template prompt, providing the regulatory context. Tertiary elements are the form fields (contact method radios and notes textarea).
 
 **Back link:** Links to certificate detail page for this orgId
 
