@@ -1,0 +1,31 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Approve certificate – {{ cert.orgName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/certificate-details?orgId=" + orgId
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form method="post" action="approve-certificate">
+        <input type="hidden" name="orgId" value="{{ orgId }}">
+
+        <h1 class="govuk-heading-l">Are you sure you want to approve this certificate for {{ cert.orgName }}?</h1>
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Approve certificate"
+          }) }}
+          <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ orgId }}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
