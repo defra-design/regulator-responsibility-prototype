@@ -95,15 +95,6 @@
         key: { text: "Review status" },
         value: { html: reviewTagHtml }
       }), headerRows) %}
-      {% if autoApprove %}
-        {% set autoApproveTagHtml %}
-          {{ govukTag({ text: "Auto-approve", classes: "govuk-tag--turquoise" }) }}
-        {% endset %}
-        {% set headerRows = (headerRows.push({
-          key: { text: "Auto-approve" },
-          value: { html: autoApproveTagHtml }
-        }), headerRows) %}
-      {% endif %}
 
       {{ govukSummaryList({
         rows: headerRows
@@ -142,8 +133,6 @@
           {% endfor %}
 
           {{ govukTable({
-            caption: "Material obligations for " + cert.complianceYear,
-            captionClasses: "govuk-table__caption--m",
             head: [
               { text: "Material" },
               { text: "Obligation (tonnes)", format: "numeric" },
@@ -167,11 +156,18 @@
 
         {% if cert.signer %}
 
+          {% set signerNameHtml %}
+            {{ cert.signer.name }}
+            {% if personResult and personResult.status == 'green' %}
+              {{ govukTag({ text: "Verified", classes: "govuk-tag--green govuk-!-margin-left-1" }) }}
+            {% endif %}
+          {% endset %}
+
           {{ govukSummaryList({
             rows: [
               {
                 key: { text: "Name" },
-                value: { text: cert.signer.name }
+                value: { html: signerNameHtml }
               },
               {
                 key: { text: "Role" },
@@ -185,12 +181,36 @@
           }) }}
 
           {% if signerDiffers %}
-            {{ govukInsetText({
-              text: "This signer differs from the approved person on the registration."
+            {{ govukWarningText({
+              text: "This signer differs from the approved person on the registration.",
+              iconFallbackText: "Warning"
             }) }}
           {% endif %}
 
-          {% if personResult %}
+          {% if personResult and signerDiffers %}
+            {# Show officer table without the notification banner #}
+            {% if formattedOfficers and formattedOfficers | length > 0 %}
+              {% set officerRows = [] %}
+              {% for officer in formattedOfficers %}
+                {% set officerRows = (officerRows.push([
+                  { text: officer.formattedName },
+                  { text: officer.role },
+                  { text: officer.appointedOn }
+                ]), officerRows) %}
+              {% endfor %}
+
+              {{ govukTable({
+                caption: "Current Companies House officers",
+                captionClasses: "govuk-table__caption--s",
+                head: [
+                  { text: "Name" },
+                  { text: "Role" },
+                  { text: "Appointed" }
+                ],
+                rows: officerRows
+              }) }}
+            {% endif %}
+          {% elif personResult %}
             {% include "v2/includes/person-validation.njk" %}
           {% elif cert.companyNumber %}
             {{ govukInsetText({
@@ -214,12 +234,10 @@
           {% set historyRows = [] %}
           {% for h in cert.history %}
             {% set outcomeTagHtml %}
-              {% if h.outcome == 'Approved' %}
-                {{ govukTag({ text: "Approved", classes: "govuk-tag--green" }) }}
-              {% elif h.outcome == 'Queried' %}
-                {{ govukTag({ text: "Queried", classes: "govuk-tag--yellow" }) }}
-              {% elif h.outcome == 'Cancelled' %}
-                {{ govukTag({ text: "Cancelled", classes: "govuk-tag--red" }) }}
+              {% if h.outcome == 'Met' %}
+                {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+              {% elif h.outcome == 'Not met' %}
+                {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
               {% endif %}
             {% endset %}
 

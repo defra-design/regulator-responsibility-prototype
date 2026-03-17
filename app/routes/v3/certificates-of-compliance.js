@@ -320,7 +320,6 @@ function registerCocRoutes (router) {
       // Material breakdown and obligation status
       var breakdown = getMaterialBreakdown(cert.materials)
       var obligationStatus = getObligationStatus(cert.materials)
-      var autoApprove = isAutoApproveCandidate(cert)
 
       // CH validation for signer
       var validationResult = null
@@ -421,7 +420,6 @@ function registerCocRoutes (router) {
         cert: cert,
         breakdown: breakdown,
         obligationStatus: obligationStatus,
-        autoApprove: autoApprove,
         personResult: personResult,
         validationResult: validationResult,
         formattedOfficers: formattedOfficers,

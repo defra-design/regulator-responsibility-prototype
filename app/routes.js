@@ -787,7 +787,7 @@ router.get('/docs/:filename', function (req, res) {
     }
     
     // Construct file path
-    const docsPath = path.join(__dirname, '..', 'docs', `${filename}.md`);
+    const docsPath = path.join(__dirname, 'docs', `${filename}.md`);
     
     // Check if file exists
     if (!fs.existsSync(docsPath)) {
