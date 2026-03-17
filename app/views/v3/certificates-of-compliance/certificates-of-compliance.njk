@@ -1,0 +1,365 @@
+{% extends "layouts/" + version + ".html" %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkText = "Back to home" %}
+    {% set backLinkHref = "/" + version + "/regulator-index" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Certificates of compliance</h1>
+      <p class="govuk-caption-l govuk-!-margin-bottom-6">Compliance year 2024</p>
+
+      {# ============================================
+         MANUAL TAB MARKUP
+         Server-driven active tab via activeTab variable.
+         Tab links use ?tab= hrefs for server-side switching.
+         ============================================ #}
+      <div class="govuk-tabs" data-module="govuk-tabs">
+
+        <ul class="govuk-tabs__list">
+          <li class="govuk-tabs__list-item{{ ' govuk-tabs__list-item--selected' if activeTab == 'review' }}">
+            <a class="govuk-tabs__tab" href="?tab=review">
+              Certificates to review
+            </a>
+          </li>
+          <li class="govuk-tabs__list-item{{ ' govuk-tabs__list-item--selected' if activeTab == 'tracking' }}">
+            <a class="govuk-tabs__tab" href="?tab=tracking">
+              Obligation tracking
+            </a>
+          </li>
+          <li class="govuk-tabs__list-item{{ ' govuk-tabs__list-item--selected' if activeTab == 'completed' }}">
+            <a class="govuk-tabs__tab" href="?tab=completed">
+              Completed reviews
+            </a>
+          </li>
+        </ul>
+
+        {# ============================================
+           REVIEW TAB PANEL
+           ============================================ #}
+        <div class="govuk-tabs__panel{{ ' govuk-tabs__panel--hidden' if activeTab != 'review' }}" id="review">
+
+          <div class="govuk-grid-row">
+            <div class="govuk-grid-column-one-third">
+              {% include version ~ "/includes/certificates-of-compliance/filter-review.njk" %}
+            </div>
+
+            <div class="govuk-grid-column-two-thirds">
+
+              {% if activeTab == 'review' %}
+                {% if tabData and tabData.length > 0 %}
+
+                  {% if hasFilters %}
+                    <p class="govuk-body govuk-!-margin-bottom-4">Showing {{ tabData.length }} of {{ totalItems }} certificate{{ "s" if totalItems != 1 }}</p>
+                  {% else %}
+                    <p class="govuk-body govuk-!-margin-bottom-4">Showing {{ totalItems }} certificate{{ "s" if totalItems != 1 }}</p>
+                  {% endif %}
+
+                  {# Build review table rows #}
+                  {% set reviewRows = [] %}
+                  {% for cert in tabData %}
+
+                    {# Organisation name link #}
+                    {% set orgHtml %}
+                      <a href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                    {% endset %}
+
+                    {# Obligation status tag with sort value #}
+                    {% set obligationHtml %}
+                      {% if cert.obligationStatus == 'not-met' %}
+                        <span data-sort-value="1">{{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}</span>
+                      {% elif cert.obligationStatus == 'partial' %}
+                        <span data-sort-value="2">{{ govukTag({ text: "Partial", classes: "govuk-tag--yellow" }) }}</span>
+                      {% elif cert.obligationStatus == 'met' %}
+                        <span data-sort-value="3">{{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}</span>
+                      {% endif %}
+                    {% endset %}
+
+                    {# Auto-approve indicator #}
+                    {% set autoApproveHtml %}
+                      {% if cert.isAutoApprove %}
+                        {{ govukTag({ text: "Auto-approve", classes: "govuk-tag--turquoise" }) }}
+                      {% endif %}
+                    {% endset %}
+
+                    {% set reviewRows = (reviewRows.push([
+                      { html: orgHtml },
+                      { html: obligationHtml },
+                      { text: cert.materialsSummary },
+                      { text: cert.submissionDate },
+                      { html: autoApproveHtml }
+                    ]), reviewRows) %}
+                  {% endfor %}
+
+                  {{ govukTable({
+                    caption: "Certificates to review",
+                    captionClasses: "govuk-table__caption--m govuk-visually-hidden",
+                    firstCellIsHeader: false,
+                    attributes: {
+                      "data-module": "moj-sortable-table"
+                    },
+                    head: [
+                      {
+                        text: "Organisation",
+                        attributes: { "aria-sort": "ascending" }
+                      },
+                      {
+                        text: "Obligation status",
+                        attributes: { "aria-sort": "none" }
+                      },
+                      {
+                        text: "Materials",
+                        attributes: { "aria-sort": "none" }
+                      },
+                      {
+                        text: "Submitted",
+                        attributes: { "aria-sort": "none", "data-type": "date" }
+                      },
+                      {
+                        text: "Auto-approve",
+                        attributes: { "aria-sort": "none" }
+                      }
+                    ],
+                    rows: reviewRows
+                  }) }}
+
+                  {% if pagination and totalPages > 1 %}
+                    {{ govukPagination(pagination) }}
+                  {% endif %}
+
+                {% else %}
+                  {% if hasFilters %}
+                    <p class="govuk-body">No certificates match your filters.</p>
+                    <p class="govuk-body">
+                      <a href="/{{ version }}/certificates-of-compliance/certificates-of-compliance-clear?tab=review" class="govuk-link">Clear filters</a> to see all certificates.
+                    </p>
+                  {% else %}
+                    <p class="govuk-body">There are no certificates awaiting review.</p>
+                  {% endif %}
+                {% endif %}
+              {% endif %}
+
+            </div>
+          </div>
+
+        </div>
+
+        {# ============================================
+           TRACKING TAB PANEL
+           ============================================ #}
+        <div class="govuk-tabs__panel{{ ' govuk-tabs__panel--hidden' if activeTab != 'tracking' }}" id="tracking">
+
+          <div class="govuk-grid-row">
+            <div class="govuk-grid-column-one-third">
+              {% include version ~ "/includes/certificates-of-compliance/filter-tracking.njk" %}
+            </div>
+
+            <div class="govuk-grid-column-two-thirds">
+
+              {% if activeTab == 'tracking' %}
+                {% if tabData and tabData.length > 0 %}
+
+                  {% if behindCount > 0 %}
+                    <p class="govuk-body govuk-!-margin-bottom-4">
+                      <strong class="govuk-!-font-weight-bold">{{ behindCount }}</strong> organisation{{ "s" if behindCount != 1 }} behind on obligations
+                    </p>
+                  {% endif %}
+
+                  {# Build tracking table rows #}
+                  {% set trackingRows = [] %}
+                  {% for org in tabData %}
+
+                    {# Organisation name link #}
+                    {% set orgHtml %}
+                      <a href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ org.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ org.orgName }}</a>
+                    {% endset %}
+
+                    {# RAG status tag with sort value #}
+                    {% set ragHtml %}
+                      {% if org.worstStatus == 'red' %}
+                        <span data-sort-value="1">{{ govukTag({ text: "Behind", classes: "govuk-tag--red" }) }}</span>
+                      {% elif org.worstStatus == 'amber' %}
+                        <span data-sort-value="2">{{ govukTag({ text: "At risk", classes: "govuk-tag--yellow" }) }}</span>
+                      {% elif org.worstStatus == 'green' %}
+                        <span data-sort-value="3">{{ govukTag({ text: "On track", classes: "govuk-tag--green" }) }}</span>
+                      {% endif %}
+                    {% endset %}
+
+                    {% set trackingRows = (trackingRows.push([
+                      { html: orgHtml },
+                      { html: ragHtml },
+                      { text: org.aggregatedPercent + "% acquired", attributes: { "data-sort-value": org.aggregatedPercent } }
+                    ]), trackingRows) %}
+                  {% endfor %}
+
+                  {{ govukTable({
+                    caption: "Obligation tracking",
+                    captionClasses: "govuk-table__caption--m govuk-visually-hidden",
+                    firstCellIsHeader: false,
+                    attributes: {
+                      "data-module": "moj-sortable-table"
+                    },
+                    head: [
+                      {
+                        text: "Organisation",
+                        attributes: { "aria-sort": "ascending" }
+                      },
+                      {
+                        text: "Obligation status",
+                        attributes: { "aria-sort": "none" }
+                      },
+                      {
+                        text: "Progress",
+                        attributes: { "aria-sort": "none", "data-type": "numeric" }
+                      }
+                    ],
+                    rows: trackingRows
+                  }) }}
+
+                  {% if pagination and totalPages > 1 %}
+                    {{ govukPagination(pagination) }}
+                  {% endif %}
+
+                {% else %}
+                  {% if hasFilters %}
+                    <p class="govuk-body">No organisations match your filters.</p>
+                    <p class="govuk-body">
+                      <a href="/{{ version }}/certificates-of-compliance/certificates-of-compliance-clear?tab=tracking" class="govuk-link">Clear filters</a> to see all organisations.
+                    </p>
+                  {% else %}
+                    <p class="govuk-body">There are no organisations to track.</p>
+                  {% endif %}
+                {% endif %}
+              {% endif %}
+
+            </div>
+          </div>
+
+        </div>
+
+        {# ============================================
+           COMPLETED TAB PANEL
+           ============================================ #}
+        <div class="govuk-tabs__panel{{ ' govuk-tabs__panel--hidden' if activeTab != 'completed' }}" id="completed">
+
+          <div class="govuk-grid-row">
+            <div class="govuk-grid-column-one-third">
+              {% include version ~ "/includes/certificates-of-compliance/filter-completed.njk" %}
+            </div>
+
+            <div class="govuk-grid-column-two-thirds">
+
+              {% if activeTab == 'completed' %}
+                {% if tabData and tabData.length > 0 %}
+
+                  {% if hasFilters %}
+                    <p class="govuk-body govuk-!-margin-bottom-4">Showing {{ tabData.length }} of {{ totalItems }} completed review{{ "s" if totalItems != 1 }}</p>
+                  {% else %}
+                    <p class="govuk-body govuk-!-margin-bottom-4">Showing {{ totalItems }} completed review{{ "s" if totalItems != 1 }}</p>
+                  {% endif %}
+
+                  {# Build completed table rows #}
+                  {% set completedRows = [] %}
+                  {% for cert in tabData %}
+
+                    {# Organisation name link #}
+                    {% set orgHtml %}
+                      <a href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                    {% endset %}
+
+                    {# Obligation status tag with sort value #}
+                    {% set obligationHtml %}
+                      {% if cert.obligationStatus == 'not-met' %}
+                        <span data-sort-value="1">{{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}</span>
+                      {% elif cert.obligationStatus == 'partial' %}
+                        <span data-sort-value="2">{{ govukTag({ text: "Partial", classes: "govuk-tag--yellow" }) }}</span>
+                      {% elif cert.obligationStatus == 'met' %}
+                        <span data-sort-value="3">{{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}</span>
+                      {% endif %}
+                    {% endset %}
+
+                    {# Review outcome tag #}
+                    {% set outcomeHtml %}
+                      {% if cert.reviewOutcome == 'Approved' %}
+                        {{ govukTag({ text: "Approved", classes: "govuk-tag--green" }) }}
+                      {% elif cert.reviewOutcome == 'Queried' %}
+                        {{ govukTag({ text: "Queried", classes: "govuk-tag--purple" }) }}
+                      {% elif cert.reviewOutcome == 'Cancelled' %}
+                        {{ govukTag({ text: "Cancelled", classes: "govuk-tag--red" }) }}
+                      {% endif %}
+                    {% endset %}
+
+                    {% set completedRows = (completedRows.push([
+                      { html: orgHtml },
+                      { html: obligationHtml },
+                      { text: cert.materialsSummary },
+                      { text: cert.submissionDate },
+                      { html: outcomeHtml }
+                    ]), completedRows) %}
+                  {% endfor %}
+
+                  {{ govukTable({
+                    caption: "Completed reviews",
+                    captionClasses: "govuk-table__caption--m govuk-visually-hidden",
+                    firstCellIsHeader: false,
+                    attributes: {
+                      "data-module": "moj-sortable-table"
+                    },
+                    head: [
+                      {
+                        text: "Organisation",
+                        attributes: { "aria-sort": "ascending" }
+                      },
+                      {
+                        text: "Obligation status",
+                        attributes: { "aria-sort": "none" }
+                      },
+                      {
+                        text: "Materials",
+                        attributes: { "aria-sort": "none" }
+                      },
+                      {
+                        text: "Submitted",
+                        attributes: { "aria-sort": "none", "data-type": "date" }
+                      },
+                      {
+                        text: "Outcome",
+                        attributes: { "aria-sort": "none" }
+                      }
+                    ],
+                    rows: completedRows
+                  }) }}
+
+                  {% if pagination and totalPages > 1 %}
+                    {{ govukPagination(pagination) }}
+                  {% endif %}
+
+                {% else %}
+                  {% if hasFilters %}
+                    <p class="govuk-body">No completed reviews match your filters.</p>
+                    <p class="govuk-body">
+                      <a href="/{{ version }}/certificates-of-compliance/certificates-of-compliance-clear?tab=completed" class="govuk-link">Clear filters</a> to see all completed reviews.
+                    </p>
+                  {% else %}
+                    <p class="govuk-body">No completed reviews found.</p>
+                  {% endif %}
+                {% endif %}
+              {% endif %}
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+{% endblock %}
