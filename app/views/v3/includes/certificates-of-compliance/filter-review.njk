@@ -97,6 +97,35 @@
           ]
         }) }}
 
+        {# Build assigned-to checkbox items dynamically from regulators list #}
+        {% set assignedToItems = [] %}
+        {% for reg in regulators %}
+          {% set assignedToItems = (assignedToItems.push({
+            id: "coc-assigned-to-" + reg.id,
+            value: reg.id,
+            text: reg.name,
+            checked: checked("coc-assigned-to", reg.id)
+          }), assignedToItems) %}
+        {% endfor %}
+        {% set assignedToItems = (assignedToItems.push({
+          id: "coc-assigned-to-unassigned",
+          value: "unassigned",
+          text: "Unassigned",
+          checked: checked("coc-assigned-to", "unassigned")
+        }), assignedToItems) %}
+
+        {{ govukCheckboxes({
+          name: "coc-assigned-to",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Assigned to",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: assignedToItems
+        }) }}
+
         <div class="govuk-button-group govuk-!-margin-bottom-0">
           {{ govukButton({
             text: "Apply filters"

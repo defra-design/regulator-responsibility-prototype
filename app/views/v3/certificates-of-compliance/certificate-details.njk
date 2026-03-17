@@ -114,6 +114,18 @@
         value: { html: reviewTagHtml }
       }), headerRows) %}
 
+      {% set assignedValueHtml %}
+        {% if assignedToName %}
+          {{ assignedToName }}
+        {% else %}
+          <span style="color: #b1b4b6">Unassigned</span>
+        {% endif %}
+      {% endset %}
+      {% set headerRows = (headerRows.push({
+        key: { text: "Assigned to" },
+        value: { html: assignedValueHtml }
+      }), headerRows) %}
+
       {{ govukSummaryList({
         rows: headerRows
       }) }}
