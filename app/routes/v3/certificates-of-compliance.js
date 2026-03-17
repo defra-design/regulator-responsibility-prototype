@@ -13,6 +13,7 @@ const { getVersion } = require('../../utils/route-utils')
 const certificatesData = require('../../data/certificates.json')
 const prnData = require('../../data/prn-obligations.json')
 const slaConfig = require('../../data/sla-config.json')
+var teamConfig = require('../../data/team-config.json')
 const { getObligationStatus, isAutoApproveCandidate, getMaterialBreakdown, needsAttention } = require('../../lib/coc-utils')
 const { getOrgObligations, getObligationSummary } = require('../../lib/prn-obligations')
 const { buildPagination } = require('../../lib/registration-filtering')
@@ -272,6 +273,33 @@ function formatOfficerName (chName) {
 }
 
 // ============================================
+// HELPER: Get all regulators from team config
+// ============================================
+
+/**
+ * Extract all unique team members from team-config.json as regulators.
+ *
+ * @returns {Array} Array of { name, id } objects
+ */
+function getAllRegulators () {
+  var regulators = []
+  var seen = {}
+  for (var teamKey in teamConfig.teams) {
+    var team = teamConfig.teams[teamKey]
+    for (var roleKey in team.members) {
+      var members = team.members[roleKey]
+      for (var i = 0; i < members.length; i++) {
+        if (!seen[members[i].id]) {
+          regulators.push({ name: members[i].name, id: members[i].id })
+          seen[members[i].id] = true
+        }
+      }
+    }
+  }
+  return regulators
+}
+
+// ============================================
 // ROUTE REGISTRATION
 // ============================================
 
@@ -310,12 +338,44 @@ function registerCocRoutes (router) {
       let totalItems = 0
       let behindCount = 0
 
+      var justAssigned = null
+      var regulators = getAllRegulators()
+
       if (activeTab === 'review') {
         // Review tab: submitted + pending certificates
-        const reviewCerts = getReviewCertificates(allCerts, sessionOverrides, scenarioActive)
+        var reviewCerts = getReviewCertificates(allCerts, sessionOverrides, scenarioActive)
+
+        // Seed allocations on first visit
+        if (req.session.data['v3-coc-allocations'] === undefined) {
+          var allocations = {}
+          var seedCount = Math.min(6, reviewCerts.length)
+          for (var si = 0; si < seedCount; si++) {
+            allocations[reviewCerts[si].orgId] = regulators[si % 3].id
+          }
+          req.session.data['v3-coc-allocations'] = allocations
+        }
+
+        // Enrich review certs with allocation data (before filtering)
+        var currentAllocations = req.session.data['v3-coc-allocations'] || {}
+        var regMap = {}
+        regulators.forEach(function (r) { regMap[r.id] = r.name })
+        reviewCerts = reviewCerts.map(function (cert) {
+          var regId = currentAllocations[cert.orgId]
+          return Object.assign({}, cert, {
+            assignedTo: regId ? (regMap[regId] || null) : null,
+            assignedToId: regId || null
+          })
+        })
+
         const filterValues = getCocReviewFilterValues(req.session.data || {})
         tabData = filterCocReviewCertificates(reviewCerts, filterValues)
         hasFilters = hasActiveCocReviewFilters(filterValues)
+
+        // Check for assignment success banner
+        justAssigned = req.session.data['coc-just-assigned']
+        if (justAssigned) {
+          delete req.session.data['coc-just-assigned']
+        }
       } else if (activeTab === 'tracking') {
         // Tracking tab: all orgs from certificates.json merged with PRN obligations
         const allOrgs = getTrackingData(new Date())
@@ -352,7 +412,9 @@ function registerCocRoutes (router) {
         totalItems: totalItems,
         behindCount: behindCount,
         nonSubmissionCount: behindCount,
-        scenarioActive: scenarioActive
+        scenarioActive: scenarioActive,
+        regulators: regulators,
+        justAssigned: justAssigned
       })
     } catch (error) {
       console.error('Error in certificates-of-compliance route:', error)
@@ -367,6 +429,42 @@ function registerCocRoutes (router) {
   router.post(basePath, function (req, res) {
     const tab = req.query.tab || req.body.tab || 'review'
     res.redirect(basePath + '?tab=' + tab)
+  })
+
+  // ============================================
+  // POST: Assign certificates to regulator
+  // ============================================
+  router.post('/certificates-of-compliance/assign-certificates', function (req, res) {
+    var selectedOrgIds = req.body['selected-certificates']
+    if (!selectedOrgIds) selectedOrgIds = []
+    if (typeof selectedOrgIds === 'string') selectedOrgIds = [selectedOrgIds]
+    var assignTo = req.body['coc-assign-to']
+
+    if (selectedOrgIds.length === 0 || !assignTo) {
+      return res.redirect(basePath + '?tab=review')
+    }
+
+    if (!req.session.data['v3-coc-allocations']) {
+      req.session.data['v3-coc-allocations'] = {}
+    }
+    selectedOrgIds.forEach(function (orgId) {
+      req.session.data['v3-coc-allocations'][orgId] = assignTo
+    })
+
+    var regulators = getAllRegulators()
+    var reg = regulators.find(function (r) { return r.id === assignTo })
+    var name = reg ? reg.name : assignTo
+
+    req.session.data['coc-just-assigned'] = {
+      count: selectedOrgIds.length,
+      regulatorName: name
+    }
+
+    // Clear form data from session to prevent stale selections
+    delete req.session.data['coc-assign-to']
+    delete req.session.data['selected-certificates']
+
+    res.redirect(basePath + '?tab=review')
   })
 
   // ============================================
@@ -408,6 +506,13 @@ function registerCocRoutes (router) {
       if (actionData) {
         cert = Object.assign({}, cert, { reviewStatus: actionData.reviewStatus })
       }
+
+      // Allocation lookup for assignee
+      var detailAllocations = req.session.data['v3-coc-allocations'] || {}
+      var detailRegulators = getAllRegulators()
+      var detailRegMap = {}
+      detailRegulators.forEach(function (r) { detailRegMap[r.id] = r.name })
+      var assignedToName = detailAllocations[orgId] ? (detailRegMap[detailAllocations[orgId]] || null) : null
 
       // Material breakdown and obligation status
       var breakdown = getMaterialBreakdown(cert.materials)
@@ -527,7 +632,8 @@ function registerCocRoutes (router) {
         showContactBanner: showContactBanner,
         actionData: actionData,
         activityLog: (req.session.data['coc-activity-log'] || {})[orgId] || [],
-        scenarioActive: req.session.data['coc-scenario-late'] || false
+        scenarioActive: req.session.data['coc-scenario-late'] || false,
+        assignedToName: assignedToName
       })
     } catch (error) {
       console.error('Error in certificate-details route:', error)
