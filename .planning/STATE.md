@@ -98,6 +98,8 @@ Recent decisions affecting current work:
 1. Explore organisation-level allocation model (ui)
 2. Improve task grouping and priority visual design in org submissions view (ui)
 3. Redesign index page with journey-based navigation and experiment labelling (ui)
+4. Add organisation comments and progress tracking for CoC workflow (ui)
+5. Add email organisation flow for obligations guidance and reminders (ui)
 
 ### Blockers/Concerns
 
