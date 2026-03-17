@@ -49,9 +49,25 @@ const version = 'v3'
  * @param {object} allCerts - Certificates keyed by orgId from certificates.json
  * @returns {Array} Enriched certificate array, auto-approve first
  */
-function getReviewCertificates (allCerts, sessionOverrides) {
+function getReviewCertificates (allCerts, sessionOverrides, scenarioActive) {
   var overrides = sessionOverrides || {}
-  const certs = Object.values(allCerts)
+  var certs = Object.values(allCerts)
+
+  // Scenario mode: convert up to 2 "Not submitted" certs to "Late"
+  if (scenarioActive) {
+    var notSubmitted = certs.filter(c => c.submissionStatus === 'Not submitted')
+    var lateConverts = []
+    for (var i = 0; i < Math.min(2, notSubmitted.length); i++) {
+      lateConverts.push(Object.assign({}, notSubmitted[i], {
+        submissionStatus: 'Late',
+        submissionDate: '3 February 2026'
+      }))
+    }
+    certs = certs.map(function (c) {
+      var replaced = lateConverts.find(function (ns) { return ns.orgId === c.orgId })
+      return replaced || c
+    })
+  }
 
   // Only submitted/late certs that are still pending review
   // Exclude certs that have been actioned in session
@@ -78,10 +94,15 @@ function getReviewCertificates (allCerts, sessionOverrides) {
     })
   })
 
-  // Sort: auto-approve candidates first, then by submission date
+  // Sort: auto-approve first, late last
   enriched.sort((a, b) => {
+    // Tier 1: auto-approve first
     if (a.isAutoApprove && !b.isAutoApprove) return -1
     if (!a.isAutoApprove && b.isAutoApprove) return 1
+    // Tier 2: late submissions last
+    var aLate = a.submissionStatus === 'Late' ? 1 : 0
+    var bLate = b.submissionStatus === 'Late' ? 1 : 0
+    if (aLate !== bLate) return aLate - bLate
     return 0
   })
 
@@ -271,6 +292,16 @@ function registerCocRoutes (router) {
   router.get(basePath, function (req, res) {
     try {
       const activeTab = req.query.tab || 'review'
+
+      // Scenario mode toggle
+      if (req.query.scenario === 'late-submissions') {
+        req.session.data['coc-scenario-late'] = true
+      }
+      if (req.query.scenario === 'clear') {
+        delete req.session.data['coc-scenario-late']
+      }
+      var scenarioActive = req.session.data['coc-scenario-late'] || false
+
       const allCerts = certificatesData.certificates || {}
       var sessionOverrides = req.session.data['coc-status-overrides'] || {}
 
@@ -281,7 +312,7 @@ function registerCocRoutes (router) {
 
       if (activeTab === 'review') {
         // Review tab: submitted + pending certificates
-        const reviewCerts = getReviewCertificates(allCerts, sessionOverrides)
+        const reviewCerts = getReviewCertificates(allCerts, sessionOverrides, scenarioActive)
         const filterValues = getCocReviewFilterValues(req.session.data || {})
         tabData = filterCocReviewCertificates(reviewCerts, filterValues)
         hasFilters = hasActiveCocReviewFilters(filterValues)
@@ -320,7 +351,8 @@ function registerCocRoutes (router) {
         totalPages: totalPages,
         totalItems: totalItems,
         behindCount: behindCount,
-        nonSubmissionCount: behindCount
+        nonSubmissionCount: behindCount,
+        scenarioActive: scenarioActive
       })
     } catch (error) {
       console.error('Error in certificates-of-compliance route:', error)

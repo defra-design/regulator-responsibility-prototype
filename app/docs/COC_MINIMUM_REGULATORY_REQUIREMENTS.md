@@ -118,6 +118,23 @@ The CoC regulator can trust that PRNs in the system are valid because the accred
 
 ---
 
+## Gaps against the product definition
+
+The following requirements appear in the [product definition for certificates and statements of compliance](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators) but are not covered in this minimum regulatory requirements document. Most are operational or UX requirements needed to deliver a working service, rather than statutory obligations.
+
+| Product definition requirement | In this doc? | Notes |
+|---|---|---|
+| Obligation progress monitoring throughout the year | No | Regulators need to view progress before the CoC is submitted — chasing starts from December |
+| Contact details on certificate | No | Product doc requires contact details for follow-up; arguably implied by Reg 41(4) |
+| Notifications (pending, accepted, rejected, cancelled) | No | Four notification types required in the product definition's minimum legal service scope |
+| Combined list view with sort/filter | No | Portfolio-level view of all submissions with met/not met sorting |
+| Reporting and data extraction (Power BI) | No | Replaces the NPWD Excel extract used for chasing |
+| Auditing requirements | No | Flagged as a requirement in the product definition but not yet detailed |
+| Year rollover and historical access | No | Each compliance year needs its own checker; previous years must be archived |
+| Compliance scheme member-level obligations | No | Schemes must demonstrate POM submitted for each member and obligations met collectively |
+
+---
+
 ## Sources
 
 - [The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024 (SI 2024/1332)](https://www.legislation.gov.uk/uksi/2024/1332/contents/made?view=plain)
