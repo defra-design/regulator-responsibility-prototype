@@ -77,6 +77,32 @@ In practice, enforcement has historically focused on unmet obligations (the fina
 
 ---
 
+## 7. PRN validity — what regulators do and do not need to verify
+
+A common question is whether regulators need to independently verify that each PRN or PERN a producer has acquired is genuine and correctly issued. The short answer is **no** — PRN validity is controlled upstream, not at the certificate of compliance stage.
+
+### What the CoC regulator checks
+
+When reviewing a certificate, the regulator performs a **numerical comparison**: do the PRNs and PERNs acquired by the producer match the calculated obligation per material? This is a quantitative check — tonnes acquired versus tonnes required — not a validity audit of each individual note.
+
+The regulations ([Regulation 41](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made?view=plain)) require the producer to submit a certificate stating whether they have met their obligations. The review methodology is left to the appropriate agency. The [EA monitoring plan](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024) describes an "intelligence-led, risk-based approach" — not every certificate receives the same level of scrutiny. Higher-risk producers (larger obligations, history of issues, data anomalies) receive deeper review. But this is operational policy, not a statutory requirement on the CoC process itself.
+
+### PRN validity is guaranteed by the accreditation system
+
+The regulations place the burden of PRN integrity on the **reprocessor and exporter accreditation regime** ([Part 6, Chapter 3](https://www.legislation.gov.uk/uksi/2024/1332/part/6/chapter/3/made?view=plain)), which operates separately from the CoC process:
+
+- **Only accredited reprocessors and exporters can issue PRNs and PERNs** — issuing without accreditation is an offence ([Regulation 92](https://www.legislation.gov.uk/uksi/2024/1332/regulation/92/made?view=plain))
+- **Accreditation requires a sampling and inspection plan** ([Regulation 96](https://www.legislation.gov.uk/uksi/2024/1332/regulation/96/made?view=plain)) demonstrating that evidence is only issued on eligible packaging waste
+- **Accreditation can be suspended or cancelled** for overissuing evidence, issuing on ineligible material, or failing to comply with sampling and inspection requirements ([GOV.UK reprocessor and exporter guidance](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024))
+- **Incorrectly issued PRNs must be cancelled** — if an operator, consultant, or regulator identifies PRNs or PERNs not correctly issued, they must be cancelled or discounted
+- **PRNs are year-matched** ([Regulation 40(3)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made?view=plain)) — a PRN can only be used for the year the waste was received for recycling, with a December crossover exception allowing notes issued in December to count for that year or the following year
+
+### What this means in practice
+
+The CoC regulator can trust that PRNs in the system are valid because the accreditation regime prevents invalid ones from being issued in the first place. The regulator's job at CoC stage is to confirm that the **quantity** of PRNs and PERNs acquired meets the **calculated obligation per material** — not to audit the legitimacy of each note. If a PRN validity issue is discovered separately (e.g., through a reprocessor audit), it would be handled through the accreditation enforcement route, which may then cascade into a reassessment of affected producers' compliance.
+
+---
+
 ## Summary
 
 | Requirement | Regulation |
@@ -88,6 +114,7 @@ In practice, enforcement has historically focused on unmet obligations (the fina
 | Track procedural and substantive compliance separately | [Reg 41](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made?view=plain), [Reg 43(3)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/43/made?view=plain) |
 | Publish compliance status on the public register | [Schedule 14, para 3d and 4b(ii)](https://www.legislation.gov.uk/uksi/2024/1332/schedule/14/made?view=plain) |
 | Enforce non-submission | [Part 10](https://www.legislation.gov.uk/uksi/2024/1332/part/10/made?view=plain) |
+| PRN validity — numerical check only, not individual note audit | [Reg 40(3)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made?view=plain), [Reg 92](https://www.legislation.gov.uk/uksi/2024/1332/regulation/92/made?view=plain) |
 
 ---
 
