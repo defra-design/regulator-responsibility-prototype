@@ -62,17 +62,15 @@ GOV.UK Frontend typography via utility classes and macros. No custom font sizes.
 | Role | GOV.UK Class | Size | Weight | Line Height |
 |------|-------------|------|--------|-------------|
 | Page heading (h1) | `govuk-heading-xl` | 48px (desktop) / 32px (mobile) | 700 (bold) | 1.04 |
-| Caption | `govuk-caption-l` | 24px | 400 (regular) | 1.25 |
-| Section heading (h2) | `govuk-heading-m` | 24px (desktop) / 20px (mobile) | 700 (bold) | 1.25 |
-| Body text | `govuk-body` | 19px | 400 (regular) | 1.32 |
-| Table cells | 1rem (16px) | 400 (regular) | 1.25 |
-| Summary list keys | `govuk-body` | 19px | 700 (bold) | 1.32 |
-| Tag text | (govukTag default) | 14px | 700 (bold) | 1 |
+| Caption / Section heading (h2) | `govuk-caption-l` / `govuk-heading-m` | 24px (desktop) / 20px (mobile) | 400 (regular) / 700 (bold) | 1.25 |
+| Body text / Summary list keys | `govuk-body` | 19px | 400 (regular) / 700 (bold) | 1.32 |
+| Table cells | 1rem (16px) | 16px | 400 (regular) | 1.25 |
 
 **Phase-specific rules:**
 - Table cell override to 16px (1rem) is already established in `_v3.scss` line 3-5 and applies to all v3 tables
 - Material table numeric columns use `format: "numeric"` for right-alignment
 - Section headings use `govuk-heading-m` (not `govuk-heading-l`) to maintain hierarchy under the xl page heading
+- Tag text (14px) is a GOV.UK component default rendered by `govukTag` — it is not a declared size in this contract
 
 Source: _v3.scss, org-registration-details.njk established patterns.
 
