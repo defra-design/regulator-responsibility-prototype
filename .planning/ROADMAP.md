@@ -5,7 +5,7 @@
 - ✅ **v1.0 Case Management Dashboard** - Phases 1-6, 10 (shipped 2026-02-25)
 - ✅ **v1.1 Companies House Validation** - Phases 7-9 (shipped 2026-03-01)
 - ✅ **v1.2 PRN Obligation Tracking** - Phases 11-14 (shipped 2026-03-16)
-- 📋 **v2.0 Certificate of Compliance** - Phases 15-20 (planned)
+- 📋 **v2.0 Certificate of Compliance** - Phases 15-21 (planned)
 
 ## Phases
 
@@ -318,10 +318,23 @@ Plans:
   2. Assigned certificates show their assignee on the list page and detail page
 **Plans**: TBD
 
+### Phase 21: Organisation Notes and Email
+**Goal**: Regulators can track progress on organisations through notes and send templated emails for guidance, reminders, and queries — building an activity timeline per organisation
+**Depends on**: Phase 17
+**Requirements**: COC-NOTE-01, COC-NOTE-02, COC-NOTE-03, COC-EMAIL-01, COC-EMAIL-02, COC-EMAIL-03, COC-EMAIL-04
+**Success Criteria** (what must be TRUE):
+  1. Regulator can add a typed note (conversation, query, decision, reminder sent) to an organisation from the certificate detail page
+  2. Notes display as a reverse-chronological timeline on the detail page with date, author, type, and content
+  3. Seed note data exists so the prototype looks realistic without manual entry
+  4. Regulator can initiate an "email organisation" flow from the detail page, choosing from templates (guidance, reminder, query, warning) with editable content
+  5. Email flow includes a check/confirm step before "sending", with success banner on return
+  6. Sent emails appear as entries on the organisation activity timeline alongside notes
+**Plans**: TBD
+
 ## Progress
 
 **Execution Order:**
-- v2.0: 15 → 16 → 17 → 18 → 20 (Phase 19 depends on 16 only, can run after 16 completes)
+- v2.0: 15 → 16 → 17 → 18 → 20 (Phase 19 depends on 16 only, can run after 16 completes; Phase 21 depends on 17, can run after 17 completes)
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
@@ -345,3 +358,4 @@ Plans:
 | 18. Certificate Actions | v2.0 | 0/TBD | Not started | - |
 | 19. Non-submission, Outreach, and In-year Tracking | v2.0 | 0/TBD | Not started | - |
 | 20. Simple Allocation | v2.0 | 0/TBD | Not started | - |
+| 21. Organisation Notes and Email | v2.0 | 0/TBD | Not started | - |

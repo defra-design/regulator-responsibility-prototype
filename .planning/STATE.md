@@ -7,7 +7,7 @@ stopped_at: Phase 16 context gathered
 last_updated: "2026-03-17T08:27:25.719Z"
 last_activity: 2026-03-16 — Completed 15-02 coc-utils obligation calculator
 progress:
-  total_phases: 20
+  total_phases: 21
   completed_phases: 15
   total_plans: 31
   completed_plans: 31
@@ -91,7 +91,7 @@ Recent decisions affecting current work:
 - v1.0: 6 phases (Foundation, Dashboard, Org View, Task Actions, Allocation, RBAC) — all complete
 - v1.1: 4 phases (API Client, Validation Logic, Route Integration + UI, Integration Fixes) — all complete
 - v1.2: 4 phases (Data Foundation, Pipeline + Dashboard, Org Obligations, Chase Actions) — all complete
-- v2.0: 5 phases (Data Foundation + v3 Scaffold, Portfolio Dashboard, Review Page, Actions, Non-submission)
+- v2.0: 6 phases (Data Foundation + v3 Scaffold, Portfolio Dashboard, Review Page, Actions, Non-submission, Notes + Email)
 
 ### Pending Todos
 

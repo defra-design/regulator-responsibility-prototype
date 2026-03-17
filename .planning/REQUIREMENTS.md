@@ -157,6 +157,16 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 - [ ] **COC-ALLOC-01**: MOJ multi-select pattern for selecting and assigning one or more certificates to a regulator from the list page
 - [ ] **COC-ALLOC-02**: Assigned certificates show their assignee on the list page and detail page
 
+### CoC Organisation Notes and Email
+
+- [ ] **COC-NOTE-01**: Regulator can add a note to an organisation from the certificate detail page, with subject, body, and note type (conversation, query, decision, reminder sent)
+- [ ] **COC-NOTE-02**: Notes display as a timeline on the organisation/certificate detail page, showing date, author, type, and content in reverse chronological order
+- [ ] **COC-NOTE-03**: Seed notes data exists in `notes.json` or `certificates.json` to make the prototype look realistic without needing to add notes manually
+- [ ] **COC-EMAIL-01**: Regulator can initiate an "email organisation" flow from the certificate detail page, selecting from email templates (guidance, reminder, query, warning)
+- [ ] **COC-EMAIL-02**: Email composition page shows pre-populated recipient, template content with free-text editing, and a check/confirm step before "sending"
+- [ ] **COC-EMAIL-03**: Sent emails are recorded as activity entries on the organisation timeline alongside notes, showing date, template type, and content summary
+- [ ] **COC-EMAIL-04**: Success banner shown on return to detail page after sending an email
+
 ## Future Requirements
 
 Deferred to future release. Tracked but not in current roadmap.
@@ -349,13 +359,20 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COC-TRACK-02 | Phase 19 | Pending |
 | COC-ALLOC-01 | Phase 20 | Pending |
 | COC-ALLOC-02 | Phase 20 | Pending |
+| COC-NOTE-01 | Phase 21 | Pending |
+| COC-NOTE-02 | Phase 21 | Pending |
+| COC-NOTE-03 | Phase 21 | Pending |
+| COC-EMAIL-01 | Phase 21 | Pending |
+| COC-EMAIL-02 | Phase 21 | Pending |
+| COC-EMAIL-03 | Phase 21 | Pending |
+| COC-EMAIL-04 | Phase 21 | Pending |
 
 **Coverage:**
 - v1.0 requirements: 26 total (all complete)
 - v1.1 requirements: 15 total (all complete)
 - v1.2 requirements: 14 total (all complete)
-- v2.0 requirements: 32 total
-- Mapped to phases: 32/32
+- v2.0 requirements: 39 total
+- Mapped to phases: 39/39
 - Unmapped: 0
 
 ---
