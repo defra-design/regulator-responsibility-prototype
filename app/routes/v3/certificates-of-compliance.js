@@ -502,6 +502,10 @@ function registerCocRoutes (router) {
       var showQueryBanner = req.session.data['coc-just-queried'] === orgId
       var showCancelBanner = req.session.data['coc-just-cancelled'] === orgId
 
+      // Contact banner
+      var showContactBanner = req.session.data['coc-just-contacted'] === orgId
+      if (showContactBanner) delete req.session.data['coc-just-contacted']
+
       // Clear flags after reading
       if (showApprovalBanner) delete req.session.data['coc-just-approved']
       if (showQueryBanner) delete req.session.data['coc-just-queried']
@@ -520,7 +524,10 @@ function registerCocRoutes (router) {
         showApprovalBanner: showApprovalBanner,
         showQueryBanner: showQueryBanner,
         showCancelBanner: showCancelBanner,
-        actionData: actionData
+        showContactBanner: showContactBanner,
+        actionData: actionData,
+        activityLog: (req.session.data['coc-activity-log'] || {})[orgId] || [],
+        scenarioActive: req.session.data['coc-scenario-late'] || false
       })
     } catch (error) {
       console.error('Error in certificate-details route:', error)
@@ -560,6 +567,19 @@ function registerCocRoutes (router) {
       reviewStatus: 'Approved',
       actionDate: '17 March 2026'
     }
+
+    // Append to activity log
+    var log = req.session.data['coc-activity-log'] || {}
+    if (!log[orgId]) log[orgId] = []
+    var currentUser = req.session.data['currentUser']
+    log[orgId].push({
+      date: '17 March 2026',
+      user: (currentUser && currentUser.name) || 'Current user',
+      type: 'Approved',
+      note: 'Certificate approved.'
+    })
+    req.session.data['coc-activity-log'] = log
+
     res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId)
   })
 
@@ -623,6 +643,21 @@ function registerCocRoutes (router) {
       queriedMaterials: queriedMaterials,
       queriedMaterialLabels: queriedMaterialLabels
     }
+
+    // Append to activity log
+    var log = req.session.data['coc-activity-log'] || {}
+    if (!log[orgId]) log[orgId] = []
+    var currentUser = req.session.data['currentUser']
+    log[orgId].push({
+      date: '17 March 2026',
+      user: (currentUser && currentUser.name) || 'Current user',
+      type: 'Queried',
+      note: reason,
+      queriedMaterials: queriedMaterials,
+      queriedMaterialLabels: queriedMaterialLabels
+    })
+    req.session.data['coc-activity-log'] = log
+
     res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId)
   })
 
@@ -662,6 +697,85 @@ function registerCocRoutes (router) {
       reason: reason,
       resubmissionRequested: resubmission
     }
+
+    // Append to activity log
+    var log = req.session.data['coc-activity-log'] || {}
+    if (!log[orgId]) log[orgId] = []
+    var currentUser = req.session.data['currentUser']
+    log[orgId].push({
+      date: '17 March 2026',
+      user: (currentUser && currentUser.name) || 'Current user',
+      type: 'Cancelled',
+      note: reason,
+      resubmissionRequested: resubmission
+    })
+    req.session.data['coc-activity-log'] = log
+
+    res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId)
+  })
+
+  // ============================================
+  // GET: Contact producer form
+  // ============================================
+  var contactPath = '/certificates-of-compliance/contact-producer'
+  router.get(contactPath, function (req, res) {
+    var orgId = req.query.orgId
+    var allCerts = certificatesData.certificates || {}
+    var cert = allCerts[orgId]
+    if (!cert) {
+      return res.redirect(basePath)
+    }
+    res.render(version + '/certificates-of-compliance/contact-producer', {
+      version: version,
+      cert: cert,
+      orgId: orgId
+    })
+  })
+
+  // ============================================
+  // POST: Record contact
+  // ============================================
+  router.post(contactPath, function (req, res) {
+    var orgId = req.body.orgId
+    var method = req.body['contact-method']
+    var notes = req.body['contact-notes']
+
+    // Validate required fields
+    var errors = {}
+    if (!method) errors['contact-method'] = 'Select how you contacted the producer'
+    if (!notes || notes.trim() === '') errors['contact-notes'] = 'Enter details of the contact'
+
+    if (Object.keys(errors).length > 0) {
+      var allCerts = certificatesData.certificates || {}
+      var cert = allCerts[orgId]
+      return res.render(version + '/certificates-of-compliance/contact-producer', {
+        version: version,
+        cert: cert || {},
+        orgId: orgId,
+        errors: errors
+      })
+    }
+
+    // Append to activity log
+    var log = req.session.data['coc-activity-log'] || {}
+    if (!log[orgId]) log[orgId] = []
+    var currentUser = req.session.data['currentUser']
+    log[orgId].push({
+      date: '17 March 2026',
+      user: (currentUser && currentUser.name) || 'Current user',
+      type: 'Contact',
+      method: method,
+      note: notes
+    })
+    req.session.data['coc-activity-log'] = log
+
+    // Banner flag
+    req.session.data['coc-just-contacted'] = orgId
+
+    // Clear form data from session
+    delete req.session.data['contact-method']
+    delete req.session.data['contact-notes']
+
     res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId)
   })
 }
