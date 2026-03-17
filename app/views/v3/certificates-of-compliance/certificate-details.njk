@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "javascript:window.history.back()"
+    href: "/" + version + "/certificates-of-compliance/certificates-of-compliance"
   }) }}
 {% endblock %}
 
@@ -22,7 +22,7 @@
         {{ govukNotificationBanner({
           type: "success",
           titleText: "Success",
-          text: "Certificate approved for " + cert.orgName
+          text: "Certificate approved for " + cert.orgName + ". The organisation has been notified by email."
         }) }}
       {% endif %}
 
@@ -30,7 +30,7 @@
         {{ govukNotificationBanner({
           type: "success",
           titleText: "Success",
-          text: "Query sent for " + cert.orgName
+          text: "Query sent for " + cert.orgName + ". The organisation has been notified by email."
         }) }}
       {% endif %}
 
@@ -38,7 +38,7 @@
         {{ govukNotificationBanner({
           type: "success",
           titleText: "Success",
-          text: "Certificate cancelled for " + cert.orgName
+          text: "Certificate cancelled for " + cert.orgName + ". The organisation has been notified by email."
         }) }}
       {% endif %}
 
@@ -99,6 +99,87 @@
       {{ govukSummaryList({
         rows: headerRows
       }) }}
+
+      {# ============================================
+         Action buttons
+         ============================================ #}
+      {% if cert.reviewStatus == 'Pending' %}
+        <div class="govuk-button-group govuk-!-margin-bottom-6">
+          {{ govukButton({
+            text: "Approve",
+            href: "/" + version + "/certificates-of-compliance/approve-certificate?orgId=" + cert.orgId
+          }) }}
+          {{ govukButton({
+            text: "Query",
+            href: "/" + version + "/certificates-of-compliance/query-certificate?orgId=" + cert.orgId,
+            classes: "govuk-button--secondary"
+          }) }}
+          {{ govukButton({
+            text: "Cancel",
+            href: "/" + version + "/certificates-of-compliance/cancel-certificate?orgId=" + cert.orgId,
+            classes: "govuk-button--warning"
+          }) }}
+        </div>
+      {% elif cert.reviewStatus == 'Queried' %}
+        <div class="govuk-button-group govuk-!-margin-bottom-6">
+          {{ govukButton({
+            text: "Approve",
+            href: "/" + version + "/certificates-of-compliance/approve-certificate?orgId=" + cert.orgId
+          }) }}
+          {{ govukButton({
+            text: "Cancel",
+            href: "/" + version + "/certificates-of-compliance/cancel-certificate?orgId=" + cert.orgId,
+            classes: "govuk-button--warning"
+          }) }}
+        </div>
+      {% endif %}
+
+      {# ============================================
+         Action details (queried/cancelled certificates)
+         ============================================ #}
+      {% if actionData and actionData.reviewStatus == 'Queried' %}
+        <div class="govuk-!-margin-bottom-6">
+          <h2 class="govuk-heading-m">Query details</h2>
+          {{ govukSummaryList({
+            rows: [
+              {
+                key: { text: "Queried materials" },
+                value: { text: actionData.queriedMaterialLabels }
+              },
+              {
+                key: { text: "Reason" },
+                value: { text: actionData.reason }
+              },
+              {
+                key: { text: "Date queried" },
+                value: { text: actionData.actionDate }
+              }
+            ]
+          }) }}
+        </div>
+      {% elif actionData and actionData.reviewStatus == 'Cancelled' %}
+        <div class="govuk-!-margin-bottom-6">
+          <h2 class="govuk-heading-m">Cancellation details</h2>
+
+          {% set cancelRows = [] %}
+          {% set cancelRows = (cancelRows.push({
+            key: { text: "Reason" },
+            value: { text: actionData.reason }
+          }), cancelRows) %}
+          {% set cancelRows = (cancelRows.push({
+            key: { text: "Re-submission requested" },
+            value: { text: "Yes" if actionData.resubmissionRequested else "No" }
+          }), cancelRows) %}
+          {% set cancelRows = (cancelRows.push({
+            key: { text: "Date cancelled" },
+            value: { text: actionData.actionDate }
+          }), cancelRows) %}
+
+          {{ govukSummaryList({
+            rows: cancelRows
+          }) }}
+        </div>
+      {% endif %}
 
       {# ============================================
          Material obligations
