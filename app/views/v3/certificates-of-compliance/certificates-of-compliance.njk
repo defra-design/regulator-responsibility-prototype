@@ -165,9 +165,9 @@
               {% if activeTab == 'tracking' %}
                 {% if tabData and tabData.length > 0 %}
 
-                  {% if behindCount > 0 %}
+                  {% if nonSubmissionCount > 0 %}
                     <p class="govuk-body govuk-!-margin-bottom-4">
-                      <strong class="govuk-!-font-weight-bold">{{ behindCount }}</strong> organisation{{ "s" if behindCount != 1 }} behind on obligations
+                      <strong class="govuk-!-font-weight-bold">{{ nonSubmissionCount }}</strong> organisation{{ "s" if nonSubmissionCount != 1 }} have not submitted
                     </p>
                   {% endif %}
 
@@ -180,21 +180,32 @@
                       <a href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ org.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ org.orgName }}</a>
                     {% endset %}
 
-                    {# RAG status tag with sort value #}
-                    {% set ragHtml %}
-                      {% if org.worstStatus == 'red' %}
-                        <span data-sort-value="1">{{ govukTag({ text: "Behind", classes: "govuk-tag--red" }) }}</span>
-                      {% elif org.worstStatus == 'amber' %}
-                        <span data-sort-value="2">{{ govukTag({ text: "At risk", classes: "govuk-tag--yellow" }) }}</span>
-                      {% elif org.worstStatus == 'green' %}
-                        <span data-sort-value="3">{{ govukTag({ text: "On track", classes: "govuk-tag--green" }) }}</span>
+                    {# Submission status tag with sort value + needs attention #}
+                    {% set statusHtml %}
+                      {% if org.submissionStatus == 'Not submitted' %}
+                        <span data-sort-value="1">{{ govukTag({ text: "Not submitted", classes: "govuk-tag--red" }) }}</span>
+                      {% elif org.submissionStatus == 'Late' %}
+                        <span data-sort-value="2">{{ govukTag({ text: "Late", classes: "govuk-tag--orange" }) }}</span>
+                      {% elif org.submissionStatus == 'Submitted' %}
+                        <span data-sort-value="3">{{ govukTag({ text: "Submitted", classes: "govuk-tag--green" }) }}</span>
                       {% endif %}
+                      {% if org.needsAttention %}
+                        <span class="govuk-!-display-block govuk-!-margin-top-1">
+                          {{ govukTag({ text: "Needs attention", classes: "govuk-tag--yellow" }) }}
+                        </span>
+                      {% endif %}
+                    {% endset %}
+
+                    {# Contact action link #}
+                    {% set actionHtml %}
+                      <a href="/{{ version }}/certificates-of-compliance/contact-producer?orgId={{ org.orgId }}" class="govuk-link govuk-link--no-visited-state">Contact</a>
                     {% endset %}
 
                     {% set trackingRows = (trackingRows.push([
                       { html: orgHtml },
-                      { html: ragHtml },
-                      { text: org.aggregatedPercent + "% acquired", attributes: { "data-sort-value": org.aggregatedPercent } }
+                      { html: statusHtml },
+                      { text: org.aggregatedPercent + "% acquired", attributes: { "data-sort-value": org.aggregatedPercent } },
+                      { html: actionHtml }
                     ]), trackingRows) %}
                   {% endfor %}
 
@@ -211,12 +222,15 @@
                         attributes: { "aria-sort": "ascending" }
                       },
                       {
-                        text: "Obligation status",
+                        text: "Status",
                         attributes: { "aria-sort": "none" }
                       },
                       {
                         text: "Progress",
                         attributes: { "aria-sort": "none", "data-type": "numeric" }
+                      },
+                      {
+                        text: "Action"
                       }
                     ],
                     rows: trackingRows

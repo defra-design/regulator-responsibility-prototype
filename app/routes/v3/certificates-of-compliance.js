@@ -13,7 +13,7 @@ const { getVersion } = require('../../utils/route-utils')
 const certificatesData = require('../../data/certificates.json')
 const prnData = require('../../data/prn-obligations.json')
 const slaConfig = require('../../data/sla-config.json')
-const { getObligationStatus, isAutoApproveCandidate, getMaterialBreakdown } = require('../../lib/coc-utils')
+const { getObligationStatus, isAutoApproveCandidate, getMaterialBreakdown, needsAttention } = require('../../lib/coc-utils')
 const { getOrgObligations, getObligationSummary } = require('../../lib/prn-obligations')
 const { buildPagination } = require('../../lib/registration-filtering')
 const { getCompanyProfile, getCompanyOfficers } = require('../../lib/companies-house')
@@ -195,6 +195,42 @@ function getAllOrgObligationsForTracking (referenceDate) {
 }
 
 // ============================================
+// HELPER: Get merged tracking data
+// ============================================
+
+/**
+ * Merge certificates.json with PRN obligation data for the tracking tab.
+ * Uses certificates as the primary data source (all orgs), enriched with
+ * obligation progress from prn-obligations.json.
+ *
+ * @param {Date} referenceDate - Current/reference date
+ * @returns {Array} Array of merged org objects with submissionStatus, needsAttention
+ */
+function getTrackingData (referenceDate) {
+  var allCerts = certificatesData.certificates || {}
+  var prnOrgs = getAllOrgObligationsForTracking(referenceDate)
+  var result = []
+
+  for (var orgId in allCerts) {
+    var cert = allCerts[orgId]
+    var prnOrg = prnOrgs.find(function (o) { return o.orgId === orgId })
+
+    result.push({
+      orgId: cert.orgId,
+      orgName: cert.orgName,
+      typeLabel: cert.typeLabel,
+      producerSize: cert.type,
+      submissionStatus: cert.submissionStatus,
+      worstStatus: prnOrg ? prnOrg.worstStatus : null,
+      aggregatedPercent: prnOrg ? prnOrg.aggregatedPercent : 0,
+      needsAttention: prnOrg ? needsAttention(prnOrg.aggregatedPercent, referenceDate) : false
+    })
+  }
+
+  return result
+}
+
+// ============================================
 // HELPER: Format CH officer name
 // ============================================
 
@@ -250,13 +286,13 @@ function registerCocRoutes (router) {
         tabData = filterCocReviewCertificates(reviewCerts, filterValues)
         hasFilters = hasActiveCocReviewFilters(filterValues)
       } else if (activeTab === 'tracking') {
-        // Tracking tab: all orgs from prn-obligations (including green)
-        const allOrgs = getAllOrgObligationsForTracking(new Date())
+        // Tracking tab: all orgs from certificates.json merged with PRN obligations
+        const allOrgs = getTrackingData(new Date())
         const filterValues = getCocTrackingFilterValues(req.session.data || {})
         tabData = filterCocTrackingOrgs(allOrgs, filterValues)
         hasFilters = hasActiveCocTrackingFilters(filterValues)
-        // Count red orgs for summary line (before filtering)
-        behindCount = allOrgs.filter(org => org.worstStatus === 'red').length
+        // Count non-submitters for summary line (before filtering)
+        behindCount = allOrgs.filter(org => org.submissionStatus === 'Not submitted').length
       } else if (activeTab === 'completed') {
         // Completed tab: reviewed certificates
         const completedCerts = getCompletedCertificates(allCerts, sessionOverrides)
@@ -283,7 +319,8 @@ function registerCocRoutes (router) {
         currentPage: currentPage,
         totalPages: totalPages,
         totalItems: totalItems,
-        behindCount: behindCount
+        behindCount: behindCount,
+        nonSubmissionCount: behindCount
       })
     } catch (error) {
       console.error('Error in certificates-of-compliance route:', error)

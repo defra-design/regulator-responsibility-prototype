@@ -72,6 +72,56 @@
           ]
         }) }}
 
+        {{ govukCheckboxes({
+          name: "coc-tracking-submission-status",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Submission status",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              id: "coc-tracking-submission-status-submitted",
+              value: "submitted",
+              text: "Submitted",
+              checked: checked("coc-tracking-submission-status", "submitted")
+            },
+            {
+              id: "coc-tracking-submission-status-not-submitted",
+              value: "not-submitted",
+              text: "Not submitted",
+              checked: checked("coc-tracking-submission-status", "not-submitted")
+            },
+            {
+              id: "coc-tracking-submission-status-late",
+              value: "late",
+              text: "Late",
+              checked: checked("coc-tracking-submission-status", "late")
+            }
+          ]
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "coc-tracking-needs-attention",
+          classes: "epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Priority",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              id: "coc-tracking-needs-attention",
+              value: "needs-attention",
+              text: "Needs attention",
+              checked: checked("coc-tracking-needs-attention", "needs-attention")
+            }
+          ]
+        }) }}
+
         <div class="govuk-button-group govuk-!-margin-bottom-0">
           {{ govukButton({
             text: "Apply filters"
