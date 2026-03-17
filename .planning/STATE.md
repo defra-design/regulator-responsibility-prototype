@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Certificate of Compliance
-status: completed
-stopped_at: Phase 17 context gathered
-last_updated: "2026-03-17T10:00:17.595Z"
-last_activity: 2026-03-17 — Completed 16-02 CoC template layer
+status: in-progress
+stopped_at: Completed 17-01 certificate detail route
+last_updated: "2026-03-17T10:50:15.796Z"
+last_activity: 2026-03-17 — Completed 17-01 certificate detail route
 progress:
-  total_phases: 21
-  completed_phases: 16
-  total_plans: 33
-  completed_plans: 33
+  total_phases: 7
+  completed_phases: 2
+  total_plans: 6
+  completed_plans: 5
 ---
 
 # Project State
@@ -20,14 +20,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-16)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** v2.0 Certificate of Compliance — Phase 16 complete
+**Current focus:** v2.0 Certificate of Compliance — Phase 17 in progress
 
 ## Current Position
 
-Phase: 16 of 20 (Certificate List and Filtering)
-Plan: 2 of 2 complete
-Status: Phase 16 complete
-Last activity: 2026-03-17 — Completed 16-02 CoC template layer
+Phase: 17 of 20 (Certificate Detail Page)
+Plan: 1 of 2 complete
+Status: Phase 17 in progress
+Last activity: 2026-03-17 — Completed 17-01 certificate detail route
 
 ## Performance Metrics
 
@@ -70,6 +70,7 @@ Last activity: 2026-03-17 — Completed 16-02 CoC template layer
 | 15 | 02 | 2min | 1 | 2 |
 | 16 | 01 | 3min | 2 | 4 |
 | 16 | 02 | 3min | 2 | 4 |
+| 17 | 01 | 3min | 2 | 2 |
 
 ## Accumulated Context
 
@@ -91,6 +92,9 @@ Recent decisions affecting current work:
 - [16-01]: Tracking tab includes ALL orgs (green included) unlike v2 PRN dashboard
 - [Phase 16]: Manual govuk-tabs markup for server-driven active tab control
 - [Phase 16]: data-sort-value spans for severity-based sorting (not-met=1, partial=2, met=3)
+- [17-01]: Signer validated as 'Approved person' type for CH role matching
+- [17-01]: Session cache at v3-coc-validation-results[orgId] for CH results
+- [17-01]: Phase 18 banner flags pre-wired (coc-just-approved/queried/cancelled)
 
 ### Roadmap Evolution
 
@@ -113,6 +117,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-17T10:00:17.591Z
-Stopped at: Phase 17 context gathered
-Resume file: .planning/phases/17-certificate-detail-page/17-CONTEXT.md
+Last session: 2026-03-17T10:49:37Z
+Stopped at: Completed 17-01 certificate detail route
+Resume file: .planning/phases/17-certificate-detail-page/17-01-SUMMARY.md
