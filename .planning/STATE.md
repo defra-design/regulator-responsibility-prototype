@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Certificate of Compliance
-status: in-progress
-stopped_at: Completed 17-01 certificate detail route
-last_updated: "2026-03-17T10:50:15.796Z"
+status: executing
+stopped_at: Completed 17-02 certificate detail template
+last_updated: "2026-03-17T11:33:16.257Z"
 last_activity: 2026-03-17 — Completed 17-01 certificate detail route
 progress:
   total_phases: 7
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 6
-  completed_plans: 5
+  completed_plans: 6
 ---
 
 # Project State
@@ -71,6 +71,7 @@ Last activity: 2026-03-17 — Completed 17-01 certificate detail route
 | 16 | 01 | 3min | 2 | 4 |
 | 16 | 02 | 3min | 2 | 4 |
 | 17 | 01 | 3min | 2 | 2 |
+| Phase 17 P02 | 5min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -95,6 +96,9 @@ Recent decisions affecting current work:
 - [17-01]: Signer validated as 'Approved person' type for CH role matching
 - [17-01]: Session cache at v3-coc-validation-results[orgId] for CH results
 - [17-01]: Phase 18 banner flags pre-wired (coc-just-approved/queried/cancelled)
+- [Phase 17]: History outcomes use Met/Not met (not Approved/Queried/Cancelled) to match obligation language
+- [Phase 17]: Signer-differs uses govukWarningText for stronger visual emphasis; CH officer table still shows
+- [Phase 17]: Auto-approve concept removed from certificate detail header
 
 ### Roadmap Evolution
 
@@ -117,6 +121,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-17T10:49:37Z
-Stopped at: Completed 17-01 certificate detail route
-Resume file: .planning/phases/17-certificate-detail-page/17-01-SUMMARY.md
+Last session: 2026-03-17T11:33:10.091Z
+Stopped at: Completed 17-02 certificate detail template
+Resume file: None

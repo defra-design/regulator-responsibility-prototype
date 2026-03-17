@@ -125,8 +125,8 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 - [x] **COC-DET-01**: Per-material obligation table showing obligation tonnes vs acquired PRN/PERN tonnes for each of 6 materials, with met/not met indicator per row
 - [x] **COC-DET-02**: Approved person who signed the certificate displayed with Companies House validation status (reusing shared `lib/person-validator.js` and `lib/companies-house.js`)
-- [ ] **COC-DET-03**: Compliance history section showing previous year certificate outcomes (approved, cancelled, queried) for risk context
-- [ ] **COC-DET-04**: Historical certificates for previous compliance years accessible from the detail page
+- [x] **COC-DET-03**: Compliance history section showing previous year certificate outcomes (approved, cancelled, queried) for risk context
+- [x] **COC-DET-04**: Historical certificates for previous compliance years accessible from the detail page
 - [x] **COC-DET-05**: Organisation identity, certificate submission date, and overall met/not met status shown in header section
 - [x] **COC-DET-06**: Auto-approve indicator on certificates where all material obligations are met, distinguishing them from certificates requiring manual review
 
@@ -340,8 +340,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COC-LIST-07 | Phase 16 | Complete |
 | COC-DET-01 | Phase 17 | Complete |
 | COC-DET-02 | Phase 17 | Complete |
-| COC-DET-03 | Phase 17 | Pending |
-| COC-DET-04 | Phase 17 | Pending |
+| COC-DET-03 | Phase 17 | Complete |
+| COC-DET-04 | Phase 17 | Complete |
 | COC-DET-05 | Phase 17 | Complete |
 | COC-DET-06 | Phase 17 | Complete |
 | COC-ACT-01 | Phase 18 | Pending |
