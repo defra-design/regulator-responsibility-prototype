@@ -266,8 +266,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 16-01-PLAN.md — CoC filtering library, route module, and regulator-index entry point
-- [ ] 16-02-PLAN.md — Main list page template with 3 tabs, filter panels, and MOJ sortable tables
+- [x] 16-01-PLAN.md — CoC filtering library, route module, and regulator-index entry point
+- [x] 16-02-PLAN.md — Main list page template with 3 tabs, filter panels, and MOJ sortable tables
 
 ### Phase 17: Certificate Detail Page
 **Goal**: Regulators can see everything needed to make a certificate decision on one page — company details, approved person, per-material obligation evidence, and compliance history — following v3's unified detail template pattern
@@ -280,7 +280,11 @@ Plans:
   4. Historical certificates for previous compliance years are accessible from the detail page
   5. The detail page shows organisation identity, certificate submission date, and overall met/not met status in a header section
   6. Certificates where all material obligations are met show an auto-approve indicator distinguishing them from certificates requiring manual review
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 17-01-PLAN.md — Data adjustment (certificates.json surplus fix) and detail route handler with CH validation and signer comparison
+- [ ] 17-02-PLAN.md — Certificate detail page template with header, material table, signer section, and compliance history
 
 ### Phase 18: Certificate Actions
 **Goal**: Regulators can approve, query, or cancel certificates with appropriate notes capture, and see status changes reflected immediately using v3's session flag pattern
@@ -352,9 +356,9 @@ Plans:
 | 12. Pipeline Integration and Dashboard | v1.2 | 3/3 | Complete | 2026-03-16 |
 | 13. Organisation Obligations View | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 14. Chase Action Flows | v1.2 | 2/2 | Complete | 2026-03-16 |
-| 15. CoC Data Foundation | 2/2 | Complete    | 2026-03-16 | - |
-| 16. Certificate List and Filtering | 2/2 | Complete   | 2026-03-17 | - |
-| 17. Certificate Detail Page | v2.0 | 0/TBD | Not started | - |
+| 15. CoC Data Foundation | v2.0 | 2/2 | Complete | 2026-03-16 |
+| 16. Certificate List and Filtering | v2.0 | 2/2 | Complete | 2026-03-17 |
+| 17. Certificate Detail Page | v2.0 | 0/2 | Not started | - |
 | 18. Certificate Actions | v2.0 | 0/TBD | Not started | - |
 | 19. Non-submission, Outreach, and In-year Tracking | v2.0 | 0/TBD | Not started | - |
 | 20. Simple Allocation | v2.0 | 0/TBD | Not started | - |
