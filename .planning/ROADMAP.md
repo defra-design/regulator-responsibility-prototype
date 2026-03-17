@@ -248,8 +248,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 15-01-PLAN.md — Mock certificates.json with 25 organisations, per-material obligations, edge cases, and historical records
-- [ ] 15-02-PLAN.md — coc-utils.js obligation status calculator (getObligationStatus, isAutoApproveCandidate, getMaterialBreakdown)
+- [x] 15-01-PLAN.md — Mock certificates.json with 25 organisations, per-material obligations, edge cases, and historical records
+- [x] 15-02-PLAN.md — coc-utils.js obligation status calculator (getObligationStatus, isAutoApproveCandidate, getMaterialBreakdown)
 
 ### Phase 16: Certificate List and Filtering
 **Goal**: Regulators can access and triage all CoC submissions from a single list page within the existing v3 regulator tool, using the established filter panel + MOJ sortable table pattern
@@ -263,7 +263,11 @@ Plans:
   5. Tabs or grouped views categorise organisations: auto-approve (all obligations met), needs review (not met/partial), not submitted
   6. A shared filtering library `lib/coc-filtering.js` handles filter logic, mirroring `registration-filtering.js` patterns (AND between groups, OR within)
   7. A during-year PRN obligation progress view is integrated as a tab/filter state, showing which orgs need support with obligation acquisition
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 16-01-PLAN.md — CoC filtering library, route module, and regulator-index entry point
+- [ ] 16-02-PLAN.md — Main list page template with 3 tabs, filter panels, and MOJ sortable tables
 
 ### Phase 17: Certificate Detail Page
 **Goal**: Regulators can see everything needed to make a certificate decision on one page — company details, approved person, per-material obligation evidence, and compliance history — following v3's unified detail template pattern
@@ -336,7 +340,7 @@ Plans:
 | 13. Organisation Obligations View | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 14. Chase Action Flows | v1.2 | 2/2 | Complete | 2026-03-16 |
 | 15. CoC Data Foundation | 2/2 | Complete    | 2026-03-16 | - |
-| 16. Certificate List and Filtering | v2.0 | 0/TBD | Not started | - |
+| 16. Certificate List and Filtering | v2.0 | 0/2 | Not started | - |
 | 17. Certificate Detail Page | v2.0 | 0/TBD | Not started | - |
 | 18. Certificate Actions | v2.0 | 0/TBD | Not started | - |
 | 19. Non-submission, Outreach, and In-year Tracking | v2.0 | 0/TBD | Not started | - |
