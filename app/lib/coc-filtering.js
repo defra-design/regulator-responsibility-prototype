@@ -54,7 +54,8 @@ function getCocReviewFilterValues (sessionData) {
     selectedObligationStatuses: normalise(sessionData['coc-obligation-status']),
     selectedSubmissionStatuses: normalise(sessionData['coc-submission-status']),
     selectedOrgTypes: normalise(sessionData['coc-org-type']),
-    searchName: sessionData['coc-organisation-name'] || ''
+    searchName: sessionData['coc-organisation-name'] || '',
+    selectedAssignedTo: normalise(sessionData['coc-assigned-to'])
   }
 }
 
@@ -75,7 +76,8 @@ function filterCocReviewCertificates (certificates, filterValues) {
     selectedObligationStatuses,
     selectedSubmissionStatuses,
     selectedOrgTypes,
-    searchName
+    searchName,
+    selectedAssignedTo
   } = filterValues
 
   // Filter 1: Organisation name / ID search (case-insensitive partial match)
@@ -115,6 +117,16 @@ function filterCocReviewCertificates (certificates, filterValues) {
     )
   }
 
+  // Filter 5: Assigned to (regulator ID or "unassigned")
+  if (selectedAssignedTo.length > 0) {
+    filtered = filtered.filter(cert => {
+      if (!cert.assignedToId) {
+        return selectedAssignedTo.includes('unassigned')
+      }
+      return selectedAssignedTo.includes(cert.assignedToId)
+    })
+  }
+
   return filtered
 }
 
@@ -129,14 +141,16 @@ function hasActiveCocReviewFilters (filterValues) {
     selectedObligationStatuses,
     selectedSubmissionStatuses,
     selectedOrgTypes,
-    searchName
+    searchName,
+    selectedAssignedTo
   } = filterValues
 
   return (
     selectedObligationStatuses.length > 0 ||
     selectedSubmissionStatuses.length > 0 ||
     selectedOrgTypes.length > 0 ||
-    (searchName && searchName.trim() !== '')
+    (searchName && searchName.trim() !== '') ||
+    selectedAssignedTo.length > 0
   )
 }
 
@@ -151,6 +165,7 @@ function clearCocReviewFilters (sessionData) {
   delete sessionData['coc-submission-status']
   delete sessionData['coc-org-type']
   delete sessionData['coc-organisation-name']
+  delete sessionData['coc-assigned-to']
 }
 
 // ============================================
