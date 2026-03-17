@@ -16,6 +16,9 @@ const slaConfig = require('../../data/sla-config.json')
 const { getObligationStatus, isAutoApproveCandidate, getMaterialBreakdown } = require('../../lib/coc-utils')
 const { getOrgObligations, getObligationSummary } = require('../../lib/prn-obligations')
 const { buildPagination } = require('../../lib/registration-filtering')
+const { getCompanyProfile, getCompanyOfficers } = require('../../lib/companies-house')
+const { validatePerson, buildCompanyStatus } = require('../../lib/person-validator')
+const submissionsData = require('../../data/submissions.json')
 const {
   getCocReviewFilterValues,
   filterCocReviewCertificates,
@@ -177,6 +180,26 @@ function getAllOrgObligationsForTracking (referenceDate) {
 }
 
 // ============================================
+// HELPER: Format CH officer name
+// ============================================
+
+/**
+ * Format a Companies House officer name from "SURNAME, Forename" to "Forename Surname".
+ *
+ * @param {string} chName - Officer name in CH format
+ * @returns {string} Readable name
+ */
+function formatOfficerName (chName) {
+  if (!chName) return ''
+  var parts = chName.split(',')
+  if (parts.length < 2) return chName
+  var surname = parts[0].trim()
+  var forename = parts[1].trim()
+  surname = surname.charAt(0).toUpperCase() + surname.slice(1).toLowerCase()
+  return forename + ' ' + surname
+}
+
+// ============================================
 // ROUTE REGISTRATION
 // ============================================
 
@@ -276,6 +299,143 @@ function registerCocRoutes (router) {
     }
 
     res.redirect(basePath + '?tab=' + tab)
+  })
+
+  // ============================================
+  // GET: Certificate detail page
+  // ============================================
+  var detailPath = '/certificates-of-compliance/certificate-details'
+  var detailTemplatePath = version + '/certificates-of-compliance/certificate-details'
+
+  router.get(detailPath, async function (req, res) {
+    try {
+      var orgId = req.query.orgId
+      var allCerts = certificatesData.certificates || {}
+      var cert = allCerts[orgId]
+
+      if (!cert) {
+        return res.redirect(basePath)
+      }
+
+      // Material breakdown and obligation status
+      var breakdown = getMaterialBreakdown(cert.materials)
+      var obligationStatus = getObligationStatus(cert.materials)
+      var autoApprove = isAutoApproveCandidate(cert)
+
+      // CH validation for signer
+      var validationResult = null
+      var formattedOfficers = []
+      var personResult = null
+
+      if (cert.signer && cert.companyNumber) {
+        try {
+          // Check session cache
+          var cacheKey = 'v3-coc-validation-results'
+          if (!req.session.data[cacheKey]) {
+            req.session.data[cacheKey] = {}
+          }
+
+          var cached = req.session.data[cacheKey][orgId]
+
+          if (cached) {
+            validationResult = cached.validationResult
+            formattedOfficers = cached.formattedOfficers
+            personResult = cached.personResult
+          } else {
+            var profileResult = await getCompanyProfile(cert.companyNumber)
+            var officersResult = await getCompanyOfficers(cert.companyNumber)
+
+            validationResult = {
+              companyStatus: buildCompanyStatus(profileResult, cert.orgName)
+            }
+
+            var signerAsPerson = {
+              id: 'signer-' + cert.orgId,
+              name: cert.signer.name,
+              type: 'Approved person',
+              role: cert.signer.role
+            }
+
+            var officers = (officersResult.success && officersResult.data)
+              ? officersResult.data.officers
+              : []
+
+            personResult = validatePerson(signerAsPerson, officers)
+
+            // Format officers for display
+            formattedOfficers = []
+            for (var i = 0; i < officers.length; i++) {
+              formattedOfficers.push({
+                formattedName: formatOfficerName(officers[i].name),
+                role: officers[i].role,
+                appointedOn: officers[i].appointedOn
+              })
+            }
+
+            // Add formatted matched name if matched officer exists
+            if (personResult.matchedOfficer) {
+              personResult.formattedMatchedName = formatOfficerName(personResult.matchedOfficer.name)
+            }
+
+            // Cache results
+            req.session.data[cacheKey][orgId] = {
+              validationResult: validationResult,
+              formattedOfficers: formattedOfficers,
+              personResult: personResult
+            }
+          }
+        } catch (chError) {
+          console.error('CH validation error for cert', orgId, ':', chError.message)
+          validationResult = null
+          formattedOfficers = []
+          personResult = null
+        }
+      }
+
+      // Signer vs registration approved person comparison
+      var signerDiffers = false
+      var submissions = submissionsData
+      var registration = submissions.find(function (s) { return s.orgId === cert.orgId })
+
+      if (registration && registration.persons && cert.signer) {
+        var approvedPerson = registration.persons.find(function (p) {
+          return p.type === 'Approved person'
+        })
+        if (approvedPerson && approvedPerson.name !== cert.signer.name) {
+          signerDiffers = true
+        }
+      }
+
+      // Session flag checks for banners (Phase 18)
+      var showApprovalBanner = req.session.data['coc-just-approved'] === orgId
+      var showQueryBanner = req.session.data['coc-just-queried'] === orgId
+      var showCancelBanner = req.session.data['coc-just-cancelled'] === orgId
+
+      // Clear flags after reading
+      if (showApprovalBanner) delete req.session.data['coc-just-approved']
+      if (showQueryBanner) delete req.session.data['coc-just-queried']
+      if (showCancelBanner) delete req.session.data['coc-just-cancelled']
+
+      res.render(detailTemplatePath, {
+        version: version,
+        cert: cert,
+        breakdown: breakdown,
+        obligationStatus: obligationStatus,
+        autoApprove: autoApprove,
+        personResult: personResult,
+        validationResult: validationResult,
+        formattedOfficers: formattedOfficers,
+        signerDiffers: signerDiffers,
+        showCompanyWarning: true,
+        showApprovalBanner: showApprovalBanner,
+        showQueryBanner: showQueryBanner,
+        showCancelBanner: showCancelBanner
+      })
+    } catch (error) {
+      console.error('Error in certificate-details route:', error)
+      console.error(error.stack)
+      res.status(500).send('An error occurred. Please try again.')
+    }
   })
 }
 
