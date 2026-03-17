@@ -307,7 +307,7 @@ Plans:
 ### Phase 19: Non-submission, Outreach, and In-year Tracking
 **Goal**: Regulators can identify non-submitters, record outreach, handle late submissions, and monitor during-year PRN obligation progress — all within the same certificate list interface
 **Depends on**: Phase 16
-**Requirements**: COC-NSUB-01, COC-NSUB-02, COC-NSUB-03, COC-NSUB-04, COC-TRACK-01, COC-TRACK-02
+**Requirements**: COC-NSUB-01, COC-NSUB-02, COC-NSUB-03, COC-NSUB-04, COC-TRACK-01, COC-TRACK-02, COC-SCEN-01
 **Success Criteria** (what must be TRUE):
   1. A "Not submitted" tab or filter state on the certificate list page shows organisations that have not submitted a certificate
   2. Regulator can record an outreach attempt against a non-submitting organisation with date, method, and response received

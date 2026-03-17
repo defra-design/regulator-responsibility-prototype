@@ -151,6 +151,7 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 - [ ] **COC-TRACK-01**: During-year PRN obligation progress view showing which organisations are behind on acquiring PRNs relative to their obligation timeline
 - [ ] **COC-TRACK-02**: Organisations needing reminding or support flagged based on obligation progress, enabling regulators to act before the certification deadline
+- [ ] **COC-SCEN-01**: Toggleable "late submissions" scenario mode that switches the prototype to show late submissions appearing in the review flow after the deadline, activatable via session and clearable by clearing session data
 
 ### CoC Allocation
 
@@ -357,6 +358,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COC-NSUB-04 | Phase 19 | Pending |
 | COC-TRACK-01 | Phase 19 | Pending |
 | COC-TRACK-02 | Phase 19 | Pending |
+| COC-SCEN-01 | Phase 19 | Pending |
 | COC-ALLOC-01 | Phase 20 | Pending |
 | COC-ALLOC-02 | Phase 20 | Pending |
 | COC-NOTE-01 | Phase 21 | Pending |
