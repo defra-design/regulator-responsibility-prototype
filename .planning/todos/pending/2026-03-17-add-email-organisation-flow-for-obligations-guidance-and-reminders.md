@@ -2,15 +2,16 @@
 created: 2026-03-17T08:30:27.228Z
 title: Add email organisation flow for obligations guidance and reminders
 area: ui
+milestone: v2.0
 files:
-  - app/views/v2/organisation.njk
-  - app/routes/v2/ (new email routes)
-  - app/views/v2/email/ (new templates)
+  - app/views/v3/organisation.njk
+  - app/routes/v3/ (new email routes)
+  - app/views/v3/email/ (new templates)
 ---
 
 ## Problem
 
-Regulators need to contact organisations during the CoC cycle to send guidance about their obligations, remind them of upcoming deadlines (e.g., CoC submission by 31 January), request missing information, or chase non-submissions. Currently there is no way in the prototype to initiate outbound communication with an organisation. This is a core regulator activity identified in the CoC process map — regulators send reminders, raise queries, and issue warnings throughout the annual cycle.
+**Milestone 2 (v3 views).** Regulators need to contact organisations during the CoC cycle to send guidance about their obligations, remind them of upcoming deadlines (e.g., CoC submission by 31 January), request missing information, or chase non-submissions. Currently there is no way in the prototype to initiate outbound communication with an organisation. This is a core regulator activity identified in the CoC process map — regulators send reminders, raise queries, and issue warnings throughout the annual cycle.
 
 Key scenarios:
 - Sending obligation guidance before the compliance year starts
