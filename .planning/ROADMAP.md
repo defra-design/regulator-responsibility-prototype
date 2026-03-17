@@ -232,7 +232,7 @@ Plans:
 - [x] **Phase 17: Certificate Detail Page** - Company details, approved person with CH validation, per-material obligation breakdown, historical certificates (completed 2026-03-17)
 - [x] **Phase 18: Certificate Actions** - Approve, query (with notes + materials), and cancel (with notes + re-submission) using v3 session flag pattern (completed 2026-03-17)
 - [x] **Phase 19: Non-submission, Outreach, and In-year Tracking** - Non-submitter tab/filter, outreach recording, late submissions, during-year PRN obligation monitoring (completed 2026-03-17)
-- [ ] **Phase 20: Simple Allocation** - MOJ multi-select for assigning certificates to regulators
+- [x] **Phase 20: Simple Allocation** - MOJ multi-select for assigning certificates to regulators (completed 2026-03-17)
 
 ## Phase Details
 
@@ -377,5 +377,5 @@ Plans:
 | 17. Certificate Detail Page | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 18. Certificate Actions | 2/2 | Complete    | 2026-03-17 | - |
 | 19. Non-submission, Outreach, and In-year Tracking | 2/2 | Complete    | 2026-03-17 | - |
-| 20. Simple Allocation | 1/2 | In Progress|  | - |
+| 20. Simple Allocation | 2/2 | Complete   | 2026-03-17 | - |
 | 21. Organisation Notes and Email | v2.0 | 0/TBD | Not started | - |
