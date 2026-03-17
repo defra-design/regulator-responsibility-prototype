@@ -115,9 +115,9 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 - [x] **COC-LIST-01**: "Manage certificates of compliance" link on `regulator-index.njk` following the existing v3 link pattern with description text
 - [x] **COC-LIST-02**: New feature folder `views/v3/certificates-of-compliance/` and route module `routes/v3/certificates-of-compliance.js` using `registerCocRoutes(router)` modular pattern
-- [ ] **COC-LIST-03**: Filter panel (v3 `regulator-filter` pattern) with checkboxes for obligation status (met/not met/partial), submission status (submitted/not submitted/late), and text search for organisation name/ID
-- [ ] **COC-LIST-04**: MOJ sortable table with columns sortable by organisation name, obligation status, and submission date
-- [ ] **COC-LIST-05**: Tabs or grouped views categorise organisations: auto-approve (all obligations met), needs review (not met/partial), not submitted
+- [x] **COC-LIST-03**: Filter panel (v3 `regulator-filter` pattern) with checkboxes for obligation status (met/not met/partial), submission status (submitted/not submitted/late), and text search for organisation name/ID
+- [x] **COC-LIST-04**: MOJ sortable table with columns sortable by organisation name, obligation status, and submission date
+- [x] **COC-LIST-05**: Tabs or grouped views categorise organisations: auto-approve (all obligations met), needs review (not met/partial), not submitted
 - [x] **COC-LIST-06**: Shared filtering library `lib/coc-filtering.js` mirroring `registration-filtering.js` patterns (AND between filter groups, OR within groups, session persistence, clear route)
 - [x] **COC-LIST-07**: During-year PRN obligation progress view integrated as a tab/filter state, showing which organisations need support with PRN acquisition
 
@@ -333,9 +333,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COC-DATA-04 | Phase 15 | Complete |
 | COC-LIST-01 | Phase 16 | Complete |
 | COC-LIST-02 | Phase 16 | Complete |
-| COC-LIST-03 | Phase 16 | Pending |
-| COC-LIST-04 | Phase 16 | Pending |
-| COC-LIST-05 | Phase 16 | Pending |
+| COC-LIST-03 | Phase 16 | Complete |
+| COC-LIST-04 | Phase 16 | Complete |
+| COC-LIST-05 | Phase 16 | Complete |
 | COC-LIST-06 | Phase 16 | Complete |
 | COC-LIST-07 | Phase 16 | Complete |
 | COC-DET-01 | Phase 17 | Pending |

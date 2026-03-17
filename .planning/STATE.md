@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Certificate of Compliance
-status: in-progress
-stopped_at: Completed 16-01 backend plumbing
-last_updated: "2026-03-17T08:47:00Z"
-last_activity: 2026-03-17 — Completed 16-01 CoC backend plumbing (filtering + routes)
+status: executing
+stopped_at: Completed 16-02-PLAN.md
+last_updated: "2026-03-17T09:22:08.516Z"
+last_activity: 2026-03-17 — Completed 16-01 CoC backend plumbing
 progress:
   total_phases: 21
-  completed_phases: 15
+  completed_phases: 16
   total_plans: 33
-  completed_plans: 32
+  completed_plans: 33
 ---
 
 # Project State
@@ -20,14 +20,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-16)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** v2.0 Certificate of Compliance — Phase 16 executing
+**Current focus:** v2.0 Certificate of Compliance — Phase 16 complete
 
 ## Current Position
 
 Phase: 16 of 20 (Certificate List and Filtering)
-Plan: 1 of 2 complete
-Status: In progress
-Last activity: 2026-03-17 — Completed 16-01 CoC backend plumbing
+Plan: 2 of 2 complete
+Status: Phase 16 complete
+Last activity: 2026-03-17 — Completed 16-02 CoC template layer
 
 ## Performance Metrics
 
@@ -69,6 +69,7 @@ Last activity: 2026-03-17 — Completed 16-01 CoC backend plumbing
 | 15 | 01 | 2min | 1 | 1 |
 | 15 | 02 | 2min | 1 | 2 |
 | 16 | 01 | 3min | 2 | 4 |
+| 16 | 02 | 3min | 2 | 4 |
 
 ## Accumulated Context
 
@@ -88,6 +89,8 @@ Recent decisions affecting current work:
 - [15-02]: Late submissions excluded from auto-approve (require manual review)
 - [16-01]: Tab-specific session key prefixes prevent filter state leaking between tabs
 - [16-01]: Tracking tab includes ALL orgs (green included) unlike v2 PRN dashboard
+- [Phase 16]: Manual govuk-tabs markup for server-driven active tab control
+- [Phase 16]: data-sort-value spans for severity-based sorting (not-met=1, partial=2, met=3)
 
 ### Roadmap Evolution
 
@@ -110,6 +113,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-17T08:47:00Z
-Stopped at: Completed 16-01 backend plumbing
-Resume file: .planning/phases/16-certificate-list-and-filtering/16-01-SUMMARY.md
+Last session: 2026-03-17T09:22:08.514Z
+Stopped at: Completed 16-02-PLAN.md
+Resume file: None
