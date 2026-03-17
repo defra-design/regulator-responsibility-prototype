@@ -612,7 +612,7 @@ function extractDocMeta(filePath, filename) {
  */
 router.get('/docs', function (req, res) {
   try {
-    const docsDir = path.join(__dirname, '..', 'docs');
+    const docsDir = path.join(__dirname, 'docs');
     const files = fs.readdirSync(docsDir);
 
     // Resolve folder file lists from prefixes (picks up new files each request)
@@ -681,7 +681,7 @@ router.get('/docs/folder/:slug', function (req, res) {
       });
     }
 
-    const docsDir = path.join(__dirname, '..', 'docs');
+    const docsDir = path.join(__dirname, 'docs');
     resolveFolderFiles(docsDir);
     const docs = folder._resolvedFiles
       .filter(f => fs.existsSync(path.join(docsDir, f + '.md')))
@@ -725,7 +725,7 @@ router.get('/docs/folder/:slug/:filename', function (req, res) {
     }
 
     // Find the matching file in the folder's file list (check subfolder paths)
-    resolveFolderFiles(path.join(__dirname, '..', 'docs'));
+    resolveFolderFiles(path.join(__dirname, 'docs'));
     const matchingFile = folder._resolvedFiles.find(f => {
       const basename = f.includes('/') ? f.split('/').pop() : f;
       return basename === filename;
@@ -738,7 +738,7 @@ router.get('/docs/folder/:slug/:filename', function (req, res) {
       });
     }
 
-    const docsDir = path.join(__dirname, '..', 'docs');
+    const docsDir = path.join(__dirname, 'docs');
     const docsPath = path.join(docsDir, matchingFile + '.md');
 
     if (!fs.existsSync(docsPath)) {
