@@ -2,10 +2,10 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Certificate of Compliance
-status: executing
-stopped_at: Completed 16-02-PLAN.md
-last_updated: "2026-03-17T09:22:08.516Z"
-last_activity: 2026-03-17 — Completed 16-01 CoC backend plumbing
+status: completed
+stopped_at: Phase 17 context gathered
+last_updated: "2026-03-17T10:00:17.595Z"
+last_activity: 2026-03-17 — Completed 16-02 CoC template layer
 progress:
   total_phases: 21
   completed_phases: 16
@@ -113,6 +113,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-17T09:22:08.514Z
-Stopped at: Completed 16-02-PLAN.md
-Resume file: None
+Last session: 2026-03-17T10:00:17.591Z
+Stopped at: Phase 17 context gathered
+Resume file: .planning/phases/17-certificate-detail-page/17-CONTEXT.md
