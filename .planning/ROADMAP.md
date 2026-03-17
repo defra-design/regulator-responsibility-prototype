@@ -228,7 +228,7 @@ Plans:
 **Architecture:** All work targets `views/v3/` and `routes/v3/`. The v3 version already exists with its own layout, routes, SCSS, and established patterns. No scaffold phase needed.
 
 - [x] **Phase 15: CoC Data Foundation** - Mock certificate data with two-status model, per-material obligations, and historical certificates (completed 2026-03-16)
-- [x] **Phase 16: Certificate List and Filtering** - Filter panel + MOJ sortable table on v3 index, with tabs for auto-approve/needs review/not submitted/in-year tracking (completed 2026-03-17)
+- [x] **Phase 16: Certificate List and Filtering** - Filter panel + MOJ sortable table on v3 index, with tabs for certificates to review/completed/in-year tracking (completed 2026-03-17)
 - [x] **Phase 17: Certificate Detail Page** - Company details, approved person with CH validation, per-material obligation breakdown, historical certificates (completed 2026-03-17)
 - [ ] **Phase 18: Certificate Actions** - Approve, query (with notes + materials), and cancel (with notes + re-submission) using v3 session flag pattern
 - [ ] **Phase 19: Non-submission, Outreach, and In-year Tracking** - Non-submitter tab/filter, outreach recording, late submissions, during-year PRN obligation monitoring
@@ -243,7 +243,7 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. A `certificates.json` data file exists with 20-30 organisations, each having independent submission status (submitted/not submitted/late) and obligation status (met/not met/partial) as separate fields
   2. Each organisation's data includes per-material obligation breakdown across 6 material types (paper/card, glass, aluminium, steel, plastic, wood) with obligation tonnes and acquired PRN/PERN tonnes per material
-  3. The data includes realistic edge cases: fully met (auto-approve candidates), partially met (some materials short), not met, late submission, non-submission, and at least one near-miss organisation
+  3. The data includes realistic edge cases: fully met (all obligations met), partially met (some materials short), not met, late submission, non-submission, and at least one near-miss organisation
   4. Historical certificate data exists for previous compliance years per organisation, enabling compliance history display
 **Plans**: 2 plans
 
@@ -260,7 +260,7 @@ Plans:
   2. A new feature folder `views/v3/certificates-of-compliance/` and route module `routes/v3/certificates-of-compliance.js` exist using the `registerCocRoutes(router)` pattern
   3. The list page shows a filter panel (following v3's `regulator-filter` pattern) with checkboxes for obligation status (met/not met/partial) and submission status (submitted/not submitted/late), plus organisation name/ID text search
   4. The table uses MOJ sortable table with columns sortable by organisation name, obligation status, and submission date
-  5. Tabs or grouped views categorise organisations: auto-approve (all obligations met), needs review (not met/partial), not submitted
+  5. Tabs categorise certificates: certificates to review (submitted, pending), completed reviews, and in-year obligation tracking — certificates with all obligations met are easy to identify and approve quickly
   6. A shared filtering library `lib/coc-filtering.js` handles filter logic, mirroring `registration-filtering.js` patterns (AND between groups, OR within)
   7. A during-year PRN obligation progress view is integrated as a tab/filter state, showing which orgs need support with obligation acquisition
 **Plans**: 2 plans
@@ -279,7 +279,7 @@ Plans:
   3. Previous year certificate outcomes (approved, cancelled, queried) are shown on the detail page for risk context
   4. Historical certificates for previous compliance years are accessible from the detail page
   5. The detail page shows organisation identity, certificate submission date, and overall met/not met status in a header section
-  6. Certificates where all material obligations are met show an auto-approve indicator distinguishing them from certificates requiring manual review
+  6. Obligation status (met/not met) clearly shown — certificates with all obligations met are straightforward to approve, letting regulators focus review time on partial/not met cases
 **Plans**: 2 plans
 
 Plans:
@@ -294,7 +294,7 @@ Plans:
   1. Regulator can approve a certificate — session flag set, redirect to detail page with success banner (following v3 `justGrantedRef` pattern)
   2. Regulator can query a certificate by specifying which material(s) have a shortfall and providing a free-text reason via a notes form
   3. Regulator can cancel a certificate with a free-text reason via a notes form, with an option to request re-submission
-  4. Auto-approve candidates (all obligations met) are grouped together on the list page for efficient batch processing
+  4. Certificates with all obligations met are sorted first on the review tab, making them easy to process quickly before moving to cases needing deeper review
   5. After any action, regulator sees the status change on the detail page then returns to the list to continue working
   6. Approved, queried, and cancelled certificates show their updated status on the list page
   7. Queried certificates show the query reason on the detail page; cancelled certificates show cancellation reason and re-submission status

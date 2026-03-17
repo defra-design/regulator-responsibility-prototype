@@ -108,7 +108,7 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 - [x] **COC-DATA-01**: Mock certificate data (`certificates.json`) exists for 20-30 organisations with per-material obligation breakdown across 6 material types (paper/card, glass, aluminium, steel, plastic, wood), linked by orgId
 - [x] **COC-DATA-02**: Each organisation has a submission status (submitted / not submitted / late) and an obligation status (met / not met / partial) stored independently as two separate fields
-- [x] **COC-DATA-03**: Mock data includes realistic edge cases: fully met (auto-approve candidates), partially met (some materials short), not met, late submission, non-submission, and near-miss organisations
+- [x] **COC-DATA-03**: Mock data includes realistic edge cases: fully met (all obligations met), partially met (some materials short), not met, late submission, non-submission, and near-miss organisations
 - [x] **COC-DATA-04**: Historical certificate data exists for previous compliance years per organisation, enabling compliance history display on the detail page
 
 ### CoC Certificate List and Filtering
@@ -117,7 +117,7 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 - [x] **COC-LIST-02**: New feature folder `views/v3/certificates-of-compliance/` and route module `routes/v3/certificates-of-compliance.js` using `registerCocRoutes(router)` modular pattern
 - [x] **COC-LIST-03**: Filter panel (v3 `regulator-filter` pattern) with checkboxes for obligation status (met/not met/partial), submission status (submitted/not submitted/late), and text search for organisation name/ID
 - [x] **COC-LIST-04**: MOJ sortable table with columns sortable by organisation name, obligation status, and submission date
-- [x] **COC-LIST-05**: Tabs or grouped views categorise organisations: auto-approve (all obligations met), needs review (not met/partial), not submitted
+- [x] **COC-LIST-05**: Tabs categorise certificates: certificates to review (submitted, pending), completed reviews, and in-year obligation tracking — certificates with all obligations met are easy to identify and approve quickly
 - [x] **COC-LIST-06**: Shared filtering library `lib/coc-filtering.js` mirroring `registration-filtering.js` patterns (AND between filter groups, OR within groups, session persistence, clear route)
 - [x] **COC-LIST-07**: During-year PRN obligation progress view integrated as a tab/filter state, showing which organisations need support with PRN acquisition
 
@@ -128,14 +128,14 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 - [x] **COC-DET-03**: Compliance history section showing previous year certificate outcomes (approved, cancelled, queried) for risk context
 - [x] **COC-DET-04**: Historical certificates for previous compliance years accessible from the detail page
 - [x] **COC-DET-05**: Organisation identity, certificate submission date, and overall met/not met status shown in header section
-- [x] **COC-DET-06**: Auto-approve candidates (all obligations met) grouped on list page for efficient processing — detail page relies on obligation status (met/not met) as sufficient for decision-making (auto-approve indicator on detail page removed per user decision)
+- [x] **COC-DET-06**: Obligation status (met/not met) clearly shown in header — certificates with all obligations met are straightforward to approve, letting regulators focus review time on partial/not met cases
 
 ### CoC Certificate Actions
 
 - [ ] **COC-ACT-01**: Approve action — session flag set (`justApprovedRef`), redirect to detail page with success banner following v3 `justGrantedRef` pattern
 - [ ] **COC-ACT-02**: Query action — notes form specifying which material(s) have a shortfall and free-text reason, session flag, redirect to detail page
 - [ ] **COC-ACT-03**: Cancel action — notes form with free-text reason and option to request re-submission, session flag, redirect to detail page
-- [ ] **COC-ACT-04**: Auto-approve candidates (all obligations met) grouped together on the list page for efficient batch processing
+- [ ] **COC-ACT-04**: Certificates with all obligations met are sorted first on the review tab, making them easy to process quickly as a batch before moving to cases needing deeper review
 - [ ] **COC-ACT-05**: After any action, regulator sees status change on detail page then returns to list to continue working
 - [ ] **COC-ACT-06**: Approved, queried, and cancelled certificates show their updated status on the list page
 - [ ] **COC-ACT-07**: Queried certificates show query reason on detail page; cancelled certificates show cancellation reason and re-submission status
