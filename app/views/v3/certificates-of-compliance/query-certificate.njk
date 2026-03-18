@@ -24,7 +24,7 @@
         {% for m in breakdown %}
           {% set label = m.materialLabel %}
           {% if m.status == 'not-met' %}
-            {% set label = label + ' — shortfall of ' + m.shortfall + ' tonnes' %}
+            {% set label = label + ' — shortfall of ' + (m.shortfall | numComma) + ' tonnes' %}
           {% endif %}
           {% set checkboxItems = (checkboxItems.push({
             value: m.materialKey,

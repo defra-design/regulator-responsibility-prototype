@@ -22,8 +22,9 @@ const govukPrototypeKit = require('govuk-prototype-kit')
 const addFilter = govukPrototypeKit.views.addFilter
 
 // Add your custom filters below this line
-// Example:
-// addFilter('myFilter', function(value) {
-//   return value.toUpperCase()
-// })
+
+addFilter('numComma', function (value) {
+  if (value === null || value === undefined) return ''
+  return Number(value).toLocaleString('en-GB')
+})
 

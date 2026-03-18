@@ -22,16 +22,16 @@
         {% endif %}
       {% endset %}
 
-      {% set shortfallDisplay = "0" %}
+      {% set outstandingDisplay = 0 %}
       {% if m.status == 'not-met' %}
-        {% set shortfallDisplay = "-" + m.shortfall %}
+        {% set outstandingDisplay = m.shortfall %}
       {% endif %}
 
       {% set materialRows = (materialRows.push([
         { text: m.materialLabel },
-        { text: m.obligationTonnes, format: "numeric" },
-        { text: m.acquiredTonnes, format: "numeric" },
-        { text: shortfallDisplay, format: "numeric" },
+        { text: m.obligationTonnes | numComma, format: "numeric" },
+        { text: m.acquiredTonnes | numComma, format: "numeric" },
+        { text: outstandingDisplay | numComma, format: "numeric" },
         { html: statusTagHtml }
       ]), materialRows) %}
     {% endfor %}
@@ -46,18 +46,18 @@
 
     {% set materialRows = (materialRows.push([
       { text: "Totals", classes: "govuk-!-font-weight-bold" },
-      { text: totalObligation, format: "numeric", classes: "govuk-!-font-weight-bold" },
-      { text: totalAcquired, format: "numeric", classes: "govuk-!-font-weight-bold" },
-      { text: ("-" + totalShortfall if totalShortfall > 0 else "0"), format: "numeric", classes: "govuk-!-font-weight-bold" },
+      { text: totalObligation | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
+      { text: totalAcquired | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
+      { text: (totalShortfall if totalShortfall > 0 else 0) | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
       { html: totalStatusHtml }
     ]), materialRows) %}
 
     {{ govukTable({
       head: [
         { text: "Material" },
-        { text: "Obligation (tonnes)", format: "numeric" },
-        { text: "Acquired (tonnes)", format: "numeric" },
-        { text: "Shortfall", format: "numeric" },
+        { text: "Recycling obligations to meet", format: "numeric" },
+        { text: "Tonnage accepted", format: "numeric" },
+        { text: "Tonnage outstanding", format: "numeric" },
         { text: "Status" }
       ],
       rows: materialRows
