@@ -1,0 +1,44 @@
+<div class="govuk-!-margin-bottom-6">
+  <h2 class="govuk-heading-m">Material obligations</h2>
+
+  {% if breakdown and breakdown.length > 0 %}
+
+    {% set materialRows = [] %}
+    {% for m in breakdown %}
+      {% set statusTagHtml %}
+        {% if m.status == 'met' %}
+          {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+        {% elif m.status == 'not-met' %}
+          {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+        {% endif %}
+      {% endset %}
+
+      {% set shortfallDisplay = "0" %}
+      {% if m.status == 'not-met' %}
+        {% set shortfallDisplay = "-" + m.shortfall %}
+      {% endif %}
+
+      {% set materialRows = (materialRows.push([
+        { text: m.materialLabel },
+        { text: m.obligationTonnes, format: "numeric" },
+        { text: m.acquiredTonnes, format: "numeric" },
+        { text: shortfallDisplay, format: "numeric" },
+        { html: statusTagHtml }
+      ]), materialRows) %}
+    {% endfor %}
+
+    {{ govukTable({
+      head: [
+        { text: "Material" },
+        { text: "Obligation (tonnes)", format: "numeric" },
+        { text: "Acquired (tonnes)", format: "numeric" },
+        { text: "Shortfall", format: "numeric" },
+        { text: "Status" }
+      ],
+      rows: materialRows
+    }) }}
+
+  {% else %}
+    <p class="govuk-body">No material data available.</p>
+  {% endif %}
+</div>

@@ -1,13 +1,25 @@
-{% if activityLog and activityLog.length > 0 %}
-  <div class="govuk-!-margin-bottom-6">
-    <h2 class="govuk-heading-m">Activity log</h2>
-
+<div class="govuk-!-margin-bottom-6">
+  {% if activityLog and activityLog.length > 0 %}
     {% for entry in activityLog | reverse %}
       <div class="govuk-!-margin-bottom-4">
         <p class="govuk-body-s govuk-!-margin-bottom-1" style="color: #505a5f">
           {{ entry.date }} by {{ entry.user }}
         </p>
-        {% if entry.type == 'Contact' %}
+        {% if entry.type == 'Note' %}
+          {% if entry.noteType == 'Conversation' %}
+            {{ govukTag({ text: "Conversation", classes: "govuk-tag--grey" }) }}
+          {% elif entry.noteType == 'Query raised' %}
+            {{ govukTag({ text: "Query raised", classes: "govuk-tag--purple" }) }}
+          {% elif entry.noteType == 'Decision made' %}
+            {{ govukTag({ text: "Decision made", classes: "govuk-tag--green" }) }}
+          {% elif entry.noteType == 'Reminder sent' %}
+            {{ govukTag({ text: "Reminder sent", classes: "govuk-tag--yellow" }) }}
+          {% endif %}
+        {% elif entry.type == 'Email' %}
+          {{ govukTag({ text: "Email sent", classes: "govuk-tag--blue" }) }}
+          <p class="govuk-body govuk-!-margin-top-1 govuk-!-margin-bottom-1">Template: {{ entry.emailTemplate }}</p>
+          <p class="govuk-body govuk-!-margin-top-1 govuk-!-margin-bottom-1">Subject: {{ entry.subject }}</p>
+        {% elif entry.type == 'Contact' %}
           {{ govukTag({ text: "Contact", classes: "govuk-tag--turquoise" }) }}
         {% elif entry.type == 'Queried' %}
           {{ govukTag({ text: "Query", classes: "govuk-tag--purple" }) }}
@@ -28,5 +40,7 @@
         <p class="govuk-body govuk-!-margin-top-1">{{ entry.note }}</p>
       </div>
     {% endfor %}
-  </div>
-{% endif %}
+  {% else %}
+    <p class="govuk-body">No activity recorded yet. Use 'Add note' or 'Email organisation' to start recording activity.</p>
+  {% endif %}
+</div>

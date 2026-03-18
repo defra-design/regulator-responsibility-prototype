@@ -1,12 +1,9 @@
 // ============================================
 // CERTIFICATES OF COMPLIANCE ROUTES
 // ============================================
-// Handles the CoC list page with three tabs:
-// - Certificates to review (submitted + pending)
-// - Obligation tracking (all orgs from prn-obligations)
-// - Completed reviews (approved/queried/cancelled)
-//
-// Each tab has its own filter set, data source, and enrichment.
+// Handles the CoC list page with a single combined table
+// showing all organisations, their submission status,
+// obligation status, and review status.
 // ============================================
 
 const { getVersion } = require('../../utils/route-utils')
@@ -21,36 +18,68 @@ const { getCompanyProfile, getCompanyOfficers } = require('../../lib/companies-h
 const { validatePerson, buildCompanyStatus } = require('../../lib/person-validator')
 const submissionsData = require('../../data/submissions.json')
 const {
-  getCocReviewFilterValues,
-  filterCocReviewCertificates,
-  hasActiveCocReviewFilters,
-  clearCocReviewFilters,
-  getCocTrackingFilterValues,
-  filterCocTrackingOrgs,
-  hasActiveCocTrackingFilters,
-  clearCocTrackingFilters,
-  getCocCompletedFilterValues,
-  filterCocCompletedCertificates,
-  hasActiveCocCompletedFilters,
-  clearCocCompletedFilters
+  getCocFilterValues,
+  filterCocCertificates,
+  hasActiveCocFilters,
+  clearCocFilters
 } = require('../../lib/coc-filtering')
 
 const version = 'v3'
 
+/**
+ * Format today's date as "D Month YYYY" (e.g., "17 March 2026").
+ */
+function todayFormatted () {
+  return new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })
+}
+
+/**
+ * Build seed activity log data for first visit.
+ * Returns an object keyed by orgId with arrays of log entries.
+ */
+function buildSeedActivityLog () {
+  return {
+    '554433': [
+      { date: '15 December 2025', user: 'Sarah Sheridan', type: 'Note', noteType: 'Conversation', note: 'Called to discuss H2 packaging data submission timeline. Producer confirmed they expect to submit by end of January.' },
+      { date: '8 January 2026', user: 'Sarah Sheridan', type: 'Email', emailTemplate: 'Reminder', subject: 'Reminder: Certificate of compliance deadline', note: 'Sent reminder about 31 January deadline for 2024 compliance year certificate.' },
+      { date: '20 January 2026', user: 'James Walker', type: 'Note', noteType: 'Decision made', note: 'Reviewed packaging data submission. H1 and H2 data accepted. Ready for certificate review once submitted.' }
+    ],
+    '667788': [
+      { date: '3 January 2026', user: 'Priya Patel', type: 'Note', noteType: 'Conversation', note: 'Spoke with compliance manager. They are gathering PRN evidence for aluminium shortfall.' },
+      { date: '12 January 2026', user: 'Priya Patel', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding your certificate of compliance', note: 'Requested clarification on steel PRN acquisition timeline.' },
+      { date: '28 January 2026', user: 'Priya Patel', type: 'Note', noteType: 'Query raised', note: 'Aluminium obligation still showing shortfall of 12 tonnes. Awaiting producer response to query.' }
+    ],
+    '112233': [
+      { date: '20 December 2025', user: 'James Walker', type: 'Email', emailTemplate: 'Guidance', subject: 'Your recycling obligation requirements under EPR', note: 'Sent guidance on PRN acquisition requirements for first compliance year.' },
+      { date: '15 January 2026', user: 'James Walker', type: 'Note', noteType: 'Conversation', note: 'Producer called asking about glass PRN requirements. Explained per-material targets.' },
+      { date: '2 February 2026', user: 'Sarah Sheridan', type: 'Note', noteType: 'Reminder sent', note: 'Left voicemail reminding about overdue certificate submission.' }
+    ],
+    '998877': [
+      { date: '10 January 2026', user: 'Sarah Sheridan', type: 'Note', noteType: 'Conversation', note: 'Discussed compliance scheme member reporting requirements. Producer confirmed they will submit through their scheme.' },
+      { date: '25 January 2026', user: 'James Walker', type: 'Note', noteType: 'Decision made', note: 'Certificate submitted with all obligations met. Flagged for expedited review.' }
+    ],
+    '445566': [
+      { date: '5 January 2026', user: 'Priya Patel', type: 'Email', emailTemplate: 'Warning', subject: 'Warning: Non-compliance with recycling obligations', note: 'Sent warning regarding significant plastic obligation shortfall.' },
+      { date: '18 January 2026', user: 'Priya Patel', type: 'Note', noteType: 'Conversation', note: 'Producer acknowledged warning. Claim they have acquired additional PRNs not yet reflected in system.' },
+      { date: '1 February 2026', user: 'Priya Patel', type: 'Note', noteType: 'Query raised', note: 'Requested evidence of additional PRN acquisitions claimed by producer.' }
+    ]
+  }
+}
+
 // ============================================
-// HELPER: Get review certificates
+// HELPER: Get all certificates with enriched data
 // ============================================
 
 /**
- * Filter and enrich certificates for the review tab.
- * Shows only submitted (not "Not submitted") certificates with Pending review status.
- * Enriches each with obligation status, auto-approve flag, and materials summary.
- * Auto-approve candidates sorted first.
+ * Build a single combined list of all organisations with their
+ * certificate, obligation, and review data merged.
  *
  * @param {object} allCerts - Certificates keyed by orgId from certificates.json
- * @returns {Array} Enriched certificate array, auto-approve first
+ * @param {object} sessionOverrides - Session status overrides
+ * @param {boolean} scenarioActive - Whether late submissions scenario is active
+ * @returns {Array} Enriched certificate array
  */
-function getReviewCertificates (allCerts, sessionOverrides, scenarioActive) {
+function getAllCertificates (allCerts, sessionOverrides, scenarioActive) {
   var overrides = sessionOverrides || {}
   var certs = Object.values(allCerts)
 
@@ -70,23 +99,25 @@ function getReviewCertificates (allCerts, sessionOverrides, scenarioActive) {
     })
   }
 
-  // Only submitted/late certs that are still pending review
-  // Exclude certs that have been actioned in session
-  const review = certs.filter(cert => {
-    var override = overrides[cert.orgId]
-    if (override && override.reviewStatus !== 'Pending') return false
-    return cert.submissionStatus !== 'Not submitted' &&
-      cert.reviewStatus === 'Pending'
+  // Apply session overrides (actioned certificates)
+  certs = certs.map(function (c) {
+    var override = overrides[c.orgId]
+    if (override) {
+      return Object.assign({}, c, { reviewStatus: override.reviewStatus })
+    }
+    return c
   })
 
   // Enrich each certificate
-  const enriched = review.map(cert => {
-    const obligationStatus = getObligationStatus(cert.materials)
-    const autoApprove = isAutoApproveCandidate(cert)
-    const breakdown = getMaterialBreakdown(cert.materials)
-    const metCount = breakdown.filter(m => m.status === 'met').length
-    const totalCount = breakdown.length
-    const materialsSummary = totalCount > 0 ? metCount + ' of ' + totalCount + ' met' : 'No materials'
+  return certs.map(cert => {
+    var obligationStatus = cert.submissionStatus === 'Not submitted'
+      ? null
+      : getObligationStatus(cert.materials)
+    var autoApprove = isAutoApproveCandidate(cert)
+    var breakdown = getMaterialBreakdown(cert.materials)
+    var metCount = breakdown.filter(m => m.status === 'met').length
+    var totalCount = breakdown.length
+    var materialsSummary = totalCount > 0 ? metCount + ' of ' + totalCount + ' met' : ''
 
     return Object.assign({}, cert, {
       obligationStatus: obligationStatus,
@@ -94,174 +125,12 @@ function getReviewCertificates (allCerts, sessionOverrides, scenarioActive) {
       materialsSummary: materialsSummary
     })
   })
-
-  // Sort: auto-approve first, late last
-  enriched.sort((a, b) => {
-    // Tier 1: auto-approve first
-    if (a.isAutoApprove && !b.isAutoApprove) return -1
-    if (!a.isAutoApprove && b.isAutoApprove) return 1
-    // Tier 2: late submissions last
-    var aLate = a.submissionStatus === 'Late' ? 1 : 0
-    var bLate = b.submissionStatus === 'Late' ? 1 : 0
-    if (aLate !== bLate) return aLate - bLate
-    return 0
-  })
-
-  return enriched
-}
-
-// ============================================
-// HELPER: Get completed certificates
-// ============================================
-
-/**
- * Filter and enrich certificates for the completed tab.
- * Shows certificates with Approved, Queried, or Cancelled review status.
- *
- * @param {object} allCerts - Certificates keyed by orgId from certificates.json
- * @returns {Array} Enriched certificate array with reviewOutcome
- */
-function getCompletedCertificates (allCerts, sessionOverrides) {
-  var overrides = sessionOverrides || {}
-  const certs = Object.values(allCerts)
-
-  const completed = certs.filter(cert =>
-    cert.reviewStatus === 'Approved' ||
-    cert.reviewStatus === 'Queried' ||
-    cert.reviewStatus === 'Cancelled'
-  )
-
-  // Add session-overridden certs (actioned this session)
-  for (var oid in overrides) {
-    if (overrides[oid].reviewStatus !== 'Pending') {
-      var baseCert = allCerts[oid]
-      if (baseCert && !completed.some(c => c.orgId === oid)) {
-        completed.push(Object.assign({}, baseCert, { reviewStatus: overrides[oid].reviewStatus }))
-      }
-    }
-  }
-
-  return completed.map(cert => {
-    const obligationStatus = getObligationStatus(cert.materials)
-    const breakdown = getMaterialBreakdown(cert.materials)
-    const metCount = breakdown.filter(m => m.status === 'met').length
-    const totalCount = breakdown.length
-    const materialsSummary = totalCount > 0 ? metCount + ' of ' + totalCount + ' met' : 'No materials'
-
-    return Object.assign({}, cert, {
-      obligationStatus: obligationStatus,
-      isAutoApprove: isAutoApproveCandidate(cert),
-      materialsSummary: materialsSummary,
-      reviewOutcome: cert.reviewStatus
-    })
-  })
-}
-
-// ============================================
-// HELPER: Get all org obligations for tracking
-// ============================================
-
-/**
- * Build obligation tracking list including ALL orgs (green included).
- * Unlike getOrgObligationsList which excludes green, this includes every
- * org so regulators can see the full portfolio.
- *
- * @param {Date} referenceDate - Current/reference date for RAG calculation
- * @returns {Array} Array of org objects with worstStatus, aggregatedPercent
- */
-function getAllOrgObligationsForTracking (referenceDate) {
-  const obligations = prnData.obligations || {}
-  const result = []
-
-  for (const orgId of Object.keys(obligations)) {
-    const orgResult = getOrgObligations(orgId, referenceDate)
-    if (!orgResult) continue
-
-    // Determine worst status across all materials
-    const hasRed = orgResult.materials.some(m => m.status === 'red')
-    const hasAmber = orgResult.materials.some(m => m.status === 'amber')
-
-    let worstStatus
-    if (hasRed) {
-      worstStatus = 'red'
-    } else if (hasAmber) {
-      worstStatus = 'amber'
-    } else {
-      worstStatus = 'green'
-    }
-
-    // Calculate aggregated percentage across all materials
-    const totalAccepted = orgResult.materials.reduce((sum, m) => sum + m.acceptedTonnes, 0)
-    const totalObligation = orgResult.materials.reduce((sum, m) => sum + m.obligationTonnes, 0)
-    const aggregatedPercent = totalObligation > 0
-      ? Math.round((totalAccepted / totalObligation) * 100)
-      : 100
-
-    // Derive typeLabel from producerSize
-    const typeLabel = orgResult.producerSize === 'compliance-scheme'
-      ? 'Compliance scheme'
-      : 'Direct producer'
-
-    result.push({
-      orgId: orgId,
-      orgName: orgResult.orgName,
-      producerSize: orgResult.producerSize,
-      typeLabel: typeLabel,
-      worstStatus: worstStatus,
-      aggregatedPercent: aggregatedPercent,
-      materialCount: orgResult.materials.length
-    })
-  }
-
-  return result
-}
-
-// ============================================
-// HELPER: Get merged tracking data
-// ============================================
-
-/**
- * Merge certificates.json with PRN obligation data for the tracking tab.
- * Uses certificates as the primary data source (all orgs), enriched with
- * obligation progress from prn-obligations.json.
- *
- * @param {Date} referenceDate - Current/reference date
- * @returns {Array} Array of merged org objects with submissionStatus, needsAttention
- */
-function getTrackingData (referenceDate) {
-  var allCerts = certificatesData.certificates || {}
-  var prnOrgs = getAllOrgObligationsForTracking(referenceDate)
-  var result = []
-
-  for (var orgId in allCerts) {
-    var cert = allCerts[orgId]
-    var prnOrg = prnOrgs.find(function (o) { return o.orgId === orgId })
-
-    result.push({
-      orgId: cert.orgId,
-      orgName: cert.orgName,
-      typeLabel: cert.typeLabel,
-      producerSize: cert.type,
-      submissionStatus: cert.submissionStatus,
-      worstStatus: prnOrg ? prnOrg.worstStatus : null,
-      aggregatedPercent: prnOrg ? prnOrg.aggregatedPercent : 0,
-      needsAttention: prnOrg ? needsAttention(prnOrg.aggregatedPercent, referenceDate) : false
-    })
-  }
-
-  return result
 }
 
 // ============================================
 // HELPER: Format CH officer name
 // ============================================
 
-/**
- * Format a Companies House officer name from "SURNAME, Forename" to "Forename Surname".
- *
- * @param {string} chName - Officer name in CH format
- * @returns {string} Readable name
- */
 function formatOfficerName (chName) {
   if (!chName) return ''
   var parts = chName.split(',')
@@ -276,11 +145,6 @@ function formatOfficerName (chName) {
 // HELPER: Get all regulators from team config
 // ============================================
 
-/**
- * Extract all unique team members from team-config.json as regulators.
- *
- * @returns {Array} Array of { name, id } objects
- */
 function getAllRegulators () {
   var regulators = []
   var seen = {}
@@ -303,11 +167,6 @@ function getAllRegulators () {
 // ROUTE REGISTRATION
 // ============================================
 
-/**
- * Register all certificate of compliance routes.
- *
- * @param {object} router - Express router instance from v3 index
- */
 function registerCocRoutes (router) {
   const basePath = '/certificates-of-compliance/certificates-of-compliance'
   const clearPath = '/certificates-of-compliance/certificates-of-compliance-clear'
@@ -315,12 +174,10 @@ function registerCocRoutes (router) {
   const itemsPerPage = 50
 
   // ============================================
-  // GET: Main list page with tabs
+  // GET: Main list page
   // ============================================
   router.get(basePath, function (req, res) {
     try {
-      const activeTab = req.query.tab || 'review'
-
       // Scenario mode toggle
       if (req.query.scenario === 'late-submissions') {
         req.session.data['coc-scenario-late'] = true
@@ -332,86 +189,71 @@ function registerCocRoutes (router) {
 
       const allCerts = certificatesData.certificates || {}
       var sessionOverrides = req.session.data['coc-status-overrides'] || {}
-
-      let tabData = []
-      let hasFilters = false
-      let totalItems = 0
-      let behindCount = 0
-
-      var justAssigned = null
       var regulators = getAllRegulators()
+      var regMap = {}
+      regulators.forEach(function (r) { regMap[r.id] = r.name })
 
-      if (activeTab === 'review') {
-        // Review tab: submitted + pending certificates
-        var reviewCerts = getReviewCertificates(allCerts, sessionOverrides, scenarioActive)
+      // Build combined data
+      var allData = getAllCertificates(allCerts, sessionOverrides, scenarioActive)
 
-        // Seed allocations on first visit
-        if (req.session.data['v3-coc-allocations'] === undefined) {
-          var allocations = {}
-          var seedCount = Math.min(6, reviewCerts.length)
-          for (var si = 0; si < seedCount; si++) {
-            allocations[reviewCerts[si].orgId] = regulators[si % 3].id
-          }
-          req.session.data['v3-coc-allocations'] = allocations
+      // Seed allocations on first visit
+      if (req.session.data['v3-coc-allocations'] === undefined) {
+        var allocations = {}
+        var submittedCerts = allData.filter(c => c.submissionStatus !== 'Not submitted' && c.reviewStatus === 'Pending')
+        var seedCount = Math.min(6, submittedCerts.length)
+        for (var si = 0; si < seedCount; si++) {
+          allocations[submittedCerts[si].orgId] = regulators[si % 3].id
         }
-
-        // Enrich review certs with allocation data (before filtering)
-        var currentAllocations = req.session.data['v3-coc-allocations'] || {}
-        var regMap = {}
-        regulators.forEach(function (r) { regMap[r.id] = r.name })
-        reviewCerts = reviewCerts.map(function (cert) {
-          var regId = currentAllocations[cert.orgId]
-          return Object.assign({}, cert, {
-            assignedTo: regId ? (regMap[regId] || null) : null,
-            assignedToId: regId || null
-          })
-        })
-
-        const filterValues = getCocReviewFilterValues(req.session.data || {})
-        tabData = filterCocReviewCertificates(reviewCerts, filterValues)
-        hasFilters = hasActiveCocReviewFilters(filterValues)
-
-        // Check for assignment success banner
-        justAssigned = req.session.data['coc-just-assigned']
-        if (justAssigned) {
-          delete req.session.data['coc-just-assigned']
-        }
-      } else if (activeTab === 'tracking') {
-        // Tracking tab: all orgs from certificates.json merged with PRN obligations
-        const allOrgs = getTrackingData(new Date())
-        const filterValues = getCocTrackingFilterValues(req.session.data || {})
-        tabData = filterCocTrackingOrgs(allOrgs, filterValues)
-        hasFilters = hasActiveCocTrackingFilters(filterValues)
-        // Count non-submitters for summary line (before filtering)
-        behindCount = allOrgs.filter(org => org.submissionStatus === 'Not submitted').length
-      } else if (activeTab === 'completed') {
-        // Completed tab: reviewed certificates
-        const completedCerts = getCompletedCertificates(allCerts, sessionOverrides)
-        const filterValues = getCocCompletedFilterValues(req.session.data || {})
-        tabData = filterCocCompletedCertificates(completedCerts, filterValues)
-        hasFilters = hasActiveCocCompletedFilters(filterValues)
+        req.session.data['v3-coc-allocations'] = allocations
       }
 
-      totalItems = tabData.length
+      // Enrich with allocation data
+      var currentAllocations = req.session.data['v3-coc-allocations'] || {}
+      allData = allData.map(function (cert) {
+        var regId = currentAllocations[cert.orgId]
+        return Object.assign({}, cert, {
+          assignedTo: regId ? (regMap[regId] || null) : null,
+          assignedToId: regId || null
+        })
+      })
+
+      // Apply filters
+      const filterValues = getCocFilterValues(req.session.data || {})
+      var tabData = filterCocCertificates(allData, filterValues)
+      var hasFilters = hasActiveCocFilters(filterValues)
+      var totalItems = tabData.length
+      var totalUnfiltered = allData.length
+
+      // Summary counts (before filtering)
+      var notSubmittedCount = allData.filter(c => c.submissionStatus === 'Not submitted').length
+      var pendingCount = allData.filter(c => c.reviewStatus === 'Pending' && c.submissionStatus !== 'Not submitted').length
+      var completedCount = allData.filter(c => c.reviewStatus === 'Approved' || c.reviewStatus === 'Queried' || c.reviewStatus === 'Cancelled').length
+
+      // Check for assignment success banner
+      var justAssigned = req.session.data['coc-just-assigned']
+      if (justAssigned) {
+        delete req.session.data['coc-just-assigned']
+      }
 
       // Pagination
       const totalPages = Math.ceil(totalItems / itemsPerPage) || 1
       const currentPage = Math.max(1, Math.min(parseInt(req.query.page) || 1, totalPages))
       const startIndex = (currentPage - 1) * itemsPerPage
       const paginatedData = tabData.slice(startIndex, startIndex + itemsPerPage)
-      const pagination = buildPagination(currentPage, totalPages, basePath + '?tab=' + activeTab)
+      const pagination = buildPagination(currentPage, totalPages, basePath)
 
       res.render(templatePath, {
         version: version,
-        activeTab: activeTab,
         tabData: paginatedData,
         hasFilters: hasFilters,
         pagination: pagination,
         currentPage: currentPage,
         totalPages: totalPages,
         totalItems: totalItems,
-        behindCount: behindCount,
-        nonSubmissionCount: behindCount,
+        totalUnfiltered: totalUnfiltered,
+        notSubmittedCount: notSubmittedCount,
+        pendingCount: pendingCount,
+        completedCount: completedCount,
         scenarioActive: scenarioActive,
         regulators: regulators,
         justAssigned: justAssigned
@@ -427,8 +269,7 @@ function registerCocRoutes (router) {
   // POST: Filter form submission
   // ============================================
   router.post(basePath, function (req, res) {
-    const tab = req.query.tab || req.body.tab || 'review'
-    res.redirect(basePath + '?tab=' + tab)
+    res.redirect(basePath)
   })
 
   // ============================================
@@ -441,7 +282,7 @@ function registerCocRoutes (router) {
     var assignTo = req.body['coc-assign-to']
 
     if (selectedOrgIds.length === 0 || !assignTo) {
-      return res.redirect(basePath + '?tab=review')
+      return res.redirect(basePath)
     }
 
     if (!req.session.data['v3-coc-allocations']) {
@@ -460,28 +301,15 @@ function registerCocRoutes (router) {
       regulatorName: name
     }
 
-    // Clear form data from session to prevent stale selections
-    delete req.session.data['coc-assign-to']
-    delete req.session.data['selected-certificates']
-
-    res.redirect(basePath + '?tab=review')
+    res.redirect(basePath)
   })
 
   // ============================================
   // GET: Clear filters
   // ============================================
   router.get(clearPath, function (req, res) {
-    const tab = req.query.tab || 'review'
-
-    if (tab === 'review') {
-      clearCocReviewFilters(req.session.data)
-    } else if (tab === 'tracking') {
-      clearCocTrackingFilters(req.session.data)
-    } else if (tab === 'completed') {
-      clearCocCompletedFilters(req.session.data)
-    }
-
-    res.redirect(basePath + '?tab=' + tab)
+    clearCocFilters(req.session.data)
+    res.redirect(basePath)
   })
 
   // ============================================
@@ -493,11 +321,17 @@ function registerCocRoutes (router) {
   router.get(detailPath, async function (req, res) {
     try {
       var orgId = req.query.orgId
+      var activeSection = req.query.section || 'materials'
       var allCerts = certificatesData.certificates || {}
       var cert = allCerts[orgId]
 
       if (!cert) {
         return res.redirect(basePath)
+      }
+
+      // Seed activity log on first visit
+      if (req.session.data['coc-activity-log'] === undefined) {
+        req.session.data['coc-activity-log'] = buildSeedActivityLog()
       }
 
       // Apply session status override if actioned this session
@@ -525,7 +359,6 @@ function registerCocRoutes (router) {
 
       if (cert.signer && cert.companyNumber) {
         try {
-          // Check session cache
           var cacheKey = 'v3-coc-validation-results'
           if (!req.session.data[cacheKey]) {
             req.session.data[cacheKey] = {}
@@ -558,7 +391,6 @@ function registerCocRoutes (router) {
 
             personResult = validatePerson(signerAsPerson, officers)
 
-            // Format officers for display
             formattedOfficers = []
             for (var i = 0; i < officers.length; i++) {
               formattedOfficers.push({
@@ -568,12 +400,10 @@ function registerCocRoutes (router) {
               })
             }
 
-            // Add formatted matched name if matched officer exists
             if (personResult.matchedOfficer) {
               personResult.formattedMatchedName = formatOfficerName(personResult.matchedOfficer.name)
             }
 
-            // Cache results
             req.session.data[cacheKey][orgId] = {
               validationResult: validationResult,
               formattedOfficers: formattedOfficers,
@@ -602,16 +432,16 @@ function registerCocRoutes (router) {
         }
       }
 
-      // Session flag checks for banners (Phase 18)
+      // Session flag checks for banners
       var showApprovalBanner = req.session.data['coc-just-approved'] === orgId
       var showQueryBanner = req.session.data['coc-just-queried'] === orgId
       var showCancelBanner = req.session.data['coc-just-cancelled'] === orgId
-
-      // Contact banner
       var showContactBanner = req.session.data['coc-just-contacted'] === orgId
-      if (showContactBanner) delete req.session.data['coc-just-contacted']
 
-      // Clear flags after reading
+      var showNoteBanner = req.session.data['coc-just-noted'] === orgId
+      if (showNoteBanner) delete req.session.data['coc-just-noted']
+
+      if (showContactBanner) delete req.session.data['coc-just-contacted']
       if (showApprovalBanner) delete req.session.data['coc-just-approved']
       if (showQueryBanner) delete req.session.data['coc-just-queried']
       if (showCancelBanner) delete req.session.data['coc-just-cancelled']
@@ -630,10 +460,12 @@ function registerCocRoutes (router) {
         showQueryBanner: showQueryBanner,
         showCancelBanner: showCancelBanner,
         showContactBanner: showContactBanner,
+        showNoteBanner: showNoteBanner,
         actionData: actionData,
         activityLog: (req.session.data['coc-activity-log'] || {})[orgId] || [],
         scenarioActive: req.session.data['coc-scenario-late'] || false,
-        assignedToName: assignedToName
+        assignedToName: assignedToName,
+        activeSection: activeSection
       })
     } catch (error) {
       console.error('Error in certificate-details route:', error)
@@ -665,21 +497,23 @@ function registerCocRoutes (router) {
   // ============================================
   router.post(approvePath, function (req, res) {
     var orgId = req.body.orgId
+    var allCerts = certificatesData.certificates || {}
+    if (!orgId || !allCerts[orgId]) return res.redirect(basePath)
+
     req.session.data['coc-just-approved'] = orgId
     if (!req.session.data['coc-status-overrides']) {
       req.session.data['coc-status-overrides'] = {}
     }
     req.session.data['coc-status-overrides'][orgId] = {
       reviewStatus: 'Approved',
-      actionDate: '17 March 2026'
+      actionDate: todayFormatted()
     }
 
-    // Append to activity log
     var log = req.session.data['coc-activity-log'] || {}
     if (!log[orgId]) log[orgId] = []
     var currentUser = req.session.data['currentUser']
     log[orgId].push({
-      date: '17 March 2026',
+      date: todayFormatted(),
       user: (currentUser && currentUser.name) || 'Current user',
       type: 'Approved',
       note: 'Certificate approved.'
@@ -701,22 +535,11 @@ function registerCocRoutes (router) {
       return res.redirect(basePath)
     }
     var breakdown = getMaterialBreakdown(cert.materials)
-    var checkboxItems = breakdown.map(function (m) {
-      var label = m.materialLabel
-      if (m.status === 'not-met') {
-        label += ' \u2014 shortfall of ' + m.shortfall + ' tonnes'
-      }
-      return {
-        value: m.materialKey,
-        text: label,
-        checked: m.status === 'not-met'
-      }
-    })
     res.render(version + '/certificates-of-compliance/query-certificate', {
       version: version,
       cert: cert,
       orgId: orgId,
-      checkboxItems: checkboxItems
+      breakdown: breakdown
     })
   })
 
@@ -725,11 +548,12 @@ function registerCocRoutes (router) {
   // ============================================
   router.post(queryPath, function (req, res) {
     var orgId = req.body.orgId
+    if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(basePath)
+
     var queriedMaterials = req.body['queried-materials'] || []
     if (typeof queriedMaterials === 'string') queriedMaterials = [queriedMaterials]
     var reason = req.body['query-reason'] || ''
 
-    // Build material labels for display
     var allCerts = certificatesData.certificates || {}
     var cert = allCerts[orgId]
     var breakdown = cert ? getMaterialBreakdown(cert.materials) : []
@@ -744,18 +568,17 @@ function registerCocRoutes (router) {
     }
     req.session.data['coc-status-overrides'][orgId] = {
       reviewStatus: 'Queried',
-      actionDate: '17 March 2026',
+      actionDate: todayFormatted(),
       reason: reason,
       queriedMaterials: queriedMaterials,
       queriedMaterialLabels: queriedMaterialLabels
     }
 
-    // Append to activity log
     var log = req.session.data['coc-activity-log'] || {}
     if (!log[orgId]) log[orgId] = []
     var currentUser = req.session.data['currentUser']
     log[orgId].push({
-      date: '17 March 2026',
+      date: todayFormatted(),
       user: (currentUser && currentUser.name) || 'Current user',
       type: 'Queried',
       note: reason,
@@ -790,6 +613,8 @@ function registerCocRoutes (router) {
   // ============================================
   router.post(cancelPath, function (req, res) {
     var orgId = req.body.orgId
+    if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(basePath)
+
     var reason = req.body['cancel-reason'] || ''
     var resubmission = req.body['resubmission'] === 'yes'
 
@@ -799,17 +624,16 @@ function registerCocRoutes (router) {
     }
     req.session.data['coc-status-overrides'][orgId] = {
       reviewStatus: 'Cancelled',
-      actionDate: '17 March 2026',
+      actionDate: todayFormatted(),
       reason: reason,
       resubmissionRequested: resubmission
     }
 
-    // Append to activity log
     var log = req.session.data['coc-activity-log'] || {}
     if (!log[orgId]) log[orgId] = []
     var currentUser = req.session.data['currentUser']
     log[orgId].push({
-      date: '17 March 2026',
+      date: todayFormatted(),
       user: (currentUser && currentUser.name) || 'Current user',
       type: 'Cancelled',
       note: reason,
@@ -843,6 +667,8 @@ function registerCocRoutes (router) {
   // ============================================
   router.post(contactPath, function (req, res) {
     var orgId = req.body.orgId
+    if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(basePath)
+
     var method = req.body['contact-method']
     var notes = req.body['contact-notes']
 
@@ -862,12 +688,11 @@ function registerCocRoutes (router) {
       })
     }
 
-    // Append to activity log
     var log = req.session.data['coc-activity-log'] || {}
     if (!log[orgId]) log[orgId] = []
     var currentUser = req.session.data['currentUser']
     log[orgId].push({
-      date: '17 March 2026',
+      date: todayFormatted(),
       user: (currentUser && currentUser.name) || 'Current user',
       type: 'Contact',
       method: method,
@@ -875,20 +700,14 @@ function registerCocRoutes (router) {
     })
     req.session.data['coc-activity-log'] = log
 
-    // Banner flag
     req.session.data['coc-just-contacted'] = orgId
 
-    // Clear form data from session
     delete req.session.data['contact-method']
     delete req.session.data['contact-notes']
 
     res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId)
   })
 }
-
-// ============================================
-// EXPORTS
-// ============================================
 
 module.exports = {
   registerCocRoutes

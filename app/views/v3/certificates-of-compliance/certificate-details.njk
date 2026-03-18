@@ -16,7 +16,7 @@
     <div class="govuk-grid-column-full">
 
       {# ============================================
-         Phase 18 notification banners (placeholders)
+         Notification banners
          ============================================ #}
       {% if showApprovalBanner %}
         {{ govukNotificationBanner({
@@ -47,6 +47,14 @@
           type: "success",
           titleText: "Success",
           text: "Outreach recorded for " + cert.orgName + "."
+        }) }}
+      {% endif %}
+
+      {% if showNoteBanner %}
+        {{ govukNotificationBanner({
+          type: "success",
+          titleText: "Success",
+          text: "Note added for " + cert.orgName + "."
         }) }}
       {% endif %}
 
@@ -145,13 +153,13 @@
             classes: "govuk-button--secondary"
           }) }}
           {{ govukButton({
-            text: "Cancel",
-            href: "/" + version + "/certificates-of-compliance/cancel-certificate?orgId=" + cert.orgId,
-            classes: "govuk-button--warning"
+            text: "Email organisation",
+            href: "/" + version + "/certificates-of-compliance/email-organisation?orgId=" + cert.orgId,
+            classes: "govuk-button--secondary"
           }) }}
           {{ govukButton({
-            text: "Contact producer",
-            href: "/" + version + "/certificates-of-compliance/contact-producer?orgId=" + cert.orgId,
+            text: "Add note",
+            href: "/" + version + "/certificates-of-compliance/add-note?orgId=" + cert.orgId,
             classes: "govuk-button--secondary"
           }) }}
         </div>
@@ -167,197 +175,79 @@
             classes: "govuk-button--warning"
           }) }}
           {{ govukButton({
-            text: "Contact producer",
-            href: "/" + version + "/certificates-of-compliance/contact-producer?orgId=" + cert.orgId,
+            text: "Email organisation",
+            href: "/" + version + "/certificates-of-compliance/email-organisation?orgId=" + cert.orgId,
+            classes: "govuk-button--secondary"
+          }) }}
+          {{ govukButton({
+            text: "Add note",
+            href: "/" + version + "/certificates-of-compliance/add-note?orgId=" + cert.orgId,
             classes: "govuk-button--secondary"
           }) }}
         </div>
       {% elif cert.reviewStatus == 'Approved' or cert.reviewStatus == 'Cancelled' %}
         <div class="govuk-button-group govuk-!-margin-bottom-6">
           {{ govukButton({
-            text: "Contact producer",
-            href: "/" + version + "/certificates-of-compliance/contact-producer?orgId=" + cert.orgId,
+            text: "Email organisation",
+            href: "/" + version + "/certificates-of-compliance/email-organisation?orgId=" + cert.orgId,
+            classes: "govuk-button--secondary"
+          }) }}
+          {{ govukButton({
+            text: "Add note",
+            href: "/" + version + "/certificates-of-compliance/add-note?orgId=" + cert.orgId,
             classes: "govuk-button--secondary"
           }) }}
         </div>
       {% elif cert.submissionStatus == 'Not submitted' %}
         <div class="govuk-button-group govuk-!-margin-bottom-6">
           {{ govukButton({
-            text: "Contact producer",
-            href: "/" + version + "/certificates-of-compliance/contact-producer?orgId=" + cert.orgId,
+            text: "Email organisation",
+            href: "/" + version + "/certificates-of-compliance/email-organisation?orgId=" + cert.orgId,
+            classes: "govuk-button--secondary"
+          }) }}
+          {{ govukButton({
+            text: "Add note",
+            href: "/" + version + "/certificates-of-compliance/add-note?orgId=" + cert.orgId,
             classes: "govuk-button--secondary"
           }) }}
         </div>
       {% endif %}
 
       {# ============================================
-         Activity log (replaces Phase 18 query/cancel detail sections)
+         MoJ sub-navigation
          ============================================ #}
-      {% include version + "/includes/certificates-of-compliance/activity-log.njk" %}
-
-      {# ============================================
-         Material obligations
-         ============================================ #}
-      <div class="govuk-!-margin-bottom-6">
-        <h2 class="govuk-heading-m">Material obligations</h2>
-
-        {% if breakdown and breakdown.length > 0 %}
-
-          {% set materialRows = [] %}
-          {% for m in breakdown %}
-            {% set statusTagHtml %}
-              {% if m.status == 'met' %}
-                {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
-              {% elif m.status == 'not-met' %}
-                {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
-              {% endif %}
-            {% endset %}
-
-            {% set shortfallDisplay = "0" %}
-            {% if m.status == 'not-met' %}
-              {% set shortfallDisplay = "-" + m.shortfall %}
-            {% endif %}
-
-            {% set materialRows = (materialRows.push([
-              { text: m.materialLabel },
-              { text: m.obligationTonnes, format: "numeric" },
-              { text: m.acquiredTonnes, format: "numeric" },
-              { text: shortfallDisplay, format: "numeric" },
-              { html: statusTagHtml }
-            ]), materialRows) %}
+      {% set activeSection = activeSection or 'materials' %}
+      <nav class="moj-sub-navigation" aria-label="Sub navigation">
+        <ul class="moj-sub-navigation__list">
+          {% for item in [
+            { label: 'Materials', id: 'materials' },
+            { label: 'Signer', id: 'signer' },
+            { label: 'History', id: 'history' },
+            { label: 'Activity', id: 'activity' }
+          ] %}
+            <li class="moj-sub-navigation__item">
+              <a class="moj-sub-navigation__link{% if activeSection == item.id %} moj-sub-navigation__link--current{% endif %}"
+                 {% if activeSection == item.id %}aria-current="page"{% endif %}
+                 href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ cert.orgId }}&section={{ item.id }}">
+                {{ item.label }}
+              </a>
+            </li>
           {% endfor %}
-
-          {{ govukTable({
-            head: [
-              { text: "Material" },
-              { text: "Obligation (tonnes)", format: "numeric" },
-              { text: "Acquired (tonnes)", format: "numeric" },
-              { text: "Shortfall", format: "numeric" },
-              { text: "Status" }
-            ],
-            rows: materialRows
-          }) }}
-
-        {% else %}
-          <p class="govuk-body">No material data available.</p>
-        {% endif %}
-      </div>
+        </ul>
+      </nav>
 
       {# ============================================
-         Certificate signer
+         Section content (conditional on activeSection)
          ============================================ #}
-      <div class="govuk-!-margin-bottom-6">
-        <h2 class="govuk-heading-m">Certificate signer</h2>
-
-        {% if cert.signer %}
-
-          {% set signerNameHtml %}
-            {{ cert.signer.name }}
-            {% if personResult and personResult.status == 'green' %}
-              {{ govukTag({ text: "Verified", classes: "govuk-tag--green govuk-!-margin-left-1" }) }}
-            {% endif %}
-          {% endset %}
-
-          {{ govukSummaryList({
-            rows: [
-              {
-                key: { text: "Name" },
-                value: { html: signerNameHtml }
-              },
-              {
-                key: { text: "Role" },
-                value: { text: cert.signer.role }
-              },
-              {
-                key: { text: "Signed" },
-                value: { text: cert.signer.signedDate }
-              }
-            ]
-          }) }}
-
-          {% if signerDiffers %}
-            {{ govukWarningText({
-              text: "This signer differs from the approved person on the registration.",
-              iconFallbackText: "Warning"
-            }) }}
-          {% endif %}
-
-          {% if personResult and signerDiffers %}
-            {# Show officer table without the notification banner #}
-            {% if formattedOfficers and formattedOfficers | length > 0 %}
-              {% set officerRows = [] %}
-              {% for officer in formattedOfficers %}
-                {% set officerRows = (officerRows.push([
-                  { text: officer.formattedName },
-                  { text: officer.role },
-                  { text: officer.appointedOn }
-                ]), officerRows) %}
-              {% endfor %}
-
-              {{ govukTable({
-                caption: "Current Companies House officers",
-                captionClasses: "govuk-table__caption--s",
-                head: [
-                  { text: "Name" },
-                  { text: "Role" },
-                  { text: "Appointed" }
-                ],
-                rows: officerRows
-              }) }}
-            {% endif %}
-          {% elif personResult %}
-            {% include "v2/includes/person-validation.njk" %}
-          {% elif cert.companyNumber %}
-            {{ govukInsetText({
-              text: "Companies House check could not be completed. You can still review this certificate."
-            }) }}
-          {% endif %}
-
-        {% else %}
-          <p class="govuk-body">No certificate signer recorded.</p>
-        {% endif %}
-      </div>
-
-      {# ============================================
-         Compliance history
-         ============================================ #}
-      <div class="govuk-!-margin-bottom-6">
-        <h2 class="govuk-heading-m">Compliance history</h2>
-
-        {% if cert.history and cert.history.length > 0 %}
-
-          {% set historyRows = [] %}
-          {% for h in cert.history %}
-            {% set outcomeTagHtml %}
-              {% if h.outcome == 'Met' %}
-                {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
-              {% elif h.outcome == 'Not met' %}
-                {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
-              {% endif %}
-            {% endset %}
-
-            {% set historyRows = (historyRows.push([
-              { text: h.year },
-              { html: outcomeTagHtml },
-              { text: h.dateReviewed },
-              { text: h.reviewerName }
-            ]), historyRows) %}
-          {% endfor %}
-
-          {{ govukTable({
-            head: [
-              { text: "Year" },
-              { text: "Outcome" },
-              { text: "Date reviewed" },
-              { text: "Reviewer" }
-            ],
-            rows: historyRows
-          }) }}
-
-        {% else %}
-          <p class="govuk-body">No previous certificates. 2024 is the first compliance year under EPR.</p>
-        {% endif %}
-      </div>
+      {% if activeSection == 'materials' %}
+        {% include version + "/includes/certificates-of-compliance/detail-materials.njk" %}
+      {% elif activeSection == 'signer' %}
+        {% include version + "/includes/certificates-of-compliance/detail-signer.njk" %}
+      {% elif activeSection == 'history' %}
+        {% include version + "/includes/certificates-of-compliance/detail-history.njk" %}
+      {% elif activeSection == 'activity' %}
+        {% include version + "/includes/certificates-of-compliance/activity-log.njk" %}
+      {% endif %}
 
     </div>
   </div>
