@@ -1,0 +1,78 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {% if errors %}Error: {% endif %}Email organisation – {{ cert.orgName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/certificate-details?orgId=" + orgId
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errors %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: [
+            {
+              text: errors['email-template'],
+              href: "#email-template"
+            }
+          ]
+        }) }}
+      {% endif %}
+
+      <span class="govuk-caption-l">{{ cert.orgName }}</span>
+      <h1 class="govuk-heading-l">Email organisation</h1>
+
+      <form method="post" action="/{{ version }}/certificates-of-compliance/email-organisation">
+        <input type="hidden" name="orgId" value="{{ orgId }}">
+
+        {{ govukRadios({
+          name: "email-template",
+          fieldset: {
+            legend: {
+              text: "Choose a template",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "guidance",
+              text: "Guidance",
+              hint: { text: "Explaining obligations and requirements" }
+            },
+            {
+              value: "reminder",
+              text: "Reminder",
+              hint: { text: "Deadline approaching or passed" }
+            },
+            {
+              value: "query",
+              text: "Query",
+              hint: { text: "Requesting specific information" }
+            },
+            {
+              value: "warning",
+              text: "Warning",
+              hint: { text: "Non-compliance escalation" }
+            }
+          ],
+          errorMessage: { text: errors['email-template'] } if errors and errors['email-template']
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+          <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ orgId }}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

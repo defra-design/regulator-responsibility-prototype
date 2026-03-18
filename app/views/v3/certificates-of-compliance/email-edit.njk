@@ -1,0 +1,90 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {% if errors %}Error: {% endif %}Edit email – {{ cert.orgName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/email-organisation?orgId=" + orgId
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errors %}
+        {% set errorItems = [] %}
+        {% if errors['coc-email-subject'] %}
+          {% set errorItems = (errorItems.push({
+            text: errors['coc-email-subject'],
+            href: "#coc-email-subject"
+          }), errorItems) %}
+        {% endif %}
+        {% if errors['coc-email-body'] %}
+          {% set errorItems = (errorItems.push({
+            text: errors['coc-email-body'],
+            href: "#coc-email-body"
+          }), errorItems) %}
+        {% endif %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorItems
+        }) }}
+      {% endif %}
+
+      <span class="govuk-caption-l">{{ cert.orgName }}</span>
+      <h1 class="govuk-heading-l">Edit email</h1>
+
+      <p class="govuk-body">Template: <strong>{{ emailTemplateLabel }}</strong></p>
+
+      {{ govukInsetText({
+        text: "To: " + cert.orgName
+      }) }}
+
+      <form method="post" action="/{{ version }}/certificates-of-compliance/email-edit">
+        <input type="hidden" name="orgId" value="{{ orgId }}">
+
+        {{ govukInput({
+          label: {
+            text: "Subject",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "You can edit the subject line."
+          },
+          id: "coc-email-subject",
+          name: "coc-email-subject",
+          value: emailSubject,
+          spellcheck: false,
+          errorMessage: { text: errors['coc-email-subject'] } if errors and errors['coc-email-subject']
+        }) }}
+
+        {{ govukCharacterCount({
+          name: "coc-email-body",
+          id: "coc-email-body",
+          maxlength: 5000,
+          rows: 12,
+          value: emailBody,
+          label: {
+            text: "Message",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "Edit the email content as needed."
+          },
+          errorMessage: { text: errors['coc-email-body'] } if errors and errors['coc-email-body']
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Continue"
+          }) }}
+          <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ orgId }}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
