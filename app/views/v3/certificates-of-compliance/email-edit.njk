@@ -78,6 +78,55 @@
           errorMessage: { text: errors['coc-email-body'] } if errors and errors['coc-email-body']
         }) }}
 
+        {% if isQueryTemplate %}
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          {% set checkboxItems = [] %}
+          {% for m in breakdown %}
+            {% set label = m.materialLabel %}
+            {% if m.status == 'not-met' %}
+              {% set label = label + ' — shortfall of ' + m.shortfall + ' tonnes' %}
+            {% endif %}
+            {% set checkboxItems = (checkboxItems.push({
+              value: m.materialKey,
+              text: label,
+              checked: m.status == 'not-met'
+            }), checkboxItems) %}
+          {% endfor %}
+
+          {{ govukCheckboxes({
+            name: "queried-materials",
+            fieldset: {
+              legend: {
+                text: "Which materials are you querying?",
+                classes: "govuk-fieldset__legend--m"
+              }
+            },
+            hint: {
+              text: "Select all that apply. Materials not meeting their obligation are pre-selected."
+            },
+            items: checkboxItems
+          }) }}
+
+          {{ govukRadios({
+            name: "mark-as-queried",
+            fieldset: {
+              legend: {
+                text: "Mark this submission as queried?",
+                classes: "govuk-fieldset__legend--m"
+              }
+            },
+            hint: {
+              text: "If yes, the submission status will change to 'Queried' and will move to the completed tab until the organisation responds."
+            },
+            classes: "govuk-radios--inline",
+            items: [
+              { value: "yes", text: "Yes" },
+              { value: "no", text: "No" }
+            ]
+          }) }}
+        {% endif %}
+
         <div class="govuk-button-group">
           {{ govukButton({
             text: "Continue"

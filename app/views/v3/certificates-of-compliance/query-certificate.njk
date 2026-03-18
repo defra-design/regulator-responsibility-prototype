@@ -1,7 +1,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Query certificate – {{ cert.orgName }} – GOV.UK
+  Query {{ "certificate" if cert.type != "compliance-scheme" else "statement" }} – {{ cert.orgName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -12,9 +12,10 @@
 {% endblock %}
 
 {% block content %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Query certificate for {{ cert.orgName }}</h1>
+      <h1 class="govuk-heading-l">Query {{ docTypeLower }} for {{ cert.orgName }}</h1>
 
       <form method="post" action="query-certificate">
         <input type="hidden" name="orgId" value="{{ orgId }}">
@@ -51,7 +52,7 @@
           id: "query-reason",
           maxlength: 500,
           label: {
-            text: "Why are you querying this certificate?",
+            text: "Why are you querying this " + docTypeLower + "?",
             classes: "govuk-label--m"
           },
           hint: {

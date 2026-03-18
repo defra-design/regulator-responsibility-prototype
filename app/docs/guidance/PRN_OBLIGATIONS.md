@@ -163,9 +163,8 @@ For prototype purposes, a producer's PRN obligation status per material can be:
 
 | Status | Description |
 |---|---|
-| **Met** | PRNs/PERNs obtained >= obligation tonnage |
-| **Partially met** | Some PRNs obtained but below obligation |
-| **Not met** | No PRNs obtained against obligation |
+| **Met** | PRNs/PERNs obtained >= obligation tonnage for all materials |
+| **Not met** | Any material has PRNs obtained below obligation tonnage |
 | **Not yet due** | Reporting year still in progress |
 | **Overdue** | Past 31 January deadline, obligation not met |
 | **Exempt** | Small producer or below thresholds |

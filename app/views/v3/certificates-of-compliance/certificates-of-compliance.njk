@@ -133,8 +133,6 @@
                       <td class="govuk-table__cell">
                         {% if cert.obligationStatus == 'not-met' %}
                           <span data-sort-value="1">{{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16"}) }}</span>
-                        {% elif cert.obligationStatus == 'partial' %}
-                          <span data-sort-value="2">{{ govukTag({ text: "Partial", classes: "govuk-tag--yellow govuk-!-font-size-16"}) }}</span>
                         {% elif cert.obligationStatus == 'met' %}
                           <span data-sort-value="3">{{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16"}) }}</span>
                         {% else %}

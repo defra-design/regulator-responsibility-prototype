@@ -1,7 +1,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Cancel certificate – {{ cert.orgName }} – GOV.UK
+  Cancel submission – {{ cert.orgName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -12,23 +12,41 @@
 {% endblock %}
 
 {% block content %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Cancel certificate for {{ cert.orgName }}</h1>
+      <h1 class="govuk-heading-l">Cancel submission for {{ cert.orgName }}</h1>
 
       <form method="post" action="cancel-certificate">
         <input type="hidden" name="orgId" value="{{ orgId }}">
 
-        {{ govukCharacterCount({
+        {{ govukRadios({
           name: "cancel-reason",
-          id: "cancel-reason",
-          maxlength: 500,
+          fieldset: {
+            legend: {
+              text: "Why are you cancelling this " + docTypeLower + "?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            { value: "data-error", text: "Packaging data has been resubmitted" },
+            { value: "incorrect-signer", text: "Signed by incorrect approved person" },
+            { value: "obligation-change", text: "Obligation has changed since submission" },
+            { value: "duplicate", text: "Duplicate submission" },
+            { value: "other", text: "Other" }
+          ]
+        }) }}
+
+        {{ govukCharacterCount({
+          name: "cancel-note",
+          id: "cancel-note",
+          maxlength: 1000,
           label: {
-            text: "Why are you cancelling this certificate?",
+            text: "Note to the organisation",
             classes: "govuk-label--m"
           },
           hint: {
-            text: "This will be recorded and shared with the organisation."
+            text: "Explain why the " + docTypeLower + " is being cancelled and what the organisation needs to do next. This will be sent to the organisation by email."
           }
         }) }}
 
@@ -36,12 +54,12 @@
           name: "resubmission",
           fieldset: {
             legend: {
-              text: "Do you want to request a re-submission?",
+              text: "Request a re-submission?",
               classes: "govuk-fieldset__legend--m"
             }
           },
           hint: {
-            text: "If yes, the organisation will be asked to submit a corrected certificate."
+            text: "If yes, the organisation will be asked to submit a corrected " + docTypeLower + "."
           },
           classes: "govuk-radios--inline",
           items: [
@@ -52,10 +70,10 @@
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Cancel certificate",
+            text: "Cancel submission",
             classes: "govuk-button--warning"
           }) }}
-          <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ orgId }}">Cancel</a>
+          <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ orgId }}">Back</a>
         </div>
       </form>
     </div>

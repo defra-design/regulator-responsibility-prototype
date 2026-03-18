@@ -31,7 +31,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Certificates of compliance</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Certificates and statements of compliance</h1>
       <p class="govuk-caption-l govuk-!-margin-bottom-6">Compliance year 2026</p>
 
       {% if scenarioActive %}
@@ -49,7 +49,7 @@
         {{ govukNotificationBanner({
           type: "success",
           titleText: "Success",
-          text: justAssigned.count + " certificate" + ("s" if justAssigned.count != 1) + " assigned to " + justAssigned.regulatorName
+          text: justAssigned.count + " submission" + ("s" if justAssigned.count != 1) + " assigned to " + justAssigned.regulatorName
         }) }}
       {% endif %}
 
@@ -125,17 +125,17 @@
           {% if activeTab == 'review' %}
             <h2 class="govuk-heading-m">Submissions to review</h2>
             <p class="govuk-body govuk-!-margin-bottom-4">
-              {{ totalItems }} certificate{{ "s" if totalItems != 1 }} submitted and pending review.
+              {{ totalItems }} submission{{ "s" if totalItems != 1 }} awaiting review.
             </p>
           {% elif activeTab == 'in-progress' %}
             <h2 class="govuk-heading-m">In progress</h2>
             <p class="govuk-body govuk-!-margin-bottom-4">
-              {{ totalItems }} organisation{{ "s" if totalItems != 1 }} have not yet submitted a certificate.
+              {{ totalItems }} organisation{{ "s" if totalItems != 1 }} have not yet submitted.
             </p>
           {% elif activeTab == 'completed' %}
             <h2 class="govuk-heading-m">Completed</h2>
             <p class="govuk-body govuk-!-margin-bottom-4">
-              {{ totalItems }} certificate{{ "s" if totalItems != 1 }} reviewed.
+              {{ totalItems }} submission{{ "s" if totalItems != 1 }} reviewed.
             </p>
           {% endif %}
 
@@ -155,9 +155,9 @@
 
             <table class="govuk-table" data-module="moj-sortable-table">
               <caption class="govuk-table__caption govuk-visually-hidden">
-                {% if activeTab == 'review' %}Certificates to review
+                {% if activeTab == 'review' %}Submissions to review
                 {% elif activeTab == 'in-progress' %}Organisations in progress
-                {% elif activeTab == 'completed' %}Completed certificates
+                {% elif activeTab == 'completed' %}Completed submissions
                 {% endif %}
               </caption>
               <thead class="govuk-table__head">
@@ -222,8 +222,6 @@
                       <td class="govuk-table__cell">
                         {% if cert.obligationStatus == 'not-met' %}
                           {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                        {% elif cert.obligationStatus == 'partial' %}
-                          {{ govukTag({ text: "Partial", classes: "govuk-tag--yellow govuk-!-font-size-16" }) }}
                         {% elif cert.obligationStatus == 'met' %}
                           {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
                         {% else %}
@@ -261,8 +259,6 @@
                       <td class="govuk-table__cell">
                         {% if cert.obligationStatus == 'not-met' %}
                           {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                        {% elif cert.obligationStatus == 'partial' %}
-                          {{ govukTag({ text: "Partial", classes: "govuk-tag--yellow govuk-!-font-size-16" }) }}
                         {% elif cert.obligationStatus == 'met' %}
                           {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
                         {% else %}

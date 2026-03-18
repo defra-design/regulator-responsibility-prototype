@@ -23,11 +23,11 @@
  * Derive overall obligation status from a certificate's materials object.
  *
  * Iterates all material keys and checks whether acquiredTonnes >= obligationTonnes
- * for each. Returns 'met' if all pass, 'not-met' if all fail, 'partial' if mixed.
+ * for each. Returns 'met' only if ALL materials are met, otherwise 'not-met'.
  * Empty or undefined materials returns 'not-met'.
  *
  * @param {object} materials - Certificate materials object keyed by material type
- * @returns {string} 'met' | 'not-met' | 'partial'
+ * @returns {string} 'met' | 'not-met'
  */
 function getObligationStatus (materials) {
   if (!materials) return 'not-met'
@@ -35,19 +35,14 @@ function getObligationStatus (materials) {
   const keys = Object.keys(materials)
   if (keys.length === 0) return 'not-met'
 
-  let metCount = 0
-  let totalCount = keys.length
-
   for (const key of keys) {
     const m = materials[key]
-    if (m.acquiredTonnes >= m.obligationTonnes) {
-      metCount++
+    if (m.acquiredTonnes < m.obligationTonnes) {
+      return 'not-met'
     }
   }
 
-  if (metCount === totalCount) return 'met'
-  if (metCount === 0) return 'not-met'
-  return 'partial'
+  return 'met'
 }
 
 // ============================================

@@ -1,7 +1,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  {% if errors %}Error: {% endif %}Email organisation – {{ cert.orgName }} – GOV.UK
+  {% if errors %}Error: {% endif %}Contact organisation – {{ cert.orgName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -28,7 +28,43 @@
       {% endif %}
 
       <span class="govuk-caption-l">{{ cert.orgName }}</span>
-      <h1 class="govuk-heading-l">Email organisation</h1>
+      <h1 class="govuk-heading-l">Contact organisation</h1>
+
+      {# ============================================
+         Telephone contact details
+         ============================================ #}
+      <h2 class="govuk-heading-m">Telephone</h2>
+
+      {% if cert.contact %}
+        {{ govukDetails({
+          summaryText: "View contact details",
+          html: '<dl class="govuk-summary-list govuk-summary-list--no-border govuk-!-margin-bottom-0">
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">Approved person</dt>
+              <dd class="govuk-summary-list__value">' + cert.contact.name + ' (' + cert.contact.role + ')</dd>
+            </div>
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">Phone</dt>
+              <dd class="govuk-summary-list__value">' + cert.contact.phone + '</dd>
+            </div>
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">Email</dt>
+              <dd class="govuk-summary-list__value">' + cert.contact.email + '</dd>
+            </div>
+          </dl>'
+        }) }}
+      {% else %}
+        <p class="govuk-body">No contact details available.</p>
+      {% endif %}
+
+      <p class="govuk-body govuk-!-margin-bottom-2">If you contact the organisation by phone, <a href="/{{ version }}/certificates-of-compliance/add-note?orgId={{ orgId }}" class="govuk-link">add a note</a> to record the conversation.</p>
+
+      {# ============================================
+         Email section
+         ============================================ #}
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <h2 class="govuk-heading-m">Send an email</h2>
 
       <form method="post" action="/{{ version }}/certificates-of-compliance/email-organisation">
         <input type="hidden" name="orgId" value="{{ orgId }}">
@@ -55,7 +91,7 @@
             {
               value: "query",
               text: "Query",
-              hint: { text: "Requesting specific information" }
+              hint: { text: "Request information about specific materials. Option to formally mark submission as queried." }
             },
             {
               value: "warning",

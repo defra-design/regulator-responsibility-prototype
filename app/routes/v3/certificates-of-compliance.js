@@ -868,7 +868,18 @@ function registerCocRoutes (router) {
     if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(basePath)
 
     var reason = req.body['cancel-reason'] || ''
+    var cancelNote = req.body['cancel-note'] || ''
     var resubmission = req.body['resubmission'] === 'yes'
+
+    // Map reason codes to labels
+    var reasonLabels = {
+      'data-error': 'Packaging data has been resubmitted',
+      'incorrect-signer': 'Signed by incorrect approved person',
+      'obligation-change': 'Obligation has changed since submission',
+      'duplicate': 'Duplicate submission',
+      'other': 'Other'
+    }
+    var reasonLabel = reasonLabels[reason] || reason
 
     req.session.data['coc-just-cancelled'] = orgId
     if (!req.session.data['coc-status-overrides']) {
@@ -879,21 +890,26 @@ function registerCocRoutes (router) {
       reviewStatus: 'Cancelled',
       actionDate: todayFormatted(),
       reviewedBy: (currentUser && currentUser.name) || 'Current user',
-      reason: reason,
+      reason: reasonLabel,
+      cancelNote: cancelNote,
       resubmissionRequested: resubmission
     }
 
     var log = req.session.data['coc-activity-log'] || {}
     if (!log[orgId]) log[orgId] = []
-    var currentUser = req.session.data['currentUser']
     log[orgId].push({
       date: todayFormatted(),
       user: (currentUser && currentUser.name) || 'Current user',
       type: 'Cancelled',
-      note: reason,
+      note: 'Reason: ' + reasonLabel + (cancelNote ? '. Note to organisation: ' + cancelNote : ''),
       resubmissionRequested: resubmission
     })
     req.session.data['coc-activity-log'] = log
+
+    // Clear form data from session
+    delete req.session.data['cancel-reason']
+    delete req.session.data['cancel-note']
+    delete req.session.data['resubmission']
 
     res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId)
   })
@@ -1035,6 +1051,13 @@ function registerCocRoutes (router) {
       'warning': 'Warning'
     }
 
+    // Pass material breakdown for query template
+    var breakdown = []
+    var isQueryTemplate = req.session.data['coc-email-template'] === 'query'
+    if (isQueryTemplate) {
+      breakdown = getMaterialBreakdown(cert.materials)
+    }
+
     res.render(version + '/certificates-of-compliance/email-edit', {
       version: version,
       cert: cert,
@@ -1042,7 +1065,9 @@ function registerCocRoutes (router) {
       emailTemplate: req.session.data['coc-email-template'],
       emailTemplateLabel: templateLabels[req.session.data['coc-email-template']] || req.session.data['coc-email-template'],
       emailSubject: req.session.data['coc-email-subject'] || '',
-      emailBody: req.session.data['coc-email-body'] || ''
+      emailBody: req.session.data['coc-email-body'] || '',
+      isQueryTemplate: isQueryTemplate,
+      breakdown: breakdown
     })
   })
 
@@ -1070,6 +1095,8 @@ function registerCocRoutes (router) {
         'query': 'Query',
         'warning': 'Warning'
       }
+      var isQueryTemplate = req.session.data['coc-email-template'] === 'query'
+      var breakdown = isQueryTemplate ? getMaterialBreakdown(cert.materials) : []
       return res.render(version + '/certificates-of-compliance/email-edit', {
         version: version,
         cert: cert,
@@ -1078,12 +1105,22 @@ function registerCocRoutes (router) {
         emailTemplateLabel: templateLabels[req.session.data['coc-email-template']] || req.session.data['coc-email-template'],
         emailSubject: subject || '',
         emailBody: body || '',
+        isQueryTemplate: isQueryTemplate,
+        breakdown: breakdown,
         errors: errors
       })
     }
 
     req.session.data['coc-email-subject'] = subject
     req.session.data['coc-email-body'] = body
+
+    // Store query-specific fields
+    if (req.session.data['coc-email-template'] === 'query') {
+      var queriedMaterials = req.body['queried-materials'] || []
+      if (typeof queriedMaterials === 'string') queriedMaterials = [queriedMaterials]
+      req.session.data['coc-email-queried-materials'] = queriedMaterials
+      req.session.data['coc-email-mark-queried'] = req.body['mark-as-queried']
+    }
 
     res.redirect('/v3/certificates-of-compliance/email-check?orgId=' + orgId)
   })
@@ -1149,16 +1186,54 @@ function registerCocRoutes (router) {
       subject: subject,
       note: body
     })
-    req.session.data['coc-activity-log'] = log
 
-    // Set banner flag
-    req.session.data['coc-just-emailed'] = orgId
+    // If query template and "mark as queried" selected, change status
+    if (template === 'query' && req.session.data['coc-email-mark-queried'] === 'yes') {
+      if (!req.session.data['coc-status-overrides']) {
+        req.session.data['coc-status-overrides'] = {}
+      }
+
+      var queriedMaterials = req.session.data['coc-email-queried-materials'] || []
+      var allCertsForLabels = certificatesData.certificates || {}
+      var certForLabels = allCertsForLabels[orgId]
+      var breakdown = certForLabels ? getMaterialBreakdown(certForLabels.materials) : []
+      var queriedMaterialLabels = breakdown
+        .filter(function (m) { return queriedMaterials.indexOf(m.materialKey) !== -1 })
+        .map(function (m) { return m.materialLabel })
+        .join(', ')
+
+      req.session.data['coc-status-overrides'][orgId] = {
+        reviewStatus: 'Queried',
+        actionDate: todayFormatted(),
+        reviewedBy: (currentUser && currentUser.name) || 'Current user',
+        reason: subject,
+        queriedMaterials: queriedMaterials,
+        queriedMaterialLabels: queriedMaterialLabels
+      }
+
+      log[orgId].push({
+        date: todayFormatted(),
+        user: (currentUser && currentUser.name) || 'Current user',
+        type: 'Queried',
+        note: 'Submission marked as queried. Materials: ' + (queriedMaterialLabels || 'none specified'),
+        queriedMaterials: queriedMaterials,
+        queriedMaterialLabels: queriedMaterialLabels
+      })
+
+      req.session.data['coc-just-queried'] = orgId
+    } else {
+      req.session.data['coc-just-emailed'] = orgId
+    }
+
+    req.session.data['coc-activity-log'] = log
 
     // Clear email flow session data
     delete req.session.data['coc-email-template']
     delete req.session.data['coc-email-subject']
     delete req.session.data['coc-email-body']
     delete req.session.data['coc-email-orgId']
+    delete req.session.data['coc-email-queried-materials']
+    delete req.session.data['coc-email-mark-queried']
 
     // Redirect to detail page Activity section
     res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId + '&section=activity')

@@ -106,7 +106,7 @@ The entry point for all CoC work. A filterable, sortable list of all organisatio
 **What to show:**
 - Organisation name and type
 - Submission status (submitted / not submitted / late)
-- Obligation status (met / not met / partial)
+- Obligation status (met / not met)
 - Review status (not started / in progress / accepted / rejected / queried)
 - Counts and summary stats at the top
 

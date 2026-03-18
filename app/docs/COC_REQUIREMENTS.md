@@ -137,7 +137,7 @@ What regulators need to see across all organisations for a compliance year.
 |---|---|
 | All organisations for compliance year | Full cohort view |
 | Submission status (submitted / not submitted / late) | Procedural compliance triage |
-| Obligation status (met / not met / partial) | Substantive compliance triage |
+| Obligation status (met / not met) | Substantive compliance triage |
 | Filter by regulator team (schemes / direct producers / enrolment) | Team workload management |
 | Sort by status, date, organisation | Flexible triage |
 | Count of reviewed / outstanding | Progress tracking |
