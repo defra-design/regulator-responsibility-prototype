@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Certificate of Compliance
 status: completed
-stopped_at: Completed 20-02 allocation UI
-last_updated: "2026-03-17T19:35:51.800Z"
+stopped_at: Phase 21 context gathered
+last_updated: "2026-03-18T07:41:36.513Z"
 last_activity: 2026-03-17 — Completed 20-02 allocation UI
 progress:
   total_phases: 7
@@ -139,6 +139,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-17T19:32:07.035Z
-Stopped at: Completed 20-02 allocation UI
-Resume file: None
+Last session: 2026-03-18T07:41:36.510Z
+Stopped at: Phase 21 context gathered
+Resume file: .planning/phases/21-organisation-notes-and-email/21-CONTEXT.md
