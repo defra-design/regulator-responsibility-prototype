@@ -345,11 +345,12 @@ Plans:
   4. Regulator can initiate an "email organisation" flow from the detail page, choosing from templates (guidance, reminder, query, warning) with editable content
   5. Email flow includes a check/confirm step before "sending", with success banner on return
   6. Sent emails appear as entries on the organisation activity timeline alongside notes
-**Plans**: 2 plans
+**Plans**: 3 plans
 
 Plans:
 - [ ] 21-01-PLAN.md — Detail page MoJ sub-nav restructure, add note flow, seed data, activity log extension
 - [ ] 21-02-PLAN.md — Email template flow (select, edit, check/confirm), replace contact-producer
+- [ ] 21-03-PLAN.md — Gap closure: wire email flow route handlers, showEmailBanner, deprecate contact-producer
 
 ## Progress
 
@@ -378,4 +379,4 @@ Plans:
 | 18. Certificate Actions | 2/2 | Complete    | 2026-03-17 | - |
 | 19. Non-submission, Outreach, and In-year Tracking | 2/2 | Complete    | 2026-03-17 | - |
 | 20. Simple Allocation | 2/2 | Complete    | 2026-03-17 | - |
-| 21. Organisation Notes and Email | 2/2 | Complete   | 2026-03-18 | - |
+| 21. Organisation Notes and Email | 2/3 | In Progress | 2026-03-18 | - |
