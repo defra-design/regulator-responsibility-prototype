@@ -425,6 +425,11 @@ function registerCocRoutes (router) {
       // Build full combined data (no pagination, no filters)
       var allData = getAllCertificates(allCerts, sessionOverrides, scenarioActive)
 
+      // Seed activity log if not yet initialised (before allocations so queried check works)
+      if (req.session.data['coc-activity-log'] === undefined) {
+        req.session.data['coc-activity-log'] = buildSeedActivityLog()
+      }
+
       // Seed allocations on first visit
       if (req.session.data['v3-coc-allocations'] === undefined) {
         var allocations = {}
@@ -433,6 +438,16 @@ function registerCocRoutes (router) {
         for (var si = 0; si < seedCount; si++) {
           allocations[submittedCerts[si].orgId] = regulators[si % 3].id
         }
+
+        // Ensure previously queried orgs are always assigned
+        var seedLog = req.session.data['coc-activity-log'] || {}
+        Object.keys(seedLog).forEach(function (orgId) {
+          var wasQueried = seedLog[orgId].some(function (e) { return e.type === 'Queried' })
+          if (wasQueried && !allocations[orgId]) {
+            allocations[orgId] = regulators[Object.keys(allocations).length % 3].id
+          }
+        })
+
         req.session.data['v3-coc-allocations'] = allocations
       }
 
@@ -445,11 +460,6 @@ function registerCocRoutes (router) {
           assignedToId: regId || null
         })
       })
-
-      // Seed activity log if not yet initialised
-      if (req.session.data['coc-activity-log'] === undefined) {
-        req.session.data['coc-activity-log'] = buildSeedActivityLog()
-      }
 
       // Enrich with previously-queried flag from activity log
       var activityLog = req.session.data['coc-activity-log'] || {}
