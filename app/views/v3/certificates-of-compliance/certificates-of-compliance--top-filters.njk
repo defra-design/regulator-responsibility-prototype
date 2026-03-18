@@ -1,0 +1,354 @@
+{#
+  Design variant: Top filter bar
+  ================================
+  Filter controls displayed in a compact horizontal bar above the full-width
+  table, using inline select dropdowns for each filter dimension. No side
+  panel — all filtering happens above the results in a single form row.
+
+  Exploration rationale: For users who scan large lists rather than filter
+  deeply, a horizontal bar keeps filters close to results without sacrificing
+  table width. A full-width table gives more room for the organisation name
+  column on standard laptop screens. Tests whether fewer, simpler filter
+  controls (dropdowns over checkboxes) suit the majority of caseworker tasks.
+
+  Trade-offs:
+  + Table uses full page width — more organisation name text visible
+  + Filter controls stay visible without scrolling on most screens
+  - Single-select dropdowns replace multi-select checkboxes — users can only
+    pick one value per filter dimension at a time
+  - Horizontal layout compresses on smaller screens; wraps to multi-row
+#}
+
+{% extends "layouts/" + version + ".html" %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back to home" %}
+  {% set backLinkHref = "/" + version + "/regulator-index" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Certificates of compliance</h1>
+      <p class="govuk-caption-l govuk-!-margin-bottom-6">Compliance year 2026</p>
+
+      {% if scenarioActive %}
+        {% set scenarioBannerHtml %}
+          <p class="govuk-body">Late submissions scenario is active. Some organisations now show as late submissions.</p>
+          <p class="govuk-body"><a href="?scenario=clear" class="govuk-link">Clear scenario</a></p>
+        {% endset %}
+        {{ govukNotificationBanner({
+          titleText: "Scenario mode",
+          html: scenarioBannerHtml
+        }) }}
+      {% endif %}
+
+      {% if justAssigned %}
+        {{ govukNotificationBanner({
+          type: "success",
+          titleText: "Success",
+          text: justAssigned.count + " certificate" + ("s" if justAssigned.count != 1) + " assigned to " + justAssigned.regulatorName
+        }) }}
+      {% endif %}
+
+      {# Summary counts #}
+      <p class="govuk-body govuk-!-margin-bottom-4">
+        <strong>{{ pendingCount }}</strong> awaiting review,
+        <strong>{{ notSubmittedCount }}</strong> not submitted,
+        <strong>{{ completedCount }}</strong> completed
+      </p>
+
+      {# ============================================================ #}
+      {# TOP FILTER BAR                                               #}
+      {# ============================================================ #}
+      <form method="post" action="/{{ version }}/certificates-of-compliance/certificates-of-compliance"
+            class="govuk-!-margin-bottom-4">
+
+        <div class="v3-top-filter-bar">
+
+          {# Organisation name search #}
+          <div class="v3-top-filter-field">
+            <label class="govuk-label govuk-label--s" for="coc-organisation-name">Organisation</label>
+            <input class="govuk-input govuk-input--width-20" id="coc-organisation-name"
+                   name="coc-organisation-name" type="text"
+                   value="{{ data['coc-organisation-name'] }}" spellcheck="false">
+          </div>
+
+          {# Submission status #}
+          <div class="v3-top-filter-field">
+            {{ govukSelect({
+              id: "coc-submission-status",
+              name: "coc-submission-status",
+              label: {
+                text: "Submission",
+                classes: "govuk-label--s"
+              },
+              items: [
+                { value: "", text: "All" },
+                { value: "Submitted", text: "Submitted", selected: data['coc-submission-status'] == 'Submitted' },
+                { value: "Not submitted", text: "Not submitted", selected: data['coc-submission-status'] == 'Not submitted' },
+                { value: "Late", text: "Late", selected: data['coc-submission-status'] == 'Late' }
+              ]
+            }) }}
+          </div>
+
+          {# Obligation status #}
+          <div class="v3-top-filter-field">
+            {{ govukSelect({
+              id: "coc-obligation-status",
+              name: "coc-obligation-status",
+              label: {
+                text: "Obligation",
+                classes: "govuk-label--s"
+              },
+              items: [
+                { value: "", text: "All" },
+                { value: "met", text: "Met", selected: data['coc-obligation-status'] == 'met' },
+                { value: "partial", text: "Partial", selected: data['coc-obligation-status'] == 'partial' },
+                { value: "not-met", text: "Not met", selected: data['coc-obligation-status'] == 'not-met' }
+              ]
+            }) }}
+          </div>
+
+          {# Review status #}
+          <div class="v3-top-filter-field">
+            {{ govukSelect({
+              id: "coc-review-status",
+              name: "coc-review-status",
+              label: {
+                text: "Review",
+                classes: "govuk-label--s"
+              },
+              items: [
+                { value: "", text: "All" },
+                { value: "Pending", text: "Pending", selected: data['coc-review-status'] == 'Pending' },
+                { value: "Approved", text: "Approved", selected: data['coc-review-status'] == 'Approved' },
+                { value: "Queried", text: "Queried", selected: data['coc-review-status'] == 'Queried' },
+                { value: "Cancelled", text: "Cancelled", selected: data['coc-review-status'] == 'Cancelled' }
+              ]
+            }) }}
+          </div>
+
+          {# Organisation type #}
+          <div class="v3-top-filter-field">
+            {{ govukSelect({
+              id: "coc-org-type",
+              name: "coc-org-type",
+              label: {
+                text: "Type",
+                classes: "govuk-label--s"
+              },
+              items: [
+                { value: "", text: "All" },
+                { value: "compliance-scheme", text: "Compliance scheme", selected: data['coc-org-type'] == 'compliance-scheme' },
+                { value: "direct-producer", text: "Direct producer", selected: data['coc-org-type'] == 'direct-producer' }
+              ]
+            }) }}
+          </div>
+
+          {# Assigned to #}
+          <div class="v3-top-filter-field">
+            {% set assignedToFilterItems = [{ value: "", text: "All" }, { value: "unassigned", text: "Unassigned", selected: data['coc-assigned-to'] == 'unassigned' }] %}
+            {% for reg in regulators %}
+              {% set assignedToFilterItems = (assignedToFilterItems.push({
+                value: reg.id,
+                text: reg.name,
+                selected: data['coc-assigned-to'] == reg.id
+              }), assignedToFilterItems) %}
+            {% endfor %}
+            {{ govukSelect({
+              id: "coc-assigned-to",
+              name: "coc-assigned-to",
+              label: {
+                text: "Assigned to",
+                classes: "govuk-label--s"
+              },
+              items: assignedToFilterItems
+            }) }}
+          </div>
+
+          {# Apply and clear buttons #}
+          <div class="v3-top-filter-actions">
+            {{ govukButton({
+              text: "Apply",
+              classes: "govuk-button--secondary govuk-!-margin-bottom-0"
+            }) }}
+            <a href="/{{ version }}/certificates-of-compliance/certificates-of-compliance-clear"
+               class="govuk-link govuk-link--no-visited-state govuk-!-margin-left-3">Clear</a>
+          </div>
+
+        </div>
+
+      </form>
+
+      {# Results count #}
+      {% if hasFilters %}
+        <p class="govuk-body govuk-!-margin-bottom-4">Showing {{ totalItems }} of {{ totalUnfiltered }} certificate{{ "s" if totalUnfiltered != 1 }}</p>
+      {% else %}
+        <p class="govuk-body govuk-!-margin-bottom-4">Showing {{ totalItems }} certificate{{ "s" if totalItems != 1 }}</p>
+      {% endif %}
+
+      {% if tabData and tabData.length > 0 %}
+
+        {# ============================================================ #}
+        {# ASSIGN ACTION BAR + TABLE                                    #}
+        {# ============================================================ #}
+        <form method="post" action="/{{ version }}/certificates-of-compliance/assign-certificates">
+
+          {% set regulatorOptions = [{ value: "", text: "Select regulator" }] %}
+          {% for reg in regulators %}
+            {% set regulatorOptions = (regulatorOptions.push({ value: reg.id, text: reg.name }), regulatorOptions) %}
+          {% endfor %}
+
+          <div class="moj-action-bar v3-action-bar govuk-!-margin-bottom-4">
+            {{ govukSelect({
+              id: "coc-assign-to",
+              name: "coc-assign-to",
+              label: {
+                text: "Assign to",
+                classes: "govuk-!-display-inline-block govuk-!-margin-right-2 govuk-!-margin-bottom-0"
+              },
+              items: regulatorOptions,
+              classes: "govuk-!-margin-right-2 govuk-!-margin-bottom-0",
+              formGroup: {
+                classes: "govuk-!-margin-bottom-0 govuk-!-display-inline-block"
+              }
+            }) }}
+            {{ govukButton({
+              text: "Assign selected",
+              classes: "govuk-button--secondary govuk-!-margin-bottom-0"
+            }) }}
+          </div>
+
+          <table class="govuk-table" data-module="moj-sortable-table">
+            <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Certificates of compliance</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th class="govuk-table__header" scope="col">
+                  <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+                    <input type="checkbox" class="govuk-checkboxes__input" id="select-all-coc" aria-label="Select all">
+                    <label class="govuk-label govuk-checkboxes__label" for="select-all-coc">
+                      <span class="govuk-visually-hidden">Select all</span>
+                    </label>
+                  </div>
+                </th>
+                <th class="govuk-table__header" scope="col" aria-sort="ascending">Organisation</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">Submission</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">Obligation</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">Review</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Submission date</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">Assigned to</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              {% for cert in tabData %}
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">
+                    {% if cert.submissionStatus != 'Not submitted' %}
+                      <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+                        <input type="checkbox" class="govuk-checkboxes__input"
+                               id="select-cert-{{ loop.index }}"
+                               name="selected-certificates"
+                               value="{{ cert.orgId }}">
+                        <label class="govuk-label govuk-checkboxes__label" for="select-cert-{{ loop.index }}">
+                          <span class="govuk-visually-hidden">Select {{ cert.orgName }}</span>
+                        </label>
+                      </div>
+                    {% endif %}
+                  </td>
+                  <td class="govuk-table__cell">
+                    <a href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                  </td>
+                  <td class="govuk-table__cell">
+                    {% if cert.submissionStatus == 'Not submitted' %}
+                      <span data-sort-value="1">{{ govukTag({ text: "Not submitted", classes: "govuk-tag--red govuk-!-font-size-16"}) }}</span>
+                    {% elif cert.submissionStatus == 'Late' %}
+                      <span data-sort-value="2">{{ govukTag({ text: "Late", classes: "govuk-tag--orange govuk-!-font-size-16"}) }}</span>
+                    {% elif cert.submissionStatus == 'Submitted' %}
+                      <span data-sort-value="3">{{ govukTag({ text: "Submitted", classes: "govuk-tag--green govuk-!-font-size-16"}) }}</span>
+                    {% endif %}
+                  </td>
+                  <td class="govuk-table__cell">
+                    {% if cert.obligationStatus == 'not-met' %}
+                      <span data-sort-value="1">{{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16"}) }}</span>
+                    {% elif cert.obligationStatus == 'partial' %}
+                      <span data-sort-value="2">{{ govukTag({ text: "Partial", classes: "govuk-tag--yellow govuk-!-font-size-16"}) }}</span>
+                    {% elif cert.obligationStatus == 'met' %}
+                      <span data-sort-value="3">{{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16"}) }}</span>
+                    {% else %}
+                      <span data-sort-value="0" class="govuk-hint govuk-!-margin-bottom-0">—</span>
+                    {% endif %}
+                  </td>
+                  <td class="govuk-table__cell">
+                    {% if cert.submissionStatus == 'Not submitted' %}
+                      <span data-sort-value="0" class="govuk-hint govuk-!-margin-bottom-0">—</span>
+                    {% elif cert.reviewStatus == 'Pending' %}
+                      <span data-sort-value="1">{{ govukTag({ text: "Pending", classes: "govuk-tag--blue govuk-!-font-size-16"}) }}</span>
+                    {% elif cert.reviewStatus == 'Approved' %}
+                      <span data-sort-value="4">{{ govukTag({ text: "Approved", classes: "govuk-tag--green govuk-!-font-size-16"}) }}</span>
+                    {% elif cert.reviewStatus == 'Queried' %}
+                      <span data-sort-value="2">{{ govukTag({ text: "Queried", classes: "govuk-tag--purple govuk-!-font-size-16"}) }}</span>
+                    {% elif cert.reviewStatus == 'Cancelled' %}
+                      <span data-sort-value="3">{{ govukTag({ text: "Cancelled", classes: "govuk-tag--red govuk-!-font-size-16"}) }}</span>
+                    {% endif %}
+                  </td>
+                  <td class="govuk-table__cell">
+                    {% if cert.submissionDate %}
+                      {{ cert.submissionDate }}
+                    {% else %}
+                      <span class="govuk-hint govuk-!-margin-bottom-0">—</span>
+                    {% endif %}
+                  </td>
+                  <td class="govuk-table__cell">
+                    {% if cert.assignedTo %}
+                      {{ cert.assignedTo }}
+                    {% else %}
+                      <span class="govuk-hint govuk-!-margin-bottom-0">Unassigned</span>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+
+        </form>
+
+        <script>
+          (function () {
+            var selectAll = document.getElementById('select-all-coc')
+            if (!selectAll) return
+            var checkboxes = document.querySelectorAll('input[name="selected-certificates"]')
+            selectAll.addEventListener('click', function () {
+              checkboxes.forEach(function (cb) { cb.checked = selectAll.checked })
+            })
+            checkboxes.forEach(function (cb) {
+              cb.addEventListener('click', function () {
+                selectAll.checked = Array.from(checkboxes).every(function (c) { return c.checked })
+              })
+            })
+          })()
+        </script>
+
+        {% if pagination and totalPages > 1 %}
+          {{ govukPagination(pagination) }}
+        {% endif %}
+
+      {% else %}
+        {% if hasFilters %}
+          <p class="govuk-body">No certificates match your filters.</p>
+          <p class="govuk-body">
+            <a href="/{{ version }}/certificates-of-compliance/certificates-of-compliance-clear" class="govuk-link">Clear filters</a> to see all certificates.
+          </p>
+        {% else %}
+          <p class="govuk-body">No certificates found.</p>
+        {% endif %}
+      {% endif %}
+
+    </div>
+  </div>
+
+{% endblock %}

@@ -3,7 +3,7 @@
 <div class="govuk-!-padding-4 regulator-filter">
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
-      <h2 class="govuk-heading-m">Filter options</h2>
+      <h2 class="govuk-heading-m">Filter completed reviews</h2>
       <form class="" method="post" action="/{{ version }}/certificates-of-compliance/certificates-of-compliance?tab=completed">
 
         {{ govukInput({
@@ -13,7 +13,10 @@
           },
           id: "coc-completed-organisation-name",
           name: "coc-completed-organisation-name",
-          value: data['coc-completed-organisation-name']
+          value: data['coc-completed-organisation-name'],
+          attributes: {
+            spellcheck: "false"
+          }
         }) }}
 
         {{ govukCheckboxes({
@@ -24,6 +27,9 @@
               text: "Review outcome",
               classes: "govuk-fieldset__legend--m"
             }
+          },
+          hint: {
+            text: "Select all that apply"
           },
           items: [
             {

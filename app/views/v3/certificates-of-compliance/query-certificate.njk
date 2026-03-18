@@ -19,6 +19,19 @@
       <form method="post" action="query-certificate">
         <input type="hidden" name="orgId" value="{{ orgId }}">
 
+        {% set checkboxItems = [] %}
+        {% for m in breakdown %}
+          {% set label = m.materialLabel %}
+          {% if m.status == 'not-met' %}
+            {% set label = label + ' — shortfall of ' + m.shortfall + ' tonnes' %}
+          {% endif %}
+          {% set checkboxItems = (checkboxItems.push({
+            value: m.materialKey,
+            text: label,
+            checked: m.status == 'not-met'
+          }), checkboxItems) %}
+        {% endfor %}
+
         {{ govukCheckboxes({
           name: "queried-materials",
           fieldset: {

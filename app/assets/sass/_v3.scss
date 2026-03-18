@@ -8,6 +8,7 @@
   .govuk-tag {
     max-width: none !important;
     width: auto !important;
+    white-space: nowrap;
   }
 
   .flex-right {
@@ -19,6 +20,29 @@
     padding: govuk-spacing(3);
     background-color: govuk-colour("light-grey");
     border: 1px solid $govuk-border-colour;
+  }
+
+  .v3-search-panel {
+    background-color: govuk-colour("light-grey");
+    padding: govuk-spacing(4);
+  }
+
+  .v3-search-flush {
+    form {
+      justify-content: flex-start;
+    }
+
+    .govuk-form-group {
+      flex: 0 1 50%;
+    }
+
+    .moj-search__input {
+      width: 100%;
+    }
+
+    .moj-search__button {
+      margin-left: 0;
+    }
   }
 
   .v3-action-bar {
@@ -37,7 +61,7 @@
 
     @media (max-width:768px) {
       display: block;
-      
+
     }
 
     .govuk-checkboxes__item {
@@ -343,14 +367,132 @@
     cursor: pointer;
     font-family: inherit;
     font-size: inherit;
-    
+
     &:hover {
       color: $govuk-link-hover-colour;
     }
-    
+
     &:focus {
       outline: 3px solid #ffdd00;
       outline-offset: 2px;
+    }
+  }
+
+  // ============================================================
+  // Design variant: Top filter bar (certificates--top-filters)
+  // ============================================================
+  .v3-top-filter-bar {
+    background-color: govuk-colour("light-grey");
+    border: 1px solid $govuk-border-colour;
+    padding: govuk-spacing(3);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: govuk-spacing(3);
+  }
+
+  .v3-top-filter-field {
+    // Allow form groups inside the bar to sit inline without extra bottom margin
+    .govuk-form-group {
+      margin-bottom: 0;
+    }
+
+    .govuk-select {
+      margin-bottom: 0;
+    }
+  }
+
+  .v3-top-filter-actions {
+    display: flex;
+    align-items: center;
+    padding-bottom: govuk-spacing(1); // align baseline with select labels
+  }
+
+  // ============================================================
+  // Design variant: MoJ filter tags (certificates--moj-filters)
+  // ============================================================
+
+  // MoJ filter panel structural styles
+  // (complements any moj-frontend CSS already loaded)
+  .moj-filter {
+    border: 1px solid $govuk-border-colour;
+    margin-bottom: govuk-spacing(6);
+  }
+
+  .moj-filter__header {
+    background-color: govuk-colour("light-grey");
+    border-bottom: 1px solid $govuk-border-colour;
+    padding: govuk-spacing(3);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+
+    .govuk-heading-m {
+      margin-bottom: 0;
+    }
+  }
+
+  .moj-filter__header-title,
+  .moj-filter__header-action {
+    display: inline-block;
+  }
+
+  .moj-filter__content {
+    padding: govuk-spacing(3);
+  }
+
+  .moj-filter__selected {
+    margin-bottom: govuk-spacing(4);
+    padding-bottom: govuk-spacing(4);
+    border-bottom: 1px solid $govuk-border-colour;
+  }
+
+  .moj-filter__selected-heading {
+    .govuk-heading-s {
+      margin-bottom: govuk-spacing(2);
+    }
+  }
+
+  .moj-filter__options {
+    // Standard spacing between filter sections
+    .govuk-form-group {
+      margin-bottom: govuk-spacing(4);
+    }
+  }
+
+  // Active filter chips (tags that can be removed)
+  .moj-filter-tags {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: govuk-spacing(1);
+  }
+
+  .moj-filter__tag {
+    display: inline-block;
+    padding: govuk-spacing(1) govuk-spacing(2);
+    background-color: govuk-colour("blue");
+    color: govuk-colour("white");
+    @include govuk-font(16);
+    text-decoration: none;
+
+    &::after {
+      content: " \00d7"; // multiplication sign as close indicator
+      font-weight: bold;
+    }
+
+    &:hover {
+      background-color: darken(govuk-colour("blue"), 10%);
+      color: govuk-colour("white");
+    }
+
+    &:focus {
+      outline: 3px solid $govuk-focus-colour;
+      outline-offset: 0;
+      color: govuk-colour("black");
+      background-color: $govuk-focus-colour;
     }
   }
 

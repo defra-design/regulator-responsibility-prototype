@@ -40,28 +40,28 @@ function todayFormatted () {
 function buildSeedActivityLog () {
   return {
     '554433': [
-      { date: '15 December 2025', user: 'Sarah Sheridan', type: 'Note', noteType: 'Conversation', note: 'Called to discuss H2 packaging data submission timeline. Producer confirmed they expect to submit by end of January.' },
-      { date: '8 January 2026', user: 'Sarah Sheridan', type: 'Email', emailTemplate: 'Reminder', subject: 'Reminder: Certificate of compliance deadline', note: 'Sent reminder about 31 January deadline for 2024 compliance year certificate.' },
-      { date: '20 January 2026', user: 'James Walker', type: 'Note', noteType: 'Decision made', note: 'Reviewed packaging data submission. H1 and H2 data accepted. Ready for certificate review once submitted.' }
+      { date: '10 November 2026', user: 'Sarah Sheridan', type: 'Note', noteType: 'Conversation', note: 'Called to discuss H2 packaging data submission timeline. Producer confirmed they expect to submit by end of January.' },
+      { date: '5 January 2027', user: 'Sarah Sheridan', type: 'Email', emailTemplate: 'Reminder', subject: 'Reminder: Certificate of compliance deadline', note: 'Sent reminder about 31 January deadline for 2026 compliance year certificate.' },
+      { date: '18 January 2027', user: 'James Walker', type: 'Note', noteType: 'Decision made', note: 'Reviewed packaging data submission. H1 and H2 data accepted. Ready for certificate review once submitted.' }
     ],
     '667788': [
-      { date: '3 January 2026', user: 'Priya Patel', type: 'Note', noteType: 'Conversation', note: 'Spoke with compliance manager. They are gathering PRN evidence for aluminium shortfall.' },
-      { date: '12 January 2026', user: 'Priya Patel', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding your certificate of compliance', note: 'Requested clarification on steel PRN acquisition timeline.' },
-      { date: '28 January 2026', user: 'Priya Patel', type: 'Note', noteType: 'Query raised', note: 'Aluminium obligation still showing shortfall of 12 tonnes. Awaiting producer response to query.' }
+      { date: '2 December 2026', user: 'Priya Patel', type: 'Note', noteType: 'Conversation', note: 'Spoke with compliance manager. They are gathering PRN evidence for aluminium shortfall.' },
+      { date: '10 January 2027', user: 'Priya Patel', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding your certificate of compliance', note: 'Requested clarification on steel PRN acquisition timeline.' },
+      { date: '25 January 2027', user: 'Priya Patel', type: 'Note', noteType: 'Query raised', note: 'Aluminium obligation still showing shortfall of 12 tonnes. Awaiting producer response to query.' }
     ],
     '112233': [
-      { date: '20 December 2025', user: 'James Walker', type: 'Email', emailTemplate: 'Guidance', subject: 'Your recycling obligation requirements under EPR', note: 'Sent guidance on PRN acquisition requirements for first compliance year.' },
-      { date: '15 January 2026', user: 'James Walker', type: 'Note', noteType: 'Conversation', note: 'Producer called asking about glass PRN requirements. Explained per-material targets.' },
-      { date: '2 February 2026', user: 'Sarah Sheridan', type: 'Note', noteType: 'Reminder sent', note: 'Left voicemail reminding about overdue certificate submission.' }
+      { date: '15 November 2026', user: 'James Walker', type: 'Email', emailTemplate: 'Guidance', subject: 'Your recycling obligation requirements under EPR', note: 'Sent guidance on PRN acquisition requirements for 2026 compliance year.' },
+      { date: '12 January 2027', user: 'James Walker', type: 'Note', noteType: 'Conversation', note: 'Producer called asking about glass PRN requirements. Explained per-material targets.' },
+      { date: '1 March 2027', user: 'Sarah Sheridan', type: 'Note', noteType: 'Reminder sent', note: 'Left voicemail reminding about overdue certificate submission.' }
     ],
     '998877': [
-      { date: '10 January 2026', user: 'Sarah Sheridan', type: 'Note', noteType: 'Conversation', note: 'Discussed compliance scheme member reporting requirements. Producer confirmed they will submit through their scheme.' },
-      { date: '25 January 2026', user: 'James Walker', type: 'Note', noteType: 'Decision made', note: 'Certificate submitted with all obligations met. Flagged for expedited review.' }
+      { date: '8 December 2026', user: 'Sarah Sheridan', type: 'Note', noteType: 'Conversation', note: 'Discussed compliance scheme member reporting requirements. Producer confirmed they will submit through their scheme.' },
+      { date: '22 January 2027', user: 'James Walker', type: 'Note', noteType: 'Decision made', note: 'Certificate submitted with all obligations met. Flagged for expedited review.' }
     ],
     '445566': [
-      { date: '5 January 2026', user: 'Priya Patel', type: 'Email', emailTemplate: 'Warning', subject: 'Warning: Non-compliance with recycling obligations', note: 'Sent warning regarding significant plastic obligation shortfall.' },
-      { date: '18 January 2026', user: 'Priya Patel', type: 'Note', noteType: 'Conversation', note: 'Producer acknowledged warning. Claim they have acquired additional PRNs not yet reflected in system.' },
-      { date: '1 February 2026', user: 'Priya Patel', type: 'Note', noteType: 'Query raised', note: 'Requested evidence of additional PRN acquisitions claimed by producer.' }
+      { date: '3 January 2027', user: 'Priya Patel', type: 'Email', emailTemplate: 'Warning', subject: 'Warning: Non-compliance with recycling obligations', note: 'Sent warning regarding significant plastic obligation shortfall.' },
+      { date: '15 January 2027', user: 'Priya Patel', type: 'Note', noteType: 'Conversation', note: 'Producer acknowledged warning. Claim they have acquired additional PRNs not yet reflected in system.' },
+      { date: '28 February 2027', user: 'Priya Patel', type: 'Note', noteType: 'Query raised', note: 'Requested evidence of additional PRN acquisitions claimed by producer.' }
     ]
   }
 }
@@ -175,7 +175,7 @@ function getAllRegulators () {
  */
 function getEmailTemplateContent (template, cert, currentUser) {
   var userName = (currentUser && currentUser.name) || 'Regulator'
-  var complianceYear = cert.complianceYear || 2024
+  var complianceYear = cert.complianceYear || 2026
   var templates = {
     'guidance': {
       subject: 'Your recycling obligation requirements under EPR',
@@ -420,30 +420,55 @@ function registerCocRoutes (router) {
         })
       })
 
-      // Counts from full dataset (always accurate)
-      var reviewCount = allData.filter(function (c) {
+      // Search filter (applied before tab filter so counts reflect search)
+      var searchTerm = (parsedUrl.query['coc-search'] || '').trim()
+      delete req.session.data['coc-search']
+
+      var searchedData = allData
+      if (searchTerm) {
+        var term = searchTerm.toLowerCase()
+        searchedData = allData.filter(function (c) {
+          return c.orgName.toLowerCase().includes(term) ||
+            c.orgId.toLowerCase().includes(term)
+        })
+      }
+
+      // Counts from searched dataset (update when search narrows results)
+      var reviewCount = searchedData.filter(function (c) {
         return c.submissionStatus !== 'Not submitted' && c.submissionStatus !== 'Late' && c.reviewStatus === 'Pending'
       }).length
-      var inProgressCount = allData.filter(function (c) {
+      var inProgressCount = searchedData.filter(function (c) {
         return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late'
       }).length
-      var completedCount = allData.filter(function (c) {
+      var completedCount = searchedData.filter(function (c) {
         return c.reviewStatus === 'Approved' || c.reviewStatus === 'Queried' || c.reviewStatus === 'Cancelled'
       }).length
 
       // Filter data for the active tab
       var filteredData
       if (activeTab === 'in-progress') {
-        filteredData = allData.filter(function (c) {
+        filteredData = searchedData.filter(function (c) {
           return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late'
         })
       } else if (activeTab === 'completed') {
-        filteredData = allData.filter(function (c) {
+        filteredData = searchedData.filter(function (c) {
           return c.reviewStatus === 'Approved' || c.reviewStatus === 'Queried' || c.reviewStatus === 'Cancelled'
         })
       } else {
-        filteredData = allData.filter(function (c) {
+        filteredData = searchedData.filter(function (c) {
           return c.submissionStatus !== 'Not submitted' && c.submissionStatus !== 'Late' && c.reviewStatus === 'Pending'
+        })
+
+        // Sort: unassigned first, then by submission date (earliest first)
+        filteredData.sort(function (a, b) {
+          var aAssigned = a.assignedTo ? 1 : 0
+          var bAssigned = b.assignedTo ? 1 : 0
+          if (aAssigned !== bAssigned) return aAssigned - bAssigned
+
+          // Parse date strings for chronological sort
+          var aDate = a.submissionDate ? new Date(a.submissionDate) : new Date(0)
+          var bDate = b.submissionDate ? new Date(b.submissionDate) : new Date(0)
+          return aDate - bDate
         })
       }
 
@@ -463,7 +488,8 @@ function registerCocRoutes (router) {
         completedCount: completedCount,
         scenarioActive: scenarioActive,
         regulators: regulators,
-        justAssigned: justAssigned
+        justAssigned: justAssigned,
+        searchTerm: searchTerm
       })
     } catch (error) {
       console.error('Error in certificates-of-compliance--tabs route:', error)
@@ -479,29 +505,39 @@ function registerCocRoutes (router) {
     var selectedOrgIds = req.body['selected-certificates']
     if (!selectedOrgIds) selectedOrgIds = []
     if (typeof selectedOrgIds === 'string') selectedOrgIds = [selectedOrgIds]
-    var assignTo = req.body['coc-assign-to']
 
-    if (selectedOrgIds.length === 0 || !assignTo) {
+    if (selectedOrgIds.length === 0) {
       return res.redirect(basePath)
     }
+
+    // Assign to current user
+    var currentUser = req.session.data['currentUser']
+    var assignToId = (currentUser && currentUser.id) || 'current-user'
+    var assignToName = (currentUser && currentUser.name) || 'you'
 
     if (!req.session.data['v3-coc-allocations']) {
       req.session.data['v3-coc-allocations'] = {}
     }
     selectedOrgIds.forEach(function (orgId) {
-      req.session.data['v3-coc-allocations'][orgId] = assignTo
+      req.session.data['v3-coc-allocations'][orgId] = assignToId
     })
-
-    var regulators = getAllRegulators()
-    var reg = regulators.find(function (r) { return r.id === assignTo })
-    var name = reg ? reg.name : assignTo
 
     req.session.data['coc-just-assigned'] = {
       count: selectedOrgIds.length,
-      regulatorName: name
+      regulatorName: assignToName
     }
 
-    res.redirect(basePath)
+    // Clear form data from session
+    delete req.session.data['selected-certificates']
+    delete req.session.data['coc-assign-tab']
+
+    // Redirect back to the correct page and tab
+    var fromTab = req.body['coc-assign-tab']
+    if (fromTab) {
+      res.redirect(tabsPath + '?coc-tab=' + fromTab)
+    } else {
+      res.redirect(basePath)
+    }
   })
 
   // ============================================

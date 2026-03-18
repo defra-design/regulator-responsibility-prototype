@@ -1,0 +1,204 @@
+{# Unified filter panel for certificates of compliance #}
+
+<div class="govuk-!-padding-4 regulator-filter">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h2 class="govuk-heading-m">Filter certificates</h2>
+      <form class="" method="post" action="/{{ version }}/certificates-of-compliance/certificates-of-compliance">
+
+        {{ govukInput({
+          label: {
+            text: "Organisation name",
+            classes: "govuk-label--s"
+          },
+          id: "coc-organisation-name",
+          name: "coc-organisation-name",
+          value: data['coc-organisation-name'],
+          attributes: {
+            spellcheck: "false"
+          }
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "coc-submission-status",
+          classes: "govuk-checkboxes--small epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Submission status",
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          hint: {
+            text: "Select all that apply"
+          },
+          items: [
+            {
+              id: "coc-submission-status-submitted",
+              value: "Submitted",
+              text: "Submitted",
+              checked: checked("coc-submission-status", "Submitted")
+            },
+            {
+              id: "coc-submission-status-not-submitted",
+              value: "Not submitted",
+              text: "Not submitted",
+              checked: checked("coc-submission-status", "Not submitted")
+            },
+            {
+              id: "coc-submission-status-late",
+              value: "Late",
+              text: "Late",
+              checked: checked("coc-submission-status", "Late")
+            }
+          ]
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "coc-obligation-status",
+          classes: "govuk-checkboxes--small epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Obligation status",
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          hint: {
+            text: "Select all that apply"
+          },
+          items: [
+            {
+              id: "coc-obligation-status-met",
+              value: "met",
+              text: "Met",
+              checked: checked("coc-obligation-status", "met")
+            },
+            {
+              id: "coc-obligation-status-partial",
+              value: "partial",
+              text: "Partial",
+              checked: checked("coc-obligation-status", "partial")
+            },
+            {
+              id: "coc-obligation-status-not-met",
+              value: "not-met",
+              text: "Not met",
+              checked: checked("coc-obligation-status", "not-met")
+            }
+          ]
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "coc-review-status",
+          classes: "govuk-checkboxes--small epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Review status",
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          hint: {
+            text: "Select all that apply"
+          },
+          items: [
+            {
+              id: "coc-review-status-pending",
+              value: "Pending",
+              text: "Pending",
+              checked: checked("coc-review-status", "Pending")
+            },
+            {
+              id: "coc-review-status-approved",
+              value: "Approved",
+              text: "Approved",
+              checked: checked("coc-review-status", "Approved")
+            },
+            {
+              id: "coc-review-status-queried",
+              value: "Queried",
+              text: "Queried",
+              checked: checked("coc-review-status", "Queried")
+            },
+            {
+              id: "coc-review-status-cancelled",
+              value: "Cancelled",
+              text: "Cancelled",
+              checked: checked("coc-review-status", "Cancelled")
+            }
+          ]
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "coc-org-type",
+          classes: "govuk-checkboxes--small epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Organisation type",
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          hint: {
+            text: "Select all that apply"
+          },
+          items: [
+            {
+              id: "coc-org-type-compliance-scheme",
+              value: "compliance-scheme",
+              text: "Compliance scheme",
+              checked: checked("coc-org-type", "compliance-scheme")
+            },
+            {
+              id: "coc-org-type-direct-producer",
+              value: "direct-producer",
+              text: "Direct producer",
+              checked: checked("coc-org-type", "direct-producer")
+            }
+          ]
+        }) }}
+
+        {# Build assigned-to checkbox items dynamically from regulators list #}
+        {% set assignedToItems = [] %}
+        {% for reg in regulators %}
+          {% set assignedToItems = (assignedToItems.push({
+            id: "coc-assigned-to-" + reg.id,
+            value: reg.id,
+            text: reg.name,
+            checked: checked("coc-assigned-to", reg.id)
+          }), assignedToItems) %}
+        {% endfor %}
+        {% set assignedToItems = (assignedToItems.push({
+          id: "coc-assigned-to-unassigned",
+          value: "unassigned",
+          text: "Unassigned",
+          checked: checked("coc-assigned-to", "unassigned")
+        }), assignedToItems) %}
+
+        {{ govukCheckboxes({
+          name: "coc-assigned-to",
+          classes: "govuk-checkboxes--small epr-filter-panel-checkboxes",
+          fieldset: {
+            legend: {
+              text: "Assigned to",
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          hint: {
+            text: "Select all that apply"
+          },
+          items: assignedToItems
+        }) }}
+
+        <div class="govuk-button-group govuk-!-margin-bottom-0">
+          {{ govukButton({
+            text: "Apply filters"
+          }) }}
+          {{ govukButton({
+            text: "Clear filters",
+            href: "/" ~ version ~ "/certificates-of-compliance/certificates-of-compliance-clear",
+            classes: "govuk-button--inverse",
+            type: "button"
+          }) }}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

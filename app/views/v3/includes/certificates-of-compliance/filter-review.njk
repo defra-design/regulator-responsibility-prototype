@@ -3,7 +3,7 @@
 <div class="govuk-!-padding-4 regulator-filter">
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
-      <h2 class="govuk-heading-m">Filter options</h2>
+      <h2 class="govuk-heading-m">Filter certificates</h2>
       <form class="" method="post" action="/{{ version }}/certificates-of-compliance/certificates-of-compliance?tab=review">
 
         {{ govukInput({
@@ -13,7 +13,10 @@
           },
           id: "coc-organisation-name",
           name: "coc-organisation-name",
-          value: data['coc-organisation-name']
+          value: data['coc-organisation-name'],
+          attributes: {
+            spellcheck: "false"
+          }
         }) }}
 
         {{ govukCheckboxes({
@@ -24,6 +27,9 @@
               text: "Obligation status",
               classes: "govuk-fieldset__legend--m"
             }
+          },
+          hint: {
+            text: "Select all that apply"
           },
           items: [
             {
@@ -56,6 +62,9 @@
               classes: "govuk-fieldset__legend--m"
             }
           },
+          hint: {
+            text: "Select all that apply"
+          },
           items: [
             {
               id: "coc-submission-status-submitted",
@@ -80,6 +89,9 @@
               text: "Organisation type",
               classes: "govuk-fieldset__legend--m"
             }
+          },
+          hint: {
+            text: "Select all that apply"
           },
           items: [
             {
@@ -122,6 +134,9 @@
               text: "Assigned to",
               classes: "govuk-fieldset__legend--m"
             }
+          },
+          hint: {
+            text: "Select all that apply"
           },
           items: assignedToItems
         }) }}

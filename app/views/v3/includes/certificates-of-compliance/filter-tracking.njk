@@ -3,7 +3,7 @@
 <div class="govuk-!-padding-4 regulator-filter">
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
-      <h2 class="govuk-heading-m">Filter options</h2>
+      <h2 class="govuk-heading-m">Filter organisations</h2>
       <form class="" method="post" action="/{{ version }}/certificates-of-compliance/certificates-of-compliance?tab=tracking">
 
         {{ govukInput({
@@ -13,7 +13,10 @@
           },
           id: "coc-tracking-organisation-name",
           name: "coc-tracking-organisation-name",
-          value: data['coc-tracking-organisation-name']
+          value: data['coc-tracking-organisation-name'],
+          attributes: {
+            spellcheck: "false"
+          }
         }) }}
 
         {{ govukCheckboxes({
@@ -24,6 +27,9 @@
               text: "Obligation status",
               classes: "govuk-fieldset__legend--m"
             }
+          },
+          hint: {
+            text: "Select all that apply"
           },
           items: [
             {
@@ -56,6 +62,9 @@
               classes: "govuk-fieldset__legend--m"
             }
           },
+          hint: {
+            text: "Select all that apply"
+          },
           items: [
             {
               id: "coc-tracking-org-type-compliance-scheme",
@@ -80,6 +89,9 @@
               text: "Submission status",
               classes: "govuk-fieldset__legend--m"
             }
+          },
+          hint: {
+            text: "Select all that apply"
           },
           items: [
             {
