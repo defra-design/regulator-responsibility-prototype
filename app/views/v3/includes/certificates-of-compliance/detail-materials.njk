@@ -4,7 +4,16 @@
   {% if breakdown and breakdown.length > 0 %}
 
     {% set materialRows = [] %}
+    {% set totalObligation = 0 %}
+    {% set totalAcquired = 0 %}
+    {% set totalShortfall = 0 %}
     {% for m in breakdown %}
+      {% set totalObligation = totalObligation + m.obligationTonnes %}
+      {% set totalAcquired = totalAcquired + m.acquiredTonnes %}
+      {% if m.status == 'not-met' %}
+        {% set totalShortfall = totalShortfall + m.shortfall %}
+      {% endif %}
+
       {% set statusTagHtml %}
         {% if m.status == 'met' %}
           {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
@@ -26,6 +35,22 @@
         { html: statusTagHtml }
       ]), materialRows) %}
     {% endfor %}
+
+    {% set totalStatusHtml %}
+      {% if totalShortfall == 0 %}
+        {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+      {% else %}
+        {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+      {% endif %}
+    {% endset %}
+
+    {% set materialRows = (materialRows.push([
+      { text: "Totals", classes: "govuk-!-font-weight-bold" },
+      { text: totalObligation, format: "numeric", classes: "govuk-!-font-weight-bold" },
+      { text: totalAcquired, format: "numeric", classes: "govuk-!-font-weight-bold" },
+      { text: ("-" + totalShortfall if totalShortfall > 0 else "0"), format: "numeric", classes: "govuk-!-font-weight-bold" },
+      { html: totalStatusHtml }
+    ]), materialRows) %}
 
     {{ govukTable({
       head: [

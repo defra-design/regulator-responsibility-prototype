@@ -1,5 +1,5 @@
 <div class="govuk-!-margin-bottom-6">
-  <h2 class="govuk-heading-m">Certificate signer</h2>
+  <h2 class="govuk-heading-m">{{ "Signatory details" if cert.type | length and "compliance-scheme" in cert.type else "Approved person details" }}</h2>
 
   {% if cert.signer %}
 
@@ -29,13 +29,40 @@
 
     {% if signerDiffers %}
       {{ govukWarningText({
-        text: "This signer differs from the approved person on the registration.",
+        text: "This person differs from the approved person on the registration.",
         iconFallbackText: "Warning"
       }) }}
     {% endif %}
 
     {% if personResult and signerDiffers %}
       {# Show officer table without the notification banner #}
+      {% if formattedOfficers and formattedOfficers | length > 0 %}
+        {% set officerRows = [] %}
+        {% for officer in formattedOfficers %}
+          {% set officerRows = (officerRows.push([
+            { text: officer.formattedName },
+            { text: officer.role },
+            { text: officer.appointedOn }
+          ]), officerRows) %}
+        {% endfor %}
+
+        {{ govukTable({
+          caption: "Current Companies House officers",
+          captionClasses: "govuk-table__caption--s",
+          head: [
+            { text: "Name" },
+            { text: "Role" },
+            { text: "Appointed" }
+          ],
+          rows: officerRows
+        }) }}
+      {% endif %}
+    {% elif personResult and personResult.status == 'red' %}
+      {{ govukWarningText({
+        text: "This person could not be matched to any current officer on Companies House. Review the full officer list below.",
+        iconFallbackText: "Warning"
+      }) }}
+
       {% if formattedOfficers and formattedOfficers | length > 0 %}
         {% set officerRows = [] %}
         {% for officer in formattedOfficers %}
@@ -66,6 +93,6 @@
     {% endif %}
 
   {% else %}
-    <p class="govuk-body">No certificate signer recorded.</p>
+    <p class="govuk-body">No declaration details recorded.</p>
   {% endif %}
 </div>

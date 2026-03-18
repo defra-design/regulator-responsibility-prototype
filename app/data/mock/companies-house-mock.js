@@ -1408,6 +1408,1320 @@ const mockCompanies = {
         "resigned_on": "2020-12-08"
       }
     ]
+  },
+
+  // ============================================
+  // CERTIFICATE OF COMPLIANCE ORG MOCK DATA
+  // ============================================
+
+  // 1. Greenfield Packaging Solutions Ltd — GREEN match (Tom Fletcher, Director)
+  "09283746": {
+    "profile": {
+      "company_name": "GREENFIELD PACKAGING SOLUTIONS LIMITED",
+      "company_number": "09283746",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2014-06-18",
+      "registered_office_address": {
+        "address_line_1": "Unit 4 Greenfield Business Park",
+        "address_line_2": "Whitchurch Road",
+        "locality": "Chester",
+        "postal_code": "CH3 5QL",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "FLETCHER, Tom",
+        "officer_role": "director",
+        "appointed_on": "2014-06-18",
+        "nationality": "British",
+        "occupation": "Company Director"
+      },
+      {
+        "name": "GREENWOOD, Patricia Anne",
+        "officer_role": "director",
+        "appointed_on": "2016-03-01",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "HALL, Stephen James",
+        "officer_role": "director",
+        "appointed_on": "2019-09-12",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "BARLOW, Christine",
+        "officer_role": "secretary",
+        "appointed_on": "2014-06-18",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 2. Riverside Bottling Company — AMBER (Claire Barton signed as Company Secretary, but is a Director on CH)
+  "07564823": {
+    "profile": {
+      "company_name": "RIVERSIDE BOTTLING COMPANY LIMITED",
+      "company_number": "07564823",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2011-02-07",
+      "registered_office_address": {
+        "address_line_1": "Riverside Industrial Estate",
+        "address_line_2": "Mill Lane",
+        "locality": "Tewkesbury",
+        "postal_code": "GL20 8ND",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "BARTON, Claire",
+        "officer_role": "director",
+        "appointed_on": "2011-02-07",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "POWELL, Richard Graham",
+        "officer_role": "director",
+        "appointed_on": "2013-05-14",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "NORRIS, Angela",
+        "officer_role": "director",
+        "appointed_on": "2018-08-20",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "MORRISON, Keith David",
+        "officer_role": "secretary",
+        "appointed_on": "2015-01-06",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 3. Highland Foods & Beverages Ltd — GREEN match (Andrew McKenzie, Director)
+  "06389201": {
+    "profile": {
+      "company_name": "HIGHLAND FOODS & BEVERAGES LIMITED",
+      "company_number": "06389201",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2007-09-03",
+      "registered_office_address": {
+        "address_line_1": "14 Inverness Retail Park",
+        "address_line_2": "Millburn Road",
+        "locality": "Inverness",
+        "postal_code": "IV2 3TR",
+        "country": "Scotland"
+      }
+    },
+    "officers": [
+      {
+        "name": "MCKENZIE, Andrew",
+        "officer_role": "director",
+        "appointed_on": "2007-09-03",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "FRASER, Catriona Margaret",
+        "officer_role": "director",
+        "appointed_on": "2010-04-19",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "CAMPBELL, Douglas Alistair",
+        "officer_role": "director",
+        "appointed_on": "2015-11-02",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "GRANT, Fiona",
+        "officer_role": "secretary",
+        "appointed_on": "2009-07-14",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 4. Premier Packaging Compliance — GREEN match (James Thornton, Director)
+  "05172839": {
+    "profile": {
+      "company_name": "PREMIER PACKAGING COMPLIANCE LIMITED",
+      "company_number": "05172839",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2004-07-21",
+      "registered_office_address": {
+        "address_line_1": "Premier House",
+        "address_line_2": "12 Barnfield Crescent",
+        "locality": "Exeter",
+        "postal_code": "EX1 1QT",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "THORNTON, James",
+        "officer_role": "director",
+        "appointed_on": "2004-07-21",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "BRADLEY, Susan Elizabeth",
+        "officer_role": "director",
+        "appointed_on": "2008-02-12",
+        "nationality": "British",
+        "occupation": "Commercial Director"
+      },
+      {
+        "name": "HEWITT, Martin Paul",
+        "officer_role": "director",
+        "appointed_on": "2016-06-30",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "THORNTON, Jane",
+        "officer_role": "secretary",
+        "appointed_on": "2004-07-21",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 5. Coastal Brewing Company Ltd — GREEN match (Mark Stevens, Director)
+  "08456123": {
+    "profile": {
+      "company_name": "COASTAL BREWING COMPANY LIMITED",
+      "company_number": "08456123",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2013-04-16",
+      "registered_office_address": {
+        "address_line_1": "Brewery Yard",
+        "address_line_2": "Harbour Road",
+        "locality": "Falmouth",
+        "postal_code": "TR11 2LZ",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "STEVENS, Mark",
+        "officer_role": "director",
+        "appointed_on": "2013-04-16",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "PEARCE, Helen Louise",
+        "officer_role": "director",
+        "appointed_on": "2015-08-03",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "ROGERS, Daniel John",
+        "officer_role": "director",
+        "appointed_on": "2018-01-22",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "TREVITHICK, Sarah",
+        "officer_role": "secretary",
+        "appointed_on": "2013-04-16",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 6. Northern Paper Mills Ltd — GREEN match (Lisa Chen, Director)
+  "07890123": {
+    "profile": {
+      "company_name": "NORTHERN PAPER MILLS LIMITED",
+      "company_number": "07890123",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2011-11-28",
+      "registered_office_address": {
+        "address_line_1": "Mill Lane Industrial Estate",
+        "address_line_2": "Sowerby Bridge",
+        "locality": "Halifax",
+        "postal_code": "HX6 3DL",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "CHEN, Lisa",
+        "officer_role": "director",
+        "appointed_on": "2011-11-28",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "ATKINSON, Robert William",
+        "officer_role": "director",
+        "appointed_on": "2014-03-10",
+        "nationality": "British",
+        "occupation": "Production Director"
+      },
+      {
+        "name": "THORNLEY, Margaret",
+        "officer_role": "director",
+        "appointed_on": "2017-07-05",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "HADFIELD, Gary",
+        "officer_role": "secretary",
+        "appointed_on": "2013-02-01",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 7. Midlands Container Group — AMBER (Robert Patel signed as Company Secretary, but is a Director on CH)
+  "06234567": {
+    "profile": {
+      "company_name": "MIDLANDS CONTAINER GROUP LIMITED",
+      "company_number": "06234567",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2007-03-14",
+      "registered_office_address": {
+        "address_line_1": "Kingfisher Business Park",
+        "address_line_2": "Arthur Street",
+        "locality": "Birmingham",
+        "postal_code": "B70 0DS",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "PATEL, Robert",
+        "officer_role": "director",
+        "appointed_on": "2007-03-14",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "WOOD, Karen Louise",
+        "officer_role": "director",
+        "appointed_on": "2010-09-08",
+        "nationality": "British",
+        "occupation": "Commercial Director"
+      },
+      {
+        "name": "HUSSAIN, Tariq",
+        "officer_role": "director",
+        "appointed_on": "2014-05-19",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "PERKINS, Joanne",
+        "officer_role": "secretary",
+        "appointed_on": "2009-01-12",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 8. Welsh Glassworks International — GREEN match (Gareth Hughes, Director)
+  "05678901": {
+    "profile": {
+      "company_name": "WELSH GLASSWORKS INTERNATIONAL LIMITED",
+      "company_number": "05678901",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2005-08-22",
+      "registered_office_address": {
+        "address_line_1": "Glassworks Industrial Park",
+        "address_line_2": "Neath Road",
+        "locality": "Swansea",
+        "postal_code": "SA1 8NB",
+        "country": "Wales"
+      }
+    },
+    "officers": [
+      {
+        "name": "HUGHES, Gareth",
+        "officer_role": "director",
+        "appointed_on": "2005-08-22",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "JONES, Rhiannon Mair",
+        "officer_role": "director",
+        "appointed_on": "2009-02-14",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "THOMAS, Iwan Geraint",
+        "officer_role": "director",
+        "appointed_on": "2013-06-30",
+        "nationality": "British",
+        "occupation": "Production Director"
+      },
+      {
+        "name": "MORGAN, Catrin",
+        "officer_role": "secretary",
+        "appointed_on": "2007-11-01",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 9. Summit Drinks Distribution Ltd — GREEN match (Daniel Wright, Director)
+  "09012345": {
+    "profile": {
+      "company_name": "SUMMIT DRINKS DISTRIBUTION LIMITED",
+      "company_number": "09012345",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2014-01-06",
+      "registered_office_address": {
+        "address_line_1": "Summit House",
+        "address_line_2": "Peregrine Road",
+        "locality": "Chesterfield",
+        "postal_code": "S41 9RG",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "WRIGHT, Daniel",
+        "officer_role": "director",
+        "appointed_on": "2014-01-06",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "CLARKSON, Beverley Anne",
+        "officer_role": "director",
+        "appointed_on": "2016-04-18",
+        "nationality": "British",
+        "occupation": "Commercial Director"
+      },
+      {
+        "name": "OGDEN, Peter James",
+        "officer_role": "director",
+        "appointed_on": "2019-10-07",
+        "nationality": "British",
+        "occupation": "Logistics Director"
+      },
+      {
+        "name": "WRIGHT, Sophie",
+        "officer_role": "secretary",
+        "appointed_on": "2014-01-06",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 10. Central Packaging Alliance — GREEN match (Victoria Dunn, Chief Executive — CH role: chief-executive-officer)
+  "04234567": {
+    "profile": {
+      "company_name": "CENTRAL PACKAGING ALLIANCE LIMITED",
+      "company_number": "04234567",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2001-05-30",
+      "registered_office_address": {
+        "address_line_1": "Central House",
+        "address_line_2": "50 Cheapside",
+        "locality": "London",
+        "postal_code": "EC2V 6AR",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "DUNN, Victoria",
+        "officer_role": "chief-executive-officer",
+        "appointed_on": "2001-05-30",
+        "nationality": "British",
+        "occupation": "Chief Executive Officer"
+      },
+      {
+        "name": "DAVIDSON, Michael Andrew",
+        "officer_role": "director",
+        "appointed_on": "2005-08-01",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "SHERWOOD, Catherine",
+        "officer_role": "director",
+        "appointed_on": "2011-03-14",
+        "nationality": "British",
+        "occupation": "Commercial Director"
+      },
+      {
+        "name": "COOPER, Nigel",
+        "officer_role": "secretary",
+        "appointed_on": "2003-07-21",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 11. South West Metals Recycling Ltd — GREEN match (Ian Blackwood, Director)
+  "07456789": {
+    "profile": {
+      "company_name": "SOUTH WEST METALS RECYCLING LIMITED",
+      "company_number": "07456789",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2010-10-04",
+      "registered_office_address": {
+        "address_line_1": "Metals House",
+        "address_line_2": "Portbury Dock",
+        "locality": "Bristol",
+        "postal_code": "BS20 7XJ",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "BLACKWOOD, Ian",
+        "officer_role": "director",
+        "appointed_on": "2010-10-04",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "KEMP, Alison Ruth",
+        "officer_role": "director",
+        "appointed_on": "2013-06-17",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "MARSHALL, Craig Douglas",
+        "officer_role": "director",
+        "appointed_on": "2017-02-28",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "PRICE, Helen",
+        "officer_role": "secretary",
+        "appointed_on": "2010-10-04",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 12. Anglia Food Packaging Group — GREEN match (Deborah Watts, Company Secretary — CH role: secretary)
+  "08567890": {
+    "profile": {
+      "company_name": "ANGLIA FOOD PACKAGING GROUP LIMITED",
+      "company_number": "08567890",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2013-08-12",
+      "registered_office_address": {
+        "address_line_1": "Anglia Business Centre",
+        "address_line_2": "Newmarket Road",
+        "locality": "Norwich",
+        "postal_code": "NR4 6AP",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "WATTS, Deborah",
+        "officer_role": "secretary",
+        "appointed_on": "2013-08-12",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      },
+      {
+        "name": "WARD, Timothy George",
+        "officer_role": "director",
+        "appointed_on": "2013-08-12",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "COLE, Joanna",
+        "officer_role": "director",
+        "appointed_on": "2015-11-09",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "BINGHAM, Scott",
+        "officer_role": "director",
+        "appointed_on": "2019-04-01",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      }
+    ]
+  },
+
+  // 13. Sterling Packaging Group Ltd — GREEN match (Margaret Ellis, Director)
+  "05823491": {
+    "profile": {
+      "company_name": "STERLING PACKAGING GROUP LIMITED",
+      "company_number": "05823491",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2006-03-08",
+      "registered_office_address": {
+        "address_line_1": "Sterling House",
+        "address_line_2": "Orton Southgate",
+        "locality": "Peterborough",
+        "postal_code": "PE2 6GZ",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "ELLIS, Margaret",
+        "officer_role": "director",
+        "appointed_on": "2006-03-08",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "FARROW, Anthony Michael",
+        "officer_role": "director",
+        "appointed_on": "2009-07-22",
+        "nationality": "British",
+        "occupation": "Sales Director"
+      },
+      {
+        "name": "SINGH, Parminder",
+        "officer_role": "director",
+        "appointed_on": "2014-01-15",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "CROSS, Elaine",
+        "officer_role": "secretary",
+        "appointed_on": "2006-03-08",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 14. Beacon Consumer Products Ltd — GREEN match (David Hargreaves, Director)
+  "07291834": {
+    "profile": {
+      "company_name": "BEACON CONSUMER PRODUCTS LIMITED",
+      "company_number": "07291834",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2010-06-29",
+      "registered_office_address": {
+        "address_line_1": "Beacon Business Park",
+        "address_line_2": "Stafford Road",
+        "locality": "Wolverhampton",
+        "postal_code": "WV10 7EL",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "HARGREAVES, David",
+        "officer_role": "director",
+        "appointed_on": "2010-06-29",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "LAWSON, Kate",
+        "officer_role": "director",
+        "appointed_on": "2013-09-16",
+        "nationality": "British",
+        "occupation": "Marketing Director"
+      },
+      {
+        "name": "IBRAHIM, Zaid",
+        "officer_role": "director",
+        "appointed_on": "2018-03-05",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "HARGREAVES, Louise",
+        "officer_role": "secretary",
+        "appointed_on": "2010-06-29",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 15. Harrowgate Drinks Company — RED (name mismatch — Sarah Whitfield not present, all officers use different names)
+  "08134672": {
+    "profile": {
+      "company_name": "HARROWGATE DRINKS COMPANY LIMITED",
+      "company_number": "08134672",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2012-07-17",
+      "registered_office_address": {
+        "address_line_1": "Harrowgate Park",
+        "address_line_2": "Knaresborough Road",
+        "locality": "Harrogate",
+        "postal_code": "HG2 7NG",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "ALDERTON, Gregory Paul",
+        "officer_role": "director",
+        "appointed_on": "2012-07-17",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "BROOKES, Nicola Jane",
+        "officer_role": "director",
+        "appointed_on": "2014-11-03",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "PENNINGTON, Oliver",
+        "officer_role": "director",
+        "appointed_on": "2018-05-21",
+        "nationality": "British",
+        "occupation": "Commercial Director"
+      },
+      {
+        "name": "MCALLISTER, Fiona",
+        "officer_role": "secretary",
+        "appointed_on": "2013-04-08",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 16. Yorkshire Dairy Cooperative — GREEN match (Colin Bramley, Director)
+  "06482915": {
+    "profile": {
+      "company_name": "YORKSHIRE DAIRY COOPERATIVE LIMITED",
+      "company_number": "06482915",
+      "company_status": "active",
+      "type": "private-limited-guarant-nsc",
+      "date_of_creation": "2008-01-24",
+      "registered_office_address": {
+        "address_line_1": "Dairy House",
+        "address_line_2": "Wharfedale Road",
+        "locality": "Wetherby",
+        "postal_code": "LS22 7DN",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "BRAMLEY, Colin",
+        "officer_role": "director",
+        "appointed_on": "2008-01-24",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "EARNSHAW, Patricia",
+        "officer_role": "director",
+        "appointed_on": "2011-06-13",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "SHAW, Bernard",
+        "officer_role": "director",
+        "appointed_on": "2015-09-07",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "LOCKWOOD, Diane",
+        "officer_role": "secretary",
+        "appointed_on": "2010-03-01",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 17. Mersey Compliance Solutions — RED (no match — Angela Frost not present, all officers use different names)
+  "04917263": {
+    "profile": {
+      "company_name": "MERSEY COMPLIANCE SOLUTIONS LIMITED",
+      "company_number": "04917263",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2003-10-09",
+      "registered_office_address": {
+        "address_line_1": "Exchange Flags",
+        "address_line_2": "4 Water Street",
+        "locality": "Liverpool",
+        "postal_code": "L2 8UL",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "CUNNINGHAM, Barry",
+        "officer_role": "chief-executive-officer",
+        "appointed_on": "2003-10-09",
+        "nationality": "British",
+        "occupation": "Chief Executive Officer"
+      },
+      {
+        "name": "DOHERTY, Siobhan",
+        "officer_role": "director",
+        "appointed_on": "2007-04-22",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "NOLAN, Stephen",
+        "officer_role": "director",
+        "appointed_on": "2012-08-15",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "QUIRKE, Orla",
+        "officer_role": "secretary",
+        "appointed_on": "2005-02-28",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 18. Cambridge Biotech Packaging Ltd — GREEN match (Dr Rachel Okonkwo, Director — CH name: "OKONKWO, Rachel")
+  "09374128": {
+    "profile": {
+      "company_name": "CAMBRIDGE BIOTECH PACKAGING LIMITED",
+      "company_number": "09374128",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2015-02-11",
+      "registered_office_address": {
+        "address_line_1": "Biotech House",
+        "address_line_2": "Cowley Road",
+        "locality": "Cambridge",
+        "postal_code": "CB4 0WS",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "OKONKWO, Rachel",
+        "officer_role": "director",
+        "appointed_on": "2015-02-11",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "KAPOOR, Priya",
+        "officer_role": "director",
+        "appointed_on": "2017-06-05",
+        "nationality": "British",
+        "occupation": "Science Director"
+      },
+      {
+        "name": "WHITTLE, James",
+        "officer_role": "director",
+        "appointed_on": "2019-11-18",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "HENDERSON, Claire",
+        "officer_role": "secretary",
+        "appointed_on": "2015-02-11",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 19. Bristol Channel Foods PLC — GREEN match (Timothy Marsh, Director)
+  "07653214": {
+    "profile": {
+      "company_name": "BRISTOL CHANNEL FOODS PLC",
+      "company_number": "07653214",
+      "company_status": "active",
+      "type": "plc",
+      "date_of_creation": "2011-05-03",
+      "registered_office_address": {
+        "address_line_1": "Channel House",
+        "address_line_2": "Avonmouth Way",
+        "locality": "Bristol",
+        "postal_code": "BS11 8DD",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "MARSH, Timothy",
+        "officer_role": "director",
+        "appointed_on": "2011-05-03",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "FELLOWES, Annette",
+        "officer_role": "director",
+        "appointed_on": "2014-02-24",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "DRAPER, Christopher John",
+        "officer_role": "director",
+        "appointed_on": "2016-10-11",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "ASHWORTH, Helen",
+        "officer_role": "director",
+        "appointed_on": "2020-07-01",
+        "nationality": "British",
+        "occupation": "Commercial Director"
+      },
+      {
+        "name": "SIMMONS, Tracey",
+        "officer_role": "secretary",
+        "appointed_on": "2011-05-03",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 20. Severn Valley Packaging Collective — GREEN match (Jonathan Reeves, Director)
+  "05291847": {
+    "profile": {
+      "company_name": "SEVERN VALLEY PACKAGING COLLECTIVE LIMITED",
+      "company_number": "05291847",
+      "company_status": "active",
+      "type": "private-limited-guarant-nsc",
+      "date_of_creation": "2005-01-17",
+      "registered_office_address": {
+        "address_line_1": "Severn House",
+        "address_line_2": "Foregate Street",
+        "locality": "Worcester",
+        "postal_code": "WR1 1EE",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "REEVES, Jonathan",
+        "officer_role": "director",
+        "appointed_on": "2005-01-17",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "SIDWELL, Andrea",
+        "officer_role": "director",
+        "appointed_on": "2008-08-19",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "PROCTOR, Neil Graham",
+        "officer_role": "director",
+        "appointed_on": "2012-04-30",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "REEVES, Carol",
+        "officer_role": "secretary",
+        "appointed_on": "2007-03-12",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 21. Thames Valley Packaging Cooperative — no signer (profile/officers for future use)
+  "04567890": {
+    "profile": {
+      "company_name": "THAMES VALLEY PACKAGING COOPERATIVE LIMITED",
+      "company_number": "04567890",
+      "company_status": "active",
+      "type": "private-limited-guarant-nsc",
+      "date_of_creation": "2002-09-05",
+      "registered_office_address": {
+        "address_line_1": "Thames House",
+        "address_line_2": "Richfield Avenue",
+        "locality": "Reading",
+        "postal_code": "RG1 8EQ",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "LAMBERT, Geoffrey",
+        "officer_role": "director",
+        "appointed_on": "2002-09-05",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "PAYNE, Rachel Susan",
+        "officer_role": "director",
+        "appointed_on": "2006-05-11",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "HUNT, Michael David",
+        "officer_role": "director",
+        "appointed_on": "2011-10-24",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "LONG, Caroline",
+        "officer_role": "secretary",
+        "appointed_on": "2004-01-09",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 22. Pennine Industrial Supplies Ltd — no signer
+  "08345612": {
+    "profile": {
+      "company_name": "PENNINE INDUSTRIAL SUPPLIES LIMITED",
+      "company_number": "08345612",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2013-01-21",
+      "registered_office_address": {
+        "address_line_1": "Pennine Industrial Park",
+        "address_line_2": "Bradford Road",
+        "locality": "Keighley",
+        "postal_code": "BD21 3AZ",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "BOOTH, Graham Arthur",
+        "officer_role": "director",
+        "appointed_on": "2013-01-21",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "FIRTH, Amanda",
+        "officer_role": "director",
+        "appointed_on": "2015-06-08",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "EASTWOOD, Peter",
+        "officer_role": "director",
+        "appointed_on": "2018-11-14",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "BOOTH, Susan",
+        "officer_role": "secretary",
+        "appointed_on": "2013-01-21",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 23. Eastern Counties Timber Products — no signer
+  "07123456": {
+    "profile": {
+      "company_name": "EASTERN COUNTIES TIMBER PRODUCTS LIMITED",
+      "company_number": "07123456",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2010-03-15",
+      "registered_office_address": {
+        "address_line_1": "Timber Yard",
+        "address_line_2": "Yarmouth Road",
+        "locality": "Norwich",
+        "postal_code": "NR7 0JA",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "NICHOLSON, Alan",
+        "officer_role": "director",
+        "appointed_on": "2010-03-15",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "SAUNDERS, Diane",
+        "officer_role": "director",
+        "appointed_on": "2012-09-02",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "TOVEY, Christopher",
+        "officer_role": "director",
+        "appointed_on": "2016-04-18",
+        "nationality": "British",
+        "occupation": "Production Director"
+      },
+      {
+        "name": "NICHOLSON, Wendy",
+        "officer_role": "secretary",
+        "appointed_on": "2010-03-15",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 24. North Coast Packaging Ltd — no signer
+  "08192837": {
+    "profile": {
+      "company_name": "NORTH COAST PACKAGING LIMITED",
+      "company_number": "08192837",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2012-10-08",
+      "registered_office_address": {
+        "address_line_1": "Coastal Business Park",
+        "address_line_2": "Shore Road",
+        "locality": "Whitley Bay",
+        "postal_code": "NE26 3NJ",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "MCNEIL, Alastair",
+        "officer_role": "director",
+        "appointed_on": "2012-10-08",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "BELL, Josephine",
+        "officer_role": "director",
+        "appointed_on": "2015-03-25",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "ROBSON, Steven Paul",
+        "officer_role": "director",
+        "appointed_on": "2019-08-12",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "TAYLOR, Kathryn",
+        "officer_role": "secretary",
+        "appointed_on": "2013-02-01",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 25. Lakeside Consumer Goods PLC — no signer
+  "06789012": {
+    "profile": {
+      "company_name": "LAKESIDE CONSUMER GOODS PLC",
+      "company_number": "06789012",
+      "company_status": "active",
+      "type": "plc",
+      "date_of_creation": "2008-06-16",
+      "registered_office_address": {
+        "address_line_1": "Lakeside Tower",
+        "address_line_2": "Windermere Road",
+        "locality": "Kendal",
+        "postal_code": "LA9 4DZ",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "GARSIDE, Jonathan",
+        "officer_role": "director",
+        "appointed_on": "2008-06-16",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "WHITEHEAD, Julia Clare",
+        "officer_role": "director",
+        "appointed_on": "2011-01-10",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "HARTLEY, Graham",
+        "officer_role": "director",
+        "appointed_on": "2014-07-22",
+        "nationality": "British",
+        "occupation": "Commercial Director"
+      },
+      {
+        "name": "NELSON, Rosemary",
+        "officer_role": "director",
+        "appointed_on": "2018-11-05",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "FORSYTH, Malcolm",
+        "officer_role": "secretary",
+        "appointed_on": "2009-04-14",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 26. Caledonian Compliance Services — no signer
+  "05901234": {
+    "profile": {
+      "company_name": "CALEDONIAN COMPLIANCE SERVICES LIMITED",
+      "company_number": "05901234",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2006-08-29",
+      "registered_office_address": {
+        "address_line_1": "Caledonian House",
+        "address_line_2": "11 Union Street",
+        "locality": "Glasgow",
+        "postal_code": "G1 3RB",
+        "country": "Scotland"
+      }
+    },
+    "officers": [
+      {
+        "name": "MCDONALD, Angus",
+        "officer_role": "director",
+        "appointed_on": "2006-08-29",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "GILLIES, Morag",
+        "officer_role": "director",
+        "appointed_on": "2009-12-07",
+        "nationality": "British",
+        "occupation": "Compliance Director"
+      },
+      {
+        "name": "KENNEDY, Sean Patrick",
+        "officer_role": "director",
+        "appointed_on": "2015-03-18",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "MACLEOD, Ishbel",
+        "officer_role": "secretary",
+        "appointed_on": "2008-02-04",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
+  },
+
+  // 27. Devon Craft Spirits Ltd — no signer
+  "09345678": {
+    "profile": {
+      "company_name": "DEVON CRAFT SPIRITS LIMITED",
+      "company_number": "09345678",
+      "company_status": "active",
+      "type": "ltd",
+      "date_of_creation": "2015-04-20",
+      "registered_office_address": {
+        "address_line_1": "Dartmoor Distillery",
+        "address_line_2": "Station Road",
+        "locality": "Okehampton",
+        "postal_code": "EX20 1JB",
+        "country": "England"
+      }
+    },
+    "officers": [
+      {
+        "name": "WESTON, Oliver",
+        "officer_role": "director",
+        "appointed_on": "2015-04-20",
+        "nationality": "British",
+        "occupation": "Managing Director"
+      },
+      {
+        "name": "TUCKER, Emma",
+        "officer_role": "director",
+        "appointed_on": "2017-09-11",
+        "nationality": "British",
+        "occupation": "Finance Director"
+      },
+      {
+        "name": "PASSMORE, Jack",
+        "officer_role": "director",
+        "appointed_on": "2020-02-03",
+        "nationality": "British",
+        "occupation": "Operations Director"
+      },
+      {
+        "name": "WESTON, Charlotte",
+        "officer_role": "secretary",
+        "appointed_on": "2015-04-20",
+        "nationality": "British",
+        "occupation": "Company Secretary"
+      }
+    ]
   }
 }
 

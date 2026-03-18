@@ -742,7 +742,7 @@ function registerCocRoutes (router) {
         validationResult: validationResult,
         formattedOfficers: formattedOfficers,
         signerDiffers: signerDiffers,
-        showCompanyWarning: true,
+        showCompanyWarning: false,
         showApprovalBanner: showApprovalBanner,
         showQueryBanner: showQueryBanner,
         showCancelBanner: showCancelBanner,
