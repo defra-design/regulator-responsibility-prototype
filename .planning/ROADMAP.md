@@ -348,8 +348,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 21-01-PLAN.md — [To be planned]
-- [ ] 21-02-PLAN.md — [To be planned]
+- [ ] 21-01-PLAN.md — Detail page MoJ sub-nav restructure, add note flow, seed data, activity log extension
+- [ ] 21-02-PLAN.md — Email template flow (select, edit, check/confirm), replace contact-producer
 
 ## Progress
 
