@@ -378,4 +378,4 @@ Plans:
 | 18. Certificate Actions | 2/2 | Complete    | 2026-03-17 | - |
 | 19. Non-submission, Outreach, and In-year Tracking | 2/2 | Complete    | 2026-03-17 | - |
 | 20. Simple Allocation | 2/2 | Complete    | 2026-03-17 | - |
-| 21. Organisation Notes and Email | 1/2 | In Progress|  | - |
+| 21. Organisation Notes and Email | 2/2 | Complete   | 2026-03-18 | - |

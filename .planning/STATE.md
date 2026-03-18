@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Certificate of Compliance
-status: in-progress
-stopped_at: Completed 21-01-PLAN.md
-last_updated: "2026-03-18T08:24:50Z"
-last_activity: 2026-03-18 — Completed 21-01 notes and sub-navigation
+status: executing
+stopped_at: Completed 21-02-PLAN.md
+last_updated: "2026-03-18T08:31:18.784Z"
+last_activity: 2026-03-18 — Completed 21-02 email organisation flow
 progress:
   total_phases: 7
-  completed_phases: 6
+  completed_phases: 7
   total_plans: 14
-  completed_plans: 13
+  completed_plans: 14
 ---
 
 # Project State
@@ -25,9 +25,9 @@ See: .planning/PROJECT.md (updated 2026-03-16)
 ## Current Position
 
 Phase: 21 of 21 (Organisation Notes and Email)
-Plan: 1 of 2 complete
-Status: Phase 21 in progress
-Last activity: 2026-03-18 — Completed 21-01 notes and sub-navigation
+Plan: 2 of 2 complete
+Status: Phase 21 complete
+Last activity: 2026-03-18 — Completed 21-02 email organisation flow
 
 ## Performance Metrics
 
@@ -79,6 +79,7 @@ Last activity: 2026-03-18 — Completed 21-01 notes and sub-navigation
 | 20 | 01 | 2min | 2 | 2 |
 | Phase 20 P02 | 1min | 2 tasks | 3 files |
 | 21 | 01 | 4min | 2 | 8 |
+| Phase 21 P02 | 3min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -121,6 +122,8 @@ Recent decisions affecting current work:
 - [21-01]: MoJ sub-nav uses manual HTML with --current modifier class (not MoJ macros)
 - [21-01]: Seed data uses === undefined check to avoid resetting on revisit
 - [21-01]: Note types: Conversation, Query raised, Decision made, Reminder sent
+- [Phase 21]: Contact-producer routes deprecated rather than deleted, template retained for reference
+- [Phase 21]: Email templates use getEmailTemplateContent helper with cert and currentUser for personalised defaults
 
 ### Roadmap Evolution
 
@@ -143,6 +146,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-18T08:24:50Z
-Stopped at: Completed 21-01-PLAN.md
-Resume file: .planning/phases/21-organisation-notes-and-email/21-01-SUMMARY.md
+Last session: 2026-03-18T08:31:18.782Z
+Stopped at: Completed 21-02-PLAN.md
+Resume file: None

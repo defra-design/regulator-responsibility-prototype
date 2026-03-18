@@ -163,10 +163,10 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 - [x] **COC-NOTE-01**: Regulator can add a note to an organisation from the certificate detail page, with subject, body, and note type (conversation, query, decision, reminder sent)
 - [x] **COC-NOTE-02**: Notes display as a timeline on the organisation/certificate detail page, showing date, author, type, and content in reverse chronological order
 - [x] **COC-NOTE-03**: Seed notes data exists in `notes.json` or `certificates.json` to make the prototype look realistic without needing to add notes manually
-- [ ] **COC-EMAIL-01**: Regulator can initiate an "email organisation" flow from the certificate detail page, selecting from email templates (guidance, reminder, query, warning)
-- [ ] **COC-EMAIL-02**: Email composition page shows pre-populated recipient, template content with free-text editing, and a check/confirm step before "sending"
-- [ ] **COC-EMAIL-03**: Sent emails are recorded as activity entries on the organisation timeline alongside notes, showing date, template type, and content summary
-- [ ] **COC-EMAIL-04**: Success banner shown on return to detail page after sending an email
+- [x] **COC-EMAIL-01**: Regulator can initiate an "email organisation" flow from the certificate detail page, selecting from email templates (guidance, reminder, query, warning)
+- [x] **COC-EMAIL-02**: Email composition page shows pre-populated recipient, template content with free-text editing, and a check/confirm step before "sending"
+- [x] **COC-EMAIL-03**: Sent emails are recorded as activity entries on the organisation timeline alongside notes, showing date, template type, and content summary
+- [x] **COC-EMAIL-04**: Success banner shown on return to detail page after sending an email
 
 ## Future Requirements
 
@@ -364,10 +364,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COC-NOTE-01 | Phase 21 | Complete |
 | COC-NOTE-02 | Phase 21 | Complete |
 | COC-NOTE-03 | Phase 21 | Complete |
-| COC-EMAIL-01 | Phase 21 | Pending |
-| COC-EMAIL-02 | Phase 21 | Pending |
-| COC-EMAIL-03 | Phase 21 | Pending |
-| COC-EMAIL-04 | Phase 21 | Pending |
+| COC-EMAIL-01 | Phase 21 | Complete |
+| COC-EMAIL-02 | Phase 21 | Complete |
+| COC-EMAIL-03 | Phase 21 | Complete |
+| COC-EMAIL-04 | Phase 21 | Complete |
 
 **Coverage:**
 - v1.0 requirements: 26 total (all complete)
