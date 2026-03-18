@@ -17,10 +17,10 @@
 
       {% if errors %}
         {% set errorItems = [] %}
-        {% if errors['note-type'] %}
+        {% if errors['note-subject'] %}
           {% set errorItems = (errorItems.push({
-            text: errors['note-type'],
-            href: "#note-type"
+            text: errors['note-subject'],
+            href: "#note-subject"
           }), errorItems) %}
         {% endif %}
         {% if errors['note-body'] %}
@@ -41,21 +41,16 @@
       <form method="post" action="/{{ version }}/certificates-of-compliance/add-note">
         <input type="hidden" name="orgId" value="{{ orgId }}">
 
-        {{ govukRadios({
-          name: "note-type",
-          fieldset: {
-            legend: {
-              text: "Note type",
-              classes: "govuk-fieldset__legend--m"
-            }
+        {{ govukInput({
+          label: {
+            text: "Subject",
+            classes: "govuk-label--m"
           },
-          items: [
-            { value: "Conversation", text: "Conversation" },
-            { value: "Query raised", text: "Query raised" },
-            { value: "Decision made", text: "Decision made" },
-            { value: "Reminder sent", text: "Reminder sent" }
-          ],
-          errorMessage: { text: errors['note-type'] } if errors and errors['note-type']
+          id: "note-subject",
+          name: "note-subject",
+          classes: "govuk-!-width-two-thirds",
+          errorMessage: { text: errors['note-subject'] } if errors and errors['note-subject'],
+          spellcheck: false
         }) }}
 
         {{ govukCharacterCount({
@@ -68,7 +63,7 @@
             classes: "govuk-label--m"
           },
           hint: {
-            text: "Record what was discussed, decided, or observed."
+            text: "Record any observations, decisions, or context about this organisation."
           },
           errorMessage: { text: errors['note-body'] } if errors and errors['note-body']
         }) }}

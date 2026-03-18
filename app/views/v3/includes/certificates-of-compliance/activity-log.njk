@@ -1,46 +1,73 @@
 <div class="govuk-!-margin-bottom-6">
   {% if activityLog and activityLog.length > 0 %}
     {% for entry in activityLog | reverse %}
-      <div class="govuk-!-margin-bottom-4">
-        <p class="govuk-body-s govuk-!-margin-bottom-1" style="color: #505a5f">
-          {{ entry.date }} by {{ entry.user }}
-        </p>
-        {% if entry.type == 'Note' %}
-          {% if entry.noteType == 'Conversation' %}
-            {{ govukTag({ text: "Conversation", classes: "govuk-tag--grey" }) }}
-          {% elif entry.noteType == 'Query raised' %}
-            {{ govukTag({ text: "Query raised", classes: "govuk-tag--purple" }) }}
-          {% elif entry.noteType == 'Decision made' %}
-            {{ govukTag({ text: "Decision made", classes: "govuk-tag--green" }) }}
-          {% elif entry.noteType == 'Reminder sent' %}
-            {{ govukTag({ text: "Reminder sent", classes: "govuk-tag--yellow" }) }}
+
+      {# Determine card style — emails inherit style from their template type #}
+      {% set cardStyle = entry.type | lower %}
+      {% if entry.type == 'Email' and entry.emailTemplate == 'Query' %}
+        {% set cardStyle = 'queried' %}
+      {% elif entry.type == 'Email' and entry.emailTemplate == 'Reminder' %}
+        {% set cardStyle = 'reminder' %}
+      {% elif entry.type == 'Email' and entry.emailTemplate == 'Warning' %}
+        {% set cardStyle = 'cancelled' %}
+      {% elif entry.type == 'Email' and entry.emailTemplate == 'Guidance' %}
+        {% set cardStyle = 'guidance' %}
+      {% endif %}
+
+      <article class="v3-activity-entry v3-activity-entry--{{ cardStyle }}">
+
+        {# Header row: tag + date + user #}
+        <div class="v3-activity-header">
+          {% if entry.type == 'Note' %}
+            {{ govukTag({ text: "Note", classes: "govuk-tag--grey" }) }}
+          {% elif entry.type == 'Email' %}
+            {% if entry.emailTemplate == 'Query' %}
+              {{ govukTag({ text: "Query", classes: "govuk-tag--purple" }) }}
+            {% elif entry.emailTemplate == 'Reminder' %}
+              {{ govukTag({ text: "Reminder", classes: "govuk-tag--yellow" }) }}
+            {% elif entry.emailTemplate == 'Warning' %}
+              {{ govukTag({ text: "Warning", classes: "govuk-tag--red" }) }}
+            {% elif entry.emailTemplate == 'Guidance' %}
+              {{ govukTag({ text: "Guidance", classes: "govuk-tag--turquoise" }) }}
+            {% else %}
+              {{ govukTag({ text: "Email sent", classes: "govuk-tag--blue" }) }}
+            {% endif %}
+          {% elif entry.type == 'Contact' %}
+            {{ govukTag({ text: "Contact", classes: "govuk-tag--turquoise" }) }}
+          {% elif entry.type == 'Queried' %}
+            {{ govukTag({ text: "Query", classes: "govuk-tag--purple" }) }}
+          {% elif entry.type == 'Cancelled' %}
+            {{ govukTag({ text: "Cancel", classes: "govuk-tag--red" }) }}
+          {% elif entry.type == 'Approved' %}
+            {{ govukTag({ text: "Approve", classes: "govuk-tag--green" }) }}
           {% endif %}
-        {% elif entry.type == 'Email' %}
-          {{ govukTag({ text: "Email sent", classes: "govuk-tag--blue" }) }}
-          <p class="govuk-body govuk-!-margin-top-1 govuk-!-margin-bottom-1">Template: {{ entry.emailTemplate }}</p>
-          <p class="govuk-body govuk-!-margin-top-1 govuk-!-margin-bottom-1">Subject: {{ entry.subject }}</p>
-        {% elif entry.type == 'Contact' %}
-          {{ govukTag({ text: "Contact", classes: "govuk-tag--turquoise" }) }}
-        {% elif entry.type == 'Queried' %}
-          {{ govukTag({ text: "Query", classes: "govuk-tag--purple" }) }}
-        {% elif entry.type == 'Cancelled' %}
-          {{ govukTag({ text: "Cancel", classes: "govuk-tag--red" }) }}
-        {% elif entry.type == 'Approved' %}
-          {{ govukTag({ text: "Approve", classes: "govuk-tag--green" }) }}
-        {% endif %}
-        {% if entry.type == 'Contact' and entry.method %}
-          <p class="govuk-body govuk-!-margin-top-1 govuk-!-margin-bottom-1">Contacted by {{ entry.method }}</p>
-        {% endif %}
-        {% if entry.type == 'Queried' and entry.queriedMaterialLabels %}
-          <p class="govuk-body govuk-!-margin-top-1 govuk-!-margin-bottom-1">Materials queried: {{ entry.queriedMaterialLabels }}</p>
-        {% endif %}
-        {% if entry.type == 'Cancelled' and entry.resubmissionRequested %}
-          <p class="govuk-body govuk-!-margin-top-1 govuk-!-margin-bottom-1">Re-submission requested</p>
-        {% endif %}
-        <p class="govuk-body govuk-!-margin-top-1">{{ entry.note }}</p>
-      </div>
+          <span class="v3-activity-meta">{{ entry.date }} by {{ entry.user }}</span>
+        </div>
+
+        {# Content #}
+        <div class="v3-activity-content">
+          {% if entry.type == 'Note' and entry.subject %}
+            <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-2">{{ entry.subject }}</p>
+          {% elif entry.type == 'Email' %}
+            <p class="govuk-body-s govuk-!-margin-bottom-1"><span class="govuk-!-font-weight-bold">Template:</span> {{ entry.emailTemplate }}</p>
+            <p class="govuk-body-s govuk-!-margin-bottom-5"><span class="govuk-!-font-weight-bold">Subject:</span> {{ entry.subject }}</p>
+          {% endif %}
+          {% if entry.type == 'Contact' and entry.method %}
+            <p class="govuk-body-s govuk-!-margin-bottom-5">Contacted by {{ entry.method }}</p>
+          {% endif %}
+          {% if entry.type == 'Queried' and entry.queriedMaterialLabels %}
+            <p class="govuk-body-s govuk-!-margin-bottom-5"><span class="govuk-!-font-weight-bold">Materials queried:</span> {{ entry.queriedMaterialLabels }}</p>
+          {% endif %}
+          {% if entry.type == 'Cancelled' and entry.resubmissionRequested %}
+            <p class="govuk-body-s govuk-!-margin-bottom-5">Re-submission requested</p>
+          {% endif %}
+          <p class="govuk-body govuk-!-margin-bottom-0">{{ entry.note }}</p>
+        </div>
+
+      </article>
+
     {% endfor %}
   {% else %}
-    <p class="govuk-body">No activity recorded yet. Use 'Add note' or 'Email organisation' to start recording activity.</p>
+    <p class="govuk-body">No activity recorded yet. Use 'Add note' or 'Contact' to start recording activity.</p>
   {% endif %}
 </div>

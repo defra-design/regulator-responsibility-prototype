@@ -496,4 +496,42 @@
     }
   }
 
+  // ============================================
+  // Activity log cards
+  // ============================================
+
+  .v3-activity-entry {
+    border: 1px solid $govuk-border-colour;
+    border-left: 5px solid govuk-colour("dark-grey");
+    padding: govuk-spacing(3);
+    margin-bottom: govuk-spacing(4);
+
+    &--email { border-left-color: govuk-colour("blue"); }
+    &--guidance { border-left-color: govuk-colour("turquoise"); }
+    &--contact { border-left-color: govuk-colour("turquoise"); }
+    &--queried { border-left-color: govuk-colour("purple"); }
+    &--reminder { border-left-color: govuk-colour("yellow"); }
+    &--cancelled { border-left-color: govuk-colour("red"); }
+    &--approved { border-left-color: govuk-colour("green"); }
+  }
+
+  .v3-activity-header {
+    display: flex;
+    align-items: baseline;
+    gap: govuk-spacing(2);
+    margin-bottom: govuk-spacing(2);
+    flex-wrap: wrap;
+  }
+
+  .v3-activity-meta {
+    @include govuk-font($size: 16);
+    color: $govuk-secondary-text-colour;
+  }
+
+  .v3-activity-content {
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
 }

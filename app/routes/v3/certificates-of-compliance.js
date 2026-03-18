@@ -40,40 +40,147 @@ function todayFormatted () {
 function buildSeedActivityLog () {
   return {
     '554433': [
-      { date: '10 November 2026', user: 'Sarah Sheridan', type: 'Note', noteType: 'Conversation', note: 'Called to discuss H2 packaging data submission timeline. Producer confirmed they expect to submit by end of January.' },
+      { date: '10 November 2026', user: 'Sarah Sheridan', type: 'Note', subject: 'H2 submission timeline', note: 'Called to discuss H2 packaging data submission timeline. Producer confirmed they expect to submit by end of January.' },
       { date: '5 January 2027', user: 'Sarah Sheridan', type: 'Email', emailTemplate: 'Reminder', subject: 'Reminder: Certificate of compliance deadline', note: 'Sent reminder about 31 January deadline for 2026 compliance year certificate.' },
-      { date: '18 January 2027', user: 'James Walker', type: 'Note', noteType: 'Decision made', note: 'Reviewed packaging data submission. H1 and H2 data accepted. Ready for certificate review once submitted.' }
+      { date: '18 January 2027', user: 'James Walker', type: 'Note', subject: 'Packaging data review', note: 'Reviewed packaging data submission. H1 and H2 data accepted. Ready for certificate review once submitted.' }
     ],
     '667788': [
-      { date: '2 December 2026', user: 'Priya Patel', type: 'Note', noteType: 'Conversation', note: 'Spoke with compliance manager. They are gathering PRN evidence for aluminium shortfall.' },
+      { date: '2 December 2026', user: 'Priya Patel', type: 'Note', subject: 'Aluminium PRN evidence', note: 'Spoke with compliance manager. They are gathering PRN evidence for aluminium shortfall.' },
       { date: '10 January 2027', user: 'Priya Patel', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding your certificate of compliance', note: 'Requested clarification on steel PRN acquisition timeline.' },
-      { date: '25 January 2027', user: 'Priya Patel', type: 'Note', noteType: 'Query raised', note: 'Aluminium obligation still showing shortfall of 12 tonnes. Awaiting producer response to query.' }
+      { date: '25 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Aluminium shortfall ongoing', note: 'Aluminium obligation still showing shortfall of 12 tonnes. Awaiting producer response to query.' }
     ],
     '112233': [
       { date: '15 November 2026', user: 'James Walker', type: 'Email', emailTemplate: 'Guidance', subject: 'Your recycling obligation requirements under EPR', note: 'Sent guidance on PRN acquisition requirements for 2026 compliance year.' },
-      { date: '12 January 2027', user: 'James Walker', type: 'Note', noteType: 'Conversation', note: 'Producer called asking about glass PRN requirements. Explained per-material targets.' },
-      { date: '1 March 2027', user: 'Sarah Sheridan', type: 'Note', noteType: 'Reminder sent', note: 'Left voicemail reminding about overdue certificate submission.' }
+      { date: '12 January 2027', user: 'James Walker', type: 'Note', subject: 'Glass PRN guidance call', note: 'Producer called asking about glass PRN requirements. Explained per-material targets.' },
+      { date: '1 March 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'Overdue submission follow-up', note: 'Left voicemail reminding about overdue certificate submission.' }
     ],
     '998877': [
-      { date: '8 December 2026', user: 'Sarah Sheridan', type: 'Note', noteType: 'Conversation', note: 'Discussed compliance scheme member reporting requirements. Producer confirmed they will submit through their scheme.' },
-      { date: '22 January 2027', user: 'James Walker', type: 'Note', noteType: 'Decision made', note: 'Certificate submitted with all obligations met. Flagged for expedited review.' }
+      { date: '8 December 2026', user: 'Sarah Sheridan', type: 'Note', subject: 'Scheme member reporting', note: 'Discussed compliance scheme member reporting requirements. Producer confirmed they will submit through their scheme.' },
+      { date: '22 January 2027', user: 'James Walker', type: 'Note', subject: 'Ready for expedited review', note: 'Certificate submitted with all obligations met. Flagged for expedited review.' }
     ],
     '445566': [
       { date: '3 January 2027', user: 'Priya Patel', type: 'Email', emailTemplate: 'Warning', subject: 'Warning: Non-compliance with recycling obligations', note: 'Sent warning regarding significant plastic obligation shortfall.' },
-      { date: '15 January 2027', user: 'Priya Patel', type: 'Note', noteType: 'Conversation', note: 'Producer acknowledged warning. Claim they have acquired additional PRNs not yet reflected in system.' },
-      { date: '28 February 2027', user: 'Priya Patel', type: 'Note', noteType: 'Query raised', note: 'Requested evidence of additional PRN acquisitions claimed by producer.' }
+      { date: '15 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Producer response to warning', note: 'Producer acknowledged warning. Claim they have acquired additional PRNs not yet reflected in system.' },
+      { date: '28 February 2027', user: 'Priya Patel', type: 'Note', subject: 'Evidence request', note: 'Requested evidence of additional PRN acquisitions claimed by producer.' }
     ],
     '424344': [
       { date: '12 January 2027', user: 'James Walker', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding plastic obligation shortfall', note: 'Queried plastic PRN shortfall of 45 tonnes. Requested evidence of pending acquisitions.' },
       { date: '20 January 2027', user: 'James Walker', type: 'Queried', note: 'Plastic obligation not met. Producer has not responded to query about PRN shortfall.', queriedMaterials: ['plastic'], queriedMaterialLabels: 'Plastic' }
     ],
     '600004': [
-      { date: '8 January 2027', user: 'Sarah Sheridan', type: 'Note', noteType: 'Conversation', note: 'Called to discuss glass and paper obligation shortfalls. Producer expects additional PRNs by end of month.' },
+      { date: '8 January 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'Obligation shortfall discussion', note: 'Called to discuss glass and paper obligation shortfalls. Producer expects additional PRNs by end of month.' },
       { date: '25 January 2027', user: 'Sarah Sheridan', type: 'Queried', note: 'Glass and paper obligations not met. Certificate queried pending evidence of PRN acquisitions.', queriedMaterials: ['glass', 'paper'], queriedMaterialLabels: 'Glass, Paper / Card' }
     ],
     '727374': [
+      { date: '8 January 2027', user: 'Priya Patel', type: 'Email', emailTemplate: 'Guidance', subject: 'PRN acquisition requirements for 2026 compliance year', note: 'Sent guidance on aluminium PRN acquisition requirements and approved reprocessor list. Producer had not previously acquired PRNs for aluminium.' },
       { date: '15 January 2027', user: 'Priya Patel', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding aluminium obligation shortfall', note: 'Queried aluminium PRN shortfall. Requested update on acquisition plans.' },
       { date: '2 February 2027', user: 'Priya Patel', type: 'Queried', note: 'Aluminium obligation not met. Producer provided partial evidence but shortfall remains.', queriedMaterials: ['aluminium'], queriedMaterialLabels: 'Aluminium' }
+    ],
+    '123456': [
+      { date: '20 December 2026', user: 'James Walker', type: 'Note', subject: 'Annual review preparation', note: 'Scheme has good track record. All member data submitted on time. No concerns anticipated for 2026 compliance year.' },
+      { date: '29 January 2027', user: 'James Walker', type: 'Note', subject: 'Certificate received', note: 'Certificate submitted with all obligations met across all materials. Scheme members all reporting correctly.' }
+    ],
+    '131415': [
+      { date: '15 November 2026', user: 'Sarah Sheridan', type: 'Email', emailTemplate: 'Guidance', subject: 'Updated reporting requirements for 2026', note: 'Sent updated guidance on plastic recycling targets for 2026 compliance year following regulatory changes.' },
+      { date: '22 January 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'Submission confirmed', note: 'Certificate received. All plastic obligations met. Reviewed member reporting — no discrepancies found.' }
+    ],
+    '600001': [
+      { date: '5 December 2026', user: 'Priya Patel', type: 'Note', subject: 'New producer — first compliance year', note: 'First year reporting under EPR. Producer may need additional guidance on PRN acquisition process.' },
+      { date: '10 January 2027', user: 'Priya Patel', type: 'Email', emailTemplate: 'Guidance', subject: 'Guide to PRN acquisition for new producers', note: 'Sent introductory guidance pack covering PRN types, approved reprocessors, and acquisition deadlines.' },
+      { date: '30 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Certificate submitted on time', note: 'Producer submitted certificate before deadline. All obligations met — good first year.' }
+    ],
+    '600002': [
+      { date: '18 January 2027', user: 'James Walker', type: 'Note', subject: 'Signer role query', note: 'Company secretary signed certificate but registered as director on Companies House. Flagged for review — may need to confirm authority to sign.' }
+    ],
+    '600003': [
+      { date: '27 January 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'Clean submission', note: 'Certificate submitted with all obligations met. No issues identified.' }
+    ],
+    '600005': [
+      { date: '12 January 2027', user: 'James Walker', type: 'Email', emailTemplate: 'Reminder', subject: 'Reminder: Certificate of compliance deadline approaching', note: 'Sent standard reminder about 31 January deadline.' },
+      { date: '29 January 2027', user: 'James Walker', type: 'Note', subject: 'Submitted after reminder', note: 'Certificate received following reminder email. All obligations met.' }
+    ],
+    '600006': [
+      { date: '31 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Last day submission', note: 'Certificate submitted on deadline day. All paper obligations met. Producer is large-scale paper manufacturer.' }
+    ],
+    '600007': [
+      { date: '14 January 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'Role mismatch flagged', note: 'Company secretary signed but listed as director on CH. Similar to 600002. May be standard practice for this company type.' },
+      { date: '26 January 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'Certificate received', note: 'All obligations met. Role mismatch noted but not blocking — approved person confirmation pending.' }
+    ],
+    '600008': [
+      { date: '23 January 2027', user: 'James Walker', type: 'Note', subject: 'Glass specialist review', note: 'Major glass producer. All glass and steel obligations met comfortably. No concerns.' }
+    ],
+    '600009': [
+      { date: '21 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Routine submission', note: 'Certificate received. All obligations met. No follow-up required.' }
+    ],
+    '600010': [
+      { date: '1 December 2026', user: 'Sarah Sheridan', type: 'Email', emailTemplate: 'Guidance', subject: 'Certificate of compliance requirements for 2026', note: 'Sent guidance on CoC requirements. Cooperative has not submitted packaging data for H2 yet.' },
+      { date: '20 January 2027', user: 'Sarah Sheridan', type: 'Email', emailTemplate: 'Reminder', subject: 'Reminder: Outstanding packaging data and certificate', note: 'Reminded about H2 data submission and upcoming certificate deadline.' },
+      { date: '10 February 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'Still awaiting submission', note: 'No response to reminder. H2 data still outstanding. Certificate cannot be submitted until data is accepted.' }
+    ],
+    '600011': [
+      { date: '15 January 2027', user: 'James Walker', type: 'Email', emailTemplate: 'Reminder', subject: 'Reminder: Certificate deadline 31 January', note: 'Standard deadline reminder sent.' },
+      { date: '5 February 2027', user: 'James Walker', type: 'Note', subject: 'No response to reminder', note: 'Producer has not submitted certificate or responded to reminder. Monitoring.' }
+    ],
+    '600012': [
+      { date: '8 February 2027', user: 'Priya Patel', type: 'Note', subject: 'Significant obligation shortfall', note: 'Only 57% of obligations met. Timber products producer — may be struggling with paper/card PRN acquisition.' }
+    ],
+    '600013': [
+      { date: '10 January 2027', user: 'Sarah Sheridan', type: 'Email', emailTemplate: 'Guidance', subject: 'Getting started with PRN obligations', note: 'New small producer. Sent guidance on where to acquire PRNs. No obligations met yet — 0% acquired.' },
+      { date: '1 February 2027', user: 'Sarah Sheridan', type: 'Email', emailTemplate: 'Warning', subject: 'Warning: No PRN acquisitions recorded', note: 'Zero PRN acquisitions recorded. Deadline has passed. Warning sent about potential enforcement action.' }
+    ],
+    '600014': [
+      { date: '20 January 2027', user: 'James Walker', type: 'Email', emailTemplate: 'Reminder', subject: 'Certificate submission deadline approaching', note: 'Standard reminder. Producer has 66% of obligations met.' },
+      { date: '12 February 2027', user: 'James Walker', type: 'Note', subject: 'Partial progress noted', note: 'Producer has made some PRN acquisitions but still short on glass and aluminium. May need further support.' }
+    ],
+    '600015': [
+      { date: '5 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Scheme monitoring', note: 'Compliance scheme — monitoring member submissions. Scheme coordinator confirmed all members on track.' },
+      { date: '25 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Awaiting scheme certificate', note: 'Members have submitted data. Scheme certificate expected by mid-February.' }
+    ],
+    '600016': [
+      { date: '28 January 2027', user: 'Sarah Sheridan', type: 'Email', emailTemplate: 'Reminder', subject: 'Certificate of compliance deadline', note: 'Small craft spirits producer. Reminded about upcoming deadline. 69% of obligations met.' }
+    ],
+    '600017': [
+      { date: '17 January 2027', user: 'James Walker', type: 'Note', subject: 'Certificate review', note: 'Alliance submitted certificate with all obligations met. CEO signed — role shows differently on CH but authority confirmed.' }
+    ],
+    '600018': [
+      { date: '16 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Metals recycling specialist', note: 'Certificate submitted. All steel and aluminium obligations met. Producer is approved reprocessor as well as obligated producer.' }
+    ],
+    '600019': [
+      { date: '30 January 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'Deadline day submission', note: 'Certificate received on deadline day. All obligations met. Company secretary signed as per their usual practice.' }
+    ],
+    '606162': [
+      { date: '10 December 2026', user: 'James Walker', type: 'Email', emailTemplate: 'Guidance', subject: 'PRN requirements for food packaging producers', note: 'Sent tailored guidance on PRN requirements for food packaging materials including paper and plastic.' },
+      { date: '20 January 2027', user: 'James Walker', type: 'Note', subject: 'Obligation shortfall identified', note: 'Producer has significant shortfalls in paper and glass. May need support identifying approved reprocessors.' },
+      { date: '5 February 2027', user: 'James Walker', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding obligation shortfalls', note: 'Queried the paper and glass shortfalls. Asked for evidence of any pending PRN acquisitions.' }
+    ],
+    '700001': [
+      { date: '14 January 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'Large scheme — routine check', note: 'Major compliance scheme. All member reporting on track. No concerns for 2026 compliance year.' }
+    ],
+    '700002': [
+      { date: '20 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Clean submission', note: 'All obligations met. No issues with approved person verification.' }
+    ],
+    '700003': [
+      { date: '22 January 2027', user: 'James Walker', type: 'Note', subject: 'CH signer mismatch', note: 'Company secretary signed but not found on Companies House officer list. May need to request confirmation of signing authority.' }
+    ],
+    '700004': [
+      { date: '18 January 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'Dairy cooperative review', note: 'Certificate submitted with all obligations met. Cooperative structure confirmed — director signed on behalf of members.' }
+    ],
+    '700005': [
+      { date: '11 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Signer not on CH', note: 'Angela Frost signed as Chief Executive but not listed on Companies House. Flagged for review — may need to confirm appointment.' },
+      { date: '25 January 2027', user: 'Priya Patel', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding certificate signatory', note: 'Requested confirmation of Angela Frost\'s appointment as Chief Executive. Not currently listed on Companies House officer register.' }
+    ],
+    '700006': [
+      { date: '25 January 2027', user: 'James Walker', type: 'Note', subject: 'Biotech packaging review', note: 'Specialist packaging producer. All obligations met. Dr Okonkwo verified as director on Companies House.' }
+    ],
+    '700007': [
+      { date: '28 January 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'PLC submission received', note: 'Large PLC. Certificate submitted with all obligations met across all materials. Straightforward review expected.' }
+    ],
+    '700008': [
+      { date: '16 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Collective scheme review', note: 'Packaging collective submitted certificate. All member obligations met. Director signed — verified on CH.' }
+    ],
+    '787980': [
+      { date: '3 December 2026', user: 'James Walker', type: 'Note', subject: 'North West scheme check', note: 'Small regional compliance scheme. Confirmed all members have submitted H1 and H2 data.' },
+      { date: '19 January 2027', user: 'James Walker', type: 'Note', subject: 'Certificate submitted', note: 'Scheme certificate received. All obligations met. No issues anticipated.' }
     ]
   }
 }
@@ -991,12 +1098,12 @@ function registerCocRoutes (router) {
     var cert = allCerts[orgId]
     if (!orgId || !cert) return res.redirect(basePath)
 
-    var noteType = req.body['note-type']
+    var noteSubject = req.body['note-subject']
     var noteBody = req.body['note-body']
 
     // Validate required fields
     var errors = {}
-    if (!noteType) errors['note-type'] = 'Select a note type'
+    if (!noteSubject || noteSubject.trim() === '') errors['note-subject'] = 'Enter a subject'
     if (!noteBody || noteBody.trim() === '') errors['note-body'] = 'Enter a note'
 
     if (Object.keys(errors).length > 0) {
@@ -1016,7 +1123,7 @@ function registerCocRoutes (router) {
       date: todayFormatted(),
       user: (currentUser && currentUser.name) || 'Current user',
       type: 'Note',
-      noteType: noteType,
+      subject: noteSubject,
       note: noteBody
     })
     req.session.data['coc-activity-log'] = log
@@ -1025,7 +1132,7 @@ function registerCocRoutes (router) {
     req.session.data['coc-just-noted'] = orgId
 
     // Clear form data from session
-    delete req.session.data['note-type']
+    delete req.session.data['note-subject']
     delete req.session.data['note-body']
 
     // Redirect to detail page Activity section
