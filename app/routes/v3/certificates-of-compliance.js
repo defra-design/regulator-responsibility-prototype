@@ -103,7 +103,11 @@ function getAllCertificates (allCerts, sessionOverrides, scenarioActive) {
   certs = certs.map(function (c) {
     var override = overrides[c.orgId]
     if (override) {
-      return Object.assign({}, c, { reviewStatus: override.reviewStatus })
+      return Object.assign({}, c, {
+        reviewStatus: override.reviewStatus,
+        reviewedBy: override.reviewedBy || c.reviewedBy,
+        reviewDate: override.actionDate || c.reviewDate
+      })
     }
     return c
   })
@@ -574,7 +578,11 @@ function registerCocRoutes (router) {
       var sessionOverrides = req.session.data['coc-status-overrides'] || {}
       var actionData = sessionOverrides[orgId] || null
       if (actionData) {
-        cert = Object.assign({}, cert, { reviewStatus: actionData.reviewStatus })
+        cert = Object.assign({}, cert, {
+          reviewStatus: actionData.reviewStatus,
+          reviewedBy: actionData.reviewedBy || cert.reviewedBy,
+          reviewDate: actionData.actionDate || cert.reviewDate
+        })
       }
 
       // Allocation lookup for assignee
@@ -744,9 +752,11 @@ function registerCocRoutes (router) {
     if (!req.session.data['coc-status-overrides']) {
       req.session.data['coc-status-overrides'] = {}
     }
+    var currentUser = req.session.data['currentUser']
     req.session.data['coc-status-overrides'][orgId] = {
       reviewStatus: 'Approved',
-      actionDate: todayFormatted()
+      actionDate: todayFormatted(),
+      reviewedBy: (currentUser && currentUser.name) || 'Current user'
     }
 
     var log = req.session.data['coc-activity-log'] || {}
@@ -806,9 +816,11 @@ function registerCocRoutes (router) {
     if (!req.session.data['coc-status-overrides']) {
       req.session.data['coc-status-overrides'] = {}
     }
+    var currentUser = req.session.data['currentUser']
     req.session.data['coc-status-overrides'][orgId] = {
       reviewStatus: 'Queried',
       actionDate: todayFormatted(),
+      reviewedBy: (currentUser && currentUser.name) || 'Current user',
       reason: reason,
       queriedMaterials: queriedMaterials,
       queriedMaterialLabels: queriedMaterialLabels
@@ -862,9 +874,11 @@ function registerCocRoutes (router) {
     if (!req.session.data['coc-status-overrides']) {
       req.session.data['coc-status-overrides'] = {}
     }
+    var currentUser = req.session.data['currentUser']
     req.session.data['coc-status-overrides'][orgId] = {
       reviewStatus: 'Cancelled',
       actionDate: todayFormatted(),
+      reviewedBy: (currentUser && currentUser.name) || 'Current user',
       reason: reason,
       resubmissionRequested: resubmission
     }

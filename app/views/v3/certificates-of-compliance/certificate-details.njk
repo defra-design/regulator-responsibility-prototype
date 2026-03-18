@@ -130,17 +130,26 @@
         value: { html: reviewTagHtml }
       }), headerRows) %}
 
-      {% set assignedValueHtml %}
-        {% if assignedToName %}
-          {{ assignedToName }}
-        {% else %}
-          <span style="color: #b1b4b6">Unassigned</span>
-        {% endif %}
-      {% endset %}
-      {% set headerRows = (headerRows.push({
-        key: { text: "Assigned to" },
-        value: { html: assignedValueHtml }
-      }), headerRows) %}
+      {% if cert.reviewStatus == 'Approved' or cert.reviewStatus == 'Queried' or cert.reviewStatus == 'Cancelled' %}
+        {# Actioned certs show who actioned them #}
+        {% set headerRows = (headerRows.push({
+          key: { text: "Actioned by" },
+          value: { text: cert.reviewedBy or assignedToName or "Unknown" }
+        }), headerRows) %}
+      {% else %}
+        {# Pending certs show assignment #}
+        {% set assignedValueHtml %}
+          {% if assignedToName %}
+            {{ assignedToName }}
+          {% else %}
+            <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>
+          {% endif %}
+        {% endset %}
+        {% set headerRows = (headerRows.push({
+          key: { text: "Assigned to" },
+          value: { html: assignedValueHtml }
+        }), headerRows) %}
+      {% endif %}
 
       {{ govukSummaryList({
         rows: headerRows
