@@ -110,9 +110,15 @@ function getAllCertificates (allCerts, sessionOverrides, scenarioActive) {
 
   // Enrich each certificate
   return certs.map(cert => {
-    var obligationStatus = cert.submissionStatus === 'Not submitted'
-      ? null
-      : getObligationStatus(cert.materials)
+    var rawObligationStatus = getObligationStatus(cert.materials)
+    // Submitted/Late certs: partial collapses to not-met (either met or not met)
+    // Not submitted certs: partial is valid (shows in-progress PRN acquisition)
+    var obligationStatus
+    if (cert.submissionStatus === 'Not submitted') {
+      obligationStatus = rawObligationStatus
+    } else {
+      obligationStatus = rawObligationStatus === 'partial' ? 'not-met' : rawObligationStatus
+    }
     var autoApprove = isAutoApproveCandidate(cert)
     var breakdown = getMaterialBreakdown(cert.materials)
     var metCount = breakdown.filter(m => m.status === 'met').length
@@ -202,10 +208,179 @@ function registerCocRoutes (router) {
   const itemsPerPage = 50
 
   // ============================================
+  // SHARED: Build list page render context
+  // Used by the main list page and all design variants —
+  // all variants receive identical data, only presentation differs.
+  // ============================================
+  function buildListPageContext (req, targetBasePath) {
+    // Scenario mode toggle
+    if (req.query.scenario === 'late-submissions') {
+      req.session.data['coc-scenario-late'] = true
+    }
+    if (req.query.scenario === 'clear') {
+      delete req.session.data['coc-scenario-late']
+    }
+    var scenarioActive = req.session.data['coc-scenario-late'] || false
+
+    const allCerts = certificatesData.certificates || {}
+    var sessionOverrides = req.session.data['coc-status-overrides'] || {}
+    var regulators = getAllRegulators()
+    var regMap = {}
+    regulators.forEach(function (r) { regMap[r.id] = r.name })
+
+    // Build combined data
+    var allData = getAllCertificates(allCerts, sessionOverrides, scenarioActive)
+
+    // Seed allocations on first visit
+    if (req.session.data['v3-coc-allocations'] === undefined) {
+      var allocations = {}
+      var submittedCerts = allData.filter(c => c.submissionStatus !== 'Not submitted' && c.reviewStatus === 'Pending')
+      var seedCount = Math.min(6, submittedCerts.length)
+      for (var si = 0; si < seedCount; si++) {
+        allocations[submittedCerts[si].orgId] = regulators[si % 3].id
+      }
+      req.session.data['v3-coc-allocations'] = allocations
+    }
+
+    // Enrich with allocation data
+    var currentAllocations = req.session.data['v3-coc-allocations'] || {}
+    allData = allData.map(function (cert) {
+      var regId = currentAllocations[cert.orgId]
+      return Object.assign({}, cert, {
+        assignedTo: regId ? (regMap[regId] || null) : null,
+        assignedToId: regId || null
+      })
+    })
+
+    // Apply filters
+    const filterValues = getCocFilterValues(req.session.data || {})
+    var tabData = filterCocCertificates(allData, filterValues)
+    var hasFilters = hasActiveCocFilters(filterValues)
+    var totalItems = tabData.length
+    var totalUnfiltered = allData.length
+
+    // Summary counts (before filtering)
+    var notSubmittedCount = allData.filter(c => c.submissionStatus === 'Not submitted').length
+    var pendingCount = allData.filter(c => c.reviewStatus === 'Pending' && c.submissionStatus !== 'Not submitted').length
+    var completedCount = allData.filter(c => c.reviewStatus === 'Approved' || c.reviewStatus === 'Queried' || c.reviewStatus === 'Cancelled').length
+
+    // Check for assignment success banner
+    var justAssigned = req.session.data['coc-just-assigned']
+    if (justAssigned) {
+      delete req.session.data['coc-just-assigned']
+    }
+
+    // Pagination
+    var resolvedBase = targetBasePath || basePath
+    const totalPages = Math.ceil(totalItems / itemsPerPage) || 1
+    const currentPage = Math.max(1, Math.min(parseInt(req.query.page) || 1, totalPages))
+    const startIndex = (currentPage - 1) * itemsPerPage
+    const paginatedData = tabData.slice(startIndex, startIndex + itemsPerPage)
+    const pagination = buildPagination(currentPage, totalPages, resolvedBase)
+
+    return {
+      version: version,
+      tabData: paginatedData,
+      hasFilters: hasFilters,
+      pagination: pagination,
+      currentPage: currentPage,
+      totalPages: totalPages,
+      totalItems: totalItems,
+      totalUnfiltered: totalUnfiltered,
+      notSubmittedCount: notSubmittedCount,
+      pendingCount: pendingCount,
+      completedCount: completedCount,
+      scenarioActive: scenarioActive,
+      regulators: regulators,
+      justAssigned: justAssigned
+    }
+  }
+
+  // ============================================
   // GET: Main list page
   // ============================================
   router.get(basePath, function (req, res) {
     try {
+      var context = buildListPageContext(req, basePath)
+      res.render(templatePath, context)
+    } catch (error) {
+      console.error('Error in certificates-of-compliance route:', error)
+      console.error(error.stack)
+      res.status(500).send('An error occurred. Please try again.')
+    }
+  })
+
+  // ============================================
+  // POST: Filter form submission
+  // ============================================
+  router.post(basePath, function (req, res) {
+    res.redirect(basePath)
+  })
+
+  // ============================================
+  // GET: Design variant — MoJ filter pattern
+  // URL: /v3/certificates-of-compliance/certificates-of-compliance--moj-filters
+  // ============================================
+  var mojFiltersPath = '/certificates-of-compliance/certificates-of-compliance--moj-filters'
+  var mojFiltersTemplate = version + '/certificates-of-compliance/certificates-of-compliance--moj-filters'
+
+  router.get(mojFiltersPath, function (req, res) {
+    try {
+      var context = buildListPageContext(req, mojFiltersPath)
+      res.render(mojFiltersTemplate, context)
+    } catch (error) {
+      console.error('Error in certificates-of-compliance--moj-filters route:', error)
+      console.error(error.stack)
+      res.status(500).send('An error occurred. Please try again.')
+    }
+  })
+
+  router.post(mojFiltersPath, function (req, res) {
+    res.redirect(mojFiltersPath)
+  })
+
+  // ============================================
+  // GET: Design variant — Top filter bar
+  // URL: /v3/certificates-of-compliance/certificates-of-compliance--top-filters
+  // ============================================
+  var topFiltersPath = '/certificates-of-compliance/certificates-of-compliance--top-filters'
+  var topFiltersTemplate = version + '/certificates-of-compliance/certificates-of-compliance--top-filters'
+
+  router.get(topFiltersPath, function (req, res) {
+    try {
+      var context = buildListPageContext(req, topFiltersPath)
+      res.render(topFiltersTemplate, context)
+    } catch (error) {
+      console.error('Error in certificates-of-compliance--top-filters route:', error)
+      console.error(error.stack)
+      res.status(500).send('An error occurred. Please try again.')
+    }
+  })
+
+  router.post(topFiltersPath, function (req, res) {
+    res.redirect(topFiltersPath)
+  })
+
+  // ============================================
+  // GET: Design variant — Tab-based navigation
+  // URL: /v3/certificates-of-compliance/certificates-of-compliance--tabs
+  // Server-driven tabs: filters data based on ?coc-tab= param
+  // ============================================
+  var tabsPath = '/certificates-of-compliance/certificates-of-compliance--tabs'
+  var tabsTemplate = version + '/certificates-of-compliance/certificates-of-compliance--tabs'
+
+  router.get(tabsPath, function (req, res) {
+    try {
+      // Read tab from query string directly — Prototype Kit stores query
+      // params in session, so req.session.data['coc-tab'] persists across
+      // requests. We need the fresh value from the current URL.
+      var url = require('url')
+      var parsedUrl = url.parse(req.url, true)
+      var activeTab = parsedUrl.query['coc-tab'] || 'review'
+
+      // Clear from session to prevent stale tab state
+      delete req.session.data['coc-tab']
+
       // Scenario mode toggle
       if (req.query.scenario === 'late-submissions') {
         req.session.data['coc-scenario-late'] = true
@@ -215,13 +390,13 @@ function registerCocRoutes (router) {
       }
       var scenarioActive = req.session.data['coc-scenario-late'] || false
 
-      const allCerts = certificatesData.certificates || {}
+      var allCerts = certificatesData.certificates || {}
       var sessionOverrides = req.session.data['coc-status-overrides'] || {}
       var regulators = getAllRegulators()
       var regMap = {}
       regulators.forEach(function (r) { regMap[r.id] = r.name })
 
-      // Build combined data
+      // Build full combined data (no pagination, no filters)
       var allData = getAllCertificates(allCerts, sessionOverrides, scenarioActive)
 
       // Seed allocations on first visit
@@ -245,17 +420,32 @@ function registerCocRoutes (router) {
         })
       })
 
-      // Apply filters
-      const filterValues = getCocFilterValues(req.session.data || {})
-      var tabData = filterCocCertificates(allData, filterValues)
-      var hasFilters = hasActiveCocFilters(filterValues)
-      var totalItems = tabData.length
-      var totalUnfiltered = allData.length
+      // Counts from full dataset (always accurate)
+      var reviewCount = allData.filter(function (c) {
+        return c.submissionStatus !== 'Not submitted' && c.submissionStatus !== 'Late' && c.reviewStatus === 'Pending'
+      }).length
+      var inProgressCount = allData.filter(function (c) {
+        return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late'
+      }).length
+      var completedCount = allData.filter(function (c) {
+        return c.reviewStatus === 'Approved' || c.reviewStatus === 'Queried' || c.reviewStatus === 'Cancelled'
+      }).length
 
-      // Summary counts (before filtering)
-      var notSubmittedCount = allData.filter(c => c.submissionStatus === 'Not submitted').length
-      var pendingCount = allData.filter(c => c.reviewStatus === 'Pending' && c.submissionStatus !== 'Not submitted').length
-      var completedCount = allData.filter(c => c.reviewStatus === 'Approved' || c.reviewStatus === 'Queried' || c.reviewStatus === 'Cancelled').length
+      // Filter data for the active tab
+      var filteredData
+      if (activeTab === 'in-progress') {
+        filteredData = allData.filter(function (c) {
+          return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late'
+        })
+      } else if (activeTab === 'completed') {
+        filteredData = allData.filter(function (c) {
+          return c.reviewStatus === 'Approved' || c.reviewStatus === 'Queried' || c.reviewStatus === 'Cancelled'
+        })
+      } else {
+        filteredData = allData.filter(function (c) {
+          return c.submissionStatus !== 'Not submitted' && c.submissionStatus !== 'Late' && c.reviewStatus === 'Pending'
+        })
+      }
 
       // Check for assignment success banner
       var justAssigned = req.session.data['coc-just-assigned']
@@ -263,41 +453,23 @@ function registerCocRoutes (router) {
         delete req.session.data['coc-just-assigned']
       }
 
-      // Pagination
-      const totalPages = Math.ceil(totalItems / itemsPerPage) || 1
-      const currentPage = Math.max(1, Math.min(parseInt(req.query.page) || 1, totalPages))
-      const startIndex = (currentPage - 1) * itemsPerPage
-      const paginatedData = tabData.slice(startIndex, startIndex + itemsPerPage)
-      const pagination = buildPagination(currentPage, totalPages, basePath)
-
-      res.render(templatePath, {
+      res.render(tabsTemplate, {
         version: version,
-        tabData: paginatedData,
-        hasFilters: hasFilters,
-        pagination: pagination,
-        currentPage: currentPage,
-        totalPages: totalPages,
-        totalItems: totalItems,
-        totalUnfiltered: totalUnfiltered,
-        notSubmittedCount: notSubmittedCount,
-        pendingCount: pendingCount,
+        activeTab: activeTab,
+        tabData: filteredData,
+        totalItems: filteredData.length,
+        reviewCount: reviewCount,
+        inProgressCount: inProgressCount,
         completedCount: completedCount,
         scenarioActive: scenarioActive,
         regulators: regulators,
         justAssigned: justAssigned
       })
     } catch (error) {
-      console.error('Error in certificates-of-compliance route:', error)
+      console.error('Error in certificates-of-compliance--tabs route:', error)
       console.error(error.stack)
       res.status(500).send('An error occurred. Please try again.')
     }
-  })
-
-  // ============================================
-  // POST: Filter form submission
-  // ============================================
-  router.post(basePath, function (req, res) {
-    res.redirect(basePath)
   })
 
   // ============================================
@@ -763,7 +935,7 @@ function registerCocRoutes (router) {
   })
 
   // ============================================
-  // POST: Email organisation — Step 1 (store template, pre-populate, redirect to edit)
+  // POST: Email organisation — Step 1 (validate template, pre-populate, redirect to edit)
   // ============================================
   router.post(emailPath, function (req, res) {
     var orgId = req.body.orgId
@@ -773,7 +945,7 @@ function registerCocRoutes (router) {
 
     var template = req.body['email-template']
 
-    // Validate
+    // Validate template selection
     if (!template) {
       return res.render(version + '/certificates-of-compliance/email-organisation', {
         version: version,
@@ -806,7 +978,6 @@ function registerCocRoutes (router) {
       return res.redirect(basePath)
     }
 
-    // Template labels for display
     var templateLabels = {
       'guidance': 'Guidance',
       'reminder': 'Reminder',
@@ -826,7 +997,7 @@ function registerCocRoutes (router) {
   })
 
   // ============================================
-  // POST: Email edit — Step 2 (store edits, redirect to check)
+  // POST: Email edit — Step 2 (validate, store edits, redirect to check)
   // ============================================
   router.post(emailEditPath, function (req, res) {
     var orgId = req.body.orgId
@@ -868,7 +1039,7 @@ function registerCocRoutes (router) {
   })
 
   // ============================================
-  // GET: Email check — Step 3
+  // GET: Email check — Step 3 (check your email summary)
   // ============================================
   var emailCheckPath = '/certificates-of-compliance/email-check'
   router.get(emailCheckPath, function (req, res) {
@@ -899,7 +1070,7 @@ function registerCocRoutes (router) {
   })
 
   // ============================================
-  // POST: Email send — Step 3 confirm (record in activity log)
+  // POST: Email send — Step 3 confirm (record in activity log, redirect with banner)
   // ============================================
   router.post(emailCheckPath, function (req, res) {
     var orgId = req.body.orgId
@@ -909,7 +1080,6 @@ function registerCocRoutes (router) {
     var subject = req.session.data['coc-email-subject']
     var body = req.session.data['coc-email-body']
 
-    // Template labels for activity log
     var templateLabels = {
       'guidance': 'Guidance',
       'reminder': 'Reminder',
@@ -948,7 +1118,7 @@ function registerCocRoutes (router) {
   // DEPRECATED: Contact producer routes — replaced by email-organisation flow in Phase 21
   // contact-producer.njk template retained for reference
   // ============================================
-  // var contactPath = '/certificates-of-compliance/contact-producer'
+  var contactPath = '/certificates-of-compliance/contact-producer'
   // router.get(contactPath, function (req, res) {
   //   var orgId = req.query.orgId
   //   var allCerts = certificatesData.certificates || {}
@@ -963,15 +1133,18 @@ function registerCocRoutes (router) {
   //   })
   // })
 
-  // // POST: Record contact
   // router.post(contactPath, function (req, res) {
   //   var orgId = req.body.orgId
   //   if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(basePath)
+  //
   //   var method = req.body['contact-method']
   //   var notes = req.body['contact-notes']
+  //
+  //   // Validate required fields
   //   var errors = {}
   //   if (!method) errors['contact-method'] = 'Select how you contacted the producer'
   //   if (!notes || notes.trim() === '') errors['contact-notes'] = 'Enter details of the contact'
+  //
   //   if (Object.keys(errors).length > 0) {
   //     var allCerts = certificatesData.certificates || {}
   //     var cert = allCerts[orgId]
@@ -982,6 +1155,7 @@ function registerCocRoutes (router) {
   //       errors: errors
   //     })
   //   }
+  //
   //   var log = req.session.data['coc-activity-log'] || {}
   //   if (!log[orgId]) log[orgId] = []
   //   var currentUser = req.session.data['currentUser']
@@ -993,9 +1167,12 @@ function registerCocRoutes (router) {
   //     note: notes
   //   })
   //   req.session.data['coc-activity-log'] = log
+  //
   //   req.session.data['coc-just-contacted'] = orgId
+  //
   //   delete req.session.data['contact-method']
   //   delete req.session.data['contact-notes']
+  //
   //   res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId)
   // })
 }
