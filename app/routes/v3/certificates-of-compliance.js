@@ -163,6 +163,34 @@ function getAllRegulators () {
   return regulators
 }
 
+/**
+ * Get email template subject and body for a given template type.
+ * Templates are pre-populated starting points — regulator can edit all content.
+ */
+function getEmailTemplateContent (template, cert, currentUser) {
+  var userName = (currentUser && currentUser.name) || 'Regulator'
+  var complianceYear = cert.complianceYear || 2024
+  var templates = {
+    'guidance': {
+      subject: 'Your recycling obligation requirements under EPR',
+      body: 'Dear ' + cert.orgName + ',\n\nThis email is to provide guidance on your recycling obligation requirements under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024.\n\n[Add specific guidance details]\n\nIf you have any questions, please reply to this email.\n\nRegards,\n' + userName
+    },
+    'reminder': {
+      subject: 'Reminder: Certificate of compliance deadline',
+      body: 'Dear ' + cert.orgName + ',\n\nThis is a reminder that your certificate of compliance for the ' + complianceYear + ' compliance year is due by 31 January ' + (complianceYear + 1) + '.\n\nPlease submit your certificate as soon as possible to avoid enforcement action.\n\nIf you have already submitted, please disregard this message.\n\nRegards,\n' + userName
+    },
+    'query': {
+      subject: 'Query regarding your certificate of compliance',
+      body: 'Dear ' + cert.orgName + ',\n\nFollowing our review of your certificate of compliance for the ' + complianceYear + ' compliance year, we require further information.\n\n[Specify the information required]\n\nPlease respond within 10 working days.\n\nRegards,\n' + userName
+    },
+    'warning': {
+      subject: 'Warning: Non-compliance with recycling obligations',
+      body: 'Dear ' + cert.orgName + ',\n\nWe are writing to inform you that your organisation has not met its recycling obligations for the ' + complianceYear + ' compliance year.\n\n[Specify the shortfall and required action]\n\nFailure to comply may result in enforcement action under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024.\n\nRegards,\n' + userName
+    }
+  }
+  return templates[template] || templates['guidance']
+}
+
 // ============================================
 // ROUTE REGISTRATION
 // ============================================
@@ -441,6 +469,9 @@ function registerCocRoutes (router) {
       var showNoteBanner = req.session.data['coc-just-noted'] === orgId
       if (showNoteBanner) delete req.session.data['coc-just-noted']
 
+      var showEmailBanner = req.session.data['coc-just-emailed'] === orgId
+      if (showEmailBanner) delete req.session.data['coc-just-emailed']
+
       if (showContactBanner) delete req.session.data['coc-just-contacted']
       if (showApprovalBanner) delete req.session.data['coc-just-approved']
       if (showQueryBanner) delete req.session.data['coc-just-queried']
@@ -461,6 +492,7 @@ function registerCocRoutes (router) {
         showCancelBanner: showCancelBanner,
         showContactBanner: showContactBanner,
         showNoteBanner: showNoteBanner,
+        showEmailBanner: showEmailBanner,
         actionData: actionData,
         activityLog: (req.session.data['coc-activity-log'] || {})[orgId] || [],
         scenarioActive: req.session.data['coc-scenario-late'] || false,
@@ -713,17 +745,17 @@ function registerCocRoutes (router) {
   })
 
   // ============================================
-  // GET: Contact producer form
+  // GET: Email organisation — Step 1 (template selection)
   // ============================================
-  var contactPath = '/certificates-of-compliance/contact-producer'
-  router.get(contactPath, function (req, res) {
+  var emailPath = '/certificates-of-compliance/email-organisation'
+  router.get(emailPath, function (req, res) {
     var orgId = req.query.orgId
     var allCerts = certificatesData.certificates || {}
     var cert = allCerts[orgId]
     if (!cert) {
       return res.redirect(basePath)
     }
-    res.render(version + '/certificates-of-compliance/contact-producer', {
+    res.render(version + '/certificates-of-compliance/email-organisation', {
       version: version,
       cert: cert,
       orgId: orgId
@@ -731,50 +763,241 @@ function registerCocRoutes (router) {
   })
 
   // ============================================
-  // POST: Record contact
+  // POST: Email organisation — Step 1 (store template, pre-populate, redirect to edit)
   // ============================================
-  router.post(contactPath, function (req, res) {
+  router.post(emailPath, function (req, res) {
     var orgId = req.body.orgId
-    if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(basePath)
+    var allCerts = certificatesData.certificates || {}
+    var cert = allCerts[orgId]
+    if (!orgId || !cert) return res.redirect(basePath)
 
-    var method = req.body['contact-method']
-    var notes = req.body['contact-notes']
+    var template = req.body['email-template']
 
-    // Validate required fields
+    // Validate
+    if (!template) {
+      return res.render(version + '/certificates-of-compliance/email-organisation', {
+        version: version,
+        cert: cert,
+        orgId: orgId,
+        errors: { 'email-template': 'Select an email template' }
+      })
+    }
+
+    var currentUser = req.session.data['currentUser']
+    var content = getEmailTemplateContent(template, cert, currentUser)
+
+    req.session.data['coc-email-template'] = template
+    req.session.data['coc-email-subject'] = content.subject
+    req.session.data['coc-email-body'] = content.body
+    req.session.data['coc-email-orgId'] = orgId
+
+    res.redirect('/v3/certificates-of-compliance/email-edit?orgId=' + orgId)
+  })
+
+  // ============================================
+  // GET: Email edit — Step 2
+  // ============================================
+  var emailEditPath = '/certificates-of-compliance/email-edit'
+  router.get(emailEditPath, function (req, res) {
+    var orgId = req.query.orgId
+    var allCerts = certificatesData.certificates || {}
+    var cert = allCerts[orgId]
+    if (!cert) {
+      return res.redirect(basePath)
+    }
+
+    // Template labels for display
+    var templateLabels = {
+      'guidance': 'Guidance',
+      'reminder': 'Reminder',
+      'query': 'Query',
+      'warning': 'Warning'
+    }
+
+    res.render(version + '/certificates-of-compliance/email-edit', {
+      version: version,
+      cert: cert,
+      orgId: orgId,
+      emailTemplate: req.session.data['coc-email-template'],
+      emailTemplateLabel: templateLabels[req.session.data['coc-email-template']] || req.session.data['coc-email-template'],
+      emailSubject: req.session.data['coc-email-subject'] || '',
+      emailBody: req.session.data['coc-email-body'] || ''
+    })
+  })
+
+  // ============================================
+  // POST: Email edit — Step 2 (store edits, redirect to check)
+  // ============================================
+  router.post(emailEditPath, function (req, res) {
+    var orgId = req.body.orgId
+    var allCerts = certificatesData.certificates || {}
+    var cert = allCerts[orgId]
+    if (!orgId || !cert) return res.redirect(basePath)
+
+    var subject = req.body['coc-email-subject']
+    var body = req.body['coc-email-body']
+
+    // Validate
     var errors = {}
-    if (!method) errors['contact-method'] = 'Select how you contacted the producer'
-    if (!notes || notes.trim() === '') errors['contact-notes'] = 'Enter details of the contact'
+    if (!subject || subject.trim() === '') errors['coc-email-subject'] = 'Enter a subject'
+    if (!body || body.trim() === '') errors['coc-email-body'] = 'Enter an email message'
 
     if (Object.keys(errors).length > 0) {
-      var allCerts = certificatesData.certificates || {}
-      var cert = allCerts[orgId]
-      return res.render(version + '/certificates-of-compliance/contact-producer', {
+      var templateLabels = {
+        'guidance': 'Guidance',
+        'reminder': 'Reminder',
+        'query': 'Query',
+        'warning': 'Warning'
+      }
+      return res.render(version + '/certificates-of-compliance/email-edit', {
         version: version,
-        cert: cert || {},
+        cert: cert,
         orgId: orgId,
+        emailTemplate: req.session.data['coc-email-template'],
+        emailTemplateLabel: templateLabels[req.session.data['coc-email-template']] || req.session.data['coc-email-template'],
+        emailSubject: subject || '',
+        emailBody: body || '',
         errors: errors
       })
     }
 
+    req.session.data['coc-email-subject'] = subject
+    req.session.data['coc-email-body'] = body
+
+    res.redirect('/v3/certificates-of-compliance/email-check?orgId=' + orgId)
+  })
+
+  // ============================================
+  // GET: Email check — Step 3
+  // ============================================
+  var emailCheckPath = '/certificates-of-compliance/email-check'
+  router.get(emailCheckPath, function (req, res) {
+    var orgId = req.query.orgId
+    var allCerts = certificatesData.certificates || {}
+    var cert = allCerts[orgId]
+    if (!cert) {
+      return res.redirect(basePath)
+    }
+
+    var templateLabels = {
+      'guidance': 'Guidance',
+      'reminder': 'Reminder',
+      'query': 'Query',
+      'warning': 'Warning'
+    }
+
+    res.render(version + '/certificates-of-compliance/email-check', {
+      version: version,
+      cert: cert,
+      orgId: orgId,
+      emailTemplate: req.session.data['coc-email-template'],
+      emailTemplateLabel: templateLabels[req.session.data['coc-email-template']] || req.session.data['coc-email-template'],
+      emailSubject: req.session.data['coc-email-subject'] || '',
+      emailBody: req.session.data['coc-email-body'] || '',
+      emailRecipient: cert.orgName
+    })
+  })
+
+  // ============================================
+  // POST: Email send — Step 3 confirm (record in activity log)
+  // ============================================
+  router.post(emailCheckPath, function (req, res) {
+    var orgId = req.body.orgId
+    if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(basePath)
+
+    var template = req.session.data['coc-email-template']
+    var subject = req.session.data['coc-email-subject']
+    var body = req.session.data['coc-email-body']
+
+    // Template labels for activity log
+    var templateLabels = {
+      'guidance': 'Guidance',
+      'reminder': 'Reminder',
+      'query': 'Query',
+      'warning': 'Warning'
+    }
+
+    // Record in activity log
     var log = req.session.data['coc-activity-log'] || {}
     if (!log[orgId]) log[orgId] = []
     var currentUser = req.session.data['currentUser']
     log[orgId].push({
       date: todayFormatted(),
       user: (currentUser && currentUser.name) || 'Current user',
-      type: 'Contact',
-      method: method,
-      note: notes
+      type: 'Email',
+      emailTemplate: templateLabels[template] || template,
+      subject: subject,
+      note: body
     })
     req.session.data['coc-activity-log'] = log
 
-    req.session.data['coc-just-contacted'] = orgId
+    // Set banner flag
+    req.session.data['coc-just-emailed'] = orgId
 
-    delete req.session.data['contact-method']
-    delete req.session.data['contact-notes']
+    // Clear email flow session data
+    delete req.session.data['coc-email-template']
+    delete req.session.data['coc-email-subject']
+    delete req.session.data['coc-email-body']
+    delete req.session.data['coc-email-orgId']
 
-    res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId)
+    // Redirect to detail page Activity section
+    res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId + '&section=activity')
   })
+
+  // ============================================
+  // DEPRECATED: Contact producer routes — replaced by email-organisation flow in Phase 21
+  // contact-producer.njk template retained for reference
+  // ============================================
+  // var contactPath = '/certificates-of-compliance/contact-producer'
+  // router.get(contactPath, function (req, res) {
+  //   var orgId = req.query.orgId
+  //   var allCerts = certificatesData.certificates || {}
+  //   var cert = allCerts[orgId]
+  //   if (!cert) {
+  //     return res.redirect(basePath)
+  //   }
+  //   res.render(version + '/certificates-of-compliance/contact-producer', {
+  //     version: version,
+  //     cert: cert,
+  //     orgId: orgId
+  //   })
+  // })
+
+  // // POST: Record contact
+  // router.post(contactPath, function (req, res) {
+  //   var orgId = req.body.orgId
+  //   if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(basePath)
+  //   var method = req.body['contact-method']
+  //   var notes = req.body['contact-notes']
+  //   var errors = {}
+  //   if (!method) errors['contact-method'] = 'Select how you contacted the producer'
+  //   if (!notes || notes.trim() === '') errors['contact-notes'] = 'Enter details of the contact'
+  //   if (Object.keys(errors).length > 0) {
+  //     var allCerts = certificatesData.certificates || {}
+  //     var cert = allCerts[orgId]
+  //     return res.render(version + '/certificates-of-compliance/contact-producer', {
+  //       version: version,
+  //       cert: cert || {},
+  //       orgId: orgId,
+  //       errors: errors
+  //     })
+  //   }
+  //   var log = req.session.data['coc-activity-log'] || {}
+  //   if (!log[orgId]) log[orgId] = []
+  //   var currentUser = req.session.data['currentUser']
+  //   log[orgId].push({
+  //     date: todayFormatted(),
+  //     user: (currentUser && currentUser.name) || 'Current user',
+  //     type: 'Contact',
+  //     method: method,
+  //     note: notes
+  //   })
+  //   req.session.data['coc-activity-log'] = log
+  //   req.session.data['coc-just-contacted'] = orgId
+  //   delete req.session.data['contact-method']
+  //   delete req.session.data['contact-notes']
+  //   res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId)
+  // })
 }
 
 module.exports = {

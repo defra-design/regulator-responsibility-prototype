@@ -58,6 +58,14 @@
         }) }}
       {% endif %}
 
+      {% if showEmailBanner %}
+        {{ govukNotificationBanner({
+          type: "success",
+          titleText: "Success",
+          text: "Email sent to " + cert.orgName + "."
+        }) }}
+      {% endif %}
+
       {# ============================================
          Header
          ============================================ #}
