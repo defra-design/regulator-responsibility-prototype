@@ -311,12 +311,15 @@ router.get('/', function (req, res) {
   });
   
   // ============================================
-  // STEP 3: Separate current version from previous versions
+  // STEP 3: Separate versions into three groups
   // ============================================
-  // The first version is displayed prominently with tabs
-  // Previous versions are shown in an accordion (collapsible sections)
-  const currentVersion = versionsWithPages[0];
-  const previousVersions = versionsWithPages.slice(1);
+  // - cocVersion: v3 (Certificates of Compliance)
+  // - caseworkingVersion: v2 (Caseworking experiment)
+  // - previousVersions: everything else (v1, baseline)
+  const cocVersion = versionsWithPages.find(v => v.path === 'v3');
+  const caseworkingVersion = versionsWithPages.find(v => v.path === 'v2');
+  const previousVersions = versionsWithPages.filter(v => v.path !== 'v3' && v.path !== 'v2');
+  const currentVersion = cocVersion;
   
   // ============================================
   // STEP 4: Build accordion items for previous versions
@@ -401,15 +404,15 @@ router.get('/', function (req, res) {
   });
   
   // ============================================
-  // STEP 5: Parse experiment files for descriptions
+  // STEP 5: Parse experiment files for descriptions (from caseworking v2)
   // ============================================
   const experiments = [];
-  if (currentVersion) {
+  if (caseworkingVersion) {
     const experimentPages = [
-      ...(currentVersion.pages.root.experimental || []),
+      ...(caseworkingVersion.pages.root.experimental || []),
     ];
     // Also gather section experiments
-    Object.values(currentVersion.pages.sections || {}).forEach(function (sectionPages) {
+    Object.values(caseworkingVersion.pages.sections || {}).forEach(function (sectionPages) {
       if (sectionPages.experimental) {
         sectionPages.experimental.forEach(function (p) { experimentPages.push(p); });
       }
@@ -442,11 +445,11 @@ router.get('/', function (req, res) {
   }
 
   // ============================================
-  // STEP 6: Scan archive folders for retired pages
+  // STEP 6: Scan archive folders for retired pages (from caseworking v2)
   // ============================================
   const archivedPages = [];
-  if (currentVersion) {
-    const archivePath = path.join(__dirname, 'views', currentVersion.path, 'archive');
+  if (caseworkingVersion) {
+    const archivePath = path.join(__dirname, 'views', caseworkingVersion.path, 'archive');
     try {
       const archiveFiles = fs.readdirSync(archivePath);
       archiveFiles.forEach(function (file) {
@@ -475,11 +478,13 @@ router.get('/', function (req, res) {
   // ============================================
   // STEP 7: Render the index template
   // ============================================
-  var activeTab = req.query.tab || 'current';
+  var activeTab = req.query.tab || 'coc';
 
   res.render('index', {
     activeTab: activeTab,
     currentVersion: currentVersion,
+    cocVersion: cocVersion,
+    caseworkingVersion: caseworkingVersion,
     accordionItems: accordionItems,
     hasPreviousVersions: previousVersions.length > 0,
     journeys: journeys,

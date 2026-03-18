@@ -184,6 +184,7 @@ Key points about Prototype Kit v13+:
 - Use `or` for fallbacks: `{{ data['full-name'] or 'Not provided' }}`
 - Loop over arrays with `{% for item in items %}`
 - Use filters sparingly; prefer route-side processing
+- **Number formatting:** Use `{{ value | numComma }}` to format numbers with thousands separators (e.g., `2,385`). Defined in `app/filters.js`. Always use this for tonnage, currency, and other large numbers.
 
 **Nunjucks Limitations — Array/Object Manipulation:**
 Nunjucks does NOT have `merge`, `concat`, `slice`, or `filter` array filters. When you need to build arrays dynamically in templates, use the `.push()` pattern:

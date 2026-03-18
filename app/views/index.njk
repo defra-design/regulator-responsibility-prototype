@@ -27,8 +27,13 @@
         <ul class="moj-sub-navigation__list">
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
-              {% if activeTab == 'current' %}aria-current="page"{% endif %}
-              href="/?tab=current">Current version</a>
+              {% if activeTab == 'coc' %}aria-current="page"{% endif %}
+              href="/?tab=coc">Certificates of compliance</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if activeTab == 'caseworking' %}aria-current="page"{% endif %}
+              href="/?tab=caseworking">Caseworking experiment</a>
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
@@ -39,24 +44,46 @@
       </nav>
 
       {# =========================================================
-         TAB: CURRENT VERSION
+         TAB: CERTIFICATES OF COMPLIANCE (v3)
          ========================================================= #}
-      {% if activeTab == 'current' %}
+      {% if activeTab == 'coc' %}
 
-        {# Version header #}
-        {% if currentVersion %}
-          <h2 class="govuk-heading-l govuk-!-margin-top-4">{{ currentVersion.name }}</h2>
-          {% if currentVersion.description %}
-            <p class="govuk-body govuk-!-margin-bottom-1">{{ currentVersion.description }}</p>
+        {% if cocVersion %}
+          <h2 class="govuk-heading-l govuk-!-margin-top-4">{{ cocVersion.name }}</h2>
+          {% if cocVersion.description %}
+            <p class="govuk-body govuk-!-margin-bottom-1">{{ cocVersion.description }}</p>
           {% endif %}
-          {% if currentVersion.date %}
-            <p class="govuk-body-s govuk-!-font-weight-bold">Last updated: {{ currentVersion.date }}</p>
+          {% if cocVersion.date %}
+            <p class="govuk-body-s govuk-!-font-weight-bold">Last updated: {{ cocVersion.date }}</p>
+          {% endif %}
+
+          {{ govukButton({
+            text: "Go to prototype",
+            href: "/v3/regulator-index",
+            classes: "govuk-!-margin-top-2"
+          }) }}
+        {% endif %}
+
+      {% endif %}
+
+      {# =========================================================
+         TAB: CASEWORKING EXPERIMENT (v2)
+         ========================================================= #}
+      {% if activeTab == 'caseworking' %}
+
+        {% if caseworkingVersion %}
+          <h2 class="govuk-heading-l govuk-!-margin-top-4">{{ caseworkingVersion.name }}</h2>
+          {% if caseworkingVersion.description %}
+            <p class="govuk-body govuk-!-margin-bottom-1">{{ caseworkingVersion.description }}</p>
+          {% endif %}
+          {% if caseworkingVersion.date %}
+            <p class="govuk-body-s govuk-!-font-weight-bold">Last updated: {{ caseworkingVersion.date }}</p>
           {% endif %}
         {% endif %}
 
         {# Workstream cards #}
         {% if journeys and journeys.workstreams %}
-          <h2 class="govuk-heading-m govuk-!-margin-bottom-4">User journeys</h2>
+          <h2 class="govuk-heading-m govuk-!-margin-bottom-4 govuk-!-margin-top-4">User journeys</h2>
           <div class="govuk-grid-row">
             {% set cardColours = {
               "compliance-schemes": "blue",
