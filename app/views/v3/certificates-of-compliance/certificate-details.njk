@@ -74,7 +74,7 @@
          Header
          ============================================ #}
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ cert.complianceYear }}</span>
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ cert.orgName }}</h1>
 
       {# ============================================
          Action buttons — directly below heading
@@ -193,9 +193,11 @@
         }), headerRows) %}
       {% endif %}
 
-      {{ govukSummaryList({
-        rows: headerRows
-      }) }}
+      <div class="govuk-!-margin-bottom-8">
+        {{ govukSummaryList({
+          rows: headerRows
+        }) }}
+      </div>
 
       {# ============================================
          MoJ sub-navigation
@@ -221,6 +223,7 @@
         </ul>
       </nav>
 
+      <div class="govuk-!-margin-top-6">
       {# ============================================
          Section content (conditional on activeSection)
          ============================================ #}
@@ -233,6 +236,7 @@
       {% elif activeSection == 'activity' %}
         {% include version + "/includes/certificates-of-compliance/activity-log.njk" %}
       {% endif %}
+      </div>
 
     </div>
   </div>
