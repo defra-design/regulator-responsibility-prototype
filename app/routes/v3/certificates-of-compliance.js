@@ -62,6 +62,18 @@ function buildSeedActivityLog () {
       { date: '3 January 2027', user: 'Priya Patel', type: 'Email', emailTemplate: 'Warning', subject: 'Warning: Non-compliance with recycling obligations', note: 'Sent warning regarding significant plastic obligation shortfall.' },
       { date: '15 January 2027', user: 'Priya Patel', type: 'Note', noteType: 'Conversation', note: 'Producer acknowledged warning. Claim they have acquired additional PRNs not yet reflected in system.' },
       { date: '28 February 2027', user: 'Priya Patel', type: 'Note', noteType: 'Query raised', note: 'Requested evidence of additional PRN acquisitions claimed by producer.' }
+    ],
+    '424344': [
+      { date: '12 January 2027', user: 'James Walker', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding plastic obligation shortfall', note: 'Queried plastic PRN shortfall of 45 tonnes. Requested evidence of pending acquisitions.' },
+      { date: '20 January 2027', user: 'James Walker', type: 'Queried', note: 'Plastic obligation not met. Producer has not responded to query about PRN shortfall.', queriedMaterials: ['plastic'], queriedMaterialLabels: 'Plastic' }
+    ],
+    '600004': [
+      { date: '8 January 2027', user: 'Sarah Sheridan', type: 'Note', noteType: 'Conversation', note: 'Called to discuss glass and paper obligation shortfalls. Producer expects additional PRNs by end of month.' },
+      { date: '25 January 2027', user: 'Sarah Sheridan', type: 'Queried', note: 'Glass and paper obligations not met. Certificate queried pending evidence of PRN acquisitions.', queriedMaterials: ['glass', 'paper'], queriedMaterialLabels: 'Glass, Paper / Card' }
+    ],
+    '727374': [
+      { date: '15 January 2027', user: 'Priya Patel', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding aluminium obligation shortfall', note: 'Queried aluminium PRN shortfall. Requested update on acquisition plans.' },
+      { date: '2 February 2027', user: 'Priya Patel', type: 'Queried', note: 'Aluminium obligation not met. Producer provided partial evidence but shortfall remains.', queriedMaterials: ['aluminium'], queriedMaterialLabels: 'Aluminium' }
     ]
   }
 }
@@ -422,6 +434,19 @@ function registerCocRoutes (router) {
           assignedTo: regId ? (regMap[regId] || null) : null,
           assignedToId: regId || null
         })
+      })
+
+      // Seed activity log if not yet initialised
+      if (req.session.data['coc-activity-log'] === undefined) {
+        req.session.data['coc-activity-log'] = buildSeedActivityLog()
+      }
+
+      // Enrich with previously-queried flag from activity log
+      var activityLog = req.session.data['coc-activity-log'] || {}
+      allData = allData.map(function (cert) {
+        var log = activityLog[cert.orgId] || []
+        var wasQueried = log.some(function (entry) { return entry.type === 'Queried' })
+        return Object.assign({}, cert, { previouslyQueried: wasQueried })
       })
 
       // Search filter (applied before tab filter so counts reflect search)

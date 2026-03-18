@@ -3,7 +3,7 @@
   ======================================
   Three server-driven tabs aligned to regulator workflow stages:
   - Submissions to review: submitted certificates awaiting regulator action
-  - In progress: organisations not yet submitted (+ late after deadline)
+  - Monitor obligations: organisations not yet submitted (+ late after deadline) — regulator monitors PRN obligations throughout the year
   - Completed: approved, queried, or cancelled certificates
 
   Data is filtered server-side based on ?coc-tab= query param.
@@ -11,7 +11,7 @@
 
   Trade-offs:
   + Simpler mental model — three clear workflow stages
-  + Late submissions sit naturally in "In progress" after deadline
+  + Late submissions sit naturally in "Monitor obligations" after deadline
   + Assign bar only on "Submissions to review" where it's meaningful
   + Completed tab shows outcome tag so regulators can see the mix
   - No cross-tab filtering
@@ -104,7 +104,7 @@
           </li>
           <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'in-progress' }}">
             <a class="govuk-tabs__tab" href="?coc-tab=in-progress" id="tab-in-progress">
-              In progress
+              Monitor obligations
               {{ mojNotificationBadge({ text: inProgressCount }) }}
             </a>
           </li>
@@ -128,7 +128,7 @@
               {{ totalItems }} submission{{ "s" if totalItems != 1 }} awaiting review.
             </p>
           {% elif activeTab == 'in-progress' %}
-            <h2 class="govuk-heading-m">In progress</h2>
+            <h2 class="govuk-heading-m">Monitor obligations</h2>
             <p class="govuk-body govuk-!-margin-bottom-4">
               {{ totalItems }} organisation{{ "s" if totalItems != 1 }} have not yet submitted.
             </p>
@@ -156,7 +156,7 @@
             <table class="govuk-table" data-module="moj-sortable-table">
               <caption class="govuk-table__caption govuk-visually-hidden">
                 {% if activeTab == 'review' %}Submissions to review
-                {% elif activeTab == 'in-progress' %}Organisations in progress
+                {% elif activeTab == 'in-progress' %}Organisations to monitor
                 {% elif activeTab == 'completed' %}Completed submissions
                 {% endif %}
               </caption>
@@ -177,6 +177,7 @@
 
                   {% if activeTab == 'review' %}
                     <th class="govuk-table__header" scope="col" aria-sort="none">Obligation</th>
+                    <th class="govuk-table__header" scope="col" aria-sort="none">Contacted</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none">Materials</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Submission date</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none">Assigned to</th>
@@ -228,6 +229,13 @@
                           <span class="govuk-hint govuk-!-margin-bottom-0">—</span>
                         {% endif %}
                       </td>
+                      <td class="govuk-table__cell">
+                        {% if cert.previouslyQueried %}
+                          {{ govukTag({ text: "Queried", classes: "govuk-tag--purple govuk-!-font-size-16" }) }}
+                        {% else %}
+                          <span class="govuk-hint govuk-!-margin-bottom-0">—</span>
+                        {% endif %}
+                      </td>
                       <td class="govuk-table__cell">{{ cert.materialsSummary }}</td>
                       <td class="govuk-table__cell">{{ cert.submissionDate or '—' }}</td>
                       <td class="govuk-table__cell">
@@ -241,7 +249,7 @@
                     {% elif activeTab == 'in-progress' %}
                       <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
                       <td class="govuk-table__cell">
-                        {{ govukTag({ text: "In progress", classes: "govuk-tag--blue govuk-!-font-size-16" }) }}
+                        {{ govukTag({ text: "Not submitted", classes: "govuk-tag--blue govuk-!-font-size-16" }) }}
                       </td>
                       <td class="govuk-table__cell">{{ cert.materialsSummary }}</td>
                       <td class="govuk-table__cell">
@@ -252,7 +260,7 @@
                         {% endif %}
                       </td>
                       <td class="govuk-table__cell">
-                        <a href="/{{ version }}/certificates-of-compliance/contact-producer?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">Contact</a>
+                        <a href="/{{ version }}/certificates-of-compliance/email-organisation?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">Contact</a>
                       </td>
 
                     {% elif activeTab == 'completed' %}
@@ -311,7 +319,7 @@
             {% if activeTab == 'review' %}
               <p class="govuk-body">No certificates are currently awaiting review.</p>
             {% elif activeTab == 'in-progress' %}
-              <p class="govuk-body">All organisations have submitted a certificate.</p>
+              <p class="govuk-body">All organisations have submitted their certificate.</p>
             {% elif activeTab == 'completed' %}
               <p class="govuk-body">No certificates have been reviewed yet.</p>
             {% endif %}
