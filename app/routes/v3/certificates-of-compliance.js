@@ -336,6 +336,7 @@ function getEmailTemplateContent (template, cert, currentUser) {
 
 function registerCocRoutes (router) {
   const basePath = '/certificates-of-compliance/certificates-of-compliance'
+  const baseRedirect = '/' + version + basePath
   const clearPath = '/certificates-of-compliance/certificates-of-compliance-clear'
   const templatePath = version + '/certificates-of-compliance/certificates-of-compliance'
   const itemsPerPage = 50
@@ -404,7 +405,7 @@ function registerCocRoutes (router) {
     }
 
     // Pagination
-    var resolvedBase = targetBasePath || basePath
+    var resolvedBase = targetBasePath || baseRedirect
     const totalPages = Math.ceil(totalItems / itemsPerPage) || 1
     const currentPage = Math.max(1, Math.min(parseInt(req.query.page) || 1, totalPages))
     const startIndex = (currentPage - 1) * itemsPerPage
@@ -430,24 +431,10 @@ function registerCocRoutes (router) {
   }
 
   // ============================================
-  // GET: Main list page
-  // ============================================
-  router.get(basePath, function (req, res) {
-    try {
-      var context = buildListPageContext(req, basePath)
-      res.render(templatePath, context)
-    } catch (error) {
-      console.error('Error in certificates-of-compliance route:', error)
-      console.error(error.stack)
-      res.status(500).send('An error occurred. Please try again.')
-    }
-  })
-
-  // ============================================
-  // POST: Filter form submission
+  // POST: Filter form submission (used by sidebar/MoJ filter variants)
   // ============================================
   router.post(basePath, function (req, res) {
-    res.redirect(basePath)
+    res.redirect(baseRedirect)
   })
 
   // ============================================
@@ -459,7 +446,7 @@ function registerCocRoutes (router) {
 
   router.get(mojFiltersPath, function (req, res) {
     try {
-      var context = buildListPageContext(req, mojFiltersPath)
+      var context = buildListPageContext(req, '/' + version + mojFiltersPath)
       res.render(mojFiltersTemplate, context)
     } catch (error) {
       console.error('Error in certificates-of-compliance--moj-filters route:', error)
@@ -469,7 +456,7 @@ function registerCocRoutes (router) {
   })
 
   router.post(mojFiltersPath, function (req, res) {
-    res.redirect(mojFiltersPath)
+    res.redirect('/' + version + mojFiltersPath)
   })
 
   // ============================================
@@ -481,7 +468,7 @@ function registerCocRoutes (router) {
 
   router.get(topFiltersPath, function (req, res) {
     try {
-      var context = buildListPageContext(req, topFiltersPath)
+      var context = buildListPageContext(req, '/' + version + topFiltersPath)
       res.render(topFiltersTemplate, context)
     } catch (error) {
       console.error('Error in certificates-of-compliance--top-filters route:', error)
@@ -491,18 +478,14 @@ function registerCocRoutes (router) {
   })
 
   router.post(topFiltersPath, function (req, res) {
-    res.redirect(topFiltersPath)
+    res.redirect('/' + version + topFiltersPath)
   })
 
   // ============================================
-  // GET: Design variant — Tab-based navigation
-  // URL: /v3/certificates-of-compliance/certificates-of-compliance--tabs
+  // GET: Main list page — Tab-based navigation
   // Server-driven tabs: filters data based on ?coc-tab= param
   // ============================================
-  var tabsPath = '/certificates-of-compliance/certificates-of-compliance--tabs'
-  var tabsTemplate = version + '/certificates-of-compliance/certificates-of-compliance--tabs'
-
-  router.get(tabsPath, function (req, res) {
+  router.get(basePath, function (req, res) {
     try {
       // Read tab from query string directly — Prototype Kit stores query
       // params in session, so req.session.data['coc-tab'] persists across
@@ -639,7 +622,7 @@ function registerCocRoutes (router) {
         delete req.session.data['coc-just-assigned']
       }
 
-      res.render(tabsTemplate, {
+      res.render(templatePath, {
         version: version,
         activeTab: activeTab,
         tabData: filteredData,
@@ -653,22 +636,31 @@ function registerCocRoutes (router) {
         searchTerm: searchTerm
       })
     } catch (error) {
-      console.error('Error in certificates-of-compliance--tabs route:', error)
+      console.error('Error in certificates-of-compliance route:', error)
       console.error(error.stack)
       res.status(500).send('An error occurred. Please try again.')
     }
   })
 
   // ============================================
+  // GET: Legacy --tabs URL redirect
+  // ============================================
+  router.get('/certificates-of-compliance/certificates-of-compliance--tabs', function (req, res) {
+    var qs = require('url').parse(req.url).search || ''
+    res.redirect(baseRedirect + qs)
+  })
+
+  // ============================================
   // POST: Assign certificates to regulator
   // ============================================
   router.post('/certificates-of-compliance/assign-certificates', function (req, res) {
-    var selectedOrgIds = req.body['selected-certificates']
-    if (!selectedOrgIds) selectedOrgIds = []
+    // Read from session.data — Prototype Kit auto-store filters out _unchecked
+    // values, whereas req.body still contains them raw
+    var selectedOrgIds = req.session.data['selected-certificates'] || []
     if (typeof selectedOrgIds === 'string') selectedOrgIds = [selectedOrgIds]
 
     if (selectedOrgIds.length === 0) {
-      return res.redirect(basePath)
+      return res.redirect(baseRedirect)
     }
 
     // Assign to current user
@@ -695,9 +687,9 @@ function registerCocRoutes (router) {
     // Redirect back to the correct page and tab
     var fromTab = req.body['coc-assign-tab']
     if (fromTab) {
-      res.redirect(tabsPath + '?coc-tab=' + fromTab)
+      res.redirect(baseRedirect + '?coc-tab=' + fromTab)
     } else {
-      res.redirect(basePath)
+      res.redirect(baseRedirect)
     }
   })
 
@@ -706,7 +698,7 @@ function registerCocRoutes (router) {
   // ============================================
   router.get(clearPath, function (req, res) {
     clearCocFilters(req.session.data)
-    res.redirect(basePath)
+    res.redirect(baseRedirect)
   })
 
   // ============================================
@@ -723,7 +715,7 @@ function registerCocRoutes (router) {
       var cert = allCerts[orgId]
 
       if (!cert) {
-        return res.redirect(basePath)
+        return res.redirect(baseRedirect)
       }
 
       // Seed activity log on first visit
@@ -888,7 +880,7 @@ function registerCocRoutes (router) {
     var allCerts = certificatesData.certificates || {}
     var cert = allCerts[orgId]
     if (!cert) {
-      return res.redirect(basePath)
+      return res.redirect(baseRedirect)
     }
     res.render(version + '/certificates-of-compliance/approve-certificate', {
       version: version,
@@ -903,7 +895,7 @@ function registerCocRoutes (router) {
   router.post(approvePath, function (req, res) {
     var orgId = req.body.orgId
     var allCerts = certificatesData.certificates || {}
-    if (!orgId || !allCerts[orgId]) return res.redirect(basePath)
+    if (!orgId || !allCerts[orgId]) return res.redirect(baseRedirect)
 
     req.session.data['coc-just-approved'] = orgId
     if (!req.session.data['coc-status-overrides']) {
@@ -939,7 +931,7 @@ function registerCocRoutes (router) {
     var allCerts = certificatesData.certificates || {}
     var cert = allCerts[orgId]
     if (!cert) {
-      return res.redirect(basePath)
+      return res.redirect(baseRedirect)
     }
     var breakdown = getMaterialBreakdown(cert.materials)
     res.render(version + '/certificates-of-compliance/query-certificate', {
@@ -955,7 +947,7 @@ function registerCocRoutes (router) {
   // ============================================
   router.post(queryPath, function (req, res) {
     var orgId = req.body.orgId
-    if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(basePath)
+    if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(baseRedirect)
 
     var queriedMaterials = req.body['queried-materials'] || []
     if (typeof queriedMaterials === 'string') queriedMaterials = [queriedMaterials]
@@ -1008,7 +1000,7 @@ function registerCocRoutes (router) {
     var allCerts = certificatesData.certificates || {}
     var cert = allCerts[orgId]
     if (!cert) {
-      return res.redirect(basePath)
+      return res.redirect(baseRedirect)
     }
     res.render(version + '/certificates-of-compliance/cancel-certificate', {
       version: version,
@@ -1022,7 +1014,7 @@ function registerCocRoutes (router) {
   // ============================================
   router.post(cancelPath, function (req, res) {
     var orgId = req.body.orgId
-    if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(basePath)
+    if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(baseRedirect)
 
     var reason = req.body['cancel-reason'] || ''
     var cancelNote = req.body['cancel-note'] || ''
@@ -1080,7 +1072,7 @@ function registerCocRoutes (router) {
     var allCerts = certificatesData.certificates || {}
     var cert = allCerts[orgId]
     if (!cert) {
-      return res.redirect(basePath)
+      return res.redirect(baseRedirect)
     }
     res.render(version + '/certificates-of-compliance/add-note', {
       version: version,
@@ -1096,7 +1088,7 @@ function registerCocRoutes (router) {
     var orgId = req.body.orgId
     var allCerts = certificatesData.certificates || {}
     var cert = allCerts[orgId]
-    if (!orgId || !cert) return res.redirect(basePath)
+    if (!orgId || !cert) return res.redirect(baseRedirect)
 
     var noteSubject = req.body['note-subject']
     var noteBody = req.body['note-body']
@@ -1148,7 +1140,7 @@ function registerCocRoutes (router) {
     var allCerts = certificatesData.certificates || {}
     var cert = allCerts[orgId]
     if (!cert) {
-      return res.redirect(basePath)
+      return res.redirect(baseRedirect)
     }
     res.render(version + '/certificates-of-compliance/email-organisation', {
       version: version,
@@ -1164,7 +1156,7 @@ function registerCocRoutes (router) {
     var orgId = req.body.orgId
     var allCerts = certificatesData.certificates || {}
     var cert = allCerts[orgId]
-    if (!orgId || !cert) return res.redirect(basePath)
+    if (!orgId || !cert) return res.redirect(baseRedirect)
 
     var template = req.body['email-template']
 
@@ -1198,7 +1190,7 @@ function registerCocRoutes (router) {
     var allCerts = certificatesData.certificates || {}
     var cert = allCerts[orgId]
     if (!cert) {
-      return res.redirect(basePath)
+      return res.redirect(baseRedirect)
     }
 
     var templateLabels = {
@@ -1235,7 +1227,7 @@ function registerCocRoutes (router) {
     var orgId = req.body.orgId
     var allCerts = certificatesData.certificates || {}
     var cert = allCerts[orgId]
-    if (!orgId || !cert) return res.redirect(basePath)
+    if (!orgId || !cert) return res.redirect(baseRedirect)
 
     var subject = req.body['coc-email-subject']
     var body = req.body['coc-email-body']
@@ -1291,7 +1283,7 @@ function registerCocRoutes (router) {
     var allCerts = certificatesData.certificates || {}
     var cert = allCerts[orgId]
     if (!cert) {
-      return res.redirect(basePath)
+      return res.redirect(baseRedirect)
     }
 
     var templateLabels = {
@@ -1318,7 +1310,7 @@ function registerCocRoutes (router) {
   // ============================================
   router.post(emailCheckPath, function (req, res) {
     var orgId = req.body.orgId
-    if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(basePath)
+    if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(baseRedirect)
 
     var template = req.session.data['coc-email-template']
     var subject = req.session.data['coc-email-subject']
@@ -1406,7 +1398,7 @@ function registerCocRoutes (router) {
   //   var allCerts = certificatesData.certificates || {}
   //   var cert = allCerts[orgId]
   //   if (!cert) {
-  //     return res.redirect(basePath)
+  //     return res.redirect(baseRedirect)
   //   }
   //   res.render(version + '/certificates-of-compliance/contact-producer', {
   //     version: version,
@@ -1417,7 +1409,7 @@ function registerCocRoutes (router) {
 
   // router.post(contactPath, function (req, res) {
   //   var orgId = req.body.orgId
-  //   if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(basePath)
+  //   if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(baseRedirect)
   //
   //   var method = req.body['contact-method']
   //   var notes = req.body['contact-notes']

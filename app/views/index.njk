@@ -62,6 +62,29 @@
             href: "/v3/regulator-index",
             classes: "govuk-!-margin-top-2"
           }) }}
+
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-4">Design exploration: portfolio list variants</h3>
+          <p class="govuk-body-s govuk-!-margin-bottom-2">Four approaches to filtering and organising the certificate portfolio list.</p>
+
+          <ul class="govuk-list govuk-list--spaced">
+            <li>
+              <a href="/v3/certificates-of-compliance/certificates-of-compliance--moj-filters" class="govuk-link">A. MoJ filter pattern</a>
+              <br>
+              <span class="govuk-body-s">Left-column checkboxes with removable filter chips</span>
+            </li>
+            <li>
+              <a href="/v3/certificates-of-compliance/certificates-of-compliance--top-filters" class="govuk-link">B. Top filter bar</a>
+              <br>
+              <span class="govuk-body-s">Horizontal dropdowns, full-width table</span>
+            </li>
+            <li>
+              <a href="/v3/certificates-of-compliance/certificates-of-compliance" class="govuk-link">C. Tab-based workflow</a>
+              {{ govukTag({ text: "Current", classes: "govuk-tag--green govuk-!-margin-left-1" }) }}
+              <br>
+              <span class="govuk-body-s">Tabs by workflow stage, contextual columns</span>
+            </li>
+          </ul>
+
         {% endif %}
 
       {% endif %}

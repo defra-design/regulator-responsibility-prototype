@@ -258,6 +258,7 @@ router.post('/country-answer', function (req, res) {
 - Store data in session
 - Redirect with query params or session flags
 - Don't render directly from POST (always redirect)
+- **CRITICAL: Always include the version prefix in `res.redirect()` URLs.** Routes registered with `router.get('/path', ...)` are relative to the router mount point (e.g., `/v3`), but `res.redirect('/path')` is absolute — it does NOT auto-prepend the mount prefix. Use `'/' + version + '/path'` for all redirects. Failing to do this causes 404s when the redirect drops the version segment.
 
 ### Data structure
 
