@@ -193,10 +193,12 @@
         }), headerRows) %}
       {% endif %}
 
-      <div class="govuk-!-margin-bottom-8">
-        {{ govukSummaryList({
-          rows: headerRows
-        }) }}
+      <div class="govuk-grid-row govuk-!-margin-bottom-8">
+        <div class="govuk-grid-column-two-thirds">
+          {{ govukSummaryList({
+            rows: headerRows
+          }) }}
+        </div>
       </div>
 
       {# ============================================
