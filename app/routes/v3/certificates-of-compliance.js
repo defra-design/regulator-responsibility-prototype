@@ -141,10 +141,20 @@ function getAllCertificates (allCerts, sessionOverrides, scenarioActive) {
     var totalCount = breakdown.length
     var materialsSummary = totalCount > 0 ? metCount + ' of ' + totalCount + ' met' : ''
 
+    // Calculate total obligation percentage across all materials
+    var totalObligation = 0
+    var totalAcquired = 0
+    breakdown.forEach(function (m) {
+      totalObligation += m.obligationTonnes || 0
+      totalAcquired += Math.min(m.acquiredTonnes || 0, m.obligationTonnes || 0)
+    })
+    var obligationPercent = totalObligation > 0 ? Math.round((totalAcquired / totalObligation) * 100) : 0
+
     return Object.assign({}, cert, {
       obligationStatus: obligationStatus,
       isAutoApprove: autoApprove,
-      materialsSummary: materialsSummary
+      materialsSummary: materialsSummary,
+      obligationPercent: obligationPercent
     })
   })
 }
@@ -478,6 +488,11 @@ function registerCocRoutes (router) {
       if (activeTab === 'in-progress') {
         filteredData = searchedData.filter(function (c) {
           return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late'
+        })
+
+        // Sort by lowest obligation percentage first (most urgent)
+        filteredData.sort(function (a, b) {
+          return (a.obligationPercent || 0) - (b.obligationPercent || 0)
         })
       } else if (activeTab === 'completed') {
         filteredData = searchedData.filter(function (c) {

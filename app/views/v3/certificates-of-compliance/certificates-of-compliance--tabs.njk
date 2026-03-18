@@ -184,7 +184,7 @@
                   {% elif activeTab == 'in-progress' %}
                     <th class="govuk-table__header" scope="col" aria-sort="none">Type</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
-                    <th class="govuk-table__header" scope="col" aria-sort="none">Materials</th>
+                    <th class="govuk-table__header" scope="col" aria-sort="none" data-type="numeric">Obligations met</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none">Assigned to</th>
                     <th class="govuk-table__header" scope="col">Action</th>
                   {% elif activeTab == 'completed' %}
@@ -251,7 +251,17 @@
                       <td class="govuk-table__cell">
                         {{ govukTag({ text: "Not submitted", classes: "govuk-tag--blue govuk-!-font-size-16" }) }}
                       </td>
-                      <td class="govuk-table__cell">{{ cert.materialsSummary }}</td>
+                      <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">
+                        {% if cert.obligationPercent == 100 %}
+                          {{ govukTag({ text: "100%", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                        {% elif cert.obligationPercent >= 75 %}
+                          {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--yellow govuk-!-font-size-16" }) }}
+                        {% elif cert.obligationPercent > 0 %}
+                          {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--orange govuk-!-font-size-16" }) }}
+                        {% else %}
+                          {{ govukTag({ text: "0%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                        {% endif %}
+                      </td>
                       <td class="govuk-table__cell">
                         {% if cert.assignedTo %}
                           {{ cert.assignedTo }}
