@@ -174,15 +174,13 @@
                     </th>
                   {% endif %}
                   <th class="govuk-table__header" scope="col" aria-sort="none">Organisation</th>
+                  <th class="govuk-table__header" scope="col" aria-sort="none">Type</th>
 
                   {% if activeTab == 'review' %}
                     <th class="govuk-table__header" scope="col" aria-sort="none">Obligation</th>
-                    <th class="govuk-table__header" scope="col" aria-sort="none">Contacted</th>
-                    <th class="govuk-table__header" scope="col" aria-sort="none">Materials</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Submission date</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none">Assigned to</th>
                   {% elif activeTab == 'in-progress' %}
-                    <th class="govuk-table__header" scope="col" aria-sort="none">Type</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none" data-type="numeric">Obligations met</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none">Assigned to</th>
@@ -218,25 +216,23 @@
                       <br>
                       <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ cert.orgId }}</span>
                     </td>
+                    <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
 
                     {% if activeTab == 'review' %}
-                      <td class="govuk-table__cell">
-                        {% if cert.obligationStatus == 'not-met' %}
-                          {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                        {% elif cert.obligationStatus == 'met' %}
+                      <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">
+                        {% if cert.obligationStatus == 'met' %}
                           {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                        {% elif cert.obligationStatus == 'not-met' %}
+                          {{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
                         {% else %}
                           <span class="govuk-hint govuk-!-margin-bottom-0">—</span>
                         {% endif %}
-                      </td>
-                      <td class="govuk-table__cell">
                         {% if cert.previouslyQueried %}
-                          {{ govukTag({ text: "Queried", classes: "govuk-tag--purple govuk-!-font-size-16" }) }}
-                        {% else %}
-                          <span class="govuk-hint govuk-!-margin-bottom-0">—</span>
+                          <div class="govuk-!-margin-top-2">
+                            {{ govukTag({ text: "Queried", classes: "govuk-tag--purple govuk-!-font-size-16" }) }}
+                          </div>
                         {% endif %}
                       </td>
-                      <td class="govuk-table__cell">{{ cert.materialsSummary }}</td>
                       <td class="govuk-table__cell">{{ cert.submissionDate or '—' }}</td>
                       <td class="govuk-table__cell">
                         {% if cert.assignedTo %}
@@ -247,7 +243,6 @@
                       </td>
 
                     {% elif activeTab == 'in-progress' %}
-                      <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
                       <td class="govuk-table__cell">
                         {{ govukTag({ text: "Not submitted", classes: "govuk-tag--blue govuk-!-font-size-16" }) }}
                       </td>
