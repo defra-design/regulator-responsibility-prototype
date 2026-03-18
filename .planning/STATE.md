@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Certificate of Compliance
-status: completed
-stopped_at: Phase 21 context gathered
-last_updated: "2026-03-18T07:41:36.513Z"
-last_activity: 2026-03-17 — Completed 20-02 allocation UI
+status: in-progress
+stopped_at: Completed 21-01-PLAN.md
+last_updated: "2026-03-18T08:24:50Z"
+last_activity: 2026-03-18 — Completed 21-01 notes and sub-navigation
 progress:
   total_phases: 7
   completed_phases: 6
-  total_plans: 12
-  completed_plans: 12
+  total_plans: 14
+  completed_plans: 13
 ---
 
 # Project State
@@ -24,10 +24,10 @@ See: .planning/PROJECT.md (updated 2026-03-16)
 
 ## Current Position
 
-Phase: 20 of 20 (Simple Allocation)
-Plan: 2 of 2 complete
-Status: Phase 20 complete
-Last activity: 2026-03-17 — Completed 20-02 allocation UI
+Phase: 21 of 21 (Organisation Notes and Email)
+Plan: 1 of 2 complete
+Status: Phase 21 in progress
+Last activity: 2026-03-18 — Completed 21-01 notes and sub-navigation
 
 ## Performance Metrics
 
@@ -78,6 +78,7 @@ Last activity: 2026-03-17 — Completed 20-02 allocation UI
 | Phase 19 P02 | 4min | 2 tasks | 5 files |
 | 20 | 01 | 2min | 2 | 2 |
 | Phase 20 P02 | 1min | 2 tasks | 3 files |
+| 21 | 01 | 4min | 2 | 8 |
 
 ## Accumulated Context
 
@@ -117,6 +118,9 @@ Recent decisions affecting current work:
 - [20-01]: Round-robin seeding uses first 3 regulators (modulo 3) across 6 certs on first visit
 - [20-01]: "unassigned" is a filter value alongside regulator IDs in assigned-to filter group
 - [Phase 20]: Manual HTML table replaces govukTable for review tab to support checkbox column
+- [21-01]: MoJ sub-nav uses manual HTML with --current modifier class (not MoJ macros)
+- [21-01]: Seed data uses === undefined check to avoid resetting on revisit
+- [21-01]: Note types: Conversation, Query raised, Decision made, Reminder sent
 
 ### Roadmap Evolution
 
@@ -139,6 +143,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-18T07:41:36.510Z
-Stopped at: Phase 21 context gathered
-Resume file: .planning/phases/21-organisation-notes-and-email/21-CONTEXT.md
+Last session: 2026-03-18T08:24:50Z
+Stopped at: Completed 21-01-PLAN.md
+Resume file: .planning/phases/21-organisation-notes-and-email/21-01-SUMMARY.md

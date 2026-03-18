@@ -160,9 +160,9 @@ Requirements for the v2 prototype. Each maps to roadmap phases.
 
 ### CoC Organisation Notes and Email
 
-- [ ] **COC-NOTE-01**: Regulator can add a note to an organisation from the certificate detail page, with subject, body, and note type (conversation, query, decision, reminder sent)
-- [ ] **COC-NOTE-02**: Notes display as a timeline on the organisation/certificate detail page, showing date, author, type, and content in reverse chronological order
-- [ ] **COC-NOTE-03**: Seed notes data exists in `notes.json` or `certificates.json` to make the prototype look realistic without needing to add notes manually
+- [x] **COC-NOTE-01**: Regulator can add a note to an organisation from the certificate detail page, with subject, body, and note type (conversation, query, decision, reminder sent)
+- [x] **COC-NOTE-02**: Notes display as a timeline on the organisation/certificate detail page, showing date, author, type, and content in reverse chronological order
+- [x] **COC-NOTE-03**: Seed notes data exists in `notes.json` or `certificates.json` to make the prototype look realistic without needing to add notes manually
 - [ ] **COC-EMAIL-01**: Regulator can initiate an "email organisation" flow from the certificate detail page, selecting from email templates (guidance, reminder, query, warning)
 - [ ] **COC-EMAIL-02**: Email composition page shows pre-populated recipient, template content with free-text editing, and a check/confirm step before "sending"
 - [ ] **COC-EMAIL-03**: Sent emails are recorded as activity entries on the organisation timeline alongside notes, showing date, template type, and content summary
@@ -361,9 +361,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COC-SCEN-01 | Phase 19 | Complete |
 | COC-ALLOC-01 | Phase 20 | Complete |
 | COC-ALLOC-02 | Phase 20 | Complete |
-| COC-NOTE-01 | Phase 21 | Pending |
-| COC-NOTE-02 | Phase 21 | Pending |
-| COC-NOTE-03 | Phase 21 | Pending |
+| COC-NOTE-01 | Phase 21 | Complete |
+| COC-NOTE-02 | Phase 21 | Complete |
+| COC-NOTE-03 | Phase 21 | Complete |
 | COC-EMAIL-01 | Phase 21 | Pending |
 | COC-EMAIL-02 | Phase 21 | Pending |
 | COC-EMAIL-03 | Phase 21 | Pending |
