@@ -1,0 +1,85 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {% if errors %}Error: {% endif %}Add a note – {{ cert.orgName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/certificate-details?orgId=" + orgId
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errors %}
+        {% set errorItems = [] %}
+        {% if errors['note-type'] %}
+          {% set errorItems = (errorItems.push({
+            text: errors['note-type'],
+            href: "#note-type"
+          }), errorItems) %}
+        {% endif %}
+        {% if errors['note-body'] %}
+          {% set errorItems = (errorItems.push({
+            text: errors['note-body'],
+            href: "#note-body"
+          }), errorItems) %}
+        {% endif %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorItems
+        }) }}
+      {% endif %}
+
+      <span class="govuk-caption-l">{{ cert.orgName }}</span>
+      <h1 class="govuk-heading-l">Add a note</h1>
+
+      <form method="post" action="/{{ version }}/certificates-of-compliance/add-note">
+        <input type="hidden" name="orgId" value="{{ orgId }}">
+
+        {{ govukRadios({
+          name: "note-type",
+          fieldset: {
+            legend: {
+              text: "Note type",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            { value: "Conversation", text: "Conversation" },
+            { value: "Query raised", text: "Query raised" },
+            { value: "Decision made", text: "Decision made" },
+            { value: "Reminder sent", text: "Reminder sent" }
+          ],
+          errorMessage: { text: errors['note-type'] } if errors and errors['note-type']
+        }) }}
+
+        {{ govukCharacterCount({
+          name: "note-body",
+          id: "note-body",
+          maxlength: 2000,
+          rows: 5,
+          label: {
+            text: "Note",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "Record what was discussed, decided, or observed."
+          },
+          errorMessage: { text: errors['note-body'] } if errors and errors['note-body']
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Save note"
+          }) }}
+          <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ orgId }}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

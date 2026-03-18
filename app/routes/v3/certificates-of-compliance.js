@@ -645,6 +645,74 @@ function registerCocRoutes (router) {
   })
 
   // ============================================
+  // GET: Add note form
+  // ============================================
+  var addNotePath = '/certificates-of-compliance/add-note'
+  router.get(addNotePath, function (req, res) {
+    var orgId = req.query.orgId
+    var allCerts = certificatesData.certificates || {}
+    var cert = allCerts[orgId]
+    if (!cert) {
+      return res.redirect(basePath)
+    }
+    res.render(version + '/certificates-of-compliance/add-note', {
+      version: version,
+      cert: cert,
+      orgId: orgId
+    })
+  })
+
+  // ============================================
+  // POST: Add note
+  // ============================================
+  router.post(addNotePath, function (req, res) {
+    var orgId = req.body.orgId
+    var allCerts = certificatesData.certificates || {}
+    var cert = allCerts[orgId]
+    if (!orgId || !cert) return res.redirect(basePath)
+
+    var noteType = req.body['note-type']
+    var noteBody = req.body['note-body']
+
+    // Validate required fields
+    var errors = {}
+    if (!noteType) errors['note-type'] = 'Select a note type'
+    if (!noteBody || noteBody.trim() === '') errors['note-body'] = 'Enter a note'
+
+    if (Object.keys(errors).length > 0) {
+      return res.render(version + '/certificates-of-compliance/add-note', {
+        version: version,
+        cert: cert,
+        orgId: orgId,
+        errors: errors
+      })
+    }
+
+    // Append to activity log
+    var log = req.session.data['coc-activity-log'] || {}
+    if (!log[orgId]) log[orgId] = []
+    var currentUser = req.session.data['currentUser']
+    log[orgId].push({
+      date: todayFormatted(),
+      user: (currentUser && currentUser.name) || 'Current user',
+      type: 'Note',
+      noteType: noteType,
+      note: noteBody
+    })
+    req.session.data['coc-activity-log'] = log
+
+    // Set banner flag
+    req.session.data['coc-just-noted'] = orgId
+
+    // Clear form data from session
+    delete req.session.data['note-type']
+    delete req.session.data['note-body']
+
+    // Redirect to detail page Activity section
+    res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId + '&section=activity')
+  })
+
+  // ============================================
   // GET: Contact producer form
   // ============================================
   var contactPath = '/certificates-of-compliance/contact-producer'
