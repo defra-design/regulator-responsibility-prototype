@@ -740,13 +740,14 @@ function registerCocRoutes (router) {
           return c.submissionStatus !== 'Not submitted' && c.submissionStatus !== 'Late' && c.reviewStatus === 'Pending'
         })
 
-        // Sort: unassigned first, then by submission date (earliest first)
+        // Sort: not-met first, then by submission date (earliest first)
         filteredData.sort(function (a, b) {
-          var aAssigned = a.assignedTo ? 1 : 0
-          var bAssigned = b.assignedTo ? 1 : 0
-          if (aAssigned !== bAssigned) return aAssigned - bAssigned
+          // Obligation: not-met (0) before met (1)
+          var aObl = a.obligationStatus === 'not-met' ? 0 : 1
+          var bObl = b.obligationStatus === 'not-met' ? 0 : 1
+          if (aObl !== bObl) return aObl - bObl
 
-          // Parse date strings for chronological sort
+          // Then chronological (earliest submission first)
           var aDate = a.submissionDate ? new Date(a.submissionDate) : new Date(0)
           var bDate = b.submissionDate ? new Date(b.submissionDate) : new Date(0)
           return aDate - bDate

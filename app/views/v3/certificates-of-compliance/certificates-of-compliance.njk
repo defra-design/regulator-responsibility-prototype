@@ -2,8 +2,8 @@
   Design variant: Tab-based navigation
   ======================================
   Three server-driven tabs aligned to regulator workflow stages:
-  - Submissions to review: submitted certificates awaiting regulator action
-  - Monitor obligations: organisations not yet submitted (+ late after deadline) — regulator monitors PRN obligations throughout the year
+  - Awaiting review: submitted certificates awaiting regulator action
+  - Not yet submitted: organisations not yet submitted (+ late after deadline) — regulator monitors PRN obligations throughout the year
   - Completed: approved, queried, or cancelled certificates
 
   Data is filtered server-side based on ?coc-tab= query param.
@@ -11,8 +11,8 @@
 
   Trade-offs:
   + Simpler mental model — three clear workflow stages
-  + Late submissions sit naturally in "Monitor obligations" after deadline
-  + Assign bar only on "Submissions to review" where it's meaningful
+  + Late submissions sit naturally in "Not yet submitted" after deadline
+  + Assign bar only on "Awaiting review" where it's meaningful
   + Completed tab shows outcome tag so regulators can see the mix
   - No cross-tab filtering
 #}
@@ -98,13 +98,13 @@
         <ul class="govuk-tabs__list">
           <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'review' }}">
             <a class="govuk-tabs__tab" href="?coc-tab=review" id="tab-review">
-              Submissions to review
+              Awaiting review
               {{ mojNotificationBadge({ text: reviewCount }) }}
             </a>
           </li>
           <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'in-progress' }}">
             <a class="govuk-tabs__tab" href="?coc-tab=in-progress" id="tab-in-progress">
-              Monitor obligations
+              Not yet submitted
               {{ mojNotificationBadge({ text: inProgressCount }) }}
             </a>
           </li>
@@ -123,12 +123,12 @@
 
           {# Dynamic heading and summary #}
           {% if activeTab == 'review' %}
-            <h2 class="govuk-heading-m">Submissions to review</h2>
+            <h2 class="govuk-heading-m">Awaiting review</h2>
             <p class="govuk-body govuk-!-margin-bottom-4">
               {{ totalItems }} submission{{ "s" if totalItems != 1 }} awaiting review.
             </p>
           {% elif activeTab == 'in-progress' %}
-            <h2 class="govuk-heading-m">Monitor obligations</h2>
+            <h2 class="govuk-heading-m">Not yet submitted</h2>
             <p class="govuk-body govuk-!-margin-bottom-4">
               {{ totalItems }} organisation{{ "s" if totalItems != 1 }} have not yet submitted.
             </p>
@@ -155,7 +155,7 @@
 
             <table class="govuk-table v3-compact-table" data-module="moj-sortable-table">
               <caption class="govuk-table__caption govuk-visually-hidden">
-                {% if activeTab == 'review' %}Submissions to review
+                {% if activeTab == 'review' %}Awaiting review
                 {% elif activeTab == 'in-progress' %}Organisations to monitor
                 {% elif activeTab == 'completed' %}Completed submissions
                 {% endif %}
