@@ -73,8 +73,9 @@
 
           {# Row 1: Task segments #}
           <div class="v3-segment-row">
+            <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-2">Sort by submission status</p>
             <fieldset class="govuk-fieldset">
-              <legend class="govuk-fieldset__legend govuk-visually-hidden">Show by status</legend>
+              <legend class="govuk-fieldset__legend govuk-visually-hidden">Sort by submission status</legend>
 
               <div class="govuk-radios govuk-radios--inline govuk-radios--small v3-segment-radios">
                 <div class="govuk-radios__item">
@@ -117,6 +118,7 @@
           </div>
 
           {# Row 2: Minimal filters — search + type only #}
+          <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-2">Filter by organisation</p>
           <div class="v3-filter-row">
 
             <div class="v3-top-filter-field">
@@ -226,7 +228,7 @@
                   </td>
                   <td class="govuk-table__cell">
                     {% if cert.obligationStatus == 'not-met' %}
-                      <span data-sort-value="1">{{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16"}) }}</span>
+                      <span data-sort-value="1">{{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16"}) }}</span>
                     {% elif cert.obligationStatus == 'met' %}
                       <span data-sort-value="3">{{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16"}) }}</span>
                     {% else %}

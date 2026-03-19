@@ -272,7 +272,7 @@
                   </td>
                   <td class="govuk-table__cell">
                     {% if cert.obligationStatus == 'not-met' %}
-                      <span data-sort-value="1">{{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16"}) }}</span>
+                      <span data-sort-value="1">{{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16"}) }}</span>
                     {% elif cert.obligationStatus == 'met' %}
                       <span data-sort-value="3">{{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16"}) }}</span>
                     {% else %}
