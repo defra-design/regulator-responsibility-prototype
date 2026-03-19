@@ -64,6 +64,7 @@ Consolidated from the [product document](/docs/folder/certificates-of-compliance
 | R16 | Regulators must be able to filter and sort by submission status, obligation status, and registration type | [Product doc](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators) |
 | R17 | Regulators must be able to identify non-submissions after the 31 January deadline | [Product doc](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators), [process map](COC_PROCESS_MAP) |
 | R18 | Regulators must be able to extract CoC data for chasing, reporting, and audit (in-system, Power BI, or both — solution not decided) | [Product doc](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators), kick-off sessions |
+| R25 | Regulators must be able to monitor obligation progress throughout the year (pre-submission) to chase producers before the 31 January deadline | [Product doc](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators), UR |
 
 ### Public register
 
@@ -262,6 +263,7 @@ Features needed to deliver a usable service. Not individually mandated by regula
 | Reporting and data extraction | R18 |
 | Notifications to producers on acceptance, cancellation, or query | R23 |
 | Audit trail for all decisions | R22 |
+| Obligation progress monitoring throughout the year (pre-submission) | R25 |
 
 ### Nice to have — enhancements
 
@@ -270,7 +272,6 @@ Features that would improve the service but are not essential for launch.
 | Feature | Rationale |
 |---|---|
 | Automatic acceptance when all material obligations are met | NRW recommended this. Reduces manual work during the review spike. Needs criteria for when to override auto-accept |
-| Obligation progress monitoring throughout the year (pre-submission) | Regulators chase producers before 31 January based on PRN acquisition progress. Currently done via NPWD and spreadsheets |
 | Compliance history and year rollover | Access to previous years' certificate outcomes for risk context, with archived views per compliance year |
 | Compliance scheme member-level obligation breakdown | Open question: can regulators drill into per-member data? Depends on whether member-level data is available |
 | Re-submission history with version indicators | Shows when packaging data was re-submitted and how obligation figures changed. Addresses a pain point (RPD overwrites data without audit trail) |
