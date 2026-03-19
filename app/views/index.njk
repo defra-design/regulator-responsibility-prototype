@@ -64,9 +64,10 @@
           }) }}
 
           <h3 class="govuk-heading-m govuk-!-margin-bottom-4">Design exploration: portfolio list variants</h3>
-          <p class="govuk-body-s govuk-!-margin-bottom-2">Four approaches to filtering and organising the certificate portfolio list.</p>
+          <p class="govuk-body-s govuk-!-margin-bottom-2">Six approaches to filtering and organising the certificate portfolio list.</p>
 
-          <ul class="govuk-list govuk-list--spaced">
+          <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Filter layout patterns</h4>
+          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-4">
             <li>
               <a href="/v3/certificates-of-compliance/certificates-of-compliance--moj-filters" class="govuk-link">A. MoJ filter pattern</a>
               <br>
@@ -82,6 +83,29 @@
               {{ govukTag({ text: "Current", classes: "govuk-tag--green govuk-!-margin-left-1" }) }}
               <br>
               <span class="govuk-body-s">Tabs by workflow stage, contextual columns</span>
+            </li>
+          </ul>
+
+          <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Filter terminology variants</h4>
+          <p class="govuk-body-s govuk-!-margin-bottom-2">Exploring clearer labels for submission state vs review state. Replaces "Pending" with action-oriented language.</p>
+          <ul class="govuk-list govuk-list--spaced">
+            <li>
+              <a href="/v3/certificates-of-compliance/certificates-of-compliance--unified-status" class="govuk-link">D. Unified status</a>
+              {{ govukTag({ text: "New", classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
+              <br>
+              <span class="govuk-body-s">Single "Status" dropdown combining submission and review into one filter</span>
+            </li>
+            <li>
+              <a href="/v3/certificates-of-compliance/certificates-of-compliance--receipt-decision" class="govuk-link">E. Receipt + Decision</a>
+              {{ govukTag({ text: "New", classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
+              <br>
+              <span class="govuk-body-s">Two renamed filters: "Receipt" (did we get it?) and "Decision" (what did we decide?)</span>
+            </li>
+            <li>
+              <a href="/v3/certificates-of-compliance/certificates-of-compliance--task-filters" class="govuk-link">F. Task-first segments</a>
+              {{ govukTag({ text: "New", classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
+              <br>
+              <span class="govuk-body-s">Inline radio segments with counts — one click to switch between "awaiting review" and "not yet submitted"</span>
             </li>
           </ul>
 

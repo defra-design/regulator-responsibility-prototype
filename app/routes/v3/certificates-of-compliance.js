@@ -482,6 +482,99 @@ function registerCocRoutes (router) {
   })
 
   // ============================================
+  // GET: Design variant — Unified status filter
+  // URL: /v3/certificates-of-compliance/certificates-of-compliance--unified-status
+  // ============================================
+  var unifiedStatusPath = '/certificates-of-compliance/certificates-of-compliance--unified-status'
+  var unifiedStatusTemplate = version + '/certificates-of-compliance/certificates-of-compliance--unified-status'
+
+  router.get(unifiedStatusPath, function (req, res) {
+    try {
+      var context = buildListPageContext(req, '/' + version + unifiedStatusPath)
+      res.render(unifiedStatusTemplate, context)
+    } catch (error) {
+      console.error('Error in certificates-of-compliance--unified-status route:', error)
+      console.error(error.stack)
+      res.status(500).send('An error occurred. Please try again.')
+    }
+  })
+
+  router.post(unifiedStatusPath, function (req, res) {
+    res.redirect('/' + version + unifiedStatusPath)
+  })
+
+  // ============================================
+  // GET: Design variant — Receipt + Decision two-filter
+  // URL: /v3/certificates-of-compliance/certificates-of-compliance--receipt-decision
+  // ============================================
+  var receiptDecisionPath = '/certificates-of-compliance/certificates-of-compliance--receipt-decision'
+  var receiptDecisionTemplate = version + '/certificates-of-compliance/certificates-of-compliance--receipt-decision'
+
+  router.get(receiptDecisionPath, function (req, res) {
+    try {
+      var context = buildListPageContext(req, '/' + version + receiptDecisionPath)
+      res.render(receiptDecisionTemplate, context)
+    } catch (error) {
+      console.error('Error in certificates-of-compliance--receipt-decision route:', error)
+      console.error(error.stack)
+      res.status(500).send('An error occurred. Please try again.')
+    }
+  })
+
+  router.post(receiptDecisionPath, function (req, res) {
+    res.redirect('/' + version + receiptDecisionPath)
+  })
+
+  // ============================================
+  // GET: Design variant — Task-first quick filters
+  // URL: /v3/certificates-of-compliance/certificates-of-compliance--task-filters
+  // ============================================
+  var taskFiltersPath = '/certificates-of-compliance/certificates-of-compliance--task-filters'
+  var taskFiltersTemplate = version + '/certificates-of-compliance/certificates-of-compliance--task-filters'
+
+  router.get(taskFiltersPath, function (req, res) {
+    try {
+      // Map task segment to submission/review filter keys
+      var segment = req.session.data['coc-task-segment'] || 'all'
+
+      // Clear segment-derived filters before re-applying
+      // (keep user-set filters like obligation, org-type, assigned-to)
+      delete req.session.data['coc-submission-status']
+      delete req.session.data['coc-review-status']
+
+      if (segment === 'awaiting-review') {
+        req.session.data['coc-review-status'] = 'Pending'
+      } else if (segment === 'not-yet-submitted') {
+        req.session.data['coc-submission-status'] = 'Not submitted'
+      } else if (segment === 'submitted-late') {
+        req.session.data['coc-submission-status'] = 'Late'
+      } else if (segment === 'completed') {
+        req.session.data['coc-review-status'] = ['Approved', 'Queried', 'Cancelled']
+      }
+      // 'all' leaves both unset — shows everything
+
+      var context = buildListPageContext(req, '/' + version + taskFiltersPath)
+      context.activeSegment = segment
+      res.render(taskFiltersTemplate, context)
+    } catch (error) {
+      console.error('Error in certificates-of-compliance--task-filters route:', error)
+      console.error(error.stack)
+      res.status(500).send('An error occurred. Please try again.')
+    }
+  })
+
+  router.post(taskFiltersPath, function (req, res) {
+    res.redirect('/' + version + taskFiltersPath)
+  })
+
+  // Clear filters for task-filters variant
+  router.get('/certificates-of-compliance/certificates-of-compliance-clear-task-filters', function (req, res) {
+    clearCocFilters(req.session.data)
+    delete req.session.data['coc-task-segment']
+    res.redirect('/' + version + taskFiltersPath)
+  })
+
+  // ============================================
   // GET: Main list page — Tab-based navigation
   // Server-driven tabs: filters data based on ?coc-tab= param
   // ============================================
@@ -685,8 +778,11 @@ function registerCocRoutes (router) {
     delete req.session.data['coc-assign-tab']
 
     // Redirect back to the correct page and tab
+    var returnPath = req.body['coc-assign-return']
     var fromTab = req.body['coc-assign-tab']
-    if (fromTab) {
+    if (returnPath) {
+      res.redirect('/' + version + returnPath)
+    } else if (fromTab) {
       res.redirect(baseRedirect + '?coc-tab=' + fromTab)
     } else {
       res.redirect(baseRedirect)
