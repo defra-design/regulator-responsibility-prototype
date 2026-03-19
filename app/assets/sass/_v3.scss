@@ -4,6 +4,21 @@
     font-size: 1rem;
   }
 
+  // Strip checkbox padding/height inside table cells so rows stay compact
+  .v3-compact-table .moj-multi-select__checkbox {
+    min-height: 0;
+    padding-top: 0;
+    margin-bottom: 0;
+  }
+
+  // govukTag macro renders <strong> with inner whitespace/newlines that
+  // inflates row height. Collapse it so tags sit tight in cells.
+  .v3-compact-table .govuk-tag {
+    display: inline-block;
+    line-height: 1;
+    padding: 2px 8px;
+  }
+
   // Override GOV.UK tag max-width to fit content
   .govuk-tag {
     max-width: none !important;

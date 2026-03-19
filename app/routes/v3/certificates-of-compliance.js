@@ -544,6 +544,7 @@ function registerCocRoutes (router) {
 
       if (segment === 'awaiting-review') {
         req.session.data['coc-review-status'] = 'Pending'
+        req.session.data['coc-submission-status'] = ['Submitted', 'Late']
       } else if (segment === 'not-yet-submitted') {
         req.session.data['coc-submission-status'] = 'Not submitted'
       } else if (segment === 'submitted-late') {
