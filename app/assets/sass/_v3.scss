@@ -2,14 +2,42 @@
   // Compact table rows: only on list pages with .v3-compact-table
   .v3-compact-table .govuk-table__body .govuk-table__cell {
     font-size: 1rem;
+    vertical-align: middle;
   }
 
-  // Strip checkbox padding/height inside table cells so rows stay compact
+  .v3-compact-table .govuk-table__header {
+    vertical-align: middle;
+  }
+
+  // Strip checkbox touch-target sizing inside compact tables so rows stay tight.
+  // GOV.UK sets a 44px touch target that forces row height. Reset to match
+  // the visible 24px small checkbox and remove all offsets.
   .v3-compact-table .moj-multi-select__checkbox {
     min-height: 0;
     padding-top: 0;
     margin-bottom: 0;
   }
+
+  .v3-compact-table .govuk-checkboxes--small .govuk-checkboxes__input {
+    width: 24px;
+    height: 24px;
+    margin-left: 0;
+  }
+
+  .v3-compact-table .govuk-checkboxes--small .govuk-checkboxes__label {
+    padding: 0;
+  }
+
+  .v3-compact-table .govuk-checkboxes--small .govuk-checkboxes__label::before {
+    top: 0;
+    left: 0;
+  }
+
+  .v3-compact-table .govuk-checkboxes--small .govuk-checkboxes__label::after {
+    top: 7px;
+    left: 6px;
+  }
+
 
   // govukTag macro renders <strong> with inner whitespace/newlines that
   // inflates row height. Collapse it so tags sit tight in cells.

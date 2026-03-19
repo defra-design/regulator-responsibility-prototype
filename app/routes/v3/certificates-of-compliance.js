@@ -568,6 +568,49 @@ function registerCocRoutes (router) {
     res.redirect('/' + version + taskFiltersPath)
   })
 
+  // ============================================
+  // GET: Design variant — Minimal filters (search + type only)
+  // URL: /v3/certificates-of-compliance/certificates-of-compliance--minimal-filters
+  // ============================================
+  var minimalFiltersPath = '/certificates-of-compliance/certificates-of-compliance--minimal-filters'
+  var minimalFiltersTemplate = version + '/certificates-of-compliance/certificates-of-compliance--minimal-filters'
+
+  router.get(minimalFiltersPath, function (req, res) {
+    try {
+      var segment = req.session.data['coc-task-segment'] || 'all'
+
+      delete req.session.data['coc-submission-status']
+      delete req.session.data['coc-review-status']
+
+      if (segment === 'awaiting-review') {
+        req.session.data['coc-review-status'] = 'Pending'
+        req.session.data['coc-submission-status'] = ['Submitted', 'Late']
+      } else if (segment === 'not-yet-submitted') {
+        req.session.data['coc-submission-status'] = 'Not submitted'
+      } else if (segment === 'completed') {
+        req.session.data['coc-review-status'] = ['Approved', 'Queried', 'Cancelled']
+      }
+
+      var context = buildListPageContext(req, '/' + version + minimalFiltersPath)
+      context.activeSegment = segment
+      res.render(minimalFiltersTemplate, context)
+    } catch (error) {
+      console.error('Error in certificates-of-compliance--minimal-filters route:', error)
+      console.error(error.stack)
+      res.status(500).send('An error occurred. Please try again.')
+    }
+  })
+
+  router.post(minimalFiltersPath, function (req, res) {
+    res.redirect('/' + version + minimalFiltersPath)
+  })
+
+  router.get('/certificates-of-compliance/certificates-of-compliance-clear-minimal-filters', function (req, res) {
+    clearCocFilters(req.session.data)
+    delete req.session.data['coc-task-segment']
+    res.redirect('/' + version + minimalFiltersPath)
+  })
+
   // Clear filters for task-filters variant
   router.get('/certificates-of-compliance/certificates-of-compliance-clear-task-filters', function (req, res) {
     clearCocFilters(req.session.data)
