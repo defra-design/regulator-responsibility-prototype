@@ -74,11 +74,11 @@ Without these, regulators cannot fulfil their legal obligations under the [2024 
 | Feature | Requirements |
 |---|---|
 | Receive certificates from producers and statements from schemes | R1, R2 |
-| Enforce 31 January submission deadline and approved person requirement | R3, R4 |
-| Display certificate content: producer name, approved person, contact details, date | R6 |
-| Show obligation met/not met status with PRN/PERN evidence per material | R7, R8, R9 |
-| Accept certificates regardless of met/not met status | R5 |
-| Publish compliance status to public register | R10, R11, R20 |
+| Display certificate details including organisation, approved person, contact details, and date | R4, R6 |
+| Show per-material obligation status with PRN/PERN evidence | R5, R7, R8, R9 |
+| Accept, cancel, or query certificates based on the details provided | R12, R13 |
+| Only receive submissions before the 31 January deadline | R3 |
+| Publish compliance status to the public register | R10, R11, R20 |
 
 ### Should have — operational
 
@@ -86,13 +86,11 @@ Not individually mandated by regulation but necessary for regulators to do their
 
 | Feature | Requirements |
 |---|---|
+| Approved person verification (Companies House check) | R14 |
 | Portfolio view of all organisations for a compliance year | R15 |
-| Accept, cancel, and query actions on certificates (see [certificate actions](#certificate-actions)) | R12 |
-| Cancel with reason and resubmission route | R13 |
 | Filter and sort by submission status, obligation status, registration type | R16 |
 | Non-submission identification after 31 January | R17 |
 | Late submission acceptance with "Late" indicator (see [late submissions](#late-submissions)) | R23 |
-| Approved person verification (Companies House check) | R14 |
 | Obligation progress monitoring throughout the year (pre-submission) | R18 |
 | Reporting and data extraction | R19 |
 | Notifications to producers on acceptance, cancellation, or query | R22 |
