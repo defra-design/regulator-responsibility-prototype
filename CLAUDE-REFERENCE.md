@@ -1,0 +1,477 @@
+# Claude AI Reference — Extended Patterns & Guides
+
+This file contains detailed patterns, examples, and reference material extracted from CLAUDE.md to keep the main file under the performance threshold. Read this file when you need the full detail on any of these topics.
+
+---
+
+## Domain references
+
+*Guidance and regulations (`app/docs/guidance/`):*
+- `app/docs/guidance/PEPR_GUIDANCE.md` — pEPR submission rules, reporting frequencies, key dates, and typical organisation lifecycle. Use when building timeline data, setting realistic submission periods, or creating prototype content.
+- `app/docs/guidance/PEPR_REGULATIONS.md` — Summary of The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024. The statutory instrument governing pEPR. Use when checking regulatory accuracy, understanding producer classes, compliance scheme rules, approved person requirements, enforcement powers, and how prototype features map to specific regulations.
+- `app/docs/guidance/PRN_OBLIGATIONS.md` — PRN/PERN obligations under EPR. Covers recycling targets by material (2025–2027), obligation calculation formulas, waste disposal fee rates, key dates/deadlines, compliance scheme responsibilities, and obligation status tracking. Use when building PRN dashboards, obligation tracking features, or compliance views.
+- `app/docs/guidance/epr-regs.md` — Full text of The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024 (SI 2024/1332). Use as the authoritative statutory reference when you need to check exact regulation wording.
+- `app/docs/guidance/gov-guidance.md` — Government guidance on EPR exported from GOV.UK. Covers producers, fees, recycling obligations, compliance schemes, reprocessors, exporters, materials facilities, and online marketplaces. Use for scheme operation details, policy intent, and how guidance applies in practice.
+- `app/docs/guidance/q-and-a.md` — EPR Q&A reference. Covers common questions about payments, direct debits, registration, and scheme operation. Use for edge cases, practical interpretations, and helpdesk-level answers.
+- `app/docs/guidance/roles/rpd_roles.md` — RPD roles and permissions matrix. Maps capabilities (inviting users, uploading/submitting data, approving/rejecting) to service roles (approved user, delegated user, admin, basic) and regulator roles (admin, basic). Use when building RBAC features or checking what actions each role can perform.
+
+*Certificates of compliance (`app/docs/COC_*`):*
+- `app/docs/COC_OVERVIEW.md` — Certificate of compliance (CoC) and statement of compliance reference. Covers the statutory basis (Regs 41 and 56), who needs one, what it certifies, recycling targets, the regulator review process, data needed, enforcement consequences, and open questions. Use when building CoC review workflows, obligation verification features, or annual compliance cycle views.
+- `app/docs/COC_PROCESS_MAP.md` — Certificate of compliance user journeys, focused on regulator workload. Covers the annual cycle as context, with detailed regulator stages: review and verification, query handling, enforcement, and non-submission response. Includes regulator work areas, scheme differences, data needs per task, and known pain points.
+- `app/docs/COC_RESEARCH_FINDINGS.md` — Research findings from DAERA and NRW regulators. Observed behaviours, mental models, cross-regulator differences, compliance scheme specifics, and enforcement context. Use to understand how regulators actually work with certificates today.
+- `app/docs/COC_REQUIREMENTS.md` — Functional requirements for the CoC feature. User stories, business rules, certificate actions, data requirements for review and portfolio views, system constraints, and scope. Use when building or checking CoC features.
+- `app/docs/COC_PROTOTYPING_BRIEF.md` — Design direction for CoC prototyping. Design principles, pain points mapped to prototype responses, scope decisions, and themed feature areas. Use when planning what to build and test.
+
+*Component reference:*
+- `app/docs/MOJ_FRONTEND.md` — MoJ Frontend v8 component reference. Lists all available components, when to use MoJ over GDS equivalents, overlapping component comparison, and setup requirements. Prefer MoJ components for internal staff-facing patterns (sortable tables, filters, sub-navigation, identity bars, timelines). Check this before building custom components.
+
+---
+
+## GOV.UK utility classes
+
+Use these in templates via `classes` property or directly in HTML:
+- **Grid**: `govuk-grid-row`, `govuk-grid-column-two-thirds`, `govuk-grid-column-one-third`, `govuk-grid-column-full`, etc.
+- **Typography**: `govuk-heading-xl/l/m/s`, `govuk-body`, `govuk-body-l/s`, `govuk-body-xs`
+- **Spacing**: `govuk-!-margin-bottom-6`, `govuk-!-padding-top-4` (scale: 0-9) — covers margin/padding for all sides
+- **Width**: `govuk-!-width-one-quarter`, `govuk-!-width-one-third`, `govuk-!-width-one-half`, `govuk-!-width-two-thirds`, `govuk-!-width-three-quarters`, `govuk-!-width-full` — use on table header cells via `classes` to control column width
+- **Display**: `govuk-!-display-none`, `govuk-!-display-inline`, `govuk-!-display-inline-block`, `govuk-!-display-block`
+- **Font**: `govuk-!-font-weight-bold`, `govuk-!-font-weight-regular`, `govuk-!-font-size-14/16/19/24/27/36/48/80`
+- **Text alignment**: `govuk-!-text-align-left`, `govuk-!-text-align-centre`, `govuk-!-text-align-right`
+- **Lists**: `govuk-list`, `govuk-list--bullet`, `govuk-list--number`, `govuk-list--spaced`
+- **Links**: `govuk-link`, `govuk-link--no-visited-state`, `govuk-link--no-underline`, `govuk-link--inverse`
+- **Visibility**: `govuk-visually-hidden`, `govuk-!-static-margin-0`
+- **Input widths**: `govuk-input--width-20/10/5/4/3/2` for fixed character widths
+
+---
+
+## GOV.UK Sass mixins
+
+Use these when you MUST write custom SCSS:
+- `@include govuk-font($size: 19, $weight: bold)` — typography (never set `font-family` or `font-size` directly)
+- `@include govuk-link-common` + `@include govuk-link-style-default` — link underline/hover behaviour
+- `@include govuk-link-style-no-visited-state` — prevent visited colour
+- `@include govuk-link-style-no-underline` — remove default underline
+- `@include govuk-media-query($from: tablet)` — responsive breakpoints
+- `@include govuk-focusable` — standard focus styles
+- `govuk-spacing(4)` — spacing scale function (use instead of hardcoded px/rem values)
+- `govuk-colour("blue")`, `govuk-colour("mid-grey")`, etc. — colour palette (never use hex colours that exist in the palette)
+- `$govuk-focus-colour`, `$govuk-secondary-text-colour` — design tokens
+
+---
+
+## GOV.UK component quick reference
+
+| Component | Macro | Common use |
+|-----------|-------|------------|
+| Button | `govukButton` | Form submission, CTAs |
+| Text input | `govukInput` | Single-line text |
+| Textarea | `govukTextarea` | Multi-line text |
+| Radios | `govukRadios` | Single selection |
+| Checkboxes | `govukCheckboxes` | Multiple selection |
+| Select | `govukSelect` | Dropdown (use sparingly — radios preferred) |
+| Date input | `govukDateInput` | Day/month/year entry (never a date picker) |
+| File upload | `govukFileUpload` | File uploads |
+| Character count | `govukCharacterCount` | Text with length limits |
+| Summary list | `govukSummaryList` | Check your answers |
+| Table | `govukTable` | Tabular data |
+| Tabs | `govukTabs` | Organise content |
+| Accordion | `govukAccordion` | Collapsible sections |
+| Details | `govukDetails` | Progressive disclosure |
+| Inset text | `govukInsetText` | Distinguishing information |
+| Warning text | `govukWarningText` | Important warnings |
+| Panel | `govukPanel` | Confirmation pages |
+| Tag | `govukTag` | Status indicators |
+| Phase banner | `govukPhaseBanner` | Alpha/Beta indicator |
+| Notification banner | `govukNotificationBanner` | Important announcements |
+| Error summary | `govukErrorSummary` | Form error list |
+| Breadcrumbs | `govukBreadcrumbs` | Navigation hierarchy |
+| Back link | `govukBackLink` | Previous page link |
+| Pagination | `govukPagination` | Multi-page navigation |
+| Task list | `govukTaskList` | Multi-section services |
+| Exit this page | `govukExitThisPage` | Emergency exit |
+
+---
+
+## Error handling pattern (full example)
+
+Every form page should handle validation errors:
+
+1. Error summary at the top of the page (links to each field with an error)
+2. Inline error message on each field
+3. Red left border on the errored field's form group
+
+```nunjucks
+{% if errorSummary %}
+  {{ govukErrorSummary({
+    titleText: "There is a problem",
+    errorList: [
+      {
+        text: "Enter your full name",
+        href: "#full-name"
+      }
+    ]
+  }) }}
+{% endif %}
+
+{{ govukInput({
+  label: {
+    text: "Full name",
+    isPageHeading: true,
+    classes: "govuk-label--l"
+  },
+  id: "full-name",
+  name: "full-name",
+  errorMessage: {
+    text: "Enter your full name"
+  } if errors['full-name']
+}) }}
+```
+
+---
+
+## Common patterns
+
+### Check your answers
+Use `govukSummaryList` with change links before submission. Always include `visuallyHiddenText` on change links for accessibility.
+
+### Confirmation page
+Use `govukPanel` with reference number and follow with clear next steps.
+
+### Change links that return to check-your-answers
+```nunjucks
+{# On check-your-answers page #}
+actions: {
+  items: [{
+    href: "/full-name?change=true",
+    text: "Change",
+    visuallyHiddenText: "name"
+  }]
+}
+```
+```javascript
+// In routes.js
+router.post('/full-name-answer', function (req, res) {
+  if (req.query.change === 'true' || req.session.data['change']) {
+    res.redirect('/check-your-answers')
+  } else {
+    res.redirect('/next-question')
+  }
+})
+```
+
+### Displaying radio values as readable text
+```nunjucks
+{% set licenceTypes = {
+  "rod": "Rod fishing licence",
+  "net": "Net fishing licence"
+} %}
+{{ licenceTypes[data['licence-type']] or data['licence-type'] }}
+```
+
+### Formatting dates from date input
+```nunjucks
+{# Date inputs store three separate values #}
+{% set months = ['', 'January', 'February', 'March', 'April', 'May', 'June',
+                 'July', 'August', 'September', 'October', 'November', 'December'] %}
+{{ data['dob-day'] }} {{ months[data['dob-month'] | int] }} {{ data['dob-year'] }}
+```
+
+### Session-based UI patterns
+**Example: Rejection Flow**
+1. POST to reject endpoint → Set session flags
+2. Redirect to details page with ID
+3. GET details page → Check flags → Show banner
+4. Clear flags immediately after displaying
+
+### Filtering lists
+```javascript
+let filtered = submissions.filter(s => {
+  if (searchTerm) {
+    return s.orgName.toLowerCase().includes(searchTerm.toLowerCase());
+  }
+  return true;
+});
+```
+
+### Finding by ID
+```javascript
+const submission = submissions.find(s =>
+  s.orgId === id || s.refNumber === id
+);
+```
+
+### Dynamic table rows
+Use includes to build table rows dynamically:
+```nunjucks
+{% include "v1/includes/submission-table-rows.njk" %}
+```
+
+### Building govukTable rows dynamically
+When table rows need conditional content, build the rows array with `.push()`:
+```nunjucks
+{% set tableRows = [] %}
+{% for task in tasks %}
+  {% set statusHtml %}
+    {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
+    {% if task.isResubmission %}
+      <span style="display:block;height:8px"></span>
+      {{ govukTag({ text: "Re-submission", classes: "govuk-tag--yellow" }) }}
+    {% endif %}
+  {% endset %}
+  {% set tableRows = (tableRows.push([
+    { text: task.orgName },
+    { html: statusHtml, classes: "v2-status-column" },
+    { html: actionHtml }
+  ]), tableRows) %}
+{% endfor %}
+
+{{ govukTable({
+  head: [
+    { text: "Organisation", classes: "govuk-!-width-one-quarter" },
+    { text: "Status" },
+    { text: "Actions" }
+  ],
+  rows: tableRows
+}) }}
+```
+
+### Grouping data by category in templates
+When you need to display items grouped by a key (e.g., tasks by team), collect unique keys first, then filter items per key:
+```nunjucks
+{# Step 1: Collect unique keys #}
+{% set teamKeys = [] %}
+{% for task in allTasks %}
+  {% if task.teamKey not in teamKeys %}
+    {% set teamKeys = (teamKeys.push(task.teamKey), teamKeys) %}
+  {% endif %}
+{% endfor %}
+
+{# Step 2: Render per group with heading + table #}
+{% for key in teamKeys %}
+  {% set groupTasks = [] %}
+  {% for task in allTasks %}
+    {% if task.teamKey == key %}
+      {% set groupTasks = (groupTasks.push(task), groupTasks) %}
+    {% endif %}
+  {% endfor %}
+  <h3 class="govuk-heading-m">{{ groupTasks[0].teamLabel }}</h3>
+  {# ... build table from groupTasks ... #}
+{% endfor %}
+```
+
+---
+
+## Analysing screenshots to build flows
+
+When the user provides one or more screenshots of an existing service, design, or Figma frame, use this process to derive the prototype structure before writing any code.
+
+### Step 1: Identify each screen
+
+For each screenshot, extract:
+
+- **Page type** — What GDS pattern does this match? (question page, check your answers, task list, confirmation, etc.)
+- **Page heading (h1)** — What is the question or title being asked?
+- **Components present** — List every GOV.UK component visible (radios, input, date input, summary list, etc.)
+- **Form field names** — Infer the `name` attribute values from labels (e.g. "Full name" → `full-name`)
+- **Content** — Any hint text, body copy, warning text, inset text visible
+- **Actions** — What buttons exist and what do they say? ("Continue", "Save and continue", "Confirm and submit", etc.)
+
+### Step 2: Map the sequence
+
+Once each screen is identified, establish the flow:
+
+- **Order** — What is the likely sequence of screens based on their content and context?
+- **Entry point** — Which screen is the start page or first question?
+- **Branching** — Are there any screens that appear to be conditional routes? Look for: different follow-up questions based on a radio answer, optional screens, error states shown as separate screens, alternative paths (e.g. "UK address" vs "international address")
+- **Terminal screens** — Which screen ends the flow? (confirmation panel, summary, etc.)
+
+### Step 3: Define routes
+
+Translate the flow into route definitions. For each screen, document:
+
+```
+Screen: [page name]
+  File: app/views/[filename].njk
+  Route: POST /[filename]-answer → redirect to [next-screen]
+  Branch: if data['[field-name]'] === '[value]' → redirect to [branch-screen]
+  Session data stored: [field-name-1], [field-name-2]
+```
+
+### Step 4: Output a flow plan
+
+Before writing any code, present a structured summary for the user to confirm:
+
+```
+FLOW PLAN
+─────────────────────────────
+1. [screen-name].njk          Question: "..."    Components: radios
+2. [screen-name].njk          Question: "..."    Components: input (text)
+3. [screen-name].njk          Branch: if [x] → screen 3a, else → screen 4
+   └─ 3a. [screen-name].njk   Question: "..."    Components: date input
+4. check-your-answers.njk     Pattern: Check your answers
+5. confirmation.njk           Pattern: Confirmation panel
+
+Routes required:
+  POST /[name]-answer → /[next]
+  POST /[branch]-answer → branches to /[a] or /[b]
+
+Session data keys: [list all field names]
+```
+
+Ask the user: "Does this flow look right before I build it?" — only proceed to code once confirmed.
+
+### Screenshot analysis tips
+
+- **Radio buttons visible** → infer a branching route is likely needed
+- **Summary list with "Change" links** → this is a check-your-answers page; extract all the keys and values as field names for session data
+- **Green panel with large text** → confirmation page; note the reference number format if visible
+- **Multiple columns or a sidebar** → check if this is a task list pattern
+- **Red border or error summary** → this is an error state of an existing page, not a new screen; map it to the same route with validation logic
+- **"Back" link present** → note what screen it should link back to
+- **Phase banner (Alpha/Beta)** → include `govukPhaseBanner` in the layout
+- If a screen is unclear, state your best interpretation and flag it: "I'm reading this as a [X] page — is that right?"
+
+### Example: Three screenshots → routes.js
+
+Given screenshots of: (1) "Are you a UK resident?" radios, (2) "Enter your UK address" inputs, (3) "Enter your international address" inputs:
+
+```javascript
+router.post('/residency-answer', function (request, response) {
+  if (request.session.data['residency'] === 'uk') {
+    response.redirect('/uk-address')
+  } else {
+    response.redirect('/international-address')
+  }
+})
+
+router.post('/uk-address-answer', function (request, response) {
+  response.redirect('/check-your-answers')
+})
+
+router.post('/international-address-answer', function (request, response) {
+  response.redirect('/check-your-answers')
+})
+```
+
+---
+
+## Design exploration variants (full guide)
+
+When exploring different design approaches for a page or feature, create **design variant files** rather than overwriting existing work. This documents the design thinking and provides evidence of exploration for GDS assessments.
+
+### Naming convention
+
+Use a double-dash suffix on the base filename:
+
+```
+app/views/{version}/{page-name}--{variant-name}.njk
+```
+
+Examples:
+- `organisation--tabbed.njk` — Tabbed workspace layout
+- `organisation--sidenav.njk` — Left sidebar navigation layout
+- `organisation--accordion.njk` — Accordion layout
+
+### Variant file structure
+
+Each variant file must include a **comment block at the top** documenting:
+1. **Design variant name** and one-sentence summary
+2. **Exploration rationale** — What hypothesis this variant tests
+3. **Trade-offs** — Pros and cons of this approach
+
+```nunjucks
+{#
+  Design variant: [Name]
+  ======================
+  [One-sentence summary of the layout approach]
+
+  Exploration rationale: [What this tests / why it exists]
+
+  Trade-offs:
+  + [Pro 1]
+  + [Pro 2]
+  - [Con 1]
+  - [Con 2]
+#}
+```
+
+### Route handler pattern
+
+Add variant paths to the existing route handler array and detect the template via `req.path`:
+
+```javascript
+router.get(['/page', '/page--variant-a', '/page--variant-b'], function (req, res) {
+  var template = 'v2/page'
+  if (req.path.indexOf('page--variant-a') !== -1) template = 'v2/page--variant-a'
+  else if (req.path.indexOf('page--variant-b') !== -1) template = 'v2/page--variant-b'
+  res.render(template, { /* same data for all variants */ })
+})
+```
+
+All variants receive the **same data** — only the presentation differs. This ensures fair comparison.
+
+### Shared includes
+
+Extract repeated section content into `includes/` files to avoid duplicating logic across variants:
+- `includes/org-banners.njk` — Notification banners
+- `includes/org-tasks-table.njk` — Tasks summary table
+- `includes/org-roles-list.njk` — Roles and permissions
+- `includes/org-payments.njk` — Payment details
+- `includes/org-submissions.njk` — Previous submissions table
+
+### Current design explorations
+
+| Page | Variants | Purpose |
+|------|----------|---------|
+| Organisation | `--tabbed_experiment`, `--v2` | Sub-navigation layout was chosen and promoted to the main `organisation.njk`. Original long-page design archived to `archive/organisation.html`. |
+
+### When to create variants vs iterate
+
+- **Create variants** when exploring fundamentally different layouts or information architecture (tabs vs sidebar vs accordion)
+- **Iterate in place** when refining content, spacing, or component choices within an established layout
+- **Keep variants** even after choosing a direction — they're evidence of design exploration for assessments
+
+---
+
+## Development workflow — agent team pipeline
+
+When implementing new features, use a structured pipeline of specialized sub-agents that research, build, test, and document in sequence.
+
+### 1. Requirements first
+
+Before any code is written, document the features as numbered requirements in a REQUIREMENTS.md. Each requirement gets a unique ID (e.g., FR-01, VA-07) for traceability. Ask clarifying questions until you have a complete picture.
+
+### 2. Parallel implementation agents
+
+Launch one agent per independent feature. Each agent:
+- Reads the existing codebase to understand conventions
+- Implements its feature end-to-end (shared logic + platform UI)
+- Verifies its own build compiles
+
+Features that touch different files can run in parallel. If agents touch shared files, a post-merge build verification is required.
+
+### 3. QA agent (`qa-reviewer`)
+
+After all implementation agents complete, spawn the **qa-reviewer** agent. It:
+- Reads every modified file
+- Walks through each requirement checking correctness
+- Tests edge cases and cross-feature integration (e.g., Feature A + Feature B interacting)
+- Reports PASS/FAIL/WARNING with file:line references
+- Fixes any bugs it finds, then rebuilds to confirm
+
+This is where most integration bugs are caught — individual agents don't see how their work interacts with other agents' changes.
+
+### 4. Documentation review agent (`doc-reviewer`)
+
+After QA passes, spawn the **doc-reviewer** agent. It:
+- Reads all project docs (CLAUDE.md, REQUIREMENTS.md, memory files)
+- Reads the actual code to verify docs match implementation
+- Updates any outdated sections, adds missing information
+- Ensures future agents will have accurate context
+
+### Key principles
+
+- **CLAUDE.md** is the primary context file — it must always reflect the true state of the architecture, patterns, and conventions
+- **REQUIREMENTS.md** tracks what the app is supposed to do — updated when features are added or behaviour changes
+- **Memory files** (`.claude/projects/*/memory/MEMORY.md`) persist lessons learned, gotchas, and quick-reference notes across sessions
+- After any implementation + QA cycle, always run the documentation review pass to keep all three in sync
