@@ -29,17 +29,17 @@ Only an approved person may submit the certificate. Other users within the organ
 
 ---
 
-## 3. Accept, reject, or cancel submissions
+## 3. Accept, cancel, or query submissions
 
 Regulators must be able to take the following actions on submitted certificates:
 
 | Action | When | Requirement |
 |--------|------|-------------|
-| **Accept** | Submission is satisfactory | Primary action — confirms receipt and validity |
-| **Reject** | Submission has issues (e.g., submitted prematurely in "Not met" status while time remains to correct) | Must include a comment explaining the reason |
-| **Cancel** | Submission needs to be withdrawn after acceptance | Must include a reason, which should be communicated to the producer or scheme |
+| **Accept** | Submission received and reviewed | Primary action — confirms the certificate has been reviewed. A certificate is accepted whether obligations are met or not. Acceptance does not imply compliance — it confirms the regulator has received and processed the submission |
+| **Cancel** | Submission needs to be returned to the producer (e.g., packaging data has changed, or the producer has time to purchase remaining PRNs) | Must include a reason, which is communicated to the producer or scheme. Cancellation reopens the submission, allowing the producer or scheme to resubmit |
+| **Query** | Regulator needs additional information before accepting | Regulator asks a question without cancelling the submission. The certificate remains open, awaiting a response |
 
-Rejection reopens the submission, allowing the producer or scheme to resubmit. Regulators must also be able to accept or reject **resubmissions**.
+Regulators must also be able to accept **resubmissions** following a cancellation.
 
 ---
 
@@ -110,7 +110,7 @@ The CoC regulator can trust that PRNs in the system are valid because the accred
 | Receive certificates from producers | [Reg 41](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made) |
 | Receive statements from compliance schemes | [Reg 56](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made) |
 | Verify approved person, org name, and date | [Reg 41(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made) |
-| Accept, reject (with comment), or cancel submissions | Business process requirement |
+| Accept, cancel (with reason), or query submissions | Business process requirement |
 | Track procedural and substantive compliance separately | [Reg 41](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made), [Reg 43(3)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/43/made) |
 | Publish compliance status on the public register | [Schedule 14, para 3d and 4b(ii)](https://www.legislation.gov.uk/uksi/2024/1332/schedule/14/made) |
 | Enforce non-submission | [Part 10](https://www.legislation.gov.uk/uksi/2024/1332/part/10/made) |
@@ -126,7 +126,7 @@ The following requirements appear in the [product definition for certificates an
 |---|---|---|
 | Obligation progress monitoring throughout the year | No | Regulators need to view progress before the CoC is submitted — chasing starts from December |
 | Contact details on certificate | No | Product doc requires contact details for follow-up; arguably implied by Reg 41(4) |
-| Notifications (pending, accepted, rejected, cancelled) | No | Four notification types required in the product definition's minimum legal service scope |
+| Notifications (pending, accepted, cancelled, queried) | No | Four notification types required in the product definition's minimum legal service scope |
 | Combined list view with sort/filter | No | Portfolio-level view of all submissions with met/not met sorting |
 | Reporting and data extraction (Power BI) | No | Replaces the NPWD Excel extract used for chasing |
 | Auditing requirements | No | Flagged as a requirement in the product definition but not yet detailed |

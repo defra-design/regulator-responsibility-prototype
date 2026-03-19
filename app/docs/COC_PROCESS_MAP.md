@@ -91,9 +91,9 @@ High-level summary of the backstage work regulators must do to comply with pEPR 
 |---|-------|----------------|--------------|
 | 1 | [Report packaging data and acquire PRNs](#stage-1-report-packaging-data-and-acquire-prns) | Data year (Y-1) into compliance year (Y) | Producers report Y-1 packaging data. Obligations for year Y are calculated from that data. Producers acquire PRNs/PERNs during Y to meet obligations. Regulators review submissions and monitor PRN progress. |
 | 2 | [Prepare and submit certificate by 31 January](#stage-2-prepare-and-submit-certificate-by-31-january-y1) | January (Y+1), ahead of 31 January deadline | Producers compile Y-1 packaging data, calculate obligations per material, verify PRN/PERN evidence acquired during Y, and have approved person sign certificate. Certificate submitted to regulator. |
-| 3 | [Review certificate and verify compliance](#stage-3-review-certificate-and-verify-compliance-post-31-january-y1) | Certificate or statement received in RPD | Caseworker verifies obligation calculation against Y-1 packaging data, checks PRN/PERN evidence, and approved person status. Decision: accept, query for more information, or reject. |
+| 3 | [Review certificate and verify compliance](#stage-3-review-certificate-and-verify-compliance-post-31-january-y1) | Certificate or statement received in RPD | Caseworker verifies obligation calculation against Y-1 packaging data, checks PRN/PERN evidence, and approved person status. Decision: accept, query for more information, or cancel and return to producer. |
 | 4 | [Request and receive additional evidence](#stage-4-request-and-receive-additional-evidence) | Regulator sends query to producer | Producer responds with additional evidence or corrected data. If response insufficient, case escalates to enforcement. |
-| 5 | [Determine enforcement action](#stage-5-determine-enforcement-action) | Certificate rejected or obligation not met | Regulator determines enforcement route: compliance notice, fixed or variable penalty, enforcement undertaking, or criminal prosecution. |
+| 5 | [Determine enforcement action](#stage-5-determine-enforcement-action) | Obligation not met after review | Regulator determines enforcement route: compliance notice, fixed or variable penalty, enforcement undertaking, or criminal prosecution. |
 | 6 | [Respond to non-submission](#stage-6-respond-to-non-submission) | 31 January deadline passes with no submission | Regulator identifies non-submission and contacts producer. If late submission received, it enters review (stage 3). If no submission, case escalates to enforcement. |
 
 ### Stage 1: Report packaging data and acquire PRNs
@@ -136,10 +136,10 @@ Compliance year (Y):
 ```
 Data year (Y-1):
 1.7  Review H1 packaging data submissions
-     → Accept / query / reject
+     → Accept / query / cancel
      ↓
 1.8  Review H2 packaging data submissions
-     → Accept / query / reject
+     → Accept / query / cancel
 
 Compliance year (Y):
 1.9  Monitor PRN/PERN acquisition across all producers
@@ -236,13 +236,13 @@ Compliance year (Y):
 3.6  Review organisation's compliance history
      │
      ├── Outstanding fees or payments?
-     ├── Previous year certificate rejections or queries?
+     ├── Previous year certificate cancellations or queries?
      └── Any re-submissions of packaging data this year?
      ↓
 3.7  Decision
      │
      ├─→ Accept
-     │   Certificate confirmed. Record outcome.
+     │   Certificate accepted (whether obligations met or not).
      │   → Update organisation compliance status
      │   → Close task
      │
@@ -253,11 +253,12 @@ Compliance year (Y):
      │   → Task remains open, awaiting response
      │   → [Go to 3.9]
      │
-     └─→ Reject
-         Obligation not met. Record grounds.
-         → Update organisation compliance status
-         → Record rejection with evidence trail
-         → [Go to 3.10]
+     └─→ Cancel
+         Return certificate to producer with reason
+         (e.g., packaging data changed, time to purchase remaining PRNs).
+         → Record reason for cancellation
+         → Reopens submission for producer to resubmit
+         → [Go to 3.10 if no resubmission received]
 ```
 
 **References:**
@@ -379,7 +380,7 @@ Steps continue from stage 3's review numbering, as query resolution is a branch 
 | 3.4 PRN/PERN evidence | PRNs/PERNs per material vs obligation | PRN/PERN obligations |
 | 3.5 Approved person check | Person details, Companies House status | People |
 | 3.6 Compliance history | Fees, previous certificates, re-submissions | Payments and fees, Submission history |
-| 3.7 Decision recording | Decision, grounds, correspondence | Case activity and decisions |
+| 3.7 Decision recording | Decision (accept/query/cancel), grounds, correspondence | Case activity and decisions |
 | 3.12 Enforcement | Sanction type, penalty, outcome | Enforcement escalations |
 
 ---

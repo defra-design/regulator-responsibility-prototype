@@ -132,15 +132,15 @@ The caseworker checks whether the PRNs and PERNs presented match the calculated 
 
 ### Step 4: Decision
 
-- **Accept** — obligation met per material
-- **Query** — request more information, specify material shortfall
-- **Reject** — obligation not met, with grounds stated
+- **Accept** — certificate received and reviewed (whether obligations met or not)
+- **Query** — request more information, specify material shortfall, without cancelling
+- **Cancel** — return to producer with reason (e.g., packaging data changed, time to purchase remaining PRNs). Reopens submission for resubmission
 
 The calculation must be transparent and auditable because it can form the basis of enforcement action, fines, and "pay what you owe" decisions.
 
 ### Step 5: Recording and audit trail
 
-The outcome is recorded against the organisation record. Rejected certificates or enforcement referrals need a defensible audit trail linking the decision to the underlying data.
+The outcome is recorded against the organisation record. Cancelled certificates or enforcement referrals need a defensible audit trail linking the decision to the underlying data.
 
 ### Review approach
 
@@ -160,7 +160,7 @@ Mapped to the data groups defined in [DATA_SETS.md](DATA_SETS):
 | **Packaging data submitted** | Obligation calculation feeds from reported tonnage by material. H1 and H2 must be combined for full-year figure |
 | **Tasks** | Certificate review appears as a task type in the caseworker queue |
 | **Submission history** | Prior year certificate outcomes — repeated shortfalls, recurring material issues, patterns |
-| **Case activity and decisions** | Decision recording (accepted, queried, rejected) and any correspondence |
+| **Case activity and decisions** | Decision recording (accepted, queried, cancelled) and any correspondence |
 | **Organisation details** | Producer identity, type, registration status |
 | **People** | Approved person who signed the certificate — must be validly appointed |
 | **Payments and fees** | Outstanding fees may affect compliance picture — fee shortfall alongside obligation shortfall |

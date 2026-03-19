@@ -23,7 +23,7 @@ Related documents: [Research findings](COC_RESEARCH_FINDINGS), [Prototyping brie
 
 ## User stories
 
-From the product document. Numbers match the original source.
+From the updated [product document](/docs/folder/certificates-of-compliance/atos_product_doc). Reject actions were removed and replaced with cancel. Stories marked **Added** are additional requirements identified through research, kick-off sessions, or prototyping.
 
 | # | User story |
 |---|---|
@@ -34,77 +34,70 @@ From the product document. Numbers match the original source.
 | 5 | As a regulator, I am notified when a certificate or statement of compliance is pending |
 | 6 | As a regulator, I can accept a confirmation of compliance or non-compliance |
 | 7 | As a regulator, I can accept a resubmitted confirmation of compliance or non-compliance |
-| 8 | As a regulator/system, I can notify the user of the acceptance of the statement/certificate |
-| 9 | As a regulator, I can reject a confirmation of compliance or non-compliance, and add a comment |
-| 10 | As a regulator, I can reject a resubmitted confirmation of compliance or non-compliance, and add a comment |
-| 11 | As a regulator/system, I can notify the user of the rejection of the statement/certificate |
-| 12 | As a regulator, I can cancel a confirmation of compliance or non-compliance, and add a reason |
-| 13 | As a regulator, I can cancel a resubmitted confirmation of compliance or non-compliance, and add a reason |
-| 14 | As a regulator, I can notify a producer/CSO of the cancellation of their submission and the notification should include the reason |
-| 15 | As a regulator, I can view the combined list and statuses of the submitted confirmations |
-| 16 | As a regulator, I can sort the list of certificates/statements by met/not met status |
-| 17 | As a regulator, I have sort/filter functionality on the certificate list (scope TBD) |
-| 18 | Auditing requirements (TBD) |
-| 19 | As a regulator, I want the public register to include data on whether a producer/CS has provided a satisfactory certificate/statement of compliance |
+| 8 | As a regulator, I can cancel a confirmation of compliance or non-compliance, and add a reason |
+| 9 | As a regulator, I can cancel a resubmitted confirmation of compliance or non-compliance, and add a reason |
+| 10 | As a regulator, I can notify a producer/CSO of the cancellation of their submission and the notification should include the reason |
+| 11 | Regulators can view the combined list and statuses of the submitted confirmations — is this on the FE or via a report or both? (NB: any such report must reflect the information required by the regulations for the statement, and clearly indicate the contact details of the responsible person, in case regulators need to follow-up directly) |
+| 12 | As a regulator, I can sort the list of certificates/statements by met/not met status |
+| 13 | As a regulator, what other sort/filter functionality is required? |
+| 14 | Add auditing requirements |
+| 15 | As a regulator, I want the public register to include data on whether a producer/CS has provided a satisfactory certificate/statement of compliance — new column needed: a statement as to whether the scheme operator has (i) complied with its obligations under regulation 43(3); and (ii) provided a statement of compliance in accordance with regulation 56 |
 
 ---
 
 ## Business rules
 
-| # | Rule |
-|---|---|
-| BR1 | A certificate/statement must be submitted by 31 January every year, for the preceding year's obligation |
-| BR2 | A certificate/statement must be submitted by an approved person |
-| BR3 | The certificate displayed to regulators must include the name of the producer/CS to which the certificate relates |
-| BR4 | The certificate displayed to regulators must include the name of the approved person who verified the document |
-| BR5 | The certificate displayed to regulators must include the date on which the certificate was issued |
-| BR6 | If a certificate/statement is cancelled, a reason should be added and that reason should be usable in the notification to the producer/CS |
-| BR7 | A certificate/statement must be accepted for submission regardless of whether obligation has been met or not (legal requirement confirmed during kick-off sessions) |
-| BR8 | Obligations are per-material — surplus PRNs for one material cannot substitute for a shortfall in another |
-| BR9 | Only PRNs/PERNs count as evidence of meeting recycling obligations ([Regulation 40(2)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)) |
-| BR10 | PRNs/PERNs for packaging waste received in December can be assigned to either the current or following compliance year ([Regulation 40(4)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)) |
-| BR11 | Compliance schemes submit a statement of compliance (Regulation 56) covering all members collectively; individual members do not submit their own certificate |
+BR1–BR6 are from the original product document. BR7–BR11 were added from kick-off sessions, regulations, and research.
+
+| # | Rule | Source |
+|---|---|---|
+| BR1 | A certificate/statement must be submitted by 31 January every year, for the preceding year's obligation | Product doc |
+| BR2 | A certificate/statement must be submitted by an approved person | Product doc |
+| BR3 | The certificate displayed to regulators must include the name of the producer/CS to which the certificate relates | Product doc |
+| BR4 | The certificate displayed to regulators must include the name of the approved person who verified the document | Product doc |
+| BR5 | The certificate displayed to regulators must include the date on which the certificate was issued | Product doc |
+| BR6 | If a certificate/statement is cancelled, a reason should be added and that reason should be usable in the notification to the producer/CS | Product doc |
+| BR7 | A certificate/statement must be accepted for submission regardless of whether obligation has been met or not (legal requirement confirmed during kick-off sessions) | **Added** — kick-off sessions |
+| BR8 | Obligations are per-material — surplus PRNs for one material cannot substitute for a shortfall in another | **Added** — [Regulation 40](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40) |
+| BR9 | Only PRNs/PERNs count as evidence of meeting recycling obligations ([Regulation 40(2)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)) | **Added** — regulations |
+| BR10 | PRNs/PERNs for packaging waste received in December can be assigned to either the current or following compliance year ([Regulation 40(4)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)) | **Added** — regulations |
+| BR11 | Compliance schemes submit a statement of compliance (Regulation 56) covering all members collectively; individual members do not submit their own certificate | **Added** — regulations |
 
 ---
 
 ## Certificate actions
 
+The product document defined accept, reject, and cancel. Based on research findings (NRW preference for "cancel" over "reject") and design decisions, **reject has been replaced by cancel** and the cancel definition has been expanded. Query was added from the [process map](COC_PROCESS_MAP) — it was not formally listed in the product document but is a core decision path in practice.
+
 ### Accept
 
-- Regulator confirms the certificate. Obligation met.
+- Regulator accepts the certificate — whether obligations are met or not
+- Acceptance confirms the certificate has been received and reviewed, not that the producer is compliant
 - Record outcome against the organisation
 - Update compliance status
 - Close the review task
-- Trigger notification to producer/scheme (user stories 8)
+- Record outcome and update compliance status
 
 **Automation opportunity:** Both DAERA and NRW support automatic acceptance when all material obligations are met. NRW explicitly recommended this. If implemented, criteria for triggering manual review instead of auto-accept need to be defined.
 
 ### Query
 
-- Regulator requests additional information from the producer/scheme
+- Regulator requests additional information from the producer/scheme without cancelling the submission
 - Must specify which material(s) have a shortfall or what information is missing
 - Record the query
 - Task remains open, awaiting response
 - On response: return to verification (re-check obligation calculation or PRN evidence)
-- On no response or insufficient response: escalate to enforcement
-
-### Reject
-
-- Regulator determines obligation not met or evidence insufficient
-- Record grounds for rejection with evidence trail
-- Update compliance status
-- Trigger notification to producer/scheme with rejection reason (user stories 9–11)
-
-**Pre-deadline rejection:** If rejected before 31 January, the submission is reopened and the producer can resubmit. Post-deadline, rejection is final.
-
-**System lock:** Kick-off sessions agreed that the system should lock submissions after 31 January 23:59 to prevent reopening after the deadline. Edge case: handling submissions that arrive minutes after the deadline needs a decision.
+- On no response or insufficient response: escalate to enforcement or cancel
 
 ### Cancel
 
-- No confirmed use case from research. Neither DAERA nor NRW identified a real-world scenario
-- One edge case discussed: obligation changes after acceptance due to packaging data resubmission, invalidating the accepted certificate
-- Product document flags this for business investigation
-- Recommendation: park for MVP unless EA/SEPA research reveals a need
+- Regulator returns the certificate to the producer with a reason
+- Common reasons: packaging data has changed and needs correcting, or the producer has time to purchase remaining PRNs before the deadline
+- Must include a reason, which is communicated to the producer or scheme
+- Cancellation reopens the submission, allowing the producer or scheme to resubmit
+- Trigger notification to producer/scheme with cancellation reason (user stories 8–10)
+
+**Terminology note:** Research found NRW preferred "cancel" over "reject" for being "less final." Cancel better describes the action — the submission is returned for correction, not permanently refused. A certificate can always be resubmitted after cancellation.
 
 ---
 
@@ -159,7 +152,7 @@ From the kick-off sessions:
 
 ## Public register requirements
 
-From user story 19 and kick-off session discussion.
+From user story 15 and kick-off session discussion.
 
 The public register must show two dimensions of compliance for each producer/scheme:
 
@@ -198,8 +191,8 @@ This replaces the NPWD extract (Excel-style report) used for chasing. Fields mus
 | Trigger | Recipient | Content |
 |---|---|---|
 | Certificate/statement accepted | Producer/scheme | Confirmation of acceptance |
-| Certificate/statement rejected | Producer/scheme | Rejection with reason/comment |
-| Certificate/statement cancelled | Producer/scheme | Cancellation with reason |
+| Certificate/statement cancelled | Producer/scheme | Cancellation with reason — producer can resubmit |
+| Query raised | Producer/scheme | Query details — what information is needed |
 | Certificate/statement pending (not yet submitted) | Regulator | Alert that deadline is approaching |
 
 **Current state:** RPD has no push notifications. All contact is currently manual (email and phone). The kick-off sessions discussed adding persistent banners and "what happens next" messaging, but no notification infrastructure exists.

@@ -78,7 +78,7 @@ Ranked by confidence and risk, from the [research findings](COC_RESEARCH_FINDING
 | Single organisation review page | Core caseworker task — principle 7. Must bring together all data from [requirements](COC_REQUIREMENTS#data-requirements--single-organisation-review) |
 | Accept action | Confirmed by both regulators. Simplest action to prototype |
 | Query action with material-specific detail | Most common non-accept outcome in practice. Needs tracking |
-| Reject action with reason | Needed for pre-deadline and post-deadline scenarios |
+| Cancel action with reason | Returns certificate to producer for resubmission (e.g., packaging data changed, time to purchase PRNs) |
 | Per-material obligation breakdown | Directly addresses the biggest pain point (RPD calculator limitation) |
 | Two-status display (procedural + substantive) | Research finding 4 — both dimensions must be visible |
 | Non-submission identification | Post-deadline triage — who hasn't submitted? |
@@ -88,7 +88,7 @@ Ranked by confidence and risk, from the [research findings](COC_RESEARCH_FINDING
 
 | Feature | Rationale |
 |---|---|
-| Cancel action | No confirmed use case from research. Revisit after EA/SEPA research |
+| Reject action | Replaced by cancel — "cancel" is less final and better describes returning a certificate for correction |
 | Public register fields | Important but out of scope for regulator prototype — this is a public-facing output |
 | Power BI report | Separate deliverable aligned with data team — prototype focuses on RPD interface |
 | Email notifications | RPD has no notification infrastructure. Prototype the trigger points but not the notification itself |
@@ -107,7 +107,7 @@ The entry point for all CoC work. A filterable, sortable list of all organisatio
 - Organisation name and type
 - Submission status (submitted / not submitted / late)
 - Obligation status (met / not met)
-- Review status (not started / in progress / accepted / rejected / queried)
+- Review status (not started / in progress / accepted / cancelled / queried)
 - Counts and summary stats at the top
 
 **What to test:**
@@ -128,7 +128,7 @@ All the data a caseworker needs to make a decision on one certificate, on one pa
 - Outstanding fees or payments
 - Re-submission history for packaging data
 - Contact details for follow-up
-- Decision actions: accept, query, reject
+- Decision actions: accept, query, cancel
 
 **What to test:**
 - Is the information hierarchy right? What do they look at first?
@@ -183,8 +183,8 @@ These are the key questions the prototype should help answer through usability t
 
 ### Actions
 7. How do regulators want to record a query — free text, pick from a list of reasons, or both?
-8. When rejecting, what level of detail is needed in the reason?
-9. Is there any scenario where "cancel" is genuinely needed?
+8. When cancelling, what level of detail is needed in the reason returned to the producer?
+9. What are the most common reasons for cancelling a certificate? (packaging data changed, time to purchase PRNs, other?)
 
 ### Process
 10. How do EA and SEPA manage the review spike — same patterns as DAERA/NRW or different?
