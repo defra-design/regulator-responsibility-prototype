@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Certificate of Compliance
 status: completed
-stopped_at: Completed 21-03-PLAN.md
-last_updated: "2026-03-18T08:53:22.236Z"
-last_activity: 2026-03-18 — Completed 21-03 email flow route handlers
+stopped_at: Milestone v2.0 archived
+last_updated: "2026-03-19"
+last_activity: 2026-03-19 — Milestone v2.0 archived
 progress:
   total_phases: 7
   completed_phases: 7
@@ -17,21 +17,21 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-03-16)
+See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** v2.0 Certificate of Compliance — Phase 17 in progress
+**Current focus:** Planning next milestone
 
 ## Current Position
 
-Phase: 21 of 21 (Organisation Notes and Email)
-Plan: 3 of 3 complete
-Status: Phase 21 complete
-Last activity: 2026-03-18 — Completed 21-03 email flow route handlers
+Milestone v2.0 complete and archived.
+All 4 milestones shipped (v1.0, v1.1, v1.2, v2.0).
+21 phases, 44 plans executed total.
 
 ## Performance Metrics
 
 **Velocity (v1.0):**
+
 - Total plans completed: 13
 - Average duration: 2.7min
 - Total execution time: 0.55 hours
@@ -71,76 +71,30 @@ Last activity: 2026-03-18 — Completed 21-03 email flow route handlers
 | 16 | 01 | 3min | 2 | 4 |
 | 16 | 02 | 3min | 2 | 4 |
 | 17 | 01 | 3min | 2 | 2 |
-| Phase 17 P02 | 5min | 2 tasks | 4 files |
-| Phase 18 P01 | 3min | 2 tasks | 2 files |
-| Phase 18 P02 | 2min | 2 tasks | 3 files |
+| 17 | 02 | 5min | 2 | 4 |
+| 18 | 01 | 3min | 2 | 2 |
+| 18 | 02 | 2min | 2 | 3 |
 | 19 | 01 | 3min | 2 | 5 |
-| Phase 19 P02 | 4min | 2 tasks | 5 files |
+| 19 | 02 | 4min | 2 | 5 |
 | 20 | 01 | 2min | 2 | 2 |
-| Phase 20 P02 | 1min | 2 tasks | 3 files |
+| 20 | 02 | 1min | 2 | 3 |
 | 21 | 01 | 4min | 2 | 8 |
-| Phase 21 P02 | 3min | 2 tasks | 5 files |
-| Phase 21 P03 | 2min | 1 tasks | 1 files |
+| 21 | 02 | 3min | 2 | 5 |
+| 21 | 03 | 2min | 1 | 1 |
 
 ## Accumulated Context
 
 ### Decisions
 
-Decisions are logged in PROJECT.md Key Decisions table.
-Recent decisions affecting current work:
-
-- [v2.0]: CoC lives in v3 folder, separate from v2 case management
-- [v2.0]: Two-status model (submission + obligation) — never collapse into single status
-- [v2.0]: Portfolio dashboard entry point, not task queue (cohort review, not case-by-case)
-- [v2.0]: Per-material obligation breakdown — no flat totals (Reg BR8 prohibits cross-material substitution)
-- [v2.0]: Reuse prn-obligations.js, companies-house.js, person-validator.js from v2
-- [15-01]: Embedded pre-calculated obligation tonnes — no target lookup table for 2024
-- [15-01]: Non-submission orgs include obligationTonnes with acquiredTonnes: 0
-- [15-02]: Pure function utility — obligation status derived at read time, never stored in JSON
-- [15-02]: Late submissions excluded from auto-approve (require manual review)
-- [16-01]: Tab-specific session key prefixes prevent filter state leaking between tabs
-- [16-01]: Tracking tab includes ALL orgs (green included) unlike v2 PRN dashboard
-- [Phase 16]: Manual govuk-tabs markup for server-driven active tab control
-- [Phase 16]: data-sort-value spans for severity-based sorting (not-met=1, partial=2, met=3)
-- [17-01]: Signer validated as 'Approved person' type for CH role matching
-- [17-01]: Session cache at v3-coc-validation-results[orgId] for CH results
-- [17-01]: Phase 18 banner flags pre-wired (coc-just-approved/queried/cancelled)
-- [Phase 17]: History outcomes use Met/Not met (not Approved/Queried/Cancelled) to match obligation language
-- [Phase 17]: Signer-differs uses govukWarningText for stronger visual emphasis; CH officer table still shows
-- [Phase 17]: Auto-approve concept removed from certificate detail header
-- [Phase 18]: Session override mechanism modifies cert display without changing JSON data
-- [Phase 18]: Query button uses secondary style; cancel uses warning; queried certs get re-review buttons
-- [19-01]: Certificates.json is primary data source for tracking (not prn-obligations), ensuring all orgs appear
-- [19-01]: Submission status replaces RAG tags on tracking tab (non-submission focus)
-- [19-01]: needsAttention threshold: <50% acquired AND <3 months to deadline
-- [Phase 19]: Activity log replaces Phase 18 query/cancel detail sections with unified chronological view
-- [Phase 19]: Contact button available on all cert states (Pending, Queried, Approved, Cancelled, Not submitted)
-- [Phase 19]: Scenario mode converts max 2 non-submitters to Late at read time without modifying JSON
-- [20-01]: Allocation stored as orgId-to-regulatorId map in session (v3-coc-allocations), not JSON data
-- [20-01]: Round-robin seeding uses first 3 regulators (modulo 3) across 6 certs on first visit
-- [20-01]: "unassigned" is a filter value alongside regulator IDs in assigned-to filter group
-- [Phase 20]: Manual HTML table replaces govukTable for review tab to support checkbox column
-- [21-01]: MoJ sub-nav uses manual HTML with --current modifier class (not MoJ macros)
-- [21-01]: Seed data uses === undefined check to avoid resetting on revisit
-- [21-01]: Note types: Conversation, Query raised, Decision made, Reminder sent
-- [Phase 21]: Contact-producer routes deprecated rather than deleted, template retained for reference
-- [Phase 21]: Email templates use getEmailTemplateContent helper with cert and currentUser for personalised defaults
-- [Phase 21]: Email flow routes wired with 3-step session pattern; contact-producer deprecated
+See PROJECT.md Key Decisions table for full log.
+v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 
 ### Roadmap Evolution
 
-- v1.0: 6 phases (Foundation, Dashboard, Org View, Task Actions, Allocation, RBAC) — all complete
-- v1.1: 4 phases (API Client, Validation Logic, Route Integration + UI, Integration Fixes) — all complete
-- v1.2: 4 phases (Data Foundation, Pipeline + Dashboard, Org Obligations, Chase Actions) — all complete
-- v2.0: 6 phases (Data Foundation + v3 Scaffold, Portfolio Dashboard, Review Page, Actions, Non-submission, Notes + Email)
-
-### Pending Todos
-
-1. Explore organisation-level allocation model (ui)
-2. Improve task grouping and priority visual design in org submissions view (ui)
-3. Redesign index page with journey-based navigation and experiment labelling (ui)
-4. Add organisation comments and progress tracking for CoC workflow (ui)
-5. Add email organisation flow for obligations guidance and reminders (ui)
+- v1.0: 7 phases (1-6, 10) — shipped 2026-02-25
+- v1.1: 3 phases (7-9) — shipped 2026-03-01
+- v1.2: 4 phases (11-14) — shipped 2026-03-16
+- v2.0: 7 phases (15-21) — shipped 2026-03-19
 
 ### Blockers/Concerns
 
@@ -148,6 +102,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-18T08:50:34.350Z
-Stopped at: Completed 21-03-PLAN.md
+Last session: 2026-03-19
+Stopped at: Milestone v2.0 archived
 Resume file: None
