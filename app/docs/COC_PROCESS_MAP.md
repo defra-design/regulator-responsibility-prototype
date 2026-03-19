@@ -63,7 +63,7 @@ gantt
     Review certificates                    :review-coc, 2027-02-01, 2027-04-30
 ```
 
-**December PRN/PERN flexibility:** PRNs/PERNs for packaging waste received by a reprocessor or exporter in December can be assigned to either the current or following compliance year ([Regulation 40(4)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)). Evidence issued for any other month can only count toward that year.
+**December PRN/PERN flexibility:** [Regulation 40(4)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A PRN that is issued in respect of packaging waste received for recycling at a reprocessing site... in the December of a year may be relied on by a large producer to demonstrate compliance with its recycling obligations either in that year or in the following year."*
 
 ---
 
@@ -91,7 +91,7 @@ High-level summary of the backstage work regulators must do to comply with pEPR 
 |---|-------|----------------|--------------|
 | 1 | [Report packaging data and acquire PRNs](#stage-1-report-packaging-data-and-acquire-prns) | Data year (Y-1) into compliance year (Y) | Producers report Y-1 packaging data. Obligations for year Y are calculated from that data. Producers acquire PRNs/PERNs during Y to meet obligations. Regulators review submissions and monitor PRN progress. |
 | 2 | [Prepare and submit certificate by 31 January](#stage-2-prepare-and-submit-certificate-by-31-january-y1) | January (Y+1), ahead of 31 January deadline | Producers compile Y-1 packaging data, calculate obligations per material, verify PRN/PERN evidence acquired during Y, and have approved person sign certificate. Certificate submitted to regulator. |
-| 3 | [Review certificate and verify compliance](#stage-3-review-certificate-and-verify-compliance-post-31-january-y1) | Certificate or statement received in RPD | Caseworker verifies obligation calculation against Y-1 packaging data, checks PRN/PERN evidence, and approved person status. Decision: accept, query for more information, or cancel and return to producer. |
+| 3 | [Review certificate and verify compliance](#stage-3-review-certificate-and-verify-compliance-post-31-january-y1) | Certificate or statement received in RPD | Caseworker checks PRNs match obligation per material and verifies the approved person. Decision: accept, query, or cancel and return to producer. |
 | 4 | [Request and receive additional evidence](#stage-4-request-and-receive-additional-evidence) | Regulator sends query to producer | Producer responds with additional evidence or corrected data. If response insufficient, case escalates to enforcement. |
 | 5 | [Determine enforcement action](#stage-5-determine-enforcement-action) | Obligation not met after review | Regulator determines enforcement route: compliance notice, fixed or variable penalty, enforcement undertaking, or criminal prosecution. |
 | 6 | [Respond to non-submission](#stage-6-respond-to-non-submission) | 31 January deadline passes with no submission | Regulator identifies non-submission and contacts producer. If late submission received, it enters review (stage 3). If no submission, case escalates to enforcement. |
@@ -127,9 +127,9 @@ Compliance year (Y):
 ```
 
 **References:**
-- 1.2–1.3: Large producers report half-yearly — [Regulation 35](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/35)
-- 1.5: Obligation met only through PRNs/PERNs — [Regulation 40](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)
-- 1.6: Target percentages per material — [Schedule 5](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/schedule/5)
+- 1.2–1.3: Large producers report half-yearly — [Regulation 35(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/35/made): *"Reports of data for which Table 2 specifies a 6 monthly reporting period must be submitted... (a) on or before 1st October each year, for the period from 1st January to 30th June... (b) on or before 1st April each year, for the period from 1st July to 31st December in the previous year."*
+- 1.5: Obligation met only through PRNs/PERNs — [Regulation 40(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A large producer may only demonstrate compliance with its recycling obligations through the acquisition of PRNs or PERNs or both."*
+- 1.6: Target percentages per material — [Schedule 5](https://www.legislation.gov.uk/uksi/2024/1332/schedule/5/made)
 
 #### What the regulator does
 
@@ -177,9 +177,9 @@ Compliance year (Y):
 ```
 
 **References:**
-- 2.2: Recycling targets per material — [Schedule 5](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/schedule/5)
-- 2.4: Must be signed by approved person to verify the statement — [Regulation 41(1)(a)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41)
-- 2.5: Submission deadline — [Regulation 41(2)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41)
+- 2.2: Recycling targets per material — [Schedule 5](https://www.legislation.gov.uk/uksi/2024/1332/schedule/5/made)
+- 2.4: [Regulation 41(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must... be signed by an approved person of the producer to verify that statement."*
+- 2.5: [Regulation 41(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must be submitted on or before 31st January in the year immediately following the relevant year."*
 
 #### Compliance scheme path
 
@@ -199,8 +199,8 @@ Compliance year (Y):
 ```
 
 **References:**
-- 2.4s: Must be signed by scheme's approved person to verify the statement — [Regulation 56(1)(a)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56)
-- 2.5s: Submission deadline — [Regulation 56(2)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56)
+- 2.4s: [Regulation 56(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made): *"The statement must... be signed by an approved person of the scheme operator to verify that statement."*
+- 2.5s: [Regulation 56(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made): *"The statement required by paragraph (1) must be sent to the appropriate agency by 31st January in each year following the year to which the statement relates."*
 
 ---
 
@@ -212,34 +212,14 @@ Compliance year (Y):
      ↓
 3.2  Caseworker picks up task
      ↓
-3.3  Verify obligation calculation
-     │
-     ├── Locate Y-1 packaging data (H1 + H2)
-     ├── Apply Schedule 5 targets per material
-     ├── Calculate expected obligation in tonnes
-     └── Compare against certificate's stated figures
+3.3  Check PRNs/PERNs acquired match the obligation per material
      ↓
-3.4  Check PRN/PERN evidence per material
+3.4  Verify approved person
      │
-     ├── PRNs/PERNs acquired vs calculated obligation
-     ├── Each material met independently?
-     ├── PRNs from accredited reprocessors?
-     ├── PERNs from accredited exporters?
-     └── December PRNs: assigned to correct compliance year?
-         (PRNs acquired in December can count toward current or next year)
-     ↓
-3.5  Verify approved person
-     │
-     ├── Is the signatory a validly appointed approved person?
+     ├── Is the signatory the approved person for this organisation?
      └── Companies House check — person holds active directorship?
      ↓
-3.6  Review organisation's compliance history
-     │
-     ├── Outstanding fees or payments?
-     ├── Previous year certificate cancellations or queries?
-     └── Any re-submissions of packaging data this year?
-     ↓
-3.7  Decision
+3.5  Decision
      │
      ├─→ Accept
      │   Certificate accepted (whether obligations met or not).
@@ -248,45 +228,46 @@ Compliance year (Y):
      │
      ├─→ Query
      │   Request more information from producer/scheme.
-     │   → Specify which material(s) have shortfall
+     │   → Specify which material(s) have shortfall or what is unclear
      │   → Record query
      │   → Task remains open, awaiting response
-     │   → [Go to 3.9]
+     │   → [Go to 3.7]
      │
      └─→ Cancel
          Return certificate to producer with reason
          (e.g., packaging data changed, time to purchase remaining PRNs).
          → Record reason for cancellation
          → Reopens submission for producer to resubmit
-         → [Go to 3.10 if no resubmission received]
+         → [Go to 3.8 if no resubmission received]
 ```
+
+Note: PRN validity (whether individual notes are genuine and correctly issued) is not checked at the CoC stage. That is controlled upstream by the reprocessor and exporter accreditation regime ([Regulations 92–100](https://www.legislation.gov.uk/uksi/2024/1332/regulation/92/made)). The regulator's job here is a numerical comparison — do the PRNs acquired match the obligation per material?
 
 **References:**
 - 3.2: In the current service, task pickup is tracked via team spreadsheets — [Grey IT feature gaps](GREY_IT_FEATURE_GAPS) F1: Workflow and case management
-- 3.3: Obligation calculation uses [Schedule 5](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/schedule/5) recycling targets per material
-- 3.4: December PRN year assignment — [Regulation 40(4)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)
-- 3.5: Certificate must be signed by approved person — [Regulation 41(1)(a)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41) / [Regulation 56(1)(a)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56). In the current service, Companies House is checked manually via the website
-- 3.6: Review approach is "intelligence-led and risk-based" — [EA monitoring plan (2024)](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024)
+- 3.3: [Regulation 40(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A large producer may only demonstrate compliance with its recycling obligations through the acquisition of PRNs or PERNs or both."* Recycling targets per material — [Schedule 5](https://www.legislation.gov.uk/uksi/2024/1332/schedule/5/made)
+- 3.4: [Regulation 41(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must... be signed by an approved person of the producer to verify that statement."* / [Regulation 56(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made): *"The statement must... be signed by an approved person of the scheme operator to verify that statement."* In the current service, Companies House is checked manually via the website
+- 3.5: Review approach is "intelligence-led and risk-based" — [EA monitoring plan (2024)](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024)
 
 ---
 
 ### Stage 4: Request and receive additional evidence
 
-Steps continue from stage 3's review numbering, as query resolution is a branch from step 3.7's "Query" decision.
+Steps continue from stage 3's review numbering, as query resolution is a branch from step 3.5's "Query" decision.
 
 ```
-3.9   Query sent to producer/scheme
+3.7   Query sent to producer/scheme
       ↓
-3.9a  Producer/scheme responds
+3.7a  Producer/scheme responds
       │
       ├─→ Provides additional PRN/PERN evidence
-      │   → Return to step 3.4
+      │   → Return to step 3.3
       │
       ├─→ Provides corrected packaging data
       │   → Return to step 3.3
       │
       └─→ No response / insufficient response
-          → [Go to 3.10]
+          → [Go to 3.8]
 ```
 
 ---
@@ -294,9 +275,9 @@ Steps continue from stage 3's review numbering, as query resolution is a branch 
 ### Stage 5: Determine enforcement action
 
 ```
-3.10  Non-compliance confirmed
+3.8   Non-compliance confirmed
       ↓
-3.11  Determine enforcement route
+3.9   Determine enforcement route
       │
       ├─→ Compliance notice
       │   Require remediation (acquire missing PRNs/PERNs)
@@ -317,17 +298,14 @@ Steps continue from stage 3's review numbering, as query resolution is a branch 
           Up to £50,000 fine or imprisonment
           → Referral to civil sanctions team
       ↓
-3.12  Record enforcement decision and outcome
+3.10  Record enforcement decision and outcome
       → Full audit trail linking to original certificate
       → Update organisation compliance status
 ```
 
 **References:**
-- Compliance notice — [Regulation 119](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/119)
-- Fixed monetary penalty (£1,000–£15,000) — [Regulation 120](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/120)
-- Variable monetary penalty (up to £50,000) — [Regulation 121](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/121)
-- Enforcement undertaking — [Regulation 122](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/122)
-- Criminal prosecution — [Regulation 115](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/115)
+- Civil sanctions (fixed monetary penalty, variable monetary penalty, compliance notice, enforcement undertaking) — [Regulation 121(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/121/made): *"Where an enforcement agency... is satisfied on the balance of probabilities that a person has contravened a requirement or prohibition... the enforcement agency may... impose on that person (i) a fixed monetary penalty... (ii) a variable monetary penalty... (iii) a compliance notice... or (b) accept an enforcement undertaking."*
+- Criminal prosecution — [Regulation 115(3)(c)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/115/made): *"It is an offence for a producer... to fail to furnish a certificate of compliance as required."* Penalties — [Regulation 119](https://www.legislation.gov.uk/uksi/2024/1332/regulation/119/made): *"An offence under any of regulations 115 to 118 is punishable (a) on conviction on indictment, by a fine; or (b) on summary conviction... by a fine."*
 
 ---
 
@@ -348,11 +326,11 @@ Steps continue from stage 3's review numbering, as query resolution is a branch 
      │
      └─→ No submission forthcoming
          → Criminal offence — failure to submit certificate
-         → [Go to 3.10 enforcement]
+         → [Go to 3.8 enforcement]
 ```
 
 **References:**
-- Failure to submit certificate is a criminal offence — [Regulation 115(3)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/115)
+- [Regulation 115(3)(c)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/115/made): *"It is an offence for a producer... to fail to furnish a certificate of compliance as required."*
 
 ---
 
@@ -376,12 +354,10 @@ Steps continue from stage 3's review numbering, as query resolution is a branch 
 | 1.7 Monitor PRN acquisition | PRN/PERN progress per material, all orgs | PRN/PERN obligation progress (aggregate) |
 | 1.8 Proactive outreach | Contact details, case history | Organisation details, Case activity |
 | 3.1 Task queue entry | Submission metadata, org identity | Tasks |
-| 3.3 Obligation calculation | H1 + H2 packaging tonnage by material | Packaging data submitted |
-| 3.4 PRN/PERN evidence | PRNs/PERNs per material vs obligation | PRN/PERN obligations |
-| 3.5 Approved person check | Person details, Companies House status | People |
-| 3.6 Compliance history | Fees, previous certificates, re-submissions | Payments and fees, Submission history |
-| 3.7 Decision recording | Decision (accept/query/cancel), grounds, correspondence | Case activity and decisions |
-| 3.12 Enforcement | Sanction type, penalty, outcome | Enforcement escalations |
+| 3.3 PRN/PERN evidence check | PRNs/PERNs per material vs obligation | PRN/PERN obligations |
+| 3.4 Approved person check | Person details, Companies House status | People |
+| 3.5 Decision recording | Decision (accept/query/cancel), grounds, correspondence | Case activity and decisions |
+| 3.10 Enforcement | Sanction type, penalty, outcome | Enforcement escalations |
 
 ---
 

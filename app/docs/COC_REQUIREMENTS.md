@@ -51,17 +51,17 @@ BR1–BR6 are from the original product document. BR7–BR11 were added from kic
 
 | # | Rule | Source |
 |---|---|---|
-| BR1 | A certificate/statement must be submitted by 31 January every year, for the preceding year's obligation | Product doc |
-| BR2 | A certificate/statement must be submitted by an approved person | Product doc |
-| BR3 | The certificate displayed to regulators must include the name of the producer/CS to which the certificate relates | Product doc |
-| BR4 | The certificate displayed to regulators must include the name of the approved person who verified the document | Product doc |
-| BR5 | The certificate displayed to regulators must include the date on which the certificate was issued | Product doc |
+| BR1 | A certificate/statement must be submitted by 31 January every year, for the preceding year's obligation. [Reg 41(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must be submitted on or before 31st January in the year immediately following the relevant year."* | Product doc |
+| BR2 | A certificate/statement must be submitted by an approved person. [Reg 41(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must... be signed by an approved person of the producer to verify that statement."* | Product doc |
+| BR3 | The certificate displayed to regulators must include the name of the producer/CS. [Reg 41(4)(a)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must also contain... the name of the producer to which the certificate relates."* | Product doc |
+| BR4 | The certificate displayed to regulators must include the name of the approved person. [Reg 41(4)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"the name of the approved person verifying the certificate."* | Product doc |
+| BR5 | The certificate displayed to regulators must include the date on which the certificate was issued. [Reg 41(4)(c)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"the date of the certificate."* | Product doc |
 | BR6 | If a certificate/statement is cancelled, a reason should be added and that reason should be usable in the notification to the producer/CS | Product doc |
-| BR7 | A certificate/statement must be accepted for submission regardless of whether obligation has been met or not (legal requirement confirmed during kick-off sessions) | **Added** — kick-off sessions |
-| BR8 | Obligations are per-material — surplus PRNs for one material cannot substitute for a shortfall in another | **Added** — [Regulation 40](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40) |
-| BR9 | Only PRNs/PERNs count as evidence of meeting recycling obligations ([Regulation 40(2)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)) | **Added** — regulations |
-| BR10 | PRNs/PERNs for packaging waste received in December can be assigned to either the current or following compliance year ([Regulation 40(4)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)) | **Added** — regulations |
-| BR11 | Compliance schemes submit a statement of compliance (Regulation 56) covering all members collectively; individual members do not submit their own certificate | **Added** — regulations |
+| BR7 | A certificate/statement must be accepted for submission regardless of whether obligation has been met or not. [Reg 41(3)(a)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must state whether the producer has complied with its recycling obligations for the relevant year."* (Legal requirement confirmed during kick-off sessions) | **Added** — kick-off sessions |
+| BR8 | Obligations are per-material — recycling targets are set per material in [Schedule 5](https://www.legislation.gov.uk/uksi/2024/1332/schedule/5/made). [Reg 40(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A large producer must comply with the recycling obligations set out in Schedule 5."* | **Added** — regulations |
+| BR9 | Only PRNs/PERNs count as evidence of meeting recycling obligations. [Reg 40(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A large producer may only demonstrate compliance with its recycling obligations through the acquisition of PRNs or PERNs or both."* | **Added** — regulations |
+| BR10 | PRNs/PERNs for packaging waste received in December can be assigned to either the current or following compliance year. [Reg 40(4)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A PRN... issued in respect of packaging waste received for recycling... in the December of a year may be relied on... either in that year or in the following year."* | **Added** — regulations |
+| BR11 | Compliance schemes submit a statement of compliance covering all members collectively. [Reg 56(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made): *"In relation to each year that a compliance scheme is registered, the scheme operator must send a statement to the appropriate agency."* [Reg 43(3)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/43/made): *"The scheme operator must... carry out such of the following obligations that every producer who is a member of the compliance scheme would have had but for membership."* | **Added** — regulations |
 
 ---
 
@@ -161,9 +161,9 @@ The public register must show two dimensions of compliance for each producer/sch
 | Procedural compliance | Whether the producer/scheme submitted a certificate/statement on time |
 | Substantive compliance | Whether the producer/scheme met their recycling obligations |
 
-Specific fields needed (from the product document):
-- Whether the scheme operator has complied with its obligations under Regulation 43(3)
-- Whether the scheme operator has provided a statement of compliance in accordance with Regulation 56
+Specific fields needed (from the product document and [Schedule 14](https://www.legislation.gov.uk/uksi/2024/1332/schedule/14/made)):
+- Whether the scheme operator has complied with its obligations under [Regulation 43(3)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/43/made): *"The scheme operator must... carry out such of the following obligations that every producer who is a member of the compliance scheme would have had but for membership."*
+- Whether the scheme operator has provided a statement of compliance in accordance with [Regulation 56](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made)
 - Submission date and approval date (currently missing from the register)
 
 ---

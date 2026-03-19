@@ -8,12 +8,12 @@ This document summarises the bare minimum a regulator must do to meet their stat
 
 Regulators must be able to receive:
 
-- **Certificates of compliance** from individual producers ([Regulation 41](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made))
-- **Statements of compliance** from compliance schemes ([Regulation 56](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made))
+- **Certificates of compliance** from individual producers — [Regulation 41(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A producer who has recycling obligations for a relevant year must submit... a certificate of compliance to the appropriate agency as evidence of whether the producer has complied with those obligations."*
+- **Statements of compliance** from compliance schemes — [Regulation 56(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made): *"In relation to each year that a compliance scheme is registered, the scheme operator must send a statement to the appropriate agency."*
 
-The submission deadline is **31 January** each year, certifying the preceding compliance year's obligations. For example, 2025 obligations must be certified by 31 January 2026.
+The submission deadline is **31 January** each year — [Regulation 41(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must be submitted on or before 31st January in the year immediately following the relevant year."*
 
-Submissions **must be accepted even if obligations are not met**. The regulations require producers and schemes to submit regardless of whether they achieved substantive compliance. Failure to submit is itself a separate offence.
+Submissions **must be accepted even if obligations are not met**. The certificate must state compliance status either way — [Regulation 41(3)(a)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must state whether the producer has complied with its recycling obligations for the relevant year."* Failure to submit is itself a separate offence.
 
 ---
 
@@ -21,9 +21,12 @@ Submissions **must be accepted even if obligations are not met**. The regulation
 
 Each certificate or statement displayed to the regulator must include, at minimum:
 
-- **Name of the producer or compliance scheme** to which the certificate relates
-- **Name of the approved person** who verified and signed the document ([Regulation 41(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made))
-- **Date on which the certificate was issued**
+Each requirement comes from [Regulation 41(3)–(4)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made):
+
+- **Name of the producer or compliance scheme** — *"A certificate of compliance must also contain... (a) the name of the producer to which the certificate relates"*
+- **Name of the approved person** — *"(b) the name of the approved person verifying the certificate"*
+- **Date on which the certificate was issued** — *"(c) the date of the certificate"*
+- **Signed by an approved person** — [Regulation 41(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must... be signed by an approved person of the producer to verify that statement."*
 
 Only an approved person may submit the certificate. Other users within the organisation cannot submit on their behalf.
 
@@ -69,9 +72,10 @@ This makes both procedural compliance (submission status) and substantive compli
 
 Not submitting a certificate or statement is legally non-compliant and can trigger enforcement action. Under the 2024 regulations:
 
-- Enforcement follows a **civil sanctions** model as a first step, before escalation to criminal prosecution ([Part 10 — Enforcement](https://www.legislation.gov.uk/uksi/2024/1332/part/10/made))
+- Non-submission is a criminal offence — [Regulation 115(3)(c)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/115/made): *"It is an offence for a producer... to fail to furnish a certificate of compliance as required."*
+- Enforcement follows a **civil sanctions** model as a first step — [Regulation 121(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/121/made): *"Where an enforcement agency... is satisfied on the balance of probabilities that a person has contravened a requirement or prohibition... the enforcement agency may impose on that person (i) a fixed monetary penalty... (ii) a variable monetary penalty... (iii) a compliance notice... or (b) accept an enforcement undertaking."*
+- Criminal penalties — [Regulation 119](https://www.legislation.gov.uk/uksi/2024/1332/regulation/119/made): *"An offence under any of regulations 115 to 118 is punishable (a) on conviction on indictment, by a fine; or (b) on summary conviction... by a fine."*
 - The [monitoring plan](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024) sets out how regulators track and pursue non-compliance
-- Estimated fines for non-submission range from £2,000 to £5,000, though enforcement policy is still being finalised
 
 In practice, enforcement has historically focused on unmet obligations (the financial element) rather than non-submission of the certificate alone. However, the certificate remains a statutory requirement and non-submission is a prosecutable offence.
 
@@ -85,17 +89,17 @@ A common question is whether regulators need to independently verify that each P
 
 When reviewing a certificate, the regulator performs a **numerical comparison**: do the PRNs and PERNs acquired by the producer match the calculated obligation per material? This is a quantitative check — tonnes acquired versus tonnes required — not a validity audit of each individual note.
 
-The regulations ([Regulation 41](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made)) require the producer to submit a certificate stating whether they have met their obligations. The review methodology is left to the appropriate agency. The [EA monitoring plan](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024) describes an "intelligence-led, risk-based approach" — not every certificate receives the same level of scrutiny. Higher-risk producers (larger obligations, history of issues, data anomalies) receive deeper review. But this is operational policy, not a statutory requirement on the CoC process itself.
+The regulations require the producer to submit a certificate stating whether they have met their obligations — [Regulation 41(3)(a)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must state whether the producer has complied with its recycling obligations for the relevant year."* The review methodology is left to the appropriate agency. The [EA monitoring plan](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024) describes an "intelligence-led, risk-based approach" — not every certificate receives the same level of scrutiny. Higher-risk producers (larger obligations, history of issues, data anomalies) receive deeper review. But this is operational policy, not a statutory requirement on the CoC process itself.
 
 ### PRN validity is guaranteed by the accreditation system
 
 The regulations place the burden of PRN integrity on the **reprocessor and exporter accreditation regime** ([Regulations 92–100](https://www.legislation.gov.uk/uksi/2024/1332/regulation/92/made)), which operates separately from the CoC process:
 
-- **Only accredited reprocessors and exporters can issue PRNs and PERNs** — issuing without accreditation is an offence ([Regulation 92](https://www.legislation.gov.uk/uksi/2024/1332/regulation/92/made))
-- **Accreditation requires a sampling and inspection plan** ([Regulation 96](https://www.legislation.gov.uk/uksi/2024/1332/regulation/96/made)) demonstrating that evidence is only issued on eligible packaging waste
+- **Only accredited reprocessors and exporters can issue PRNs and PERNs** — [Regulation 92(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/92/made): *"A person must not, on or after 1st January 2026, issue a PRN unless... at the time the packaging waste is received at that reprocessing site, [they are] accredited in accordance with this Chapter."*
+- **Accreditation requires a sampling and inspection plan** — [Regulation 96](https://www.legislation.gov.uk/uksi/2024/1332/regulation/96/made) sets out application requirements demonstrating that evidence is only issued on eligible packaging waste
 - **Accreditation can be suspended or cancelled** for overissuing evidence, issuing on ineligible material, or failing to comply with sampling and inspection requirements ([GOV.UK reprocessor and exporter guidance](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024))
 - **Incorrectly issued PRNs must be cancelled** — if an operator, consultant, or regulator identifies PRNs or PERNs not correctly issued, they must be cancelled or discounted
-- **PRNs are year-matched** ([Regulation 40(3)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made)) — a PRN can only be used for the year the waste was received for recycling, with a December crossover exception allowing notes issued in December to count for that year or the following year
+- **PRNs are year-matched** — [Regulation 40(3)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A PRN or PERN... may only be used to demonstrate compliance with a large producer's recycling obligations for the year in which the packaging waste is received for recycling."* December exception — [Regulation 40(4)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A PRN... issued in respect of packaging waste received for recycling... in the December of a year may be relied on... to demonstrate compliance... either in that year or in the following year."*
 
 ### What this means in practice
 
