@@ -1,86 +1,122 @@
 # CoC - Requirements
 
-Functional requirements, data needs, and system constraints for the CoC feature. Derived from the [product document](/docs/folder/certificates-of-compliance/atos_product_doc) ([Confluence source](https://eaflood.atlassian.net/wiki/spaces/MWR/pages/5215617073/Certificates+and+Statements+of+Compliance+-+Regulator+Workflow)), kick-off sessions (September 2025), and the [process map](COC_PROCESS_MAP).
+Requirements, scope, and detailed specifications for the CoC feature. Derived from the [product document](/docs/folder/certificates-of-compliance/atos_product_doc) ([Confluence source](https://eaflood.atlassian.net/wiki/spaces/MWR/pages/5215617073/Certificates+and+Statements+of+Compliance+-+Regulator+Workflow)), kick-off sessions (September 2025), and the [process map](COC_PROCESS_MAP).
 
-Related documents: [Research findings](COC_RESEARCH_FINDINGS), [Prototyping brief](COC_PROTOTYPING_BRIEF), [Regulatory reference](COC_OVERVIEW).
+Related documents: [Research findings](COC_RESEARCH_FINDINGS), [Prototyping brief](COC_PROTOTYPING_BRIEF), [Regulatory reference](COC_OVERVIEW), [Minimum regulatory requirements](COC_MINIMUM_REGULATORY_REQUIREMENTS).
 
 ---
 
 ## Contents
 
 - [Requirements](#requirements)
+- [Scope](#scope)
 - [Certificate actions](#certificate-actions)
 - [Data requirements](#data-requirements)
-- [System constraints](#system-constraints)
-- [Notifications](#notifications)
+- [Notifications and reporting](#notifications-and-reporting)
 - [Late submissions](#late-submissions)
-- [Scope](#scope)
+- [System constraints](#system-constraints)
 
 ---
 
 ## Requirements
 
-Consolidated from the [product document](/docs/folder/certificates-of-compliance/atos_product_doc), business rules from kick-off sessions, and the [2024 Regulations](https://www.legislation.gov.uk/uksi/2024/1332/contents/made). Each requirement is stated once. Regulation quotes are included where they clarify the obligation.
+Consolidated from the [product document](/docs/folder/certificates-of-compliance/atos_product_doc), kick-off sessions, and the [2024 Regulations](https://www.legislation.gov.uk/uksi/2024/1332/contents/made). Each requirement is stated once. See also [minimum regulatory requirements](COC_MINIMUM_REGULATORY_REQUIREMENTS) for the full regulatory analysis.
 
-### Receiving certificates and statements
+### Statutory — from the regulations
 
-| # | Requirement | Regulation |
-|---|---|---|
-| R1 | Regulators must be able to receive certificates of compliance from individual producers | [Reg 41(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A producer... must submit... a certificate of compliance to the appropriate agency"* |
-| R2 | Regulators must be able to receive statements of compliance from compliance schemes, covering all members collectively | [Reg 56(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made): *"The scheme operator must send a statement to the appropriate agency."* [Reg 43(3)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/43/made): *"The scheme operator must... carry out such of the following obligations that every producer who is a member of the compliance scheme would have had but for membership."* |
-| R3 | Certificates must be submitted by 31 January every year, for the preceding year's obligations | [Reg 41(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must be submitted on or before 31st January in the year immediately following the relevant year."* |
-| R4 | Certificates must be signed by an approved person | [Reg 41(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must... be signed by an approved person of the producer to verify that statement."* |
-| R5 | Certificates must be accepted regardless of whether obligations have been met or not — the certificate states the compliance position either way | [Reg 41(3)(a)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must state whether the producer has complied with its recycling obligations for the relevant year."* |
-
-### Certificate content
+These are non-negotiable. They come directly from the [Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024](https://www.legislation.gov.uk/uksi/2024/1332/contents/made).
 
 | # | Requirement | Regulation |
 |---|---|---|
-| R6 | The certificate must include the name of the producer or compliance scheme | [Reg 41(4)(a)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made) |
-| R7 | The certificate must include the name of the approved person | [Reg 41(4)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made) |
-| R8 | The certificate must include the date it was issued | [Reg 41(4)(c)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made) |
+| R1 | **Receive certificates of compliance from individual producers.** [Reg 41(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A producer... must submit... a certificate of compliance to the appropriate agency"* | [Reg 41](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made) |
+| R2 | **Receive statements of compliance from compliance schemes, covering all members collectively.** [Reg 56(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made): *"The scheme operator must send a statement to the appropriate agency."* | [Reg 56](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made), [Reg 43(3)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/43/made) |
+| R3 | **Certificates must be submitted by 31 January each year, for the preceding year's obligations.** [Reg 41(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must be submitted on or before 31st January in the year immediately following the relevant year."* | [Reg 41(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made) |
+| R4 | **Certificates must be signed by an approved person.** [Reg 41(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must... be signed by an approved person of the producer to verify that statement."* | [Reg 41(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made) |
+| R5 | **Accept certificates regardless of whether obligations have been met or not.** [Reg 41(3)(a)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must state whether the producer has complied with its recycling obligations for the relevant year."* | [Reg 41(3)(a)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made) |
+| R6 | **Display producer/scheme name, approved person name, contact details, and certificate date.** [Reg 41(4)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must also contain (a) the name of the producer... (b) the name of the approved person... (c) the date of the certificate"* | [Reg 41(4)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made) |
+| R7 | **Show obligation met/not met status per material.** [Reg 40(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A large producer must comply with the recycling obligations set out in Schedule 5."* | [Reg 40(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made), [Schedule 5](https://www.legislation.gov.uk/uksi/2024/1332/schedule/5/made) |
+| R8 | **Show PRN/PERN evidence against obligation per material — only PRNs/PERNs count.** [Reg 40(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A large producer may only demonstrate compliance... through the acquisition of PRNs or PERNs or both."* | [Reg 40(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made) |
+| R9 | **PRNs/PERNs acquired in December can count towards the current or following compliance year's obligations.** [Reg 40(4)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A PRN... issued in respect of packaging waste received for recycling... in the December of a year may be relied on... either in that year or in the following year."* | [Reg 40(4)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made) |
+| R10 | **Public register must show procedural compliance (submitted on time).** [Schedule 14, para 3d](https://www.legislation.gov.uk/uksi/2024/1332/schedule/14/made) | [Schedule 14](https://www.legislation.gov.uk/uksi/2024/1332/schedule/14/made) |
+| R11 | **Public register must show substantive compliance (obligations met).** [Schedule 14, para 4b(ii)](https://www.legislation.gov.uk/uksi/2024/1332/schedule/14/made) | [Schedule 14](https://www.legislation.gov.uk/uksi/2024/1332/schedule/14/made) |
 
-### Obligation and evidence
+### Operational — from the product document, research, and kick-off sessions
 
-| # | Requirement | Regulation |
-|---|---|---|
-| R9 | Obligations are per-material — recycling targets are set per material | [Reg 40(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made), [Schedule 5](https://www.legislation.gov.uk/uksi/2024/1332/schedule/5/made) |
-| R10 | Only PRNs and PERNs count as evidence of meeting recycling obligations | [Reg 40(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A large producer may only demonstrate compliance with its recycling obligations through the acquisition of PRNs or PERNs or both."* |
-| R11 | PRNs/PERNs for packaging waste received in December can be assigned to either the current or following compliance year | [Reg 40(4)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made) |
-
-### Regulator actions
-
-| # | Requirement | Source |
-|---|---|---|
-| R12 | Regulators must be able to accept, cancel, or query a certificate (see [certificate actions](#certificate-actions)) | [Product doc](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators), [process map](COC_PROCESS_MAP) |
-| R13 | Cancellation must include a reason, which is communicated to the producer or scheme | [Product doc](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators) |
-| R14 | Regulators must be able to verify the approved person is a valid signatory (Companies House check) | UR, [process map](COC_PROCESS_MAP) |
-
-### Portfolio and reporting
+These are needed to deliver a usable service. Not individually mandated by regulation but derived from user research, the [product document](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators), kick-off sessions, and the [process map](COC_PROCESS_MAP).
 
 | # | Requirement | Source |
 |---|---|---|
-| R15 | Regulators must be able to view all organisations and their submission status for a compliance year | [Product doc](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators), UR |
-| R16 | Regulators must be able to filter and sort by submission status, obligation status, and registration type | [Product doc](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators) |
-| R17 | Regulators must be able to identify non-submissions after the 31 January deadline | [Product doc](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators), [process map](COC_PROCESS_MAP) |
-| R18 | Regulators must be able to extract CoC data for chasing, reporting, and audit (in-system, Power BI, or both — solution not decided) | [Product doc](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators), kick-off sessions |
-| R25 | Regulators must be able to monitor obligation progress throughout the year (pre-submission) to chase producers before the 31 January deadline | [Product doc](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators), UR |
+| R12 | Regulators can accept, cancel, or query a certificate (see [certificate actions](#certificate-actions)) | Product doc, process map |
+| R13 | Cancellation must include a reason, communicated to the producer or scheme | Product doc |
+| R14 | Verify approved person is a valid signatory (Companies House check) | UR, process map |
+| R15 | View all organisations and their submission status for a compliance year | Product doc, UR |
+| R16 | Filter and sort by submission status, obligation status, and registration type | Product doc |
+| R17 | Identify non-submissions after the 31 January deadline | Product doc, process map |
+| R18 | Monitor obligation progress throughout the year to chase producers before deadline | Product doc, UR |
+| R19 | Extract CoC data for chasing, reporting, and audit | Product doc, kick-off sessions |
+| R20 | Public register must include submission date and approval date | Kick-off sessions |
+| R21 | Audit trail for all decisions | Product doc |
+| R22 | Notify producers of acceptance, cancellation (with reason), or query | Product doc |
+| R23 | Accept late submissions with a "Late" indicator (see [late submissions](#late-submissions)) | Process map, risk analysis |
+| R24 | Allocate certificate submissions to caseworkers within RPD | UR, kick-off sessions |
+| R25 | Send periodic reminders to producers/schemes to comply with obligations before the 31 January deadline | UR, kick-off sessions |
 
-### Public register
+---
 
-| # | Requirement | Source |
-|---|---|---|
-| R19 | The public register must show whether the producer/scheme submitted a certificate on time (procedural compliance) | [Schedule 14, para 3d and 4b(ii)](https://www.legislation.gov.uk/uksi/2024/1332/schedule/14/made) |
-| R20 | The public register must show whether the producer/scheme met their recycling obligations (substantive compliance) | [Schedule 14](https://www.legislation.gov.uk/uksi/2024/1332/schedule/14/made), [Reg 43(3)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/43/made), [Reg 56](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made) |
-| R21 | The public register must include submission date and approval date (currently missing) | Kick-off sessions |
+## Scope
 
-### Audit and notifications
+How the requirements map to delivery priorities.
 
-| # | Requirement | Source |
-|---|---|---|
-| R22 | All decisions must have an audit trail — enforcement depends on defensible records | [Product doc](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators) |
-| R23 | Producers must be notified of acceptance, cancellation (with reason), or query (see [notifications](#notifications)) | [Product doc](https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6470632945/Product+Definition+Scope+Certificates+and+Statements+of+Compliance+Regulators) |
-| R24 | Late submissions should be accepted with a "Late" indicator (see [late submissions](#late-submissions)) | [Process map](COC_PROCESS_MAP), risk analysis |
+### Must have — statutory
+
+Without these, regulators cannot fulfil their legal obligations under the [2024 Regulations](https://www.legislation.gov.uk/uksi/2024/1332/contents/made).
+
+| Feature | Requirements |
+|---|---|
+| Receive certificates from producers and statements from schemes | R1, R2 |
+| Enforce 31 January submission deadline and approved person requirement | R3, R4 |
+| Display certificate content: producer name, approved person, contact details, date | R6 |
+| Show obligation met/not met status with PRN/PERN evidence per material | R7, R8, R9 |
+| Accept certificates regardless of met/not met status | R5 |
+| Publish compliance status to public register | R10, R11, R20 |
+
+### Should have — operational
+
+Not individually mandated by regulation but necessary for regulators to do their jobs effectively.
+
+| Feature | Requirements |
+|---|---|
+| Portfolio view of all organisations for a compliance year | R15 |
+| Accept, cancel, and query actions on certificates (see [certificate actions](#certificate-actions)) | R12 |
+| Cancel with reason and resubmission route | R13 |
+| Filter and sort by submission status, obligation status, registration type | R16 |
+| Non-submission identification after 31 January | R17 |
+| Late submission acceptance with "Late" indicator (see [late submissions](#late-submissions)) | R23 |
+| Approved person verification (Companies House check) | R14 |
+| Obligation progress monitoring throughout the year (pre-submission) | R18 |
+| Reporting and data extraction | R19 |
+| Notifications to producers on acceptance, cancellation, or query | R22 |
+| Allocate submissions to caseworkers within RPD | R24 |
+| Periodic reminders to producers/schemes before deadline | R25 |
+| Audit trail for all decisions | R21 |
+
+### Nice to have — enhancements
+
+| Feature | Rationale |
+|---|---|
+| Automatic acceptance when all material obligations are met | NRW recommended this. Reduces manual work during the review spike. Needs criteria for when to override auto-accept |
+| Compliance history and year rollover | Access to previous years' certificate outcomes for risk context, with archived views per compliance year |
+| Compliance scheme member-level obligation breakdown | Open question: can regulators drill into per-member data? Depends on whether member-level data is available |
+| Re-submission history with version indicators | Shows when packaging data was re-submitted and how obligation figures changed. Addresses a pain point (RPD overwrites data without audit trail) |
+
+### Out of scope
+
+| Feature | Reason |
+|---|---|
+| Producer/CS submission journey | Separate workstream — this prototype covers the regulator side only |
+| Enforcement workflow detail | Enforcement policy under the new civil sanctions model is still in development |
+| PRN validity auditing | Controlled upstream by the reprocessor/exporter accreditation regime ([Reg 92–100](https://www.legislation.gov.uk/uksi/2024/1332/regulation/92/made)). Not a CoC review responsibility |
+| Public register UI | Public-facing output — this prototype focuses on the regulator-facing tool |
 
 ---
 
@@ -113,7 +149,7 @@ The product document defined accept, reject, and cancel. Based on research findi
 - Common reasons: packaging data has changed and needs correcting, or the producer has time to purchase remaining PRNs before the deadline
 - Must include a reason, which is communicated to the producer or scheme (R13)
 - Cancellation reopens the submission, allowing the producer or scheme to resubmit
-- Trigger notification to producer/scheme with cancellation reason (R23)
+- Trigger notification to producer/scheme with cancellation reason (R22)
 
 **Terminology note:** Research found NRW preferred "cancel" over "reject" for being "less final." Cancel better describes the action — the submission is returned for correction, not permanently refused. A certificate can always be resubmitted after cancellation.
 
@@ -151,20 +187,9 @@ What regulators need to see across all organisations for a compliance year.
 
 ---
 
-## System constraints
+## Notifications and reporting
 
-From the kick-off sessions:
-
-| Constraint | Detail |
-|---|---|
-| Availability date | System must be available by **1 December** — regulators begin chasing from December |
-| Year rollover | Each compliance year needs its own view. Previous years must be archived or accessible |
-| No push notifications | RPD currently has no push notification capability. Regulators rely on manual contact |
-| Submission lock | System should prevent reopening submissions after 31 January 23:59 (agreed in principle) |
-
----
-
-## Notifications
+### Notifications
 
 | Trigger | Recipient | Content |
 |---|---|---|
@@ -231,56 +256,13 @@ The system should accept late submissions with a clear "Late" indicator. The sub
 
 ---
 
-## Scope
+## System constraints
 
-How the requirements above map to delivery priorities. Requirements are referenced by ID — see the [requirements](#requirements) section for detail.
+From the kick-off sessions:
 
-### Must have — statutory
-
-Features required to meet the [2024 Regulations](https://www.legislation.gov.uk/uksi/2024/1332/contents/made). Without these, regulators cannot fulfil their legal obligations.
-
-| Feature | Requirements |
+| Constraint | Detail |
 |---|---|
-| Receive certificates from producers and statements from schemes | R1, R2 |
-| Display certificate content: producer name, approved person, date | R6, R7, R8 |
-| Show obligation met/not met status with PRN/PERN evidence per material | R5, R9, R10 |
-| Accept certificates regardless of met/not met status | R5 |
-| Publish compliance status to public register | R19, R20, R21 |
-
-### Should have — operational
-
-Features needed to deliver a usable service. Not individually mandated by regulation but necessary for regulators to do their jobs effectively.
-
-| Feature | Requirements |
-|---|---|
-| Portfolio view of all organisations for a compliance year | R15 |
-| Accept, cancel, and query actions on certificates | R12 |
-| Cancel with reason and resubmission route | R13 |
-| Filter and sort by submission status, obligation status, registration type | R16 |
-| Non-submission identification after 31 January | R17 |
-| Late submission acceptance with "Late" indicator | R24 |
-| Approved person verification (Companies House check) | R14 |
-| Reporting and data extraction | R18 |
-| Notifications to producers on acceptance, cancellation, or query | R23 |
-| Audit trail for all decisions | R22 |
-| Obligation progress monitoring throughout the year (pre-submission) | R25 |
-
-### Nice to have — enhancements
-
-Features that would improve the service but are not essential for launch.
-
-| Feature | Rationale |
-|---|---|
-| Automatic acceptance when all material obligations are met | NRW recommended this. Reduces manual work during the review spike. Needs criteria for when to override auto-accept |
-| Compliance history and year rollover | Access to previous years' certificate outcomes for risk context, with archived views per compliance year |
-| Compliance scheme member-level obligation breakdown | Open question: can regulators drill into per-member data? Depends on whether member-level data is available |
-| Re-submission history with version indicators | Shows when packaging data was re-submitted and how obligation figures changed. Addresses a pain point (RPD overwrites data without audit trail) |
-
-### Out of scope
-
-| Feature | Reason |
-|---|---|
-| Producer/CS submission journey | Separate workstream — this prototype covers the regulator side only |
-| Enforcement workflow detail | Enforcement policy under the new civil sanctions model is still in development |
-| PRN validity auditing | Controlled upstream by the reprocessor/exporter accreditation regime ([Reg 92–100](https://www.legislation.gov.uk/uksi/2024/1332/regulation/92/made)). Not a CoC review responsibility |
-| Public register UI | Public-facing output — this prototype focuses on the regulator-facing tool |
+| Availability date | System must be available by **1 December** — regulators begin chasing from December |
+| Year rollover | Each compliance year needs its own view. Previous years must be archived or accessible |
+| No push notifications | RPD currently has no push notification capability. Regulators rely on manual contact |
+| Submission lock | System should prevent reopening submissions after 31 January 23:59 (agreed in principle) |
