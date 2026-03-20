@@ -5,7 +5,7 @@ milestone_name: Certificate of Compliance
 status: completed
 stopped_at: Milestone v2.0 archived
 last_updated: "2026-03-19"
-last_activity: 2026-03-19 — Milestone v2.0 archived
+last_activity: 2026-03-20 - Completed quick task 260320-irb: Remove query concept from v3 CoC
 progress:
   total_phases: 7
   completed_phases: 7
@@ -99,6 +99,12 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 ### Blockers/Concerns
 
 None
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 260320-irb | Remove query concept from v3 CoC - tags, email workflow, activity log, action pages | 2026-03-20 | 5e60d35 | [260320-irb-remove-query-concept-from-v3-coc-tags-em](./quick/260320-irb-remove-query-concept-from-v3-coc-tags-em/) |
 
 ## Session Continuity
 
