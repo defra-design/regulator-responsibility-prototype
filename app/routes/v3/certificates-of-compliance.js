@@ -46,8 +46,7 @@ function buildSeedActivityLog () {
     ],
     '667788': [
       { date: '2 December 2026', user: 'Priya Patel', type: 'Note', subject: 'Aluminium PRN evidence', note: 'Spoke with compliance manager. They are gathering PRN evidence for aluminium shortfall.' },
-      { date: '10 January 2027', user: 'Priya Patel', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding your certificate of compliance', note: 'Requested clarification on steel PRN acquisition timeline.' },
-      { date: '25 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Aluminium shortfall ongoing', note: 'Aluminium obligation still showing shortfall of 12 tonnes. Awaiting producer response to query.' }
+      { date: '25 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Aluminium shortfall ongoing', note: 'Aluminium obligation still showing shortfall of 12 tonnes.' }
     ],
     '112233': [
       { date: '15 November 2026', user: 'James Walker', type: 'Email', emailTemplate: 'Guidance', subject: 'Your recycling obligation requirements under EPR', note: 'Sent guidance on PRN acquisition requirements for 2026 compliance year.' },
@@ -64,17 +63,14 @@ function buildSeedActivityLog () {
       { date: '28 February 2027', user: 'Priya Patel', type: 'Note', subject: 'Evidence request', note: 'Requested evidence of additional PRN acquisitions claimed by producer.' }
     ],
     '424344': [
-      { date: '12 January 2027', user: 'James Walker', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding plastic obligation shortfall', note: 'Queried plastic PRN shortfall of 45 tonnes. Requested evidence of pending acquisitions.' },
-      { date: '20 January 2027', user: 'James Walker', type: 'Queried', note: 'Plastic obligation not met. Producer has not responded to query about PRN shortfall.', queriedMaterials: ['plastic'], queriedMaterialLabels: 'Plastic' }
+      { date: '12 January 2027', user: 'James Walker', type: 'Note', subject: 'Plastic obligation shortfall', note: 'Plastic PRN shortfall of 45 tonnes. Requested evidence of pending acquisitions.' }
     ],
     '600004': [
-      { date: '8 January 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'Obligation shortfall discussion', note: 'Called to discuss glass and paper obligation shortfalls. Producer expects additional PRNs by end of month.' },
-      { date: '25 January 2027', user: 'Sarah Sheridan', type: 'Queried', note: 'Glass and paper obligations not met. Certificate queried pending evidence of PRN acquisitions.', queriedMaterials: ['glass', 'paper'], queriedMaterialLabels: 'Glass, Paper / Card' }
+      { date: '8 January 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'Obligation shortfall discussion', note: 'Called to discuss glass and paper obligation shortfalls. Producer expects additional PRNs by end of month.' }
     ],
     '727374': [
       { date: '8 January 2027', user: 'Priya Patel', type: 'Email', emailTemplate: 'Guidance', subject: 'PRN acquisition requirements for 2026 compliance year', note: 'Sent guidance on aluminium PRN acquisition requirements and approved reprocessor list. Producer had not previously acquired PRNs for aluminium.' },
-      { date: '15 January 2027', user: 'Priya Patel', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding aluminium obligation shortfall', note: 'Queried aluminium PRN shortfall. Requested update on acquisition plans.' },
-      { date: '2 February 2027', user: 'Priya Patel', type: 'Queried', note: 'Aluminium obligation not met. Producer provided partial evidence but shortfall remains.', queriedMaterials: ['aluminium'], queriedMaterialLabels: 'Aluminium' }
+      { date: '2 February 2027', user: 'Priya Patel', type: 'Note', subject: 'Aluminium shortfall ongoing', note: 'Aluminium obligation not met. Producer provided partial evidence but shortfall remains.' }
     ],
     '123456': [
       { date: '20 December 2026', user: 'James Walker', type: 'Note', subject: 'Annual review preparation', note: 'Scheme has good track record. All member data submitted on time. No concerns anticipated for 2026 compliance year.' },
@@ -150,8 +146,7 @@ function buildSeedActivityLog () {
     ],
     '606162': [
       { date: '10 December 2026', user: 'James Walker', type: 'Email', emailTemplate: 'Guidance', subject: 'PRN requirements for food packaging producers', note: 'Sent tailored guidance on PRN requirements for food packaging materials including paper and plastic.' },
-      { date: '20 January 2027', user: 'James Walker', type: 'Note', subject: 'Obligation shortfall identified', note: 'Producer has significant shortfalls in paper and glass. May need support identifying approved reprocessors.' },
-      { date: '5 February 2027', user: 'James Walker', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding obligation shortfalls', note: 'Queried the paper and glass shortfalls. Asked for evidence of any pending PRN acquisitions.' }
+      { date: '20 January 2027', user: 'James Walker', type: 'Note', subject: 'Obligation shortfall identified', note: 'Producer has significant shortfalls in paper and glass. May need support identifying approved reprocessors.' }
     ],
     '700001': [
       { date: '14 January 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'Large scheme — routine check', note: 'Major compliance scheme. All member reporting on track. No concerns for 2026 compliance year.' }
@@ -166,8 +161,7 @@ function buildSeedActivityLog () {
       { date: '18 January 2027', user: 'Sarah Sheridan', type: 'Note', subject: 'Dairy cooperative review', note: 'Certificate submitted with all obligations met. Cooperative structure confirmed — director signed on behalf of members.' }
     ],
     '700005': [
-      { date: '11 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Signer not on CH', note: 'Angela Frost signed as Chief Executive but not listed on Companies House. Flagged for review — may need to confirm appointment.' },
-      { date: '25 January 2027', user: 'Priya Patel', type: 'Email', emailTemplate: 'Query', subject: 'Query regarding certificate signatory', note: 'Requested confirmation of Angela Frost\'s appointment as Chief Executive. Not currently listed on Companies House officer register.' }
+      { date: '11 January 2027', user: 'Priya Patel', type: 'Note', subject: 'Signer not on CH', note: 'Angela Frost signed as Chief Executive but not listed on Companies House. Flagged for review — may need to confirm appointment.' }
     ],
     '700006': [
       { date: '25 January 2027', user: 'James Walker', type: 'Note', subject: 'Biotech packaging review', note: 'Specialist packaging producer. All obligations met. Dr Okonkwo verified as director on Companies House.' }
@@ -318,10 +312,6 @@ function getEmailTemplateContent (template, cert, currentUser) {
       subject: 'Reminder: Certificate of compliance deadline',
       body: 'Dear ' + cert.orgName + ',\n\nThis is a reminder that your certificate of compliance for the ' + complianceYear + ' compliance year is due by 31 January ' + (complianceYear + 1) + '.\n\nPlease submit your certificate as soon as possible to avoid enforcement action.\n\nIf you have already submitted, please disregard this message.\n\nRegards,\n' + userName
     },
-    'query': {
-      subject: 'Query regarding your certificate of compliance',
-      body: 'Dear ' + cert.orgName + ',\n\nFollowing our review of your certificate of compliance for the ' + complianceYear + ' compliance year, we require further information.\n\n[Specify the information required]\n\nPlease respond within 10 working days.\n\nRegards,\n' + userName
-    },
     'warning': {
       subject: 'Warning: Non-compliance with recycling obligations',
       body: 'Dear ' + cert.orgName + ',\n\nWe are writing to inform you that your organisation has not met its recycling obligations for the ' + complianceYear + ' compliance year.\n\n[Specify the shortfall and required action]\n\nFailure to comply may result in enforcement action under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024.\n\nRegards,\n' + userName
@@ -396,7 +386,7 @@ function registerCocRoutes (router) {
     // Summary counts (before filtering)
     var notSubmittedCount = allData.filter(c => c.submissionStatus === 'Not submitted').length
     var pendingCount = allData.filter(c => c.reviewStatus === 'Pending' && c.submissionStatus !== 'Not submitted').length
-    var completedCount = allData.filter(c => c.reviewStatus === 'Approved' || c.reviewStatus === 'Queried' || c.reviewStatus === 'Cancelled').length
+    var completedCount = allData.filter(c => c.reviewStatus === 'Approved' || c.reviewStatus === 'Cancelled').length
 
     // Check for assignment success banner
     var justAssigned = req.session.data['coc-just-assigned']
@@ -550,7 +540,7 @@ function registerCocRoutes (router) {
       } else if (segment === 'submitted-late') {
         req.session.data['coc-submission-status'] = 'Late'
       } else if (segment === 'completed') {
-        req.session.data['coc-review-status'] = ['Approved', 'Queried', 'Cancelled']
+        req.session.data['coc-review-status'] = ['Approved', 'Cancelled']
       }
       // 'all' leaves both unset — shows everything
 
@@ -588,7 +578,7 @@ function registerCocRoutes (router) {
       } else if (segment === 'not-yet-submitted') {
         req.session.data['coc-submission-status'] = 'Not submitted'
       } else if (segment === 'completed') {
-        req.session.data['coc-review-status'] = ['Approved', 'Queried', 'Cancelled']
+        req.session.data['coc-review-status'] = ['Approved', 'Cancelled']
       }
 
       var context = buildListPageContext(req, '/' + version + minimalFiltersPath)
@@ -652,7 +642,7 @@ function registerCocRoutes (router) {
       // Build full combined data (no pagination, no filters)
       var allData = getAllCertificates(allCerts, sessionOverrides, scenarioActive)
 
-      // Seed activity log if not yet initialised (before allocations so queried check works)
+      // Seed activity log if not yet initialised
       if (req.session.data['coc-activity-log'] === undefined) {
         req.session.data['coc-activity-log'] = buildSeedActivityLog()
       }
@@ -666,15 +656,6 @@ function registerCocRoutes (router) {
           allocations[submittedCerts[si].orgId] = regulators[si % 3].id
         }
 
-        // Ensure previously queried orgs are always assigned
-        var seedLog = req.session.data['coc-activity-log'] || {}
-        Object.keys(seedLog).forEach(function (orgId) {
-          var wasQueried = seedLog[orgId].some(function (e) { return e.type === 'Queried' })
-          if (wasQueried && !allocations[orgId]) {
-            allocations[orgId] = regulators[Object.keys(allocations).length % 3].id
-          }
-        })
-
         req.session.data['v3-coc-allocations'] = allocations
       }
 
@@ -686,14 +667,6 @@ function registerCocRoutes (router) {
           assignedTo: regId ? (regMap[regId] || null) : null,
           assignedToId: regId || null
         })
-      })
-
-      // Enrich with previously-queried flag from activity log
-      var activityLog = req.session.data['coc-activity-log'] || {}
-      allData = allData.map(function (cert) {
-        var log = activityLog[cert.orgId] || []
-        var wasQueried = log.some(function (entry) { return entry.type === 'Queried' })
-        return Object.assign({}, cert, { previouslyQueried: wasQueried })
       })
 
       // Search filter (applied before tab filter so counts reflect search)
@@ -717,7 +690,7 @@ function registerCocRoutes (router) {
         return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late'
       }).length
       var completedCount = searchedData.filter(function (c) {
-        return c.reviewStatus === 'Approved' || c.reviewStatus === 'Queried' || c.reviewStatus === 'Cancelled'
+        return c.reviewStatus === 'Approved' || c.reviewStatus === 'Cancelled'
       }).length
 
       // Filter data for the active tab
@@ -733,7 +706,7 @@ function registerCocRoutes (router) {
         })
       } else if (activeTab === 'completed') {
         filteredData = searchedData.filter(function (c) {
-          return c.reviewStatus === 'Approved' || c.reviewStatus === 'Queried' || c.reviewStatus === 'Cancelled'
+          return c.reviewStatus === 'Approved' || c.reviewStatus === 'Cancelled'
         })
       } else {
         filteredData = searchedData.filter(function (c) {
@@ -968,7 +941,6 @@ function registerCocRoutes (router) {
 
       // Session flag checks for banners
       var showApprovalBanner = req.session.data['coc-just-approved'] === orgId
-      var showQueryBanner = req.session.data['coc-just-queried'] === orgId
       var showCancelBanner = req.session.data['coc-just-cancelled'] === orgId
       var showContactBanner = req.session.data['coc-just-contacted'] === orgId
 
@@ -980,7 +952,6 @@ function registerCocRoutes (router) {
 
       if (showContactBanner) delete req.session.data['coc-just-contacted']
       if (showApprovalBanner) delete req.session.data['coc-just-approved']
-      if (showQueryBanner) delete req.session.data['coc-just-queried']
       if (showCancelBanner) delete req.session.data['coc-just-cancelled']
 
       res.render(detailTemplatePath, {
@@ -994,7 +965,6 @@ function registerCocRoutes (router) {
         signerDiffers: signerDiffers,
         showCompanyWarning: false,
         showApprovalBanner: showApprovalBanner,
-        showQueryBanner: showQueryBanner,
         showCancelBanner: showCancelBanner,
         showContactBanner: showContactBanner,
         showNoteBanner: showNoteBanner,
@@ -1057,75 +1027,6 @@ function registerCocRoutes (router) {
       user: (currentUser && currentUser.name) || 'Current user',
       type: 'Approved',
       note: 'Certificate approved.'
-    })
-    req.session.data['coc-activity-log'] = log
-
-    res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId)
-  })
-
-  // ============================================
-  // GET: Query certificate form page
-  // ============================================
-  var queryPath = '/certificates-of-compliance/query-certificate'
-  router.get(queryPath, function (req, res) {
-    var orgId = req.query.orgId
-    var allCerts = certificatesData.certificates || {}
-    var cert = allCerts[orgId]
-    if (!cert) {
-      return res.redirect(baseRedirect)
-    }
-    var breakdown = getMaterialBreakdown(cert.materials)
-    res.render(version + '/certificates-of-compliance/query-certificate', {
-      version: version,
-      cert: cert,
-      orgId: orgId,
-      breakdown: breakdown
-    })
-  })
-
-  // ============================================
-  // POST: Query certificate
-  // ============================================
-  router.post(queryPath, function (req, res) {
-    var orgId = req.body.orgId
-    if (!orgId || !(certificatesData.certificates || {})[orgId]) return res.redirect(baseRedirect)
-
-    var queriedMaterials = req.body['queried-materials'] || []
-    if (typeof queriedMaterials === 'string') queriedMaterials = [queriedMaterials]
-    var reason = req.body['query-reason'] || ''
-
-    var allCerts = certificatesData.certificates || {}
-    var cert = allCerts[orgId]
-    var breakdown = cert ? getMaterialBreakdown(cert.materials) : []
-    var queriedMaterialLabels = breakdown
-      .filter(function (m) { return queriedMaterials.indexOf(m.materialKey) !== -1 })
-      .map(function (m) { return m.materialLabel })
-      .join(', ')
-
-    req.session.data['coc-just-queried'] = orgId
-    if (!req.session.data['coc-status-overrides']) {
-      req.session.data['coc-status-overrides'] = {}
-    }
-    var currentUser = req.session.data['currentUser']
-    req.session.data['coc-status-overrides'][orgId] = {
-      reviewStatus: 'Queried',
-      actionDate: todayFormatted(),
-      reviewedBy: (currentUser && currentUser.name) || 'Current user',
-      reason: reason,
-      queriedMaterials: queriedMaterials,
-      queriedMaterialLabels: queriedMaterialLabels
-    }
-
-    var log = req.session.data['coc-activity-log'] || {}
-    if (!log[orgId]) log[orgId] = []
-    var currentUser = req.session.data['currentUser']
-    log[orgId].push({
-      date: todayFormatted(),
-      user: (currentUser && currentUser.name) || 'Current user',
-      type: 'Queried',
-      note: reason,
-      queriedMaterials: queriedMaterials,
-      queriedMaterialLabels: queriedMaterialLabels
     })
     req.session.data['coc-activity-log'] = log
 
@@ -1337,15 +1238,7 @@ function registerCocRoutes (router) {
     var templateLabels = {
       'guidance': 'Guidance',
       'reminder': 'Reminder',
-      'query': 'Query',
       'warning': 'Warning'
-    }
-
-    // Pass material breakdown for query template
-    var breakdown = []
-    var isQueryTemplate = req.session.data['coc-email-template'] === 'query'
-    if (isQueryTemplate) {
-      breakdown = getMaterialBreakdown(cert.materials)
     }
 
     res.render(version + '/certificates-of-compliance/email-edit', {
@@ -1355,9 +1248,7 @@ function registerCocRoutes (router) {
       emailTemplate: req.session.data['coc-email-template'],
       emailTemplateLabel: templateLabels[req.session.data['coc-email-template']] || req.session.data['coc-email-template'],
       emailSubject: req.session.data['coc-email-subject'] || '',
-      emailBody: req.session.data['coc-email-body'] || '',
-      isQueryTemplate: isQueryTemplate,
-      breakdown: breakdown
+      emailBody: req.session.data['coc-email-body'] || ''
     })
   })
 
@@ -1382,11 +1273,8 @@ function registerCocRoutes (router) {
       var templateLabels = {
         'guidance': 'Guidance',
         'reminder': 'Reminder',
-        'query': 'Query',
         'warning': 'Warning'
       }
-      var isQueryTemplate = req.session.data['coc-email-template'] === 'query'
-      var breakdown = isQueryTemplate ? getMaterialBreakdown(cert.materials) : []
       return res.render(version + '/certificates-of-compliance/email-edit', {
         version: version,
         cert: cert,
@@ -1395,22 +1283,12 @@ function registerCocRoutes (router) {
         emailTemplateLabel: templateLabels[req.session.data['coc-email-template']] || req.session.data['coc-email-template'],
         emailSubject: subject || '',
         emailBody: body || '',
-        isQueryTemplate: isQueryTemplate,
-        breakdown: breakdown,
         errors: errors
       })
     }
 
     req.session.data['coc-email-subject'] = subject
     req.session.data['coc-email-body'] = body
-
-    // Store query-specific fields
-    if (req.session.data['coc-email-template'] === 'query') {
-      var queriedMaterials = req.body['queried-materials'] || []
-      if (typeof queriedMaterials === 'string') queriedMaterials = [queriedMaterials]
-      req.session.data['coc-email-queried-materials'] = queriedMaterials
-      req.session.data['coc-email-mark-queried'] = req.body['mark-as-queried']
-    }
 
     res.redirect('/v3/certificates-of-compliance/email-check?orgId=' + orgId)
   })
@@ -1430,7 +1308,6 @@ function registerCocRoutes (router) {
     var templateLabels = {
       'guidance': 'Guidance',
       'reminder': 'Reminder',
-      'query': 'Query',
       'warning': 'Warning'
     }
 
@@ -1460,7 +1337,6 @@ function registerCocRoutes (router) {
     var templateLabels = {
       'guidance': 'Guidance',
       'reminder': 'Reminder',
-      'query': 'Query',
       'warning': 'Warning'
     }
 
@@ -1477,43 +1353,7 @@ function registerCocRoutes (router) {
       note: body
     })
 
-    // If query template and "mark as queried" selected, change status
-    if (template === 'query' && req.session.data['coc-email-mark-queried'] === 'yes') {
-      if (!req.session.data['coc-status-overrides']) {
-        req.session.data['coc-status-overrides'] = {}
-      }
-
-      var queriedMaterials = req.session.data['coc-email-queried-materials'] || []
-      var allCertsForLabels = certificatesData.certificates || {}
-      var certForLabels = allCertsForLabels[orgId]
-      var breakdown = certForLabels ? getMaterialBreakdown(certForLabels.materials) : []
-      var queriedMaterialLabels = breakdown
-        .filter(function (m) { return queriedMaterials.indexOf(m.materialKey) !== -1 })
-        .map(function (m) { return m.materialLabel })
-        .join(', ')
-
-      req.session.data['coc-status-overrides'][orgId] = {
-        reviewStatus: 'Queried',
-        actionDate: todayFormatted(),
-        reviewedBy: (currentUser && currentUser.name) || 'Current user',
-        reason: subject,
-        queriedMaterials: queriedMaterials,
-        queriedMaterialLabels: queriedMaterialLabels
-      }
-
-      log[orgId].push({
-        date: todayFormatted(),
-        user: (currentUser && currentUser.name) || 'Current user',
-        type: 'Queried',
-        note: 'Submission marked as queried. Materials: ' + (queriedMaterialLabels || 'none specified'),
-        queriedMaterials: queriedMaterials,
-        queriedMaterialLabels: queriedMaterialLabels
-      })
-
-      req.session.data['coc-just-queried'] = orgId
-    } else {
-      req.session.data['coc-just-emailed'] = orgId
-    }
+    req.session.data['coc-just-emailed'] = orgId
 
     req.session.data['coc-activity-log'] = log
 
@@ -1522,8 +1362,6 @@ function registerCocRoutes (router) {
     delete req.session.data['coc-email-subject']
     delete req.session.data['coc-email-body']
     delete req.session.data['coc-email-orgId']
-    delete req.session.data['coc-email-queried-materials']
-    delete req.session.data['coc-email-mark-queried']
 
     // Redirect to detail page Activity section
     res.redirect('/v3/certificates-of-compliance/certificate-details?orgId=' + orgId + '&section=activity')

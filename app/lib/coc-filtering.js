@@ -41,7 +41,7 @@ function normalise (value) {
  * - coc-organisation-name: text search
  * - coc-submission-status: checkboxes (Submitted, Not submitted, Late)
  * - coc-obligation-status: checkboxes (met, partial, not-met)
- * - coc-review-status: checkboxes (Pending, Approved, Queried, Cancelled)
+ * - coc-review-status: checkboxes (Pending, Approved, Cancelled)
  * - coc-org-type: checkboxes (compliance-scheme, direct-producer)
  * - coc-assigned-to: checkboxes (regulator IDs or "unassigned")
  *
@@ -104,7 +104,7 @@ function filterCocCertificates (certificates, filterValues) {
     )
   }
 
-  // Filter 4: Review status (Pending / Approved / Queried / Cancelled)
+  // Filter 4: Review status (Pending / Approved / Cancelled)
   if (selectedReviewStatuses.length > 0) {
     filtered = filtered.filter(cert =>
       selectedReviewStatuses.includes(cert.reviewStatus)
