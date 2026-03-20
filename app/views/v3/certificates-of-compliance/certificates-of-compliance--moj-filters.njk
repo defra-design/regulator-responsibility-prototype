@@ -257,11 +257,6 @@
                     checked: checked("coc-review-status", "Approved")
                   },
                   {
-                    value: "Queried",
-                    text: "Queried",
-                    checked: checked("coc-review-status", "Queried")
-                  },
-                  {
                     value: "Cancelled",
                     text: "Cancelled",
                     checked: checked("coc-review-status", "Cancelled")
@@ -436,10 +431,8 @@
                       <span data-sort-value="1">{{ govukTag({ text: "Pending", classes: "govuk-tag--blue govuk-!-font-size-16"}) }}</span>
                     {% elif cert.reviewStatus == 'Approved' %}
                       <span data-sort-value="4">{{ govukTag({ text: "Approved", classes: "govuk-tag--green govuk-!-font-size-16"}) }}</span>
-                    {% elif cert.reviewStatus == 'Queried' %}
-                      <span data-sort-value="2">{{ govukTag({ text: "Queried", classes: "govuk-tag--purple govuk-!-font-size-16"}) }}</span>
                     {% elif cert.reviewStatus == 'Cancelled' %}
-                      <span data-sort-value="3">{{ govukTag({ text: "Cancelled", classes: "govuk-tag--red govuk-!-font-size-16"}) }}</span>
+                      <span data-sort-value="2">{{ govukTag({ text: "Cancelled", classes: "govuk-tag--red govuk-!-font-size-16"}) }}</span>
                     {% endif %}
                   </td>
                   <td class="govuk-table__cell">

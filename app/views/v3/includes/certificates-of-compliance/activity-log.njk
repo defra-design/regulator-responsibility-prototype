@@ -4,9 +4,7 @@
 
       {# Determine card style — emails inherit style from their template type #}
       {% set cardStyle = entry.type | lower %}
-      {% if entry.type == 'Email' and entry.emailTemplate == 'Query' %}
-        {% set cardStyle = 'queried' %}
-      {% elif entry.type == 'Email' and entry.emailTemplate == 'Reminder' %}
+      {% if entry.type == 'Email' and entry.emailTemplate == 'Reminder' %}
         {% set cardStyle = 'reminder' %}
       {% elif entry.type == 'Email' and entry.emailTemplate == 'Warning' %}
         {% set cardStyle = 'cancelled' %}
@@ -21,9 +19,7 @@
           {% if entry.type == 'Note' %}
             {{ govukTag({ text: "Note", classes: "govuk-tag--grey" }) }}
           {% elif entry.type == 'Email' %}
-            {% if entry.emailTemplate == 'Query' %}
-              {{ govukTag({ text: "Query", classes: "govuk-tag--purple" }) }}
-            {% elif entry.emailTemplate == 'Reminder' %}
+            {% if entry.emailTemplate == 'Reminder' %}
               {{ govukTag({ text: "Reminder", classes: "govuk-tag--yellow" }) }}
             {% elif entry.emailTemplate == 'Warning' %}
               {{ govukTag({ text: "Warning", classes: "govuk-tag--red" }) }}
@@ -34,8 +30,6 @@
             {% endif %}
           {% elif entry.type == 'Contact' %}
             {{ govukTag({ text: "Contact", classes: "govuk-tag--turquoise" }) }}
-          {% elif entry.type == 'Queried' %}
-            {{ govukTag({ text: "Query", classes: "govuk-tag--purple" }) }}
           {% elif entry.type == 'Cancelled' %}
             {{ govukTag({ text: "Cancel", classes: "govuk-tag--red" }) }}
           {% elif entry.type == 'Approved' %}
@@ -54,9 +48,6 @@
           {% endif %}
           {% if entry.type == 'Contact' and entry.method %}
             <p class="govuk-body-s govuk-!-margin-bottom-5">Contacted by {{ entry.method }}</p>
-          {% endif %}
-          {% if entry.type == 'Queried' and entry.queriedMaterialLabels %}
-            <p class="govuk-body-s govuk-!-margin-bottom-5"><span class="govuk-!-font-weight-bold">Materials queried:</span> {{ entry.queriedMaterialLabels }}</p>
           {% endif %}
           {% if entry.type == 'Cancelled' and entry.resubmissionRequested %}
             <p class="govuk-body-s govuk-!-margin-bottom-5">Re-submission requested</p>

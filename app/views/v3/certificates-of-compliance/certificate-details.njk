@@ -30,14 +30,6 @@
         }) }}
       {% endif %}
 
-      {% if showQueryBanner %}
-        {{ govukNotificationBanner({
-          type: "success",
-          titleText: "Success",
-          text: "Query sent for " + cert.orgName + ". The organisation has been notified by email."
-        }) }}
-      {% endif %}
-
       {% if showCancelBanner %}
         {{ govukNotificationBanner({
           type: "success",
@@ -79,7 +71,7 @@
       {# ============================================
          Action buttons — directly below heading
          ============================================ #}
-      {% if cert.reviewStatus == 'Pending' or cert.reviewStatus == 'Queried' %}
+      {% if cert.reviewStatus == 'Pending' %}
         <div class="govuk-button-group govuk-!-margin-bottom-6">
           {{ govukButton({
             text: "Approve",
@@ -132,8 +124,6 @@
           {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
         {% elif cert.reviewStatus == 'Approved' %}
           {{ govukTag({ text: "Approved", classes: "govuk-tag--green" }) }}
-        {% elif cert.reviewStatus == 'Queried' %}
-          {{ govukTag({ text: "Queried", classes: "govuk-tag--yellow" }) }}
         {% elif cert.reviewStatus == 'Cancelled' %}
           {{ govukTag({ text: "Cancelled", classes: "govuk-tag--red" }) }}
         {% endif %}
@@ -172,7 +162,7 @@
         value: { html: reviewTagHtml }
       }), headerRows) %}
 
-      {% if cert.reviewStatus == 'Approved' or cert.reviewStatus == 'Queried' or cert.reviewStatus == 'Cancelled' %}
+      {% if cert.reviewStatus == 'Approved' or cert.reviewStatus == 'Cancelled' %}
         {# Actioned certs show who actioned them #}
         {% set headerRows = (headerRows.push({
           key: { text: "Actioned by" },

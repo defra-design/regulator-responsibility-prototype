@@ -103,7 +103,6 @@
                 { value: "not-yet-submitted", text: "Not yet submitted", selected: currentStatus == 'not-yet-submitted' },
                 { value: "submitted-late", text: "Submitted late", selected: currentStatus == 'submitted-late' },
                 { value: "approved", text: "Approved", selected: currentStatus == 'approved' },
-                { value: "queried", text: "Queried", selected: currentStatus == 'queried' },
                 { value: "cancelled", text: "Cancelled", selected: currentStatus == 'cancelled' }
               ]
             }) }}
@@ -247,10 +246,8 @@
                       <span data-sort-value="0">{{ govukTag({ text: "Awaiting review", classes: "govuk-tag--blue govuk-!-font-size-16"}) }}</span>
                     {% elif cert.reviewStatus == 'Approved' %}
                       <span data-sort-value="5">{{ govukTag({ text: "Approved", classes: "govuk-tag--green govuk-!-font-size-16"}) }}</span>
-                    {% elif cert.reviewStatus == 'Queried' %}
-                      <span data-sort-value="3">{{ govukTag({ text: "Queried", classes: "govuk-tag--purple govuk-!-font-size-16"}) }}</span>
                     {% elif cert.reviewStatus == 'Cancelled' %}
-                      <span data-sort-value="4">{{ govukTag({ text: "Cancelled", classes: "govuk-tag--red govuk-!-font-size-16"}) }}</span>
+                      <span data-sort-value="3">{{ govukTag({ text: "Cancelled", classes: "govuk-tag--red govuk-!-font-size-16"}) }}</span>
                     {% endif %}
                   </td>
                   <td class="govuk-table__cell">

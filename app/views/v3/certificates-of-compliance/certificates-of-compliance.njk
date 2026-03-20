@@ -4,7 +4,7 @@
   Three server-driven tabs aligned to regulator workflow stages:
   - Awaiting review: submitted certificates awaiting regulator action
   - Not yet submitted: organisations not yet submitted (+ late after deadline) — regulator monitors PRN obligations throughout the year
-  - Completed: approved, queried, or cancelled certificates
+  - Completed: approved or cancelled certificates
 
   Data is filtered server-side based on ?coc-tab= query param.
   Each tab shows contextually relevant columns.
@@ -227,11 +227,6 @@
                         {% else %}
                           <span class="govuk-hint govuk-!-margin-bottom-0">—</span>
                         {% endif %}
-                        {% if cert.previouslyQueried %}
-                          <div class="govuk-!-margin-top-2">
-                            {{ govukTag({ text: "Queried", classes: "govuk-tag--purple govuk-!-font-size-16" }) }}
-                          </div>
-                        {% endif %}
                       </td>
                       <td class="govuk-table__cell">{{ cert.submissionDate or '—' }}</td>
                       <td class="govuk-table__cell">
@@ -281,8 +276,6 @@
                       <td class="govuk-table__cell">
                         {% if cert.reviewStatus == 'Approved' %}
                           {{ govukTag({ text: "Approved", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                        {% elif cert.reviewStatus == 'Queried' %}
-                          {{ govukTag({ text: "Queried", classes: "govuk-tag--purple govuk-!-font-size-16" }) }}
                         {% elif cert.reviewStatus == 'Cancelled' %}
                           {{ govukTag({ text: "Cancelled", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
                         {% endif %}
