@@ -55,7 +55,7 @@ Example: 2025 obligations are based on 2024 packaging data, and certified by 31 
 ## Architecture principles
 
 ### 1. Versioned architecture
-- Use **versioned routes and views** (`baseline/`, `v1/`, etc.)
+- Use **versioned routes and views** (`baseline/`, `v1/`, `v2/`, `v3/`)
 - Keep **shared code** in `lib/`, `data/`, and `utils/` directories
 - Store **version metadata** in `app/config.json`
 - Each version has its own layout file in `views/layouts/`
@@ -66,10 +66,11 @@ Example: 2025 obligations are based on 2024 packaging data, and certified by 31 
 - Build reusable logic functions in `lib/` and `utils/`
 
 ### 3. Data-driven design
-- Primary data source: `app/data/submissions.json`
+- Primary data sources: `app/data/submissions.json` (registrations) and `app/data/certificates.json` (CoC)
 - Use data loader (`app/data/data-loader.js`) for processing/flattening
 - Reference data via `req.session.data` in routes
 - Store temporary UI state flags in session (e.g., banner displays)
+- `currentUser` object (team, role, teamLabel, roleLabel) is available in all templates
 
 ---
 
@@ -177,6 +178,8 @@ Nunjucks does NOT have `merge`, `concat`, `slice`, or `filter` array filters. Us
 
 **`govukTabs` macro does NOT support HTML in labels** — build tabs manually using `govuk-tabs` CSS classes if you need HTML (e.g., `govukTag`) inside tab labels.
 
+For common code patterns and utility class references, see `CLAUDE-REFERENCE.md`.
+
 **Input naming:** Use `lowercase-with-hyphens` for input `name` attributes (e.g., `full-name`, `date-of-birth`).
 
 ### Express routes
@@ -275,6 +278,9 @@ router.get('/page-name', function(req, res) {
 
 ## Development workflow
 
+### Before working on a version
+- **Always read `app/views/{version}/VERSION.md` first** — it documents what the version explores, key pages, route files, data dependencies, and design variants. This is your primary context source for version-specific work.
+
 ### Creating new pages
 1. Create template in `views/{version}/` (automatically served as GET route)
 2. Add POST route handler in `routes/{version}/` only if needed
@@ -284,6 +290,12 @@ router.get('/page-name', function(req, res) {
 ```bash
 node scripts/create-version.js
 ```
+The script auto-generates `app/views/{version}/VERSION.md` and appends to `app/docs/CHANGELOG.md`.
+
+### Maintaining version documentation
+- **After adding significant features** to a version, update `app/views/{version}/VERSION.md` (key pages, route files, data deps, change log table)
+- **After completing a milestone**, update `app/docs/CHANGELOG.md` with bullet points for the version
+- These files are the primary record of what each version explores — keep them current as you work
 
 ---
 

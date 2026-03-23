@@ -78,6 +78,8 @@ const routesDir = path.join(appDir, 'routes');
 const sassDir = path.join(appDir, 'assets', 'sass');
 const layoutsDir = path.join(viewsDir, 'layouts');
 const routesJsPath = path.join(appDir, 'routes.js');
+const docsDir = path.join(appDir, 'docs');
+const changelogPath = path.join(docsDir, 'CHANGELOG.md');
 
 // Validation
 function validateInputs() {
@@ -335,6 +337,73 @@ function main() {
 
     fs.writeFileSync(routesJsPath, routesJsContent, 'utf8');
     modifiedFiles.push('app/routes.js');
+
+    // 11. Create VERSION.md in the new views folder
+    console.log('📝 Creating VERSION.md...');
+    const today = new Date();
+    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'];
+    const dateStr = `${today.getDate()} ${monthNames[today.getMonth()]} ${today.getFullYear()}`;
+    const monthYear = `${monthNames[today.getMonth()]} ${today.getFullYear()}`;
+
+    const versionMd = `# ${displayName} (${version})
+
+${description}
+
+## What this version explores
+
+- *Add key features and ideas being explored*
+
+## Key pages
+
+| Page | Path | Purpose |
+|---|---|---|
+| *Page name* | /${version}/*page* | *Purpose* |
+
+## Route files
+
+- \`app/routes/${version}/index.js\` — Router setup
+
+## Data dependencies
+
+- *List data files used by this version*
+
+## Design variants
+
+- *List any design variant files (--variant-name suffix)*
+
+## Change log
+
+| Date | Change |
+|---|---|
+| ${dateStr} | Initial version created from ${sourceVersion} |
+`;
+
+    const versionMdPath = path.join(viewsDir, version, 'VERSION.md');
+    fs.writeFileSync(versionMdPath, versionMd, 'utf8');
+    createdFiles.push(`app/views/${version}/VERSION.md`);
+
+    // 12. Append entry to CHANGELOG.md
+    console.log('📝 Updating CHANGELOG.md...');
+    const changelogEntry = `\n## ${version} — ${displayName}\n\n**Created:** ${monthYear} | **Source:** ${sourceVersion}\n\n- *Add key features as they are built*\n\n---\n`;
+
+    if (fs.existsSync(changelogPath)) {
+      let changelogContent = fs.readFileSync(changelogPath, 'utf8');
+      // Insert new entry after the intro paragraph (after first ---)
+      const firstDivider = changelogContent.indexOf('\n---\n');
+      if (firstDivider !== -1) {
+        changelogContent = changelogContent.slice(0, firstDivider + 5) +
+                          changelogEntry +
+                          changelogContent.slice(firstDivider + 5);
+      } else {
+        changelogContent += changelogEntry;
+      }
+      fs.writeFileSync(changelogPath, changelogContent, 'utf8');
+    } else {
+      const newChangelog = `# Version changelog\n\nHigh-level record of what each prototype version explores. Updated when versions are created or significant features are added.\n\n---\n${changelogEntry}`;
+      fs.writeFileSync(changelogPath, newChangelog, 'utf8');
+    }
+    modifiedFiles.push('app/docs/CHANGELOG.md');
 
     // Success message
     console.log('\n✅ Version created successfully!\n');
