@@ -22,11 +22,11 @@
       {# ============================================
          Notification banners
          ============================================ #}
-      {% if showApprovalBanner %}
+      {% if showAcceptBanner %}
         {{ govukNotificationBanner({
           type: "success",
           titleText: "Success",
-          text: docType + " approved for " + cert.orgName + ". The organisation has been notified by email."
+          text: docType + " accepted for " + cert.orgName + ". The organisation has been notified by email."
         }) }}
       {% endif %}
 
@@ -74,8 +74,8 @@
       {% if cert.reviewStatus == 'Pending' %}
         <div class="govuk-button-group govuk-!-margin-bottom-6">
           {{ govukButton({
-            text: "Approve",
-            href: "/" + version + "/certificates-of-compliance/approve-certificate?orgId=" + cert.orgId
+            text: "Accept",
+            href: "/" + version + "/certificates-of-compliance/accept-certificate?orgId=" + cert.orgId
           }) }}
           {{ govukButton({
             text: "Cancel",
@@ -94,7 +94,7 @@
           }) }}
         </div>
       {% else %}
-        {# Approved, Cancelled, or Not submitted — Contact and Add note only #}
+        {# Accepted, Cancelled, or Not submitted — Contact and Add note only #}
         <div class="govuk-button-group govuk-!-margin-bottom-6">
           {{ govukButton({
             text: "Contact",
@@ -122,8 +122,8 @@
       {% set reviewTagHtml %}
         {% if cert.reviewStatus == 'Pending' %}
           {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
-        {% elif cert.reviewStatus == 'Approved' %}
-          {{ govukTag({ text: "Approved", classes: "govuk-tag--green" }) }}
+        {% elif cert.reviewStatus == 'Accepted' %}
+          {{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}
         {% elif cert.reviewStatus == 'Cancelled' %}
           {{ govukTag({ text: "Cancelled", classes: "govuk-tag--red" }) }}
         {% endif %}
@@ -162,7 +162,7 @@
         value: { html: reviewTagHtml }
       }), headerRows) %}
 
-      {% if cert.reviewStatus == 'Approved' or cert.reviewStatus == 'Cancelled' %}
+      {% if cert.reviewStatus == 'Accepted' or cert.reviewStatus == 'Cancelled' %}
         {# Actioned certs show who actioned them #}
         {% set headerRows = (headerRows.push({
           key: { text: "Actioned by" },

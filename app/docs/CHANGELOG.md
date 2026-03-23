@@ -9,7 +9,7 @@ High-level record of what each prototype version explores. Updated when versions
 **Created:** March 2026 | **Source:** v2
 
 - Certificate of Compliance list page with 7 filter variant explorations (tabs, MoJ sidebar, top bar, unified status, receipt+decision, task-first, minimal)
-- Certificate approval and cancellation workflows with reason capture
+- Certificate acceptance and cancellation workflows with reason capture
 - Email organisation — 3-step flow (template selection, edit, review & send)
 - Per-certificate activity log with seed data
 - Companies House signer validation (async, cached in session)

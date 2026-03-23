@@ -116,7 +116,7 @@
               items: [
                 { value: "", text: "All" },
                 { value: "Pending", text: "Awaiting decision", selected: data['coc-review-status'] == 'Pending' },
-                { value: "Approved", text: "Approved", selected: data['coc-review-status'] == 'Approved' },
+                { value: "Accepted", text: "Accepted", selected: data['coc-review-status'] == 'Accepted' },
                 { value: "Cancelled", text: "Cancelled", selected: data['coc-review-status'] == 'Cancelled' }
               ]
             }) }}
@@ -265,8 +265,8 @@
                       <span data-sort-value="0" class="govuk-hint govuk-!-margin-bottom-0">—</span>
                     {% elif cert.reviewStatus == 'Pending' %}
                       <span data-sort-value="1">{{ govukTag({ text: "Awaiting decision", classes: "govuk-tag--blue govuk-!-font-size-16"}) }}</span>
-                    {% elif cert.reviewStatus == 'Approved' %}
-                      <span data-sort-value="4">{{ govukTag({ text: "Approved", classes: "govuk-tag--green govuk-!-font-size-16"}) }}</span>
+                    {% elif cert.reviewStatus == 'Accepted' %}
+                      <span data-sort-value="4">{{ govukTag({ text: "Accepted", classes: "govuk-tag--green govuk-!-font-size-16"}) }}</span>
                     {% elif cert.reviewStatus == 'Cancelled' %}
                       <span data-sort-value="2">{{ govukTag({ text: "Cancelled", classes: "govuk-tag--red govuk-!-font-size-16"}) }}</span>
                     {% endif %}

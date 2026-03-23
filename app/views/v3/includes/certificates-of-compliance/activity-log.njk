@@ -32,8 +32,8 @@
             {{ govukTag({ text: "Contact", classes: "govuk-tag--turquoise" }) }}
           {% elif entry.type == 'Cancelled' %}
             {{ govukTag({ text: "Cancel", classes: "govuk-tag--red" }) }}
-          {% elif entry.type == 'Approved' %}
-            {{ govukTag({ text: "Approve", classes: "govuk-tag--green" }) }}
+          {% elif entry.type == 'Accepted' %}
+            {{ govukTag({ text: "Accept", classes: "govuk-tag--green" }) }}
           {% endif %}
           <span class="v3-activity-meta">{{ entry.date }} by {{ entry.user }}</span>
         </div>

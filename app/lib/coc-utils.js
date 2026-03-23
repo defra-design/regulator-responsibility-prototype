@@ -2,7 +2,7 @@
 // COC OBLIGATION STATUS UTILITIES
 // ============================================
 //
-// Derives obligation status and auto-approve candidacy from
+// Derives obligation status and auto-accept candidacy from
 // per-material certificate data. All functions are pure — they
 // take data as parameters and return computed results without
 // requiring internal data file imports.
@@ -10,7 +10,7 @@
 // Consumed by: CoC portfolio dashboard, review page, action routes
 // Data source: app/data/certificates.json (materials object shape)
 //
-// Exports: getObligationStatus, isAutoApproveCandidate,
+// Exports: getObligationStatus, isAutoAcceptCandidate,
 //          getMaterialBreakdown
 //
 // ============================================
@@ -46,11 +46,11 @@ function getObligationStatus (materials) {
 }
 
 // ============================================
-// AUTO-APPROVE CANDIDACY
+// AUTO-ACCEPT CANDIDACY
 // ============================================
 
 /**
- * Determine whether a certificate record is an auto-approve candidate.
+ * Determine whether a certificate record is an auto-accept candidate.
  *
  * Returns true only when ALL three conditions are met:
  * 1. All material obligations are met (getObligationStatus === 'met')
@@ -58,9 +58,9 @@ function getObligationStatus (materials) {
  * 3. Submission status is 'Submitted' (late submissions require manual review)
  *
  * @param {object} cert - Full certificate record from certificates.json
- * @returns {boolean} True if certificate qualifies for auto-approval
+ * @returns {boolean} True if certificate qualifies for auto-acceptance
  */
-function isAutoApproveCandidate (cert) {
+function isAutoAcceptCandidate (cert) {
   if (!cert) return false
 
   return (
@@ -139,7 +139,7 @@ function needsAttention (aggregatedPercent, referenceDate) {
 
 module.exports = {
   getObligationStatus,
-  isAutoApproveCandidate,
+  isAutoAcceptCandidate,
   getMaterialBreakdown,
   needsAttention
 }

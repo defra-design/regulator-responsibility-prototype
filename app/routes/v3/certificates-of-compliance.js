@@ -11,7 +11,7 @@ const certificatesData = require('../../data/certificates.json')
 const prnData = require('../../data/prn-obligations.json')
 const slaConfig = require('../../data/sla-config.json')
 var teamConfig = require('../../data/team-config.json')
-const { getObligationStatus, isAutoApproveCandidate, getMaterialBreakdown, needsAttention } = require('../../lib/coc-utils')
+const { getObligationStatus, isAutoAcceptCandidate, getMaterialBreakdown, needsAttention } = require('../../lib/coc-utils')
 const { getOrgObligations, getObligationSummary } = require('../../lib/prn-obligations')
 const { buildPagination } = require('../../lib/registration-filtering')
 const { getCompanyProfile, getCompanyOfficers } = require('../../lib/companies-house')
@@ -236,7 +236,7 @@ function getAllCertificates (allCerts, sessionOverrides, scenarioActive) {
     } else {
       obligationStatus = rawObligationStatus === 'partial' ? 'not-met' : rawObligationStatus
     }
-    var autoApprove = isAutoApproveCandidate(cert)
+    var autoAccept = isAutoAcceptCandidate(cert)
     var breakdown = getMaterialBreakdown(cert.materials)
     var metCount = breakdown.filter(m => m.status === 'met').length
     var totalCount = breakdown.length
@@ -253,7 +253,7 @@ function getAllCertificates (allCerts, sessionOverrides, scenarioActive) {
 
     return Object.assign({}, cert, {
       obligationStatus: obligationStatus,
-      isAutoApprove: autoApprove,
+      isAutoAccept: autoAccept,
       materialsSummary: materialsSummary,
       obligationPercent: obligationPercent
     })
@@ -386,7 +386,7 @@ function registerCocRoutes (router) {
     // Summary counts (before filtering)
     var notSubmittedCount = allData.filter(c => c.submissionStatus === 'Not submitted').length
     var pendingCount = allData.filter(c => c.reviewStatus === 'Pending' && c.submissionStatus !== 'Not submitted').length
-    var completedCount = allData.filter(c => c.reviewStatus === 'Approved' || c.reviewStatus === 'Cancelled').length
+    var completedCount = allData.filter(c => c.reviewStatus === 'Accepted' || c.reviewStatus === 'Cancelled').length
 
     // Check for assignment success banner
     var justAssigned = req.session.data['coc-just-assigned']
@@ -540,7 +540,7 @@ function registerCocRoutes (router) {
       } else if (segment === 'submitted-late') {
         req.session.data['coc-submission-status'] = 'Late'
       } else if (segment === 'completed') {
-        req.session.data['coc-review-status'] = ['Approved', 'Cancelled']
+        req.session.data['coc-review-status'] = ['Accepted', 'Cancelled']
       }
       // 'all' leaves both unset — shows everything
 
@@ -578,7 +578,7 @@ function registerCocRoutes (router) {
       } else if (segment === 'not-yet-submitted') {
         req.session.data['coc-submission-status'] = 'Not submitted'
       } else if (segment === 'completed') {
-        req.session.data['coc-review-status'] = ['Approved', 'Cancelled']
+        req.session.data['coc-review-status'] = ['Accepted', 'Cancelled']
       }
 
       var context = buildListPageContext(req, '/' + version + minimalFiltersPath)
@@ -690,7 +690,7 @@ function registerCocRoutes (router) {
         return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late'
       }).length
       var completedCount = searchedData.filter(function (c) {
-        return c.reviewStatus === 'Approved' || c.reviewStatus === 'Cancelled'
+        return c.reviewStatus === 'Accepted' || c.reviewStatus === 'Cancelled'
       }).length
 
       // Filter data for the active tab
@@ -706,7 +706,7 @@ function registerCocRoutes (router) {
         })
       } else if (activeTab === 'completed') {
         filteredData = searchedData.filter(function (c) {
-          return c.reviewStatus === 'Approved' || c.reviewStatus === 'Cancelled'
+          return c.reviewStatus === 'Accepted' || c.reviewStatus === 'Cancelled'
         })
       } else {
         filteredData = searchedData.filter(function (c) {
@@ -940,7 +940,7 @@ function registerCocRoutes (router) {
       }
 
       // Session flag checks for banners
-      var showApprovalBanner = req.session.data['coc-just-approved'] === orgId
+      var showAcceptBanner = req.session.data['coc-just-accepted'] === orgId
       var showCancelBanner = req.session.data['coc-just-cancelled'] === orgId
       var showContactBanner = req.session.data['coc-just-contacted'] === orgId
 
@@ -951,7 +951,7 @@ function registerCocRoutes (router) {
       if (showEmailBanner) delete req.session.data['coc-just-emailed']
 
       if (showContactBanner) delete req.session.data['coc-just-contacted']
-      if (showApprovalBanner) delete req.session.data['coc-just-approved']
+      if (showAcceptBanner) delete req.session.data['coc-just-accepted']
       if (showCancelBanner) delete req.session.data['coc-just-cancelled']
 
       res.render(detailTemplatePath, {
@@ -964,7 +964,7 @@ function registerCocRoutes (router) {
         formattedOfficers: formattedOfficers,
         signerDiffers: signerDiffers,
         showCompanyWarning: false,
-        showApprovalBanner: showApprovalBanner,
+        showAcceptBanner: showAcceptBanner,
         showCancelBanner: showCancelBanner,
         showContactBanner: showContactBanner,
         showNoteBanner: showNoteBanner,
@@ -983,17 +983,17 @@ function registerCocRoutes (router) {
   })
 
   // ============================================
-  // GET: Approve certificate confirm page
+  // GET: Accept certificate confirm page
   // ============================================
-  var approvePath = '/certificates-of-compliance/approve-certificate'
-  router.get(approvePath, function (req, res) {
+  var acceptPath = '/certificates-of-compliance/accept-certificate'
+  router.get(acceptPath, function (req, res) {
     var orgId = req.query.orgId
     var allCerts = certificatesData.certificates || {}
     var cert = allCerts[orgId]
     if (!cert) {
       return res.redirect(baseRedirect)
     }
-    res.render(version + '/certificates-of-compliance/approve-certificate', {
+    res.render(version + '/certificates-of-compliance/accept-certificate', {
       version: version,
       cert: cert,
       orgId: orgId
@@ -1001,20 +1001,20 @@ function registerCocRoutes (router) {
   })
 
   // ============================================
-  // POST: Approve certificate
+  // POST: Accept certificate
   // ============================================
-  router.post(approvePath, function (req, res) {
+  router.post(acceptPath, function (req, res) {
     var orgId = req.body.orgId
     var allCerts = certificatesData.certificates || {}
     if (!orgId || !allCerts[orgId]) return res.redirect(baseRedirect)
 
-    req.session.data['coc-just-approved'] = orgId
+    req.session.data['coc-just-accepted'] = orgId
     if (!req.session.data['coc-status-overrides']) {
       req.session.data['coc-status-overrides'] = {}
     }
     var currentUser = req.session.data['currentUser']
     req.session.data['coc-status-overrides'][orgId] = {
-      reviewStatus: 'Approved',
+      reviewStatus: 'Accepted',
       actionDate: todayFormatted(),
       reviewedBy: (currentUser && currentUser.name) || 'Current user'
     }
@@ -1025,8 +1025,8 @@ function registerCocRoutes (router) {
     log[orgId].push({
       date: todayFormatted(),
       user: (currentUser && currentUser.name) || 'Current user',
-      type: 'Approved',
-      note: 'Certificate approved.'
+      type: 'Accepted',
+      note: 'Certificate accepted.'
     })
     req.session.data['coc-activity-log'] = log
 
