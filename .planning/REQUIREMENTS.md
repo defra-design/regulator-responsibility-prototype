@@ -16,10 +16,10 @@ Requirements for CoC MVP (Increment 1). Each maps to roadmap phases.
 
 ### Certificate detail
 
-- [ ] **DETAIL-01**: Regulator can view a submitted declaration of compliance showing whether obligations have been met or not met
-- [ ] **DETAIL-02**: Regulator can view the contact details of the producer/CS on the certificate/statement
-- [ ] **DETAIL-03**: Regulator can view the approved person who signed the certificate/statement
-- [ ] **DETAIL-04**: Regulator can view per-material obligation progress on the certificate
+- [x] **DETAIL-01**: Regulator can view a submitted declaration of compliance showing whether obligations have been met or not met
+- [x] **DETAIL-02**: Regulator can view the contact details of the producer/CS on the certificate/statement
+- [x] **DETAIL-03**: Regulator can view the approved person who signed the certificate/statement
+- [x] **DETAIL-04**: Regulator can view per-material obligation progress on the certificate
 
 ### Accept and cancel actions
 
@@ -78,10 +78,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | LIST-02 | Phase 23 | Complete |
 | LIST-03 | Phase 23 | Complete |
 | LIST-04 | Phase 23 | Complete |
-| DETAIL-01 | Phase 23 | Pending |
-| DETAIL-02 | Phase 23 | Pending |
-| DETAIL-03 | Phase 23 | Pending |
-| DETAIL-04 | Phase 23 | Pending |
+| DETAIL-01 | Phase 23 | Complete |
+| DETAIL-02 | Phase 23 | Complete |
+| DETAIL-03 | Phase 23 | Complete |
+| DETAIL-04 | Phase 23 | Complete |
 | ACTION-01 | Phase 24 | Pending |
 | ACTION-02 | Phase 24 | Pending |
 | ACTION-03 | Phase 24 | Pending |
