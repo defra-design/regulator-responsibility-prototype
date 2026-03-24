@@ -57,17 +57,27 @@
             <p class="govuk-body-s govuk-!-font-weight-bold">Last updated: {{ cocVersion.date }}</p>
           {% endif %}
 
-          <h3 class="govuk-heading-m govuk-!-margin-top-6 govuk-!-margin-bottom-2">MVP</h3>
-          <p class="govuk-body-s govuk-!-margin-bottom-4">Stakeholder-ready prototype scoped to Increment 1 requirements.</p>
+          <div class="govuk-!-margin-top-6 govuk-!-padding-4" style="border-left: 5px solid #1d70b8; background-color: #f0f4f8;">
+            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+              MVP
+              {{ govukTag({ text: "Deliverable", classes: "govuk-tag--blue govuk-!-margin-left-2" }) }}
+            </h3>
+            <p class="govuk-body govuk-!-margin-bottom-4">Stakeholder-ready prototype scoped to Increment 1 requirements. This is the version being built for delivery.</p>
 
-          {{ govukButton({
-            text: "Go to MVP prototype",
-            href: "/v3/mvp/coc/certificates",
-            classes: "govuk-!-margin-bottom-2"
-          }) }}
+            {{ govukButton({
+              text: "Go to MVP prototype",
+              href: "/v3/mvp/coc/certificates",
+              classes: "govuk-!-margin-bottom-0"
+            }) }}
+          </div>
 
-          <h3 class="govuk-heading-m govuk-!-margin-top-6 govuk-!-margin-bottom-2">Exploration</h3>
-          <p class="govuk-body-s govuk-!-margin-bottom-4">Design explorations used during discovery and research.</p>
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+            Design exploration
+            {{ govukTag({ text: "Research", classes: "govuk-tag--grey govuk-!-margin-left-2" }) }}
+          </h3>
+          <p class="govuk-body-s govuk-!-margin-bottom-4">Design explorations used during discovery and research. Not for stakeholder demos.</p>
 
           {{ govukButton({
             text: "Go to exploration prototype",
@@ -76,7 +86,7 @@
           }) }}
 
           <div class="govuk-!-margin-top-4 govuk-!-padding-4" style="background-color: #f3f2f1; border: 1px solid #b1b4b6;">
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-4">Design exploration: portfolio list variants</h3>
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-4">Portfolio list variants</h3>
           <p class="govuk-body-s govuk-!-margin-bottom-2">Two candidate approaches to filtering and organising the certificate portfolio list.</p>
 
           <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-4">
