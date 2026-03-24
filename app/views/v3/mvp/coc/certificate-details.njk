@@ -36,18 +36,9 @@
         }) }}
       {% endif %}
 
-      {# Page heading with caption and status tag #}
+      {# Page heading with caption #}
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ cert.complianceYear }}</span>
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">{{ cert.orgName }}</h1>
-      {% if isMonitoring %}
-        {{ govukTag({ text: "Not yet submitted", classes: "govuk-tag--blue govuk-!-margin-bottom-6" }) }}
-      {% elif cert.reviewStatus == 'Pending' %}
-        {{ govukTag({ text: "Awaiting review", classes: "govuk-tag--blue govuk-!-margin-bottom-6" }) }}
-      {% elif cert.reviewStatus == 'Accepted' %}
-        {{ govukTag({ text: "Accepted", classes: "govuk-tag--green govuk-!-margin-bottom-6" }) }}
-      {% elif cert.reviewStatus == 'Cancelled' %}
-        {{ govukTag({ text: "Cancelled", classes: "govuk-tag--red govuk-!-margin-bottom-6" }) }}
-      {% endif %}
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ cert.orgName }}</h1>
 
       {# Build obligation status tag #}
       {% set obligationTagHtml %}
@@ -58,12 +49,16 @@
         {% endif %}
       {% endset %}
 
-      {# Build submission status tag #}
-      {% set submissionTagHtml %}
+      {# Build status tag — first row in summary list #}
+      {% set statusTagHtml %}
         {% if isMonitoring %}
-          {{ govukTag({ text: "Not submitted", classes: "govuk-tag--blue" }) }}
-        {% else %}
-          {{ govukTag({ text: "Submitted", classes: "govuk-tag--grey" }) }}
+          {{ govukTag({ text: "Not yet submitted", classes: "govuk-tag--blue" }) }}
+        {% elif cert.reviewStatus == 'Pending' %}
+          {{ govukTag({ text: "Awaiting review", classes: "govuk-tag--blue" }) }}
+        {% elif cert.reviewStatus == 'Accepted' %}
+          {{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}
+        {% elif cert.reviewStatus == 'Cancelled' %}
+          {{ govukTag({ text: "Cancelled", classes: "govuk-tag--red" }) }}
         {% endif %}
       {% endset %}
 
@@ -71,7 +66,7 @@
       {% if isMonitoring %}
         {# Monitoring state: no signed by, includes approved person with contact #}
         {% set certRows = [
-          { key: { text: "Submission status" }, value: { html: submissionTagHtml } },
+          { key: { text: "Status" }, value: { html: statusTagHtml } },
           { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
@@ -82,7 +77,7 @@
       {% else %}
         {# Submitted state: includes signed by, submission date #}
         {% set certRows = [
-          { key: { text: "Submission status" }, value: { html: submissionTagHtml } },
+          { key: { text: "Status" }, value: { html: statusTagHtml } },
           { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
