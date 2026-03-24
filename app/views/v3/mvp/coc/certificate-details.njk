@@ -87,29 +87,6 @@
         </div>
       </div>
 
-      {# Action buttons — visible based on review status #}
-      {% if cert.reviewStatus == 'Pending' %}
-        <div class="govuk-button-group govuk-!-margin-bottom-6">
-          {{ govukButton({
-            text: "Accept " + docTypeLower,
-            href: "/" + version + "/mvp/coc/accept-certificate?orgId=" + cert.orgId
-          }) }}
-          {{ govukButton({
-            text: "Cancel submission",
-            classes: "govuk-button--warning",
-            href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
-          }) }}
-        </div>
-      {% elif cert.reviewStatus == 'Accepted' %}
-        <div class="govuk-button-group govuk-!-margin-bottom-6">
-          {{ govukButton({
-            text: "Cancel submission",
-            classes: "govuk-button--warning",
-            href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
-          }) }}
-        </div>
-      {% endif %}
-
       {# Approved person section #}
       <h2 class="govuk-heading-m">Approved person</h2>
 
@@ -138,6 +115,29 @@
         {{ govukInsetText({
           text: cert.signer.name + " declared that " + cert.orgName + " has not met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + cert.signer.signedDate + "."
         }) }}
+      {% endif %}
+
+      {# Action buttons — visible based on review status, placed after declaration #}
+      {% if cert.reviewStatus == 'Pending' %}
+        <div class="govuk-button-group govuk-!-margin-bottom-6">
+          {{ govukButton({
+            text: "Accept " + docTypeLower,
+            href: "/" + version + "/mvp/coc/accept-certificate?orgId=" + cert.orgId
+          }) }}
+          {{ govukButton({
+            text: "Cancel submission",
+            classes: "govuk-button--warning",
+            href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
+          }) }}
+        </div>
+      {% elif cert.reviewStatus == 'Accepted' %}
+        <div class="govuk-button-group govuk-!-margin-bottom-6">
+          {{ govukButton({
+            text: "Cancel submission",
+            classes: "govuk-button--warning",
+            href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
+          }) }}
+        </div>
       {% endif %}
 
       {# Material obligations section #}
