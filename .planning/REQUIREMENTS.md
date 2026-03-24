@@ -9,10 +9,10 @@ Requirements for CoC MVP (Increment 1). Each maps to roadmap phases.
 
 ### Certificate list and monitoring
 
-- [ ] **LIST-01**: Regulator can view a list of all certificates/statements with their submission status
-- [ ] **LIST-02**: Regulator can view whether each producer/CS has submitted their certificate/statement
-- [ ] **LIST-03**: Regulator can view each producer/CS's progress towards meeting recycling obligations
-- [ ] **LIST-04**: Regulator can sort the list by met/not met status
+- [x] **LIST-01**: Regulator can view a list of all certificates/statements with their submission status
+- [x] **LIST-02**: Regulator can view whether each producer/CS has submitted their certificate/statement
+- [x] **LIST-03**: Regulator can view each producer/CS's progress towards meeting recycling obligations
+- [x] **LIST-04**: Regulator can sort the list by met/not met status
 
 ### Certificate detail
 
@@ -74,10 +74,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| LIST-01 | Phase 23 | Pending |
-| LIST-02 | Phase 23 | Pending |
-| LIST-03 | Phase 23 | Pending |
-| LIST-04 | Phase 23 | Pending |
+| LIST-01 | Phase 23 | Complete |
+| LIST-02 | Phase 23 | Complete |
+| LIST-03 | Phase 23 | Complete |
+| LIST-04 | Phase 23 | Complete |
 | DETAIL-01 | Phase 23 | Pending |
 | DETAIL-02 | Phase 23 | Pending |
 | DETAIL-03 | Phase 23 | Pending |

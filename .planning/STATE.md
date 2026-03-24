@@ -1,38 +1,66 @@
 ---
 gsd_state_version: 1.0
-milestone: v3.0
-milestone_name: CoC MVP
-status: Ready to plan
-stopped_at: Phase 23 UI-SPEC approved
-last_updated: "2026-03-24T11:11:22.450Z"
+milestone: v2.0
+milestone_name: Certificate of Compliance
+status: completed
+stopped_at: Milestone v2.0 archived
+last_updated: "2026-03-19"
+last_activity: 2026-03-20 - Completed quick task 260320-irb: Remove query concept from v3 CoC
 progress:
-  total_phases: 4
-  completed_phases: 1
-  total_plans: 1
-  completed_plans: 1
+  total_phases: 7
+  completed_phases: 7
+  total_plans: 15
+  completed_plans: 15
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-03-24)
+See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 22 — MVP scaffold and data foundation
+**Current focus:** Planning next milestone
 
 ## Current Position
 
-Phase: 23
-Plan: Not started
+Milestone v2.0 complete and archived.
+All 4 milestones shipped (v1.0, v1.1, v1.2, v2.0).
+21 phases, 44 plans executed total.
 
 ## Performance Metrics
 
-**Velocity (cumulative across v1.0-v2.0):**
+**Velocity (v1.0):**
 
-- Total plans completed: 44
-- Average duration: ~2.5min
-- Total execution time: ~1.8 hours
+- Total plans completed: 13
+- Average duration: 2.7min
+- Total execution time: 0.55 hours
+
+**v1.1 Execution:**
+
+| Phase | Plan | Duration | Tasks | Files |
+|-------|------|----------|-------|-------|
+| 07 | 01 | 3min | 2 | 5 |
+| 07 | 02 | 1min | 2 | 1 |
+| 10 | 01 | 2min | 2 | 2 |
+| 08 | 00 | 2min | 1 | 1 |
+| 08 | 01 | 2min | 2 | 1 |
+| 09 | 01 | 3min | 2 | 2 |
+| 09 | 02 | 4min | 2 | 2 |
+
+**v1.2 Execution:**
+
+| Phase | Plan | Duration | Tasks | Files |
+|-------|------|----------|-------|-------|
+| 11 | 01 | 2min | 2 | 2 |
+| 11 | 02 | 3min | 2 | 2 |
+| 12 | 01 | 2min | 2 | 2 |
+| 12 | 02 | 2min | 2 | 2 |
+| 12 | 03 | 2min | 2 | 2 |
+| 13 | 01 | 3min | 2 | 2 |
+| 13 | 02 | 2min | 2 | 3 |
+| 14 | 01 | 3min | 2 | 5 |
+| 14 | 02 | 3min | 2 | 4 |
 
 **v2.0 Execution:**
 
@@ -53,24 +81,20 @@ Plan: Not started
 | 21 | 01 | 4min | 2 | 8 |
 | 21 | 02 | 3min | 2 | 5 |
 | 21 | 03 | 2min | 1 | 1 |
-| Phase 22-mvp-scaffold-and-data-foundation P01 | 1min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
 ### Decisions
 
 See PROJECT.md Key Decisions table for full log.
-Recent: MVP section within v3 keeps exploration and MVP prototypes coexisting.
-
-- [Phase 22-mvp-scaffold-and-data-foundation]: MVP session keys use mvp-coc- prefix for namespace isolation
+v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 
 ### Roadmap Evolution
 
-- v1.0: 7 phases (1-6, 10) -- shipped 2026-02-25
-- v1.1: 3 phases (7-9) -- shipped 2026-03-01
-- v1.2: 4 phases (11-14) -- shipped 2026-03-16
-- v2.0: 7 phases (15-21) -- shipped 2026-03-19
-- v3.0: 4 phases (22-25) -- in progress
+- v1.0: 7 phases (1-6, 10) — shipped 2026-02-25
+- v1.1: 3 phases (7-9) — shipped 2026-03-01
+- v1.2: 4 phases (11-14) — shipped 2026-03-16
+- v2.0: 7 phases (15-21) — shipped 2026-03-19
 
 ### Blockers/Concerns
 
@@ -80,10 +104,10 @@ None
 
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
-| 260320-irb | Remove query concept from v3 CoC | 2026-03-20 | 5e60d35 | [260320-irb](./quick/260320-irb-remove-query-concept-from-v3-coc-tags-em/) |
+| 260320-irb | Remove query concept from v3 CoC - tags, email workflow, activity log, action pages | 2026-03-20 | 5e60d35 | [260320-irb-remove-query-concept-from-v3-coc-tags-em](./quick/260320-irb-remove-query-concept-from-v3-coc-tags-em/) |
 
 ## Session Continuity
 
-Last session: 2026-03-24T11:11:22.448Z
-Stopped at: Phase 23 UI-SPEC approved
-Resume file: .planning/phases/23-certificate-list-and-detail-pages/23-UI-SPEC.md
+Last session: 2026-03-19
+Stopped at: Milestone v2.0 archived
+Resume file: None

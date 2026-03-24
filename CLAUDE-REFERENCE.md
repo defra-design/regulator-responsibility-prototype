@@ -17,10 +17,15 @@ This file contains detailed patterns, examples, and reference material extracted
 
 *Certificates of compliance (`app/docs/COC_*`):*
 - `app/docs/COC_OVERVIEW.md` — Certificate of compliance (CoC) and statement of compliance reference. Covers the statutory basis (Regs 41 and 56), who needs one, what it certifies, recycling targets, the regulator review process, data needed, enforcement consequences, and open questions. Use when building CoC review workflows, obligation verification features, or annual compliance cycle views.
-- `app/docs/COC_PROCESS_MAP.md` — Certificate of compliance user journeys, focused on regulator workload. Covers the annual cycle as context, with detailed regulator stages: review and verification, query handling, enforcement, and non-submission response. Includes regulator work areas, scheme differences, data needs per task, and known pain points.
-- `app/docs/COC_RESEARCH_FINDINGS.md` — Research findings from DAERA and NRW regulators. Observed behaviours, mental models, cross-regulator differences, compliance scheme specifics, and enforcement context. Use to understand how regulators actually work with certificates today.
 - `app/docs/COC_REQUIREMENTS.md` — Functional requirements for the CoC feature. User stories, business rules, certificate actions, data requirements for review and portfolio views, system constraints, and scope. Use when building or checking CoC features.
-- `app/docs/COC_PROTOTYPING_BRIEF.md` — Design direction for CoC prototyping. Design principles, pain points mapped to prototype responses, scope decisions, and themed feature areas. Use when planning what to build and test.
+- `app/docs/coc_context/COC_RESEARCH_FINDINGS.md` — Research findings from DAERA and NRW regulators. Observed behaviours, mental models, cross-regulator differences, compliance scheme specifics, and enforcement context. Use to understand how regulators actually work with certificates today.
+- `app/docs/coc_context/atos_product_doc.md` — Confluence product document for Certificates and Statements of Compliance regulator workflow.
+- `app/docs/coc_context/atos_ur_doc.md` — User research document for CoC feature.
+
+*Archived CoC context (not up to date — only use when explicitly requested):*
+- `app/docs/coc_context/Archive/COC_PROCESS_MAP.md` — Certificate of compliance user journeys and regulator workload stages.
+- `app/docs/coc_context/Archive/COC_PROTOTYPING_BRIEF.md` — Design direction for CoC prototyping. Design principles, pain points, scope decisions.
+- `app/docs/coc_context/Archive/COC_MINIMUM_REGULATORY_REQUIREMENTS.md` — Minimum regulatory requirements analysis for CoC.
 
 *Component reference:*
 - `app/docs/MOJ_FRONTEND.md` — MoJ Frontend v8 component reference. Lists all available components, when to use MoJ over GDS equivalents, overlapping component comparison, and setup requirements. Prefer MoJ components for internal staff-facing patterns (sortable tables, filters, sub-navigation, identity bars, timelines). Check this before building custom components.
