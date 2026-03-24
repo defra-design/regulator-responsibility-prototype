@@ -1,12 +1,12 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.0
-milestone_name: milestone
+milestone: v3.0
+milestone_name: CoC MVP
 status: Milestone complete
-stopped_at: Completed 23-02-PLAN.md
-last_updated: "2026-03-24T11:43:14.557Z"
+stopped_at: Phase 24 context gathered
+last_updated: "2026-03-24T12:51:12.676Z"
 progress:
-  total_phases: 16
+  total_phases: 17
   completed_phases: 16
   total_plans: 32
   completed_plans: 32
@@ -110,6 +110,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-24T11:35:47.693Z
-Stopped at: Completed 23-02-PLAN.md
-Resume file: None
+Last session: 2026-03-24T12:51:12.673Z
+Stopped at: Phase 24 context gathered
+Resume file: .planning/phases/24-accept-and-cancel-actions/24-CONTEXT.md
