@@ -86,7 +86,7 @@
       {# Build status tag — first row in summary list #}
       {% set statusTagHtml %}
         {% if isMonitoring %}
-          {{ govukTag({ text: "Not yet submitted", classes: "govuk-tag--blue" }) }}
+          {{ govukTag({ text: "Not submitted", classes: "govuk-tag--blue" }) }}
         {% elif cert.reviewStatus == 'Pending' %}
           {{ govukTag({ text: "Awaiting review", classes: "govuk-tag--blue" }) }}
         {% elif cert.reviewStatus == 'Accepted' %}

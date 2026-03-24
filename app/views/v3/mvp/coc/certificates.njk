@@ -79,7 +79,7 @@
           </li>
           <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'in-progress' }}">
             <a class="govuk-tabs__tab" href="?mvp-coc-tab=in-progress" id="tab-in-progress">
-              Not yet submitted
+              Not submitted
               {{ mojNotificationBadge({ text: inProgressCount }) }}
             </a>
           </li>
@@ -103,7 +103,7 @@
               {{ totalItems }} submission{{ "s" if totalItems != 1 }} awaiting review.
             </p>
           {% elif activeTab == 'in-progress' %}
-            <h2 class="govuk-heading-m">Not yet submitted</h2>
+            <h2 class="govuk-heading-m">Not submitted</h2>
             <p class="govuk-body govuk-!-margin-bottom-4">
               {{ totalItems }} organisation{{ "s" if totalItems != 1 }} have not yet submitted.
             </p>
