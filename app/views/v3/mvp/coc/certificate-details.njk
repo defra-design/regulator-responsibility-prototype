@@ -4,6 +4,10 @@
   {{ cert.orgName }} – {{ "Certificate" if cert.type != "compliance-scheme" else "Statement" }} of compliance – GOV.UK
 {% endblock %}
 
+{% if cert.reviewStatus == 'Pending' or cert.reviewStatus == 'Accepted' %}
+  {% set mainClasses = "v3-has-sticky-action-bar" %}
+{% endif %}
+
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
