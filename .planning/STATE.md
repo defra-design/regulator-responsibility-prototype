@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: CoC MVP
-status: Milestone complete
-stopped_at: Phase 24 UI-SPEC approved
-last_updated: "2026-03-24T12:55:45.862Z"
+status: Phase complete — ready for verification
+stopped_at: "Completed 24-02-PLAN.md (checkpoint:human-verify pending)"
+last_updated: "2026-03-24T14:08:33.021Z"
 progress:
-  total_phases: 17
-  completed_phases: 16
-  total_plans: 32
-  completed_plans: 32
+  total_phases: 2
+  completed_phases: 0
+  total_plans: 2
+  completed_plans: 1
 ---
 
 # Project State
@@ -19,13 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Planning next milestone
+**Current focus:** Phase 24 — accept-and-cancel-actions
 
 ## Current Position
 
-Milestone v2.0 complete and archived.
-All 4 milestones shipped (v1.0, v1.1, v1.2, v2.0).
-21 phases, 44 plans executed total.
+Phase: 24 (accept-and-cancel-actions) — EXECUTING
+Plan: 2 of 2
 
 ## Performance Metrics
 
@@ -81,6 +80,8 @@ All 4 milestones shipped (v1.0, v1.1, v1.2, v2.0).
 | 21 | 02 | 3min | 2 | 5 |
 | 21 | 03 | 2min | 1 | 1 |
 | Phase 23 P02 | 3min | 2 tasks | 2 files |
+| Phase 24 P01 | 4min | 2 tasks | 3 files |
+| Phase 24 P02 | 1min | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -90,6 +91,8 @@ See PROJECT.md Key Decisions table for full log.
 v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 
 - [Phase 23]: Removed h2 from materials include so parent template controls all section headings consistently
+- [Phase 24]: Cancel sets reviewStatus to Pending (not Cancelled) to simulate resubmission per D-09
+- [Phase 24]: Used Nunjucks push pattern for dynamic summary list rows to support conditional resubmission and audit trail rows
 
 ### Roadmap Evolution
 
@@ -110,6 +113,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-24T12:55:45.860Z
-Stopped at: Phase 24 UI-SPEC approved
-Resume file: .planning/phases/24-accept-and-cancel-actions/24-UI-SPEC.md
+Last session: 2026-03-24T14:08:33.019Z
+Stopped at: Completed 24-02-PLAN.md (checkpoint:human-verify pending)
+Resume file: None

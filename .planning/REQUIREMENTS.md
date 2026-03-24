@@ -23,17 +23,17 @@ Requirements for CoC MVP (Increment 1). Each maps to roadmap phases.
 
 ### Accept and cancel actions
 
-- [ ] **ACTION-01**: Regulator can accept a declaration of compliance or non-compliance
-- [ ] **ACTION-02**: Regulator can accept a resubmitted declaration of compliance or non-compliance
-- [ ] **ACTION-03**: Regulator can cancel a declaration before it has been accepted, with a reason
-- [ ] **ACTION-04**: Regulator can cancel a resubmitted declaration before it has been accepted, with a reason
-- [ ] **ACTION-05**: Regulator can cancel a certificate/statement after it has previously been accepted, with a reason
-- [ ] **ACTION-06**: Regulator is shown a cancellation notification will be sent to the producer/CSO
+- [x] **ACTION-01**: Regulator can accept a declaration of compliance or non-compliance
+- [x] **ACTION-02**: Regulator can accept a resubmitted declaration of compliance or non-compliance
+- [x] **ACTION-03**: Regulator can cancel a declaration before it has been accepted, with a reason
+- [x] **ACTION-04**: Regulator can cancel a resubmitted declaration before it has been accepted, with a reason
+- [x] **ACTION-05**: Regulator can cancel a certificate/statement after it has previously been accepted, with a reason
+- [x] **ACTION-06**: Regulator is shown a cancellation notification will be sent to the producer/CSO
 
 ### Public register and audit
 
 - [ ] **REG-01**: Public register includes compliance status showing whether obligations were met and certificate/statement was provided
-- [ ] **REG-02**: Regulator ID, date, and timestamp are recorded for each action for auditing purposes
+- [x] **REG-02**: Regulator ID, date, and timestamp are recorded for each action for auditing purposes
 
 ## Future Requirements
 
@@ -82,14 +82,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DETAIL-02 | Phase 23 | Complete |
 | DETAIL-03 | Phase 23 | Complete |
 | DETAIL-04 | Phase 23 | Complete |
-| ACTION-01 | Phase 24 | Pending |
-| ACTION-02 | Phase 24 | Pending |
-| ACTION-03 | Phase 24 | Pending |
-| ACTION-04 | Phase 24 | Pending |
-| ACTION-05 | Phase 24 | Pending |
-| ACTION-06 | Phase 24 | Pending |
+| ACTION-01 | Phase 24 | Complete |
+| ACTION-02 | Phase 24 | Complete |
+| ACTION-03 | Phase 24 | Complete |
+| ACTION-04 | Phase 24 | Complete |
+| ACTION-05 | Phase 24 | Complete |
+| ACTION-06 | Phase 24 | Complete |
 | REG-01 | Phase 25 | Pending |
-| REG-02 | Phase 24 | Pending |
+| REG-02 | Phase 24 | Complete |
 
 **Coverage:**
 - v3.0 requirements: 16 total
