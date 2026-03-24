@@ -1,17 +1,17 @@
 # Project Research Summary
 
-**Project:** Regulator Responsibility Prototype — Certificate of Compliance (v2.0 milestone)
-**Domain:** Regulatory compliance review workflow (GOV.UK Prototype Kit, internal caseworking tool)
-**Researched:** 2026-03-16
+**Project:** Regulator Responsibility Prototype — v3.0 CoC MVP
+**Domain:** UK pEPR regulator certificate of compliance review workflow (MVP increment)
+**Researched:** 2026-03-24
 **Confidence:** HIGH
 
 ## Executive Summary
 
-This milestone adds a Certificate of Compliance (CoC) review workflow to the existing v3 prototype. After 31 January each year, regulators must process all incoming certificates as a cohort — triaging who submitted, who met obligations by material, and who needs enforcement action. The existing RPD service cannot support this: it has no single review view, no per-material obligation breakdown, and no portfolio-level triage. The prototype must demonstrate these capabilities to EA and SEPA regulators in research sessions.
+This milestone delivers an MVP certificate of compliance (CoC) review workflow for UK regulators, built as a parallel subsection within the existing v3 GOV.UK Prototype Kit version. The core user need is a regulator-facing tool for reviewing, accepting, and cancelling producer and compliance scheme CoC submissions after the annual 31 January deadline. Research across all four dimensions is grounded in direct codebase inspection, UR findings (DAERA and NRW), product requirements (COC_REQUIREMENTS.md Increment 1), and regulatory analysis — all sources are HIGH confidence. This is a subsequent milestone building on a working v3 exploration prototype, not a greenfield project.
 
-The recommended approach is to build CoC as a standalone workflow within v3, using a portfolio dashboard as the entry point rather than the existing task queue model. The feature requires zero new npm dependencies — the existing GOV.UK Frontend v5.13.0, MoJ Frontend v8, and the established lib modules (`prn-obligations.js`, `companies-house.js`, `rbac.js`) cover everything needed. New code amounts to two new data files (`certificates.json`, `compliance-history.json`), one new lib module (`coc-portfolio.js`), four route modules, and approximately 12 views and includes.
+The recommended approach is a clean MVP subsection at `/v3/mvp/coc/` with its own route module and view folder, reusing all existing shared libraries and the `certificates.json` data source without creating a parallel data file. No new npm dependencies are required. The full MVP consists of 10 routes, 5-6 new templates, minor extensions to `coc-utils.js` (one new function) and `certificates.json` (3 new fields on relevant records), and one new `formatDateTime` filter in `filters.js`. The existing session override pattern, `currentUser` middleware, and all four shared CoC libraries are reused directly.
 
-The primary risk is structural: the two-status model (procedural submission status vs substantive obligation status) must never be collapsed into a single status field, and per-material obligation breakdowns must not be aggregated into a flat total. Both mistakes repeat the exact pain points regulators are experiencing in the current service and would undermine the purpose of the research. Getting the data model right in Phase 1 prevents costly rework across all subsequent phases.
+The primary risk is session state pollution between the existing exploration code (which uses `coc-*` session keys) and the MVP during stakeholder demos. A secondary risk is URL or route registration collision with the 15+ existing exploration pages. Both risks are entirely preventable by establishing the `mvp-coc-` session key namespace and the `views/v3/mvp/coc/` folder structure at the start of Phase 1, before writing any templates or action handlers.
 
 ---
 
@@ -19,154 +19,142 @@ The primary risk is structural: the two-status model (procedural submission stat
 
 ### Recommended Stack
 
-No new dependencies are required. The existing stack handles every capability needed for CoC. MoJ Frontend v8 provides the critical caseworking UI patterns: `mojSortableTable` for triage-friendly portfolio sorting, `mojFilter` for status/type filtering, `mojTimeline` for the audit trail, and `mojIdentityBar` for persistent org context on the review page. GOV.UK Frontend v5.13.0 covers summary lists, tables, tags, warning text, and action pages.
+The existing stack requires no changes. GOV.UK Prototype Kit v13.18.1, GOV.UK Frontend v5.13.0, MoJ Frontend v8, Express, and Nunjucks cover every MVP feature. The existing shared libraries are reused as-is or with minimal extension.
 
-**Core technologies (all unchanged):**
-- GOV.UK Frontend v5.13.0 — standard government design system components (tables, tags, summary lists, warning text, notification banners)
-- MoJ Frontend v8 — internal caseworking patterns not in GDS: sortable tables, filter panels, timeline, identity bar, page header actions
-- GOV.UK Prototype Kit v13.18.1 — Express + Nunjucks + session management
-- `app/lib/prn-obligations.js` — existing per-material obligation calculator, reused directly (no duplication)
-- `app/lib/companies-house.js` and `app/lib/person-validator.js` — existing approved person validation, reused for signatory verification
+**Core technologies:**
+- GOV.UK Prototype Kit v13.18.1: auto-serves `.njk` files as GET routes; v3 router mounted at `/v3/` — no new config needed
+- `coc-utils.js` (existing): `getObligationStatus()`, `getMaterialBreakdown()`, `isAutoAcceptCandidate()` — pure functions reused directly for obligation computation, plus one new `recordAuditEntry()` function
+- Express session (`req.session.data`): all accept/cancel state stored via the established session override pattern; no database required
+- `certificates.json`: single shared data source; 3 new fields added to relevant records only (`publicRegisterStatus`, `isResubmission`, `previousSubmissionDate`)
+- `filters.js`: one new `formatDateTime` filter (~5 lines) for ISO timestamp display in the audit trail
 
-**New utility modules to create:**
-- `app/lib/coc-portfolio.js` — portfolio list building, stats calculation, filtering (pure functions)
-- `app/utils/compliance-dates.js` — 3-year cycle date arithmetic (data year, compliance year, certification year, deadlines)
+**What is deliberately not added:** no new npm packages, no parallel data files, no new layout files, no date library, no real email sending.
 
 ### Expected Features
 
-**Must have (table stakes):**
-- Portfolio dashboard with two-status model — procedural (submitted/not-submitted/late) and substantive (met/partial/not-met) as separate, independently filterable columns
-- Per-material obligation breakdown on review page — one row per material (paper, glass, aluminium, steel, plastic, wood) with obligation tonnes, acquired tonnes, and met/not-met status
-- PRN/PERN evidence vs obligation per material — what was required vs what was acquired, with accredited reprocessor (PRN) vs accredited exporter (PERN) distinction
-- Single organisation review page — all data needed for a certificate decision on one page (obligation, evidence, approved person, compliance history, payment status, contact details)
-- Accept, query, and reject actions — query must be material-specific; reject must record grounds; all update status with audit trail
-- Approved person verification — signatory identity and Companies House directorship status (reuse v2 infrastructure)
-- Non-submission identification — post-deadline filtered view of non-submitters with outreach recording
-- Compliance year selector — each year has its own portfolio view
+Research from product requirements, UR findings (DAERA and NRW), and regulatory analysis identifies 10 table-stakes features for Increment 1, plus 2 low-cost differentiators worth including.
 
-**Should have (differentiators):**
-- Auto-accept indicator — show which certificates were auto-accepted (all materials met) vs triggered manual review; tests the automation hypothesis surfaced in regulator research
-- Risk-based triage indicators — surface signals such as large obligations, compliance history issues, re-submitted packaging data
-- Compliance history context — previous year outcomes (accepted/queried/rejected) for risk context on the review page
-- Re-submission history with version indicators — shows when packaging data was re-submitted and the tonnage differences (addresses a confirmed current pain point)
-- Payment status integration — outstanding fees alongside obligation compliance (partial reuse from v2)
-- Progress tracking for team leads — certificates reviewed vs outstanding during the review spike
-- Outreach recording detail — structured chasing cadence for non-submitters (date, method, response, next action)
-- Deadline countdown banner — days to 31 January pre-deadline, or days overdue post-deadline
+**Must have (table stakes — Increment 1):**
+- Certificate/statement list with submission and obligation status — portfolio triage entry point for the post-deadline spike
+- Met/not-met sorting on list — regulators sort by substantive compliance to prioritise review
+- Certificate detail with per-material obligation breakdown — how regulators verify compliance ("always check at material level", DAERA)
+- Contact details on detail page — regulators chase by phone and email outside the system; these are operational, not metadata
+- Signer (approved person) information — statutory requirement under Reg 41(3)(b)
+- Accept action (met and not-met, including resubmissions) — "acceptance means received and reviewed, not obligations satisfied"
+- Cancel action with reason (pre- and post-acceptance, including resubmissions) — returns certificate to producer for correction
+- Cancellation notification trigger point — shows what would be sent; RPD has no real notification infrastructure
+- Regulator ID, date, timestamp for audit trail — explicit Increment 1 requirement (Req 20)
+- Public register compliance status column — statutory requirement under Schedule 14
 
-**Defer (later iteration):**
-- Query response tracking and re-review — high complexity; test first whether the existing notes feature suffices
-- Risk-based triage — build after EA/SEPA research confirms which signals regulators actually use
-- Compliance history and re-submission history — require additional mock data; defer unless research confirms demand
-- Detailed outreach recording — beyond simple date-contacted; defer if non-submission workflow is not a primary research focus
+**Recommended to include (low-cost differentiators):**
+- Prior years' certificate history on detail page — already built in v3 exploration, high contextual value, near-zero effort
+- Filter by type (producer vs scheme) — type data already in `certificates.json`, minimal implementation cost
 
-**Anti-features (do not build):**
-- Cancel action — no confirmed use case from DAERA or NRW
-- Enforcement workflow detail — enforcement policy under new civil sanctions is still in development; show escalation flag only
-- Email notifications — no push notification infrastructure; show trigger points instead
-- Scheme per-member drill-down — data availability is unknown and explicitly out of scope
-- Producer or compliance scheme submission journey — regulator-facing prototype only; mock the submission
+**Defer to Increment 2:**
+- Auto-accept for fully-met certificates — needs UR validation with EA/SEPA; `isAutoAcceptCandidate()` already exists and is ready
+- Obligation progress monitoring — different data shape, high complexity, already explored in v2
+- Batch/bulk accept — depends on UR-validated list interaction patterns
+- Assignment/allocation — already explored in v3; carry forward when team workflow is in scope
+- Resubmission tracking — needs data model decisions
+- Risk-based triage indicators — unknown what signals EA/SEPA actually use
+
+**Anti-features (explicitly excluded):**
+- Query action — removed from v3 exploration on 23 Mar 2026; regulators contact outside the system
+- Email composition/sending — RPD has no notification infrastructure; show trigger points only
+- Obligation calculator / PRN purchasing — producer-side functionality
+- 7 filter variants — exploration is complete; MVP picks one simplified approach
+- Full activity log — lightweight audit trail (Req 20) meets the need; full log deferred
+- Real-time Companies House validation — async CH lookup deferred; show signer data from certificate record
 
 ### Architecture Approach
 
-CoC is not a task type in the v2 case management queue — it is a cohort review workflow with its own portfolio entry point. The architecture introduces a new `certificates.json` data file (separate from `submissions.json`) linked by orgId, four focused route modules under `routes/v3/`, and views in `views/v3/coc/`. Obligation calculation is delegated to the existing `prn-obligations.js` — no duplication. Certificate status mutations during a prototype session are stored in a session-based overlay (`v3-coc-updates` key) over the static JSON. All state changes must record an audit entry from the first action implementation.
+The MVP is a parallel subsection within v3, not a new version. This keeps the exploration prototype and the MVP independently navigable without duplicating layout files, data files, or shared libraries. The governing constraint is namespace isolation: the MVP gets its own route module, view subfolder, and `mvp-coc-` session key prefix, while sharing `coc-utils.js`, `coc-filtering.js`, `certificates.json`, and the v3 layout.
 
 **Major components:**
-1. `certificates.json` — central data file: submission status, approved person, review status, query history, outreach history, self-declared compliance status; linked to `prn-obligations.json` by orgId
-2. `lib/coc-portfolio.js` — pure functions: build portfolio list, calculate summary stats, apply filters and sorts
-3. `routes/v3/coc-portfolio.js` — loads cohort for a compliance year, applies two-status model, renders portfolio dashboard
-4. `routes/v3/coc-review.js` — enriches single org record with obligations, Companies House validation, compliance history, notes
-5. `routes/v3/coc-actions.js` — POST handlers for accept/query/reject; session overlay pattern; session flags for success banners
-6. `routes/v3/coc-non-submission.js` — filtered non-submitters list and outreach recording
-7. `views/v3/coc/` — portfolio, review, accept, query, reject, non-submission, outreach pages
-8. `views/v3/includes/` — obligation table, PRN evidence, compliance history, approved person, portfolio filters, stat cards
+1. `app/routes/v3/mvp-coc.js` — all 10 MVP route handlers; registered in `index.js` with one `require()` line
+2. `app/views/v3/mvp/coc/` — 5-6 new templates (list, detail, accept, cancel, cancel-notification, public-register) plus MVP-specific includes
+3. `app/lib/coc-utils.js` (extended) — one new `recordAuditEntry()` function; all existing functions reused directly; `getAllCertificates()` and `getAllRegulators()` extracted from the exploration route file into here as shared functions
+4. Session override layer (`mvp-coc-status-overrides`) — stores accept/cancel outcomes keyed by `orgId`; merged onto base data before rendering
+5. `app/data/certificates.json` (minor extension) — 3 new fields on relevant records for public register and resubmission scenarios
+
+**Key integration decision:** The MVP wraps `getCocFilterValues()` with a small `getMvpFilterValues()` function using `mvp-coc-` prefixed keys, rather than modifying the shared library. This is zero-risk to the exploration prototype.
+
+**Data flow:** `certificates.json` → MVP route handler → `coc-utils` enrichment → `mvp-coc-status-overrides` merge → Nunjucks template rendering
 
 ### Critical Pitfalls
 
-1. **Collapsing the two-status model** — Using a single `cocStatus` field conflates procedural (did they submit?) with substantive (did they meet obligations?) compliance. These are different workflows: submitted-but-not-met needs query/reject; not-submitted needs outreach/enforcement. DAERA and NRW both confirmed this distinction is fundamental. Model two independent status fields from the start: `submissionStatus` and `obligationStatus`. Both must appear as separate columns on the portfolio with independent filter controls.
+1. **Session state pollution between exploration and MVP** — The exploration uses `coc-*` session keys. If the MVP copies these, accepting a certificate in the MVP changes its status in the exploration view. This is the most likely demo-breaking bug. Prevention: define all MVP session keys with the `mvp-coc-` prefix as a constants block at the top of the route file before writing any action handler.
 
-2. **Getting the three-year cycle wrong in mock data** — 2025 packaging data drives 2026 obligations, certified by 31 January 2027. Using the same year for data and obligations immediately undermines regulator trust in the prototype. Pick one concrete year triplet, document it in a code comment header, and label every date-related field explicitly (packaging data year, compliance year, certificate deadline).
+2. **URL and route collisions** — Prototype Kit v13 auto-serves every `.njk` file as a GET route. The exploration folder already has 15 files. A name clash silently overwrites exploration pages. Prevention: place all MVP pages in `views/v3/mvp/coc/` subfolder to create a hard namespace boundary. Check for collisions before creating any template.
 
-3. **Per-material obligation treated as a flat total** — The regulations explicitly prohibit cross-material substitution (BR8). The current RPD service's inability to show per-material breakdowns is the single biggest pain point confirmed by both regulators. The data model must key obligations by material; the review page must show a row per material with independent met/not-met status. Never show a single aggregated progress indicator.
+3. **Express route registration conflicts** — Adding MVP routes to the 1,435-line exploration route file, or omitting the `/mvp/coc/` path prefix, causes silent route shadowing. Prevention: separate `mvp-coc.js` route module; all paths must contain `/mvp/coc/`.
 
-4. **Happy-path-only mock data** — If every organisation is fully compliant, the prototype cannot test triage, query, rejection, or enforcement escalation. Design the distribution explicitly: 60% met, 15% partial (some materials short), 10% not met, 10% not submitted, 5% resubmissions or queried. Include at least one near-miss (98% of obligation met) and one organisation whose self-declared status contradicts the calculated data.
+4. **Missing audit trail fields in action handlers** — The exploration records name strings; the MVP requirement (Req 20) is regulator ID and ISO timestamp. Prevention: define the audit record shape (`{ action, regulatorId, regulatorName, timestamp, reason }`) before writing any POST handler; write the activity log push first in each handler before the redirect.
 
-5. **Session-only query state and missing audit trail** — The v2 session flag pattern handles one-shot actions but not the multi-step query lifecycle (send query, await response, re-review, accept/reject/re-query). Query state must be stored in the JSON data layer, not in session. Audit entries (who, when, what action, previous status) must be written from the very first action implementation — retrofitting them later requires touching every action endpoint.
+5. **Public register built as a data silo** — If the public register page does not apply `mvp-coc-status-overrides`, accepting a certificate does not update the register during demos. Prevention: derive the public register from the same enriched data pipeline as the list page, built last after accept/cancel flows are proven.
 
 ---
 
 ## Implications for Roadmap
 
-Based on combined research, the build follows a strict outside-in dependency chain: data model first, portfolio dashboard second, review page third, actions fourth, non-submission management fifth. Each phase is independently testable before the next begins.
+Research clearly supports a 4-phase build order determined by feature dependencies and risk sequencing. This is a tightly scoped MVP with well-defined patterns — no phase requires speculative research.
 
-### Phase 1: Data foundation and v3 setup
+### Phase 1: Scaffold and foundation
 
-**Rationale:** Everything depends on the data model. Getting the two-status model, three-year cycle, per-material structure, and organisation distribution right now prevents rework across all subsequent phases. This is also where the v3 version boundary must be established correctly (separate layouts, routes, styles, new data files — sharing only stable lib/ modules).
+**Rationale:** The three most dangerous pitfalls (session pollution, URL collision, route conflict) all manifest at setup time. Namespace conventions, folder structure, and data strategy must be locked in before writing any templates or logic. Fixing these after templates exist requires rework across multiple files.
 
-**Delivers:** `certificates.json` (~25 orgs with realistic status distribution), `compliance-history.json`, v3 project setup (layout file, SCSS, route registration), `coc-portfolio.js` lib module, `compliance-dates.js` utility.
+**Delivers:** Route module skeleton registered in `index.js`; `views/v3/mvp/coc/` folder created; `mvp-coc-` session key constants defined; 8-12 org whitelist selected from `certificates.json` (curated distribution: 4 submitted+met, 2 submitted+not-met, 2 not-submitted, 1 late, 1 compliance scheme); `getAllCertificates()` and `getAllRegulators()` extracted to `coc-utils.js`; MVP link added to `regulator-index.njk`.
 
-**Addresses:** Prerequisites for portfolio dashboard, review page, and non-submission management.
+**Addresses:** Foundation for Features 1 and 2 (list and sorting)
 
-**Avoids:** Pitfall 1 (two-status collapse), Pitfall 2 (year cycle errors), Pitfall 4 (happy-path data only), Pitfall 5 (flat obligation totals), scheme vs producer conflation, missing "no data" state, version boundary leaks.
+**Avoids:** Pitfalls 1 (session pollution), 2 (URL collision), 3 (route conflicts), 4 (data model divergence), 9 (missing navigation), 12 (data overload)
 
-### Phase 2: Portfolio dashboard
+### Phase 2: List and detail pages
 
-**Rationale:** The portfolio is the primary entry point for all CoC work and validates the two-status model before any review or action work begins. Regulators need the cohort-level view first — NRW explicitly described starting from a portfolio report and drilling in. This phase is independently testable with research sessions even before the review page exists.
+**Rationale:** The list and detail pages are the entry point for every subsequent action. You cannot demonstrate accept or cancel without a working detail page, and you cannot reach a detail page without a working list. All read-only features (Features 1-5 plus low-cost differentiators D2 and D4) live here and can be shown to stakeholders before actions are built.
 
-**Delivers:** `portfolio.njk`, MoJ sortable table with two-status columns, summary stat cards (submitted/outstanding/reviewed counts), MoJ filter panel (submission status, obligation status, org type), compliance year selector, `coc-stat-cards.njk` and `coc-portfolio-filters.njk` includes.
+**Delivers:** Certificate/statement list with met/not-met sorting and type filter; detail page with per-material obligation breakdown, contact details, signer info, and prior year history; MVP-specific includes (`mvp-materials-table.njk`, `mvp-nav.njk`); `_v3-mvp.scss` with `.mvp-coc` scoped styles.
 
-**Addresses:** Portfolio dashboard with two-status model (table stakes), submission status filtering (table stakes), non-submission identification prerequisite, progress tracking for team leads (differentiator), deadline countdown banner (differentiator).
+**Addresses:** Features 1, 2, 3, 4, 5; Differentiators D2 (prior history) and D4 (type filter)
 
-**Avoids:** Flat list UI with no summary stats, no scheme/producer distinction in filters, missing "no data" state in portfolio display.
+**Avoids:** Pitfall 5 (write fresh MVP-specific includes, not shared with exploration); Pitfall 10 (SCSS scoped to `.mvp-coc` wrapper)
 
-### Phase 3: Single organisation review page
+### Phase 3: Accept and cancel action flows
 
-**Rationale:** The core caseworker screen. Must be complete before actions can be built because all three actions are initiated from this page. The "all data on one page" design principle means this is the most complex single template — it must work correctly before it becomes the trigger for the action flows.
+**Rationale:** Actions depend on the detail page (entry point) and the session override pattern (established in Phase 1). The audit record shape must be defined before coding any handler. Accept is built first (simpler, validates the pattern), then cancel (more state complexity: reason capture, form cleanup, resubmission flag). The full resubmission cycle (accept → cancel → re-enter review queue) must be tested explicitly.
 
-**Delivers:** `review.njk`, `coc-obligation-table.njk` (per-material breakdown table), `coc-prn-evidence.njk` (PRN/PERN evidence per material), `coc-approved-person.njk` (Companies House validation, reusing v2 infrastructure), `coc-compliance-history.njk`, MoJ identity bar, MoJ page header actions, action buttons (without POST handlers yet).
+**Delivers:** Accept confirmation and POST handler with full audit trail; cancel with reason form and POST handler; cancellation notification confirmation page; `recordAuditEntry()` function in `coc-utils.js`; `formatDateTime` filter in `filters.js`; full resubmission cycle working end to end.
 
-**Addresses:** Per-material obligation breakdown (table stakes), PRN/PERN evidence vs obligation (table stakes), approved person verification (table stakes), compliance history context (differentiator), payment status integration (differentiator).
+**Addresses:** Features 6, 7, 8, 9
 
-**Avoids:** Aggregated obligations, session data bloat (load per-org only, not the full dataset), missing self-declared vs calculated status discrepancy display.
+**Avoids:** Pitfall 1 (session keys namespaced); Pitfall 6 (audit trail fields defined upfront, log written first in every handler); Pitfall 8 (form field cleanup after POST — delete all form keys, use `mvp-cancel-reason` naming); Pitfall 11 (cancel clears existing accept override; full accept → cancel → resubmission cycle tested)
 
-### Phase 4: Certificate actions (accept, query, reject)
+### Phase 4: Public register and polish
 
-**Rationale:** Actions complete the minimum viable review flow. Portfolio dashboard plus review page plus actions equals a testable prototype for user research sessions. The query action is the most common non-accept outcome in practice and requires the most careful design (material-specific, with an audit trail from day one to avoid a costly retrofit).
+**Rationale:** The public register is a view of the certificate data with session overrides applied. It must be built after the accept/cancel flows are proven so the data pipeline is validated end to end. The 3 new fields in `certificates.json` and the `formatDateTime` filter are also finalised here. Styling polish closes out the MVP.
 
-**Delivers:** `coc-actions.js` route module, `accept.njk` (confirmation panel), `query.njk` (material-specific query form with character count), `reject.njk` (rejection with reason), session overlay pattern for status mutations, audit trail entry structure written from the first action, success banner pattern using `v3-coc-` prefixed session flags to avoid collision with v2.
+**Delivers:** Public register page with compliance status column derived from live session state; 3 new fields added to `certificates.json` for relevant records; end-to-end walkthrough validated across all 10 routes.
 
-**Addresses:** Accept action (table stakes), query with material-specific detail (table stakes), reject with reason (table stakes), auto-accept indicator (differentiator — low effort once obligation data is confirmed working).
+**Addresses:** Feature 10; `certificates.json` data extensions; responsive and spacing polish
 
-**Avoids:** Session-only query state (file-backed query persistence from day one), audit trail as an afterthought (every action writes an audit entry immediately).
+**Avoids:** Pitfall 7 (public register reads from the same enriched data pipeline with `mvp-coc-status-overrides` applied, not a separate static snapshot)
 
-### Phase 5: Non-submission management
+### Phase ordering rationale
 
-**Rationale:** Post-deadline functionality that is important but independent of the core review flow. Can be developed and tested after the main workflow is stable. Enforcement must be kept as a simple escalation flag — enforcement policy under the new civil sanctions is still in development and building detail screens would be speculative.
+- Namespace before code — session key and folder namespace mistakes after templates exist require touching every file; establish them before writing anything
+- Read before write — list and detail pages before action flows; matches the user journey and allows independent stakeholder review at each layer
+- Actions before outputs — accept/cancel flows before public register; the register must reflect live session state so the state-writing flows must be proven first
+- Polish last — the MVP is a stakeholder demo, not a production product; visual polish has no functional dependencies and should not block earlier phases
 
-**Delivers:** `coc-non-submission.js` route, `non-submission.njk` (filtered list of non-submitters with MoJ sortable table), `outreach.njk` (outreach recording form: date, method, response), enforcement escalation as a simple status change with reason field (no separate enforcement screens).
+### Research flags
 
-**Addresses:** Non-submission identification post-deadline (table stakes), outreach recording for non-submitters (differentiator), enforcement escalation trigger point without over-building the detail.
+No phase requires a `/gsd:research-phase` call. All patterns are grounded directly in the existing codebase.
 
-**Avoids:** Enforcement workflow over-built before enforcement policy is defined, task allocation patterns forced onto a cohort-based workflow.
-
-### Phase Ordering Rationale
-
-- **Data first:** `certificates.json` is the foundation everything reads. Rework in the data model propagates to every view. Define the status distribution before building any UI.
-- **Outside-in:** Portfolio (list) before review (detail) before actions (mutations). Matches the user journey and allows independent testing at each layer.
-- **Core before edge cases:** The submitted certificate review flow (phases 1-4) before non-submission management (phase 5). The review spike — all certificates arriving at once after 31 January — is the primary research scenario.
-- **Reuse before build:** `prn-obligations.js`, `companies-house.js`, `person-validator.js`, `rbac.js`, and the notes/audit pattern all exist. The architecture leverages these rather than reimplementing.
-- **Differentiators after table stakes:** Auto-accept indicator, compliance history, and payment status integration are low-effort additions once the core data and review page exist. They can be layered in during phases 3-4 without changing the phase order.
-
-### Research Flags
-
-Phases with well-documented patterns (skip research-phase for these):
-- **Phase 1 (Data foundation):** Data model is fully specified. Two-status model, three-year cycle, per-material structure, and file organisation are all defined in ARCHITECTURE.md with concrete JSON schemas. No additional research needed.
-- **Phase 2 (Portfolio dashboard):** MoJ sortable table, filter panel, and stat card patterns are well-established in v2. Design decisions are documented.
-- **Phase 3 (Review page):** Companies House validation infrastructure exists and is documented. MoJ identity bar and page header actions are used in v2.
-- **Phase 4 (Actions):** Session overlay pattern and session flag banner pattern are established in v2. Query model is specified in ARCHITECTURE.md.
-
-Phases that may benefit from additional design thinking before build:
-- **Phase 5 (Non-submission management):** The outreach recording structure (structured form vs free-text notes) and escalation trigger criteria are not fully resolved. FEATURES.md explicitly flags this as a research question: "do regulators want structured recording or free-text notes?" Consider a short design exploration before committing to the form structure.
+**Standard patterns (skip deeper research):**
+- **Phase 1 (Scaffold):** Route module registration pattern is identical to existing v3 modules; folder structure convention is established
+- **Phase 2 (List and detail):** `getMaterialBreakdown()` and `getObligationStatus()` are stable, tested functions; list and detail patterns follow the exploration prototype directly
+- **Phase 3 (Actions):** Session override and banner flag patterns are proven working code in the exploration route file; audit trail shape is fully specified in STACK.md
+- **Phase 4 (Public register):** Derivation logic is straightforward from existing `submissionStatus` + `reviewStatus` + `obligationStatus` fields
 
 ---
 
@@ -174,20 +162,18 @@ Phases that may benefit from additional design thinking before build:
 
 | Area | Confidence | Notes |
 |------|------------|-------|
-| Stack | HIGH | Zero new dependencies. All technology decisions grounded in existing codebase analysis. MoJ Frontend v8 component inventory verified against project documentation. |
-| Features | HIGH | Table stakes directly derived from two regulator research sessions (DAERA, NRW), COC_REQUIREMENTS.md user stories, and statutory basis (Regulations 40, 41, 56, Schedule 5). Differentiators are well-evidenced design decisions, not regulatory requirements. |
-| Architecture | HIGH | Data model schemas fully specified. Route module pattern matches existing v2/v3 conventions exactly. Session overlay pattern is established. Reuse points (prn-obligations.js, companies-house.js) verified against existing code. |
-| Pitfalls | HIGH | Critical pitfalls derived from cross-referencing domain research (confirmed pain points in current RPD service), regulatory requirements (BR8 cross-material prohibition), and existing codebase patterns (what the v2 task model does and does not support for cohort workflows). |
+| Stack | HIGH | Based on direct codebase inspection of `package.json`, `coc-utils.js`, `certificates.json`, and all v3 route files. No new dependencies; all patterns are live working code. |
+| Features | HIGH | Grounded in product requirements doc (COC_REQUIREMENTS.md Increment 1 markers), synthesised UR findings (DAERA and NRW), regulatory analysis (Schedule 14), and PROJECT.md scope constraints. |
+| Architecture | HIGH | Based on line-by-line analysis of the 1,435-line exploration route file, `routes/v3/index.js` registration patterns, `coc-filtering.js` session key conventions, and Prototype Kit v13 auto-routing behaviour. All integration points are verified against working code. |
+| Pitfalls | HIGH | Derived from actual code patterns in the codebase (session key conventions, file structure, route registration order). Not theoretical — these are the exact failure modes latent in the current exploration code. |
 
 **Overall confidence:** HIGH
 
-### Gaps to Address
+### Gaps to address
 
-- **Auto-accept criteria:** Both DAERA and NRW support automatic acceptance when all materials are met, but the thresholds for triggering manual review instead (history of issues, data anomalies, first-year producer) are not defined. Implement auto-accept indicator as a prototype hypothesis and surface the criteria question in research sessions with EA and SEPA.
-- **Risk-based triage signals:** EA describes an "intelligence-led and risk-based approach" but specific risk signals are not documented. Build triage indicator feature only after EA/SEPA research confirms which signals regulators actually use.
-- **Query response tracking depth:** Query is the most common non-accept outcome but how regulators want to track responses (structured workflow vs notes vs email) is unresolved. Start with a structured query model per ARCHITECTURE.md and test whether regulators want more or less structure.
-- **Non-submission outreach structure:** Whether regulators want structured outreach recording (date, method, response, next action) or free-text notes is an open research question. Build structured recording but use research sessions to validate.
-- **Glass sub-categories:** Schedule 5 splits glass into remelt and aggregate sub-targets with different regulatory implications. Treat as one material row in the prototype with a documented simplification note. Revisit if research reveals this matters to regulators.
+- **Optimal MVP org whitelist:** Research recommends 8-12 organisations curated from the 25 in `certificates.json`. The specific selection should be confirmed with the product team at the start of Phase 1. The recommended distribution is: 4 submitted+met, 2 submitted+not-met, 2 not-submitted, 1 late, 1 compliance scheme.
+- **Cancel reason free text vs structured list:** UR found no agreed standard set of cancellation reasons. The MVP uses a free-text textarea. If a structured reason list is needed for future UR, this is a low-effort form change.
+- **Auto-accept validation:** `isAutoAcceptCandidate()` already exists in `coc-utils.js`. The feature is architecturally ready but deferred pending UR with EA/SEPA. No work needed now; flag for Increment 2 planning.
 
 ---
 
@@ -195,32 +181,25 @@ Phases that may benefit from additional design thinking before build:
 
 ### Primary (HIGH confidence)
 
-- `app/docs/COC_REQUIREMENTS.md` — functional requirements, user stories, business rules (BR7, BR8), data requirements, certificate actions, system constraints
-- `app/docs/COC_RESEARCH_FINDINGS.md` — DAERA and NRW regulator behaviours, mental models, cross-regulator differences, compliance scheme specifics
-- `app/docs/COC_PROCESS_MAP.md` — end-to-end user journeys, regulator work areas, data needs per task, known pain points
-- `app/docs/COC_PROTOTYPING_BRIEF.md` — design principles, pain points mapped to prototype responses, scope decisions, themed feature areas
-- `app/docs/COC_OVERVIEW.md` — regulatory reference: Regulations 40, 41, 56, Schedule 5, recycling targets, enforcement consequences
-- `app/docs/MOJ_FRONTEND.md` — MoJ Frontend v8 component inventory and usage guidance
-- `app/lib/prn-obligations.js` — existing obligation calculation patterns and reuse points
-- `app/data/prn-obligations.json` — existing data structure for per-material obligations (18 orgs)
-- `app/routes/v2/` — established route module pattern, session flag pattern, action handler conventions
-- `CLAUDE.md` — architecture principles, versioned structure, coding conventions, separation of concerns rule
-- `.planning/PROJECT.md` — milestone scope, out-of-scope decisions, constraints
+- `app/routes/v3/certificates-of-compliance.js` (1,435 lines) — session override pattern, filter key conventions, action handler logic; direct codebase analysis
+- `app/lib/coc-utils.js` — pure utility functions, data shape expectations
+- `app/lib/coc-filtering.js` — filter library with `coc-` session key prefix convention
+- `app/data/certificates.json` — data model with 25 organisations, per-material objects, history arrays
+- `app/routes/v3/index.js` — route module registration pattern
+- `app/views/v3/VERSION.md` — v3 exploration documentation
+- `.planning/PROJECT.md` — milestone scope, out-of-scope decisions, key decisions
+- `app/docs/coc_context/atos_product_doc.md` — Increment 1 product requirements
+- `CLAUDE.md` — architecture principles, coding conventions, session patterns
 
-### Secondary (MEDIUM confidence)
+### Secondary (HIGH confidence — synthesised from domain sources)
 
-- `app/docs/PEPR_GUIDANCE.md` — pEPR submission rules and annual cycle timing (used to verify three-year cycle dates)
-- `app/docs/PRN_OBLIGATIONS.md` — PRN/PERN recycling targets by material 2025-2027
-- [EA packaging producer responsibility monitoring plan 2024](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024) — risk-based approach to regulation
-- [Schedule 5 — Recycling obligation targets (2024 Regulations)](https://www.legislation.gov.uk/uksi/2024/1332/schedule/5/made) — per-material targets statutory basis
-
-### Tertiary (LOW confidence / design hypotheses)
-
-- Auto-accept threshold criteria — inferred from regulator research that auto-accept is desirable but criteria for manual review triggers are not specified; needs validation with EA and SEPA
-- Risk-based triage signal list — EA describes the approach in monitoring plan but specific signals are unknown; key research question for upcoming sessions
-- Non-submission outreach recording structure — open research question on structured vs free-text preference; build structured first, validate in research
+- `app/docs/COC_REQUIREMENTS.md` — product requirements with Increment 1 scope markers
+- `app/docs/COC_OVERVIEW.md` — regulatory analysis with legislation references (Reg 41, Schedule 14)
+- `app/docs/COC_RESEARCH_FINDINGS.md` — synthesised UR findings from DAERA and NRW sessions
+- `app/docs/coc_context/atos_ur_doc.md` — raw UR findings from DAERA and NRW
+- `app/docs/COC_MINIMUM_REGULATORY_REQUIREMENTS.md` — minimum regulatory requirements analysis
 
 ---
 
-*Research completed: 2026-03-16*
+*Research completed: 2026-03-24*
 *Ready for roadmap: yes*

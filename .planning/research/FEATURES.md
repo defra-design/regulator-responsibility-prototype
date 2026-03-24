@@ -1,171 +1,170 @@
 # Feature Landscape
 
-**Domain:** Certificate of compliance review workflow for pEPR regulator prototype
-**Researched:** 2026-03-16
-**Milestone:** v2.0 -- Certificate of Compliance
+**Domain:** Regulator certificate of compliance review (pEPR) -- MVP Increment 1
+**Researched:** 2026-03-24
+**Milestone:** v3.0 CoC MVP (subsequent milestone, building within existing v3 folder)
+**Confidence:** HIGH (grounded in product requirements doc, UR findings, regulatory analysis, and existing v3 exploration code)
 
 ---
 
 ## Table Stakes
 
-Features regulators expect from any CoC review tool. Missing these means the prototype fails to demonstrate the core workflow. Derived from COC_REQUIREMENTS.md user stories, COC_RESEARCH_FINDINGS.md behaviours, and COC_PROTOTYPING_BRIEF.md scope decisions.
+Features regulators expect. Missing = prototype fails to demonstrate the MVP workflow for stakeholders.
 
-| Feature | Why Expected | Complexity | Dependencies | Notes |
-|---------|--------------|------------|--------------|-------|
-| Portfolio dashboard with two-status model | Regulators need the full cohort at a glance after 31 January. DAERA described checking compliance "at a glance." NRW starts from a report-level overview. The two-status model (procedural: did they submit? substantive: did they meet obligations?) was explicitly identified in kick-off sessions and must never be collapsed into a single status. | Medium | New CoC data model with per-org submission and obligation status | Entry point for all CoC work. Filterable/sortable list of all orgs for a compliance year. Show summary stats at the top (counts of submitted/not submitted, met/not met, reviewed/outstanding). |
-| Per-material obligation breakdown on review page | The biggest pain point in the current RPD service: the calculator cannot break down obligations by material. Schedule 5 mandates per-material compliance -- surplus PRNs for one material cannot substitute for another (BR8). Both DAERA and NRW described checking "tally of obligation, PRNs to buy, PRNs accepted, always at material level." | Medium | Mock obligation data keyed by orgId with per-material tonnes (obligation vs acquired) for 6 materials | 6 materials: paper/card, glass, aluminium, steel, plastic, wood. Show obligation tonnes, acquired tonnes, met/not met per material row. This is the core of the review page. |
-| PRN/PERN evidence vs obligation per material | Caseworker must verify that PRNs/PERNs acquired match the calculated obligation per material (process map step 3.4). Only PRNs/PERNs count as evidence (BR9, Regulation 40(2)). | Medium | Obligation data + mock PRN evidence records | Show acquired vs required per material with clear met/not met indicator. Accredited reprocessor (PRN) vs accredited exporter (PERN) distinction. |
-| Single organisation review page | Design principle 7: all data needed for a certificate decision must be on one page. Current pain point is switching between multiple systems. Requirements list 12 data items the caseworker needs (org identity, obligation per material, PRN evidence, approved person, compliance history, fees, re-submissions, contact details). | High | All data sources consolidated: obligations, PRN evidence, org details, persons, payments, history | This is the most complex page. Must bring together obligation data, PRN evidence, approved person verification, compliance history, payment status, and re-submission history. |
-| Accept action | Confirmed by both regulators as straightforward -- obligation met, certificate confirmed. Record outcome, update status, close task (user story 6). Both DAERA and NRW supported automatic acceptance when all materials met, but manual accept must also exist. | Low | Review page complete, status update logic | Record who accepted, when, update org compliance status. |
-| Query action with material-specific detail | The most common non-accept outcome in practice (research findings). Must specify which material(s) have shortfall or what information is missing. Task remains open awaiting response (user story implied, process map step 3.7). | Medium | Review page complete, query tracking data model | Must support material-specific queries (e.g., "plastic shortfall of 12 tonnes"). Record query, track response status (awaiting/received/insufficient). |
-| Reject action with reason | Needed for pre-deadline (reopens submission) and post-deadline (final) scenarios. Must record grounds with evidence trail for enforcement (user stories 9-10). | Low | Review page complete, status update logic | Rejection reason is free text. Post-deadline rejection is final; pre-deadline allows resubmission. |
-| Approved person verification | Certificate must be signed by a validly appointed approved person (Regulation 41(1)(a)). Caseworker checks signatory identity and Companies House directorship status (process map step 3.5). | Low | Existing Companies House validation from v2 (`lib/companies-house.js`, `lib/person-validator.js`) | Reuse existing CH validation infrastructure. Show person name, role, and validation status on review page. |
-| Submission status filtering (submitted / not submitted / late) | Post-deadline, regulators need to quickly separate who has submitted from who hasn't. This is the procedural compliance dimension. Non-submitters need immediate outreach (stage 6 of process map). | Low | Portfolio dashboard data model with submission dates | Filter/sort on portfolio dashboard. "Not submitted" after 31 January = non-submission requiring action. |
-| Non-submission identification post-deadline | After 31 January, regulators must identify organisations with no certificate submitted and begin outreach. Failure to submit is a criminal offence (Regulation 115(3)). This is a distinct workflow from certificate review. | Medium | Portfolio dashboard with submission status, outreach tracking data | Filtered view showing only non-submitters. Must support recording outreach attempts (date, method, response). Late submissions enter normal review flow. |
-| Compliance year selector | Each compliance year needs its own view (system constraint from kick-off sessions). Regulators review one year at a time. | Low | Data model supports year parameter | Simple year dropdown or selector. Default to current compliance year. |
+Derived from Increment 1 requirements in COC_REQUIREMENTS.md (reqs marked "Yes"), cross-referenced with UR findings from DAERA and NRW, and regulatory analysis.
+
+| # | Feature | Why Expected | Complexity | Depends On (existing) | Notes |
+|---|---------|--------------|------------|----------------------|-------|
+| 1 | **Certificate/statement list with submission and obligation status** | Regulators need portfolio view to triage the post-31-Jan spike. Both DAERA and NRW described needing an overall view first. Reqs 1, 2, 5, 15. Two-status model: procedural (submitted?) and substantive (met?). | Low | `certificates.json`, `coc-filtering.js`, `coc-utils.js` (all exist) | v3 exploration has 7 list variants. MVP picks one simplified approach. Single list, not tabs -- tabs were exploration artefacts. Met/not-met status already computed by `getObligationStatus()`. |
+| 2 | **Met/not-met sorting on list** | Regulators sort by substantive compliance to prioritise review. NRW starts from report-level overview. Req 16 explicit. | Low | Feature 1 | Add sort control to list header. `getObligationStatus()` already returns 'met'/'not-met' per certificate. |
+| 3 | **Certificate/statement detail with per-material obligation breakdown** | Per-material breakdown is how regulators verify compliance -- "always check at material level" (DAERA). Acquired vs obligation per material is the core verification. Reqs 1, 5. | Med | Feature 1, `certificates.json` materials object | v3 exploration has `detail-materials.njk`. MVP detail page needs: org name, type (producer/scheme), approved person, certificate date, per-material met/not-met, overall obligation status. |
+| 4 | **Contact details on certificate/statement** | Regulators chase by phone and email outside the system. DAERA: "email and email and email and phone." Req 6 explicit. Implied by Reg 41(4). | Low | Feature 3 | Already in `certificates.json` contact object (name, role, email, phone). Display prominently on detail page -- this is operational, not metadata. |
+| 5 | **Signer (approved person) information** | Statutory requirement -- Reg 41(3)(b) requires approved person name and signature verification. Regulators check signatory is validly appointed. Req relates to business rules 2, 4. | Low | Feature 3 | v3 exploration has `detail-signer.njk` with CH validation. MVP simplifies to name + role + signed date display. CH lookup deferred to later increment. |
+| 6 | **Accept action (met and not-met, including resubmissions)** | Primary regulator action. "The CoC is just a final click" (NRW). Reqs 7, 8. Must accept both met AND not-met certificates -- acceptance means "received and reviewed", not "obligations satisfied." | Med | Feature 3, session override mechanism (exists) | v3 exploration has accept flow. MVP: confirmation page showing what will happen, session override to update status, success banner on return. Must handle first submissions and resubmissions identically. |
+| 7 | **Cancel action with reason (pre- and post-acceptance, including resubmissions)** | Returns certificate to producer for correction. Must capture reason for producer notification. Reqs 9, 10, 12. Pre-acceptance: producer can resubmit. Post-acceptance: invalidates prior acceptance. | Med | Feature 3, session override mechanism (exists) | v3 exploration has cancel flow. MVP: textarea for reason (free text -- no agreed reason set exists per research), confirmation page, status update. Business rule 6: reason must be communicable to producer. |
+| 8 | **Cancellation notification trigger point** | Req 11. Producer/CSO must be informed of cancellation with reason. RPD has no notification infrastructure -- prototype shows trigger point only. | Low | Feature 7 | Confirmation page displays "A notification will be sent to [org name] with your reason for cancellation." Not a real email -- documents the trigger point for the delivery team. |
+| 9 | **Regulator ID, date, timestamp for audit trail** | Req 20. Defra requires audit recording. Enforcement depends on defensible records. Who accepted/cancelled, when, what reason. | Low | Features 6, 7; `currentUser` object (available globally) | Record action, user, timestamp in session on accept/cancel. Display on detail page in a minimal audit section. `currentUser` provides regulator identity automatically. |
+| 10 | **Public register compliance status column** | Req 18. Schedule 14 para 3d and 4b(ii) -- statutory requirement to publish whether each producer/scheme provided satisfactory certificate. | Low | Features 6, 7 | Separate page showing a simplified register view: org name, type, compliance year, compliance status column. Derives from certificate data + accept/cancel outcomes. |
+
+---
 
 ## Differentiators
 
-Features that go beyond basic review and would make the prototype more compelling for user research with EA and SEPA. Not expected by users, but valued if present.
+Features that would elevate the prototype beyond Increment 1 minimum. Valuable for user research and stakeholder engagement, but not required for the MVP.
 
-| Feature | Value Proposition | Complexity | Dependencies | Notes |
-|---------|-------------------|------------|--------------|-------|
-| Auto-accept indicator for fully met certificates | Both DAERA and NRW explicitly supported automatic acceptance when all material obligations are met. NRW recommended it. Showing which certificates could be auto-accepted (and which triggered manual review) tests a key automation hypothesis. | Low | Obligation calculation logic, threshold criteria for manual review triggers | Show "Auto-accepted" tag on portfolio and review page. Define manual review triggers: history of issues, data anomalies, first-year producer. Test whether regulators trust it. |
-| Risk-based triage indicators | The EA describes an "intelligence-led and risk-based approach" -- not every certificate gets the same scrutiny. Surfacing risk signals (larger obligations, history of issues, re-submitted packaging data, first-year producer) helps regulators prioritise during the post-deadline spike. | Medium | Compliance history data, re-submission flags, obligation size ranking | Could be a risk score, priority flag, or visual indicator. Test what signals regulators actually use for triage. Key research question for EA/SEPA. |
-| Compliance history context | Repeat offenders need different regulatory treatment than first-time shortfalls. Showing previous year outcomes (accepted, rejected, queried) gives risk context for the current review. | Medium | Mock historical data (previous year certificate outcomes per org) | Summary on review page: "2024: Accepted. 2023: Queried (plastic shortfall)." DAERA described using historical knowledge of individual producer patterns. |
-| Re-submission history with version indicators | Current pain point: re-submitted packaging data overwrites the original with no audit trail, meaning the obligation figure may not match what the certificate was based on. Showing version history makes this transparent. | Medium | Mock re-submission data (original vs re-submitted tonnages) | Show on review page: "Packaging data re-submitted 3 times. Original: 120t plastic. Current: 145t plastic." Directly addresses a critical pain point. |
-| Payment status integration | Payment status currently lives in a separate system. Including it on the review page gives the full financial compliance picture alongside obligation compliance. | Low | Mock payment data (outstanding fees, payment status) | Already partially built in v2 (`includes/org-payments.njk`). Extend for CoC context: outstanding registration fees, waste disposal fees. |
-| Progress tracking for team leads | Team leads need to see how many certificates have been reviewed vs outstanding. "Reviewed 47 of 120 certificates" with progress bar and summary stats. | Low | Review status tracking across all orgs | Extend portfolio dashboard stats section. Shows team throughput during the review spike. |
-| Outreach recording for non-submitters | Beyond identifying non-submitters, record the chasing history: date contacted, method (email/phone), response received, next action. DAERA described "email and email and email and phone until they bought their PRNs." | Medium | Outreach data model (date, method, response, next action per org) | Builds the audit trail needed for enforcement escalation. Test whether regulators want structured recording or free-text notes. |
-| Deadline countdown / banner | Portfolio view shows countdown to 31 January during the approach period, switching to "X days overdue" after deadline. Helps regulators contextualise urgency. | Low | Date calculation | Simple banner or stat card. System constraint: must be available by 1 December (regulators begin chasing from December). |
-| Certificate vs statement distinction | Compliance schemes submit a "statement of compliance" (Regulation 56), not a "certificate." The review page should use correct terminology based on org type and show aggregate obligations across scheme members. | Low | Org type data (direct producer vs compliance scheme) | Terminology matters for regulatory accuracy. Schemes "never fail" to meet obligations (DAERA) so their review is lighter-touch. |
-| Query response tracking and re-review | After a query, track whether the producer responded, what they provided, and route the case back to the caseworker for re-review. Manage the full query lifecycle. | High | Query data model with response status, re-review routing | Process map steps 3.9-3.9a. Most complex workflow after the review page itself. Test whether structured tracking is needed or if existing notes feature suffices. |
+| # | Feature | Value Proposition | Complexity | Notes |
+|---|---------|-------------------|------------|-------|
+| D1 | **Auto-accept for fully-met certificates** | NRW explicitly recommended automatic acceptance when all obligations met. Reduces bulk review burden during the post-deadline spike. `isAutoAcceptCandidate()` already exists in `coc-utils.js`. | Med | Needs UR validation -- regulators haven't tested the concept. Could show as "suggested action" banner rather than automatic. Deferred to Increment 2. |
+| D2 | **Prior years' certificate history** | Pattern recognition -- DAERA uses "historical knowledge of producer patterns." Shows track record of late/not-met across years. | Low | v3 exploration has `detail-history.njk` and `certificates.json` has `history` array. **Recommend including in MVP** -- very low effort, high contextual value on detail page. |
+| D3 | **Obligation progress monitoring (pre-submission)** | Regulators monitor throughout the year, not just post-deadline. DAERA starts in September. Shows PRN acquisition trajectory before certificate submission. | High | Different data shape from certificate review. Already explored in v2 PRN obligation tracking. Out of Increment 1 scope. |
+| D4 | **Filter by type (producer vs scheme)** | Regulators handle producers and schemes differently. Schemes "never fail" (DAERA). Filtering helps triage. | Low | Type data already in `certificates.json`. Could include in MVP with minimal effort. |
+| D5 | **Batch/bulk accept** | Post-deadline spike means processing many certificates quickly. Batch accept for all-met saves time. | Med | MoJ multi-select pattern already used in v3 for allocation. |
+| D6 | **Assignment/allocation to regulators** | Team leads assign certificates to compliance officers. Already built in v3 exploration. | Med | Full allocation flow exists in v3. Carry forward when team workflow is in scope. |
+| D7 | **Resubmission tracking** | After cancellation, track whether producer has resubmitted. Show resubmission in context of cancelled original. | Med | Needs data model extension -- link new submission to cancelled original. Important for cancel-resubmit-accept cycle. |
+| D8 | **Risk-based triage indicators** | EA describes "intelligence-led, risk-based approach." Surface risk signals: obligation size, history of issues, first-year producer. | Med | Unknown what signals EA/SEPA actually use. Key research question for future UR. |
+
+---
 
 ## Anti-Features
 
-Features to explicitly NOT build. Based on PROJECT.md out-of-scope decisions, research findings, and prototyping brief scope decisions.
+Features to explicitly NOT build in the MVP prototype.
 
 | Anti-Feature | Why Avoid | What to Do Instead |
 |--------------|-----------|-------------------|
-| Cancel action | Neither DAERA nor NRW identified a real-world scenario. Both described it as "seems redundant." The only edge case (obligation changes after acceptance due to data resubmission) is rare and unresolved. | Park entirely. Revisit only if EA/SEPA research reveals a confirmed use case. |
-| Public register fields | Important but out of scope for regulator prototype. Public register is a public-facing output, not part of the caseworker workflow. | Note that the review page data feeds the public register, but don't build register-facing views. |
-| Power BI report | Separate deliverable aligned with data team. The prototype focuses on the RPD interface, not reporting tools. | The portfolio dashboard partially addresses the same need. Document what fields a report would need. |
-| Email notifications | RPD has no push notification infrastructure. Building notification UI adds complexity without testing the core review workflow. | Show notification trigger points (e.g., "Acceptance notification would be sent here") but don't build notification content or delivery. |
-| Scheme per-member drill-down | Unknown whether member-level data will be available. Compliance schemes submit aggregate obligations, not per-member breakdowns. | Show scheme-level aggregate only. Flag as research question: "Can caseworkers drill into per-member breakdowns?" |
-| Producer/CS submission journey | Separate workstream. The prototype is regulator-facing only. | Assume certificates arrive as data in the system. Mock the submission, don't build the submission form. |
-| Enforcement workflow detail | Enforcement policy under new civil sanctions is still in development. Building detailed enforcement UI would be speculative. | Show escalation trigger points and record the decision to escalate, but don't build the enforcement case management flow. |
-| Automated enforcement actions | PROJECT.md established "flag mismatches, don't auto-reject." Same principle applies: the prototype flags non-compliance, the regulator decides on enforcement. | Surface status and provide escalation paths. Regulator retains all decision authority. |
-| Year rollover and archived views | Important for production but secondary to core review workflow in a prototype. | Support a compliance year selector but don't build year-to-year rollover logic or archiving. |
-| Submission lock after 31 January | Kick-off sessions agreed in principle, but edge cases (submissions arriving minutes after deadline) are unresolved. This is a system constraint, not a caseworker workflow concern. | Display whether a submission was on time or late. Don't implement lock logic in the prototype. |
-| Glass re-melt sub-target tracking | Schedule 5 includes separate glass re-melt and aggregate sub-targets. Too granular for initial prototype. | Treat glass as a single material category. Add sub-targets later if research shows demand. |
+| **Query action on certificates** | Removed from v3 exploration (23 Mar 2026). Research found query is informal -- regulators phone or email outside the system. Adding a query action creates false expectation the system manages correspondence. | Show contact details prominently. Regulators chase outside the system. If query tracking is needed later, explore as separate communication feature. |
+| **Email composition/sending** | RPD has no notification infrastructure. v3 exploration built a 3-step email flow but this sets false expectations about delivery capability. MVP scope is trigger points only. | Show "A notification will be sent" on confirmation pages. Don't build email template selection, editing, or preview. |
+| **Obligation calculator / PRN purchasing** | Producer-side functionality. Regulators view obligation status, they don't calculate or purchase. Out of scope per PROJECT.md. | Display pre-calculated obligation data from `certificates.json`. Per-material met/not-met is read-only. |
+| **Power BI report** | Separate deliverable aligned with data team. Not part of the in-service regulator prototype. | List view with sorting/filtering is the in-service equivalent. Power BI is a different workstream. |
+| **Scheme per-member drill-down** | Unknown if member-level data will be available. Scheme obligation is aggregate. DAERA: "compliance scheme obligation is across all producers and not at material level." | Show scheme statement at aggregate level only. |
+| **Multiple compliance years / year rollover** | Adds significant complexity. MVP covers single compliance year (2026). Year rollover is a system constraint, not a caseworker workflow. | Hardcode to 2026 compliance year. Show prior year history as read-only context from `history` array. |
+| **Real-time Companies House validation** | v3 exploration has async CH lookup but adds complexity and external API dependency for MVP demo. | Show signer details from certificate data. CH validation deferred to later increment. |
+| **7 filter variants** | Exploration complete -- served their purpose for design decisions. MVP needs one approach. | Pick the simplest variant supporting met/not-met sorting and basic filtering. Minimal filters or simplified single-list approach. |
+| **Full activity log / notes** | Valuable but not in Increment 1 requirements. v3 exploration has activity log with seed data -- carry forward to later increment. | Audit trail (req 20) covers the essential need -- who did what, when. Lightweight audit section on detail page replaces full activity log. |
+| **Auto-reject on mismatch** | "Regulator always makes the final decision" (PROJECT.md out of scope). Auto-actions remove professional judgement. | Present data clearly; let regulator decide. |
+| **Glass remelt sub-target tracking** | Schedule 5 includes glass remelt and aggregate sub-targets. Too granular for prototype. | Treat glass as single material category. |
+| **Non-submission outreach management** | v3 exploration has outreach tracking but req 3 (individual contact) and req 4 (bulk email) are NOT in Increment 1 scope. | Non-submitters visible as "Not submitted" status in list. Active outreach management deferred. |
+
+---
 
 ## Feature Dependencies
 
 ```
-New CoC data model (mock JSON files)
-  |
-  +---> Portfolio dashboard
-  |       |
-  |       +---> Two-status model (procedural + substantive)
-  |       |       |
-  |       |       +---> Submission status filtering
-  |       |       |
-  |       |       +---> Non-submission identification (post-deadline)
-  |       |               |
-  |       |               +---> Outreach recording (differentiator)
-  |       |
-  |       +---> Summary stats (counts of submitted/met/reviewed)
-  |       |       |
-  |       |       +---> Progress tracking for team leads (differentiator)
-  |       |
-  |       +---> Risk-based triage indicators (differentiator)
-  |       |
-  |       +---> Compliance year selector
-  |
-  +---> Single organisation review page
-  |       |
-  |       +---> Per-material obligation breakdown (table stakes)
-  |       |       |
-  |       |       +---> PRN/PERN evidence vs obligation (table stakes)
-  |       |
-  |       +---> Approved person verification
-  |       |       |
-  |       |       +---> Reuse v2 Companies House validation
-  |       |
-  |       +---> Compliance history context (differentiator)
-  |       |
-  |       +---> Re-submission history (differentiator)
-  |       |
-  |       +---> Payment status (differentiator, partial reuse from v2)
-  |       |
-  |       +---> Certificate actions
-  |               |
-  |               +---> Accept (table stakes)
-  |               |       |
-  |               |       +---> Auto-accept indicator (differentiator)
-  |               |
-  |               +---> Query with material detail (table stakes)
-  |               |       |
-  |               |       +---> Query response tracking (differentiator)
-  |               |
-  |               +---> Reject with reason (table stakes)
+Feature 1 (List) ──────────────┬──> Feature 2 (Met/not-met sort)
+                               ├──> D4 (Type filter) [low-cost differentiator]
+                               └──> Feature 10 (Public register column)
 
-Existing v2 infrastructure (reusable)
-  |
-  +---> Companies House validation (lib/companies-house.js, lib/person-validator.js)
-  +---> Payment details include (views/v2/includes/org-payments.njk)
-  +---> Notes feature (routes/v2/notes.js) -- may inform query/audit trail pattern
-  +---> Stat cards pattern (v2-dashboard-summary CSS)
-  +---> Tag styling and status patterns
+Feature 3 (Detail page) ──────┬──> Feature 4 (Contact details)
+                               ├──> Feature 5 (Signer info)
+                               ├──> Feature 6 (Accept action)
+                               ├──> Feature 7 (Cancel action)
+                               ├──> Feature 9 (Audit trail)
+                               └──> D2 (Prior years history) [low-cost differentiator]
+
+Feature 6 (Accept) ───────────┬──> Feature 9 (Audit trail)
+                               └──> Feature 10 (Public register update)
+
+Feature 7 (Cancel) ───────────┬──> Feature 8 (Notification trigger)
+                               ├──> Feature 9 (Audit trail)
+                               └──> D7 (Resubmission tracking) [differentiator, deferred]
 ```
 
-Key dependency chain: CoC data model --> portfolio dashboard --> review page --> actions. Everything flows from the data model.
+**Key dependency chain:** List --> Detail --> Actions --> Audit/Register
+
+Natural build sequence -- you cannot demonstrate accept/cancel without a detail page, and you cannot reach a detail page without a list.
+
+---
 
 ## MVP Recommendation
 
-Prioritise these for the v2.0 milestone. Ordered by dependency chain and impact on user research:
+### Build order (phased within the milestone)
 
-1. **CoC data model** (mock JSON files) -- everything depends on this. Per-org obligation data with per-material breakdown, submission status, review status. 15-25 organisations with realistic spread across statuses.
+**Phase 1 -- Foundation (list + detail):**
+1. Certificate/statement list with submission and obligation status (Feature 1)
+2. Met/not-met sorting on list (Feature 2)
+3. Certificate detail with obligation breakdown, contact, signer (Features 3, 4, 5)
+4. Prior years history on detail page (D2 -- low cost, already built, high contextual value)
 
-2. **Portfolio dashboard with two-status model** -- primary entry point. Filterable list showing submission status (procedural) and obligation status (substantive) side by side. Summary stats at top. Tests the core triage hypothesis with EA/SEPA.
+**Phase 2 -- Actions:**
+5. Accept action with session override and audit recording (Features 6, 9)
+6. Cancel action with reason, notification trigger, and audit recording (Features 7, 8, 9)
 
-3. **Single organisation review page** -- the core caseworker screen. Per-material obligation breakdown, PRN/PERN evidence, approved person, overall status. All data on one page. Directly addresses the biggest pain point (no single view in current RPD).
+**Phase 3 -- Compliance outputs:**
+7. Public register compliance status column (Feature 10)
 
-4. **Accept, query, and reject actions** -- minimum viable certificate actions. Accept records outcome. Query specifies material shortfall. Reject records grounds. All update status on portfolio dashboard.
+### What to defer
 
-5. **Non-submission identification** -- filtered portfolio view showing non-submitters post-deadline. Minimum outreach recording (date contacted). Tests the non-submission workflow with regulators.
+| Feature | Reason | When |
+|---------|--------|------|
+| D1: Auto-accept | Needs UR validation -- regulators haven't tested the concept | Increment 2, after UR with EA/SEPA |
+| D3: Obligation progress monitoring | Different data shape, high complexity, already explored in v2 | Increment 2 |
+| D5: Batch accept | Depends on list interaction patterns validated in UR | Increment 2 |
+| D6: Assignment/allocation | Already explored in v3; carry forward when team workflow in scope | Increment 2 |
+| D7: Resubmission tracking | Edge case needing data model decisions | Increment 2 |
+| D8: Risk-based triage | Unknown what signals EA/SEPA use | Post-EA/SEPA research |
 
-6. **Auto-accept indicator** -- low effort once obligation data exists. Tests the most promising automation opportunity identified in research. Show which certificates were auto-accepted vs manually reviewed.
+### Reuse from v3 exploration
 
-Defer:
-- **Query response tracking and re-review**: High complexity. Test whether structured tracking is needed or if the existing notes pattern suffices. Add in a follow-up iteration if research confirms demand.
-- **Risk-based triage indicators**: Medium complexity. Research question for EA/SEPA -- we don't yet know what signals they use for triage. Build after learning from research.
-- **Compliance history**: Requires additional mock data for previous years. Add if research shows regulators need trend context for decisions.
-- **Re-submission history**: Addresses a real pain point but adds data model complexity. Defer unless packaging data re-submission is common enough to surface in research sessions.
-- **Outreach recording detail**: Beyond simple "date contacted" -- structured recording of chasing cadence, method, response. Build if non-submission management proves to be a significant workflow in EA/SEPA.
-- **Progress tracking for team leads**: Low complexity but secondary to the caseworker review flow. Add once core features are stable.
+The existing v3 codebase provides a significant head start. This is a subsequent milestone building within the same folder.
 
-## Confidence Assessment
+| Existing Asset | MVP Reuse | Adaptation Needed |
+|----------------|-----------|-------------------|
+| `certificates.json` | Data source for all features | May need `cancelReason`, `cancelledBy`, `cancelledDate` fields for cancel action |
+| `coc-utils.js` (`getObligationStatus`, `isAutoAcceptCandidate`, `getMaterialBreakdown`) | Obligation status computation | None -- works as-is |
+| `coc-filtering.js` | List filtering engine | Simplify to MVP filter set (remove unused dimensions) |
+| `detail-materials.njk` | Material breakdown display | Simplify layout for MVP |
+| `detail-signer.njk` | Signer info display | Remove CH validation, keep data display |
+| `detail-history.njk` | Prior years context | Use as-is or simplify |
+| Session override mechanism | Accept/cancel without modifying JSON | Proven pattern from exploration -- no changes needed |
+| `currentUser` template context | Audit trail -- who performed action | None -- available globally |
+| `team-config.json` | Regulator roster for audit identity | None -- works as-is |
 
-| Area | Confidence | Reason |
-|------|------------|--------|
-| Table stakes features | HIGH | Directly derived from COC_REQUIREMENTS.md user stories, COC_RESEARCH_FINDINGS.md observed behaviours, and COC_PROTOTYPING_BRIEF.md confirmed scope decisions. Two regulators (DAERA, NRW) validated the core workflow. |
-| Two-status model | HIGH | Explicitly identified in kick-off sessions and required for public register (COC_REQUIREMENTS.md). Clear regulatory basis: procedural compliance (Reg 41(2) deadline) vs substantive compliance (Reg 40 obligations met). |
-| Per-material breakdown | HIGH | Statutory requirement (Schedule 5, BR8). Biggest pain point confirmed by both regulators. Cross-material substitution explicitly prohibited. |
-| Anti-features (cancel, public register, enforcement detail) | HIGH | Cancel: both regulators said "seems redundant." Public register and enforcement: explicitly out of scope in PROJECT.md and prototyping brief. |
-| Auto-accept opportunity | MEDIUM | Both DAERA and NRW support it, but criteria for triggering manual review instead are undefined. EA/SEPA views unknown. Design decision, not regulatory requirement. |
-| Risk-based triage | MEDIUM | EA describes risk-based approach in published monitoring plan, but specific criteria and signals are not documented. Key research question for EA/SEPA sessions. |
-| Non-submission workflow | MEDIUM | Process map documents it (stage 6), but real-world frequency and regulator response cadence varies. DAERA chases actively; NRW is hands-off. EA/SEPA patterns unknown. |
-| Query response tracking | LOW | Query is the most common non-accept outcome (research finding), but how regulators want to track responses (structured vs notes vs email) is unresolved. No current tooling exists for comparison. |
+### Key design decisions for MVP
+
+1. **Single filterable list, not tabs.** The 3-tab exploration (Review/Completed/Tracking) was valuable for design exploration but tabs add navigational overhead. MVP presents a single sortable/filterable list. Requirements don't specify tabs.
+
+2. **"Cancel" not "Reject".** NRW preferred "cancel" for being "less final." Already adopted in v3 exploration. Recent rename from "Approve" to "Accept" (commit 90d98d4) confirms this terminology direction. Use "Cancel" consistently.
+
+3. **"Accept" means "received and reviewed", not "obligations met".** Critical distinction. A not-met certificate can and must be accepted. Acceptance confirms the regulator has processed the submission. The detail page shows obligation status separately.
+
+4. **Contact details prominent on detail page.** Regulators chase by phone and email outside the system. Contact details are operational -- not buried in a tab or accordion.
+
+5. **Lightweight audit trail.** Record who, what, when in session. Display as a simple summary on the detail page (e.g., "Accepted by Sarah Sheridan on 12 Feb 2027"). Don't build a full chronological activity log -- that's exploration territory.
+
+6. **Producer vs scheme terminology.** Use "certificate" for direct producers, "statement" for compliance schemes. The detail page heading and content should reflect org type. Data already has `type` and `typeLabel`.
+
+7. **MVP section within v3 folder.** Keep exploration and MVP coexisting per the key decision in PROJECT.md. MVP pages go in a subfolder (e.g., `views/v3/mvp/` or `views/v3/coc-mvp/`), with their own route file, sharing the v3 layout.
+
+---
 
 ## Sources
 
-- COC_OVERVIEW.md -- Regulatory reference covering Regulations 40, 41, 56, Schedule 5
-- COC_REQUIREMENTS.md -- Functional requirements, user stories, business rules, data requirements
-- COC_PROCESS_MAP.md -- End-to-end user journeys with regulator work areas and pain points
-- COC_RESEARCH_FINDINGS.md -- DAERA and NRW regulator behaviours, mental models, cross-regulator differences
-- COC_PROTOTYPING_BRIEF.md -- Design principles, scope decisions, prototype themes, research questions
-- PRN_OBLIGATIONS.md -- Material categories, recycling targets, obligation calculation
-- [Schedule 5 -- Recycling obligation targets (2024 Regulations)](https://www.legislation.gov.uk/uksi/2024/1332/schedule/5/made)
-- [EA packaging producer responsibility monitoring plan 2024](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024)
-- Existing v2 codebase analysis: Companies House validation, payment details, notes feature, dashboard patterns
+- COC_REQUIREMENTS.md -- Product requirements document with Increment 1 scope (HIGH confidence)
+- COC_OVERVIEW.md -- Regulatory analysis with legislation references (HIGH confidence)
+- COC_RESEARCH_FINDINGS.md -- Synthesised UR findings from DAERA and NRW (HIGH confidence)
+- atos_product_doc.md -- Product document from delivery team (HIGH confidence)
+- atos_ur_doc.md -- Raw UR findings from DAERA and NRW sessions (HIGH confidence)
+- COC_MINIMUM_REGULATORY_REQUIREMENTS.md -- Minimum regulatory requirements analysis (HIGH confidence)
+- v3 VERSION.md -- Existing exploration documentation (HIGH confidence)
+- certificates.json -- Existing data model (HIGH confidence)
+- coc-utils.js -- Existing utility functions (HIGH confidence)
+- PROJECT.md -- Project context, out-of-scope decisions, key decisions (HIGH confidence)

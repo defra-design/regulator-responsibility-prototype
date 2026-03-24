@@ -1,526 +1,315 @@
 # Architecture Patterns
 
-**Domain:** Certificate of Compliance review workflow (GOV.UK Prototype Kit)
-**Researched:** 2026-03-16
-**Overall confidence:** HIGH -- architecture decisions are grounded in existing codebase conventions and comprehensive domain documentation
+**Domain:** CoC MVP integration within existing v3 GOV.UK Prototype Kit version
+**Researched:** 2026-03-24
+**Overall confidence:** HIGH -- recommendations grounded in existing codebase conventions, file-by-file analysis of v3 routes/views/libs
 
 ## Recommended Architecture
 
-The CoC feature integrates into the existing versioned prototype as a new workflow within v3. v3 already exists as a copy of v1 (baseline RPD screens). The CoC work adds new route modules, data files, a shared lib utility, and view templates to v3 -- while reusing existing shared infrastructure (`prn-obligations.js`, `companies-house.js`, `case-management.js` date helpers, `rbac.js`, `allocation.js`).
+The MVP lives as a **parallel subsection within v3**, not a new version. The existing v3 `certificates-of-compliance/` folder contains 7 filter variant explorations and a feature-rich detail page with email, notes, allocation, and activity log. The MVP strips this back to the Increment 1 requirements: list, detail, accept, cancel, cancellation notification, and public register compliance column.
 
-The key architectural insight: CoC is **not a task type** like registration or packaging data. It is a **cohort review workflow** -- regulators process an entire compliance year's certificates as a batch after 31 January. The entry point is a portfolio dashboard (all orgs for a year), not the existing task-based dashboard. This means CoC gets its own route set and page hierarchy rather than being integrated into the v2 case management pipeline.
+The key architectural decision: **the MVP gets its own route module, view subfolder, and (where needed) its own includes, but reuses the same shared libs and data files.** This avoids duplicating logic while keeping the MVP cleanly separable from exploration work.
+
+### Why a subfolder, not a new version
+
+1. **GOV.UK Prototype Kit v13 auto-serves views as GET routes.** A file at `views/v3/mvp/coc/list.njk` is automatically available at `/v3/mvp/coc/list`. No route registration needed for GET pages.
+2. **The v3 router is already mounted at `/v3`** via `govukPrototypeKit.requests.setupRouter("/v3")`. All MVP routes under `/v3/mvp/` inherit this mount automatically.
+3. **Session data is shared across the v3 mount.** The MVP can read `certificates.json` via the same data loader, apply the same session override pattern, and use the same `currentUser` middleware already in `routes/v3/index.js`.
+4. **Stakeholders get a clean entry point** (`/v3/mvp/coc/`) separate from the exploration variants, without needing a separate version config in `app/config.json`.
 
 ### High-level component map
 
 ```
-NEW FILES                              MODIFIED FILES
--------------------------------        --------------------------------
-app/data/certificates.json             app/routes/v3/index.js
-app/data/compliance-history.json       app/assets/sass/_v3.scss
-app/lib/coc-portfolio.js
-app/routes/v3/coc-portfolio.js
-app/routes/v3/coc-review.js
-app/routes/v3/coc-actions.js
-app/routes/v3/coc-non-submission.js
-app/views/v3/coc/
-  portfolio.njk
-  review.njk
-  accept.njk
-  query.njk
-  reject.njk
-  non-submission.njk
-  outreach.njk
-app/views/v3/includes/
-  coc-obligation-table.njk
-  coc-prn-evidence.njk
-  coc-compliance-history.njk
-  coc-approved-person.njk
-  coc-portfolio-filters.njk
-  coc-stat-cards.njk
+NEW FILES                                    REUSED (no changes)
+-----------------------------------------    -----------------------------------------
+app/routes/v3/mvp-coc.js                     app/lib/coc-utils.js
+app/views/v3/mvp/                            app/lib/coc-filtering.js
+  coc/                                       app/data/certificates.json
+    list.njk                                 app/data/team-config.json
+    detail.njk                               app/views/layouts/v3.njk
+    accept.njk
+    cancel.njk                             MODIFIED FILES
+    cancel-notification.njk                -----------------------------------------
+    public-register.njk                    app/routes/v3/index.js (add 1 line)
+  includes/
+    mvp-nav.njk
+    mvp-materials-table.njk
+    mvp-activity-log.njk
+
+app/assets/sass/_v3-mvp.scss
 ```
 
 ### Component Boundaries
 
 | Component | Responsibility | Communicates With |
 |-----------|---------------|-------------------|
-| `coc-portfolio.js` (route) | Load all orgs for a compliance year, calculate two-status model, apply filters, render portfolio | `certificates.json`, `prn-obligations.js`, `coc-portfolio.js` (lib), `rbac.js` |
-| `coc-review.js` (route) | Load single org's full review context (obligation, PRN evidence, approved person, history, payments) | `certificates.json`, `prn-obligations.js`, `companies-house.js`, `compliance-history.json`, `notes.json` |
-| `coc-actions.js` (route) | Handle accept/query/reject POST actions, set session flags, redirect | `certificates.json` (via session), `allocation.js` |
-| `coc-non-submission.js` (route) | Identify non-submitters, record outreach | `certificates.json`, `prn-obligations.json` |
-| `coc-portfolio.js` (lib) | Pure functions: build portfolio list, calculate stats, apply filters/sorts | `certificates.json`, `prn-obligations.js` |
-| `certificates.json` (data) | Certificate submission status, dates, approved person, review status per org | Read by route handlers |
-| `compliance-history.json` (data) | Previous year certificate outcomes | Read by review route |
-| `prn-obligations.js` (lib) | REUSE: per-material obligation calculation, RAG status | `prn-obligations.json`, `sla-config.json` |
-| `companies-house.js` (lib) | REUSE: approved person directorship validation | External API / mock |
-| `rbac.js` (lib) | REUSE: team filtering, user context | `team-config.json` |
+| `mvp-coc.js` (route) | All MVP routes: list with filtering, detail with materials/signer/contact, accept POST, cancel POST, notification page, public register | `certificates.json`, `coc-utils.js`, `coc-filtering.js`, `team-config.json` |
+| `coc-utils.js` (lib, existing) | Pure functions: obligation status, auto-accept candidacy, material breakdown, needs-attention flag | Called by MVP routes, no changes needed |
+| `coc-filtering.js` (lib, existing) | Filter extraction, application, active-check, clear -- uses `coc-` session prefix | Called by MVP routes; MVP uses `mvp-coc-` session prefix to avoid collision with exploration filters |
+| `mvp-nav.njk` (include) | Navigation component to switch between MVP pages and link back to exploration | Rendered in MVP templates |
+| `mvp-materials-table.njk` (include) | Simplified per-material obligation table for detail page | Receives `breakdown` array from route |
+| `mvp-activity-log.njk` (include) | Audit trail display showing regulator actions with ID and timestamp | Receives `activityLog` array from route |
 
 ### Data Flow
 
-**Portfolio dashboard flow:**
-
 ```
-User enters /v3/coc/portfolio
-  --> coc-portfolio.js route
-    --> Load certificates.json (all orgs for compliance year)
-    --> For each org: look up prn-obligations.json via getOrgObligations()
-    --> Calculate two statuses:
-        1. Procedural: certificate submitted? (from certificates.json)
-        2. Substantive: obligations met? (from prn-obligations.js)
-    --> Apply team filter (rbac.js)
-    --> Apply user filters (status, type, search)
-    --> Calculate summary stats
-    --> Render portfolio.njk with filtered list
-```
-
-**Single org review flow:**
-
-```
-User clicks org from portfolio --> /v3/coc/review?orgId=XXXX
-  --> coc-review.js route
-    --> Load certificate record (certificates.json)
-    --> Load obligation data (prn-obligations.js getOrgObligations)
-    --> Load approved person + Companies House validation (companies-house.js)
-    --> Load compliance history (compliance-history.json)
-    --> Load notes (notes.json)
-    --> Render review.njk with all context on single page
+certificates.json
+       |
+       v
+mvp-coc.js (route handler)
+       |
+       +-- coc-utils.getObligationStatus() --> enriched cert objects
+       +-- coc-utils.getMaterialBreakdown() --> per-material arrays
+       +-- coc-filtering.filterCocCertificates() --> filtered list
+       |
+       +-- session overrides (accept/cancel actions)
+       |       stored in req.session.data['mvp-coc-status-overrides']
+       |
+       +-- activity log entries
+       |       stored in req.session.data['mvp-coc-activity-log']
+       |
+       v
+  Nunjucks templates (views/v3/mvp/coc/*.njk)
 ```
 
-**Action flow (accept/query/reject):**
+## Integration Points
 
-```
-User clicks Accept/Query/Reject on review page
-  --> Renders confirm page (accept.njk / query.njk / reject.njk)
-  --> POST to coc-actions.js
-    --> Update certificate status in session
-    --> Set banner flag in session
-    --> Remove from allocation (if allocated)
-    --> Redirect to portfolio (or review page, depending on from param)
-  --> Portfolio renders with success banner (cleared after display)
-```
+### 1. Route Registration (1-line change)
 
-## New Data Files
+In `app/routes/v3/index.js`, add:
 
-### certificates.json
-
-The central CoC data file. Contains a compliance year and a keyed collection of certificate records, one per organisation.
-
-```json
-{
-  "complianceYear": "2025",
-  "certificates": {
-    "101112": {
-      "orgId": "101112",
-      "orgName": "Waste Management Facilities Limited",
-      "orgType": "large-producer",
-      "typeLabel": "Direct producer",
-      "documentType": "certificate",
-      "submissionStatus": "submitted",
-      "submissionDate": "28 Jan 2026",
-      "approvedPerson": {
-        "name": "Sarah Mitchell",
-        "role": "Approved person",
-        "companyNumber": "12345678"
-      },
-      "selfDeclaredStatus": "met",
-      "reviewStatus": "not-started",
-      "reviewedBy": null,
-      "reviewDate": null,
-      "queryHistory": [],
-      "rejectionReason": null,
-      "isResubmission": false,
-      "outreachHistory": []
-    },
-    "999999": {
-      "orgId": "999999",
-      "orgName": "Non-Submitter Ltd",
-      "orgType": "large-producer",
-      "typeLabel": "Direct producer",
-      "documentType": "certificate",
-      "submissionStatus": "not-submitted",
-      "submissionDate": null,
-      "approvedPerson": null,
-      "selfDeclaredStatus": null,
-      "reviewStatus": "not-started",
-      "reviewedBy": null,
-      "reviewDate": null,
-      "queryHistory": [],
-      "rejectionReason": null,
-      "isResubmission": false,
-      "outreachHistory": []
-    }
-  }
-}
+```javascript
+const { registerMvpCocRoutes } = require('./mvp-coc');
+// ... after other registrations
+registerMvpCocRoutes(router);
 ```
 
-**Key design decisions:**
+This follows the exact pattern used by all existing v3 route modules (`registerCocRoutes`, `registerManageRegistrationRoutes`, etc.).
 
-1. **Separate from submissions.json** -- CoC is a different data domain. `submissions.json` tracks registration and packaging data submissions (events). `certificates.json` tracks annual compliance certification (state). Merging them would conflate two distinct lifecycles and break the data-loader's flattening logic.
+### 2. Session Key Namespacing
 
-2. **Linked by orgId** -- The orgId is the join key to `prn-obligations.json` (for per-material obligation data), `submissions.json` (for org identity if needed), and `compliance-history.json` (for previous years).
+The exploration prototype uses session keys prefixed with `coc-` (e.g., `coc-organisation-name`, `coc-submission-status`) and `v3-coc-` (e.g., `v3-coc-allocations`, `coc-status-overrides`). The MVP must use a different prefix to prevent filter/state collision.
 
-3. **Two-status model baked in** -- `submissionStatus` (procedural: submitted/not-submitted/late) is stored directly. Substantive status (met/not-met/partial) is computed at runtime from `prn-obligations.js`, not stored. `selfDeclaredStatus` captures what the producer declared; the system independently calculates actual obligation status.
+| Purpose | Exploration Key | MVP Key |
+|---------|----------------|---------|
+| Filter: org name | `coc-organisation-name` | `mvp-coc-organisation-name` |
+| Filter: submission status | `coc-submission-status` | `mvp-coc-submission-status` |
+| Status overrides | `coc-status-overrides` | `mvp-coc-status-overrides` |
+| Activity log | `v3-coc-activity-log` | `mvp-coc-activity-log` |
+| Allocations | `v3-coc-allocations` | Not needed (MVP has no allocation) |
+| Banner flags | `coc-accept-banner` | `mvp-coc-accept-banner` |
 
-4. **reviewStatus tracks caseworker workflow** -- Values: `not-started`, `in-progress`, `accepted`, `queried`, `rejected`. Separate from both procedural and substantive compliance.
+This means the MVP cannot directly reuse `getCocFilterValues()` from `coc-filtering.js` without modification. Two options:
 
-5. **queryHistory is an array** -- Supports multiple query rounds per certificate. Each entry: `{ date, materials, question, responseDate, responseStatus }`.
+**Option A (recommended): Wrapper function in the route file.** Write a small `getMvpFilterValues(sessionData)` that reads from `mvp-coc-*` keys and returns the same shape object that `filterCocCertificates()` expects. This avoids modifying the shared lib.
 
-6. **outreachHistory for non-submitters** -- Records contact attempts: `{ date, method, notes, responseReceived }`.
+**Option B: Add prefix parameter to coc-filtering.js.** Add an optional `prefix` parameter to `getCocFilterValues()`. This is cleaner long-term but modifies shared code that exploration depends on.
 
-7. **documentType distinguishes certificates from statements** -- `"certificate"` for direct producers (Regulation 41), `"statement"` for compliance schemes (Regulation 56).
+Use Option A. It is two lines of code and zero risk to the existing exploration.
 
-**Mock data population:** Create entries for all orgs already in `prn-obligations.json` (18 orgs), plus 5-8 additional orgs that either have no obligation data (small producers incorrectly included, for edge case testing) or are non-submitters. Target distribution:
-- 8-10 submitted + met (green path)
-- 3-4 submitted + not-met (query/reject path)
-- 2-3 submitted + partial (some materials met, some not)
-- 3-4 not-submitted (non-submission path)
-- 1-2 late submissions
-- 1-2 resubmissions after query
+### 3. Shared vs MVP-Specific Code
 
-### compliance-history.json
+| Code | Reuse? | Why |
+|------|--------|-----|
+| `coc-utils.js` (all 4 functions) | YES, directly | Pure functions, no session state, no side effects |
+| `coc-filtering.filterCocCertificates()` | YES, directly | Takes any array + filter object, no session coupling |
+| `coc-filtering.getCocFilterValues()` | NO, wrap it | Hardcoded `coc-` session key prefix |
+| `coc-filtering.clearCocFilters()` | NO, write MVP version | Hardcoded `coc-` session key prefix |
+| `getAllCertificates()` (in route file) | EXTRACT to lib | Currently a local function in `certificates-of-compliance.js`, needed by MVP too |
+| `buildSeedActivityLog()` | NO, write MVP version | Exploration seeds are too detailed; MVP needs simpler audit trail data |
+| `getAllRegulators()` | EXTRACT to lib | Currently local to route file, useful for MVP audit trail display |
+| `buildListPageContext()` | NO | Too coupled to exploration variants (7 filter paths, scenario mode, tab-specific logic) |
+| Exploration includes (`detail-materials.njk`, etc.) | NO, write simpler versions | Exploration includes have variant-specific logic and styling |
 
-Previous year certificate outcomes for risk context on the review page. Keyed by orgId.
+**Extraction recommendation:** Move `getAllCertificates()` and `getAllRegulators()` from `certificates-of-compliance.js` into `coc-utils.js` as shared functions. Both are pure (or near-pure) and useful to both exploration and MVP. This is a safe refactor -- the exploration route file would import them instead of defining them locally.
 
-```json
-{
-  "101112": {
-    "orgId": "101112",
-    "orgName": "Waste Management Facilities Limited",
-    "history": [
-      {
-        "complianceYear": "2024",
-        "submissionStatus": "submitted",
-        "submissionDate": "30 Jan 2025",
-        "obligationStatus": "met",
-        "reviewOutcome": "accepted",
-        "notes": null
-      }
-    ]
-  }
-}
-```
+### 4. Layout and Navigation
 
-## Integration Points with Existing Code
+The MVP uses the same `v3.njk` layout (which extends `main.html`). No new layout file needed. The `bodyClasses = version` setting means CSS scoped with `.v3 { }` applies to both exploration and MVP pages.
 
-### Reuse directly (no modification needed)
+For navigation between exploration and MVP, add a simple `mvp-nav.njk` include that renders a GOV.UK back link or breadcrumb. The index page at `/v3/mvp/coc/` should link to the list. The exploration's regulator index (`/v3/regulator-index`) should gain a link to `/v3/mvp/coc/list` labelled "CoC MVP".
 
-| Existing module | How CoC uses it | Confidence |
-|----------------|-----------------|------------|
-| `lib/prn-obligations.js` | `getOrgObligations(orgId, referenceDate)` returns per-material obligation breakdown with RAG status. This is the core data for the review page's obligation table | HIGH |
-| `lib/companies-house.js` | Validate approved person's directorship status. Identical pattern to v2 approved person review | HIGH |
-| `lib/person-validator.js` | Name matching between certificate signatory and Companies House records | HIGH |
-| `lib/rbac.js` | `attachCurrentUser` and `requireRole` middleware for team/role filtering | HIGH |
-| `lib/allocation.js` | Self-assign pattern reusable if allocation is added to CoC review tasks | HIGH |
-| `lib/case-management.js` | `parseSubmissionDate()` and `daysBetween()` date helpers. NOT `buildTaskList()` -- CoC has its own portfolio model | HIGH |
-| `data/prn-obligations.json` | Already contains per-material obligation data for 18 orgs across compliance schemes and direct producers | HIGH |
-| `data/sla-config.json` | PRN deadline and threshold config used by `prn-obligations.js` | HIGH |
-| `data/team-config.json` | Team definitions (compliance-schemes, direct-producers, enrolment) for filtering | HIGH |
-| `data/notes.json` | Case notes reusable for CoC audit trail | HIGH |
+### 5. Data: Same Source, Different Presentation
 
-### Modify (minimal changes)
+Both exploration and MVP read from `certificates.json`. The MVP does not need new data fields. The existing data structure already contains everything needed for Increment 1:
 
-| File | Change | Reason |
-|------|--------|--------|
-| `app/routes/v3/index.js` | Add `require()` and `register*Routes()` calls for 4 new CoC route modules | Wire up new routes alongside existing v3 routes |
-| `app/assets/sass/_v3.scss` | Add CoC-specific styles within `.v3 { }` wrapper (stat cards, obligation table, two-status indicators) | v3 SCSS file already exists; extend it |
+- `submissionStatus`, `reviewStatus` -- list page status columns
+- `materials` object -- per-material obligation breakdown
+- `signer` object -- signer name, role, signed date
+- `contact` object -- contact details
+- `history` array -- prior year outcomes
 
-### New files (14 total)
+**What the MVP adds that the exploration did not model:**
 
-| File | Type | Purpose |
-|------|------|---------|
-| `app/data/certificates.json` | Data | Certificate submission and review status per org |
-| `app/data/compliance-history.json` | Data | Previous year certificate outcomes |
-| `app/lib/coc-portfolio.js` | Library | Portfolio list building, stats calculation, filtering/sorting |
-| `app/routes/v3/coc-portfolio.js` | Route | Portfolio dashboard GET + filter handling |
-| `app/routes/v3/coc-review.js` | Route | Single org review GET with full data enrichment |
-| `app/routes/v3/coc-actions.js` | Route | Accept/query/reject POST handlers |
-| `app/routes/v3/coc-non-submission.js` | Route | Non-submission list + outreach recording |
-| `app/views/v3/coc/portfolio.njk` | View | Portfolio dashboard page |
-| `app/views/v3/coc/review.njk` | View | Single org review page (all data on one page) |
-| `app/views/v3/coc/accept.njk` | View | Accept confirmation page |
-| `app/views/v3/coc/query.njk` | View | Query form (material-specific) |
-| `app/views/v3/coc/reject.njk` | View | Reject form (with reason) |
-| `app/views/v3/coc/non-submission.njk` | View | Non-submission list page |
-| `app/views/v3/coc/outreach.njk` | View | Outreach recording form |
-| `app/views/v3/includes/coc-obligation-table.njk` | Include | Per-material obligation breakdown table |
-| `app/views/v3/includes/coc-prn-evidence.njk` | Include | PRN/PERN evidence summary per material |
-| `app/views/v3/includes/coc-compliance-history.njk` | Include | Previous year outcomes |
-| `app/views/v3/includes/coc-approved-person.njk` | Include | Signatory verification with CH status |
-| `app/views/v3/includes/coc-portfolio-filters.njk` | Include | Filter controls for portfolio view |
-| `app/views/v3/includes/coc-stat-cards.njk` | Include | Summary stat cards (submitted/outstanding counts) |
+1. **Audit trail with regulator ID and timestamp.** The exploration's activity log uses name strings (`"Sarah Sheridan"`). The MVP should store the `currentUser.id` alongside the name and capture `new Date().toISOString()` for timestamp precision. The seed activity log function should generate entries with both fields.
+
+2. **Public register compliance column.** This is a new page showing a simplified table of all orgs with a compliance status column. No new data needed -- derived from `submissionStatus` + `reviewStatus` + `obligationStatus`.
+
+3. **Cancellation notification content.** When a cert is cancelled, the MVP needs to display a "notification sent" confirmation page showing the cancellation reason. This is session state only -- store the reason in `mvp-coc-cancel-reason-{orgId}` and display it on the confirmation page.
 
 ## Patterns to Follow
 
-### Pattern 1: Route module registration
+### Pattern 1: Route Module Registration
 
-Follow the existing v2/v3 pattern where each route module exports a `register*Routes(router)` function.
+**What:** Each feature area exports a `register*Routes(router)` function that receives the shared v3 router.
 
+**When:** Always. This is the established v3 convention.
+
+**Example:**
 ```javascript
-// app/routes/v3/coc-portfolio.js
-var { getOrgObligations } = require('../../lib/prn-obligations')
-var certificates = require('../../data/certificates.json')
+// app/routes/v3/mvp-coc.js
+function registerMvpCocRoutes (router) {
+  const basePath = '/mvp/coc'
 
-function registerCocPortfolioRoutes (router) {
-  router.get('/coc/portfolio', function (req, res) {
-    var referenceDate = new Date()
-    var enriched = buildPortfolioList(certificates, referenceDate)
-    // Apply filters, calculate stats...
-    res.render('v3/coc/portfolio', { certificates: enriched, stats: stats })
+  router.get(basePath + '/list', function (req, res) {
+    // ... build context
+    res.render('v3/mvp/coc/list', context)
   })
+
+  // ... other routes
 }
 
-module.exports = { registerCocPortfolioRoutes }
+module.exports = { registerMvpCocRoutes }
 ```
 
+### Pattern 2: Session Override for Actions
+
+**What:** Store action outcomes (accept/cancel) as session overrides keyed by `orgId`, rather than modifying `certificates.json`. The list/detail pages merge these overrides onto the base data before rendering.
+
+**When:** For all accept and cancel actions.
+
+**Example:**
 ```javascript
-// app/routes/v3/index.js (add these lines)
-var { registerCocPortfolioRoutes } = require('./coc-portfolio')
-var { registerCocReviewRoutes } = require('./coc-review')
-var { registerCocActionRoutes } = require('./coc-actions')
-var { registerCocNonSubmissionRoutes } = require('./coc-non-submission')
+router.post(basePath + '/accept', function (req, res) {
+  var orgId = req.body['orgId']
+  var overrides = req.session.data['mvp-coc-status-overrides'] || {}
+  overrides[orgId] = {
+    reviewStatus: 'Accepted',
+    reviewedBy: req.session.data['currentUser'].name,
+    reviewedById: req.session.data['currentUser'].id,
+    actionDate: todayFormatted(),
+    actionTimestamp: new Date().toISOString()
+  }
+  req.session.data['mvp-coc-status-overrides'] = overrides
 
-registerCocPortfolioRoutes(router)
-registerCocReviewRoutes(router)
-registerCocActionRoutes(router)
-registerCocNonSubmissionRoutes(router)
-```
+  // Add audit trail entry
+  var log = req.session.data['mvp-coc-activity-log'] || {}
+  var entries = log[orgId] || []
+  entries.push({
+    date: todayFormatted(),
+    timestamp: new Date().toISOString(),
+    userId: req.session.data['currentUser'].id,
+    user: req.session.data['currentUser'].name,
+    type: 'Accept',
+    subject: 'Certificate accepted'
+  })
+  log[orgId] = entries
+  req.session.data['mvp-coc-activity-log'] = log
 
-### Pattern 2: Enrichment at the route level
-
-Combine data from multiple sources in the route handler, pass a single enriched object to the template. Templates never call lib functions directly.
-
-```javascript
-// In coc-review.js route
-var cert = certificates.certificates[orgId]
-var obligations = getOrgObligations(orgId, referenceDate)
-var history = complianceHistory[orgId] || { history: [] }
-
-// Compute substantive status from obligations
-var allMet = obligations && obligations.materials.every(function (m) {
-  return m.percentageMet >= 100
+  req.session.data['mvp-coc-accept-banner'] = orgId
+  res.redirect('/' + version + basePath + '/detail?orgId=' + orgId)
 })
-
-res.render('v3/coc/review', {
-  certificate: cert,
-  obligations: obligations,
-  obligationStatus: allMet ? 'met' : (obligations ? 'not-met' : 'no-data'),
-  complianceHistory: history.history,
-  // ... other context
-})
 ```
 
-### Pattern 3: Session-based action flags (from v2 actions.js)
+### Pattern 3: Temporary Banner Flags
 
-Store one-time banner flags in session, display once, then clear. Use `v3-coc-` prefix to avoid collision with v2 session data.
+**What:** Set a session flag before redirect, display a success/notification banner on the target page, then clear the flag so it only shows once.
 
+**When:** After accept, cancel, or any state-changing action.
+
+**Example:**
 ```javascript
-// In coc-actions.js (POST handler)
-req.session.data['v3-coc-action-type'] = 'accepted'
-req.session.data['v3-coc-action-org'] = cert.orgName
-res.redirect('/v3/coc/portfolio')
+// In route handler (after action):
+req.session.data['mvp-coc-accept-banner'] = orgId
 
-// In coc-portfolio.js (GET handler)
-var actionType = req.session.data['v3-coc-action-type']
-var actionOrg = req.session.data['v3-coc-action-org']
-delete req.session.data['v3-coc-action-type']
-delete req.session.data['v3-coc-action-org']
-res.render('v3/coc/portfolio', { actionType: actionType, actionOrg: actionOrg })
-```
-
-### Pattern 4: Certificate status mutation via session
-
-Since JSON files are read-only at runtime, certificate status changes are stored in session data, overlaid on the base JSON data.
-
-```javascript
-// In coc-actions.js POST handler
-var updates = req.session.data['v3-coc-updates'] || {}
-updates[orgId] = {
-  reviewStatus: 'accepted',
-  reviewedBy: req.session.data.currentUser.name,
-  reviewDate: new Date().toISOString()
+// In subsequent GET handler:
+var bannerOrgId = req.session.data['mvp-coc-accept-banner']
+if (bannerOrgId) {
+  context.showAcceptBanner = true
+  delete req.session.data['mvp-coc-accept-banner']
 }
-req.session.data['v3-coc-updates'] = updates
-
-// In coc-portfolio.js GET handler (merge updates with base data)
-var updates = req.session.data['v3-coc-updates'] || {}
-var cert = Object.assign({}, certificates.certificates[orgId], updates[orgId] || {})
 ```
 
-This follows the established prototype convention where session data overlays static JSON.
+### Pattern 4: Resubmission Handling
 
-### Pattern 5: Nunjucks includes for review page sections
+**What:** When a cancelled cert is resubmitted, reset its override to `Pending` so it re-enters the review queue. The activity log retains the full history (original accept/cancel plus resubmission).
 
-The review page is information-dense (design principle 7: single review page). Break it into focused includes, each receiving the same data context from the parent template.
+**When:** For the "accept resubmission" and "cancel resubmission" user stories.
 
-```nunjucks
-{# views/v3/coc/review.njk #}
-{% extends "layouts/v3.njk" %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
-
-    <h1 class="govuk-heading-l">{{ certificate.orgName }}</h1>
-
-    {# Per-material obligation breakdown -- lead section (principle 1) #}
-    {% include "v3/includes/coc-obligation-table.njk" %}
-
-    {# PRN/PERN evidence per material #}
-    {% include "v3/includes/coc-prn-evidence.njk" %}
-
-    {# Approved person verification #}
-    {% include "v3/includes/coc-approved-person.njk" %}
-
-    {# Compliance history #}
-    {% include "v3/includes/coc-compliance-history.njk" %}
-
-    {# Decision actions: accept / query / reject #}
-
-  </div>
-</div>
-{% endblock %}
-```
-
-### Pattern 6: Two-status model in portfolio view
-
-Always show procedural and substantive status as separate columns. Never collapse into a single combined status.
-
-```nunjucks
-{# Two separate tag columns in the portfolio table #}
-{% set submissionTagMap = {
-  "submitted": { text: "Submitted", classes: "govuk-tag--green" },
-  "late": { text: "Late", classes: "govuk-tag--orange" },
-  "not-submitted": { text: "Not submitted", classes: "govuk-tag--red" }
-} %}
-
-{% set obligationTagMap = {
-  "met": { text: "Met", classes: "govuk-tag--green" },
-  "not-met": { text: "Not met", classes: "govuk-tag--red" },
-  "partial": { text: "Partial", classes: "govuk-tag--yellow" },
-  "no-data": { text: "No data", classes: "govuk-tag--grey" }
-} %}
-```
+**Example:** Use a "resubmit" action route that clears the override for a given orgId and adds a "Resubmitted" entry to the activity log. In the prototype, this is triggered by a link/button on the detail page (available when status is "Cancelled").
 
 ## Anti-Patterns to Avoid
 
-### Anti-Pattern 1: Merging CoC data into submissions.json
+### Anti-Pattern 1: Sharing Template Includes Between Exploration and MVP
 
-**What:** Adding certificate fields to the existing submissions.json records.
-**Why bad:** `submissions.json` tracks registration and packaging data submissions -- per-event data with a different lifecycle. Certificates are annual per-org-per-year records. Merging conflates two data models. The data-loader.js flattening logic (which expands compliance scheme nested submissions) would need modification and would complicate the certificate data model.
-**Instead:** Use a separate `certificates.json` linked by orgId. This follows the `prn-obligations.json` precedent (separate file, orgId key, different concern).
+**What:** Importing exploration includes (e.g., `detail-materials.njk`) into MVP templates.
 
-### Anti-Pattern 2: Building HTML in route files
+**Why bad:** Exploration includes contain variant-specific conditional logic, MoJ sub-nav wiring, and styling that does not apply to the MVP. Changes to exploration includes during ongoing design work would break the MVP.
 
-**What:** Constructing tag HTML, status badges, or table rows in JavaScript route handlers.
-**Why bad:** Violates the project's strict separation of concerns rule (CLAUDE.md). Makes markup hard to find and update for non-developers on the team.
-**Instead:** Pass raw data objects (status strings, boolean flags, arrays) to templates. Let Nunjucks handle all presentation with `{% if %}`, `{% set %}`, macros, and includes.
+**Instead:** Write simpler MVP-specific includes. They will be shorter (the exploration `detail-materials.njk` has allocation UI, scenario toggles, and 7 filter variant hooks that the MVP does not need).
 
-### Anti-Pattern 3: Single monolithic route file
+### Anti-Pattern 2: Modifying the Exploration Route File for MVP
 
-**What:** Putting all CoC routes (portfolio GET, review GET, accept POST, query POST, reject POST, non-submission GET, outreach POST) in one file.
-**Why bad:** v2 demonstrated the value of splitting routes by concern (`dashboard.js`, `actions.js`, `management.js`, `notes.js`). A single file for CoC would grow to 400+ lines and mix read and write concerns.
-**Instead:** Split into 4 focused route modules: portfolio, review, actions, non-submission.
+**What:** Adding MVP routes inside `certificates-of-compliance.js`.
 
-### Anti-Pattern 4: Duplicating obligation calculation logic
+**Why bad:** That file is already 1,435 lines. Adding MVP routes would make it unmaintainable and create merge conflicts if exploration work continues in parallel.
 
-**What:** Writing new obligation calculation code for the CoC review page instead of using `prn-obligations.js`.
-**Why bad:** `prn-obligations.js` already correctly calculates per-material obligations with `getOrgObligations(orgId, referenceDate)`. It returns exactly what the review page needs: material label, obligation tonnes, accepted tonnes, outstanding tonnes, percentage met, and formatted strings. Duplicating creates drift risk.
-**Instead:** Call the existing function directly. If CoC needs a post-deadline variant (final pass/fail rather than time-weighted RAG), add a utility function to `prn-obligations.js` rather than reimplementing.
+**Instead:** Create `mvp-coc.js` as a separate route module. Extract any shared helpers (like `getAllCertificates`) into `coc-utils.js`.
 
-### Anti-Pattern 5: Integrating CoC into the v2 task pipeline
+### Anti-Pattern 3: Using the Same Session Keys
 
-**What:** Making certificates appear as a task type in the v2 `buildTaskList()` case management dashboard.
-**Why bad:** CoC is a cohort review workflow, not a queue of individual tasks. Regulators process all certificates for a compliance year as a batch. The portfolio view (all orgs at a glance) is the primary entry point, not a priority-sorted task list. Forcing CoC into the task model would lose the portfolio-level triage that regulators need during the review spike.
-**Instead:** CoC gets its own portfolio dashboard within v3. The review page links back to the portfolio, not to the v2 dashboard.
+**What:** Having the MVP read/write the same `coc-*` session keys as the exploration.
 
-## Suggested Build Order
+**Why bad:** Filtering a list in the MVP would change filters in the exploration, and vice versa. Accepting a cert in the MVP would change its status in the exploration. Session state would leak between the two, creating confusing behaviour during demos.
 
-Dependencies flow downward -- each phase requires the preceding one.
+**Instead:** Use `mvp-coc-*` prefix for all MVP session keys. The only shared session state should be `currentUser` (set by the v3 middleware).
 
-### Phase 1: Data foundation and portfolio dashboard
+### Anti-Pattern 4: Building a Separate Data File for MVP
 
-**Build:**
-- `certificates.json` (mock data for ~25 orgs with varied statuses)
-- `compliance-history.json` (mock previous year data for subset of orgs)
-- `lib/coc-portfolio.js` (portfolio building, filtering, stats functions)
-- `routes/v3/coc-portfolio.js` (portfolio GET route)
-- `views/v3/coc/portfolio.njk` (portfolio page)
-- `views/v3/includes/coc-stat-cards.njk` (summary counts)
-- `views/v3/includes/coc-portfolio-filters.njk` (filter controls)
-- Modify `routes/v3/index.js` to register CoC portfolio routes
+**What:** Creating `mvp-certificates.json` with a subset of data.
 
-**Why first:** The portfolio is the entry point (design principle 2). It validates the two-status model and data structure before deeper work. All subsequent features navigate from here. Testable immediately: can regulators triage the cohort?
+**Why bad:** Two data sources drift apart. Updates to certificate records need to happen in two places. The exploration and MVP should show the same organisations.
 
-**Depends on:** Existing `prn-obligations.js` (already working).
+**Instead:** Both read from `certificates.json`. The MVP just presents fewer columns and simpler interactions.
 
-### Phase 2: Single organisation review page
+## MVP Route Structure
 
-**Build:**
-- `routes/v3/coc-review.js` (review GET route with full data enrichment)
-- `views/v3/coc/review.njk` (review page shell)
-- `views/v3/includes/coc-obligation-table.njk` (per-material breakdown)
-- `views/v3/includes/coc-prn-evidence.njk` (PRN/PERN evidence)
-- `views/v3/includes/coc-approved-person.njk` (signatory verification with CH)
-- `views/v3/includes/coc-compliance-history.njk` (previous years)
+```
+GET  /v3/mvp/coc/list                    -- Certificate/statement list
+POST /v3/mvp/coc/list                    -- Apply filters
+GET  /v3/mvp/coc/list-clear              -- Clear filters
+GET  /v3/mvp/coc/detail?orgId=           -- Certificate detail (materials, contact, signer, audit trail)
+GET  /v3/mvp/coc/accept?orgId=           -- Accept confirmation page
+POST /v3/mvp/coc/accept                  -- Process accept action
+GET  /v3/mvp/coc/cancel?orgId=           -- Cancel with reason page
+POST /v3/mvp/coc/cancel                  -- Process cancel action
+GET  /v3/mvp/coc/cancel-notification     -- Cancellation notification confirmation
+GET  /v3/mvp/coc/public-register         -- Public register with compliance column
+```
 
-**Why second:** This is the core caseworker task (design principle 7: single review page). It must work before actions can be built, because actions are initiated from the review page. Testable: is the information hierarchy correct? What do regulators look at first?
+10 routes total. This is intentionally minimal compared to the exploration's 30+ routes.
 
-**Depends on:** Phase 1 (navigation from portfolio), existing `companies-house.js`, `prn-obligations.js`.
+## Build Order (Dependency-Aware)
 
-### Phase 3: Certificate actions (accept/query/reject)
+Build in this order because each step depends on the previous:
 
-**Build:**
-- `routes/v3/coc-actions.js` (POST handlers for all 3 actions)
-- `views/v3/coc/accept.njk` (confirmation page)
-- `views/v3/coc/query.njk` (material-specific query form)
-- `views/v3/coc/reject.njk` (rejection with reason form)
-- Session flag pattern for success banners on portfolio
-- Session-based certificate status mutation
+1. **Scaffold and shared code extraction** -- Create `views/v3/mvp/coc/` folder, create `routes/v3/mvp-coc.js` skeleton, register in `index.js`. Extract `getAllCertificates()` and `getAllRegulators()` to `coc-utils.js`.
 
-**Why third:** Actions complete the core review workflow. Portfolio + review + actions = minimum testable prototype for user research. Testable: full review flow from triage to decision.
+2. **List page** -- Build the list with filtering. Depends on: scaffold, `getAllCertificates()`, `filterCocCertificates()`, MVP filter wrapper.
 
-**Depends on:** Phase 2 (actions initiated from review page).
+3. **Detail page** -- Build the certificate detail view with materials table, signer info, contact details, and audit trail. Depends on: list page (for navigation), `getMaterialBreakdown()`.
 
-### Phase 4: Non-submission management
+4. **Accept action** -- Accept confirmation page and POST handler. Depends on: detail page (entry point), session override pattern, audit trail.
 
-**Build:**
-- `routes/v3/coc-non-submission.js` (filtered list + outreach recording)
-- `views/v3/coc/non-submission.njk` (non-submission list)
-- `views/v3/coc/outreach.njk` (outreach recording form)
+5. **Cancel action + notification** -- Cancel with reason page, POST handler, and cancellation notification confirmation. Depends on: detail page, session override pattern, audit trail.
 
-**Why last:** Non-submission management is post-deadline functionality. Important but secondary to the core review flow. Can be tested independently once the portfolio exists.
+6. **Public register** -- Standalone page showing compliance column. Depends on: `getAllCertificates()` (for status derivation).
 
-**Depends on:** Phase 1 (non-submitters are a filtered view of the portfolio data).
-
-### Phase ordering rationale
-
-1. **Data first** -- Mock data files must exist before any UI renders. `certificates.json` is the foundation everything else reads. Getting the data model right early prevents rework.
-2. **Outside-in** -- Portfolio (list) before review (detail) before actions (mutations). This matches the user journey and lets each layer be tested independently.
-3. **Core before edge cases** -- Submitted certificates (phases 1-3) before non-submission (phase 4). The review spike (all certificates arriving at once after 31 January) is the primary use case.
-4. **Reuse before build** -- `prn-obligations.js` already calculates per-material obligations. `companies-house.js` already validates approved persons. The architecture leverages these rather than rebuilding.
-
-## Scalability Considerations
-
-| Concern | Prototype (25 orgs) | Future production |
-|---------|---------------------|-------------------|
-| Data loading | JSON files loaded once, cached by `require()` | API calls to RPD backend |
-| Status computation | Calculated per request from JSON + `prn-obligations.js` | Pre-calculated, cached server-side |
-| Session mutations | Express session stores status updates | Persistent database writes |
-| Filtering | In-memory array operations | Database queries with indexes |
-| Compliance year | Single year hardcoded in JSON | Year selector with archived data |
-| Audit trail | Session-only (lost on restart) | Persistent event log |
-
-These are prototype-appropriate trade-offs. The architecture is designed to support user research with EA and SEPA regulators, not production scale.
+7. **Styling and polish** -- `_v3-mvp.scss`, banner notifications, responsive adjustments.
 
 ## Sources
 
-- Existing codebase analysis -- HIGH confidence: `app/routes/v2/` (route module pattern, session flags), `app/lib/prn-obligations.js` (obligation calculation reuse), `app/data/prn-obligations.json` (data structure with 18 orgs), `app/lib/companies-house.js` (approved person validation), `app/routes/v3/index.js` (v3 route registration pattern), `app/data/data-loader.js` (data loading conventions)
-- `app/docs/COC_REQUIREMENTS.md` -- data requirements for review and portfolio views, business rules, certificate actions -- HIGH confidence
-- `app/docs/COC_PROCESS_MAP.md` -- user journey stages 1-6 informing route structure and data flow -- HIGH confidence
-- `app/docs/COC_PROTOTYPING_BRIEF.md` -- 8 design principles (obligation first, portfolio entry point, two-status model, single review page, audit trail by default) -- HIGH confidence
-- `app/docs/COC_RESEARCH_FINDINGS.md` -- regulator mental models, cross-regulator differences, scheme specifics informing data model -- HIGH confidence
-- `app/docs/COC_OVERVIEW.md` -- regulatory reference (Regulations 41, 56), recycling targets per material (Schedule 5), timeline -- HIGH confidence
-- GOV.UK Prototype Kit v13 conventions (CLAUDE.md) -- versioned architecture, session management, separation of concerns -- HIGH confidence
-
----
-
-*Architecture research: 2026-03-16 -- v2.0 Certificate of Compliance milestone*
+- Direct codebase analysis of `app/routes/v3/index.js`, `app/routes/v3/certificates-of-compliance.js`, `app/lib/coc-utils.js`, `app/lib/coc-filtering.js`, `app/data/certificates.json`, `app/views/v3/VERSION.md`
+- GOV.UK Prototype Kit v13 auto-routing convention (views served as GET routes)
+- Project `CLAUDE.md` coding conventions (versioned architecture, session override pattern, route module registration)
+- Product requirements from `app/docs/coc_context/atos_product_doc.md` (Increment 1 scope)

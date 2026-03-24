@@ -1,285 +1,242 @@
-# Domain Pitfalls: Certificate of Compliance Feature
+# Domain Pitfalls: Adding CoC MVP Alongside Existing v3 Exploration
 
-**Domain:** Regulatory compliance review workflow added to existing GOV.UK Prototype Kit case management prototype
-**Researched:** 2026-03-16
-**Confidence:** HIGH (based on domain documentation, existing codebase analysis, and GOV.UK Prototype Kit patterns)
+**Domain:** MVP prototype subsection added within an existing GOV.UK Prototype Kit exploration version
+**Researched:** 2026-03-24
+**Confidence:** HIGH (based on codebase analysis of existing v3 routes, session patterns, data model, and Prototype Kit v13 auto-serving behaviour)
 
 ---
 
 ## Critical Pitfalls
 
-Mistakes that cause rewrites, block user research, or produce a prototype that misleads stakeholders.
+Mistakes that cause broken routes, corrupted session state, or an MVP that cannot be demonstrated independently.
 
-### Pitfall 1: Collapsing the two-status model into one
+### Pitfall 1: URL and route collisions between exploration and MVP
 
-**What goes wrong:** The prototype shows a single "status" column on the portfolio dashboard (e.g., "Compliant" / "Non-compliant" / "Pending") that merges procedural compliance (did they submit?) with substantive compliance (did they meet obligations?). This makes it impossible to triage the post-deadline cohort correctly.
+**What goes wrong:** The MVP pages are placed in `views/v3/certificates-of-compliance/` alongside the 7 existing filter variants and action pages. Prototype Kit v13 auto-serves any `.njk` file as a GET route. If the MVP uses a filename that clashes with an existing exploration page (e.g., a new `certificate-details.njk` for the MVP), it silently overwrites the exploration page. Worse, if the MVP list page is named `certificates-of-compliance.njk`, it replaces the main exploration variant.
 
-**Why it happens:** Every other task type in the v2 case management dashboard uses a single status field (`status` / `statusColour`). The natural instinct is to follow this pattern. A single status is simpler to filter and sort.
+**Why it happens:** The exploration folder already has 15 `.njk` files. The developer names the MVP version of a page without checking what already exists. Prototype Kit does not warn about file overwrites -- whoever is last in the filesystem wins.
 
-**Consequences:** Regulators cannot distinguish between a producer who submitted on time but failed obligations (needs query/reject) and a producer who never submitted at all (needs outreach/enforcement). These are fundamentally different workflows. DAERA and NRW both confirmed this distinction matters. Collapsing it hides the most important triage signal.
+**Consequences:** Stakeholder demos break because navigating to the exploration version loads the MVP version (or vice versa). The 7 filter variants that represent weeks of design exploration become inaccessible. Rollback is messy because git history shows the file was replaced, not that two versions coexist.
 
 **Prevention:**
-- Model two independent status fields from the start: `submissionStatus` (not-submitted / submitted / late) and `obligationStatus` (met / partial / not-met / no-data)
-- The portfolio dashboard must show both as separate columns or tag pairs
-- Filter controls must allow filtering on each dimension independently
-- Test with regulators: "Show me everyone who submitted but hasn't met obligations" must be answerable in one click
+- Place all MVP pages in a dedicated subfolder: `views/v3/certificates-of-compliance/mvp/` -- this gives them the URL prefix `/v3/certificates-of-compliance/mvp/` which cannot collide with exploration URLs
+- Alternatively, use a clear naming convention like `mvp-certificate-list.njk`, `mvp-certificate-details.njk` -- but the subfolder approach is stronger because it creates a namespace boundary
+- Before creating any MVP page, run `ls app/views/v3/certificates-of-compliance/` and verify no name collision
+- Document the URL scheme in VERSION.md so both exploration and MVP URLs are discoverable
 
-**Detection:** If the data model has a single `cocStatus` field, or the portfolio table has one "Status" column, this pitfall has occurred.
+**Detection:** If any MVP page filename matches an existing exploration page filename in the same directory, this pitfall has occurred.
 
-**Phase to address:** Phase 1 (data model design) -- get it wrong here and every view built on top inherits the confusion.
+**Phase to address:** Phase 1 (project setup) -- establish the MVP folder/naming convention before writing any templates.
 
 ---
 
-### Pitfall 2: Getting the three-year cycle wrong in mock data
+### Pitfall 2: Session state pollution between exploration and MVP routes
 
-**What goes wrong:** Mock data shows obligations calculated from the same year's packaging data, or shows a certificate deadline in the same year as the data submission. The prototype tells a story that doesn't match the actual regulatory timeline, and regulators spot it immediately in research.
+**What goes wrong:** The exploration routes use session keys like `coc-status-overrides`, `coc-just-accepted`, `coc-just-cancelled`, `coc-activity-log`, and 6 filter dimension keys prefixed with `coc-`. The MVP routes reuse these same session keys because the developer copies the action pattern from the exploration code. Now accepting a certificate in the MVP flow changes the certificate's status in the exploration view too -- or worse, a filter applied in the exploration list contaminates the MVP list.
 
-**Why it happens:** The three-year relationship (Year Y-1 data feeds Year Y obligations, certified in Year Y+1) is genuinely confusing. Even the domain docs need diagrams to explain it. Developers naturally reach for "2025 packaging data = 2025 obligations" because it's simpler.
+**Why it happens:** All v3 routes share a single `req.session.data` object (Express session is global per browser session). The exploration code has established session key conventions (`coc-*`), and the natural instinct is to follow them. The existing `coc-status-overrides` pattern is keyed by `orgId`, not by "which prototype section originated the override."
 
-**Consequences:** Regulators lose trust in the prototype. If the mock data gets the years wrong, every label on every page ("Compliance year 2026", "Based on 2025 packaging data", "Certificate deadline: 31 January 2027") is wrong. This undermines research findings because regulators focus on correcting the dates instead of evaluating the workflow.
+**Consequences:** During a stakeholder walkthrough of the MVP, the facilitator first demos the exploration prototype to show design rationale. When they navigate to the MVP, certificates already show as "Accepted" because the exploration session overrides leaked through. The demo is ruined, or the facilitator must clear session data between views (which also clears the MVP state). This is the single most likely bug to hit during a live demo.
 
 **Prevention:**
-- Pick one concrete example and use it consistently: **2025 packaging data drives 2026 obligations, certified by 31 January 2027**
-- Create a reference table in a code comment or data file header documenting the year relationships
-- Label every date-related field explicitly: "Packaging data year: 2025", "Compliance year: 2026", "Certificate submitted: 15 January 2027"
-- Never use a bare year without specifying which role it plays (data/compliance/certification)
+- Use a distinct session key prefix for all MVP state: `mvp-coc-status-overrides`, `mvp-coc-just-accepted`, `mvp-coc-activity-log`, `mvp-coc-filter-*`
+- Never reuse existing `coc-*` session keys in MVP routes, even if the logic is identical
+- Create a constants object at the top of the MVP route file that defines all session keys, making the prefix explicit and searchable
+- The MVP enrichment function (equivalent to `buildCertList`) must read from `mvp-coc-status-overrides`, not `coc-status-overrides`
+- If the MVP data model is simpler than exploration (see Pitfall 4), the session override shapes will differ anyway -- sharing keys would cause type mismatches
 
-**Detection:** If any mock data record has `obligationYear` equal to the packaging data year, or the certificate deadline is in the same year as the obligation year, this pitfall has occurred.
+**Detection:** If any MVP route handler reads or writes a session key that starts with `coc-` (without `mvp-` prefix), this pitfall has occurred. Grep the MVP route file for `req.session.data['coc-` and it should return zero matches.
 
-**Phase to address:** Phase 1 (data model), but verify again in Phase 2 (portfolio view) and Phase 3 (review page) when labels are rendered.
+**Phase to address:** Phase 1 (route setup) -- define the session key namespace before writing any action handlers.
 
 ---
 
-### Pitfall 3: Flat list UI that collapses under the review spike
+### Pitfall 3: Express route registration order conflicts
 
-**What goes wrong:** The portfolio dashboard is a simple paginated table with no summary stats, no grouping, and basic text filters. When all 30-200+ certificates arrive at once after 31 January, the regulator has no way to quickly assess the cohort -- who needs attention, how many are done, what's left.
+**What goes wrong:** The MVP route module is registered in `routes/v3/index.js` alongside `registerCocRoutes(router)`. Both modules define routes under the `/certificates-of-compliance/` path prefix. Express matches the first registered route, so if the exploration module registers `GET /certificates-of-compliance/certificate-details` before the MVP module registers `GET /certificates-of-compliance/mvp/certificate-details`, there is no collision. But if the MVP accidentally registers a catch-all or a route without the `mvp/` prefix, it shadows the exploration route (or vice versa).
 
-**Why it happens:** The v2 dashboard works well for tasks that arrive throughout the year at varying rates. The CoC review spike is different: everything arrives at once and must be processed as a cohort. A task-at-a-time queue doesn't match the "manage the whole population" mental model.
+**Why it happens:** The exploration route file (`certificates-of-compliance.js`) is 1,435 lines and registers ~20 routes. The developer adds MVP routes to the same file "to keep CoC together" or registers them in a new file but uses paths without the `mvp/` segment.
 
-**Consequences:** The prototype fails the "can regulators quickly identify who needs attention?" research question. NRW explicitly described working from a portfolio-level overview first, then drilling in. Without summary stats and status-based grouping, regulators will say "this doesn't help me see the big picture."
+**Consequences:** GET requests to exploration pages return 404 or render the wrong template. POST handlers for accept/cancel fire the wrong logic. The bug is silent -- Express does not warn about shadowed routes.
 
 **Prevention:**
-- Lead with summary statistics at the top: total organisations, submitted vs not submitted, obligations met vs not met, certificates reviewed vs outstanding
-- Make stat cards clickable to pre-filter the table below
-- Default sort should surface items needing action (not-submitted first, then not-met, then pending review)
-- Support both DAERA's individual-producer-first approach and NRW's portfolio-report-first approach
+- Create a separate route file: `routes/v3/coc-mvp.js` with its own `registerCocMvpRoutes(router)` export
+- All MVP route paths must include the `/certificates-of-compliance/mvp/` prefix segment
+- Register the MVP module in `index.js` after the exploration module (order matters for Express, later registration cannot shadow earlier ones if paths differ)
+- Do NOT add MVP routes to the existing `certificates-of-compliance.js` file -- it is already 1,435 lines and mixing concerns will make both unmaintainable
+- Add a comment block at the top of the MVP route file documenting the path namespace: "All routes in this file are prefixed with /certificates-of-compliance/mvp/"
 
-**Detection:** If the portfolio view has no summary section above the table, or if there's no way to see aggregate counts without scrolling through records, this pitfall has occurred.
+**Detection:** If the MVP route file defines any path that does not contain `/mvp/` (or equivalent namespace segment), this pitfall has occurred.
 
-**Phase to address:** Phase 2 (portfolio dashboard).
+**Phase to address:** Phase 1 (route file creation).
 
 ---
 
-### Pitfall 4: Mock data that only shows happy paths
+### Pitfall 4: MVP data model diverges silently from exploration data
 
-**What goes wrong:** Every organisation in the mock data has submitted on time with all obligations fully met. There are no partial compliance cases, no late submissions, no resubmissions, no organisations with 5 materials met and 1 short, no non-submitters, no query histories. The prototype looks polished but tests nothing.
+**What goes wrong:** The MVP needs a simpler, stakeholder-focused subset of the certificate data. The developer creates a new JSON file (`mvp-certificates.json`) with a different shape -- maybe fewer materials, no history array, different field names. The shared libs (`coc-utils.js`, `coc-filtering.js`) expect the exploration data shape and crash when passed MVP data. Or the developer avoids the new file and modifies `certificates.json` to suit the MVP, breaking the exploration views.
 
-**Why it happens:** It is much easier to generate 20 records with `status: "met"` than to carefully craft a realistic distribution. The developer doesn't know what the interesting edge cases are without deep domain knowledge.
+**Why it happens:** The exploration `certificates.json` has 25 organisations with complex scenario coverage (partial compliance, late submissions, non-submitters, cancelled certificates, resubmissions). The MVP may only need 8-10 records with focused scenarios. The temptation is to either simplify the shared data (breaking exploration) or fork the data (losing library compatibility).
 
-**Consequences:** User research is wasted because regulators can't evaluate the workflows that matter most: triage, query, rejection, enforcement escalation. The prototype shows the easy case (accept) but not the hard cases (partial compliance across materials, the producer who submitted "not met" but is actually close, the scheme that changed members in January).
-
-**Prevention:** Design mock data with an explicit distribution:
-- 60% fully met (accept is straightforward)
-- 15% partial (some materials met, some short) -- this is the most interesting case
-- 10% not met (clear shortfall across multiple materials)
-- 10% not submitted (non-submitters for outreach flow)
-- 5% resubmissions or queried (returning from a previous query)
-- Include at least one organisation with a single material just barely short (e.g., 98% of obligation met)
-- Include at least one compliance scheme with aggregate obligations
-- Include at least one organisation that declared "not met" on their certificate but actually has met obligations (the certificate is a self-declaration and can be wrong)
-
-**Detection:** If `grep -c '"met"' obligations.json` returns close to 100% of records, this pitfall has occurred.
-
-**Phase to address:** Phase 1 (data model design) -- define the distribution before building any views.
-
----
-
-### Pitfall 5: Per-material obligation treated as a flat total
-
-**What goes wrong:** The review page shows a single "Total obligation: 500 tonnes, PRNs acquired: 480 tonnes" summary instead of the per-material breakdown. Or worse, it shows per-material data but allows mental cross-subsidisation -- presenting a single progress bar that averages across materials.
-
-**Why it happens:** Aggregation is simpler than showing 6 independent material rows each with their own obligation, acquired, and status. The data model might store obligations as a single number rather than 6 material-keyed entries.
-
-**Consequences:** This directly contradicts BR8 ("surplus PRNs for one material cannot substitute for a shortfall in another") and is the single biggest pain point in the current RPD service (the calculator cannot break down by material). Building a prototype that repeats this failure wastes the opportunity.
+**Consequences:** Shared utility functions throw errors because `cert.materials` is structured differently in MVP data. Or the exploration prototype loses edge-case coverage because the developer "cleaned up" `certificates.json`. Either way, one prototype breaks to serve the other.
 
 **Prevention:**
-- The data model must key obligations by material: `{ paper: { obligationTonnes, acquiredTonnes, status }, glass: { ... }, ... }`
-- The review page must show a table with one row per material, each with independent met/not-met status
-- Never show a single aggregated progress bar or percentage
-- The overall status derives from per-material statuses: "Met" only if ALL materials are met, "Partial" if some are met and some aren't, "Not met" if none are met
-- Glass has sub-categories (remelt and aggregate) -- decide early whether to show these or treat glass as one row
+- Keep `certificates.json` untouched -- it serves the exploration prototype
+- For the MVP, use the SAME data file but load a filtered/transformed subset in the MVP route handler (e.g., `Object.values(certificatesData.certificates).filter(c => mvpOrgIds.includes(c.orgId))`)
+- Define the MVP org ID whitelist as a constant array in the MVP route file
+- If the MVP needs additional fields not in exploration data (e.g., `publicRegisterStatus`), add them to the source `certificates.json` for the whitelisted orgs -- this enriches exploration without breaking it
+- Keep shared lib functions (`getObligationStatus`, `getMaterialBreakdown`) working on the same data shape -- they are pure functions and will work correctly on any subset of the same-shaped data
+- If the MVP truly needs a different data shape, create an adapter function in the MVP route file that transforms exploration-shaped data into MVP-shaped data, rather than maintaining two data files
 
-**Detection:** If the data model has `totalObligation` and `totalAcquired` without material keys, or if the review page has a single progress indicator, this pitfall has occurred.
+**Detection:** If a file named `mvp-certificates.json` exists with a different object shape than `certificates.json`, or if `certificates.json` has been modified in ways that remove existing edge cases, this pitfall has occurred.
 
-**Phase to address:** Phase 1 (data model), Phase 3 (single organisation review page).
+**Phase to address:** Phase 1 (data strategy decision).
 
 ---
 
 ## Moderate Pitfalls
 
-### Pitfall 6: Session data bloat from nested obligation data
+### Pitfall 5: Shared includes break when MVP simplifies the page structure
 
-**What goes wrong:** The prototype loads the full obligation dataset (packaging data, per-material breakdowns, PRN/PERN records, compliance history, query logs) into `req.session.data` for every page load. With 100+ organisations each having 6 materials with multi-field objects, the session cookie or in-memory session store exceeds practical limits. Pages slow down or crash.
+**What goes wrong:** The exploration certificate detail page uses 4 Nunjucks includes (`detail-materials.njk`, `detail-signer.njk`, `detail-history.njk`, `activity-log.njk`) with MoJ sub-navigation. The MVP detail page is simpler (maybe no history tab, no sub-nav). The developer imports the exploration includes into the MVP template, but the MVP context object does not pass all required variables (e.g., `signer`, `history`, `activityLog`). The include renders with blank sections or throws an error.
 
-**Why it happens:** The v2 prototype loads `submissions.json` into session, which works fine because submissions are flat records with a few fields each. CoC data is nested and much larger per record (6 materials x multiple fields + history + queries).
+**Why it happens:** Reuse feels efficient. The exploration includes are well-tested and look right. But they were designed for the exploration's richer context object.
 
 **Prevention:**
-- Keep CoC data in a separate JSON file (`prn-obligations.json` already exists -- extend it rather than embedding obligation data in submissions)
-- Load obligation data in route handlers as needed, not into session wholesale
-- For the portfolio view, load only summary-level data (org name, two statuses, counts)
-- For the single review page, load the full record for one organisation only
-- Keep query/response tracking data per-organisation in a separate structure (like notes.json does for case notes)
+- Build fresh includes for the MVP in `views/v3/certificates-of-compliance/mvp/includes/` -- they will be simpler and purpose-built
+- If an exploration include is genuinely reusable (e.g., `detail-materials.njk` which takes a `breakdown` array), verify it works by checking every variable reference in the include against the MVP route's `res.render()` context
+- Prefer duplication over fragile sharing -- the MVP is a stakeholder deliverable, not a refactoring exercise
+- If sharing, add defensive checks in the include: `{% if history %}...{% endif %}` so missing data renders nothing rather than erroring
 
-**Detection:** If `req.session.data` contains the full obligation dataset for all organisations, or if page loads take more than 2 seconds, this pitfall has occurred.
+**Detection:** If an MVP template includes a file from the exploration `includes/` directory without verifying all variables are provided, this pitfall has occurred.
 
-**Phase to address:** Phase 1 (data model architecture) -- decide the data loading strategy before building views.
+**Phase to address:** Phase 2 (template creation).
 
 ---
 
-### Pitfall 7: Query/response tracking becomes unmanageable state
+### Pitfall 6: MVP action flows missing audit trail fields
 
-**What goes wrong:** The prototype tracks query status (sent, awaiting response, received, insufficient) in session flags that get lost on browser refresh, or stores them in a way that doesn't support the query lifecycle (send query -> await response -> re-review -> accept/reject/re-query).
+**What goes wrong:** The exploration accept/cancel flows record `reviewedBy`, `actionDate`, and activity log entries. The MVP copies the flow but omits the regulator ID (just records the name) or forgets to push to the activity log. The stakeholder requirements explicitly call for "regulator ID and timestamp audit trail" but the MVP session override only stores `{ reviewStatus: 'Accepted' }`.
 
-**Why it happens:** The v2 prototype uses simple session flags for one-shot actions (approve, reject, show banner). Query tracking is a multi-step, stateful workflow that persists across sessions. The existing patterns don't support this.
+**Why it happens:** The developer focuses on the happy path (status changes, success banner) and treats the audit trail as a detail to add later. The exploration code does record audit data, but the developer may simplify when copying to avoid "over-engineering the MVP."
+
+**Consequences:** During stakeholder review, someone asks "who accepted this and when?" and the prototype cannot answer. This is a stated requirement for Increment 1.
 
 **Prevention:**
-- Store query state in the JSON data file, not in session -- it must persist across page loads
-- Model the query lifecycle explicitly: `{ queryId, date, materials: ["plastic", "steel"], question, status: "awaiting-response" | "response-received" | "escalated", response: { date, content }, caseworker }`
-- Keep a query log per organisation (array of queries), not a single query field
-- The review page must show the current query status and allow the caseworker to act on a response
-- Session flags are only for transient UI state (e.g., "show success banner after sending query")
+- Define the audit record shape before building any action handler: `{ action, regulatorId, regulatorName, timestamp, reason (if cancel), orgId }`
+- The `currentUser` session object already provides `id` and `name` -- use both
+- Write the activity log push FIRST in the POST handler, before the redirect -- it is the most important side-effect
+- The timestamp should include time of day, not just date -- use `new Date().toLocaleString('en-GB', { ... })` with hours and minutes
+- Test by accepting a certificate and immediately checking the detail page for the audit entry
 
-**Detection:** If query state is stored only in `req.session.data` with no file-backed persistence, or if refreshing the browser loses the query history, this pitfall has occurred.
+**Detection:** If the MVP accept/cancel POST handler does not write to an activity log with both regulator ID and timestamp, this pitfall has occurred.
 
-**Phase to address:** Phase 3 (query action flow).
+**Phase to address:** Phase 3 (action flows).
 
 ---
 
-### Pitfall 8: Treating compliance schemes identically to direct producers
+### Pitfall 7: Public register built as a separate data silo
 
-**What goes wrong:** The portfolio dashboard and review page use the same layout and data for compliance schemes and direct producers. But schemes have aggregate obligations across all members, submit a statement (not a certificate), and have never been known to fail obligations. The prototype doesn't distinguish them.
+**What goes wrong:** The public register page is built with its own data source or its own session state, disconnected from the certificate review data. Accepting a certificate in the MVP does not update the public register view. The developer has to manually keep two data representations in sync.
 
-**Why it happens:** It is simpler to build one view. The developer may not realise the workflow differences are significant. Research says schemes are a "small admin task" so they seem less important.
+**Why it happens:** "Public register as a separate page concept" suggests it is independent. The developer builds it as a standalone page with a static data snapshot rather than deriving it from the same enriched certificate data used by the list and detail pages.
 
-**Consequences:** If tested with regulators who handle schemes (the schemes team), the prototype will feel wrong. Schemes have different data shapes (aggregate vs individual), different risk profiles (near-zero rejection rate), and different regulatory powers. Regulators from the schemes team will spend research time explaining differences instead of testing the workflow.
+**Consequences:** A certificate is accepted in the MVP, the success banner shows, but navigating to the public register still shows the old status. This inconsistency is immediately visible to stakeholders.
 
 **Prevention:**
-- Add a `submissionType` field: "certificate" (direct producer) or "statement" (compliance scheme)
-- On the portfolio dashboard, allow filtering by type
-- On the review page, clearly label whether this is a certificate or statement
-- For schemes, consider showing member count alongside aggregate obligation
-- Don't build scheme-specific drill-down into member data (explicitly out of scope) but do label the data as "aggregate across N members"
-- Mock data should include 3-5 compliance schemes alongside direct producers
+- The public register page must read from the same data source as the certificate list, including session overrides
+- Reuse the same enrichment function (the MVP's equivalent of `buildCertList`) to generate the public register data
+- The public register is a VIEW of the certificate data with columns filtered for public display, not a separate data entity
+- It only needs: org name, type, compliance year, compliance status (derived from `reviewStatus` and `obligationStatus`)
+- Build it as the last page, after accept/cancel flows work, so the data pipeline is proven
 
-**Detection:** If the data model has no field distinguishing certificates from statements, or if the portfolio view doesn't allow type-based filtering, this pitfall has occurred.
+**Detection:** If the public register page loads data without applying `mvp-coc-status-overrides`, this pitfall has occurred.
 
-**Phase to address:** Phase 1 (data model), Phase 2 (portfolio view filtering).
+**Phase to address:** Phase 4 (public register).
 
 ---
 
-### Pitfall 9: Building enforcement workflows too early
+### Pitfall 8: Cancellation notification flow creates orphaned session state
 
-**What goes wrong:** The prototype includes detailed enforcement flows (compliance notices, penalty calculations, prosecution referrals) in the first iteration, taking time away from the core review workflow. The enforcement detail is speculative because enforcement policy under the new civil sanctions is still in development.
+**What goes wrong:** The cancel flow captures a reason, optional note, and resubmission flag across form fields. After the POST redirect, these form values remain in `req.session.data` (Prototype Kit auto-stores all form inputs in session). If the user then cancels a different certificate, the form pre-populates with the previous certificate's cancellation reason. Or the "cancellation notification" page reads stale session data from a previous cancellation.
 
-**Why it happens:** The process map shows enforcement as a stage (Stage 5), and it's tempting to build it out. The developer sees "criminal prosecution, up to 50,000 pounds fine" and thinks this is important to show.
+**Why it happens:** Prototype Kit auto-stores every `<input name="...">` value in session. The exploration code explicitly deletes form keys after POST (`delete req.session.data['cancel-reason']`). If the MVP developer does not copy this cleanup step, form data persists.
 
-**Consequences:** Time spent on enforcement detail that can't be validated (no enforcement policy exists yet) instead of the core accept/query/reject flows that can be tested immediately. The research finding was clear: "enforcement focuses on the obligation, not the certificate."
+**Consequences:** The cancellation notification shows the wrong reason or the wrong organisation name. During a demo, this looks like a data integrity bug.
 
 **Prevention:**
-- Phase 1 should handle enforcement as a simple status change: "Referred to enforcement" with a reason field
-- Don't build separate enforcement screens, penalty calculators, or prosecution workflows
-- The portfolio dashboard needs a filter for "referred to enforcement" to track these cases
-- Park detailed enforcement for a later milestone after EA/SEPA research and after enforcement policy is defined
-- Non-submission management (Stage 6) is more immediately useful than enforcement detail -- build outreach recording before penalty flows
+- After every MVP POST handler that processes form data, explicitly delete all form field keys from session
+- Use MVP-namespaced form field names (e.g., `mvp-cancel-reason` instead of `cancel-reason`) to prevent collision with exploration form fields that use the same names
+- The cancellation notification page should read from the session override object (where the reason was stored during POST), not from the raw form field keys
+- Add a cleanup checklist comment in the POST handler: "// Clean up form fields from session"
 
-**Detection:** If there are enforcement-specific route files or views with penalty details in Phase 1-3, this pitfall has occurred.
+**Detection:** If form field `name` attributes in MVP templates match those in exploration templates without a distinct prefix, this pitfall has occurred.
 
-**Phase to address:** Scope decision before Phase 1 starts. Enforcement is Phase 4 at earliest, as a simple escalation flag.
+**Phase to address:** Phase 3 (cancel action flow).
 
 ---
 
-### Pitfall 10: Ignoring the "no data" state before obligation calculation
+### Pitfall 9: Version navigation breaks when MVP is not linked from v3 index
 
-**What goes wrong:** The prototype assumes obligation data always exists. It doesn't handle the period between registration and obligation calculation (~May of the compliance year) when the system should show "no data" or "awaiting packaging data."
+**What goes wrong:** The v3 index page (`regulator-index.njk`) links to the exploration CoC pages but not to the MVP. Stakeholders cannot find the MVP without a direct URL. Or worse, the MVP has no back links to the v3 index, so once inside the MVP there is no way to navigate out without using the browser back button.
 
-**Why it happens:** Mock data is generated with obligations already calculated. The developer doesn't think about the pre-calculation state because they're focused on the review workflow that happens after 31 January.
+**Why it happens:** The v3 index was built for the exploration phase and nobody updates it when the MVP is added. The developer tests via direct URL and forgets that stakeholders need a discoverable entry point.
 
-**Consequences:** The portfolio dashboard doesn't work for the monitoring period (December-January) when regulators are checking progress. Some organisations may have "no data" because their H2 packaging submission hasn't been accepted yet. Without this state, the dashboard implies all obligations are known when they aren't.
+**Consequences:** Stakeholder review sessions waste time as the facilitator searches for the right URL or shares a link. The MVP feels disconnected from the prototype.
 
 **Prevention:**
-- Include a "no-data" state in the obligation status model: `obligationStatus: "no-data" | "calculated" | "met" | "partial" | "not-met"`
-- Mock data should include 2-3 organisations where obligations haven't been calculated yet (H2 not submitted or not accepted)
-- The review page should show "Obligations not yet calculated -- awaiting H2 packaging data submission" rather than empty fields
-- The portfolio dashboard should allow filtering to find these organisations
+- Add an "MVP" section to the v3 index page with a clear link to the MVP certificate list
+- Visually distinguish exploration links from MVP links (e.g., a heading "Stakeholder MVP" above the MVP link, "Design exploration" above the exploration links)
+- Every MVP page should have a back link that works within the MVP flow (not `javascript:window.history.back()` which might navigate to exploration pages)
+- The MVP list page should link back to the v3 index
 
-**Detection:** If there is no "no-data" or "awaiting" state in the obligation status enum, or if every mock record has calculated obligations, this pitfall has occurred.
+**Detection:** If `regulator-index.njk` has no link containing `/mvp/`, this pitfall has occurred.
 
-**Phase to address:** Phase 1 (data model), visible in Phase 2 (portfolio view).
+**Phase to address:** Phase 1 (project setup) -- add the link immediately when creating the MVP folder.
 
 ---
 
 ## Minor Pitfalls
 
-### Pitfall 11: Forgetting glass sub-categories
+### Pitfall 10: SCSS scope collision between exploration and MVP styles
 
-**What goes wrong:** Glass is shown as a single material row, but the regulations split glass into remelt and aggregate sub-categories with different recycling target implications.
-
-**Prevention:** Decide early whether glass needs sub-rows in the review table. For the prototype, treating glass as one row is acceptable if the sub-categories are flagged as a known simplification. Add a comment in the data model noting the simplification.
-
-**Phase to address:** Phase 1 (data model) -- make the conscious decision and document it.
-
----
-
-### Pitfall 12: Reusing v2 task allocation patterns without adaptation
-
-**What goes wrong:** The CoC portfolio is modelled as individual tasks in the v2 allocation system (self-assign, auto-distribute, caps). But CoC review is a cohort-based activity, not a queue of independent tasks. Regulators work through a population, not pick from a queue.
-
-**Prevention:** Don't force CoC into the v2 task/allocation model. The portfolio dashboard IS the work management interface. A caseworker might be assigned to review all direct producers, not individual certificates. Keep allocation simple: filter by team, show who reviewed each certificate (audit trail), but don't build task-level allocation.
-
-**Phase to address:** Phase 2 (portfolio dashboard design).
-
----
-
-### Pitfall 13: Missing the "submitted as not met" edge case
-
-**What goes wrong:** The prototype assumes certificates either declare compliance or are late. But BR7 requires that certificates must be accepted for submission regardless of whether obligation has been met. A producer can submit a certificate saying "I have NOT met my obligations" -- and this is a valid, on-time submission. The prototype doesn't handle this.
+**What goes wrong:** The existing `_v3.scss` contains styles scoped to `.v3 { ... }`. MVP pages inherit these styles, which is usually fine. But if the MVP needs different table density, tag colours, or layout widths, adding overrides to `_v3.scss` affects exploration pages too.
 
 **Prevention:**
-- The data model needs a `selfDeclaredStatus` field: "met" or "not-met" (what the producer claimed on the certificate)
-- This is separate from `obligationStatus` (what the data actually shows)
-- The review page should surface any discrepancy between self-declared and calculated status
-- A "not met" self-declaration that matches the data is straightforward to accept (the producer is honest about non-compliance)
+- Add MVP-specific styles inside a nested scope: `.v3 .mvp-coc { ... }`
+- Add a wrapper class to the MVP layout or page templates: `<div class="mvp-coc">...</div>`
+- Keep MVP styling minimal -- use GOV.UK utility classes wherever possible
+- Do not modify existing `.v3` styles that affect exploration pages
 
-**Phase to address:** Phase 1 (data model), Phase 3 (review page).
+**Phase to address:** Phase 2 (when building MVP templates).
 
 ---
 
-### Pitfall 14: Not designing the v3 folder boundary correctly
+### Pitfall 11: Forgetting to handle resubmission state in the MVP
 
-**What goes wrong:** The v3 CoC prototype starts importing v2 route handlers, layouts, and includes, creating tight coupling. Changes to v2 (ongoing iteration) break v3, or v3 work accidentally modifies v2 files.
+**What goes wrong:** The MVP requirements include "accept action for resubmissions" but the developer builds accept as a one-shot action. After accepting, if a certificate is cancelled and the producer resubmits, the session override still shows "Accepted" from the first action. There is no way to re-process a certificate.
 
 **Prevention:**
-- v3 gets its own layout file: `views/layouts/v3.njk`
-- v3 gets its own routes folder: `routes/v3/`
-- v3 gets its own SCSS: `_v3.scss` wrapped in `.v3 { ... }`
-- Shared logic (like Companies House validation in `app/lib/`) can be imported -- it is stable
-- Data files can be shared or new (`prn-obligations.json` already exists and belongs to v3)
-- Do NOT import v2 Nunjucks includes into v3 views -- the layout patterns will differ
-- CoC-specific data (obligations, certificate status, queries) goes in new JSON files, not appended to `submissions.json`
+- The cancel action must clear any existing accept override for that orgId before writing the cancel override
+- After cancellation with `resubmissionRequested: true`, the certificate should appear in the review list again (not in the completed list)
+- The activity log must show the full sequence: Accepted -> Cancelled (reason) -> Resubmitted -> Accepted
+- Test the full cycle: accept, cancel with resubmission, verify it returns to reviewable state
 
-**Detection:** If v3 templates use `{% include "v2/includes/..." %}` or v3 routes import from `routes/v2/`, the boundary is leaking.
-
-**Phase to address:** Phase 1 (project setup).
+**Phase to address:** Phase 3 (action flows) -- test the resubmission cycle explicitly.
 
 ---
 
-### Pitfall 15: Audit trail as an afterthought
+### Pitfall 12: Building the MVP with the exploration's full data complexity
 
-**What goes wrong:** The accept/query/reject actions update status fields but don't record who took the action, when, or why. The audit trail is a separate feature added later, requiring a retrofit across all action endpoints.
+**What goes wrong:** The MVP loads all 25 organisations with their full material breakdowns, history arrays, signer data, and contact details. The MVP list page is overwhelmed with data that distracts from the core flows. Stakeholders spend time reading individual records instead of evaluating the workflow.
 
-**Prevention:** From the first action implementation, every state change must record: `{ action, caseworker, date, reason, materials (if query), previousStatus }`. Use an array of activity records per organisation (similar to the notes feature pattern in `app/data/notes.json`). Build the activity log rendering once and include it on every review page from the start.
+**Prevention:**
+- Whitelist 8-12 organisations for the MVP with a curated distribution: 4 submitted+met, 2 submitted+not-met, 2 not-submitted, 1 late, 1 compliance scheme
+- Each org needs just enough data to demonstrate the flow, not every edge case
+- Use the filtering approach (Pitfall 4 prevention) rather than a separate data file
+- The MVP is about demonstrating the workflow, not stress-testing the data model
 
-**Phase to address:** Phase 3 (first action implementation).
+**Phase to address:** Phase 1 (data strategy).
 
 ---
 
@@ -287,22 +244,21 @@ Mistakes that cause rewrites, block user research, or produce a prototype that m
 
 | Phase Topic | Likely Pitfall | Mitigation |
 |---|---|---|
-| Data model design | Single status field (Pitfall 1), wrong year relationships (Pitfall 2), flat totals (Pitfall 5) | Define two-status model, pick concrete year example, key everything by material |
-| Portfolio dashboard | Flat list (Pitfall 3), no scheme distinction (Pitfall 8), no "no data" state (Pitfall 10) | Lead with stats, support filtering by type and both status dimensions, include empty states |
-| Single review page | Happy path data (Pitfall 4), session bloat (Pitfall 6), missing self-declared status (Pitfall 13) | Craft realistic edge case data, load per-organisation only, model self-declaration separately |
-| Query/action flows | Session-only query state (Pitfall 7), missing audit trail (Pitfall 15) | File-backed query persistence, activity log from day one |
-| Non-submission management | Enforcement over-build (Pitfall 9) | Keep enforcement as a simple flag, focus on outreach recording |
-| v3 project setup | Version boundary leaks (Pitfall 14) | Separate layouts, routes, styles, data; share only stable lib/ code |
+| Project setup (folder structure, routing) | URL collisions (Pitfall 1), route conflicts (Pitfall 3), missing v3 index link (Pitfall 9) | Create `mvp/` subfolder, separate route file with namespaced paths, update index immediately |
+| Data strategy | Data model divergence (Pitfall 4), excessive data complexity (Pitfall 12) | Filter same data file by org ID whitelist, curate 8-12 focused records |
+| Template creation | Include compatibility (Pitfall 5), SCSS collision (Pitfall 10) | Build fresh MVP includes, use `.mvp-coc` scope for custom styles |
+| Action flows (accept/cancel) | Session pollution (Pitfall 2), missing audit trail (Pitfall 6), orphaned form state (Pitfall 8), resubmission cycle (Pitfall 11) | Namespace all session keys with `mvp-` prefix, write audit log first, clean up form fields, test full resubmission cycle |
+| Public register | Data silo (Pitfall 7) | Derive from same enriched data with session overrides applied |
 
 ---
 
 ## Sources
 
-- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/docs/COC_OVERVIEW.md` -- regulatory reference for certificate structure, timeline, and obligations
-- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/docs/COC_RESEARCH_FINDINGS.md` -- DAERA and NRW research findings on two-status model, review spike, workflow differences
-- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/docs/COC_PROTOTYPING_BRIEF.md` -- design principles, pain points, scope decisions
-- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/docs/COC_REQUIREMENTS.md` -- business rules (BR7, BR8), data requirements, certificate actions
-- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/docs/COC_PROCESS_MAP.md` -- end-to-end user journeys and known pain points
-- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/.planning/PROJECT.md` -- milestone scope and constraints
-- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/data/prn-obligations.json` -- existing obligation data structure
-- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/data/submissions.json` -- existing submission data model (single-status pattern to avoid repeating)
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/routes/v3/index.js` -- v3 route registration showing shared router and module pattern
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/routes/v3/certificates-of-compliance.js` -- 1,435-line exploration route file with session override pattern, filter keys, and action handlers
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/lib/coc-utils.js` -- shared utility functions expecting `certificates.json` data shape
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/lib/coc-filtering.js` -- filter library with `coc-` prefixed session key convention
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/data/certificates.json` -- exploration data model with 25 organisations, per-material objects, history arrays
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/views/v3/certificates-of-compliance/` -- 15 existing exploration templates including 7 filter variants
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/app/views/v3/VERSION.md` -- v3 version documentation listing all pages and includes
+- `/Users/alexcolbeck/Github/regulator-responsibility-prototype/.planning/PROJECT.md` -- milestone scope confirming MVP requirements (audit trail, public register, resubmission)
