@@ -110,21 +110,30 @@ function registerMvpCocRoutes (router) {
       })
     }
 
-    // Split into tab arrays
+    // Split into tab arrays and apply default sort per tab
     var reviewData = allCerts.filter(function (cert) {
       return cert.submissionStatus !== 'Not submitted' &&
              cert.submissionStatus !== 'Late' &&
              cert.reviewStatus === 'Pending'
+    }).sort(function (a, b) {
+      // Submission date chronological (oldest first)
+      return new Date(a.submissionDate) - new Date(b.submissionDate)
     })
 
     var inProgressData = allCerts.filter(function (cert) {
       return cert.submissionStatus === 'Not submitted' ||
              cert.submissionStatus === 'Late'
+    }).sort(function (a, b) {
+      // Lowest obligations met first
+      return (a.obligationPercent || 0) - (b.obligationPercent || 0)
     })
 
     var completedData = allCerts.filter(function (cert) {
       return cert.reviewStatus === 'Accepted' ||
              cert.reviewStatus === 'Cancelled'
+    }).sort(function (a, b) {
+      // Most recent submission date first
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
     })
 
     // Select data for active tab
