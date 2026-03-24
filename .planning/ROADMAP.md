@@ -6,6 +6,7 @@
 - ✅ **v1.1 Companies House Validation** - Phases 7-9 (shipped 2026-03-01)
 - ✅ **v1.2 PRN Obligation Tracking** - Phases 11-14 (shipped 2026-03-16)
 - ✅ **v2.0 Certificate of Compliance** - Phases 15-21 (shipped 2026-03-19)
+- 🚧 **v3.0 CoC MVP** - Phases 22-25 (in progress)
 
 ## Phases
 
@@ -68,7 +69,68 @@ Full details: `.planning/milestones/v2.0-ROADMAP.md`
 
 </details>
 
+### 🚧 v3.0 CoC MVP (In Progress)
+
+**Milestone Goal:** Stakeholder-ready MVP prototype for Certificate of Compliance within v3, scoped to Increment 1 product requirements. Clean namespace isolation from the existing v3 exploration prototype.
+
+- [ ] **Phase 22: MVP scaffold and data foundation** - Route module, view folder, session namespace, and curated data whitelist
+- [ ] **Phase 23: Certificate list and detail pages** - List with met/not-met sorting and detail with per-material obligations, contacts, and signer
+- [ ] **Phase 24: Accept and cancel actions** - Accept and cancel flows with audit trail, resubmission handling, and cancellation notification
+- [ ] **Phase 25: Public register** - Compliance status column derived from live session state
+
+## Phase Details
+
+### Phase 22: MVP scaffold and data foundation
+**Goal**: MVP infrastructure is isolated from the exploration prototype with no session pollution, URL collisions, or route conflicts
+**Depends on**: Nothing (first phase of v3.0)
+**Requirements**: None (foundation phase -- enables all subsequent phases)
+**Success Criteria** (what must be TRUE):
+  1. Navigating to `/v3/mvp/coc/` renders a page without errors and without affecting any exploration prototype page
+  2. The MVP route module is registered in `routes/v3/index.js` and all MVP paths contain `/mvp/coc/`
+  3. All MVP session keys use the `mvp-coc-` prefix, confirmed by inspecting the constants block in the route file
+  4. A curated subset of organisations from `certificates.json` loads correctly with a mix of submission statuses and obligation outcomes
+**Plans**: TBD
+
+### Phase 23: Certificate list and detail pages
+**Goal**: Regulators can browse all certificates and drill into any one to see the full compliance picture
+**Depends on**: Phase 22
+**Requirements**: LIST-01, LIST-02, LIST-03, LIST-04, DETAIL-01, DETAIL-02, DETAIL-03, DETAIL-04
+**Success Criteria** (what must be TRUE):
+  1. Regulator can view a list page showing every certificate/statement with its submission status and obligation met/not-met status
+  2. Regulator can sort the list by met/not-met status to prioritise review
+  3. Regulator can click into a certificate and see the declaration of compliance with per-material obligation breakdown
+  4. Regulator can see the contact details and approved person (signer) on the certificate detail page
+  5. Regulator can navigate back to the list from the detail page
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 24: Accept and cancel actions
+**Goal**: Regulators can accept or cancel declarations (including resubmissions) with a full audit trail recorded for every action
+**Depends on**: Phase 23
+**Requirements**: ACTION-01, ACTION-02, ACTION-03, ACTION-04, ACTION-05, ACTION-06, REG-02
+**Success Criteria** (what must be TRUE):
+  1. Regulator can accept a declaration of compliance or non-compliance, and the list page reflects the updated status
+  2. Regulator can accept a resubmitted declaration and the list page reflects the updated status
+  3. Regulator can cancel a declaration (before or after acceptance) by providing a reason, and a confirmation page shows that a cancellation notification will be sent
+  4. Regulator can cancel a resubmitted declaration before acceptance with a reason
+  5. Every accept and cancel action records the regulator ID, date, and timestamp in the audit trail
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 25: Public register
+**Goal**: The public register reflects live compliance status derived from accept and cancel actions taken during the session
+**Depends on**: Phase 24
+**Requirements**: REG-01
+**Success Criteria** (what must be TRUE):
+  1. Regulator can view a public register page showing compliance status for each producer/CS (whether obligations were met and whether a certificate/statement was provided)
+  2. Accepting or cancelling a certificate in the MVP updates the compliance status shown on the public register within the same session
+**Plans**: TBD
+**UI hint**: yes
+
 ## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 22 -> 23 -> 24 -> 25
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
@@ -93,3 +155,7 @@ Full details: `.planning/milestones/v2.0-ROADMAP.md`
 | 19. Non-submission and Outreach | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 20. Simple Allocation | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 21. Organisation Notes and Email | v2.0 | 3/3 | Complete | 2026-03-18 |
+| 22. MVP scaffold and data foundation | v3.0 | 0/0 | Not started | - |
+| 23. Certificate list and detail pages | v3.0 | 0/0 | Not started | - |
+| 24. Accept and cancel actions | v3.0 | 0/0 | Not started | - |
+| 25. Public register | v3.0 | 0/0 | Not started | - |

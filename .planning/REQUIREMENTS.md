@@ -59,7 +59,7 @@ Deferred to future increments. Tracked but not in current roadmap.
 |---------|--------|
 | Producer/CS submission journey | Separate workstream |
 | Enforcement certificates | Not in Increment 1 scope |
-| Companies House validation on signer | Deferred — MVP shows signer info only |
+| Companies House validation on signer | Deferred -- MVP shows signer info only |
 | Email notifications | RPD has no notification infrastructure; prototype shows trigger points only |
 | Power BI report | Separate deliverable aligned with data team |
 | Scheme per-member drill-down | Unknown if member-level data will be available |
@@ -74,28 +74,28 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| LIST-01 | — | Pending |
-| LIST-02 | — | Pending |
-| LIST-03 | — | Pending |
-| LIST-04 | — | Pending |
-| DETAIL-01 | — | Pending |
-| DETAIL-02 | — | Pending |
-| DETAIL-03 | — | Pending |
-| DETAIL-04 | — | Pending |
-| ACTION-01 | — | Pending |
-| ACTION-02 | — | Pending |
-| ACTION-03 | — | Pending |
-| ACTION-04 | — | Pending |
-| ACTION-05 | — | Pending |
-| ACTION-06 | — | Pending |
-| REG-01 | — | Pending |
-| REG-02 | — | Pending |
+| LIST-01 | Phase 23 | Pending |
+| LIST-02 | Phase 23 | Pending |
+| LIST-03 | Phase 23 | Pending |
+| LIST-04 | Phase 23 | Pending |
+| DETAIL-01 | Phase 23 | Pending |
+| DETAIL-02 | Phase 23 | Pending |
+| DETAIL-03 | Phase 23 | Pending |
+| DETAIL-04 | Phase 23 | Pending |
+| ACTION-01 | Phase 24 | Pending |
+| ACTION-02 | Phase 24 | Pending |
+| ACTION-03 | Phase 24 | Pending |
+| ACTION-04 | Phase 24 | Pending |
+| ACTION-05 | Phase 24 | Pending |
+| ACTION-06 | Phase 24 | Pending |
+| REG-01 | Phase 25 | Pending |
+| REG-02 | Phase 24 | Pending |
 
 **Coverage:**
 - v3.0 requirements: 16 total
-- Mapped to phases: 0
-- Unmapped: 16
+- Mapped to phases: 16
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-24*
-*Last updated: 2026-03-24 after initial definition*
+*Last updated: 2026-03-24 after roadmap creation*

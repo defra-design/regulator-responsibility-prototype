@@ -3,11 +3,11 @@ gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: CoC MVP
 status: active
-stopped_at: Defining requirements
+stopped_at: Roadmap created, ready to plan Phase 22
 last_updated: "2026-03-24"
-last_activity: 2026-03-24 - Milestone v3.0 started
+last_activity: 2026-03-24 - Roadmap created for v3.0 (4 phases, 16 requirements)
 progress:
-  total_phases: 0
+  total_phases: 4
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -20,48 +20,24 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-24)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Defining requirements for CoC MVP
+**Current focus:** Phase 22 -- MVP scaffold and data foundation
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-03-24 — Milestone v3.0 started
+Phase: 22 of 25 (MVP scaffold and data foundation)
+Plan: --
+Status: Ready to plan
+Last activity: 2026-03-24 -- Roadmap created for v3.0
+
+Progress: [░░░░░░░░░░] 0%
 
 ## Performance Metrics
 
-**Velocity (v1.0):**
+**Velocity (cumulative across v1.0-v2.0):**
 
-- Total plans completed: 13
-- Average duration: 2.7min
-- Total execution time: 0.55 hours
-
-**v1.1 Execution:**
-
-| Phase | Plan | Duration | Tasks | Files |
-|-------|------|----------|-------|-------|
-| 07 | 01 | 3min | 2 | 5 |
-| 07 | 02 | 1min | 2 | 1 |
-| 10 | 01 | 2min | 2 | 2 |
-| 08 | 00 | 2min | 1 | 1 |
-| 08 | 01 | 2min | 2 | 1 |
-| 09 | 01 | 3min | 2 | 2 |
-| 09 | 02 | 4min | 2 | 2 |
-
-**v1.2 Execution:**
-
-| Phase | Plan | Duration | Tasks | Files |
-|-------|------|----------|-------|-------|
-| 11 | 01 | 2min | 2 | 2 |
-| 11 | 02 | 3min | 2 | 2 |
-| 12 | 01 | 2min | 2 | 2 |
-| 12 | 02 | 2min | 2 | 2 |
-| 12 | 03 | 2min | 2 | 2 |
-| 13 | 01 | 3min | 2 | 2 |
-| 13 | 02 | 2min | 2 | 3 |
-| 14 | 01 | 3min | 2 | 5 |
-| 14 | 02 | 3min | 2 | 4 |
+- Total plans completed: 44
+- Average duration: ~2.5min
+- Total execution time: ~1.8 hours
 
 **v2.0 Execution:**
 
@@ -88,14 +64,15 @@ Last activity: 2026-03-24 — Milestone v3.0 started
 ### Decisions
 
 See PROJECT.md Key Decisions table for full log.
-v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
+Recent: MVP section within v3 keeps exploration and MVP prototypes coexisting.
 
 ### Roadmap Evolution
 
-- v1.0: 7 phases (1-6, 10) — shipped 2026-02-25
-- v1.1: 3 phases (7-9) — shipped 2026-03-01
-- v1.2: 4 phases (11-14) — shipped 2026-03-16
-- v2.0: 7 phases (15-21) — shipped 2026-03-19
+- v1.0: 7 phases (1-6, 10) -- shipped 2026-02-25
+- v1.1: 3 phases (7-9) -- shipped 2026-03-01
+- v1.2: 4 phases (11-14) -- shipped 2026-03-16
+- v2.0: 7 phases (15-21) -- shipped 2026-03-19
+- v3.0: 4 phases (22-25) -- in progress
 
 ### Blockers/Concerns
 
@@ -105,10 +82,10 @@ None
 
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
-| 260320-irb | Remove query concept from v3 CoC - tags, email workflow, activity log, action pages | 2026-03-20 | 5e60d35 | [260320-irb-remove-query-concept-from-v3-coc-tags-em](./quick/260320-irb-remove-query-concept-from-v3-coc-tags-em/) |
+| 260320-irb | Remove query concept from v3 CoC | 2026-03-20 | 5e60d35 | [260320-irb](./quick/260320-irb-remove-query-concept-from-v3-coc-tags-em/) |
 
 ## Session Continuity
 
 Last session: 2026-03-24
-Stopped at: Defining requirements for v3.0
+Stopped at: Roadmap created for v3.0, ready to plan Phase 22
 Resume file: None
