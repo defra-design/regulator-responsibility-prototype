@@ -18,6 +18,16 @@
       <span class="govuk-caption-l">Compliance year 2026</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Certificates and statements of compliance</h1>
 
+      {% if deadlinePassed %}
+        <div class="govuk-grid-row govuk-!-margin-bottom-6">
+          <div class="govuk-grid-column-two-thirds">
+            {{ govukNotificationBanner({
+              text: "The submission deadline of 31 January 2027 has passed."
+            }) }}
+          </div>
+        </div>
+      {% endif %}
+
       {# ============================================================ #}
       {# Search                                                        #}
       {# ============================================================ #}
@@ -97,6 +107,11 @@
             <p class="govuk-body govuk-!-margin-bottom-4">
               {{ totalItems }} organisation{{ "s" if totalItems != 1 }} have not yet submitted.
             </p>
+            {% if deadlinePassed and tabData and tabData.length > 0 %}
+              <p class="govuk-body govuk-!-margin-bottom-4">
+                <a href="/{{ version }}/mvp/coc/export-not-submitted" class="govuk-link" download>Export list (CSV)</a>
+              </p>
+            {% endif %}
           {% elif activeTab == 'completed' %}
             <h2 class="govuk-heading-m">Completed</h2>
             <p class="govuk-body govuk-!-margin-bottom-4">
