@@ -51,7 +51,9 @@
 
       {# Build review status tag #}
       {% set reviewTagHtml %}
-        {% if cert.reviewStatus == 'Pending' %}
+        {% if isMonitoring %}
+          {{ govukTag({ text: "Not submitted", classes: "govuk-tag--blue" }) }}
+        {% elif cert.reviewStatus == 'Pending' %}
           {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
         {% elif cert.reviewStatus == 'Accepted' %}
           {{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}
@@ -60,28 +62,42 @@
         {% endif %}
       {% endset %}
 
-      {# Certificate summary list (includes approved person and contact details) #}
-      {% set certRows = [
-        { key: { text: "Review status" }, value: { html: reviewTagHtml } },
-        { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
-        { key: { text: "Type" }, value: { text: cert.typeLabel } },
-        { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
-        { key: { text: "Submitted" }, value: { text: cert.submissionDate or "Not submitted" } },
-        { key: { text: "Signed by" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
-        { key: { text: "Contact email" }, value: { text: cert.contact.email } },
-        { key: { text: "Contact phone" }, value: { text: cert.contact.phone } }
-      ] %}
+      {# Summary list rows differ for monitoring vs submitted certs #}
+      {% if isMonitoring %}
+        {# Monitoring state: no signed by, includes approved person with contact #}
+        {% set certRows = [
+          { key: { text: "Status" }, value: { html: reviewTagHtml } },
+          { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
+          { key: { text: "Type" }, value: { text: cert.typeLabel } },
+          { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
+          { key: { text: "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
+          { key: { text: "Contact email" }, value: { text: cert.contact.email } },
+          { key: { text: "Contact phone" }, value: { text: cert.contact.phone } }
+        ] %}
+      {% else %}
+        {# Submitted state: includes signed by, submission date, review status #}
+        {% set certRows = [
+          { key: { text: "Review status" }, value: { html: reviewTagHtml } },
+          { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
+          { key: { text: "Type" }, value: { text: cert.typeLabel } },
+          { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
+          { key: { text: "Submitted" }, value: { text: cert.submissionDate or "Not submitted" } },
+          { key: { text: "Signed by" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
+          { key: { text: "Contact email" }, value: { text: cert.contact.email } },
+          { key: { text: "Contact phone" }, value: { text: cert.contact.phone } }
+        ] %}
 
-      {% if cert.resubmission %}
-        {% set resubTagHtml %}
-          {{ govukTag({ text: "Resubmitted", classes: "govuk-tag--purple" }) }}
-        {% endset %}
-        {% set certRows = (certRows.push({ key: { text: "Resubmission" }, value: { html: resubTagHtml } }), certRows) %}
-      {% endif %}
+        {% if cert.resubmission %}
+          {% set resubTagHtml %}
+            {{ govukTag({ text: "Resubmitted", classes: "govuk-tag--purple" }) }}
+          {% endset %}
+          {% set certRows = (certRows.push({ key: { text: "Resubmission" }, value: { html: resubTagHtml } }), certRows) %}
+        {% endif %}
 
-      {% if cert.reviewedBy %}
-        {% set certRows = (certRows.push({ key: { text: "Reviewed by" }, value: { text: cert.reviewedBy } }), certRows) %}
-        {% set certRows = (certRows.push({ key: { text: "Review date" }, value: { text: cert.reviewDate } }), certRows) %}
+        {% if cert.reviewedBy %}
+          {% set certRows = (certRows.push({ key: { text: "Reviewed by" }, value: { text: cert.reviewedBy } }), certRows) %}
+          {% set certRows = (certRows.push({ key: { text: "Review date" }, value: { text: cert.reviewDate } }), certRows) %}
+        {% endif %}
       {% endif %}
 
       <div class="govuk-grid-row govuk-!-margin-bottom-3">
@@ -90,53 +106,56 @@
         </div>
       </div>
 
-      {# Declaration section #}
-      <h2 class="govuk-heading-m">Declaration</h2>
+      {# Declaration section — only for submitted certs #}
+      {% if not isMonitoring %}
+        <h2 class="govuk-heading-m">Declaration</h2>
 
-      {% if obligationStatus == 'met' %}
-        {{ govukInsetText({
-          text: cert.signer.name + " declared that " + cert.orgName + " has met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + cert.submissionDate + "."
-        }) }}
-      {% else %}
-        {{ govukInsetText({
-          text: cert.signer.name + " declared that " + cert.orgName + " has not met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + cert.submissionDate + "."
-        }) }}
+        {% if obligationStatus == 'met' %}
+          {{ govukInsetText({
+            text: cert.signer.name + " declared that " + cert.orgName + " has met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + cert.submissionDate + "."
+          }) }}
+        {% else %}
+          {{ govukInsetText({
+            text: cert.signer.name + " declared that " + cert.orgName + " has not met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + cert.submissionDate + "."
+          }) }}
+        {% endif %}
       {% endif %}
 
       {# Material obligations section #}
       <h2 class="govuk-heading-m">Material obligations</h2>
       {% include version + "/mvp/coc/includes/detail-materials.njk" %}
 
-      {# Sticky action panel — sticks to bottom of viewport while scrolling,
-         unsticks naturally when content ends (never overlaps footer) #}
-      {% if cert.reviewStatus == 'Pending' %}
-        <div class="v3-sticky-action-panel" role="region" aria-label="Certificate actions">
-          <div class="govuk-width-container">
-            <div class="govuk-button-group">
-              {{ govukButton({
-                text: "Accept " + docTypeLower,
-                href: "/" + version + "/mvp/coc/accept-certificate?orgId=" + cert.orgId
-              }) }}
-              {{ govukButton({
-                text: "Cancel submission",
-                classes: "govuk-button--warning",
-                href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
-              }) }}
+      {# Sticky action panel — only for submitted certs, not monitoring #}
+      {% if not isMonitoring %}
+        {% if cert.reviewStatus == 'Pending' %}
+          <div class="v3-sticky-action-panel" role="region" aria-label="Certificate actions">
+            <div class="govuk-width-container">
+              <div class="govuk-button-group">
+                {{ govukButton({
+                  text: "Accept " + docTypeLower,
+                  href: "/" + version + "/mvp/coc/accept-certificate?orgId=" + cert.orgId
+                }) }}
+                {{ govukButton({
+                  text: "Cancel submission",
+                  classes: "govuk-button--warning",
+                  href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
+                }) }}
+              </div>
             </div>
           </div>
-        </div>
-      {% elif cert.reviewStatus == 'Accepted' %}
-        <div class="v3-sticky-action-panel" role="region" aria-label="Certificate actions">
-          <div class="govuk-width-container">
-            <div class="govuk-button-group">
-              {{ govukButton({
-                text: "Cancel submission",
-                classes: "govuk-button--warning",
-                href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
-              }) }}
+        {% elif cert.reviewStatus == 'Accepted' %}
+          <div class="v3-sticky-action-panel" role="region" aria-label="Certificate actions">
+            <div class="govuk-width-container">
+              <div class="govuk-button-group">
+                {{ govukButton({
+                  text: "Cancel submission",
+                  classes: "govuk-button--warning",
+                  href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
+                }) }}
+              </div>
             </div>
           </div>
-        </div>
+        {% endif %}
       {% endif %}
 
     </div>

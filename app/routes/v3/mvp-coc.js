@@ -179,6 +179,9 @@ function registerMvpCocRoutes (router) {
     delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
     delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
 
+    // Not yet submitted certs are monitoring-only (no actions, no declaration)
+    var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+
     res.render(version + '/mvp/coc/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
@@ -186,6 +189,7 @@ function registerMvpCocRoutes (router) {
       activeTab: activeTab,
       acceptSuccess: acceptSuccess === orgId,
       cancelSuccess: cancelSuccess === orgId,
+      isMonitoring: isMonitoring,
       version: version
     })
   })
