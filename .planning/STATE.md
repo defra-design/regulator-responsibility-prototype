@@ -111,9 +111,10 @@ None
 |---|-------------|------|--------|-----------|
 | 260320-irb | Remove query concept from v3 CoC - tags, email workflow, activity log, action pages | 2026-03-20 | 5e60d35 | [260320-irb-remove-query-concept-from-v3-coc-tags-em](./quick/260320-irb-remove-query-concept-from-v3-coc-tags-em/) |
 | 260324-ntq | Post-deadline time machine toggle — deadline banner, conditional actions, CSV export | 2026-03-24 | ce84ad9 | [260324-ntq-post-deadline-time-machine-toggle-past-3](./quick/260324-ntq-post-deadline-time-machine-toggle-past-3/) |
+| 260324-v0x | Move ~277 not-submitted certs to awaiting review on advance-deadline | 2026-03-24 | 808d223 | [260324-v0x-move-most-not-submitted-items-to-awaitin](./quick/260324-v0x-move-most-not-submitted-items-to-awaitin/) |
 
 ## Session Continuity
 
-Last session: 2026-03-24T14:08:33.019Z
-Stopped at: Completed 24-02-PLAN.md (checkpoint:human-verify pending)
+Last session: 2026-03-24T22:23:15Z
+Stopped at: Completed quick task 260324-v0x
 Resume file: None
