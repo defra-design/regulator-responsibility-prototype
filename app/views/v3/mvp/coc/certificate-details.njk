@@ -41,7 +41,9 @@
               <p class="govuk-body">A cancellation email has been sent to {{ cert.orgName }} with the reason and your note.</p>
             {% endset %}
             {{ govukNotificationBanner({
-              html: cancelBannerHtml
+              html: cancelBannerHtml,
+              titleText: "Cancelled",
+              classes: "govuk-notification-banner--error"
             }) }}
           </div>
         </div>
