@@ -103,34 +103,39 @@
         }) }}
       {% endif %}
 
-      {# Action buttons — visible based on review status, placed after declaration #}
-      {% if cert.reviewStatus == 'Pending' %}
-        <div class="govuk-button-group">
-          {{ govukButton({
-            text: "Accept " + docTypeLower,
-            href: "/" + version + "/mvp/coc/accept-certificate?orgId=" + cert.orgId
-          }) }}
-          {{ govukButton({
-            text: "Cancel submission",
-            classes: "govuk-button--warning",
-            href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
-          }) }}
-        </div>
-        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-      {% elif cert.reviewStatus == 'Accepted' %}
-        <div class="govuk-button-group">
-          {{ govukButton({
-            text: "Cancel submission",
-            classes: "govuk-button--warning",
-            href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
-          }) }}
-        </div>
-        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-      {% endif %}
-
       {# Material obligations section #}
       <h2 class="govuk-heading-m">Material obligations</h2>
       {% include version + "/mvp/coc/includes/detail-materials.njk" %}
+
+      {# Sticky action panel — sticks to bottom of viewport while scrolling,
+         unsticks naturally when content ends (never overlaps footer) #}
+      {% if cert.reviewStatus == 'Pending' %}
+        <div class="v3-sticky-action-panel" role="region" aria-label="Certificate actions">
+          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Your decision</h3>
+          <div class="govuk-button-group">
+            {{ govukButton({
+              text: "Accept " + docTypeLower,
+              href: "/" + version + "/mvp/coc/accept-certificate?orgId=" + cert.orgId
+            }) }}
+            {{ govukButton({
+              text: "Cancel submission",
+              classes: "govuk-button--warning",
+              href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
+            }) }}
+          </div>
+        </div>
+      {% elif cert.reviewStatus == 'Accepted' %}
+        <div class="v3-sticky-action-panel" role="region" aria-label="Certificate actions">
+          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Your decision</h3>
+          <div class="govuk-button-group">
+            {{ govukButton({
+              text: "Cancel submission",
+              classes: "govuk-button--warning",
+              href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
+            }) }}
+          </div>
+        </div>
+      {% endif %}
 
     </div>
   </div>
