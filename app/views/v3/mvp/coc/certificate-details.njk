@@ -88,16 +88,9 @@
           { key: { text: "Contact phone" }, value: { text: cert.contact.phone } }
         ] %}
 
-        {% if cert.resubmission %}
-          {% set resubTagHtml %}
-            {{ govukTag({ text: "Resubmitted", classes: "govuk-tag--purple" }) }}
-          {% endset %}
-          {% set certRows = (certRows.push({ key: { text: "Resubmission" }, value: { html: resubTagHtml } }), certRows) %}
-        {% endif %}
-
         {% if cert.reviewedBy %}
-          {% set certRows = (certRows.push({ key: { text: "Reviewed by" }, value: { text: cert.reviewedBy } }), certRows) %}
-          {% set certRows = (certRows.push({ key: { text: "Review date" }, value: { text: cert.reviewDate } }), certRows) %}
+          {% set certRows = (certRows.push({ key: { text: "Actioned by" }, value: { text: cert.reviewedBy } }), certRows) %}
+          {% set certRows = (certRows.push({ key: { text: "Action date" }, value: { text: cert.reviewDate } }), certRows) %}
         {% endif %}
       {% endif %}
 
@@ -122,12 +115,26 @@
         {% endif %}
       {% endif %}
 
+      {# Cancellation reason — shown when submission has been cancelled #}
+      {% if cert.reviewStatus == 'Cancelled' and cert.cancelReason %}
+        <h2 class="govuk-heading-m">Cancellation reason</h2>
+
+        {{ govukSummaryList({
+          rows: [
+            { key: { text: "Reason" }, value: { text: cert.cancelReason } },
+            { key: { text: "Note to organisation" }, value: { text: cert.cancelNote or "No note provided" } },
+            { key: { text: "Cancelled by" }, value: { text: cert.reviewedBy or "Unknown" } },
+            { key: { text: "Date" }, value: { text: cert.reviewDate or "Unknown" } }
+          ]
+        }) }}
+      {% endif %}
+
       {# Material obligations section #}
       <h2 class="govuk-heading-m">Material obligations</h2>
       {% include version + "/mvp/coc/includes/detail-materials.njk" %}
 
-      {# Sticky action panel — only for submitted certs, not monitoring #}
-      {% if not isMonitoring %}
+      {# Sticky action panel — only for pending/accepted, not monitoring or cancelled #}
+      {% if not isMonitoring and cert.reviewStatus != 'Cancelled' %}
         {% if cert.reviewStatus == 'Pending' %}
           <div class="v3-sticky-action-panel" role="region" aria-label="Certificate actions">
             <div class="govuk-width-container">

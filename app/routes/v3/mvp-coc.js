@@ -52,7 +52,8 @@ function enrichCertificates (sessionOverrides) {
         reviewStatus: override.reviewStatus,
         reviewedBy: override.reviewedBy || c.reviewedBy,
         reviewDate: override.actionDate || c.reviewDate,
-        resubmission: override.resubmission || false
+        cancelReason: override.cancelReason || null,
+        cancelNote: override.cancelNote || null
       })
     }
     return c
@@ -286,8 +287,7 @@ function registerMvpCocRoutes (router) {
     }
 
     req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
-      reviewStatus: 'Pending',
-      resubmission: true,
+      reviewStatus: 'Cancelled',
       reviewedBy: (currentUser && currentUser.name) || 'Current user',
       actionDate: todayFormatted(),
       cancelReason: reasonLabel,
