@@ -73,14 +73,19 @@ Full details: `.planning/milestones/v2.0-ROADMAP.md`
 
 - [x] **Phase 22: MVP Scaffold and Data Foundation** - v3 MVP layout, certificates.json data, coc-utils library (completed 2026-03-24)
 - [x] **Phase 23: Certificate List and Detail Pages** - Tab-based list with search and sortable tables, detail page with summary lists, declaration, and materials breakdown (completed 2026-03-24)
-- [ ] **Phase 24: Accept and Cancel Actions** - Accept compliance/non-compliance declarations, cancel before and after acceptance with reason and notification (ACTION-01 to ACTION-06, REG-02)
-  - **Depends on:** Phase 23
-  - **Canonical refs:** `app/docs/COC_REQUIREMENTS.md`
-  - **UI hint:** yes
-- [ ] **Phase 25: Public Register and Audit** - Public register compliance status column, regulator ID and timestamp audit trail (REG-01)
-  - **Depends on:** Phase 24
-  - **Canonical refs:** `app/docs/COC_REQUIREMENTS.md`
-  - **UI hint:** yes
+### Phase 24: Accept and Cancel Actions
+- **Goal:** Accept compliance/non-compliance declarations, cancel before and after acceptance with reason and notification
+- **Depends on:** Phase 23
+- **Requirements:** ACTION-01, ACTION-02, ACTION-03, ACTION-04, ACTION-05, ACTION-06, REG-02
+- **Canonical refs:** `app/docs/COC_REQUIREMENTS.md`
+- **UI hint:** yes
+
+### Phase 25: Public Register and Audit
+- **Goal:** Public register compliance status column, regulator ID and timestamp audit trail
+- **Depends on:** Phase 24
+- **Requirements:** REG-01
+- **Canonical refs:** `app/docs/COC_REQUIREMENTS.md`
+- **UI hint:** yes
 
 ## Progress
 
