@@ -25,7 +25,8 @@ var SESSION_KEYS = {
   SEARCH: 'mvp-coc-search',
   STATUS_OVERRIDES: 'mvp-coc-status-overrides',
   ACCEPT_SUCCESS: 'mvp-coc-accept-success',
-  CANCEL_SUCCESS: 'mvp-coc-cancel-success'
+  CANCEL_SUCCESS: 'mvp-coc-cancel-success',
+  DEADLINE_PASSED: 'mvp-coc-deadline-passed'
 }
 
 // ============================================
@@ -155,6 +156,7 @@ function registerMvpCocRoutes (router) {
       completedCount: completedData.length,
       totalItems: tabData.length,
       searchTerm: searchTerm,
+      deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
       version: version
     })
   })
@@ -191,6 +193,7 @@ function registerMvpCocRoutes (router) {
       acceptSuccess: acceptSuccess === orgId,
       cancelSuccess: cancelSuccess === orgId,
       isMonitoring: isMonitoring,
+      deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
       version: version
     })
   })
@@ -211,6 +214,7 @@ function registerMvpCocRoutes (router) {
     res.render(version + '/mvp/coc/accept-certificate', {
       cert: cert,
       orgId: orgId,
+      deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
       version: version
     })
   })
@@ -260,6 +264,7 @@ function registerMvpCocRoutes (router) {
     res.render(version + '/mvp/coc/cancel-certificate', {
       cert: cert,
       orgId: orgId,
+      deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
       version: version
     })
   })
@@ -296,6 +301,38 @@ function registerMvpCocRoutes (router) {
 
     req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
     res.redirect('/' + version + '/mvp/coc/certificate-details?orgId=' + orgId)
+  })
+
+  // ------------------------------------------
+  // POST /mvp/coc/advance-deadline — Time machine toggle
+  // ------------------------------------------
+  router.post('/mvp/coc/advance-deadline', function (req, res) {
+    req.session.data[SESSION_KEYS.DEADLINE_PASSED] = true
+    res.redirect('/' + version + '/mvp/coc/certificates')
+  })
+
+  // ------------------------------------------
+  // GET /mvp/coc/export-not-submitted — CSV export
+  // ------------------------------------------
+  router.get('/mvp/coc/export-not-submitted', function (req, res) {
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+
+    var notSubmitted = allCerts.filter(function (cert) {
+      return cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+    })
+
+    var rows = ['Organisation name,Organisation ID,Type,Obligation status,Obligations met (%)']
+    notSubmitted.forEach(function (cert) {
+      var orgName = cert.orgName.indexOf(',') !== -1 ? '"' + cert.orgName + '"' : cert.orgName
+      var typeLabel = cert.typeLabel.indexOf(',') !== -1 ? '"' + cert.typeLabel + '"' : cert.typeLabel
+      var obligationLabel = cert.obligationStatus === 'met' ? 'Met' : 'Not met'
+      rows.push(orgName + ',' + cert.orgId + ',' + typeLabel + ',' + obligationLabel + ',' + cert.obligationPercent)
+    })
+
+    var csvString = rows.join('\n')
+    res.setHeader('Content-Type', 'text/csv')
+    res.setHeader('Content-Disposition', 'attachment; filename="not-submitted-coc-2026.csv"')
+    res.send(csvString)
   })
 }
 

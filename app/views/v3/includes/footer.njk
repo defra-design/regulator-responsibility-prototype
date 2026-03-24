@@ -1,3 +1,21 @@
+{% if not deadlinePassed %}
+  <div class="govuk-width-container govuk-!-padding-top-4 govuk-!-padding-bottom-4">
+    <details class="govuk-details govuk-!-margin-bottom-0">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">Prototype tools</span>
+      </summary>
+      <div class="govuk-details__text">
+        <form method="post" action="/v3/mvp/coc/advance-deadline">
+          {{ govukButton({
+            text: "Advance past deadline",
+            classes: "govuk-button--secondary govuk-!-margin-bottom-0"
+          }) }}
+          <p class="govuk-hint govuk-!-margin-top-2">Simulates the 31 January 2027 submission deadline having passed. This cannot be undone (clear session data to reset).</p>
+        </form>
+      </div>
+    </details>
+  </div>
+{% endif %}
 <footer class="govuk-footer " role="contentinfo">
     <div class="govuk-width-container ">
       <div class="govuk-footer__meta">
