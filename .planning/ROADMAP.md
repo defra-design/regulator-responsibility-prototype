@@ -69,7 +69,7 @@ Full details: `.planning/milestones/v2.0-ROADMAP.md`
 
 </details>
 
-### 🚧 v3.0 CoC MVP (In Progress)
+### v3.0 CoC MVP (In Progress)
 
 **Milestone Goal:** Stakeholder-ready MVP prototype for Certificate of Compliance within v3, scoped to Increment 1 product requirements. Clean namespace isolation from the existing v3 exploration prototype.
 
@@ -89,7 +89,10 @@ Full details: `.planning/milestones/v2.0-ROADMAP.md`
   2. The MVP route module is registered in `routes/v3/index.js` and all MVP paths contain `/mvp/coc/`
   3. All MVP session keys use the `mvp-coc-` prefix, confirmed by inspecting the constants block in the route file
   4. A curated subset of organisations from `certificates.json` loads correctly with a mix of submission statuses and obligation outcomes
-**Plans**: TBD
+**Plans:** 1 plan
+
+Plans:
+- [ ] 22-01-PLAN.md -- MVP route module, view scaffold, regulator-index entry point
 
 ### Phase 23: Certificate list and detail pages
 **Goal**: Regulators can browse all certificates and drill into any one to see the full compliance picture
@@ -155,7 +158,7 @@ Phases execute in numeric order: 22 -> 23 -> 24 -> 25
 | 19. Non-submission and Outreach | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 20. Simple Allocation | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 21. Organisation Notes and Email | v2.0 | 3/3 | Complete | 2026-03-18 |
-| 22. MVP scaffold and data foundation | v3.0 | 0/0 | Not started | - |
+| 22. MVP scaffold and data foundation | v3.0 | 0/1 | Not started | - |
 | 23. Certificate list and detail pages | v3.0 | 0/0 | Not started | - |
 | 24. Accept and cancel actions | v3.0 | 0/0 | Not started | - |
 | 25. Public register | v3.0 | 0/0 | Not started | - |
