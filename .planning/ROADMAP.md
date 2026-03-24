@@ -6,6 +6,7 @@
 - ✅ **v1.1 Companies House Validation** - Phases 7-9 (shipped 2026-03-01)
 - ✅ **v1.2 PRN Obligation Tracking** - Phases 11-14 (shipped 2026-03-16)
 - ✅ **v2.0 Certificate of Compliance** - Phases 15-21 (shipped 2026-03-19)
+- 🚧 **v3.0 CoC MVP** - Phases 22-25 (in progress)
 
 ## Phases
 
@@ -68,6 +69,19 @@ Full details: `.planning/milestones/v2.0-ROADMAP.md`
 
 </details>
 
+### 🚧 v3.0 CoC MVP (Phases 22-25)
+
+- [x] **Phase 22: MVP Scaffold and Data Foundation** - v3 MVP layout, certificates.json data, coc-utils library (completed 2026-03-24)
+- [x] **Phase 23: Certificate List and Detail Pages** - Tab-based list with search and sortable tables, detail page with summary lists, declaration, and materials breakdown (completed 2026-03-24)
+- [ ] **Phase 24: Accept and Cancel Actions** - Accept compliance/non-compliance declarations, cancel before and after acceptance with reason and notification (ACTION-01 to ACTION-06, REG-02)
+  - **Depends on:** Phase 23
+  - **Canonical refs:** `app/docs/COC_REQUIREMENTS.md`
+  - **UI hint:** yes
+- [ ] **Phase 25: Public Register and Audit** - Public register compliance status column, regulator ID and timestamp audit trail (REG-01)
+  - **Depends on:** Phase 24
+  - **Canonical refs:** `app/docs/COC_REQUIREMENTS.md`
+  - **UI hint:** yes
+
 ## Progress
 
 | Phase | Milestone | Plans Complete | Status | Completed |
@@ -93,3 +107,7 @@ Full details: `.planning/milestones/v2.0-ROADMAP.md`
 | 19. Non-submission and Outreach | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 20. Simple Allocation | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 21. Organisation Notes and Email | v2.0 | 3/3 | Complete | 2026-03-18 |
+| 22. MVP Scaffold and Data Foundation | v3.0 | 1/1 | Complete | 2026-03-24 |
+| 23. Certificate List and Detail Pages | v3.0 | 2/2 | Complete | 2026-03-24 |
+| 24. Accept and Cancel Actions | v3.0 | 0/0 | Not started | - |
+| 25. Public Register and Audit | v3.0 | 0/0 | Not started | - |
