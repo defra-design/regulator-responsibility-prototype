@@ -57,13 +57,25 @@
             <p class="govuk-body-s govuk-!-font-weight-bold">Last updated: {{ cocVersion.date }}</p>
           {% endif %}
 
+          <h3 class="govuk-heading-m govuk-!-margin-top-6 govuk-!-margin-bottom-2">MVP</h3>
+          <p class="govuk-body-s govuk-!-margin-bottom-4">Stakeholder-ready prototype scoped to Increment 1 requirements.</p>
+
           {{ govukButton({
-            text: "Go to prototype",
-            href: "/v3/regulator-index",
-            classes: "govuk-!-margin-top-2"
+            text: "Go to MVP prototype",
+            href: "/v3/mvp/coc/certificates",
+            classes: "govuk-!-margin-bottom-2"
           }) }}
 
-          <div class="govuk-!-margin-top-6 govuk-!-padding-4" style="background-color: #f3f2f1; border: 1px solid #b1b4b6;">
+          <h3 class="govuk-heading-m govuk-!-margin-top-6 govuk-!-margin-bottom-2">Exploration</h3>
+          <p class="govuk-body-s govuk-!-margin-bottom-4">Design explorations used during discovery and research.</p>
+
+          {{ govukButton({
+            text: "Go to exploration prototype",
+            href: "/v3/regulator-index",
+            classes: "govuk-button--secondary govuk-!-margin-bottom-2"
+          }) }}
+
+          <div class="govuk-!-margin-top-4 govuk-!-padding-4" style="background-color: #f3f2f1; border: 1px solid #b1b4b6;">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-4">Design exploration: portfolio list variants</h3>
           <p class="govuk-body-s govuk-!-margin-bottom-2">Two candidate approaches to filtering and organising the certificate portfolio list.</p>
 
