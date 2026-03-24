@@ -67,8 +67,8 @@
         {# Monitoring state: no signed by, includes approved person with contact #}
         {% set certRows = [
           { key: { text: "Task status" }, value: { html: statusTagHtml } },
-          { key: { text: "Submission status" }, value: { text: "Not submitted" } },
           { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
+          { key: { text: "Submission status" }, value: { text: "Not submitted" } },
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
           { key: { text: "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
@@ -79,8 +79,8 @@
         {# Submitted state: includes signed by, submission date #}
         {% set certRows = [
           { key: { text: "Task status" }, value: { html: statusTagHtml } },
-          { key: { text: "Submission status" }, value: { text: "Submitted " + cert.submissionDate } },
           { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
+          { key: { text: "Submission status" }, value: { text: "Submitted " + cert.submissionDate } },
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
           { key: { text: "Signed by" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
