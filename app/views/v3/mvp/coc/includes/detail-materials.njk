@@ -1,0 +1,65 @@
+{% if breakdown and breakdown.length > 0 %}
+
+  {% set materialRows = [] %}
+  {% set totalObligation = 0 %}
+  {% set totalAcquired = 0 %}
+  {% set totalShortfall = 0 %}
+  {% for m in breakdown %}
+    {% set totalObligation = totalObligation + m.obligationTonnes %}
+    {% set totalAcquired = totalAcquired + m.acquiredTonnes %}
+    {% if m.status == 'not-met' %}
+      {% set totalShortfall = totalShortfall + m.shortfall %}
+    {% endif %}
+
+    {% set statusTagHtml %}
+      {% if m.status == 'met' %}
+        {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+      {% elif m.status == 'not-met' %}
+        {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+      {% endif %}
+    {% endset %}
+
+    {% set outstandingDisplay = 0 %}
+    {% if m.status == 'not-met' %}
+      {% set outstandingDisplay = m.shortfall %}
+    {% endif %}
+
+    {% set materialRows = (materialRows.push([
+      { text: m.materialLabel },
+      { text: m.obligationTonnes | numComma, format: "numeric" },
+      { text: m.acquiredTonnes | numComma, format: "numeric" },
+      { text: outstandingDisplay | numComma, format: "numeric" },
+      { html: statusTagHtml }
+    ]), materialRows) %}
+  {% endfor %}
+
+  {% set totalStatusHtml %}
+    {% if totalShortfall == 0 %}
+      {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+    {% else %}
+      {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+    {% endif %}
+  {% endset %}
+
+  {% set materialRows = (materialRows.push([
+    { text: "Totals", classes: "govuk-!-font-weight-bold" },
+    { text: totalObligation | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
+    { text: totalAcquired | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
+    { text: (totalShortfall if totalShortfall > 0 else 0) | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
+    { html: totalStatusHtml }
+  ]), materialRows) %}
+
+  {{ govukTable({
+    head: [
+      { text: "Material" },
+      { text: "Recycling obligations to meet", format: "numeric" },
+      { text: "Tonnage accepted", format: "numeric" },
+      { text: "Tonnage outstanding", format: "numeric" },
+      { text: "Status" }
+    ],
+    rows: materialRows
+  }) }}
+
+{% else %}
+  <p class="govuk-body">No material data available.</p>
+{% endif %}
