@@ -49,16 +49,12 @@
         {% endif %}
       {% endset %}
 
-      {# Build review status tag #}
-      {% set reviewTagHtml %}
+      {# Build submission status tag #}
+      {% set submissionTagHtml %}
         {% if isMonitoring %}
           {{ govukTag({ text: "Not submitted", classes: "govuk-tag--blue" }) }}
-        {% elif cert.reviewStatus == 'Pending' %}
-          {{ govukTag({ text: "Pending", classes: "govuk-tag--blue" }) }}
-        {% elif cert.reviewStatus == 'Accepted' %}
-          {{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}
-        {% elif cert.reviewStatus == 'Cancelled' %}
-          {{ govukTag({ text: "Cancelled", classes: "govuk-tag--red" }) }}
+        {% else %}
+          {{ govukTag({ text: "Submitted", classes: "govuk-tag--grey" }) }}
         {% endif %}
       {% endset %}
 
@@ -66,7 +62,7 @@
       {% if isMonitoring %}
         {# Monitoring state: no signed by, includes approved person with contact #}
         {% set certRows = [
-          { key: { text: "Status" }, value: { html: reviewTagHtml } },
+          { key: { text: "Submission status" }, value: { html: submissionTagHtml } },
           { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
@@ -75,13 +71,13 @@
           { key: { text: "Contact phone" }, value: { text: cert.contact.phone } }
         ] %}
       {% else %}
-        {# Submitted state: includes signed by, submission date, review status #}
+        {# Submitted state: includes signed by, submission date #}
         {% set certRows = [
-          { key: { text: "Review status" }, value: { html: reviewTagHtml } },
+          { key: { text: "Submission status" }, value: { html: submissionTagHtml } },
           { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
-          { key: { text: "Submitted" }, value: { text: cert.submissionDate or "Not submitted" } },
+          { key: { text: "Submitted" }, value: { text: cert.submissionDate } },
           { key: { text: "Signed by" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
           { key: { text: "Contact email" }, value: { text: cert.contact.email } },
           { key: { text: "Contact phone" }, value: { text: cert.contact.phone } }
