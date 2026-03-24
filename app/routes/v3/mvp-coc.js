@@ -23,7 +23,17 @@ var SESSION_KEYS = {
   SUCCESS_BANNER: 'mvp-coc-success-banner',
   TAB: 'mvp-coc-tab',
   SEARCH: 'mvp-coc-search',
-  STATUS_OVERRIDES: 'mvp-coc-status-overrides'
+  STATUS_OVERRIDES: 'mvp-coc-status-overrides',
+  ACCEPT_SUCCESS: 'mvp-coc-accept-success',
+  CANCEL_SUCCESS: 'mvp-coc-cancel-success'
+}
+
+// ============================================
+// HELPER: Format today's date
+// ============================================
+
+function todayFormatted () {
+  return new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })
 }
 
 // ============================================
@@ -41,7 +51,8 @@ function enrichCertificates (sessionOverrides) {
       return Object.assign({}, c, {
         reviewStatus: override.reviewStatus,
         reviewedBy: override.reviewedBy || c.reviewedBy,
-        reviewDate: override.actionDate || c.reviewDate
+        reviewDate: override.actionDate || c.reviewDate,
+        resubmission: override.resubmission || false
       })
     }
     return c
@@ -154,13 +165,124 @@ function registerMvpCocRoutes (router) {
 
     var breakdown = getMaterialBreakdown(cert.materials)
 
+    var acceptSuccess = req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
+    var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
+    delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
+    delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
+
     res.render(version + '/mvp/coc/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
       breakdown: breakdown,
       activeTab: activeTab,
+      acceptSuccess: acceptSuccess === orgId,
+      cancelSuccess: cancelSuccess === orgId,
       version: version
     })
+  })
+
+  // ------------------------------------------
+  // GET /mvp/coc/accept-certificate — Accept confirmation page
+  // ------------------------------------------
+  router.get('/mvp/coc/accept-certificate', function (req, res) {
+    var orgId = req.query.orgId
+
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var cert = allCerts.find(function (c) { return c.orgId === orgId })
+
+    if (!cert) {
+      return res.redirect('/' + version + '/mvp/coc/certificates')
+    }
+
+    res.render(version + '/mvp/coc/accept-certificate', {
+      cert: cert,
+      orgId: orgId,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // POST /mvp/coc/accept-certificate — Accept action
+  // ------------------------------------------
+  router.post('/mvp/coc/accept-certificate', function (req, res) {
+    var orgId = req.body.orgId
+    var allCerts = certificatesData.certificates || {}
+    if (!orgId || !allCerts[orgId]) {
+      return res.redirect('/' + version + '/mvp/coc/certificates')
+    }
+
+    var currentUser = req.session.data['currentUser']
+
+    if (!req.session.data[SESSION_KEYS.STATUS_OVERRIDES]) {
+      req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = {}
+    }
+
+    var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId]
+
+    req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
+      reviewStatus: 'Accepted',
+      reviewedBy: (currentUser && currentUser.name) || 'Current user',
+      actionDate: todayFormatted(),
+      resubmission: (existingOverride && existingOverride.resubmission) || false
+    }
+
+    req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
+    res.redirect('/' + version + '/mvp/coc/certificate-details?orgId=' + orgId)
+  })
+
+  // ------------------------------------------
+  // GET /mvp/coc/cancel-certificate — Cancel form page
+  // ------------------------------------------
+  router.get('/mvp/coc/cancel-certificate', function (req, res) {
+    var orgId = req.query.orgId
+
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var cert = allCerts.find(function (c) { return c.orgId === orgId })
+
+    if (!cert) {
+      return res.redirect('/' + version + '/mvp/coc/certificates')
+    }
+
+    res.render(version + '/mvp/coc/cancel-certificate', {
+      cert: cert,
+      orgId: orgId,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // POST /mvp/coc/cancel-certificate — Cancel action
+  // ------------------------------------------
+  router.post('/mvp/coc/cancel-certificate', function (req, res) {
+    var orgId = req.body.orgId
+    if (!orgId || !(certificatesData.certificates || {})[orgId]) {
+      return res.redirect('/' + version + '/mvp/coc/certificates')
+    }
+
+    var reasonLabels = {
+      'data-issue': 'Data issue',
+      'incorrect-signer': 'Incorrect signer',
+      'other': 'Other'
+    }
+    var reasonLabel = reasonLabels[req.body['cancel-reason']] || 'Other'
+
+    var currentUser = req.session.data['currentUser']
+
+    if (!req.session.data[SESSION_KEYS.STATUS_OVERRIDES]) {
+      req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = {}
+    }
+
+    req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
+      reviewStatus: 'Pending',
+      resubmission: true,
+      reviewedBy: (currentUser && currentUser.name) || 'Current user',
+      actionDate: todayFormatted(),
+      cancelReason: reasonLabel,
+      cancelNote: req.body['cancel-note'] || ''
+    }
+
+    req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
+    res.redirect('/' + version + '/mvp/coc/certificate-details?orgId=' + orgId)
   })
 }
 
