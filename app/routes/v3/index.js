@@ -23,6 +23,7 @@ const { registerPackagingDataRoutes } = require('./packaging-data');
 const { registerManageOrganisationDetailsRoutes } = require('./manage-organisation-details');
 const { registerChangeOrgAndApprovedPersonsRoutes } = require('./change-org-and-approved-persons');
 const { registerCocRoutes } = require('./certificates-of-compliance');
+const { registerMvpCocRoutes } = require('./mvp-coc');
 
 // Set default currentUser in session for v3 so assign/activity log works
 router.use(function (req, res, next) {
@@ -44,5 +45,6 @@ registerApprovedPersonApplicationsRoutes(router);
 registerPackagingDataRoutes(router);
 registerManageOrganisationDetailsRoutes(router);
 registerCocRoutes(router);
+registerMvpCocRoutes(router);
 
 module.exports = router;
