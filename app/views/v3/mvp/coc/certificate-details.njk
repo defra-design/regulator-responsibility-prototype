@@ -96,6 +96,11 @@
         {% endif %}
       {% endset %}
 
+      {# Companies House link #}
+      {% set chLinkHtml %}
+        {{ cert.companyNumber }} (<a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link" target="_blank" rel="noopener noreferrer">View on Companies House<span class="govuk-visually-hidden"> (opens in new tab)</span></a>)
+      {% endset %}
+
       {# Summary list rows differ for monitoring vs submitted certs #}
       {% if isMonitoring %}
         {# Monitoring state: no signed by, includes approved person with contact #}
@@ -105,7 +110,8 @@
           { key: { text: "Submission status" }, value: { text: "Not submitted" } },
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
-          { key: { text: "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
+          { key: { text: "Company number" }, value: { html: chLinkHtml } },
+          { key: { text: cert.signer.personType or "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
           { key: { text: "Contact email" }, value: { text: cert.contact.email } },
           { key: { text: "Contact phone" }, value: { text: cert.contact.phone } }
         ] %}
@@ -117,7 +123,8 @@
           { key: { text: "Submission status" }, value: { text: "Submitted " + cert.submissionDate } },
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
-          { key: { text: "Signed by" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
+          { key: { text: "Company number" }, value: { html: chLinkHtml } },
+          { key: { text: "Signed by (" + (cert.signer.personType or "Approved person") | lower + ")" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
           { key: { text: "Contact email" }, value: { text: cert.contact.email } },
           { key: { text: "Contact phone" }, value: { text: cert.contact.phone } }
         ] %}
