@@ -42,9 +42,27 @@ Regulators can see everything they need to do, in priority order, and complete t
 
 ### Active
 
-<!-- Next milestone -->
+<!-- Current milestone: v3.0 CoC MVP -->
 
-(To be defined in next milestone)
+- [ ] Certificate/statement list with submission status and met/not met sorting
+- [ ] Certificate/statement detail with obligation progress, contact details, and signer info
+- [ ] Accept action for compliance/non-compliance confirmations (including resubmissions)
+- [ ] Cancel action with reason (before and after acceptance, including resubmissions)
+- [ ] Cancellation notification to producer/CSO
+- [ ] Public register compliance status column
+- [ ] Regulator ID and timestamp audit trail
+
+## Current Milestone: v3.0 CoC MVP
+
+**Goal:** Create a stakeholder-ready MVP prototype for Certificate of Compliance within v3, scoped to Increment 1 requirements from the product requirements document.
+
+**Target features:**
+- Certificate/statement list with submission and obligation status
+- Certificate/statement detail with per-material obligations, contact details, and signer
+- Accept and cancel actions (pre- and post-acceptance, with resubmissions)
+- Cancellation notification flow
+- Public register compliance column
+- Audit trail (regulator ID, date, timestamp)
 
 ### Out of Scope
 
@@ -56,7 +74,7 @@ Regulators can see everything they need to do, in priority order, and complete t
 - Auto-reject on mismatch — regulator always makes the final decision
 - Real PRN marketplace integration — prototype uses mock data to simulate obligations
 - PRN purchasing/trading functionality — prototype shows obligation status only, not transactions
-- Public register fields — public-facing output, not part of regulator prototype
+- Public register fields beyond compliance status column — public-facing output, not part of regulator prototype
 - Power BI report — separate deliverable aligned with data team
 - Email notifications — RPD has no notification infrastructure; prototype trigger points only
 - Scheme per-member drill-down — unknown if member-level data will be available
@@ -98,6 +116,24 @@ Shared libraries: `lib/companies-house.js`, `lib/person-validator.js`, `lib/prn-
 | Activity log over action sections | Unified chronological timeline replaces separate query/cancel detail sections | ✓ Good |
 | MoJ sub-nav on cert detail | Organise Materials, Signer, History, Activity into navigable sections | ✓ Good |
 | Templated email with edit step | Pre-populated templates with free-text editing balance consistency and flexibility | ✓ Good |
+| MVP section within v3 | Keeps exploration and MVP prototypes coexisting — stakeholders see the deliverable, team retains design exploration evidence | — Pending |
+
+## Evolution
+
+This document evolves at phase transitions and milestone boundaries.
+
+**After each phase transition** (via `/gsd:transition`):
+1. Requirements invalidated? → Move to Out of Scope with reason
+2. Requirements validated? → Move to Validated with phase reference
+3. New requirements emerged? → Add to Active
+4. Decisions to log? → Add to Key Decisions
+5. "What This Is" still accurate? → Update if drifted
+
+**After each milestone** (via `/gsd:complete-milestone`):
+1. Full review of all sections
+2. Core Value check — still the right priority?
+3. Audit Out of Scope — reasons still valid?
+4. Update Context with current state
 
 ---
-*Last updated: 2026-03-19 after v2.0 milestone*
+*Last updated: 2026-03-24 after v3.0 milestone start*

@@ -1,32 +1,33 @@
 ---
 gsd_state_version: 1.0
-milestone: v2.0
-milestone_name: Certificate of Compliance
-status: completed
-stopped_at: Milestone v2.0 archived
-last_updated: "2026-03-19"
-last_activity: 2026-03-20 - Completed quick task 260320-irb: Remove query concept from v3 CoC
+milestone: v3.0
+milestone_name: CoC MVP
+status: active
+stopped_at: Defining requirements
+last_updated: "2026-03-24"
+last_activity: 2026-03-24 - Milestone v3.0 started
 progress:
-  total_phases: 7
-  completed_phases: 7
-  total_plans: 15
-  completed_plans: 15
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-03-19)
+See: .planning/PROJECT.md (updated 2026-03-24)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Planning next milestone
+**Current focus:** Defining requirements for CoC MVP
 
 ## Current Position
 
-Milestone v2.0 complete and archived.
-All 4 milestones shipped (v1.0, v1.1, v1.2, v2.0).
-21 phases, 44 plans executed total.
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-03-24 — Milestone v3.0 started
 
 ## Performance Metrics
 
@@ -108,6 +109,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-19
-Stopped at: Milestone v2.0 archived
+Last session: 2026-03-24
+Stopped at: Defining requirements for v3.0
 Resume file: None
