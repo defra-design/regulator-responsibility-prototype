@@ -45,19 +45,23 @@
 
       {# Cancellation reason — prominent position under heading, wrapped in summary card #}
       {% if cert.reviewStatus == 'Cancelled' and cert.cancelReason %}
-        {{ govukSummaryList({
-          card: {
-            title: {
-              text: "Cancellation reason"
-            }
-          },
-          rows: [
-            { key: { text: "Reason" }, value: { text: cert.cancelReason } },
-            { key: { text: "Note to organisation" }, value: { text: cert.cancelNote or "No note provided" } },
-            { key: { text: "Cancelled by" }, value: { text: cert.reviewedBy or "Unknown" } },
-            { key: { text: "Date" }, value: { text: cert.reviewDate or "Unknown" } }
-          ]
-        }) }}
+        <div class="govuk-grid-row govuk-!-margin-bottom-3">
+          <div class="govuk-grid-column-two-thirds">
+            {{ govukSummaryList({
+              card: {
+                title: {
+                  text: "Cancellation reason"
+                }
+              },
+              rows: [
+                { key: { text: "Reason" }, value: { text: cert.cancelReason } },
+                { key: { text: "Note to organisation" }, value: { text: cert.cancelNote or "No note provided" } },
+                { key: { text: "Cancelled by" }, value: { text: cert.reviewedBy or "Unknown" } },
+                { key: { text: "Date" }, value: { text: cert.reviewDate or "Unknown" } }
+              ]
+            }) }}
+          </div>
+        </div>
       {% endif %}
 
       {# Build obligation status tag #}
