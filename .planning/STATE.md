@@ -110,6 +110,7 @@ None
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
 | 260320-irb | Remove query concept from v3 CoC - tags, email workflow, activity log, action pages | 2026-03-20 | 5e60d35 | [260320-irb-remove-query-concept-from-v3-coc-tags-em](./quick/260320-irb-remove-query-concept-from-v3-coc-tags-em/) |
+| 260324-ntq | Post-deadline time machine toggle — deadline banner, conditional actions, CSV export | 2026-03-24 | ce84ad9 | [260324-ntq-post-deadline-time-machine-toggle-past-3](./quick/260324-ntq-post-deadline-time-machine-toggle-past-3/) |
 
 ## Session Continuity
 
