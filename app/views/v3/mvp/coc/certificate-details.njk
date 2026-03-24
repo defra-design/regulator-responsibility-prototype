@@ -103,8 +103,22 @@
         }) }}
       {% endif %}
 
-      {# Action buttons — visible based on review status, placed after declaration #}
-      {% if cert.reviewStatus == 'Pending' %}
+      {# Material obligations section #}
+      <h2 class="govuk-heading-m">Material obligations</h2>
+      {% include version + "/mvp/coc/includes/detail-materials.njk" %}
+
+      {# Spacer to prevent content being hidden behind sticky bar #}
+      {% if cert.reviewStatus == 'Pending' or cert.reviewStatus == 'Accepted' %}
+        <div class="v3-sticky-action-bar-spacer"></div>
+      {% endif %}
+
+    </div>
+  </div>
+
+  {# Sticky action bar — always visible at bottom of viewport #}
+  {% if cert.reviewStatus == 'Pending' %}
+    <div class="v3-sticky-action-bar" role="region" aria-label="Certificate actions">
+      <div class="govuk-width-container">
         <div class="govuk-button-group">
           {{ govukButton({
             text: "Accept " + docTypeLower,
@@ -116,8 +130,11 @@
             href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
           }) }}
         </div>
-        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-      {% elif cert.reviewStatus == 'Accepted' %}
+      </div>
+    </div>
+  {% elif cert.reviewStatus == 'Accepted' %}
+    <div class="v3-sticky-action-bar" role="region" aria-label="Certificate actions">
+      <div class="govuk-width-container">
         <div class="govuk-button-group">
           {{ govukButton({
             text: "Cancel submission",
@@ -125,13 +142,7 @@
             href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
           }) }}
         </div>
-        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-      {% endif %}
-
-      {# Material obligations section #}
-      <h2 class="govuk-heading-m">Material obligations</h2>
-      {% include version + "/mvp/coc/includes/detail-materials.njk" %}
-
+      </div>
     </div>
-  </div>
+  {% endif %}
 {% endblock %}

@@ -616,4 +616,27 @@
     }
   }
 
+  // Sticky action bar for certificate detail page
+  .v3-sticky-action-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 100;
+    background-color: govuk-colour("white");
+    border-top: 2px solid $govuk-border-colour;
+    padding: govuk-spacing(3) 0;
+
+    .govuk-button-group {
+      margin-bottom: 0;
+    }
+
+    .govuk-button {
+      margin-bottom: 0;
+    }
+  }
+
+  // Ensure page content doesn't get hidden behind sticky bar
+  .v3-sticky-action-bar-spacer {
+    height: govuk-spacing(9);
+  }
+
 }
