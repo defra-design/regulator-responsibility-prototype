@@ -23,6 +23,19 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
+      {# Success notification banner (one-time display after accept or cancel action) #}
+      {% if acceptSuccess %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: docType + " accepted"
+        }) }}
+      {% elif cancelSuccess %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: "Submission cancelled"
+        }) }}
+      {% endif %}
+
       {# Page heading with caption #}
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ cert.complianceYear }}</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ cert.orgName }}</h1>
@@ -47,20 +60,55 @@
         {% endif %}
       {% endset %}
 
-      {# Certificate info summary list #}
+      {# Certificate info summary list (dynamic rows for resubmission and audit trail) #}
+      {% set certRows = [
+        { key: { text: "Type" }, value: { text: cert.typeLabel } },
+        { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
+        { key: { text: "Submitted" }, value: { text: cert.submissionDate or "Not submitted" } },
+        { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
+        { key: { text: "Review status" }, value: { html: reviewTagHtml } }
+      ] %}
+
+      {% if cert.resubmission %}
+        {% set resubTagHtml %}
+          {{ govukTag({ text: "Resubmitted", classes: "govuk-tag--purple" }) }}
+        {% endset %}
+        {% set certRows = (certRows.push({ key: { text: "Resubmission" }, value: { html: resubTagHtml } }), certRows) %}
+      {% endif %}
+
+      {% if cert.reviewedBy %}
+        {% set certRows = (certRows.push({ key: { text: "Reviewed by" }, value: { text: cert.reviewedBy } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Review date" }, value: { text: cert.reviewDate } }), certRows) %}
+      {% endif %}
+
       <div class="govuk-grid-row govuk-!-margin-bottom-6">
         <div class="govuk-grid-column-two-thirds">
-          {{ govukSummaryList({
-            rows: [
-              { key: { text: "Type" }, value: { text: cert.typeLabel } },
-              { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
-              { key: { text: "Submitted" }, value: { text: cert.submissionDate or "Not submitted" } },
-              { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
-              { key: { text: "Review status" }, value: { html: reviewTagHtml } }
-            ]
-          }) }}
+          {{ govukSummaryList({ rows: certRows }) }}
         </div>
       </div>
+
+      {# Action buttons — visible based on review status #}
+      {% if cert.reviewStatus == 'Pending' %}
+        <div class="govuk-button-group govuk-!-margin-bottom-6">
+          {{ govukButton({
+            text: "Accept " + docTypeLower,
+            href: "/" + version + "/mvp/coc/accept-certificate?orgId=" + cert.orgId
+          }) }}
+          {{ govukButton({
+            text: "Cancel submission",
+            classes: "govuk-button--warning",
+            href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
+          }) }}
+        </div>
+      {% elif cert.reviewStatus == 'Accepted' %}
+        <div class="govuk-button-group govuk-!-margin-bottom-6">
+          {{ govukButton({
+            text: "Cancel submission",
+            classes: "govuk-button--warning",
+            href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
+          }) }}
+        </div>
+      {% endif %}
 
       {# Approved person section #}
       <h2 class="govuk-heading-m">Approved person</h2>
