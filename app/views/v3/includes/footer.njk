@@ -1,25 +1,23 @@
-{% if not deadlinePassed %}
-  <div class="govuk-width-container govuk-!-padding-top-4 govuk-!-padding-bottom-4">
-    <details class="govuk-details govuk-!-margin-bottom-0">
-      <summary class="govuk-details__summary">
-        <span class="govuk-details__summary-text">Prototype tools</span>
-      </summary>
-      <div class="govuk-details__text">
-        <form method="post" action="/v3/mvp/coc/advance-deadline">
-          {{ govukButton({
-            text: "Advance past deadline",
-            classes: "govuk-button--secondary govuk-!-margin-bottom-0"
-          }) }}
-          <p class="govuk-hint govuk-!-margin-top-2">Simulates the 31 January 2027 submission deadline having passed. This cannot be undone (clear session data to reset).</p>
-        </form>
-      </div>
-    </details>
-  </div>
-{% endif %}
 <footer class="govuk-footer " role="contentinfo">
     <div class="govuk-width-container ">
       <div class="govuk-footer__meta">
         <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          {% if not deadlinePassed %}
+            <details class="govuk-details govuk-!-margin-bottom-6">
+              <summary class="govuk-details__summary">
+                <span class="govuk-details__summary-text">Prototype tools</span>
+              </summary>
+              <div class="govuk-details__text">
+                <form method="post" action="/v3/mvp/coc/advance-deadline">
+                  {{ govukButton({
+                    text: "Advance past deadline",
+                    classes: "govuk-button--secondary govuk-!-margin-bottom-0"
+                  }) }}
+                  <p class="govuk-hint govuk-!-margin-top-2">Simulates the 31 January 2027 submission deadline having passed. This cannot be undone (clear session data to reset).</p>
+                </form>
+              </div>
+            </details>
+          {% endif %}
           <h2 class="govuk-heading-m">Get help</h2>
           <p class="govuk-body">Email: <a class="govuk-link govuk-link--no-visited-state" href="mailto:eprcustomerservice@defra.gov.uk">eprcustomerservice@defra.gov.uk</a></p>
           <p class="govuk-body">Telephone: 0300 060 0002</p>
