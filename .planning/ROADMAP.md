@@ -104,8 +104,11 @@ Plans:
   3. Regulator can click into a certificate and see the declaration of compliance with per-material obligation breakdown
   4. Regulator can see the contact details and approved person (signer) on the certificate detail page
   5. Regulator can navigate back to the list from the detail page
-**Plans**: TBD
-**UI hint**: yes
+**Plans:** 2 plans
+
+Plans:
+- [ ] 23-01-PLAN.md -- Route handlers with tab filtering/search/enrichment + list page template
+- [ ] 23-02-PLAN.md -- Certificate detail page template + materials table include
 
 ### Phase 24: Accept and cancel actions
 **Goal**: Regulators can accept or cancel declarations (including resubmissions) with a full audit trail recorded for every action
@@ -159,6 +162,6 @@ Phases execute in numeric order: 22 -> 23 -> 24 -> 25
 | 20. Simple Allocation | v2.0 | 2/2 | Complete | 2026-03-17 |
 | 21. Organisation Notes and Email | v2.0 | 3/3 | Complete | 2026-03-18 |
 | 22. MVP scaffold and data foundation | v3.0 | 0/1 | Complete    | 2026-03-24 |
-| 23. Certificate list and detail pages | v3.0 | 0/0 | Not started | - |
+| 23. Certificate list and detail pages | v3.0 | 0/2 | Not started | - |
 | 24. Accept and cancel actions | v3.0 | 0/0 | Not started | - |
 | 25. Public register | v3.0 | 0/0 | Not started | - |
