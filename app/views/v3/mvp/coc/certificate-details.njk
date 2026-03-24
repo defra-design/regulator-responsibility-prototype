@@ -111,28 +111,30 @@
          unsticks naturally when content ends (never overlaps footer) #}
       {% if cert.reviewStatus == 'Pending' %}
         <div class="v3-sticky-action-panel" role="region" aria-label="Certificate actions">
-          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Your decision</h3>
-          <div class="govuk-button-group">
-            {{ govukButton({
-              text: "Accept " + docTypeLower,
-              href: "/" + version + "/mvp/coc/accept-certificate?orgId=" + cert.orgId
-            }) }}
-            {{ govukButton({
-              text: "Cancel submission",
-              classes: "govuk-button--warning",
-              href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
-            }) }}
+          <div class="govuk-width-container">
+            <div class="govuk-button-group">
+              {{ govukButton({
+                text: "Accept " + docTypeLower,
+                href: "/" + version + "/mvp/coc/accept-certificate?orgId=" + cert.orgId
+              }) }}
+              {{ govukButton({
+                text: "Cancel submission",
+                classes: "govuk-button--warning",
+                href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
+              }) }}
+            </div>
           </div>
         </div>
       {% elif cert.reviewStatus == 'Accepted' %}
         <div class="v3-sticky-action-panel" role="region" aria-label="Certificate actions">
-          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Your decision</h3>
-          <div class="govuk-button-group">
-            {{ govukButton({
-              text: "Cancel submission",
-              classes: "govuk-button--warning",
-              href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
-            }) }}
+          <div class="govuk-width-container">
+            <div class="govuk-button-group">
+              {{ govukButton({
+                text: "Cancel submission",
+                classes: "govuk-button--warning",
+                href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
+              }) }}
+            </div>
           </div>
         </div>
       {% endif %}
