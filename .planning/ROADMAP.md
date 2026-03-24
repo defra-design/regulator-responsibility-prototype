@@ -79,6 +79,10 @@ Full details: `.planning/milestones/v2.0-ROADMAP.md`
 - **Requirements:** ACTION-01, ACTION-02, ACTION-03, ACTION-04, ACTION-05, ACTION-06, REG-02
 - **Canonical refs:** `app/docs/COC_REQUIREMENTS.md`
 - **UI hint:** yes
+- **Plans:** 2 plans
+Plans:
+- [ ] 24-01-PLAN.md — Routes, session keys, accept/cancel handlers, action page templates
+- [ ] 24-02-PLAN.md — Detail page buttons, success banners, resubmission tag, audit trail rows
 
 ### Phase 25: Public Register and Audit
 - **Goal:** Public register compliance status column, regulator ID and timestamp audit trail
@@ -114,5 +118,5 @@ Full details: `.planning/milestones/v2.0-ROADMAP.md`
 | 21. Organisation Notes and Email | v2.0 | 3/3 | Complete | 2026-03-18 |
 | 22. MVP Scaffold and Data Foundation | v3.0 | 1/1 | Complete | 2026-03-24 |
 | 23. Certificate List and Detail Pages | v3.0 | 2/2 | Complete | 2026-03-24 |
-| 24. Accept and Cancel Actions | v3.0 | 0/0 | Not started | - |
+| 24. Accept and Cancel Actions | v3.0 | 0/2 | Not started | - |
 | 25. Public Register and Audit | v3.0 | 0/0 | Not started | - |
