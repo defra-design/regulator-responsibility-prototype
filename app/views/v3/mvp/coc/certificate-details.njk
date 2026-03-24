@@ -53,16 +53,6 @@
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ cert.complianceYear }}</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ cert.orgName }}</h1>
 
-      {% if deadlinePassed %}
-        <div class="govuk-grid-row govuk-!-margin-bottom-3">
-          <div class="govuk-grid-column-two-thirds">
-            {{ govukNotificationBanner({
-              text: "The submission deadline of 31 January 2027 has passed."
-            }) }}
-          </div>
-        </div>
-      {% endif %}
-
       {# Cancellation reason — prominent position under heading, wrapped in summary card #}
       {% if cert.reviewStatus == 'Cancelled' and cert.cancelReason %}
         <div class="govuk-grid-row govuk-!-margin-bottom-3">
