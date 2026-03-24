@@ -119,7 +119,7 @@
 
       {# Action buttons — visible based on review status, placed after declaration #}
       {% if cert.reviewStatus == 'Pending' %}
-        <div class="govuk-button-group govuk-!-margin-bottom-6">
+        <div class="govuk-button-group">
           {{ govukButton({
             text: "Accept " + docTypeLower,
             href: "/" + version + "/mvp/coc/accept-certificate?orgId=" + cert.orgId
@@ -130,14 +130,16 @@
             href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
           }) }}
         </div>
+        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
       {% elif cert.reviewStatus == 'Accepted' %}
-        <div class="govuk-button-group govuk-!-margin-bottom-6">
+        <div class="govuk-button-group">
           {{ govukButton({
             text: "Cancel submission",
             classes: "govuk-button--warning",
             href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
           }) }}
         </div>
+        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
       {% endif %}
 
       {# Material obligations section #}
