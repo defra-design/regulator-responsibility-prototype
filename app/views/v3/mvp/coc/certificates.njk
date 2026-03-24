@@ -19,13 +19,9 @@
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Certificates and statements of compliance</h1>
 
       {% if deadlinePassed %}
-        <div class="govuk-grid-row">
-          <div class="govuk-grid-column-two-thirds">
-            {{ govukNotificationBanner({
-              text: "The submission deadline of 31 January 2027 has passed."
-            }) }}
-          </div>
-        </div>
+        {{ govukNotificationBanner({
+          text: "The submission deadline of 31 January 2027 has passed."
+        }) }}
       {% endif %}
 
       {# ============================================================ #}
