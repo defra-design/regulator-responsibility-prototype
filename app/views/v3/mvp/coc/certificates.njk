@@ -150,7 +150,7 @@
                         {% if cert.obligationStatus == 'met' %}
                           {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
                         {% else %}
-                          {{ govukTag({ text: "Not met \u00b7 " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                          {{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
                         {% endif %}
                       </td>
 
@@ -186,7 +186,7 @@
                         {% if cert.obligationStatus == 'met' %}
                           {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
                         {% else %}
-                          {{ govukTag({ text: "Not met \u00b7 " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                          {{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
                         {% endif %}
                       </td>
 
