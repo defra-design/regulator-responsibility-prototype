@@ -36,9 +36,18 @@
         }) }}
       {% endif %}
 
-      {# Page heading with caption #}
+      {# Page heading with caption and status tag #}
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ cert.complianceYear }}</span>
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ cert.orgName }}</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">{{ cert.orgName }}</h1>
+      {% if isMonitoring %}
+        {{ govukTag({ text: "Not yet submitted", classes: "govuk-tag--blue govuk-!-margin-bottom-6" }) }}
+      {% elif cert.reviewStatus == 'Pending' %}
+        {{ govukTag({ text: "Awaiting review", classes: "govuk-tag--blue govuk-!-margin-bottom-6" }) }}
+      {% elif cert.reviewStatus == 'Accepted' %}
+        {{ govukTag({ text: "Accepted", classes: "govuk-tag--green govuk-!-margin-bottom-6" }) }}
+      {% elif cert.reviewStatus == 'Cancelled' %}
+        {{ govukTag({ text: "Cancelled", classes: "govuk-tag--red govuk-!-margin-bottom-6" }) }}
+      {% endif %}
 
       {# Build obligation status tag #}
       {% set obligationTagHtml %}
