@@ -49,13 +49,20 @@ function enrichCertificates (sessionOverrides) {
   certs = certs.map(function (c) {
     var override = overrides[c.orgId]
     if (override) {
-      return Object.assign({}, c, {
-        reviewStatus: override.reviewStatus,
+      var merged = Object.assign({}, c, {
+        reviewStatus: override.reviewStatus || c.reviewStatus,
         reviewedBy: override.reviewedBy || c.reviewedBy,
         reviewDate: override.actionDate || c.reviewDate,
         cancelReason: override.cancelReason || null,
         cancelNote: override.cancelNote || null
       })
+      if (override.submissionStatus) {
+        merged.submissionStatus = override.submissionStatus
+      }
+      if (override.submissionDate) {
+        merged.submissionDate = override.submissionDate
+      }
+      return merged
     }
     return c
   })
@@ -307,6 +314,27 @@ function registerMvpCocRoutes (router) {
   // POST /mvp/coc/advance-deadline — Time machine toggle
   // ------------------------------------------
   router.post('/mvp/coc/advance-deadline', function (req, res) {
+    var baseCerts = enrichCertificates({})
+    var notSubmitted = baseCerts.filter(function (c) {
+      return c.submissionStatus === 'Not submitted'
+    }).sort(function (a, b) {
+      return a.orgId.localeCompare(b.orgId)
+    })
+
+    var keepCount = 18
+    var toMove = notSubmitted.slice(keepCount)
+
+    var existingOverrides = req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}
+    var newOverrides = {}
+    toMove.forEach(function (c) {
+      newOverrides[c.orgId] = Object.assign({}, existingOverrides[c.orgId] || {}, {
+        submissionStatus: 'Submitted',
+        submissionDate: '31 January 2027',
+        reviewStatus: 'Pending'
+      })
+    })
+
+    req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = Object.assign({}, existingOverrides, newOverrides)
     req.session.data[SESSION_KEYS.DEADLINE_PASSED] = true
     res.redirect('/' + version + '/mvp/coc/certificates')
   })
