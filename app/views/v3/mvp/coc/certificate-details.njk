@@ -95,11 +95,11 @@
 
       {% if obligationStatus == 'met' %}
         {{ govukInsetText({
-          text: cert.signer.name + " declared that " + cert.orgName + " has met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + cert.signer.signedDate + "."
+          text: cert.signer.name + " declared that " + cert.orgName + " has met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + cert.submissionDate + "."
         }) }}
       {% else %}
         {{ govukInsetText({
-          text: cert.signer.name + " declared that " + cert.orgName + " has not met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + cert.signer.signedDate + "."
+          text: cert.signer.name + " declared that " + cert.orgName + " has not met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + cert.submissionDate + "."
         }) }}
       {% endif %}
 
