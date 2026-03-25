@@ -10,7 +10,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { getVersion } = require('../../utils/route-utils');
+const { getVersion, normaliseToArray } = require('../../utils/route-utils');
 
 /**
  * Register all packaging-data routes on the router
@@ -33,19 +33,13 @@ function registerPackagingDataRoutes(router) {
     // Clear accepted state when returning to list (rejection redirects to details page)
     delete req.session.data['justAcceptedSubmissionId'];
     
-    // Helper to ensure checkbox values are always arrays
-    const ensureArray = (value) => {
-      if (!value) return [];
-      return Array.isArray(value) ? value : [value];
-    };
-    
     // Get filter values from session
     const organisationName = (req.session.data['organisation-name'] || '').trim().toLowerCase();
     const organisationId = (req.session.data['organisation-id'] || '').trim();
-    const organisationType = ensureArray(req.session.data['organisation-type']);
-    const submissionStatus = ensureArray(req.session.data['submission-status']);
-    const submissionYear = ensureArray(req.session.data['submission-year']);
-    const submissionPeriod = ensureArray(req.session.data['submission-period']);
+    const organisationType = normaliseToArray(req.session.data['organisation-type']);
+    const submissionStatus = normaliseToArray(req.session.data['submission-status']);
+    const submissionYear = normaliseToArray(req.session.data['submission-year']);
+    const submissionPeriod = normaliseToArray(req.session.data['submission-period']);
     
     // Apply filters
     let filteredSubmissions = allSubmissions.filter(submission => {
@@ -148,7 +142,7 @@ function registerPackagingDataRoutes(router) {
       (Array.isArray(submissionPeriod) && submissionPeriod.length > 0)
     );
     
-    res.render('v3/packaging-data/packaging-data-submissions', {
+    res.render((getVersion(req) || 'v3') + '/packaging-data/packaging-data-submissions', {
       submissions: filteredSubmissions,
       totalSubmissions: allSubmissions.length,
       filteredCount: filteredSubmissions.length,
@@ -164,26 +158,18 @@ function registerPackagingDataRoutes(router) {
    * We just need to ensure checkbox arrays are handled correctly, then redirect
    */
   router.post('/packaging-data/packaging-data-submissions', function (req, res) {
-    // Ensure checkbox values are always arrays (handle single value or array)
-    const ensureArray = (value) => {
-      if (!value) return [];
-      return Array.isArray(value) ? value : [value];
-    };
-    
-    // Normalize checkbox values to arrays (prototype kit may store single values as strings)
-    // The prototype kit stores form values in req.session.data automatically
-    // We just need to ensure checkboxes are arrays
+    // Normalise checkbox values to arrays (prototype kit may store single values as strings)
     if (req.session.data && req.session.data['organisation-type']) {
-      req.session.data['organisation-type'] = ensureArray(req.session.data['organisation-type']);
+      req.session.data['organisation-type'] = normaliseToArray(req.session.data['organisation-type']);
     }
     if (req.session.data && req.session.data['submission-status']) {
-      req.session.data['submission-status'] = ensureArray(req.session.data['submission-status']);
+      req.session.data['submission-status'] = normaliseToArray(req.session.data['submission-status']);
     }
     if (req.session.data && req.session.data['submission-year']) {
-      req.session.data['submission-year'] = ensureArray(req.session.data['submission-year']);
+      req.session.data['submission-year'] = normaliseToArray(req.session.data['submission-year']);
     }
     if (req.session.data && req.session.data['submission-period']) {
-      req.session.data['submission-period'] = ensureArray(req.session.data['submission-period']);
+      req.session.data['submission-period'] = normaliseToArray(req.session.data['submission-period']);
     }
     
     // Redirect back to GET route to display filtered results
@@ -317,7 +303,7 @@ function registerPackagingDataRoutes(router) {
     }
     
     // Pass submission data and status to template
-    res.render('v3/packaging-data/packaging-data-details', {
+    res.render((getVersion(req) || 'v3') + '/packaging-data/packaging-data-details', {
       version: getVersion(req) || 'v1',
       submission: submissionData,
       isAccepted: isAccepted,
@@ -351,7 +337,7 @@ function registerPackagingDataRoutes(router) {
       return res.redirect(`/${version}/packaging-data/packaging-data-submissions`);
     }
     
-    res.render('v3/packaging-data/packaging-data-accept', {
+    res.render((getVersion(req) || 'v3') + '/packaging-data/packaging-data-accept', {
       version: getVersion(req) || 'v1',
       submission: submission
     });
@@ -410,7 +396,7 @@ function registerPackagingDataRoutes(router) {
       return res.redirect(`/${version}/packaging-data/packaging-data-submissions`);
     }
     
-    res.render('v3/packaging-data/packaging-data-reject', {
+    res.render((getVersion(req) || 'v3') + '/packaging-data/packaging-data-reject', {
       version: getVersion(req) || 'v1',
       submission: submission
     });

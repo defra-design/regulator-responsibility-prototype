@@ -12,23 +12,7 @@
 //
 // ============================================
 
-// ============================================
-// HELPER: Normalise checkbox values to array
-// ============================================
-
-/**
- * Normalise session data value to an array.
- * GOV.UK Prototype Kit stores single checkbox selections as a string
- * and multiple selections as an array. This ensures we always work
- * with arrays for consistent filtering.
- *
- * @param {*} value - Session data value (string, array, or undefined)
- * @returns {Array} Normalised array
- */
-function normalise (value) {
-  if (!value) return []
-  return Array.isArray(value) ? value : [value]
-}
+const { normaliseToArray } = require('../utils/route-utils')
 
 // ============================================
 // UNIFIED FILTERS (session prefix: coc-)
@@ -51,11 +35,11 @@ function normalise (value) {
 function getCocFilterValues (sessionData) {
   return {
     searchName: sessionData['coc-organisation-name'] || '',
-    selectedSubmissionStatuses: normalise(sessionData['coc-submission-status']),
-    selectedObligationStatuses: normalise(sessionData['coc-obligation-status']),
-    selectedReviewStatuses: normalise(sessionData['coc-review-status']),
-    selectedOrgTypes: normalise(sessionData['coc-org-type']),
-    selectedAssignedTo: normalise(sessionData['coc-assigned-to'])
+    selectedSubmissionStatuses: normaliseToArray(sessionData['coc-submission-status']),
+    selectedObligationStatuses: normaliseToArray(sessionData['coc-obligation-status']),
+    selectedReviewStatuses: normaliseToArray(sessionData['coc-review-status']),
+    selectedOrgTypes: normaliseToArray(sessionData['coc-org-type']),
+    selectedAssignedTo: normaliseToArray(sessionData['coc-assigned-to'])
   }
 }
 

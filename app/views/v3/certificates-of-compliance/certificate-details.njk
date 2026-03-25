@@ -143,10 +143,10 @@
         {% if cert.submissionStatus == "Not submitted" %}
           Not submitted
         {% elif cert.submissionStatus == "Late" %}
-          {{ cert.submissionDate }}
+          {{ cert.submissionDate | displayDate }}
           {{ govukTag({ text: "Late", classes: "govuk-tag--orange govuk-!-margin-left-1" }) }}
         {% else %}
-          {{ cert.submissionDate }}
+          {{ cert.submissionDate | displayDate }}
         {% endif %}
       {% endset %}
       {% set headerRows = (headerRows.push({

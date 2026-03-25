@@ -282,7 +282,7 @@
                   </td>
                   <td class="govuk-table__cell">
                     {% if cert.submissionDate %}
-                      {{ cert.submissionDate }}
+                      {{ cert.submissionDate | displayDate }}
                     {% else %}
                       <span class="govuk-hint govuk-!-margin-bottom-0">—</span>
                     {% endif %}

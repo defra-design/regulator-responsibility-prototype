@@ -20,11 +20,17 @@
 
 const govukPrototypeKit = require('govuk-prototype-kit')
 const addFilter = govukPrototypeKit.views.addFilter
+const { formatNumber, formatDisplayDate } = require('./utils/date-utils')
 
 // Add your custom filters below this line
 
 addFilter('numComma', function (value) {
   if (value === null || value === undefined) return ''
-  return Number(value).toLocaleString('en-GB')
+  return formatNumber(value)
+})
+
+addFilter('displayDate', function (value) {
+  if (value === null || value === undefined) return ''
+  return formatDisplayDate(value)
 })
 

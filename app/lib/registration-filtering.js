@@ -15,6 +15,8 @@
 //
 // ============================================
 
+const { normaliseToArray } = require('../utils/route-utils')
+
 // ============================================
 // FILTER VALUE EXTRACTION
 // ============================================
@@ -163,8 +165,7 @@ function filterRegistrationSubmissions(submissions, filterValues) {
   // 
   // Handles both single values and arrays from session data
   if (selectedRegistrationTypes && selectedRegistrationTypes.length > 0) {
-    // Normalize to array (session data might be single value or array)
-    const selectedRegistrationTypesArray = Array.isArray(selectedRegistrationTypes) ? selectedRegistrationTypes : [selectedRegistrationTypes]
+    const selectedRegistrationTypesArray = normaliseToArray(selectedRegistrationTypes)
     
     filtered = filtered.filter(submission => {
       // Use .some() for OR logic - matches if ANY selected type matches
@@ -186,7 +187,7 @@ function filterRegistrationSubmissions(submissions, filterValues) {
   // - "large": submission.type includes "large-producer"
   // - "small": submission.type includes "small-producer"
   if (selectedProducerSizes && selectedProducerSizes.length > 0) {
-    const selectedProducerSizesArray = Array.isArray(selectedProducerSizes) ? selectedProducerSizes : [selectedProducerSizes]
+    const selectedProducerSizesArray = normaliseToArray(selectedProducerSizes)
     
     filtered = filtered.filter(submission => {
       // Use .some() for OR logic - matches if ANY selected size matches
@@ -207,7 +208,7 @@ function filterRegistrationSubmissions(submissions, filterValues) {
   // Matches ANY selected status
   // Statuses: Pending, Granted, Refused, Queried, Updated, Cancelled
   if (selectedStatuses && selectedStatuses.length > 0) {
-    const selectedStatusesArray = Array.isArray(selectedStatuses) ? selectedStatuses : [selectedStatuses]
+    const selectedStatusesArray = normaliseToArray(selectedStatuses)
     
     filtered = filtered.filter(submission => {
       // Direct match - submission status must be in selected statuses array
@@ -222,7 +223,7 @@ function filterRegistrationSubmissions(submissions, filterValues) {
   // Matches ANY selected year
   // Years: 2025, 2026, etc.
   if (selectedYears && selectedYears.length > 0) {
-    const selectedYearsArray = Array.isArray(selectedYears) ? selectedYears : [selectedYears]
+    const selectedYearsArray = normaliseToArray(selectedYears)
     
     filtered = filtered.filter(submission => {
       // Direct match - submission year must be in selected years array
@@ -237,7 +238,7 @@ function filterRegistrationSubmissions(submissions, filterValues) {
   // Only filters submissions that HAVE a resubmission status
   // Statuses: Pending, Accepted, Rejected
   if (selectedResubmissionStatuses && selectedResubmissionStatuses.length > 0) {
-    const selectedResubmissionStatusesArray = Array.isArray(selectedResubmissionStatuses) ? selectedResubmissionStatuses : [selectedResubmissionStatuses]
+    const selectedResubmissionStatusesArray = normaliseToArray(selectedResubmissionStatuses)
     
     filtered = filtered.filter(submission => {
       // Must have resubmissionStatus AND it must match one of the selected statuses

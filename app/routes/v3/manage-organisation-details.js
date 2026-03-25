@@ -10,8 +10,9 @@
 
 const fs = require('fs');
 const path = require('path');
-const { getVersion } = require('../../utils/route-utils');
+const { getVersion, normaliseToArray } = require('../../utils/route-utils');
 const { loadSubmissions } = require("../../data/data-loader");
+const { buildPagination } = require('../../lib/registration-filtering');
 
 /**
  * Register all manage-organisation-details routes on the router
@@ -29,19 +30,13 @@ function registerManageOrganisationDetailsRoutes(router) {
     // Load submissions data from JSON file (using data-loader which flattens compliance schemes)
     const allSubmissions = loadSubmissions(version);
     
-    // Helper to ensure checkbox values are always arrays
-    const ensureArray = (value) => {
-      if (!value) return [];
-      return Array.isArray(value) ? value : [value];
-    };
-    
     // Get filter values from session
     const organisationName = (req.session.data['organisation-name'] || '').trim().toLowerCase();
     const organisationId = (req.session.data['organisation-id'] || '').trim();
-    const organisationType = ensureArray(req.session.data['organisation-type']);
-    const submissionStatus = ensureArray(req.session.data['submission-status']);
-    const submissionYear = ensureArray(req.session.data['submission-year']);
-    const submissionPeriod = ensureArray(req.session.data['submission-period']);
+    const organisationType = normaliseToArray(req.session.data['organisation-type']);
+    const submissionStatus = normaliseToArray(req.session.data['submission-status']);
+    const submissionYear = normaliseToArray(req.session.data['submission-year']);
+    const submissionPeriod = normaliseToArray(req.session.data['submission-period']);
     
     // Apply filters
     let filteredSubmissions = allSubmissions.filter(submission => {
@@ -127,68 +122,14 @@ function registerManageOrganisationDetailsRoutes(router) {
     
     // Pagination setup (24 items per page)
     const itemsPerPage = 24;
-    const currentPage = parseInt(req.query.page) || 1;
     const totalPages = Math.ceil(filteredSubmissions.length / itemsPerPage);
+    const currentPage = Math.max(1, Math.min(parseInt(req.query.page) || 1, totalPages || 1));
     const startIndex = (currentPage - 1) * itemsPerPage;
-    const endIndex = startIndex + itemsPerPage;
-    const paginatedSubmissions = filteredSubmissions.slice(startIndex, endIndex);
-    
-    // Build pagination object
-    let pagination = null;
-    if (totalPages > 1) {
-      pagination = {
-        previous: currentPage > 1 ? {
-          text: "Previous",
-          href: `/${version}/manage-organisation-details/manage-organisation-submissions?page=${currentPage - 1}`
-        } : null,
-        next: currentPage < totalPages ? {
-          text: "Next",
-          href: `/${version}/manage-organisation-details/manage-organisation-submissions?page=${currentPage + 1}`
-        } : null,
-        items: []
-      };
-      
-      // Add page numbers
-      if (totalPages <= 7) {
-        // Show all pages if 7 or fewer
-        for (let i = 1; i <= totalPages; i++) {
-          pagination.items.push({
-            number: i,
-            current: i === currentPage,
-            href: `/${version}/manage-organisation-details/manage-organisation-submissions?page=${i}`
-          });
-        }
-      } else {
-        // Show first page, current page, and last page with ellipsis
-        pagination.items.push({
-          number: 1,
-          current: currentPage === 1,
-          href: `/${version}/manage-organisation-details/manage-organisation-submissions?page=1`
-        });
-        
-        if (currentPage > 2) {
-          pagination.items.push({ ellipsis: true });
-        }
-        
-        if (currentPage > 1 && currentPage < totalPages) {
-          pagination.items.push({
-            number: currentPage,
-            current: true,
-            href: `/${version}/manage-organisation-details/manage-organisation-submissions?page=${currentPage}`
-          });
-        }
-        
-        if (currentPage < totalPages - 1) {
-          pagination.items.push({ ellipsis: true });
-        }
-        
-        pagination.items.push({
-          number: totalPages,
-          current: currentPage === totalPages,
-          href: `/${version}/manage-organisation-details/manage-organisation-submissions?page=${totalPages}`
-        });
-      }
-    }
+    const paginatedSubmissions = filteredSubmissions.slice(startIndex, startIndex + itemsPerPage);
+
+    // Build pagination object using shared utility
+    const baseUrl = `/${version}/manage-organisation-details/manage-organisation-submissions`;
+    const pagination = totalPages > 1 ? buildPagination(currentPage, totalPages, baseUrl) : null;
     
     // Render the template
     res.render(`${version}/manage-organisation-details/manage-organisation-submissions`, {

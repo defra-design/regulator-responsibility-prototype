@@ -7,11 +7,12 @@
 // ============================================
 
 const { getVersion } = require('../../utils/route-utils')
+const { formatDateOnly } = require('../../utils/date-utils')
 const certificatesData = require('../../data/certificates.json')
 const prnData = require('../../data/prn-obligations.json')
 const slaConfig = require('../../data/sla-config.json')
 var teamConfig = require('../../data/team-config.json')
-const { getObligationStatus, isAutoAcceptCandidate, getMaterialBreakdown, needsAttention } = require('../../lib/coc-utils')
+const { getObligationStatus, isAutoAcceptCandidate, getMaterialBreakdown, getObligationPercent, needsAttention } = require('../../lib/coc-utils')
 const { getOrgObligations, getObligationSummary } = require('../../lib/prn-obligations')
 const { buildPagination } = require('../../lib/registration-filtering')
 const { getCompanyProfile, getCompanyOfficers } = require('../../lib/companies-house')
@@ -26,12 +27,7 @@ const {
 
 const version = 'v3'
 
-/**
- * Format today's date as "D Month YYYY" (e.g., "17 March 2026").
- */
-function todayFormatted () {
-  return new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })
-}
+// todayFormatted moved to utils/date-utils.js as formatDateOnly
 
 /**
  * Build seed activity log data for first visit.
@@ -242,14 +238,7 @@ function getAllCertificates (allCerts, sessionOverrides, scenarioActive) {
     var totalCount = breakdown.length
     var materialsSummary = totalCount > 0 ? metCount + ' of ' + totalCount + ' met' : ''
 
-    // Calculate total obligation percentage across all materials
-    var totalObligation = 0
-    var totalAcquired = 0
-    breakdown.forEach(function (m) {
-      totalObligation += m.obligationTonnes || 0
-      totalAcquired += Math.min(m.acquiredTonnes || 0, m.obligationTonnes || 0)
-    })
-    var obligationPercent = totalObligation > 0 ? Math.round((totalAcquired / totalObligation) * 100) : 0
+    var obligationPercent = getObligationPercent(breakdown, obligationStatus)
 
     return Object.assign({}, cert, {
       obligationStatus: obligationStatus,
@@ -1015,7 +1004,7 @@ function registerCocRoutes (router) {
     var currentUser = req.session.data['currentUser']
     req.session.data['coc-status-overrides'][orgId] = {
       reviewStatus: 'Accepted',
-      actionDate: todayFormatted(),
+      actionDate: formatDateOnly(),
       reviewedBy: (currentUser && currentUser.name) || 'Current user'
     }
 
@@ -1023,7 +1012,7 @@ function registerCocRoutes (router) {
     if (!log[orgId]) log[orgId] = []
     var currentUser = req.session.data['currentUser']
     log[orgId].push({
-      date: todayFormatted(),
+      date: formatDateOnly(),
       user: (currentUser && currentUser.name) || 'Current user',
       type: 'Accepted',
       note: 'Certificate accepted.'
@@ -1079,7 +1068,7 @@ function registerCocRoutes (router) {
     var currentUser = req.session.data['currentUser']
     req.session.data['coc-status-overrides'][orgId] = {
       reviewStatus: 'Cancelled',
-      actionDate: todayFormatted(),
+      actionDate: formatDateOnly(),
       reviewedBy: (currentUser && currentUser.name) || 'Current user',
       reason: reasonLabel,
       cancelNote: cancelNote,
@@ -1089,7 +1078,7 @@ function registerCocRoutes (router) {
     var log = req.session.data['coc-activity-log'] || {}
     if (!log[orgId]) log[orgId] = []
     log[orgId].push({
-      date: todayFormatted(),
+      date: formatDateOnly(),
       user: (currentUser && currentUser.name) || 'Current user',
       type: 'Cancelled',
       note: 'Reason: ' + reasonLabel + (cancelNote ? '. Note to organisation: ' + cancelNote : ''),
@@ -1154,7 +1143,7 @@ function registerCocRoutes (router) {
     if (!log[orgId]) log[orgId] = []
     var currentUser = req.session.data['currentUser']
     log[orgId].push({
-      date: todayFormatted(),
+      date: formatDateOnly(),
       user: (currentUser && currentUser.name) || 'Current user',
       type: 'Note',
       subject: noteSubject,
@@ -1345,7 +1334,7 @@ function registerCocRoutes (router) {
     if (!log[orgId]) log[orgId] = []
     var currentUser = req.session.data['currentUser']
     log[orgId].push({
-      date: todayFormatted(),
+      date: formatDateOnly(),
       user: (currentUser && currentUser.name) || 'Current user',
       type: 'Email',
       emailTemplate: templateLabels[template] || template,
@@ -1413,7 +1402,7 @@ function registerCocRoutes (router) {
   //   if (!log[orgId]) log[orgId] = []
   //   var currentUser = req.session.data['currentUser']
   //   log[orgId].push({
-  //     date: todayFormatted(),
+  //     date: formatDateOnly(),
   //     user: (currentUser && currentUser.name) || 'Current user',
   //     type: 'Contact',
   //     method: method,

@@ -107,8 +107,88 @@ function getVersionDate(versionPath, viewsBasePath) {
   }
 }
 
+/**
+ * Format a date as "D Month YYYY" (e.g., "17 March 2026").
+ *
+ * @param {Date} [date] - Date to format (defaults to now)
+ * @returns {string} Formatted date string
+ */
+function formatDateOnly(date) {
+  var d = date || new Date();
+  return d.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+/**
+ * Format a date as "D Month YYYY at HH:MM" (e.g., "17 March 2026 at 14:32").
+ *
+ * @param {Date} [date] - Date to format (defaults to now)
+ * @returns {string} Formatted date and time string
+ */
+function formatDateTime(date) {
+  var d = date || new Date();
+  var dateStr = d.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+  var timeStr = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  return dateStr + ' at ' + timeStr;
+}
+
+/**
+ * Format a number with locale-aware thousands separators (en-GB).
+ *
+ * @param {number} n - Number to format
+ * @returns {string} Formatted string (e.g., "1,234")
+ */
+function formatNumber(n) {
+  return Number(n).toLocaleString('en-GB');
+}
+
+/**
+ * Parse a submission date string into a Date object.
+ * Handles formats like "15 Nov 2025" and "9 Sep 2025".
+ *
+ * @param {string} dateString - Date string from submissions data
+ * @returns {Date|null} Parsed date or null if invalid
+ */
+function parseSubmissionDate(dateString) {
+  if (!dateString) return null;
+  var parsed = new Date(dateString);
+  if (isNaN(parsed.getTime())) return null;
+  return parsed;
+}
+
+/**
+ * Calculate the number of whole days between two dates.
+ *
+ * @param {Date} from - Start date
+ * @param {Date} to - End date
+ * @returns {number} Number of days (floored)
+ */
+function daysBetween(from, to) {
+  var msPerDay = 1000 * 60 * 60 * 24;
+  return Math.floor((to - from) / msPerDay);
+}
+
+/**
+ * Format an ISO date string (YYYY-MM-DD) as "D Month YYYY" for display.
+ * Returns the original string if it can't be parsed.
+ *
+ * @param {string} isoDate - ISO date string (e.g., "2026-11-15")
+ * @returns {string} Formatted date (e.g., "15 November 2026")
+ */
+function formatDisplayDate(isoDate) {
+  if (!isoDate) return '';
+  var d = new Date(isoDate);
+  if (isNaN(d.getTime())) return isoDate;
+  return d.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
 module.exports = {
   getVersionDate,
-  findMostRecentFileTime
+  findMostRecentFileTime,
+  formatDateOnly,
+  formatDateTime,
+  formatNumber,
+  parseSubmissionDate,
+  daysBetween,
+  formatDisplayDate
 };
 

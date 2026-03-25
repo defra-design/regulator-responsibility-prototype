@@ -67,7 +67,7 @@
                 { key: { text: "Reason" }, value: { text: cert.cancelReason } },
                 { key: { text: "Note to organisation" }, value: { text: cert.cancelNote or "No note provided" } },
                 { key: { text: "Cancelled by" }, value: { text: cert.reviewedBy or "Unknown" } },
-                { key: { text: "Action date" }, value: { text: cert.reviewDate or "Unknown" } }
+                { key: { text: "Action date" }, value: { text: (cert.reviewDate | displayDate) or "Unknown" } }
               ]
             }) }}
           </div>
@@ -144,7 +144,7 @@
         {% set certRows = [
           { key: { text: "Task status" }, value: { html: statusTagHtml } },
           { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
-          { key: { text: "Submission status" }, value: { text: "Submitted " + cert.submissionDate } },
+          { key: { text: "Submission status" }, value: { text: "Submitted " + (cert.submissionDate | displayDate) } },
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
           { key: { text: "Company number" }, value: { html: chLinkHtml } },
@@ -155,7 +155,7 @@
 
         {% if cert.reviewedBy %}
           {% set certRows = (certRows.push({ key: { text: "Actioned by" }, value: { text: cert.reviewedBy } }), certRows) %}
-          {% set certRows = (certRows.push({ key: { text: "Action date" }, value: { text: cert.reviewDate } }), certRows) %}
+          {% set certRows = (certRows.push({ key: { text: "Action date" }, value: { text: cert.reviewDate | displayDate } }), certRows) %}
         {% endif %}
       {% endif %}
 
@@ -171,11 +171,11 @@
 
         {% if obligationStatus == 'met' %}
           {{ govukInsetText({
-            text: cert.signer.name + " declared that " + cert.orgName + " has met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + cert.submissionDate + "."
+            text: cert.signer.name + " declared that " + cert.orgName + " has met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + (cert.submissionDate | displayDate) + "."
           }) }}
         {% else %}
           {{ govukInsetText({
-            text: cert.signer.name + " declared that " + cert.orgName + " has not met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + cert.submissionDate + "."
+            text: cert.signer.name + " declared that " + cert.orgName + " has not met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + (cert.submissionDate | displayDate) + "."
           }) }}
         {% endif %}
       {% endif %}

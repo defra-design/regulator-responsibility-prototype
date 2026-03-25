@@ -13,21 +13,8 @@
 
 const slaConfig = require('../data/sla-config.json')
 const prnData = require('../data/prn-obligations.json')
-const { daysBetween } = require('./case-management')
-
-// ============================================
-// HELPERS
-// ============================================
-
-/**
- * Format a number with locale-aware thousands separators (en-GB).
- *
- * @param {number} n - Number to format
- * @returns {string} Formatted string (e.g. "1,234")
- */
-function formatNumber (n) {
-  return n.toLocaleString('en-GB')
-}
+const { daysBetween, formatNumber } = require('../utils/date-utils')
+const { classifyOrgType, isComplianceScheme } = require('../utils/org-types')
 
 // ============================================
 // CORE RAG CALCULATION
@@ -278,10 +265,8 @@ function getOrgObligationsList (referenceDate) {
       ? Math.round((totalAccepted / totalObligation) * 100)
       : 100
 
-    // Derive typeLabel from producerSize
-    const typeLabel = orgResult.producerSize === 'compliance-scheme'
-      ? 'Compliance scheme'
-      : 'Direct producer'
+    // Derive typeLabel from producerSize using shared classifier
+    const typeLabel = classifyOrgType(orgResult).label
 
     // Build synthetic refNumber for allocation compatibility
     const org = obligations[orgId]
@@ -317,8 +302,8 @@ function getOrgObligationsList (referenceDate) {
 function filterPrnOrgsForTeam (prnOrgs, team) {
   if (!team) return prnOrgs
   if (team === 'enrolment') return []
-  if (team === 'compliance-schemes') return prnOrgs.filter(o => o.producerSize === 'compliance-scheme')
-  if (team === 'direct-producers') return prnOrgs.filter(o => o.producerSize !== 'compliance-scheme')
+  if (team === 'compliance-schemes') return prnOrgs.filter(o => isComplianceScheme(o))
+  if (team === 'direct-producers') return prnOrgs.filter(o => !isComplianceScheme(o))
   return prnOrgs
 }
 

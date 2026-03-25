@@ -10,6 +10,7 @@
 // ============================================
 
 var teamConfig = require('../data/team-config.json')
+var { isComplianceScheme } = require('../utils/org-types')
 
 // ============================================
 // TEAM-BASED TASK FILTERING
@@ -41,14 +42,14 @@ function filterTasksForTeam (tasks, team) {
     // For enrolment team, no org type filter needed
     if (config.orgTypeFilter === null) return true
 
-    // For compliance-schemes: typeLabel must start with "Compliance scheme"
+    // For compliance-schemes: org type must be compliance scheme
     if (config.orgTypeFilter === 'compliance-scheme') {
-      return task.typeLabel && task.typeLabel.startsWith('Compliance scheme')
+      return isComplianceScheme(task)
     }
 
-    // For direct-producers: typeLabel must NOT start with "Compliance scheme"
+    // For direct-producers: org type must NOT be compliance scheme
     if (config.orgTypeFilter === 'producer') {
-      return !task.typeLabel || !task.typeLabel.startsWith('Compliance scheme')
+      return !isComplianceScheme(task)
     }
 
     return true

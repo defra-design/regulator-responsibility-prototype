@@ -13,42 +13,14 @@
 // ============================================
 
 const slaConfig = require('../data/sla-config.json')
+const { parseSubmissionDate, daysBetween } = require('../utils/date-utils')
+const { classifyOrgType } = require('../utils/org-types')
 
 // Tier order for sorting: overdue first, then approaching, then on-track
 const TIER_ORDER = {
   'overdue': 0,
   'approaching': 1,
   'on-track': 2
-}
-
-// ============================================
-// DATE HELPERS
-// ============================================
-
-/**
- * Parse a submission date string into a Date object.
- * Handles formats like "15 Nov 2025" and "9 Sep 2025".
- *
- * @param {string} dateString - Date string from submissions data
- * @returns {Date|null} Parsed date or null if invalid
- */
-function parseSubmissionDate (dateString) {
-  if (!dateString) return null
-  const parsed = new Date(dateString)
-  if (isNaN(parsed.getTime())) return null
-  return parsed
-}
-
-/**
- * Calculate the number of whole days between two dates.
- *
- * @param {Date} from - Start date
- * @param {Date} to - End date
- * @returns {number} Number of days (floored)
- */
-function daysBetween (from, to) {
-  const msPerDay = 1000 * 60 * 60 * 24
-  return Math.floor((to - from) / msPerDay)
 }
 
 // ============================================
@@ -156,13 +128,7 @@ function getDeadlineBasedUrgency (submissionDate, now, config) {
  * Derive a consistent org type label from the submission type array.
  */
 function getOrgTypeLabel (sub) {
-  if (sub.type && sub.type.indexOf('compliance-scheme') !== -1) {
-    return 'Compliance scheme'
-  }
-  if (sub.type && sub.type.indexOf('producer') !== -1) {
-    return 'Direct producer'
-  }
-  return sub.typeLabel || 'Not provided'
+  return classifyOrgType(sub).label || sub.typeLabel || 'Not provided'
 }
 
 /**

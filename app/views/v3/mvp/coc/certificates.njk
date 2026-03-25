@@ -169,7 +169,7 @@
                       </td>
 
                       {# Submission date cell #}
-                      <td class="govuk-table__cell">{{ cert.submissionDate or '\u2014' }}</td>
+                      <td class="govuk-table__cell">{{ cert.submissionDate | displayDate or '\u2014' }}</td>
 
                     {% elif activeTab == 'in-progress' %}
                       {# Status cell #}
@@ -214,7 +214,7 @@
                       </td>
 
                       {# Submission date cell #}
-                      <td class="govuk-table__cell">{{ cert.submissionDate or '\u2014' }}</td>
+                      <td class="govuk-table__cell">{{ cert.submissionDate | displayDate or '\u2014' }}</td>
                     {% endif %}
 
                   </tr>

@@ -112,6 +112,41 @@ function getMaterialBreakdown (materials) {
 }
 
 // ============================================
+// OBLIGATION PERCENTAGE
+// ============================================
+
+/**
+ * Calculate total obligation percentage across all materials.
+ *
+ * Caps each material's acquired tonnes at its obligation tonnes before
+ * summing (surplus in one material cannot offset shortfall in another).
+ * Returns 0-100 integer. If status is 'not-met' but calculated % >= 100,
+ * caps at 99 (edge case: individual materials not met but aggregate appears met).
+ *
+ * @param {Array<object>} breakdown - From getMaterialBreakdown()
+ * @param {string} [obligationStatus] - Overall status for the 99% cap rule
+ * @returns {number} Integer percentage 0-100
+ */
+function getObligationPercent (breakdown, obligationStatus) {
+  if (!breakdown || breakdown.length === 0) return 0
+
+  var totalObligation = 0
+  var totalAcquired = 0
+  breakdown.forEach(function (m) {
+    totalObligation += m.obligationTonnes || 0
+    totalAcquired += Math.min(m.acquiredTonnes || 0, m.obligationTonnes || 0)
+  })
+  var percent = totalObligation > 0 ? Math.round((totalAcquired / totalObligation) * 100) : 0
+
+  // Cap at 99 when individual materials not met but aggregate looks met
+  if (obligationStatus === 'not-met' && percent >= 100) {
+    percent = 99
+  }
+
+  return percent
+}
+
+// ============================================
 // NEEDS ATTENTION FLAG
 // ============================================
 
@@ -120,14 +155,19 @@ function getMaterialBreakdown (materials) {
  *
  * Returns true when BOTH conditions are met:
  * 1. Aggregated PRN acquisition is below 50%
- * 2. Less than 3 months remain until the CoC deadline (31 January 2026)
+ * 2. Less than 3 months remain until the CoC deadline (31 January of the year
+ *    following the obligation year, per Reg 41(2))
  *
  * @param {number} aggregatedPercent - Overall PRN acquisition percentage (0-100)
  * @param {Date} referenceDate - Current/reference date
+ * @param {string} [obligationYear] - Obligation year (e.g., "2025"). Defaults to sla-config value.
  * @returns {boolean} True if organisation needs attention
  */
-function needsAttention (aggregatedPercent, referenceDate) {
-  var deadline = new Date('2026-01-31')
+function needsAttention (aggregatedPercent, referenceDate, obligationYear) {
+  var slaConfig = require('../data/sla-config.json')
+  var year = parseInt(obligationYear || slaConfig.prnBased.obligationYear)
+  // CoC deadline is 31 January of the year AFTER the obligation year
+  var deadline = new Date(year + 1, 0, 31)
   var diffMs = deadline - referenceDate
   var monthsToDeadline = diffMs / (1000 * 60 * 60 * 24 * 30)
   return aggregatedPercent < 50 && monthsToDeadline < 3
@@ -141,5 +181,6 @@ module.exports = {
   getObligationStatus,
   isAutoAcceptCandidate,
   getMaterialBreakdown,
+  getObligationPercent,
   needsAttention
 }

@@ -31,6 +31,20 @@ function getVersion(req) {
   return null;
 }
 
+/**
+ * Normalise a session data value to an array.
+ * GOV.UK Prototype Kit stores single checkbox selections as a string
+ * and multiple selections as an array. This ensures consistent array handling.
+ *
+ * @param {*} value - Session data value (string, array, or undefined)
+ * @returns {Array} Normalised array
+ */
+function normaliseToArray(value) {
+  if (!value) return [];
+  return Array.isArray(value) ? value : [value];
+}
+
 module.exports = {
-  getVersion
+  getVersion,
+  normaliseToArray
 };

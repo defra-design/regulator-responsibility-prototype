@@ -10,12 +10,11 @@
 // Exports: registerMvpCocRoutes
 // ============================================
 
-var url = require('url')
 var certificatesData = require('../../data/certificates.json')
 var cocUtils = require('../../lib/coc-utils')
 var getObligationStatus = cocUtils.getObligationStatus
 var getMaterialBreakdown = cocUtils.getMaterialBreakdown
-
+var getObligationPercent = cocUtils.getObligationPercent
 var version = 'v3'
 
 var SESSION_KEYS = {
@@ -27,17 +26,6 @@ var SESSION_KEYS = {
   ACCEPT_SUCCESS: 'mvp-coc-accept-success',
   CANCEL_SUCCESS: 'mvp-coc-cancel-success',
   DEADLINE_PASSED: 'mvp-coc-deadline-passed'
-}
-
-// ============================================
-// HELPER: Format today's date
-// ============================================
-
-function todayFormatted () {
-  var now = new Date()
-  var date = now.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })
-  var time = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
-  return date + ' at ' + time
 }
 
 // ============================================
@@ -76,18 +64,7 @@ function enrichCertificates (sessionOverrides) {
   return certs.map(function (cert) {
     var obligationStatus = getObligationStatus(cert.materials)
     var breakdown = getMaterialBreakdown(cert.materials)
-
-    // Calculate total obligation percentage across all materials
-    var totalObligation = 0
-    var totalAcquired = 0
-    breakdown.forEach(function (m) {
-      totalObligation += m.obligationTonnes || 0
-      totalAcquired += Math.min(m.acquiredTonnes || 0, m.obligationTonnes || 0)
-    })
-    var obligationPercent = totalObligation > 0 ? Math.round((totalAcquired / totalObligation) * 100) : 0
-    if (obligationStatus === 'not-met' && obligationPercent >= 100) {
-      obligationPercent = 99
-    }
+    var obligationPercent = getObligationPercent(breakdown, obligationStatus)
 
     // Apply obligation overrides from session (e.g. post-deadline simulation)
     var override = overrides[cert.orgId]
@@ -114,9 +91,8 @@ function registerMvpCocRoutes (router) {
   // GET /mvp/coc/certificates — List page
   // ------------------------------------------
   router.get('/mvp/coc/certificates', function (req, res) {
-    var parsedUrl = url.parse(req.url, true)
-    var activeTab = parsedUrl.query[SESSION_KEYS.TAB] || 'review'
-    var searchTerm = (parsedUrl.query[SESSION_KEYS.SEARCH] || '').trim()
+    var activeTab = req.query[SESSION_KEYS.TAB] || 'review'
+    var searchTerm = (req.query[SESSION_KEYS.SEARCH] || '').trim()
 
     // Clean up session keys (Prototype Kit auto-stores query params)
     delete req.session.data[SESSION_KEYS.TAB]
@@ -197,8 +173,6 @@ function registerMvpCocRoutes (router) {
       return res.redirect('/' + version + '/mvp/coc/certificates')
     }
 
-    var breakdown = getMaterialBreakdown(cert.materials)
-
     var acceptSuccess = req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
     var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
     delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
@@ -210,7 +184,7 @@ function registerMvpCocRoutes (router) {
     res.render(version + '/mvp/coc/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
-      breakdown: breakdown,
+      breakdown: cert.breakdown,
       activeTab: activeTab,
       acceptSuccess: acceptSuccess === orgId,
       cancelSuccess: cancelSuccess === orgId,
@@ -262,7 +236,7 @@ function registerMvpCocRoutes (router) {
     req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
       reviewStatus: 'Accepted',
       reviewedBy: (currentUser && currentUser.name) || 'Current user',
-      actionDate: todayFormatted(),
+      actionDate: new Date().toISOString().split('T')[0],
       resubmission: (existingOverride && existingOverride.resubmission) || false
     }
 
@@ -316,7 +290,7 @@ function registerMvpCocRoutes (router) {
     req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
       reviewStatus: 'Cancelled',
       reviewedBy: (currentUser && currentUser.name) || 'Current user',
-      actionDate: todayFormatted(),
+      actionDate: new Date().toISOString().split('T')[0],
       cancelReason: reasonLabel,
       cancelNote: req.body['cancel-note'] || ''
     }
@@ -352,13 +326,11 @@ function registerMvpCocRoutes (router) {
     toMove.forEach(function (c, index) {
       var dateOffset = Math.round((index / (toMove.length - 1)) * dateRange)
       var submissionDate = new Date(startDate.getTime() + dateOffset)
-      var formattedDate = submissionDate.toLocaleDateString('en-GB', {
-        day: 'numeric', month: 'long', year: 'numeric'
-      })
+      var isoDate = submissionDate.toISOString().split('T')[0]
 
       var override = Object.assign({}, existingOverrides[c.orgId] || {}, {
         submissionStatus: 'Submitted',
-        submissionDate: formattedDate,
+        submissionDate: isoDate,
         reviewStatus: 'Pending'
       })
       if (index < metCount) {
@@ -384,11 +356,9 @@ function registerMvpCocRoutes (router) {
         ? Math.round((index / (originalReview.length - 1)) * resubRange)
         : 0
       var resubDate = new Date(resubStartDate.getTime() + dateOffset)
-      var formattedDate = resubDate.toLocaleDateString('en-GB', {
-        day: 'numeric', month: 'long', year: 'numeric'
-      })
+      var isoDate = resubDate.toISOString().split('T')[0]
       newOverrides[c.orgId] = Object.assign({}, existingOverrides[c.orgId] || {}, {
-        submissionDate: formattedDate
+        submissionDate: isoDate
       })
     })
 
@@ -416,14 +386,12 @@ function registerMvpCocRoutes (router) {
         : new Date(c.submissionDate)
       var daysAfter = 5 + Math.round((index / (toComplete.length - 1)) * 5)
       var reviewDate = new Date(subDate.getTime() + daysAfter * 86400000)
-      var formattedReviewDate = reviewDate.toLocaleDateString('en-GB', {
-        day: 'numeric', month: 'long', year: 'numeric'
-      })
+      var isoReviewDate = reviewDate.toISOString().split('T')[0]
 
       newOverrides[c.orgId] = Object.assign({}, newOverrides[c.orgId] || {}, existingOverrides[c.orgId] || {}, {
         reviewStatus: 'Accepted',
         reviewedBy: reviewers[index % reviewers.length],
-        actionDate: formattedReviewDate
+        actionDate: isoReviewDate
       })
     })
 
