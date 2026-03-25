@@ -2,11 +2,6 @@
 
 Scenario: **After 31 January deadline**. The submission deadline has passed. Regulators accept remaining submissions and identify organisations for enforcement action.
 
-There are two things the regulator needs to do:
-
-1. **Accept submissions** — work through the awaiting review queue (same accept flow as pre-deadline, but cancellation is no longer available)
-2. **Enforcement referrals** — identify organisations that never submitted, and those that submitted but have not met their obligations
-
 ```mermaid
 flowchart LR
     A[Certificate list] --> B[Accept submissions]
@@ -16,7 +11,7 @@ flowchart LR
 ---
 
 <div style="border: 2px solid #333; border-radius: 4px; margin-bottom: 32px; font-family: sans-serif; font-size: 14px;">
-<div style="background: #333; color: #fff; padding: 8px 16px; font-weight: bold;">Screen 1 — Certificate list (post-deadline)</div>
+<div style="background: #333; color: #fff; padding: 8px 16px; font-weight: bold;">Screen 1 — Certificate list: Submitted tab</div>
 <div style="padding: 16px;">
 
 <div style="color: #666; font-size: 13px;">Compliance year 2026</div>
@@ -37,22 +32,7 @@ Search: [ organisation name or ID ] &nbsp; [Search]
 <span style="color: #666;">Completed (47)</span>
 </div>
 
-<div style="font-size: 13px; margin-bottom: 4px; font-weight: bold;">Key changes after deadline:</div>
-<div style="font-size: 13px; margin-bottom: 8px; color: #555;">
-- Submitted count has increased as submissions arrived before the deadline<br>
-- Not submitted count has decreased<br>
-- "Cancel submission" button is no longer available on any screen<br>
-- Remaining not-submitted orgs now show [Late] status tag
-</div>
-
-</div>
-</div>
-
-<div style="border: 2px solid #333; border-radius: 4px; margin-bottom: 32px; font-family: sans-serif; font-size: 14px;">
-<div style="background: #333; color: #fff; padding: 8px 16px; font-weight: bold;">Submitted tab — submissions to accept</div>
-<div style="padding: 16px;">
-
-<div style="font-size: 13px; margin-bottom: 8px;">58 submissions awaiting review. &nbsp; [Export list (CSV)]</div>
+<div style="font-size: 13px; margin-bottom: 8px;">58 submissions to review. &nbsp; <span style="border: 2px solid #333; padding: 2px 8px; font-weight: bold;">Export list (CSV)</span></div>
 
 <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
 <tr style="border-bottom: 2px solid #333; text-align: left;">
@@ -73,17 +53,35 @@ Search: [ organisation name or ID ] &nbsp; [Search]
 <td style="padding: 6px 8px;">[Not met · 42%]</td>
 <td style="padding: 6px 8px;">29 January 2027</td>
 </tr>
-<tr><td colspan="4" style="padding: 6px 8px; color: #888; font-size: 12px;">Same accept flow as pre-deadline (see <a href="/docs/COC_WIREFRAME_REVIEW_ACCEPT">review and accept wireframe</a>). Only difference: cancel submission button is no longer available.</td></tr>
+<tr><td colspan="4" style="padding: 6px 8px; color: #888; font-size: 12px;">Sorted by submission date, oldest first</td></tr>
 </table>
 
 </div>
 </div>
 
 <div style="border: 2px solid #333; border-radius: 4px; margin-bottom: 32px; font-family: sans-serif; font-size: 14px;">
-<div style="background: #333; color: #fff; padding: 8px 16px; font-weight: bold;">Not submitted tab — organisations that never submitted</div>
+<div style="background: #333; color: #fff; padding: 8px 16px; font-weight: bold;">Screen 2 — Certificate list: Not submitted tab</div>
 <div style="padding: 16px;">
 
-<div style="font-size: 13px; margin-bottom: 8px;">237 organisations have not yet submitted. &nbsp; [Export list (CSV)]</div>
+<div style="color: #666; font-size: 13px;">Compliance year 2026</div>
+
+**Certificates and statements of compliance**
+
+<div style="background: #f0f0f0; border: 1px solid #bbb; padding: 8px 12px; margin: 12px 0; font-size: 13px;">
+The submission deadline of 31 January 2027 has passed.
+</div>
+
+<div style="background: #eee; padding: 8px 12px; margin: 12px 0;">
+Search: [ organisation name or ID ] &nbsp; [Search]
+</div>
+
+<div style="margin: 12px 0; font-size: 13px;">
+<span style="color: #666;">Submitted (58)</span> &nbsp;&nbsp;
+<span style="border-bottom: 2px solid #333; padding-bottom: 4px; font-weight: bold;">Not submitted (237)</span> &nbsp;&nbsp;
+<span style="color: #666;">Completed (47)</span>
+</div>
+
+<div style="font-size: 13px; margin-bottom: 8px;">237 organisations have not yet submitted. &nbsp; <span style="border: 2px solid #333; padding: 2px 8px; font-weight: bold;">Export list (CSV)</span></div>
 
 <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
 <tr style="border-bottom: 2px solid #333; text-align: left;">
@@ -104,21 +102,35 @@ Search: [ organisation name or ID ] &nbsp; [Search]
 <td style="padding: 6px 8px;">[Late]</td>
 <td style="padding: 6px 8px;">[42%]</td>
 </tr>
-<tr><td colspan="4" style="padding: 6px 8px; color: #888; font-size: 12px;">All status tags now show [Late] instead of [Not submitted]</td></tr>
+<tr><td colspan="4" style="padding: 6px 8px; color: #888; font-size: 12px;">Sorted by obligations met %, lowest first</td></tr>
 </table>
-
-<div style="background: #f0f0f0; padding: 8px 12px; margin-top: 12px; border-left: 4px solid #999; font-size: 13px;">
-<strong>Enforcement question:</strong> These organisations have failed to submit by the deadline. What information does the enforcement team need from this list? What is the handoff process?
-</div>
 
 </div>
 </div>
 
 <div style="border: 2px solid #333; border-radius: 4px; margin-bottom: 32px; font-family: sans-serif; font-size: 14px;">
-<div style="background: #333; color: #fff; padding: 8px 16px; font-weight: bold;">Completed tab — accepted but obligations not met</div>
+<div style="background: #333; color: #fff; padding: 8px 16px; font-weight: bold;">Screen 3 — Certificate list: Completed tab</div>
 <div style="padding: 16px;">
 
-<div style="font-size: 13px; margin-bottom: 8px;">47 submissions reviewed. &nbsp; [Export list (CSV)]</div>
+<div style="color: #666; font-size: 13px;">Compliance year 2026</div>
+
+**Certificates and statements of compliance**
+
+<div style="background: #f0f0f0; border: 1px solid #bbb; padding: 8px 12px; margin: 12px 0; font-size: 13px;">
+The submission deadline of 31 January 2027 has passed.
+</div>
+
+<div style="background: #eee; padding: 8px 12px; margin: 12px 0;">
+Search: [ organisation name or ID ] &nbsp; [Search]
+</div>
+
+<div style="margin: 12px 0; font-size: 13px;">
+<span style="color: #666;">Submitted (58)</span> &nbsp;&nbsp;
+<span style="color: #666;">Not submitted (237)</span> &nbsp;&nbsp;
+<span style="border-bottom: 2px solid #333; padding-bottom: 4px; font-weight: bold;">Completed (47)</span>
+</div>
+
+<div style="font-size: 13px; margin-bottom: 8px;">47 submissions reviewed. &nbsp; <span style="border: 2px solid #333; padding: 2px 8px; font-weight: bold;">Export list (CSV)</span></div>
 
 <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
 <tr style="border-bottom: 2px solid #333; text-align: left;">
@@ -145,49 +157,32 @@ Search: [ organisation name or ID ] &nbsp; [Search]
 <tr><td colspan="5" style="padding: 6px 8px; color: #888; font-size: 12px;">Sorted by submission date, most recent first</td></tr>
 </table>
 
-<div style="background: #f0f0f0; padding: 8px 12px; margin-top: 12px; border-left: 4px solid #999; font-size: 13px;">
-<strong>Enforcement question:</strong> Organisations accepted with "Not met" obligations may face enforcement action. Their acceptance email already warns them. What additional data or handoff does the enforcement team need?
-</div>
-
 </div>
 </div>
 
 ---
 
-## Summary: Enforcement referral groups
+## Enforcement referral groups
 
 <div style="border: 2px solid #333; border-radius: 4px; margin-bottom: 32px; font-family: sans-serif; font-size: 14px;">
-<div style="background: #333; color: #fff; padding: 8px 16px; font-weight: bold;">Enforcement data needs — questions for stakeholders</div>
+<div style="background: #333; color: #fff; padding: 8px 16px; font-weight: bold;">Group 1: Never submitted (Late)</div>
 <div style="padding: 16px;">
 
-<div style="margin-bottom: 16px; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">GROUP 1: Never submitted (Late)</div>
-
 <div style="font-size: 13px; margin-bottom: 12px;">
-<strong>Data currently available per organisation:</strong><br>
+<strong>Data available per organisation:</strong><br>
 Organisation name, ID, type, company number, approved person, contact email, contact phone, obligation status, material breakdown (obligations vs acquired tonnes), registration file
 </div>
 
-<div style="font-size: 13px; margin-bottom: 12px;">
-<strong>Questions:</strong><br>
-- Is the CSV export sufficient for handoff, or does enforcement need a different format?<br>
-- Does the enforcement team need the full material breakdown or just the summary obligation %?<br>
-- Is there a formal referral process, or is exporting the list enough?<br>
-- Should the tool track that an organisation has been referred to enforcement?
+</div>
 </div>
 
-<div style="margin-bottom: 16px; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">GROUP 2: Submitted but obligations not met (Accepted)</div>
+<div style="border: 2px solid #333; border-radius: 4px; margin-bottom: 32px; font-family: sans-serif; font-size: 14px;">
+<div style="background: #333; color: #fff; padding: 8px 16px; font-weight: bold;">Group 2: Submitted but obligations not met (Accepted)</div>
+<div style="padding: 16px;">
 
 <div style="font-size: 13px; margin-bottom: 12px;">
-<strong>Data currently available per organisation:</strong><br>
-Everything in Group 1, plus: submission date, declaration text, signer details, review outcome (Accepted), actioned by, action date
-</div>
-
-<div style="font-size: 13px; margin-bottom: 12px;">
-<strong>Questions:</strong><br>
-- The acceptance email already warns about potential enforcement — is that the trigger, or is a separate referral needed?<br>
-- Does the enforcement team need the material-level breakdown showing which specific materials are not met?<br>
-- Should the completed tab have a way to filter or flag "Accepted but not met" organisations separately?<br>
-- Is there a threshold (e.g. below 50% met) that triggers automatic referral?
+<strong>Data available per organisation:</strong><br>
+Organisation name, ID, type, company number, approved person, contact email, contact phone, obligation status, material breakdown, registration file, submission date, declaration text, signer details, review outcome (Accepted), actioned by, action date
 </div>
 
 </div>

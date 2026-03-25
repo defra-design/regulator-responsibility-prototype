@@ -175,27 +175,77 @@ On confirm: status → Accepted, actioned by → current user, action date → t
 <strong>Success:</strong> Certificate accepted <span style="color: #888; font-size: 12px;"> — shown once</span>
 </div>
 
-Same layout as Screen 2 with these changes:
+<div style="color: #666; font-size: 13px;">Certificate of compliance 2026</div>
 
-<table style="width: 100%; font-size: 13px; border-collapse: collapse; margin-top: 8px;">
-<tr style="border-bottom: 1px solid #ddd;">
-<td style="padding: 4px 0; width: 180px; color: #555; font-weight: bold;">Task status</td>
-<td style="padding: 4px 0;">[Accepted] <span style="color: #888; font-size: 12px;">(was: Submitted)</span></td>
+**Hildon Limited**
+
+<div style="margin: 16px 0; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">SUMMARY</div>
+
+<table style="width: 100%; font-size: 13px; border-collapse: collapse;">
+<tr><td style="padding: 4px 0; width: 180px; color: #555; font-weight: bold;">Task status</td><td style="padding: 4px 0;">[Accepted]</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Obligation status</td><td style="padding: 4px 0;">[Met] or [Not met]</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Submission status</td><td style="padding: 4px 0;">Submitted 15 January 2027</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Type</td><td style="padding: 4px 0;">Direct producer</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Organisation ID</td><td style="padding: 4px 0;">100382</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Company number</td><td style="padding: 4px 0;">01866557 (link to Companies House)</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Approved person</td><td style="padding: 4px 0;">Avi Sklut, Director</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Email address</td><td style="padding: 4px 0;">a.sklut@hildon.co.uk</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Phone number</td><td style="padding: 4px 0;">0113 879 6386</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Declaration signed by</td><td style="padding: 4px 0;">Avi Sklut</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Registration file</td><td style="padding: 4px 0;">registration_file.csv (link)</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Actioned by</td><td style="padding: 4px 0;">Jane Smith</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Action date</td><td style="padding: 4px 0;">25 March 2026</td></tr>
+</table>
+
+<div style="margin: 16px 0; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">DECLARATION</div>
+
+<div style="background: #f8f8f8; border-left: 4px solid #bbb; padding: 8px 12px; margin: 8px 0; font-size: 13px;">
+"Avi Sklut declared that Hildon Limited has <strong>met</strong> its recycling obligations for the 2026 compliance year. Signed 15 January 2027 at 14:32."
+</div>
+
+<div style="margin: 16px 0; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">MATERIAL OBLIGATIONS</div>
+
+<table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+<tr style="border-bottom: 2px solid #333; text-align: left;">
+<th style="padding: 4px 8px;">Material</th>
+<th style="padding: 4px 8px; text-align: right;">Obligation (t)</th>
+<th style="padding: 4px 8px; text-align: right;">Acquired (t)</th>
+<th style="padding: 4px 8px; text-align: right;">Outstanding (t)</th>
+<th style="padding: 4px 8px;">Status</th>
 </tr>
 <tr style="border-bottom: 1px solid #ddd;">
-<td style="padding: 4px 0; color: #555; font-weight: bold;">Actioned by</td>
-<td style="padding: 4px 0;">Jane Smith <span style="color: #888; font-size: 12px;">(now populated)</span></td>
+<td style="padding: 4px 8px;">Aluminium</td>
+<td style="padding: 4px 8px; text-align: right;">670</td>
+<td style="padding: 4px 8px; text-align: right;">670</td>
+<td style="padding: 4px 8px; text-align: right;">0</td>
+<td style="padding: 4px 8px;">[Met]</td>
 </tr>
 <tr style="border-bottom: 1px solid #ddd;">
-<td style="padding: 4px 0; color: #555; font-weight: bold;">Action date</td>
-<td style="padding: 4px 0;">25 March 2026 <span style="color: #888; font-size: 12px;">(now populated)</span></td>
+<td style="padding: 4px 8px;">Paper/Card</td>
+<td style="padding: 4px 8px; text-align: right;">1,200</td>
+<td style="padding: 4px 8px; text-align: right;">1,200</td>
+<td style="padding: 4px 8px; text-align: right;">0</td>
+<td style="padding: 4px 8px;">[Met]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ddd;">
+<td style="padding: 4px 8px;">Plastic</td>
+<td style="padding: 4px 8px; text-align: right;">800</td>
+<td style="padding: 4px 8px; text-align: right;">600</td>
+<td style="padding: 4px 8px; text-align: right;">200</td>
+<td style="padding: 4px 8px;">[Not met]</td>
+</tr>
+<tr style="border-bottom: 2px solid #333;">
+<td style="padding: 4px 8px; font-weight: bold;">Totals</td>
+<td style="padding: 4px 8px; text-align: right; font-weight: bold;">2,670</td>
+<td style="padding: 4px 8px; text-align: right; font-weight: bold;">2,470</td>
+<td style="padding: 4px 8px; text-align: right; font-weight: bold;">200</td>
+<td style="padding: 4px 8px; font-weight: bold;">[Not met]</td>
 </tr>
 </table>
 
-<div style="margin-top: 12px; font-size: 13px;">
-Accept button: <strong>removed</strong><br>
-Cancel submission button: <strong>still available</strong>
-</div>
+<div style="margin: 16px 0; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">ACTIONS (sticky panel)</div>
+
+<span style="border: 2px solid #333; padding: 4px 12px; font-size: 13px; font-weight: bold; background: #f5f5f5;">Cancel submission</span>
 
 </div>
 </div>
