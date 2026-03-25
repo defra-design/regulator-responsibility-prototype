@@ -401,6 +401,50 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
+  // GET /mvp/coc/email-cancelled — Cancellation email preview
+  // ------------------------------------------
+  router.get('/mvp/coc/email-cancelled', function (req, res) {
+    var orgId = req.query.orgId
+
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var cert = allCerts.find(function (c) { return c.orgId === orgId })
+
+    if (!cert) {
+      return res.redirect('/' + version + '/mvp/coc/certificates')
+    }
+
+    // Get cancellation details from session override
+    var override = (req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})[orgId] || {}
+
+    res.render(version + '/mvp/coc/email-cancelled', {
+      cert: cert,
+      cancelReason: override.cancelReason || null,
+      cancelNote: override.cancelNote || null,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // GET /mvp/coc/email-accepted — Acceptance email preview
+  // ------------------------------------------
+  router.get('/mvp/coc/email-accepted', function (req, res) {
+    var orgId = req.query.orgId
+
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var cert = allCerts.find(function (c) { return c.orgId === orgId })
+
+    if (!cert) {
+      return res.redirect('/' + version + '/mvp/coc/certificates')
+    }
+
+    res.render(version + '/mvp/coc/email-accepted', {
+      cert: cert,
+      obligationStatus: cert.obligationStatus,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
   // GET /mvp/coc/export-not-submitted — CSV export
   // ------------------------------------------
   router.get('/mvp/coc/export-not-submitted', function (req, res) {

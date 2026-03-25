@@ -85,3 +85,4 @@ All variants share `buildListPageContext()` — identical data, different presen
 | Mar 2026 | Added activity log with seed data |
 | Mar 2026 | Added Companies House signer validation |
 | 23 Mar 2026 | Removed query concept from v3 CoC |
+| 25 Mar 2026 | Added email notification previews to MVP (accepted + cancelled) |

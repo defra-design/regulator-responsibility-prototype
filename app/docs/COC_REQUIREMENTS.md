@@ -73,7 +73,7 @@ TBC
 | 9 | As a regulator, I can cancel a confirmation of compliance or non-compliance before it has been accepted, and add a reason | Yes |
 | 10 | As a regulator, I can cancel a resubmitted confirmation of compliance or non-compliance before it has been accepted, and add a reason | Yes |
 | 11 | As a regulator, I can notify a producer/CSO of the cancellation of their submission and the notification should include the reason | Yes (for the notification, TBC for the reason) |
-| 12 | As a regulator, I can cancel a certificate/statement after it has previously been accepted, and add a reason | Yes |
+| 12 | ~~As a regulator, I can cancel a certificate/statement after it has previously been accepted, and add a reason~~ | Removed — redundant with req 9/10 |
 | 14 | As a regulator, I can download a copy of the certificate/statement of compliance via the regulator service | TBC |
 | 15 | Regulators can view the combined list and statuses of the submitted confirmations. Sub-questions: What info is needed? Where to access it (Power BI? In-service?)? What data is required (org name/CS name, has/hasn't submitted, submission date, status)? Filters? | |
 | 16 | As a regulator, I can sort the list of certificates/statements by met/not met status | Yes |

@@ -625,6 +625,78 @@
     }
   }
 
+  // Email notification preview — simulates a GOV.UK Notify email
+  .v3-email-preview {
+    max-width: 580px;
+    margin: 0 auto govuk-spacing(6);
+    font-family: Helvetica, Arial, sans-serif;
+  }
+
+  .v3-email-preview__header {
+    background-color: govuk-colour("black");
+    padding: govuk-spacing(4) govuk-spacing(5);
+  }
+
+  .v3-email-preview__govuk-logo {
+    @include govuk-font($size: 24, $weight: bold);
+    color: govuk-colour("white");
+    text-decoration: none;
+    font-family: "GDS Transport", Arial, sans-serif;
+    letter-spacing: 0.5px;
+  }
+
+  .v3-email-preview__bar {
+    height: 10px;
+    background-color: govuk-colour("blue");
+  }
+
+  .v3-email-preview__meta {
+    background-color: #f8f8f8;
+    border-left: 1px solid $govuk-border-colour;
+    border-right: 1px solid $govuk-border-colour;
+    padding: govuk-spacing(3) govuk-spacing(5);
+
+    p {
+      @include govuk-font($size: 14);
+      margin-bottom: govuk-spacing(1);
+      color: govuk-colour("dark-grey");
+    }
+
+    strong {
+      color: govuk-colour("black");
+      font-weight: normal;
+    }
+  }
+
+  .v3-email-preview__body {
+    background-color: govuk-colour("white");
+    border-left: 1px solid $govuk-border-colour;
+    border-right: 1px solid $govuk-border-colour;
+    border-bottom: 1px solid $govuk-border-colour;
+    padding: govuk-spacing(6) govuk-spacing(5);
+
+    // Override GOV.UK font to look more like a real email
+    p, li, h2 {
+      font-family: Helvetica, Arial, sans-serif;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid $govuk-border-colour;
+      margin: govuk-spacing(5) 0;
+    }
+  }
+
+  .v3-email-preview__footer {
+    padding: govuk-spacing(4) govuk-spacing(5);
+    text-align: center;
+
+    p {
+      @include govuk-font($size: 14);
+      color: govuk-colour("dark-grey");
+    }
+  }
+
   // Sticky decision panel — sticks to viewport bottom while scrolling,
   // unsticks when parent container ends (never overlaps footer).
   .v3-sticky-action-panel {

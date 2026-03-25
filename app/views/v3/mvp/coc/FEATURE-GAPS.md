@@ -92,6 +92,12 @@ Add assignment and batch operations to the MVP list page.
 - Add pagination support
 - Consider whether CSV export (MVP-only) and the deadline banner should remain as differentiators
 
+### To explore — Audit log for team leads
+
+Regulators need an audit trail of actions taken on certificates (accept, cancel, notes, emails). Currently audit data is pulled from the system ad hoc. Explore whether team leads need an in-service audit log to review regulator activity — e.g. who actioned what, when, with what reason. Could surface as a per-certificate activity log (already in exploration) or a cross-cutting team activity view.
+
+**Requirement:** COC_REQUIREMENTS.md #20 — regulator ID, date and timestamp recorded for auditing purposes.
+
 ### What to deliberately leave out
 
 - The 6 filter variants — these are design explorations, not features. Pick the winner and apply it later.

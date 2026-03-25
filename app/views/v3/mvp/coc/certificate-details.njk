@@ -27,9 +27,13 @@
       {% if acceptSuccess %}
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-two-thirds">
+            {% set acceptBannerHtml %}
+              <h3 class="govuk-notification-banner__heading">{{ docType }} accepted</h3>
+              <p class="govuk-body">A confirmation email has been sent to {{ cert.orgName }}. <a href="/{{ version }}/mvp/coc/email-accepted?orgId={{ cert.orgId }}" class="govuk-notification-banner__link">View the email</a></p>
+            {% endset %}
             {{ govukNotificationBanner({
               type: "success",
-              text: docType + " accepted"
+              html: acceptBannerHtml
             }) }}
           </div>
         </div>
@@ -38,7 +42,7 @@
           <div class="govuk-grid-column-two-thirds">
             {% set cancelBannerHtml %}
               <h3 class="govuk-notification-banner__heading">Submission cancelled</h3>
-              <p class="govuk-body">A cancellation email has been sent to {{ cert.orgName }} with the reason and your note.</p>
+              <p class="govuk-body">A cancellation email has been sent to {{ cert.orgName }} with the reason and your note. <a href="/{{ version }}/mvp/coc/email-cancelled?orgId={{ cert.orgId }}" class="govuk-notification-banner__link">View the email</a></p>
             {% endset %}
             {{ govukNotificationBanner({
               html: cancelBannerHtml,
@@ -217,6 +221,17 @@
             </div>
           </div>
         {% endif %}
+      {% endif %}
+
+      {# Prototype helper: persistent link to view the email sent to the organisation #}
+      {% if cert.reviewStatus == 'Accepted' or cert.reviewStatus == 'Cancelled' %}
+        <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+          {% if cert.reviewStatus == 'Accepted' %}
+            <a href="/{{ version }}/mvp/coc/email-accepted?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
+          {% elif cert.reviewStatus == 'Cancelled' %}
+            <a href="/{{ version }}/mvp/coc/email-cancelled?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
+          {% endif %}
+        </p>
       {% endif %}
 
     </div>

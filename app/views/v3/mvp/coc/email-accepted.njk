@@ -1,0 +1,77 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Email: submission accepted – {{ cert.orgName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/mvp/coc/certificate-details?orgId=" + cert.orgId
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <div class="v3-email-preview">
+
+        {# GOV.UK crown header #}
+        <div class="v3-email-preview__header">
+          <span class="v3-email-preview__govuk-logo">GOV.UK</span>
+        </div>
+
+        {# Blue bar #}
+        <div class="v3-email-preview__bar"></div>
+
+        {# Email meta #}
+        <div class="v3-email-preview__meta">
+          <p><strong>From:</strong> Extended Producer Responsibility for Packaging (pEPR) &lt;noreply@notifications.service.gov.uk&gt;</p>
+          <p><strong>To:</strong> {{ cert.contact.email }}</p>
+          <p><strong>Subject:</strong> Your {{ docTypeLower }} of compliance has been accepted</p>
+        </div>
+
+        {# Email body #}
+        <div class="v3-email-preview__body">
+
+          <p class="govuk-body">Dear {{ cert.contact.name }},</p>
+
+          <p class="govuk-body">Your {{ docTypeLower }} of compliance for <strong>{{ cert.orgName }}</strong> ({{ cert.orgId }}) for the {{ cert.complianceYear }} compliance year has been accepted by your regulator.</p>
+
+          {% if obligationStatus == 'met' %}
+            <p class="govuk-body">Your submission confirms that {{ cert.orgName }} has <strong>met</strong> its recycling obligations for the {{ cert.complianceYear }} compliance year.</p>
+
+            <p class="govuk-body">The public register will be updated to reflect your compliance status.</p>
+          {% else %}
+            <p class="govuk-body">Your submission confirms that {{ cert.orgName }} has <strong>not met</strong> its recycling obligations for the {{ cert.complianceYear }} compliance year.</p>
+
+            <hr>
+
+            <h2 class="govuk-heading-s">What happens next</h2>
+
+            <p class="govuk-body">Your regulator may contact you about enforcement action. You should continue to take steps to meet your recycling obligations as soon as possible.</p>
+
+            <p class="govuk-body">The public register will be updated to reflect your compliance status.</p>
+          {% endif %}
+
+          <hr>
+
+          <p class="govuk-body">You can view your {{ docTypeLower }} of compliance by signing in to the pEPR service:</p>
+          <p class="govuk-body"><a href="#" class="govuk-link">https://packaging-extended-producer-responsibility.service.gov.uk</a></p>
+
+        </div>
+
+        {# Footer #}
+        <div class="v3-email-preview__footer">
+          <p class="govuk-body-s govuk-!-margin-bottom-0">Sent by GOV.UK Notify on behalf of the Environment Agency</p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+{% endblock %}
