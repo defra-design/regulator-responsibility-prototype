@@ -34,7 +34,10 @@ var SESSION_KEYS = {
 // ============================================
 
 function todayFormatted () {
-  return new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })
+  var now = new Date()
+  var date = now.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })
+  var time = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+  return date + ' at ' + time
 }
 
 // ============================================
@@ -54,7 +57,9 @@ function enrichCertificates (sessionOverrides) {
         reviewedBy: override.reviewedBy || c.reviewedBy,
         reviewDate: override.actionDate || c.reviewDate,
         cancelReason: override.cancelReason || null,
-        cancelNote: override.cancelNote || null
+        cancelNote: override.cancelNote || null,
+        resubmission: override.resubmission || c.resubmission || false,
+        previousCancellation: override.previousCancellation || c.previousCancellation || null
       })
       if (override.submissionStatus) {
         merged.submissionStatus = override.submissionStatus

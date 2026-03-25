@@ -149,6 +149,9 @@
                     {# Organisation cell #}
                     <td class="govuk-table__cell">
                       <a href="/{{ version }}/mvp/coc/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                      {% if cert.resubmission and cert.reviewStatus == 'Pending' %}
+                        {{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-14 govuk-!-margin-left-1" }) }}
+                      {% endif %}
                       <br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ cert.orgId }}</span>
                     </td>
 
