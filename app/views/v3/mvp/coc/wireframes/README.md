@@ -24,6 +24,24 @@ Regulator staff use this tool to review, accept, or cancel certificates and stat
 
 All state combinations, tag colours, and conditional logic are documented in [SCENARIOS.md](SCENARIOS.md).
 
+## Comms exploration
+
+Email templates exploring automated and targeted communications sent to producers and compliance schemes during the compliance cycle. These are GOV.UK Notify-style emails triggered by system events or regulator action.
+
+| Email | Trigger | Template |
+|---|---|---|
+| PRN purchase reminder | Bulk — time-based, sent at intervals before deadline | [email-reminder-prn-purchase](../email-reminder-prn-purchase) |
+| Obligation met, not submitted | Auto — system detects obligations met but no CoC submitted | [email-obligation-met-not-submitted](../email-obligation-met-not-submitted) |
+| PRNs purchased but not accepted | Targeted — PRNs/PERNs acquired but not yet accepted by user | [email-prns-not-accepted](../email-prns-not-accepted) |
+| Nearly met obligations near deadline | Targeted — close to meeting obligations, deadline approaching | [email-nearly-met-deadline](../email-nearly-met-deadline) |
+
+Existing action-triggered emails:
+
+| Email | Trigger | Template |
+|---|---|---|
+| Submission cancelled | Regulator cancels a submission | [email-cancelled](../email-cancelled) |
+| Submission accepted | Regulator accepts a submission | [email-accepted](../email-accepted) |
+
 ## Notation
 
 Throughout these wireframes:
