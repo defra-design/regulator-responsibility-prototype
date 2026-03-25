@@ -80,6 +80,16 @@ function enrichCertificates (sessionOverrides) {
       totalAcquired += Math.min(m.acquiredTonnes || 0, m.obligationTonnes || 0)
     })
     var obligationPercent = totalObligation > 0 ? Math.round((totalAcquired / totalObligation) * 100) : 0
+    if (obligationStatus === 'not-met' && obligationPercent >= 100) {
+      obligationPercent = 99
+    }
+
+    // Apply obligation overrides from session (e.g. post-deadline simulation)
+    var override = overrides[cert.orgId]
+    if (override && override.obligationStatus) {
+      obligationStatus = override.obligationStatus
+      obligationPercent = override.obligationPercent
+    }
 
     return Object.assign({}, cert, {
       obligationStatus: obligationStatus,
@@ -324,13 +334,91 @@ function registerMvpCocRoutes (router) {
     var keepCount = 18
     var toMove = notSubmitted.slice(keepCount)
 
+    // Spread submission dates from 8 Dec 2026 to 31 Jan 2027
+    var startDate = new Date(2026, 11, 8)
+    var endDate = new Date(2027, 0, 31)
+    var dateRange = endDate.getTime() - startDate.getTime()
+
+    // Early submissions = obligations met (~80%), late submissions = not met
+    var metCount = Math.round(toMove.length * 0.8)
+
     var existingOverrides = req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}
     var newOverrides = {}
-    toMove.forEach(function (c) {
-      newOverrides[c.orgId] = Object.assign({}, existingOverrides[c.orgId] || {}, {
+    toMove.forEach(function (c, index) {
+      var dateOffset = Math.round((index / (toMove.length - 1)) * dateRange)
+      var submissionDate = new Date(startDate.getTime() + dateOffset)
+      var formattedDate = submissionDate.toLocaleDateString('en-GB', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      })
+
+      var override = Object.assign({}, existingOverrides[c.orgId] || {}, {
         submissionStatus: 'Submitted',
-        submissionDate: '31 January 2027',
+        submissionDate: formattedDate,
         reviewStatus: 'Pending'
+      })
+      if (index < metCount) {
+        override.obligationStatus = 'met'
+        override.obligationPercent = 100
+      }
+      newOverrides[c.orgId] = override
+    })
+
+    // Original "not met" awaiting-review certs: simulate cancelled and
+    // resubmitted closer to the deadline (mid-Jan to 31 Jan 2027)
+    var originalReview = baseCerts.filter(function (c) {
+      return c.submissionStatus !== 'Not submitted' &&
+             c.submissionStatus !== 'Late' &&
+             c.reviewStatus === 'Pending' &&
+             c.obligationStatus !== 'met'
+    })
+    var resubStartDate = new Date(2027, 0, 15)
+    var resubEndDate = new Date(2027, 0, 31)
+    var resubRange = resubEndDate.getTime() - resubStartDate.getTime()
+    originalReview.forEach(function (c, index) {
+      var dateOffset = originalReview.length > 1
+        ? Math.round((index / (originalReview.length - 1)) * resubRange)
+        : 0
+      var resubDate = new Date(resubStartDate.getTime() + dateOffset)
+      var formattedDate = resubDate.toLocaleDateString('en-GB', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      })
+      newOverrides[c.orgId] = Object.assign({}, existingOverrides[c.orgId] || {}, {
+        submissionDate: formattedDate
+      })
+    })
+
+    // Move ~34 earliest "met" certs to completed (simulate active review)
+    var reviewers = ['Rachel Thompson', 'James Walker', 'Mark Anderson', 'Emily Chen', 'David Wilson']
+    var originalMet = baseCerts.filter(function (c) {
+      return c.submissionStatus !== 'Not submitted' &&
+             c.submissionStatus !== 'Late' &&
+             c.reviewStatus === 'Pending' &&
+             c.obligationStatus === 'met'
+    }).sort(function (a, b) {
+      return new Date(a.submissionDate) - new Date(b.submissionDate)
+    })
+
+    // Take all 17 original met + first 17 moved met (earliest Dec dates)
+    var movedMet = toMove.slice(0, metCount).sort(function (a, b) {
+      return a.orgId.localeCompare(b.orgId)
+    }).slice(0, 17)
+
+    var toComplete = originalMet.concat(movedMet)
+    toComplete.forEach(function (c, index) {
+      // Review date: 5-10 days after submission date
+      var subDate = newOverrides[c.orgId] && newOverrides[c.orgId].submissionDate
+        ? new Date(newOverrides[c.orgId].submissionDate)
+        : new Date(c.submissionDate)
+      var daysAfter = 5 + Math.round((index / (toComplete.length - 1)) * 5)
+      var reviewDate = new Date(subDate.getTime() + daysAfter * 86400000)
+      var formattedReviewDate = reviewDate.toLocaleDateString('en-GB', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      })
+
+      newOverrides[c.orgId] = Object.assign({}, newOverrides[c.orgId] || {}, existingOverrides[c.orgId] || {}, {
+        reviewStatus: 'Accepted',
+        reviewedBy: reviewers[index % reviewers.length],
+        actionDate: formattedReviewDate
       })
     })
 
