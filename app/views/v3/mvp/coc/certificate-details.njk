@@ -109,7 +109,7 @@
         {% if isMonitoring %}
           {{ govukTag({ text: "Not submitted", classes: "govuk-tag--blue" }) }}
         {% elif cert.reviewStatus == 'Pending' %}
-          {{ govukTag({ text: "Awaiting review", classes: "govuk-tag--blue" }) }}
+          {{ govukTag({ text: "Awaiting review", classes: "govuk-tag--grey" }) }}
         {% elif cert.reviewStatus == 'Accepted' %}
           {{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}
         {% elif cert.reviewStatus == 'Cancelled' %}
@@ -122,7 +122,17 @@
 
       {# Companies House link #}
       {% set chLinkHtml %}
-        {{ cert.companyNumber }} (<a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link" target="_blank" rel="noopener noreferrer">View on Companies House<span class="govuk-visually-hidden"> (opens in new tab)</span></a>)
+        {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">View on Companies House<span class="govuk-visually-hidden"> (opens in new tab)</span></a>
+      {% endset %}
+
+      {# Submission status tag #}
+      {% set submissionStatusHtml %}
+        {% if isMonitoring %}
+          {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey" }) }}
+        {% else %}
+          {{ govukTag({ text: "Submitted", classes: "govuk-tag--green" }) }}
+            <span class="govuk-!-display-block govuk-!-margin-top-1">{{ cert.submissionDate | displayDate }}</span>
+        {% endif %}
       {% endset %}
 
       {# Registration file link #}
@@ -136,7 +146,7 @@
         {% set certRows = [
           { key: { text: "Task status" }, value: { html: statusTagHtml } },
           { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
-          { key: { text: "Submission status" }, value: { text: "Not submitted" } },
+          { key: { text: "Submission status" }, value: { html: submissionStatusHtml } },
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
           { key: { text: "Company number" }, value: { html: chLinkHtml } },
@@ -150,7 +160,7 @@
         {% set certRows = [
           { key: { text: "Task status" }, value: { html: statusTagHtml } },
           { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
-          { key: { text: "Submission status" }, value: { text: "Submitted " + (cert.submissionDate | displayDate) } },
+          { key: { text: "Submission status" }, value: { html: submissionStatusHtml } },
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
           { key: { text: "Company number" }, value: { html: chLinkHtml } },
