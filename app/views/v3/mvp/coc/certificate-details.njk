@@ -27,13 +27,9 @@
       {% if acceptSuccess %}
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-two-thirds">
-            {% set acceptBannerHtml %}
-              <h3 class="govuk-notification-banner__heading">{{ docType }} accepted</h3>
-              <p class="govuk-body">A confirmation email has been sent to {{ cert.orgName }}. <a href="/{{ version }}/mvp/coc/email-accepted?orgId={{ cert.orgId }}" class="govuk-notification-banner__link">View the email</a></p>
-            {% endset %}
             {{ govukNotificationBanner({
               type: "success",
-              html: acceptBannerHtml
+              text: docType + " accepted"
             }) }}
           </div>
         </div>
@@ -129,6 +125,11 @@
         {{ cert.companyNumber }} (<a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link" target="_blank" rel="noopener noreferrer">View on Companies House<span class="govuk-visually-hidden"> (opens in new tab)</span></a>)
       {% endset %}
 
+      {# Registration file link #}
+      {% set registrationFileHtml %}
+        <a href="#" class="govuk-link">registration_file.csv</a>
+      {% endset %}
+
       {# Summary list rows differ for monitoring vs submitted certs #}
       {% if isMonitoring %}
         {# Monitoring state: no signed by, includes approved person with contact #}
@@ -139,12 +140,11 @@
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
           { key: { text: "Company number" }, value: { html: chLinkHtml } },
-          { key: { text: cert.signer.personType or "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
-          { key: { text: "Contact email" }, value: { text: cert.contact.email } },
-          { key: { text: "Contact phone" }, value: { text: cert.contact.phone } }
+          { key: { text: "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
+          { key: { text: "Registration file" }, value: { html: registrationFileHtml } }
         ] %}
       {% else %}
-        {# Submitted state: includes signed by, submission date #}
+        {# Submitted state: includes approved person, declaration signed by, submission date #}
         {% set certRows = [
           { key: { text: "Task status" }, value: { html: statusTagHtml } },
           { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
@@ -152,9 +152,9 @@
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
           { key: { text: "Company number" }, value: { html: chLinkHtml } },
-          { key: { text: "Signed by (" + (cert.signer.personType or "Approved person") | lower + ")" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
-          { key: { text: "Contact email" }, value: { text: cert.contact.email } },
-          { key: { text: "Contact phone" }, value: { text: cert.contact.phone } }
+          { key: { text: "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
+          { key: { text: "Declaration signed by" }, value: { text: cert.signer.name } },
+          { key: { text: "Registration file" }, value: { html: registrationFileHtml } }
         ] %}
 
         {% if cert.reviewedBy %}
@@ -163,7 +163,7 @@
         {% endif %}
       {% endif %}
 
-      <div class="govuk-grid-row govuk-!-margin-bottom-3">
+      <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           {{ govukSummaryList({ rows: certRows }) }}
         </div>
@@ -171,17 +171,15 @@
 
       {# Declaration section — only for submitted certs #}
       {% if not isMonitoring %}
-        <h2 class="govuk-heading-m">Declaration</h2>
+        <div class="govuk-!-padding-4 govuk-!-margin-top-2 govuk-!-margin-bottom-7" style="background-color: #f3f2f1; border: 1px solid #b1b4b6;">
+          <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
 
-        {% if obligationStatus == 'met' %}
-          {{ govukInsetText({
-            text: cert.signer.name + " declared that " + cert.orgName + " has met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + (cert.submissionDate | displayDate) + "."
-          }) }}
-        {% else %}
-          {{ govukInsetText({
-            text: cert.signer.name + " declared that " + cert.orgName + " has not met its recycling obligations for the " + cert.complianceYear + " compliance year. Signed " + (cert.submissionDate | displayDate) + "."
-          }) }}
-        {% endif %}
+          {% if obligationStatus == 'met' %}
+            <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has met its recycling obligations for the {{ cert.complianceYear }} compliance year. Signed {{ cert.submissionDate | displayDate }} at {{ cert.submissionTime }}.</p>
+          {% else %}
+            <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has not met its recycling obligations for the {{ cert.complianceYear }} compliance year. Signed {{ cert.submissionDate | displayDate }} at {{ cert.submissionTime }}.</p>
+          {% endif %}
+        </div>
       {% endif %}
 
       {# Material obligations section #}
@@ -224,13 +222,9 @@
       {% endif %}
 
       {# Prototype helper: persistent link to view the email sent to the organisation #}
-      {% if cert.reviewStatus == 'Accepted' or cert.reviewStatus == 'Cancelled' %}
+      {% if cert.reviewStatus == 'Cancelled' %}
         <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-          {% if cert.reviewStatus == 'Accepted' %}
-            <a href="/{{ version }}/mvp/coc/email-accepted?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
-          {% elif cert.reviewStatus == 'Cancelled' %}
-            <a href="/{{ version }}/mvp/coc/email-cancelled?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
-          {% endif %}
+          <a href="/{{ version }}/mvp/coc/email-cancelled?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
         </p>
       {% endif %}
 
