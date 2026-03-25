@@ -3,18 +3,22 @@ created: 2026-03-19T20:13:26.756Z
 title: Design notification flow for accept and cancel actions
 area: ui
 files:
-  - app/views/v3/certificates-of-compliance/approve-certificate.njk
-  - app/views/v3/certificates-of-compliance/cancel-certificate.njk
-  - app/routes/v3/certificates-of-compliance.js
-  - app/docs/COC_REQUIREMENTS.md:R21
+  - app/views/v3/mvp/coc/email-accepted.njk
+  - app/views/v3/mvp/coc/email-cancelled.njk
+  - app/routes/v3/mvp-coc.js
+  - app/views/v3/mvp/coc/ITERATIONS.md
+  - app/docs/COC_REQUIREMENTS.md:R11
 ---
 
 ## Problem
 
-R21 requires producers to be notified on acceptance, cancellation (with reason), or query. The query notification is covered by the email workflow (Phase 21). However, the approve and cancel flows currently update status and show a success banner to the regulator but do not show what notification the producer will receive. The regulator needs to see a confirmation of the email that will be sent to the producer/scheme as part of the action.
+R11 requires producers to be notified on cancellation (with reason). Regulators need to see what email the producer receives as part of the action flow.
 
-## Solution
+## Progress (25 Mar 2026)
 
-Two things to design:
-1. **Confirmation screen** — after approving or cancelling, show the regulator a summary of the notification that will be sent to the producer (recipient, subject, body). Similar to the email-check page in the existing email workflow.
-2. **Email templates** — draft acceptance and cancellation email content. Cancellation already captures a "note to organisation" in the cancel form — this should feed into the email template. Acceptance needs a standard confirmation template.
+- **Cancellation email preview: DONE** — GOV.UK Notify-style template at `email-cancelled.njk` with route. Linked from cancel success banner and persistently at bottom of detail page.
+- **Acceptance email preview: CODE READY** — Template at `email-accepted.njk` with route in `mvp-coc.js`. Not linked from UI yet — deferred to iteration 2 (see `ITERATIONS.md`). Met/not-met variants included.
+
+## Remaining
+
+- Link accepted email preview from detail page (iteration 2 — just add link, code is ready)
