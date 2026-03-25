@@ -141,6 +141,8 @@
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
           { key: { text: "Company number" }, value: { html: chLinkHtml } },
           { key: { text: "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
+          { key: { text: "Email address" }, value: { text: cert.contact.email } },
+          { key: { text: "Phone number" }, value: { text: cert.contact.phone } },
           { key: { text: "Registration file" }, value: { html: registrationFileHtml } }
         ] %}
       {% else %}
@@ -153,6 +155,8 @@
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
           { key: { text: "Company number" }, value: { html: chLinkHtml } },
           { key: { text: "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
+          { key: { text: "Email address" }, value: { text: cert.contact.email } },
+          { key: { text: "Phone number" }, value: { text: cert.contact.phone } },
           { key: { text: "Declaration signed by" }, value: { text: cert.signer.name } },
           { key: { text: "Registration file" }, value: { html: registrationFileHtml } }
         ] %}
