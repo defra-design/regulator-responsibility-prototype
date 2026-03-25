@@ -103,16 +103,19 @@
             <p class="govuk-body govuk-!-margin-bottom-4">
               {{ totalItems }} organisation{{ "s" if totalItems != 1 }} have not yet submitted.
             </p>
-            {% if deadlinePassed and tabData and tabData.length > 0 %}
-              <p class="govuk-body govuk-!-margin-bottom-4">
-                <a href="/{{ version }}/mvp/coc/export-not-submitted" class="govuk-link" download>Export list (CSV)</a>
-              </p>
-            {% endif %}
           {% elif activeTab == 'completed' %}
             <h2 class="govuk-heading-m">Completed</h2>
             <p class="govuk-body govuk-!-margin-bottom-4">
               {{ totalItems }} submission{{ "s" if totalItems != 1 }} reviewed.
             </p>
+          {% endif %}
+
+          {% if tabData and tabData.length > 0 %}
+            {{ govukButton({
+              text: "Export list (CSV)",
+              classes: "govuk-button--secondary govuk-!-margin-bottom-4",
+              href: "/" + version + "/mvp/coc/export-list?tab=" + activeTab + ("&search=" + searchTerm if searchTerm)
+            }) }}
           {% endif %}
 
           {% if tabData and tabData.length > 0 %}

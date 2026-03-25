@@ -12,9 +12,11 @@
 
 var certificatesData = require('../../data/certificates.json')
 var cocUtils = require('../../lib/coc-utils')
+var dateUtils = require('../../utils/date-utils')
 var getObligationStatus = cocUtils.getObligationStatus
 var getMaterialBreakdown = cocUtils.getMaterialBreakdown
 var getObligationPercent = cocUtils.getObligationPercent
+var formatDisplayDate = dateUtils.formatDisplayDate
 var version = 'v3'
 
 var SESSION_KEYS = {
@@ -445,26 +447,87 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/export-not-submitted — CSV export
+  // GET /mvp/coc/export-list — CSV export matching active tab view
   // ------------------------------------------
-  router.get('/mvp/coc/export-not-submitted', function (req, res) {
+  router.get('/mvp/coc/export-list', function (req, res) {
+    var tab = req.query.tab || 'review'
+    var searchTerm = (req.query.search || '').trim()
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
 
-    var notSubmitted = allCerts.filter(function (cert) {
-      return cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
-    })
+    // Apply search filter (same as list page)
+    if (searchTerm) {
+      var term = searchTerm.toLowerCase()
+      allCerts = allCerts.filter(function (cert) {
+        return cert.orgName.toLowerCase().indexOf(term) !== -1 ||
+               cert.orgId.toLowerCase().indexOf(term) !== -1
+      })
+    }
 
-    var rows = ['Organisation name,Organisation ID,Type,Obligation status,Obligations met (%)']
-    notSubmitted.forEach(function (cert) {
-      var orgName = cert.orgName.indexOf(',') !== -1 ? '"' + cert.orgName + '"' : cert.orgName
-      var typeLabel = cert.typeLabel.indexOf(',') !== -1 ? '"' + cert.typeLabel + '"' : cert.typeLabel
-      var obligationLabel = cert.obligationStatus === 'met' ? 'Met' : 'Not met'
-      rows.push(orgName + ',' + cert.orgId + ',' + typeLabel + ',' + obligationLabel + ',' + cert.obligationPercent)
+    // Apply same tab filters as list page
+    var filtered
+    var filename
+    var header
+    if (tab === 'review') {
+      filtered = allCerts.filter(function (cert) {
+        return cert.submissionStatus !== 'Not submitted' &&
+               cert.submissionStatus !== 'Late' &&
+               cert.reviewStatus === 'Pending'
+      }).sort(function (a, b) {
+        return new Date(a.submissionDate) - new Date(b.submissionDate)
+      })
+      filename = 'awaiting-review-coc-2026.csv'
+      header = 'Organisation name,Organisation ID,Type,Obligation,Submission date'
+    } else if (tab === 'in-progress') {
+      filtered = allCerts.filter(function (cert) {
+        return cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+      }).sort(function (a, b) {
+        return (a.obligationPercent || 0) - (b.obligationPercent || 0)
+      })
+      filename = 'not-submitted-coc-2026.csv'
+      header = 'Organisation name,Organisation ID,Type,Status,Obligations met (%)'
+    } else {
+      filtered = allCerts.filter(function (cert) {
+        return cert.reviewStatus === 'Accepted' || cert.reviewStatus === 'Cancelled'
+      }).sort(function (a, b) {
+        return new Date(b.submissionDate) - new Date(a.submissionDate)
+      })
+      filename = 'completed-coc-2026.csv'
+      header = 'Organisation name,Organisation ID,Type,Obligation,Outcome,Submission date'
+    }
+
+    // Build CSV rows matching the columns shown in each tab
+    function csvEscape (val) {
+      var str = (val === undefined || val === null) ? '' : String(val)
+      return str.indexOf(',') !== -1 ? '"' + str + '"' : str
+    }
+
+    var rows = [header]
+    filtered.forEach(function (cert) {
+      var obligationLabel = cert.obligationStatus === 'met' ? 'Met' : 'Not met · ' + cert.obligationPercent + '%'
+      var dateLabel = formatDisplayDate(cert.submissionDate) || ''
+
+      if (tab === 'review') {
+        rows.push([
+          csvEscape(cert.orgName), cert.orgId, csvEscape(cert.typeLabel),
+          obligationLabel, dateLabel
+        ].join(','))
+      } else if (tab === 'in-progress') {
+        var statusLabel = cert.submissionStatus === 'Late' ? 'Late' : 'Not submitted'
+        rows.push([
+          csvEscape(cert.orgName), cert.orgId, csvEscape(cert.typeLabel),
+          statusLabel, cert.obligationPercent + '%'
+        ].join(','))
+      } else {
+        rows.push([
+          csvEscape(cert.orgName), cert.orgId, csvEscape(cert.typeLabel),
+          obligationLabel, cert.reviewStatus, dateLabel
+        ].join(','))
+      }
     })
 
     var csvString = rows.join('\n')
     res.setHeader('Content-Type', 'text/csv')
-    res.setHeader('Content-Disposition', 'attachment; filename="not-submitted-coc-2026.csv"')
+    res.setHeader('Content-Disposition', 'attachment; filename="' + filename + '"')
     res.send(csvString)
   })
 }
