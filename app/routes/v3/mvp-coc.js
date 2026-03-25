@@ -475,7 +475,7 @@ function registerMvpCocRoutes (router) {
       }).sort(function (a, b) {
         return new Date(a.submissionDate) - new Date(b.submissionDate)
       })
-      filename = 'awaiting-review-coc-2026.csv'
+      filename = 'submitted-coc-2026.csv'
       header = 'Organisation name,Organisation ID,Type,Obligation,Submission date'
     } else if (tab === 'in-progress') {
       filtered = allCerts.filter(function (cert) {
