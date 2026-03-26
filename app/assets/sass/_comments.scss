@@ -1,0 +1,172 @@
+// ============================================
+// Spatial commenting overlay
+// ============================================
+
+// Toggle button — fixed bottom-right
+.comments-toggle {
+  position: fixed;
+  bottom: govuk-spacing(4);
+  right: govuk-spacing(4);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: govuk-spacing(1);
+  padding: govuk-spacing(1) govuk-spacing(3);
+  border: 2px solid govuk-colour("black");
+  border-radius: 4px;
+  background: govuk-colour("white");
+  color: govuk-colour("black");
+  @include govuk-font($size: 16);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+
+  &:hover {
+    background: govuk-colour("light-grey");
+  }
+
+  &--active {
+    background: govuk-colour("blue");
+    color: govuk-colour("white");
+    border-color: govuk-colour("blue");
+
+    &:hover {
+      background: darken(govuk-colour("blue"), 10%);
+    }
+  }
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+
+  &__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    border-radius: 10px;
+    background: govuk-colour("yellow");
+    color: govuk-colour("black");
+    @include govuk-font($size: 14, $weight: bold);
+  }
+}
+
+// Transparent click-capture overlay
+.comments-capture-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9990;
+  cursor: crosshair;
+}
+
+.comments-mode-active .comments-capture-overlay {
+  display: block;
+}
+
+// Pin container — covers full document
+.comments-pin-container {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 9995;
+}
+
+.comments-mode-active .comments-pin-container {
+  display: block;
+}
+
+// Individual pins
+.comments-pin {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: govuk-colour("blue");
+  color: govuk-colour("white");
+  border: 2px solid govuk-colour("white");
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  @include govuk-font($size: 14, $weight: bold);
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+
+  &:hover {
+    background: darken(govuk-colour("blue"), 10%);
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+
+  &--preview {
+    background: govuk-colour("red");
+    animation: comments-pulse 1s infinite;
+  }
+}
+
+@keyframes comments-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.2); }
+}
+
+// Panels (form and detail)
+.comments-panel {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 360px;
+  height: 100%;
+  background: govuk-colour("white");
+  border-left: 1px solid $govuk-border-colour;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.1);
+  z-index: 9998;
+  overflow-y: auto;
+  padding: govuk-spacing(4);
+
+  &--open {
+    display: block;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: govuk-spacing(4);
+    padding-bottom: govuk-spacing(2);
+    border-bottom: 1px solid $govuk-border-colour;
+  }
+
+  &__close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: govuk-spacing(1);
+    color: govuk-colour("black");
+    @include govuk-font($size: 24);
+  }
+
+  &__meta {
+    color: $govuk-secondary-text-colour;
+    @include govuk-font($size: 16);
+    margin-bottom: govuk-spacing(2);
+  }
+
+  &__text {
+    @include govuk-font($size: 19);
+    margin-bottom: govuk-spacing(4);
+    white-space: pre-wrap;
+  }
+}

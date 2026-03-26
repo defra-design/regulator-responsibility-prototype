@@ -11,3 +11,8 @@
 {% block footer%}
   {% include version ~ "/includes/footer.njk" %}
 {% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  {% include "includes/comments-overlay.njk" %}
+{% endblock %}

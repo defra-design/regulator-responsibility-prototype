@@ -1,0 +1,57 @@
+{# Spatial commenting overlay — toggle, pins, form, detail panel #}
+
+{# Toggle button #}
+<button class="comments-toggle" id="comments-toggle" type="button" aria-pressed="false">
+  <svg class="comments-toggle__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2zm0 15.2L18.8 16H4V4h16v13.2z"/>
+  </svg>
+  <span id="comments-toggle-label">Comments</span>
+  <span class="comments-toggle__count" id="comments-count" style="display: none;">0</span>
+</button>
+
+{# Transparent click-capture overlay #}
+<div class="comments-capture-overlay" id="comments-capture-overlay"></div>
+
+{# Pin container #}
+<div class="comments-pin-container" id="comments-pin-container"></div>
+
+{# Comment form panel #}
+<div class="comments-panel" id="comments-form-panel" role="dialog" aria-label="Add a comment">
+  <div class="comments-panel__header">
+    <h2 class="govuk-heading-s govuk-!-margin-bottom-0">Add comment</h2>
+    <button class="comments-panel__close" id="comments-form-close" type="button" aria-label="Close">&times;</button>
+  </div>
+
+  <div class="govuk-form-group">
+    <label class="govuk-label" for="comment-author">Your name</label>
+    <input class="govuk-input govuk-input--width-20" id="comment-author" name="comment-author" type="text" spellcheck="false">
+  </div>
+
+  <div class="govuk-form-group">
+    <label class="govuk-label" for="comment-text">Comment</label>
+    <textarea class="govuk-textarea" id="comment-text" name="comment-text" rows="4"></textarea>
+  </div>
+
+  <input type="hidden" id="comment-x" value="">
+  <input type="hidden" id="comment-y" value="">
+
+  <div class="govuk-button-group">
+    <button class="govuk-button" id="comments-save" type="button">Save comment</button>
+    <button class="govuk-button govuk-button--secondary" id="comments-form-cancel" type="button">Cancel</button>
+  </div>
+</div>
+
+{# Comment detail panel #}
+<div class="comments-panel" id="comments-detail-panel" role="dialog" aria-label="Comment detail">
+  <div class="comments-panel__header">
+    <h2 class="govuk-heading-s govuk-!-margin-bottom-0">Comment</h2>
+    <button class="comments-panel__close" id="comments-detail-close" type="button" aria-label="Close">&times;</button>
+  </div>
+
+  <div class="comments-panel__meta" id="comments-detail-meta"></div>
+  <div class="comments-panel__text" id="comments-detail-text"></div>
+
+  <button class="govuk-button govuk-button--warning" id="comments-delete" type="button">Delete comment</button>
+</div>
+
+<script src="/public/javascripts/comments.js"></script>
