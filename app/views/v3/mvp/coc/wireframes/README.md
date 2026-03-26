@@ -19,6 +19,8 @@ Regulator staff use this tool to review, accept, or cancel certificates and stat
 | Review and accept | Review a submitted certificate and accept it | [FLOW-review-accept.md](FLOW-review-accept.md) |
 | Review and cancel | Cancel a submission and notify the organisation | [FLOW-review-cancel.md](FLOW-review-cancel.md) |
 | Monitor not submitted | Track organisations that haven't submitted yet | [FLOW-monitor.md](FLOW-monitor.md) |
+| Post-deadline: accept | Accept remaining submissions after deadline (cancel hidden) | [FLOW-post-deadline.md](FLOW-post-deadline.md) |
+| Post-deadline: enforcement | Export non-submissions and share with enforcement team | [FLOW-enforcement.md](FLOW-enforcement.md) |
 
 ## Scenarios and states
 
