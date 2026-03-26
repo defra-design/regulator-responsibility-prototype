@@ -118,10 +118,10 @@
         {% if isMonitoring %}
           {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey" }) }}
         {% elif cert.reviewStatus == 'Cancelled' %}
-          {{ govukTag({ text: "Submitted", classes: "govuk-tag--green" }) }}
+          {{ govukTag({ text: "Submitted", classes: "govuk-tag--blue" }) }}
             <span class="govuk-!-display-block govuk-!-margin-top-1">{{ cert.submissionDate | displayDate }}</span>
         {% else %}
-          {{ govukTag({ text: "Submitted", classes: "govuk-tag--green" }) }}
+          {{ govukTag({ text: "Submitted", classes: "govuk-tag--blue" }) }}
             <span class="govuk-!-display-block govuk-!-margin-top-1">{{ cert.submissionDate | displayDate }}</span>
         {% endif %}
       {% endset %}
@@ -145,7 +145,7 @@
         {% if cert.reviewStatus == 'Pending' %}
           {% set certRows = (certRows.push({ key: { text: "Task status" }, value: { html: statusTagHtml } }), certRows) %}
         {% elif cert.reviewStatus == 'Accepted' %}
-          {% set completedTagHtml %}{{ govukTag({ text: "Complete", classes: "govuk-tag--green" }) }}{% endset %}
+          {% set completedTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}{% endset %}
           {% set certRows = (certRows.push({ key: { text: "Task status" }, value: { html: completedTagHtml } }), certRows) %}
         {% elif cert.reviewStatus == 'Cancelled' %}
           {% set cancelledTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--red" }) }}{% endset %}

@@ -194,7 +194,7 @@ function registerMvpCocRoutes (router) {
         statusClass = 'govuk-tag--orange'
       } else {
         statusLabel = 'Submitted'
-        statusClass = 'govuk-tag--green'
+        statusClass = 'govuk-tag--blue'
       }
       return Object.assign({}, cert, {
         displayStatus: statusLabel,
