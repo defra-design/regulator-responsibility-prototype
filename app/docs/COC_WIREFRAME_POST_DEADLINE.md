@@ -184,7 +184,7 @@ The submission deadline of 31 January 2027 has passed.
 
 <div style="font-size: 12px; color: #888; margin-top: 4px;">Up to 6 materials: Aluminium, Glass, Paper/Card, Plastic, Steel, Wood</div>
 
-<span style="background: #333; color: #fff; padding: 8px 20px; font-size: 14px; font-weight: bold; border: 2px solid #333;">Accept certificate</span>
+<span style="background: #fff; color: #333; padding: 8px 20px; font-size: 14px; font-weight: bold; border: 2px solid #333;">Accept certificate</span>
 
 </div>
 </div>
@@ -196,7 +196,7 @@ The submission deadline of 31 January 2027 has passed.
 **Are you sure you want to accept this certificate for Hildon Limited?**
 
 <div style="margin-top: 12px;">
-<span style="background: #333; color: #fff; padding: 8px 20px; font-size: 14px; font-weight: bold; border: 2px solid #333;">Accept certificate</span>
+<span style="background: #fff; color: #333; padding: 8px 20px; font-size: 14px; font-weight: bold; border: 2px solid #333;">Accept certificate</span>
 &nbsp;&nbsp;
 <span style="font-size: 13px;"><u>Cancel</u></span>
 </div>

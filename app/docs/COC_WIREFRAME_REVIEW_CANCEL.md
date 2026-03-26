@@ -182,7 +182,7 @@ flowchart LR
 
 <div style="font-size: 12px; color: #888; margin-top: 4px;">Up to 6 materials: Aluminium, Glass, Paper/Card, Plastic, Steel, Wood</div>
 
-<span style="background: #333; color: #fff; padding: 8px 20px; font-size: 14px; font-weight: bold; border: 2px solid #333;">Accept certificate</span>
+<span style="background: #fff; color: #333; padding: 8px 20px; font-size: 14px; font-weight: bold; border: 2px solid #333;">Accept certificate</span>
 &nbsp;
 <span style="background: #fff; color: #333; padding: 8px 20px; font-size: 14px; font-weight: bold; border: 2px solid #333;">Cancel submission</span>
 
@@ -218,7 +218,7 @@ Free text, max 1,000 characters
 &#9888; <strong>Warning:</strong> Cancelling this submission will send a notification to the organisation explaining the reason.
 </div>
 
-<span style="border: 2px solid #333; padding: 4px 12px; font-size: 13px; font-weight: bold; background: #f5f5f5;">Cancel submission</span>
+<span style="background: #fff; color: #333; padding: 8px 20px; font-size: 14px; font-weight: bold; border: 2px solid #333;">Cancel submission</span>
 &nbsp;&nbsp;
 <span style="font-size: 13px;"><u>Back</u></span>
 
@@ -311,9 +311,7 @@ Submission cancelled. A cancellation email has been sent to Hildon Limited with 
 
 <div style="font-size: 12px; color: #888; margin-top: 4px;">Up to 6 materials: Aluminium, Glass, Paper/Card, Plastic, Steel, Wood</div>
 
-<div style="margin: 16px 0; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">ACTIONS</div>
-
-<div style="font-size: 13px;">No action buttons. &nbsp; <u>View the email sent to Hildon Limited</u></div>
+<div style="font-size: 13px;"><u>View the email sent to Hildon Limited</u></div>
 
 </div>
 </div>
@@ -430,11 +428,9 @@ Footer: "Sent by GOV.UK Notify on behalf of the Environment Agency"
 
 <div style="font-size: 12px; color: #888; margin-top: 4px;">Up to 6 materials: Aluminium, Glass, Paper/Card, Plastic, Steel, Wood</div>
 
-<div style="margin: 16px 0; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">ACTIONS (sticky panel)</div>
-
-<span style="border: 2px solid #333; padding: 4px 12px; font-size: 13px; font-weight: bold;">Accept certificate</span>
+<span style="background: #fff; color: #333; padding: 8px 20px; font-size: 14px; font-weight: bold; border: 2px solid #333;">Accept certificate</span>
 &nbsp;
-<span style="border: 2px solid #333; padding: 4px 12px; font-size: 13px; font-weight: bold; background: #f5f5f5;">Cancel submission</span>
+<span style="background: #fff; color: #333; padding: 8px 20px; font-size: 14px; font-weight: bold; border: 2px solid #333;">Cancel submission</span>
 
 </div>
 </div>
