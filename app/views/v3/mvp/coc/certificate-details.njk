@@ -104,17 +104,9 @@
         {% endif %}
       {% endset %}
 
-      {# Build status tag — first row in summary list #}
+      {# Build task status tag — only shown for pending (awaiting review) certs #}
       {% set statusTagHtml %}
-        {% if isMonitoring %}
-          {{ govukTag({ text: "Not submitted", classes: "govuk-tag--blue" }) }}
-        {% elif cert.reviewStatus == 'Pending' %}
-          {{ govukTag({ text: "Submitted", classes: "govuk-tag--grey" }) }}
-        {% elif cert.reviewStatus == 'Accepted' %}
-          {{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}
-        {% elif cert.reviewStatus == 'Cancelled' %}
-          {{ govukTag({ text: "Cancelled", classes: "govuk-tag--red" }) }}
-        {% endif %}
+        {{ govukTag({ text: "Awaiting review", classes: "govuk-tag--grey" }) }}
         {% if cert.resubmission and cert.reviewStatus == 'Pending' %}
           {{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple" }) }}
         {% endif %}
@@ -135,16 +127,10 @@
         {% endif %}
       {% endset %}
 
-      {# Registration file link #}
-      {% set registrationFileHtml %}
-        <a href="#" class="govuk-link">registration_file.csv</a>
-      {% endset %}
-
       {# Summary list rows differ for monitoring vs submitted certs #}
       {% if isMonitoring %}
-        {# Monitoring state: no signed by, includes approved person with contact #}
+        {# Monitoring state: no task status needed, submission status shows not submitted #}
         {% set certRows = [
-          { key: { text: "Task status" }, value: { html: statusTagHtml } },
           { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
           { key: { text: "Submission status" }, value: { html: submissionStatusHtml } },
           { key: { text: "Type" }, value: { text: cert.typeLabel } },
@@ -152,24 +138,26 @@
           { key: { text: "Company number" }, value: { html: chLinkHtml } },
           { key: { text: "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
           { key: { text: "Email address" }, value: { text: cert.contact.email } },
-          { key: { text: "Phone number" }, value: { text: cert.contact.phone } },
-          { key: { text: "Registration file" }, value: { html: registrationFileHtml } }
+          { key: { text: "Phone number" }, value: { text: cert.contact.phone } }
         ] %}
       {% else %}
-        {# Submitted state: includes approved person, declaration signed by, submission date #}
-        {% set certRows = [
-          { key: { text: "Task status" }, value: { html: statusTagHtml } },
-          { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
-          { key: { text: "Submission status" }, value: { html: submissionStatusHtml } },
-          { key: { text: "Type" }, value: { text: cert.typeLabel } },
-          { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
-          { key: { text: "Company number" }, value: { html: chLinkHtml } },
-          { key: { text: "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
-          { key: { text: "Email address" }, value: { text: cert.contact.email } },
-          { key: { text: "Phone number" }, value: { text: cert.contact.phone } },
-          { key: { text: "Declaration signed by" }, value: { text: cert.signer.name } },
-          { key: { text: "Registration file" }, value: { html: registrationFileHtml } }
-        ] %}
+        {# Submitted state: task status only shown for pending (awaiting review) #}
+        {% set certRows = [] %}
+        {% if cert.reviewStatus == 'Pending' %}
+          {% set certRows = (certRows.push({ key: { text: "Task status" }, value: { html: statusTagHtml } }), certRows) %}
+        {% elif cert.reviewStatus == 'Accepted' %}
+          {% set completedTagHtml %}{{ govukTag({ text: "Complete", classes: "govuk-tag--green" }) }}{% endset %}
+          {% set certRows = (certRows.push({ key: { text: "Task status" }, value: { html: completedTagHtml } }), certRows) %}
+        {% endif %}
+        {% set certRows = (certRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Submission status" }, value: { html: submissionStatusHtml } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Type" }, value: { text: cert.typeLabel } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Organisation ID" }, value: { text: cert.orgId } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Company number" }, value: { html: chLinkHtml } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Email address" }, value: { text: cert.contact.email } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Phone number" }, value: { text: cert.contact.phone } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Declaration signed by" }, value: { text: cert.signer.name } }), certRows) %}
 
         {% if cert.reviewedBy %}
           {% set certRows = (certRows.push({ key: { text: "Actioned by" }, value: { text: cert.reviewedBy } }), certRows) %}

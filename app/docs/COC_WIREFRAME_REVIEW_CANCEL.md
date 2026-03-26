@@ -69,9 +69,9 @@ Search: [ organisation name or ID ] &nbsp; [Search]
 <div style="margin: 16px 0; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">SUMMARY</div>
 
 <table style="width: 100%; font-size: 13px; border-collapse: collapse;">
-<tr><td style="padding: 4px 0; width: 180px; color: #555; font-weight: bold;">Task status</td><td style="padding: 4px 0;">[Submitted]</td></tr>
+<tr><td style="padding: 4px 0; width: 180px; color: #555; font-weight: bold;">Task status</td><td style="padding: 4px 0;">[Awaiting review]</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Obligation status</td><td style="padding: 4px 0;">[Met] or [Not met]</td></tr>
-<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Submission status</td><td style="padding: 4px 0;">Submitted 15 January 2027</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Submission status</td><td style="padding: 4px 0;">[Submitted] 15 January 2027</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Type</td><td style="padding: 4px 0;">Direct producer</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Organisation ID</td><td style="padding: 4px 0;">100382</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Company number</td><td style="padding: 4px 0;">01866557 (link to Companies House)</td></tr>
@@ -84,7 +84,7 @@ Search: [ organisation name or ID ] &nbsp; [Search]
 
 <div style="margin: 16px 0; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">DECLARATION</div>
 
-<div style="background: #f8f8f8; border-left: 4px solid #bbb; padding: 8px 12px; margin: 8px 0; font-size: 13px;">
+<div style="background: #f8f8f8; border: 1px solid #bbb; padding: 8px 12px; margin: 8px 0; font-size: 13px;">
 "Avi Sklut declared that Hildon Limited has <strong>met</strong> its recycling obligations for the 2026 compliance year. Signed 15 January 2027 at 14:32."
 </div>
 
@@ -203,9 +203,8 @@ On submit: status → Cancelled, reason + note stored, actioned by → current u
 <div style="margin: 16px 0; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">SUMMARY</div>
 
 <table style="width: 100%; font-size: 13px; border-collapse: collapse;">
-<tr><td style="padding: 4px 0; width: 180px; color: #555; font-weight: bold;">Task status</td><td style="padding: 4px 0;">[Cancelled]</td></tr>
-<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Obligation status</td><td style="padding: 4px 0;">[Not met]</td></tr>
-<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Submission status</td><td style="padding: 4px 0;">Submitted 15 January 2027</td></tr>
+<tr><td style="padding: 4px 0; width: 180px; color: #555; font-weight: bold;">Obligation status</td><td style="padding: 4px 0;">[Not met]</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Submission status</td><td style="padding: 4px 0;">[Submitted] 15 January 2027</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Type</td><td style="padding: 4px 0;">Direct producer</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Organisation ID</td><td style="padding: 4px 0;">100382</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Company number</td><td style="padding: 4px 0;">01866557 (link to Companies House)</td></tr>
@@ -324,9 +323,9 @@ Footer: "Sent by GOV.UK Notify on behalf of the Environment Agency"
 <div style="margin: 16px 0; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">SUMMARY</div>
 
 <table style="width: 100%; font-size: 13px; border-collapse: collapse;">
-<tr><td style="padding: 4px 0; width: 180px; color: #555; font-weight: bold;">Task status</td><td style="padding: 4px 0;">[Submitted] [Resubmission]</td></tr>
+<tr><td style="padding: 4px 0; width: 180px; color: #555; font-weight: bold;">Task status</td><td style="padding: 4px 0;">[Awaiting review] [Resubmission] (purple)</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Obligation status</td><td style="padding: 4px 0;">[Met]</td></tr>
-<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Submission status</td><td style="padding: 4px 0;">Submitted 28 January 2027</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Submission status</td><td style="padding: 4px 0;">[Submitted] 28 January 2027</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Type</td><td style="padding: 4px 0;">Direct producer</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Organisation ID</td><td style="padding: 4px 0;">100382</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Company number</td><td style="padding: 4px 0;">01866557 (link to Companies House)</td></tr>

@@ -21,8 +21,9 @@ Every certificate exists in a combination of submission status, review status, a
 
 | Tag | Colour | CSS class | Used for |
 |---|---|---|---|
+| Complete | Green | `govuk-tag--green` | Task status — accepted certificates |
+| Submitted | Green | `govuk-tag--green` | Submission status — certificate submitted |
 | Met | Green | `govuk-tag--green` | Obligation status met |
-| Accepted | Green | `govuk-tag--green` | Review outcome accepted |
 | 100% | Green | `govuk-tag--green` | Obligations met percentage |
 | 75–99% | Yellow | `govuk-tag--yellow` | Obligations nearly met |
 | 1–74% | Orange | `govuk-tag--orange` | Significant obligation shortfall |
@@ -31,8 +32,8 @@ Every certificate exists in a combination of submission status, review status, a
 | Not met | Red | `govuk-tag--red` | Obligation status not met |
 | Not met · X% | Red | `govuk-tag--red` | Obligation status with percentage |
 | Cancelled | Red | `govuk-tag--red` | Review outcome cancelled |
-| Submitted | Blue | `govuk-tag--blue` | Submitted, pending review |
-| Not submitted | Blue | `govuk-tag--blue` | Pre-deadline, no submission |
+| Awaiting review | Grey | `govuk-tag--grey` | Task status — pending review |
+| Not submitted | Grey | `govuk-tag--grey` | Submission status — not yet submitted |
 | Resubmission | Purple | `govuk-tag--purple` | Resubmitted after cancellation |
 
 ## Conditional elements by screen
@@ -56,6 +57,7 @@ Every certificate exists in a combination of submission status, review status, a
 | Cancellation reason card | `reviewStatus = Cancelled` AND `cancelReason` exists |
 | Previous cancellation card | `resubmission = true` AND `previousCancellation` exists AND `reviewStatus = Pending` |
 | Declaration section | Not shown in monitoring state (not yet submitted) |
+| Task status row | Only shown for Pending (`Awaiting review`, grey) and Accepted (`Complete`, green) — hidden for monitoring and cancelled states |
 | Declaration signed by field | Only shown for submitted certificates |
 | Actioned by / Action date | Only shown after accept or cancel action |
 | Accept button | `reviewStatus = Pending` AND not monitoring |

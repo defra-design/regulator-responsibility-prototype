@@ -78,9 +78,8 @@ Obligation % colour thresholds: 100% green, 75–99% yellow, 1–74% orange, 0% 
 <div style="margin: 16px 0; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">SUMMARY</div>
 
 <table style="width: 100%; font-size: 13px; border-collapse: collapse;">
-<tr><td style="padding: 4px 0; width: 180px; color: #555; font-weight: bold;">Task status</td><td style="padding: 4px 0;">[Not submitted]</td></tr>
-<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Obligation status</td><td style="padding: 4px 0;">[Not met]</td></tr>
-<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Submission status</td><td style="padding: 4px 0;">Not submitted</td></tr>
+<tr><td style="padding: 4px 0; width: 180px; color: #555; font-weight: bold;">Obligation status</td><td style="padding: 4px 0;">[Not met]</td></tr>
+<tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Submission status</td><td style="padding: 4px 0;">[Not submitted]</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Type</td><td style="padding: 4px 0;">Direct producer</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Organisation ID</td><td style="padding: 4px 0;">400291</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Company number</td><td style="padding: 4px 0;">08123456 (link to Companies House)</td></tr>
