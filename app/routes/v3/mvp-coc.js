@@ -16,8 +16,20 @@ var dateUtils = require('../../utils/date-utils')
 var getObligationStatus = cocUtils.getObligationStatus
 var getMaterialBreakdown = cocUtils.getMaterialBreakdown
 var getObligationPercent = cocUtils.getObligationPercent
+var filterBySearch = cocUtils.filterBySearch
 var formatDisplayDate = dateUtils.formatDisplayDate
 var version = 'v3'
+
+// Demo simulation config — grouped for easy year-over-year updates
+var DEMO_CONFIG = {
+  keepNotSubmitted: 18,
+  submissionStartDate: new Date(2026, 11, 8),
+  submissionEndDate: new Date(2027, 0, 31),
+  metRatio: 0.8,
+  resubStartDate: new Date(2027, 0, 15),
+  resubEndDate: new Date(2027, 0, 31),
+  reviewers: ['Rachel Thompson', 'James Walker', 'Mark Anderson', 'Emily Chen', 'David Wilson']
+}
 
 var SESSION_KEYS = {
   SORT_BY: 'mvp-coc-sort-by',
@@ -84,6 +96,21 @@ function enrichCertificates (sessionOverrides) {
 }
 
 // ============================================
+// HELPER: Look up a certificate by orgId or redirect to list
+// ============================================
+
+function findCertOrRedirect (req, res) {
+  var orgId = req.query.orgId || req.body.orgId
+  var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+  var cert = allCerts.find(function (c) { return c.orgId === orgId })
+  if (!cert) {
+    res.redirect('/' + version + '/mvp/coc/certificates')
+    return null
+  }
+  return cert
+}
+
+// ============================================
 // ROUTE REGISTRATION
 // ============================================
 
@@ -103,14 +130,7 @@ function registerMvpCocRoutes (router) {
     // Get enriched certificates
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
 
-    // Apply search filter
-    if (searchTerm) {
-      var term = searchTerm.toLowerCase()
-      allCerts = allCerts.filter(function (cert) {
-        return cert.orgName.toLowerCase().indexOf(term) !== -1 ||
-               cert.orgId.toLowerCase().indexOf(term) !== -1
-      })
-    }
+    allCerts = filterBySearch(allCerts, searchTerm)
 
     // Split into tab arrays and apply default sort per tab
     var reviewData = allCerts.filter(function (cert) {
@@ -165,15 +185,9 @@ function registerMvpCocRoutes (router) {
   // GET /mvp/coc/certificate-details — Detail page
   // ------------------------------------------
   router.get('/mvp/coc/certificate-details', function (req, res) {
-    var orgId = req.query.orgId
     var activeTab = req.query[SESSION_KEYS.TAB] || 'review'
-
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var cert = allCerts.find(function (c) { return c.orgId === orgId })
-
-    if (!cert) {
-      return res.redirect('/' + version + '/mvp/coc/certificates')
-    }
+    var cert = findCertOrRedirect(req, res)
+    if (!cert) return
 
     var acceptSuccess = req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
     var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
@@ -200,18 +214,12 @@ function registerMvpCocRoutes (router) {
   // GET /mvp/coc/accept-certificate — Accept confirmation page
   // ------------------------------------------
   router.get('/mvp/coc/accept-certificate', function (req, res) {
-    var orgId = req.query.orgId
-
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var cert = allCerts.find(function (c) { return c.orgId === orgId })
-
-    if (!cert) {
-      return res.redirect('/' + version + '/mvp/coc/certificates')
-    }
+    var cert = findCertOrRedirect(req, res)
+    if (!cert) return
 
     res.render(version + '/mvp/coc/accept-certificate', {
       cert: cert,
-      orgId: orgId,
+      orgId: cert.orgId,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
       version: version
     })
@@ -250,18 +258,12 @@ function registerMvpCocRoutes (router) {
   // GET /mvp/coc/cancel-certificate — Cancel form page
   // ------------------------------------------
   router.get('/mvp/coc/cancel-certificate', function (req, res) {
-    var orgId = req.query.orgId
-
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var cert = allCerts.find(function (c) { return c.orgId === orgId })
-
-    if (!cert) {
-      return res.redirect('/' + version + '/mvp/coc/certificates')
-    }
+    var cert = findCertOrRedirect(req, res)
+    if (!cert) return
 
     res.render(version + '/mvp/coc/cancel-certificate', {
       cert: cert,
-      orgId: orgId,
+      orgId: cert.orgId,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
       version: version
     })
@@ -312,16 +314,13 @@ function registerMvpCocRoutes (router) {
       return a.orgId.localeCompare(b.orgId)
     })
 
-    var keepCount = 18
-    var toMove = notSubmitted.slice(keepCount)
+    var toMove = notSubmitted.slice(DEMO_CONFIG.keepNotSubmitted)
 
-    // Spread submission dates from 8 Dec 2026 to 31 Jan 2027
-    var startDate = new Date(2026, 11, 8)
-    var endDate = new Date(2027, 0, 31)
+    var startDate = DEMO_CONFIG.submissionStartDate
+    var endDate = DEMO_CONFIG.submissionEndDate
     var dateRange = endDate.getTime() - startDate.getTime()
 
-    // Early submissions = obligations met (~80%), late submissions = not met
-    var metCount = Math.round(toMove.length * 0.8)
+    var metCount = Math.round(toMove.length * DEMO_CONFIG.metRatio)
 
     var existingOverrides = req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}
     var newOverrides = {}
@@ -350,8 +349,8 @@ function registerMvpCocRoutes (router) {
              c.reviewStatus === 'Pending' &&
              c.obligationStatus !== 'met'
     })
-    var resubStartDate = new Date(2027, 0, 15)
-    var resubEndDate = new Date(2027, 0, 31)
+    var resubStartDate = DEMO_CONFIG.resubStartDate
+    var resubEndDate = DEMO_CONFIG.resubEndDate
     var resubRange = resubEndDate.getTime() - resubStartDate.getTime()
     originalReview.forEach(function (c, index) {
       var dateOffset = originalReview.length > 1
@@ -365,7 +364,7 @@ function registerMvpCocRoutes (router) {
     })
 
     // Move ~34 earliest "met" certs to completed (simulate active review)
-    var reviewers = ['Rachel Thompson', 'James Walker', 'Mark Anderson', 'Emily Chen', 'David Wilson']
+    var reviewers = DEMO_CONFIG.reviewers
     var originalMet = baseCerts.filter(function (c) {
       return c.submissionStatus !== 'Not submitted' &&
              c.submissionStatus !== 'Late' &&
@@ -406,17 +405,11 @@ function registerMvpCocRoutes (router) {
   // GET /mvp/coc/email-cancelled — Cancellation email preview
   // ------------------------------------------
   router.get('/mvp/coc/email-cancelled', function (req, res) {
-    var orgId = req.query.orgId
-
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var cert = allCerts.find(function (c) { return c.orgId === orgId })
-
-    if (!cert) {
-      return res.redirect('/' + version + '/mvp/coc/certificates')
-    }
+    var cert = findCertOrRedirect(req, res)
+    if (!cert) return
 
     // Get cancellation details from session override
-    var override = (req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})[orgId] || {}
+    var override = (req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})[cert.orgId] || {}
 
     res.render(version + '/mvp/coc/email-cancelled', {
       cert: cert,
@@ -430,14 +423,8 @@ function registerMvpCocRoutes (router) {
   // GET /mvp/coc/email-accepted — Acceptance email preview
   // ------------------------------------------
   router.get('/mvp/coc/email-accepted', function (req, res) {
-    var orgId = req.query.orgId
-
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var cert = allCerts.find(function (c) { return c.orgId === orgId })
-
-    if (!cert) {
-      return res.redirect('/' + version + '/mvp/coc/certificates')
-    }
+    var cert = findCertOrRedirect(req, res)
+    if (!cert) return
 
     res.render(version + '/mvp/coc/email-accepted', {
       cert: cert,
@@ -454,14 +441,7 @@ function registerMvpCocRoutes (router) {
     var searchTerm = (req.query.search || '').trim()
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
 
-    // Apply search filter (same as list page)
-    if (searchTerm) {
-      var term = searchTerm.toLowerCase()
-      allCerts = allCerts.filter(function (cert) {
-        return cert.orgName.toLowerCase().indexOf(term) !== -1 ||
-               cert.orgId.toLowerCase().indexOf(term) !== -1
-      })
-    }
+    allCerts = filterBySearch(allCerts, searchTerm)
 
     // Apply same tab filters as list page
     var filtered
@@ -498,7 +478,12 @@ function registerMvpCocRoutes (router) {
     // Build CSV rows matching the columns shown in each tab
     function csvEscape (val) {
       var str = (val === undefined || val === null) ? '' : String(val)
-      return str.indexOf(',') !== -1 ? '"' + str + '"' : str
+      // Prevent CSV formula injection by prefixing dangerous characters
+      if (/^[=+\-@\t\r]/.test(str)) {
+        str = "'" + str
+      }
+      // Always quote and escape internal double quotes
+      return '"' + str.replace(/"/g, '""') + '"'
     }
 
     var rows = [header]

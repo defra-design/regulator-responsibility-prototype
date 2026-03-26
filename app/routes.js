@@ -18,6 +18,20 @@ const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
 
+// Sanitise rendered markdown HTML to prevent XSS
+function sanitiseHtml (html) {
+  return html
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+    .replace(/<iframe\b[^>]*>.*?<\/iframe>/gi, '')
+    .replace(/<object\b[^>]*>.*?<\/object>/gi, '')
+    .replace(/<embed\b[^>]*>/gi, '')
+    .replace(/\bon\w+\s*=\s*["'][^"']*["']/gi, '')
+    .replace(/\bon\w+\s*=\s*\S+/gi, '')
+    .replace(/javascript\s*:/gi, 'nojavascript:')
+    .replace(/vbscript\s*:/gi, 'novbscript:')
+    .replace(/data\s*:\s*text\/html/gi, 'nodata:text/html')
+}
+
 // Configure marked to add id attributes to headings for anchor links
 const renderer = new marked.Renderer();
 renderer.heading = function ({ tokens, depth }) {
@@ -754,7 +768,7 @@ router.get('/docs/folder/:slug/:filename', function (req, res) {
     }
 
     const markdown = fs.readFileSync(docsPath, 'utf8');
-    const html = marked.parse(markdown);
+    const html = sanitiseHtml(marked.parse(markdown));
     const titleMatch = markdown.match(/^#\s+(.+)$/m);
     const title = titleMatch ? titleMatch[1] : filename.replace(/_/g, ' ').replace(/-/g, ' ');
 
@@ -806,7 +820,7 @@ router.get('/docs/:filename', function (req, res) {
     const markdown = fs.readFileSync(docsPath, 'utf8');
     
     // Convert markdown to HTML
-    const html = marked.parse(markdown);
+    const html = sanitiseHtml(marked.parse(markdown));
     
     // Extract title from first H1 or use filename
     const titleMatch = markdown.match(/^#\s+(.+)$/m);

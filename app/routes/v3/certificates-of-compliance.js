@@ -784,10 +784,10 @@ function registerCocRoutes (router) {
     delete req.session.data['selected-certificates']
     delete req.session.data['coc-assign-tab']
 
-    // Redirect back to the correct page and tab
+    // Redirect back to the correct page and tab (validate to prevent open redirect)
     var returnPath = req.body['coc-assign-return']
     var fromTab = req.body['coc-assign-tab']
-    if (returnPath) {
+    if (returnPath && /^\/[a-zA-Z0-9/_-]*(\?[a-zA-Z0-9=&_-]*)?$/.test(returnPath)) {
       res.redirect('/' + version + returnPath)
     } else if (fromTab) {
       res.redirect(baseRedirect + '?coc-tab=' + fromTab)

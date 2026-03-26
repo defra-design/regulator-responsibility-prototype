@@ -21,6 +21,17 @@ function stripQuery (url) {
   return (url || '').split('?')[0].replace(/\/$/, '') || '/'
 }
 
+function sanitiseString (str, maxLength) {
+  if (typeof str !== 'string') return ''
+  return str
+    .slice(0, maxLength || 1000)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;')
+}
+
 // GET comments for a page
 router.get('/', function (req, res) {
   var page = stripQuery(req.query.page)
@@ -32,11 +43,11 @@ router.get('/', function (req, res) {
 router.post('/', function (req, res) {
   var page = stripQuery(req.body.page)
   var comment = {
-    id: req.body.id || 'c_' + Date.now(),
-    author: req.body.author || 'Anonymous',
-    text: req.body.text || '',
-    xPercent: parseFloat(req.body.xPercent) || 0,
-    yPercent: parseFloat(req.body.yPercent) || 0,
+    id: 'c_' + Date.now(),
+    author: sanitiseString(req.body.author, 100) || 'Anonymous',
+    text: sanitiseString(req.body.text, 2000),
+    xPercent: Math.min(Math.max(parseFloat(req.body.xPercent) || 0, 0), 100),
+    yPercent: Math.min(Math.max(parseFloat(req.body.yPercent) || 0, 0), 100),
     createdAt: new Date().toISOString()
   }
 
