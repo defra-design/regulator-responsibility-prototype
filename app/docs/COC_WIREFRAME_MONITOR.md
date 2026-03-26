@@ -18,8 +18,12 @@ flowchart LR
 
 **Certificates and statements of compliance**
 
-<div style="background: #eee; padding: 8px 12px; margin: 12px 0;">
-Search: [ organisation name or ID ] &nbsp; [Search]
+<div style="margin: 16px 0;">
+<div style="font-size: 13px; font-weight: bold; margin-bottom: 4px;">Search by organisation name or ID</div>
+<div style="display: inline-flex; align-items: stretch;">
+<div style="border: 2px solid #333; padding: 6px 12px; min-width: 300px; background: #fff; font-size: 13px; color: #999;">Organisation name or ID</div>
+<div style="background: #333; color: #fff; padding: 6px 16px; font-size: 13px; font-weight: bold; border: 2px solid #333;">Search</div>
+</div>
 </div>
 
 <div style="margin: 12px 0; font-size: 13px;">
@@ -28,7 +32,7 @@ Search: [ organisation name or ID ] &nbsp; [Search]
 <span style="color: #666;">Completed (12)</span>
 </div>
 
-<div style="font-size: 13px; margin-bottom: 8px;">295 organisations have not yet submitted. &nbsp; [Export list (CSV)]</div>
+<div style="font-size: 13px; margin-bottom: 8px;">295 organisations have not yet submitted. &nbsp; <span style="background: #fff; color: #333; padding: 8px 20px; font-size: 14px; font-weight: bold; border: 2px solid #333;">Export list (CSV)</span></div>
 
 <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
 <tr style="border-bottom: 2px solid #333; text-align: left;">
@@ -44,23 +48,61 @@ Search: [ organisation name or ID ] &nbsp; [Search]
 <td style="padding: 6px 8px;">[0%]</td>
 </tr>
 <tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Thames Valley Recycling Ltd</u><br><span style="color: #888; font-size: 12px;">400134</span></td>
+<td style="padding: 6px 8px;">Direct producer</td>
+<td style="padding: 6px 8px;">[Not submitted]</td>
+<td style="padding: 6px 8px;">[0%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Pennine Packaging Group</u><br><span style="color: #888; font-size: 12px;">400387</span></td>
+<td style="padding: 6px 8px;">Compliance scheme</td>
+<td style="padding: 6px 8px;">[Not submitted]</td>
+<td style="padding: 6px 8px;">[12%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
 <td style="padding: 6px 8px;"><u>BritPack Holdings</u><br><span style="color: #888; font-size: 12px;">400558</span></td>
 <td style="padding: 6px 8px;">Compliance scheme</td>
 <td style="padding: 6px 8px;">[Not submitted]</td>
 <td style="padding: 6px 8px;">[42%]</td>
 </tr>
 <tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Caledonia Consumer Goods</u><br><span style="color: #888; font-size: 12px;">400463</span></td>
+<td style="padding: 6px 8px;">Direct producer</td>
+<td style="padding: 6px 8px;">[Not submitted]</td>
+<td style="padding: 6px 8px;">[55%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Northfield Compliance Services</u><br><span style="color: #888; font-size: 12px;">400621</span></td>
+<td style="padding: 6px 8px;">Compliance scheme</td>
+<td style="padding: 6px 8px;">[Not submitted]</td>
+<td style="padding: 6px 8px;">[68%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
 <td style="padding: 6px 8px;"><u>Meridian Packaging Co</u><br><span style="color: #888; font-size: 12px;">400712</span></td>
+<td style="padding: 6px 8px;">Direct producer</td>
+<td style="padding: 6px 8px;">[Not submitted]</td>
+<td style="padding: 6px 8px;">[76%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Harwich Port Logistics</u><br><span style="color: #888; font-size: 12px;">400805</span></td>
+<td style="padding: 6px 8px;">Direct producer</td>
+<td style="padding: 6px 8px;">[Not submitted]</td>
+<td style="padding: 6px 8px;">[84%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Summit Environmental Compliance</u><br><span style="color: #888; font-size: 12px;">400949</span></td>
+<td style="padding: 6px 8px;">Compliance scheme</td>
+<td style="padding: 6px 8px;">[Not submitted]</td>
+<td style="padding: 6px 8px;">[91%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Blackwood & Sons Distributors</u><br><span style="color: #888; font-size: 12px;">401082</span></td>
 <td style="padding: 6px 8px;">Direct producer</td>
 <td style="padding: 6px 8px;">[Not submitted]</td>
 <td style="padding: 6px 8px;">[100%]</td>
 </tr>
 <tr><td colspan="4" style="padding: 6px 8px; color: #888; font-size: 12px;">Sorted by obligations met %, lowest first</td></tr>
 </table>
-
-<div style="font-size: 12px; color: #888; margin-top: 8px;">
-Obligation % colour thresholds: 100% green, 75–99% yellow, 1–74% orange, 0% red
-</div>
 
 </div>
 </div>
@@ -72,8 +114,6 @@ Obligation % colour thresholds: 100% green, 75–99% yellow, 1–74% orange, 0% 
 <div style="color: #666; font-size: 13px;">Certificate of compliance 2026</div>
 
 **Green Waste Solutions**
-
-<div style="font-size: 13px; color: #888; margin-bottom: 8px;">Read-only view — no actions available until the organisation submits.</div>
 
 <div style="margin: 16px 0; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">SUMMARY</div>
 
@@ -88,10 +128,6 @@ Obligation % colour thresholds: 100% green, 75–99% yellow, 1–74% orange, 0% 
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Phone number</td><td style="padding: 4px 0;">020 7946 0958</td></tr>
 <tr><td style="padding: 4px 0; color: #555; font-weight: bold;">Registration file</td><td style="padding: 4px 0;">registration_file.csv (link)</td></tr>
 </table>
-
-<div style="font-size: 12px; color: #888; margin-top: 8px;">
-Not shown: Declaration section (no submission), Declaration signed by, Accept/Cancel buttons, Actioned by/date
-</div>
 
 <div style="margin: 16px 0; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px;">MATERIAL OBLIGATIONS (progress towards compliance)</div>
 
@@ -125,10 +161,6 @@ Not shown: Declaration section (no submission), Declaration signed by, Accept/Ca
 <td style="padding: 4px 8px; font-weight: bold;">[Not met]</td>
 </tr>
 </table>
-
-<div style="font-size: 13px; margin-top: 12px;">
-<strong>No action buttons.</strong> Regulator can only monitor progress and use contact details to chase the organisation.
-</div>
 
 </div>
 </div>

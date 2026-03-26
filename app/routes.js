@@ -776,7 +776,8 @@ router.get('/docs/folder/:slug/:filename', function (req, res) {
       title: title,
       content: html,
       backLink: '/docs/folder/' + folder.slug,
-      backLinkText: folder.title
+      backLinkText: folder.title,
+      isWireframe: matchingFile.startsWith('COC_WIREFRAME')
     });
   } catch (err) {
     console.error('Error rendering documentation:', err);
@@ -829,7 +830,8 @@ router.get('/docs/:filename', function (req, res) {
     // Render template
     res.render('docs', {
       title: title,
-      content: html
+      content: html,
+      isWireframe: filename.startsWith('COC_WIREFRAME')
     });
   } catch (err) {
     console.error('Error rendering documentation:', err);

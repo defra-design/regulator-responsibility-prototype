@@ -22,8 +22,12 @@ flowchart LR
 The submission deadline of 31 January 2027 has passed.
 </div>
 
-<div style="background: #eee; padding: 8px 12px; margin: 12px 0;">
-Search: [ organisation name or ID ] &nbsp; [Search]
+<div style="margin: 16px 0;">
+<div style="font-size: 13px; font-weight: bold; margin-bottom: 4px;">Search by organisation name or ID</div>
+<div style="display: inline-flex; align-items: stretch;">
+<div style="border: 2px solid #333; padding: 6px 12px; min-width: 300px; background: #fff; font-size: 13px; color: #999;">Organisation name or ID</div>
+<div style="background: #333; color: #fff; padding: 6px 16px; font-size: 13px; font-weight: bold; border: 2px solid #333;">Search</div>
+</div>
 </div>
 
 <div style="margin: 12px 0; font-size: 13px;">
@@ -32,7 +36,7 @@ Search: [ organisation name or ID ] &nbsp; [Search]
 <span style="color: #666;">Completed (47)</span>
 </div>
 
-<div style="font-size: 13px; margin-bottom: 8px;">237 organisations have not submitted. &nbsp; <span style="border: 2px solid #333; padding: 2px 8px; font-weight: bold;">Export list (CSV)</span></div>
+<div style="font-size: 13px; margin-bottom: 8px;">237 organisations have not submitted. &nbsp; <span style="background: #fff; color: #333; padding: 8px 20px; font-size: 14px; font-weight: bold; border: 2px solid #333;">Export list (CSV)</span></div>
 
 <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
 <tr style="border-bottom: 2px solid #333; text-align: left;">
@@ -42,16 +46,64 @@ Search: [ organisation name or ID ] &nbsp; [Search]
 <th style="padding: 6px 8px;">Obligations met</th>
 </tr>
 <tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Northfield Packaging Ltd</u><br><span style="color: #888; font-size: 12px;">400112</span></td>
+<td style="padding: 6px 8px;">Direct producer</td>
+<td style="padding: 6px 8px;">[Late]</td>
+<td style="padding: 6px 8px;">[0%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
 <td style="padding: 6px 8px;"><u>Green Waste Solutions</u><br><span style="color: #888; font-size: 12px;">400291</span></td>
 <td style="padding: 6px 8px;">Direct producer</td>
 <td style="padding: 6px 8px;">[Late]</td>
 <td style="padding: 6px 8px;">[0%]</td>
 </tr>
 <tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Thames Valley Drinks Group</u><br><span style="color: #888; font-size: 12px;">400347</span></td>
+<td style="padding: 6px 8px;">Direct producer</td>
+<td style="padding: 6px 8px;">[Late]</td>
+<td style="padding: 6px 8px;">[8%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Caledonian Compliance Services</u><br><span style="color: #888; font-size: 12px;">400415</span></td>
+<td style="padding: 6px 8px;">Compliance scheme</td>
+<td style="padding: 6px 8px;">[Late]</td>
+<td style="padding: 6px 8px;">[15%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
 <td style="padding: 6px 8px;"><u>BritPack Holdings</u><br><span style="color: #888; font-size: 12px;">400558</span></td>
 <td style="padding: 6px 8px;">Compliance scheme</td>
 <td style="padding: 6px 8px;">[Late]</td>
-<td style="padding: 6px 8px;">[42%]</td>
+<td style="padding: 6px 8px;">[22%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Pennine Foods International</u><br><span style="color: #888; font-size: 12px;">400623</span></td>
+<td style="padding: 6px 8px;">Direct producer</td>
+<td style="padding: 6px 8px;">[Late]</td>
+<td style="padding: 6px 8px;">[31%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Clearway Environmental Compliance</u><br><span style="color: #888; font-size: 12px;">400709</span></td>
+<td style="padding: 6px 8px;">Compliance scheme</td>
+<td style="padding: 6px 8px;">[Late]</td>
+<td style="padding: 6px 8px;">[45%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Hargreaves Consumer Products</u><br><span style="color: #888; font-size: 12px;">400834</span></td>
+<td style="padding: 6px 8px;">Direct producer</td>
+<td style="padding: 6px 8px;">[Late]</td>
+<td style="padding: 6px 8px;">[52%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Summit Recycling Partners</u><br><span style="color: #888; font-size: 12px;">400916</span></td>
+<td style="padding: 6px 8px;">Compliance scheme</td>
+<td style="padding: 6px 8px;">[Late]</td>
+<td style="padding: 6px 8px;">[63%]</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 8px;"><u>Whitworth Retail Group</u><br><span style="color: #888; font-size: 12px;">401052</span></td>
+<td style="padding: 6px 8px;">Direct producer</td>
+<td style="padding: 6px 8px;">[Late]</td>
+<td style="padding: 6px 8px;">[74%]</td>
 </tr>
 <tr><td colspan="4" style="padding: 6px 8px; color: #888; font-size: 12px;">Sorted by obligations met %, lowest first</td></tr>
 </table>
