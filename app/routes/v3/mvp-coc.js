@@ -130,7 +130,8 @@ function registerMvpCocRoutes (router) {
     // Get enriched certificates
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
 
-    allCerts = filterBySearch(allCerts, searchTerm)
+    // Search results shown in search panel (across all tabs), not used to filter tabs
+    var searchResults = searchTerm ? filterBySearch(allCerts, searchTerm) : []
 
     // Split into tab arrays and apply default sort per tab
     var submittedData = allCerts.filter(function (cert) {
@@ -176,6 +177,31 @@ function registerMvpCocRoutes (router) {
       tabData = submittedData
     }
 
+    // Enrich search results with a display-friendly submission status
+    searchResults = searchResults.map(function (cert) {
+      var statusLabel, statusClass
+      if (cert.reviewStatus === 'Cancelled') {
+        statusLabel = 'Cancelled'
+        statusClass = 'govuk-tag--red'
+      } else if (cert.reviewStatus === 'Accepted') {
+        statusLabel = 'Accepted'
+        statusClass = 'govuk-tag--blue'
+      } else if (cert.submissionStatus === 'Not submitted') {
+        statusLabel = 'Not submitted'
+        statusClass = 'govuk-tag--grey'
+      } else if (cert.submissionStatus === 'Late') {
+        statusLabel = 'Late'
+        statusClass = 'govuk-tag--orange'
+      } else {
+        statusLabel = 'Submitted'
+        statusClass = 'govuk-tag--green'
+      }
+      return Object.assign({}, cert, {
+        displayStatus: statusLabel,
+        displayStatusClass: statusClass
+      })
+    })
+
     res.render(version + '/mvp/coc/certificates', {
       tabData: tabData,
       activeTab: activeTab,
@@ -185,6 +211,7 @@ function registerMvpCocRoutes (router) {
       cancelledCount: cancelledData.length,
       totalItems: tabData.length,
       searchTerm: searchTerm,
+      searchResults: searchResults,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
       version: version
     })
