@@ -68,22 +68,28 @@
         <h2 class="govuk-tabs__title">Contents</h2>
 
         <ul class="govuk-tabs__list">
-          <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'review' }}">
-            <a class="govuk-tabs__tab" href="?mvp-coc-tab=review" id="tab-review">
+          <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'submitted' }}">
+            <a class="govuk-tabs__tab" href="?mvp-coc-tab=submitted" id="tab-submitted">
               Submitted
-              {{ mojNotificationBadge({ text: reviewCount }) }}
+              {{ mojNotificationBadge({ text: submittedCount }) }}
             </a>
           </li>
-          <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'in-progress' }}">
-            <a class="govuk-tabs__tab" href="?mvp-coc-tab=in-progress" id="tab-in-progress">
+          <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'not-submitted' }}">
+            <a class="govuk-tabs__tab" href="?mvp-coc-tab=not-submitted" id="tab-not-submitted">
               Not submitted
-              {{ mojNotificationBadge({ text: inProgressCount }) }}
+              {{ mojNotificationBadge({ text: notSubmittedCount }) }}
             </a>
           </li>
-          <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'completed' }}">
-            <a class="govuk-tabs__tab" href="?mvp-coc-tab=completed" id="tab-completed">
-              Completed
-              {{ mojNotificationBadge({ text: completedCount }) }}
+          <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'accepted' }}">
+            <a class="govuk-tabs__tab" href="?mvp-coc-tab=accepted" id="tab-accepted">
+              Accepted
+              {{ mojNotificationBadge({ text: acceptedCount }) }}
+            </a>
+          </li>
+          <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
+            <a class="govuk-tabs__tab" href="?mvp-coc-tab=cancelled" id="tab-cancelled">
+              Cancelled
+              {{ mojNotificationBadge({ text: cancelledCount }) }}
             </a>
           </li>
         </ul>
@@ -94,20 +100,25 @@
         <div class="govuk-tabs__panel" id="{{ activeTab }}">
 
           {# Dynamic heading and summary #}
-          {% if activeTab == 'review' %}
+          {% if activeTab == 'submitted' %}
             <h2 class="govuk-heading-m">Submitted</h2>
             <p class="govuk-body govuk-!-margin-bottom-4">
               {{ totalItems }} submission{{ "s" if totalItems != 1 }} to review.
             </p>
-          {% elif activeTab == 'in-progress' %}
+          {% elif activeTab == 'not-submitted' %}
             <h2 class="govuk-heading-m">Not submitted</h2>
             <p class="govuk-body govuk-!-margin-bottom-4">
               {{ totalItems }} organisation{{ "s" if totalItems != 1 }} have not yet submitted.
             </p>
-          {% elif activeTab == 'completed' %}
-            <h2 class="govuk-heading-m">Completed</h2>
+          {% elif activeTab == 'accepted' %}
+            <h2 class="govuk-heading-m">Accepted</h2>
             <p class="govuk-body govuk-!-margin-bottom-4">
-              {{ totalItems }} submission{{ "s" if totalItems != 1 }} reviewed.
+              {{ totalItems }} submission{{ "s" if totalItems != 1 }} accepted.
+            </p>
+          {% elif activeTab == 'cancelled' %}
+            <h2 class="govuk-heading-m">Cancelled</h2>
+            <p class="govuk-body govuk-!-margin-bottom-4">
+              {{ totalItems }} submission{{ "s" if totalItems != 1 }} cancelled.
             </p>
           {% endif %}
 
@@ -123,9 +134,10 @@
 
             <table class="govuk-table v3-compact-table" data-module="moj-sortable-table">
               <caption class="govuk-table__caption govuk-visually-hidden">
-                {% if activeTab == 'review' %}Submitted
-                {% elif activeTab == 'in-progress' %}Organisations to monitor
-                {% elif activeTab == 'completed' %}Completed submissions
+                {% if activeTab == 'submitted' %}Submitted
+                {% elif activeTab == 'not-submitted' %}Organisations to monitor
+                {% elif activeTab == 'accepted' %}Accepted submissions
+                {% elif activeTab == 'cancelled' %}Cancelled submissions
                 {% endif %}
               </caption>
               <thead class="govuk-table__head">
@@ -133,15 +145,14 @@
                   <th class="govuk-table__header" scope="col" aria-sort="none">Organisation</th>
                   <th class="govuk-table__header" scope="col" aria-sort="none">Type</th>
 
-                  {% if activeTab == 'review' %}
+                  {% if activeTab == 'submitted' %}
                     <th class="govuk-table__header" scope="col" aria-sort="none" data-type="numeric">Obligation</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Submission date</th>
-                  {% elif activeTab == 'in-progress' %}
+                  {% elif activeTab == 'not-submitted' %}
                     <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none" data-type="numeric">Obligations met</th>
-                  {% elif activeTab == 'completed' %}
+                  {% elif activeTab == 'accepted' or activeTab == 'cancelled' %}
                     <th class="govuk-table__header" scope="col" aria-sort="none" data-type="numeric">Obligation</th>
-                    <th class="govuk-table__header" scope="col" aria-sort="none">Outcome</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Submission date</th>
                   {% endif %}
                 </tr>
@@ -162,7 +173,7 @@
                     {# Type cell #}
                     <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
 
-                    {% if activeTab == 'review' %}
+                    {% if activeTab == 'submitted' or activeTab == 'accepted' or activeTab == 'cancelled' %}
                       {# Obligation cell #}
                       <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">
                         {% if cert.obligationStatus == 'met' %}
@@ -175,7 +186,7 @@
                       {# Submission date cell #}
                       <td class="govuk-table__cell">{{ cert.submissionDate | displayDate or '\u2014' }}</td>
 
-                    {% elif activeTab == 'in-progress' %}
+                    {% elif activeTab == 'not-submitted' %}
                       {# Status cell #}
                       <td class="govuk-table__cell">
                         {% if cert.submissionStatus == 'Late' %}
@@ -197,28 +208,6 @@
                           {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
                         {% endif %}
                       </td>
-
-                    {% elif activeTab == 'completed' %}
-                      {# Obligation cell #}
-                      <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">
-                        {% if cert.obligationStatus == 'met' %}
-                          {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                        {% else %}
-                          {{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                        {% endif %}
-                      </td>
-
-                      {# Outcome cell #}
-                      <td class="govuk-table__cell">
-                        {% if cert.reviewStatus == 'Accepted' %}
-                          {{ govukTag({ text: "Accepted", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                        {% elif cert.reviewStatus == 'Cancelled' %}
-                          {{ govukTag({ text: "Cancelled", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                        {% endif %}
-                      </td>
-
-                      {# Submission date cell #}
-                      <td class="govuk-table__cell">{{ cert.submissionDate | displayDate or '\u2014' }}</td>
                     {% endif %}
 
                   </tr>
@@ -232,12 +221,14 @@
             <p class="govuk-body">
               {% if searchTerm %}
                 No certificates or statements match your search.
-              {% elif activeTab == 'review' %}
+              {% elif activeTab == 'submitted' %}
                 No submissions to review.
-              {% elif activeTab == 'in-progress' %}
+              {% elif activeTab == 'not-submitted' %}
                 No organisations to monitor.
-              {% elif activeTab == 'completed' %}
-                No completed submissions.
+              {% elif activeTab == 'accepted' %}
+                No accepted submissions.
+              {% elif activeTab == 'cancelled' %}
+                No cancelled submissions.
               {% endif %}
             </p>
 

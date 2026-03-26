@@ -120,7 +120,7 @@ function registerMvpCocRoutes (router) {
   // GET /mvp/coc/certificates — List page
   // ------------------------------------------
   router.get('/mvp/coc/certificates', function (req, res) {
-    var activeTab = req.query[SESSION_KEYS.TAB] || 'review'
+    var activeTab = req.query[SESSION_KEYS.TAB] || 'submitted'
     var searchTerm = (req.query[SESSION_KEYS.SEARCH] || '').trim()
 
     // Clean up session keys (Prototype Kit auto-stores query params)
@@ -133,7 +133,7 @@ function registerMvpCocRoutes (router) {
     allCerts = filterBySearch(allCerts, searchTerm)
 
     // Split into tab arrays and apply default sort per tab
-    var reviewData = allCerts.filter(function (cert) {
+    var submittedData = allCerts.filter(function (cert) {
       return cert.submissionStatus !== 'Not submitted' &&
              cert.submissionStatus !== 'Late' &&
              cert.reviewStatus === 'Pending'
@@ -142,7 +142,7 @@ function registerMvpCocRoutes (router) {
       return new Date(a.submissionDate) - new Date(b.submissionDate)
     })
 
-    var inProgressData = allCerts.filter(function (cert) {
+    var notSubmittedData = allCerts.filter(function (cert) {
       return cert.submissionStatus === 'Not submitted' ||
              cert.submissionStatus === 'Late'
     }).sort(function (a, b) {
@@ -150,9 +150,15 @@ function registerMvpCocRoutes (router) {
       return (a.obligationPercent || 0) - (b.obligationPercent || 0)
     })
 
-    var completedData = allCerts.filter(function (cert) {
-      return cert.reviewStatus === 'Accepted' ||
-             cert.reviewStatus === 'Cancelled'
+    var acceptedData = allCerts.filter(function (cert) {
+      return cert.reviewStatus === 'Accepted'
+    }).sort(function (a, b) {
+      // Most recent submission date first
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
+    })
+
+    var cancelledData = allCerts.filter(function (cert) {
+      return cert.reviewStatus === 'Cancelled'
     }).sort(function (a, b) {
       // Most recent submission date first
       return new Date(b.submissionDate) - new Date(a.submissionDate)
@@ -160,20 +166,23 @@ function registerMvpCocRoutes (router) {
 
     // Select data for active tab
     var tabData
-    if (activeTab === 'in-progress') {
-      tabData = inProgressData
-    } else if (activeTab === 'completed') {
-      tabData = completedData
+    if (activeTab === 'not-submitted') {
+      tabData = notSubmittedData
+    } else if (activeTab === 'accepted') {
+      tabData = acceptedData
+    } else if (activeTab === 'cancelled') {
+      tabData = cancelledData
     } else {
-      tabData = reviewData
+      tabData = submittedData
     }
 
     res.render(version + '/mvp/coc/certificates', {
       tabData: tabData,
       activeTab: activeTab,
-      reviewCount: reviewData.length,
-      inProgressCount: inProgressData.length,
-      completedCount: completedData.length,
+      submittedCount: submittedData.length,
+      notSubmittedCount: notSubmittedData.length,
+      acceptedCount: acceptedData.length,
+      cancelledCount: cancelledData.length,
       totalItems: tabData.length,
       searchTerm: searchTerm,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
@@ -185,7 +194,7 @@ function registerMvpCocRoutes (router) {
   // GET /mvp/coc/certificate-details — Detail page
   // ------------------------------------------
   router.get('/mvp/coc/certificate-details', function (req, res) {
-    var activeTab = req.query[SESSION_KEYS.TAB] || 'review'
+    var activeTab = req.query[SESSION_KEYS.TAB] || 'submitted'
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
 
@@ -437,7 +446,7 @@ function registerMvpCocRoutes (router) {
   // GET /mvp/coc/export-list — CSV export matching active tab view
   // ------------------------------------------
   router.get('/mvp/coc/export-list', function (req, res) {
-    var tab = req.query.tab || 'review'
+    var tab = req.query.tab || 'submitted'
     var searchTerm = (req.query.search || '').trim()
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
 
@@ -447,7 +456,7 @@ function registerMvpCocRoutes (router) {
     var filtered
     var filename
     var header
-    if (tab === 'review') {
+    if (tab === 'submitted') {
       filtered = allCerts.filter(function (cert) {
         return cert.submissionStatus !== 'Not submitted' &&
                cert.submissionStatus !== 'Late' &&
@@ -457,7 +466,7 @@ function registerMvpCocRoutes (router) {
       })
       filename = 'submitted-coc-2026.csv'
       header = 'Organisation name,Organisation ID,Type,Obligation,Submission date'
-    } else if (tab === 'in-progress') {
+    } else if (tab === 'not-submitted') {
       filtered = allCerts.filter(function (cert) {
         return cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
       }).sort(function (a, b) {
@@ -465,14 +474,22 @@ function registerMvpCocRoutes (router) {
       })
       filename = 'not-submitted-coc-2026.csv'
       header = 'Organisation name,Organisation ID,Type,Status,Obligations met (%)'
-    } else {
+    } else if (tab === 'accepted') {
       filtered = allCerts.filter(function (cert) {
-        return cert.reviewStatus === 'Accepted' || cert.reviewStatus === 'Cancelled'
+        return cert.reviewStatus === 'Accepted'
       }).sort(function (a, b) {
         return new Date(b.submissionDate) - new Date(a.submissionDate)
       })
-      filename = 'completed-coc-2026.csv'
-      header = 'Organisation name,Organisation ID,Type,Obligation,Outcome,Submission date'
+      filename = 'accepted-coc-2026.csv'
+      header = 'Organisation name,Organisation ID,Type,Obligation,Submission date'
+    } else {
+      filtered = allCerts.filter(function (cert) {
+        return cert.reviewStatus === 'Cancelled'
+      }).sort(function (a, b) {
+        return new Date(b.submissionDate) - new Date(a.submissionDate)
+      })
+      filename = 'cancelled-coc-2026.csv'
+      header = 'Organisation name,Organisation ID,Type,Obligation,Submission date'
     }
 
     // Build CSV rows matching the columns shown in each tab
@@ -491,21 +508,16 @@ function registerMvpCocRoutes (router) {
       var obligationLabel = cert.obligationStatus === 'met' ? 'Met' : 'Not met · ' + cert.obligationPercent + '%'
       var dateLabel = formatDisplayDate(cert.submissionDate) || ''
 
-      if (tab === 'review') {
+      if (tab === 'submitted' || tab === 'accepted' || tab === 'cancelled') {
         rows.push([
           csvEscape(cert.orgName), cert.orgId, csvEscape(cert.typeLabel),
           obligationLabel, dateLabel
         ].join(','))
-      } else if (tab === 'in-progress') {
+      } else if (tab === 'not-submitted') {
         var statusLabel = cert.submissionStatus === 'Late' ? 'Late' : 'Not submitted'
         rows.push([
           csvEscape(cert.orgName), cert.orgId, csvEscape(cert.typeLabel),
           statusLabel, cert.obligationPercent + '%'
-        ].join(','))
-      } else {
-        rows.push([
-          csvEscape(cert.orgName), cert.orgId, csvEscape(cert.typeLabel),
-          obligationLabel, cert.reviewStatus, dateLabel
         ].join(','))
       }
     })
