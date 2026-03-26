@@ -1,4 +1,5 @@
 {% extends "layouts/" + version + ".njk" %}
+{% from version + "/mvp/coc/includes/email-preview.njk" import emailPreview %}
 
 {% block pageTitle %}
   Email: nearly met obligations close to deadline – GOV.UK
@@ -13,63 +14,32 @@
 
 {% block content %}
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
+  {% call emailPreview({ to: "[approved person email]", subject: "You are close to meeting your obligations — act before the deadline" }) %}
 
-      <div class="v3-email-preview">
+    <p class="govuk-body">Dear [approved person name],</p>
 
-        {# GOV.UK crown header #}
-        <div class="v3-email-preview__header">
-          <span class="v3-email-preview__govuk-logo">GOV.UK</span>
-        </div>
+    <p class="govuk-body">Our records show that <strong>[organisation name]</strong> ([organisation ID]) is close to meeting its recycling obligations for the <strong>[compliance year]</strong> compliance year, but has not yet fully met them.</p>
 
-        {# Blue bar #}
-        <div class="v3-email-preview__bar"></div>
+    <h2 class="govuk-heading-s">Your remaining obligations</h2>
+    <p class="govuk-body">You still need to acquire PRNs or PERNs for the following materials:</p>
 
-        {# Email meta #}
-        <div class="v3-email-preview__meta">
-          <p><strong>From:</strong> Extended Producer Responsibility for Packaging (pEPR) &lt;noreply@notifications.service.gov.uk&gt;</p>
-          <p><strong>To:</strong> [approved person email]</p>
-          <p><strong>Subject:</strong> You are close to meeting your obligations — act before the deadline</p>
-        </div>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>[Material] — [X] tonnes remaining</li>
+      <li>[Material] — [X] tonnes remaining</li>
+    </ul>
 
-        {# Email body #}
-        <div class="v3-email-preview__body">
+    <hr>
 
-          <p class="govuk-body">Dear [approved person name],</p>
+    <h2 class="govuk-heading-s">What you need to do</h2>
 
-          <p class="govuk-body">Our records show that <strong>[organisation name]</strong> ([organisation ID]) is close to meeting its recycling obligations for the <strong>[compliance year]</strong> compliance year, but has not yet fully met them.</p>
+    <p class="govuk-body">Purchase the remaining PRNs and PERNs to meet your obligations in full. Once met, submit your certificate of compliance.</p>
 
-          <h2 class="govuk-heading-s">Your remaining obligations</h2>
-          <p class="govuk-body">You still need to acquire PRNs or PERNs for the following materials:</p>
+    <p class="govuk-body">The deadline is <strong>31 January [compliance year + 1]</strong>. If you do not meet your obligations by this date, your certificate of compliance will need to declare that obligations have not been met.</p>
 
-          <ul class="govuk-list govuk-list--bullet">
-            <li>[Material] — [X] tonnes remaining</li>
-            <li>[Material] — [X] tonnes remaining</li>
-          </ul>
+    <p class="govuk-body">Sign in to the pEPR service:</p>
+    <p class="govuk-body"><a href="#" class="govuk-link">https://packaging-extended-producer-responsibility.service.gov.uk</a></p>
 
-          <hr>
+    <p class="govuk-body">If you have any questions, contact your regulator.</p>
 
-          <h2 class="govuk-heading-s">What you need to do</h2>
-
-          <p class="govuk-body">Purchase the remaining PRNs and PERNs to meet your obligations in full. Once met, submit your certificate of compliance.</p>
-
-          <p class="govuk-body">The deadline is <strong>31 January [compliance year + 1]</strong>. If you do not meet your obligations by this date, your certificate of compliance will need to declare that obligations have not been met.</p>
-
-          <p class="govuk-body">Sign in to the pEPR service:</p>
-          <p class="govuk-body"><a href="#" class="govuk-link">https://packaging-extended-producer-responsibility.service.gov.uk</a></p>
-
-          <p class="govuk-body">If you have any questions, contact your regulator.</p>
-
-        </div>
-
-        {# Footer #}
-        <div class="v3-email-preview__footer">
-          <p class="govuk-body-s govuk-!-margin-bottom-0">Sent by GOV.UK Notify on behalf of the Environment Agency</p>
-        </div>
-
-      </div>
-
-    </div>
-  </div>
+  {% endcall %}
 {% endblock %}

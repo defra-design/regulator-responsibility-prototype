@@ -174,6 +174,26 @@ function needsAttention (aggregatedPercent, referenceDate, obligationYear) {
 }
 
 // ============================================
+// SEARCH FILTER
+// ============================================
+
+/**
+ * Filter certificates by search term (matches orgName or orgId).
+ *
+ * @param {Array} certs - Array of certificate objects
+ * @param {string} searchTerm - Search string (case-insensitive)
+ * @returns {Array} Filtered certificates
+ */
+function filterBySearch (certs, searchTerm) {
+  if (!searchTerm) return certs
+  var term = searchTerm.toLowerCase()
+  return certs.filter(function (cert) {
+    return cert.orgName.toLowerCase().indexOf(term) !== -1 ||
+           cert.orgId.toLowerCase().indexOf(term) !== -1
+  })
+}
+
+// ============================================
 // EXPORTS
 // ============================================
 
@@ -182,5 +202,6 @@ module.exports = {
   isAutoAcceptCandidate,
   getMaterialBreakdown,
   getObligationPercent,
-  needsAttention
+  needsAttention,
+  filterBySearch
 }

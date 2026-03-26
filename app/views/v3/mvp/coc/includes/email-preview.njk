@@ -1,0 +1,38 @@
+{# Email preview wrapper macro
+   Usage:
+   {% call emailPreview({ to: "email@example.com", subject: "Subject line" }) %}
+     <p class="govuk-body">Email body content here</p>
+   {% endcall %}
+#}
+
+{% macro emailPreview(params) %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="v3-email-preview">
+
+      <div class="v3-email-preview__header">
+        <span class="v3-email-preview__govuk-logo">GOV.UK</span>
+      </div>
+
+      <div class="v3-email-preview__bar"></div>
+
+      <div class="v3-email-preview__meta">
+        <p><strong>From:</strong> Extended Producer Responsibility for Packaging (pEPR) &lt;noreply@notifications.service.gov.uk&gt;</p>
+        <p><strong>To:</strong> {{ params.to }}</p>
+        <p><strong>Subject:</strong> {{ params.subject }}</p>
+      </div>
+
+      <div class="v3-email-preview__body">
+        {{ caller() }}
+      </div>
+
+      <div class="v3-email-preview__footer">
+        <p class="govuk-body-s govuk-!-margin-bottom-0">Sent by GOV.UK Notify on behalf of the Environment Agency</p>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+{% endmacro %}

@@ -13,12 +13,7 @@
 
 {% block content %}
 
-  {# ============================================
-     Document type: Certificate (producers) or
-     Statement (compliance schemes)
-     ============================================ #}
-  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
-  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+  {% include version + "/mvp/coc/includes/doc-type-vars.njk" %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
@@ -173,7 +168,7 @@
 
       {# Declaration section — only for submitted certs #}
       {% if not isMonitoring %}
-        <div class="govuk-!-padding-4 govuk-!-margin-top-2 govuk-!-margin-bottom-7" style="background-color: #f3f2f1; border: 1px solid #b1b4b6;">
+        <div class="v3-declaration-box govuk-!-padding-4 govuk-!-margin-top-2 govuk-!-margin-bottom-7">
           <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
 
           {% if obligationStatus == 'met' %}

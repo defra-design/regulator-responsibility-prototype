@@ -12,7 +12,7 @@
 {% endblock %}
 
 {% block content %}
-  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+  {% include version + "/mvp/coc/includes/doc-type-vars.njk" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <form method="post" action="accept-certificate">
