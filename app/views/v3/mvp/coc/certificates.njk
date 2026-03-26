@@ -145,15 +145,12 @@
                   <th class="govuk-table__header" scope="col" aria-sort="none">Organisation</th>
                   <th class="govuk-table__header" scope="col" aria-sort="none">Type</th>
 
-                  {% if activeTab == 'submitted' %}
+                  {% if activeTab == 'submitted' or activeTab == 'accepted' or activeTab == 'cancelled' %}
                     <th class="govuk-table__header" scope="col" aria-sort="none" data-type="numeric">Obligation</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Submission date</th>
                   {% elif activeTab == 'not-submitted' %}
                     <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
                     <th class="govuk-table__header" scope="col" aria-sort="none" data-type="numeric">Obligations met</th>
-                  {% elif activeTab == 'accepted' or activeTab == 'cancelled' %}
-                    <th class="govuk-table__header" scope="col" aria-sort="none" data-type="numeric">Obligation</th>
-                    <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Submission date</th>
                   {% endif %}
                 </tr>
               </thead>

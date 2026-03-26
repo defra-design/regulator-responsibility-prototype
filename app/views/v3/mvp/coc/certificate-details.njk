@@ -13,7 +13,8 @@
 
 {% block content %}
 
-  {% include version + "/mvp/coc/includes/doc-type-vars.njk" %}
+  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
@@ -116,6 +117,9 @@
       {% set submissionStatusHtml %}
         {% if isMonitoring %}
           {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey" }) }}
+        {% elif cert.reviewStatus == 'Cancelled' %}
+          {{ govukTag({ text: "Cancelled", classes: "govuk-tag--red" }) }}
+            <span class="govuk-!-display-block govuk-!-margin-top-1">(Submitted {{ cert.submissionDate | displayDate }})</span>
         {% else %}
           {{ govukTag({ text: "Submitted", classes: "govuk-tag--green" }) }}
             <span class="govuk-!-display-block govuk-!-margin-top-1">{{ cert.submissionDate | displayDate }}</span>

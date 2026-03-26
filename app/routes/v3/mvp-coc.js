@@ -211,8 +211,8 @@ function registerMvpCocRoutes (router) {
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
       activeTab: activeTab,
-      acceptSuccess: acceptSuccess === orgId,
-      cancelSuccess: cancelSuccess === orgId,
+      acceptSuccess: acceptSuccess === cert.orgId,
+      cancelSuccess: cancelSuccess === cert.orgId,
       isMonitoring: isMonitoring,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
       version: version

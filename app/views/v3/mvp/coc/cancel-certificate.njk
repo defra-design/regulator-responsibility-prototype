@@ -12,7 +12,8 @@
 {% endblock %}
 
 {% block content %}
-  {% include version + "/mvp/coc/includes/doc-type-vars.njk" %}
+  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">Cancel submission for {{ cert.orgName }}</h1>

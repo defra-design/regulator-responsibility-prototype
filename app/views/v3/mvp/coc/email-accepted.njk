@@ -13,7 +13,8 @@
 {% endblock %}
 
 {% block content %}
-  {% include version + "/mvp/coc/includes/doc-type-vars.njk" %}
+  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
 
   {% call emailPreview({ to: cert.contact.email, subject: "Your " + docTypeLower + " of compliance has been accepted" }) %}
 
