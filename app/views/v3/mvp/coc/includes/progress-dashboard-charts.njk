@@ -1,68 +1,58 @@
 {# Progress dashboard — half-doughnut charts variant (Phase 26)
-   Expects: submittedCount, notSubmittedCount, acceptedCount, cancelledCount, totalOrgs
-   from the route render call. #}
+   Expects: submittedCount, notSubmittedCount, acceptedCount, cancelledCount, totalOrgs, deadlinePassed
+   from the route render call.
+
+   Uses CSS custom property --gradient-stop for dynamic arc fill.
+   Colours are defined in SCSS modifier classes (I1 fix). #}
+
+{# ---- Half-doughnut macro (D3 — avoids repeating the card block 4 times) ---- #}
+{% macro halfDoughnut(label, count, total, percent, headerModifier) %}
+  <div class="v3-progress-card">
+    <div class="v3-progress-card__header v3-progress-card__header--{{ headerModifier }}">{{ label }}</div>
+    <div class="v3-half-doughnut" role="img" aria-label="{{ label }}: {{ count }} of {{ total }} ({{ percent }}%)">
+      <div class="v3-half-doughnut__arc v3-half-doughnut__arc--{{ headerModifier }}" style="--gradient-stop: {{ (percent * 0.5) }}%;"></div>
+      <div class="v3-half-doughnut__cutout"></div>
+      <div class="v3-half-doughnut__value" aria-hidden="true">{{ percent }}%</div>
+      <div class="v3-half-doughnut__count" aria-hidden="true">{{ count }} of {{ total }}</div>
+    </div>
+  </div>
+{% endmacro %}
+
+{% if totalOrgs > 0 %}
+  {% set submittedPct = ((submittedCount / totalOrgs) * 100) | round %}
+  {% set notSubPct = ((notSubmittedCount / totalOrgs) * 100) | round %}
+  {% set acceptedPct = ((acceptedCount / totalOrgs) * 100) | round %}
+  {% set cancelledPct = ((cancelledCount / totalOrgs) * 100) | round %}
+{% else %}
+  {% set submittedPct = 0 %}
+  {% set notSubPct = 0 %}
+  {% set acceptedPct = 0 %}
+  {% set cancelledPct = 0 %}
+{% endif %}
 
 <div class="v3-progress-dashboard govuk-!-margin-bottom-6">
-  <h2 class="govuk-heading-m govuk-!-margin-bottom-1">Submission progress</h2>
-  <p class="govuk-body govuk-!-margin-bottom-2">{{ totalOrgs }} organisations expected to submit a certificate of compliance.</p>
-  <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-4">{{ notSubmittedCount }} organisation{{ "s" if notSubmittedCount != 1 }} ha{{ "s" if notSubmittedCount == 1 else "ve" }} not yet submitted{% if deadlinePassed %} and the deadline has passed{% endif %}.</p>
 
-  {% set awaitingPercent = ((submittedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
-  {% set notSubPercent = ((notSubmittedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
-  {% set acceptedPercent = ((acceptedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
-  {% set cancelledPercent = ((cancelledCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
+  {% include "v3/mvp/coc/includes/progress-dashboard-header.njk" %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-one-half">
-      <div class="v3-progress-card">
-        <div class="v3-progress-card__header v3-progress-card__header--grey">Submitted</div>
-        {% set awaitingGradientStop = awaitingPercent * 0.5 %}
-        <div class="v3-half-doughnut" role="img" aria-label="Submitted: {{ submittedCount }} of {{ totalOrgs }} ({{ awaitingPercent }}%)">
-          <div class="v3-half-doughnut__arc" style="background: conic-gradient(from 0.75turn, #b1b4b6 {{ awaitingGradientStop }}%, #f3f2f1 {{ awaitingGradientStop }}%);"></div>
-          <div class="v3-half-doughnut__cutout"></div>
-          <div class="v3-half-doughnut__value">{{ awaitingPercent }}%</div>
-        </div>
-        <div class="v3-half-doughnut__count">{{ submittedCount }} of {{ totalOrgs }}</div>
-      </div>
+      {{ halfDoughnut("Submitted", submittedCount, totalOrgs, submittedPct, "grey") }}
     </div>
     <div class="govuk-grid-column-one-half">
-      <div class="v3-progress-card">
-        <div class="v3-progress-card__header v3-progress-card__header--blue">Not submitted</div>
-        {% set notSubGradientStop = notSubPercent * 0.5 %}
-        <div class="v3-half-doughnut" role="img" aria-label="Not submitted: {{ notSubmittedCount }} of {{ totalOrgs }} ({{ notSubPercent }}%)">
-          <div class="v3-half-doughnut__arc" style="background: conic-gradient(from 0.75turn, #1d70b8 {{ notSubGradientStop }}%, #f3f2f1 {{ notSubGradientStop }}%);"></div>
-          <div class="v3-half-doughnut__cutout"></div>
-          <div class="v3-half-doughnut__value">{{ notSubPercent }}%</div>
-        </div>
-        <div class="v3-half-doughnut__count">{{ notSubmittedCount }} of {{ totalOrgs }}</div>
-      </div>
+      {{ halfDoughnut("Not submitted", notSubmittedCount, totalOrgs, notSubPct, "blue") }}
     </div>
   </div>
 
   <div class="govuk-grid-row govuk-!-margin-top-4">
     <div class="govuk-grid-column-one-half">
-      <div class="v3-progress-card">
-        <div class="v3-progress-card__header v3-progress-card__header--green">Accepted</div>
-        {% set acceptedGradientStop = acceptedPercent * 0.5 %}
-        <div class="v3-half-doughnut" role="img" aria-label="Accepted: {{ acceptedCount }} of {{ totalOrgs }} ({{ acceptedPercent }}%)">
-          <div class="v3-half-doughnut__arc" style="background: conic-gradient(from 0.75turn, #00703c {{ acceptedGradientStop }}%, #f3f2f1 {{ acceptedGradientStop }}%);"></div>
-          <div class="v3-half-doughnut__cutout"></div>
-          <div class="v3-half-doughnut__value">{{ acceptedPercent }}%</div>
-        </div>
-        <div class="v3-half-doughnut__count">{{ acceptedCount }} of {{ totalOrgs }}</div>
-      </div>
+      {{ halfDoughnut("Accepted", acceptedCount, totalOrgs, acceptedPct, "green") }}
     </div>
     <div class="govuk-grid-column-one-half">
-      <div class="v3-progress-card">
-        <div class="v3-progress-card__header v3-progress-card__header--red">Cancelled</div>
-        {% set cancelledGradientStop = cancelledPercent * 0.5 %}
-        <div class="v3-half-doughnut" role="img" aria-label="Cancelled: {{ cancelledCount }} of {{ totalOrgs }} ({{ cancelledPercent }}%)">
-          <div class="v3-half-doughnut__arc" style="background: conic-gradient(from 0.75turn, #d4351c {{ cancelledGradientStop }}%, #f3f2f1 {{ cancelledGradientStop }}%);"></div>
-          <div class="v3-half-doughnut__cutout"></div>
-          <div class="v3-half-doughnut__value">{{ cancelledPercent }}%</div>
-        </div>
-        <div class="v3-half-doughnut__count">{{ cancelledCount }} of {{ totalOrgs }}</div>
-      </div>
+      {{ halfDoughnut("Cancelled", cancelledCount, totalOrgs, cancelledPct, "red") }}
     </div>
   </div>
+
+  {# Visually hidden data table for screen readers (A2) #}
+  {% include "v3/mvp/coc/includes/progress-dashboard-sr-table.njk" %}
+
 </div>

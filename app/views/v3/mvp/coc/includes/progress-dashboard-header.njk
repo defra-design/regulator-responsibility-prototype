@@ -1,0 +1,9 @@
+{# Shared progress dashboard header — used by all 3 variants (stats, charts, doughnut).
+   Expects: submittedCount, notSubmittedCount, acceptedCount, cancelledCount, totalOrgs,
+   deadlinePassed from the route render call.
+   NOTE: Percentage variables (submittedPct etc.) must be set BEFORE including this file,
+   because Nunjucks {% set %} inside an include does not propagate to the parent scope. #}
+
+<h2 class="govuk-heading-m govuk-!-margin-bottom-1">Submission progress</h2>
+<p class="govuk-body govuk-!-margin-bottom-2">{{ totalOrgs }} organisations expected to submit a certificate of compliance.</p>
+<p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-4">{{ notSubmittedCount }} organisation{{ "s" if notSubmittedCount != 1 }} ha{{ "s" if notSubmittedCount == 1 else "ve" }} not yet submitted{% if deadlinePassed %} and the deadline has passed{% endif %}.</p>

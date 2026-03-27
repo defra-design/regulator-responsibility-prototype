@@ -176,4 +176,93 @@ window.GOVUKPrototypeKit.documentReady(() => {
   // PAGE-SPECIFIC CODE - Only used on specific pages
   // ============================================
 
+  // --------------------------------------------
+  // Full Doughnut Chart — interactive slice highlighting
+  // Guarded by data-module="app-full-doughnut" so it only runs on pages with the chart.
+  // Progressive enhancement — chart works without JS (static conic-gradient + legend).
+  // --------------------------------------------
+  var doughnutEl = document.querySelector('[data-module="app-full-doughnut"]')
+  if (doughnutEl) {
+    var slices = JSON.parse(doughnutEl.getAttribute('data-slices'))
+    var total = parseInt(doughnutEl.getAttribute('data-total'), 10)
+    var centreNumber = doughnutEl.querySelector('.v3-full-doughnut__centre-number')
+    var centreLabel = doughnutEl.querySelector('.v3-full-doughnut__centre-label')
+    var ring = doughnutEl.querySelector('.v3-full-doughnut__ring')
+    var legendButtons = document.querySelectorAll('.v3-chart-legend__btn')
+    var legendItems = document.querySelectorAll('.v3-chart-legend__item')
+
+    function showSlice (slice) {
+      centreNumber.textContent = slice.count
+      centreLabel.textContent = slice.label + ' (' + slice.pct + '%)'
+
+      // Use dark text colour for all states to ensure WCAG AA contrast (A6)
+      centreNumber.style.color = ''
+
+      legendItems.forEach(function (li) {
+        var btn = li.querySelector('.v3-chart-legend__btn')
+        var isActive = btn && btn.getAttribute('data-slice') === slice.label
+        if (isActive) {
+          li.classList.remove('v3-chart-legend__item--inactive')
+          btn.setAttribute('aria-pressed', 'true')
+        } else {
+          li.classList.add('v3-chart-legend__item--inactive')
+          if (btn) btn.setAttribute('aria-pressed', 'false')
+        }
+      })
+    }
+
+    function resetChart () {
+      centreNumber.textContent = total
+      centreLabel.textContent = 'organisations'
+      centreNumber.style.color = ''
+
+      legendItems.forEach(function (li) {
+        li.classList.remove('v3-chart-legend__item--inactive')
+        var btn = li.querySelector('.v3-chart-legend__btn')
+        if (btn) btn.setAttribute('aria-pressed', 'false')
+      })
+    }
+
+    // Click on the ring — detect which slice based on click angle (A5: pointer-only, legend provides keyboard equivalent)
+    ring.addEventListener('click', function (e) {
+      var rect = ring.getBoundingClientRect()
+      var x = e.clientX - rect.left - rect.width / 2
+      var y = e.clientY - rect.top - rect.height / 2
+
+      var angle = Math.atan2(x, -y) * (180 / Math.PI)
+      if (angle < 0) angle += 360
+
+      // Map angle to the visual stop positions from CSS custom properties
+      var stop1 = parseFloat(ring.style.getPropertyValue('--stop1'))
+      var stop2 = parseFloat(ring.style.getPropertyValue('--stop2'))
+      var stop3 = parseFloat(ring.style.getPropertyValue('--stop3'))
+      var pct = angle / 360 * 100
+
+      if (pct < stop1) showSlice(slices[0])
+      else if (pct < stop2) showSlice(slices[1])
+      else if (pct < stop3) showSlice(slices[2])
+      else showSlice(slices[3])
+    })
+
+    // Click/keyboard on legend buttons (A4: keyboard accessible)
+    legendButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var label = btn.getAttribute('data-slice')
+        for (var i = 0; i < slices.length; i++) {
+          if (slices[i].label === label) {
+            showSlice(slices[i])
+            return
+          }
+        }
+      })
+    })
+
+    // Click outside to reset
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-module="app-full-doughnut"]') && !e.target.closest('.v3-chart-legend')) {
+        resetChart()
+      }
+    })
+  }
+
 })

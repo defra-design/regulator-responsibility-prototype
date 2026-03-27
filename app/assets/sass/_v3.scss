@@ -706,6 +706,21 @@
   // ============================================
   // Progress dashboard (Phase 26)
   // ============================================
+
+  // Tinted header colour variables (O3)
+  $v3-blue-tint:  #d2e2f1;
+  $v3-blue-text:  #144e81;
+  $v3-green-tint: #cce2d8;
+  $v3-green-text: #005a30;
+  $v3-red-tint:   #f6d7d2;
+  $v3-red-text:   #942514;
+
+  // Chart accent colours — used for arcs, swatches, and gradients
+  $v3-chart-grey:  #b1b4b6;
+  $v3-chart-blue:  #1d70b8;
+  $v3-chart-green: #00703c;
+  $v3-chart-red:   #d4351c;
+
   .v3-progress-dashboard {
     padding: 0;
   }
@@ -732,21 +747,23 @@
   }
 
   .v3-progress-card__header--blue {
-    background-color: #d2e2f1;
-    color: #144e81;
+    background-color: $v3-blue-tint;
+    color: $v3-blue-text;
   }
 
   .v3-progress-card__header--green {
-    background-color: #cce2d8;
-    color: #005a30;
+    background-color: $v3-green-tint;
+    color: $v3-green-text;
   }
 
   .v3-progress-card__header--red {
-    background-color: #f6d7d2;
-    color: #942514;
+    background-color: $v3-red-tint;
+    color: $v3-red-text;
   }
 
-  // Half-doughnut chart — semicircular progress arc via conic-gradient
+  // ============================================
+  // Half-doughnut chart (semicircular progress arc)
+  // ============================================
   .v3-half-doughnut {
     width: 200px;
     height: 100px;
@@ -755,21 +772,39 @@
     margin: 0 auto;
   }
 
+  // Arc uses CSS custom property --gradient-stop for dynamic fill (I1)
   .v3-half-doughnut__arc {
-    width: 200px;
-    height: 200px;
+    width: 100%;
+    height: 200%;
     border-radius: 50%;
     position: relative;
   }
 
+  .v3-half-doughnut__arc--grey {
+    background: conic-gradient(from 0.75turn, $v3-chart-grey var(--gradient-stop), govuk-colour("light-grey") var(--gradient-stop));
+  }
+
+  .v3-half-doughnut__arc--blue {
+    background: conic-gradient(from 0.75turn, $v3-chart-blue var(--gradient-stop), govuk-colour("light-grey") var(--gradient-stop));
+  }
+
+  .v3-half-doughnut__arc--green {
+    background: conic-gradient(from 0.75turn, $v3-chart-green var(--gradient-stop), govuk-colour("light-grey") var(--gradient-stop));
+  }
+
+  .v3-half-doughnut__arc--red {
+    background: conic-gradient(from 0.75turn, $v3-chart-red var(--gradient-stop), govuk-colour("light-grey") var(--gradient-stop));
+  }
+
+  // Cutout uses percentage-based positioning (O2)
   .v3-half-doughnut__cutout {
-    width: 150px;
-    height: 150px;
+    width: 75%;
+    height: 75%;
     border-radius: 50%;
     background-color: govuk-colour("white");
     position: absolute;
-    top: 25px;
-    left: 25px;
+    top: 12.5%;
+    left: 12.5%;
   }
 
   .v3-half-doughnut__value {
@@ -793,7 +828,9 @@
     margin-bottom: 0;
   }
 
-  // Big-stat — large typographic numbers for stats variant
+  // ============================================
+  // Big-stat (large typographic numbers for stats variant)
+  // ============================================
   .v3-big-stat {
     text-align: center;
   }
@@ -817,19 +854,10 @@
     margin-bottom: govuk-spacing(1);
   }
 
-  // Category label beneath each chart or stat
-  .v3-progress-label {
-    text-align: center;
-    @include govuk-font($size: 19);
-    margin-top: 0;
-    margin-bottom: 0;
-  }
-
   // ============================================
   // Full doughnut chart (Phase 26 — doughnut variant)
   // ============================================
 
-  // Outer container — fixed square, centres the ring
   .v3-full-doughnut {
     width: 250px;
     height: 250px;
@@ -837,34 +865,45 @@
     margin: 0 auto;
   }
 
-  // The conic-gradient ring — occupies the full container square
+  // Ring uses CSS custom properties --stop1/2/3 for dynamic slice positions (I2)
   .v3-full-doughnut__ring {
-    width: 250px;
-    height: 250px;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
     position: absolute;
     top: 0;
     left: 0;
+    cursor: pointer;
+    background: conic-gradient(
+      $v3-chart-green 0%            var(--stop1),
+      $v3-chart-grey  var(--stop1)  var(--stop2),
+      $v3-chart-blue  var(--stop2)  var(--stop3),
+      $v3-chart-red   var(--stop3)  100%
+    );
   }
 
   // White circle punched out of the centre to create the doughnut hole
   .v3-full-doughnut__cutout {
-    width: 170px;
-    height: 170px;
+    $cutout-size: 170px;
+    $offset: calc((250px - #{$cutout-size}) / 2);
+    width: $cutout-size;
+    height: $cutout-size;
     border-radius: 50%;
     background-color: govuk-colour("white");
     position: absolute;
-    top: 40px;
-    left: 40px;
+    top: $offset;
+    left: $offset;
   }
 
   // Text container sitting in the middle of the hole
   .v3-full-doughnut__centre {
+    $cutout-size: 170px;
+    $offset: calc((250px - #{$cutout-size}) / 2);
     position: absolute;
-    top: 40px;
-    left: 40px;
-    width: 170px;
-    height: 170px;
+    top: $offset;
+    left: $offset;
+    width: $cutout-size;
+    height: $cutout-size;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -873,14 +912,12 @@
     z-index: 1;
   }
 
-  // Large bold total number
   .v3-full-doughnut__centre-number {
     @include govuk-font($size: 48, $weight: bold);
     line-height: 1;
     display: block;
   }
 
-  // "organisations" label beneath the number
   .v3-full-doughnut__centre-label {
     @include govuk-font($size: 16);
     color: $govuk-secondary-text-colour;
@@ -889,10 +926,9 @@
   }
 
   // ============================================
-  // Chart legend (Phase 26 — doughnut variant)
+  // Chart legend (Phase 26)
   // ============================================
 
-  // Horizontal flex row of legend items, centred below the chart
   .v3-chart-legend {
     display: flex;
     flex-wrap: wrap;
@@ -903,15 +939,41 @@
     margin: 0;
   }
 
-  // Each item — swatch + label on one line
   .v3-chart-legend__item {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: govuk-spacing(1);
   }
 
-  // Colour swatch square
+  // Unstyled button wrapping legend content — keyboard accessible (A4)
+  .v3-chart-legend__btn {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: govuk-spacing(1);
+    background: none;
+    border: none;
+    padding: govuk-spacing(1) govuk-spacing(2);
+    margin: 0;
+    cursor: pointer;
+    border-radius: 4px;
+    &:focus {
+      outline: $govuk-focus-width solid $govuk-focus-colour;
+      outline-offset: 0;
+      box-shadow: inset 0 0 0 0;
+    }
+
+    &[aria-pressed="true"] {
+      background-color: govuk-colour("light-grey");
+    }
+  }
+
+  // Inactive state via CSS class instead of inline opacity (A7)
+  .v3-chart-legend__item--inactive .v3-chart-legend__btn {
+    opacity: 0.5;
+  }
+
+  // Colour swatch square — colours via modifier classes (I3)
   .v3-chart-legend__swatch {
     display: inline-block;
     width: 16px;
@@ -920,12 +982,15 @@
     flex-shrink: 0;
   }
 
-  // Label text (category name)
+  .v3-chart-legend__swatch--green { background-color: $v3-chart-green; }
+  .v3-chart-legend__swatch--grey  { background-color: $v3-chart-grey; }
+  .v3-chart-legend__swatch--blue  { background-color: $v3-chart-blue; }
+  .v3-chart-legend__swatch--red   { background-color: $v3-chart-red; }
+
   .v3-chart-legend__label {
     @include govuk-font($size: 16);
   }
 
-  // Count / percentage value (bold)
   .v3-chart-legend__value {
     @include govuk-font($size: 16, $weight: bold);
   }
