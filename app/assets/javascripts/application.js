@@ -279,14 +279,34 @@ window.GOVUKPrototypeKit.documentReady(() => {
       }
     })
 
-    ring.addEventListener('mouseleave', function () {
+    // Keep tooltip visible when user hovers the tooltip itself (WCAG 1.4.13)
+    tooltip.addEventListener('mouseleave', function () {
       hideTooltip()
       resetLegend()
       centreNumber.textContent = total
       centreLabel.textContent = 'organisations'
     })
 
-    // Legend buttons — click/keyboard to highlight a slice
+    ring.addEventListener('mouseleave', function (e) {
+      // Don't hide if the mouse moved onto the tooltip
+      if (e.relatedTarget && e.relatedTarget.closest('.v3-full-doughnut__tooltip')) return
+      hideTooltip()
+      resetLegend()
+      centreNumber.textContent = total
+      centreLabel.textContent = 'organisations'
+    })
+
+    // Escape key dismisses tooltip (WCAG 1.4.13)
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !tooltip.hasAttribute('hidden')) {
+        hideTooltip()
+        resetLegend()
+        centreNumber.textContent = total
+        centreLabel.textContent = 'organisations'
+      }
+    })
+
+    // Legend buttons — click/keyboard to highlight a slice (keyboard equivalent for tooltip data)
     legendButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var label = btn.getAttribute('data-slice')

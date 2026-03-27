@@ -926,16 +926,19 @@
 
   .v3-full-doughnut__tooltip {
     position: absolute;
-    display: flex;
     align-items: center;
     gap: govuk-spacing(1);
+    display: none;
+
+    &:not([hidden]) {
+      display: flex;
+    }
     @include govuk-font($size: 16, $weight: bold);
     background-color: $govuk-text-colour;
     color: govuk-colour("white");
     padding: govuk-spacing(1) govuk-spacing(2);
     border-radius: 4px;
     white-space: nowrap;
-    pointer-events: none;
     z-index: 10;
     transform: translate(-50%, -100%);
     margin-top: -(govuk-spacing(1));
