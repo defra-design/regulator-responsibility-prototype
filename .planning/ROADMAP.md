@@ -69,7 +69,7 @@ Full details: `.planning/milestones/v2.0-ROADMAP.md`
 
 </details>
 
-### 🚧 v3.0 CoC MVP (Phases 22-25)
+### v3.0 CoC MVP (Phases 22-25)
 
 - [x] **Phase 22: MVP Scaffold and Data Foundation** - v3 MVP layout, certificates.json data, coc-utils library (completed 2026-03-24)
 - [x] **Phase 23: Certificate List and Detail Pages** - Tab-based list with search and sortable tables, detail page with summary lists, declaration, and materials breakdown (completed 2026-03-24)
@@ -120,3 +120,14 @@ Plans:
 | 23. Certificate List and Detail Pages | v3.0 | 2/2 | Complete | 2026-03-24 |
 | 24. Accept and Cancel Actions | v3.0 | 1/2 | In Progress|  |
 | 25. Public Register and Audit | v3.0 | 0/0 | Not started | - |
+
+### Phase 26: CoC dashboard progress overview with half-doughnut charts
+
+- **Goal:** Visual progress dashboard above the certificates list showing submission status counts via half-doughnut CSS charts and a big-stats typography variant
+- **Requirements:** DASH-01, DASH-02, DASH-03, DASH-04, DASH-05, DASH-06
+- **Depends on:** Phase 25
+- **Plans:** 2 plans
+
+Plans:
+- [ ] 26-01-PLAN.md — Route totalOrgs variable, SCSS for half-doughnut and big-stat components, reusable Nunjucks includes
+- [ ] 26-02-PLAN.md — Two variant pages (charts and stats) with dashboard above tab navigation
