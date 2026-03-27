@@ -7,51 +7,59 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-one-half">
-      {% set awaitingPercent = ((submittedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
-      {% set awaitingGradientStop = awaitingPercent * 0.5 %}
-      <div class="v3-half-doughnut">
-        <div class="v3-half-doughnut__arc" style="background: conic-gradient(from 0.75turn, #b1b4b6 {{ awaitingGradientStop }}%, #f3f2f1 {{ awaitingGradientStop }}%);"></div>
-        <div class="v3-half-doughnut__cutout"></div>
-        <div class="v3-half-doughnut__value">{{ awaitingPercent }}%</div>
+      <div class="v3-progress-card">
+        {% set awaitingPercent = ((submittedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
+        {% set awaitingGradientStop = awaitingPercent * 0.5 %}
+        <div class="v3-half-doughnut">
+          <div class="v3-half-doughnut__arc" style="background: conic-gradient(from 0.75turn, #b1b4b6 {{ awaitingGradientStop }}%, #f3f2f1 {{ awaitingGradientStop }}%);"></div>
+          <div class="v3-half-doughnut__cutout"></div>
+          <div class="v3-half-doughnut__value">{{ awaitingPercent }}%</div>
+        </div>
+        <div class="v3-half-doughnut__count">{{ submittedCount }} of {{ totalOrgs }}</div>
+        <p class="v3-progress-label">Submitted</p>
       </div>
-      <div class="v3-half-doughnut__count">{{ submittedCount }} of {{ totalOrgs }}</div>
-      <p class="v3-progress-label">Awaiting review</p>
     </div>
     <div class="govuk-grid-column-one-half">
-      {% set notSubPercent = ((notSubmittedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
-      {% set notSubGradientStop = notSubPercent * 0.5 %}
-      <div class="v3-half-doughnut">
-        <div class="v3-half-doughnut__arc" style="background: conic-gradient(from 0.75turn, #1d70b8 {{ notSubGradientStop }}%, #f3f2f1 {{ notSubGradientStop }}%);"></div>
-        <div class="v3-half-doughnut__cutout"></div>
-        <div class="v3-half-doughnut__value">{{ notSubPercent }}%</div>
+      <div class="v3-progress-card">
+        {% set notSubPercent = ((notSubmittedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
+        {% set notSubGradientStop = notSubPercent * 0.5 %}
+        <div class="v3-half-doughnut">
+          <div class="v3-half-doughnut__arc" style="background: conic-gradient(from 0.75turn, #1d70b8 {{ notSubGradientStop }}%, #f3f2f1 {{ notSubGradientStop }}%);"></div>
+          <div class="v3-half-doughnut__cutout"></div>
+          <div class="v3-half-doughnut__value">{{ notSubPercent }}%</div>
+        </div>
+        <div class="v3-half-doughnut__count">{{ notSubmittedCount }} of {{ totalOrgs }}</div>
+        <p class="v3-progress-label">Not submitted</p>
       </div>
-      <div class="v3-half-doughnut__count">{{ notSubmittedCount }} of {{ totalOrgs }}</div>
-      <p class="v3-progress-label">Not submitted</p>
     </div>
   </div>
 
   <div class="govuk-grid-row govuk-!-margin-top-4">
     <div class="govuk-grid-column-one-half">
-      {% set acceptedPercent = ((acceptedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
-      {% set acceptedGradientStop = acceptedPercent * 0.5 %}
-      <div class="v3-half-doughnut">
-        <div class="v3-half-doughnut__arc" style="background: conic-gradient(from 0.75turn, #00703c {{ acceptedGradientStop }}%, #f3f2f1 {{ acceptedGradientStop }}%);"></div>
-        <div class="v3-half-doughnut__cutout"></div>
-        <div class="v3-half-doughnut__value">{{ acceptedPercent }}%</div>
+      <div class="v3-progress-card">
+        {% set acceptedPercent = ((acceptedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
+        {% set acceptedGradientStop = acceptedPercent * 0.5 %}
+        <div class="v3-half-doughnut">
+          <div class="v3-half-doughnut__arc" style="background: conic-gradient(from 0.75turn, #00703c {{ acceptedGradientStop }}%, #f3f2f1 {{ acceptedGradientStop }}%);"></div>
+          <div class="v3-half-doughnut__cutout"></div>
+          <div class="v3-half-doughnut__value">{{ acceptedPercent }}%</div>
+        </div>
+        <div class="v3-half-doughnut__count">{{ acceptedCount }} of {{ totalOrgs }}</div>
+        <p class="v3-progress-label">Accepted</p>
       </div>
-      <div class="v3-half-doughnut__count">{{ acceptedCount }} of {{ totalOrgs }}</div>
-      <p class="v3-progress-label">Accepted</p>
     </div>
     <div class="govuk-grid-column-one-half">
-      {% set cancelledPercent = ((cancelledCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
-      {% set cancelledGradientStop = cancelledPercent * 0.5 %}
-      <div class="v3-half-doughnut">
-        <div class="v3-half-doughnut__arc" style="background: conic-gradient(from 0.75turn, #d4351c {{ cancelledGradientStop }}%, #f3f2f1 {{ cancelledGradientStop }}%);"></div>
-        <div class="v3-half-doughnut__cutout"></div>
-        <div class="v3-half-doughnut__value">{{ cancelledPercent }}%</div>
+      <div class="v3-progress-card">
+        {% set cancelledPercent = ((cancelledCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
+        {% set cancelledGradientStop = cancelledPercent * 0.5 %}
+        <div class="v3-half-doughnut">
+          <div class="v3-half-doughnut__arc" style="background: conic-gradient(from 0.75turn, #d4351c {{ cancelledGradientStop }}%, #f3f2f1 {{ cancelledGradientStop }}%);"></div>
+          <div class="v3-half-doughnut__cutout"></div>
+          <div class="v3-half-doughnut__value">{{ cancelledPercent }}%</div>
+        </div>
+        <div class="v3-half-doughnut__count">{{ cancelledCount }} of {{ totalOrgs }}</div>
+        <p class="v3-progress-label">Cancelled</p>
       </div>
-      <div class="v3-half-doughnut__count">{{ cancelledCount }} of {{ totalOrgs }}</div>
-      <p class="v3-progress-label">Cancelled</p>
     </div>
   </div>
 </div>

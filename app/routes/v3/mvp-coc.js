@@ -462,7 +462,16 @@ function registerMvpCocRoutes (router) {
 
     req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = Object.assign({}, existingOverrides, newOverrides)
     req.session.data[SESSION_KEYS.DEADLINE_PASSED] = true
-    res.redirect('/' + version + '/mvp/coc/certificates')
+
+    // Redirect back to the page the user was on (supports variant pages)
+    var referer = req.get('Referer') || ''
+    var returnPath = '/' + version + '/mvp/coc/certificates'
+    if (referer.includes('certificates--charts')) {
+      returnPath = '/' + version + '/mvp/coc/certificates--charts'
+    } else if (referer.includes('certificates--stats')) {
+      returnPath = '/' + version + '/mvp/coc/certificates--stats'
+    }
+    res.redirect(returnPath)
   })
 
   // ------------------------------------------

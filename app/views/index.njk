@@ -84,15 +84,33 @@
           <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-4">
             <li>
               <a href="/v3/certificates-of-compliance/certificates-of-compliance" class="govuk-link">A. Tab-based workflow</a>
-              {{ govukTag({ text: "Candidate", classes: "govuk-tag--green govuk-!-margin-left-1" }) }}
+              {{ govukTag({ text: "Experiment", classes: "govuk-tag--yellow govuk-!-margin-left-1" }) }}
               <br>
               <span class="govuk-body-s">Tabs by workflow stage (awaiting review, not yet submitted, completed) with contextual columns per tab</span>
             </li>
             <li>
               <a href="/v3/certificates-of-compliance/certificates-of-compliance--minimal-filters" class="govuk-link">B. Minimal filters with sortable table</a>
-              {{ govukTag({ text: "Candidate", classes: "govuk-tag--green govuk-!-margin-left-1" }) }}
+              {{ govukTag({ text: "Experiment", classes: "govuk-tag--yellow govuk-!-margin-left-1" }) }}
               <br>
               <span class="govuk-body-s">Status segments with counts, search + producer type only — lean on MOJ sortable columns for everything else</span>
+            </li>
+          </ul>
+
+          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Dashboard progress overview</h3>
+          <p class="govuk-body-s govuk-!-margin-bottom-2">Two candidate approaches to showing submission progress at the top of the certificates page.</p>
+
+          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-4">
+            <li>
+              <a href="/v3/mvp/coc/certificates--charts" class="govuk-link">A. Half-doughnut charts</a>
+              {{ govukTag({ text: "Experiment", classes: "govuk-tag--yellow govuk-!-margin-left-1" }) }}
+              <br>
+              <span class="govuk-body-s">Semicircular progress arcs showing proportional submission status at a glance</span>
+            </li>
+            <li>
+              <a href="/v3/mvp/coc/certificates--stats" class="govuk-link">B. Big number stats</a>
+              {{ govukTag({ text: "Experiment", classes: "govuk-tag--yellow govuk-!-margin-left-1" }) }}
+              <br>
+              <span class="govuk-body-s">Large typographic numbers giving an immediate count-based overview</span>
             </li>
           </ul>
 

@@ -3,43 +3,44 @@
    from the route render call. #}
 
 <div class="v3-progress-dashboard govuk-!-margin-bottom-6">
-  <h2 class="govuk-heading-m">Submission progress</h2>
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-1">Submission progress</h2>
+  <p class="govuk-body govuk-!-margin-bottom-4">{{ totalOrgs }} organisations expected to submit a certificate of compliance.</p>
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-one-half">
-      {% set awaitingPercent = ((submittedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
-      <div class="v3-big-stat">
-        <div class="v3-big-stat__number" style="color: #b1b4b6;">{{ submittedCount }}</div>
-        <div class="v3-big-stat__denominator">of {{ totalOrgs }}</div>
+      <div class="v3-progress-card">
+        <div class="v3-progress-card__header v3-progress-card__header--grey">Submitted</div>
+        <div class="v3-big-stat">
+          <div class="v3-big-stat__number">{{ submittedCount }}</div>
+        </div>
       </div>
-      <p class="v3-progress-label">Awaiting review</p>
     </div>
     <div class="govuk-grid-column-one-half">
-      {% set notSubPercent = ((notSubmittedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
-      <div class="v3-big-stat">
-        <div class="v3-big-stat__number" style="color: #1d70b8;">{{ notSubmittedCount }}</div>
-        <div class="v3-big-stat__denominator">of {{ totalOrgs }}</div>
+      <div class="v3-progress-card">
+        <div class="v3-progress-card__header v3-progress-card__header--blue">Not submitted</div>
+        <div class="v3-big-stat">
+          <div class="v3-big-stat__number">{{ notSubmittedCount }}</div>
+        </div>
       </div>
-      <p class="v3-progress-label">Not submitted</p>
     </div>
   </div>
 
   <div class="govuk-grid-row govuk-!-margin-top-4">
     <div class="govuk-grid-column-one-half">
-      {% set acceptedPercent = ((acceptedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
-      <div class="v3-big-stat">
-        <div class="v3-big-stat__number" style="color: #00703c;">{{ acceptedCount }}</div>
-        <div class="v3-big-stat__denominator">of {{ totalOrgs }}</div>
+      <div class="v3-progress-card">
+        <div class="v3-progress-card__header v3-progress-card__header--green">Accepted</div>
+        <div class="v3-big-stat">
+          <div class="v3-big-stat__number">{{ acceptedCount }}</div>
+        </div>
       </div>
-      <p class="v3-progress-label">Accepted</p>
     </div>
     <div class="govuk-grid-column-one-half">
-      {% set cancelledPercent = ((cancelledCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
-      <div class="v3-big-stat">
-        <div class="v3-big-stat__number" style="color: #d4351c;">{{ cancelledCount }}</div>
-        <div class="v3-big-stat__denominator">of {{ totalOrgs }}</div>
+      <div class="v3-progress-card">
+        <div class="v3-progress-card__header v3-progress-card__header--red">Cancelled</div>
+        <div class="v3-big-stat">
+          <div class="v3-big-stat__number">{{ cancelledCount }}</div>
+        </div>
       </div>
-      <p class="v3-progress-label">Cancelled</p>
     </div>
   </div>
 </div>
