@@ -1,0 +1,52 @@
+{# Variant: doughnut
+   Rationale: Single full doughnut chart shows all 4 status categories as proportional slices in one view
+   Trade-offs: More compact than 4 separate half-doughnuts, but individual category emphasis is reduced #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/mvp/coc/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l">Compliance year 2026</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Certificates and statements of compliance</h1>
+
+      {% if deadlinePassed %}
+        {{ govukNotificationBanner({
+          text: "The submission deadline of 31 January 2027 has passed.",
+          classes: "govuk-!-margin-bottom-4"
+        }) }}
+      {% endif %}
+
+      {# ============================================================ #}
+      {# MoJ sub-navigation                                           #}
+      {# ============================================================ #}
+      <nav class="moj-sub-navigation" aria-label="Certificate sections">
+        <ul class="moj-sub-navigation__list">
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link" aria-current="page" href="/{{ version }}/mvp/coc/certificates--doughnut">Overview</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link" href="/{{ version }}/mvp/coc/certificates--doughnut-submissions">Submissions</a>
+          </li>
+        </ul>
+      </nav>
+
+      {# ============================================================ #}
+      {# Progress dashboard — full doughnut chart variant             #}
+      {# ============================================================ #}
+      {% include "v3/mvp/coc/includes/progress-dashboard-doughnut.njk" %}
+
+    </div>
+  </div>
+{% endblock %}

@@ -246,6 +246,14 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
+  // GET /mvp/coc/certificates--doughnut — Doughnut variant
+  // ------------------------------------------
+  router.get('/mvp/coc/certificates--doughnut', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/mvp/coc/certificates--doughnut', data)
+  })
+
+  // ------------------------------------------
   // GET /mvp/coc/certificate-details — Detail page
   // ------------------------------------------
   router.get('/mvp/coc/certificate-details', function (req, res) {

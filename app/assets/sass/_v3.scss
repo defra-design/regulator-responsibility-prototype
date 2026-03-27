@@ -715,6 +715,25 @@
     border: 1px solid $govuk-border-colour;
     padding: govuk-spacing(4);
     overflow: hidden;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+
+  // Interactive card — clickable with hover/focus states
+  a.v3-progress-card {
+    display: block;
+    text-decoration: none;
+    color: $govuk-text-colour;
+
+    &:hover {
+      border-color: $govuk-text-colour;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    &:focus {
+      outline: 3px solid $govuk-focus-colour;
+      outline-offset: 0;
+      box-shadow: none;
+    }
   }
 
   .v3-progress-card__header {
@@ -817,6 +836,111 @@
     @include govuk-font($size: 19);
     margin-top: 0;
     margin-bottom: 0;
+  }
+
+  // ============================================
+  // Full doughnut chart (Phase 26 — doughnut variant)
+  // ============================================
+
+  // Outer container — fixed square, centres the ring
+  .v3-full-doughnut {
+    width: 250px;
+    height: 250px;
+    position: relative;
+    margin: 0 auto;
+  }
+
+  // The conic-gradient ring — occupies the full container square
+  .v3-full-doughnut__ring {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  // White circle punched out of the centre to create the doughnut hole
+  .v3-full-doughnut__cutout {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background-color: govuk-colour("white");
+    position: absolute;
+    top: 40px;
+    left: 40px;
+  }
+
+  // Text container sitting in the middle of the hole
+  .v3-full-doughnut__centre {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    width: 170px;
+    height: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 1;
+  }
+
+  // Large bold total number
+  .v3-full-doughnut__centre-number {
+    @include govuk-font($size: 48, $weight: bold);
+    line-height: 1;
+    display: block;
+  }
+
+  // "organisations" label beneath the number
+  .v3-full-doughnut__centre-label {
+    @include govuk-font($size: 16);
+    color: $govuk-secondary-text-colour;
+    display: block;
+    margin-top: govuk-spacing(1);
+  }
+
+  // ============================================
+  // Chart legend (Phase 26 — doughnut variant)
+  // ============================================
+
+  // Horizontal flex row of legend items, centred below the chart
+  .v3-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: govuk-spacing(4);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  // Each item — swatch + label on one line
+  .v3-chart-legend__item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: govuk-spacing(2);
+  }
+
+  // Colour swatch square
+  .v3-chart-legend__swatch {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  // Label text (category name)
+  .v3-chart-legend__label {
+    @include govuk-font($size: 16);
+  }
+
+  // Count / percentage value (bold)
+  .v3-chart-legend__value {
+    @include govuk-font($size: 16, $weight: bold);
   }
 
   // Sticky decision panel — sticks to viewport bottom while scrolling,
