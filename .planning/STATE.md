@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: CoC MVP
 status: Phase complete — ready for verification
-stopped_at: Phase 26 context gathered
-last_updated: "2026-03-27T12:46:48.224Z"
+stopped_at: Phase 26 UI-SPEC approved
+last_updated: "2026-03-27T12:52:58.997Z"
 progress:
   total_phases: 3
   completed_phases: 1
@@ -116,6 +116,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-27T12:46:48.222Z
-Stopped at: Phase 26 context gathered
-Resume file: .planning/phases/26-coc-dashboard-progress-overview-with-half-doughnut-charts/26-CONTEXT.md
+Last session: 2026-03-27T12:52:58.995Z
+Stopped at: Phase 26 UI-SPEC approved
+Resume file: .planning/phases/26-coc-dashboard-progress-overview-with-half-doughnut-charts/26-UI-SPEC.md
