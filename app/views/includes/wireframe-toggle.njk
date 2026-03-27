@@ -342,37 +342,43 @@ body.wireframe-mode .moj-search__input {
   border: 2px dashed var(--wf-border) !important;
 }
 
-/* ---- Hide wireframe toggle from print ---- */
+/* ---- Hide wireframe toggles from print ---- */
 @media print {
-  #wireframe-toggle { display: none !important; }
+  #wireframe-toggle,
+  #wireframe-floating-toggle { display: none !important; }
 }
 </style>
 
 <script>
 (function() {
   var KEY = 'wireframe-mode';
+  var params = new URLSearchParams(window.location.search);
 
-  // Restore wireframe state immediately (before DOM ready) to avoid flash
+  // Activate from ?wireframe=true query param (shareable link)
+  if (params.get('wireframe') === 'true') {
+    sessionStorage.setItem(KEY, '1');
+  }
+
+  // Restore wireframe state immediately to avoid flash
   if (sessionStorage.getItem(KEY) === '1') {
     document.body.classList.add('wireframe-mode');
   }
 
   // Wait for full DOM including Prototype Kit footer injection
   window.addEventListener('DOMContentLoaded', function() {
-    // Create the toggle button
-    var toggle = document.createElement('button');
-    toggle.className = 'govuk-button govuk-!-margin-bottom-0 govuk-!-margin-top-3';
-    toggle.setAttribute('data-module', 'govuk-button');
-    toggle.setAttribute('type', 'button');
-    toggle.id = 'wireframe-toggle';
-    toggle.textContent = sessionStorage.getItem(KEY) === '1' ? 'Wireframe mode off' : 'Wireframe mode';
+    var isActive = document.body.classList.contains('wireframe-mode');
 
-    // Create hint text
+    // ---- Footer button (inside Prototype tools) ----
+    var footerToggle = document.createElement('button');
+    footerToggle.className = 'govuk-button govuk-!-margin-bottom-0 govuk-!-margin-top-3';
+    footerToggle.setAttribute('data-module', 'govuk-button');
+    footerToggle.setAttribute('type', 'button');
+    footerToggle.textContent = isActive ? 'Wireframe mode off' : 'Wireframe mode';
+
     var hint = document.createElement('p');
     hint.className = 'govuk-hint govuk-!-margin-top-2';
-    hint.textContent = 'Toggle wireframe view for screenshots. Persists across pages.';
+    hint.textContent = 'Toggle wireframe view for screenshots. Add ?wireframe=true to any URL to share.';
 
-    // Find the Prototype tools details panel and append
     var detailsPanels = document.querySelectorAll('.govuk-details__text');
     var protoTools = null;
     detailsPanels.forEach(function(panel) {
@@ -386,28 +392,44 @@ body.wireframe-mode .moj-search__input {
       var separator = document.createElement('hr');
       separator.className = 'govuk-section-break govuk-section-break--visible govuk-!-margin-top-4 govuk-!-margin-bottom-4';
       protoTools.appendChild(separator);
-      protoTools.appendChild(toggle);
+      protoTools.appendChild(footerToggle);
       protoTools.appendChild(hint);
     }
 
+    // ---- Floating button (visible without scrolling) ----
+    var floatingToggle = document.createElement('button');
+    floatingToggle.id = 'wireframe-floating-toggle';
+    floatingToggle.setAttribute('type', 'button');
+    floatingToggle.setAttribute('aria-label', 'Toggle wireframe mode');
+    floatingToggle.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>';
+    document.body.appendChild(floatingToggle);
+    updateFloatingStyle(isActive);
+
+    function updateFloatingStyle(on) {
+      floatingToggle.style.cssText = 'position:fixed;bottom:20px;left:20px;z-index:9998;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2);border:2px solid #0b0c0c;' + (on ? 'background:#0b0c0c;color:#fff;' : 'background:#fff;color:#0b0c0c;');
+    }
+
+    // ---- Shared activate/deactivate ----
     function activate() {
       document.body.classList.add('wireframe-mode');
-      toggle.textContent = 'Wireframe mode off';
+      footerToggle.textContent = 'Wireframe mode off';
+      updateFloatingStyle(true);
       sessionStorage.setItem(KEY, '1');
     }
 
     function deactivate() {
       document.body.classList.remove('wireframe-mode');
-      toggle.textContent = 'Wireframe mode';
+      footerToggle.textContent = 'Wireframe mode';
+      updateFloatingStyle(false);
       sessionStorage.removeItem(KEY);
     }
 
-    toggle.addEventListener('click', function() {
-      if (document.body.classList.contains('wireframe-mode')) {
-        deactivate();
-      } else {
-        activate();
-      }
+    footerToggle.addEventListener('click', function() {
+      document.body.classList.contains('wireframe-mode') ? deactivate() : activate();
+    });
+
+    floatingToggle.addEventListener('click', function() {
+      document.body.classList.contains('wireframe-mode') ? deactivate() : activate();
     });
   });
 })();
