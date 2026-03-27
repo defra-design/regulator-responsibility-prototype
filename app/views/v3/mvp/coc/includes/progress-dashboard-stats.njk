@@ -1,0 +1,45 @@
+{# Progress dashboard — big-stats variant (Phase 26)
+   Expects: submittedCount, notSubmittedCount, acceptedCount, cancelledCount, totalOrgs
+   from the route render call. #}
+
+<div class="v3-progress-dashboard govuk-!-margin-bottom-6">
+  <h2 class="govuk-heading-m">Submission progress</h2>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-half">
+      {% set awaitingPercent = ((submittedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
+      <div class="v3-big-stat">
+        <div class="v3-big-stat__number" style="color: #b1b4b6;">{{ submittedCount }}</div>
+        <div class="v3-big-stat__denominator">of {{ totalOrgs }}</div>
+      </div>
+      <p class="v3-progress-label">Awaiting review</p>
+    </div>
+    <div class="govuk-grid-column-one-half">
+      {% set notSubPercent = ((notSubmittedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
+      <div class="v3-big-stat">
+        <div class="v3-big-stat__number" style="color: #1d70b8;">{{ notSubmittedCount }}</div>
+        <div class="v3-big-stat__denominator">of {{ totalOrgs }}</div>
+      </div>
+      <p class="v3-progress-label">Not submitted</p>
+    </div>
+  </div>
+
+  <div class="govuk-grid-row govuk-!-margin-top-4">
+    <div class="govuk-grid-column-one-half">
+      {% set acceptedPercent = ((acceptedCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
+      <div class="v3-big-stat">
+        <div class="v3-big-stat__number" style="color: #00703c;">{{ acceptedCount }}</div>
+        <div class="v3-big-stat__denominator">of {{ totalOrgs }}</div>
+      </div>
+      <p class="v3-progress-label">Accepted</p>
+    </div>
+    <div class="govuk-grid-column-one-half">
+      {% set cancelledPercent = ((cancelledCount / totalOrgs) * 100) | round if totalOrgs > 0 else 0 %}
+      <div class="v3-big-stat">
+        <div class="v3-big-stat__number" style="color: #d4351c;">{{ cancelledCount }}</div>
+        <div class="v3-big-stat__denominator">of {{ totalOrgs }}</div>
+      </div>
+      <p class="v3-progress-label">Cancelled</p>
+    </div>
+  </div>
+</div>

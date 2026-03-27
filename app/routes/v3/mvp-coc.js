@@ -202,6 +202,8 @@ function registerMvpCocRoutes (router) {
       })
     })
 
+    var totalOrgs = submittedData.length + notSubmittedData.length + acceptedData.length + cancelledData.length
+
     res.render(version + '/mvp/coc/certificates', {
       tabData: tabData,
       activeTab: activeTab,
@@ -209,6 +211,7 @@ function registerMvpCocRoutes (router) {
       notSubmittedCount: notSubmittedData.length,
       acceptedCount: acceptedData.length,
       cancelledCount: cancelledData.length,
+      totalOrgs: totalOrgs,
       totalItems: tabData.length,
       searchTerm: searchTerm,
       searchResults: searchResults,
