@@ -44,11 +44,15 @@
   {% set stop3 = stop2 + vizNotSub %}
 
   {# ---- Doughnut chart ---- #}
-  <div class="v3-full-doughnut" role="img" aria-label="Submission progress chart: {{ acceptedCount }} accepted, {{ submittedCount }} submitted, {{ notSubmittedCount }} not submitted, {{ cancelledCount }} cancelled, out of {{ totalOrgs }} total organisations" data-module="app-full-doughnut" data-slices='[{"label":"Accepted","count":{{ acceptedCount }},"pct":{{ acceptedPct }}},{"label":"Submitted","count":{{ submittedCount }},"pct":{{ submittedPct }}},{"label":"Not submitted","count":{{ notSubmittedCount }},"pct":{{ notSubPct }}},{"label":"Cancelled","count":{{ cancelledCount }},"pct":{{ cancelledPct }}}]' data-total="{{ totalOrgs }}">
+  <div class="v3-full-doughnut" role="img" aria-label="Submission progress chart: {{ acceptedCount }} accepted, {{ submittedCount }} submitted, {{ notSubmittedCount }} not submitted, {{ cancelledCount }} cancelled, out of {{ totalOrgs }} total organisations" data-module="app-full-doughnut" data-slices='[{"label":"Accepted","count":{{ acceptedCount }},"pct":{{ acceptedPct }},"colour":"#00703c"},{"label":"Submitted","count":{{ submittedCount }},"pct":{{ submittedPct }},"colour":"#b1b4b6"},{"label":"Not submitted","count":{{ notSubmittedCount }},"pct":{{ notSubPct }},"colour":"#1d70b8"},{"label":"Cancelled","count":{{ cancelledCount }},"pct":{{ cancelledPct }},"colour":"#d4351c"}]' data-total="{{ totalOrgs }}">
 
     <div class="v3-full-doughnut__ring" aria-hidden="true" style="--stop1: {{ stop1 }}%; --stop2: {{ stop2 }}%; --stop3: {{ stop3 }}%;"></div>
 
     <div class="v3-full-doughnut__cutout" aria-hidden="true"></div>
+    <div class="v3-full-doughnut__tooltip" aria-hidden="true" hidden>
+      <span class="v3-full-doughnut__tooltip-swatch"></span>
+      <span class="v3-full-doughnut__tooltip-text"></span>
+    </div>
 
     <div class="v3-full-doughnut__centre" aria-hidden="true">
       <span class="v3-full-doughnut__centre-number">{{ totalOrgs }}</span>

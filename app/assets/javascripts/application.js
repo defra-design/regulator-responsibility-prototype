@@ -177,7 +177,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
   // ============================================
 
   // --------------------------------------------
-  // Full Doughnut Chart — interactive slice highlighting
+  // Full Doughnut Chart — tooltip on hover, legend highlight on click/keyboard
   // Guarded by data-module="app-full-doughnut" so it only runs on pages with the chart.
   // Progressive enhancement — chart works without JS (static conic-gradient + legend).
   // --------------------------------------------
@@ -188,16 +188,35 @@ window.GOVUKPrototypeKit.documentReady(() => {
     var centreNumber = doughnutEl.querySelector('.v3-full-doughnut__centre-number')
     var centreLabel = doughnutEl.querySelector('.v3-full-doughnut__centre-label')
     var ring = doughnutEl.querySelector('.v3-full-doughnut__ring')
+    var tooltip = doughnutEl.querySelector('.v3-full-doughnut__tooltip')
     var legendButtons = document.querySelectorAll('.v3-chart-legend__btn')
     var legendItems = document.querySelectorAll('.v3-chart-legend__item')
 
-    function showSlice (slice) {
-      centreNumber.textContent = slice.count
-      centreLabel.textContent = slice.label + ' (' + slice.pct + '%)'
+    // Read stop positions once
+    var stop1 = parseFloat(ring.style.getPropertyValue('--stop1'))
+    var stop2 = parseFloat(ring.style.getPropertyValue('--stop2'))
+    var stop3 = parseFloat(ring.style.getPropertyValue('--stop3'))
 
-      // Use dark text colour for all states to ensure WCAG AA contrast (A6)
-      centreNumber.style.color = ''
+    function getSliceAtAngle (x, y) {
+      var angle = Math.atan2(x, -y) * (180 / Math.PI)
+      if (angle < 0) angle += 360
+      var pct = angle / 360 * 100
 
+      if (pct < stop1) return slices[0]
+      if (pct < stop2) return slices[1]
+      if (pct < stop3) return slices[2]
+      return slices[3]
+    }
+
+    function isInsideRing (x, y, radius) {
+      // Check cursor is on the ring (not in the cutout hole or outside)
+      var dist = Math.sqrt(x * x + y * y)
+      var outerRadius = radius
+      var innerRadius = radius * 0.68 // 170/250 = 0.68
+      return dist >= innerRadius && dist <= outerRadius
+    }
+
+    function highlightLegend (slice) {
       legendItems.forEach(function (li) {
         var btn = li.querySelector('.v3-chart-legend__btn')
         var isActive = btn && btn.getAttribute('data-slice') === slice.label
@@ -211,11 +230,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
       })
     }
 
-    function resetChart () {
-      centreNumber.textContent = total
-      centreLabel.textContent = 'organisations'
-      centreNumber.style.color = ''
-
+    function resetLegend () {
       legendItems.forEach(function (li) {
         li.classList.remove('v3-chart-legend__item--inactive')
         var btn = li.querySelector('.v3-chart-legend__btn')
@@ -223,44 +238,75 @@ window.GOVUKPrototypeKit.documentReady(() => {
       })
     }
 
-    // Click on the ring — detect which slice based on click angle (A5: pointer-only, legend provides keyboard equivalent)
-    ring.addEventListener('click', function (e) {
+    var tooltipSwatch = tooltip.querySelector('.v3-full-doughnut__tooltip-swatch')
+    var tooltipText = tooltip.querySelector('.v3-full-doughnut__tooltip-text')
+
+    function showTooltip (slice, mouseX, mouseY) {
+      tooltipSwatch.style.backgroundColor = slice.colour
+      tooltipText.textContent = slice.label + ': ' + slice.count + ' (' + slice.pct + '%)'
+      tooltip.removeAttribute('hidden')
+
+      // Position relative to the doughnut container
+      var containerRect = doughnutEl.getBoundingClientRect()
+      var tipX = mouseX - containerRect.left
+      var tipY = mouseY - containerRect.top
+      tooltip.style.left = tipX + 'px'
+      tooltip.style.top = tipY + 'px'
+    }
+
+    function hideTooltip () {
+      tooltip.setAttribute('hidden', '')
+    }
+
+    // Hover on ring — show tooltip and highlight legend
+    ring.addEventListener('mousemove', function (e) {
       var rect = ring.getBoundingClientRect()
       var x = e.clientX - rect.left - rect.width / 2
       var y = e.clientY - rect.top - rect.height / 2
+      var radius = rect.width / 2
 
-      var angle = Math.atan2(x, -y) * (180 / Math.PI)
-      if (angle < 0) angle += 360
-
-      // Map angle to the visual stop positions from CSS custom properties
-      var stop1 = parseFloat(ring.style.getPropertyValue('--stop1'))
-      var stop2 = parseFloat(ring.style.getPropertyValue('--stop2'))
-      var stop3 = parseFloat(ring.style.getPropertyValue('--stop3'))
-      var pct = angle / 360 * 100
-
-      if (pct < stop1) showSlice(slices[0])
-      else if (pct < stop2) showSlice(slices[1])
-      else if (pct < stop3) showSlice(slices[2])
-      else showSlice(slices[3])
+      if (isInsideRing(x, y, radius)) {
+        var slice = getSliceAtAngle(x, y)
+        showTooltip(slice, e.clientX, e.clientY)
+        highlightLegend(slice)
+        centreNumber.textContent = slice.count
+        centreLabel.textContent = slice.label + ' (' + slice.pct + '%)'
+      } else {
+        hideTooltip()
+        resetLegend()
+        centreNumber.textContent = total
+        centreLabel.textContent = 'organisations'
+      }
     })
 
-    // Click/keyboard on legend buttons (A4: keyboard accessible)
+    ring.addEventListener('mouseleave', function () {
+      hideTooltip()
+      resetLegend()
+      centreNumber.textContent = total
+      centreLabel.textContent = 'organisations'
+    })
+
+    // Legend buttons — click/keyboard to highlight a slice
     legendButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var label = btn.getAttribute('data-slice')
         for (var i = 0; i < slices.length; i++) {
           if (slices[i].label === label) {
-            showSlice(slices[i])
+            highlightLegend(slices[i])
+            centreNumber.textContent = slices[i].count
+            centreLabel.textContent = slices[i].label + ' (' + slices[i].pct + '%)'
             return
           }
         }
       })
     })
 
-    // Click outside to reset
+    // Click outside to reset legend highlight
     document.addEventListener('click', function (e) {
       if (!e.target.closest('[data-module="app-full-doughnut"]') && !e.target.closest('.v3-chart-legend')) {
-        resetChart()
+        resetLegend()
+        centreNumber.textContent = total
+        centreLabel.textContent = 'organisations'
       }
     })
   }
