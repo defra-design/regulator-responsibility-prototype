@@ -117,9 +117,10 @@ function findCertOrRedirect (req, res) {
 function registerMvpCocRoutes (router) {
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates — List page
+  // HELPER: Build render data for certificate list pages
+  // Shared by base page and variant pages (charts, stats)
   // ------------------------------------------
-  router.get('/mvp/coc/certificates', function (req, res) {
+  function getCertificatesRenderData (req) {
     var activeTab = req.query[SESSION_KEYS.TAB] || 'submitted'
     var searchTerm = (req.query[SESSION_KEYS.SEARCH] || '').trim()
 
@@ -204,7 +205,7 @@ function registerMvpCocRoutes (router) {
 
     var totalOrgs = submittedData.length + notSubmittedData.length + acceptedData.length + cancelledData.length
 
-    res.render(version + '/mvp/coc/certificates', {
+    return {
       tabData: tabData,
       activeTab: activeTab,
       submittedCount: submittedData.length,
@@ -217,7 +218,31 @@ function registerMvpCocRoutes (router) {
       searchResults: searchResults,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
       version: version
-    })
+    }
+  }
+
+  // ------------------------------------------
+  // GET /mvp/coc/certificates — List page
+  // ------------------------------------------
+  router.get('/mvp/coc/certificates', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/mvp/coc/certificates', data)
+  })
+
+  // ------------------------------------------
+  // GET /mvp/coc/certificates--charts — Charts variant
+  // ------------------------------------------
+  router.get('/mvp/coc/certificates--charts', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/mvp/coc/certificates--charts', data)
+  })
+
+  // ------------------------------------------
+  // GET /mvp/coc/certificates--stats — Stats variant
+  // ------------------------------------------
+  router.get('/mvp/coc/certificates--stats', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/mvp/coc/certificates--stats', data)
   })
 
   // ------------------------------------------
