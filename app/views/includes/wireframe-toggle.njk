@@ -1,0 +1,414 @@
+{# ============================================
+   Wireframe mode toggle for GOV.UK Prototype Kit
+   Self-contained: inline CSS + JS, no external dependencies.
+   Adds a floating toggle button that switches any page
+   to a hand-drawn wireframe style for screenshots.
+   ============================================ #}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ----------------------------------------
+   Wireframe skin — applied when body has .wireframe-mode
+   Targets GOV.UK Frontend component classes.
+   ---------------------------------------- */
+body.wireframe-mode {
+  --wf-font: "Caveat", cursive;
+  --wf-border: #777;
+  --wf-muted: #888;
+  --wf-bg: #fafafa;
+}
+
+/* Global font swap */
+body.wireframe-mode,
+body.wireframe-mode * {
+  font-family: var(--wf-font) !important;
+}
+
+/* ---- Header & footer: simplify — fully greyscale ---- */
+body.wireframe-mode .govuk-header {
+  background: #666 !important;
+  border-bottom: none !important;
+}
+body.wireframe-mode .govuk-header__container {
+  border-bottom-color: #999 !important;
+}
+body.wireframe-mode .govuk-header__logotype-text,
+body.wireframe-mode .govuk-header__service-name,
+body.wireframe-mode .govuk-header__navigation-item a,
+body.wireframe-mode .govuk-header__link {
+  color: #fff !important;
+}
+body.wireframe-mode .govuk-header__logotype-crown {
+  fill: #fff !important;
+}
+body.wireframe-mode .govuk-footer {
+  background: var(--wf-bg) !important;
+  border-top: 2px dashed var(--wf-border) !important;
+}
+
+/* ---- Phase banner: strip colour ---- */
+body.wireframe-mode .govuk-phase-banner {
+  border-bottom: 1px dashed #ccc !important;
+}
+body.wireframe-mode .govuk-phase-banner .govuk-tag {
+  background: transparent !important;
+  color: #333 !important;
+  border: 2px dashed var(--wf-border) !important;
+}
+
+/* ---- Headings ---- */
+body.wireframe-mode .govuk-heading-xl,
+body.wireframe-mode .govuk-heading-l,
+body.wireframe-mode .govuk-heading-m,
+body.wireframe-mode .govuk-heading-s {
+  letter-spacing: 0.5px;
+}
+
+/* ---- Tags: strip colour, make outlined ---- */
+body.wireframe-mode .govuk-tag {
+  background: transparent !important;
+  color: #333 !important;
+  border: 2px dashed var(--wf-border) !important;
+  font-weight: bold !important;
+}
+
+/* ---- Buttons: prominent outlined ---- */
+body.wireframe-mode .govuk-button {
+  background: #333 !important;
+  color: #fff !important;
+  border: 2px solid #333 !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+  font-size: 20px !important;
+  padding: 10px 24px !important;
+}
+body.wireframe-mode .govuk-button:hover {
+  background: #555 !important;
+}
+body.wireframe-mode .govuk-button--warning {
+  background: #fff !important;
+  color: #333 !important;
+  border: 2px solid #333 !important;
+}
+body.wireframe-mode .govuk-button--secondary {
+  background: #fff !important;
+  color: #333 !important;
+  border: 2px solid #333 !important;
+}
+
+/* ---- Tables ---- */
+body.wireframe-mode .govuk-table {
+  border-collapse: collapse;
+}
+body.wireframe-mode .govuk-table__header {
+  border-bottom: 2px dashed var(--wf-border) !important;
+}
+body.wireframe-mode .govuk-table__cell {
+  border-bottom: 1px dashed #ccc !important;
+}
+
+/* ---- Summary list ---- */
+body.wireframe-mode .govuk-summary-list__row {
+  border-bottom: 1px dashed #ccc !important;
+}
+body.wireframe-mode .govuk-summary-list__key {
+  color: #444 !important;
+}
+
+/* ---- Summary card ---- */
+body.wireframe-mode .govuk-summary-card {
+  border: 2px dashed var(--wf-border) !important;
+  border-radius: 6px !important;
+}
+body.wireframe-mode .govuk-summary-card__title-wrapper {
+  background: #555 !important;
+  border-bottom: 2px dashed var(--wf-border) !important;
+}
+body.wireframe-mode .govuk-summary-card__title {
+  color: #fff !important;
+}
+
+/* ---- Tabs ---- */
+body.wireframe-mode .govuk-tabs__list-item {
+  border-bottom: 2px dashed transparent;
+}
+body.wireframe-mode .govuk-tabs__list-item--selected {
+  border-bottom-color: var(--wf-border) !important;
+}
+body.wireframe-mode .govuk-tabs__tab {
+  color: #333 !important;
+}
+body.wireframe-mode .govuk-tabs__panel {
+  border: 1px dashed #ccc !important;
+  border-top: none !important;
+}
+
+/* ---- Notification banners ---- */
+body.wireframe-mode .govuk-notification-banner {
+  background: var(--wf-bg) !important;
+  border: 2px dashed var(--wf-border) !important;
+}
+body.wireframe-mode .govuk-notification-banner__header {
+  background: #555 !important;
+  border-bottom: 2px dashed var(--wf-border) !important;
+}
+body.wireframe-mode .govuk-notification-banner__title {
+  color: #fff !important;
+}
+
+/* ---- Back link ---- */
+body.wireframe-mode .govuk-back-link {
+  color: #333 !important;
+  border-bottom: 1px dashed #999 !important;
+}
+body.wireframe-mode .govuk-back-link::before {
+  border-color: #333 !important;
+}
+
+/* ---- Links ---- */
+body.wireframe-mode a {
+  color: #333 !important;
+  text-decoration-style: wavy !important;
+  text-decoration-color: #999 !important;
+}
+
+/* ---- Inputs ---- */
+body.wireframe-mode .govuk-input,
+body.wireframe-mode .govuk-textarea,
+body.wireframe-mode .govuk-select {
+  border: 2px dashed var(--wf-border) !important;
+  border-radius: 4px !important;
+  background: #fff !important;
+}
+
+/* ---- Radios & checkboxes ---- */
+body.wireframe-mode .govuk-radios__label::before,
+body.wireframe-mode .govuk-checkboxes__label::before {
+  border: 2px dashed var(--wf-border) !important;
+}
+
+/* ---- Search (MoJ) ---- */
+body.wireframe-mode .moj-search__button {
+  background: #fff !important;
+  color: #333 !important;
+  border: 2px dashed var(--wf-border) !important;
+}
+
+/* ---- Sticky action panel (v3 custom) ---- */
+body.wireframe-mode .v3-sticky-action-panel {
+  background: var(--wf-bg) !important;
+  border-top: 2px dashed var(--wf-border) !important;
+  box-shadow: none !important;
+}
+
+/* ---- Declaration box (v3 custom) ---- */
+body.wireframe-mode .v3-declaration-box {
+  background: transparent !important;
+  border: 2px dashed #bbb !important;
+  border-radius: 6px !important;
+}
+
+/* ---- Search panel (v3 custom) ---- */
+body.wireframe-mode .v3-search-panel {
+  border: 2px dashed #bbb !important;
+  border-radius: 6px !important;
+  padding: 16px !important;
+}
+
+/* ---- MoJ badge: strip red, fully greyscale ---- */
+body.wireframe-mode .moj-notification-badge {
+  background: transparent !important;
+  color: #333 !important;
+  border: 2px dashed #999 !important;
+  min-width: auto !important;
+  box-shadow: none !important;
+}
+
+/* ---- MoJ sortable table: strip blue from header buttons ---- */
+body.wireframe-mode .moj-sortable-table th button,
+body.wireframe-mode .govuk-table__header button,
+body.wireframe-mode [data-module="moj-sortable-table"] th button,
+body.wireframe-mode table[data-module="moj-sortable-table"] .govuk-table__header button {
+  color: #333 !important;
+  text-decoration: none !important;
+}
+body.wireframe-mode .moj-sortable-table th button:hover,
+body.wireframe-mode .govuk-table__header button:hover {
+  color: #555 !important;
+}
+body.wireframe-mode .govuk-table__header[aria-sort] button::before {
+  border-color: transparent transparent #999 transparent !important;
+}
+body.wireframe-mode .govuk-table__header[aria-sort] button::after {
+  border-color: #999 transparent transparent transparent !important;
+}
+body.wireframe-mode .govuk-table__header[aria-sort="ascending"] button::before {
+  border-color: transparent transparent #333 transparent !important;
+}
+body.wireframe-mode .govuk-table__header[aria-sort="descending"] button::after {
+  border-color: #333 transparent transparent transparent !important;
+}
+
+/* ---- Hint text ---- */
+body.wireframe-mode .govuk-hint {
+  color: var(--wf-muted) !important;
+}
+
+/* ---- Fieldset legend ---- */
+body.wireframe-mode .govuk-fieldset__legend {
+  color: #333 !important;
+}
+
+/* ---- Inset text ---- */
+body.wireframe-mode .govuk-inset-text {
+  border-left: 4px dashed #bbb !important;
+}
+
+/* ---- Details component ---- */
+body.wireframe-mode .govuk-details {
+  border-left: 4px dashed #bbb !important;
+}
+body.wireframe-mode .govuk-details__summary-text {
+  color: #333 !important;
+}
+body.wireframe-mode .govuk-details__summary::before {
+  border-left-color: #333 !important;
+}
+body.wireframe-mode .govuk-details[open] > .govuk-details__summary::before {
+  border-top-color: #333 !important;
+  border-left-color: transparent !important;
+}
+
+/* ---- Warning text ---- */
+body.wireframe-mode .govuk-warning-text__icon {
+  border: 2px dashed var(--wf-border) !important;
+  background: transparent !important;
+  color: #333 !important;
+}
+
+/* ---- Panel (confirmation pages) ---- */
+body.wireframe-mode .govuk-panel {
+  background: var(--wf-bg) !important;
+  border: 2px dashed var(--wf-border) !important;
+  color: #333 !important;
+}
+body.wireframe-mode .govuk-panel__title,
+body.wireframe-mode .govuk-panel__body {
+  color: #333 !important;
+}
+
+/* ---- Error summary ---- */
+body.wireframe-mode .govuk-error-summary {
+  border: 2px dashed #333 !important;
+}
+
+/* ---- Breadcrumbs ---- */
+body.wireframe-mode .govuk-breadcrumbs__link {
+  color: #333 !important;
+}
+
+/* ---- Notification banner: strip colour variants ---- */
+body.wireframe-mode .govuk-notification-banner--success {
+  border-color: var(--wf-border) !important;
+}
+body.wireframe-mode .govuk-notification-banner--success .govuk-notification-banner__header {
+  background: #666 !important;
+}
+body.wireframe-mode .govuk-notification-banner--error {
+  border-color: var(--wf-border) !important;
+}
+body.wireframe-mode .govuk-notification-banner--error .govuk-notification-banner__header {
+  background: #666 !important;
+}
+
+/* ---- Footer links: strip colour ---- */
+body.wireframe-mode .govuk-footer__link,
+body.wireframe-mode .govuk-footer__licence-description {
+  color: #555 !important;
+}
+
+/* ---- Global colour nuke: catch anything remaining ---- */
+body.wireframe-mode .govuk-link,
+body.wireframe-mode .govuk-link:visited,
+body.wireframe-mode .govuk-notification-banner__link,
+body.wireframe-mode .govuk-error-message,
+body.wireframe-mode .govuk-error-summary__list a {
+  color: #333 !important;
+}
+body.wireframe-mode .moj-search__input {
+  border: 2px dashed var(--wf-border) !important;
+}
+
+/* ---- Hide wireframe toggle from print ---- */
+@media print {
+  #wireframe-toggle { display: none !important; }
+}
+</style>
+
+<script>
+(function() {
+  var KEY = 'wireframe-mode';
+
+  // Restore wireframe state immediately (before DOM ready) to avoid flash
+  if (sessionStorage.getItem(KEY) === '1') {
+    document.body.classList.add('wireframe-mode');
+  }
+
+  // Wait for full DOM including Prototype Kit footer injection
+  window.addEventListener('DOMContentLoaded', function() {
+    // Create the toggle button
+    var toggle = document.createElement('button');
+    toggle.className = 'govuk-button govuk-!-margin-bottom-0 govuk-!-margin-top-3';
+    toggle.setAttribute('data-module', 'govuk-button');
+    toggle.setAttribute('type', 'button');
+    toggle.id = 'wireframe-toggle';
+    toggle.textContent = sessionStorage.getItem(KEY) === '1' ? 'Wireframe mode off' : 'Wireframe mode';
+
+    // Create hint text
+    var hint = document.createElement('p');
+    hint.className = 'govuk-hint govuk-!-margin-top-2';
+    hint.textContent = 'Toggle wireframe view for screenshots. Persists across pages.';
+
+    // Find the Prototype tools details panel and append
+    var detailsPanels = document.querySelectorAll('.govuk-details__text');
+    var protoTools = null;
+    detailsPanels.forEach(function(panel) {
+      var summary = panel.parentElement.querySelector('.govuk-details__summary-text');
+      if (summary && summary.textContent.trim() === 'Prototype tools') {
+        protoTools = panel;
+      }
+    });
+
+    if (protoTools) {
+      var separator = document.createElement('hr');
+      separator.className = 'govuk-section-break govuk-section-break--visible govuk-!-margin-top-4 govuk-!-margin-bottom-4';
+      protoTools.appendChild(separator);
+      protoTools.appendChild(toggle);
+      protoTools.appendChild(hint);
+    }
+
+    function activate() {
+      document.body.classList.add('wireframe-mode');
+      toggle.textContent = 'Wireframe mode off';
+      sessionStorage.setItem(KEY, '1');
+    }
+
+    function deactivate() {
+      document.body.classList.remove('wireframe-mode');
+      toggle.textContent = 'Wireframe mode';
+      sessionStorage.removeItem(KEY);
+    }
+
+    toggle.addEventListener('click', function() {
+      if (document.body.classList.contains('wireframe-mode')) {
+        deactivate();
+      } else {
+        activate();
+      }
+    });
+  });
+})();
+</script>
