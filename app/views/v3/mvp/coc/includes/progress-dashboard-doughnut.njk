@@ -31,7 +31,14 @@
   {% set stop3 = stop2 + notSubPct %}
 
   {# ---- Doughnut chart ---- #}
-  <div class="v3-full-doughnut" role="img" aria-label="Submission progress chart: {{ acceptedCount }} accepted, {{ submittedCount }} submitted, {{ notSubmittedCount }} not submitted, {{ cancelledCount }} cancelled, out of {{ totalOrgs }} total organisations">
+  <div class="v3-full-doughnut" role="img" aria-label="Submission progress chart: {{ acceptedCount }} accepted, {{ submittedCount }} submitted, {{ notSubmittedCount }} not submitted, {{ cancelledCount }} cancelled, out of {{ totalOrgs }} total organisations"
+    data-slices='[
+      {"label":"Accepted","count":{{ acceptedCount }},"pct":{{ acceptedPct | round }},"colour":"#00703c","start":0,"end":{{ stop1 }}},
+      {"label":"Submitted","count":{{ submittedCount }},"pct":{{ submittedPct | round }},"colour":"#b1b4b6","start":{{ stop1 }},"end":{{ stop2 }}},
+      {"label":"Not submitted","count":{{ notSubmittedCount }},"pct":{{ notSubPct | round }},"colour":"#1d70b8","start":{{ stop2 }},"end":{{ stop3 }}},
+      {"label":"Cancelled","count":{{ cancelledCount }},"pct":{{ cancelledPct | round }},"colour":"#d4351c","start":{{ stop3 }},"end":100}
+    ]'
+    data-total="{{ totalOrgs }}">
 
     <div class="v3-full-doughnut__ring" style="background: conic-gradient(
       #00703c 0% {{ stop1 }}%,
@@ -51,25 +58,25 @@
 
   {# ---- Legend ---- #}
   <ul class="v3-chart-legend govuk-!-margin-top-4 govuk-!-margin-bottom-0">
-    <li class="v3-chart-legend__item">
+    <li class="v3-chart-legend__item" data-slice="Accepted">
       <span class="v3-chart-legend__swatch" style="background-color: #00703c;" aria-hidden="true"></span>
       <span class="v3-chart-legend__label">Accepted:&nbsp;</span>
       <span class="v3-chart-legend__value">{{ acceptedCount }}</span>
       <span class="v3-chart-legend__label">&nbsp;({{ acceptedPct | round }}%)</span>
     </li>
-    <li class="v3-chart-legend__item">
+    <li class="v3-chart-legend__item" data-slice="Submitted">
       <span class="v3-chart-legend__swatch" style="background-color: #b1b4b6;" aria-hidden="true"></span>
       <span class="v3-chart-legend__label">Submitted:&nbsp;</span>
       <span class="v3-chart-legend__value">{{ submittedCount }}</span>
       <span class="v3-chart-legend__label">&nbsp;({{ submittedPct | round }}%)</span>
     </li>
-    <li class="v3-chart-legend__item">
+    <li class="v3-chart-legend__item" data-slice="Not submitted">
       <span class="v3-chart-legend__swatch" style="background-color: #1d70b8;" aria-hidden="true"></span>
       <span class="v3-chart-legend__label">Not submitted:&nbsp;</span>
       <span class="v3-chart-legend__value">{{ notSubmittedCount }}</span>
       <span class="v3-chart-legend__label">&nbsp;({{ notSubPct | round }}%)</span>
     </li>
-    <li class="v3-chart-legend__item">
+    <li class="v3-chart-legend__item" data-slice="Cancelled">
       <span class="v3-chart-legend__swatch" style="background-color: #d4351c;" aria-hidden="true"></span>
       <span class="v3-chart-legend__label">Cancelled:&nbsp;</span>
       <span class="v3-chart-legend__value">{{ cancelledCount }}</span>
@@ -112,3 +119,81 @@
   </table>
 
 </div>
+
+<script>
+(function () {
+  var chart = document.querySelector('.v3-full-doughnut')
+  if (!chart) return
+
+  var slices = JSON.parse(chart.getAttribute('data-slices'))
+  var total = parseInt(chart.getAttribute('data-total'), 10)
+  var centreNumber = chart.querySelector('.v3-full-doughnut__centre-number')
+  var centreLabel = chart.querySelector('.v3-full-doughnut__centre-label')
+  var ring = chart.querySelector('.v3-full-doughnut__ring')
+  var legendItems = document.querySelectorAll('.v3-chart-legend__item')
+
+  function showSlice(slice) {
+    centreNumber.textContent = slice.count
+    centreLabel.textContent = slice.label + ' (' + slice.pct + '%)'
+    centreNumber.style.color = slice.colour
+
+    legendItems.forEach(function (li) {
+      li.style.opacity = li.getAttribute('data-slice') === slice.label ? '1' : '0.4'
+    })
+  }
+
+  function resetChart() {
+    centreNumber.textContent = total
+    centreLabel.textContent = 'organisations'
+    centreNumber.style.color = ''
+
+    legendItems.forEach(function (li) {
+      li.style.opacity = '1'
+    })
+  }
+
+  // Click on the ring — detect which slice based on click angle
+  ring.addEventListener('click', function (e) {
+    var rect = ring.getBoundingClientRect()
+    var x = e.clientX - rect.left - rect.width / 2
+    var y = e.clientY - rect.top - rect.height / 2
+
+    // Convert to degrees (0 = top, clockwise)
+    var angle = Math.atan2(x, -y) * (180 / Math.PI)
+    if (angle < 0) angle += 360
+    var pct = angle / 360 * 100
+
+    // Find which slice this percentage falls in
+    for (var i = 0; i < slices.length; i++) {
+      if (pct >= slices[i].start && pct < slices[i].end) {
+        showSlice(slices[i])
+        return
+      }
+    }
+  })
+
+  // Click on legend items
+  legendItems.forEach(function (li) {
+    li.style.cursor = 'pointer'
+    li.addEventListener('click', function () {
+      var label = li.getAttribute('data-slice')
+      for (var i = 0; i < slices.length; i++) {
+        if (slices[i].label === label) {
+          showSlice(slices[i])
+          return
+        }
+      }
+    })
+  })
+
+  // Click outside to reset
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.v3-full-doughnut') && !e.target.closest('.v3-chart-legend')) {
+      resetChart()
+    }
+  })
+
+  // Hover cursor on ring
+  ring.style.cursor = 'pointer'
+})()
+</script>

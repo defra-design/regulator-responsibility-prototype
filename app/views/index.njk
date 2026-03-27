@@ -97,20 +97,26 @@
           </ul>
 
           <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Dashboard progress overview</h3>
-          <p class="govuk-body-s govuk-!-margin-bottom-2">Two candidate approaches to showing submission progress at the top of the certificates page.</p>
+          <p class="govuk-body-s govuk-!-margin-bottom-2">Three candidate approaches to showing submission progress using MoJ sub-navigation to separate overview from data.</p>
 
           <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-4">
             <li>
-              <a href="/v3/mvp/coc/certificates--charts" class="govuk-link">A. Half-doughnut charts</a>
+              <a href="/v3/mvp/coc/certificates--charts-overview" class="govuk-link">A. Half-doughnut charts</a>
               {{ govukTag({ text: "Experiment", classes: "govuk-tag--yellow govuk-!-margin-left-1" }) }}
               <br>
-              <span class="govuk-body-s">Semicircular progress arcs showing proportional submission status at a glance</span>
+              <span class="govuk-body-s">Semicircular progress arcs in a 2x2 grid with sub-navigation</span>
             </li>
             <li>
-              <a href="/v3/mvp/coc/certificates--stats" class="govuk-link">B. Big number stats</a>
+              <a href="/v3/mvp/coc/certificates--stats-overview" class="govuk-link">B. Big number stats</a>
               {{ govukTag({ text: "Experiment", classes: "govuk-tag--yellow govuk-!-margin-left-1" }) }}
               <br>
-              <span class="govuk-body-s">Large typographic numbers giving an immediate count-based overview</span>
+              <span class="govuk-body-s">Large typographic numbers with coloured header bands and sub-navigation</span>
+            </li>
+            <li>
+              <a href="/v3/mvp/coc/certificates--doughnut" class="govuk-link">C. Full doughnut chart</a>
+              {{ govukTag({ text: "Experiment", classes: "govuk-tag--yellow govuk-!-margin-left-1" }) }}
+              <br>
+              <span class="govuk-body-s">Interactive doughnut chart — click a slice to see count and percentage with sub-navigation</span>
             </li>
           </ul>
 
