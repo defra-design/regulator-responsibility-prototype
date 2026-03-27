@@ -1,5 +1,5 @@
 {# Progress dashboard — full doughnut chart variant (Phase 26)
-   Expects: submittedCount, notSubmittedCount, acceptedCount, cancelledCount, totalOrgs
+   Expects: submittedCount, notSubmittedCount, acceptedCount, cancelledCount, totalOrgs, deadlinePassed
    from the route render call.
 
    Slice order (clockwise): Accepted (green), Submitted (grey), Not submitted (blue), Cancelled (red)
@@ -7,17 +7,22 @@
      Accepted:      #00703c (GOV.UK green)
      Submitted:     #b1b4b6 (GOV.UK mid-grey)
      Not submitted: #1d70b8 (GOV.UK link blue)
-     Cancelled:     #d4351c (GOV.UK red) #}
+     Cancelled:     #d4351c (GOV.UK red)
+
+   Minimum visual slice: 3% — ensures tiny slices remain visible in the chart.
+   Display percentages use actual values (not the visual minimums). #}
 
 <div class="v3-progress-dashboard govuk-!-margin-bottom-6">
-  <h2 class="govuk-heading-m">Submission progress</h2>
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-1">Submission progress</h2>
+  <p class="govuk-body govuk-!-margin-bottom-2">{{ totalOrgs }} organisations expected to submit a certificate of compliance.</p>
+  <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-4">{{ notSubmittedCount }} organisation{{ "s" if notSubmittedCount != 1 }} ha{{ "s" if notSubmittedCount == 1 else "ve" }} not yet submitted{% if deadlinePassed %} and the deadline has passed{% endif %}.</p>
 
-  {# ---- Calculate percentages for each slice ---- #}
+  {# ---- Calculate display percentages (rounded to whole numbers) ---- #}
   {% if totalOrgs > 0 %}
-    {% set acceptedPct  = (acceptedCount      / totalOrgs * 100) | round(2) %}
-    {% set submittedPct = (submittedCount      / totalOrgs * 100) | round(2) %}
-    {% set notSubPct    = (notSubmittedCount   / totalOrgs * 100) | round(2) %}
-    {% set cancelledPct = (cancelledCount      / totalOrgs * 100) | round(2) %}
+    {% set acceptedPct  = ((acceptedCount  / totalOrgs) * 100) | round %}
+    {% set submittedPct = ((submittedCount / totalOrgs) * 100) | round %}
+    {% set notSubPct    = ((notSubmittedCount / totalOrgs) * 100) | round %}
+    {% set cancelledPct = ((cancelledCount / totalOrgs) * 100) | round %}
   {% else %}
     {% set acceptedPct  = 0 %}
     {% set submittedPct = 0 %}
@@ -25,18 +30,34 @@
     {% set cancelledPct = 0 %}
   {% endif %}
 
+  {# ---- Visual percentages with 3% minimum for non-zero slices ---- #}
+  {% set minSlice = 3 %}
+  {% set vizAccepted  = acceptedPct  if acceptedPct  >= minSlice or acceptedCount  == 0 else minSlice %}
+  {% set vizSubmitted = submittedPct if submittedPct >= minSlice or submittedCount == 0 else minSlice %}
+  {% set vizNotSub    = notSubPct    if notSubPct    >= minSlice or notSubmittedCount == 0 else minSlice %}
+  {% set vizCancelled = cancelledPct if cancelledPct >= minSlice or cancelledCount == 0 else minSlice %}
+
+  {# Normalise visual percentages so they sum to 100 #}
+  {% set vizTotal = vizAccepted + vizSubmitted + vizNotSub + vizCancelled %}
+  {% if vizTotal > 0 %}
+    {% set vizAccepted  = (vizAccepted  / vizTotal * 100) | round(2) %}
+    {% set vizSubmitted = (vizSubmitted / vizTotal * 100) | round(2) %}
+    {% set vizNotSub    = (vizNotSub    / vizTotal * 100) | round(2) %}
+    {% set vizCancelled = (vizCancelled / vizTotal * 100) | round(2) %}
+  {% endif %}
+
   {# ---- Cumulative stop positions for conic-gradient ---- #}
-  {% set stop1 = acceptedPct %}
-  {% set stop2 = stop1 + submittedPct %}
-  {% set stop3 = stop2 + notSubPct %}
+  {% set stop1 = vizAccepted %}
+  {% set stop2 = stop1 + vizSubmitted %}
+  {% set stop3 = stop2 + vizNotSub %}
 
   {# ---- Doughnut chart ---- #}
   <div class="v3-full-doughnut" role="img" aria-label="Submission progress chart: {{ acceptedCount }} accepted, {{ submittedCount }} submitted, {{ notSubmittedCount }} not submitted, {{ cancelledCount }} cancelled, out of {{ totalOrgs }} total organisations"
     data-slices='[
-      {"label":"Accepted","count":{{ acceptedCount }},"pct":{{ acceptedPct | round }},"colour":"#00703c","start":0,"end":{{ stop1 }}},
-      {"label":"Submitted","count":{{ submittedCount }},"pct":{{ submittedPct | round }},"colour":"#b1b4b6","start":{{ stop1 }},"end":{{ stop2 }}},
-      {"label":"Not submitted","count":{{ notSubmittedCount }},"pct":{{ notSubPct | round }},"colour":"#1d70b8","start":{{ stop2 }},"end":{{ stop3 }}},
-      {"label":"Cancelled","count":{{ cancelledCount }},"pct":{{ cancelledPct | round }},"colour":"#d4351c","start":{{ stop3 }},"end":100}
+      {"label":"Accepted","count":{{ acceptedCount }},"pct":{{ acceptedPct }},"colour":"#00703c","start":0,"end":{{ stop1 }}},
+      {"label":"Submitted","count":{{ submittedCount }},"pct":{{ submittedPct }},"colour":"#b1b4b6","start":{{ stop1 }},"end":{{ stop2 }}},
+      {"label":"Not submitted","count":{{ notSubmittedCount }},"pct":{{ notSubPct }},"colour":"#1d70b8","start":{{ stop2 }},"end":{{ stop3 }}},
+      {"label":"Cancelled","count":{{ cancelledCount }},"pct":{{ cancelledPct }},"colour":"#d4351c","start":{{ stop3 }},"end":100}
     ]'
     data-total="{{ totalOrgs }}">
 
@@ -60,27 +81,27 @@
   <ul class="v3-chart-legend govuk-!-margin-top-4 govuk-!-margin-bottom-0">
     <li class="v3-chart-legend__item" data-slice="Accepted">
       <span class="v3-chart-legend__swatch" style="background-color: #00703c;" aria-hidden="true"></span>
-      <span class="v3-chart-legend__label">Accepted:&nbsp;</span>
+      <span class="v3-chart-legend__label">Accepted</span>
       <span class="v3-chart-legend__value">{{ acceptedCount }}</span>
-      <span class="v3-chart-legend__label">&nbsp;({{ acceptedPct | round }}%)</span>
+      <span class="v3-chart-legend__label">({{ acceptedPct }}%)</span>
     </li>
     <li class="v3-chart-legend__item" data-slice="Submitted">
       <span class="v3-chart-legend__swatch" style="background-color: #b1b4b6;" aria-hidden="true"></span>
-      <span class="v3-chart-legend__label">Submitted:&nbsp;</span>
+      <span class="v3-chart-legend__label">Submitted</span>
       <span class="v3-chart-legend__value">{{ submittedCount }}</span>
-      <span class="v3-chart-legend__label">&nbsp;({{ submittedPct | round }}%)</span>
+      <span class="v3-chart-legend__label">({{ submittedPct }}%)</span>
     </li>
     <li class="v3-chart-legend__item" data-slice="Not submitted">
       <span class="v3-chart-legend__swatch" style="background-color: #1d70b8;" aria-hidden="true"></span>
-      <span class="v3-chart-legend__label">Not submitted:&nbsp;</span>
+      <span class="v3-chart-legend__label">Not submitted</span>
       <span class="v3-chart-legend__value">{{ notSubmittedCount }}</span>
-      <span class="v3-chart-legend__label">&nbsp;({{ notSubPct | round }}%)</span>
+      <span class="v3-chart-legend__label">({{ notSubPct }}%)</span>
     </li>
     <li class="v3-chart-legend__item" data-slice="Cancelled">
       <span class="v3-chart-legend__swatch" style="background-color: #d4351c;" aria-hidden="true"></span>
-      <span class="v3-chart-legend__label">Cancelled:&nbsp;</span>
+      <span class="v3-chart-legend__label">Cancelled</span>
       <span class="v3-chart-legend__value">{{ cancelledCount }}</span>
-      <span class="v3-chart-legend__label">&nbsp;({{ cancelledPct | round }}%)</span>
+      <span class="v3-chart-legend__label">({{ cancelledPct }}%)</span>
     </li>
   </ul>
 
@@ -98,22 +119,22 @@
       <tr class="govuk-table__row">
         <td class="govuk-table__cell">Accepted</td>
         <td class="govuk-table__cell">{{ acceptedCount }}</td>
-        <td class="govuk-table__cell">{{ acceptedPct | round }}%</td>
+        <td class="govuk-table__cell">{{ acceptedPct }}%</td>
       </tr>
       <tr class="govuk-table__row">
         <td class="govuk-table__cell">Submitted</td>
         <td class="govuk-table__cell">{{ submittedCount }}</td>
-        <td class="govuk-table__cell">{{ submittedPct | round }}%</td>
+        <td class="govuk-table__cell">{{ submittedPct }}%</td>
       </tr>
       <tr class="govuk-table__row">
         <td class="govuk-table__cell">Not submitted</td>
         <td class="govuk-table__cell">{{ notSubmittedCount }}</td>
-        <td class="govuk-table__cell">{{ notSubPct | round }}%</td>
+        <td class="govuk-table__cell">{{ notSubPct }}%</td>
       </tr>
       <tr class="govuk-table__row">
         <td class="govuk-table__cell">Cancelled</td>
         <td class="govuk-table__cell">{{ cancelledCount }}</td>
-        <td class="govuk-table__cell">{{ cancelledPct | round }}%</td>
+        <td class="govuk-table__cell">{{ cancelledPct }}%</td>
       </tr>
     </tbody>
   </table>
@@ -132,7 +153,7 @@
   var ring = chart.querySelector('.v3-full-doughnut__ring')
   var legendItems = document.querySelectorAll('.v3-chart-legend__item')
 
-  function showSlice(slice) {
+  function showSlice (slice) {
     centreNumber.textContent = slice.count
     centreLabel.textContent = slice.label + ' (' + slice.pct + '%)'
     centreNumber.style.color = slice.colour
@@ -142,7 +163,7 @@
     })
   }
 
-  function resetChart() {
+  function resetChart () {
     centreNumber.textContent = total
     centreLabel.textContent = 'organisations'
     centreNumber.style.color = ''
