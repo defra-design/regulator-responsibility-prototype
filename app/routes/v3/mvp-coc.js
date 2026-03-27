@@ -230,27 +230,51 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates--charts — Charts variant
+  // GET /mvp/coc/certificates--charts-overview — Charts sub-nav overview
   // ------------------------------------------
-  router.get('/mvp/coc/certificates--charts', function (req, res) {
+  router.get('/mvp/coc/certificates--charts-overview', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/mvp/coc/certificates--charts', data)
+    res.render(version + '/mvp/coc/certificates--charts-overview', data)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates--stats — Stats variant
+  // GET /mvp/coc/certificates--charts-submissions — Charts sub-nav submissions
   // ------------------------------------------
-  router.get('/mvp/coc/certificates--stats', function (req, res) {
+  router.get('/mvp/coc/certificates--charts-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/mvp/coc/certificates--stats', data)
+    res.render(version + '/mvp/coc/certificates--charts-submissions', data)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates--doughnut — Doughnut variant
+  // GET /mvp/coc/certificates--stats-overview — Stats sub-nav overview
+  // ------------------------------------------
+  router.get('/mvp/coc/certificates--stats-overview', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/mvp/coc/certificates--stats-overview', data)
+  })
+
+  // ------------------------------------------
+  // GET /mvp/coc/certificates--stats-submissions — Stats sub-nav submissions
+  // ------------------------------------------
+  router.get('/mvp/coc/certificates--stats-submissions', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/mvp/coc/certificates--stats-submissions', data)
+  })
+
+  // ------------------------------------------
+  // GET /mvp/coc/certificates--doughnut — Doughnut sub-nav overview
   // ------------------------------------------
   router.get('/mvp/coc/certificates--doughnut', function (req, res) {
     var data = getCertificatesRenderData(req)
     res.render(version + '/mvp/coc/certificates--doughnut', data)
+  })
+
+  // ------------------------------------------
+  // GET /mvp/coc/certificates--doughnut-submissions — Doughnut sub-nav submissions
+  // ------------------------------------------
+  router.get('/mvp/coc/certificates--doughnut-submissions', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/mvp/coc/certificates--doughnut-submissions', data)
   })
 
   // ------------------------------------------
