@@ -126,8 +126,8 @@ Plans:
 - **Goal:** Visual progress dashboard above the certificates list showing submission status counts via half-doughnut CSS charts and a big-stats typography variant
 - **Requirements:** DASH-01, DASH-02, DASH-03, DASH-04, DASH-05, DASH-06
 - **Depends on:** Phase 25
-- **Plans:** 2 plans
+- **Plans:** 2/2 plans complete
 
 Plans:
-- [ ] 26-01-PLAN.md — Route totalOrgs variable, SCSS for half-doughnut and big-stat components, reusable Nunjucks includes
-- [ ] 26-02-PLAN.md — Two variant pages (charts and stats) with dashboard above tab navigation
+- [x] 26-01-PLAN.md — Route totalOrgs variable, SCSS for half-doughnut and big-stat components, reusable Nunjucks includes
+- [x] 26-02-PLAN.md — Two variant pages (charts and stats) with dashboard above tab navigation
