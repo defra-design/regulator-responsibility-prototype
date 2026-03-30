@@ -988,6 +988,27 @@
     background: conic-gradient($v3-chart-red 0% var(--fill), govuk-colour("light-grey") var(--fill) 100%);
   }
 
+  // Inverted ring — accent colour fills the REMAINING portion (100% - fill),
+  // so the coloured area represents the problem/outstanding amount.
+  // Grey fills clockwise from 0 showing resolved progress.
+  .v3-card-doughnut__ring--inverted {
+    &.v3-card-doughnut__ring--blue {
+      background: conic-gradient(govuk-colour("light-grey") 0% calc(100% - var(--fill)), $v3-chart-blue calc(100% - var(--fill)) 100%);
+    }
+
+    &.v3-card-doughnut__ring--grey {
+      background: conic-gradient(govuk-colour("light-grey") 0% calc(100% - var(--fill)), $v3-chart-grey calc(100% - var(--fill)) 100%);
+    }
+
+    &.v3-card-doughnut__ring--green {
+      background: conic-gradient(govuk-colour("light-grey") 0% calc(100% - var(--fill)), $v3-chart-green calc(100% - var(--fill)) 100%);
+    }
+
+    &.v3-card-doughnut__ring--red {
+      background: conic-gradient(govuk-colour("light-grey") 0% calc(100% - var(--fill)), $v3-chart-red calc(100% - var(--fill)) 100%);
+    }
+  }
+
   .v3-card-doughnut__cutout {
     $cutout-size: 120px;
     $offset: calc((180px - #{$cutout-size}) / 2);
