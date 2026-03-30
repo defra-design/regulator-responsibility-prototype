@@ -796,6 +796,26 @@
     background: conic-gradient(from 0.75turn, $v3-chart-red var(--gradient-stop), govuk-colour("light-grey") var(--gradient-stop));
   }
 
+  // Inverted half-doughnut — accent colour fills from the right side inward,
+  // so the coloured area represents the problem/outstanding amount.
+  .v3-half-doughnut__arc--inverted {
+    &.v3-half-doughnut__arc--blue {
+      background: conic-gradient(from 0.75turn, govuk-colour("light-grey") calc(50% - var(--gradient-stop)), $v3-chart-blue calc(50% - var(--gradient-stop)));
+    }
+
+    &.v3-half-doughnut__arc--grey {
+      background: conic-gradient(from 0.75turn, govuk-colour("light-grey") calc(50% - var(--gradient-stop)), $v3-chart-grey calc(50% - var(--gradient-stop)));
+    }
+
+    &.v3-half-doughnut__arc--green {
+      background: conic-gradient(from 0.75turn, govuk-colour("light-grey") calc(50% - var(--gradient-stop)), $v3-chart-green calc(50% - var(--gradient-stop)));
+    }
+
+    &.v3-half-doughnut__arc--red {
+      background: conic-gradient(from 0.75turn, govuk-colour("light-grey") calc(50% - var(--gradient-stop)), $v3-chart-red calc(50% - var(--gradient-stop)));
+    }
+  }
+
   .v3-half-doughnut__cutout {
     width: 150px;
     height: 150px;
