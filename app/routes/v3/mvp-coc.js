@@ -278,6 +278,22 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
+  // GET /mvp/coc/certificates--cards-overview — Full doughnut cards sub-nav overview
+  // ------------------------------------------
+  router.get('/mvp/coc/certificates--cards-overview', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/mvp/coc/certificates--cards-overview', data)
+  })
+
+  // ------------------------------------------
+  // GET /mvp/coc/certificates--cards-submissions — Full doughnut cards sub-nav submissions
+  // ------------------------------------------
+  router.get('/mvp/coc/certificates--cards-submissions', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/mvp/coc/certificates--cards-submissions', data)
+  })
+
+  // ------------------------------------------
   // GET /mvp/coc/certificate-details — Detail page
   // ------------------------------------------
   router.get('/mvp/coc/certificate-details', function (req, res) {

@@ -953,6 +953,83 @@
   }
 
   // ============================================
+  // Card doughnut (full circle inside individual cards)
+  // ============================================
+
+  .v3-card-doughnut {
+    width: 180px;
+    height: 180px;
+    position: relative;
+    margin: 0 auto;
+  }
+
+  .v3-card-doughnut__ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .v3-card-doughnut__ring--grey {
+    background: conic-gradient($v3-chart-grey 0% var(--fill), govuk-colour("light-grey") var(--fill) 100%);
+  }
+
+  .v3-card-doughnut__ring--blue {
+    background: conic-gradient($v3-chart-blue 0% var(--fill), govuk-colour("light-grey") var(--fill) 100%);
+  }
+
+  .v3-card-doughnut__ring--green {
+    background: conic-gradient($v3-chart-green 0% var(--fill), govuk-colour("light-grey") var(--fill) 100%);
+  }
+
+  .v3-card-doughnut__ring--red {
+    background: conic-gradient($v3-chart-red 0% var(--fill), govuk-colour("light-grey") var(--fill) 100%);
+  }
+
+  .v3-card-doughnut__cutout {
+    $cutout-size: 120px;
+    $offset: calc((180px - #{$cutout-size}) / 2);
+    width: $cutout-size;
+    height: $cutout-size;
+    border-radius: 50%;
+    background-color: govuk-colour("white");
+    position: absolute;
+    top: $offset;
+    left: $offset;
+  }
+
+  .v3-card-doughnut__centre {
+    $cutout-size: 120px;
+    $offset: calc((180px - #{$cutout-size}) / 2);
+    position: absolute;
+    top: $offset;
+    left: $offset;
+    width: $cutout-size;
+    height: $cutout-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .v3-card-doughnut__value {
+    @include govuk-font($size: 36, $weight: bold);
+    line-height: 1;
+    display: block;
+  }
+
+  .v3-card-doughnut__count {
+    @include govuk-font($size: 14);
+    color: $govuk-secondary-text-colour;
+    display: block;
+    margin-top: govuk-spacing(1);
+  }
+
+  // ============================================
   // Chart legend (Phase 26)
   // ============================================
 
