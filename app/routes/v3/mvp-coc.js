@@ -22,13 +22,14 @@ var version = 'v3'
 
 // Demo simulation config — grouped for easy year-over-year updates
 var DEMO_CONFIG = {
-  keepNotSubmitted: 18,
+  keepNotSubmitted: 88,
   submissionStartDate: new Date(2026, 11, 8),
   submissionEndDate: new Date(2027, 0, 31),
   metRatio: 0.8,
   resubStartDate: new Date(2027, 0, 15),
   resubEndDate: new Date(2027, 0, 31),
-  reviewers: ['Rachel Thompson', 'James Walker', 'Mark Anderson', 'Emily Chen', 'David Wilson']
+  reviewers: ['Rachel Thompson', 'James Walker', 'Mark Anderson', 'Emily Chen', 'David Wilson'],
+  movedMetToComplete: 83
 }
 
 var SESSION_KEYS = {
@@ -475,7 +476,7 @@ function registerMvpCocRoutes (router) {
       })
     })
 
-    // Move ~34 earliest "met" certs to completed (simulate active review)
+    // Move earliest "met" certs to completed (simulate active review)
     var reviewers = DEMO_CONFIG.reviewers
     var originalMet = baseCerts.filter(function (c) {
       return c.submissionStatus !== 'Not submitted' &&
@@ -486,10 +487,10 @@ function registerMvpCocRoutes (router) {
       return new Date(a.submissionDate) - new Date(b.submissionDate)
     })
 
-    // Take all 17 original met + first 17 moved met (earliest Dec dates)
+    // Take all original met + first batch of moved met (earliest Dec dates)
     var movedMet = toMove.slice(0, metCount).sort(function (a, b) {
       return a.orgId.localeCompare(b.orgId)
-    }).slice(0, 17)
+    }).slice(0, DEMO_CONFIG.movedMetToComplete)
 
     var toComplete = originalMet.concat(movedMet)
     toComplete.forEach(function (c, index) {

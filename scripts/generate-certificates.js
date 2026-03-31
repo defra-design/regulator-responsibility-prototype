@@ -20,13 +20,14 @@ var path = require('path')
 var CSV_PATH = path.join(__dirname, '..', 'app', 'docs', 'Public_Register_Producers_23_March_2026.csv')
 var OUTPUT_PATH = path.join(__dirname, '..', 'app', 'data', 'certificates.json')
 
-var REVIEW_COUNT = 33
-var COMPLETED_ACCEPTED = 10
-var COMPLETED_CANCELLED = 4
+var REVIEW_COUNT = 161
+var COMPLETED_ACCEPTED = 49
+var COMPLETED_CANCELLED = 19
 var COMPLETED_COUNT = COMPLETED_ACCEPTED + COMPLETED_CANCELLED
-var ACTIVE_COUNT = REVIEW_COUNT + COMPLETED_COUNT // 47
-var CS_IN_ACTIVE = 3 // ~2 review, ~1 completed (proportional to 17/~297 ≈ 6%)
+var ACTIVE_COUNT = REVIEW_COUNT + COMPLETED_COUNT // 229
+var CS_IN_ACTIVE = 14 // ~6% of active, proportional to 17/1665
 var TARGET_CS_COUNT = 17
+var TARGET_TOTAL = 1665
 
 // Seed for deterministic "random" — simple LCG
 var seed = 42
@@ -135,44 +136,36 @@ function extractOrgs (rows) {
     }
   })
 
-  // Get unique direct producers (blank compliance scheme, no subsidiary, not cancelled)
-  var seen = {}
-  var directProducers = []
+  // Build set of CS operator orgIds to exclude from direct producers
+  var csOrgIds = {}
+  csOrgs.forEach(function (cs) { csOrgIds[cs.orgId] = true })
 
-  // First pass: prioritise those with obligations
+  // Build pool of unique eligible orgs (no subsidiary, not cancelled, not a CS operator)
+  var eligible = {}
   rows.forEach(function (r) {
-    if (r.complianceScheme || r.subsidiaryId || r.cancellationDate || !r.orgName) return
-    if (seen[r.orgId]) return
-    seen[r.orgId] = true
-
-    if (r.subjectToObligations) {
-      directProducers.push({
-        orgName: r.orgName,
-        orgId: r.orgId,
-        companyNumber: r.companiesHouseNumber,
-        type: 'direct-producer',
-        typeLabel: 'Direct producer',
-        hasObligations: true
-      })
-    }
-  })
-
-  // Second pass: fill with non-obligation direct producers
-  var seenPass2 = {}
-  rows.forEach(function (r) {
-    if (r.complianceScheme || r.subsidiaryId || r.cancellationDate || !r.orgName) return
-    if (seen[r.orgId] || seenPass2[r.orgId]) return
-    seenPass2[r.orgId] = true
-
-    directProducers.push({
+    if (r.subsidiaryId || r.cancellationDate || !r.orgName) return
+    if (csOrgIds[r.orgId] || eligible[r.orgId]) return
+    eligible[r.orgId] = {
       orgName: r.orgName,
       orgId: r.orgId,
       companyNumber: r.companiesHouseNumber,
       type: 'direct-producer',
       typeLabel: 'Direct producer',
-      hasObligations: false
-    })
+      hasObligations: r.subjectToObligations
+    }
   })
+
+  // Split into obligations-first, then the rest
+  var directProducers = []
+  var noObligations = []
+  Object.keys(eligible).forEach(function (id) {
+    if (eligible[id].hasObligations) {
+      directProducers.push(eligible[id])
+    } else {
+      noObligations.push(eligible[id])
+    }
+  })
+  directProducers = directProducers.concat(noObligations)
 
   return { csOrgs: csOrgs, directProducers: directProducers }
 }
@@ -467,8 +460,9 @@ function main () {
   var activeDP = shuffledDP.splice(0, ACTIVE_COUNT - CS_IN_ACTIVE)
   var activeOrgs = shuffle(activeCS.concat(activeDP))
 
-  // Remaining go to not-submitted
-  var notSubmittedOrgs = shuffle(shuffledCS.concat(shuffledDP))
+  // Remaining go to not-submitted — cap at target total
+  var notSubmittedTarget = TARGET_TOTAL - ACTIVE_COUNT
+  var notSubmittedOrgs = shuffle(shuffledCS.concat(shuffledDP)).slice(0, notSubmittedTarget)
 
   console.log('\nTab distribution:')
   console.log('  Active (review + completed): ' + activeOrgs.length)
