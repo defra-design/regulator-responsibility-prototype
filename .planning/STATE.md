@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: CoC MVP
 status: Phase complete — ready for verification
-stopped_at: Completed 28-02-PLAN.md
-last_updated: "2026-04-01T21:01:06.211Z"
+stopped_at: Completed 28-03-PLAN.md
+last_updated: "2026-04-01T21:00:58.007Z"
 progress:
   total_phases: 5
   completed_phases: 2
@@ -85,7 +85,7 @@ Plan: 2 of 2
 | Phase 26 P02 | 2min | 2 tasks | 3 files |
 | Phase 27 P01 | 2min | 2 tasks | 6 files |
 | Phase 27 P02 | 1min | 1 tasks | 4 files |
-| Phase 28 P02 | 2min | 2 tasks | 3 files |
+| Phase 28 P03 | 15min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -100,7 +100,7 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - [Phase 26]: Extracted getCertificatesRenderData helper to share data logic across 3 route handlers
 - [Phase 27]: Duplicated enrichCertificates into m2-notifications.js for self-containment
 - [Phase 27]: Contacted tag uses govuk-tag--blue and placed after resubmission tag for co-display
-- [Phase 28]: Used raw table HTML for distribute-settings to embed number inputs inside cells
+- [Phase 28]: Reused MVP accept/cancel action routes for prototype simplicity
 
 ### Roadmap Evolution
 
@@ -126,6 +126,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-04-01T21:01:06.209Z
-Stopped at: Completed 28-02-PLAN.md
+Last session: 2026-04-01T21:00:58.004Z
+Stopped at: Completed 28-03-PLAN.md
 Resume file: None
