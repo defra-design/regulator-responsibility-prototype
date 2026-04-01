@@ -29,7 +29,7 @@ Source: CLAUDE.md core technologies, RESEARCH.md standard stack.
 
 ## Spacing Scale
 
-GOV.UK spacing scale via `govuk-spacing()` Sass function. All values are multiples of 4 (base unit 5px with a 4-based progression).
+GOV.UK spacing scale via `govuk-spacing()` Sass function. Values follow the GOV.UK spacing scale (5px base unit).
 
 | Token | Value | Usage in this phase |
 |-------|-------|---------------------|
@@ -49,17 +49,21 @@ Source: Established v3 SCSS conventions (`_v3.scss`), CLAUDE.md prototype UI def
 
 ## Typography
 
-GOV.UK typographic scale via `govuk-font()` mixin and heading classes. No custom font sizes.
+GOV.UK typographic scale via `govuk-font()` mixin and heading classes. 4 declared scale entries, plus utility classes for smaller text.
 
 | Role | Size | Weight | Line Height | GOV.UK class/mixin |
 |------|------|--------|-------------|---------------------|
 | Body | 19px | 400 (regular) | 1.5 | `govuk-body` / `govuk-font($size: 19)` |
-| Small body | 16px | 400 (regular) | 1.5 | `govuk-body-s` / `govuk-font($size: 16)` |
-| Page heading | 36px | 700 (bold) | 1.11 | `govuk-heading-xl` |
 | Section heading | 24px | 700 (bold) | 1.25 | `govuk-heading-l` |
-| Sub-heading | 19px | 700 (bold) | 1.3 | `govuk-heading-m` |
+| Page heading | 36px | 700 (bold) | 1.11 | `govuk-heading-xl` |
 | Stat number | 48px | 700 (bold) | 1.0 | `v2-management-stats__number` (reuse v2 pattern) |
-| Caption | 19px | 400 (regular) | 1.5 | `govuk-caption-xl` |
+
+Declared weights: 400 (regular), 700 (bold).
+
+Additional utility classes used but not part of the declared scale:
+- `govuk-body-s` (16px) for hint text and secondary labels (e.g. "Unassigned" cell text)
+- `govuk-caption-xl` (19px, weight 400) for page captions
+- `govuk-heading-m` (19px, weight 700) for sub-headings within sections
 
 Source: GOV.UK Frontend v5.13.0 type scale, v2 management overview pattern.
 
@@ -93,13 +97,17 @@ GOV.UK colour palette. No custom colours. All via `govuk-colour()` Sass function
 | Unallocated > 0 | `govuk-colour("orange")` / `#f47738` | Unallocated count number in stats panel |
 | All allocated | `govuk-colour("green")` / `#00703c` | Unallocated count number when zero |
 
-Accent reserved for: Primary action buttons ("Distribute cases"), notification banner links, govukBackLink, table row action links ("View", "Allocate").
+Accent reserved for: Primary action buttons ("Distribute unallocated cases"), notification banner links, govukBackLink, table row action links ("View", "Allocate").
 
 Source: v2 management overview pattern (`v2-management-stats__number--orange`, `--green`), GOV.UK tag colour conventions from `submissions-tabs.njk`.
 
 ---
 
 ## Component Inventory
+
+### Focal Point
+
+The primary screen is the **team lead overview** (`/v3/m3/allocation/overview`). The visual focal point is the **stats panel** (Total / Allocated / Unallocated counts) positioned immediately below the H1 heading. The unallocated count uses orange emphasis colour when non-zero, drawing attention to the primary actionable metric. The "Distribute unallocated cases" button sits directly below the stats panel as the single primary call-to-action.
 
 ### New pages and their primary components
 
@@ -143,9 +151,8 @@ Source: D-04.1, D-06, v2 `management/distribute-settings.njk`.
 | Summary table | `govukTable` | Per-caseworker: name, cases to be assigned |
 | Warning text | `govukWarningText` | "This will assign {N} cases to team members." |
 | Confirm button | `govukButton` | "Confirm distribution" |
-| Cancel link | Text link | "Cancel" link back to overview |
 
-Layout: Two-thirds width (`govuk-grid-column-two-thirds`).
+Layout: Two-thirds width (`govuk-grid-column-two-thirds`). The govukBackLink provides the return path to the previous step; no additional return link is needed.
 
 Source: D-04.1, v2 `management/distribute-review.njk`.
 
