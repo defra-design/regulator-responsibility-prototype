@@ -131,3 +131,24 @@ Plans:
 Plans:
 - [x] 26-01-PLAN.md — Route totalOrgs variable, SCSS for half-doughnut and big-stat components, reusable Nunjucks includes
 - [x] 26-02-PLAN.md — Two variant pages (charts and stats) with dashboard above tab navigation
+
+### Phase 27: Bulk email notifications for producers
+
+- **Goal:** Bulk email notification flow for team leads to send pre-written email campaigns to producers based on certificate/obligation data scenarios, with sent history log and Contacted flags
+- **Requirements:** OUT-02
+- **Depends on:** Phase 26
+- **Plans:** 2 plans
+
+Plans:
+- [ ] 27-01-PLAN.md — Route file with SCENARIOS config, select scenario page, review/send page, sent history page
+- [ ] 27-02-PLAN.md — Dashboard sub-nav integration, Contacted tag on submissions table and detail page
+
+### Phase 28: Case allocation and resource planning
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 27
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd:plan-phase 28 to break down)
