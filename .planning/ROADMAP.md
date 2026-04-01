@@ -145,12 +145,10 @@ Plans:
 
 ### Phase 28: Case allocation and resource planning
 
-- **Goal:** Team lead case allocation with bulk auto-distribute (custom per-person counts) and ad-hoc MoJ multi-select assignment, plus workload overview with per-caseworker status breakdown and caseworker "My certs" filtered view
-- **Requirements:** D-01, D-02, D-03, D-04, D-05, D-06, D-07, D-08, D-09, D-10, D-11, D-12, D-13, D-14
-- **Depends on:** Phase 27
-- **Plans:** 3 plans
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 27
+**Plans:** 1/3 plans executed
 
 Plans:
-- [ ] 28-01-PLAN.md — Route file with allocation helpers, SCSS stats classes, team lead overview page
-- [ ] 28-02-PLAN.md — Distribute settings/review templates, ad-hoc assign page with MoJ multi-select
-- [ ] 28-03-PLAN.md — Certificate list/detail variants with "Assigned to" column, "My certs" caseworker view
+- [ ] TBD (run /gsd:plan-phase 28 to break down)

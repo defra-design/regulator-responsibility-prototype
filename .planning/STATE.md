@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: CoC MVP
-status: Executing Phase 28
-stopped_at: Phase 28 UI-SPEC approved
-last_updated: "2026-04-01T20:17:45.077Z"
+status: Phase complete — ready for verification
+stopped_at: Completed 28-02-PLAN.md
+last_updated: "2026-04-01T21:01:06.211Z"
 progress:
   total_phases: 5
   completed_phases: 2
   total_plans: 7
-  completed_plans: 4
+  completed_plans: 5
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 28 — case-allocation-and-resource-planning
+**Current focus:** Phase 27 — bulk-email-notifications-for-producers
 
 ## Current Position
 
-Phase: 28 (case-allocation-and-resource-planning) — EXECUTING
-Plan: 1 of 3
+Phase: 27 (bulk-email-notifications-for-producers) — EXECUTING
+Plan: 2 of 2
 
 ## Performance Metrics
 
@@ -85,6 +85,7 @@ Plan: 1 of 3
 | Phase 26 P02 | 2min | 2 tasks | 3 files |
 | Phase 27 P01 | 2min | 2 tasks | 6 files |
 | Phase 27 P02 | 1min | 1 tasks | 4 files |
+| Phase 28 P02 | 2min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -99,6 +100,7 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - [Phase 26]: Extracted getCertificatesRenderData helper to share data logic across 3 route handlers
 - [Phase 27]: Duplicated enrichCertificates into m2-notifications.js for self-containment
 - [Phase 27]: Contacted tag uses govuk-tag--blue and placed after resubmission tag for co-display
+- [Phase 28]: Used raw table HTML for distribute-settings to embed number inputs inside cells
 
 ### Roadmap Evolution
 
@@ -124,6 +126,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-04-01T15:36:56.439Z
-Stopped at: Phase 28 UI-SPEC approved
-Resume file: .planning/phases/28-case-allocation-and-resource-planning/28-UI-SPEC.md
+Last session: 2026-04-01T21:01:06.209Z
+Stopped at: Completed 28-02-PLAN.md
+Resume file: None

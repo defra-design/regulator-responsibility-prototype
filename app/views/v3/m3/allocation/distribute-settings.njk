@@ -1,0 +1,78 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Distribute cases – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/m3/allocation/overview"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <form action="/{{ version }}/m3/allocation/distribute-settings" method="post">
+
+        <fieldset class="govuk-fieldset">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+            <h1 class="govuk-fieldset__heading">How many cases should each team member review?</h1>
+          </legend>
+
+          <p class="govuk-body govuk-!-margin-bottom-6">
+            {{ govukTag({ text: "Total unallocated cases: " + unallocatedCount, classes: "govuk-tag--blue" }) }}
+          </p>
+
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Set cases per team member</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th class="govuk-table__header" scope="col">Team member</th>
+                <th class="govuk-table__header govuk-table__header--numeric" scope="col">Current workload</th>
+                <th class="govuk-table__header govuk-table__header--numeric" scope="col">Cases to assign</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              {% for member in teamMembers %}
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">{{ member.name }}</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">{{ member.currentWorkload }}</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">
+                    <input class="govuk-input govuk-input--width-3" id="count-{{ member.id }}" name="count-{{ member.id }}" type="number" value="0" min="0" data-m3-count-input>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+
+          <p class="govuk-body" aria-live="polite" id="m3-remaining-counter">
+            <strong>{{ unallocatedCount }}</strong> of {{ unallocatedCount }} cases remaining to assign
+          </p>
+
+        </fieldset>
+
+        {{ govukButton({ text: "Continue" }) }}
+
+      </form>
+
+      <script>
+        (function() {
+          var total = {{ unallocatedCount }};
+          var inputs = document.querySelectorAll('[data-m3-count-input]');
+          var counter = document.getElementById('m3-remaining-counter');
+          function update() {
+            var sum = 0;
+            inputs.forEach(function(input) { sum += parseInt(input.value, 10) || 0; });
+            var remaining = Math.max(0, total - sum);
+            counter.innerHTML = '<strong>' + remaining + '</strong> of ' + total + ' cases remaining to assign';
+          }
+          inputs.forEach(function(input) { input.addEventListener('input', update); });
+        })();
+      </script>
+
+    </div>
+  </div>
+{% endblock %}
