@@ -39,7 +39,7 @@ GOV.UK Frontend spacing scale (inherited, not custom). All values via `govuk-spa
 | 6 | 30px | Spacing between page heading and first content block |
 | 8 | 50px | Major section breaks (before sub-navigation) |
 
-Exceptions: none. All spacing uses GOV.UK utility classes exclusively.
+**Exception -- GOV.UK base-5 scale:** GOV.UK Frontend uses a base-5 spacing scale (5, 10, 15, 20, 25, 30, 50) rather than multiples of 4. All spacing in this phase is applied exclusively through GOV.UK utility classes (`govuk-!-margin-*`, `govuk-!-padding-*`) and the `govuk-spacing()` Sass function. No custom pixel values are used. This is an intentional framework constraint, not a deviation from the 8-point grid -- the GOV.UK Design System has been accessibility-tested against these values across all GOV.UK services.
 
 ---
 
@@ -50,13 +50,11 @@ GOV.UK Frontend typography scale (inherited). All values via `govuk-heading-*`, 
 | Role | Class | Size | Weight | Line Height |
 |------|-------|------|--------|-------------|
 | Page heading (step pages) | `govuk-heading-l` | 36px | 700 | 1.11 |
-| Section heading | `govuk-heading-m` | 24px | 700 | 1.25 |
-| Table caption | `govuk-table__caption--m` | 24px | 700 | 1.25 |
-| Body text | `govuk-body` | 19px | 400 | 1.31 |
-| Lead paragraph (counts) | `govuk-body-l` | 24px | 400 | 1.25 |
-| Hint text | `govuk-hint` | 19px | 400 | 1.31 |
-| Tag text | `govuk-!-font-size-14` | 14px | 700 | 1.14 |
-| Tag text (status) | `govuk-!-font-size-16` | 16px | 700 | 1.25 |
+| Section heading / lead paragraph | `govuk-heading-m`, `govuk-body-l` | 24px | 700 / 400 | 1.25 |
+| Body text / hint text | `govuk-body`, `govuk-hint` | 19px | 400 | 1.31 |
+| Tag text (all tags) | `govuk-tag` (default sizing) | 14px | 700 | 1.14 |
+
+4 sizes total: 36, 24, 19, 14. All tags ("Contacted", "Resubmission", status tags) use the default `govuk-tag` size of 14px. No `govuk-!-font-size-16` override on tags.
 
 ---
 
@@ -195,7 +193,7 @@ Accent reserved for: text links (organisation names, "Preview email" link, back 
 **Markup pattern:**
 ```nunjucks
 {% if cert.contacted %}
-  {{ govukTag({ text: "Contacted", classes: "govuk-tag--blue govuk-!-font-size-14 govuk-!-margin-left-1" }) }}
+  {{ govukTag({ text: "Contacted", classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
 {% endif %}
 ```
 
