@@ -64,10 +64,10 @@
   
   // Documentation page styles
   .docs-content {
-    h1, h2, h3, h4, h5, h6 {
+    h1, h2, h4, h5, h6 {
       margin-top: govuk-spacing(6);
       margin-bottom: govuk-spacing(3);
-      
+
       &:first-child {
         margin-top: 0;
       }
@@ -80,16 +80,27 @@
     
     h2 {
       @include govuk-font($size: 36, $weight: bold, $line-height: 1.11111);
-      margin-bottom: govuk-spacing(3);
+      margin-top: govuk-spacing(9);
+      margin-bottom: govuk-spacing(5);
+      padding-bottom: govuk-spacing(2);
+      border-bottom: 3px solid govuk-colour("blue");
     }
-    
+
     h3 {
-      @include govuk-font($size: 24, $weight: bold, $line-height: 1.25);
-      margin-bottom: govuk-spacing(2);
+      @include govuk-font($size: 19, $weight: bold, $line-height: 1.31579);
+      display: inline-block;
+      color: govuk-colour("white");
+      background-color: govuk-colour("blue");
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: govuk-spacing(5);
+      margin-bottom: govuk-spacing(5);
+      padding: govuk-spacing(1) govuk-spacing(2);
     }
-    
+
     h4 {
       @include govuk-font($size: 19, $weight: bold, $line-height: 1.31579);
+      margin-top: govuk-spacing(5);
       margin-bottom: govuk-spacing(2);
     }
     
@@ -148,17 +159,18 @@
       width: 100%;
       margin-bottom: govuk-spacing(4);
       border-collapse: collapse;
-      
+      background-color: govuk-colour("light-grey");
+
       th {
         @include govuk-font($size: 19, $weight: bold);
-        padding: govuk-spacing(2);
+        padding: govuk-spacing(2) govuk-spacing(3);
         text-align: left;
         border-bottom: 2px solid govuk-colour("black");
       }
-      
+
       td {
         @include govuk-font($size: 19);
-        padding: govuk-spacing(2);
+        padding: govuk-spacing(2) govuk-spacing(3);
         border-bottom: 1px solid govuk-colour("mid-grey");
       }
     }
@@ -169,246 +181,31 @@
     
     hr {
       border: 0;
-      border-top: 1px solid govuk-colour("mid-grey");
-      margin: govuk-spacing(6) 0;
-    }
-  }
-
-  // ============================================
-  // Wireframe skin — applied to COC_WIREFRAME docs
-  // Gives a hand-drawn, lo-fi look so stakeholders
-  // focus on layout and information, not polish.
-  // ============================================
-  .docs-wireframe {
-    $wf-font: "Architects Daughter", cursive;
-    $wf-border: #666;
-    $wf-bg: #fafafa;
-    $wf-heading-bg: #555;
-    $wf-muted: #888;
-    $wf-light-bg: #f0f0f0;
-
-    // Global wireframe font override
-    font-family: $wf-font !important;
-
-    *, *::before, *::after {
-      font-family: $wf-font !important;
+      border-top: 3px solid govuk-colour("blue");
+      margin: govuk-spacing(8) 0 govuk-spacing(6);
     }
 
-    // H1 from markdown — main document title
-    h1 {
-      font-size: 28px !important;
-      border-bottom: 3px solid $wf-border;
-      padding-bottom: govuk-spacing(2);
-    }
-
-    // Mermaid flow diagrams — keep readable
-    .mermaid {
-      font-family: $wf-font !important;
-      margin-bottom: govuk-spacing(6);
-    }
-
-    // Screen card container
-    > div[style*="border: 2px solid"] {
-      border: 2px dashed $wf-border !important;
-      border-radius: 8px !important;
-      background: $wf-bg !important;
-      margin-bottom: govuk-spacing(8) !important;
-      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.08);
-
-      // Screen title bar
-      > div[style*="background: #333"] {
-        background: $wf-heading-bg !important;
-        border-radius: 6px 6px 0 0 !important;
-        padding: govuk-spacing(2) govuk-spacing(4) !important;
-        font-size: 16px !important;
-        letter-spacing: 0.5px;
-        border-bottom: 2px dashed $wf-border !important;
+    // Increment 1 section — blue theme
+    .docs-increment-1 {
+      h3 {
+        background-color: govuk-colour("blue");
+        color: govuk-colour("white");
       }
 
-      // Screen content area
-      > div[style*="padding: 16px"] {
-        padding: govuk-spacing(4) govuk-spacing(5) !important;
+      table {
+        background-color: #e8f0fe;
       }
     }
 
-    // Page headings inside screens (bold markdown)
-    strong {
-      font-size: inherit;
-    }
-
-    p > strong:only-child {
-      font-size: 22px !important;
-      display: block;
-      margin: govuk-spacing(2) 0 govuk-spacing(3);
-    }
-
-    // Caption text (compliance year etc)
-    div[style*="color: #666"][style*="font-size: 13px"] {
-      color: $wf-muted !important;
-      font-size: 15px !important;
-      margin-bottom: govuk-spacing(1) !important;
-    }
-
-    // Search bar
-    div[style*="background: #eee"] {
-      background: $wf-light-bg !important;
-      border: 2px dashed #bbb !important;
-      border-radius: 6px !important;
-      padding: govuk-spacing(3) !important;
-      margin: govuk-spacing(4) 0 !important;
-      font-size: 15px !important;
-    }
-
-    // Tab navigation row
-    div[style*="margin: 12px 0"][style*="font-size: 13px"] {
-      font-size: 15px !important;
-      margin: govuk-spacing(4) 0 !important;
-      padding-bottom: govuk-spacing(2) !important;
-      border-bottom: 1px solid #ddd;
-
-      span {
-        font-size: 15px !important;
-      }
-    }
-
-    // Tables — override inline styles with GOV.UK-like structure
-    table {
-      font-size: 16px !important;
-
-      th {
-        font-size: 15px !important;
-        padding: govuk-spacing(2) govuk-spacing(3) !important;
-        border-bottom: 2px solid $wf-border !important;
-        text-align: left;
+    // Follow-on section — green theme
+    .docs-follow-on {
+      h3 {
+        background-color: govuk-colour("green");
+        color: govuk-colour("white");
       }
 
-      td {
-        font-size: 15px !important;
-        padding: govuk-spacing(2) govuk-spacing(3) !important;
+      table {
+        background-color: #e7f4e4;
       }
-
-      tr[style*="border-bottom: 1px solid"] {
-        border-bottom: 1px dashed #ccc !important;
-      }
-
-      tr[style*="border-bottom: 2px solid"] {
-        border-bottom: 2px solid $wf-border !important;
-      }
-    }
-
-    // Summary list tables (key/value pairs)
-    table td[style*="width: 180px"],
-    table td[style*="width: 80px"] {
-      width: 200px !important;
-      color: #444 !important;
-      font-weight: bold !important;
-    }
-
-    // Section headings (SUMMARY, DECLARATION etc)
-    div[style*="font-weight: bold"][style*="border-bottom"] {
-      font-size: 16px !important;
-      font-weight: bold !important;
-      text-transform: uppercase !important;
-      letter-spacing: 1px !important;
-      color: #444 !important;
-      border-bottom: 2px dashed #bbb !important;
-      padding-bottom: govuk-spacing(1) !important;
-      margin: govuk-spacing(5) 0 govuk-spacing(3) !important;
-    }
-
-    // Tag placeholders [Met], [Not met], [Awaiting review] etc
-    // These show as [text] in wireframes — make them look like outlined tags
-    // (handled by the markdown content itself, no override needed)
-
-    // Notification/info boxes
-    div[style*="background: #f0f0f0"][style*="border-left: 4px solid"] {
-      background: transparent !important;
-      border: 1px dashed #aaa !important;
-      border-left: 4px solid #aaa !important;
-      border-radius: 4px !important;
-      padding: govuk-spacing(3) !important;
-      font-size: 15px !important;
-      font-style: italic;
-      color: $wf-muted !important;
-    }
-
-    // Success/notification banners
-    div[style*="background: #f0f0f0"][style*="border: 1px solid #bbb"] {
-      background: transparent !important;
-      border: 2px dashed #999 !important;
-      border-radius: 6px !important;
-      padding: govuk-spacing(3) !important;
-      font-size: 15px !important;
-    }
-
-    // Declaration boxes
-    div[style*="background: #f8f8f8"] {
-      background: transparent !important;
-      border: 1px dashed #bbb !important;
-      border-left: 4px solid #999 !important;
-      border-radius: 4px !important;
-      padding: govuk-spacing(3) !important;
-      font-size: 15px !important;
-    }
-
-    // Action buttons
-    span[style*="border: 2px solid #333"][style*="padding"] {
-      border: 2px dashed $wf-border !important;
-      border-radius: 6px !important;
-      padding: govuk-spacing(2) govuk-spacing(4) !important;
-      font-size: 15px !important;
-      display: inline-block;
-      margin: govuk-spacing(1) govuk-spacing(2) govuk-spacing(1) 0 !important;
-      background: transparent !important;
-    }
-
-    // Warning text
-    div[style*="font-size: 13px"] {
-      font-size: 15px !important;
-    }
-
-    // Textarea/input placeholders
-    div[style*="border: 1px solid #999"][style*="min-height"] {
-      border: 2px dashed #bbb !important;
-      border-radius: 6px !important;
-      background: transparent !important;
-      padding: govuk-spacing(3) !important;
-      font-size: 15px !important;
-      min-height: 80px !important;
-    }
-
-    // Radio buttons
-    div[style*="margin-left: 8px"] {
-      margin-left: govuk-spacing(4) !important;
-      font-size: 15px !important;
-      line-height: 2 !important;
-    }
-
-    // Hint text and footnotes
-    span[style*="color: #888"],
-    div[style*="color: #888"] {
-      color: $wf-muted !important;
-      font-size: 14px !important;
-    }
-
-    // Underlined links in wireframe
-    u {
-      text-decoration-style: wavy;
-      text-decoration-color: #999;
-    }
-
-    // Small resubmission/badge spans
-    span[style*="background: #eee"][style*="font-size: 11px"] {
-      background: transparent !important;
-      border: 1px dashed #999 !important;
-      border-radius: 4px !important;
-      padding: 2px 6px !important;
-      font-size: 13px !important;
-    }
-
-    // Email body sections
-    div[style*="line-height: 1.6"] {
-      font-size: 15px !important;
-      line-height: 1.8 !important;
     }
   }
