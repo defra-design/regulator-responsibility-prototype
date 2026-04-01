@@ -1,0 +1,146 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Team overview – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      html: "Prototype: &nbsp;" ~ version,
+      classes: 'govuk-tag--green'
+    },
+    html: 'This is used to test new ideas and get feedback from users.'
+  }) }}
+
+  {{ govukBackLink({
+    text: "Back to certificates",
+    href: "/" + version + "/mvp/coc/certificates"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-xl">{{ currentUser.name }} – {{ currentUser.teamLabel }} team</span>
+      <h1 class="govuk-heading-xl">Team overview</h1>
+
+      {# Success banner #}
+      {% if successBanner %}
+        {% if successBanner.type == 'distribute' %}
+          {{ govukNotificationBanner({
+            type: "success",
+            titleText: "Success",
+            html: '<h3 class="govuk-notification-banner__heading">' + successBanner.count + ' cases have been distributed to team members</h3>'
+          }) }}
+        {% elif successBanner.type == 'assign' %}
+          {{ govukNotificationBanner({
+            type: "success",
+            titleText: "Success",
+            html: '<h3 class="govuk-notification-banner__heading">' + successBanner.count + ' case(s) assigned to ' + successBanner.memberName + '</h3>'
+          }) }}
+        {% endif %}
+      {% endif %}
+
+      {# Stats panel #}
+      <div class="v3-m3-stats">
+        <div class="v3-m3-stats__stat">
+          <span class="v3-m3-stats__number">{{ totalAwaitingReview }}</span>
+          <span class="v3-m3-stats__label">Total awaiting review</span>
+        </div>
+        <div class="v3-m3-stats__stat">
+          <span class="v3-m3-stats__number">{{ allocatedCount }}</span>
+          <span class="v3-m3-stats__label">Allocated</span>
+        </div>
+        <div class="v3-m3-stats__stat">
+          <span class="v3-m3-stats__number {{ 'v3-m3-stats__number--orange' if unallocatedCount > 0 else 'v3-m3-stats__number--green' }}">{{ unallocatedCount }}</span>
+          <span class="v3-m3-stats__label">Unallocated</span>
+        </div>
+      </div>
+
+      {# Primary action #}
+      {% if unallocatedCount > 0 %}
+        {{ govukButton({
+          text: "Distribute unallocated cases",
+          href: "/" + version + "/m3/allocation/distribute-settings"
+        }) }}
+      {% else %}
+        <p class="govuk-body">All cases have been allocated.</p>
+      {% endif %}
+
+      {# Workload table #}
+      {% set workloadRows = [] %}
+      {% for cw in caseworkers %}
+        {% set workloadRows = (workloadRows.push([
+          { text: cw.name },
+          { text: cw.totalAllocated | string, format: "numeric" },
+          { text: cw.awaitingReview | string, format: "numeric" },
+          { text: cw.accepted | string, format: "numeric" },
+          { text: cw.cancelled | string, format: "numeric" }
+        ]), workloadRows) %}
+      {% endfor %}
+
+      {{ govukTable({
+        caption: "Team member workload",
+        captionClasses: "govuk-table__caption--m",
+        head: [
+          { text: "Team member" },
+          { text: "Total allocated", format: "numeric" },
+          { text: "Awaiting review", format: "numeric" },
+          { text: "Accepted", format: "numeric" },
+          { text: "Cancelled", format: "numeric" }
+        ],
+        rows: workloadRows
+      }) }}
+
+      {# Secondary action link #}
+      {% if unallocatedCount > 0 %}
+        <p class="govuk-body govuk-!-margin-top-4">
+          <a class="govuk-link" href="/{{ version }}/m3/allocation/assign">Assign cases individually</a>
+        </p>
+      {% endif %}
+
+      {# Unallocated cases table #}
+      {% if unallocatedCount > 0 %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-8">Unallocated cases</h2>
+
+        {% set unallocatedRows = [] %}
+        {% for cert in unallocatedCerts %}
+          {% set orgLink %}
+            <a class="govuk-link" href="/{{ version }}/m3/allocation/certificate-details?orgId={{ cert.orgId }}">{{ cert.orgName }}</a>
+          {% endset %}
+          {% set obligationLabel %}
+            {% if cert.obligationStatus == 'met' %}
+              Met
+            {% else %}
+              Not met &middot; {{ cert.obligationPercent }}%
+            {% endif %}
+          {% endset %}
+          {% set unallocatedRows = (unallocatedRows.push([
+            { html: orgLink },
+            { text: cert.typeLabel },
+            { text: obligationLabel | trim },
+            { text: cert.submissionDate }
+          ]), unallocatedRows) %}
+        {% endfor %}
+
+        {{ govukTable({
+          caption: "Unallocated cases",
+          captionClasses: "govuk-visually-hidden",
+          head: [
+            { text: "Organisation" },
+            { text: "Type" },
+            { text: "Obligation status" },
+            { text: "Submission date" }
+          ],
+          rows: unallocatedRows
+        }) }}
+      {% else %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-8">Unallocated cases</h2>
+        <p class="govuk-body">No unallocated cases.</p>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

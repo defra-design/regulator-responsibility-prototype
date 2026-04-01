@@ -1165,4 +1165,39 @@
     }
   }
 
+  // M3 Allocation — stats panel (replicates v2-management-stats pattern)
+  .v3-m3-stats {
+    display: flex;
+    gap: govuk-spacing(4);
+    margin-bottom: govuk-spacing(6);
+
+    &__stat {
+      flex: 1;
+      padding: govuk-spacing(4);
+      border: 1px solid govuk-colour("mid-grey");
+      text-align: center;
+    }
+
+    &__number {
+      display: block;
+      @include govuk-font($size: 48, $weight: bold);
+      line-height: 1;
+      margin-bottom: govuk-spacing(1);
+    }
+
+    &__label {
+      display: block;
+      @include govuk-font($size: 19);
+      color: $govuk-secondary-text-colour;
+    }
+
+    &__number--orange {
+      color: govuk-colour("orange");
+    }
+
+    &__number--green {
+      color: govuk-colour("green");
+    }
+  }
+
 }
