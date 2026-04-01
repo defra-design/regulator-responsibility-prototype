@@ -57,138 +57,128 @@
             <p class="govuk-body-s govuk-!-font-weight-bold">Last updated: {{ cocVersion.date }}</p>
           {% endif %}
 
+          {# ── Milestone 0 ─────────────────────────────── #}
           <div class="index__card--mvp govuk-!-margin-top-6">
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              MVP
-              {{ govukTag({ text: "Deliverable", classes: "govuk-tag--blue govuk-!-margin-left-2" }) }}
+              Milestone 0 — Core review workflow
             </h3>
-            <p class="govuk-body govuk-!-margin-bottom-4">Stakeholder-ready prototype scoped to Increment 1 requirements. This is the version being built for delivery.</p>
+            <p class="govuk-body govuk-!-margin-bottom-4">The prototype being built to meet the first phase of service requirements. Use this version for demos and sign-off.</p>
 
             {{ govukButton({
-              text: "Go to MVP prototype",
+              text: "View prototype",
               href: "/v3/mvp/regulator-index",
+              classes: "govuk-!-margin-bottom-4"
+            }) }}
+
+            {{ govukDetails({
+              summaryText: "Email templates (4)",
+              html: '<ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                <li>
+                  <a href="/v3/mvp/coc/email-reminder-prn-purchase" class="govuk-link">PRN purchase reminder</a><br>
+                  <span class="govuk-body-s">Sent to all producers to remind them to purchase PRNs before the deadline</span>
+                </li>
+                <li>
+                  <a href="/v3/mvp/coc/email-obligation-met-not-submitted" class="govuk-link">Obligation met, not submitted</a><br>
+                  <span class="govuk-body-s">Sent when a producer has met their obligation but has not yet submitted their certificate</span>
+                </li>
+                <li>
+                  <a href="/v3/mvp/coc/email-prns-not-accepted" class="govuk-link">PRNs purchased but not accepted</a><br>
+                  <span class="govuk-body-s">Sent when a producer has purchased PRNs but the regulator has not yet accepted them</span>
+                </li>
+                <li>
+                  <a href="/v3/mvp/coc/email-nearly-met-deadline" class="govuk-link">Close to meeting obligations — deadline approaching</a><br>
+                  <span class="govuk-body-s">Sent to producers who have nearly met their obligation but the submission deadline is close</span>
+                </li>
+              </ul>',
               classes: "govuk-!-margin-bottom-0"
             }) }}
           </div>
 
+          {# ── Milestone 1 ─────────────────────────────── #}
+          <div class="index__card--milestone govuk-!-margin-top-4">
+            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+              Milestone 1 — Dashboard overview
+            </h3>
+            <p class="govuk-body govuk-!-margin-bottom-4">Extends Milestone 0 with a dashboard showing submission progress using a full doughnut chart.</p>
+
+            {{ govukButton({
+              text: "View prototype",
+              href: "/v3/mvp/coc/certificates--cards-overview",
+              classes: "govuk-!-margin-bottom-0",
+              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
+            }) }}
+          </div>
+
+          {# ── Design exploration ───────────────────────── #}
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            Design exploration
-          </h3>
-          <p class="govuk-body-s govuk-!-margin-bottom-4">Design explorations used during discovery and research. Not for stakeholder demos.</p>
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Design exploration</h3>
+          <p class="govuk-body-s govuk-!-margin-bottom-4">Working explorations from discovery. Not ready for stakeholder demos.</p>
 
-          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Portfolio list variants</h3>
-          <p class="govuk-body-s govuk-!-margin-bottom-2">Two candidate approaches to filtering and organising the certificate portfolio list.</p>
-
-          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-4">
-            <li>
-              <a href="/v3/certificates-of-compliance/certificates-of-compliance" class="govuk-link">A. Tab-based workflow</a>
-              {{ govukTag({ text: "Experiment", classes: "govuk-tag--yellow govuk-!-margin-left-1" }) }}
-              <br>
-              <span class="govuk-body-s">Tabs by workflow stage (awaiting review, not yet submitted, completed) with contextual columns per tab</span>
-            </li>
-            <li>
-              <a href="/v3/certificates-of-compliance/certificates-of-compliance--minimal-filters" class="govuk-link">B. Minimal filters with sortable table</a>
-              {{ govukTag({ text: "Experiment", classes: "govuk-tag--yellow govuk-!-margin-left-1" }) }}
-              <br>
-              <span class="govuk-body-s">Status segments with counts, search + producer type only — lean on MOJ sortable columns for everything else</span>
-            </li>
-          </ul>
-
-          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Dashboard progress overview</h3>
-          <p class="govuk-body-s govuk-!-margin-bottom-2">Three candidate approaches to showing submission progress using MoJ sub-navigation to separate overview from data.</p>
-
-          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-4">
-            <li>
-              <a href="/v3/mvp/coc/certificates--charts-overview" class="govuk-link">A. Half-doughnut charts</a>
-              {{ govukTag({ text: "Experiment", classes: "govuk-tag--yellow govuk-!-margin-left-1" }) }}
-              <br>
-              <span class="govuk-body-s">Semicircular progress arcs in a 2x2 grid with sub-navigation</span>
-            </li>
-            <li>
-              <a href="/v3/mvp/coc/certificates--stats-overview" class="govuk-link">B. Big number stats</a>
-              {{ govukTag({ text: "Experiment", classes: "govuk-tag--yellow govuk-!-margin-left-1" }) }}
-              <br>
-              <span class="govuk-body-s">Large typographic numbers with coloured header bands and sub-navigation</span>
-            </li>
-            <li>
-              <a href="/v3/mvp/coc/certificates--doughnut" class="govuk-link">C. Full doughnut chart</a>
-              {{ govukTag({ text: "Experiment", classes: "govuk-tag--yellow govuk-!-margin-left-1" }) }}
-              <br>
-              <span class="govuk-body-s">Interactive doughnut chart — click a slice to see count and percentage with sub-navigation</span>
-            </li>
-            <li>
-              <a href="/v3/mvp/coc/certificates--cards-overview" class="govuk-link">D. Full doughnut cards</a>
-              {{ govukTag({ text: "Experiment", classes: "govuk-tag--yellow govuk-!-margin-left-1" }) }}
-              <br>
-              <span class="govuk-body-s">Full circular doughnuts in a 2x2 card grid with sub-navigation</span>
-            </li>
-          </ul>
-
-          <details class="govuk-details govuk-!-margin-bottom-4">
-            <summary class="govuk-details__summary">
-              <span class="govuk-details__summary-text">Archived variants</span>
-            </summary>
-            <div class="govuk-details__text">
-              <p class="govuk-body-s govuk-!-margin-bottom-2">Earlier explorations used to develop the candidate designs above.</p>
-              <ul class="govuk-list govuk-list--spaced">
+          {{ govukDetails({
+            summaryText: "Dashboard overview variants (4)",
+            html: '<p class="govuk-body-s govuk-!-margin-bottom-2">Four approaches to showing submission progress. All variants use MoJ sub-navigation to separate the overview from the full data table.</p>
+              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
                 <li>
-                  <a href="/v3/certificates-of-compliance/certificates-of-compliance--moj-filters" class="govuk-link">MoJ filter pattern</a>
-                  <br>
+                  <a href="/v3/mvp/coc/certificates--charts-overview" class="govuk-link">A. Half-doughnut charts</a><br>
+                  <span class="govuk-body-s">Semicircular progress arcs in a 2x2 grid</span>
+                </li>
+                <li>
+                  <a href="/v3/mvp/coc/certificates--stats-overview" class="govuk-link">B. Big number stats</a><br>
+                  <span class="govuk-body-s">Large typographic numbers with coloured header bands</span>
+                </li>
+                <li>
+                  <a href="/v3/mvp/coc/certificates--doughnut" class="govuk-link">C. Full doughnut chart</a><br>
+                  <span class="govuk-body-s">Interactive doughnut chart — select a slice to see count and percentage</span>
+                </li>
+                <li>
+                  <a href="/v3/mvp/coc/certificates--cards-overview" class="govuk-link">D. Full doughnut cards</a><br>
+                  <span class="govuk-body-s">Full circular doughnuts in a 2x2 card grid</span>
+                </li>
+              </ul>'
+          }) }}
+
+          {{ govukDetails({
+            summaryText: "Portfolio list variants (2)",
+            html: '<p class="govuk-body-s govuk-!-margin-bottom-2">Two approaches to filtering and organising the certificate portfolio list.</p>
+              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                <li>
+                  <a href="/v3/certificates-of-compliance/certificates-of-compliance" class="govuk-link">A. Tab-based workflow</a><br>
+                  <span class="govuk-body-s">Tabs by workflow stage (awaiting review, not yet submitted, completed) with contextual columns per tab</span>
+                </li>
+                <li>
+                  <a href="/v3/certificates-of-compliance/certificates-of-compliance--minimal-filters" class="govuk-link">B. Minimal filters with sortable table</a><br>
+                  <span class="govuk-body-s">Status segments with counts, search and producer type filters — uses sortable table columns for ordering results</span>
+                </li>
+              </ul>'
+          }) }}
+
+          {{ govukDetails({
+            summaryText: "Archived variants (5)",
+            html: '<p class="govuk-body-s govuk-!-margin-bottom-2">Earlier explorations used to develop the candidate designs above.</p>
+              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                <li>
+                  <a href="/v3/certificates-of-compliance/certificates-of-compliance--moj-filters" class="govuk-link">MoJ filter pattern</a><br>
                   <span class="govuk-body-s">Left-column checkboxes with removable filter chips</span>
                 </li>
                 <li>
-                  <a href="/v3/certificates-of-compliance/certificates-of-compliance--top-filters" class="govuk-link">Top filter bar</a>
-                  <br>
+                  <a href="/v3/certificates-of-compliance/certificates-of-compliance--top-filters" class="govuk-link">Top filter bar</a><br>
                   <span class="govuk-body-s">Horizontal dropdowns, full-width table</span>
                 </li>
                 <li>
-                  <a href="/v3/certificates-of-compliance/certificates-of-compliance--unified-status" class="govuk-link">Unified status</a>
-                  <br>
-                  <span class="govuk-body-s">Single "Status" dropdown combining submission and review into one filter</span>
+                  <a href="/v3/certificates-of-compliance/certificates-of-compliance--unified-status" class="govuk-link">Unified status</a><br>
+                  <span class="govuk-body-s">Single status dropdown combining submission and review into one filter</span>
                 </li>
                 <li>
-                  <a href="/v3/certificates-of-compliance/certificates-of-compliance--receipt-decision" class="govuk-link">Receipt + Decision</a>
-                  <br>
-                  <span class="govuk-body-s">Two renamed filters: "Receipt" (did we get it?) and "Decision" (what did we decide?)</span>
+                  <a href="/v3/certificates-of-compliance/certificates-of-compliance--receipt-decision" class="govuk-link">Receipt and decision</a><br>
+                  <span class="govuk-body-s">Two renamed filters: receipt (did we get it?) and decision (what did we decide?)</span>
                 </li>
                 <li>
-                  <a href="/v3/certificates-of-compliance/certificates-of-compliance--task-filters" class="govuk-link">Task-first segments</a>
-                  <br>
+                  <a href="/v3/certificates-of-compliance/certificates-of-compliance--task-filters" class="govuk-link">Task-first segments</a><br>
                   <span class="govuk-body-s">Inline radio segments with counts — precursor to minimal filters variant</span>
                 </li>
-              </ul>
-            </div>
-          </details>
-
-          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Comms exploration</h3>
-          <p class="govuk-body-s govuk-!-margin-bottom-4">Email templates exploring automated and targeted communications sent to producers during the compliance cycle.</p>
-
-          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-4">
-            <li>
-              <a href="/v3/mvp/coc/email-reminder-prn-purchase" class="govuk-link">PRN purchase reminder</a>
-              <br>
-              <span class="govuk-body-s">Bulk time-based reminder to purchase PRNs before deadline</span>
-            </li>
-            <li>
-              <a href="/v3/mvp/coc/email-obligation-met-not-submitted" class="govuk-link">Obligation met, not submitted</a>
-              <br>
-              <span class="govuk-body-s">Auto-triggered when obligations met but CoC not submitted</span>
-            </li>
-            <li>
-              <a href="/v3/mvp/coc/email-prns-not-accepted" class="govuk-link">PRNs purchased but not accepted</a>
-              <br>
-              <span class="govuk-body-s">Targeted when PRNs acquired but not yet accepted by user</span>
-            </li>
-            <li>
-              <a href="/v3/mvp/coc/email-nearly-met-deadline" class="govuk-link">Nearly met obligations near deadline</a>
-              <br>
-              <span class="govuk-body-s">Targeted for users close to meeting obligations as deadline approaches</span>
-            </li>
-          </ul>
+              </ul>'
+          }) }}
 
         {% endif %}
 
