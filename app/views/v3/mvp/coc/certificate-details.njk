@@ -63,7 +63,7 @@
                 { key: { text: "Reason" }, value: { text: cert.cancelReason } },
                 { key: { text: "Note to organisation" }, value: { text: cert.cancelNote or "No note provided" } },
                 { key: { text: "Cancelled by" }, value: { text: cert.reviewedBy or "Unknown" } },
-                { key: { text: "Action date" }, value: { text: (cert.reviewDate | displayDate) or "Unknown" } }
+                { key: { text: "Action date" }, value: { text: ((cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "")) or "Unknown" } }
               ]
             }) }}
           </div>
@@ -161,9 +161,9 @@
         {% set certRows = (certRows.push({ key: { text: "Phone number" }, value: { text: cert.contact.phone } }), certRows) %}
         {% set certRows = (certRows.push({ key: { text: "Declaration signed by" }, value: { text: cert.signer.name } }), certRows) %}
 
-        {% if cert.reviewedBy %}
+        {% if cert.reviewedBy and cert.reviewStatus != 'Pending' %}
           {% set certRows = (certRows.push({ key: { text: "Actioned by" }, value: { text: cert.reviewedBy } }), certRows) %}
-          {% set certRows = (certRows.push({ key: { text: "Action date" }, value: { text: cert.reviewDate | displayDate } }), certRows) %}
+          {% set certRows = (certRows.push({ key: { text: "Action date" }, value: { text: (cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "") } }), certRows) %}
         {% endif %}
       {% endif %}
 

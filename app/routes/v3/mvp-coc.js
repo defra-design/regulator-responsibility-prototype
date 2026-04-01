@@ -59,6 +59,7 @@ function enrichCertificates (sessionOverrides) {
         reviewStatus: override.reviewStatus || c.reviewStatus,
         reviewedBy: override.reviewedBy || c.reviewedBy,
         reviewDate: override.actionDate || c.reviewDate,
+        actionTime: override.actionTime || null,
         cancelReason: override.cancelReason || null,
         cancelNote: override.cancelNote || null,
         resubmission: override.resubmission || c.resubmission || false,
@@ -359,7 +360,8 @@ function registerMvpCocRoutes (router) {
     req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
       reviewStatus: 'Accepted',
       reviewedBy: (currentUser && currentUser.name) || 'Current user',
-      actionDate: new Date().toISOString().split('T')[0],
+      actionDate: new Date().toISOString(),
+      actionTime: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
       resubmission: (existingOverride && existingOverride.resubmission) || false
     }
 
@@ -407,7 +409,8 @@ function registerMvpCocRoutes (router) {
     req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
       reviewStatus: 'Cancelled',
       reviewedBy: (currentUser && currentUser.name) || 'Current user',
-      actionDate: new Date().toISOString().split('T')[0],
+      actionDate: new Date().toISOString(),
+      actionTime: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
       cancelReason: reasonLabel,
       cancelNote: req.body['cancel-note'] || ''
     }
