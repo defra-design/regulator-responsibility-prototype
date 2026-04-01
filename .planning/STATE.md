@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: CoC MVP
 status: Milestone complete
-stopped_at: "Completed 26-02-PLAN.md (checkpoint:human-verify pending)"
-last_updated: "2026-03-27T16:38:04.619Z"
+stopped_at: Phase 27 context gathered
+last_updated: "2026-04-01T14:36:13.026Z"
 progress:
-  total_phases: 3
-  completed_phases: 2
-  total_plans: 4
-  completed_plans: 4
+  total_phases: 5
+  completed_phases: 1
+  total_plans: 2
+  completed_plans: 2
 ---
 
 # Project State
@@ -103,6 +103,9 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - v1.2: 4 phases (11-14) — shipped 2026-03-16
 - v2.0: 7 phases (15-21) — shipped 2026-03-19
 
+- Phase 27 added: Bulk email notifications for producers
+- Phase 28 added: Case allocation and resource planning
+
 ### Blockers/Concerns
 
 None
@@ -117,6 +120,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-03-27T16:11:07.458Z
-Stopped at: Completed 26-02-PLAN.md (checkpoint:human-verify pending)
-Resume file: None
+Last session: 2026-04-01T14:36:13.025Z
+Stopped at: Phase 27 context gathered
+Resume file: .planning/phases/27-bulk-email-notifications-for-producers/27-CONTEXT.md
