@@ -19,10 +19,16 @@ var getObligationPercent = cocUtils.getObligationPercent
 var formatDisplayDate = dateUtils.formatDisplayDate
 var version = 'v3'
 
+var filterBySearch = cocUtils.filterBySearch
 var SESSION_KEYS = {
   SENT_HISTORY: 'm2-notification-sent-history',
   SEND_SUCCESS: 'm2-notification-send-success',
-  STATUS_OVERRIDES: 'mvp-coc-status-overrides'
+  STATUS_OVERRIDES: 'mvp-coc-status-overrides',
+  TAB: 'mvp-coc-tab',
+  SEARCH: 'mvp-coc-search',
+  ACCEPT_SUCCESS: 'mvp-coc-accept-success',
+  CANCEL_SUCCESS: 'mvp-coc-cancel-success',
+  DEADLINE_PASSED: 'mvp-coc-deadline-passed'
 }
 
 // ============================================
@@ -141,7 +147,161 @@ function getScenarioCounts (allCerts) {
 // ROUTE REGISTRATION
 // ============================================
 
+// ============================================
+// HELPER: Look up a certificate by orgId or redirect to list
+// ============================================
+
+function findCertOrRedirect (req, res) {
+  var orgId = req.query.orgId || req.body.orgId
+  var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+  var cert = allCerts.find(function (c) { return c.orgId === orgId })
+  if (!cert) {
+    res.redirect('/' + version + '/m2/coc/certificates--cards-submissions')
+    return null
+  }
+  return cert
+}
+
 function registerM2NotificationRoutes (router) {
+
+  // ------------------------------------------
+  // HELPER: Build render data for certificate list pages
+  // Shared by m2 overview and submissions pages
+  // ------------------------------------------
+  function getCertificatesRenderData (req) {
+    var activeTab = req.query[SESSION_KEYS.TAB] || 'submitted'
+    var searchTerm = (req.query[SESSION_KEYS.SEARCH] || '').trim()
+
+    delete req.session.data[SESSION_KEYS.TAB]
+    delete req.session.data[SESSION_KEYS.SEARCH]
+
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+
+    var searchResults = searchTerm ? filterBySearch(allCerts, searchTerm) : []
+
+    var submittedData = allCerts.filter(function (cert) {
+      return cert.submissionStatus !== 'Not submitted' &&
+             cert.submissionStatus !== 'Late' &&
+             cert.reviewStatus === 'Pending'
+    }).sort(function (a, b) {
+      return new Date(a.submissionDate) - new Date(b.submissionDate)
+    })
+
+    var notSubmittedData = allCerts.filter(function (cert) {
+      return cert.submissionStatus === 'Not submitted' ||
+             cert.submissionStatus === 'Late'
+    }).sort(function (a, b) {
+      return (a.obligationPercent || 0) - (b.obligationPercent || 0)
+    })
+
+    var acceptedData = allCerts.filter(function (cert) {
+      return cert.reviewStatus === 'Accepted'
+    }).sort(function (a, b) {
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
+    })
+
+    var cancelledData = allCerts.filter(function (cert) {
+      return cert.reviewStatus === 'Cancelled'
+    }).sort(function (a, b) {
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
+    })
+
+    var tabData
+    if (activeTab === 'not-submitted') {
+      tabData = notSubmittedData
+    } else if (activeTab === 'accepted') {
+      tabData = acceptedData
+    } else if (activeTab === 'cancelled') {
+      tabData = cancelledData
+    } else {
+      tabData = submittedData
+    }
+
+    searchResults = searchResults.map(function (cert) {
+      var statusLabel, statusClass
+      if (cert.reviewStatus === 'Cancelled') {
+        statusLabel = 'Cancelled'
+        statusClass = 'govuk-tag--red'
+      } else if (cert.reviewStatus === 'Accepted') {
+        statusLabel = 'Accepted'
+        statusClass = 'govuk-tag--blue'
+      } else if (cert.submissionStatus === 'Not submitted') {
+        statusLabel = 'Not submitted'
+        statusClass = 'govuk-tag--grey'
+      } else if (cert.submissionStatus === 'Late') {
+        statusLabel = 'Late'
+        statusClass = 'govuk-tag--orange'
+      } else {
+        statusLabel = 'Submitted'
+        statusClass = 'govuk-tag--blue'
+      }
+      return Object.assign({}, cert, {
+        displayStatus: statusLabel,
+        displayStatusClass: statusClass
+      })
+    })
+
+    var totalOrgs = submittedData.length + notSubmittedData.length + acceptedData.length + cancelledData.length
+
+    return {
+      tabData: tabData,
+      activeTab: activeTab,
+      submittedCount: submittedData.length,
+      notSubmittedCount: notSubmittedData.length,
+      acceptedCount: acceptedData.length,
+      cancelledCount: cancelledData.length,
+      totalOrgs: totalOrgs,
+      totalItems: tabData.length,
+      searchTerm: searchTerm,
+      searchResults: searchResults,
+      deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
+      version: version
+    }
+  }
+
+  // ------------------------------------------
+  // GET /m2/coc/certificates--cards-overview
+  // ------------------------------------------
+  router.get('/m2/coc/certificates--cards-overview', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/m2/coc/certificates--cards-overview', data)
+  })
+
+  // ------------------------------------------
+  // GET /m2/coc/certificates--cards-submissions
+  // ------------------------------------------
+  router.get('/m2/coc/certificates--cards-submissions', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/m2/coc/certificates--cards-submissions', data)
+  })
+
+  // ------------------------------------------
+  // GET /m2/coc/certificate-details
+  // ------------------------------------------
+  router.get('/m2/coc/certificate-details', function (req, res) {
+    var activeTab = req.query[SESSION_KEYS.TAB] || 'submitted'
+    var cert = findCertOrRedirect(req, res)
+    if (!cert) return
+
+    var acceptSuccess = req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
+    var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
+    delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
+    delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
+
+    var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+
+    res.render(version + '/m2/coc/certificate-details', {
+      cert: cert,
+      obligationStatus: cert.obligationStatus,
+      breakdown: cert.breakdown,
+      activeTab: activeTab,
+      acceptSuccess: acceptSuccess === cert.orgId,
+      cancelSuccess: cancelSuccess === cert.orgId,
+      isMonitoring: isMonitoring,
+      deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
+      version: version
+    })
+  })
 
   // ------------------------------------------
   // GET /m2/notifications/select-scenario

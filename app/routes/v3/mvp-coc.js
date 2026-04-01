@@ -71,11 +71,6 @@ function enrichCertificates (sessionOverrides) {
       if (override.submissionDate) {
         merged.submissionDate = override.submissionDate
       }
-      if (override.contacted) {
-        merged.contacted = true
-        merged.contactedDate = override.contactedDate || null
-        merged.contactedScenario = override.contactedScenario || null
-      }
       return merged
     }
     return c

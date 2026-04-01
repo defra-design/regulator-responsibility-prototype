@@ -49,10 +49,6 @@
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ cert.complianceYear }}</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ cert.orgName }}</h1>
 
-      {% if cert.contacted %}
-        {{ govukTag({ text: "Contacted", classes: "govuk-tag--blue govuk-!-margin-bottom-4" }) }}
-      {% endif %}
-
       {# Cancellation reason — prominent position under heading, wrapped in summary card #}
       {% if cert.reviewStatus == 'Cancelled' and cert.cancelReason %}
         <div class="govuk-grid-row govuk-!-margin-bottom-3">

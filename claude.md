@@ -60,7 +60,45 @@ Example: 2025 obligations are based on 2024 packaging data, and certified by 31 
 - Store **version metadata** in `app/config.json`
 - Each version has its own layout file in `views/layouts/`
 
-### 2. Reusable components
+### 2. Milestone structure
+Within the active version (v3), features are organised into **milestones** — incremental builds that keep each feature set clearly separated.
+
+**Folder conventions:**
+- `v3/mvp/` — Milestone 0: core review workflow (the base prototype)
+- `v3/m2/` — Milestone 2: bulk email notifications and contacted tags
+- Future milestones: `v3/m3/`, `v3/m4/`, etc.
+
+**Each milestone folder mirrors the same structure:**
+```
+v3/{milestone}/
+├── coc/                     # Certificate pages for this milestone
+│   ├── certificates--cards-overview.njk
+│   ├── certificates--cards-submissions.njk
+│   ├── certificate-details.njk
+│   └── includes/            # Milestone-specific includes
+│       └── submissions-tabs.njk
+├── notifications/           # Feature-specific pages (if applicable)
+│   ├── select-scenario.njk
+│   ├── review-send.njk
+│   ├── sent-history.njk
+│   └── includes/
+│       └── notification-sub-nav.njk
+└── ...
+```
+
+**Routing:** Each milestone has its own route file (e.g., `routes/v3/m2-notifications.js`) registered in `routes/v3/index.js`. Route files are self-contained — they duplicate `enrichCertificates` and `getCertificatesRenderData` rather than importing from `mvp-coc.js`, so milestones can evolve independently.
+
+**Shared resources:** Milestones can `{% include %}` shared includes from `v3/mvp/coc/includes/` (e.g., progress-dashboard-cards, detail-materials) when the component hasn't changed. Only copy an include into the milestone folder when it needs milestone-specific modifications (e.g., adding a Contacted tag to the table rows).
+
+**Index page cards:** Each milestone has a card on the root index page (`views/index.njk`) under the CoC tab, using the `index__card--milestone` class. Cards appear in milestone order with a "View prototype" button linking to the milestone's overview page.
+
+**Key principles:**
+- **mvp stays clean** — never modify mvp files to add milestone-specific features
+- **Self-contained milestones** — each milestone can be demoed independently
+- **Shared session data** — milestones share the same session keys (e.g., `mvp-coc-status-overrides`) so actions in one milestone are visible in others
+- **Accept/cancel actions** — milestone detail pages link to the shared mvp action routes; this is acceptable for prototype purposes
+
+### 3. Reusable components
 - Create **Nunjucks includes** for repeated UI patterns in `views/{version}/includes/`
 - Use parameterized macros from GOV.UK Frontend components
 - Build reusable logic functions in `lib/` and `utils/`

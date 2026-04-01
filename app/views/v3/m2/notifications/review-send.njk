@@ -49,23 +49,24 @@
         }) }}
       {% endif %}
 
-      <div class="govuk-button-group">
-        {% if recipientCount > 0 %}
-          <form method="post" action="/{{ version }}/m2/notifications/send">
+      <form method="post" action="/{{ version }}/m2/notifications/send">
+        <div class="govuk-button-group">
+          {% if recipientCount > 0 %}
             {{ govukButton({
               text: "Send notification"
             }) }}
-          </form>
-        {% endif %}
+          {% endif %}
 
-        {{ govukButton({
-          text: "Preview email",
-          classes: "govuk-button--secondary",
-          href: "/" + version + "/mvp/coc/" + templatePath
-        }) }}
+          {{ govukButton({
+            text: "Preview email",
+            classes: "govuk-button--secondary",
+            href: "/" + version + "/mvp/coc/" + templatePath,
+            element: "a"
+          }) }}
 
-        <a class="govuk-link" href="/{{ version }}/m2/notifications/sent-history">Cancel</a>
-      </div>
+          <a class="govuk-link" href="/{{ version }}/m2/notifications/sent-history">Cancel</a>
+        </div>
+      </form>
 
     </div>
   </div>
