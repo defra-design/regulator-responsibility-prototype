@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: CoC MVP
-status: Milestone complete
-stopped_at: Phase 27 context gathered
-last_updated: "2026-04-01T14:36:13.026Z"
+status: Executing Phase 27
+stopped_at: Phase 28 context gathered
+last_updated: "2026-04-01T15:17:09.697Z"
 progress:
   total_phases: 5
   completed_phases: 1
-  total_plans: 2
+  total_plans: 4
   completed_plans: 2
 ---
 
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 24 — accept-and-cancel-actions
+**Current focus:** Phase 27 — bulk-email-notifications-for-producers
 
 ## Current Position
 
-Phase: 26
-Plan: Not started
+Phase: 27 (bulk-email-notifications-for-producers) — EXECUTING
+Plan: 1 of 2
 
 ## Performance Metrics
 
@@ -120,6 +120,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-04-01T14:36:13.025Z
-Stopped at: Phase 27 context gathered
-Resume file: .planning/phases/27-bulk-email-notifications-for-producers/27-CONTEXT.md
+Last session: 2026-04-01T15:17:09.695Z
+Stopped at: Phase 28 context gathered
+Resume file: .planning/phases/28-case-allocation-and-resource-planning/28-CONTEXT.md
