@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: CoC MVP
 status: Ready to execute
-stopped_at: "Completed 27-02-PLAN.md (checkpoint:human-verify pending)"
-last_updated: "2026-04-01T15:21:39.302Z"
+stopped_at: Phase 28 UI-SPEC approved
+last_updated: "2026-04-01T15:36:56.441Z"
 progress:
   total_phases: 5
   completed_phases: 2
@@ -124,6 +124,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-04-01T15:21:39.300Z
-Stopped at: Completed 27-02-PLAN.md (checkpoint:human-verify pending)
-Resume file: None
+Last session: 2026-04-01T15:36:56.439Z
+Stopped at: Phase 28 UI-SPEC approved
+Resume file: .planning/phases/28-case-allocation-and-resource-planning/28-UI-SPEC.md
