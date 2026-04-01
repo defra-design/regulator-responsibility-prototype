@@ -538,11 +538,18 @@ function registerM3AllocationRoutes (router) {
       return res.redirect('/' + version + '/m3/allocation/overview')
     }
 
+    var activeTab = req.query['mvp-coc-tab'] || 'submitted'
+    var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+    var deadlinePassed = !!req.session.data[SESSION_KEYS.DEADLINE_PASSED]
+
     res.render(version + '/m3/allocation/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
-      version: version
+      version: version,
+      activeTab: activeTab,
+      isMonitoring: isMonitoring,
+      deadlinePassed: deadlinePassed
     })
   })
 }
