@@ -137,10 +137,10 @@ Plans:
 - **Goal:** Bulk email notification flow for team leads to send pre-written email campaigns to producers based on certificate/obligation data scenarios, with sent history log and Contacted flags
 - **Requirements:** OUT-02
 - **Depends on:** Phase 26
-- **Plans:** 2 plans
+- **Plans:** 1/2 plans executed
 
 Plans:
-- [ ] 27-01-PLAN.md — Route file with SCENARIOS config, select scenario page, review/send page, sent history page
+- [x] 27-01-PLAN.md — Route file with SCENARIOS config, select scenario page, review/send page, sent history page
 - [ ] 27-02-PLAN.md — Dashboard sub-nav integration, Contacted tag on submissions table and detail page
 
 ### Phase 28: Case allocation and resource planning

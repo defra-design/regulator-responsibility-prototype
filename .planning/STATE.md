@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: CoC MVP
 status: Executing Phase 27
-stopped_at: Phase 28 context gathered
-last_updated: "2026-04-01T15:17:09.697Z"
+stopped_at: Completed 27-01-PLAN.md
+last_updated: "2026-04-01T15:18:04.110Z"
 progress:
   total_phases: 5
   completed_phases: 1
   total_plans: 4
-  completed_plans: 2
+  completed_plans: 3
 ---
 
 # Project State
@@ -83,6 +83,7 @@ Plan: 1 of 2
 | Phase 24 P01 | 4min | 2 tasks | 3 files |
 | Phase 24 P02 | 1min | 1 tasks | 1 files |
 | Phase 26 P02 | 2min | 2 tasks | 3 files |
+| Phase 27 P01 | 2min | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -95,6 +96,7 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - [Phase 24]: Cancel sets reviewStatus to Pending (not Cancelled) to simulate resubmission per D-09
 - [Phase 24]: Used Nunjucks push pattern for dynamic summary list rows to support conditional resubmission and audit trail rows
 - [Phase 26]: Extracted getCertificatesRenderData helper to share data logic across 3 route handlers
+- [Phase 27]: Duplicated enrichCertificates into m2-notifications.js for self-containment
 
 ### Roadmap Evolution
 
@@ -120,6 +122,6 @@ None
 
 ## Session Continuity
 
-Last session: 2026-04-01T15:17:09.695Z
-Stopped at: Phase 28 context gathered
-Resume file: .planning/phases/28-case-allocation-and-resource-planning/28-CONTEXT.md
+Last session: 2026-04-01T15:18:04.108Z
+Stopped at: Completed 27-01-PLAN.md
+Resume file: None
