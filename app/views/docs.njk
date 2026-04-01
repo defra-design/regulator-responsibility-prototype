@@ -2,11 +2,6 @@
 
 {% block head %}
   {{ super() }}
-  {% if isWireframe %}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
-  {% endif %}
 {% endblock %}
 
 {% block beforeContent %}
@@ -22,7 +17,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      <div class="govuk-body docs-content {{ 'docs-wireframe' if isWireframe }}">
+      <div class="govuk-body docs-content">
         {{ content | safe }}
       </div>
 

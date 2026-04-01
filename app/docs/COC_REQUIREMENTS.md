@@ -111,11 +111,11 @@ Regulators are able to:
 | --- | --- | --- |
 | 5 | As a regulator, I can see all submissions by submitted, not submitted, accepted and cancelled status | Yes — tab-based filtering |
 | 7 | As a regulator, I can search submissions by organisation name or ID | Yes |
-| 8 | As a regulator, I can sort the organisation column by XXX | No |
-| 9 | As a regulator, I can sort the 'Type' column by direct producer or compliance scheme | No |
-| 10 | As a regulator, I can sort the list of certificates by obligation status 'Met' or 'Not met', and the order should be: XXX | No |
-| 11 | As a regulator, I can sort the 'Submitted' column by date, oldest first | No |
-| 12 | As a regulator, I can sort the 'Status' column by XXX, in this order: XXX | No |
+| 8 | As a regulator, I can sort the organisation column by XXX | Yes — sortable table headers |
+| 9 | As a regulator, I can sort the 'Type' column by direct producer or compliance scheme | Yes — sortable table headers |
+| 10 | As a regulator, I can sort the list of certificates by obligation status 'Met' or 'Not met', and the order should be: XXX | Yes — sortable table headers |
+| 11 | As a regulator, I can sort the 'Submitted' column by date, oldest first | Yes — sortable table headers |
+| 12 | As a regulator, I can sort the 'Status' column by XXX, in this order: XXX | Yes — sortable table headers |
 | 13 | As a regulator, I can export a list of all submissions to a CSV, including: organisation name, organisation ID, type, obligation, submission date | Yes |
 
 #### Reporting and analytics
