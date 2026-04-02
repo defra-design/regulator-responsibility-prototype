@@ -318,6 +318,61 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
+  // GET /mvp/coc/certificates--copy-button-submissions — Copy button per-row variant
+  // ------------------------------------------
+  router.get('/mvp/coc/certificates--copy-button-submissions', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/mvp/coc/certificates--copy-button-submissions', data)
+  })
+
+  // ------------------------------------------
+  // GET /mvp/coc/certificates--multi-select-submissions — Multi-select CSV download variant
+  // ------------------------------------------
+  router.get('/mvp/coc/certificates--multi-select-submissions', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/mvp/coc/certificates--multi-select-submissions', data)
+  })
+
+  // ------------------------------------------
+  // GET /mvp/coc/certificates--clipboard-submissions — Multi-select clipboard variant
+  // ------------------------------------------
+  router.get('/mvp/coc/certificates--clipboard-submissions', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/mvp/coc/certificates--clipboard-submissions', data)
+  })
+
+  // ------------------------------------------
+  // POST /mvp/coc/export-selected — CSV of selected certificates
+  // ------------------------------------------
+  router.post('/mvp/coc/export-selected', function (req, res) {
+    var selectedOrgIds = []
+    try { selectedOrgIds = JSON.parse(req.body['selected-orgs'] || '[]') } catch (e) { selectedOrgIds = [] }
+    if (!selectedOrgIds.length) {
+      return res.redirect('/' + version + '/mvp/coc/certificates--multi-select-submissions')
+    }
+
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var selected = allCerts.filter(function (c) { return selectedOrgIds.indexOf(c.orgId) !== -1 })
+
+    function csvEscape (val) {
+      var str = (val === undefined || val === null) ? '' : String(val)
+      if (/^[=+\-@\t\r]/.test(str)) { str = "'" + str }
+      return '"' + str.replace(/"/g, '""') + '"'
+    }
+
+    var rows = ['Organisation name,Organisation ID,Type,Obligation,Submission date']
+    selected.forEach(function (cert) {
+      var obligationLabel = cert.obligationStatus === 'met' ? 'Met' : 'Not met - ' + cert.obligationPercent + '%'
+      var dateLabel = formatDisplayDate(cert.submissionDate) || ''
+      rows.push([csvEscape(cert.orgName), cert.orgId, csvEscape(cert.typeLabel), obligationLabel, dateLabel].join(','))
+    })
+
+    res.setHeader('Content-Type', 'text/csv')
+    res.setHeader('Content-Disposition', 'attachment; filename="selected-coc-2026.csv"')
+    res.send(rows.join('\n'))
+  })
+
+  // ------------------------------------------
   // GET /mvp/coc/certificate-details — Detail page
   // ------------------------------------------
   router.get('/mvp/coc/certificate-details', function (req, res) {

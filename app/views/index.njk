@@ -190,6 +190,25 @@
           }) }}
 
           {{ govukDetails({
+            summaryText: "Data transfer variants (3)",
+            html: '<p class="govuk-body-s govuk-!-margin-bottom-2">Three approaches to copying certificate data into an allocation spreadsheet.</p>
+              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                <li>
+                  <a href="/v3/mvp/coc/certificates--copy-button-submissions" class="govuk-link">A. Copy button (per-row)</a><br>
+                  <span class="govuk-body-s">Small copy button next to each org name, copies org name and ID to clipboard</span>
+                </li>
+                <li>
+                  <a href="/v3/mvp/coc/certificates--multi-select-submissions" class="govuk-link">B. Multi-select + CSV download</a><br>
+                  <span class="govuk-body-s">MoJ multi-select checkboxes with bulk CSV download of selected rows</span>
+                </li>
+                <li>
+                  <a href="/v3/mvp/coc/certificates--clipboard-submissions" class="govuk-link">C. Multi-select + Copy to clipboard</a><br>
+                  <span class="govuk-body-s">MoJ multi-select checkboxes with bulk copy as tab-separated text for pasting into spreadsheets</span>
+                </li>
+              </ul>'
+          }) }}
+
+          {{ govukDetails({
             summaryText: "Archived variants (5)",
             html: '<p class="govuk-body-s govuk-!-margin-bottom-2">Earlier explorations used to develop the candidate designs above.</p>
               <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
