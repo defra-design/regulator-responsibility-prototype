@@ -1,17 +1,23 @@
 # Certificates of Compliance (v3)
 
-CoC capability and workflow — regulators review and accept annual certificates of compliance submitted by producers and compliance schemes.
+Regulator dashboard and certificate review — explore certificate acceptance, email notifications, case allocation, and regulator workflows for packaging data compliance across three milestone iterations.
 
 ## What this version explores
 
-- Certificate of Compliance list page with 7 filter variant explorations
+- Certificate of Compliance list with 7 filter variant explorations
 - Certificate acceptance and cancellation workflows with reason capture
-- Email organisation — 3-step flow (template selection, edit, review & send)
-- Per-certificate activity log with realistic seed data
-- Companies House signer validation (async, cached in session)
+- Email organisation — 3-step flow (template selection, edit, review and send)
+- Per-certificate activity log with timestamped entries and type-tagged actions
+- Companies House signer validation with async lookup and session caching
 - Batch certificate assignment to regulators
-- Material obligation breakdown with met/not-met/partial status
+- Material obligation breakdown with compliant and non-compliant status
 - Auto-accept candidacy detection
+- Dashboard variants — doughnut charts, stat cards, and progress indicators
+- Milestone 2: bulk email notifications with producer contact tracking
+- Milestone 3: case allocation, distribution settings, and ad-hoc assignment with sub-navigation
+- Regulator index pages per milestone
+- Pagination on all certificate tables
+- Tab count badges on submission tabs
 
 ## Key pages
 
@@ -86,3 +92,25 @@ All variants share `buildListPageContext()` — identical data, different presen
 | Mar 2026 | Added Companies House signer validation |
 | 23 Mar 2026 | Removed query concept from v3 CoC |
 | 25 Mar 2026 | Added email notification previews to MVP (accepted + cancelled) |
+| 25 Mar 2026 | Updated task status logic and aligned wireframe docs |
+| 25 Mar 2026 | Added MVP regulator index with self-contained navigation |
+| 25 Mar 2026 | Security hardening — CSV escape, XSS sanitisation, input validation |
+| 26 Mar 2026 | MVP CoC redesign — shared includes, email templates, detail page improvements |
+| 26 Mar 2026 | Split CoC certificates into 4 tabs — submitted, not submitted, accepted, cancelled |
+| 26 Mar 2026 | Fixed doc-type scoping bug, cancelled status tag, and direct producer cancel note |
+| 26 Mar 2026 | Search results in panel, status column on all tabs, column tweaks |
+| 26 Mar 2026 | Design tweaks — accepted task status, green accepted tag, blue submitted tags |
+| 26 Mar 2026 | Added dashboard exploration variants — half-doughnut charts, big-stat cards, progress cards |
+| 27 Mar 2026 | Added full doughnut chart variant with interactive tooltip and colour swatches |
+| 27 Mar 2026 | Added sub-nav variants for dashboard views (overview/submissions split) |
+| 27 Mar 2026 | Scaled certificates data to 1,665 entries and extracted shared submissions tabs include |
+| 27 Mar 2026 | Added submissionTime, resubmission seed data, and full audit timestamps |
+| 28 Mar 2026 | Created milestone 2 (m2) — bulk email notification templates and contacted tags |
+| 28 Mar 2026 | Created milestone 3 (m3) — case allocation, distribute settings, ad-hoc assign |
+| 28 Mar 2026 | Made m3 self-contained with 4-tab sub-nav and inline assign bar |
+| 29 Mar 2026 | Replaced email template content with placeholder text |
+| 30 Mar 2026 | Added pagination to certificate tables across mvp, m2, and m3 |
+| 2 Apr 2026 | Reduced certificates to 1,211 entries (Environment Agency volume) and shifted dates to 14–21 December 2026 |
+| 2 Apr 2026 | Added tab count badges with action styling to submission tabs |
+| 2 Apr 2026 | Refactored certificate filtering to compliant/non-compliant categories |
+| 2 Apr 2026 | Added regulator index pages for m2 and m3 milestones |

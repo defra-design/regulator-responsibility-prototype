@@ -215,7 +215,7 @@ function registerMvpCocRoutes (router) {
     var totalOrgs = submittedData.length + compliantData.length + nonCompliantData.length + cancelledData.length + notSubmittedData.length
 
     // Pagination
-    var perPage = 25
+    var perPage = 50
     var currentPage = parseInt(req.query.page, 10) || 1
     var totalItems = tabData.length
     var totalPages = Math.ceil(totalItems / perPage)
