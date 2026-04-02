@@ -1,0 +1,229 @@
+{# ============================================================ #}
+{# Submissions tabs — VARIANT B: Multi-select + CSV download   #}
+{# MoJ multi-select checkboxes with bulk CSV download           #}
+{# Expects: activeTab, submittedCount, compliantCount,          #}
+{#          nonCompliantCount, cancelledCount, notSubmittedCount,#}
+{#          totalItems, tabData, searchTerm, version,            #}
+{#          pageNumber, totalPages                               #}
+{# ============================================================ #}
+<div class="govuk-tabs">
+
+  <h2 class="govuk-tabs__title">Contents</h2>
+
+  <ul class="govuk-tabs__list">
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'submitted' }}">
+      <a class="govuk-tabs__tab" href="?mvp-coc-tab=submitted" id="tab-submitted">
+        Submitted
+        <span class="moj-notification-badge">{{ submittedCount }}</span>
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'compliant' }}">
+      <a class="govuk-tabs__tab" href="?mvp-coc-tab=compliant" id="tab-compliant">
+        Compliant
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'non-compliant' }}">
+      <a class="govuk-tabs__tab" href="?mvp-coc-tab=non-compliant" id="tab-non-compliant">
+        Non-compliant
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
+      <a class="govuk-tabs__tab" href="?mvp-coc-tab=cancelled" id="tab-cancelled">
+        Cancelled
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'not-submitted' }}">
+      <a class="govuk-tabs__tab" href="?mvp-coc-tab=not-submitted" id="tab-not-submitted">
+        Not submitted
+      </a>
+    </li>
+  </ul>
+
+  {# ============================================================ #}
+  {# Tab panel                                                     #}
+  {# ============================================================ #}
+  <div class="govuk-tabs__panel" id="{{ activeTab }}">
+
+    {# Tab summary #}
+    {% if activeTab == 'submitted' %}
+      <p class="govuk-body-l govuk-!-margin-bottom-4">
+        <strong>{{ totalItems }}</strong> submission{{ "s" if totalItems != 1 }} to review
+      </p>
+    {% elif activeTab == 'compliant' %}
+      <p class="govuk-body-l govuk-!-margin-bottom-4">
+        <strong>{{ totalItems }}</strong> organisation{{ "s" if totalItems != 1 }} with compliant certificates
+      </p>
+    {% elif activeTab == 'non-compliant' %}
+      <p class="govuk-body-l govuk-!-margin-bottom-4">
+        <strong>{{ totalItems }}</strong> organisation{{ "s" if totalItems != 1 }} with non-compliant certificates
+      </p>
+    {% elif activeTab == 'cancelled' %}
+      <p class="govuk-body-l govuk-!-margin-bottom-4">
+        <strong>{{ totalItems }}</strong> submission{{ "s" if totalItems != 1 }} cancelled
+      </p>
+    {% elif activeTab == 'not-submitted' %}
+      <p class="govuk-body-l govuk-!-margin-bottom-4">
+        <strong>{{ totalItems }}</strong> organisation{{ "s" if totalItems != 1 }} have not yet submitted
+      </p>
+    {% endif %}
+
+    {% if tabData and tabData.length > 0 %}
+      {{ govukButton({
+        text: "Download list (CSV)",
+        classes: "govuk-button--secondary govuk-!-margin-bottom-4",
+        href: "/" + version + "/mvp/coc/export-list?tab=" + activeTab + ("&search=" + searchTerm if searchTerm)
+      }) }}
+
+      <div id="multi-select-actions" style="display:none" class="govuk-!-margin-bottom-4">
+        <form method="post" action="/{{ version }}/mvp/coc/export-selected">
+          <input type="hidden" name="selected-orgs" id="selected-orgs-input" value="">
+          {{ govukButton({ text: "Download selected (CSV)", classes: "govuk-button--secondary" }) }}
+        </form>
+      </div>
+    {% endif %}
+
+    {% if tabData and tabData.length > 0 %}
+
+      <table class="govuk-table v3-compact-table" data-module="moj-multi-select" data-id-prefix="certs-">
+        <caption class="govuk-table__caption govuk-visually-hidden">
+          {% if activeTab == 'submitted' %}Submitted
+          {% elif activeTab == 'compliant' %}Compliant organisations
+          {% elif activeTab == 'non-compliant' %}Non-compliant organisations
+          {% elif activeTab == 'cancelled' %}Cancelled submissions
+          {% elif activeTab == 'not-submitted' %}Organisations to monitor
+          {% endif %}
+        </caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header" scope="col" id="certs-select-all"></th>
+            <th class="govuk-table__header" scope="col">Organisation</th>
+            <th class="govuk-table__header" scope="col">Type</th>
+
+            {% if activeTab == 'not-submitted' %}
+              <th class="govuk-table__header" scope="col">Obligation</th>
+            {% else %}
+              <th class="govuk-table__header" scope="col">Obligation</th>
+            {% endif %}
+            {% if activeTab != 'not-submitted' %}
+              <th class="govuk-table__header" scope="col">Submitted</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for cert in tabData %}
+            <tr class="govuk-table__row" data-org="{{ cert.orgName | replace("'", "&#39;") }}" data-orgid="{{ cert.orgId }}" data-type="{{ cert.typeLabel }}" data-obligation="{{ 'Met' if cert.obligationStatus == 'met' else 'Not met' }}" data-date="{{ cert.submissionDate | displayDate or '' }}">
+
+              {# Checkbox cell #}
+              <td class="govuk-table__cell">
+                <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+                  <input type="checkbox" class="govuk-checkboxes__input" id="cert-{{ cert.orgId }}" value="{{ cert.orgId }}">
+                  <label class="govuk-label govuk-checkboxes__label" for="cert-{{ cert.orgId }}">
+                    <span class="govuk-visually-hidden">Select {{ cert.orgName }}</span>
+                  </label>
+                </div>
+              </td>
+
+              {# Organisation cell #}
+              <td class="govuk-table__cell">
+                <a href="/{{ version }}/mvp/coc/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                {% if cert.resubmission and cert.reviewStatus == 'Pending' %}
+                  {{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-14 govuk-!-margin-left-1" }) }}
+                {% endif %}
+                <br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ cert.orgId }}</span>
+              </td>
+
+              {# Type cell #}
+              <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
+
+              {# Obligation cell #}
+              <td class="govuk-table__cell">
+                {% if activeTab == 'not-submitted' %}
+                  {% if cert.obligationPercent == 100 %}
+                    {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% elif cert.obligationPercent >= 75 %}
+                    {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--yellow govuk-!-font-size-16" }) }}
+                  {% elif cert.obligationPercent >= 1 %}
+                    {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--orange govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                {% else %}
+                  {% if cert.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                {% endif %}
+              </td>
+
+              {% if activeTab != 'not-submitted' %}
+                {# Submission date cell #}
+                <td class="govuk-table__cell">{{ cert.submissionDate | displayDate or '—' }}</td>
+              {% endif %}
+
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      {# Pagination #}
+      {% if totalPages > 1 %}
+        {% set paginationItems = [] %}
+        {% for i in range(1, totalPages + 1) %}
+          {% set paginationItems = (paginationItems.push({
+            number: i,
+            href: "?mvp-coc-tab=" + activeTab + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + i,
+            current: true if i == pageNumber
+          }), paginationItems) %}
+        {% endfor %}
+
+        {{ govukPagination({
+          previous: { href: "?mvp-coc-tab=" + activeTab + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + (pageNumber - 1) } if pageNumber > 1,
+          next: { href: "?mvp-coc-tab=" + activeTab + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + (pageNumber + 1) } if pageNumber < totalPages,
+          items: paginationItems
+        }) }}
+      {% endif %}
+
+    {% else %}
+
+      {# Empty states #}
+      <p class="govuk-body">
+        {% if searchTerm %}
+          No certificates or statements match your search.
+        {% elif activeTab == 'submitted' %}
+          No submissions to review.
+        {% elif activeTab == 'compliant' %}
+          No compliant organisations.
+        {% elif activeTab == 'non-compliant' %}
+          No non-compliant organisations.
+        {% elif activeTab == 'cancelled' %}
+          No cancelled submissions.
+        {% elif activeTab == 'not-submitted' %}
+          No organisations to monitor.
+        {% endif %}
+      </p>
+
+    {% endif %}
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var table = document.querySelector('[data-module="moj-multi-select"]')
+    if (!table) return
+    var actionsBar = document.getElementById('multi-select-actions')
+    var hiddenInput = document.getElementById('selected-orgs-input')
+    if (!actionsBar || !hiddenInput) return
+
+    table.addEventListener('change', function () {
+      var checked = table.querySelectorAll('.govuk-checkboxes__input:checked')
+      var ids = []
+      for (var i = 0; i < checked.length; i++) {
+        ids.push(checked[i].value)
+      }
+      actionsBar.style.display = ids.length > 0 ? 'block' : 'none'
+      hiddenInput.value = JSON.stringify(ids)
+    })
+  })
+</script>
