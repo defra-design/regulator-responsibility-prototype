@@ -2,7 +2,7 @@
 {% from version + "/mvp/coc/includes/email-preview.njk" import emailPreview %}
 
 {% block pageTitle %}
-  Email: nearly met obligations close to deadline – GOV.UK
+  Email: Close to meeting obligations, deadline approaching – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -14,32 +14,9 @@
 
 {% block content %}
 
-  {% call emailPreview({ to: "[approved person email]", subject: "You are close to meeting your obligations — act before the deadline" }) %}
+  {% call emailPreview({ to: "[approved person email]", subject: "You are close to meeting your recycling obligations — deadline approaching" }) %}
 
-    <p class="govuk-body">Dear [approved person name],</p>
-
-    <p class="govuk-body">Our records show that <strong>[organisation name]</strong> ([organisation ID]) is close to meeting its recycling obligations for the <strong>[compliance year]</strong> compliance year, but has not yet fully met them.</p>
-
-    <h2 class="govuk-heading-s">Your remaining obligations</h2>
-    <p class="govuk-body">You still need to acquire PRNs or PERNs for the following materials:</p>
-
-    <ul class="govuk-list govuk-list--bullet">
-      <li>[Material] — [X] tonnes remaining</li>
-      <li>[Material] — [X] tonnes remaining</li>
-    </ul>
-
-    <hr>
-
-    <h2 class="govuk-heading-s">What you need to do</h2>
-
-    <p class="govuk-body">Purchase the remaining PRNs and PERNs to meet your obligations in full. Once met, submit your certificate of compliance.</p>
-
-    <p class="govuk-body">The deadline is <strong>31 January [compliance year + 1]</strong>. If you do not meet your obligations by this date, your certificate of compliance will need to declare that obligations have not been met.</p>
-
-    <p class="govuk-body">Sign in to the pEPR service:</p>
-    <p class="govuk-body"><a href="#" class="govuk-link">https://packaging-extended-producer-responsibility.service.gov.uk</a></p>
-
-    <p class="govuk-body">If you have any questions, contact your regulator.</p>
+    <p class="govuk-body govuk-hint">Email content has not been written yet. Content design is needed.</p>
 
   {% endcall %}
 {% endblock %}

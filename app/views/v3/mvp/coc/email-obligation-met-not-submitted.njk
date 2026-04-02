@@ -2,7 +2,7 @@
 {% from version + "/mvp/coc/includes/email-preview.njk" import emailPreview %}
 
 {% block pageTitle %}
-  Email: obligation met but not submitted – GOV.UK
+  Email: Obligation met, not submitted – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -14,26 +14,9 @@
 
 {% block content %}
 
-  {% call emailPreview({ to: "[approved person email]", subject: "You have met your obligations — submit your certificate of compliance now" }) %}
+  {% call emailPreview({ to: "[approved person email]", subject: "Your organisation has met its recycling obligations — submit your certificate" }) %}
 
-    <p class="govuk-body">Dear [approved person name],</p>
-
-    <p class="govuk-body">Our records show that <strong>[organisation name]</strong> ([organisation ID]) has acquired enough PRNs and PERNs to meet its recycling obligations for the <strong>[compliance year]</strong> compliance year.</p>
-
-    <p class="govuk-body">However, you have not yet submitted your certificate of compliance.</p>
-
-    <hr>
-
-    <h2 class="govuk-heading-s">What you need to do</h2>
-
-    <p class="govuk-body">Submit your certificate of compliance before the deadline of <strong>31 January [compliance year + 1]</strong>.</p>
-
-    <p class="govuk-body">Submitting your certificate confirms that your organisation has met its obligations and allows your regulator to complete their review.</p>
-
-    <p class="govuk-body">Sign in to the pEPR service to submit:</p>
-    <p class="govuk-body"><a href="#" class="govuk-link">https://packaging-extended-producer-responsibility.service.gov.uk</a></p>
-
-    <p class="govuk-body">If you have any questions, contact your regulator.</p>
+    <p class="govuk-body govuk-hint">Email content has not been written yet. Content design is needed.</p>
 
   {% endcall %}
 {% endblock %}
