@@ -1,7 +1,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Distribute cases – pEPR case management – GOV.UK
+  Distribute submissions – pEPR case management – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -19,20 +19,20 @@
 
         <fieldset class="govuk-fieldset">
           <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-            <h1 class="govuk-fieldset__heading">How many cases should each team member review?</h1>
+            <h1 class="govuk-fieldset__heading">How many submissions should each team member review?</h1>
           </legend>
 
           <p class="govuk-body govuk-!-margin-bottom-6">
-            {{ govukTag({ text: "Total unallocated cases: " + unallocatedCount, classes: "govuk-tag--blue" }) }}
+            {{ govukTag({ text: "Total unallocated submissions: " + unallocatedCount, classes: "govuk-tag--blue" }) }}
           </p>
 
           <table class="govuk-table">
-            <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Set cases per team member</caption>
+            <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Set submissions per team member</caption>
             <thead class="govuk-table__head">
               <tr class="govuk-table__row">
                 <th class="govuk-table__header" scope="col">Team member</th>
                 <th class="govuk-table__header govuk-table__header--numeric" scope="col">Current workload</th>
-                <th class="govuk-table__header govuk-table__header--numeric" scope="col">Cases to assign</th>
+                <th class="govuk-table__header govuk-table__header--numeric" scope="col">Submissions to assign</th>
               </tr>
             </thead>
             <tbody class="govuk-table__body">
@@ -49,7 +49,7 @@
           </table>
 
           <p class="govuk-body" aria-live="polite" id="m3-remaining-counter">
-            <strong>{{ unallocatedCount }}</strong> of {{ unallocatedCount }} cases remaining to assign
+            <strong>{{ unallocatedCount }}</strong> of {{ unallocatedCount }} submissions remaining to assign
           </p>
 
         </fieldset>
@@ -67,7 +67,7 @@
             var sum = 0;
             inputs.forEach(function(input) { sum += parseInt(input.value, 10) || 0; });
             var remaining = Math.max(0, total - sum);
-            counter.innerHTML = '<strong>' + remaining + '</strong> of ' + total + ' cases remaining to assign';
+            counter.innerHTML = '<strong>' + remaining + '</strong> of ' + total + ' submissions remaining to assign';
           }
           inputs.forEach(function(input) { input.addEventListener('input', update); });
         })();

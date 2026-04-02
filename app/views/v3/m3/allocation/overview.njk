@@ -13,18 +13,36 @@
     html: 'This is used to test new ideas and get feedback from users.'
   }) }}
 
-  {{ govukBackLink({
-    text: "Back to certificates",
-    href: "/" + version + "/mvp/coc/certificates"
-  }) }}
 {% endblock %}
 
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      <span class="govuk-caption-xl">{{ currentUser.name }} – {{ currentUser.teamLabel }} team</span>
-      <h1 class="govuk-heading-xl">Team overview</h1>
+      <span class="govuk-caption-l">Compliance year 2026</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Certificates and statements of compliance</h1>
+
+      {% set currentPage = 'allocations' %}
+      {% include "v3/m3/allocation/includes/m3-sub-nav.njk" %}
+
+      {% set noMemberError = assignError and 'no-member' in assignError %}
+      {% set noSelectionError = assignError and 'no-selection' in assignError %}
+
+      {% if assignError %}
+        {% set errorList = [] %}
+        {% if noMemberError %}
+          {% set errorList = (errorList.push({ text: "Select a team member", href: "#m3-assign-to" }), errorList) %}
+        {% endif %}
+        {% if noSelectionError %}
+          {% set errorList = (errorList.push({ text: "Select at least one submission", href: "#m3-select-select-all" }), errorList) %}
+        {% endif %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorList
+        }) }}
+      {% endif %}
+
+      <h2 class="govuk-heading-m">Allocation</h2>
 
       {# Success banner #}
       {% if successBanner %}
@@ -32,13 +50,13 @@
           {{ govukNotificationBanner({
             type: "success",
             titleText: "Success",
-            html: '<h3 class="govuk-notification-banner__heading">' + successBanner.count + ' cases have been distributed to team members</h3>'
+            html: '<h3 class="govuk-notification-banner__heading">' + successBanner.count + ' submission' + ('s' if successBanner.count != 1) + ' distributed to team members</h3>'
           }) }}
         {% elif successBanner.type == 'assign' %}
           {{ govukNotificationBanner({
             type: "success",
             titleText: "Success",
-            html: '<h3 class="govuk-notification-banner__heading">' + successBanner.count + ' case(s) assigned to ' + successBanner.memberName + '</h3>'
+            html: '<h3 class="govuk-notification-banner__heading">' + successBanner.count + ' submission' + ('s' if successBanner.count != 1) + ' assigned to ' + successBanner.memberName + '</h3>'
           }) }}
         {% endif %}
       {% endif %}
@@ -59,15 +77,7 @@
         </div>
       </div>
 
-      {# Primary action #}
-      {% if unallocatedCount > 0 %}
-        {{ govukButton({
-          text: "Distribute unallocated cases",
-          href: "/" + version + "/m3/allocation/distribute-settings"
-        }) }}
-      {% else %}
-        <p class="govuk-body">All cases have been allocated.</p>
-      {% endif %}
+      <hr class="govuk-section-break govuk-section-break--l">
 
       {# Workload table #}
       {% set workloadRows = [] %}
@@ -84,6 +94,7 @@
       {{ govukTable({
         caption: "Team member workload",
         captionClasses: "govuk-table__caption--m",
+        classes: "v3-compact-table",
         head: [
           { text: "Team member" },
           { text: "Total allocated", format: "numeric" },
@@ -94,51 +105,97 @@
         rows: workloadRows
       }) }}
 
-      {# Secondary action link #}
+            {# Primary action #}
       {% if unallocatedCount > 0 %}
-        <p class="govuk-body govuk-!-margin-top-4">
-          <a class="govuk-link" href="/{{ version }}/m3/allocation/assign">Assign cases individually</a>
-        </p>
-      {% endif %}
-
-      {# Unallocated cases table #}
-      {% if unallocatedCount > 0 %}
-        <h2 class="govuk-heading-m govuk-!-margin-top-8">Unallocated cases</h2>
-
-        {% set unallocatedRows = [] %}
-        {% for cert in unallocatedCerts %}
-          {% set orgLink %}
-            <a class="govuk-link" href="/{{ version }}/m3/allocation/certificate-details?orgId={{ cert.orgId }}">{{ cert.orgName }}</a>
-          {% endset %}
-          {% set obligationLabel %}
-            {% if cert.obligationStatus == 'met' %}
-              Met
-            {% else %}
-              Not met &middot; {{ cert.obligationPercent }}%
-            {% endif %}
-          {% endset %}
-          {% set unallocatedRows = (unallocatedRows.push([
-            { html: orgLink },
-            { text: cert.typeLabel },
-            { text: obligationLabel | trim },
-            { text: cert.submissionDate }
-          ]), unallocatedRows) %}
-        {% endfor %}
-
-        {{ govukTable({
-          caption: "Unallocated cases",
-          captionClasses: "govuk-visually-hidden",
-          head: [
-            { text: "Organisation" },
-            { text: "Type" },
-            { text: "Obligation status" },
-            { text: "Submission date" }
-          ],
-          rows: unallocatedRows
+        {{ govukButton({
+          text: "Distribute unallocated submissions",
+          href: "/" + version + "/m3/allocation/distribute-settings"
         }) }}
       {% else %}
-        <h2 class="govuk-heading-m govuk-!-margin-top-8">Unallocated cases</h2>
-        <p class="govuk-body">No unallocated cases.</p>
+        <p class="govuk-body">All submissions have been allocated.</p>
+      {% endif %}
+
+      <hr class="govuk-section-break govuk-section-break--l">
+
+      {# Unallocated submissions table with inline assign #}
+      {% if unallocatedCount > 0 %}
+        <h2 class="govuk-heading-m">Unallocated submissions</h2>
+
+        <form action="/{{ version }}/m3/allocation/assign" method="post">
+
+          {% set selectItems = [] %}
+          {% set selectItems = (selectItems.push({value: "", text: "Select a team member"}), selectItems) %}
+          {% for member in teamMembers %}
+            {% set selectItems = (selectItems.push({value: member.id, text: member.name}), selectItems) %}
+          {% endfor %}
+
+          <div class="v3-m3-assign-bar">
+            <div class="v3-m3-assign-bar__select">
+              {{ govukSelect({
+                id: "m3-assign-to",
+                name: "m3-assign-to",
+                label: {
+                  text: "Assign to",
+                  classes: "govuk-label--s"
+                },
+                classes: "govuk-!-margin-bottom-0",
+                errorMessage: { text: "Select a team member" } if noMemberError,
+                items: selectItems
+              }) }}
+            </div>
+            <div class="v3-m3-assign-bar__button">
+              {{ govukButton({
+                text: "Assign selected",
+                classes: "govuk-button--secondary govuk-!-margin-bottom-0"
+              }) }}
+            </div>
+          </div>
+
+          <table class="govuk-table v3-compact-table" data-module="moj-multi-select moj-sortable-table" data-moj-multi-select-id-prefix="m3-select-">
+            <caption class="govuk-table__caption govuk-visually-hidden">Unallocated submissions</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th class="govuk-table__header" scope="col" id="m3-select-select-all"></th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">Organisation</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">Type</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">Obligation</th>
+                <th class="govuk-table__header" scope="col" aria-sort="none">Submitted</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              {% for cert in unallocatedCerts %}
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">
+                    <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+                      <div class="govuk-checkboxes__item">
+                        <input class="govuk-checkboxes__input" type="checkbox" name="m3-selected-orgs" value="{{ cert.orgId }}" id="select-{{ cert.orgId }}">
+                        <label class="govuk-label govuk-checkboxes__label" for="select-{{ cert.orgId }}">
+                          <span class="govuk-visually-hidden">Select {{ cert.orgName }}</span>
+                        </label>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="govuk-table__cell">
+                    <a class="govuk-link" href="/{{ version }}/m3/allocation/certificate-details?orgId={{ cert.orgId }}">{{ cert.orgName }}</a>
+                  </td>
+                  <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
+                  <td class="govuk-table__cell">
+                    {% if cert.obligationStatus == 'met' %}
+                      {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                    {% else %}
+                      {{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                    {% endif %}
+                  </td>
+                  <td class="govuk-table__cell">{{ cert.submissionDate }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+
+        </form>
+      {% else %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-8">Unallocated submissions</h2>
+        <p class="govuk-body">No unallocated submissions.</p>
       {% endif %}
 
     </div>

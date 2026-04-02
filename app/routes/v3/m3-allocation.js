@@ -15,10 +15,12 @@
 var certificatesData = require('../../data/certificates.json')
 var cocUtils = require('../../lib/coc-utils')
 var teamConfig = require('../../data/team-config.json')
+var dateUtils = require('../../utils/date-utils')
 var getObligationStatus = cocUtils.getObligationStatus
 var getMaterialBreakdown = cocUtils.getMaterialBreakdown
 var getObligationPercent = cocUtils.getObligationPercent
 var filterBySearch = cocUtils.filterBySearch
+var formatDisplayDate = dateUtils.formatDisplayDate
 var version = 'v3'
 
 var SESSION_KEYS = {
@@ -28,7 +30,58 @@ var SESSION_KEYS = {
   STATUS_OVERRIDES: 'mvp-coc-status-overrides',
   TAB: 'mvp-coc-tab',
   SEARCH: 'mvp-coc-search',
-  DEADLINE_PASSED: 'mvp-coc-deadline-passed'
+  DEADLINE_PASSED: 'mvp-coc-deadline-passed',
+  SENT_HISTORY: 'm2-notification-sent-history',
+  SEND_SUCCESS: 'm2-notification-send-success'
+}
+
+// ============================================
+// NOTIFICATION SCENARIOS (duplicated from m2 per milestone architecture)
+// ============================================
+
+var SCENARIOS = {
+  'obligation-met-not-submitted': {
+    label: 'Obligations met but certificate not submitted',
+    templatePath: 'email-obligation-met-not-submitted',
+    filter: function (cert) {
+      return cert.submissionStatus === 'Not submitted' && cert.obligationStatus === 'met'
+    }
+  },
+  'prns-not-accepted': {
+    label: 'PRNs purchased but not accepted',
+    templatePath: 'email-prns-not-accepted',
+    filter: function (cert) {
+      return cert.submissionStatus === 'Not submitted' &&
+             cert.obligationStatus === 'not-met' &&
+             cert.obligationPercent >= 50
+    }
+  },
+  'near-deadline': {
+    label: 'Near deadline \u2014 need to purchase PRNs',
+    templatePath: 'email-nearly-met-deadline',
+    filter: function (cert) {
+      return cert.submissionStatus === 'Not submitted' &&
+             cert.obligationStatus === 'not-met' &&
+             cert.obligationPercent >= 75
+    }
+  },
+  'reminder-prn-purchase': {
+    label: 'Reminder to purchase PRNs',
+    templatePath: 'email-reminder-prn-purchase',
+    filter: function (cert) {
+      return cert.submissionStatus === 'Not submitted' &&
+             cert.obligationStatus === 'not-met' &&
+             cert.obligationPercent < 50
+    }
+  }
+}
+
+function getScenarioCounts (allCerts) {
+  var counts = {}
+  Object.keys(SCENARIOS).forEach(function (key) {
+    counts[key] = allCerts.filter(SCENARIOS[key].filter).length
+  })
+  return counts
 }
 
 // ============================================
@@ -302,13 +355,17 @@ function registerM3AllocationRoutes (router) {
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
 
+    var assignError = req.query.assignError || null
+
     res.render(version + '/m3/allocation/overview', {
       caseworkers: caseworkers,
+      teamMembers: getTeamMembers(),
       totalAwaitingReview: totalAwaitingReview,
       allocatedCount: allocatedCount,
       unallocatedCount: unallocatedCount,
       unallocatedCerts: unallocatedCerts,
       successBanner: successBanner,
+      assignError: assignError,
       version: version
     })
   })
@@ -342,6 +399,7 @@ function registerM3AllocationRoutes (router) {
     res.render(version + '/m3/allocation/distribute-settings', {
       teamMembers: teamMembers,
       unallocatedCount: unallocated.length,
+      unallocatedCerts: unallocated,
       version: version
     })
   })
@@ -445,17 +503,19 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   router.post('/m3/allocation/assign', function (req, res) {
     var selectedOrgs = req.body['m3-selected-orgs']
-    if (!selectedOrgs) {
-      return res.redirect('/' + version + '/m3/allocation/assign')
+    var memberId = req.body['m3-assign-to']
+
+    // Validate — redirect back to overview with error flags
+    if (!memberId || !selectedOrgs) {
+      var errors = []
+      if (!memberId) errors.push('no-member')
+      if (!selectedOrgs) errors.push('no-selection')
+      return res.redirect('/' + version + '/m3/allocation/overview?assignError=' + errors.join(','))
     }
+
     // Normalize to array
     if (!Array.isArray(selectedOrgs)) {
       selectedOrgs = [selectedOrgs]
-    }
-
-    var memberId = req.body['m3-assign-to']
-    if (!memberId) {
-      return res.redirect('/' + version + '/m3/allocation/assign')
     }
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -551,6 +611,124 @@ function registerM3AllocationRoutes (router) {
       isMonitoring: isMonitoring,
       deadlinePassed: deadlinePassed
     })
+  })
+
+  // ------------------------------------------
+  // GET /m3/allocation/dashboard (Overview tab)
+  // ------------------------------------------
+  router.get('/m3/allocation/dashboard', function (req, res) {
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
+    var data = getCertificatesRenderData(req, allCerts)
+    res.render(version + '/m3/allocation/dashboard', data)
+  })
+
+  // ------------------------------------------
+  // GET /m3/allocation/notifications (Notifications tab)
+  // ------------------------------------------
+  router.get('/m3/allocation/notifications', function (req, res) {
+    var sentHistory = req.session.data[SESSION_KEYS.SENT_HISTORY] || []
+    var sendSuccess = req.session.data[SESSION_KEYS.SEND_SUCCESS]
+    delete req.session.data[SESSION_KEYS.SEND_SUCCESS]
+
+    res.render(version + '/m3/allocation/notifications', {
+      sentHistory: sentHistory,
+      sendSuccess: sendSuccess,
+      deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // GET /m3/allocation/notifications/select-scenario
+  // ------------------------------------------
+  router.get('/m3/allocation/notifications/select-scenario', function (req, res) {
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var scenarioCounts = getScenarioCounts(allCerts)
+
+    res.render(version + '/m3/allocation/notifications/select-scenario', {
+      scenarioCounts: scenarioCounts,
+      error: req.query.error === 'true',
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // POST /m3/allocation/notifications/select-scenario
+  // ------------------------------------------
+  router.post('/m3/allocation/notifications/select-scenario', function (req, res) {
+    var scenario = req.body['notification-scenario']
+    if (!scenario) {
+      return res.redirect('/' + version + '/m3/allocation/notifications/select-scenario?error=true')
+    }
+    req.session.data['m2-notification-scenario'] = scenario
+    res.redirect('/' + version + '/m3/allocation/notifications/review-send')
+  })
+
+  // ------------------------------------------
+  // GET /m3/allocation/notifications/review-send
+  // ------------------------------------------
+  router.get('/m3/allocation/notifications/review-send', function (req, res) {
+    var scenarioKey = req.session.data['m2-notification-scenario']
+    if (!scenarioKey || !SCENARIOS[scenarioKey]) {
+      return res.redirect('/' + version + '/m3/allocation/notifications/select-scenario')
+    }
+
+    var scenario = SCENARIOS[scenarioKey]
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var matchingCerts = allCerts.filter(scenario.filter)
+
+    res.render(version + '/m3/allocation/notifications/review-send', {
+      scenarioLabel: scenario.label,
+      recipientCount: matchingCerts.length,
+      templatePath: scenario.templatePath,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // POST /m3/allocation/notifications/send
+  // ------------------------------------------
+  router.post('/m3/allocation/notifications/send', function (req, res) {
+    var scenarioKey = req.session.data['m2-notification-scenario']
+    if (!scenarioKey || !SCENARIOS[scenarioKey]) {
+      return res.redirect('/' + version + '/m3/allocation/notifications/select-scenario')
+    }
+
+    var scenario = SCENARIOS[scenarioKey]
+    var overrides = req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}
+    var allCerts = enrichCertificates(overrides)
+    var matchingCerts = allCerts.filter(scenario.filter)
+    var count = matchingCerts.length
+
+    // Mark each matching cert as contacted
+    matchingCerts.forEach(function (cert) {
+      var existingOverride = overrides[cert.orgId] || {}
+      overrides[cert.orgId] = Object.assign({}, existingOverride, {
+        contacted: true,
+        contactedDate: formatDisplayDate(new Date().toISOString().split('T')[0]),
+        contactedScenario: scenarioKey
+      })
+    })
+    req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = overrides
+
+    // Add to sent history
+    var currentUser = req.session.data['currentUser']
+    var sentHistory = req.session.data[SESSION_KEYS.SENT_HISTORY] || []
+    sentHistory.unshift({
+      scenario: scenario.label,
+      recipientCount: count,
+      dateSent: formatDisplayDate(new Date().toISOString().split('T')[0]),
+      sentBy: (currentUser && currentUser.name) || 'Current user'
+    })
+    req.session.data[SESSION_KEYS.SENT_HISTORY] = sentHistory
+
+    // Set success banner and clear scenario selection
+    req.session.data[SESSION_KEYS.SEND_SUCCESS] = 'Email sent to ' + count + ' producers'
+    delete req.session.data['m2-notification-scenario']
+
+    res.redirect('/' + version + '/m3/allocation/notifications')
   })
 }
 

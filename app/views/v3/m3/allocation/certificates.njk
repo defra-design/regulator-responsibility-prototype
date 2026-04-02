@@ -9,27 +9,17 @@
     tag: { text: "Prototype" },
     html: 'This is a prototype. It is not a real service.'
   }) }}
-
-  <nav class="moj-sub-navigation" aria-label="Sub navigation">
-    <ul class="moj-sub-navigation__list">
-      <li class="moj-sub-navigation__item">
-        <a class="moj-sub-navigation__link" href="/{{ version }}/m3/allocation/overview">Team overview</a>
-      </li>
-      <li class="moj-sub-navigation__item">
-        <a class="moj-sub-navigation__link moj-sub-navigation__link--underline" aria-current="page" href="/{{ version }}/m3/allocation/certificates">Certificates</a>
-      </li>
-      <li class="moj-sub-navigation__item">
-        <a class="moj-sub-navigation__link" href="/{{ version }}/m3/allocation/my-certs">My cases</a>
-      </li>
-    </ul>
-  </nav>
 {% endblock %}
 
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Certificates of compliance</h1>
+      <span class="govuk-caption-l">Compliance year 2026</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Certificates and statements of compliance</h1>
+
+      {% set currentPage = 'submissions' %}
+      {% include "v3/m3/allocation/includes/m3-sub-nav.njk" %}
 
       {# ============================================================ #}
       {# Search                                                        #}
