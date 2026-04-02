@@ -167,7 +167,7 @@ function registerMvpCocRoutes (router) {
       return cert.submissionStatus === 'Not submitted' ||
              cert.submissionStatus === 'Late'
     }).sort(function (a, b) {
-      return (a.obligationPercent || 0) - (b.obligationPercent || 0)
+      return (b.obligationPercent || 0) - (a.obligationPercent || 0)
     })
 
     // Select data for active tab
