@@ -8,22 +8,25 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 {% block header %}
   {% from "govuk/components/header/macro.njk" import govukHeader %}
   
+  {% set headerNav = [] %}
+  {% if showChangeRole %}
+    {% set headerNav = (headerNav.push({
+      href: "/" ~ version ~ "/role-select",
+      text: "Change role",
+      active: false
+    }), headerNav) %}
+  {% endif %}
+  {% set headerNav = (headerNav.push({
+    href: "#",
+    text: "Sign out",
+    active: false
+  }), headerNav) %}
+
   {{ govukHeader({
     homepageUrl: "/",
     serviceName: serviceName,
     serviceUrl: "/" ~ version ~ "/regulator-index",
-    navigation: [
-      {
-        href: "/" ~ version ~ "/role-select",
-        text: "Change role",
-        active: false
-      },
-      {
-        href: "#",
-        text: "Sign out",
-        active: false
-      }
-    ]
+    navigation: headerNav
   }) }}
 {% endblock %}
 
