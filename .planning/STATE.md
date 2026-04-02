@@ -123,9 +123,10 @@ None
 | 260320-irb | Remove query concept from v3 CoC - tags, email workflow, activity log, action pages | 2026-03-20 | 5e60d35 | [260320-irb-remove-query-concept-from-v3-coc-tags-em](./quick/260320-irb-remove-query-concept-from-v3-coc-tags-em/) |
 | 260324-ntq | Post-deadline time machine toggle — deadline banner, conditional actions, CSV export | 2026-03-24 | ce84ad9 | [260324-ntq-post-deadline-time-machine-toggle-past-3](./quick/260324-ntq-post-deadline-time-machine-toggle-past-3/) |
 | 260324-v0x | Move ~277 not-submitted certs to awaiting review on advance-deadline | 2026-03-24 | 808d223 | [260324-v0x-move-most-not-submitted-items-to-awaitin](./quick/260324-v0x-move-most-not-submitted-items-to-awaitin/) |
+| 260402-tmc | Build 3 copy/download variants for submissions table — per-row copy, multi-select CSV, multi-select clipboard | 2026-04-02 | 20f1310 | [260402-tmc-build-3-copy-download-variants-for-submi](./quick/260402-tmc-build-3-copy-download-variants-for-submi/) |
 
 ## Session Continuity
 
-Last session: 2026-04-01T21:00:58.004Z
-Stopped at: Completed 28-03-PLAN.md
+Last session: 2026-04-02T20:32:00Z
+Stopped at: Completed quick task 260402-tmc
 Resume file: None
