@@ -1,6 +1,7 @@
 {# Screen reader data table (visually hidden) — used by all 3 variants.
-   Expects: submittedCount, notSubPct, acceptedCount, acceptedPct,
-   submittedPct, notSubmittedCount, cancelledCount, cancelledPct. #}
+   Expects: submittedCount, submittedPct, compliantCount, compliantPct,
+   nonCompliantCount, nonCompliantPct, cancelledCount, cancelledPct,
+   notSubmittedCount, notSubPct. #}
 
 <table class="govuk-table govuk-visually-hidden">
   <caption class="govuk-table__caption">Submission progress for compliance year 2026</caption>
@@ -18,19 +19,19 @@
       <td class="govuk-table__cell">{{ submittedPct }}%</td>
     </tr>
     <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Compliant</td>
+      <td class="govuk-table__cell">{{ compliantCount }}</td>
+      <td class="govuk-table__cell">{{ compliantPct }}%</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Non-compliant</td>
+      <td class="govuk-table__cell">{{ nonCompliantCount }}</td>
+      <td class="govuk-table__cell">{{ nonCompliantPct }}%</td>
+    </tr>
+    <tr class="govuk-table__row">
       <td class="govuk-table__cell">Not submitted</td>
-      <td class="govuk-table__cell">{{ notSubmittedCount }}</td>
+      <td class="govuk-table__cell">{{ notSubCombined }}</td>
       <td class="govuk-table__cell">{{ notSubPct }}%</td>
-    </tr>
-    <tr class="govuk-table__row">
-      <td class="govuk-table__cell">Accepted</td>
-      <td class="govuk-table__cell">{{ acceptedCount }}</td>
-      <td class="govuk-table__cell">{{ acceptedPct }}%</td>
-    </tr>
-    <tr class="govuk-table__row">
-      <td class="govuk-table__cell">Cancelled</td>
-      <td class="govuk-table__cell">{{ cancelledCount }}</td>
-      <td class="govuk-table__cell">{{ cancelledPct }}%</td>
     </tr>
   </tbody>
 </table>

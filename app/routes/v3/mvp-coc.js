@@ -142,40 +142,44 @@ function registerMvpCocRoutes (router) {
              cert.submissionStatus !== 'Late' &&
              cert.reviewStatus === 'Pending'
     }).sort(function (a, b) {
-      // Submission date chronological (oldest first)
       return new Date(a.submissionDate) - new Date(b.submissionDate)
     })
 
-    var notSubmittedData = allCerts.filter(function (cert) {
-      return cert.submissionStatus === 'Not submitted' ||
-             cert.submissionStatus === 'Late'
+    var compliantData = allCerts.filter(function (cert) {
+      return cert.reviewStatus === 'Accepted' && cert.obligationStatus === 'met'
     }).sort(function (a, b) {
-      // Lowest obligations met first
-      return (a.obligationPercent || 0) - (b.obligationPercent || 0)
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
     })
 
-    var acceptedData = allCerts.filter(function (cert) {
-      return cert.reviewStatus === 'Accepted'
+    var nonCompliantData = allCerts.filter(function (cert) {
+      return cert.reviewStatus === 'Accepted' && cert.obligationStatus !== 'met'
     }).sort(function (a, b) {
-      // Most recent submission date first
       return new Date(b.submissionDate) - new Date(a.submissionDate)
     })
 
     var cancelledData = allCerts.filter(function (cert) {
       return cert.reviewStatus === 'Cancelled'
     }).sort(function (a, b) {
-      // Most recent submission date first
       return new Date(b.submissionDate) - new Date(a.submissionDate)
+    })
+
+    var notSubmittedData = allCerts.filter(function (cert) {
+      return cert.submissionStatus === 'Not submitted' ||
+             cert.submissionStatus === 'Late'
+    }).sort(function (a, b) {
+      return (a.obligationPercent || 0) - (b.obligationPercent || 0)
     })
 
     // Select data for active tab
     var tabData
-    if (activeTab === 'not-submitted') {
-      tabData = notSubmittedData
-    } else if (activeTab === 'accepted') {
-      tabData = acceptedData
+    if (activeTab === 'compliant') {
+      tabData = compliantData
+    } else if (activeTab === 'non-compliant') {
+      tabData = nonCompliantData
     } else if (activeTab === 'cancelled') {
       tabData = cancelledData
+    } else if (activeTab === 'not-submitted') {
+      tabData = notSubmittedData
     } else {
       tabData = submittedData
     }
@@ -186,9 +190,12 @@ function registerMvpCocRoutes (router) {
       if (cert.reviewStatus === 'Cancelled') {
         statusLabel = 'Cancelled'
         statusClass = 'govuk-tag--red'
+      } else if (cert.reviewStatus === 'Accepted' && cert.obligationStatus === 'met') {
+        statusLabel = 'Compliant'
+        statusClass = 'govuk-tag--green'
       } else if (cert.reviewStatus === 'Accepted') {
-        statusLabel = 'Accepted'
-        statusClass = 'govuk-tag--blue'
+        statusLabel = 'Non-compliant'
+        statusClass = 'govuk-tag--red'
       } else if (cert.submissionStatus === 'Not submitted') {
         statusLabel = 'Not submitted'
         statusClass = 'govuk-tag--grey'
@@ -205,7 +212,7 @@ function registerMvpCocRoutes (router) {
       })
     })
 
-    var totalOrgs = submittedData.length + notSubmittedData.length + acceptedData.length + cancelledData.length
+    var totalOrgs = submittedData.length + compliantData.length + nonCompliantData.length + cancelledData.length + notSubmittedData.length
 
     // Pagination
     var perPage = 25
@@ -223,9 +230,10 @@ function registerMvpCocRoutes (router) {
       tabData: paginatedData,
       activeTab: activeTab,
       submittedCount: submittedData.length,
-      notSubmittedCount: notSubmittedData.length,
-      acceptedCount: acceptedData.length,
+      compliantCount: compliantData.length,
+      nonCompliantCount: nonCompliantData.length,
       cancelledCount: cancelledData.length,
+      notSubmittedCount: notSubmittedData.length,
       totalOrgs: totalOrgs,
       totalItems: totalItems,
       searchTerm: searchTerm,

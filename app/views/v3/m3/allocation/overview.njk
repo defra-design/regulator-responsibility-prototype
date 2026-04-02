@@ -5,14 +5,10 @@
 {% endblock %}
 
 {% block beforeContent %}
-  {{ govukPhaseBanner({
-    tag: {
-      html: "Prototype: &nbsp;" ~ version,
-      classes: 'govuk-tag--green'
-    },
-    html: 'This is used to test new ideas and get feedback from users.'
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/m3/regulator-index"
   }) }}
-
 {% endblock %}
 
 {% block content %}
