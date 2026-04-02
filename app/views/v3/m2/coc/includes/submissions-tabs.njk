@@ -160,6 +160,24 @@
         </tbody>
       </table>
 
+      {# Pagination #}
+      {% if totalPages > 1 %}
+        {% set paginationItems = [] %}
+        {% for i in range(1, totalPages + 1) %}
+          {% set paginationItems = (paginationItems.push({
+            number: i,
+            href: "?mvp-coc-tab=" + activeTab + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + i,
+            current: true if i == pageNumber
+          }), paginationItems) %}
+        {% endfor %}
+
+        {{ govukPagination({
+          previous: { href: "?mvp-coc-tab=" + activeTab + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + (pageNumber - 1) } if pageNumber > 1,
+          next: { href: "?mvp-coc-tab=" + activeTab + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + (pageNumber + 1) } if pageNumber < totalPages,
+          items: paginationItems
+        }) }}
+      {% endif %}
+
     {% else %}
 
       {# Empty states #}

@@ -207,19 +207,33 @@ function registerMvpCocRoutes (router) {
 
     var totalOrgs = submittedData.length + notSubmittedData.length + acceptedData.length + cancelledData.length
 
+    // Pagination
+    var perPage = 25
+    var currentPage = parseInt(req.query.page, 10) || 1
+    var totalItems = tabData.length
+    var totalPages = Math.ceil(totalItems / perPage)
+    if (currentPage > totalPages) currentPage = totalPages
+    if (currentPage < 1) currentPage = 1
+    var paginatedData = tabData.slice((currentPage - 1) * perPage, currentPage * perPage)
+
+    // Clean up page from session
+    delete req.session.data['page']
+
     return {
-      tabData: tabData,
+      tabData: paginatedData,
       activeTab: activeTab,
       submittedCount: submittedData.length,
       notSubmittedCount: notSubmittedData.length,
       acceptedCount: acceptedData.length,
       cancelledCount: cancelledData.length,
       totalOrgs: totalOrgs,
-      totalItems: tabData.length,
+      totalItems: totalItems,
       searchTerm: searchTerm,
       searchResults: searchResults,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
-      version: version
+      version: version,
+      pageNumber: currentPage,
+      totalPages: totalPages
     }
   }
 

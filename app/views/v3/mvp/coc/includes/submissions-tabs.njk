@@ -83,14 +83,13 @@
         </caption>
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
-            <th class="govuk-table__header" scope="col" aria-sort="none">Organisation</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Type</th>
+            <th class="govuk-table__header" scope="col">Organisation</th>
+            <th class="govuk-table__header" scope="col">Type</th>
 
             <th class="govuk-table__header" scope="col" aria-sort="none" data-type="numeric">Obligation</th>
             {% if activeTab == 'submitted' or activeTab == 'accepted' or activeTab == 'cancelled' %}
               <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Submitted</th>
             {% endif %}
-            <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
           </tr>
         </thead>
         <tbody class="govuk-table__body">
@@ -135,27 +134,29 @@
                 <td class="govuk-table__cell">{{ cert.submissionDate | displayDate or '\u2014' }}</td>
               {% endif %}
 
-              {# Status cell #}
-              <td class="govuk-table__cell">
-                {% if activeTab == 'not-submitted' %}
-                  {% if cert.submissionStatus == 'Late' %}
-                    {{ govukTag({ text: "Late", classes: "govuk-tag--orange govuk-!-font-size-16" }) }}
-                  {% else %}
-                    {{ govukTag({ text: "Not submitted", classes: "govuk-tag--blue govuk-!-font-size-16" }) }}
-                  {% endif %}
-                {% elif activeTab == 'submitted' %}
-                  {{ govukTag({ text: "Awaiting review", classes: "govuk-tag--grey govuk-!-font-size-16" }) }}
-                {% elif activeTab == 'accepted' %}
-                  {{ govukTag({ text: "Accepted", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                {% elif activeTab == 'cancelled' %}
-                  {{ govukTag({ text: "Cancelled", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                {% endif %}
-              </td>
 
             </tr>
           {% endfor %}
         </tbody>
       </table>
+
+      {# Pagination #}
+      {% if totalPages > 1 %}
+        {% set paginationItems = [] %}
+        {% for i in range(1, totalPages + 1) %}
+          {% set paginationItems = (paginationItems.push({
+            number: i,
+            href: "?mvp-coc-tab=" + activeTab + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + i,
+            current: true if i == pageNumber
+          }), paginationItems) %}
+        {% endfor %}
+
+        {{ govukPagination({
+          previous: { href: "?mvp-coc-tab=" + activeTab + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + (pageNumber - 1) } if pageNumber > 1,
+          next: { href: "?mvp-coc-tab=" + activeTab + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + (pageNumber + 1) } if pageNumber < totalPages,
+          items: paginationItems
+        }) }}
+      {% endif %}
 
     {% else %}
 
