@@ -18,7 +18,7 @@
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">{{ serviceName }} prototype</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-8">{{ serviceName }} prototype</h1>
 
       {# =========================================================
          MoJ SUB-NAVIGATION
@@ -56,6 +56,11 @@
           {% if cocVersion.date %}
             <p class="govuk-body-s govuk-!-font-weight-bold">Last updated: {{ cocVersion.date }}</p>
           {% endif %}
+
+          {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+
+          <p class="govuk-body">This prototype explores the features and functionality to enable regulators to accept/cancel Certificates/Statements of compliance in RPD.</p>
+          <p class="govuk-body">Whilst it looks and behaves like a real service, Content, Interaction & Technical design is still at early stage ideation.</p>
 
           {# ── Iteration 1 ─────────────────────────────── #}
           <div class="index__card--mvp govuk-!-margin-top-6">
