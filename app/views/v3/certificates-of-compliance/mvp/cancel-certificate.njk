@@ -29,37 +29,29 @@
               classes: "govuk-fieldset__legend--m"
             }
           },
-          items: [
-            { value: "data-issue", text: "Data issue" },
-            { value: "incorrect-signer", text: "Incorrect signer" },
-            { value: "other", text: "Other" }
-          ]
-        }) }}
-
-        {{ govukCharacterCount({
-          name: "cancel-note",
-          id: "cancel-note",
-          maxlength: 1000,
-          label: {
-            text: "Note to the organisation",
-            classes: "govuk-label--m"
-          },
           hint: {
-            text: "Explain why the " + docTypeLower + " is being cancelled and what the organisation needs to do next."
-          }
-        }) }}
-
-        {{ govukWarningText({
-          text: "Cancelling this submission will send a notification to the organisation explaining the reason.",
-          iconFallbackText: "Warning"
+            text: "Select a reason. A pre-written email will be sent to the organisation."
+          },
+          items: [
+            {
+              value: "incorrect-signer",
+              text: "Person signing the declaration doesn't match approved or delegated person"
+            },
+            {
+              value: "obligations-changed",
+              text: "Obligations have changed"
+            },
+            {
+              value: "submitted-early",
+              text: "Submitted early with time to purchase PRNs"
+            }
+          ]
         }) }}
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Cancel " + docTypeLower,
-            classes: "govuk-button--secondary"
+            text: "Continue"
           }) }}
-          <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ orgId }}">Back</a>
         </div>
       </form>
     </div>

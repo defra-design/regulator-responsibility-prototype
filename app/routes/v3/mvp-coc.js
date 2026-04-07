@@ -462,7 +462,25 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // POST /mvp/cancel-certificate — Cancel action
+  // Cancel reason templates (shared across routes)
+  // ------------------------------------------
+  var cancelReasonTemplates = {
+    'incorrect-signer': {
+      label: 'Person signing the declaration doesn\'t match approved or delegated person',
+      note: 'The person who signed the declaration does not match the approved person or delegated person we hold on record. Please check the approved and delegated persons listed on your account and resubmit with the correct signatory.'
+    },
+    'obligations-changed': {
+      label: 'Obligations have changed',
+      note: 'Your recycling obligations have changed since this certificate was submitted. The declaration no longer reflects your current obligation data. Please review your updated obligations and resubmit your certificate.'
+    },
+    'submitted-early': {
+      label: 'Submitted early with time to purchase PRNs',
+      note: 'This certificate was submitted before the deadline and there is still time to purchase PRNs or PERNs to meet your recycling obligations. We encourage you to acquire any outstanding evidence before resubmitting your certificate.'
+    }
+  }
+
+  // ------------------------------------------
+  // POST /mvp/cancel-certificate — Save reason and redirect to check page
   // ------------------------------------------
   router.post('/certificates-of-compliance/mvp/cancel-certificate', function (req, res) {
     var orgId = req.body.orgId
@@ -470,12 +488,41 @@ function registerMvpCocRoutes (router) {
       return res.redirect('/' + version + '/certificates-of-compliance/mvp/certificates')
     }
 
-    var reasonLabels = {
-      'data-issue': 'Data issue',
-      'incorrect-signer': 'Incorrect signer',
-      'other': 'Other'
+    req.session.data['mvp-cancel-reason'] = req.body['cancel-reason']
+    res.redirect('/' + version + '/certificates-of-compliance/mvp/cancel-certificate-check?orgId=' + orgId)
+  })
+
+  // ------------------------------------------
+  // GET /mvp/cancel-certificate-check — Check your answers page
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/mvp/cancel-certificate-check', function (req, res) {
+    var cert = findCertOrRedirect(req, res)
+    if (!cert) return
+
+    var reasonKey = req.session.data['mvp-cancel-reason'] || 'incorrect-signer'
+    var template = cancelReasonTemplates[reasonKey] || cancelReasonTemplates['incorrect-signer']
+
+    res.render(version + '/certificates-of-compliance/mvp/cancel-certificate-check', {
+      cert: cert,
+      orgId: cert.orgId,
+      reasonKey: reasonKey,
+      reasonLabel: template.label,
+      reasonNote: template.note,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // POST /mvp/cancel-certificate-confirm — Confirm cancellation
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/mvp/cancel-certificate-confirm', function (req, res) {
+    var orgId = req.body.orgId
+    if (!orgId || !(certificatesData.certificates || {})[orgId]) {
+      return res.redirect('/' + version + '/certificates-of-compliance/mvp/certificates')
     }
-    var reasonLabel = reasonLabels[req.body['cancel-reason']] || 'Other'
+
+    var reasonKey = req.body['cancel-reason'] || req.session.data['mvp-cancel-reason'] || ''
+    var template = cancelReasonTemplates[reasonKey] || { label: 'Other', note: '' }
 
     var currentUser = req.session.data['currentUser']
 
@@ -488,10 +535,11 @@ function registerMvpCocRoutes (router) {
       reviewedBy: (currentUser && currentUser.name) || 'Current user',
       actionDate: new Date().toISOString(),
       actionTime: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
-      cancelReason: reasonLabel,
-      cancelNote: req.body['cancel-note'] || ''
+      cancelReason: template.label,
+      cancelNote: template.note
     }
 
+    delete req.session.data['mvp-cancel-reason']
     req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
     res.redirect('/' + version + '/certificates-of-compliance/mvp/certificate-details?orgId=' + orgId)
   })

@@ -124,31 +124,27 @@
       {% set submissionStatusHtml %}
         {% if isMonitoring %}
           {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey" }) }}
-        {% elif cert.reviewStatus == 'Cancelled' %}
-          {{ govukTag({ text: "Submitted", classes: "govuk-tag--grey" }) }}
-            <span class="govuk-!-display-block govuk-!-margin-top-1">{{ cert.submissionDate | displayDate }}</span>
         {% else %}
           {{ govukTag({ text: "Submitted", classes: "govuk-tag--grey" }) }}
-            <span class="govuk-!-display-block govuk-!-margin-top-1">{{ cert.submissionDate | displayDate }}</span>
+          <span class="govuk-!-margin-left-2">{{ cert.submissionDate | displayDate }}</span>
         {% endif %}
       {% endset %}
 
       {# Status summary list — merges review info when accepted/cancelled #}
       {% set statusRows = [] %}
 
+      {% set statusRows = (statusRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), statusRows) %}
+      {% set statusRows = (statusRows.push({ key: { text: "Submission status" }, value: { html: submissionStatusHtml } }), statusRows) %}
+
       {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
         {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: reviewStatusTagHtml } }), statusRows) %}
       {% endif %}
-
-      {% set statusRows = (statusRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), statusRows) %}
-      {% set statusRows = (statusRows.push({ key: { text: "Submission status" }, value: { html: submissionStatusHtml } }), statusRows) %}
 
       {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
         {% set statusRows = (statusRows.push({ key: { text: "Actioned by" }, value: { text: cert.reviewedBy } }), statusRows) %}
         {% set statusRows = (statusRows.push({ key: { text: "Action date" }, value: { text: (cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "") } }), statusRows) %}
         {% if cert.reviewStatus == 'Cancelled' and cert.cancelReason %}
-          {% set statusRows = (statusRows.push({ key: { text: "Reason" }, value: { text: cert.cancelReason } }), statusRows) %}
-          {% set statusRows = (statusRows.push({ key: { text: "Note to organisation" }, value: { text: cert.cancelNote or "No note provided" } }), statusRows) %}
+          {% set statusRows = (statusRows.push({ key: { text: "Reason for cancellation" }, value: { text: cert.cancelReason } }), statusRows) %}
         {% endif %}
       {% endif %}
 
