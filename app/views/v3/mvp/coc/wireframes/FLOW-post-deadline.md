@@ -58,7 +58,7 @@ Search: [ organisation name or ID ] &nbsp; [Search]
 
 <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
 <tr style="border-bottom: 2px solid #333; text-align: left;">
-<th style="padding: 6px 8px;">Organisation</th>
+<th style="padding: 6px 8px;">Organisation name</th>
 <th style="padding: 6px 8px;">Type</th>
 <th style="padding: 6px 8px;">Obligation</th>
 <th style="padding: 6px 8px;">Submission date</th>
@@ -89,7 +89,7 @@ Search: [ organisation name or ID ] &nbsp; [Search]
 
 <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
 <tr style="border-bottom: 2px solid #333; text-align: left;">
-<th style="padding: 6px 8px;">Organisation</th>
+<th style="padding: 6px 8px;">Organisation name</th>
 <th style="padding: 6px 8px;">Type</th>
 <th style="padding: 6px 8px;">Status</th>
 <th style="padding: 6px 8px;">Obligations met</th>
@@ -124,7 +124,7 @@ Search: [ organisation name or ID ] &nbsp; [Search]
 
 <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
 <tr style="border-bottom: 2px solid #333; text-align: left;">
-<th style="padding: 6px 8px;">Organisation</th>
+<th style="padding: 6px 8px;">Organisation name</th>
 <th style="padding: 6px 8px;">Type</th>
 <th style="padding: 6px 8px;">Obligation</th>
 <th style="padding: 6px 8px;">Outcome</th>
