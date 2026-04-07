@@ -87,14 +87,10 @@
         </caption>
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
-            <th class="govuk-table__header" scope="col">Organisation</th>
+            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col">Organisation</th>
+            <th class="govuk-table__header" scope="col">Organisation ID</th>
             <th class="govuk-table__header" scope="col">Type</th>
-
-            {% if activeTab == 'not-submitted' %}
-              <th class="govuk-table__header" scope="col" aria-sort="none" data-type="numeric">Obligation</th>
-            {% else %}
-              <th class="govuk-table__header" scope="col">Obligation</th>
-            {% endif %}
+            <th class="govuk-table__header" scope="col" aria-sort="none">Obligation</th>
             {% if activeTab != 'not-submitted' %}
               <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Submitted</th>
             {% endif %}
@@ -107,14 +103,13 @@
               {# Organisation cell — with Contacted tag for m2 #}
               <td class="govuk-table__cell">
                 <a href="/{{ version }}/m2/coc/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
-                {% if cert.resubmission and cert.reviewStatus == 'Pending' %}
-                  {{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-14 govuk-!-margin-left-1" }) }}
-                {% endif %}
                 {% if cert.contacted %}
                   {{ govukTag({ text: "Contacted", classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
                 {% endif %}
-                <br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ cert.orgId }}</span>
               </td>
+
+              {# Organisation ID cell #}
+              <td class="govuk-table__cell">{{ cert.orgId }}</td>
 
               {# Type cell #}
               <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
@@ -142,7 +137,12 @@
 
               {% if activeTab != 'not-submitted' %}
                 {# Submission date cell #}
-                <td class="govuk-table__cell">{{ cert.submissionDate | displayDate or '—' }}</td>
+                <td class="govuk-table__cell">
+                  {{ cert.submissionDate | displayDate or '—' }}
+                  {% if cert.resubmission and cert.reviewStatus == 'Pending' %}
+                    <br>{{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-14 govuk-!-margin-top-1" }) }}
+                  {% endif %}
+                </td>
               {% endif %}
 
             </tr>
