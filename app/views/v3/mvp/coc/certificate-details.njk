@@ -38,8 +38,7 @@
             {% endset %}
             {{ govukNotificationBanner({
               html: cancelBannerHtml,
-              titleText: "Cancelled",
-              classes: "govuk-notification-banner--error"
+              titleText: "Important"
             }) }}
           </div>
         </div>
@@ -49,26 +48,56 @@
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ cert.complianceYear }}</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ cert.orgName }}</h1>
 
-      {# Cancellation reason — prominent position under heading, wrapped in summary card #}
-      {% if cert.reviewStatus == 'Cancelled' and cert.cancelReason %}
+      {# Action buttons — under heading for pending/accepted certs #}
+      {% if not isMonitoring and cert.reviewStatus != 'Cancelled' %}
+        {% if cert.reviewStatus == 'Pending' %}
+          <div class="govuk-button-group govuk-!-margin-bottom-6">
+            {{ govukButton({
+              text: "Accept " + docTypeLower,
+              href: "/" + version + "/mvp/coc/accept-certificate?orgId=" + cert.orgId
+            }) }}
+            {% if not deadlinePassed %}
+              {{ govukButton({
+                text: "Cancel " + docTypeLower,
+                classes: "govuk-button--secondary",
+                href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
+              }) }}
+            {% endif %}
+          </div>
+        {% elif cert.reviewStatus == 'Accepted' and not deadlinePassed %}
+          <div class="govuk-button-group govuk-!-margin-bottom-6">
+            {{ govukButton({
+              text: "Cancel " + docTypeLower,
+              classes: "govuk-button--secondary",
+              href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
+            }) }}
+          </div>
+        {% endif %}
+      {% endif %}
+
+      {# Review status summary — shown for accepted/cancelled certs #}
+      {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
+        {% if cert.reviewStatus == 'Accepted' %}
+          {% set reviewStatusTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}{% endset %}
+        {% elif cert.reviewStatus == 'Cancelled' %}
+          {% set reviewStatusTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--grey" }) }}{% endset %}
+        {% endif %}
         <div class="govuk-grid-row govuk-!-margin-bottom-3">
           <div class="govuk-grid-column-two-thirds">
-            {{ govukSummaryList({
-              card: {
-                title: {
-                  text: "Cancellation reason"
-                }
-              },
-              rows: [
-                { key: { text: "Reason" }, value: { text: cert.cancelReason } },
-                { key: { text: "Note to organisation" }, value: { text: cert.cancelNote or "No note provided" } },
-                { key: { text: "Cancelled by" }, value: { text: cert.reviewedBy or "Unknown" } },
-                { key: { text: "Action date" }, value: { text: ((cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "")) or "Unknown" } }
-              ]
-            }) }}
+            {% set reviewRows = [
+              { key: { text: docType + " status" }, value: { html: reviewStatusTagHtml } },
+              { key: { text: "Actioned by" }, value: { text: cert.reviewedBy } },
+              { key: { text: "Action date" }, value: { text: (cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "") } }
+            ] %}
+            {% if cert.reviewStatus == 'Cancelled' and cert.cancelReason %}
+              {% set reviewRows = (reviewRows.push({ key: { text: "Reason" }, value: { text: cert.cancelReason } }), reviewRows) %}
+              {% set reviewRows = (reviewRows.push({ key: { text: "Note to organisation" }, value: { text: cert.cancelNote or "No note provided" } }), reviewRows) %}
+            {% endif %}
+            {{ govukSummaryList({ rows: reviewRows }) }}
           </div>
         </div>
       {% endif %}
+
 
       {# Previous cancellation reason — shown for resubmissions #}
       {% if cert.resubmission and cert.previousCancellation and cert.reviewStatus == 'Pending' %}
@@ -100,14 +129,6 @@
         {% endif %}
       {% endset %}
 
-      {# Build task status tag — only shown for pending (awaiting review) certs #}
-      {% set statusTagHtml %}
-        {{ govukTag({ text: "Awaiting review", classes: "govuk-tag--grey" }) }}
-        {% if cert.resubmission and cert.reviewStatus == 'Pending' %}
-          {{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple" }) }}
-        {% endif %}
-      {% endset %}
-
       {# Companies House link #}
       {% set chLinkHtml %}
         {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">View on Companies House<span class="govuk-visually-hidden"> (opens in new tab)</span></a>
@@ -118,10 +139,10 @@
         {% if isMonitoring %}
           {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey" }) }}
         {% elif cert.reviewStatus == 'Cancelled' %}
-          {{ govukTag({ text: "Submitted", classes: "govuk-tag--blue" }) }}
+          {{ govukTag({ text: "Submitted", classes: "govuk-tag--grey" }) }}
             <span class="govuk-!-display-block govuk-!-margin-top-1">{{ cert.submissionDate | displayDate }}</span>
         {% else %}
-          {{ govukTag({ text: "Submitted", classes: "govuk-tag--blue" }) }}
+          {{ govukTag({ text: "Submitted", classes: "govuk-tag--grey" }) }}
             <span class="govuk-!-display-block govuk-!-margin-top-1">{{ cert.submissionDate | displayDate }}</span>
         {% endif %}
       {% endset %}
@@ -132,39 +153,24 @@
         {% set certRows = [
           { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
           { key: { text: "Submission status" }, value: { html: submissionStatusHtml } },
-          { key: { text: "Type" }, value: { text: cert.typeLabel } },
+          { key: { text: "Organisation type" }, value: { text: cert.typeLabel } },
           { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
           { key: { text: "Company number" }, value: { html: chLinkHtml } },
-          { key: { text: "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
           { key: { text: "Email address" }, value: { text: cert.contact.email } },
           { key: { text: "Phone number" }, value: { text: cert.contact.phone } }
         ] %}
       {% else %}
         {# Submitted state: task status only shown for pending (awaiting review) #}
         {% set certRows = [] %}
-        {% if cert.reviewStatus == 'Pending' %}
-          {% set certRows = (certRows.push({ key: { text: "Task status" }, value: { html: statusTagHtml } }), certRows) %}
-        {% elif cert.reviewStatus == 'Accepted' %}
-          {% set completedTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}{% endset %}
-          {% set certRows = (certRows.push({ key: { text: "Task status" }, value: { html: completedTagHtml } }), certRows) %}
-        {% elif cert.reviewStatus == 'Cancelled' %}
-          {% set cancelledTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--red" }) }}{% endset %}
-          {% set certRows = (certRows.push({ key: { text: "Task status" }, value: { html: cancelledTagHtml } }), certRows) %}
-        {% endif %}
         {% set certRows = (certRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), certRows) %}
         {% set certRows = (certRows.push({ key: { text: "Submission status" }, value: { html: submissionStatusHtml } }), certRows) %}
-        {% set certRows = (certRows.push({ key: { text: "Type" }, value: { text: cert.typeLabel } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Organisation type" }, value: { text: cert.typeLabel } }), certRows) %}
         {% set certRows = (certRows.push({ key: { text: "Organisation ID" }, value: { text: cert.orgId } }), certRows) %}
         {% set certRows = (certRows.push({ key: { text: "Company number" }, value: { html: chLinkHtml } }), certRows) %}
-        {% set certRows = (certRows.push({ key: { text: "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Declaration signed by" }, value: { text: cert.signer.name + " (" + cert.signer.personType + ")" } }), certRows) %}
         {% set certRows = (certRows.push({ key: { text: "Email address" }, value: { text: cert.contact.email } }), certRows) %}
         {% set certRows = (certRows.push({ key: { text: "Phone number" }, value: { text: cert.contact.phone } }), certRows) %}
-        {% set certRows = (certRows.push({ key: { text: "Declaration signed by" }, value: { text: cert.signer.name } }), certRows) %}
 
-        {% if cert.reviewedBy and cert.reviewStatus != 'Pending' %}
-          {% set certRows = (certRows.push({ key: { text: "Actioned by" }, value: { text: cert.reviewedBy } }), certRows) %}
-          {% set certRows = (certRows.push({ key: { text: "Action date" }, value: { text: (cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "") } }), certRows) %}
-        {% endif %}
       {% endif %}
 
       <div class="govuk-grid-row">
@@ -190,40 +196,6 @@
       <h2 class="govuk-heading-m">Material obligations</h2>
       {% include version + "/mvp/coc/includes/detail-materials.njk" %}
 
-      {# Sticky action panel — only for pending/accepted, not monitoring or cancelled #}
-      {% if not isMonitoring and cert.reviewStatus != 'Cancelled' %}
-        {% if cert.reviewStatus == 'Pending' %}
-          <div class="v3-sticky-action-panel" role="region" aria-label="Certificate actions">
-            <div class="govuk-width-container">
-              <div class="govuk-button-group">
-                {{ govukButton({
-                  text: "Accept " + docTypeLower,
-                  href: "/" + version + "/mvp/coc/accept-certificate?orgId=" + cert.orgId
-                }) }}
-                {% if not deadlinePassed %}
-                  {{ govukButton({
-                    text: "Cancel submission",
-                    classes: "govuk-button--warning",
-                    href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
-                  }) }}
-                {% endif %}
-              </div>
-            </div>
-          </div>
-        {% elif cert.reviewStatus == 'Accepted' and not deadlinePassed %}
-          <div class="v3-sticky-action-panel" role="region" aria-label="Certificate actions">
-            <div class="govuk-width-container">
-              <div class="govuk-button-group">
-                {{ govukButton({
-                  text: "Cancel submission",
-                  classes: "govuk-button--warning",
-                  href: "/" + version + "/mvp/coc/cancel-certificate?orgId=" + cert.orgId
-                }) }}
-              </div>
-            </div>
-          </div>
-        {% endif %}
-      {% endif %}
 
       {# Prototype helper: persistent link to view the email sent to the organisation #}
       {% if cert.reviewStatus == 'Cancelled' %}
