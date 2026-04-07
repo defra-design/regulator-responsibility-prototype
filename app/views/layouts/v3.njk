@@ -3,9 +3,23 @@
 {% from "../" ~ version ~ "/includes/changelog-modal.njk" import changelogModal %}
 {% set bodyClasses = version %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% include version ~ "/includes/before-content.njk" %}
+{% block main %}
+  <div class="govuk-width-container{%- if containerClasses %} {{ containerClasses }}{% endif %}">
+    {{ govukPhaseBanner({
+      tag: {
+        html: "Prototype: &nbsp" ~ version,
+        classes: 'govuk-tag--green'
+      },
+      html: 'This is used to test new ideas and get feedback from users. <button type="button" class="govuk-phase-banner__text-link" id="changelog-modal-trigger" aria-controls="changelog-modal" style="display: none;">View page changes</button>'
+    }) }}
+    {% block beforeContent %}
+      {% set showBackLink = true %}
+      {% include version ~ "/includes/before-content.njk" %}
+    {% endblock %}
+    <main class="govuk-main-wrapper{%- if mainClasses %} {{ mainClasses }}{% endif %}" id="main-content"{%- if mainLang %} lang="{{ mainLang }}"{% endif %}>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
 {% endblock %}
 
 {% block footer%}
