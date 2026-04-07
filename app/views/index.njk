@@ -32,6 +32,11 @@
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
+              {% if activeTab == 'closed-loop' %}aria-current="page"{% endif %}
+              href="/?tab=closed-loop">Closed loop recycling</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
               {% if activeTab == 'caseworking' %}aria-current="page"{% endif %}
               href="/?tab=caseworking">Caseworking experiment</a>
           </li>
@@ -335,6 +340,23 @@
             html: archivedHtml
           }) }}
         {% endif %}
+
+      {% endif %}
+
+      {# =========================================================
+         TAB: CLOSED LOOP RECYCLING (v1)
+         ========================================================= #}
+      {% if activeTab == 'closed-loop' %}
+
+        <h2 class="govuk-heading-l govuk-!-margin-top-4">Closed loop recycling</h2>
+
+        <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Closed loop registration details</h3>
+        <p class="govuk-body govuk-!-margin-bottom-4">Example organisation registration with closed loop packaging waste line item in the payment details section.</p>
+
+        {{ govukButton({
+          text: "View registration details",
+          href: "/v1/manage-registration/coc/org-registration-details?ref=R25EP1234567891"
+        }) }}
 
       {% endif %}
 

@@ -48,7 +48,7 @@ function formatCurrency(amount) {
   return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
-function handleOrgRegistrationDetails(req, res) {
+function handleOrgRegistrationDetails(req, res, subfolder) {
   try {
     const version = getVersion(req)
     const refNumber = req.query.ref
@@ -169,7 +169,10 @@ function handleOrgRegistrationDetails(req, res) {
     }
     
     // Use unified template for all submissions
-    res.render(`${version}/manage-registration/org-registration-details`, {
+    var templatePath = subfolder
+      ? `${version}/manage-registration/${subfolder}/org-registration-details`
+      : `${version}/manage-registration/org-registration-details`
+    res.render(templatePath, {
       version: version,
       submission: safeSubmission,
       showGrantBanner: showGrantBanner,
@@ -371,6 +374,16 @@ function registerManageRegistrationRoutes(router) {
    */
   router.get('/manage-registration/org-registration-details', (req, res) => {
     handleOrgRegistrationDetails(req, res)
+  })
+
+  /**
+   * GET /manage-registration/coc/org-registration-details
+   *
+   * CoC variant — same submission data but renders the coc template
+   * which includes a closed loop packaging waste line in payment details.
+   */
+  router.get('/manage-registration/coc/org-registration-details', (req, res) => {
+    handleOrgRegistrationDetails(req, res, 'coc')
   })
 
   /**

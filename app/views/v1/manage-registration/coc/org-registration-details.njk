@@ -1,0 +1,330 @@
+{% extends "layouts/" + version + ".html" %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-xl">Manage registration submissions</span>
+      <h1 class="govuk-heading-xl">{{ submission.orgName }}</h1>
+
+      {# ============================================================ #}
+      {# Organisation details — plain text with bold labels            #}
+      {# ============================================================ #}
+
+      <p class="govuk-body govuk-!-margin-bottom-1"><strong>Registration type</strong></p>
+      <p class="govuk-body">Large Producer</p>
+
+      <p class="govuk-body govuk-!-margin-bottom-1"><strong>Organisation ID</strong></p>
+      <p class="govuk-body">ID: {{ submission.orgId or "Not provided" }}</p>
+
+      {# Application reference number panel #}
+      <div class="govuk-!-padding-4 govuk-!-margin-bottom-6 govuk-!-width-two-thirds" style="background-color: #d2e2f1; color: #1d70b8;">
+        <p class="govuk-body govuk-!-margin-bottom-1" style="color: #1d70b8;"><strong>Application reference number</strong></p>
+        <p class="govuk-body govuk-!-margin-bottom-0" style="color: #1d70b8;">{{ submission.refNumber or "Not provided" }}</p>
+      </div>
+
+      <p class="govuk-body govuk-!-margin-bottom-1"><strong>Registered address</strong></p>
+      <p class="govuk-body">
+        {% if submission.registeredAddress %}
+          {{ submission.registeredAddress | safe }}
+        {% else %}
+          1 TEST BUILDING<br>
+          1 STREET NAME<br>
+          Tester County<br>
+          T1 1TT
+        {% endif %}
+      </p>
+
+      <p class="govuk-body govuk-!-margin-bottom-1"><strong>Companies House number</strong></p>
+      {% if submission.companiesHouseNumber %}
+        <p class="govuk-body govuk-!-margin-bottom-1">{{ submission.companiesHouseNumber }}</p>
+        <p class="govuk-body"><a href="https://find-and-update.company-information.service.gov.uk/company/{{ submission.companiesHouseNumber }}" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a></p>
+      {% else %}
+        <p class="govuk-body govuk-!-margin-bottom-1">17136061</p>
+        <p class="govuk-body"><a href="https://find-and-update.company-information.service.gov.uk/company/17136061" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a></p>
+      {% endif %}
+
+      <p class="govuk-body govuk-!-margin-bottom-1"><strong>Power BI</strong></p>
+      <p class="govuk-body">To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.</p>
+
+      {# ============================================================ #}
+      {# Submission details card                                       #}
+      {# ============================================================ #}
+      <style>.coc-submission-card .govuk-summary-card__title-wrapper { padding-bottom: 5px; }</style>
+
+      {% set submissionStatusHtml %}
+        <strong class="govuk-tag govuk-tag--{{ submission.statusColour or 'blue' }}">
+          {{ submission.status or 'Pending' }}</strong>
+        <br><span class="govuk-body-s" style="display: inline-block; margin-top: 5px; margin-bottom: 0;">15 Nov 2025 14:32:00</span>
+      {% endset %}
+
+      {% set submissionDateHtml %}
+        {% if submission.time and submission.date %}
+          {{ submission.date }} {{ submission.time }}
+        {% elif submission.date %}
+          {{ submission.date }}
+        {% else %}
+          07 April 2026 08:34:49
+        {% endif %}
+      {% endset %}
+
+      <div class="coc-submission-card">
+      {{ govukSummaryList({
+        card: {
+          title: {
+            text: "Submission details"
+          },
+          actions: {
+            items: [
+              {
+                html: submissionStatusHtml | safe
+              }
+            ]
+          }
+        },
+        rows: [
+          {
+            key: { text: "Time and date of submission" },
+            value: { html: submissionDateHtml }
+          },
+          {
+            key: { text: "Submitted on time" },
+            value: { text: "No" }
+          },
+          {
+            key: { text: "Submitted by" },
+            value: { html: submission.submittedBy or "Ahmed Hussein" }
+          },
+          {
+            key: { text: "Account role" },
+            value: { html: submission.accountRole or "Approved person" }
+          },
+          {
+            key: { text: "Telephone" },
+            value: { html: submission.telephone or "07777777777" }
+          },
+          {
+            key: { text: "Email" },
+            value: { text: submission.email or "ahmed.hussein@email.com" }
+          },
+          {
+            key: { text: "Declared by" },
+            value: { html: submission.submittedBy or "Ahmed Hussein" }
+          },
+          {
+            key: { text: "Organisation details" },
+            value: { text: "reg-large-07042026_06_44_50.csv" },
+            actions: {
+              items: [
+                {
+                  href: "/" + version + "/manage-registration/file-download?file=organisation-details",
+                  text: "Download",
+                  visuallyHiddenText: "organisation details file"
+                }
+              ]
+            }
+          }
+        ]
+      }) }}
+      </div>
+
+      {# ============================================================ #}
+      {# Payment details — with closed loop packaging waste line       #}
+      {# ============================================================ #}
+      <div class="govuk-summary-card">
+        <div class="govuk-summary-card__title-wrapper">
+          <h2 class="govuk-summary-card__title">
+            Payment details
+          </h2>
+        </div>
+
+        <div class="govuk-summary-card__content">
+          <dl class="govuk-summary-list">
+
+            {# Header row #}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                <strong>Items</strong>
+              </dt>
+              <dd class="govuk-summary-list__value">
+                <strong>Description</strong>
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link summary-list__heading--reset" href=""><strong>Amount</strong> <span class="govuk-visually-hidden"> (Payment details)</span></a>
+              </dd>
+            </div>
+
+            {# Application fee row #}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                Application fee
+              </dt>
+              <dd class="govuk-summary-list__value">
+                Large organisation registration fee
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link summary-list__text--reset" href="">£2,842.00<span class="govuk-visually-hidden"> (Payment details)</span></a>
+              </dd>
+            </div>
+
+            {# Late fee row #}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+              </dt>
+              <dd class="govuk-summary-list__value">
+                Late fee
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link summary-list__text--reset" href="">£772.00<span class="govuk-visually-hidden"> (Payment details)</span></a>
+              </dd>
+            </div>
+
+            {# Online marketplace fee row #}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+              </dt>
+              <dd class="govuk-summary-list__value">
+                Online marketplace fee
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link summary-list__text--reset" href="">£2,885.00<span class="govuk-visually-hidden"> (Payment details)</span></a>
+              </dd>
+            </div>
+
+            {# Subsidiary fee row #}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                Subsidiary fee
+              </dt>
+              <dd class="govuk-summary-list__value">
+                1 subsidiary
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link summary-list__text--reset" href="">£690.00<span class="govuk-visually-hidden"> (Payment details)</span></a>
+              </dd>
+            </div>
+
+            {# Subsidiary online marketplace row #}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+              </dt>
+              <dd class="govuk-summary-list__value">
+                1 is an online marketplace
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link summary-list__text--reset" href="">£2,885.00<span class="govuk-visually-hidden"> (Payment details)</span></a>
+              </dd>
+            </div>
+
+            {# Closed loop packaging waste row #}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                Closed loop packaging waste
+              </dt>
+              <dd class="govuk-summary-list__value">
+                1 registration
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link summary-list__text--reset" href="">£2,458.00<span class="govuk-visually-hidden"> (Payment details)</span></a>
+              </dd>
+            </div>
+
+            {# Sub-total row #}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                <strong>Sub-total</strong>
+              </dt>
+              <dd class="govuk-summary-list__value">
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link summary-list__text--reset" href=""><strong>£12,532.00</strong><span class="govuk-visually-hidden"> (Payment details)</span></a>
+              </dd>
+            </div>
+
+            {# Total outstanding row #}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">
+                <strong>Total outstanding</strong>
+              </dt>
+              <dd class="govuk-summary-list__value">
+              </dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link summary-list__text--reset" href=""><strong>£12,532.00</strong><span class="govuk-visually-hidden"> (Payment details)</span></a>
+              </dd>
+            </div>
+
+          </dl>
+
+          <div class="govuk-!-margin-top-4">
+            <p class="govuk-body govuk-!-margin-bottom-1"><strong>Offline payment details</strong></p>
+            <p class="govuk-body">Include details of any offline payments, for example,<br>£600.00 or £193.54. Adjustments can also be added,<br>including for negative amounts.</p>
+
+            {{ govukInput({
+              id: "offline-payment",
+              name: "offline-payment",
+              classes: "govuk-input--width-10",
+              prefix: {
+                text: "£"
+              },
+              value: "",
+              spellcheck: false
+            }) }}
+            {{ govukButton({
+              text: "Submit offline payment"
+            }) }}
+          </div>
+        </div>
+      </div>
+
+      {# ============================================================ #}
+      {# Producer comment                                              #}
+      {# ============================================================ #}
+      <div class="govuk-summary-card govuk-!-margin-top-6">
+        <div class="govuk-summary-card__title-wrapper">
+          <h2 class="govuk-summary-card__title">Producer comment</h2>
+        </div>
+        <div class="govuk-summary-card__content">
+          <p class="govuk-body">Auto test</p>
+        </div>
+      </div>
+
+      {# ============================================================ #}
+      {# Regulator comment                                             #}
+      {# ============================================================ #}
+      <div class="govuk-summary-card govuk-!-margin-top-4">
+        <div class="govuk-summary-card__title-wrapper">
+          <h2 class="govuk-summary-card__title">Regulator comment</h2>
+        </div>
+        <div class="govuk-summary-card__content">
+          <p class="govuk-body">No comments</p>
+        </div>
+      </div>
+
+      {# ============================================================ #}
+      {# Action buttons                                                #}
+      {# ============================================================ #}
+      <div class="govuk-button-group govuk-!-margin-top-6">
+        {{ govukButton({
+          text: "Grant registration",
+          href: "/" + version + "/manage-registration/grant-reg?ref=" + submission.refNumber
+        }) }}
+
+        {{ govukButton({
+          text: "Query registration",
+          classes: "govuk-button--secondary"
+        }) }}
+
+        {{ govukButton({
+          text: "Refuse registration",
+          classes: "govuk-button--warning",
+          href: "/" + version + "/manage-registration/refuse-reg?ref=" + submission.refNumber
+        }) }}
+      </div>
+
+      <p class="govuk-body">
+        <a href="/{{ version }}/manage-registration/manage-registration" class="govuk-link">Go back to all submissions</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}
