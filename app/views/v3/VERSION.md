@@ -19,28 +19,43 @@ Regulator dashboard and certificate review — explore certificate acceptance, e
 - Pagination on all certificate tables
 - Tab count badges on submission tabs
 
+## Folder structure
+
+```
+v3/
+├── certificates-of-compliance/     # All CoC milestone iterations
+│   ├── mvp/                        # Milestone 0: core review workflow
+│   ├── m2/                         # Milestone 2: bulk email notifications
+│   ├── m3/                         # Milestone 3: case allocation
+│   └── exploration/                # Early filter variant experiments (7 variants)
+├── approved-person-applications/   # Approved person review
+├── manage-account/                 # Account/team management
+├── manage-organisation-details/    # Org detail change review
+├── manage-registration/            # Registration grant/refuse
+├── packaging-data/                 # Packaging data review
+├── change-org-and-approved-persons/ # Multi-step org/AP change (not routed)
+└── includes/                       # Shared template fragments
+```
+
 ## Key pages
 
 | Page | Path | Purpose |
 |---|---|---|
-| CoC list (tabs) | /v3/certificates-of-compliance/certificates-of-compliance | Main tab-based list (review/in-progress/completed) |
-| CoC list (MoJ filters) | /v3/certificates-of-compliance/certificates-of-compliance--moj-filters | Sidebar filter variant |
-| CoC list (top filters) | /v3/certificates-of-compliance/certificates-of-compliance--top-filters | Top bar filter variant |
-| CoC list (unified) | /v3/certificates-of-compliance/certificates-of-compliance--unified-status | Combined status filter variant |
-| CoC list (receipt+decision) | /v3/certificates-of-compliance/certificates-of-compliance--receipt-decision | Two-stage filter variant |
-| CoC list (task-first) | /v3/certificates-of-compliance/certificates-of-compliance--task-filters | Segment button variant |
-| CoC list (minimal) | /v3/certificates-of-compliance/certificates-of-compliance--minimal-filters | Search + type only variant |
-| Certificate details | /v3/certificates-of-compliance/certificate-details?orgId= | Detail view with materials, signer, history, activity |
-| Accept certificate | /v3/certificates-of-compliance/accept-certificate?orgId= | Acceptance confirmation |
-| Cancel certificate | /v3/certificates-of-compliance/cancel-certificate?orgId= | Cancellation with reason |
-| Email (step 1) | /v3/certificates-of-compliance/email-organisation?orgId= | Template selection |
-| Email (step 2) | /v3/certificates-of-compliance/email-edit?orgId= | Edit subject and body |
-| Email (step 3) | /v3/certificates-of-compliance/email-check?orgId= | Review and send |
-| Add note | /v3/certificates-of-compliance/add-note?orgId= | Free-form note |
+| MVP overview | /v3/certificates-of-compliance/mvp/coc/certificates--cards-overview | Main MVP entry point |
+| M2 overview | /v3/certificates-of-compliance/m2/coc/certificates--cards-overview | M2 with bulk notifications |
+| M3 dashboard | /v3/certificates-of-compliance/m3/allocation/dashboard | M3 with case allocation |
+| Certificate details | /v3/certificates-of-compliance/mvp/coc/certificate-details?orgId= | Detail view with materials, declaration, status |
+| Accept certificate | /v3/certificates-of-compliance/mvp/coc/accept-certificate?orgId= | Acceptance confirmation |
+| Cancel certificate | /v3/certificates-of-compliance/mvp/coc/cancel-certificate?orgId= | Cancellation with reason |
+| Exploration (tabs) | /v3/certificates-of-compliance/exploration/certificates-of-compliance | Tab-based list variant |
+| Exploration (MoJ) | /v3/certificates-of-compliance/exploration/certificates-of-compliance--moj-filters | Sidebar filter variant |
 
 ## Route files
 
-- `app/routes/v3/certificates-of-compliance.js` — Single controller (~1,435 lines) for all CoC pages, filtering, actions, email workflow
+- `app/routes/v3/mvp-coc.js` — MVP certificate review, accept, cancel, email workflows
+- `app/routes/v3/m2-notifications.js` — M2 bulk email notifications
+- `app/routes/v3/m3-allocation.js` — M3 case allocation and distribution
+- `app/routes/v3/certificates-of-compliance.js` — Exploration filter variants
 
 ## Shared lib files
 
@@ -114,3 +129,4 @@ All variants share `buildListPageContext()` — identical data, different presen
 | 2 Apr 2026 | Added tab count badges with action styling to submission tabs |
 | 2 Apr 2026 | Refactored certificate filtering to compliant/non-compliant categories |
 | 2 Apr 2026 | Added regulator index pages for m2 and m3 milestones |
+| 7 Apr 2026 | Reorganised v3 folder — moved mvp, m2, m3 into certificates-of-compliance/, early variants into exploration/ |

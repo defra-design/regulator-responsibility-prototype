@@ -314,10 +314,10 @@ function getEmailTemplateContent (template, cert, currentUser) {
 // ============================================
 
 function registerCocRoutes (router) {
-  const basePath = '/certificates-of-compliance/certificates-of-compliance'
+  const basePath = '/certificates-of-compliance/exploration/certificates-of-compliance'
   const baseRedirect = '/' + version + basePath
-  const clearPath = '/certificates-of-compliance/certificates-of-compliance-clear'
-  const templatePath = version + '/certificates-of-compliance/certificates-of-compliance'
+  const clearPath = '/certificates-of-compliance/exploration/certificates-of-compliance-clear'
+  const templatePath = version + '/certificates-of-compliance/exploration/certificates-of-compliance'
   const itemsPerPage = 50
 
   // ============================================
@@ -420,8 +420,8 @@ function registerCocRoutes (router) {
   // GET: Design variant — MoJ filter pattern
   // URL: /v3/certificates-of-compliance/certificates-of-compliance--moj-filters
   // ============================================
-  var mojFiltersPath = '/certificates-of-compliance/certificates-of-compliance--moj-filters'
-  var mojFiltersTemplate = version + '/certificates-of-compliance/certificates-of-compliance--moj-filters'
+  var mojFiltersPath = '/certificates-of-compliance/exploration/certificates-of-compliance--moj-filters'
+  var mojFiltersTemplate = version + '/certificates-of-compliance/exploration/certificates-of-compliance--moj-filters'
 
   router.get(mojFiltersPath, function (req, res) {
     try {
@@ -442,8 +442,8 @@ function registerCocRoutes (router) {
   // GET: Design variant — Top filter bar
   // URL: /v3/certificates-of-compliance/certificates-of-compliance--top-filters
   // ============================================
-  var topFiltersPath = '/certificates-of-compliance/certificates-of-compliance--top-filters'
-  var topFiltersTemplate = version + '/certificates-of-compliance/certificates-of-compliance--top-filters'
+  var topFiltersPath = '/certificates-of-compliance/exploration/certificates-of-compliance--top-filters'
+  var topFiltersTemplate = version + '/certificates-of-compliance/exploration/certificates-of-compliance--top-filters'
 
   router.get(topFiltersPath, function (req, res) {
     try {
@@ -464,8 +464,8 @@ function registerCocRoutes (router) {
   // GET: Design variant — Unified status filter
   // URL: /v3/certificates-of-compliance/certificates-of-compliance--unified-status
   // ============================================
-  var unifiedStatusPath = '/certificates-of-compliance/certificates-of-compliance--unified-status'
-  var unifiedStatusTemplate = version + '/certificates-of-compliance/certificates-of-compliance--unified-status'
+  var unifiedStatusPath = '/certificates-of-compliance/exploration/certificates-of-compliance--unified-status'
+  var unifiedStatusTemplate = version + '/certificates-of-compliance/exploration/certificates-of-compliance--unified-status'
 
   router.get(unifiedStatusPath, function (req, res) {
     try {
@@ -486,8 +486,8 @@ function registerCocRoutes (router) {
   // GET: Design variant — Receipt + Decision two-filter
   // URL: /v3/certificates-of-compliance/certificates-of-compliance--receipt-decision
   // ============================================
-  var receiptDecisionPath = '/certificates-of-compliance/certificates-of-compliance--receipt-decision'
-  var receiptDecisionTemplate = version + '/certificates-of-compliance/certificates-of-compliance--receipt-decision'
+  var receiptDecisionPath = '/certificates-of-compliance/exploration/certificates-of-compliance--receipt-decision'
+  var receiptDecisionTemplate = version + '/certificates-of-compliance/exploration/certificates-of-compliance--receipt-decision'
 
   router.get(receiptDecisionPath, function (req, res) {
     try {
@@ -508,8 +508,8 @@ function registerCocRoutes (router) {
   // GET: Design variant — Task-first quick filters
   // URL: /v3/certificates-of-compliance/certificates-of-compliance--task-filters
   // ============================================
-  var taskFiltersPath = '/certificates-of-compliance/certificates-of-compliance--task-filters'
-  var taskFiltersTemplate = version + '/certificates-of-compliance/certificates-of-compliance--task-filters'
+  var taskFiltersPath = '/certificates-of-compliance/exploration/certificates-of-compliance--task-filters'
+  var taskFiltersTemplate = version + '/certificates-of-compliance/exploration/certificates-of-compliance--task-filters'
 
   router.get(taskFiltersPath, function (req, res) {
     try {
@@ -551,8 +551,8 @@ function registerCocRoutes (router) {
   // GET: Design variant — Minimal filters (search + type only)
   // URL: /v3/certificates-of-compliance/certificates-of-compliance--minimal-filters
   // ============================================
-  var minimalFiltersPath = '/certificates-of-compliance/certificates-of-compliance--minimal-filters'
-  var minimalFiltersTemplate = version + '/certificates-of-compliance/certificates-of-compliance--minimal-filters'
+  var minimalFiltersPath = '/certificates-of-compliance/exploration/certificates-of-compliance--minimal-filters'
+  var minimalFiltersTemplate = version + '/certificates-of-compliance/exploration/certificates-of-compliance--minimal-filters'
 
   router.get(minimalFiltersPath, function (req, res) {
     try {
@@ -584,14 +584,14 @@ function registerCocRoutes (router) {
     res.redirect('/' + version + minimalFiltersPath)
   })
 
-  router.get('/certificates-of-compliance/certificates-of-compliance-clear-minimal-filters', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/certificates-of-compliance-clear-minimal-filters', function (req, res) {
     clearCocFilters(req.session.data)
     delete req.session.data['coc-task-segment']
     res.redirect('/' + version + minimalFiltersPath)
   })
 
   // Clear filters for task-filters variant
-  router.get('/certificates-of-compliance/certificates-of-compliance-clear-task-filters', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/certificates-of-compliance-clear-task-filters', function (req, res) {
     clearCocFilters(req.session.data)
     delete req.session.data['coc-task-segment']
     res.redirect('/' + version + taskFiltersPath)
@@ -745,7 +745,7 @@ function registerCocRoutes (router) {
   // ============================================
   // GET: Legacy --tabs URL redirect
   // ============================================
-  router.get('/certificates-of-compliance/certificates-of-compliance--tabs', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/certificates-of-compliance--tabs', function (req, res) {
     var qs = require('url').parse(req.url).search || ''
     res.redirect(baseRedirect + qs)
   })
@@ -753,7 +753,7 @@ function registerCocRoutes (router) {
   // ============================================
   // POST: Assign certificates to regulator
   // ============================================
-  router.post('/certificates-of-compliance/assign-certificates', function (req, res) {
+  router.post('/certificates-of-compliance/exploration/assign-certificates', function (req, res) {
     // Read from session.data — Prototype Kit auto-store filters out _unchecked
     // values, whereas req.body still contains them raw
     var selectedOrgIds = req.session.data['selected-certificates'] || []
@@ -807,8 +807,8 @@ function registerCocRoutes (router) {
   // ============================================
   // GET: Certificate detail page
   // ============================================
-  var detailPath = '/certificates-of-compliance/certificate-details'
-  var detailTemplatePath = version + '/certificates-of-compliance/certificate-details'
+  var detailPath = '/certificates-of-compliance/exploration/certificate-details'
+  var detailTemplatePath = version + '/certificates-of-compliance/exploration/certificate-details'
 
   router.get(detailPath, async function (req, res) {
     try {
@@ -974,7 +974,7 @@ function registerCocRoutes (router) {
   // ============================================
   // GET: Accept certificate confirm page
   // ============================================
-  var acceptPath = '/certificates-of-compliance/accept-certificate'
+  var acceptPath = '/certificates-of-compliance/exploration/accept-certificate'
   router.get(acceptPath, function (req, res) {
     var orgId = req.query.orgId
     var allCerts = certificatesData.certificates || {}
@@ -982,7 +982,7 @@ function registerCocRoutes (router) {
     if (!cert) {
       return res.redirect(baseRedirect)
     }
-    res.render(version + '/certificates-of-compliance/accept-certificate', {
+    res.render(version + '/certificates-of-compliance/exploration/accept-certificate', {
       version: version,
       cert: cert,
       orgId: orgId
@@ -1025,7 +1025,7 @@ function registerCocRoutes (router) {
   // ============================================
   // GET: Cancel certificate form page
   // ============================================
-  var cancelPath = '/certificates-of-compliance/cancel-certificate'
+  var cancelPath = '/certificates-of-compliance/exploration/cancel-certificate'
   router.get(cancelPath, function (req, res) {
     var orgId = req.query.orgId
     var allCerts = certificatesData.certificates || {}
@@ -1033,7 +1033,7 @@ function registerCocRoutes (router) {
     if (!cert) {
       return res.redirect(baseRedirect)
     }
-    res.render(version + '/certificates-of-compliance/cancel-certificate', {
+    res.render(version + '/certificates-of-compliance/exploration/cancel-certificate', {
       version: version,
       cert: cert,
       orgId: orgId
@@ -1097,7 +1097,7 @@ function registerCocRoutes (router) {
   // ============================================
   // GET: Add note form
   // ============================================
-  var addNotePath = '/certificates-of-compliance/add-note'
+  var addNotePath = '/certificates-of-compliance/exploration/add-note'
   router.get(addNotePath, function (req, res) {
     var orgId = req.query.orgId
     var allCerts = certificatesData.certificates || {}
@@ -1105,7 +1105,7 @@ function registerCocRoutes (router) {
     if (!cert) {
       return res.redirect(baseRedirect)
     }
-    res.render(version + '/certificates-of-compliance/add-note', {
+    res.render(version + '/certificates-of-compliance/exploration/add-note', {
       version: version,
       cert: cert,
       orgId: orgId
@@ -1130,7 +1130,7 @@ function registerCocRoutes (router) {
     if (!noteBody || noteBody.trim() === '') errors['note-body'] = 'Enter a note'
 
     if (Object.keys(errors).length > 0) {
-      return res.render(version + '/certificates-of-compliance/add-note', {
+      return res.render(version + '/certificates-of-compliance/exploration/add-note', {
         version: version,
         cert: cert,
         orgId: orgId,
@@ -1165,7 +1165,7 @@ function registerCocRoutes (router) {
   // ============================================
   // GET: Email organisation — Step 1 (template selection)
   // ============================================
-  var emailPath = '/certificates-of-compliance/email-organisation'
+  var emailPath = '/certificates-of-compliance/exploration/email-organisation'
   router.get(emailPath, function (req, res) {
     var orgId = req.query.orgId
     var allCerts = certificatesData.certificates || {}
@@ -1173,7 +1173,7 @@ function registerCocRoutes (router) {
     if (!cert) {
       return res.redirect(baseRedirect)
     }
-    res.render(version + '/certificates-of-compliance/email-organisation', {
+    res.render(version + '/certificates-of-compliance/exploration/email-organisation', {
       version: version,
       cert: cert,
       orgId: orgId
@@ -1193,7 +1193,7 @@ function registerCocRoutes (router) {
 
     // Validate template selection
     if (!template) {
-      return res.render(version + '/certificates-of-compliance/email-organisation', {
+      return res.render(version + '/certificates-of-compliance/exploration/email-organisation', {
         version: version,
         cert: cert,
         orgId: orgId,
@@ -1215,7 +1215,7 @@ function registerCocRoutes (router) {
   // ============================================
   // GET: Email edit — Step 2
   // ============================================
-  var emailEditPath = '/certificates-of-compliance/email-edit'
+  var emailEditPath = '/certificates-of-compliance/exploration/email-edit'
   router.get(emailEditPath, function (req, res) {
     var orgId = req.query.orgId
     var allCerts = certificatesData.certificates || {}
@@ -1230,7 +1230,7 @@ function registerCocRoutes (router) {
       'warning': 'Warning'
     }
 
-    res.render(version + '/certificates-of-compliance/email-edit', {
+    res.render(version + '/certificates-of-compliance/exploration/email-edit', {
       version: version,
       cert: cert,
       orgId: orgId,
@@ -1264,7 +1264,7 @@ function registerCocRoutes (router) {
         'reminder': 'Reminder',
         'warning': 'Warning'
       }
-      return res.render(version + '/certificates-of-compliance/email-edit', {
+      return res.render(version + '/certificates-of-compliance/exploration/email-edit', {
         version: version,
         cert: cert,
         orgId: orgId,
@@ -1285,7 +1285,7 @@ function registerCocRoutes (router) {
   // ============================================
   // GET: Email check — Step 3 (check your email summary)
   // ============================================
-  var emailCheckPath = '/certificates-of-compliance/email-check'
+  var emailCheckPath = '/certificates-of-compliance/exploration/email-check'
   router.get(emailCheckPath, function (req, res) {
     var orgId = req.query.orgId
     var allCerts = certificatesData.certificates || {}
@@ -1300,7 +1300,7 @@ function registerCocRoutes (router) {
       'warning': 'Warning'
     }
 
-    res.render(version + '/certificates-of-compliance/email-check', {
+    res.render(version + '/certificates-of-compliance/exploration/email-check', {
       version: version,
       cert: cert,
       orgId: orgId,
@@ -1360,7 +1360,7 @@ function registerCocRoutes (router) {
   // DEPRECATED: Contact producer routes — replaced by email-organisation flow in Phase 21
   // contact-producer.njk template retained for reference
   // ============================================
-  var contactPath = '/certificates-of-compliance/contact-producer'
+  var contactPath = '/certificates-of-compliance/exploration/contact-producer'
   // router.get(contactPath, function (req, res) {
   //   var orgId = req.query.orgId
   //   var allCerts = certificatesData.certificates || {}
@@ -1368,7 +1368,7 @@ function registerCocRoutes (router) {
   //   if (!cert) {
   //     return res.redirect(baseRedirect)
   //   }
-  //   res.render(version + '/certificates-of-compliance/contact-producer', {
+  //   res.render(version + '/certificates-of-compliance/exploration/contact-producer', {
   //     version: version,
   //     cert: cert,
   //     orgId: orgId
@@ -1390,7 +1390,7 @@ function registerCocRoutes (router) {
   //   if (Object.keys(errors).length > 0) {
   //     var allCerts = certificatesData.certificates || {}
   //     var cert = allCerts[orgId]
-  //     return res.render(version + '/certificates-of-compliance/contact-producer', {
+  //     return res.render(version + '/certificates-of-compliance/exploration/contact-producer', {
   //       version: version,
   //       cert: cert || {},
   //       orgId: orgId,

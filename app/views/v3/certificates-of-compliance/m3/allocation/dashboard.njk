@@ -1,0 +1,37 @@
+{# Milestone 3: Overview dashboard with Allocations sub-nav
+   Reuses shared progress-dashboard-cards include from MVP #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/m3/regulator-index"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l">Compliance year 2026</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">View certificates and statements of compliance</h1>
+
+      {% if deadlinePassed %}
+        {{ govukNotificationBanner({
+          text: "The submission deadline of 31 January 2027 has passed.",
+          classes: "govuk-!-margin-bottom-4"
+        }) }}
+      {% endif %}
+
+      {% set currentPage = 'overview' %}
+      {% include "v3/certificates-of-compliance/m3/allocation/includes/m3-sub-nav.njk" %}
+
+      {% include "v3/certificates-of-compliance/mvp/coc/includes/progress-dashboard-cards.njk" %}
+
+    </div>
+  </div>
+{% endblock %}

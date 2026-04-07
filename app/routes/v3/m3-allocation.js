@@ -347,7 +347,7 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // GET /m3/allocation/overview
   // ------------------------------------------
-  router.get('/m3/allocation/overview', function (req, res) {
+  router.get('/certificates-of-compliance/m3/allocation/overview', function (req, res) {
     // Set currentUser to team lead for m3 allocation routes
     req.session.data['currentUser'] = {
       id: 'cs-tl-01',
@@ -382,7 +382,7 @@ function registerM3AllocationRoutes (router) {
 
     var assignError = req.query.assignError || null
 
-    res.render(version + '/m3/allocation/overview', {
+    res.render(version + '/certificates-of-compliance/m3/allocation/overview', {
       caseworkers: caseworkers,
       teamMembers: getTeamMembers(),
       totalAwaitingReview: totalAwaitingReview,
@@ -398,7 +398,7 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // GET /m3/allocation/distribute-settings
   // ------------------------------------------
-  router.get('/m3/allocation/distribute-settings', function (req, res) {
+  router.get('/certificates-of-compliance/m3/allocation/distribute-settings', function (req, res) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
@@ -421,7 +421,7 @@ function registerM3AllocationRoutes (router) {
       }
     })
 
-    res.render(version + '/m3/allocation/distribute-settings', {
+    res.render(version + '/certificates-of-compliance/m3/allocation/distribute-settings', {
       teamMembers: teamMembers,
       unallocatedCount: unallocated.length,
       unallocatedCerts: unallocated,
@@ -432,7 +432,7 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // POST /m3/allocation/distribute-settings
   // ------------------------------------------
-  router.post('/m3/allocation/distribute-settings', function (req, res) {
+  router.post('/certificates-of-compliance/m3/allocation/distribute-settings', function (req, res) {
     var members = getTeamMembers()
     var customCounts = {}
     for (var i = 0; i < members.length; i++) {
@@ -454,13 +454,13 @@ function registerM3AllocationRoutes (router) {
     req.session.data[SESSION_KEYS.PROPOSED] = proposed
     req.session.data['m3-custom-counts'] = customCounts
 
-    res.redirect('/' + version + '/m3/allocation/distribute-review')
+    res.redirect('/' + version + '/certificates-of-compliance/m3/allocation/distribute-review')
   })
 
   // ------------------------------------------
   // GET /m3/allocation/distribute-review
   // ------------------------------------------
-  router.get('/m3/allocation/distribute-review', function (req, res) {
+  router.get('/certificates-of-compliance/m3/allocation/distribute-review', function (req, res) {
     var proposed = req.session.data[SESSION_KEYS.PROPOSED] || {}
     var customCounts = req.session.data['m3-custom-counts'] || {}
     var members = getTeamMembers()
@@ -477,7 +477,7 @@ function registerM3AllocationRoutes (router) {
       totalToAssign += reviewData[i].casesToAssign
     }
 
-    res.render(version + '/m3/allocation/distribute-review', {
+    res.render(version + '/certificates-of-compliance/m3/allocation/distribute-review', {
       reviewData: reviewData,
       totalToAssign: totalToAssign,
       version: version
@@ -487,7 +487,7 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // POST /m3/allocation/distribute-review
   // ------------------------------------------
-  router.post('/m3/allocation/distribute-review', function (req, res) {
+  router.post('/certificates-of-compliance/m3/allocation/distribute-review', function (req, res) {
     var proposed = req.session.data[SESSION_KEYS.PROPOSED] || {}
     var existing = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     Object.assign(existing, proposed)
@@ -498,13 +498,13 @@ function registerM3AllocationRoutes (router) {
     delete req.session.data['m3-custom-counts']
 
     req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'distribute', count: count }
-    res.redirect('/' + version + '/m3/allocation/overview')
+    res.redirect('/' + version + '/certificates-of-compliance/m3/allocation/overview')
   })
 
   // ------------------------------------------
   // GET /m3/allocation/assign
   // ------------------------------------------
-  router.get('/m3/allocation/assign', function (req, res) {
+  router.get('/certificates-of-compliance/m3/allocation/assign', function (req, res) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
@@ -516,7 +516,7 @@ function registerM3AllocationRoutes (router) {
              !cert.allocatedTo
     })
 
-    res.render(version + '/m3/allocation/assign', {
+    res.render(version + '/certificates-of-compliance/m3/allocation/assign', {
       unallocatedCerts: unallocatedCerts,
       teamMembers: getTeamMembers(),
       version: version
@@ -526,7 +526,7 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // POST /m3/allocation/assign
   // ------------------------------------------
-  router.post('/m3/allocation/assign', function (req, res) {
+  router.post('/certificates-of-compliance/m3/allocation/assign', function (req, res) {
     var selectedOrgs = req.body['m3-selected-orgs']
     var memberId = req.body['m3-assign-to']
 
@@ -535,7 +535,7 @@ function registerM3AllocationRoutes (router) {
       var errors = []
       if (!memberId) errors.push('no-member')
       if (!selectedOrgs) errors.push('no-selection')
-      return res.redirect('/' + version + '/m3/allocation/overview?assignError=' + errors.join(','))
+      return res.redirect('/' + version + '/certificates-of-compliance/m3/allocation/overview?assignError=' + errors.join(','))
     }
 
     // Normalize to array
@@ -564,13 +564,13 @@ function registerM3AllocationRoutes (router) {
       count: selectedOrgs.length,
       memberName: caseworkerName
     }
-    res.redirect('/' + version + '/m3/allocation/overview')
+    res.redirect('/' + version + '/certificates-of-compliance/m3/allocation/overview')
   })
 
   // ------------------------------------------
   // GET /m3/allocation/my-certs
   // ------------------------------------------
-  router.get('/m3/allocation/my-certs', function (req, res) {
+  router.get('/certificates-of-compliance/m3/allocation/my-certs', function (req, res) {
     // Switch to caseworker view
     req.session.data['currentUser'] = {
       id: 'cs-cw-01',
@@ -589,7 +589,7 @@ function registerM3AllocationRoutes (router) {
       return cert.allocatedTo === 'cs-cw-01'
     })
 
-    res.render(version + '/m3/allocation/my-certs', {
+    res.render(version + '/certificates-of-compliance/m3/allocation/my-certs', {
       myCerts: myCerts,
       version: version
     })
@@ -598,7 +598,7 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // GET /m3/allocation/certificates
   // ------------------------------------------
-  router.get('/m3/allocation/certificates', function (req, res) {
+  router.get('/certificates-of-compliance/m3/allocation/certificates', function (req, res) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
@@ -606,13 +606,13 @@ function registerM3AllocationRoutes (router) {
     var data = getCertificatesRenderData(req, allCerts)
     data.allCerts = allCerts
 
-    res.render(version + '/m3/allocation/certificates', data)
+    res.render(version + '/certificates-of-compliance/m3/allocation/certificates', data)
   })
 
   // ------------------------------------------
   // GET /m3/allocation/certificate-details
   // ------------------------------------------
-  router.get('/m3/allocation/certificate-details', function (req, res) {
+  router.get('/certificates-of-compliance/m3/allocation/certificate-details', function (req, res) {
     var orgId = req.query.orgId
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -620,14 +620,14 @@ function registerM3AllocationRoutes (router) {
 
     var cert = allCerts.find(function (c) { return c.orgId === orgId })
     if (!cert) {
-      return res.redirect('/' + version + '/m3/allocation/overview')
+      return res.redirect('/' + version + '/certificates-of-compliance/m3/allocation/overview')
     }
 
     var activeTab = req.query['mvp-coc-tab'] || 'submitted'
     var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
     var deadlinePassed = !!req.session.data[SESSION_KEYS.DEADLINE_PASSED]
 
-    res.render(version + '/m3/allocation/certificate-details', {
+    res.render(version + '/certificates-of-compliance/m3/allocation/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
@@ -641,23 +641,23 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // GET /m3/allocation/dashboard (Overview tab)
   // ------------------------------------------
-  router.get('/m3/allocation/dashboard', function (req, res) {
+  router.get('/certificates-of-compliance/m3/allocation/dashboard', function (req, res) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
     var data = getCertificatesRenderData(req, allCerts)
-    res.render(version + '/m3/allocation/dashboard', data)
+    res.render(version + '/certificates-of-compliance/m3/allocation/dashboard', data)
   })
 
   // ------------------------------------------
   // GET /m3/allocation/notifications (Notifications tab)
   // ------------------------------------------
-  router.get('/m3/allocation/notifications', function (req, res) {
+  router.get('/certificates-of-compliance/m3/allocation/notifications', function (req, res) {
     var sentHistory = req.session.data[SESSION_KEYS.SENT_HISTORY] || []
     var sendSuccess = req.session.data[SESSION_KEYS.SEND_SUCCESS]
     delete req.session.data[SESSION_KEYS.SEND_SUCCESS]
 
-    res.render(version + '/m3/allocation/notifications', {
+    res.render(version + '/certificates-of-compliance/m3/allocation/notifications', {
       sentHistory: sentHistory,
       sendSuccess: sendSuccess,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
@@ -668,11 +668,11 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // GET /m3/allocation/notifications/select-scenario
   // ------------------------------------------
-  router.get('/m3/allocation/notifications/select-scenario', function (req, res) {
+  router.get('/certificates-of-compliance/m3/allocation/notifications/select-scenario', function (req, res) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var scenarioCounts = getScenarioCounts(allCerts)
 
-    res.render(version + '/m3/allocation/notifications/select-scenario', {
+    res.render(version + '/certificates-of-compliance/m3/allocation/notifications/select-scenario', {
       scenarioCounts: scenarioCounts,
       error: req.query.error === 'true',
       version: version
@@ -682,29 +682,29 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // POST /m3/allocation/notifications/select-scenario
   // ------------------------------------------
-  router.post('/m3/allocation/notifications/select-scenario', function (req, res) {
+  router.post('/certificates-of-compliance/m3/allocation/notifications/select-scenario', function (req, res) {
     var scenario = req.body['notification-scenario']
     if (!scenario) {
-      return res.redirect('/' + version + '/m3/allocation/notifications/select-scenario?error=true')
+      return res.redirect('/' + version + '/certificates-of-compliance/m3/allocation/notifications/select-scenario?error=true')
     }
     req.session.data['m2-notification-scenario'] = scenario
-    res.redirect('/' + version + '/m3/allocation/notifications/review-send')
+    res.redirect('/' + version + '/certificates-of-compliance/m3/allocation/notifications/review-send')
   })
 
   // ------------------------------------------
   // GET /m3/allocation/notifications/review-send
   // ------------------------------------------
-  router.get('/m3/allocation/notifications/review-send', function (req, res) {
+  router.get('/certificates-of-compliance/m3/allocation/notifications/review-send', function (req, res) {
     var scenarioKey = req.session.data['m2-notification-scenario']
     if (!scenarioKey || !SCENARIOS[scenarioKey]) {
-      return res.redirect('/' + version + '/m3/allocation/notifications/select-scenario')
+      return res.redirect('/' + version + '/certificates-of-compliance/m3/allocation/notifications/select-scenario')
     }
 
     var scenario = SCENARIOS[scenarioKey]
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var matchingCerts = allCerts.filter(scenario.filter)
 
-    res.render(version + '/m3/allocation/notifications/review-send', {
+    res.render(version + '/certificates-of-compliance/m3/allocation/notifications/review-send', {
       scenarioLabel: scenario.label,
       recipientCount: matchingCerts.length,
       templatePath: scenario.templatePath,
@@ -715,10 +715,10 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // POST /m3/allocation/notifications/send
   // ------------------------------------------
-  router.post('/m3/allocation/notifications/send', function (req, res) {
+  router.post('/certificates-of-compliance/m3/allocation/notifications/send', function (req, res) {
     var scenarioKey = req.session.data['m2-notification-scenario']
     if (!scenarioKey || !SCENARIOS[scenarioKey]) {
-      return res.redirect('/' + version + '/m3/allocation/notifications/select-scenario')
+      return res.redirect('/' + version + '/certificates-of-compliance/m3/allocation/notifications/select-scenario')
     }
 
     var scenario = SCENARIOS[scenarioKey]
@@ -753,7 +753,7 @@ function registerM3AllocationRoutes (router) {
     req.session.data[SESSION_KEYS.SEND_SUCCESS] = 'Email sent to ' + count + ' producers'
     delete req.session.data['m2-notification-scenario']
 
-    res.redirect('/' + version + '/m3/allocation/notifications')
+    res.redirect('/' + version + '/certificates-of-compliance/m3/allocation/notifications')
   })
 }
 
