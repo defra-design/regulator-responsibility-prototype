@@ -1,0 +1,89 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Assign cases – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/m3/overview"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <form action="/{{ version }}/certificates-of-compliance/m3/assign" method="post">
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <h1 class="govuk-heading-l">Assign cases to a team member</h1>
+
+        {% set selectItems = [] %}
+        {% set selectItems = (selectItems.push({value: "", text: "Select a team member"}), selectItems) %}
+        {% for member in teamMembers %}
+          {% set selectItems = (selectItems.push({value: member.id, text: member.name}), selectItems) %}
+        {% endfor %}
+
+        {{ govukSelect({
+          id: "m3-assign-to",
+          name: "m3-assign-to",
+          label: {
+            text: "Assign to",
+            classes: "govuk-label--m"
+          },
+          items: selectItems
+        }) }}
+      </div>
+    </div>
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+        <table class="govuk-table v3-compact-table" data-module="moj-multi-select moj-sortable-table" data-moj-multi-select-id-prefix="m3-select-">
+          <caption class="govuk-table__caption govuk-table__caption--m">Unallocated cases</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th class="govuk-table__header" scope="col" id="m3-select-select-all"></th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Organisation name</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Type</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Obligation</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Submission date</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for cert in unallocatedCerts %}
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">
+                  <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+                    <div class="govuk-checkboxes__item">
+                      <input class="govuk-checkboxes__input" type="checkbox" name="m3-selected-orgs" value="{{ cert.orgId }}" id="select-{{ cert.orgId }}">
+                      <label class="govuk-label govuk-checkboxes__label" for="select-{{ cert.orgId }}">
+                        <span class="govuk-visually-hidden">Select {{ cert.orgName }}</span>
+                      </label>
+                    </div>
+                  </div>
+                </td>
+                <td class="govuk-table__cell">{{ cert.orgName }}</td>
+                <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
+                <td class="govuk-table__cell">
+                  {% if cert.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+                  {% endif %}
+                </td>
+                <td class="govuk-table__cell">{{ cert.submissionDate }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {{ govukButton({ text: "Assign selected cases" }) }}
+      </div>
+    </div>
+
+  </form>
+{% endblock %}

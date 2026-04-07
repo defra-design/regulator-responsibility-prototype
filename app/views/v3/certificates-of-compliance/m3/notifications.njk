@@ -1,0 +1,116 @@
+{# Milestone 3: Notifications sent history with Allocations sub-nav #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/m3/regulator-index"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l">Compliance year 2026</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">View certificates and statements of compliance</h1>
+
+      {% if deadlinePassed %}
+        {{ govukNotificationBanner({
+          text: "The submission deadline of 31 January 2027 has passed.",
+          classes: "govuk-!-margin-bottom-4"
+        }) }}
+      {% endif %}
+
+      {% set currentPage = 'notifications' %}
+      {% include "v3/certificates-of-compliance/m3/includes/m3-sub-nav.njk" %}
+
+      {% if sendSuccess %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: sendSuccess
+        }) }}
+      {% endif %}
+
+      <h2 class="govuk-heading-m">Notifications</h2>
+
+      {{ govukButton({
+        text: "Send a notification",
+        href: "/" + version + "/certificates-of-compliance/m3/notifications/select-scenario",
+        classes: "govuk-!-margin-bottom-8"
+      }) }}
+
+      {% if sentHistory and sentHistory.length > 0 %}
+
+        {% set rows = [] %}
+        {% for item in sentHistory %}
+          {% set rows = (rows.push([
+            {
+              text: item.scenario,
+              attributes: {
+                "data-sort-value": item.scenario
+              }
+            },
+            {
+              text: item.recipientCount,
+              format: "numeric",
+              attributes: {
+                "data-sort-value": item.recipientCount
+              }
+            },
+            {
+              text: item.dateSent,
+              attributes: {
+                "data-sort-value": item.dateSent
+              }
+            },
+            {
+              text: item.sentBy
+            }
+          ]), rows) %}
+        {% endfor %}
+
+        {{ govukTable({
+          caption: "Notification history",
+          captionClasses: "govuk-table__caption--m",
+          attributes: {
+            "data-module": "moj-sortable-table"
+          },
+          head: [
+            {
+              text: "Notification",
+              attributes: {
+                "aria-sort": "none"
+              }
+            },
+            {
+              text: "Recipients",
+              format: "numeric",
+              attributes: {
+                "aria-sort": "none"
+              }
+            },
+            {
+              text: "Date sent",
+              attributes: {
+                "aria-sort": "none"
+              }
+            },
+            {
+              text: "Sent by"
+            }
+          ],
+          rows: rows
+        }) }}
+
+      {% else %}
+        <p class="govuk-body">No notifications have been sent.</p>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

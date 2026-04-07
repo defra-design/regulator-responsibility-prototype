@@ -106,7 +106,7 @@ function findCertOrRedirect (req, res) {
   var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
   var cert = allCerts.find(function (c) { return c.orgId === orgId })
   if (!cert) {
-    res.redirect('/' + version + '/certificates-of-compliance/mvp/coc/certificates')
+    res.redirect('/' + version + '/certificates-of-compliance/mvp/certificates')
     return null
   }
   return cert
@@ -246,109 +246,109 @@ function registerMvpCocRoutes (router) {
   }
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates — List page
+  // GET /mvp/certificates — List page
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/certificates', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/certificates', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/mvp/coc/certificates', data)
+    res.render(version + '/certificates-of-compliance/mvp/certificates', data)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates--charts-overview — Charts sub-nav overview
+  // GET /mvp/certificates--charts-overview — Charts sub-nav overview
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/certificates--charts-overview', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/certificates--charts-overview', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/mvp/coc/certificates--charts-overview', data)
+    res.render(version + '/certificates-of-compliance/mvp/certificates--charts-overview', data)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates--charts-submissions — Charts sub-nav submissions
+  // GET /mvp/certificates--charts-submissions — Charts sub-nav submissions
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/certificates--charts-submissions', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/certificates--charts-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/mvp/coc/certificates--charts-submissions', data)
+    res.render(version + '/certificates-of-compliance/mvp/certificates--charts-submissions', data)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates--stats-overview — Stats sub-nav overview
+  // GET /mvp/certificates--stats-overview — Stats sub-nav overview
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/certificates--stats-overview', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/certificates--stats-overview', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/mvp/coc/certificates--stats-overview', data)
+    res.render(version + '/certificates-of-compliance/mvp/certificates--stats-overview', data)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates--stats-submissions — Stats sub-nav submissions
+  // GET /mvp/certificates--stats-submissions — Stats sub-nav submissions
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/certificates--stats-submissions', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/certificates--stats-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/mvp/coc/certificates--stats-submissions', data)
+    res.render(version + '/certificates-of-compliance/mvp/certificates--stats-submissions', data)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates--doughnut — Doughnut sub-nav overview
+  // GET /mvp/certificates--doughnut — Doughnut sub-nav overview
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/certificates--doughnut', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/certificates--doughnut', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/mvp/coc/certificates--doughnut', data)
+    res.render(version + '/certificates-of-compliance/mvp/certificates--doughnut', data)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates--doughnut-submissions — Doughnut sub-nav submissions
+  // GET /mvp/certificates--doughnut-submissions — Doughnut sub-nav submissions
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/certificates--doughnut-submissions', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/certificates--doughnut-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/mvp/coc/certificates--doughnut-submissions', data)
+    res.render(version + '/certificates-of-compliance/mvp/certificates--doughnut-submissions', data)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates--cards-overview — Full doughnut cards sub-nav overview
+  // GET /mvp/certificates--cards-overview — Full doughnut cards sub-nav overview
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/certificates--cards-overview', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/certificates--cards-overview', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/mvp/coc/certificates--cards-overview', data)
+    res.render(version + '/certificates-of-compliance/mvp/certificates--cards-overview', data)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates--cards-submissions — Full doughnut cards sub-nav submissions
+  // GET /mvp/certificates--cards-submissions — Full doughnut cards sub-nav submissions
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/certificates--cards-submissions', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/certificates--cards-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/mvp/coc/certificates--cards-submissions', data)
+    res.render(version + '/certificates-of-compliance/mvp/certificates--cards-submissions', data)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates--copy-button-submissions — Copy button per-row variant
+  // GET /mvp/certificates--copy-button-submissions — Copy button per-row variant
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/certificates--copy-button-submissions', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/certificates--copy-button-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/mvp/coc/certificates--copy-button-submissions', data)
+    res.render(version + '/certificates-of-compliance/mvp/certificates--copy-button-submissions', data)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates--multi-select-submissions — Multi-select CSV download variant
+  // GET /mvp/certificates--multi-select-submissions — Multi-select CSV download variant
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/certificates--multi-select-submissions', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/certificates--multi-select-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/mvp/coc/certificates--multi-select-submissions', data)
+    res.render(version + '/certificates-of-compliance/mvp/certificates--multi-select-submissions', data)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificates--clipboard-submissions — Multi-select clipboard variant
+  // GET /mvp/certificates--clipboard-submissions — Multi-select clipboard variant
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/certificates--clipboard-submissions', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/certificates--clipboard-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/mvp/coc/certificates--clipboard-submissions', data)
+    res.render(version + '/certificates-of-compliance/mvp/certificates--clipboard-submissions', data)
   })
 
   // ------------------------------------------
-  // POST /mvp/coc/export-selected — CSV of selected certificates
+  // POST /mvp/export-selected — CSV of selected certificates
   // ------------------------------------------
-  router.post('/certificates-of-compliance/mvp/coc/export-selected', function (req, res) {
+  router.post('/certificates-of-compliance/mvp/export-selected', function (req, res) {
     var selectedOrgIds = []
     try { selectedOrgIds = JSON.parse(req.body['selected-orgs'] || '[]') } catch (e) { selectedOrgIds = [] }
     if (!selectedOrgIds.length) {
-      return res.redirect('/' + version + '/certificates-of-compliance/mvp/coc/certificates--multi-select-submissions')
+      return res.redirect('/' + version + '/certificates-of-compliance/mvp/certificates--multi-select-submissions')
     }
 
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
@@ -373,9 +373,9 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/certificate-details — Detail page
+  // GET /mvp/certificate-details — Detail page
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/certificate-details', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/certificate-details', function (req, res) {
     var activeTab = req.query[SESSION_KEYS.TAB] || 'submitted'
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
@@ -388,7 +388,7 @@ function registerMvpCocRoutes (router) {
     // Not yet submitted certs are monitoring-only (no actions, no declaration)
     var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
 
-    res.render(version + '/certificates-of-compliance/mvp/coc/certificate-details', {
+    res.render(version + '/certificates-of-compliance/mvp/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
@@ -402,13 +402,13 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/accept-certificate — Accept confirmation page
+  // GET /mvp/accept-certificate — Accept confirmation page
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/accept-certificate', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/accept-certificate', function (req, res) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
 
-    res.render(version + '/certificates-of-compliance/mvp/coc/accept-certificate', {
+    res.render(version + '/certificates-of-compliance/mvp/accept-certificate', {
       cert: cert,
       orgId: cert.orgId,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
@@ -417,13 +417,13 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // POST /mvp/coc/accept-certificate — Accept action
+  // POST /mvp/accept-certificate — Accept action
   // ------------------------------------------
-  router.post('/certificates-of-compliance/mvp/coc/accept-certificate', function (req, res) {
+  router.post('/certificates-of-compliance/mvp/accept-certificate', function (req, res) {
     var orgId = req.body.orgId
     var allCerts = certificatesData.certificates || {}
     if (!orgId || !allCerts[orgId]) {
-      return res.redirect('/' + version + '/certificates-of-compliance/mvp/coc/certificates')
+      return res.redirect('/' + version + '/certificates-of-compliance/mvp/certificates')
     }
 
     var currentUser = req.session.data['currentUser']
@@ -443,17 +443,17 @@ function registerMvpCocRoutes (router) {
     }
 
     req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
-    res.redirect('/' + version + '/certificates-of-compliance/mvp/coc/certificate-details?orgId=' + orgId)
+    res.redirect('/' + version + '/certificates-of-compliance/mvp/certificate-details?orgId=' + orgId)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/cancel-certificate — Cancel form page
+  // GET /mvp/cancel-certificate — Cancel form page
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/cancel-certificate', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/cancel-certificate', function (req, res) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
 
-    res.render(version + '/certificates-of-compliance/mvp/coc/cancel-certificate', {
+    res.render(version + '/certificates-of-compliance/mvp/cancel-certificate', {
       cert: cert,
       orgId: cert.orgId,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
@@ -462,12 +462,12 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // POST /mvp/coc/cancel-certificate — Cancel action
+  // POST /mvp/cancel-certificate — Cancel action
   // ------------------------------------------
-  router.post('/certificates-of-compliance/mvp/coc/cancel-certificate', function (req, res) {
+  router.post('/certificates-of-compliance/mvp/cancel-certificate', function (req, res) {
     var orgId = req.body.orgId
     if (!orgId || !(certificatesData.certificates || {})[orgId]) {
-      return res.redirect('/' + version + '/certificates-of-compliance/mvp/coc/certificates')
+      return res.redirect('/' + version + '/certificates-of-compliance/mvp/certificates')
     }
 
     var reasonLabels = {
@@ -493,13 +493,13 @@ function registerMvpCocRoutes (router) {
     }
 
     req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
-    res.redirect('/' + version + '/certificates-of-compliance/mvp/coc/certificate-details?orgId=' + orgId)
+    res.redirect('/' + version + '/certificates-of-compliance/mvp/certificate-details?orgId=' + orgId)
   })
 
   // ------------------------------------------
-  // POST /mvp/coc/advance-deadline — Time machine toggle
+  // POST /mvp/advance-deadline — Time machine toggle
   // ------------------------------------------
-  router.post('/certificates-of-compliance/mvp/coc/advance-deadline', function (req, res) {
+  router.post('/certificates-of-compliance/mvp/advance-deadline', function (req, res) {
     var baseCerts = enrichCertificates({})
     var notSubmitted = baseCerts.filter(function (c) {
       return c.submissionStatus === 'Not submitted'
@@ -594,26 +594,26 @@ function registerMvpCocRoutes (router) {
 
     // Redirect back to the page the user was on (supports variant pages)
     var referer = req.get('Referer') || ''
-    var returnPath = '/' + version + '/certificates-of-compliance/mvp/coc/certificates'
+    var returnPath = '/' + version + '/certificates-of-compliance/mvp/certificates'
     if (referer.includes('certificates--charts')) {
-      returnPath = '/' + version + '/certificates-of-compliance/mvp/coc/certificates--charts'
+      returnPath = '/' + version + '/certificates-of-compliance/mvp/certificates--charts'
     } else if (referer.includes('certificates--stats')) {
-      returnPath = '/' + version + '/certificates-of-compliance/mvp/coc/certificates--stats'
+      returnPath = '/' + version + '/certificates-of-compliance/mvp/certificates--stats'
     }
     res.redirect(returnPath)
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/email-cancelled — Cancellation email preview
+  // GET /mvp/email-cancelled — Cancellation email preview
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/email-cancelled', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/email-cancelled', function (req, res) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
 
     // Get cancellation details from session override
     var override = (req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})[cert.orgId] || {}
 
-    res.render(version + '/certificates-of-compliance/mvp/coc/email-cancelled', {
+    res.render(version + '/certificates-of-compliance/mvp/email-cancelled', {
       cert: cert,
       cancelReason: override.cancelReason || null,
       cancelNote: override.cancelNote || null,
@@ -622,13 +622,13 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/email-accepted — Acceptance email preview
+  // GET /mvp/email-accepted — Acceptance email preview
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/email-accepted', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/email-accepted', function (req, res) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
 
-    res.render(version + '/certificates-of-compliance/mvp/coc/email-accepted', {
+    res.render(version + '/certificates-of-compliance/mvp/email-accepted', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
       version: version
@@ -636,9 +636,9 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /mvp/coc/export-list — CSV export matching active tab view
+  // GET /mvp/export-list — CSV export matching active tab view
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/coc/export-list', function (req, res) {
+  router.get('/certificates-of-compliance/mvp/export-list', function (req, res) {
     var tab = req.query.tab || 'submitted'
     var searchTerm = (req.query.search || '').trim()
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})

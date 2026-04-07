@@ -156,7 +156,7 @@ function findCertOrRedirect (req, res) {
   var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
   var cert = allCerts.find(function (c) { return c.orgId === orgId })
   if (!cert) {
-    res.redirect('/' + version + '/certificates-of-compliance/m2/coc/certificates--cards-submissions')
+    res.redirect('/' + version + '/certificates-of-compliance/m2/certificates--cards-submissions')
     return null
   }
   return cert
@@ -285,25 +285,25 @@ function registerM2NotificationRoutes (router) {
   }
 
   // ------------------------------------------
-  // GET /m2/coc/certificates--cards-overview
+  // GET /m2/certificates--cards-overview
   // ------------------------------------------
-  router.get('/certificates-of-compliance/m2/coc/certificates--cards-overview', function (req, res) {
+  router.get('/certificates-of-compliance/m2/certificates--cards-overview', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/m2/coc/certificates--cards-overview', data)
+    res.render(version + '/certificates-of-compliance/m2/certificates--cards-overview', data)
   })
 
   // ------------------------------------------
-  // GET /m2/coc/certificates--cards-submissions
+  // GET /m2/certificates--cards-submissions
   // ------------------------------------------
-  router.get('/certificates-of-compliance/m2/coc/certificates--cards-submissions', function (req, res) {
+  router.get('/certificates-of-compliance/m2/certificates--cards-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/m2/coc/certificates--cards-submissions', data)
+    res.render(version + '/certificates-of-compliance/m2/certificates--cards-submissions', data)
   })
 
   // ------------------------------------------
-  // GET /m2/coc/certificate-details
+  // GET /m2/certificate-details
   // ------------------------------------------
-  router.get('/certificates-of-compliance/m2/coc/certificate-details', function (req, res) {
+  router.get('/certificates-of-compliance/m2/certificate-details', function (req, res) {
     var activeTab = req.query[SESSION_KEYS.TAB] || 'submitted'
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
@@ -315,7 +315,7 @@ function registerM2NotificationRoutes (router) {
 
     var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
 
-    res.render(version + '/certificates-of-compliance/m2/coc/certificate-details', {
+    res.render(version + '/certificates-of-compliance/m2/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
