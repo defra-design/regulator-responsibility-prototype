@@ -1,5 +1,5 @@
-{# Milestone 2: Cards overview with Notifications sub-nav
-   Extends Milestone 1 dashboard with bulk email notification feature #}
+{# Milestone 3: Overview dashboard with Allocations sub-nav
+   Reuses shared progress-dashboard-cards include from MVP #}
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
@@ -9,7 +9,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/m2/regulator-index"
+    href: "/" + version + "/certificates-of-compliance/allocation/regulator-index"
   }) }}
 {% endblock %}
 
@@ -27,15 +27,9 @@
         }) }}
       {% endif %}
 
-      {# ============================================================ #}
-      {# MoJ sub-navigation                                           #}
-      {# ============================================================ #}
       {% set currentPage = 'overview' %}
-      {% include "v3/certificates-of-compliance/m2/notifications/includes/notification-sub-nav.njk" %}
+      {% include "v3/certificates-of-compliance/allocation/includes/m3-sub-nav.njk" %}
 
-      {# ============================================================ #}
-      {# Progress dashboard — full doughnut cards                      #}
-      {# ============================================================ #}
       {% include "v3/certificates-of-compliance/mvp/includes/progress-dashboard-cards.njk" %}
 
     </div>

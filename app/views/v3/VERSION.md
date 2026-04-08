@@ -25,8 +25,8 @@ Regulator dashboard and certificate review — explore certificate acceptance, e
 v3/
 ├── certificates-of-compliance/     # All CoC milestone iterations
 │   ├── mvp/                        # Milestone 0: core review workflow
-│   ├── m2/                         # Milestone 2: bulk email notifications
-│   ├── m3/                         # Milestone 3: case allocation
+│   ├── notifications/               # Bulk email notifications and contacted tags
+│   ├── allocation/                  # Case allocation, distribution, and assignment
 │   └── exploration/                # Early filter variant experiments (7 variants)
 ├── approved-person-applications/   # Approved person review
 ├── manage-account/                 # Account/team management
@@ -42,8 +42,8 @@ v3/
 | Page | Path | Purpose |
 |---|---|---|
 | MVP overview | /v3/certificates-of-compliance/mvp/coc/certificates--cards-overview | Main MVP entry point |
-| M2 overview | /v3/certificates-of-compliance/m2/coc/certificates--cards-overview | M2 with bulk notifications |
-| M3 dashboard | /v3/certificates-of-compliance/m3/allocation/dashboard | M3 with case allocation |
+| Notifications overview | /v3/certificates-of-compliance/notifications/certificates--cards-overview | Notifications with bulk sends |
+| Allocation dashboard | /v3/certificates-of-compliance/allocation/dashboard | Case allocation and distribution |
 | Certificate details | /v3/certificates-of-compliance/mvp/coc/certificate-details?orgId= | Detail view with materials, declaration, status |
 | Accept certificate | /v3/certificates-of-compliance/mvp/coc/accept-certificate?orgId= | Acceptance confirmation |
 | Cancel certificate | /v3/certificates-of-compliance/mvp/coc/cancel-certificate?orgId= | Cancellation with reason |
@@ -53,8 +53,8 @@ v3/
 ## Route files
 
 - `app/routes/v3/mvp-coc.js` — MVP certificate review, accept, cancel, email workflows
-- `app/routes/v3/m2-notifications.js` — M2 bulk email notifications
-- `app/routes/v3/m3-allocation.js` — M3 case allocation and distribution
+- `app/routes/v3/notifications.js` — Bulk email notifications
+- `app/routes/v3/allocation.js` — Case allocation and distribution
 - `app/routes/v3/certificates-of-compliance.js` — Exploration filter variants
 
 ## Shared lib files

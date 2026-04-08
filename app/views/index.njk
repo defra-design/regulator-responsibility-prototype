@@ -163,7 +163,7 @@
 
             {{ govukButton({
               text: "View prototype",
-              href: "/v3/certificates-of-compliance/m2/regulator-index",
+              href: "/v3/certificates-of-compliance/notifications/regulator-index",
               classes: "govuk-!-margin-bottom-4",
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
             }) }}
@@ -194,6 +194,7 @@
               classes: "govuk-!-margin-bottom-0"
             }) }}
           </div>
+
 
                     {# ── Design exploration ───────────────────────── #}
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
@@ -233,13 +234,14 @@
 
             {{ govukButton({
               text: "View prototype",
-              href: "/v3/certificates-of-compliance/m3/regulator-index",
+              href: "/v3/certificates-of-compliance/allocation/regulator-index",
               classes: "govuk-!-margin-bottom-0",
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
             }) }}
           </div>
 
-          <hr class="govuk-section-break govuk-section-break--m">
+                    <hr class="govuk-section-break govuk-section-break--m ">
+
 
           {{ govukDetails({
             summaryText: "Dashboard overview variants (4)",
@@ -304,6 +306,17 @@
                   <span class="govuk-body-s">Inline radio segments with counts — precursor to minimal filters variant</span>
                 </li>
               </ul>'
+          }) }}
+
+                    {# ── Assessment evidence ─────────────────────── #}
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Assessment evidence</h3>
+          <p class="govuk-body govuk-!-margin-bottom-4">Chronological record of design iterations for GDS service assessment.</p>
+          {{ govukButton({
+            text: "View iteration history",
+            href: "/v3/iterations",
+            classes: "govuk-button--secondary govuk-!-margin-bottom-0"
           }) }}
 
         {% endif %}

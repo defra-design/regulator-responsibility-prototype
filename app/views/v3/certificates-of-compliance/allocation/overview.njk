@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/m3/regulator-index"
+    href: "/" + version + "/certificates-of-compliance/allocation/regulator-index"
   }) }}
 {% endblock %}
 
@@ -19,7 +19,7 @@
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">View certificates and statements of compliance</h1>
 
       {% set currentPage = 'allocations' %}
-      {% include "v3/certificates-of-compliance/m3/includes/m3-sub-nav.njk" %}
+      {% include "v3/certificates-of-compliance/allocation/includes/m3-sub-nav.njk" %}
 
       {% set noMemberError = assignError and 'no-member' in assignError %}
       {% set noSelectionError = assignError and 'no-selection' in assignError %}
@@ -105,7 +105,7 @@
       {% if unallocatedCount > 0 %}
         {{ govukButton({
           text: "Distribute unallocated submissions",
-          href: "/" + version + "/certificates-of-compliance/m3/distribute-settings"
+          href: "/" + version + "/certificates-of-compliance/allocation/distribute-settings"
         }) }}
       {% endif %}
 
@@ -115,7 +115,7 @@
       {% if unallocatedCount > 0 %}
         <h2 class="govuk-heading-m">Unallocated submissions</h2>
 
-        <form action="/{{ version }}/certificates-of-compliance/m3/assign" method="post">
+        <form action="/{{ version }}/certificates-of-compliance/allocation/assign" method="post">
 
           {% set selectItems = [] %}
           {% set selectItems = (selectItems.push({value: "", text: "Select a team member"}), selectItems) %}
@@ -170,7 +170,7 @@
                     </div>
                   </td>
                   <td class="govuk-table__cell">
-                    <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/m3/certificate-details?orgId={{ cert.orgId }}">{{ cert.orgName }}</a>
+                    <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/allocation/certificate-details?orgId={{ cert.orgId }}">{{ cert.orgName }}</a>
                   </td>
                   <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
                   <td class="govuk-table__cell">

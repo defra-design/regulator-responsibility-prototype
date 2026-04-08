@@ -9,7 +9,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/m2/regulator-index"
+    href: "/" + version + "/certificates-of-compliance/notifications/regulator-index"
   }) }}
 {% endblock %}
 
@@ -31,7 +31,7 @@
       {# MoJ sub-navigation                                           #}
       {# ============================================================ #}
       {% set currentPage = 'submissions' %}
-      {% include "v3/certificates-of-compliance/m2/notifications/includes/notification-sub-nav.njk" %}
+      {% include "v3/certificates-of-compliance/notifications/notifications/includes/notification-sub-nav.njk" %}
 
       {# ============================================================ #}
       {# Search                                                        #}
@@ -79,7 +79,7 @@
                 {% for cert in searchResults %}
                   <tr class="govuk-table__row">
                     <td class="govuk-table__cell">
-                      <a href="/{{ version }}/certificates-of-compliance/m2/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                      <a href="/{{ version }}/certificates-of-compliance/notifications/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
                       <br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ cert.orgId }}</span>
                     </td>
                     <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
@@ -101,7 +101,7 @@
         {% endif %}
       </div>
 
-      {% include "v3/certificates-of-compliance/m2/includes/submissions-tabs.njk" %}
+      {% include "v3/certificates-of-compliance/notifications/includes/submissions-tabs.njk" %}
 
     </div>
   </div>

@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/m3/regulator-index"
+    href: "/" + version + "/certificates-of-compliance/allocation/regulator-index"
   }) }}
 {% endblock %}
 
@@ -19,7 +19,7 @@
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">View certificates and statements of compliance</h1>
 
       {% set currentPage = 'submissions' %}
-      {% include "v3/certificates-of-compliance/m3/includes/m3-sub-nav.njk" %}
+      {% include "v3/certificates-of-compliance/allocation/includes/m3-sub-nav.njk" %}
 
       {# ============================================================ #}
       {# Search                                                        #}
@@ -69,7 +69,7 @@
                 {% for cert in searchResults %}
                   <tr class="govuk-table__row">
                     <td class="govuk-table__cell">
-                      <a href="/{{ version }}/certificates-of-compliance/m3/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                      <a href="/{{ version }}/certificates-of-compliance/allocation/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
                     </td>
                     <td class="govuk-table__cell">{{ cert.orgId }}</td>
                     <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
@@ -191,7 +191,7 @@
 
                     {# Organisation cell #}
                     <td class="govuk-table__cell">
-                      <a href="/{{ version }}/certificates-of-compliance/m3/certificate-details?orgId={{ cert.orgId }}&mvp-coc-tab={{ activeTab }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                      <a href="/{{ version }}/certificates-of-compliance/allocation/certificate-details?orgId={{ cert.orgId }}&mvp-coc-tab={{ activeTab }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
                     </td>
 
                     {# Organisation ID cell #}

@@ -1,3 +1,4 @@
+{# Milestone 3: Notifications sent history with Allocations sub-nav #}
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
@@ -7,7 +8,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/mvp/certificates--cards-overview"
+    href: "/" + version + "/certificates-of-compliance/allocation/regulator-index"
   }) }}
 {% endblock %}
 
@@ -26,7 +27,7 @@
       {% endif %}
 
       {% set currentPage = 'notifications' %}
-      {% include "v3/certificates-of-compliance/m2/notifications/includes/notification-sub-nav.njk" %}
+      {% include "v3/certificates-of-compliance/allocation/includes/m3-sub-nav.njk" %}
 
       {% if sendSuccess %}
         {{ govukNotificationBanner({
@@ -39,7 +40,7 @@
 
       {{ govukButton({
         text: "Send a notification",
-        href: "/" + version + "/certificates-of-compliance/m2/notifications/select-scenario",
+        href: "/" + version + "/certificates-of-compliance/allocation/notifications/select-scenario",
         classes: "govuk-!-margin-bottom-8"
       }) }}
 

@@ -102,7 +102,7 @@
 
               {# Organisation cell — with Contacted tag for m2 #}
               <td class="govuk-table__cell">
-                <a href="/{{ version }}/certificates-of-compliance/m2/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                <a href="/{{ version }}/certificates-of-compliance/notifications/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
                 {% if cert.contacted %}
                   {{ govukTag({ text: "Contacted", classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
                 {% endif %}

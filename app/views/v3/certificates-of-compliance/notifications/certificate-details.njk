@@ -1,13 +1,15 @@
+{# Milestone 2: Certificate details with Contacted tag
+   Extends Milestone 1 detail page with contacted producer indicator #}
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  {{ cert.orgName }} – Certificate of compliance – GOV.UK
+  {{ cert.orgName }} – {{ "Certificate" if cert.type != "compliance-scheme" else "Statement" }} of compliance – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: "Back to certificates",
-    href: "/" + version + "/certificates-of-compliance/m3/certificates?mvp-coc-tab=" + (activeTab or "submitted")
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/notifications/certificates--cards-submissions?mvp-coc-tab=" + activeTab
   }) }}
 {% endblock %}
 
@@ -48,6 +50,10 @@
       {# Page heading with caption #}
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ cert.complianceYear }}</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ cert.orgName }}</h1>
+
+      {% if cert.contacted %}
+        {{ govukTag({ text: "Contacted", classes: "govuk-tag--blue govuk-!-margin-bottom-4" }) }}
+      {% endif %}
 
       {# Cancellation reason — prominent position under heading, wrapped in summary card #}
       {% if cert.reviewStatus == 'Cancelled' and cert.cancelReason %}
@@ -126,12 +132,8 @@
         {% endif %}
       {% endset %}
 
-      {# Assigned to value #}
-      {% set assignedToText = cert.allocatedToName if cert.allocatedToName else "Unassigned" %}
-
       {# Summary list rows differ for monitoring vs submitted certs #}
       {% if isMonitoring %}
-        {# Monitoring state: no task status needed, submission status shows not submitted #}
         {% set certRows = [
           { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
           { key: { text: "Submission status" }, value: { html: submissionStatusHtml } },
@@ -140,11 +142,9 @@
           { key: { text: "Company number" }, value: { html: chLinkHtml } },
           { key: { text: "Approved person" }, value: { text: cert.signer.name + ", " + cert.signer.role } },
           { key: { text: "Email address" }, value: { text: cert.contact.email } },
-          { key: { text: "Phone number" }, value: { text: cert.contact.phone } },
-          { key: { text: "Assigned to" }, value: { text: assignedToText } }
+          { key: { text: "Phone number" }, value: { text: cert.contact.phone } }
         ] %}
       {% else %}
-        {# Submitted state: task status only shown for pending (awaiting review) #}
         {% set certRows = [] %}
         {% if cert.reviewStatus == 'Pending' %}
           {% set certRows = (certRows.push({ key: { text: "Task status" }, value: { html: statusTagHtml } }), certRows) %}
@@ -169,8 +169,6 @@
           {% set certRows = (certRows.push({ key: { text: "Actioned by" }, value: { text: cert.reviewedBy } }), certRows) %}
           {% set certRows = (certRows.push({ key: { text: "Action date" }, value: { text: (cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "") } }), certRows) %}
         {% endif %}
-
-        {% set certRows = (certRows.push({ key: { text: "Assigned to" }, value: { text: assignedToText } }), certRows) %}
       {% endif %}
 
       <div class="govuk-grid-row">

@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/m2/notifications/sent-history"
+    href: "/" + version + "/certificates-of-compliance/allocation/notifications"
   }) }}
 {% endblock %}
 
@@ -27,7 +27,7 @@
         }) }}
       {% endif %}
 
-      <form method="post" action="/{{ version }}/certificates-of-compliance/m2/notifications/select-scenario">
+      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/notifications/select-scenario">
 
         {{ govukRadios({
           name: "notification-scenario",
@@ -56,7 +56,7 @@
             },
             {
               value: "near-deadline",
-              text: "Near deadline \u2014 need to purchase PRNs",
+              text: "Near deadline — need to purchase PRNs",
               hint: {
                 text: scenarioCounts['near-deadline'] + " producers"
               }

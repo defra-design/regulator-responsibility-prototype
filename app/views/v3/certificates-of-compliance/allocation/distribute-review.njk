@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/m3/distribute-settings"
+    href: "/" + version + "/certificates-of-compliance/allocation/distribute-settings"
   }) }}
 {% endblock %}
 
@@ -42,7 +42,7 @@
         iconFallbackText: "Warning"
       }) }}
 
-      <form action="/{{ version }}/certificates-of-compliance/m3/distribute-review" method="post">
+      <form action="/{{ version }}/certificates-of-compliance/allocation/distribute-review" method="post">
         {{ govukButton({ text: "Confirm distribution" }) }}
       </form>
 
