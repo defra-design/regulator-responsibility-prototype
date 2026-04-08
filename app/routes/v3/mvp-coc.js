@@ -89,10 +89,24 @@ function enrichCertificates (sessionOverrides) {
       obligationPercent = override.obligationPercent
     }
 
+    // Generate a stable submission time from orgId if not set
+    var submissionTime = cert.submissionTime
+    if (!submissionTime && cert.submissionStatus === 'Submitted') {
+      var hash = 0
+      for (var i = 0; i < cert.orgId.length; i++) {
+        hash = ((hash << 5) - hash) + cert.orgId.charCodeAt(i)
+        hash = hash & hash
+      }
+      var hours = Math.abs(hash % 10) + 8 // 08–17
+      var minutes = Math.abs((hash >> 4) % 60)
+      submissionTime = ('0' + hours).slice(-2) + ':' + ('0' + minutes).slice(-2)
+    }
+
     return Object.assign({}, cert, {
       obligationStatus: obligationStatus,
       obligationPercent: obligationPercent,
-      breakdown: breakdown
+      breakdown: breakdown,
+      submissionTime: submissionTime
     })
   })
 }
@@ -142,7 +156,7 @@ function registerMvpCocRoutes (router) {
              cert.submissionStatus !== 'Late' &&
              cert.reviewStatus === 'Pending'
     }).sort(function (a, b) {
-      return new Date(a.submissionDate) - new Date(b.submissionDate)
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
     })
 
     var compliantData = allCerts.filter(function (cert) {
@@ -426,6 +440,10 @@ function registerMvpCocRoutes (router) {
       return res.redirect('/' + version + '/certificates-of-compliance/mvp/certificates')
     }
 
+    if (req.body['confirm-accept'] !== 'yes') {
+      return res.redirect('/' + version + '/certificates-of-compliance/mvp/certificate-details?orgId=' + orgId)
+    }
+
     var currentUser = req.session.data['currentUser']
 
     if (!req.session.data[SESSION_KEYS.STATUS_OVERRIDES]) {
@@ -703,7 +721,7 @@ function registerMvpCocRoutes (router) {
                cert.submissionStatus !== 'Late' &&
                cert.reviewStatus === 'Pending'
       }).sort(function (a, b) {
-        return new Date(a.submissionDate) - new Date(b.submissionDate)
+        return new Date(b.submissionDate) - new Date(a.submissionDate)
       })
       filename = 'submitted-coc-2026.csv'
       header = 'Organisation name,Organisation ID,Type,Obligation,Submission date'

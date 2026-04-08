@@ -23,9 +23,14 @@
       {% if acceptSuccess %}
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-two-thirds">
+            {% set acceptBannerHtml %}
+              <p class="govuk-body govuk-!-margin-bottom-0">The producer will not notified that the {{ docType }} has been accepted.</p>
+            {% endset %}
             {{ govukNotificationBanner({
-              text: docType + " has been accepted",
-              titleText: "Important"
+              html: acceptBannerHtml,
+              titleText: docType + " accepted",
+              titleHeadingLevel: 3,
+              classes: ""
             }) }}
           </div>
         </div>
@@ -33,12 +38,12 @@
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-two-thirds">
             {% set cancelBannerHtml %}
-              <h3 class="govuk-notification-banner__heading">Submission cancelled</h3>
-              <p class="govuk-body">The organisation has been notified by email with the reason for cancellation. <a href="/{{ version }}/certificates-of-compliance/mvp/email-cancelled?orgId={{ cert.orgId }}" class="govuk-notification-banner__link">View the email</a></p>
+              <p class="govuk-body">The organisation has been notified by email with the reason for cancellation.</p>
             {% endset %}
             {{ govukNotificationBanner({
               html: cancelBannerHtml,
-              titleText: "Important"
+              titleText: docType + " cancelled",
+              classes: "v3-notification-banner--grey"
             }) }}
           </div>
         </div>
@@ -78,7 +83,7 @@
       {# Review status tag — built here for use in merged status list #}
       {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
         {% if cert.reviewStatus == 'Accepted' %}
-          {% set reviewStatusTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}{% endset %}
+          {% set reviewStatusTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--blue" }) }}{% endset %}
         {% elif cert.reviewStatus == 'Cancelled' %}
           {% set reviewStatusTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--grey" }) }}{% endset %}
         {% endif %}
@@ -120,24 +125,21 @@
         {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">View on Companies House<span class="govuk-visually-hidden"> (opens in new tab)</span></a>
       {% endset %}
 
-      {# Submission status tag #}
-      {% set submissionStatusHtml %}
-        {% if isMonitoring %}
-          {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey" }) }}
-        {% else %}
-          {{ govukTag({ text: "Submitted", classes: "govuk-tag--grey" }) }}
-          <span class="govuk-!-margin-left-2">{{ cert.submissionDate | displayDate }}</span>
-        {% endif %}
-      {% endset %}
-
       {# Status summary list — merges review info when accepted/cancelled #}
       {% set statusRows = [] %}
 
       {% set statusRows = (statusRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), statusRows) %}
-      {% set statusRows = (statusRows.push({ key: { text: "Submission status" }, value: { html: submissionStatusHtml } }), statusRows) %}
 
       {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
         {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: reviewStatusTagHtml } }), statusRows) %}
+      {% endif %}
+
+      {% if isMonitoring %}
+        {% set submissionStatusHtml %}{{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey" }) }}{% endset %}
+        {% set statusRows = (statusRows.push({ key: { text: "Submission status" }, value: { html: submissionStatusHtml } }), statusRows) %}
+      {% else %}
+        {% set submittedText = (cert.submissionDate | displayDate) + (" at " + cert.submissionTime if cert.submissionTime else "") %}
+        {% set statusRows = (statusRows.push({ key: { text: "Submitted" }, value: { text: submittedText } }), statusRows) %}
       {% endif %}
 
       {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}

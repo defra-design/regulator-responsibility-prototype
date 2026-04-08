@@ -19,10 +19,29 @@
       <form method="post" action="accept-certificate">
         <input type="hidden" name="orgId" value="{{ orgId }}">
 
-        <h1 class="govuk-heading-l">Are you sure you want to accept this {{ docTypeLower }} for {{ cert.orgName }}?</h1>
+        {{ govukRadios({
+          name: "confirm-accept",
+          fieldset: {
+            legend: {
+              text: "Are you sure you want to accept this " + docTypeLower + " for " + cert.orgName + "?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes"
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
 
         {{ govukButton({
-          text: "Accept " + docTypeLower
+          text: "Continue"
         }) }}
       </form>
     </div>
