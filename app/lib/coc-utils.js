@@ -94,13 +94,19 @@ function getMaterialBreakdown (materials) {
     const m = materials[key]
     const isMet = m.acquiredTonnes >= m.obligationTonnes
 
+    const shortfall = isMet ? 0 : m.obligationTonnes - m.acquiredTonnes
+    // awaitingTonnes: PRNs purchased but not yet accepted by the regulator
+    // Use explicit value from data if present, otherwise derive from shortfall
+    const awaitingTonnes = isMet ? 0 : (m.awaitingTonnes !== undefined ? m.awaitingTonnes : Math.round(shortfall * 0.4))
+
     return {
       materialKey: key,
       materialLabel: m.material,
       obligationTonnes: m.obligationTonnes,
       acquiredTonnes: m.acquiredTonnes,
+      awaitingTonnes: awaitingTonnes,
       status: isMet ? 'met' : 'not-met',
-      shortfall: isMet ? 0 : m.obligationTonnes - m.acquiredTonnes,
+      shortfall: shortfall,
       surplus: isMet ? m.acquiredTonnes - m.obligationTonnes : 0
     }
   })
