@@ -143,8 +143,9 @@
       {% endif %}
 
       {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
-        {% set statusRows = (statusRows.push({ key: { text: "Actioned by" }, value: { text: cert.reviewedBy } }), statusRows) %}
-        {% set statusRows = (statusRows.push({ key: { text: "Action date" }, value: { text: (cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "") } }), statusRows) %}
+        {% set actionVerb = "Accepted" if cert.reviewStatus == 'Accepted' else "Cancelled" %}
+        {% set statusRows = (statusRows.push({ key: { text: actionVerb + " by" }, value: { text: cert.reviewedBy } }), statusRows) %}
+        {% set statusRows = (statusRows.push({ key: { text: actionVerb + " date" }, value: { text: (cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "") } }), statusRows) %}
         {% if cert.reviewStatus == 'Cancelled' and cert.cancelReason %}
           {% set statusRows = (statusRows.push({ key: { text: "Reason for cancellation" }, value: { text: cert.cancelReason } }), statusRows) %}
         {% endif %}
