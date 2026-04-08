@@ -24,8 +24,8 @@
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-two-thirds">
             {{ govukNotificationBanner({
-              type: "success",
-              text: docType + " accepted"
+              text: docType + " has been accepted",
+              titleText: "Important"
             }) }}
           </div>
         </div>
@@ -34,7 +34,7 @@
           <div class="govuk-grid-column-two-thirds">
             {% set cancelBannerHtml %}
               <h3 class="govuk-notification-banner__heading">Submission cancelled</h3>
-              <p class="govuk-body">A cancellation email has been sent to {{ cert.orgName }} with the reason and your note. <a href="/{{ version }}/certificates-of-compliance/mvp/email-cancelled?orgId={{ cert.orgId }}" class="govuk-notification-banner__link">View the email</a></p>
+              <p class="govuk-body">The organisation has been notified by email with the reason for cancellation. <a href="/{{ version }}/certificates-of-compliance/mvp/email-cancelled?orgId={{ cert.orgId }}" class="govuk-notification-banner__link">View the email</a></p>
             {% endset %}
             {{ govukNotificationBanner({
               html: cancelBannerHtml,
