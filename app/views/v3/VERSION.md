@@ -130,3 +130,16 @@ All variants share `buildListPageContext()` — identical data, different presen
 | 2 Apr 2026 | Refactored certificate filtering to compliant/non-compliant categories |
 | 2 Apr 2026 | Added regulator index pages for m2 and m3 milestones |
 | 7 Apr 2026 | Reorganised v3 folder — moved mvp, m2, m3 into certificates-of-compliance/, early variants into exploration/ |
+| 7 Apr 2026 | Ensured phase banner shows on all v3 pages via layout block main override |
+| 7 Apr 2026 | Split org ID into own table column, moved resubmission tag to submitted column |
+| 7 Apr 2026 | Added sortable obligation column on all tabs, sorted not-submitted by highest first |
+| 7 Apr 2026 | Increased pagination from 25 to 50 per page across mvp, m2, m3 |
+| 7 Apr 2026 | Updated compliant/non-compliant tab descriptions |
+| 7 Apr 2026 | Set organisation column to one-quarter width for consistent layout |
+| 7 Apr 2026 | Split status summary into own summary list on certificate details |
+| 7 Apr 2026 | Merged review status into status summary list when accepted/cancelled |
+| 7 Apr 2026 | Redesigned cancel flow — template emails, check your answers page, 3 pre-written reasons |
+| 7 Apr 2026 | Removed free text note, replaced with pre-defined cancellation templates |
+| 7 Apr 2026 | Changed accept banner from success to important style |
+| 8 Apr 2026 | Updated cancel banner to important style with email view link |
+| 8 Apr 2026 | Inline submission date with tag on certificate details |
