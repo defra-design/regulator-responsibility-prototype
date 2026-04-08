@@ -90,27 +90,6 @@
       {% endif %}
 
 
-      {# Previous cancellation reason — shown for resubmissions #}
-      {% if cert.resubmission and cert.previousCancellation and cert.reviewStatus == 'Pending' %}
-        <div class="govuk-grid-row govuk-!-margin-bottom-3">
-          <div class="govuk-grid-column-two-thirds">
-            {{ govukSummaryList({
-              card: {
-                title: {
-                  text: "Reason for last submission cancellation"
-                }
-              },
-              rows: [
-                { key: { text: "Reason" }, value: { text: cert.previousCancellation.reason } },
-                { key: { text: "Note to organisation" }, value: { text: cert.previousCancellation.note or "No note provided" } },
-                { key: { text: "Cancelled by" }, value: { text: cert.previousCancellation.cancelledBy or "Unknown" } },
-                { key: { text: "Date" }, value: { text: cert.previousCancellation.date or "Unknown" } }
-              ]
-            }) }}
-          </div>
-        </div>
-      {% endif %}
-
       {# Build obligation status tag #}
       {% set obligationTagHtml %}
         {% if obligationStatus == 'met' %}
@@ -199,6 +178,10 @@
       <h2 class="govuk-heading-m">Material obligations</h2>
       {% include version + "/certificates-of-compliance/mvp/includes/detail-materials.njk" %}
 
+
+      {# Submission history section #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-7">Submission history</h2>
+      {% include version + "/certificates-of-compliance/mvp/includes/detail-submission-history.njk" %}
 
       {# Prototype helper: persistent link to view the email sent to the organisation #}
       {% if cert.reviewStatus == 'Cancelled' %}
