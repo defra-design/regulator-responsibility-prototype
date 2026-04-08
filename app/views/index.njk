@@ -124,6 +124,21 @@
             </ul>
           </div>
 
+          {# ── Simplified tabs variant ────────────────────── #}
+          <div class="index__card--milestone govuk-!-margin-top-4">
+            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+              Simplified tabs — Pending, Accepted, Not submitted
+            </h3>
+            <p class="govuk-body govuk-!-margin-bottom-4">Three submission-status tabs instead of five compliance-based tabs. Cancelled submissions no longer have a tab — cancellation history lives on the certificate details page.</p>
+
+            {{ govukButton({
+              text: "View prototype",
+              href: "/v3/certificates-of-compliance/mvp/certificates--simplified-tabs?mvp-coc-tab=pending",
+              classes: "govuk-!-margin-bottom-0",
+              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
+            }) }}
+          </div>
+
                     {# ── Iteration 2 ─────────────────────────────── #}
           <div class="index__card--milestone govuk-!-margin-top-4">
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">

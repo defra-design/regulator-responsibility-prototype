@@ -207,19 +207,13 @@ function registerMvpCocRoutes (router) {
       var statusLabel, statusClass
       if (cert.reviewStatus === 'Cancelled') {
         statusLabel = 'Cancelled'
-        statusClass = 'govuk-tag--red'
-      } else if (cert.reviewStatus === 'Accepted' && cert.obligationStatus === 'met') {
-        statusLabel = 'Compliant'
-        statusClass = 'govuk-tag--green'
+        statusClass = 'govuk-tag--grey'
       } else if (cert.reviewStatus === 'Accepted') {
-        statusLabel = 'Non-compliant'
-        statusClass = 'govuk-tag--red'
-      } else if (cert.submissionStatus === 'Not submitted') {
+        statusLabel = 'Accepted'
+        statusClass = 'govuk-tag--blue'
+      } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
         statusLabel = 'Not submitted'
         statusClass = 'govuk-tag--grey'
-      } else if (cert.submissionStatus === 'Late') {
-        statusLabel = 'Late'
-        statusClass = 'govuk-tag--orange'
       } else {
         statusLabel = 'Submitted'
         statusClass = 'govuk-tag--blue'
@@ -269,6 +263,100 @@ function registerMvpCocRoutes (router) {
   router.get('/certificates-of-compliance/mvp/certificates', function (req, res) {
     var data = getCertificatesRenderData(req)
     res.render(version + '/certificates-of-compliance/mvp/certificates', data)
+  })
+
+  // ------------------------------------------
+  // GET /mvp/certificates--simplified-tabs — Simplified 3-tab variant
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/mvp/certificates--simplified-tabs', function (req, res) {
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var searchTerm = (req.query['mvp-coc-search'] || req.session.data[SESSION_KEYS.SEARCH] || '').trim()
+    if (req.query['mvp-coc-search'] !== undefined) {
+      req.session.data[SESSION_KEYS.SEARCH] = searchTerm
+    }
+    if (searchTerm === '') {
+      delete req.session.data[SESSION_KEYS.SEARCH]
+    }
+    var searchResults = searchTerm ? filterBySearch(allCerts, searchTerm) : []
+
+    var pendingData = allCerts.filter(function (cert) {
+      return cert.submissionStatus !== 'Not submitted' &&
+             cert.submissionStatus !== 'Late' &&
+             cert.reviewStatus === 'Pending'
+    }).sort(function (a, b) {
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
+    })
+
+    var acceptedData = allCerts.filter(function (cert) {
+      return cert.reviewStatus === 'Accepted'
+    }).sort(function (a, b) {
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
+    })
+
+    var notSubmittedData = allCerts.filter(function (cert) {
+      return cert.submissionStatus === 'Not submitted' ||
+             cert.submissionStatus === 'Late' ||
+             cert.reviewStatus === 'Cancelled'
+    }).sort(function (a, b) {
+      return (b.obligationPercent || 0) - (a.obligationPercent || 0)
+    })
+
+    var activeTab = req.query['mvp-coc-tab'] || req.session.data[SESSION_KEYS.TAB] || 'pending'
+    req.session.data[SESSION_KEYS.TAB] = activeTab
+
+    var tabData
+    if (activeTab === 'accepted') {
+      tabData = acceptedData
+    } else if (activeTab === 'not-submitted') {
+      tabData = notSubmittedData
+    } else {
+      tabData = pendingData
+      activeTab = 'pending'
+    }
+
+    // Enrich search results
+    searchResults = searchResults.map(function (cert) {
+      var statusLabel, statusClass
+      if (cert.reviewStatus === 'Accepted') {
+        statusLabel = 'Accepted'
+        statusClass = 'govuk-tag--blue'
+      } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late' || cert.reviewStatus === 'Cancelled') {
+        statusLabel = 'Not submitted'
+        statusClass = 'govuk-tag--grey'
+      } else {
+        statusLabel = 'Pending'
+        statusClass = 'govuk-tag--blue'
+      }
+      return Object.assign({}, cert, {
+        displayStatus: statusLabel,
+        displayStatusClass: statusClass
+      })
+    })
+
+    var perPage = 50
+    var currentPage = parseInt(req.query.page, 10) || 1
+    var totalItems = tabData.length
+    var totalPages = Math.ceil(totalItems / perPage)
+    if (currentPage > totalPages) currentPage = totalPages
+    if (currentPage < 1) currentPage = 1
+    var paginatedData = tabData.slice((currentPage - 1) * perPage, currentPage * perPage)
+    delete req.session.data['page']
+
+    res.render(version + '/certificates-of-compliance/mvp/certificates--simplified-tabs', {
+      tabData: paginatedData,
+      activeTab: activeTab,
+      pendingCount: pendingData.length,
+      acceptedCount: acceptedData.length,
+      notSubmittedCount: notSubmittedData.length,
+      totalOrgs: pendingData.length + acceptedData.length + notSubmittedData.length,
+      totalItems: totalItems,
+      searchTerm: searchTerm,
+      searchResults: searchResults,
+      deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
+      version: version,
+      pageNumber: currentPage,
+      totalPages: totalPages
+    })
   })
 
   // ------------------------------------------

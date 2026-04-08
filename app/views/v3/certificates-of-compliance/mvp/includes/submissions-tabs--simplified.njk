@@ -1,0 +1,177 @@
+{# Variant: simplified-tabs
+   Rationale: Simplified tabs using submission status (Pending, Accepted, Not submitted) instead of compliance status. Cancelled submissions no longer have a tab — cancellation history lives on the certificate details page.
+   Trade-offs: Simpler mental model for regulators; loses at-a-glance compliant/non-compliant split and cancelled view #}
+
+{# ============================================================ #}
+{# Submissions tabs — simplified variant                         #}
+{# Expects: activeTab, pendingCount, acceptedCount,              #}
+{#          notSubmittedCount, totalItems, tabData,               #}
+{#          searchTerm, version, pageNumber, totalPages           #}
+{# ============================================================ #}
+<div class="govuk-tabs">
+
+  <h2 class="govuk-tabs__title">Contents</h2>
+
+  <ul class="govuk-tabs__list">
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'pending' }}">
+      <a class="govuk-tabs__tab" href="?mvp-coc-tab=pending" id="tab-pending">
+        Pending
+        <span class="moj-notification-badge">{{ pendingCount }}</span>
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'accepted' }}">
+      <a class="govuk-tabs__tab" href="?mvp-coc-tab=accepted" id="tab-accepted">
+        Accepted
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'not-submitted' }}">
+      <a class="govuk-tabs__tab" href="?mvp-coc-tab=not-submitted" id="tab-not-submitted">
+        Not submitted
+      </a>
+    </li>
+  </ul>
+
+  {# ============================================================ #}
+  {# Tab panel                                                     #}
+  {# ============================================================ #}
+  <div class="govuk-tabs__panel" id="{{ activeTab }}">
+
+    {# Tab summary #}
+    {% if activeTab == 'pending' %}
+      <p class="govuk-body-l govuk-!-margin-bottom-4">
+        <strong>{{ totalItems }}</strong> submission{{ "s" if totalItems != 1 }} to review
+      </p>
+    {% elif activeTab == 'accepted' %}
+      <p class="govuk-body-l govuk-!-margin-bottom-4">
+        <strong>{{ totalItems }}</strong> submission{{ "s" if totalItems != 1 }} accepted
+      </p>
+    {% elif activeTab == 'not-submitted' %}
+      <p class="govuk-body-l govuk-!-margin-bottom-4">
+        <strong>{{ totalItems }}</strong> organisation{{ "s" if totalItems != 1 }} have not yet submitted
+      </p>
+    {% endif %}
+
+    {% if tabData and tabData.length > 0 %}
+      {{ govukButton({
+        text: "Download list (CSV)",
+        classes: "govuk-button--secondary govuk-!-margin-bottom-4",
+        href: "/" + version + "/certificates-of-compliance/mvp/export-list?tab=" + activeTab + ("&search=" + searchTerm if searchTerm)
+      }) }}
+    {% endif %}
+
+    {% if tabData and tabData.length > 0 %}
+
+      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table">
+        <caption class="govuk-table__caption govuk-visually-hidden">
+          {% if activeTab == 'pending' %}Pending submissions
+          {% elif activeTab == 'accepted' %}Accepted submissions
+          {% elif activeTab == 'not-submitted' %}Organisations to monitor
+          {% endif %}
+        </caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col">Organisation name</th>
+            <th class="govuk-table__header" scope="col">Organisation ID</th>
+            <th class="govuk-table__header" scope="col">Type</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Obligation</th>
+            {% if activeTab != 'not-submitted' %}
+              <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date submitted</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for cert in tabData %}
+            <tr class="govuk-table__row">
+
+              {# Organisation cell #}
+              <td class="govuk-table__cell">
+                <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+              </td>
+
+              {# Organisation ID cell #}
+              <td class="govuk-table__cell">{{ cert.orgId }}</td>
+
+              {# Type cell #}
+              <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
+
+              {# Obligation cell #}
+              <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">
+                {% if activeTab == 'not-submitted' %}
+                  {% if cert.obligationPercent == 100 %}
+                    {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% elif cert.obligationPercent >= 75 %}
+                    {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--yellow govuk-!-font-size-16" }) }}
+                  {% elif cert.obligationPercent >= 1 %}
+                    {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--orange govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                {% else %}
+                  {% if cert.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                {% endif %}
+              </td>
+
+              {% if activeTab != 'not-submitted' %}
+                {# Submission date cell #}
+                <td class="govuk-table__cell">
+                  {{ cert.submissionDate | displayDate or '—' }}
+                  {% set hasCancelHistory = false %}
+                  {% if cert.submissionHistory %}
+                    {% for entry in cert.submissionHistory %}
+                      {% if entry.action == 'Cancelled' %}
+                        {% set hasCancelHistory = true %}
+                      {% endif %}
+                    {% endfor %}
+                  {% endif %}
+                  {% if (cert.resubmission or hasCancelHistory) and cert.reviewStatus == 'Pending' %}
+                    <br>{{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-14 govuk-!-margin-top-1" }) }}
+                  {% endif %}
+                </td>
+              {% endif %}
+
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      {# Pagination #}
+      {% if totalPages > 1 %}
+        {% set paginationItems = [] %}
+        {% for i in range(1, totalPages + 1) %}
+          {% set paginationItems = (paginationItems.push({
+            number: i,
+            href: "?mvp-coc-tab=" + activeTab + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + i,
+            current: true if i == pageNumber
+          }), paginationItems) %}
+        {% endfor %}
+
+        {{ govukPagination({
+          previous: { href: "?mvp-coc-tab=" + activeTab + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + (pageNumber - 1) } if pageNumber > 1,
+          next: { href: "?mvp-coc-tab=" + activeTab + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + (pageNumber + 1) } if pageNumber < totalPages,
+          items: paginationItems
+        }) }}
+      {% endif %}
+
+    {% else %}
+
+      {# Empty states #}
+      <p class="govuk-body">
+        {% if searchTerm %}
+          No certificates or statements match your search.
+        {% elif activeTab == 'pending' %}
+          No submissions to review.
+        {% elif activeTab == 'accepted' %}
+          No accepted submissions.
+        {% elif activeTab == 'not-submitted' %}
+          No organisations to monitor.
+        {% endif %}
+      </p>
+
+    {% endif %}
+
+  </div>
+</div>
