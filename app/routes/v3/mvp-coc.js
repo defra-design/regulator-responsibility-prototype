@@ -71,6 +71,10 @@ function enrichCertificates (sessionOverrides) {
       if (override.submissionDate) {
         merged.submissionDate = override.submissionDate
       }
+      // Merge session history entries with static JSON history
+      if (override.historyEntries && override.historyEntries.length > 0) {
+        merged.submissionHistory = (c.submissionHistory || []).concat(override.historyEntries)
+      }
       return merged
     }
     return c
@@ -452,12 +456,26 @@ function registerMvpCocRoutes (router) {
 
     var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId]
 
+    var now = new Date()
+    var actionDateDisplay = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+    var actionTimeDisplay = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+    var userName = (currentUser && currentUser.name) || 'Current user'
+
+    var existingHistory = (existingOverride && existingOverride.historyEntries) || []
+    existingHistory = existingHistory.concat([{
+      action: 'Accepted',
+      date: actionDateDisplay,
+      time: actionTimeDisplay,
+      by: userName
+    }])
+
     req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
       reviewStatus: 'Accepted',
-      reviewedBy: (currentUser && currentUser.name) || 'Current user',
-      actionDate: new Date().toISOString(),
-      actionTime: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
-      resubmission: (existingOverride && existingOverride.resubmission) || false
+      reviewedBy: userName,
+      actionDate: now.toISOString(),
+      actionTime: actionTimeDisplay,
+      resubmission: (existingOverride && existingOverride.resubmission) || false,
+      historyEntries: existingHistory
     }
 
     req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
@@ -548,13 +566,29 @@ function registerMvpCocRoutes (router) {
       req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = {}
     }
 
+    var now = new Date()
+    var actionDateDisplay = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+    var actionTimeDisplay = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+    var userName = (currentUser && currentUser.name) || 'Current user'
+
+    var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId]
+    var existingHistory = (existingOverride && existingOverride.historyEntries) || []
+    existingHistory = existingHistory.concat([{
+      action: 'Cancelled',
+      date: actionDateDisplay,
+      time: actionTimeDisplay,
+      by: userName,
+      reason: template.label
+    }])
+
     req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
       reviewStatus: 'Cancelled',
-      reviewedBy: (currentUser && currentUser.name) || 'Current user',
-      actionDate: new Date().toISOString(),
-      actionTime: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+      reviewedBy: userName,
+      actionDate: now.toISOString(),
+      actionTime: actionTimeDisplay,
       cancelReason: template.label,
-      cancelNote: template.note
+      cancelNote: template.note,
+      historyEntries: existingHistory
     }
 
     delete req.session.data['mvp-cancel-reason']
