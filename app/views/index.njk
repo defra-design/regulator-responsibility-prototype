@@ -80,6 +80,46 @@
               classes: "govuk-!-margin-bottom-4"
             }) }}
 
+            {{ govukDetails({
+              summaryText: "Submission history",
+              html: '
+              <p class="govuk-body">Timeline showing submission, cancellation, and resubmission events on the certificate details page.</p>
+              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                <li>
+                  <a href="/v3/certificates-of-compliance/mvp/certificate-details?orgId=100196" class="govuk-link">Delamere Dairy Ltd</a><br>
+                  <span class="govuk-body-s">Single submission, no previous history</span>
+                </li>
+                <li>
+                  <a href="/v3/certificates-of-compliance/mvp/certificate-details?orgId=100172" class="govuk-link">Custompac Limited</a><br>
+                  <span class="govuk-body-s">Cancelled once, resubmitted</span>
+                </li>
+                <li>
+                  <a href="/v3/certificates-of-compliance/mvp/certificate-details?orgId=100221" class="govuk-link">DN Automotive VMS Ltd</a><br>
+                  <span class="govuk-body-s">Cancelled once, resubmitted</span>
+                </li>
+                <li>
+                  <a href="/v3/certificates-of-compliance/mvp/certificate-details?orgId=100105" class="govuk-link">Aston &amp; Fincher Limited</a><br>
+                  <span class="govuk-body-s">Cancelled twice, resubmitted twice</span>
+                </li>
+                <li>
+                  <a href="/v3/certificates-of-compliance/mvp/certificate-details?orgId=100167" class="govuk-link">HERO UK FOODS LIMITED</a><br>
+                  <span class="govuk-body-s">Full lifecycle — cancelled, resubmitted, accepted, then cancelled again (not submitted)</span>
+                </li>
+                <li>
+                  <a href="/v3/certificates-of-compliance/mvp/certificate-details?orgId=116454" class="govuk-link">Brokk UK Limited</a><br>
+                  <span class="govuk-body-s">No submission history recorded</span>
+                </li>
+              </ul>'
+            }) }}
+
+            {{ govukDetails({
+              summaryText: "Simplified tabs",
+              html: '
+              <p class="govuk-body">Three submission-status tabs (Pending, Accepted, Not submitted) instead of five compliance-based tabs. Cancelled submissions no longer have a tab — cancellation history lives on the certificate details page.</p>
+              <p class="govuk-!-margin-bottom-0"><a href="/v3/certificates-of-compliance/mvp/certificates--simplified-tabs?mvp-coc-tab=pending" class="govuk-link">View simplified tabs prototype</a></p>',
+              classes: "govuk-!-margin-bottom-0"
+            }) }}
+
           </div>
 
           {# ── Design exploration ───────────────────────── #}
@@ -89,57 +129,7 @@
           <p class="govuk-body-s govuk-!-margin-bottom-4">Possible candidates for next iterations. Still work in progress.</p>
 
 
-          {# ── Submission history ────────────────────────── #}
-          <div class="index__card--milestone govuk-!-margin-top-4">
-            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              Submission history
-            </h3>
-            <p class="govuk-body govuk-!-margin-bottom-4">Examples showing the submission history timeline for different producer scenarios.</p>
-
-            <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-              <li>
-                <a href="/v3/certificates-of-compliance/mvp/certificate-details?orgId=100196" class="govuk-link">Delamere Dairy Ltd</a><br>
-                <span class="govuk-body-s">Single submission, no previous history</span>
-              </li>
-              <li>
-                <a href="/v3/certificates-of-compliance/mvp/certificate-details?orgId=100172" class="govuk-link">Custompac Limited</a><br>
-                <span class="govuk-body-s">Cancelled once, resubmitted</span>
-              </li>
-              <li>
-                <a href="/v3/certificates-of-compliance/mvp/certificate-details?orgId=100221" class="govuk-link">DN Automotive VMS Ltd</a><br>
-                <span class="govuk-body-s">Cancelled once, resubmitted</span>
-              </li>
-              <li>
-                <a href="/v3/certificates-of-compliance/mvp/certificate-details?orgId=100105" class="govuk-link">Aston & Fincher Limited</a><br>
-                <span class="govuk-body-s">Cancelled twice, resubmitted twice</span>
-              </li>
-              <li>
-                <a href="/v3/certificates-of-compliance/mvp/certificate-details?orgId=100167" class="govuk-link">HERO UK FOODS LIMITED</a><br>
-                <span class="govuk-body-s">Full lifecycle — cancelled, resubmitted, accepted, then cancelled again (not submitted)</span>
-              </li>
-              <li>
-                <a href="/v3/certificates-of-compliance/mvp/certificate-details?orgId=116454" class="govuk-link">Brokk UK Limited</a><br>
-                <span class="govuk-body-s">No submission history recorded</span>
-              </li>
-            </ul>
-          </div>
-
-          {# ── Simplified tabs variant ────────────────────── #}
-          <div class="index__card--milestone govuk-!-margin-top-4">
-            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              Simplified tabs — Pending, Accepted, Not submitted
-            </h3>
-            <p class="govuk-body govuk-!-margin-bottom-4">Three submission-status tabs instead of five compliance-based tabs. Cancelled submissions no longer have a tab — cancellation history lives on the certificate details page.</p>
-
-            {{ govukButton({
-              text: "View prototype",
-              href: "/v3/certificates-of-compliance/mvp/certificates--simplified-tabs?mvp-coc-tab=pending",
-              classes: "govuk-!-margin-bottom-0",
-              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
-            }) }}
-          </div>
-
-                    {# ── Iteration 2 ─────────────────────────────── #}
+          {# ── Iteration 2 ─────────────────────────────── #}
           <div class="index__card--milestone govuk-!-margin-top-4">
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
               Iteration 2 — Dashboard overview
