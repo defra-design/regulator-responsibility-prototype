@@ -258,17 +258,9 @@ function registerMvpCocRoutes (router) {
   }
 
   // ------------------------------------------
-  // GET /mvp/certificates — List page
+  // Shared helper for simplified 3-tab data
   // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/certificates', function (req, res) {
-    var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/mvp/certificates', data)
-  })
-
-  // ------------------------------------------
-  // GET /mvp/certificates--simplified-tabs — Simplified 3-tab variant
-  // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/certificates--simplified-tabs', function (req, res) {
+  function getSimplifiedTabsData(req) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var searchTerm = (req.query['mvp-coc-search'] || req.session.data[SESSION_KEYS.SEARCH] || '').trim()
     if (req.query['mvp-coc-search'] !== undefined) {
@@ -314,7 +306,6 @@ function registerMvpCocRoutes (router) {
       activeTab = 'pending'
     }
 
-    // Enrich search results
     searchResults = searchResults.map(function (cert) {
       var statusLabel, statusClass
       if (cert.reviewStatus === 'Accepted') {
@@ -342,7 +333,7 @@ function registerMvpCocRoutes (router) {
     var paginatedData = tabData.slice((currentPage - 1) * perPage, currentPage * perPage)
     delete req.session.data['page']
 
-    res.render(version + '/certificates-of-compliance/mvp/certificates--simplified-tabs', {
+    return {
       tabData: paginatedData,
       activeTab: activeTab,
       pendingCount: pendingData.length,
@@ -356,7 +347,31 @@ function registerMvpCocRoutes (router) {
       version: version,
       pageNumber: currentPage,
       totalPages: totalPages
-    })
+    }
+  }
+
+  // ------------------------------------------
+  // GET /mvp/certificates — List page (simplified 3-tab)
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/mvp/certificates', function (req, res) {
+    var data = getSimplifiedTabsData(req)
+    res.render(version + '/certificates-of-compliance/mvp/certificates', data)
+  })
+
+  // ------------------------------------------
+  // GET /mvp/certificates--simplified-tabs — Legacy URL redirect
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/mvp/certificates--simplified-tabs', function (req, res) {
+    var data = getSimplifiedTabsData(req)
+    res.render(version + '/certificates-of-compliance/mvp/certificates', data)
+  })
+
+  // ------------------------------------------
+  // GET /mvp/certificates--five-tabs — 5-tab variant
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/mvp/certificates--five-tabs', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/certificates-of-compliance/mvp/certificates--five-tabs', data)
   })
 
   // ------------------------------------------
