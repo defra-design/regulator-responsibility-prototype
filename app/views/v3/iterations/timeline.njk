@@ -1,0 +1,57 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Design iteration history – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">Design iteration history</h1>
+
+      {{ govukInsetText({
+        text: "This page documents how designs have evolved over time. Each entry is a static snapshot of the prototype at that point, preserved as evidence for GDS service assessment."
+      }) }}
+
+      {% if iterations and iterations.length > 0 %}
+
+        <div class="moj-timeline">
+          {% for iteration in iterations %}
+            <div class="moj-timeline__item">
+              <div class="moj-timeline__header">
+                <h2 class="moj-timeline__title">{{ iteration.title }}</h2>
+              </div>
+              <p class="moj-timeline__date">
+                <time datetime="{{ iteration.id.split('--')[0] }}">{{ iteration.date }}</time>
+              </p>
+              <div class="moj-timeline__description">
+                <p class="govuk-body">{{ iteration.description }}</p>
+                {% if iteration.pages and iteration.pages.length > 0 %}
+                  <ul class="govuk-list govuk-list--spaced">
+                    {% for page in iteration.pages %}
+                      <li>
+                        <a href="/{{ version }}/iterations/{{ iteration.id }}/{{ page.file | replace('.html', '') }}" class="govuk-link">{{ page.label }}</a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+      {% else %}
+        <p class="govuk-body">No iterations documented yet.</p>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}
