@@ -129,6 +129,37 @@
           <p class="govuk-body-s govuk-!-margin-bottom-4">Possible candidates for next iterations. Still work in progress.</p>
 
 
+          {# ── Historical compliance ──────────────────────── #}
+          <div class="index__card--milestone govuk-!-margin-top-4">
+            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+              View historical compliance years
+            </h3>
+            <p class="govuk-body govuk-!-margin-bottom-4">Search for a producer by name or ID to view their compliance history across the past 7 years. The start of a single organisation view, aggregating CoC data with basic company information.</p>
+
+            {{ govukButton({
+              text: "View prototype",
+              href: "/v3/certificates-of-compliance/mvp/organisation-view",
+              classes: "govuk-!-margin-bottom-4",
+              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
+            }) }}
+
+            {{ govukDetails({
+              summaryText: "Design variants (2)",
+              html: '
+              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                <li>
+                  <a href="/v3/certificates-of-compliance/mvp/organisation-view" class="govuk-link">A. Search by producer (recommended)</a><br>
+                  <span class="govuk-body-s">Search for an individual producer and view their 7-year compliance history</span>
+                </li>
+                <li>
+                  <a href="/v3/certificates-of-compliance/mvp/organisation-view--scheme" class="govuk-link">B. Search by compliance scheme</a><br>
+                  <span class="govuk-body-s">Search by scheme to view compliance across all producers in that scheme</span>
+                </li>
+              </ul>',
+              classes: "govuk-!-margin-bottom-0"
+            }) }}
+          </div>
+
           {# ── Iteration 2 ─────────────────────────────── #}
           <div class="index__card--milestone govuk-!-margin-top-4">
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
