@@ -549,6 +549,115 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
+  // GET /mvp/certificates--sub-nav — MoJ sub-nav variant with compliant/non-compliant tabs
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/mvp/certificates--sub-nav', function (req, res) {
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var searchTerm = (req.query['mvp-coc-search'] || req.session.data[SESSION_KEYS.SEARCH] || '').trim()
+    if (req.query['mvp-coc-search'] !== undefined) {
+      req.session.data[SESSION_KEYS.SEARCH] = searchTerm
+    }
+    if (searchTerm === '') {
+      delete req.session.data[SESSION_KEYS.SEARCH]
+    }
+    var searchResults = searchTerm ? filterBySearch(allCerts, searchTerm) : []
+
+    var pendingData = allCerts.filter(function (cert) {
+      return cert.submissionStatus !== 'Not submitted' &&
+             cert.submissionStatus !== 'Late' &&
+             cert.reviewStatus === 'Pending'
+    }).sort(function (a, b) {
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
+    })
+
+    var acceptedCompliantData = allCerts.filter(function (cert) {
+      return cert.reviewStatus === 'Accepted' && cert.obligationStatus === 'met'
+    }).sort(function (a, b) {
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
+    })
+
+    var acceptedNonCompliantData = allCerts.filter(function (cert) {
+      return cert.reviewStatus === 'Accepted' && cert.obligationStatus !== 'met'
+    }).sort(function (a, b) {
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
+    })
+
+    var notSubmittedData = allCerts.filter(function (cert) {
+      return cert.submissionStatus === 'Not submitted' ||
+             cert.submissionStatus === 'Late' ||
+             cert.reviewStatus === 'Cancelled'
+    }).sort(function (a, b) {
+      return (b.obligationPercent || 0) - (a.obligationPercent || 0)
+    })
+
+    var activeSection = req.query['section'] || 'pending'
+    var activeAcceptedTab = req.query['accepted-tab'] || 'compliant'
+
+    var tabData
+    var totalItems
+    if (activeSection === 'accepted') {
+      if (activeAcceptedTab === 'non-compliant') {
+        tabData = acceptedNonCompliantData
+      } else {
+        tabData = acceptedCompliantData
+        activeAcceptedTab = 'compliant'
+      }
+      totalItems = tabData.length
+    } else if (activeSection === 'not-submitted') {
+      tabData = notSubmittedData
+      totalItems = notSubmittedData.length
+    } else {
+      tabData = pendingData
+      activeSection = 'pending'
+      totalItems = pendingData.length
+    }
+
+    searchResults = searchResults.map(function (cert) {
+      var statusLabel, statusClass
+      if (cert.reviewStatus === 'Accepted') {
+        statusLabel = 'Accepted'
+        statusClass = 'govuk-tag--blue'
+      } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late' || cert.reviewStatus === 'Cancelled') {
+        statusLabel = 'Not submitted'
+        statusClass = 'govuk-tag--grey'
+      } else {
+        statusLabel = 'Pending'
+        statusClass = 'govuk-tag--blue'
+      }
+      return Object.assign({}, cert, {
+        displayStatus: statusLabel,
+        displayStatusClass: statusClass
+      })
+    })
+
+    var perPage = 50
+    var currentPage = parseInt(req.query.page, 10) || 1
+    var totalPages = Math.ceil(totalItems / perPage)
+    if (currentPage > totalPages) currentPage = totalPages
+    if (currentPage < 1) currentPage = 1
+    var paginatedData = tabData.slice((currentPage - 1) * perPage, currentPage * perPage)
+    delete req.session.data['page']
+
+    res.render(version + '/certificates-of-compliance/mvp/certificates--sub-nav', {
+      tabData: paginatedData,
+      activeSection: activeSection,
+      activeAcceptedTab: activeAcceptedTab,
+      pendingCount: pendingData.length,
+      acceptedCount: acceptedCompliantData.length + acceptedNonCompliantData.length,
+      compliantCount: acceptedCompliantData.length,
+      nonCompliantCount: acceptedNonCompliantData.length,
+      notSubmittedCount: notSubmittedData.length,
+      totalItems: totalItems,
+      searchTerm: searchTerm,
+      searchResults: searchResults,
+      deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
+      version: version,
+      pageNumber: currentPage,
+      totalPages: totalPages
+    })
+  })
+
+  // ------------------------------------------
   // GET /mvp/certificates--five-tabs — 5-tab variant
   // ------------------------------------------
   router.get('/certificates-of-compliance/mvp/certificates--five-tabs', function (req, res) {
