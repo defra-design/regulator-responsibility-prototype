@@ -124,9 +124,10 @@ None
 | 260324-ntq | Post-deadline time machine toggle — deadline banner, conditional actions, CSV export | 2026-03-24 | ce84ad9 | [260324-ntq-post-deadline-time-machine-toggle-past-3](./quick/260324-ntq-post-deadline-time-machine-toggle-past-3/) |
 | 260324-v0x | Move ~277 not-submitted certs to awaiting review on advance-deadline | 2026-03-24 | 808d223 | [260324-v0x-move-most-not-submitted-items-to-awaitin](./quick/260324-v0x-move-most-not-submitted-items-to-awaitin/) |
 | 260402-tmc | Build 3 copy/download variants for submissions table — per-row copy, multi-select CSV, multi-select clipboard | 2026-04-02 | 20f1310 | [260402-tmc-build-3-copy-download-variants-for-submi](./quick/260402-tmc-build-3-copy-download-variants-for-submi/) |
+| 260409-f0a | Add producer organisation view interstitial with search, details, and 7-year compliance history | 2026-04-09 | 80a3a2f | [260409-f0a-add-producer-organisation-view-interstit](./quick/260409-f0a-add-producer-organisation-view-interstit/) |
 
 ## Session Continuity
 
-Last session: 2026-04-02T20:32:00Z
-Stopped at: Completed quick task 260402-tmc
+Last session: 2026-04-09T09:58:00Z
+Stopped at: Completed quick task 260409-f0a
 Resume file: None
