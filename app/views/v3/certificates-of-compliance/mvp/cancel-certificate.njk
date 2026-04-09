@@ -16,8 +16,6 @@
   {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Cancel submission for {{ cert.orgName }}</h1>
-
       <form method="post" action="cancel-certificate">
         <input type="hidden" name="orgId" value="{{ orgId }}">
 
@@ -25,8 +23,9 @@
           name: "cancel-reason",
           fieldset: {
             legend: {
-              text: "Why are you cancelling this " + docTypeLower + "?",
-              classes: "govuk-fieldset__legend--m"
+              text: "Why are you cancelling this " + docTypeLower + " for " + cert.orgName + "?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
