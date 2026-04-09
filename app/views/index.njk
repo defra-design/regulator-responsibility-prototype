@@ -117,11 +117,11 @@
               html: '
               <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
                 <li>
-                  <a href="/v3/certificates-of-compliance/mvp/certificates--five-tabs?mvp-coc-tab=submitted" class="govuk-link">A. Five compliance-based tabs</a><br>
+                  <a href="/v3/certificates-of-compliance/dashboard/certificates--five-tabs?mvp-coc-tab=submitted" class="govuk-link">A. Five compliance-based tabs</a><br>
                   <span class="govuk-body-s">Tabs split by review outcome (Submitted, Compliant, Non-compliant, Cancelled, Not submitted)</span>
                 </li>
                 <li>
-                  <a href="/v3/certificates-of-compliance/mvp/certificates--sub-nav?section=pending" class="govuk-link">B. MoJ sub-navigation with compliance tabs</a><br>
+                  <a href="/v3/certificates-of-compliance/dashboard/certificates--sub-nav?section=pending" class="govuk-link">B. MoJ sub-navigation with compliance tabs</a><br>
                   <span class="govuk-body-s">Sub-nav for sections (Pending, Accepted, Not submitted). Within Accepted, GDS tabs split Compliant and Non-compliant</span>
                 </li>
               </ul>',
@@ -146,22 +146,18 @@
 
             {{ govukButton({
               text: "View prototype",
-              href: "/v3/certificates-of-compliance/mvp/regulator-index--historical",
+              href: "/v3/certificates-of-compliance/historical-certificates/regulator-index--historical",
               classes: "govuk-!-margin-bottom-4",
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
             }) }}
 
             {{ govukDetails({
-              summaryText: "Design variants (2)",
+              summaryText: "Design variants (1)",
               html: '
               <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
                 <li>
-                  <a href="/v3/certificates-of-compliance/mvp/organisation-view" class="govuk-link">A. Search by producer (recommended)</a><br>
+                  <a href="/v3/certificates-of-compliance/historical-certificates/organisation-view" class="govuk-link">Search by producer</a><br>
                   <span class="govuk-body-s">Search for an individual producer and view their 7-year compliance history</span>
-                </li>
-                <li>
-                  <a href="/v3/certificates-of-compliance/mvp/organisation-view--scheme" class="govuk-link">B. Search by compliance scheme</a><br>
-                  <span class="govuk-body-s">Search by scheme to view compliance across all producers in that scheme</span>
                 </li>
               </ul>',
               classes: "govuk-!-margin-bottom-0"
@@ -177,9 +173,33 @@
 
             {{ govukButton({
               text: "View prototype",
-              href: "/v3/certificates-of-compliance/mvp/regulator-index--dashboard",
-              classes: "govuk-!-margin-bottom-0",
+              href: "/v3/certificates-of-compliance/dashboard/regulator-index--dashboard",
+              classes: "govuk-!-margin-bottom-4",
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
+            }) }}
+
+            {{ govukDetails({
+              summaryText: "Dashboard overview variants (4)",
+              html: '<p class="govuk-body-s govuk-!-margin-bottom-2">Four approaches to showing submission progress. All variants use MoJ sub-navigation to separate the overview from the full data table.</p>
+              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                <li>
+                  <a href="/v3/certificates-of-compliance/dashboard/certificates--charts-overview" class="govuk-link">A. Half-doughnut charts</a><br>
+                  <span class="govuk-body-s">Semicircular progress arcs in a 2x2 grid</span>
+                </li>
+                <li>
+                  <a href="/v3/certificates-of-compliance/dashboard/certificates--stats-overview" class="govuk-link">B. Big number stats</a><br>
+                  <span class="govuk-body-s">Large typographic numbers with coloured header bands</span>
+                </li>
+                <li>
+                  <a href="/v3/certificates-of-compliance/dashboard/certificates--doughnut" class="govuk-link">C. Full doughnut chart</a><br>
+                  <span class="govuk-body-s">Interactive doughnut chart — select a slice to see count and percentage</span>
+                </li>
+                <li>
+                  <a href="/v3/certificates-of-compliance/dashboard/certificates--cards-overview" class="govuk-link">D. Full doughnut cards</a><br>
+                  <span class="govuk-body-s">Full circular doughnuts in a 2x2 card grid</span>
+                </li>
+              </ul>',
+              classes: "govuk-!-margin-bottom-0"
             }) }}
           </div>
 
@@ -240,15 +260,15 @@
 
             <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
               <li>
-                <a href="/v3/certificates-of-compliance/mvp/certificates--copy-button-submissions" class="govuk-link">A. Copy button (per-row)</a><br>
+                <a href="/v3/certificates-of-compliance/dashboard/certificates--copy-button-submissions" class="govuk-link">A. Copy button (per-row)</a><br>
                 <span class="govuk-body-s">Small copy button next to each org name, copies org name and ID to clipboard</span>
               </li>
               <li>
-                <a href="/v3/certificates-of-compliance/mvp/certificates--multi-select-submissions" class="govuk-link">B. Multi-select + CSV download</a><br>
+                <a href="/v3/certificates-of-compliance/dashboard/certificates--multi-select-submissions" class="govuk-link">B. Multi-select + CSV download</a><br>
                 <span class="govuk-body-s">MoJ multi-select checkboxes with bulk CSV download of selected rows</span>
               </li>
               <li>
-                <a href="/v3/certificates-of-compliance/mvp/certificates--clipboard-submissions" class="govuk-link">C. Multi-select + Copy to clipboard</a><br>
+                <a href="/v3/certificates-of-compliance/dashboard/certificates--clipboard-submissions" class="govuk-link">C. Multi-select + Copy to clipboard</a><br>
                 <span class="govuk-body-s">MoJ multi-select checkboxes with bulk copy as tab-separated text for pasting into spreadsheets</span>
               </li>
             </ul>
@@ -268,32 +288,6 @@
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
             }) }}
           </div>
-
-                    <hr class="govuk-section-break govuk-section-break--m ">
-
-
-          {{ govukDetails({
-            summaryText: "Dashboard overview variants (4)",
-            html: '<p class="govuk-body-s govuk-!-margin-bottom-2">Four approaches to showing submission progress. All variants use MoJ sub-navigation to separate the overview from the full data table.</p>
-              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-                <li>
-                  <a href="/v3/certificates-of-compliance/mvp/certificates--charts-overview" class="govuk-link">A. Half-doughnut charts</a><br>
-                  <span class="govuk-body-s">Semicircular progress arcs in a 2x2 grid</span>
-                </li>
-                <li>
-                  <a href="/v3/certificates-of-compliance/mvp/certificates--stats-overview" class="govuk-link">B. Big number stats</a><br>
-                  <span class="govuk-body-s">Large typographic numbers with coloured header bands</span>
-                </li>
-                <li>
-                  <a href="/v3/certificates-of-compliance/mvp/certificates--doughnut" class="govuk-link">C. Full doughnut chart</a><br>
-                  <span class="govuk-body-s">Interactive doughnut chart — select a slice to see count and percentage</span>
-                </li>
-                <li>
-                  <a href="/v3/certificates-of-compliance/mvp/certificates--cards-overview" class="govuk-link">D. Full doughnut cards</a><br>
-                  <span class="govuk-body-s">Full circular doughnuts in a 2x2 card grid</span>
-                </li>
-              </ul>'
-          }) }}
 
           {{ govukDetails({
             summaryText: "Portfolio list variants (2)",

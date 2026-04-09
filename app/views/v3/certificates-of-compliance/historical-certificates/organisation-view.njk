@@ -1,0 +1,148 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Producer compliance overview – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/historical-certificates/regulator-index--historical"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">Producer compliance overview</h1>
+
+      {# ============================================================ #}
+      {# Search                                                        #}
+      {# ============================================================ #}
+      <div class="v3-search-panel govuk-!-margin-bottom-6">
+        <div class="moj-search v3-search-flush">
+          <form method="get">
+            {{ govukInput({
+              id: "org-search",
+              name: "search",
+              type: "search",
+              value: searchTerm if searchTerm else "",
+              classes: "moj-search__input",
+              label: {
+                text: "Search by organisation name or ID",
+                classes: "moj-search__label govuk-!-font-weight-bold"
+              },
+              attributes: {
+                spellcheck: "false"
+              }
+            }) }}
+            {{ govukButton({
+              text: "Search",
+              classes: "moj-search__button"
+            }) }}
+          </form>
+        </div>
+
+        {% if searchTerm and searchResults %}
+          <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+            {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
+            <a href="/{{ version }}/certificates-of-compliance/historical-certificates/organisation-view" class="govuk-link govuk-!-margin-left-2">Clear search</a>
+          </p>
+          {% if searchResults | length > 0 %}
+            <table class="govuk-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th class="govuk-table__header" scope="col">Organisation name</th>
+                  <th class="govuk-table__header" scope="col">Type</th>
+                  <th class="govuk-table__header" scope="col">Organisation ID</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                {% for item in searchResults %}
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">
+                      <a href="/{{ version }}/certificates-of-compliance/historical-certificates/organisation-view?orgId={{ item.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ item.orgName }}</a>
+                    </td>
+                    <td class="govuk-table__cell">{{ item.typeLabel }}</td>
+                    <td class="govuk-table__cell">{{ item.orgId }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% endif %}
+        {% endif %}
+      </div>
+
+      {# ============================================================ #}
+      {# Organisation details (when orgId selected)                    #}
+      {# ============================================================ #}
+      {% if org %}
+        <h2 class="govuk-heading-l govuk-!-margin-bottom-2">{{ org.orgName }}</h2>
+        <span class="govuk-caption-m govuk-!-margin-bottom-6">Organisation ID: {{ org.orgId }}</span>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: { text: "Organisation name" },
+              value: { text: org.orgName }
+            },
+            {
+              key: { text: "Organisation ID" },
+              value: { text: org.orgId }
+            },
+            {
+              key: { text: "Type" },
+              value: { text: org.typeLabel }
+            },
+            {
+              key: { text: "Companies House number" },
+              value: { text: org.companyNumber or "Not available" }
+            },
+            {
+              key: { text: "Contact name" },
+              value: { text: org.contact.name if org.contact else "Not available" }
+            },
+            {
+              key: { text: "Contact email" },
+              value: { text: org.contact.email if org.contact else "Not available" }
+            }
+          ]
+        }) }}
+
+        <h3 class="govuk-heading-m govuk-!-margin-top-6">Compliance history</h3>
+
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--s">Compliance years 2020 to 2026</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th class="govuk-table__header" scope="col">Compliance year</th>
+              <th class="govuk-table__header" scope="col">Certificate status</th>
+              <th class="govuk-table__header" scope="col">Submission date</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for entry in complianceHistory %}
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">
+                  {% if entry.linkUrl %}
+                    <a href="{{ entry.linkUrl }}" class="govuk-link govuk-link--no-visited-state">{{ entry.year }}</a>
+                  {% else %}
+                    {{ entry.year }}
+                  {% endif %}
+                </td>
+                <td class="govuk-table__cell">
+                  {{ govukTag({ text: entry.status, classes: entry.statusClass }) }}
+                </td>
+                <td class="govuk-table__cell">
+                  {{ entry.submissionDate or "–" }}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}
