@@ -1,5 +1,11 @@
 # Claude AI Rules for Regulator Responsibility Prototype
 
+## Working style
+
+Make minimal, targeted changes. Do not refactor, split tables, rename files, or restructure code unless explicitly asked. Do not add extra UI elements (headings, sections, journeys) beyond what was requested.
+
+---
+
 ## Project context
 
 This is a **GOV.UK Prototype Kit** application for exploring solutions that support UK regulator agencies in receiving, reviewing, and assessing producer and compliance scheme registration and packaging data.
@@ -22,7 +28,7 @@ Example: 2025 obligations are based on 2024 packaging data, and certified by 31 
 
 ---
 
-## Core technologies
+## Tech stack / constraints
 
 - **Framework:** GOV.UK Prototype Kit v13.18.1
 - **Templating:** Nunjucks (`.njk` files)
@@ -31,6 +37,8 @@ Example: 2025 obligations are based on 2024 packaging data, and certified by 31 
 - **Styling:** Sass/SCSS
 - **Data:** JSON-based with session management
 - **Markdown:** Marked library for documentation rendering
+
+This is a GOV.UK Prototype Kit project (v13). Use only macros and components available in Prototype Kit v13 — do NOT use `govukSectionBreak` or other macros not bundled with this version. Always check macro availability before using it.
 
 ---
 
@@ -59,6 +67,10 @@ Example: 2025 obligations are based on 2024 packaging data, and certified by 31 
 - Keep **shared code** in `lib/`, `data/`, and `utils/` directories
 - Store **version metadata** in `app/config.json`
 - Each version has its own layout file in `views/layouts/`
+
+### Prototype versions
+
+When making changes to prototype variants or versioned folders (v1, v2, v3, m1, m2, m3), ask which version(s) to apply changes to. Default to applying across ALL relevant versions unless told otherwise. Never create a new version folder unless explicitly asked.
 
 ### 2. Milestone structure
 Within the active version (v3), features are organised into **milestones** — incremental builds that keep each feature set clearly separated.
@@ -138,6 +150,8 @@ Key points about Prototype Kit v13+:
 ## Coding conventions
 
 ### Nunjucks templates
+
+When editing Nunjucks templates, preserve existing grid wrappers (`govuk-grid-row`, `govuk-grid-column-*`) unless explicitly asked to remove them. Be careful with Nunjucks variable scoping — variables set inside blocks/loops may not be accessible outside them.
 
 **Page Template Structure:**
 ```nunjucks
@@ -343,6 +357,12 @@ When the user provides screenshots of an existing service, design, or Figma fram
 
 ---
 
+## UI refinement
+
+For iterative UI refinement sessions: when user gives design feedback (spacing, font size, margins, tag colors), apply the exact values specified. Do not interpret or adjust. If user says 'h3', use h3, not h2.
+
+---
+
 ## Prototype UI defaults
 
 - **Stack dashboard sections vertically** (full width) — no multi-column grids for section layout
@@ -351,6 +371,14 @@ When the user provides screenshots of an existing service, design, or Figma fram
 - **Apply generous spacing** — `govuk-spacing(4)` to `govuk-spacing(6)` for custom containers
 - **Always apply `govuk-link` class** to links in custom components
 - **Search boxes**: icon-only button (magnifying glass SVG) flush against input, no gap
+
+---
+
+## File operations
+
+When restructuring or moving files, always update ALL references: routes, templates, index pages, links, and documentation (especially `CLAUDE-REFERENCE.md`). Verify with grep after moving.
+
+When starting agent-heavy work, use a sub-agent to audit all route files for broken references after the restructuring. The agent should ONLY read and report — do not edit any files.
 
 ---
 
