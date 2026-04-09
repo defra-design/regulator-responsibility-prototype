@@ -1,0 +1,324 @@
+// ==========================================================================
+// Print styles for v3 Certificates of Compliance MVP
+//
+// GDS best practice: printed pages should show all content, hide
+// interactive chrome (buttons, search, navigation), and retain
+// visual structure using borders instead of background colours.
+// ==========================================================================
+
+@media print {
+
+  // ------------------------------------------------------------------
+  // 1. GLOBAL — hide interactive/navigational chrome
+  // ------------------------------------------------------------------
+
+  // Header navigation (sign-out link)
+  .govuk-header__navigation,
+  .govuk-header__menu-button {
+    display: none !important;
+  }
+
+  // Phase banner (prototype tag + feedback link)
+  .govuk-phase-banner {
+    display: none !important;
+  }
+
+  // Back link
+  .govuk-back-link {
+    display: none !important;
+  }
+
+  // Footer
+  .govuk-footer {
+    display: none !important;
+  }
+
+  // Skip link
+  .govuk-skip-link {
+    display: none !important;
+  }
+
+  // Pagination
+  .govuk-pagination {
+    display: none !important;
+  }
+
+  // All buttons — search, download CSV, accept, cancel, continue
+  .govuk-button {
+    display: none !important;
+  }
+
+  // Button groups (e.g. Accept + Cancel on detail page)
+  .govuk-button-group {
+    display: none !important;
+  }
+
+  // Search forms
+  .v3-search-container,
+  .v3-search-box {
+    display: none !important;
+  }
+
+  // Changelog modal trigger and overlay
+  #changelog-modal-trigger,
+  .govuk-modal-overlay {
+    display: none !important;
+  }
+
+  // Comments overlay
+  .comments-toggle,
+  .comments-panel,
+  .comments-pin {
+    display: none !important;
+  }
+
+  // ------------------------------------------------------------------
+  // 2. TABS — show ALL tab panels, not just the active one
+  // ------------------------------------------------------------------
+
+  // When JS is active, govuk-frontend hides non-selected panels.
+  // Override to show all panels in print so no data is lost.
+  .govuk-tabs__panel {
+    display: block !important;
+    border: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-bottom: 20pt;
+    page-break-inside: avoid;
+  }
+
+  // Hide the tab navigation list itself — all content is shown inline
+  .govuk-tabs__list {
+    display: none !important;
+  }
+
+  // The tab title (normally hidden by JS)
+  .govuk-tabs__title {
+    display: block !important;
+  }
+
+  // ------------------------------------------------------------------
+  // 3. MoJ SUB-NAVIGATION — hide (content is shown via tabs/panels)
+  // ------------------------------------------------------------------
+
+  .moj-sub-navigation {
+    display: none !important;
+  }
+
+  // ------------------------------------------------------------------
+  // 4. CHARTS — hide visual charts, show the SR data table
+  // ------------------------------------------------------------------
+
+  // Hide all chart containers
+  .v3-half-doughnut,
+  .v3-full-doughnut,
+  .v3-chart-legend,
+  .v3-progress-card__chart {
+    display: none !important;
+  }
+
+  // Show the screen-reader data table that backs the charts
+  .govuk-table.govuk-visually-hidden {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    clip: auto !important;
+    clip-path: none !important;
+    white-space: normal !important;
+    border: 0 !important;
+  }
+
+  // Progress dashboard cards — keep the header text but remove backgrounds
+  .v3-progress-card {
+    border: 1pt solid #000 !important;
+    background: none !important;
+    page-break-inside: avoid;
+  }
+
+  .v3-progress-card__header,
+  .v3-progress-card__header--blue,
+  .v3-progress-card__header--green,
+  .v3-progress-card__header--red,
+  .v3-progress-card__header--grey {
+    background: none !important;
+    border-bottom: 1pt solid #000 !important;
+    color: #000 !important;
+  }
+
+  // Progress dashboard stats — keep the big numbers visible
+  .v3-progress-card__value {
+    color: #000 !important;
+  }
+
+  // ------------------------------------------------------------------
+  // 5. TAGS — add borders so colour-coded tags remain distinguishable
+  // ------------------------------------------------------------------
+
+  .govuk-tag {
+    border: 1pt solid #000 !important;
+    background: none !important;
+    color: #000 !important;
+  }
+
+  // ------------------------------------------------------------------
+  // 6. TABLES — clean up interactive table features
+  // ------------------------------------------------------------------
+
+  // Hide sortable-table sort icons/buttons
+  .moj-sortable-table .govuk-table__header button {
+    // Keep the text but remove the button styling
+    border: none !important;
+    background: none !important;
+    padding: 0 !important;
+    text-decoration: none !important;
+  }
+
+  // Hide sort direction arrows
+  .moj-sortable-table__sort-arrow,
+  .moj-arrow {
+    display: none !important;
+  }
+
+  // Hide copy-row buttons
+  .v3-copy-row-btn {
+    display: none !important;
+  }
+
+  // Hide multi-select checkboxes column
+  .moj-multi-select__checkbox,
+  .govuk-checkboxes--small {
+    display: none !important;
+  }
+
+  // Hide multi-select action bars
+  #multi-select-actions,
+  #copy-selected-btn {
+    display: none !important;
+  }
+
+  // MoJ notification badge (count badges on nav items)
+  .moj-notification-badge {
+    border: 1pt solid #000 !important;
+    background: none !important;
+    color: #000 !important;
+  }
+
+  // Ensure tables don't break mid-row
+  .govuk-table {
+    page-break-inside: auto;
+  }
+
+  .govuk-table__row {
+    page-break-inside: avoid;
+  }
+
+  // ------------------------------------------------------------------
+  // 7. DETAIL PAGE — declaration box and summary lists
+  // ------------------------------------------------------------------
+
+  .v3-declaration-box {
+    border: 1pt solid #000 !important;
+    background: none !important;
+    padding: 10pt !important;
+  }
+
+  .v3-notification-banner--grey {
+    border: 1pt solid #000 !important;
+    background: none !important;
+    color: #000 !important;
+  }
+
+  // Sticky action panel — remove sticky positioning
+  .v3-sticky-action-panel {
+    position: static !important;
+    display: none !important;
+  }
+
+  // Summary list "Change" action links — hide in print
+  .govuk-summary-list__actions {
+    display: none !important;
+  }
+
+  // ------------------------------------------------------------------
+  // 8. LINK CARDS — add borders where background disappears
+  // ------------------------------------------------------------------
+
+  .v3-link-card {
+    border: 1pt solid $govuk-border-colour !important;
+    background: none !important;
+  }
+
+  // ------------------------------------------------------------------
+  // 9. EMAIL PREVIEW — replace backgrounds with borders
+  // ------------------------------------------------------------------
+
+  .v3-email-preview__header {
+    border: 1pt solid #000 !important;
+    background: none !important;
+    color: #000 !important;
+
+    // Ensure GOV.UK text is visible on white
+    * {
+      color: #000 !important;
+    }
+  }
+
+  .v3-email-preview__bar {
+    border-top: 3pt solid #000 !important;
+    background: none !important;
+    height: auto !important;
+    min-height: 3pt !important;
+  }
+
+  .v3-email-preview__meta {
+    border: 1pt solid #b1b4b6 !important;
+    background: none !important;
+  }
+
+  .v3-email-preview__body {
+    border: 1pt solid #b1b4b6 !important;
+  }
+
+  // ------------------------------------------------------------------
+  // 10. FORM PAGES — hide entire forms on action pages
+  // ------------------------------------------------------------------
+
+  // ------------------------------------------------------------------
+  // 10. GENERAL print polish
+  // ------------------------------------------------------------------
+
+  // Ensure links show their URL (GOV.UK Frontend already does this
+  // for .govuk-link, but add for any custom links)
+  a[href^="http"]:not(.govuk-link):after {
+    content: " (" attr(href) ")";
+    font-size: 90%;
+    word-wrap: break-word;
+  }
+
+  // Prevent widows/orphans
+  p, li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  // Headings should not be the last thing on a page
+  h1, h2, h3, h4 {
+    page-break-after: avoid;
+  }
+
+  // Index containers — add borders
+  .index__container,
+  .index__container--experiments,
+  .index__container--variants {
+    background: none !important;
+    border: 1pt solid #b1b4b6 !important;
+  }
+
+  // Top filter bar — hide
+  .v3-top-filter-bar {
+    display: none !important;
+  }
+}
