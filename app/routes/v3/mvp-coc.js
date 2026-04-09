@@ -351,6 +351,191 @@ function registerMvpCocRoutes (router) {
   }
 
   // ------------------------------------------
+  // HELPER: Generate historical compliance status from orgId + year
+  // ------------------------------------------
+  function getHistoricalStatus (orgId, year) {
+    var hash = 0
+    var seed = orgId + '-' + year
+    for (var i = 0; i < seed.length; i++) {
+      hash = ((hash << 5) - hash) + seed.charCodeAt(i)
+      hash = hash & hash
+    }
+    var val = Math.abs(hash % 100)
+    if (val < 75) return { text: 'Met', classes: 'govuk-tag--green' }
+    if (val < 88) return { text: 'Not met', classes: 'govuk-tag--red' }
+    return { text: 'Met', classes: 'govuk-tag--green' }
+  }
+
+  // ------------------------------------------
+  // HELPER: Generate historical submission date from orgId + year
+  // ------------------------------------------
+  function getHistoricalDate (orgId, year) {
+    var hash = 0
+    var seed = orgId + '-date-' + year
+    for (var i = 0; i < seed.length; i++) {
+      hash = ((hash << 5) - hash) + seed.charCodeAt(i)
+      hash = hash & hash
+    }
+    var month = Math.abs(hash % 11) + 1 // 1-11 (Feb-Dec of year+1)
+    var day = (Math.abs((hash >> 4) % 28)) + 1 // 1-28
+    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    return day + ' ' + months[month] + ' ' + (year + 1)
+  }
+
+  // ------------------------------------------
+  // HELPER: Build compliance history for an org (2020-2026)
+  // ------------------------------------------
+  function buildComplianceHistory (cert) {
+    var history = []
+    for (var year = 2020; year <= 2026; year++) {
+      var entry = { year: year }
+      if (year === 2026) {
+        // Real data from certificate
+        var obligationStatus = getObligationStatus(cert.materials)
+        if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
+          entry.status = 'Not submitted'
+          entry.statusClass = 'govuk-tag--grey'
+          entry.submissionDate = null
+        } else if (obligationStatus === 'met') {
+          entry.status = 'Met'
+          entry.statusClass = 'govuk-tag--green'
+          entry.submissionDate = formatDisplayDate(cert.submissionDate) || cert.submissionDate
+        } else {
+          entry.status = 'Not met'
+          entry.statusClass = 'govuk-tag--red'
+          entry.submissionDate = formatDisplayDate(cert.submissionDate) || cert.submissionDate
+        }
+        entry.linkUrl = '/' + version + '/certificates-of-compliance/mvp/certificates?mvp-coc-search=' + encodeURIComponent(cert.orgName)
+      } else {
+        // Historical — seeded from orgId
+        var historicalStatus = getHistoricalStatus(cert.orgId, year)
+        entry.status = historicalStatus.text
+        entry.statusClass = historicalStatus.classes
+        entry.submissionDate = getHistoricalDate(cert.orgId, year)
+        entry.linkUrl = null
+      }
+      history.push(entry)
+    }
+    return history
+  }
+
+  // ------------------------------------------
+  // GET /mvp/organisation-view — Producer organisation interstitial
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/mvp/organisation-view', function (req, res) {
+    var orgId = req.query.orgId
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var org = null
+    var complianceHistory = []
+
+    if (orgId) {
+      var cert = allCerts.find(function (c) { return c.orgId === orgId })
+      if (cert) {
+        org = {
+          orgId: cert.orgId,
+          orgName: cert.orgName,
+          typeLabel: cert.typeLabel,
+          companyNumber: cert.companyNumber,
+          contact: cert.contact
+        }
+        complianceHistory = buildComplianceHistory(cert)
+      }
+    }
+
+    res.render(version + '/certificates-of-compliance/mvp/organisation-view', {
+      searchTerm: null,
+      searchResults: null,
+      org: org,
+      complianceHistory: complianceHistory,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // POST /mvp/organisation-view — Producer search handler
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/mvp/organisation-view', function (req, res) {
+    var searchTerm = (req.body['org-search'] || '').trim()
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var searchResults = searchTerm ? filterBySearch(allCerts, searchTerm) : []
+
+    // De-duplicate by orgId
+    var seen = {}
+    searchResults = searchResults.filter(function (c) {
+      if (seen[c.orgId]) return false
+      seen[c.orgId] = true
+      return true
+    })
+
+    res.render(version + '/certificates-of-compliance/mvp/organisation-view', {
+      searchTerm: searchTerm,
+      searchResults: searchResults,
+      org: null,
+      complianceHistory: [],
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // GET /mvp/organisation-view--scheme — Scheme organisation interstitial
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/mvp/organisation-view--scheme', function (req, res) {
+    var orgId = req.query.orgId
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var schemeCerts = allCerts.filter(function (c) { return c.type === 'compliance-scheme' })
+    var org = null
+    var complianceHistory = []
+
+    if (orgId) {
+      var cert = schemeCerts.find(function (c) { return c.orgId === orgId })
+      if (cert) {
+        org = {
+          orgId: cert.orgId,
+          orgName: cert.orgName,
+          typeLabel: cert.typeLabel,
+          companyNumber: cert.companyNumber,
+          contact: cert.contact
+        }
+        complianceHistory = buildComplianceHistory(cert)
+      }
+    }
+
+    res.render(version + '/certificates-of-compliance/mvp/organisation-view--scheme', {
+      searchTerm: null,
+      searchResults: null,
+      org: org,
+      complianceHistory: complianceHistory,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // POST /mvp/organisation-view--scheme — Scheme search handler
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/mvp/organisation-view--scheme', function (req, res) {
+    var searchTerm = (req.body['org-search'] || '').trim()
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var schemeCerts = allCerts.filter(function (c) { return c.type === 'compliance-scheme' })
+    var searchResults = searchTerm ? filterBySearch(schemeCerts, searchTerm) : []
+
+    // De-duplicate by orgId
+    var seen = {}
+    searchResults = searchResults.filter(function (c) {
+      if (seen[c.orgId]) return false
+      seen[c.orgId] = true
+      return true
+    })
+
+    res.render(version + '/certificates-of-compliance/mvp/organisation-view--scheme', {
+      searchTerm: searchTerm,
+      searchResults: searchResults,
+      org: null,
+      complianceHistory: [],
+      version: version
+    })
+  })
+
+  // ------------------------------------------
   // GET /mvp/certificates — List page (simplified 3-tab)
   // ------------------------------------------
   router.get('/certificates-of-compliance/mvp/certificates', function (req, res) {
