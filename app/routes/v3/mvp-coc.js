@@ -590,7 +590,7 @@ function registerMvpCocRoutes (router) {
       return (b.obligationPercent || 0) - (a.obligationPercent || 0)
     })
 
-    var activeSection = req.query['section'] || 'all'
+    var activeSection = req.query['section'] || 'pending'
     var activeAcceptedTab = req.query['accepted-tab'] || 'compliant'
 
     var allData = allCerts.sort(function (a, b) {

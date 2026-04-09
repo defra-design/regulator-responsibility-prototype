@@ -106,13 +106,6 @@
         <ul class="moj-sub-navigation__list">
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
-              {% if activeSection == 'all' %}aria-current="page"{% endif %}
-              href="?section=all">
-              All submissions
-            </a>
-          </li>
-          <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"
               {% if activeSection == 'pending' %}aria-current="page"{% endif %}
               href="?section=pending">
               Pending
@@ -131,6 +124,13 @@
               {% if activeSection == 'not-submitted' %}aria-current="page"{% endif %}
               href="?section=not-submitted">
               Not submitted
+            </a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if activeSection == 'all' %}aria-current="page"{% endif %}
+              href="?section=all">
+              All submissions
             </a>
           </li>
         </ul>
