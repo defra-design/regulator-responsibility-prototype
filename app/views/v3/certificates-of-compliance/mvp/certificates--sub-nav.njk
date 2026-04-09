@@ -121,6 +121,13 @@
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
+              {% if activeSection == 'cancelled' %}aria-current="page"{% endif %}
+              href="?section=cancelled">
+              Cancelled
+            </a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
               {% if activeSection == 'not-submitted' %}aria-current="page"{% endif %}
               href="?section=not-submitted">
               Not submitted
@@ -179,6 +186,13 @@
         {% if activeSection == 'all' %}
           <p class="govuk-body-l govuk-!-margin-bottom-4 govuk-!-margin-top-4">
             <strong>{{ totalItems }}</strong> submission{{ "s" if totalItems != 1 }} across all categories
+          </p>
+        {% elif activeSection == 'cancelled' %}
+          <p class="govuk-body-l govuk-!-margin-bottom-2 govuk-!-margin-top-4">
+            <strong>{{ totalItems }}</strong> cancelled submission{{ "s" if totalItems != 1 }}
+          </p>
+          <p class="govuk-body govuk-!-margin-bottom-4">
+            This table displays cancelled submissions that have not been re-submitted. Once a new submission is received, the organisation is removed from this list.
           </p>
         {% elif activeSection == 'pending' %}
           <p class="govuk-body-l govuk-!-margin-bottom-4 govuk-!-margin-top-4">

@@ -582,10 +582,16 @@ function registerMvpCocRoutes (router) {
       return new Date(b.submissionDate) - new Date(a.submissionDate)
     })
 
+    var cancelledData = allCerts.filter(function (cert) {
+      return cert.reviewStatus === 'Cancelled'
+    }).sort(function (a, b) {
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
+    })
+
     var notSubmittedData = allCerts.filter(function (cert) {
-      return cert.submissionStatus === 'Not submitted' ||
-             cert.submissionStatus === 'Late' ||
-             cert.reviewStatus === 'Cancelled'
+      return (cert.submissionStatus === 'Not submitted' ||
+             cert.submissionStatus === 'Late') &&
+             cert.reviewStatus !== 'Cancelled'
     }).sort(function (a, b) {
       return (b.obligationPercent || 0) - (a.obligationPercent || 0)
     })
@@ -609,6 +615,9 @@ function registerMvpCocRoutes (router) {
         activeAcceptedTab = 'compliant'
       }
       totalItems = tabData.length
+    } else if (activeSection === 'cancelled') {
+      tabData = cancelledData
+      totalItems = cancelledData.length
     } else if (activeSection === 'not-submitted') {
       tabData = notSubmittedData
       totalItems = notSubmittedData.length
@@ -655,6 +664,7 @@ function registerMvpCocRoutes (router) {
       acceptedCount: acceptedCompliantData.length + acceptedNonCompliantData.length,
       compliantCount: acceptedCompliantData.length,
       nonCompliantCount: acceptedNonCompliantData.length,
+      cancelledCount: cancelledData.length,
       notSubmittedCount: notSubmittedData.length,
       totalItems: totalItems,
       searchTerm: searchTerm,
