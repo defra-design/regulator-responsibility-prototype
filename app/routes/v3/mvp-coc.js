@@ -424,9 +424,11 @@ function registerMvpCocRoutes (router) {
   // ------------------------------------------
   router.get('/certificates-of-compliance/mvp/organisation-view', function (req, res) {
     var orgId = req.query.orgId
+    var searchTerm = req.query.search || null
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var org = null
     var complianceHistory = []
+    var searchResults = []
 
     if (orgId) {
       var cert = allCerts.find(function (c) { return c.orgId === orgId })
@@ -442,9 +444,19 @@ function registerMvpCocRoutes (router) {
       }
     }
 
+    if (searchTerm) {
+      searchResults = filterBySearch(allCerts, searchTerm)
+      var seen = {}
+      searchResults = searchResults.filter(function (c) {
+        if (seen[c.orgId]) return false
+        seen[c.orgId] = true
+        return true
+      })
+    }
+
     res.render(version + '/certificates-of-compliance/mvp/organisation-view', {
-      searchTerm: null,
-      searchResults: null,
+      searchTerm: searchTerm,
+      searchResults: searchResults,
       org: org,
       complianceHistory: complianceHistory,
       version: version
@@ -456,24 +468,11 @@ function registerMvpCocRoutes (router) {
   // ------------------------------------------
   router.post('/certificates-of-compliance/mvp/organisation-view', function (req, res) {
     var searchTerm = (req.body['org-search'] || '').trim()
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var searchResults = searchTerm ? filterBySearch(allCerts, searchTerm) : []
-
-    // De-duplicate by orgId
-    var seen = {}
-    searchResults = searchResults.filter(function (c) {
-      if (seen[c.orgId]) return false
-      seen[c.orgId] = true
-      return true
-    })
-
-    res.render(version + '/certificates-of-compliance/mvp/organisation-view', {
-      searchTerm: searchTerm,
-      searchResults: searchResults,
-      org: null,
-      complianceHistory: [],
-      version: version
-    })
+    var redirectUrl = '/' + version + '/certificates-of-compliance/mvp/organisation-view'
+    if (searchTerm) {
+      redirectUrl += '?search=' + encodeURIComponent(searchTerm)
+    }
+    res.redirect(redirectUrl)
   })
 
   // ------------------------------------------
@@ -481,10 +480,12 @@ function registerMvpCocRoutes (router) {
   // ------------------------------------------
   router.get('/certificates-of-compliance/mvp/organisation-view--scheme', function (req, res) {
     var orgId = req.query.orgId
+    var searchTerm = req.query.search || null
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var schemeCerts = allCerts.filter(function (c) { return c.type === 'compliance-scheme' })
     var org = null
     var complianceHistory = []
+    var searchResults = []
 
     if (orgId) {
       var cert = schemeCerts.find(function (c) { return c.orgId === orgId })
@@ -500,9 +501,19 @@ function registerMvpCocRoutes (router) {
       }
     }
 
+    if (searchTerm) {
+      searchResults = filterBySearch(schemeCerts, searchTerm)
+      var seen = {}
+      searchResults = searchResults.filter(function (c) {
+        if (seen[c.orgId]) return false
+        seen[c.orgId] = true
+        return true
+      })
+    }
+
     res.render(version + '/certificates-of-compliance/mvp/organisation-view--scheme', {
-      searchTerm: null,
-      searchResults: null,
+      searchTerm: searchTerm,
+      searchResults: searchResults,
       org: org,
       complianceHistory: complianceHistory,
       version: version
@@ -514,25 +525,11 @@ function registerMvpCocRoutes (router) {
   // ------------------------------------------
   router.post('/certificates-of-compliance/mvp/organisation-view--scheme', function (req, res) {
     var searchTerm = (req.body['org-search'] || '').trim()
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var schemeCerts = allCerts.filter(function (c) { return c.type === 'compliance-scheme' })
-    var searchResults = searchTerm ? filterBySearch(schemeCerts, searchTerm) : []
-
-    // De-duplicate by orgId
-    var seen = {}
-    searchResults = searchResults.filter(function (c) {
-      if (seen[c.orgId]) return false
-      seen[c.orgId] = true
-      return true
-    })
-
-    res.render(version + '/certificates-of-compliance/mvp/organisation-view--scheme', {
-      searchTerm: searchTerm,
-      searchResults: searchResults,
-      org: null,
-      complianceHistory: [],
-      version: version
-    })
+    var redirectUrl = '/' + version + '/certificates-of-compliance/mvp/organisation-view--scheme'
+    if (searchTerm) {
+      redirectUrl += '?search=' + encodeURIComponent(searchTerm)
+    }
+    res.redirect(redirectUrl)
   })
 
   // ------------------------------------------

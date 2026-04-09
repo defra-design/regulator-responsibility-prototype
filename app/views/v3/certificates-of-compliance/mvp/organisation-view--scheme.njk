@@ -25,10 +25,10 @@
       {# ============================================================ #}
       <div class="v3-search-panel govuk-!-margin-bottom-6">
         <div class="moj-search v3-search-flush">
-          <form method="post">
+          <form method="get">
             {{ govukInput({
               id: "org-search",
-              name: "org-search",
+              name: "search",
               type: "search",
               value: searchTerm if searchTerm else "",
               classes: "moj-search__input",
@@ -50,7 +50,7 @@
         {% if searchTerm and searchResults %}
           <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
             {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
-            <a href="organisation-view--scheme" class="govuk-link govuk-!-margin-left-2">Clear search</a>
+            <a href="/{{ version }}/certificates-of-compliance/mvp/organisation-view--scheme" class="govuk-link govuk-!-margin-left-2">Clear search</a>
           </p>
           {% if searchResults | length > 0 %}
             <table class="govuk-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
@@ -65,7 +65,7 @@
                 {% for item in searchResults %}
                   <tr class="govuk-table__row">
                     <td class="govuk-table__cell">
-                      <a href="organisation-view--scheme?orgId={{ item.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ item.orgName }}</a>
+                      <a href="/{{ version }}/certificates-of-compliance/mvp/organisation-view--scheme?orgId={{ item.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ item.orgName }}</a>
                     </td>
                     <td class="govuk-table__cell">{{ item.typeLabel }}</td>
                     <td class="govuk-table__cell">{{ item.orgId }}</td>
