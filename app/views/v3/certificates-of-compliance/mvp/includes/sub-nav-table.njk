@@ -14,7 +14,8 @@
 
   <table class="govuk-table v3-compact-table" data-module="moj-sortable-table">
     <caption class="govuk-table__caption govuk-visually-hidden">
-      {% if activeSection == 'pending' %}Pending submissions
+      {% if activeSection == 'all' %}All submissions
+      {% elif activeSection == 'pending' %}Pending submissions
       {% elif activeSection == 'accepted' and activeAcceptedTab == 'compliant' %}Compliant accepted submissions
       {% elif activeSection == 'accepted' and activeAcceptedTab == 'non-compliant' %}Non-compliant accepted submissions
       {% elif activeSection == 'not-submitted' %}Organisations to monitor
@@ -26,6 +27,9 @@
         <th class="govuk-table__header" scope="col">Organisation ID</th>
         <th class="govuk-table__header" scope="col" aria-sort="none">Type</th>
         <th class="govuk-table__header" scope="col" aria-sort="none">Obligation</th>
+        {% if activeSection == 'all' %}
+          <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
+        {% endif %}
         {% if activeSection != 'not-submitted' %}
           <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date submitted</th>
         {% endif %}
@@ -66,6 +70,19 @@
               {% endif %}
             {% endif %}
           </td>
+
+          {% if activeSection == 'all' %}
+            {# Status cell #}
+            <td class="govuk-table__cell">
+              {% if cert.reviewStatus == 'Accepted' %}
+                {{ govukTag({ text: "Accepted", classes: "govuk-tag--blue govuk-!-font-size-16" }) }}
+              {% elif cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' or cert.reviewStatus == 'Cancelled' %}
+                {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey govuk-!-font-size-16" }) }}
+              {% else %}
+                {{ govukTag({ text: "Pending", classes: "govuk-tag--light-blue govuk-!-font-size-16" }) }}
+              {% endif %}
+            </td>
+          {% endif %}
 
           {% if activeSection != 'not-submitted' %}
             {# Submission date cell #}
@@ -122,6 +139,8 @@
   <p class="govuk-body">
     {% if searchTerm %}
       No certificates or statements match your search.
+    {% elif activeSection == 'all' %}
+      No submissions found.
     {% elif activeSection == 'pending' %}
       No submissions to review.
     {% elif activeSection == 'accepted' and activeAcceptedTab == 'compliant' %}

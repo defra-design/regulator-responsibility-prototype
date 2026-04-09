@@ -590,8 +590,14 @@ function registerMvpCocRoutes (router) {
       return (b.obligationPercent || 0) - (a.obligationPercent || 0)
     })
 
-    var activeSection = req.query['section'] || 'pending'
+    var activeSection = req.query['section'] || 'all'
     var activeAcceptedTab = req.query['accepted-tab'] || 'compliant'
+
+    var allData = allCerts.sort(function (a, b) {
+      var dateA = a.submissionDate ? new Date(a.submissionDate) : new Date(0)
+      var dateB = b.submissionDate ? new Date(b.submissionDate) : new Date(0)
+      return dateB - dateA
+    })
 
     var tabData
     var totalItems
@@ -606,10 +612,13 @@ function registerMvpCocRoutes (router) {
     } else if (activeSection === 'not-submitted') {
       tabData = notSubmittedData
       totalItems = notSubmittedData.length
-    } else {
+    } else if (activeSection === 'pending') {
       tabData = pendingData
-      activeSection = 'pending'
       totalItems = pendingData.length
+    } else {
+      tabData = allData
+      activeSection = 'all'
+      totalItems = allData.length
     }
 
     searchResults = searchResults.map(function (cert) {

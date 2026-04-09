@@ -106,6 +106,13 @@
         <ul class="moj-sub-navigation__list">
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
+              {% if activeSection == 'all' %}aria-current="page"{% endif %}
+              href="?section=all">
+              All submissions
+            </a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
               {% if activeSection == 'pending' %}aria-current="page"{% endif %}
               href="?section=pending">
               Pending
@@ -168,8 +175,12 @@
 
       {% else %}
 
-        {# ── Pending / Not submitted ─────────────────────────── #}
-        {% if activeSection == 'pending' %}
+        {# ── All / Pending / Not submitted ────────────────────── #}
+        {% if activeSection == 'all' %}
+          <p class="govuk-body-l govuk-!-margin-bottom-4 govuk-!-margin-top-4">
+            <strong>{{ totalItems }}</strong> submission{{ "s" if totalItems != 1 }} across all categories
+          </p>
+        {% elif activeSection == 'pending' %}
           <p class="govuk-body-l govuk-!-margin-bottom-4 govuk-!-margin-top-4">
             <strong>{{ totalItems }}</strong> submission{{ "s" if totalItems != 1 }} to review
           </p>
