@@ -1,6 +1,6 @@
-{# Variant: clipboard-submissions
-   Rationale: MoJ multi-select checkboxes with bulk copy to clipboard as tab-separated text — pastes directly into spreadsheet cells without file download
-   Trade-offs: No file artifact, but clipboard API requires HTTPS in some browsers #}
+{# Variant: multi-select-submissions
+   Rationale: MoJ multi-select checkboxes with select-all and bulk CSV download — best for exporting many rows at once into a spreadsheet
+   Trade-offs: Requires server POST for CSV generation, but handles large selections well #}
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
@@ -10,7 +10,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/dashboard/regulator-index--dashboard"
+    href: "/" + version + "/certificates-of-compliance/allocation/regulator-index"
   }) }}
 {% endblock %}
 
@@ -34,10 +34,10 @@
       <nav class="moj-sub-navigation" aria-label="Certificate sections">
         <ul class="moj-sub-navigation__list">
           <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link" href="/{{ version }}/certificates-of-compliance/dashboard/certificates--cards-overview">Overview</a>
+            <a class="moj-sub-navigation__link" href="/{{ version }}/certificates-of-compliance/allocation/overview">Overview</a>
           </li>
           <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link" aria-current="page" href="/{{ version }}/certificates-of-compliance/dashboard/certificates--clipboard-submissions">Submissions</a>
+            <a class="moj-sub-navigation__link" aria-current="page" href="/{{ version }}/certificates-of-compliance/allocation/certificates--multi-select-submissions">Submissions</a>
           </li>
         </ul>
       </nav>
@@ -110,7 +110,7 @@
         {% endif %}
       </div>
 
-      {% include "v3/certificates-of-compliance/dashboard/includes/submissions-tabs--clipboard.njk" %}
+      {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--multi-select.njk" %}
 
     </div>
   </div>

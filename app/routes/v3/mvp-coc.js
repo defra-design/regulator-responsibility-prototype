@@ -717,37 +717,37 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /dashboard/certificates--copy-button-submissions — Copy button per-row variant
+  // GET /allocation/certificates--copy-button-submissions — Copy button per-row variant
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--copy-button-submissions', function (req, res) {
+  router.get('/certificates-of-compliance/allocation/certificates--copy-button-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/dashboard/certificates--copy-button-submissions', data)
+    res.render(version + '/certificates-of-compliance/allocation/certificates--copy-button-submissions', data)
   })
 
   // ------------------------------------------
-  // GET /dashboard/certificates--multi-select-submissions — Multi-select CSV download variant
+  // GET /allocation/certificates--multi-select-submissions — Multi-select CSV download variant
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--multi-select-submissions', function (req, res) {
+  router.get('/certificates-of-compliance/allocation/certificates--multi-select-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/dashboard/certificates--multi-select-submissions', data)
+    res.render(version + '/certificates-of-compliance/allocation/certificates--multi-select-submissions', data)
   })
 
   // ------------------------------------------
-  // GET /dashboard/certificates--clipboard-submissions — Multi-select clipboard variant
+  // GET /allocation/certificates--clipboard-submissions — Multi-select clipboard variant
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--clipboard-submissions', function (req, res) {
+  router.get('/certificates-of-compliance/allocation/certificates--clipboard-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/dashboard/certificates--clipboard-submissions', data)
+    res.render(version + '/certificates-of-compliance/allocation/certificates--clipboard-submissions', data)
   })
 
   // ------------------------------------------
-  // POST /dashboard/export-selected — CSV of selected certificates
+  // POST /allocation/export-selected — CSV of selected certificates
   // ------------------------------------------
-  router.post('/certificates-of-compliance/dashboard/export-selected', function (req, res) {
+  router.post('/certificates-of-compliance/allocation/export-selected', function (req, res) {
     var selectedOrgIds = []
     try { selectedOrgIds = JSON.parse(req.body['selected-orgs'] || '[]') } catch (e) { selectedOrgIds = [] }
     if (!selectedOrgIds.length) {
-      return res.redirect('/' + version + '/certificates-of-compliance/dashboard/certificates--multi-select-submissions')
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/certificates--multi-select-submissions')
     }
 
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
