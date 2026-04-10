@@ -22,11 +22,15 @@
   {% set submittedPct = ((submittedCount / totalOrgs) * 100) | round %}
   {% set notSubPct = ((notSubmittedCount / totalOrgs) * 100) | round %}
   {% set acceptedPct = ((acceptedCount / totalOrgs) * 100) | round %}
+  {% set compliantPct = ((compliantCount / totalOrgs) * 100) | round %}
+  {% set nonCompliantPct = ((nonCompliantCount / totalOrgs) * 100) | round %}
   {% set cancelledPct = ((cancelledCount / totalOrgs) * 100) | round %}
 {% else %}
   {% set submittedPct = 0 %}
   {% set notSubPct = 0 %}
   {% set acceptedPct = 0 %}
+  {% set compliantPct = 0 %}
+  {% set nonCompliantPct = 0 %}
   {% set cancelledPct = 0 %}
 {% endif %}
 
@@ -36,7 +40,7 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-one-half">
-      {{ halfDoughnut("Submitted", submittedCount, totalOrgs, submittedPct, "grey") }}
+      {{ halfDoughnut("Pending", submittedCount, totalOrgs, submittedPct, "grey") }}
     </div>
     <div class="govuk-grid-column-one-half">
       {{ halfDoughnut("Not submitted", notSubmittedCount, totalOrgs, notSubPct, "blue", true) }}
@@ -45,10 +49,16 @@
 
   <div class="govuk-grid-row govuk-!-margin-top-4">
     <div class="govuk-grid-column-one-half">
-      {{ halfDoughnut("Accepted", acceptedCount, totalOrgs, acceptedPct, "green") }}
+      {{ halfDoughnut("Accepted - compliant", compliantCount, totalOrgs, compliantPct, "green") }}
     </div>
     <div class="govuk-grid-column-one-half">
-      {{ halfDoughnut("Cancelled", cancelledCount, totalOrgs, cancelledPct, "red") }}
+      {{ halfDoughnut("Accepted - non-compliant", nonCompliantCount, totalOrgs, nonCompliantPct, "red") }}
+    </div>
+  </div>
+
+  <div class="govuk-grid-row govuk-!-margin-top-4">
+    <div class="govuk-grid-column-one-half">
+      {{ halfDoughnut("Cancelled", cancelledCount, totalOrgs, cancelledPct, "dark-grey") }}
     </div>
   </div>
 

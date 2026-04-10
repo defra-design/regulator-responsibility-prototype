@@ -744,10 +744,12 @@
   $v3-red-text:   #942514;
 
   // Chart accent colours — used for arcs, swatches, and gradients
-  $v3-chart-grey:  #b1b4b6;
-  $v3-chart-blue:  #1d70b8;
-  $v3-chart-green: #00703c;
-  $v3-chart-red:   #d4351c;
+  $v3-chart-grey:      #b1b4b6;
+  $v3-chart-blue:      #1d70b8;
+  $v3-chart-green:     #00703c;
+  $v3-chart-red:       #d4351c;
+  $v3-chart-orange:    #f47738;
+  $v3-chart-dark-grey: #505a5f;
 
   .v3-progress-dashboard {
     padding: 0;
@@ -789,6 +791,11 @@
     color: $v3-red-text;
   }
 
+  .v3-progress-card__header--dark-grey {
+    background-color: $v3-chart-dark-grey;
+    color: govuk-colour("white");
+  }
+
   // ============================================
   // Half-doughnut chart (semicircular progress arc)
   // ============================================
@@ -822,6 +829,10 @@
 
   .v3-half-doughnut__arc--red {
     background: conic-gradient(from 0.75turn, $v3-chart-red var(--gradient-stop), govuk-colour("light-grey") var(--gradient-stop));
+  }
+
+  .v3-half-doughnut__arc--dark-grey {
+    background: conic-gradient(from 0.75turn, $v3-chart-dark-grey var(--gradient-stop), govuk-colour("light-grey") var(--gradient-stop));
   }
 
   // Inverted half-doughnut — accent colour fills from the right side inward,
@@ -912,7 +923,7 @@
     margin: 0 auto;
   }
 
-  // Ring uses CSS custom properties --stop1/2/3 for dynamic slice positions (I2)
+  // Ring uses CSS custom properties --stop1/2/3/4 for dynamic slice positions (I2)
   .v3-full-doughnut__ring {
     width: 100%;
     height: 100%;
@@ -922,10 +933,11 @@
     left: 0;
     cursor: pointer;
     background: conic-gradient(
-      $v3-chart-green 0%            var(--stop1),
-      $v3-chart-grey  var(--stop1)  var(--stop2),
-      $v3-chart-blue  var(--stop2)  var(--stop3),
-      $v3-chart-red   var(--stop3)  100%
+      $v3-chart-green     0%            var(--stop1),
+      $v3-chart-orange    var(--stop1)  var(--stop2),
+      $v3-chart-grey      var(--stop2)  var(--stop3),
+      $v3-chart-blue      var(--stop3)  var(--stop4),
+      $v3-chart-dark-grey var(--stop4)  100%
     );
   }
 
@@ -1034,6 +1046,10 @@
 
   .v3-card-doughnut__ring--red {
     background: conic-gradient($v3-chart-red 0% var(--fill), govuk-colour("light-grey") var(--fill) 100%);
+  }
+
+  .v3-card-doughnut__ring--dark-grey {
+    background: conic-gradient($v3-chart-dark-grey 0% var(--fill), govuk-colour("light-grey") var(--fill) 100%);
   }
 
   // Inverted ring — accent colour fills the REMAINING portion (100% - fill),
@@ -1155,10 +1171,12 @@
     flex-shrink: 0;
   }
 
-  .v3-chart-legend__swatch--green { background-color: $v3-chart-green; }
-  .v3-chart-legend__swatch--grey  { background-color: $v3-chart-grey; }
-  .v3-chart-legend__swatch--blue  { background-color: $v3-chart-blue; }
-  .v3-chart-legend__swatch--red   { background-color: $v3-chart-red; }
+  .v3-chart-legend__swatch--green  { background-color: $v3-chart-green; }
+  .v3-chart-legend__swatch--grey   { background-color: $v3-chart-grey; }
+  .v3-chart-legend__swatch--blue   { background-color: $v3-chart-blue; }
+  .v3-chart-legend__swatch--red    { background-color: $v3-chart-red; }
+  .v3-chart-legend__swatch--orange    { background-color: $v3-chart-orange; }
+  .v3-chart-legend__swatch--dark-grey { background-color: $v3-chart-dark-grey; }
 
   .v3-chart-legend__label {
     @include govuk-font($size: 16);

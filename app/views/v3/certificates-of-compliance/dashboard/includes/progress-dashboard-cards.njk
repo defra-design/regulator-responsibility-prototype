@@ -21,17 +21,18 @@
   </div>
 {% endmacro %}
 
-{% set notSubCombined = notSubmittedCount + cancelledCount %}
 {% if totalOrgs > 0 %}
   {% set submittedPct = ((submittedCount / totalOrgs) * 100) | round %}
   {% set compliantPct = ((compliantCount / totalOrgs) * 100) | round %}
   {% set nonCompliantPct = ((nonCompliantCount / totalOrgs) * 100) | round %}
-  {% set notSubPct = ((notSubCombined / totalOrgs) * 100) | round %}
+  {% set notSubPct = ((notSubmittedCount / totalOrgs) * 100) | round %}
+  {% set cancelledPct = ((cancelledCount / totalOrgs) * 100) | round %}
 {% else %}
   {% set submittedPct = 0 %}
   {% set compliantPct = 0 %}
   {% set nonCompliantPct = 0 %}
   {% set notSubPct = 0 %}
+  {% set cancelledPct = 0 %}
 {% endif %}
 
 <div class="v3-progress-dashboard govuk-!-margin-bottom-6">
@@ -40,19 +41,25 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-one-half">
-      {{ doughnutCard("Submitted", submittedCount, totalOrgs, submittedPct, "grey") }}
+      {{ doughnutCard("Pending", submittedCount, totalOrgs, submittedPct, "grey") }}
     </div>
     <div class="govuk-grid-column-one-half">
-      {{ doughnutCard("Compliant", compliantCount, totalOrgs, compliantPct, "green") }}
+      {{ doughnutCard("Not submitted", notSubmittedCount, totalOrgs, notSubPct, "blue", true) }}
     </div>
   </div>
 
   <div class="govuk-grid-row govuk-!-margin-top-4">
     <div class="govuk-grid-column-one-half">
-      {{ doughnutCard("Non-compliant", nonCompliantCount, totalOrgs, nonCompliantPct, "red") }}
+      {{ doughnutCard("Accepted - compliant", compliantCount, totalOrgs, compliantPct, "green") }}
     </div>
     <div class="govuk-grid-column-one-half">
-      {{ doughnutCard("Not submitted", notSubCombined, totalOrgs, notSubPct, "blue", true) }}
+      {{ doughnutCard("Accepted - non-compliant", nonCompliantCount, totalOrgs, nonCompliantPct, "red") }}
+    </div>
+  </div>
+
+  <div class="govuk-grid-row govuk-!-margin-top-4">
+    <div class="govuk-grid-column-one-half">
+      {{ doughnutCard("Cancelled", cancelledCount, totalOrgs, cancelledPct, "dark-grey") }}
     </div>
   </div>
 
