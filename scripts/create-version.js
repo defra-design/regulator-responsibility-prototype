@@ -383,27 +383,24 @@ ${description}
     fs.writeFileSync(versionMdPath, versionMd, 'utf8');
     createdFiles.push(`app/views/${version}/VERSION.md`);
 
-    // 12. Append entry to CHANGELOG.md
-    console.log('📝 Updating CHANGELOG.md...');
-    const changelogEntry = `\n## ${version} — ${displayName}\n\n**Created:** ${monthYear} | **Source:** ${sourceVersion}\n\n- *Add key features as they are built*\n\n---\n`;
-
-    if (fs.existsSync(changelogPath)) {
-      let changelogContent = fs.readFileSync(changelogPath, 'utf8');
-      // Insert new entry after the intro paragraph (after first ---)
-      const firstDivider = changelogContent.indexOf('\n---\n');
-      if (firstDivider !== -1) {
-        changelogContent = changelogContent.slice(0, firstDivider + 5) +
-                          changelogEntry +
-                          changelogContent.slice(firstDivider + 5);
-      } else {
-        changelogContent += changelogEntry;
-      }
-      fs.writeFileSync(changelogPath, changelogContent, 'utf8');
-    } else {
-      const newChangelog = `# Version changelog\n\nHigh-level record of what each prototype version explores. Updated when versions are created or significant features are added.\n\n---\n${changelogEntry}`;
-      fs.writeFileSync(changelogPath, newChangelog, 'utf8');
+    // 12. Add iteration entry to manifest.json
+    console.log('📝 Adding iteration entry to manifest.json...');
+    const manifestPath = path.join(viewsDir, 'v3', 'iterations', 'manifest.json');
+    if (fs.existsSync(manifestPath)) {
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      manifest.iterations.push({
+        id: `${new Date().toISOString().split('T')[0]}--${version}-created`,
+        date: monthYear,
+        version: version,
+        title: `${displayName} — version created`,
+        description: `New version ${version} created from ${sourceVersion}.`,
+        screenshotUrls: [],
+        screenshots: [],
+        pages: []
+      });
+      fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+      modifiedFiles.push('app/views/v3/iterations/manifest.json');
     }
-    modifiedFiles.push('app/docs/CHANGELOG.md');
 
     // Success message
     console.log('\n✅ Version created successfully!\n');

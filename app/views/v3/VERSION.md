@@ -34,6 +34,7 @@ v3/
 ├── manage-registration/            # Registration grant/refuse
 ├── packaging-data/                 # Packaging data review
 ├── change-org-and-approved-persons/ # Multi-step org/AP change (not routed)
+├── org-single-view/                # Single view of an org (all data in one place)
 └── includes/                       # Shared template fragments
 ```
 
@@ -49,6 +50,8 @@ v3/
 | Cancel certificate | /v3/certificates-of-compliance/mvp/coc/cancel-certificate?orgId= | Cancellation with reason |
 | Exploration (tabs) | /v3/certificates-of-compliance/exploration/certificates-of-compliance | Tab-based list variant |
 | Exploration (MoJ) | /v3/certificates-of-compliance/exploration/certificates-of-compliance--moj-filters | Sidebar filter variant |
+| Org single view (search) | /v3/org-single-view/regulator-index--single-org | Search-first entry point |
+| Org single view (detail) | /v3/org-single-view?orgId=123456 | Consolidated org view with 6 sections |
 
 ## Route files
 
@@ -56,6 +59,7 @@ v3/
 - `app/routes/v3/notifications.js` — Bulk email notifications
 - `app/routes/v3/allocation.js` — Case allocation and distribution
 - `app/routes/v3/certificates-of-compliance.js` — Exploration filter variants
+- `app/routes/v3/org-single-view.js` — Organisation single view search + detail
 
 ## Shared lib files
 
@@ -96,50 +100,4 @@ All variants share `buildListPageContext()` — identical data, different presen
 
 ## Change log
 
-| Date | Change |
-|---|---|
-| Mar 2026 | Initial version created from v2 |
-| Mar 2026 | Built CoC list with tab-based navigation |
-| Mar 2026 | Added 6 filter variant explorations |
-| Mar 2026 | Added certificate acceptance/cancellation workflows |
-| Mar 2026 | Added email organisation 3-step flow |
-| Mar 2026 | Added activity log with seed data |
-| Mar 2026 | Added Companies House signer validation |
-| 23 Mar 2026 | Removed query concept from v3 CoC |
-| 25 Mar 2026 | Added email notification previews to MVP (accepted + cancelled) |
-| 25 Mar 2026 | Updated task status logic and aligned wireframe docs |
-| 25 Mar 2026 | Added MVP regulator index with self-contained navigation |
-| 25 Mar 2026 | Security hardening — CSV escape, XSS sanitisation, input validation |
-| 26 Mar 2026 | MVP CoC redesign — shared includes, email templates, detail page improvements |
-| 26 Mar 2026 | Split CoC certificates into 4 tabs — submitted, not submitted, accepted, cancelled |
-| 26 Mar 2026 | Fixed doc-type scoping bug, cancelled status tag, and direct producer cancel note |
-| 26 Mar 2026 | Search results in panel, status column on all tabs, column tweaks |
-| 26 Mar 2026 | Design tweaks — accepted task status, green accepted tag, blue submitted tags |
-| 26 Mar 2026 | Added dashboard exploration variants — half-doughnut charts, big-stat cards, progress cards |
-| 27 Mar 2026 | Added full doughnut chart variant with interactive tooltip and colour swatches |
-| 27 Mar 2026 | Added sub-nav variants for dashboard views (overview/submissions split) |
-| 27 Mar 2026 | Scaled certificates data to 1,665 entries and extracted shared submissions tabs include |
-| 27 Mar 2026 | Added submissionTime, resubmission seed data, and full audit timestamps |
-| 28 Mar 2026 | Created milestone 2 (m2) — bulk email notification templates and contacted tags |
-| 28 Mar 2026 | Created milestone 3 (m3) — case allocation, distribute settings, ad-hoc assign |
-| 28 Mar 2026 | Made m3 self-contained with 4-tab sub-nav and inline assign bar |
-| 29 Mar 2026 | Replaced email template content with placeholder text |
-| 30 Mar 2026 | Added pagination to certificate tables across mvp, m2, and m3 |
-| 2 Apr 2026 | Reduced certificates to 1,211 entries (Environment Agency volume) and shifted dates to 14–21 December 2026 |
-| 2 Apr 2026 | Added tab count badges with action styling to submission tabs |
-| 2 Apr 2026 | Refactored certificate filtering to compliant/non-compliant categories |
-| 2 Apr 2026 | Added regulator index pages for m2 and m3 milestones |
-| 7 Apr 2026 | Reorganised v3 folder — moved mvp, m2, m3 into certificates-of-compliance/, early variants into exploration/ |
-| 7 Apr 2026 | Ensured phase banner shows on all v3 pages via layout block main override |
-| 7 Apr 2026 | Split org ID into own table column, moved resubmission tag to submitted column |
-| 7 Apr 2026 | Added sortable obligation column on all tabs, sorted not-submitted by highest first |
-| 7 Apr 2026 | Increased pagination from 25 to 50 per page across mvp, m2, m3 |
-| 7 Apr 2026 | Updated compliant/non-compliant tab descriptions |
-| 7 Apr 2026 | Set organisation column to one-quarter width for consistent layout |
-| 7 Apr 2026 | Split status summary into own summary list on certificate details |
-| 7 Apr 2026 | Merged review status into status summary list when accepted/cancelled |
-| 7 Apr 2026 | Redesigned cancel flow — template emails, check your answers page, 3 pre-written reasons |
-| 7 Apr 2026 | Removed free text note, replaced with pre-defined cancellation templates |
-| 7 Apr 2026 | Changed accept banner from success to important style |
-| 8 Apr 2026 | Updated cancel banner to important style with email view link |
-| 8 Apr 2026 | Inline submission date with tag on certificate details |
+See the [design iteration history](/v3/iterations) for the full dated timeline with screenshots. Driven by `app/views/v3/iterations/manifest.json`.

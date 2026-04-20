@@ -1,8 +1,9 @@
 // ============================================
 // ITERATION HISTORY ROUTES
 // ============================================
-// Serves the design iteration timeline page and
-// static HTML snapshots for GDS assessment evidence.
+// Serves the design iteration timeline page,
+// static HTML snapshots, and screenshot images
+// for GDS assessment evidence.
 // ============================================
 
 var path = require('path')
@@ -14,7 +15,6 @@ function registerIterationRoutes (router) {
   // GET /iterations — Timeline page
   // ------------------------------------------
   router.get('/iterations', function (req, res) {
-    // Clear require cache so new iterations appear without restart
     var manifestPath = path.join(__dirname, '..', '..', 'views', 'v3', 'iterations', 'manifest.json')
     delete require.cache[require.resolve(manifestPath)]
     var manifest = require(manifestPath)
@@ -24,6 +24,19 @@ function registerIterationRoutes (router) {
     res.render(version + '/iterations/timeline', {
       iterations: iterations,
       version: version
+    })
+  })
+
+  // ------------------------------------------
+  // GET /iterations/:folder/screenshots/:file — Serve screenshot PNG
+  // ------------------------------------------
+  router.get('/iterations/:folder/screenshots/:file', function (req, res) {
+    var filePath = path.join(__dirname, '..', '..', 'views', 'v3', 'iterations',
+      req.params.folder, 'screenshots', req.params.file)
+    res.sendFile(filePath, function (err) {
+      if (err) {
+        res.status(404).send('Screenshot not found')
+      }
     })
   })
 

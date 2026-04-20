@@ -1,4 +1,4 @@
-{% extends "layouts/" + version + ".njk" %}
+{% extends "layouts/" + version + ".html" %}
 
 {% block pageTitle %}
   Design iteration history – GOV.UK
@@ -18,7 +18,7 @@
       <h1 class="govuk-heading-xl">Design iteration history</h1>
 
       {{ govukInsetText({
-        text: "This page documents how designs have evolved over time. Each entry is a static snapshot of the prototype at that point, preserved as evidence for GDS service assessment."
+        text: "This page documents how designs have evolved over time. Each entry includes a description of the change and visual references where available. Preserved as evidence for GDS service assessment."
       }) }}
 
       {% if iterations and iterations.length > 0 %}
@@ -31,17 +31,51 @@
               </div>
               <p class="moj-timeline__date">
                 <time datetime="{{ iteration.id.split('--')[0] }}">{{ iteration.date }}</time>
+                {% if iteration.version %}
+                  {{ govukTag({ text: iteration.version, classes: "govuk-tag--grey govuk-!-margin-left-2" }) }}
+                {% endif %}
               </p>
               <div class="moj-timeline__description">
                 <p class="govuk-body">{{ iteration.description }}</p>
+
+                {% if iteration.screenshots and iteration.screenshots.length > 0 %}
+                  <details class="govuk-details govuk-!-margin-bottom-4">
+                    <summary class="govuk-details__summary">
+                      <span class="govuk-details__summary-text">
+                        Screenshots ({{ iteration.screenshots.length }})
+                      </span>
+                    </summary>
+                    <div class="govuk-details__text">
+                      {% for screenshot in iteration.screenshots %}
+                        <figure class="govuk-!-margin-bottom-4" style="margin-left: 0;">
+                          <img src="/v3/iterations/{{ iteration.id }}/screenshots/{{ screenshot }}"
+                               alt="{{ iteration.title }} — {{ screenshot | replace('.png', '') | replace('-', ' ') }}"
+                               style="max-width: 100%; border: 1px solid #b1b4b6;"
+                               loading="lazy">
+                          <figcaption class="govuk-body-s govuk-!-margin-top-1" style="color: #505a5f;">{{ screenshot | replace('.png', '') | replace('-', ' ') }}</figcaption>
+                        </figure>
+                      {% endfor %}
+                    </div>
+                  </details>
+                {% endif %}
+
                 {% if iteration.pages and iteration.pages.length > 0 %}
-                  <ul class="govuk-list govuk-list--spaced">
-                    {% for page in iteration.pages %}
-                      <li>
-                        <a href="/{{ version }}/iterations/{{ iteration.id }}/{{ page.file | replace('.html', '') }}" class="govuk-link">{{ page.label }}</a>
-                      </li>
-                    {% endfor %}
-                  </ul>
+                  <details class="govuk-details govuk-!-margin-bottom-2">
+                    <summary class="govuk-details__summary">
+                      <span class="govuk-details__summary-text">
+                        Static snapshots ({{ iteration.pages.length }})
+                      </span>
+                    </summary>
+                    <div class="govuk-details__text">
+                      <ul class="govuk-list govuk-list--spaced">
+                        {% for page in iteration.pages %}
+                          <li>
+                            <a href="/{{ version }}/iterations/{{ iteration.id }}/{{ page.file | replace('.html', '') }}" class="govuk-link">{{ page.label }}</a>
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    </div>
+                  </details>
                 {% endif %}
               </div>
             </div>
