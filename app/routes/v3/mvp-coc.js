@@ -383,37 +383,63 @@ function registerMvpCocRoutes (router) {
   }
 
   // ------------------------------------------
-  // HELPER: Build compliance history for an org (2020-2026)
+  // HELPER: Generate a deterministic certificate reference for a year
   // ------------------------------------------
-  function buildComplianceHistory (cert) {
+  function getHistoricalRef (orgId, year) {
+    var hash = 0
+    var seed = orgId + '-ref-' + year
+    for (var i = 0; i < seed.length; i++) {
+      hash = ((hash << 5) - hash) + seed.charCodeAt(i)
+      hash = hash & hash
+    }
+    var num = Math.abs(hash % 9000000) + 1000000
+    return 'C' + (year % 100) + 'EP' + num
+  }
+
+  // ------------------------------------------
+  // HELPER: Build compliance history for an org (last 3 years)
+  // ------------------------------------------
+  function buildComplianceHistory (cert, searchTerm) {
     var history = []
-    for (var year = 2020; year <= 2026; year++) {
+    var currentYear = 2026
+    var startYear = currentYear - 2
+
+    var detailBase = '/' + version + '/certificates-of-compliance/historical-certificates/certificate-details'
+
+    for (var year = startYear; year <= currentYear; year++) {
       var entry = { year: year }
-      if (year === 2026) {
+      if (year === currentYear) {
         // Real data from certificate
         var obligationStatus = getObligationStatus(cert.materials)
         if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
           entry.status = 'Not submitted'
           entry.statusClass = 'govuk-tag--grey'
           entry.submissionDate = null
+          entry.reference = '–'
         } else if (obligationStatus === 'met') {
           entry.status = 'Met'
           entry.statusClass = 'govuk-tag--green'
           entry.submissionDate = formatDisplayDate(cert.submissionDate) || cert.submissionDate
+          entry.reference = cert.refNumber || getHistoricalRef(cert.orgId, year)
         } else {
           entry.status = 'Not met'
           entry.statusClass = 'govuk-tag--red'
           entry.submissionDate = formatDisplayDate(cert.submissionDate) || cert.submissionDate
+          entry.reference = cert.refNumber || getHistoricalRef(cert.orgId, year)
         }
-        entry.linkUrl = '/' + version + '/certificates-of-compliance/mvp/certificates?mvp-coc-search=' + encodeURIComponent(cert.orgName)
       } else {
         // Historical — seeded from orgId
         var historicalStatus = getHistoricalStatus(cert.orgId, year)
         entry.status = historicalStatus.text
         entry.statusClass = historicalStatus.classes
         entry.submissionDate = getHistoricalDate(cert.orgId, year)
-        entry.linkUrl = null
+        entry.reference = getHistoricalRef(cert.orgId, year)
       }
+      var qs = '?orgId=' + encodeURIComponent(cert.orgId) + '&year=' + year
+      if (searchTerm) {
+        qs += '&search=' + encodeURIComponent(searchTerm)
+      }
+      entry.linkUrl = entry.status === 'Not submitted' ? null : (detailBase + qs)
       history.push(entry)
     }
     return history
@@ -440,7 +466,7 @@ function registerMvpCocRoutes (router) {
           companyNumber: cert.companyNumber,
           contact: cert.contact
         }
-        complianceHistory = buildComplianceHistory(cert)
+        complianceHistory = buildComplianceHistory(cert, searchTerm)
       }
     }
 
@@ -496,6 +522,32 @@ function registerMvpCocRoutes (router) {
     res.render(version + '/certificates-of-compliance/historical-certificates/search-results', {
       searchTerm: searchTerm || null,
       searchResults: searchResults,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // GET /historical-certificates/certificate-details — Read-only year detail
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/historical-certificates/certificate-details', function (req, res) {
+    var orgId = req.query.orgId
+    var year = parseInt(req.query.year, 10) || 2026
+    var searchTerm = req.query.search || null
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var cert = allCerts.find(function (c) { return c.orgId === orgId })
+
+    if (!cert) {
+      return res.redirect('/' + version + '/certificates-of-compliance/historical-certificates/regulator-index--historical')
+    }
+
+    var complianceHistory = buildComplianceHistory(cert, searchTerm)
+    var entry = complianceHistory.find(function (e) { return e.year === year }) || null
+
+    res.render(version + '/certificates-of-compliance/historical-certificates/certificate-details', {
+      cert: cert,
+      year: year,
+      entry: entry,
+      searchTerm: searchTerm,
       version: version
     })
   })

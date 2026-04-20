@@ -62,7 +62,7 @@
                 {% for item in searchResults %}
                   <tr class="govuk-table__row">
                     <td class="govuk-table__cell">
-                      <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ item.orgId }}&returnTo=historical-search&search={{ searchTerm | urlencode }}" class="govuk-link govuk-link--no-visited-state">{{ item.orgName }}</a>
+                      <a href="/{{ version }}/certificates-of-compliance/historical-certificates/organisation-view?orgId={{ item.orgId }}&search={{ searchTerm | urlencode }}" class="govuk-link govuk-link--no-visited-state">{{ item.orgName }}</a>
                     </td>
                     <td class="govuk-table__cell">{{ item.typeLabel }}</td>
                     <td class="govuk-table__cell">{{ item.orgId }}</td>

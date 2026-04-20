@@ -72,43 +72,46 @@ This is a GOV.UK Prototype Kit project (v13). Use only macros and components ava
 
 When making changes to prototype variants or versioned folders (v1, v2, v3, m1, m2, m3), ask which version(s) to apply changes to. Default to applying across ALL relevant versions unless told otherwise. Never create a new version folder unless explicitly asked.
 
-### 2. Milestone structure
-Within the active version (v3), features are organised into **milestones** — incremental builds that keep each feature set clearly separated.
+### 2. Feature folder structure
+Within v3, certificate-of-compliance work lives under `app/views/v3/certificates-of-compliance/` in feature folders:
 
-**Folder conventions:**
-- `v3/mvp/` — Milestone 0: core review workflow (the base prototype)
-- `v3/m2/` — Milestone 2: bulk email notifications and contacted tags
-- Future milestones: `v3/m3/`, `v3/m4/`, etc.
-
-**Each milestone folder mirrors the same structure:**
 ```
-v3/{milestone}/
-├── coc/                     # Certificate pages for this milestone
-│   ├── certificates--cards-overview.njk
-│   ├── certificates--cards-submissions.njk
-│   ├── certificate-details.njk
-│   └── includes/            # Milestone-specific includes
-│       └── submissions-tabs.njk
-├── notifications/           # Feature-specific pages (if applicable)
-│   ├── select-scenario.njk
-│   ├── review-send.njk
-│   ├── sent-history.njk
-│   └── includes/
-│       └── notification-sub-nav.njk
-└── ...
+v3/certificates-of-compliance/
+├── mvp/                      # Core review workflow (the live prototype)
+├── dashboard/                # Dashboard + progress chart variants
+├── allocation/               # Case allocation + data-transfer explorations
+├── notifications/            # Bulk email notifications + contacted tags
+├── historical-certificates/  # Search by org, view multi-year compliance history
+└── exploration/              # Archived early-stage filter/layout explorations
 ```
 
-**Routing:** Each milestone has its own route file (e.g., `routes/v3/m2-notifications.js`) registered in `routes/v3/index.js`. Route files are self-contained — they duplicate `enrichCertificates` and `getCertificatesRenderData` rather than importing from `mvp-coc.js`, so milestones can evolve independently.
+**Each feature folder structure:**
+```
+{feature}/
+├── certificates.njk          # Main list page (or equivalent)
+├── certificate-details.njk   # Detail page (if applicable)
+├── regulator-index.njk       # Entry point / landing page
+├── includes/                 # Feature-specific Nunjucks includes
+│   └── submissions-tabs.njk
+└── README.md                 # Purpose, status, key pages, entry URL
+```
 
-**Shared resources:** Milestones can `{% include %}` shared includes from `v3/mvp/coc/includes/` (e.g., progress-dashboard-cards, detail-materials) when the component hasn't changed. Only copy an include into the milestone folder when it needs milestone-specific modifications (e.g., adding a Contacted tag to the table rows).
+**Routing:** Each feature has its own route file in `routes/v3/`:
+- `mvp-coc.js` (1200 lines) — core MVP: certificates list, detail, accept, cancel, historical search, organisation-view
+- `certificates-of-compliance.js` (1400 lines) — dashboard variants, exploration pages
+- `notifications.js` (440 lines) — bulk email and contacted-tag features
+- `allocation.js` (760 lines) — case allocation, distribute, assign, data-transfer variants
 
-**Index page cards:** Each milestone has a card on the root index page (`views/index.njk`) under the CoC tab, using the `index__card--milestone` class. Cards appear in milestone order with a "View prototype" button linking to the milestone's overview page.
+All registered in `routes/v3/index.js`.
+
+**Iterations archive:** Static HTML snapshots for GDS assessment evidence live in `app/views/v3/iterations/`. Each iteration is a dated folder (`YYYY-MM-DD--short-description/`) with pre-rendered `.html` files. A `manifest.json` indexes all iterations. The timeline renders at `/v3/iterations`.
 
 **Key principles:**
-- **mvp stays clean** — never modify mvp files to add milestone-specific features
-- **Self-contained milestones** — each milestone can be demoed independently
-- **Shared session data** — milestones share the same session keys (e.g., `mvp-coc-status-overrides`) so actions in one milestone are visible in others
-- **Accept/cancel actions** — milestone detail pages link to the shared mvp action routes; this is acceptable for prototype purposes
+- **mvp stays clean** — never modify mvp files to add feature-specific explorations
+- **Self-contained features** — each folder can be demoed independently
+- **Shared session data** — folders share the same session keys (e.g., `mvp-coc-status-overrides`) so actions in one folder are visible in others
+- **Accept/cancel actions** — feature detail pages link to the shared mvp action routes
+- **Each folder has a README.md** — purpose, status, key pages, entry URL for content designers
 
 ### 3. Reusable components
 - Create **Nunjucks includes** for repeated UI patterns in `views/{version}/includes/`
