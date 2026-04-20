@@ -2,7 +2,7 @@
 
 **Status:** Active (iteration in progress)
 
-**Entry point:** `/v3/certificates-of-compliance/historical-certificates/search-results`
+**Entry point:** `/v3/certificates-of-compliance/historical-certificates/regulator-index--historical`
 
 **Route file:** `app/routes/v3/mvp-coc.js`
 
