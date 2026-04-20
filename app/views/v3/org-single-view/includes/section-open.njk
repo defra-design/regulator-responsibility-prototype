@@ -1,0 +1,49 @@
+{#
+  Open submissions — live submissions for this org that haven't been
+  actioned yet (not in v3 session actioned/queried refs).
+#}
+
+<h2 class="govuk-heading-m">Open submissions</h2>
+
+{% if openSubmissions | length > 0 %}
+
+  {% set openStatusClasses = {
+    'Accepted': 'govuk-tag--green',
+    'Rejected': 'govuk-tag--red',
+    'Cancelled': 'govuk-tag--grey',
+    'Queried': 'govuk-tag--yellow',
+    'Pending': 'govuk-tag--blue'
+  } %}
+
+  {% set openRows = [] %}
+  {% for sub in openSubmissions %}
+    {% set statusHtml %}
+      {{ govukTag({ text: sub.status or 'Pending', classes: openStatusClasses[sub.status] or 'govuk-tag--blue' }) }}
+    {% endset %}
+    {% set openRows = (openRows.push([
+      { text: sub.typeLabel or '—' },
+      { text: sub.refNumber or '—' },
+      { text: sub.date or '—' },
+      { text: sub.submittedBy or '—' },
+      { html: statusHtml }
+    ]), openRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    caption: "Open submissions awaiting action",
+    captionClasses: "govuk-table__caption--s govuk-visually-hidden",
+    head: [
+      { text: "Submission type" },
+      { text: "Reference" },
+      { text: "Received" },
+      { text: "Submitted by" },
+      { text: "Status" }
+    ],
+    rows: openRows
+  }) }}
+
+{% else %}
+  {{ govukInsetText({
+    text: "No open submissions awaiting action for this organisation."
+  }) }}
+{% endif %}

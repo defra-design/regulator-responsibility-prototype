@@ -164,6 +164,37 @@
             }) }}
           </div>
 
+          {# ── Org single view ─────────────────────────── #}
+          <div class="index__card--milestone govuk-!-margin-top-4">
+            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+              Organisation single view
+            </h3>
+            <p class="govuk-body govuk-!-margin-bottom-4">Search for an organisation and see everything on one page — certificates of compliance, packaging data history, registration history, people on the account, and any open submissions. Saves the regulator from visiting three or four separate places to build a full picture of an org.</p>
+
+            {{ govukButton({
+              text: "View prototype",
+              href: "/v3/org-single-view/regulator-index--single-org",
+              classes: "govuk-!-margin-bottom-4",
+              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
+            }) }}
+
+            {{ govukDetails({
+              summaryText: "Direct links",
+              html: '
+              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                <li>
+                  <a href="/v3/org-single-view/regulator-index--single-org" class="govuk-link">Regulator index — search-first variant</a><br>
+                  <span class="govuk-body-s">New entry point with a search box directly under the H1</span>
+                </li>
+                <li>
+                  <a href="/v3/org-single-view?orgId=123456" class="govuk-link">Example: org 123456</a><br>
+                  <span class="govuk-body-s">Jumps straight to a sample single-view page</span>
+                </li>
+              </ul>',
+              classes: "govuk-!-margin-bottom-0"
+            }) }}
+          </div>
+
           {# ── Dashboards ─────────────────────────────── #}
           <div class="index__card--milestone govuk-!-margin-top-4">
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">

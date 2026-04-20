@@ -1,0 +1,28 @@
+{#
+  MoJ horizontal sub-navigation for the org single view.
+  Section driven by ?section= query param. Defaults to "overview".
+#}
+
+{% set sections = [
+  { key: 'overview',      label: 'Overview' },
+  { key: 'coc',           label: 'Certificates of compliance' },
+  { key: 'packaging',     label: 'Packaging data' },
+  { key: 'registrations', label: 'Registrations' },
+  { key: 'people',        label: 'People' },
+  { key: 'open',          label: 'Open submissions' }
+] %}
+
+<nav class="moj-sub-navigation govuk-!-margin-top-0 govuk-!-margin-bottom-6" aria-label="Organisation sections">
+  <ul class="moj-sub-navigation__list">
+    {% for section in sections %}
+      {% set isActive = (activeSection == section.key) %}
+      <li class="moj-sub-navigation__item">
+        <a class="moj-sub-navigation__link govuk-link govuk-link--no-visited-state"
+          {% if isActive %}aria-current="page"{% endif %}
+          href="/{{ version }}/org-single-view?orgId={{ org.orgId }}&section={{ section.key }}">
+          {{ section.label }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

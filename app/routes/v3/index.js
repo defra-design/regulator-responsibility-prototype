@@ -27,6 +27,7 @@ const { registerMvpCocRoutes } = require('./mvp-coc');
 const { registerM2NotificationRoutes } = require('./notifications');
 const { registerM3AllocationRoutes } = require('./allocation');
 const { registerIterationRoutes } = require('./iterations');
+const { registerOrgSingleViewRoutes } = require('./org-single-view');
 
 // Set default currentUser in session for v3 so assign/activity log works
 router.use(function (req, res, next) {
@@ -52,5 +53,6 @@ registerMvpCocRoutes(router);
 registerM2NotificationRoutes(router);
 registerM3AllocationRoutes(router);
 registerIterationRoutes(router);
+registerOrgSingleViewRoutes(router);
 
 module.exports = router;

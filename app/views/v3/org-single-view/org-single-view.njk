@@ -1,0 +1,64 @@
+{#
+  Organisation single view
+  ========================
+  Consolidates everything we hold on one organisation into a single page
+  driven by ?orgId= and ?section=.
+
+  Sections (MoJ sub-navigation):
+    overview | coc | packaging | registrations | people | open
+
+  Data sources used:
+    - submissions.json       (org metadata, persons, open submissions)
+    - certificates.json      (CoC section)
+    - previous-submissions.json (POM + Registration history)
+    - notes.json             (overview count only)
+#}
+
+{% extends "layouts/" + version + ".html" %}
+
+{% block pageTitle %}
+  {{ org.orgName }} – Organisation single view – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to search",
+    href: "/" ~ version ~ "/org-single-view/regulator-index--single-org"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  {% include version ~ "/org-single-view/includes/org-header.njk" %}
+
+  {% include version ~ "/org-single-view/includes/sub-nav.njk" %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {% if activeSection == 'overview' %}
+        {% include version ~ "/org-single-view/includes/section-overview.njk" %}
+
+      {% elif activeSection == 'coc' %}
+        {% include version ~ "/org-single-view/includes/section-coc.njk" %}
+
+      {% elif activeSection == 'packaging' %}
+        {% include version ~ "/org-single-view/includes/section-pom.njk" %}
+
+      {% elif activeSection == 'registrations' %}
+        {% include version ~ "/org-single-view/includes/section-registrations.njk" %}
+
+      {% elif activeSection == 'people' %}
+        {% include version ~ "/org-single-view/includes/section-people.njk" %}
+
+      {% elif activeSection == 'open' %}
+        {% include version ~ "/org-single-view/includes/section-open.njk" %}
+
+      {% else %}
+        {% include version ~ "/org-single-view/includes/section-overview.njk" %}
+      {% endif %}
+
+    </div>
+  </div>
+
+{% endblock %}

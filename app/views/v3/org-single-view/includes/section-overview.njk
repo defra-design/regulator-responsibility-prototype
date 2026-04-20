@@ -1,0 +1,87 @@
+{#
+  Overview section — landing summary for the single view.
+  Shows headline counts so a caseworker can see at a glance what's
+  on file for this org, then a summary list of core metadata.
+#}
+
+<h2 class="govuk-heading-m">Overview</h2>
+
+<dl class="govuk-summary-list govuk-!-margin-bottom-6">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Certificates on file</dt>
+    <dd class="govuk-summary-list__value">{{ counts.certificates }}</dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/{{ version }}/org-single-view?orgId={{ org.orgId }}&section=coc">View<span class="govuk-visually-hidden"> certificates of compliance</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Packaging data submissions</dt>
+    <dd class="govuk-summary-list__value">{{ counts.packagingData }}</dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/{{ version }}/org-single-view?orgId={{ org.orgId }}&section=packaging">View<span class="govuk-visually-hidden"> packaging data history</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Registration submissions</dt>
+    <dd class="govuk-summary-list__value">{{ counts.registrations }}</dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/{{ version }}/org-single-view?orgId={{ org.orgId }}&section=registrations">View<span class="govuk-visually-hidden"> registration history</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">People on the account</dt>
+    <dd class="govuk-summary-list__value">{{ counts.people }}</dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/{{ version }}/org-single-view?orgId={{ org.orgId }}&section=people">View<span class="govuk-visually-hidden"> people</span></a>
+    </dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Open submissions</dt>
+    <dd class="govuk-summary-list__value">
+      {{ counts.open }}
+      {% if counts.open > 0 %}
+        {{ govukTag({ text: "Awaiting action", classes: "govuk-tag--blue govuk-!-margin-left-2" }) }}
+      {% endif %}
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/{{ version }}/org-single-view?orgId={{ org.orgId }}&section=open">View<span class="govuk-visually-hidden"> open submissions</span></a>
+    </dd>
+  </div>
+  {% if counts.notes > 0 %}
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Case notes</dt>
+    <dd class="govuk-summary-list__value">{{ counts.notes }}</dd>
+    <dd class="govuk-summary-list__actions">&nbsp;</dd>
+  </div>
+  {% endif %}
+</dl>
+
+<h3 class="govuk-heading-s">Organisation details</h3>
+{{ govukSummaryList({
+  rows: [
+    {
+      key: { text: "Organisation name" },
+      value: { text: org.orgName }
+    },
+    {
+      key: { text: "Type" },
+      value: { text: org.typeLabel }
+    },
+    {
+      key: { text: "Organisation ID" },
+      value: { text: org.orgId }
+    },
+    {
+      key: { text: "Reference number" },
+      value: { text: org.refNumber or 'Not provided' }
+    },
+    {
+      key: { text: "Registered address" },
+      value: { text: org.registeredAddress or 'Not provided' }
+    },
+    {
+      key: { text: "Companies House number" },
+      value: { html: '<a href="https://find-and-update.company-information.service.gov.uk/company/' ~ (org.companiesHouseNumber or org.companyNumber) ~ '" class="govuk-link govuk-link--no-visited-state">' ~ (org.companiesHouseNumber or org.companyNumber) ~ '</a>' if (org.companiesHouseNumber or org.companyNumber) else 'Not listed' }
+    }
+  ]
+}) }}
