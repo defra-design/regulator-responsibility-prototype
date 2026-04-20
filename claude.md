@@ -342,12 +342,12 @@ router.get('/page-name', function(req, res) {
 ```bash
 node scripts/create-version.js
 ```
-The script auto-generates `app/views/{version}/VERSION.md` and appends to `app/docs/CHANGELOG.md`.
+The script auto-generates `app/views/{version}/VERSION.md`.
 
 ### Maintaining version documentation
-- **After adding significant features** to a version, update `app/views/{version}/VERSION.md` (key pages, route files, data deps, change log table)
-- **After completing a milestone**, update `app/docs/CHANGELOG.md` with bullet points for the version
-- These files are the primary record of what each version explores — keep them current as you work
+- **After adding significant features** to a version, update `app/views/{version}/VERSION.md` (key pages, route files, data deps, folder structure)
+- **After completing a feature**, add an iteration entry to `app/views/v3/iterations/manifest.json` with a date, title, description, and `screenshotUrls` array. Then run `node scripts/changelog-screenshot.js` to capture PNGs. The timeline at `/v3/iterations` is the single source of design history for GDS assessment.
+- VERSION.md is technical reference only (folder structure, routes, data deps) — it links to the iterations timeline for change history
 
 ---
 
@@ -402,7 +402,9 @@ After completing work, proactively run the appropriate quality agent:
 - **qa-reviewer** — after completing feature implementations (sonnet, sequential)
 - **doc-reviewer** — after QA passes (sonnet, sequential)
 
-**Pipeline order:** requirements (REQUIREMENTS.md with IDs) → parallel implementation agents → qa-reviewer → doc-reviewer. See `CLAUDE-REFERENCE.md` for the full pipeline description.
+**Design history screenshots:** After completing a feature, add an entry to `app/views/v3/iterations/manifest.json` with `screenshotUrls`, then run `node scripts/changelog-screenshot.js` (dev server must be running). The script captures PNGs into the iteration's `screenshots/` folder and updates the manifest. Can also be called directly: `node scripts/changelog-screenshot.js "2026-04-10" "feature-name" "Description" "/v3/url1" "/v3/url2"`. The timeline at `/v3/iterations` renders screenshots inline.
+
+**Pipeline order:** requirements (REQUIREMENTS.md with IDs) → parallel implementation agents → qa-reviewer → doc-reviewer → design history screenshots. See `CLAUDE-REFERENCE.md` for the full pipeline description.
 
 ---
 
