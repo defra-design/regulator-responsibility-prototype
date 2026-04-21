@@ -51,35 +51,36 @@
     {# ── Search for an organisation ───────────────────────── #}
     <div class="index__card--milestone govuk-!-margin-bottom-8">
       <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Search for an organisation</h2>
-      <p class="govuk-body govuk-!-margin-bottom-4">
+      <p class="govuk-body-s govuk-!-margin-bottom-4">
         Find an organisation to see everything we hold on them in one place — certificates of compliance, packaging data, registrations, people, and open submissions.
       </p>
 
-      <form method="post" action="/{{ version }}/org-single-view/search" novalidate>
-        {{ govukInput({
-          label: {
-            text: "Name or ID of the organisation",
-            classes: "govuk-label--s"
-          },
-          hint: {
-            text: "For example, Acme Org Ltd or 123456"
-          },
-          id: "manage-org-search",
-          name: "manage-org-search",
-          value: data['manage-org-search'],
-          spellcheck: false,
-          classes: "govuk-input--width-20",
-          errorMessage: errors['manage-org-search'] if errors
-        }) }}
+      <div class="moj-search v3-search-flush v3-search-flush--full-width">
+        <form method="post" action="/{{ version }}/org-single-view/search" novalidate>
+          {{ govukInput({
+            label: {
+              text: "Name or ID of the organisation",
+              classes: "govuk-label--s"
+            },
+            id: "manage-org-search",
+            name: "manage-org-search",
+            value: data['manage-org-search'],
+            spellcheck: false,
+            classes: "moj-search__input",
+            errorMessage: errors['manage-org-search'] if errors
+          }) }}
 
-        {{ govukButton({
-          text: "Search"
-        }) }}
-      </form>
+          {{ govukButton({
+            text: "Search",
+            classes: "moj-search__button"
+          }) }}
+        </form>
+      </div>
     </div>
 
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
     {# ── Other regulator tasks ────────────────────────────── #}
-    <h2 class="govuk-heading-m">Other tasks</h2>
     <ul class="govuk-list">
       <li>
         <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="/{{ version }}/manage-account/manage-account">Manage your account</a>
