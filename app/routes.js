@@ -581,7 +581,8 @@ const docFolders = [
     slug: 'caseworking',
     title: 'Caseworking',
     description: 'Research, data audits, user journeys, roadmap, and feature gap analysis for the caseworking prototype.',
-    prefix: 'CW_'
+    prefix: 'CW_',
+    archiveFiles: ['CW_ROADMAP', 'CW_RESEARCH_PLAN', 'CW_PROTOTYPE-OVERVIEW', 'CW_USER-JOURNEYS']
   }
 ];
 
@@ -702,20 +703,24 @@ router.get('/docs/folder/:slug', function (req, res) {
 
     const docsDir = path.join(__dirname, 'docs');
     resolveFolderFiles(docsDir);
-    const docs = folder._resolvedFiles
+    const archiveSet = new Set(folder.archiveFiles || []);
+    const allDocs = folder._resolvedFiles
       .filter(f => fs.existsSync(path.join(docsDir, f + '.md')))
       .map(f => {
         const filePath = path.join(docsDir, f + '.md');
         const meta = extractDocMeta(filePath, f);
-        // For files in subfolders, the link needs the subfolder prefix
         meta.href = f.includes('/') ? '/docs/folder/' + folder.slug + '/' + f.split('/').pop() : '/docs/' + f;
         return meta;
       })
       .sort((a, b) => b.lastModified - a.lastModified);
 
+    const docs = allDocs.filter(d => !archiveSet.has(d.filename));
+    const archiveDocs = allDocs.filter(d => archiveSet.has(d.filename));
+
     res.render('docs-folder', {
       folder: folder,
-      docs: docs
+      docs: docs,
+      archiveDocs: archiveDocs
     });
   } catch (err) {
     console.error('Error loading documentation folder:', err);
