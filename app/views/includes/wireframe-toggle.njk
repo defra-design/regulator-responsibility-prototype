@@ -346,6 +346,90 @@ body.wireframe-mode .moj-search__input {
   border: 2px dashed var(--wf-border) !important;
 }
 
+/* ---- Placeholder lines: replace body text with grey bars ---- */
+body.wireframe-mode .govuk-body:not(a),
+body.wireframe-mode .govuk-body-l:not(a),
+body.wireframe-mode .govuk-body-m:not(a),
+body.wireframe-mode .govuk-body-s:not(a),
+body.wireframe-mode .govuk-hint,
+body.wireframe-mode .govuk-caption-l,
+body.wireframe-mode .govuk-caption-m,
+body.wireframe-mode .govuk-inset-text {
+  color: transparent !important;
+  text-decoration-color: transparent !important;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 8px,
+    #ccc 8px,
+    #ccc 16px,
+    transparent 16px
+  ) !important;
+  background-size: 100% 26px !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 0 !important;
+}
+
+/* Hide bar on any element that contains a link */
+body.wireframe-mode .govuk-body:has(a),
+body.wireframe-mode .govuk-body-l:has(a),
+body.wireframe-mode .govuk-body-m:has(a),
+body.wireframe-mode .govuk-body-s:has(a),
+body.wireframe-mode .govuk-inset-text:has(a) {
+  background-image: none !important;
+}
+
+/* Table cells, summary values, list items: short placeholder bar */
+body.wireframe-mode .govuk-table__cell,
+body.wireframe-mode .govuk-summary-list__value,
+body.wireframe-mode .govuk-list > li {
+  color: transparent !important;
+  text-decoration-color: transparent !important;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 8px,
+    #ccc 8px,
+    #ccc 16px,
+    transparent 16px
+  ) !important;
+  background-size: 60% 26px !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 0 !important;
+}
+
+/* Cells with visible children (links, tags): hide bar on parent */
+body.wireframe-mode .govuk-table__cell:has(a),
+body.wireframe-mode .govuk-table__cell:has(.govuk-tag),
+body.wireframe-mode .govuk-summary-list__value:has(a),
+body.wireframe-mode .govuk-summary-list__value:has(.govuk-tag),
+body.wireframe-mode .govuk-list > li:has(a) {
+  background-image: none !important;
+}
+
+/* Keep links visible everywhere */
+body.wireframe-mode .govuk-body a,
+body.wireframe-mode .govuk-body-l a,
+body.wireframe-mode .govuk-body-s a,
+body.wireframe-mode .govuk-list > li a,
+body.wireframe-mode .govuk-table__cell a,
+body.wireframe-mode .govuk-summary-list__value a {
+  color: #333 !important;
+  text-decoration: underline !important;
+  text-decoration-color: #999 !important;
+  text-decoration-style: wavy !important;
+}
+
+/* Keep tags visible */
+body.wireframe-mode .govuk-table__cell .govuk-tag,
+body.wireframe-mode .govuk-summary-list__value .govuk-tag {
+  color: #333 !important;
+  background-image: none !important;
+}
+
+/* Keep hint text inside table cells as placeholder */
+body.wireframe-mode .govuk-table__cell .govuk-hint {
+  background-image: none !important;
+}
+
 /* ---- Hide wireframe toggles from print ---- */
 @media print {
   #wireframe-toggle,
