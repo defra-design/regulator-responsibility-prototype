@@ -4,6 +4,8 @@
 
 Make minimal, targeted changes. Do not refactor, split tables, rename files, or restructure code unless explicitly asked. Do not add extra UI elements (headings, sections, journeys) beyond what was requested.
 
+**Commits:** Always commit in small, feature-scoped increments — one logical change per commit. Never batch unrelated changes into a single commit. Smaller is better.
+
 ---
 
 ## Project context
