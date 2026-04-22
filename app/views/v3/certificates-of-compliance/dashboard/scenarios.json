@@ -1,7 +1,16 @@
 {
   "journey": {
     "title": "Exploring certificates through dashboard overviews",
-    "scenarios": [],
+    "scenarios": [
+      {
+        "name": "Team lead reviews certificate volumes at a glance",
+        "description": "A senior regulator opens the dashboard to see how many certificates are pending, accepted, cancelled and not yet submitted for the current compliance year."
+      },
+      {
+        "name": "Regulator compares dashboard layout variants",
+        "description": "Multiple visualisation approaches (cards, charts, doughnuts, stats) are presented side by side so the team can evaluate which layout best supports quick decision-making."
+      }
+    ],
     "userNeed": "Team leads and senior regulators need an at-a-glance view of certificate volumes, statuses and trends so they can steer team effort.",
     "inScope": [
       "Cards, charts, stats, doughnut and sub-nav overview variants",
@@ -17,19 +26,128 @@
     "continueHref": "/v3/certificates-of-compliance/dashboard/certificates--cards-overview"
   },
   "pages": {
-    "certificates--cards-overview": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--cards-submissions": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--charts-overview": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--charts-submissions": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--charts": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--doughnut-submissions": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--doughnut": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--five-tabs": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--simplified-tabs": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--stats-overview": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--stats-submissions": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--stats": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--sub-nav": { "title": "", "purpose": "", "requirements": [] },
-    "regulator-index--dashboard": { "title": "", "purpose": "", "requirements": [] }
+    "certificates--cards-overview": {
+      "title": "Cards overview",
+      "purpose": "Displays full doughnut charts in individual cards showing certificate submission progress, with MoJ sub-navigation separating overview from submissions.",
+      "requirements": [
+        "Show doughnut chart cards for each submission status category",
+        "Include deadline notification banner",
+        "Use MoJ sub-navigation to switch between overview and submissions"
+      ]
+    },
+    "certificates--cards-submissions": {
+      "title": "Cards submissions",
+      "purpose": "Submissions tab paired with the cards overview variant, showing a searchable organisation table with tabbed submission data.",
+      "requirements": [
+        "Provide search by organisation name or ID",
+        "Display organisation table with type, obligation status and submission status",
+        "Use tabs to filter submissions by status"
+      ]
+    },
+    "certificates--charts-overview": {
+      "title": "Charts overview",
+      "purpose": "Shows half-doughnut chart visualisations in the overview tab, using a more compact visual approach to reduce page density.",
+      "requirements": [
+        "Render half-doughnut charts for submission status categories",
+        "Use MoJ sub-navigation to separate overview from submissions"
+      ]
+    },
+    "certificates--charts-submissions": {
+      "title": "Charts submissions",
+      "purpose": "Submissions tab for the charts variant, containing search, organisation table and tabbed submissions.",
+      "requirements": [
+        "Provide search by organisation name or ID",
+        "Display organisation table with status columns",
+        "Use tabs to filter submissions by status"
+      ]
+    },
+    "certificates--charts": {
+      "title": "Charts combined",
+      "purpose": "Combined single-page variant with half-doughnut charts at the top and search panel with tabbed submissions below.",
+      "requirements": [
+        "Show progress dashboard and submissions on a single page",
+        "Include search panel below the charts",
+        "Use tabs to filter submissions by status"
+      ]
+    },
+    "certificates--doughnut-submissions": {
+      "title": "Doughnut submissions",
+      "purpose": "Submissions tab of the full doughnut variant, with search, organisation data table and tabbed submission views.",
+      "requirements": [
+        "Provide search by organisation name or ID",
+        "Display organisation table with status columns",
+        "Use tabs to filter submissions by status"
+      ]
+    },
+    "certificates--doughnut": {
+      "title": "Doughnut overview",
+      "purpose": "Displays a single full doughnut chart showing all four status categories as proportional slices, with MoJ sub-navigation.",
+      "requirements": [
+        "Render a single doughnut chart with all status categories",
+        "Use MoJ sub-navigation to separate overview from submissions"
+      ]
+    },
+    "certificates--five-tabs": {
+      "title": "Five compliance tabs",
+      "purpose": "Uses five compliance-based tabs (Submitted, Compliant, Non-compliant, Cancelled, Not submitted) for a granular status breakdown.",
+      "requirements": [
+        "Provide five tabs matching compliance outcome categories",
+        "Include search and organisation table within each tab",
+        "Show detailed submission categorisation per tab"
+      ]
+    },
+    "certificates--simplified-tabs": {
+      "title": "Simplified tabs",
+      "purpose": "Three submission-status tabs (Pending, Accepted, Not submitted) providing a simpler mental model than the five-tab variant.",
+      "requirements": [
+        "Provide three tabs for a reduced cognitive load",
+        "Include search and organisation table",
+        "Test whether fewer categories still meet regulator needs"
+      ]
+    },
+    "certificates--stats-overview": {
+      "title": "Stats overview",
+      "purpose": "Uses large typographic numbers instead of charts for the dashboard overview, prioritising counts over proportional graphics.",
+      "requirements": [
+        "Display headline stat numbers for each status category",
+        "Use MoJ sub-navigation to separate overview from submissions"
+      ]
+    },
+    "certificates--stats-submissions": {
+      "title": "Stats submissions",
+      "purpose": "Submissions tab for the stats variant, pairing big-number dashboard with search and tabbed submission data.",
+      "requirements": [
+        "Provide search by organisation name or ID",
+        "Display organisation table with status columns",
+        "Use tabs to filter submissions by status"
+      ]
+    },
+    "certificates--stats": {
+      "title": "Stats combined",
+      "purpose": "Single-page variant combining large stat numbers at the top with search and submissions below.",
+      "requirements": [
+        "Show stat numbers and submissions on a single page",
+        "Include search panel below the stats",
+        "Use tabs to filter submissions by status"
+      ]
+    },
+    "certificates--sub-nav": {
+      "title": "Sub-navigation variant",
+      "purpose": "Uses MoJ sub-navigation for top-level status filtering (Pending, Accepted, Cancelled, Not submitted, All) with GDS tabs splitting Compliant/Non-compliant within Accepted.",
+      "requirements": [
+        "Use sub-navigation for primary status filtering",
+        "Nest GDS tabs within Accepted for compliance breakdown",
+        "Include search and organisation table"
+      ]
+    },
+    "regulator-index--dashboard": {
+      "title": "Regulator index (dashboard variant)",
+      "purpose": "Entry point showing the regulators' service hub with user info and links to management tasks including the certificate dashboard.",
+      "requirements": [
+        "Display user context and role information",
+        "List key management task links",
+        "Link to the certificate dashboard as the primary action"
+      ]
+    }
   }
 }

@@ -3,29 +3,21 @@
     "title": "Reviewing certificates of compliance",
     "scenarios": [
       {
-        "name": "Regulator reviews and accepts a certificate",
-        "description": "A compliance officer opens an incoming certificate, reviews it against the organisation's registration and packaging history, and accepts it."
+        "name": "Regulator reviews and accepts a certificate/statement",
+        "description": "Compliance officer opens a submission, checks the relevant information and accepts it."
       },
       {
-        "name": "Regulator cancels a certificate with a reason",
-        "description": "A compliance officer identifies an issue with a certificate and cancels it, capturing a reason that is sent to the producer."
+        "name": "Regulator cancels a certificate/statement with a reason",
+        "description": "Compliance officer identifies an issue with the certificate. They provide a reason for cancelling which triggers an email to the producer."
       },
       {
-        "name": "Regulator notifies a producer outside the accept/cancel flow",
-        "description": "A compliance officer sends a contextual email to a producer \u2014 for example reminding them of an upcoming deadline \u2014 without changing the certificate's status."
+        "name": "Regulator chases producers who haven't met their obligations",
+        "description": "Compliance officer identifies producers who need to be contacted based on their obligation status."
       }
     ],
-    "userNeed": "Compliance officers need to review, accept or cancel certificates of compliance so they can confirm or challenge whether a producer met its obligations.",
-    "inScope": [
-      "Accept or cancel individual certificates",
-      "Email notifications to producers (6 templates)",
-      "Per-certificate activity log",
-      "Companies House signer validation"
-    ],
     "outOfScope": [
-      "Automated email triggers on status changes",
-      "Public register integration",
-      "Bulk decisions across multiple certificates"
+      "Case allocation - This will be done via tracking spreadsheets, but will form part of the next iteration",
+      "Auto accepting or bulk accepting of submissions"
     ],
     "additionalConsiderations": [
       "Reject and cancel are treated as the same action \u2014 final terminology is still being validated with stakeholders."
@@ -35,11 +27,14 @@
   "pages": {
     "certificates": {
       "title": "Certificates list",
-      "purpose": "The regulator sees incoming certificates of compliance grouped by status and can open any for review.",
+      "purpose": "Regulators can view, search and sort submissions before viewing the certificate/statement.",
       "requirements": [
-        "Group certificates by status (new, accepted, cancelled)",
-        "Allow filtering by compliance year and organisation",
-        "Link to each certificate's detail page"
+        "As a regulator, I can see a list of all pending submissions that includes the followng data: Name, ID, Type, Obligation, Submission date",
+        "As a regulator, I can view submissions grouped by their submission status",
+        "As a regulator, I can view each organisation’s progress in % towards their certificate/statement",
+        "As a regulator, I can search submissions by organisation name or ID",
+        "As a regulator I can sort the columns to help me find the information I need",
+        "As a regulator, on each tab, I can export a list of all entries to a CSV"
       ]
     },
     "certificate-details": {

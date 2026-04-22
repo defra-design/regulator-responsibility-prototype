@@ -1,7 +1,16 @@
 {
   "journey": {
     "title": "Looking up an organisation's compliance history",
-    "scenarios": [],
+    "scenarios": [
+      {
+        "name": "Regulator searches for an organisation's certificate history",
+        "description": "Compliance officer searches by organisation name or ID, finds the organisation in the results, and opens the multi-year compliance history view."
+      },
+      {
+        "name": "Regulator reviews a historical certificate to spot patterns",
+        "description": "Compliance officer views a previous year's certificate detail to check whether an organisation has a history of non-compliance or repeat issues."
+      }
+    ],
     "userNeed": "Regulators need to see an organisation's multi-year certificate history when reviewing its current submission — to spot patterns, repeat issues or context.",
     "inScope": [
       "Search certificates by organisation name or ID",
@@ -18,9 +27,42 @@
     "continueHref": "/v3/certificates-of-compliance/mvp/certificates"
   },
   "pages": {
-    "certificate-details": { "title": "", "purpose": "", "requirements": [] },
-    "organisation-view": { "title": "", "purpose": "", "requirements": [] },
-    "regulator-index--historical": { "title": "", "purpose": "", "requirements": [] },
-    "search-results": { "title": "", "purpose": "", "requirements": [] }
+    "certificate-details": {
+      "title": "Historical certificate detail",
+      "purpose": "Displays read-only historical certificate data for a specific compliance year including organisation details, obligation status and material obligations.",
+      "requirements": [
+        "Show compliance year and obligation status",
+        "Display organisation details with Companies House link",
+        "Show material obligations for the relevant year",
+        "Provide back link to the organisation view"
+      ]
+    },
+    "organisation-view": {
+      "title": "Organisation compliance history",
+      "purpose": "Shows a compliance history overview for a single organisation across multiple years, allowing the regulator to spot patterns.",
+      "requirements": [
+        "Display organisation details (name, type, ID, company number)",
+        "Show compliance history table covering recent years",
+        "Include obligation status, submission date and view certificate links per year"
+      ]
+    },
+    "regulator-index--historical": {
+      "title": "Regulator index (historical variant)",
+      "purpose": "Hub page for accessing current and historical certificates with an integrated search-by-organisation box.",
+      "requirements": [
+        "List key management task links",
+        "Include a dedicated section for certificates with quick search",
+        "Link to the current compliance year view"
+      ]
+    },
+    "search-results": {
+      "title": "Search results",
+      "purpose": "Displays search results for organisation lookup, showing matching organisations with links to their compliance history view.",
+      "requirements": [
+        "Show search form with organisation name or ID input",
+        "Display result count and results table",
+        "Link each result row to the organisation-view page"
+      ]
+    }
   }
 }

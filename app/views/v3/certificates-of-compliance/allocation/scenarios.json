@@ -1,7 +1,20 @@
 {
   "journey": {
     "title": "Allocating certificate reviews across a team",
-    "scenarios": [],
+    "scenarios": [
+      {
+        "name": "Team lead distributes unallocated submissions to caseworkers",
+        "description": "A manager opens the allocation dashboard, sees unallocated certificates, configures how many each team member should receive, reviews the distribution and confirms."
+      },
+      {
+        "name": "Team lead assigns individual certificates to a specific caseworker",
+        "description": "A manager selects specific unallocated submissions and assigns them to a named team member using the assign interface."
+      },
+      {
+        "name": "Caseworker views their assigned cases",
+        "description": "A team member opens their personal case list to see which certificates have been assigned to them for review."
+      }
+    ],
     "userNeed": "Team leads need to allocate certificate reviews across their caseworkers so work is distributed fairly and nothing is missed.",
     "inScope": [
       "Overview dashboard of allocation state",
@@ -19,18 +32,121 @@
     "continueHref": "/v3/certificates-of-compliance/allocation/dashboard"
   },
   "pages": {
-    "assign": { "title": "", "purpose": "", "requirements": [] },
-    "certificate-details": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--clipboard-submissions": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--copy-button-submissions": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--multi-select-submissions": { "title": "", "purpose": "", "requirements": [] },
-    "certificates": { "title": "", "purpose": "", "requirements": [] },
-    "dashboard": { "title": "", "purpose": "", "requirements": [] },
-    "distribute-review": { "title": "", "purpose": "", "requirements": [] },
-    "distribute-settings": { "title": "", "purpose": "", "requirements": [] },
-    "my-certs": { "title": "", "purpose": "", "requirements": [] },
-    "notifications": { "title": "", "purpose": "", "requirements": [] },
-    "overview": { "title": "", "purpose": "", "requirements": [] },
-    "regulator-index": { "title": "", "purpose": "", "requirements": [] }
+    "assign": {
+      "title": "Assign cases",
+      "purpose": "Allows team managers to assign unallocated certificate submissions to a specific team member via a dropdown and bulk checkbox selection.",
+      "requirements": [
+        "Show a dropdown to select a team member",
+        "Display a table of unallocated cases with checkboxes for bulk selection",
+        "Confirm the assignment action"
+      ]
+    },
+    "certificate-details": {
+      "title": "Certificate detail",
+      "purpose": "Displays the full details of a single certificate submission including obligation status, organisation info, declaration text and action buttons.",
+      "requirements": [
+        "Show certificate data, obligation status and submission status",
+        "Display organisation details and declaration text",
+        "Offer accept and cancel actions with contextual rules based on review status"
+      ]
+    },
+    "certificates--clipboard-submissions": {
+      "title": "Clipboard bulk copy variant",
+      "purpose": "Variant with multi-select checkboxes and a clipboard copy feature that copies selected certificate data as tab-separated text for pasting into spreadsheets.",
+      "requirements": [
+        "Allow multi-select via checkboxes",
+        "Copy selected data to clipboard as tab-separated text",
+        "Include search functionality"
+      ]
+    },
+    "certificates--copy-button-submissions": {
+      "title": "Per-row copy button variant",
+      "purpose": "Variant with a copy button on each row, allowing individual certificate details to be copied to clipboard one at a time.",
+      "requirements": [
+        "Show a copy button next to each organisation name",
+        "Copy individual row data to clipboard on click",
+        "Include search functionality"
+      ]
+    },
+    "certificates--multi-select-submissions": {
+      "title": "Multi-select CSV download variant",
+      "purpose": "Variant with multi-select checkboxes and select-all feature optimised for bulk CSV download of selected submissions.",
+      "requirements": [
+        "Allow multi-select with select-all checkbox",
+        "Provide bulk CSV download of selected rows",
+        "Include search functionality"
+      ]
+    },
+    "certificates": {
+      "title": "Certificates list",
+      "purpose": "Main certificates listing page with tabbed views by status, sortable tables with search, filtering and pagination.",
+      "requirements": [
+        "Show tabs for Submitted, Compliant, Non-compliant, Cancelled and Not submitted",
+        "Display sortable table with obligation status and assignment info",
+        "Include search and pagination"
+      ]
+    },
+    "dashboard": {
+      "title": "Allocation dashboard",
+      "purpose": "Overview dashboard showing progress statistics and compliance cards for the certificates feature, serving as the entry point for the allocation workflow.",
+      "requirements": [
+        "Show progress statistics for the current compliance year",
+        "Display compliance status cards",
+        "Link to allocation actions"
+      ]
+    },
+    "distribute-review": {
+      "title": "Review case distribution",
+      "purpose": "Confirmation page showing a summary table of how many cases will be assigned to each team member before the distribution is committed.",
+      "requirements": [
+        "Display a summary table with team member names and case counts",
+        "Allow the manager to confirm or go back and adjust",
+        "Show total cases being distributed"
+      ]
+    },
+    "distribute-settings": {
+      "title": "Distribute submissions",
+      "purpose": "Settings form where managers define how many unallocated submissions each team member should receive, with a real-time counter showing remaining submissions.",
+      "requirements": [
+        "List team members with input fields for case counts",
+        "Show a counter of remaining unallocated submissions",
+        "Validate that total distributed does not exceed available cases"
+      ]
+    },
+    "my-certs": {
+      "title": "My cases",
+      "purpose": "Personal dashboard showing certificates assigned to the logged-in user in a sortable table with status and date information.",
+      "requirements": [
+        "Display only cases assigned to the current user",
+        "Show status, obligation and submission date columns",
+        "Allow sorting by column"
+      ]
+    },
+    "notifications": {
+      "title": "Notifications",
+      "purpose": "Manages notification campaigns, displaying a history table of notifications sent and a button to send new notifications to organisations.",
+      "requirements": [
+        "Show a table of previously sent notifications",
+        "Provide a button to create a new notification",
+        "Display notification metadata (date, recipient count, template)"
+      ]
+    },
+    "overview": {
+      "title": "Team overview",
+      "purpose": "Team allocation management page showing workload stats, a team member workload table, unallocated submission counts and an inline assign interface.",
+      "requirements": [
+        "Display workload statistics per team member",
+        "Show count of unallocated submissions",
+        "Provide inline assign interface and distribute button"
+      ]
+    },
+    "regulator-index": {
+      "title": "Regulator index",
+      "purpose": "Main hub page for regulators showing links to account management, submissions, packaging data, organisation details and certificates.",
+      "requirements": [
+        "List key management task links",
+        "Link to the allocation workflow as the primary certificate action"
+      ]
+    }
   }
 }

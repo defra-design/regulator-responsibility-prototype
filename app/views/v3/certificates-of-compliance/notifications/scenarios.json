@@ -1,7 +1,16 @@
 {
   "journey": {
     "title": "Bulk notifying producers about their certificates",
-    "scenarios": [],
+    "scenarios": [
+      {
+        "name": "Regulator sends bulk email notifications to producers approaching a deadline",
+        "description": "Compliance officer selects organisations that need chasing, chooses a notification template, previews the email and sends it to multiple producers at once."
+      },
+      {
+        "name": "Regulator identifies which producers have already been contacted",
+        "description": "Compliance officer views the certificates list and can see 'contacted' tags on organisations that have already received a notification, avoiding duplicate chasing."
+      }
+    ],
     "userNeed": "Regulators need to contact multiple producers at once — for example about approaching deadlines — and see who has already been contacted.",
     "inScope": [
       "Bulk email notifications",
@@ -18,9 +27,42 @@
     "continueHref": "/v3/certificates-of-compliance/notifications/certificates--cards-overview"
   },
   "pages": {
-    "certificate-details": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--cards-overview": { "title": "", "purpose": "", "requirements": [] },
-    "certificates--cards-submissions": { "title": "", "purpose": "", "requirements": [] },
-    "regulator-index": { "title": "", "purpose": "", "requirements": [] }
+    "certificate-details": {
+      "title": "Certificate detail",
+      "purpose": "Displays detailed certificate submission data for a specific organisation with regulator actions and contacted/notification status visible.",
+      "requirements": [
+        "Show certificate data, obligation status and submission status",
+        "Display notification banners for success or cancellation actions",
+        "Show contacted tag when the producer has been notified",
+        "Offer accept and cancel actions via sticky action panel"
+      ]
+    },
+    "certificates--cards-overview": {
+      "title": "Overview with notifications",
+      "purpose": "Dashboard overview showing progress metrics for the current compliance year with a notifications sub-navigation link.",
+      "requirements": [
+        "Show doughnut card progress dashboard",
+        "Include deadline notification banner",
+        "Provide sub-navigation link to the notifications section"
+      ]
+    },
+    "certificates--cards-submissions": {
+      "title": "Submissions with contacted tags",
+      "purpose": "Searchable submissions table showing contacted tags alongside organisation data so regulators can see who has already been notified.",
+      "requirements": [
+        "Provide search by organisation name or ID",
+        "Display contacted tags on previously notified organisations",
+        "Show organisation table with type, obligation status and submission status",
+        "Use tabs to filter submissions by status"
+      ]
+    },
+    "regulator-index": {
+      "title": "Regulator index",
+      "purpose": "Main hub page for regulators showing links to management tasks including the notifications workflow.",
+      "requirements": [
+        "List key management task links",
+        "Link to the notifications certificate view"
+      ]
+    }
   }
 }
