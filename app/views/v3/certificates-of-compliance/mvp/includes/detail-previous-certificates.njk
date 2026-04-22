@@ -1,0 +1,32 @@
+{% if previousCertificates and previousCertificates.length > 0 %}
+
+  {% set previousRows = [] %}
+  {% for entry in previousCertificates %}
+    {% set statusTagHtml %}{{ govukTag({ text: entry.status, classes: entry.statusClass }) }}{% endset %}
+    {% set actionHtml %}<a href="{{ entry.linkUrl }}" class="govuk-link govuk-link--no-visited-state">View certificate<span class="govuk-visually-hidden"> for {{ entry.year }}</span></a>{% endset %}
+
+    {% set previousRows = (previousRows.push([
+      { text: entry.year },
+      { html: statusTagHtml },
+      { text: entry.submissionDate or "–" },
+      { text: entry.reference or "–" },
+      { html: actionHtml }
+    ]), previousRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    caption: "Last 3 compliance years",
+    captionClasses: "govuk-visually-hidden",
+    head: [
+      { text: "Compliance year" },
+      { text: "Obligation status" },
+      { text: "Submission date" },
+      { text: "Reference" },
+      { html: "<span class=\"govuk-visually-hidden\">Actions</span>" }
+    ],
+    rows: previousRows
+  }) }}
+
+{% else %}
+  <p class="govuk-body">No previous certificates of compliance.</p>
+{% endif %}

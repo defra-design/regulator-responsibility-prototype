@@ -397,6 +397,44 @@ function registerMvpCocRoutes (router) {
   }
 
   // ------------------------------------------
+  // HELPER: Build previous 3 compliance years for a cert
+  // Uses a deterministic pattern to guarantee a met/not-met mix per org.
+  // ------------------------------------------
+  function buildPreviousCertificates (cert) {
+    var complianceYear = parseInt(cert.complianceYear, 10) || 2026
+    var detailBase = '/' + version + '/certificates-of-compliance/historical-certificates/certificate-details'
+    var previous = []
+
+    var orgHash = 0
+    for (var i = 0; i < cert.orgId.length; i++) {
+      orgHash = ((orgHash << 5) - orgHash) + cert.orgId.charCodeAt(i)
+      orgHash = orgHash & orgHash
+    }
+    var patterns = [
+      ['met', 'not-met', 'met'],
+      ['not-met', 'met', 'met'],
+      ['met', 'met', 'not-met'],
+      ['not-met', 'met', 'not-met']
+    ]
+    var pattern = patterns[Math.abs(orgHash) % patterns.length]
+
+    for (var offset = 3; offset >= 1; offset--) {
+      var year = complianceYear - offset
+      var idx = 3 - offset
+      var isMet = pattern[idx] === 'met'
+      previous.push({
+        year: year,
+        status: isMet ? 'Met' : 'Not met',
+        statusClass: isMet ? 'govuk-tag--green' : 'govuk-tag--red',
+        submissionDate: getHistoricalDate(cert.orgId, year),
+        reference: getHistoricalRef(cert.orgId, year),
+        linkUrl: detailBase + '?orgId=' + encodeURIComponent(cert.orgId) + '&year=' + year
+      })
+    }
+    return previous
+  }
+
+  // ------------------------------------------
   // HELPER: Build compliance history for an org (last 3 years)
   // ------------------------------------------
   function buildComplianceHistory (cert, searchTerm) {
@@ -850,6 +888,7 @@ function registerMvpCocRoutes (router) {
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
       returnTo: req.query.returnTo || null,
       returnSearch: req.query.search || null,
+      previousCertificates: buildPreviousCertificates(cert),
       version: version
     })
   })

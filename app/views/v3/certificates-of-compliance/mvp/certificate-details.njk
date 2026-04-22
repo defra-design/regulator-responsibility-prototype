@@ -198,6 +198,12 @@
       <h2 class="govuk-heading-m">Submission history</h2>
       {% include version + "/certificates-of-compliance/mvp/includes/detail-submission-history.njk" %}
 
+      <hr class="govuk-section-break govuk-section-break--l">
+
+      {# Previous certificates of compliance section #}
+      <h2 class="govuk-heading-m">Previous certificates of compliance</h2>
+      {% include version + "/certificates-of-compliance/mvp/includes/detail-previous-certificates.njk" %}
+
       {# Prototype helper: persistent link to view the email sent to the organisation #}
       {% if cert.reviewStatus == 'Cancelled' %}
         <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
