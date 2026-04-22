@@ -1,0 +1,50 @@
+{# Shared interstitial panel — included from each feature's scenario.njk. #}
+{# Uses `journey` from the calling template's scope (set by route handler). #}
+{# The route handler already redirects when showScenarios is off, so no guard needed. #}
+<aside class="v3-scenario-panel" aria-label="About this scenario">
+  <p class="v3-scenario-panel__label">About this scenario</p>
+
+  {% if journey.title %}
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ journey.title }}</h1>
+  {% endif %}
+
+  {% if journey.scenarios and journey.scenarios.length %}
+    <h2 class="govuk-heading-m">Scenarios covered</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      {% for s in journey.scenarios %}
+        <li><strong>{{ s.name }}</strong>{% if s.description %} — {{ s.description }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if journey.userNeed %}
+    <h2 class="govuk-heading-m">User need</h2>
+    <p class="govuk-body">{{ journey.userNeed }}</p>
+  {% endif %}
+
+  {% if journey.inScope and journey.inScope.length %}
+    <h2 class="govuk-heading-m">What this covers</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      {% for item in journey.inScope %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if journey.outOfScope and journey.outOfScope.length %}
+    <h2 class="govuk-heading-m">What this does not cover</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      {% for item in journey.outOfScope %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if journey.additionalConsiderations and journey.additionalConsiderations.length %}
+    <h2 class="govuk-heading-m">Additional considerations</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      {% for item in journey.additionalConsiderations %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  {{ govukButton({
+    text: "Continue",
+    href: journey.continueHref
+  }) }}
+</aside>

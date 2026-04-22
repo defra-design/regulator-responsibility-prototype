@@ -28,6 +28,7 @@ const { registerM2NotificationRoutes } = require('./notifications');
 const { registerM3AllocationRoutes } = require('./allocation');
 const { registerIterationRoutes } = require('./iterations');
 const { registerOrgSingleViewRoutes } = require('./org-single-view');
+const { registerScenariosRoutes } = require('./scenarios');
 
 // Set default currentUser in session for v3 so assign/activity log works
 router.use(function (req, res, next) {
@@ -41,6 +42,9 @@ router.use(function (req, res, next) {
   }
   next()
 })
+
+// Register scenarios middleware first so res.locals is populated for every v3 request
+registerScenariosRoutes(router);
 
 // Register all route modules
 registerManageRegistrationRoutes(router);

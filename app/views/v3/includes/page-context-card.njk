@@ -1,0 +1,44 @@
+{# Per-page scenario-context modal — rendered from layouts/v3.njk's bodyEnd block. #}
+{# Auto-initialised by application.js (any *-overlay element gets open/close handlers). #}
+{# The trigger button with id="page-context-modal-trigger" lives in the phase banner HTML. #}
+{% if currentPageScenario %}
+  {% set _hasContent = currentPageScenario.title or currentPageScenario.purpose or (currentPageScenario.requirements and currentPageScenario.requirements.length) %}
+  {% if _hasContent %}
+    <div class="govuk-modal-overlay" id="page-context-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="page-context-modal-title" data-page-context-exists="true" hidden>
+      <div class="govuk-modal v3-scenario-modal" id="page-context-modal">
+        <div class="govuk-modal__content">
+          <div class="govuk-modal__header">
+            <h2 class="govuk-heading-m govuk-modal__title" id="page-context-modal-title" tabindex="-1">
+              {{ currentPageScenario.title or 'Context for this page' }}
+            </h2>
+            <button type="button" class="govuk-modal__close" aria-label="Close modal" id="page-context-modal-close">
+              <svg class="govuk-modal__close-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                <path d="M13.41 12l5.3-5.29a1 1 0 1 0-1.42-1.42L12 10.59l-5.29-5.3a1 1 0 0 0-1.42 1.42l5.3 5.29-5.3 5.29a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l5.29-5.3 5.29 5.3a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.42z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="govuk-modal__body">
+            <p class="v3-scenario-card__label govuk-!-margin-bottom-3">Scenario context</p>
+            {% if currentPageScenario.purpose %}
+              <p class="govuk-body">{{ currentPageScenario.purpose }}</p>
+            {% endif %}
+            {% if currentPageScenario.requirements and currentPageScenario.requirements.length %}
+              <h3 class="govuk-heading-s">Requirements this page meets</h3>
+              <ul class="govuk-list govuk-list--bullet">
+                {% for req in currentPageScenario.requirements %}<li>{{ req }}</li>{% endfor %}
+              </ul>
+            {% endif %}
+            <p class="govuk-body-s govuk-!-margin-top-4 govuk-!-margin-bottom-0">
+              <a class="govuk-link govuk-link--no-visited-state" href="/docs/V3_SCENARIOS_EDIT_GUIDE">Edit scenario</a>
+            </p>
+          </div>
+          <div class="govuk-modal__footer">
+            <button type="button" class="govuk-button govuk-modal__button" id="page-context-modal-close-button">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endif %}

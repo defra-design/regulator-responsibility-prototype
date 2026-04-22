@@ -1,0 +1,88 @@
+{
+  "journey": {
+    "title": "Reviewing certificates of compliance",
+    "scenarios": [
+      {
+        "name": "Regulator reviews and accepts a certificate",
+        "description": "A compliance officer opens an incoming certificate, reviews it against the organisation's registration and packaging history, and accepts it."
+      },
+      {
+        "name": "Regulator cancels a certificate with a reason",
+        "description": "A compliance officer identifies an issue with a certificate and cancels it, capturing a reason that is sent to the producer."
+      },
+      {
+        "name": "Regulator notifies a producer outside the accept/cancel flow",
+        "description": "A compliance officer sends a contextual email to a producer \u2014 for example reminding them of an upcoming deadline \u2014 without changing the certificate's status."
+      }
+    ],
+    "userNeed": "Compliance officers need to review, accept or cancel certificates of compliance so they can confirm or challenge whether a producer met its obligations.",
+    "inScope": [
+      "Accept or cancel individual certificates",
+      "Email notifications to producers (6 templates)",
+      "Per-certificate activity log",
+      "Companies House signer validation"
+    ],
+    "outOfScope": [
+      "Automated email triggers on status changes",
+      "Public register integration",
+      "Bulk decisions across multiple certificates"
+    ],
+    "additionalConsiderations": [
+      "Reject and cancel are treated as the same action \u2014 final terminology is still being validated with stakeholders."
+    ],
+    "continueHref": "/v3/certificates-of-compliance/mvp/certificates"
+  },
+  "pages": {
+    "certificates": {
+      "title": "Certificates list",
+      "purpose": "The regulator sees incoming certificates of compliance grouped by status and can open any for review.",
+      "requirements": [
+        "Group certificates by status (new, accepted, cancelled)",
+        "Allow filtering by compliance year and organisation",
+        "Link to each certificate's detail page"
+      ]
+    },
+    "certificate-details": {
+      "title": "Certificate detail",
+      "purpose": "The regulator reviews the certificate in full and decides whether to accept or cancel it.",
+      "requirements": [
+        "Show certificate data, signer details and submission history",
+        "Offer accept and cancel actions",
+        "Show a per-certificate activity log",
+        "Link to email-the-producer flow"
+      ]
+    },
+    "accept-certificate": {
+      "title": "Accept certificate",
+      "purpose": "Regulator confirms acceptance of the certificate. An accepted-email preview is shown before sending.",
+      "requirements": [
+        "Confirm action before changing status",
+        "Preview the email the producer will receive",
+        "Record the action in the activity log"
+      ]
+    },
+    "cancel-certificate-check": {
+      "title": "Check cancellation details",
+      "purpose": "Regulator confirms the cancellation reason before the status change is committed.",
+      "requirements": [
+        "Surface the reason captured earlier for confirmation",
+        "Allow the regulator to go back and edit the reason",
+        "Preview the email the producer will receive"
+      ]
+    },
+    "cancel-certificate": {
+      "title": "Cancel certificate",
+      "purpose": "Regulator captures a reason for cancelling the certificate.",
+      "requirements": [
+        "Capture a free-text reason",
+        "Validate that a reason has been provided",
+        "Allow the regulator to cancel the cancellation"
+      ]
+    },
+    "regulator-index": {
+      "title": "",
+      "purpose": "",
+      "requirements": []
+    }
+  }
+}
