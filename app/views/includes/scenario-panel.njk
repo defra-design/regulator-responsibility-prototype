@@ -1,8 +1,8 @@
 {# Shared interstitial panel — included from each feature's scenario.njk. #}
 {# Uses `journey` from the calling template's scope (set by route handler). #}
 {# The route handler already redirects when showScenarios is off, so no guard needed. #}
-<aside class="v3-scenario-panel" aria-label="About this scenario">
-  <p class="v3-scenario-panel__label">About this scenario</p>
+<aside class="scenario-panel" aria-label="About this scenario">
+  <p class="scenario-panel__label">About this scenario</p>
 
   {% if journey.title %}
     <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ journey.title }}</h1>

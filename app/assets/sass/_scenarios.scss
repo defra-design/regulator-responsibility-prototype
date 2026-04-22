@@ -1,0 +1,29 @@
+// ============================================
+// Scenario documentation surfaces
+// Defra-green panel + card. Signals meta-documentation (not prototype content).
+// Toggled on/off via the phase banner. See /docs/V3_SCENARIOS_EDIT_GUIDE.
+// ============================================
+$scenario-defra-green: #00A33B;
+$scenario-defra-green-dark: #004d27; // Deeper than brand dark for WCAG AA on tinted bg.
+
+.scenario-panel,
+.scenario-card {
+  border-left: govuk-spacing(2) solid $scenario-defra-green;
+  background-color: rgba($scenario-defra-green, 0.08);
+  padding: govuk-spacing(4);
+  margin-bottom: govuk-spacing(6);
+}
+
+.scenario-card {
+  padding: govuk-spacing(3);
+  margin-top: govuk-spacing(3);
+  margin-bottom: govuk-spacing(4);
+}
+
+// Sentence-case label (GDS convention — no uppercase, no letter-spacing).
+.scenario-panel__label,
+.scenario-card__label {
+  @include govuk-font(16, $weight: bold);
+  color: $scenario-defra-green-dark;
+  margin: 0 0 govuk-spacing(2) 0;
+}

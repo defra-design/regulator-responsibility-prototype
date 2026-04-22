@@ -5,7 +5,7 @@
   {% set _hasContent = currentPageScenario.title or currentPageScenario.purpose or (currentPageScenario.requirements and currentPageScenario.requirements.length) %}
   {% if _hasContent %}
     <div class="govuk-modal-overlay" id="page-context-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="page-context-modal-title" data-page-context-exists="true" hidden>
-      <div class="govuk-modal v3-scenario-modal" id="page-context-modal">
+      <div class="govuk-modal scenario-modal" id="page-context-modal">
         <div class="govuk-modal__content">
           <div class="govuk-modal__header">
             <h2 class="govuk-heading-m govuk-modal__title" id="page-context-modal-title" tabindex="-1">
@@ -18,7 +18,7 @@
             </button>
           </div>
           <div class="govuk-modal__body">
-            <p class="v3-scenario-card__label govuk-!-margin-bottom-3">Scenario context</p>
+            <p class="scenario-card__label govuk-!-margin-bottom-3">Scenario context</p>
             {% if currentPageScenario.purpose %}
               <p class="govuk-body">{{ currentPageScenario.purpose }}</p>
             {% endif %}
