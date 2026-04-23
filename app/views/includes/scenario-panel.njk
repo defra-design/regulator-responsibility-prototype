@@ -17,6 +17,15 @@
     </ul>
   {% endif %}
 
+  {% if journey.features and journey.features.length %}
+    <h2 class="govuk-heading-m">Features in this version</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      {% for f in journey.features %}
+        <li><strong>{{ f.name }}</strong>{% if f.description %} — {{ f.description }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
   {% if journey.userNeed %}
     <h2 class="govuk-heading-m">User need</h2>
     <p class="govuk-body">{{ journey.userNeed }}</p>
