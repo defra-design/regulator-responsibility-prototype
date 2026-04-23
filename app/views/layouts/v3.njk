@@ -22,7 +22,7 @@
         html: "Prototype: &nbsp" ~ version,
         classes: 'govuk-tag--green'
       },
-      html: 'This is used to test new ideas and get feedback from users. <button type="button" class="govuk-phase-banner__text-link" id="changelog-modal-trigger" aria-controls="changelog-modal" style="display: none;">View page changes</button>' ~ _pageContextTrigger
+      html: 'This is used to test new ideas and get feedback from users. <button type="button" class="govuk-phase-banner__text-link" id="changelog-modal-trigger" aria-controls="changelog-modal" style="display: none;">View page changes</button> <button type="button" class="govuk-phase-banner__text-link" id="variants-modal-trigger" aria-controls="variants-modal" style="display: none;">View iterations</button>' ~ _pageContextTrigger
     }) }}
     {% block beforeContent %}
       {% set showBackLink = true %}
@@ -41,4 +41,5 @@
 {% block bodyEnd %}
   {{ super() }}
   {% include "includes/page-context-card.njk" %}
+  {% include version ~ "/includes/variants-modal.njk" %}
 {% endblock %}

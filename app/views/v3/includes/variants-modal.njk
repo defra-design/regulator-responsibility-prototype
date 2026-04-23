@@ -1,0 +1,71 @@
+{#
+  Variants Modal Component
+
+  Lists dated iteration variants for a page (files named "<base>--YYYY-MM-DD.njk").
+  When this include is rendered with a non-empty `variants` list, the
+  "View iterations" trigger in the phase banner is auto-shown by
+  application.js (mirrors the ChangeLog modal pattern).
+
+  Usage:
+    {% set variants = variants %}
+    {% set currentVariantSlug = currentVariantSlug %}
+    {% set variantsBasePath = variantsBasePath %}
+    {% set variantsRootLabel = variantsRootLabel %}
+    {% include version + "/includes/variants-modal.njk" %}
+
+  Variables consumed:
+    variants              Array of { date, fileName, variantSlug }
+    variantsBasePath      URL path without the trailing basename
+                          e.g. "/v3/certificates-of-compliance/mvp/"
+    variantsRootLabel     Display name for the root (non-dated) page
+                          e.g. "Current version"
+    currentVariantSlug    Slug of the variant currently being viewed
+                          (omit on root page). Used to mark active row.
+    variantsQuery         Optional query string to append to each link
+                          e.g. "?orgId=123456"
+#}
+
+{% if variants and variants.length %}
+  <div class="govuk-modal-overlay" id="variants-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="variants-modal-title" data-variants-exists="true" hidden>
+    <div class="govuk-modal" id="variants-modal">
+      <div class="govuk-modal__content">
+        <div class="govuk-modal__header">
+          <h2 class="govuk-heading-m govuk-modal__title" id="variants-modal-title">Page iterations</h2>
+          <button type="button" class="govuk-modal__close" aria-label="Close modal" id="variants-modal-close">
+            <svg class="govuk-modal__close-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+              <path d="M13.41 12l5.3-5.29a1 1 0 1 0-1.42-1.42L12 10.59l-5.29-5.3a1 1 0 0 0-1.42 1.42l5.3 5.29-5.3 5.29a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l5.29-5.3 5.29 5.3a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.42z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="govuk-modal__body">
+          <p class="govuk-body">Design iterations of this page, newest first.</p>
+          <ul class="govuk-list govuk-list--spaced">
+            {% set _rootHref = variantsBasePath + (variantsRootSlug or "") + (variantsQuery or "") %}
+            <li>
+              {% if not currentVariantSlug %}
+                <strong>{{ variantsRootLabel or "Current version" }}</strong>
+                {{ govukTag({ text: "Viewing", classes: "govuk-tag--blue govuk-!-margin-left-2" }) }}
+              {% else %}
+                <a href="{{ _rootHref }}" class="govuk-link govuk-link--no-visited-state">{{ variantsRootLabel or "Current version" }}</a>
+              {% endif %}
+            </li>
+            {% for v in variants %}
+              {% set _href = variantsBasePath + v.variantSlug + (variantsQuery or "") %}
+              <li>
+                {% if currentVariantSlug == v.variantSlug %}
+                  <strong>{{ v.date }}</strong>
+                  {{ govukTag({ text: "Viewing", classes: "govuk-tag--blue govuk-!-margin-left-2" }) }}
+                {% else %}
+                  <a href="{{ _href }}" class="govuk-link govuk-link--no-visited-state">{{ v.date }}</a>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="govuk-modal__footer">
+          <button type="button" class="govuk-button govuk-modal__button" id="variants-modal-close-button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}

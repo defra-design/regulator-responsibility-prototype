@@ -89,6 +89,13 @@ window.GOVUKPrototypeKit.documentReady(() => {
     changelogTrigger.style.display = 'inline';
   }
 
+  // Show Iterations button in phase banner only if variants modal exists
+  const variantsModal = document.querySelector('[data-variants-exists="true"]');
+  const variantsTrigger = document.getElementById('variants-modal-trigger');
+  if (variantsModal && variantsTrigger) {
+    variantsTrigger.style.display = 'inline';
+  }
+
   // --------------------------------------------
   // Scroll Position Management for Filter Forms
   // Only applies to filter interactions (forms containing filter elements)
