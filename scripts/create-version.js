@@ -383,25 +383,6 @@ ${description}
     fs.writeFileSync(versionMdPath, versionMd, 'utf8');
     createdFiles.push(`app/views/${version}/VERSION.md`);
 
-    // 12. Add iteration entry to manifest.json
-    console.log('📝 Adding iteration entry to manifest.json...');
-    const manifestPath = path.join(viewsDir, 'v3', 'iterations', 'manifest.json');
-    if (fs.existsSync(manifestPath)) {
-      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-      manifest.iterations.push({
-        id: `${new Date().toISOString().split('T')[0]}--${version}-created`,
-        date: monthYear,
-        version: version,
-        title: `${displayName} — version created`,
-        description: `New version ${version} created from ${sourceVersion}.`,
-        screenshotUrls: [],
-        screenshots: [],
-        pages: []
-      });
-      fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-      modifiedFiles.push('app/views/v3/iterations/manifest.json');
-    }
-
     // Success message
     console.log('\n✅ Version created successfully!\n');
     console.log('Created files:');

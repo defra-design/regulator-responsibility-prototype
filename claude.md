@@ -106,7 +106,7 @@ v3/certificates-of-compliance/
 
 All registered in `routes/v3/index.js`.
 
-**Iterations archive:** Static HTML snapshots for GDS assessment evidence live in `app/views/v3/iterations/`. Each iteration is a dated folder (`YYYY-MM-DD--short-description/`) with pre-rendered `.html` files. A `manifest.json` indexes all iterations. The timeline renders at `/v3/iterations`.
+**Design history (frozen snapshots):** Dated iteration snapshots of any v3 page live alongside the live file as static HTML: `{page-name}--YYYY-MM-DD.html`. Capture with `node scripts/snapshot-page.js <url> [date]` (dev server must be running). The "View other versions" modal in the v3 layout auto-detects snapshots and layout variants (`--<slug>.njk`) sitting next to a live page. See `app/utils/find-variants.js` and `CLAUDE-REFERENCE.md` for the full convention.
 
 **Key principles:**
 - **mvp stays clean** — never modify mvp files to add feature-specific explorations
@@ -351,8 +351,8 @@ The script auto-generates `app/views/{version}/VERSION.md`.
 
 ### Maintaining version documentation
 - **After adding significant features** to a version, update `app/views/{version}/VERSION.md` (key pages, route files, data deps, folder structure)
-- **After completing a feature**, add an iteration entry to `app/views/v3/iterations/manifest.json` with a date, title, description, and `screenshotUrls` array. Then run `node scripts/changelog-screenshot.js` to capture PNGs. The timeline at `/v3/iterations` is the single source of design history for GDS assessment.
-- VERSION.md is technical reference only (folder structure, routes, data deps) — it links to the iterations timeline for change history
+- **Before redesigning a page**, capture a frozen snapshot of the current version so the design-history record survives: `node scripts/snapshot-page.js <page-url>` (dev server running). That writes `<page>--YYYY-MM-DD.html` next to the live file, auto-listed by the "View other versions" modal.
+- VERSION.md is technical reference only (folder structure, routes, data deps) — design history now lives on each page via the variants modal
 
 ---
 
@@ -407,9 +407,9 @@ After completing work, proactively run the appropriate quality agent:
 - **qa-reviewer** — after completing feature implementations (sonnet, sequential)
 - **doc-reviewer** — after QA passes (sonnet, sequential)
 
-**Design history screenshots:** After completing a feature, add an entry to `app/views/v3/iterations/manifest.json` with `screenshotUrls`, then run `node scripts/changelog-screenshot.js` (dev server must be running). The script captures PNGs into the iteration's `screenshots/` folder and updates the manifest. Can also be called directly: `node scripts/changelog-screenshot.js "2026-04-10" "feature-name" "Description" "/v3/url1" "/v3/url2"`. The timeline at `/v3/iterations` renders screenshots inline.
+**Design history snapshots:** Before replacing a page's design, freeze the current version with `node scripts/snapshot-page.js <page-url> [date]` (dev server must be running). That writes a static `<page>--YYYY-MM-DD.html` next to the live file, which the "View other versions" modal auto-detects and lists under "Page iterations".
 
-**Pipeline order:** requirements (REQUIREMENTS.md with IDs) → parallel implementation agents → qa-reviewer → doc-reviewer → design history screenshots. See `CLAUDE-REFERENCE.md` for the full pipeline description.
+**Pipeline order:** requirements (REQUIREMENTS.md with IDs) → parallel implementation agents → qa-reviewer → doc-reviewer → snapshot (before next redesign). See `CLAUDE-REFERENCE.md` for the full pipeline description.
 
 ---
 

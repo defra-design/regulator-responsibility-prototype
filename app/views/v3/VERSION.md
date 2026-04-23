@@ -100,4 +100,4 @@ All variants share `buildListPageContext()` — identical data, different presen
 
 ## Change log
 
-See the [design iteration history](/v3/iterations) for the full dated timeline with screenshots. Driven by `app/views/v3/iterations/manifest.json`.
+Design history for each page is captured as frozen HTML snapshots next to the live file: `{page-name}--YYYY-MM-DD.html`. Visit any page and open the "View other versions" modal (phase banner link) to see its full iteration history alongside layout variants. Capture a new snapshot with `node scripts/snapshot-page.js <url> [date]`.
