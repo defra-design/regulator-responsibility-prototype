@@ -747,9 +747,9 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /dashboard/certificates--sub-nav — MoJ sub-nav variant with compliant/non-compliant tabs
+  // Shared helper for sub-nav variant data (used by dashboard + mvp routes)
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--sub-nav', function (req, res) {
+  function getSubNavData (req) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var searchTerm = (req.query['mvp-coc-search'] || req.session.data[SESSION_KEYS.SEARCH] || '').trim()
     if (req.query['mvp-coc-search'] !== undefined) {
@@ -854,7 +854,7 @@ function registerMvpCocRoutes (router) {
     var paginatedData = tabData.slice((currentPage - 1) * perPage, currentPage * perPage)
     delete req.session.data['page']
 
-    res.render(version + '/certificates-of-compliance/dashboard/certificates--sub-nav', {
+    return {
       tabData: paginatedData,
       activeSection: activeSection,
       activeAcceptedTab: activeAcceptedTab,
@@ -871,7 +871,22 @@ function registerMvpCocRoutes (router) {
       version: version,
       pageNumber: currentPage,
       totalPages: totalPages
-    })
+    }
+  }
+
+  // ------------------------------------------
+  // GET /dashboard/certificates--sub-nav — original sub-nav variant URL
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/dashboard/certificates--sub-nav', function (req, res) {
+    res.render(version + '/certificates-of-compliance/dashboard/certificates--sub-nav', getSubNavData(req))
+  })
+
+  // ------------------------------------------
+  // GET /mvp/certificates--sub-nav — mvp-folder copy of sub-nav variant
+  // Renders the mvp template with the same data as the dashboard version.
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/mvp/certificates--sub-nav', function (req, res) {
+    res.render(version + '/certificates-of-compliance/mvp/certificates--sub-nav', getSubNavData(req))
   })
 
   // ------------------------------------------
@@ -880,6 +895,14 @@ function registerMvpCocRoutes (router) {
   router.get('/certificates-of-compliance/dashboard/certificates--five-tabs', function (req, res) {
     var data = getCertificatesRenderData(req)
     res.render(version + '/certificates-of-compliance/dashboard/certificates--five-tabs', data)
+  })
+
+  // ------------------------------------------
+  // GET /mvp/certificates--five-tabs — mvp-folder copy of 5-tab variant
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/mvp/certificates--five-tabs', function (req, res) {
+    var data = getCertificatesRenderData(req)
+    res.render(version + '/certificates-of-compliance/mvp/certificates--five-tabs', data)
   })
 
   // ------------------------------------------
