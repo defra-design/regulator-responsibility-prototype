@@ -548,6 +548,47 @@ function registerCocRoutes (router) {
   })
 
   // ============================================
+  // GET: mvp-folder copy of task-filters variant
+  // URL: /v3/certificates-of-compliance/mvp/certificates--task-filters
+  // Uses the same data as the exploration URL so it's viewable from the
+  // mvp variants modal without duplicating buildListPageContext.
+  // ============================================
+  var mvpTaskFiltersPath = '/certificates-of-compliance/mvp/certificates--task-filters'
+  var mvpTaskFiltersTemplate = version + '/certificates-of-compliance/mvp/certificates--task-filters'
+
+  router.get(mvpTaskFiltersPath, function (req, res) {
+    try {
+      var segment = req.session.data['coc-task-segment'] || 'all'
+
+      delete req.session.data['coc-submission-status']
+      delete req.session.data['coc-review-status']
+
+      if (segment === 'awaiting-review') {
+        req.session.data['coc-review-status'] = 'Pending'
+        req.session.data['coc-submission-status'] = ['Submitted', 'Late']
+      } else if (segment === 'not-yet-submitted') {
+        req.session.data['coc-submission-status'] = 'Not submitted'
+      } else if (segment === 'submitted-late') {
+        req.session.data['coc-submission-status'] = 'Late'
+      } else if (segment === 'completed') {
+        req.session.data['coc-review-status'] = ['Accepted', 'Cancelled']
+      }
+
+      var context = buildListPageContext(req, '/' + version + mvpTaskFiltersPath)
+      context.activeSegment = segment
+      res.render(mvpTaskFiltersTemplate, context)
+    } catch (error) {
+      console.error('Error in mvp certificates--task-filters route:', error)
+      console.error(error.stack)
+      res.status(500).send('An error occurred. Please try again.')
+    }
+  })
+
+  router.post(mvpTaskFiltersPath, function (req, res) {
+    res.redirect('/' + version + mvpTaskFiltersPath)
+  })
+
+  // ============================================
   // GET: Design variant — Minimal filters (search + type only)
   // URL: /v3/certificates-of-compliance/certificates-of-compliance--minimal-filters
   // ============================================
