@@ -68,7 +68,6 @@ const { registerCocRoutes } = require('./certificates-of-compliance');
 const { registerMvpCocRoutes } = require('./mvp-coc');
 const { registerM2NotificationRoutes } = require('./notifications');
 const { registerM3AllocationRoutes } = require('./allocation');
-const { registerIterationRoutes } = require('./iterations');
 const { registerOrgSingleViewRoutes } = require('./org-single-view');
 const { registerScenariosRoutes } = require('./scenarios');
 
@@ -98,7 +97,6 @@ registerCocRoutes(router);
 registerMvpCocRoutes(router);
 registerM2NotificationRoutes(router);
 registerM3AllocationRoutes(router);
-registerIterationRoutes(router);
 registerOrgSingleViewRoutes(router);
 
 module.exports = router;
