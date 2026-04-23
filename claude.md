@@ -28,6 +28,11 @@ The annual cycle spans three years. Recycling obligations for a compliance year 
 - **Year Y+1 (certification):** Producer submits CoC by 31 Jan (Y+1) certifying whether Y obligations were met (Reg 41(2)).
 Example: 2025 obligations are based on 2024 packaging data, and certified by 31 January 2026.
 
+**Obligation-status data rules (must stay internally consistent):**
+- Overall obligation status of "Met" ⇒ **every** material-level row must be "Met" (zero shortfall, acquired ≥ obligation).
+- Overall obligation status of "Not met" ⇒ **at least one** material-level row must be "Not met".
+- Mixed per-material states can never sit under a "Met" overall status. When mocking or deriving historical/synthetic data, enforce this rule before rendering.
+
 ---
 
 ## Tech stack / constraints
