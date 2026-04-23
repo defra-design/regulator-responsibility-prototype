@@ -18,7 +18,7 @@
             </button>
           </div>
           <div class="govuk-modal__body">
-            <p class="scenario-card__label govuk-!-margin-bottom-3">Scenario context</p>
+            <p class="scenario-card__label govuk-!-margin-bottom-3">Context</p>
             {% if currentPageScenario.purpose %}
               <p class="govuk-body">{{ currentPageScenario.purpose }}</p>
             {% endif %}
@@ -28,9 +28,6 @@
                 {% for req in currentPageScenario.requirements %}<li>{{ req }}</li>{% endfor %}
               </ul>
             {% endif %}
-            <p class="govuk-body-s govuk-!-margin-top-4 govuk-!-margin-bottom-0">
-              <a class="govuk-link govuk-link--no-visited-state" href="/docs/V3_SCENARIOS_EDIT_GUIDE">Edit scenario</a>
-            </p>
           </div>
           <div class="govuk-modal__footer">
             <button type="button" class="govuk-button govuk-modal__button" id="page-context-modal-close-button">
