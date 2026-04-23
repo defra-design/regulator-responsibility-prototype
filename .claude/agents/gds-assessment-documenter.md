@@ -37,6 +37,10 @@ The v3 layout's "View other versions" modal auto-detects both types and links to
 - Map the `.njk` file to its URL: `app/views/v3/<folder>/<page>.njk` → `/v3/<folder>/<page>`
 - If the page needs query params (e.g. `certificate-details` needs `?orgId=`), read the route file to find a valid example id or pull one from `app/data/certificates.json`
 
+**Gotcha — conditional sections depend on the chosen record.** Many pages hide or show blocks based on the underlying record's state. For example, `certificate-details.njk` only renders the **Declaration** block when `isMonitoring` is false (i.e. the cert has been submitted), and shows different banners for `Pending` / `Accepted` / `Cancelled` reviews. A snapshot is a point-in-time freeze — whatever branches are hidden at capture time will be missing from the HTML file forever.
+
+Before capturing, look at the template's `{% if %}` blocks and pick an orgId (or other param) whose state exercises the sections you want preserved. When in doubt, choose a "happy path" record that triggers the fullest version of the page. If the page has multiple meaningful states worth preserving, take more than one snapshot on the same day using different slugs (e.g. `--2026-04-23-submitted.html`, `--2026-04-23-cancelled.html`) — but default to one canonical capture per date.
+
 ### 2. Confirm with the user
 
 Tell them:

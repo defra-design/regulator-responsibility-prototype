@@ -19,6 +19,16 @@
  * Output file:
  *   app/views/<folder>/<basename>--<date>.html
  *   where <folder>/<basename> come from the URL path (without query).
+ *
+ * GOTCHA — conditional sections depend on the record you capture.
+ *   Pages with {% if %} branches only include the active branches in the
+ *   snapshot. For example, certificate-details hides the Declaration
+ *   block when the chosen orgId has not submitted yet, and shows
+ *   different banners for Pending / Accepted / Cancelled certs.
+ *   Before capturing, pick a query that triggers the fullest version of
+ *   the page (a "happy path" submitted record, an accepted review, etc).
+ *   If multiple states matter, take more than one snapshot and
+ *   distinguish them with a slug suffix (e.g. --2026-04-23-cancelled).
  */
 
 const fs = require('fs')
