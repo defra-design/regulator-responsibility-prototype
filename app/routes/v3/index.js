@@ -20,11 +20,12 @@ const { findVariants } = require('../../utils/find-variants');
 const VIEWS_V3_DIR = path.join(__dirname, '..', '..', 'views', 'v3');
 
 // ============================================
-// AUTO-DETECT DATED VARIANTS FOR ANY v3 PAGE
+// AUTO-DETECT PAGE VARIANTS FOR ANY v3 PAGE
 // Scans the folder of the current template for sibling files named
-// "<base>--YYYY-MM-DD.njk" and exposes them to the layout, so the
-// "View iterations" modal appears automatically on root and variant
-// pages without per-route wiring.
+// "<base>--<suffix>.njk". Dated suffixes (YYYY-MM-DD) are exposed as
+// page iterations; other suffixes as alternative layout variants.
+// The v3 layout renders the "View iterations" modal automatically
+// whenever either list is non-empty.
 // ============================================
 router.use(function (req, res, next) {
   const parts = req.path.split('/').filter(Boolean);
@@ -34,17 +35,18 @@ router.use(function (req, res, next) {
   const folderSegments = parts.slice(0, -1);
   const folderAbs = path.join(VIEWS_V3_DIR, ...folderSegments);
 
-  const datedMatch = lastSegment.match(/^(.+)--(\d{4}-\d{2}-\d{2})$/);
-  const baseName = datedMatch ? datedMatch[1] : lastSegment;
-  const isVariant = Boolean(datedMatch);
+  const suffixMatch = lastSegment.match(/^(.+?)--(.+)$/);
+  const baseName = suffixMatch ? suffixMatch[1] : lastSegment;
+  const isVariant = Boolean(suffixMatch);
 
-  const variants = findVariants(folderAbs, baseName);
-  if (variants.length === 0) { return next(); }
+  const found = findVariants(folderAbs, baseName);
+  if (found.iterations.length === 0 && found.layouts.length === 0) { return next(); }
 
   const urlFolderPath = '/v3/' + folderSegments.join('/') + (folderSegments.length ? '/' : '');
   const queryString = req.originalUrl.includes('?') ? '?' + req.originalUrl.split('?')[1] : '';
 
-  res.locals.variants = variants;
+  res.locals.variantIterations = found.iterations;
+  res.locals.variantLayouts = found.layouts;
   res.locals.variantsBasePath = urlFolderPath;
   res.locals.variantsRootSlug = baseName;
   res.locals.variantsRootLabel = 'Current version';
