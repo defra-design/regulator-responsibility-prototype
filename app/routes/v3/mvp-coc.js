@@ -402,7 +402,7 @@ function registerMvpCocRoutes (router) {
   // ------------------------------------------
   function buildPreviousCertificates (cert) {
     var complianceYear = parseInt(cert.complianceYear, 10) || 2026
-    var detailBase = '/' + version + '/certificates-of-compliance/historical-certificates/certificate-details'
+    var detailBase = '/' + version + '/certificates-of-compliance/mvp/historical-certificate-details'
     var previous = []
 
     var orgHash = 0
@@ -565,6 +565,104 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
+  // HELPER: Build deterministic historical review details from orgId + year
+  // Used by the mvp historical detail page so every past year has
+  // reviewer name, review date, submission time, and a reference —
+  // no blank fields, reproducible across requests.
+  // ------------------------------------------
+  function historicalHash (seed) {
+    var h = 0
+    for (var i = 0; i < seed.length; i++) {
+      h = ((h << 5) - h) + seed.charCodeAt(i)
+      h = h & h
+    }
+    return Math.abs(h)
+  }
+
+  // ------------------------------------------
+  // HELPER: Derive a material breakdown consistent with the year's overall
+  // obligation status.
+  //   Rule: If overall status is "Met", every material MUST be met.
+  //         If overall status is "Not met", at least one material MUST be
+  //         not-met. Mixed per-material states can never sit under a "Met"
+  //         overall status.
+  // ------------------------------------------
+  function buildHistoricalBreakdown (cert, year, isMet) {
+    if (!cert.breakdown || cert.breakdown.length === 0) return []
+
+    if (isMet) {
+      // Force every material to met: acquired >= obligation, zero shortfall.
+      return cert.breakdown.map(function (m) {
+        var acquired = Math.max(m.acquiredTonnes || 0, m.obligationTonnes || 0)
+        return Object.assign({}, m, {
+          acquiredTonnes: acquired,
+          awaitingTonnes: 0,
+          shortfall: 0,
+          status: 'met'
+        })
+      })
+    }
+
+    // Not met — make sure at least one material is marked not-met.
+    var alreadyHasShortfall = cert.breakdown.some(function (m) { return m.status === 'not-met' })
+    if (alreadyHasShortfall) return cert.breakdown
+
+    var pickIdx = historicalHash(cert.orgId + '-shortfall-' + year) % cert.breakdown.length
+    return cert.breakdown.map(function (m, idx) {
+      if (idx === pickIdx) {
+        var shortfall = Math.max(1, Math.round((m.obligationTonnes || 0) * 0.15))
+        var obligation = m.obligationTonnes || 0
+        return Object.assign({}, m, {
+          acquiredTonnes: Math.max(0, obligation - shortfall),
+          awaitingTonnes: 0,
+          shortfall: shortfall,
+          status: 'not-met'
+        })
+      }
+      return Object.assign({}, m, { status: 'met', shortfall: 0 })
+    })
+  }
+
+  function buildHistoricalDetails (cert, year, entry) {
+    var hash = historicalHash
+    var reviewerIdx = hash(cert.orgId + '-rev-' + year) % DEMO_CONFIG.reviewers.length
+    var reviewer = DEMO_CONFIG.reviewers[reviewerIdx]
+
+    var hourHash = hash(cert.orgId + '-hr-' + year)
+    var hours = (hourHash % 10) + 8 // 08–17
+    var minutes = ((hourHash >> 4) % 60)
+    var submissionTime = ('0' + hours).slice(-2) + ':' + ('0' + minutes).slice(-2)
+
+    // Review date: a few days after submission (mock — just tack on days)
+    var revHash = hash(cert.orgId + '-revdate-' + year)
+    var reviewOffsetDays = (revHash % 10) + 1 // 1–10 days
+    var reviewDate = entry && entry.submissionDate
+      ? addBusinessDays(entry.submissionDate, reviewOffsetDays)
+      : null
+
+    return {
+      reviewer: reviewer,
+      reviewDate: reviewDate,
+      submissionTime: submissionTime,
+      isMet: entry && entry.status === 'Met'
+    }
+  }
+
+  function addBusinessDays (displayDate, days) {
+    // displayDate is already formatted (e.g. "8 May 2024") — return same form shifted.
+    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    var parts = String(displayDate).split(' ')
+    if (parts.length !== 3) return displayDate
+    var day = parseInt(parts[0], 10)
+    var monthIdx = months.indexOf(parts[1])
+    var year = parseInt(parts[2], 10)
+    if (isNaN(day) || monthIdx < 0 || isNaN(year)) return displayDate
+    var d = new Date(year, monthIdx, day)
+    d.setDate(d.getDate() + days)
+    return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear()
+  }
+
+  // ------------------------------------------
   // GET /historical-certificates/certificate-details — Read-only year detail
   // ------------------------------------------
   router.get('/certificates-of-compliance/historical-certificates/certificate-details', function (req, res) {
@@ -586,6 +684,44 @@ function registerMvpCocRoutes (router) {
       year: year,
       entry: entry,
       searchTerm: searchTerm,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // GET /mvp/historical-certificate-details — mvp-journey historical detail
+  // Same data as the historical-certificates version, but skinned to match
+  // the mvp detail page and with a back link to the current compliance year.
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/mvp/historical-certificate-details', function (req, res) {
+    var orgId = req.query.orgId
+    var year = parseInt(req.query.year, 10) || 2026
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var cert = allCerts.find(function (c) { return c.orgId === orgId })
+
+    if (!cert) {
+      return res.redirect('/' + version + '/certificates-of-compliance/mvp/certificates')
+    }
+
+    // Generate entry data directly from helpers so any historical year
+    // works — buildComplianceHistory only covers the last 3 years.
+    var historicalStatus = getHistoricalStatus(cert.orgId, year)
+    var entry = {
+      year: year,
+      status: historicalStatus.text,
+      statusClass: historicalStatus.classes,
+      submissionDate: getHistoricalDate(cert.orgId, year),
+      reference: getHistoricalRef(cert.orgId, year)
+    }
+    var mock = buildHistoricalDetails(cert, year, entry)
+    var historicalBreakdown = buildHistoricalBreakdown(cert, year, mock.isMet)
+
+    res.render(version + '/certificates-of-compliance/mvp/historical-certificate-details', {
+      cert: cert,
+      year: year,
+      entry: entry,
+      mock: mock,
+      historicalBreakdown: historicalBreakdown,
       version: version
     })
   })

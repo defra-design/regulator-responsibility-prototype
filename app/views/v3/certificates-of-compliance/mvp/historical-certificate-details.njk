@@ -1,0 +1,100 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ cert.orgName }} – {{ "Certificate" if cert.type != "compliance-scheme" else "Statement" }} of compliance {{ year }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to current compliance year submission",
+    href: "/" + version + "/certificates-of-compliance/mvp/certificate-details?orgId=" + cert.orgId
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {# Page heading with caption — matches mvp detail pattern #}
+      <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ year }}</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ cert.orgName }}</h1>
+
+      {# Tags used in the status summary list #}
+      {% set obligationTagHtml %}
+        {% if entry.status == 'Met' %}
+          {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+        {% elif entry.status == 'Not met' %}
+          {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+        {% else %}
+          {{ govukTag({ text: entry.status, classes: entry.statusClass }) }}
+        {% endif %}
+      {% endset %}
+
+      {% set reviewStatusTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--blue" }) }}{% endset %}
+
+      {# Companies House link #}
+      {% set chLinkHtml %}
+        {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">View on Companies House<span class="govuk-visually-hidden"> (opens in new tab)</span></a>
+      {% endset %}
+
+      {# Status summary list — mirrors the mvp "Accepted" detail state #}
+      {% set submittedText = entry.submissionDate + (" at " + mock.submissionTime if mock.submissionTime else "") %}
+
+      {% set statusRows = [
+        { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
+        { key: { text: docType + " status" }, value: { html: reviewStatusTagHtml } },
+        { key: { text: "Submitted" }, value: { text: submittedText } },
+        { key: { text: "Accepted by" }, value: { text: mock.reviewer } },
+        { key: { text: "Accepted date" }, value: { text: mock.reviewDate } }
+      ] %}
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ govukSummaryList({ rows: statusRows }) }}
+        </div>
+      </div>
+
+      {# Organisation details — no heading, no organisation name row #}
+      {% set certRows = [
+        { key: { text: "Organisation type" }, value: { text: cert.typeLabel } },
+        { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
+        { key: { text: "Company number" }, value: { html: chLinkHtml } },
+        { key: { text: cert.signer.personType }, value: { text: cert.signer.name } },
+        { key: { text: "Email address" }, value: { text: cert.contact.email } },
+        { key: { text: "Phone number" }, value: { text: cert.contact.phone } }
+      ] %}
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ govukSummaryList({ rows: certRows, classes: "govuk-!-margin-bottom-0" }) }}
+        </div>
+      </div>
+
+      <hr class="govuk-section-break govuk-section-break--l">
+
+      {# Declaration — mirrors the mvp detail page #}
+      <div class="v3-declaration-box govuk-!-padding-4">
+        <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
+        {% if mock.isMet %}
+          <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has met its recycling obligations for the {{ year }} compliance year. Signed {{ entry.submissionDate }} at {{ mock.submissionTime }}.</p>
+        {% else %}
+          <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has not met its recycling obligations for the {{ year }} compliance year. Signed {{ entry.submissionDate }} at {{ mock.submissionTime }}.</p>
+        {% endif %}
+      </div>
+
+      <hr class="govuk-section-break govuk-section-break--l">
+
+      {# Material obligations — breakdown is derived from the historical
+         overall status so per-material rows stay consistent: a "Met" year
+         cannot contain any not-met materials. #}
+      {% set obligationStatus = "met" if mock.isMet else "not-met" %}
+      {% set breakdown = historicalBreakdown %}
+      <h2 class="govuk-heading-m">Material obligations</h2>
+      {% include version + "/certificates-of-compliance/mvp/includes/detail-materials.njk" %}
+
+    </div>
+  </div>
+{% endblock %}
