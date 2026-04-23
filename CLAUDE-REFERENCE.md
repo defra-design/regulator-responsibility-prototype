@@ -436,6 +436,30 @@ Extract repeated section content into `includes/` files to avoid duplicating log
 - **Iterate in place** when refining content, spacing, or component choices within an established layout
 - **Keep variants** even after choosing a direction — they're evidence of design exploration for assessments
 
+### Historical iterations (date-suffix convention)
+
+When replacing a page design with a new direction, preserve the previous version as a **historical iteration** alongside the active file. Use a date suffix instead of a slug:
+
+```
+app/views/{version}/{page-name}--YYYY-MM-DD.njk
+```
+
+Example:
+- `certificate-details.njk` — active, routed
+- `certificate-details--2026-04-23.njk` — iteration (static snapshot)
+- `certificate-details--sticky-actions.njk` — variant (static snapshot)
+
+**Routing rule:** Only the un-suffixed file gets a custom route handler with live data. Suffix files (both variants and iterations) are **static snapshots** — they exist on disk as reference/evidence and are auto-served by Prototype Kit without a handler. They can inline hardcoded example data if they need to render a specific state.
+
+Each iteration file opens with a comment block:
+
+```nunjucks
+{# Iteration: 2026-04-23
+   Change: Introduced obligation-summary grid at top of page.
+   Retired: 2026-04-28 — usability testing showed users scrolled past the grid.
+#}
+```
+
 ---
 
 ## Development workflow — agent team pipeline
