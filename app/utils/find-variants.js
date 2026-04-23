@@ -1,11 +1,10 @@
 // Auto-detect page variants in a folder.
-// Given a folder and a base name like "certificates", returns variants named
-// "<base>--<suffix>.njk". A suffix of YYYY-MM-DD is classified as a dated
-// "iteration"; any other suffix is classified as a "layout" variant.
-//
-// Returns { iterations, layouts } where:
-//   iterations — dated snapshots, sorted newest first
-//   layouts    — alternative layouts/variants, sorted alphabetically
+// Given a folder and a base name like "certificates", returns:
+//   iterations — dated snapshots "<base>--YYYY-MM-DD.html"
+//                (static HTML, frozen at capture time — use
+//                scripts/snapshot-page.js to produce these)
+//   layouts    — alternative live designs "<base>--<slug>.njk"
+//                (share the layout + includes of the active page)
 
 var fs = require('fs')
 
@@ -21,28 +20,32 @@ function findVariants (folderAbsPath, baseName) {
     return { iterations: [], layouts: [] }
   }
 
-  var re = new RegExp('^' + baseName.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&') + '--(.+)\\.njk$')
+  var escapedBase = baseName.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')
+  var iterationRe = new RegExp('^' + escapedBase + '--(\\d{4}-\\d{2}-\\d{2})\\.html$')
+  var layoutRe = new RegExp('^' + escapedBase + '--(.+)\\.njk$')
   var iterations = []
   var layouts = []
 
   files.forEach(function (file) {
-    var m = file.match(re)
-    if (!m) { return }
-    var suffix = m[1]
-    var variantSlug = baseName + '--' + suffix
-    if (/^\d{4}-\d{2}-\d{2}$/.test(suffix)) {
+    var mi = file.match(iterationRe)
+    if (mi) {
+      var date = mi[1]
       iterations.push({
-        date: suffix,
+        date: date,
         fileName: file,
-        variantSlug: variantSlug,
-        label: suffix
+        variantSlug: baseName + '--' + date,
+        label: date
       })
-    } else {
+      return
+    }
+    var ml = file.match(layoutRe)
+    if (ml && !/^\d{4}-\d{2}-\d{2}$/.test(ml[1])) {
+      var slug = ml[1]
       layouts.push({
-        slug: suffix,
+        slug: slug,
         fileName: file,
-        variantSlug: variantSlug,
-        label: humaniseSlug(suffix)
+        variantSlug: baseName + '--' + slug,
+        label: humaniseSlug(slug)
       })
     }
   })

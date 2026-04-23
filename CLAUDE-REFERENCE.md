@@ -438,27 +438,32 @@ Extract repeated section content into `includes/` files to avoid duplicating log
 
 ### Historical iterations (date-suffix convention)
 
-When replacing a page design with a new direction, preserve the previous version as a **historical iteration** alongside the active file. Use a date suffix instead of a slug:
+When replacing a page design with a new direction, preserve the previous version as a **frozen static HTML snapshot** alongside the active file. Use a date suffix:
 
 ```
-app/views/{version}/{page-name}--YYYY-MM-DD.njk
+app/views/{version}/{page-name}--YYYY-MM-DD.html   ← dated iteration (frozen HTML)
+app/views/{version}/{page-name}--{slug}.njk         ← layout variant (live Nunjucks)
 ```
 
 Example:
-- `certificate-details.njk` — active, routed
-- `certificate-details--2026-04-23.njk` — iteration (static snapshot)
-- `certificate-details--sticky-actions.njk` — variant (static snapshot)
+- `certificate-details.njk` — active, routed, uses shared includes
+- `certificate-details--2026-04-23.html` — frozen iteration snapshot
+- `certificate-details--sticky-actions.njk` — alternative live layout variant
 
-**Routing rule:** Only the un-suffixed file gets a custom route handler with live data. Suffix files (both variants and iterations) are **static snapshots** — they exist on disk as reference/evidence and are auto-served by Prototype Kit without a handler. They can inline hardcoded example data if they need to render a specific state.
+**Why static HTML for iterations?** Dated `.njk` files would extend shared layouts and includes, so later edits to those shared files silently change the historical snapshot — breaking the design-history record. Static HTML freezes the page at capture time.
 
-Each iteration file opens with a comment block:
+**Capturing a snapshot:**
 
-```nunjucks
-{# Iteration: 2026-04-23
-   Change: Introduced obligation-summary grid at top of page.
-   Retired: 2026-04-28 — usability testing showed users scrolled past the grid.
-#}
+```bash
+npm run dev                                            # dev server must be running
+node scripts/snapshot-page.js <page-url> [date]        # defaults to today
 ```
+
+Example: `node scripts/snapshot-page.js /v3/certificates-of-compliance/mvp/certificates 2026-04-23`
+
+The "View other versions" modal in the v3 layout auto-detects these files — dated `.html` appears under "Page iterations", slug `.njk` appears under "Design exploration". See `app/utils/find-variants.js`.
+
+**Routing:** Static `.html` files are served automatically by Prototype Kit. Layout variants (`.njk`) need a route if they need data.
 
 ---
 

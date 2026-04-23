@@ -598,15 +598,9 @@ function registerMvpCocRoutes (router) {
     res.render(version + '/certificates-of-compliance/mvp/certificates', data)
   })
 
-  // ------------------------------------------
-  // GET /mvp/certificates--YYYY-MM-DD — Any dated iteration of the list page
-  // Auto-renders whichever dated variant file exists in the mvp folder.
-  // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/certificates--:date', function (req, res, next) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(req.params.date)) { return next() }
-    var data = getSimplifiedTabsData(req)
-    res.render(version + '/certificates-of-compliance/mvp/certificates--' + req.params.date, data)
-  })
+  // Dated iteration snapshots are served as static .html files by
+  // Prototype Kit — no route handler needed. Use scripts/snapshot-page.js
+  // to capture a new dated iteration.
 
   // ------------------------------------------
   // GET /dashboard/certificates--simplified-tabs — Legacy URL redirect
@@ -903,38 +897,8 @@ function registerMvpCocRoutes (router) {
     })
   })
 
-  // ------------------------------------------
-  // GET /mvp/certificate-details--YYYY-MM-DD — Any dated iteration of the detail page
-  // Auto-renders whichever dated variant file exists in the mvp folder.
-  // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/certificate-details--:date', function (req, res, next) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(req.params.date)) { return next() }
-    var activeTab = req.query[SESSION_KEYS.TAB] || 'submitted'
-    var cert = findCertOrRedirect(req, res)
-    if (!cert) return
-
-    var acceptSuccess = req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
-    var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
-    delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
-    delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
-
-    var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
-
-    res.render(version + '/certificates-of-compliance/mvp/certificate-details--' + req.params.date, {
-      cert: cert,
-      obligationStatus: cert.obligationStatus,
-      breakdown: cert.breakdown,
-      activeTab: activeTab,
-      acceptSuccess: acceptSuccess === cert.orgId,
-      cancelSuccess: cancelSuccess === cert.orgId,
-      isMonitoring: isMonitoring,
-      deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
-      returnTo: req.query.returnTo || null,
-      returnSearch: req.query.search || null,
-      previousCertificates: buildPreviousCertificates(cert),
-      version: version
-    })
-  })
+  // Dated iteration snapshots of the detail page are served as static
+  // .html files by Prototype Kit — no route handler needed.
 
   // ------------------------------------------
   // GET /mvp/accept-certificate — Accept confirmation page
