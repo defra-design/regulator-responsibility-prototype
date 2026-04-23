@@ -1239,20 +1239,6 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /mvp/email-accepted — Acceptance email preview
-  // ------------------------------------------
-  router.get('/certificates-of-compliance/mvp/email-accepted', function (req, res) {
-    var cert = findCertOrRedirect(req, res)
-    if (!cert) return
-
-    res.render(version + '/certificates-of-compliance/mvp/email-accepted', {
-      cert: cert,
-      obligationStatus: cert.obligationStatus,
-      version: version
-    })
-  })
-
-  // ------------------------------------------
   // GET /mvp/export-list — CSV export matching active tab view
   // ------------------------------------------
   router.get('/certificates-of-compliance/mvp/export-list', function (req, res) {

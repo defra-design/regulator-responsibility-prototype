@@ -16,12 +16,7 @@
 | `accept-certificate.njk` | Confirmation page for accepting a certificate |
 | `cancel-certificate.njk` | Reason selection for cancelling a certificate |
 | `cancel-certificate-check.njk` | Check-your-answers before confirming cancellation |
-| `email-accepted.njk` | Email preview: certificate accepted notification |
 | `email-cancelled.njk` | Email preview: certificate cancelled notification |
-| `email-reminder-prn-purchase.njk` | Email preview: reminder to purchase PRNs |
-| `email-prns-not-accepted.njk` | Email preview: PRNs not accepted warning |
-| `email-obligation-met-not-submitted.njk` | Email preview: obligation met but certificate not submitted |
-| `email-nearly-met-deadline.njk` | Email preview: approaching deadline reminder |
 
 ## Includes
 
