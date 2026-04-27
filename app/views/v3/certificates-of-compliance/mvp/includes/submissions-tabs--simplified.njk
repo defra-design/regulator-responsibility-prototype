@@ -94,24 +94,12 @@
               {# Type cell #}
               <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
 
-              {# Obligation cell #}
+              {# Obligation cell — same Met / Not met treatment across all tabs #}
               <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">
-                {% if activeTab == 'not-submitted' %}
-                  {% if cert.obligationPercent == 100 %}
-                    {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                  {% elif cert.obligationPercent >= 75 %}
-                    {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--yellow govuk-!-font-size-16" }) }}
-                  {% elif cert.obligationPercent >= 1 %}
-                    {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--orange govuk-!-font-size-16" }) }}
-                  {% else %}
-                    {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                  {% endif %}
+                {% if cert.obligationStatus == 'met' %}
+                  {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
                 {% else %}
-                  {% if cert.obligationStatus == 'met' %}
-                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                  {% else %}
-                    {{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                  {% endif %}
+                  {{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
                 {% endif %}
               </td>
 
