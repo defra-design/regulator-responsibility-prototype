@@ -1137,6 +1137,30 @@ function registerMvpCocRoutes (router) {
     })
   })
 
+  // ------------------------------------------
+  // GET /mvp/cancelled-submission — Snapshot of a cancelled submission
+  // ------------------------------------------
+  // The default certificate-details page renders cancelled certs in a live
+  // not-submitted-style view. This page is the counterpart: a frozen record
+  // of what was submitted at the time, useful for comparing against any
+  // future resubmission. Reachable from the "View cancelled submission"
+  // action link on the Not submitted tab.
+  router.get('/certificates-of-compliance/mvp/cancelled-submission', function (req, res) {
+    var cert = findCertOrRedirect(req, res)
+    if (!cert) return
+    if (cert.reviewStatus !== 'Cancelled') {
+      return res.redirect('/' + version + '/certificates-of-compliance/mvp/certificate-details?orgId=' + cert.orgId)
+    }
+
+    res.render(version + '/certificates-of-compliance/mvp/cancelled-submission', {
+      cert: cert,
+      obligationStatus: cert.obligationStatus,
+      breakdown: cert.breakdown,
+      isMonitoring: false,
+      version: version
+    })
+  })
+
   // Dated iteration snapshots of the detail page are served as static
   // .html files by Prototype Kit — no route handler needed.
 

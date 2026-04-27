@@ -43,6 +43,9 @@
             {% if includeDateColumn %}
               <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date submitted</th>
             {% endif %}
+            {% if id == 'not-submitted' %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Previous submission</th>
+            {% endif %}
           </tr>
         </thead>
         <tbody class="govuk-table__body">
@@ -72,6 +75,13 @@
                   {% endif %}
                   {% if (cert.resubmission or hasCancelHistory) and cert.reviewStatus == 'Pending' %}
                     <br>{{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-14 govuk-!-margin-top-1" }) }}
+                  {% endif %}
+                </td>
+              {% endif %}
+              {% if id == 'not-submitted' %}
+                <td class="govuk-table__cell">
+                  {% if cert.reviewStatus == 'Cancelled' %}
+                    <a href="/{{ version }}/certificates-of-compliance/mvp/cancelled-submission?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">View cancelled submission<span class="govuk-visually-hidden"> for {{ cert.orgName }}</span></a>
                   {% endif %}
                 </td>
               {% endif %}
