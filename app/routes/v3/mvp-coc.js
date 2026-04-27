@@ -1147,6 +1147,30 @@ function registerMvpCocRoutes (router) {
     delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
     delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
 
+    // Prototype-only: when a regulator follows the "View submission" link
+    // from a cancelled cert's Re-submission status cell, simulate the
+    // resubmission view. The data model only stores one cert per producer,
+    // so we overlay a synthetic Pending or Accepted state on top of the
+    // cancelled record so the page reads like the new submission.
+    var resubmissionView = req.query.resubmissionView
+    if (resubmissionView === 'pending' || resubmissionView === 'accepted') {
+      cert = Object.assign({}, cert, {
+        reviewStatus: resubmissionView === 'pending' ? 'Pending' : 'Accepted',
+        submissionStatus: 'Submitted',
+        cancelReason: null,
+        cancelNote: null
+      })
+      if (resubmissionView === 'pending') {
+        cert.reviewedBy = null
+        cert.reviewDate = null
+        cert.actionTime = null
+      } else {
+        cert.reviewedBy = cert.reviewedBy || 'Sam Patel'
+        cert.reviewDate = cert.reviewDate || cert.submissionDate
+        cert.actionTime = cert.actionTime || '14:30:00'
+      }
+    }
+
     // Not-yet-submitted and cancelled certs are monitoring-only (no actions, no declaration).
     // Cancelled certs read like "not submitted" because the cancellation puts the org back in
     // the not-submitted pool — the cancellation itself appears in Current year submissions.
