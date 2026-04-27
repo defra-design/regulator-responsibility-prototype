@@ -15,6 +15,18 @@
 //
 // ============================================
 
+// Standard pEPR material list (alphabetical). Every cert is rendered
+// against this canonical list — materials missing from the cert's data
+// surface as zero rows so the table always shows the same six rows.
+const STANDARD_MATERIALS = [
+  { key: 'aluminium', label: 'Aluminium' },
+  { key: 'glass', label: 'Glass' },
+  { key: 'paper', label: 'Paper, board or fibre-based composite material' },
+  { key: 'plastic', label: 'Plastic' },
+  { key: 'steel', label: 'Steel' },
+  { key: 'wood', label: 'Wood' }
+]
+
 // ============================================
 // OBLIGATION STATUS
 // ============================================
@@ -85,36 +97,29 @@ function isAutoAcceptCandidate (cert) {
  * @returns {Array<object>} Sorted array of material breakdown objects
  */
 function getMaterialBreakdown (materials) {
-  if (!materials) return []
+  const data = materials || {}
 
-  const keys = Object.keys(materials)
-  if (keys.length === 0) return []
-
-  const breakdown = keys.map(key => {
-    const m = materials[key]
-    const isMet = m.acquiredTonnes >= m.obligationTonnes
-
-    const shortfall = isMet ? 0 : m.obligationTonnes - m.acquiredTonnes
-    // awaitingTonnes: PRNs purchased but not yet accepted by the regulator
-    // Use explicit value from data if present, otherwise derive from shortfall
+  return STANDARD_MATERIALS.map(({ key, label }) => {
+    const m = data[key] || {}
+    const obligationTonnes = m.obligationTonnes || 0
+    const acquiredTonnes = m.acquiredTonnes || 0
+    const isMet = acquiredTonnes >= obligationTonnes
+    const shortfall = isMet ? 0 : obligationTonnes - acquiredTonnes
+    // awaitingTonnes: PRNs purchased but not yet accepted by the regulator.
+    // Use explicit value from data if present, otherwise derive from shortfall.
     const awaitingTonnes = isMet ? 0 : (m.awaitingTonnes !== undefined ? m.awaitingTonnes : Math.round(shortfall * 0.4))
 
     return {
       materialKey: key,
-      materialLabel: m.material,
-      obligationTonnes: m.obligationTonnes,
-      acquiredTonnes: m.acquiredTonnes,
+      materialLabel: label,
+      obligationTonnes: obligationTonnes,
+      acquiredTonnes: acquiredTonnes,
       awaitingTonnes: awaitingTonnes,
       status: isMet ? 'met' : 'not-met',
       shortfall: shortfall,
-      surplus: isMet ? m.acquiredTonnes - m.obligationTonnes : 0
+      surplus: isMet ? acquiredTonnes - obligationTonnes : 0
     }
   })
-
-  // Sort alphabetically by material label
-  breakdown.sort((a, b) => a.materialLabel.localeCompare(b.materialLabel))
-
-  return breakdown
 }
 
 // ============================================
