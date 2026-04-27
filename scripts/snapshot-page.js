@@ -29,6 +29,16 @@
  *   the page (a "happy path" submitted record, an accepted review, etc).
  *   If multiple states matter, take more than one snapshot and
  *   distinguish them with a slug suffix (e.g. --2026-04-23-cancelled).
+ *
+ * GOTCHA — tabs must render every panel.
+ *   For a snapshot to support tab navigation, the template must render
+ *   every <div class="govuk-tabs__panel"> into the DOM, with the
+ *   inactive ones marked govuk-tabs__panel--hidden. If only the active
+ *   panel is rendered, every other tab's content is lost forever. This
+ *   script aborts if it detects fewer panels than tab links — fix the
+ *   include first, then re-run. See "Tabbed list pages — snapshot rule"
+ *   in CLAUDE.md and the reference implementation at
+ *   app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs--simplified.njk.
  */
 
 const fs = require('fs')
@@ -86,6 +96,26 @@ http.get(url, function (res) {
   res.setEncoding('utf8')
   res.on('data', function (chunk) { body += chunk })
   res.on('end', function () {
+    // Safety check: tabbed pages must render every panel into the DOM,
+    // otherwise tab navigation is dead in the snapshot. Count tab links
+    // vs panels and abort if we have fewer panels than tabs.
+    const tabLinkCount = (body.match(/class="govuk-tabs__tab"/g) || []).length
+    const tabPanelCount = (body.match(/class="govuk-tabs__panel(?:[ "])/g) || []).length
+    if (tabLinkCount > 0 && tabPanelCount < tabLinkCount) {
+      console.error('')
+      console.error('  ✗ Snapshot aborted: tabbed page is not snapshot-safe.')
+      console.error('    Found ' + tabLinkCount + ' tab link(s) but only ' + tabPanelCount + ' panel(s).')
+      console.error('    Snapshots need every panel rendered into the DOM so the')
+      console.error('    GOV.UK Tabs JS can toggle them. Fix the include to render')
+      console.error('    all panels (use govuk-tabs__panel--hidden for inactive ones)')
+      console.error('    then re-run.')
+      console.error('')
+      console.error('    Reference implementation:')
+      console.error('      app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs--simplified.njk')
+      console.error('')
+      process.exit(1)
+    }
+
     // Rewrite variants-modal overlay markers so the snapshot does NOT
     // trigger the "View other versions" phase-banner button on itself —
     // a frozen snapshot should not advertise iterations of itself.

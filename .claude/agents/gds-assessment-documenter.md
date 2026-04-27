@@ -41,6 +41,8 @@ The v3 layout's "View other versions" modal auto-detects both types and links to
 
 Before capturing, look at the template's `{% if %}` blocks and pick an orgId (or other param) whose state exercises the sections you want preserved. When in doubt, choose a "happy path" record that triggers the fullest version of the page. If the page has multiple meaningful states worth preserving, take more than one snapshot on the same day using different slugs (e.g. `--2026-04-23-submitted.html`, `--2026-04-23-cancelled.html`) — but default to one canonical capture per date.
 
+**Gotcha — tabs must render every panel.** Tabbed pages must render all tab panels into the DOM (with `govuk-tabs__panel--hidden` on the inactive ones) so the snapshot can toggle between them via the GOV.UK Tabs JS. If the template only renders the active panel, every other tab's content is lost from the snapshot. The `scripts/snapshot-page.js` script aborts when this rule is violated — fix the include first, then re-run. See "Tabbed list pages — snapshot rule" in `CLAUDE.md` for the convention and `app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs--simplified.njk` for the reference implementation.
+
 ### 2. Confirm with the user
 
 Tell them:

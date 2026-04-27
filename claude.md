@@ -310,6 +310,16 @@ router.get('/page-name', function(req, res) {
 - Always include "Select all that apply" hint text on checkboxes
 - Error handling: use `govukErrorSummary` at page top + inline `errorMessage` on each field
 
+### Tabbed list pages — snapshot rule
+
+Any tabbed page that may be snapshotted (`scripts/snapshot-page.js`) **must render every tab panel into the DOM**, with `govuk-tabs__panel--hidden` on the inactive ones. The route helper passes data for all tabs; the template renders all panels; GOV.UK Tabs JS handles toggling.
+
+**Why:** snapshots are static HTML. If the template only renders the active panel, every other tab's content is lost from the snapshot forever — clicking a tab in a snapshot does nothing because the panel does not exist.
+
+**Reference implementation:** `app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs--simplified.njk` (paired with `getSimplifiedTabsData()` in `app/routes/v3/mvp-coc.js`).
+
+`scripts/snapshot-page.js` enforces this rule — it aborts if it detects a `<div class="govuk-tabs">` block with only one `govuk-tabs__panel` child. Fix the include before snapshotting.
+
 ---
 
 ## Best practices

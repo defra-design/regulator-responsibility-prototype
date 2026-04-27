@@ -465,6 +465,11 @@ The "View other versions" modal in the v3 layout auto-detects these files — da
 
 **Routing:** Static `.html` files are served automatically by Prototype Kit. Layout variants (`.njk`) need a route if they need data.
 
+**Snapshot gotchas:**
+
+- **Conditional sections** — `{% if %}` branches not taken at capture time are absent from the snapshot forever. Pick a record (e.g. an orgId) whose state exercises the sections you want preserved.
+- **Tabs** — the snapshot script enforces that any `<div class="govuk-tabs">` block has more than one `govuk-tabs__panel` child. The GOV.UK Tabs pattern requires every panel to be in the DOM so JS can toggle them; rendering only the active panel breaks tab navigation in static HTML. See "Tabbed list pages — snapshot rule" in `CLAUDE.md` and the reference implementation at `app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs--simplified.njk`.
+
 ---
 
 ## Development workflow — agent team pipeline
