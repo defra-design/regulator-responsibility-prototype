@@ -116,16 +116,16 @@ http.get(url, function (res) {
       process.exit(1)
     }
 
-    // Rewrite variants-modal overlay markers so the snapshot does NOT
-    // trigger the "View other versions" phase-banner button on itself —
-    // a frozen snapshot should not advertise iterations of itself.
+    // Strip any pre-existing snapshot banner so re-captures don't stack
+    // them. The variants-modal trigger is left intact so users viewing
+    // the snapshot can still navigate between versions via the
+    // "View other versions" link.
     const cleaned = body
-      .replace(/data-variants-exists="true"/g, 'data-variants-exists="false"')
       .replace(/<!-- snapshot-banner -->[\s\S]*?<!-- \/snapshot-banner -->/g, '')
 
     const banner = '<!-- snapshot-banner -->\n'
       + '<div style="background:#1d70b8;color:#fff;padding:10px 20px;font-family:\'GDS Transport\',arial,sans-serif;font-size:16px;text-align:center;">\n'
-      + '  Static snapshot captured ' + date + ' — interactive features are disabled.\n'
+      + '  Static snapshot captured ' + date + ' — content frozen at this point in time.\n'
       + '</div>\n'
       + '<!-- /snapshot-banner -->'
 
