@@ -80,17 +80,6 @@
             {# Submission date cell #}
             <td class="govuk-table__cell">
               {{ cert.submissionDate | displayDate or '—' }}
-              {% set hasCancelHistory = false %}
-              {% if cert.submissionHistory %}
-                {% for entry in cert.submissionHistory %}
-                  {% if entry.action == 'Cancelled' %}
-                    {% set hasCancelHistory = true %}
-                  {% endif %}
-                {% endfor %}
-              {% endif %}
-              {% if (cert.resubmission or hasCancelHistory) and cert.reviewStatus == 'Pending' %}
-                <br>{{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-14 govuk-!-margin-top-1" }) }}
-              {% endif %}
             </td>
           {% endif %}
 
