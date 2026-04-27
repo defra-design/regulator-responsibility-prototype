@@ -43,6 +43,35 @@ var SESSION_KEYS = {
   DEADLINE_PASSED: 'mvp-coc-deadline-passed'
 }
 
+// Shared between enrichCertificates (synthesises reasons for static-JSON
+// cancellations) and the cancel-certificate flow (uses them when a regulator
+// cancels in-session). Keep the keys/labels in sync with cancel-certificate.njk.
+var CANCEL_REASON_TEMPLATES = {
+  'incorrect-signer': {
+    label: 'Person signing the declaration doesn\'t match approved or delegated person',
+    note: 'The person who signed the declaration does not match the approved person or delegated person we hold on record. Please check the approved and delegated persons listed on your account and resubmit with the correct signatory.'
+  },
+  'obligations-changed': {
+    label: 'Obligations have changed',
+    note: 'Your recycling obligations have changed since this certificate was submitted. The declaration no longer reflects your current obligation data. Please review your updated obligations and resubmit your certificate.'
+  },
+  'submitted-early': {
+    label: 'Submitted early with time to purchase PRNs',
+    note: 'This certificate was submitted before the deadline and there is still time to purchase PRNs or PERNs to meet your recycling obligations. We encourage you to acquire any outstanding evidence before resubmitting your certificate.'
+  }
+}
+
+function synthesizeCancellationDetails (orgId) {
+  var keys = Object.keys(CANCEL_REASON_TEMPLATES)
+  var hash = 0
+  var seed = (orgId || '') + '-cancel-reason'
+  for (var i = 0; i < seed.length; i++) {
+    hash = ((hash << 5) - hash) + seed.charCodeAt(i)
+    hash = hash & hash
+  }
+  return CANCEL_REASON_TEMPLATES[keys[Math.abs(hash) % keys.length]]
+}
+
 // ============================================
 // HELPER: Enrich certificates with obligation data
 // ============================================
@@ -78,6 +107,36 @@ function enrichCertificates (sessionOverrides) {
       return merged
     }
     return c
+  })
+
+  // For any cert currently Cancelled, make sure submissionHistory carries a
+  // Cancelled entry so the "Current year submissions" component on the detail
+  // page shows it. Static JSON cancellations don't ship a history array;
+  // session-cancelled certs already get one via override.historyEntries.
+  certs = certs.map(function (cert) {
+    if (cert.reviewStatus !== 'Cancelled') return cert
+    // Synthesise cancellation details when the static JSON omits them so every
+    // cancelled cert renders with a reason/note (detail page, history table,
+    // email preview).
+    var synth = synthesizeCancellationDetails(cert.orgId)
+    var cancelReason = cert.cancelReason || synth.label
+    var cancelNote = cert.cancelNote || synth.note
+    var hasCancel = (cert.submissionHistory || []).some(function (h) { return h.action === 'Cancelled' })
+    var nextHistory = cert.submissionHistory || []
+    if (!hasCancel) {
+      nextHistory = nextHistory.concat([{
+        action: 'Cancelled',
+        date: cert.reviewDate || null,
+        time: cert.actionTime || null,
+        by: cert.reviewedBy || '',
+        reason: cancelReason
+      }])
+    }
+    return Object.assign({}, cert, {
+      cancelReason: cancelReason,
+      cancelNote: cancelNote,
+      submissionHistory: nextHistory
+    })
   })
 
   // Enrich each certificate with obligation status and breakdown
@@ -1055,8 +1114,12 @@ function registerMvpCocRoutes (router) {
     delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
     delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
 
-    // Not yet submitted certs are monitoring-only (no actions, no declaration)
-    var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+    // Not-yet-submitted and cancelled certs are monitoring-only (no actions, no declaration).
+    // Cancelled certs read like "not submitted" because the cancellation puts the org back in
+    // the not-submitted pool — the cancellation itself appears in Current year submissions.
+    var isMonitoring = cert.submissionStatus === 'Not submitted' ||
+                       cert.submissionStatus === 'Late' ||
+                       cert.reviewStatus === 'Cancelled'
 
     res.render(version + '/certificates-of-compliance/mvp/certificate-details', {
       cert: cert,
@@ -1155,23 +1218,9 @@ function registerMvpCocRoutes (router) {
     })
   })
 
-  // ------------------------------------------
-  // Cancel reason templates (shared across routes)
-  // ------------------------------------------
-  var cancelReasonTemplates = {
-    'incorrect-signer': {
-      label: 'Person signing the declaration doesn\'t match approved or delegated person',
-      note: 'The person who signed the declaration does not match the approved person or delegated person we hold on record. Please check the approved and delegated persons listed on your account and resubmit with the correct signatory.'
-    },
-    'obligations-changed': {
-      label: 'Obligations have changed',
-      note: 'Your recycling obligations have changed since this certificate was submitted. The declaration no longer reflects your current obligation data. Please review your updated obligations and resubmit your certificate.'
-    },
-    'submitted-early': {
-      label: 'Submitted early with time to purchase PRNs',
-      note: 'This certificate was submitted before the deadline and there is still time to purchase PRNs or PERNs to meet your recycling obligations. We encourage you to acquire any outstanding evidence before resubmitting your certificate.'
-    }
-  }
+  // Module-level CANCEL_REASON_TEMPLATES is the source of truth for both the
+  // in-session cancel flow and the synthesised reasons in enrichCertificates.
+  var cancelReasonTemplates = CANCEL_REASON_TEMPLATES
 
   // ------------------------------------------
   // POST /mvp/cancel-certificate — Save reason and redirect to check page
@@ -1368,13 +1417,15 @@ function registerMvpCocRoutes (router) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
 
-    // Get cancellation details from session override
+    // Session-cancelled certs carry override.cancelReason/Note; static-JSON
+    // cancelled certs fall back to cert.cancelReason/Note (synthesised by
+    // enrichCertificates).
     var override = (req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})[cert.orgId] || {}
 
     res.render(version + '/certificates-of-compliance/mvp/email-cancelled', {
       cert: cert,
-      cancelReason: override.cancelReason || null,
-      cancelNote: override.cancelNote || null,
+      cancelReason: override.cancelReason || cert.cancelReason || null,
+      cancelNote: override.cancelNote || cert.cancelNote || null,
       version: version
     })
   })
