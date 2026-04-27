@@ -53,7 +53,11 @@
     { html: totalStatusHtml }
   ]), materialRows) %}
 
-  <p class="govuk-hint govuk-!-margin-bottom-3">These figures are based on the organisation's position at the time of submission and will not update if obligations change.</p>
+  {% if isMonitoring %}
+    <p class="govuk-hint govuk-!-margin-bottom-3">These figures update as the organisation submits packaging data and acquires PRNs.</p>
+  {% else %}
+    <p class="govuk-hint govuk-!-margin-bottom-3">These figures are based on the organisation's position at the time of submission and will not update if obligations change.</p>
+  {% endif %}
 
   {{ govukTable({
     head: [
