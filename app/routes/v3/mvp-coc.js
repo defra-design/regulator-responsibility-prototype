@@ -294,17 +294,10 @@ function registerMvpCocRoutes (router) {
     })
 
     var activeTab = req.query['mvp-coc-tab'] || req.session.data[SESSION_KEYS.TAB] || 'pending'
-    req.session.data[SESSION_KEYS.TAB] = activeTab
-
-    var tabData
-    if (activeTab === 'accepted') {
-      tabData = acceptedData
-    } else if (activeTab === 'not-submitted') {
-      tabData = notSubmittedData
-    } else {
-      tabData = pendingData
+    if (activeTab !== 'pending' && activeTab !== 'accepted' && activeTab !== 'not-submitted') {
       activeTab = 'pending'
     }
+    req.session.data[SESSION_KEYS.TAB] = activeTab
 
     searchResults = searchResults.map(function (cert) {
       var statusLabel, statusClass
@@ -324,29 +317,44 @@ function registerMvpCocRoutes (router) {
       })
     })
 
+    // Each tab carries its own paginated slice. Pagination only acts on
+    // the active tab — inactive tabs always show page 1 so a snapshot
+    // captures sensible content for every panel.
     var perPage = 50
     var currentPage = parseInt(req.query.page, 10) || 1
-    var totalItems = tabData.length
-    var totalPages = Math.ceil(totalItems / perPage)
-    if (currentPage > totalPages) currentPage = totalPages
-    if (currentPage < 1) currentPage = 1
-    var paginatedData = tabData.slice((currentPage - 1) * perPage, currentPage * perPage)
+
+    function paginate (data, isActive) {
+      var page = isActive ? currentPage : 1
+      var totalPages = Math.ceil(data.length / perPage) || 1
+      if (page > totalPages) page = totalPages
+      if (page < 1) page = 1
+      return {
+        data: data.slice((page - 1) * perPage, page * perPage),
+        count: data.length,
+        pageNumber: page,
+        totalPages: totalPages
+      }
+    }
+
     delete req.session.data['page']
 
+    var pendingTab = paginate(pendingData, activeTab === 'pending')
+    var acceptedTab = paginate(acceptedData, activeTab === 'accepted')
+    var notSubmittedTab = paginate(notSubmittedData, activeTab === 'not-submitted')
+
     return {
-      tabData: paginatedData,
       activeTab: activeTab,
+      pendingTab: pendingTab,
+      acceptedTab: acceptedTab,
+      notSubmittedTab: notSubmittedTab,
       pendingCount: pendingData.length,
       acceptedCount: acceptedData.length,
       notSubmittedCount: notSubmittedData.length,
       totalOrgs: pendingData.length + acceptedData.length + notSubmittedData.length,
-      totalItems: totalItems,
       searchTerm: searchTerm,
       searchResults: searchResults,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
-      version: version,
-      pageNumber: currentPage,
-      totalPages: totalPages
+      version: version
     }
   }
 
