@@ -58,6 +58,10 @@ var CANCEL_REASON_TEMPLATES = {
   'submitted-early': {
     label: 'Submitted early with time to purchase PRNs',
     note: 'This certificate was submitted before the deadline and there is still time to purchase PRNs or PERNs to meet your recycling obligations. We encourage you to acquire any outstanding evidence before resubmitting your certificate.'
+  },
+  'producer-request': {
+    label: 'Requested by the producer',
+    note: 'You asked us to cancel this certificate. We have actioned the cancellation on your behalf. You can submit a new certificate at any time before the deadline.'
   }
 }
 
