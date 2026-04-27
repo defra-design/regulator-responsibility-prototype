@@ -1,6 +1,6 @@
 {# Variant: simplified-tabs
-   Rationale: Simplified tabs using submission status (Pending, Accepted, Not submitted) instead of compliance status. Cancelled submissions no longer have a tab — cancellation history lives on the certificate details page.
-   Trade-offs: Simpler mental model for regulators; loses at-a-glance compliant/non-compliant split and cancelled view #}
+   Rationale: Simplified tabs using submission status (Pending, Accepted, Cancelled, Not submitted). Cancelled tab is an exploration view that lets regulators track producers who will need to resubmit.
+   Trade-offs: Simpler mental model for regulators; loses at-a-glance compliant/non-compliant split #}
 
 {# ============================================================
    Submissions tabs — simplified variant
@@ -11,11 +11,13 @@
    CLAUDE.md.
 
    Expects:
-     activeTab           'pending' | 'accepted' | 'not-submitted'
+     activeTab           'pending' | 'accepted' | 'cancelled' | 'not-submitted'
      pendingTab          { data, count, pageNumber, totalPages }
      acceptedTab         { data, count, pageNumber, totalPages }
+     cancelledTab        { data, count, pageNumber, totalPages }
      notSubmittedTab     { data, count, pageNumber, totalPages }
-     pendingCount, acceptedCount, notSubmittedCount    (totals)
+     pendingCount, acceptedCount, cancelledCount,
+     notSubmittedCount   (totals)
      searchTerm, version
    ============================================================ #}
 
@@ -25,6 +27,12 @@
     <p class="govuk-body-l govuk-!-margin-bottom-4">
       <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
     </p>
+
+    {% if id == 'cancelled' %}
+      {{ govukInsetText({
+        text: "These submissions have been cancelled. The producer will also appear in the Not submitted tab until they resubmit a new certificate or statement."
+      }) }}
+    {% endif %}
 
     {% if tab.data and tab.data.length > 0 %}
       {{ govukButton({
@@ -47,13 +55,20 @@
             {% if id == 'not-submitted' %}
               <th class="govuk-table__header" scope="col" aria-sort="none">Previous submission</th>
             {% endif %}
+            {% if id == 'cancelled' %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Re-submission status</th>
+            {% endif %}
           </tr>
         </thead>
         <tbody class="govuk-table__body">
           {% for cert in tab.data %}
             <tr class="govuk-table__row">
               <td class="govuk-table__cell">
-                <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                {% if id == 'cancelled' %}
+                  <a href="/{{ version }}/certificates-of-compliance/mvp/cancelled-submission?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                {% else %}
+                  <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                {% endif %}
               </td>
               <td class="govuk-table__cell">{{ cert.orgId }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
@@ -73,6 +88,17 @@
                 <td class="govuk-table__cell">
                   {% if cert.reviewStatus == 'Cancelled' %}
                     <a href="/{{ version }}/certificates-of-compliance/mvp/cancelled-submission?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">View cancelled submission<span class="govuk-visually-hidden"> for {{ cert.orgName }}</span></a>
+                  {% endif %}
+                </td>
+              {% endif %}
+              {% if id == 'cancelled' %}
+                <td class="govuk-table__cell" data-sort-value="{{ cert.resubmissionStatus }}">
+                  {% if cert.resubmissionStatus == 'pending' %}
+                    <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ govukTag({ text: "Pending", classes: "govuk-tag--light-blue govuk-!-font-size-16" }) }}<span class="govuk-visually-hidden"> — view current submission for {{ cert.orgName }}</span></a>
+                  {% elif cert.resubmissionStatus == 'accepted' %}
+                    <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ govukTag({ text: "Accepted", classes: "govuk-tag--blue govuk-!-font-size-16" }) }}<span class="govuk-visually-hidden"> — view current submission for {{ cert.orgName }}</span></a>
+                  {% else %}
+                    {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey govuk-!-font-size-16" }) }}
                   {% endif %}
                 </td>
               {% endif %}
@@ -120,6 +146,11 @@
         Accepted
       </a>
     </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
+      <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
+        Cancelled
+      </a>
+    </li>
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'not-submitted' }}">
       <a class="govuk-tabs__tab" href="#not-submitted" id="tab-not-submitted">
         Not submitted
@@ -137,6 +168,12 @@
        'submission{n_s} accepted' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
        'Accepted submissions',
        'No accepted submissions.',
+       true, version, searchTerm) }}
+
+  {{ renderTabPanel('cancelled', cancelledTab,
+       'submission{n_s} cancelled' | replace("{n_s}", "s" if cancelledTab.count != 1 else ""),
+       'Cancelled submissions',
+       'No cancelled submissions.',
        true, version, searchTerm) }}
 
   {{ renderTabPanel('not-submitted', notSubmittedTab,

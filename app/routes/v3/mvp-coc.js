@@ -76,6 +76,20 @@ function synthesizeCancellationDetails (orgId) {
   return CANCEL_REASON_TEMPLATES[keys[Math.abs(hash) % keys.length]]
 }
 
+// Prototype-only: deterministically pick a follow-up status for a cancelled
+// cert so the Cancelled tab can show whether the producer has resubmitted
+// (pending / accepted) or not (not-submitted). The data model only stores
+// one cert per producer, so this is purely for the regulator-facing view.
+function synthesizeResubmissionStatus (orgId) {
+  var hash = 0
+  var seed = (orgId || '') + '-resubmission'
+  for (var i = 0; i < seed.length; i++) {
+    hash = ((hash << 5) - hash) + seed.charCodeAt(i)
+    hash = hash & hash
+  }
+  return ['pending', 'accepted', 'not-submitted'][Math.abs(hash) % 3]
+}
+
 // ============================================
 // HELPER: Enrich certificates with obligation data
 // ============================================
@@ -365,8 +379,20 @@ function registerMvpCocRoutes (router) {
       return (b.obligationPercent || 0) - (a.obligationPercent || 0)
     })
 
+    // Cancelled tab — exploration view of cancelled submissions so regulators
+    // can track producers who'll need to resubmit. Capped at 8 for the
+    // prototype. Each cert is decorated with a synthesised resubmission
+    // status so the tab can show follow-up state.
+    var cancelledData = allCerts.filter(function (cert) {
+      return cert.reviewStatus === 'Cancelled'
+    }).slice(0, 8).map(function (cert) {
+      return Object.assign({}, cert, {
+        resubmissionStatus: synthesizeResubmissionStatus(cert.orgId)
+      })
+    })
+
     var activeTab = req.query['mvp-coc-tab'] || req.session.data[SESSION_KEYS.TAB] || 'pending'
-    if (activeTab !== 'pending' && activeTab !== 'accepted' && activeTab !== 'not-submitted') {
+    if (activeTab !== 'pending' && activeTab !== 'accepted' && activeTab !== 'cancelled' && activeTab !== 'not-submitted') {
       activeTab = 'pending'
     }
     req.session.data[SESSION_KEYS.TAB] = activeTab
@@ -412,6 +438,7 @@ function registerMvpCocRoutes (router) {
 
     var pendingTab = paginate(pendingData, activeTab === 'pending')
     var acceptedTab = paginate(acceptedData, activeTab === 'accepted')
+    var cancelledTab = paginate(cancelledData, activeTab === 'cancelled')
     var notSubmittedTab = paginate(notSubmittedData, activeTab === 'not-submitted')
 
     return {
@@ -419,9 +446,11 @@ function registerMvpCocRoutes (router) {
       producerType: producerType,
       pendingTab: pendingTab,
       acceptedTab: acceptedTab,
+      cancelledTab: cancelledTab,
       notSubmittedTab: notSubmittedTab,
       pendingCount: pendingData.length,
       acceptedCount: acceptedData.length,
+      cancelledCount: cancelledData.length,
       notSubmittedCount: notSubmittedData.length,
       totalOrgs: pendingData.length + acceptedData.length + notSubmittedData.length,
       searchTerm: searchTerm,
