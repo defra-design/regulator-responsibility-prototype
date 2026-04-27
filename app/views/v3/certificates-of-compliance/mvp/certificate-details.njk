@@ -60,13 +60,23 @@
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ cert.complianceYear }}</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
 
-      {# Snapshot disclaimer — applies to all data on the page for submitted certs/statements #}
+      {# Page-level data freshness disclaimer.
+         Submitted state: snapshot — frozen at submission time.
+         Not-submitted/cancelled state: live — figures change as the producer reports data. #}
       {% if not isMonitoring %}
         {% set snapshotInsetHtml %}
           <p class="govuk-body">This {{ docTypeLower }} is based on the producer's details and recycling obligations at the time of submission. It will not update if the organisation's name, approved person, or obligations change.</p>
         {% endset %}
         {{ govukInsetText({
           html: snapshotInsetHtml,
+          classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
+        }) }}
+      {% else %}
+        {% set liveInsetHtml %}
+          <p class="govuk-body">This {{ docTypeLower }} has not yet been submitted. The figures shown are current and will change as the organisation submits packaging data and acquires PRNs.</p>
+        {% endset %}
+        {{ govukInsetText({
+          html: liveInsetHtml,
           classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
         }) }}
       {% endif %}
