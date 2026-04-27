@@ -92,13 +92,19 @@
                 </td>
               {% endif %}
               {% if id == 'cancelled' %}
-                <td class="govuk-table__cell" data-sort-value="{{ cert.resubmissionStatus }}">
+                {# Status as plain text + separate link for navigation. Tags
+                   removed because they are static visual indicators, not
+                   interactive controls; standard GDS link styling now
+                   carries the affordance for click-through. #}
+                <td class="govuk-table__cell" data-sort-value="{% if cert.resubmissionStatus == 'pending' %}1-pending{% elif cert.resubmissionStatus == 'accepted' %}2-accepted{% else %}3-not-submitted{% endif %}">
                   {% if cert.resubmissionStatus == 'pending' %}
-                    <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ govukTag({ text: "Pending", classes: "govuk-tag--light-blue govuk-!-font-size-16" }) }}<span class="govuk-visually-hidden"> — view current submission for {{ cert.orgName }}</span></a>
+                    Pending —
+                    <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">View submission<span class="govuk-visually-hidden"> for {{ cert.orgName }}</span></a>
                   {% elif cert.resubmissionStatus == 'accepted' %}
-                    <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ govukTag({ text: "Accepted", classes: "govuk-tag--blue govuk-!-font-size-16" }) }}<span class="govuk-visually-hidden"> — view current submission for {{ cert.orgName }}</span></a>
+                    Accepted —
+                    <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">View submission<span class="govuk-visually-hidden"> for {{ cert.orgName }}</span></a>
                   {% else %}
-                    {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey govuk-!-font-size-16" }) }}
+                    Not submitted
                   {% endif %}
                 </td>
               {% endif %}
