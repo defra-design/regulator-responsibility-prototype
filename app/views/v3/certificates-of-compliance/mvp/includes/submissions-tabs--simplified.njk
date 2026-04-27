@@ -39,7 +39,6 @@
           <tr class="govuk-table__row">
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col">Organisation name</th>
             <th class="govuk-table__header" scope="col">Organisation ID</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Type</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Obligation</th>
             {% if includeDateColumn %}
               <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date submitted</th>
@@ -53,7 +52,6 @@
                 <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
               </td>
               <td class="govuk-table__cell">{{ cert.orgId }}</td>
-              <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">
                 {% if cert.obligationStatus == 'met' %}
                   {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
@@ -88,13 +86,13 @@
         {% for i in range(1, tab.totalPages + 1) %}
           {% set paginationItems = (paginationItems.push({
             number: i,
-            href: "?mvp-coc-tab=" + id + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + i,
+            href: "?producer-type=" + producerType + "&mvp-coc-tab=" + id + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + i,
             current: true if i == tab.pageNumber
           }), paginationItems) %}
         {% endfor %}
         {{ govukPagination({
-          previous: { href: "?mvp-coc-tab=" + id + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + (tab.pageNumber - 1) } if tab.pageNumber > 1,
-          next: { href: "?mvp-coc-tab=" + id + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + (tab.pageNumber + 1) } if tab.pageNumber < tab.totalPages,
+          previous: { href: "?producer-type=" + producerType + "&mvp-coc-tab=" + id + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + (tab.pageNumber - 1) } if tab.pageNumber > 1,
+          next: { href: "?producer-type=" + producerType + "&mvp-coc-tab=" + id + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + (tab.pageNumber + 1) } if tab.pageNumber < tab.totalPages,
           items: paginationItems
         }) }}
       {% endif %}

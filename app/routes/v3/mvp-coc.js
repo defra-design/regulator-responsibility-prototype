@@ -269,6 +269,15 @@ function registerMvpCocRoutes (router) {
     if (searchTerm === '') {
       delete req.session.data[SESSION_KEYS.SEARCH]
     }
+
+    // Producer-type sub-nav split (direct producers vs compliance schemes).
+    // Defaults to direct-producer because that's the bulk of submissions.
+    var producerType = req.query['producer-type'] || 'direct-producer'
+    if (producerType !== 'direct-producer' && producerType !== 'compliance-scheme') {
+      producerType = 'direct-producer'
+    }
+    allCerts = allCerts.filter(function (cert) { return cert.type === producerType })
+
     var searchResults = searchTerm ? filterBySearch(allCerts, searchTerm) : []
 
     var pendingData = allCerts.filter(function (cert) {
@@ -344,6 +353,7 @@ function registerMvpCocRoutes (router) {
 
     return {
       activeTab: activeTab,
+      producerType: producerType,
       pendingTab: pendingTab,
       acceptedTab: acceptedTab,
       notSubmittedTab: notSubmittedTab,
