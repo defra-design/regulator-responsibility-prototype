@@ -40,6 +40,7 @@
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col">Organisation name</th>
             <th class="govuk-table__header" scope="col">Organisation ID</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Obligation</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Obligation amount</th>
             {% if includeDateColumn %}
               <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date submitted</th>
             {% endif %}
@@ -55,13 +56,14 @@
                 <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
               </td>
               <td class="govuk-table__cell">{{ cert.orgId }}</td>
-              <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">
+              <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
                 {% if cert.obligationStatus == 'met' %}
                   {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
                 {% else %}
-                  {{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
                 {% endif %}
               </td>
+              <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
               {% if includeDateColumn %}
                 <td class="govuk-table__cell">
                   {{ cert.submissionDate | displayDate or '—' }}

@@ -64,6 +64,7 @@
                 <tr class="govuk-table__row">
                   <th class="govuk-table__header" scope="col">Organisation name</th>
                   <th class="govuk-table__header" scope="col">Obligation</th>
+                  <th class="govuk-table__header" scope="col">Obligation amount</th>
                   <th class="govuk-table__header" scope="col">Submission status</th>
                 </tr>
               </thead>
@@ -78,9 +79,10 @@
                       {% if cert.obligationStatus == 'met' %}
                         {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
                       {% else %}
-                        {{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                        {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
                       {% endif %}
                     </td>
+                    <td class="govuk-table__cell">{{ cert.obligationPercent }}%</td>
                     <td class="govuk-table__cell">
                       {{ govukTag({ text: cert.displayStatus, classes: cert.displayStatusClass + " govuk-!-font-size-16" }) }}
                     </td>
