@@ -19,16 +19,18 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      <span class="govuk-caption-l govuk-!-margin-bottom-2">Cancelled submission · {{ docType }} of compliance {{ cert.complianceYear }}</span>
+      <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ cert.complianceYear }}</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
 
-      <div class="govuk-grid-row">
-        <div class="govuk-grid-column-two-thirds">
-          {{ govukInsetText({
-            text: "This is a record of the cancelled " + docTypeLower + ". The details below show what was submitted at the time and will not update."
-          }) }}
-        </div>
-      </div>
+      {# Page-level snapshot disclaimer — mirrors the submitted inset on
+         certificate-details.njk so both snapshot views read the same way. #}
+      {% set snapshotInsetHtml %}
+        <p class="govuk-body">This {{ docTypeLower }} is based on the producer's details and recycling obligations at the time of submission. It was cancelled and will not update if the organisation's name, approved person, or obligations change.</p>
+      {% endset %}
+      {{ govukInsetText({
+        html: snapshotInsetHtml,
+        classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
+      }) }}
 
       {# Obligation status tag #}
       {% set obligationTagHtml %}
@@ -87,15 +89,20 @@
 
       <hr class="govuk-section-break govuk-section-break--l">
 
-      {# Declaration — original signed text from the submission #}
+      {# Declaration — original signed text from the submission, mirrors
+         the structure used on certificate-details.njk. #}
       <div class="v3-declaration-box govuk-!-padding-4">
         <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
-
-        {% if obligationStatus == 'met' %}
-          <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has met its recycling obligations for the {{ cert.complianceYear }} compliance year. Signed {{ cert.submissionDate | displayDate }}{% if cert.submissionTime %} at {{ cert.submissionTime }}{% endif %}.</p>
-        {% else %}
-          <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has not met its recycling obligations for the {{ cert.complianceYear }} compliance year. Signed {{ cert.submissionDate | displayDate }}{% if cert.submissionTime %} at {{ cert.submissionTime }}{% endif %}.</p>
-        {% endif %}
+        <p class="govuk-body">When submitting this {{ docTypeLower }} of compliance, <strong>{{ cert.signer.name }}</strong> declared that:</p>
+        <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+          <li>they are an approved or delegated person authorised to act on behalf of {{ cert.orgName }}</li>
+          <li>the information in this submission is accurate and complete</li>
+          {% if obligationStatus == 'met' %}
+            <li>{{ cert.orgName }} has complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+          {% else %}
+            <li>{{ cert.orgName }} has not complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+          {% endif %}
+        </ul>
       </div>
 
       <hr class="govuk-section-break govuk-section-break--l">
