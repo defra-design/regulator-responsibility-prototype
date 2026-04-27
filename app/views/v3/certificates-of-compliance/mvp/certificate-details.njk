@@ -58,7 +58,18 @@
 
       {# Page heading with caption #}
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ cert.complianceYear }}</span>
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ cert.orgName }}</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
+
+      {# Snapshot disclaimer — applies to all data on the page for submitted certs/statements #}
+      {% if not isMonitoring %}
+        {% set snapshotInsetHtml %}
+          <p class="govuk-body">This {{ docTypeLower }} is based on the producer's details and recycling obligations at the time of submission. It will not update if the organisation's name, approved person, or obligations change.</p>
+        {% endset %}
+        {{ govukInsetText({
+          html: snapshotInsetHtml,
+          classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
+        }) }}
+      {% endif %}
 
       {# Action buttons — under heading for pending/accepted certs #}
       {% if not isMonitoring and cert.reviewStatus != 'Cancelled' %}
@@ -176,12 +187,16 @@
       {% if not isMonitoring %}
         <div class="v3-declaration-box govuk-!-padding-4">
           <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
-
-          {% if obligationStatus == 'met' %}
-            <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has met its recycling obligations for the {{ cert.complianceYear }} compliance year. Signed {{ cert.submissionDate | displayDate }} at {{ cert.submissionTime }}.</p>
-          {% else %}
-            <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has not met its recycling obligations for the {{ cert.complianceYear }} compliance year. Signed {{ cert.submissionDate | displayDate }} at {{ cert.submissionTime }}.</p>
-          {% endif %}
+          <p class="govuk-body">When submitting this {{ docTypeLower }} of compliance, <strong>{{ cert.signer.name }}</strong> declared that:</p>
+          <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+            <li>they are an approved or delegated person authorised to act on behalf of {{ cert.orgName }}</li>
+            <li>the information in this submission is accurate and complete</li>
+            {% if obligationStatus == 'met' %}
+              <li>{{ cert.orgName }} has complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+            {% else %}
+              <li>{{ cert.orgName }} has not complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+            {% endif %}
+          </ul>
         </div>
       {% endif %}
 
