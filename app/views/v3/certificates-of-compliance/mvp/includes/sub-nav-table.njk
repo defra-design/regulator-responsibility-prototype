@@ -1,0 +1,155 @@
+{# Shared table for sub-nav variant
+   Expects: tabData, activeSection, activeAcceptedTab, searchTerm,
+            pageNumber, totalPages, version #}
+
+{% if tabData and tabData.length > 0 %}
+  {{ govukButton({
+    text: "Download list (CSV)",
+    classes: "govuk-button--secondary govuk-!-margin-bottom-4",
+    href: "/" + version + "/certificates-of-compliance/mvp/export-list?tab=" + activeSection + ("&search=" + searchTerm if searchTerm)
+  }) }}
+{% endif %}
+
+{% if tabData and tabData.length > 0 %}
+
+  <table class="govuk-table v3-compact-table" data-module="moj-sortable-table">
+    <caption class="govuk-table__caption govuk-visually-hidden">
+      {% if activeSection == 'all' %}All submissions
+      {% elif activeSection == 'pending' %}Pending submissions
+      {% elif activeSection == 'accepted' and activeAcceptedTab == 'compliant' %}Compliant accepted submissions
+      {% elif activeSection == 'accepted' and activeAcceptedTab == 'non-compliant' %}Non-compliant accepted submissions
+      {% elif activeSection == 'not-submitted' %}Organisations to monitor
+      {% endif %}
+    </caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th class="govuk-table__header govuk-!-width-one-quarter" scope="col">Organisation name</th>
+        <th class="govuk-table__header" scope="col">Organisation ID</th>
+        <th class="govuk-table__header" scope="col" aria-sort="none">Type</th>
+        <th class="govuk-table__header" scope="col" aria-sort="none">Obligation</th>
+        {% if activeSection == 'all' %}
+          <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
+        {% endif %}
+        {% if activeSection != 'not-submitted' %}
+          <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date submitted</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      {% for cert in tabData %}
+        <tr class="govuk-table__row">
+
+          {# Organisation cell #}
+          <td class="govuk-table__cell">
+            <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+          </td>
+
+          {# Organisation ID cell #}
+          <td class="govuk-table__cell">{{ cert.orgId }}</td>
+
+          {# Type cell #}
+          <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
+
+          {# Obligation cell #}
+          <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">
+            {% if activeSection == 'not-submitted' %}
+              {% if cert.obligationPercent == 100 %}
+                {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+              {% elif cert.obligationPercent >= 75 %}
+                {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--yellow govuk-!-font-size-16" }) }}
+              {% elif cert.obligationPercent >= 1 %}
+                {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--orange govuk-!-font-size-16" }) }}
+              {% else %}
+                {{ govukTag({ text: cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+              {% endif %}
+            {% else %}
+              {% if cert.obligationStatus == 'met' %}
+                {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+              {% else %}
+                {{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+              {% endif %}
+            {% endif %}
+          </td>
+
+          {% if activeSection == 'all' %}
+            {# Status cell #}
+            <td class="govuk-table__cell">
+              {% if cert.reviewStatus == 'Accepted' %}
+                {{ govukTag({ text: "Accepted", classes: "govuk-tag--blue govuk-!-font-size-16" }) }}
+              {% elif cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' or cert.reviewStatus == 'Cancelled' %}
+                {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey govuk-!-font-size-16" }) }}
+              {% else %}
+                {{ govukTag({ text: "Pending", classes: "govuk-tag--light-blue govuk-!-font-size-16" }) }}
+              {% endif %}
+            </td>
+          {% endif %}
+
+          {% if activeSection != 'not-submitted' %}
+            {# Submission date cell #}
+            <td class="govuk-table__cell">
+              {{ cert.submissionDate | displayDate or '—' }}
+              {% set hasCancelHistory = false %}
+              {% if cert.submissionHistory %}
+                {% for entry in cert.submissionHistory %}
+                  {% if entry.action == 'Cancelled' %}
+                    {% set hasCancelHistory = true %}
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+              {% if (cert.resubmission or hasCancelHistory) and cert.reviewStatus == 'Pending' %}
+                <br>{{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-14 govuk-!-margin-top-1" }) }}
+              {% endif %}
+            </td>
+          {% endif %}
+
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {# Pagination #}
+  {% set paginationBase = "?section=" + activeSection %}
+  {% if activeSection == 'accepted' %}
+    {% set paginationBase = paginationBase + "&accepted-tab=" + activeAcceptedTab %}
+  {% endif %}
+  {% if searchTerm %}
+    {% set paginationBase = paginationBase + "&mvp-coc-search=" + searchTerm %}
+  {% endif %}
+
+  {% if totalPages > 1 %}
+    {% set paginationItems = [] %}
+    {% for i in range(1, totalPages + 1) %}
+      {% set paginationItems = (paginationItems.push({
+        number: i,
+        href: paginationBase + "&page=" + i,
+        current: true if i == pageNumber
+      }), paginationItems) %}
+    {% endfor %}
+
+    {{ govukPagination({
+      previous: { href: paginationBase + "&page=" + (pageNumber - 1) } if pageNumber > 1,
+      next: { href: paginationBase + "&page=" + (pageNumber + 1) } if pageNumber < totalPages,
+      items: paginationItems
+    }) }}
+  {% endif %}
+
+{% else %}
+
+  {# Empty states #}
+  <p class="govuk-body">
+    {% if searchTerm %}
+      No certificates or statements match your search.
+    {% elif activeSection == 'all' %}
+      No submissions found.
+    {% elif activeSection == 'pending' %}
+      No submissions to review.
+    {% elif activeSection == 'accepted' and activeAcceptedTab == 'compliant' %}
+      No compliant submissions accepted.
+    {% elif activeSection == 'accepted' and activeAcceptedTab == 'non-compliant' %}
+      No non-compliant submissions accepted.
+    {% elif activeSection == 'not-submitted' %}
+      No organisations to monitor.
+    {% endif %}
+  </p>
+
+{% endif %}
