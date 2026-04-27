@@ -131,7 +131,37 @@ http.get(url, function (res) {
 
     const withBanner = cleaned.replace(/(<body[^>]*>)/, '$1\n' + banner + '\n')
 
-    fs.writeFileSync(outFile, withBanner)
+    // Re-point the variants modal at the snapshot itself.
+    //   At capture time the server rendered the modal as if we were
+    //   on the live page — so "Current version" carries the "Viewing"
+    //   tag and the dated row is a link. From the snapshot's
+    //   perspective that's wrong: the dated row IS the snapshot, and
+    //   Current version is a sibling we can navigate back to.
+    const querySplit = inputUrl.split('?')
+    const liveQuery = querySplit.length > 1 ? '?' + querySplit[1] : ''
+    const liveHref = '/v3/' + folderParts.join('/') + '/' + baseName + liveQuery
+    const currentSlug = baseName + '--' + date
+    const viewingTag = '<strong class="govuk-tag govuk-tag--blue govuk-!-margin-left-2">\n  Viewing\n</strong>'
+
+    // 1. Convert "Current version" from active to a link back to the live page.
+    //    Active markup (whitespace-flexible):
+    //      <strong>Current version</strong>
+    //      <strong class="govuk-tag govuk-tag--blue govuk-!-margin-left-2">
+    //        Viewing
+    //      </strong>
+    const currentActive = /<strong>Current version<\/strong>\s*<strong class="govuk-tag govuk-tag--blue govuk-!-margin-left-2">\s*Viewing\s*<\/strong>/
+    const currentLink = '<a href="' + liveHref + '" class="govuk-link govuk-link--no-visited-state">Current version</a>'
+    let withModal = withBanner.replace(currentActive, currentLink)
+
+    // 2. Convert the iteration row matching this snapshot's slug from
+    //    a link to active (strong + Viewing tag).
+    const escapedSlug = currentSlug.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')
+    const iterationLink = new RegExp(
+      '<a href="[^"]*' + escapedSlug + '[^"]*" class="govuk-link govuk-link--no-visited-state">([^<]+)<\\/a>'
+    )
+    withModal = withModal.replace(iterationLink, '<strong>$1</strong>\n' + viewingTag)
+
+    fs.writeFileSync(outFile, withModal)
     console.log('Wrote', path.relative(path.join(__dirname, '..'), outFile))
   })
 }).on('error', function (err) {
