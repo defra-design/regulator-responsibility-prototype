@@ -20,35 +20,40 @@
 
 {% block content %}
   <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
+    <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-l">Design history</h1>
       <p class="govuk-body">
-        Each entry below is a self-contained dated snapshot of a journey through the prototype, captured for stakeholder review or design-history evidence. Snapshots are static — they show the design as it stood on the date listed.
+        Frozen, dated snapshots of journeys through the prototype — captured for stakeholder review and design-history evidence. Each row shows the design as it stood on the date listed.
       </p>
-      <p class="govuk-body">
-        Created with <code>npm run snapshot:folder</code>. See <a class="govuk-link" href="/docs/CLAUDE-REFERENCE">prototype reference</a> for how snapshots work.
-      </p>
-    </div>
-  </div>
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
       {% if bundles and bundles.length %}
-        <ul class="govuk-list">
-          {% for b in bundles %}
-            <li class="govuk-!-margin-bottom-6">
-              <h2 class="govuk-heading-m govuk-!-margin-bottom-1">
-                <a class="govuk-link" href="{{ b.url }}">{{ b.name }} — {{ b.date }}</a>
-              </h2>
-              {% if b.description %}
-                <p class="govuk-body govuk-!-margin-bottom-1">{{ b.description }}</p>
-              {% endif %}
-              <p class="govuk-hint govuk-!-margin-bottom-0">
-                {{ b.pageCount }} page{% if b.pageCount != 1 %}s{% endif %} · <code>{{ b.featureFolder }}</code>
-              </p>
-            </li>
-          {% endfor %}
-        </ul>
+        {% set rows = [] %}
+        {% for b in bundles %}
+          {% set row = [
+            { html: '<a class="govuk-link" href="' + b.url + '">' + b.name + '</a>' },
+            { html: '<code class="govuk-!-font-size-16">' + b.featureFolder + '</code>' },
+            { text: b.date | displayDate, attributes: { 'data-sort-value': b.date } },
+            { text: b.pageCount, format: 'numeric' }
+          ] %}
+          {% set rows = (rows.push(row), rows) %}
+        {% endfor %}
+
+        {{ govukTable({
+          caption: bundles.length + ' snapshot bundle' + ('s' if bundles.length != 1 else ''),
+          captionClasses: 'govuk-visually-hidden',
+          firstCellIsHeader: false,
+          head: [
+            { text: 'Snapshot', classes: 'govuk-!-width-one-third' },
+            { text: 'Route', classes: 'govuk-!-width-one-third' },
+            { text: 'Date', classes: 'govuk-!-width-one-quarter' },
+            { text: 'Pages', format: 'numeric' }
+          ],
+          rows: rows
+        }) }}
+
+        <p class="govuk-hint govuk-!-margin-top-4">
+          Created with <code>npm run snapshot:folder</code>. See <a class="govuk-link" href="/docs/CLAUDE-REFERENCE">prototype reference</a> for how snapshots work.
+        </p>
       {% else %}
         <p class="govuk-body">No snapshot bundles found yet. Run <code>npm run snapshot:folder &lt;target-folder&gt;</code> to capture one.</p>
       {% endif %}
