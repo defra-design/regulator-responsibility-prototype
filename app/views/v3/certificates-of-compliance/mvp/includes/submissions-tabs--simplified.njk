@@ -77,7 +77,7 @@
               </td>
               <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
               {% if includeDateColumn %}
-                <td class="govuk-table__cell">
+                <td class="govuk-table__cell" data-sort-value="{{ cert.submissionDate | isoDate }}">
                   {{ cert.submissionDate | displayDate or '—' }}
                 </td>
               {% endif %}
