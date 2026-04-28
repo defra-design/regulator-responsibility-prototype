@@ -28,11 +28,11 @@
       <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
     </p>
 
-    {% if id == 'cancelled' %}
+    {# {% if id == 'cancelled' %}
       {{ govukInsetText({
         text: "These submissions have been cancelled. The producer will also appear in the Not submitted tab until they resubmit a new certificate or statement."
       }) }}
-    {% endif %}
+    {% endif %} #}
 
     {% if tab.data and tab.data.length > 0 %}
       {{ govukButton({
@@ -89,12 +89,12 @@
                   {% if cert.resubmissionStatus == 'pending' %}
                     {{ govukTag({ text: "Pending", classes: "govuk-tag--light-blue govuk-!-font-size-16" }) }}
                     <div class="govuk-!-margin-top-1">
-                      <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}&resubmissionView=pending" class="govuk-link govuk-link--no-visited-state govuk-!-font-size-16">View submission<span class="govuk-visually-hidden"> for {{ cert.orgName }}</span></a>
+                      <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}&resubmissionView=pending" class="govuk-link govuk-link--no-visited-state govuk-!-font-size-16">View re-submission<span class="govuk-visually-hidden"> for {{ cert.orgName }}</span></a>
                     </div>
                   {% elif cert.resubmissionStatus == 'accepted' %}
                     {{ govukTag({ text: "Accepted", classes: "govuk-tag--blue govuk-!-font-size-16" }) }}
                     <div class="govuk-!-margin-top-1">
-                      <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}&resubmissionView=accepted" class="govuk-link govuk-link--no-visited-state govuk-!-font-size-16">View submission<span class="govuk-visually-hidden"> for {{ cert.orgName }}</span></a>
+                      <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}&resubmissionView=accepted" class="govuk-link govuk-link--no-visited-state govuk-!-font-size-16">View re-submission<span class="govuk-visually-hidden"> for {{ cert.orgName }}</span></a>
                     </div>
                   {% else %}
                     {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey govuk-!-font-size-16" }) }}
