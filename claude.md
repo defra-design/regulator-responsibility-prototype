@@ -369,6 +369,16 @@ The script auto-generates `app/views/{version}/VERSION.md`.
 - **Before redesigning a page**, capture a frozen snapshot of the current version so the design-history record survives: `node scripts/snapshot-page.js <page-url>` (dev server running). That writes `<page>--YYYY-MM-DD.html` next to the live file, auto-listed by the "View other versions" modal.
 - VERSION.md is technical reference only (folder structure, routes, data deps) — design history now lives on each page via the variants modal
 
+### Sharing design changes
+Each feature change ships as a small Pull Request so the team has a single shareable link with a visual record. The loop:
+
+1. `git checkout -b feat/<short-name>` (before or after the work).
+2. Commit feature-scoped changes as normal.
+3. `npm run screenshot-page <page-url>` — captures a PNG of the local dev server to `/tmp/<basename>.png`. Single page only — for bulk version captures use `npm run screenshot`.
+4. `git push -u origin feat/<short-name>` and `gh pr create -w`.
+5. `.github/PULL_REQUEST_TEMPLATE.md` populates the body. Drag the PNG from `/tmp/` into the **Screenshot** section — GitHub uploads it and gives a stable URL.
+6. Merge. The PR URL is the link to share with the team.
+
 ---
 
 ## Analysing screenshots to build flows
