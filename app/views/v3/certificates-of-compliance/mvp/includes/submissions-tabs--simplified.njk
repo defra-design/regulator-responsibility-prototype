@@ -145,11 +145,12 @@
         Accepted
       </a>
     </li>
-    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
+    {# TEMP: Cancelled tab hidden for stakeholder demo — restore after demo #}
+    {# <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
       <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
         Cancelled
       </a>
-    </li>
+    </li> #}
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'not-submitted' }}">
       <a class="govuk-tabs__tab" href="#not-submitted" id="tab-not-submitted">
         Not submitted
@@ -169,11 +170,12 @@
        'No accepted submissions.',
        true, version, searchTerm) }}
 
-  {{ renderTabPanel('cancelled', cancelledTab,
+  {# TEMP: Cancelled panel hidden for stakeholder demo — restore after demo #}
+  {# {{ renderTabPanel('cancelled', cancelledTab,
        'submission{n_s} cancelled' | replace("{n_s}", "s" if cancelledTab.count != 1 else ""),
        'Cancelled submissions',
        'No cancelled submissions.',
-       true, version, searchTerm) }}
+       true, version, searchTerm) }} #}
 
   {{ renderTabPanel('not-submitted', notSubmittedTab,
        'organisation{n_s} have not yet submitted' | replace("{n_s}", "s" if notSubmittedTab.count != 1 else ""),
