@@ -1171,12 +1171,12 @@ function registerMvpCocRoutes (router) {
       }
     }
 
-    // Not-yet-submitted and cancelled certs are monitoring-only (no actions, no declaration).
-    // Cancelled certs read like "not submitted" because the cancellation puts the org back in
-    // the not-submitted pool — the cancellation itself appears in Current year submissions.
+    // Not-yet-submitted certs are monitoring-only (no actions, no declaration).
+    // Cancelled certs keep their full submission state (declaration, dates, signer)
+    // and overlay a Cancelled status — the regulator's decision is part of the record,
+    // not a reset back to "not submitted".
     var isMonitoring = cert.submissionStatus === 'Not submitted' ||
-                       cert.submissionStatus === 'Late' ||
-                       cert.reviewStatus === 'Cancelled'
+                       cert.submissionStatus === 'Late'
 
     res.render(version + '/certificates-of-compliance/mvp/certificate-details', {
       cert: cert,
@@ -1197,11 +1197,11 @@ function registerMvpCocRoutes (router) {
   // ------------------------------------------
   // GET /mvp/cancelled-submission — Snapshot of a cancelled submission
   // ------------------------------------------
-  // The default certificate-details page renders cancelled certs in a live
-  // not-submitted-style view. This page is the counterpart: a frozen record
-  // of what was submitted at the time, useful for comparing against any
-  // future resubmission. Reachable from the "View cancelled submission"
-  // action link on the Not submitted tab.
+  // Reachable from the "View cancelled submission" link on the Not submitted
+  // tab. Renders the cert in a frozen, comment-free read-only view — useful
+  // for comparing against a future resubmission. The default
+  // certificate-details page now also shows cancelled certs with their full
+  // submission state, but with the regulator's review tools layered on top.
   router.get('/certificates-of-compliance/mvp/cancelled-submission', function (req, res) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
