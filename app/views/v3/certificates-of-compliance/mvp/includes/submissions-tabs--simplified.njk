@@ -12,10 +12,10 @@
 
    Expects:
      activeTab           'pending' | 'accepted' | 'cancelled' | 'not-submitted'
-     pendingTab          { data, count, pageNumber, totalPages }
-     acceptedTab         { data, count, pageNumber, totalPages }
-     cancelledTab        { data, count, pageNumber, totalPages }
-     notSubmittedTab     { data, count, pageNumber, totalPages }
+     pendingTab          { data, count }
+     acceptedTab         { data, count }
+     cancelledTab        { data, count }
+     notSubmittedTab     { data, count }
      pendingCount, acceptedCount, cancelledCount,
      notSubmittedCount   (totals)
      searchTerm, version
@@ -105,23 +105,6 @@
           {% endfor %}
         </tbody>
       </table>
-
-      {# Pagination — only meaningful for the active tab. Inactive tabs always show page 1. #}
-      {% if id == activeTab and tab.totalPages > 1 %}
-        {% set paginationItems = [] %}
-        {% for i in range(1, tab.totalPages + 1) %}
-          {% set paginationItems = (paginationItems.push({
-            number: i,
-            href: "?producer-type=" + producerType + "&mvp-coc-tab=" + id + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + i,
-            current: true if i == tab.pageNumber
-          }), paginationItems) %}
-        {% endfor %}
-        {{ govukPagination({
-          previous: { href: "?producer-type=" + producerType + "&mvp-coc-tab=" + id + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + (tab.pageNumber - 1) } if tab.pageNumber > 1,
-          next: { href: "?producer-type=" + producerType + "&mvp-coc-tab=" + id + ("&mvp-coc-search=" + searchTerm if searchTerm) + "&page=" + (tab.pageNumber + 1) } if tab.pageNumber < tab.totalPages,
-          items: paginationItems
-        }) }}
-      {% endif %}
 
     {% else %}
       <p class="govuk-body">{{ emptyText }}</p>

@@ -415,31 +415,18 @@ function registerMvpCocRoutes (router) {
       })
     })
 
-    // Each tab carries its own paginated slice. Pagination only acts on
-    // the active tab — inactive tabs always show page 1 so a snapshot
-    // captures sensible content for every panel.
-    var perPage = 50
-    var currentPage = parseInt(req.query.page, 10) || 1
-
-    function paginate (data, isActive) {
-      var page = isActive ? currentPage : 1
-      var totalPages = Math.ceil(data.length / perPage) || 1
-      if (page > totalPages) page = totalPages
-      if (page < 1) page = 1
-      return {
-        data: data.slice((page - 1) * perPage, page * perPage),
-        count: data.length,
-        pageNumber: page,
-        totalPages: totalPages
-      }
-    }
-
+    // No pagination — each tab renders its full data so the MoJ sortable
+    // table can sort across the whole dataset, not just the visible page.
     delete req.session.data['page']
 
-    var pendingTab = paginate(pendingData, activeTab === 'pending')
-    var acceptedTab = paginate(acceptedData, activeTab === 'accepted')
-    var cancelledTab = paginate(cancelledData, activeTab === 'cancelled')
-    var notSubmittedTab = paginate(notSubmittedData, activeTab === 'not-submitted')
+    function buildTab (data) {
+      return { data: data, count: data.length }
+    }
+
+    var pendingTab = buildTab(pendingData)
+    var acceptedTab = buildTab(acceptedData)
+    var cancelledTab = buildTab(cancelledData)
+    var notSubmittedTab = buildTab(notSubmittedData)
 
     return {
       activeTab: activeTab,
