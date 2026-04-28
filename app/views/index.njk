@@ -70,7 +70,7 @@
           {# ── Iteration 1 ─────────────────────────────── #}
           <div class="index__card--mvp govuk-!-margin-top-6">
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              Iteration 1 - core review workflow
+              Iteration 1
             </h3>
             <p class="govuk-body govuk-!-margin-bottom-4">MVP prototype, enabling regulators to view, accept and cancel SCoC submissions.</p>
 
@@ -114,37 +114,39 @@
 
           </div>
 
-          {# ── Design exploration ───────────────────────── #}
+          {# ── Next iterations ───────────────────────── #}
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Future iterations</h3>
-          <p class="govuk-body-s govuk-!-margin-bottom-4">Possible candidates for next iterations. Still work in progress.</p>
+          <p class="govuk-body-s govuk-!-margin-bottom-4">Candidates for next iterations. Still work in progress.</p>
 
-
-          {# ── Historical compliance ──────────────────────── #}
+          {# ── Exploration ─────────────────────────────── #}
           <div class="index__card--milestone govuk-!-margin-top-4">
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              View historical compliance years
+              Automated emails
             </h3>
-            <p class="govuk-body govuk-!-margin-bottom-4">Search for a producer by name or ID to view their compliance history across the past 7 years. The start of a single organisation view, aggregating CoC data with basic company information.</p>
+            <p class="govuk-body govuk-!-margin-bottom-4">List of scenarios and email templates triggered by GOV.UK Notify in the system.</p>
+            <ul class="govuk-list">
+              <li>
+                <a class="govuk-link" href="#">Add scenario here</a>
+              </li>
+
+            </ul>
+
+          </div>
+
+          {# ── Exploration ─────────────────────────────── #}
+          <div class="index__card--milestone govuk-!-margin-top-4">
+            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+              Case allocation and resource planning
+            </h3>
+            <p class="govuk-body govuk-!-margin-bottom-4">Extends Milestone 2 with team lead workload overview, bulk case distribution, ad-hoc assignment, and caseworker "my cases" filtered view.</p>
 
             {{ govukButton({
               text: "View prototype",
-              href: "/v3/certificates-of-compliance/historical-certificates/scenario",
-              classes: "govuk-!-margin-bottom-4",
+              href: "/v3/certificates-of-compliance/allocation/scenario",
+              classes: "govuk-!-margin-bottom-0",
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
-            }) }}
-
-            {{ govukDetails({
-              summaryText: "Design variants (1)",
-              html: '
-              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-                <li>
-                  <a href="/v3/certificates-of-compliance/historical-certificates/organisation-view" class="govuk-link">Search by producer</a><br>
-                  <span class="govuk-body-s">Search for an individual producer and view their 7-year compliance history</span>
-                </li>
-              </ul>',
-              classes: "govuk-!-margin-bottom-0"
             }) }}
           </div>
 
@@ -218,12 +220,60 @@
             }) }}
           </div>
 
+          {# ── Design exploration ───────────────────────── #}
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Design exploration</h3>
+          <p class="govuk-body-s govuk-!-margin-bottom-4">Design concepts - early ideas, not an immediate priority</p>
+
+          {# ── Index page explorations ─────────────────── #}
+          <div class="index__card--milestone govuk-!-margin-top-4">
+            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+              Index page explorations
+            </h3>
+            <p class="govuk-body govuk-!-margin-bottom-4">Workspace for trying out alternative layouts for the regulator's home page. Direct link — no scenario interstitial.</p>
+
+            {{ govukButton({
+              text: "View prototype",
+              href: "/v3/index-page/regulator-index",
+              classes: "govuk-!-margin-bottom-0",
+              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
+            }) }}
+          </div>
+
+          {# ── Historical compliance ──────────────────────── #}
+          <div class="index__card--milestone govuk-!-margin-top-4">
+            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+              View historical compliance years
+            </h3>
+            <p class="govuk-body govuk-!-margin-bottom-4">Viewing previous SCoC on a single organisation basis.</p>
+
+            {{ govukButton({
+              text: "View prototype",
+              href: "/v3/certificates-of-compliance/historical-certificates/scenario",
+              classes: "govuk-!-margin-bottom-4",
+              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
+            }) }}
+
+            {{ govukDetails({
+              summaryText: "Design variants (1)",
+              html: '
+              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                <li>
+                  <a href="/v3/certificates-of-compliance/historical-certificates/organisation-view" class="govuk-link">Search by producer</a><br>
+                  <span class="govuk-body-s">Search for an individual producer and view their 7-year compliance history</span>
+                </li>
+              </ul>',
+              classes: "govuk-!-margin-bottom-0"
+            }) }}
+          </div>
+
           {# ── Emails  ─────────────────────────────── #}
           <div class="index__card--milestone govuk-!-margin-top-4">
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
               Email notifications
             </h3>
-            <p class="govuk-body govuk-!-margin-bottom-4">Exploring the approach to producer notifications — comparing manual bulk sends triggered by team leads against event-based automated emails. Includes sent history tracking and contacted status tags on the submissions table.</p>
+            <p class="govuk-body govuk-!-margin-bottom-4">Exploring how emails could be triggered in the service</p>
 
             {{ govukButton({
               text: "View prototype",
@@ -234,19 +284,12 @@
 
           </div>
 
-
-                    {# ── Design exploration ───────────────────────── #}
-          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Design exploration</h3>
-          <p class="govuk-body-s govuk-!-margin-bottom-4">Design concepts - not in scope at this stage</p>
-
           {# ── Exploration ─────────────────────────────── #}
           <div class="index__card--milestone govuk-!-margin-top-4">
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              [ARCHIVE] Exploration — Data transfer for allocation
+              [ARCHIVE] Data transfer for allocation tracking
             </h3>
-            <p class="govuk-body govuk-!-margin-bottom-4">Three approaches to copying certificate data into an allocation spreadsheet. Work is currently allocated using a separate spreadsheet — users copy and paste information from the submission list, which is very manual.</p>
+            <p class="govuk-body govuk-!-margin-bottom-4">Exploring how we could make small improvements to the task allocation grey IT process.</p>
 
             <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
               <li>
@@ -262,21 +305,6 @@
                 <span class="govuk-body-s">MoJ multi-select checkboxes with bulk copy as tab-separated text for pasting into spreadsheets</span>
               </li>
             </ul>
-          </div>
-
-          {# ── Exploration ─────────────────────────────── #}
-          <div class="index__card--milestone govuk-!-margin-top-4">
-            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              Exploration — Case allocation and resource planning
-            </h3>
-            <p class="govuk-body govuk-!-margin-bottom-4">Extends Milestone 2 with team lead workload overview, bulk case distribution, ad-hoc assignment, and caseworker "my cases" filtered view.</p>
-
-            {{ govukButton({
-              text: "View prototype",
-              href: "/v3/certificates-of-compliance/allocation/scenario",
-              classes: "govuk-!-margin-bottom-0",
-              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
-            }) }}
           </div>
 
           {{ govukDetails({
@@ -320,36 +348,6 @@
                 </li>
               </ul>'
           }) }}
-
-          {# ── Historical compliance years ─────────────── #}
-          <div class="index__card--milestone govuk-!-margin-top-4">
-            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              Historical compliance years
-            </h3>
-            <p class="govuk-body govuk-!-margin-bottom-4">Search past years and view an organisation's multi-year compliance history. Direct link — no scenario interstitial.</p>
-
-            {{ govukButton({
-              text: "View prototype",
-              href: "/v3/certificates-of-compliance/historical-certificates/regulator-index--historical",
-              classes: "govuk-!-margin-bottom-0",
-              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
-            }) }}
-          </div>
-
-          {# ── Index page explorations ─────────────────── #}
-          <div class="index__card--milestone govuk-!-margin-top-4">
-            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              Index page explorations
-            </h3>
-            <p class="govuk-body govuk-!-margin-bottom-4">Workspace for trying out alternative layouts for the regulator's home page. Direct link — no scenario interstitial.</p>
-
-            {{ govukButton({
-              text: "View prototype",
-              href: "/v3/index-page/regulator-index",
-              classes: "govuk-!-margin-bottom-0",
-              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
-            }) }}
-          </div>
 
         {% endif %}
 
