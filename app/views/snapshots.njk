@@ -1,0 +1,57 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  Design history – {{ serviceName }} prototype
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      html: "Prototype",
+      classes: "govuk-tag--green"
+    },
+    html: 'Frozen captures of stakeholder demos and design history.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Design history</h1>
+      <p class="govuk-body">
+        Each entry below is a self-contained dated snapshot of a journey through the prototype, captured for stakeholder review or design-history evidence. Snapshots are static — they show the design as it stood on the date listed.
+      </p>
+      <p class="govuk-body">
+        Created with <code>npm run snapshot:folder</code>. See <a class="govuk-link" href="/docs/CLAUDE-REFERENCE">prototype reference</a> for how snapshots work.
+      </p>
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% if bundles and bundles.length %}
+        <ul class="govuk-list">
+          {% for b in bundles %}
+            <li class="govuk-!-margin-bottom-6">
+              <h2 class="govuk-heading-m govuk-!-margin-bottom-1">
+                <a class="govuk-link" href="{{ b.url }}">{{ b.name }} — {{ b.date }}</a>
+              </h2>
+              {% if b.description %}
+                <p class="govuk-body govuk-!-margin-bottom-1">{{ b.description }}</p>
+              {% endif %}
+              <p class="govuk-hint govuk-!-margin-bottom-0">
+                {{ b.pageCount }} page{% if b.pageCount != 1 %}s{% endif %} · <code>{{ b.featureFolder }}</code>
+              </p>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="govuk-body">No snapshot bundles found yet. Run <code>npm run snapshot:folder &lt;target-folder&gt;</code> to capture one.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
