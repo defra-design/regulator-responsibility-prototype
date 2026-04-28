@@ -1,12 +1,15 @@
 // Auto-detect page variants in a folder.
 // Given a folder and a base name like "certificates", returns:
-//   iterations — dated snapshots "<base>--YYYY-MM-DD.html"
-//                (static HTML, frozen at capture time — use
-//                scripts/snapshot-page.js to produce these)
+//   iterations — dated snapshots, from two sources merged together:
+//                  • "<base>--YYYY-MM-DD.html" siblings
+//                    (per-page snapshots from scripts/snapshot-page.js)
+//                  • "<folder>/snapshots/<YYYY-MM-DD>/<base>.html"
+//                    (folder snapshots from scripts/snapshot-folder.js)
 //   layouts    — alternative live designs "<base>--<slug>.njk"
 //                (share the layout + includes of the active page)
 
 var fs = require('fs')
+var path = require('path')
 
 function humaniseSlug (slug) {
   return slug.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase() })
@@ -49,6 +52,31 @@ function findVariants (folderAbsPath, baseName) {
       })
     }
   })
+
+  // Folder snapshots — produced by scripts/snapshot-folder.js — live in
+  // <folder>/snapshots/<YYYY-MM-DD>/<basename>.html. Surface them
+  // alongside per-page snapshots so the modal lists every dated capture
+  // of this page in one place.
+  var snapshotsDir = path.join(folderAbsPath, 'snapshots')
+  if (fs.existsSync(snapshotsDir)) {
+    var dateDirs
+    try {
+      dateDirs = fs.readdirSync(snapshotsDir)
+    } catch (e) {
+      dateDirs = []
+    }
+    dateDirs.forEach(function (dateName) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateName)) return
+      var fileAbs = path.join(snapshotsDir, dateName, baseName + '.html')
+      if (!fs.existsSync(fileAbs)) return
+      iterations.push({
+        date: dateName,
+        fileName: 'snapshots/' + dateName + '/' + baseName + '.html',
+        variantSlug: 'snapshots/' + dateName + '/' + baseName,
+        label: dateName + ' (folder snapshot)'
+      })
+    })
+  }
 
   iterations.sort(function (a, b) {
     return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0)

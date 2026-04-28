@@ -111,7 +111,12 @@ v3/certificates-of-compliance/
 
 All registered in `routes/v3/index.js`.
 
-**Design history (frozen snapshots):** Dated iteration snapshots of any v3 page live alongside the live file as static HTML: `{page-name}--YYYY-MM-DD.html`. Capture with `node scripts/snapshot-page.js <url> [date]` (dev server must be running). The "View other versions" modal in the v3 layout auto-detects snapshots and layout variants (`--<slug>.njk`) sitting next to a live page. See `app/utils/find-variants.js` and `CLAUDE-REFERENCE.md` for the full convention.
+**Design history (frozen snapshots):** Two complementary capture modes:
+
+- **Per-page snapshot** — `node scripts/snapshot-page.js <url> [date]` writes a single `{page-name}--YYYY-MM-DD.html` next to the live file. Use for small evidence captures of one page.
+- **Folder snapshot (preferred for stakeholder demos)** — `npm run snapshot:folder <target-folder>` reads `<target-folder>/.snapshot.json` and writes a self-contained dated bundle to `<target-folder>/snapshots/<date>/` with internal links rewritten, forms rewired GET-style, and a yellow "Snapshot" banner injected. The bundle includes an auto-generated `index.html` listing entry pages — that URL is the stakeholder demo. See `app/views/v3/certificates-of-compliance/mvp/.snapshot.json` for the manifest format.
+
+Both modes feed the same "View other versions" modal in the v3 layout via `app/utils/find-variants.js`, which lists per-page `--YYYY-MM-DD.html` siblings AND `snapshots/<date>/<basename>.html` folder-snapshot siblings together under "Page iterations".
 
 **Static demo folders — HARD RULE:** When building or updating a dated demo folder (e.g. `mvp/demo-YYYY-MM-DD/`), the demo represents the design as it stood on that date. Therefore:
 
@@ -373,7 +378,7 @@ The script auto-generates `app/views/{version}/VERSION.md`.
 
 ### Maintaining version documentation
 - **After adding significant features** to a version, update `app/views/{version}/VERSION.md` (key pages, route files, data deps, folder structure)
-- **Before redesigning a page**, capture a frozen snapshot of the current version so the design-history record survives: `node scripts/snapshot-page.js <page-url>` (dev server running). That writes `<page>--YYYY-MM-DD.html` next to the live file, auto-listed by the "View other versions" modal.
+- **Before redesigning**, capture the current state. For one page: `node scripts/snapshot-page.js <page-url>`. For a whole folder (preferred — captures the journey, not just a page): `npm run snapshot:folder <target-folder>`. Both auto-list in the "View other versions" modal.
 - VERSION.md is technical reference only (folder structure, routes, data deps) — design history now lives on each page via the variants modal
 
 ### Sharing design changes
@@ -439,7 +444,7 @@ After completing work, proactively run the appropriate quality agent:
 - **qa-reviewer** — after completing feature implementations (sonnet, sequential)
 - **doc-reviewer** — after QA passes (sonnet, sequential)
 
-**Design history snapshots:** Before replacing a page's design, freeze the current version with `node scripts/snapshot-page.js <page-url> [date]` (dev server must be running). That writes a static `<page>--YYYY-MM-DD.html` next to the live file, which the "View other versions" modal auto-detects and lists under "Page iterations".
+**Design history snapshots:** Before replacing a design, freeze the current version. Per-page: `node scripts/snapshot-page.js <page-url> [date]` writes `<page>--YYYY-MM-DD.html` next to the live file. Folder-wide (preferred for journeys/stakeholder demos): `npm run snapshot:folder <target-folder>` reads `.snapshot.json` and writes a self-contained `<target-folder>/snapshots/<date>/` bundle. Both surface in the "View other versions" modal under "Page iterations".
 
 **Pipeline order:** requirements (REQUIREMENTS.md with IDs) → parallel implementation agents → qa-reviewer → doc-reviewer → snapshot (before next redesign). See `CLAUDE-REFERENCE.md` for the full pipeline description.
 
