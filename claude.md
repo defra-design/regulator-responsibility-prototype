@@ -113,6 +113,13 @@ All registered in `routes/v3/index.js`.
 
 **Design history (frozen snapshots):** Dated iteration snapshots of any v3 page live alongside the live file as static HTML: `{page-name}--YYYY-MM-DD.html`. Capture with `node scripts/snapshot-page.js <url> [date]` (dev server must be running). The "View other versions" modal in the v3 layout auto-detects snapshots and layout variants (`--<slug>.njk`) sitting next to a live page. See `app/utils/find-variants.js` and `CLAUDE-REFERENCE.md` for the full convention.
 
+**Static demo folders — HARD RULE:** When building or updating a dated demo folder (e.g. `mvp/demo-YYYY-MM-DD/`), the demo represents the design as it stood on that date. Therefore:
+
+1. **Only use information from dated snapshot files** with the matching suffix (e.g. `cancel-certificate-check--2026-04-23.html`). Treat the snapshot as the source of truth for content, copy, layout, components, table columns, and data.
+2. **Never copy from the live `.njk` file or the most recent design** unless the user explicitly asks. The live file has moved on — pulling from it contaminates the demo with post-snapshot changes.
+3. If a page needed for the demo has no dated snapshot, stop and ask the user before falling back to the live file or another date.
+4. When updating an existing demo file, diff against the dated snapshot — not the live file — to confirm the change belongs in that frozen design.
+
 **Key principles:**
 - **mvp stays clean** — never modify mvp files to add feature-specific explorations
 - **Self-contained features** — each folder can be demoed independently
@@ -316,7 +323,7 @@ Any tabbed page that may be snapshotted (`scripts/snapshot-page.js`) **must rend
 
 **Why:** snapshots are static HTML. If the template only renders the active panel, every other tab's content is lost from the snapshot forever — clicking a tab in a snapshot does nothing because the panel does not exist.
 
-**Reference implementation:** `app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs--simplified.njk` (paired with `getSimplifiedTabsData()` in `app/routes/v3/mvp-coc.js`).
+**Reference implementation:** `app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs.njk` (paired with `getSimplifiedTabsData()` in `app/routes/v3/mvp-coc.js`).
 
 `scripts/snapshot-page.js` enforces this rule — it aborts if it detects a `<div class="govuk-tabs">` block with only one `govuk-tabs__panel` child. Fix the include before snapshotting.
 

@@ -24,4 +24,5 @@ Shared includes in `includes/` are used by other feature folders:
 - `detail-materials.njk` — material obligations table
 - `detail-submission-history.njk` — submission history timeline
 - `email-preview.njk` — reusable email preview component
-- `submissions-tabs.njk` — main tabbed submissions table
+- `submissions-tabs.njk` — main tabbed submissions table (4-tab Pending/Accepted/Cancelled/Not submitted)
+- `submissions-tabs--archive.njk` — earlier 5-tab variant kept for reference

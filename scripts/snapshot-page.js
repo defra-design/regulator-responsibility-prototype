@@ -38,7 +38,7 @@
  *   script aborts if it detects fewer panels than tab links — fix the
  *   include first, then re-run. See "Tabbed list pages — snapshot rule"
  *   in CLAUDE.md and the reference implementation at
- *   app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs--simplified.njk.
+ *   app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs.njk.
  */
 
 const fs = require('fs')
@@ -111,7 +111,7 @@ http.get(url, function (res) {
       console.error('    then re-run.')
       console.error('')
       console.error('    Reference implementation:')
-      console.error('      app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs--simplified.njk')
+      console.error('      app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs.njk')
       console.error('')
       process.exit(1)
     }
