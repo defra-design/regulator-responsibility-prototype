@@ -1,0 +1,30 @@
+{
+  "name": "v3-historical-certificates",
+  "description": "Folder snapshot manifest for the v3 Historical Certificates exploration. Captures the multi-year compliance history journey: search → organisation view → historical certificate detail. Read by scripts/snapshot-folder.js.",
+  "pages": [
+    { "url": "/v3/certificates-of-compliance/historical-certificates/regulator-index--historical", "saveAs": "regulator-index--historical.html" },
+    { "url": "/v3/certificates-of-compliance/historical-certificates/scenario", "saveAs": "scenario.html" },
+    { "url": "/v3/certificates-of-compliance/historical-certificates/search-results?search=foods", "saveAs": "search-results.html" },
+    { "url": "/v3/certificates-of-compliance/historical-certificates/organisation-view?orgId=100455", "saveAs": "organisation-view-ornua.html" },
+    { "url": "/v3/certificates-of-compliance/historical-certificates/organisation-view?orgId=100061", "saveAs": "organisation-view-zeina.html" },
+    { "url": "/v3/certificates-of-compliance/historical-certificates/certificate-details?orgId=100455", "saveAs": "certificate-details-ornua.html" },
+    { "url": "/v3/certificates-of-compliance/historical-certificates/certificate-details?orgId=100061", "saveAs": "certificate-details-zeina.html" }
+  ],
+  "pathFallbacks": [
+    { "matchPath": "/v3/certificates-of-compliance/historical-certificates/search-results", "saveAs": "search-results.html" },
+    { "matchPath": "/v3/certificates-of-compliance/historical-certificates/organisation-view", "saveAs": "organisation-view-ornua.html" },
+    { "matchPath": "/v3/certificates-of-compliance/historical-certificates/certificate-details", "saveAs": "certificate-details-ornua.html" }
+  ],
+  "deadHrefs": [
+    "/v3/regulator-index",
+    "/v3/certificates-of-compliance/historical-certificates/regulator-index"
+  ],
+  "entryPages": [
+    { "saveAs": "regulator-index--historical.html", "label": "Regulator home with certificate search" },
+    { "saveAs": "scenario.html", "label": "Scenario panel — about this journey" },
+    { "saveAs": "search-results.html", "label": "Search results for \"foods\"" },
+    { "saveAs": "organisation-view-ornua.html", "label": "Compliance history — Ornua Foods" },
+    { "saveAs": "organisation-view-zeina.html", "label": "Compliance history — ZEINA FOODS" },
+    { "saveAs": "certificate-details-ornua.html", "label": "Historical certificate detail — Ornua Foods" }
+  ]
+}
