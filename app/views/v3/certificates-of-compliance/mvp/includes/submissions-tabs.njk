@@ -47,8 +47,8 @@
           <tr class="govuk-table__row">
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col">Organisation name</th>
             <th class="govuk-table__header" scope="col">Organisation ID</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Obligation</th>
-            <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if id == 'not-submitted' else 'none' }}">Obligation amount</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Obligation status</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Percentage met</th>
             {% if includeDateColumn %}
               <th class="govuk-table__header" scope="col" aria-sort="{{ 'descending' if id == 'pending' or id == 'accepted' else 'none' }}" data-type="date">Date submitted</th>
             {% endif %}
