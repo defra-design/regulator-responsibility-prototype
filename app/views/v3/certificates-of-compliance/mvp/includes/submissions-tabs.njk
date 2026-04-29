@@ -12,17 +12,31 @@
 
    Expects:
      activeTab           'pending' | 'accepted' | 'cancelled' | 'not-submitted'
-     pendingTab          { data, count }
-     acceptedTab         { data, count }
-     cancelledTab        { data, count }
-     notSubmittedTab     { data, count }
+     pendingTab          { data, count, pageNumber, totalPages, sortKey, sortDir }
+     acceptedTab         { data, count, pageNumber, totalPages, sortKey, sortDir }
+     cancelledTab        { data, count, pageNumber, totalPages, sortKey, sortDir }
+     notSubmittedTab     { data, count, pageNumber, totalPages, sortKey, sortDir }
      pendingCount, acceptedCount, cancelledCount,
      notSubmittedCount   (totals)
-     searchTerm, version
+     producerType, searchTerm, version
    ============================================================ #}
 
+{# ----- Macro: clickable sort header. Server-side sort: link toggles dir
+     for the active sort column, or sets a new column. Always resets page=1
+     so the user lands at the top of the re-sorted dataset. ----- #}
+{% macro sortHeader (label, columnKey, tab, baseUrl, extraClasses) %}
+  {% set isActive = (tab.sortKey == columnKey) %}
+  {% set nextDir = 'asc' if (isActive and tab.sortDir == 'desc') else 'desc' %}
+  {% set ariaSort = 'none' %}
+  {% if isActive %}{% set ariaSort = 'ascending' if tab.sortDir == 'asc' else 'descending' %}{% endif %}
+  <th class="govuk-table__header {{ extraClasses or '' }}" scope="col" aria-sort="{{ ariaSort }}">
+    <a href="{{ baseUrl }}&sort={{ columnKey }}&dir={{ nextDir }}&page=1" class="govuk-link govuk-link--no-visited-state">{{ label }}{% if isActive %} <span aria-hidden="true">{% if tab.sortDir == 'asc' %}&#9650;{% else %}&#9660;{% endif %}</span>{% endif %}</a>
+  </th>
+{% endmacro %}
+
 {# ----- Macro: render one tab panel ----- #}
-{% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, includeDateColumn, version, searchTerm) %}
+{% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, includeDateColumn, version, searchTerm, producerType) %}
+  {% set baseUrl = '?producer-type=' + producerType + '&mvp-coc-tab=' + id + ('&mvp-coc-search=' + searchTerm if searchTerm else '') %}
   <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
     <p class="govuk-body-l govuk-!-margin-bottom-4">
       <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
@@ -39,19 +53,19 @@
         href: "/" + version + "/certificates-of-compliance/mvp/export-list?tab=" + id + ("&search=" + searchTerm if searchTerm)
       }) }}
 
-      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table">
+      <table class="govuk-table v3-compact-table">
         <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
-            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col">Organisation name</th>
+            {{ sortHeader('Organisation name', 'name', tab, baseUrl, 'govuk-!-width-one-quarter') }}
             <th class="govuk-table__header" scope="col">Organisation ID</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Obligation status</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Percentage met</th>
+            {{ sortHeader('Obligation status', 'status', tab, baseUrl) }}
+            {{ sortHeader('Percentage met', 'percent', tab, baseUrl) }}
             {% if includeDateColumn %}
-              <th class="govuk-table__header" scope="col" aria-sort="{{ 'descending' if id == 'pending' or id == 'accepted' else 'none' }}" data-type="date">Date submitted</th>
+              {{ sortHeader('Date submitted', 'date', tab, baseUrl) }}
             {% endif %}
             {% if id == 'cancelled' %}
-              <th class="govuk-table__header" scope="col" aria-sort="descending">Re-submission status</th>
+              {{ sortHeader('Re-submission status', 'resubmission', tab, baseUrl) }}
             {% endif %}
           </tr>
         </thead>
@@ -104,6 +118,25 @@
         </tbody>
       </table>
 
+      {# Pagination — only meaningful for the active tab. Inactive tabs always
+         show page 1 so a snapshot captures sensible content for every panel. #}
+      {% if id == activeTab and tab.totalPages > 1 %}
+        {% set pageBase = baseUrl + '&sort=' + tab.sortKey + '&dir=' + tab.sortDir %}
+        {% set paginationItems = [] %}
+        {% for i in range(1, tab.totalPages + 1) %}
+          {% set paginationItems = (paginationItems.push({
+            number: i,
+            href: pageBase + '&page=' + i,
+            current: true if i == tab.pageNumber
+          }), paginationItems) %}
+        {% endfor %}
+        {{ govukPagination({
+          previous: { href: pageBase + '&page=' + (tab.pageNumber - 1) } if tab.pageNumber > 1,
+          next: { href: pageBase + '&page=' + (tab.pageNumber + 1) } if tab.pageNumber < tab.totalPages,
+          items: paginationItems
+        }) }}
+      {% endif %}
+
     {% else %}
       <p class="govuk-body">{{ emptyText }}</p>
     {% endif %}
@@ -143,13 +176,13 @@
        'pending submission{n_s}' | replace("{n_s}", "s" if pendingTab.count != 1 else ""),
        'Pending submissions',
        'No pending',
-       true, version, searchTerm) }}
+       true, version, searchTerm, producerType) }}
 
   {{ renderTabPanel('accepted', acceptedTab,
        'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
        'Accepted submissions',
        'No accepted',
-       true, version, searchTerm) }}
+       true, version, searchTerm, producerType) }}
 
 
   {# TEMP: Cancelled panel hidden for stakeholder demo — restore after demo #}
@@ -157,12 +190,12 @@
        'cancelled submission{n_s}' | replace("{n_s}", "s" if cancelledTab.count != 1 else ""),
        'Cancelled submissions',
        'No cancelled submissions.',
-       true, version, searchTerm) }} #}
+       true, version, searchTerm, producerType) }} #}
 
   {{ renderTabPanel('not-submitted', notSubmittedTab,
        'not submitted' | replace("{n_s}", "s" if notSubmittedTab.count != 1 else ""),
        'Not submitted',
        'All submitted',
-       false, version, searchTerm) }}
+       false, version, searchTerm, producerType) }}
 
 </div>
