@@ -91,25 +91,9 @@ function countHtmlPages (bundleAbs) {
   }
 }
 
-// Hand-curated bundles that don't follow the snapshots/<date>/index.html
-// convention (e.g. older demo-YYYY-MM-DD/ folders authored before
-// scripts/snapshot-folder.js existed). Entry URL points at whichever
-// file works as the journey starting point.
-const MANUAL_BUNDLES = [
-  {
-    name: 'v3-mvp-coc (demo)',
-    description: 'Earlier hand-built stakeholder demo of the v3 Certificates of Compliance MVP. Pre-dates the snapshot-folder script.',
-    date: '2026-04-23',
-    url: '/v3/certificates-of-compliance/mvp/demo-2026-04-23/certificates',
-    pageCount: 14,
-    featureFolder: 'v3/certificates-of-compliance/mvp/demo-2026-04-23'
-  }
-]
-
 function findSnapshotBundles () {
   const results = []
   walkForSnapshots(VIEWS_DIR, results)
-  results.push(...MANUAL_BUNDLES)
 
   results.sort((a, b) => {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1
