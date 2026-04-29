@@ -389,6 +389,11 @@ function registerMvpCocRoutes (router) {
       return Object.assign({}, cert, {
         resubmissionStatus: synthesizeResubmissionStatus(cert.orgId)
       })
+    }).filter(function (cert) {
+      return cert.resubmissionStatus !== 'accepted'
+    }).sort(function (a, b) {
+      var priority = { 'pending': 1, 'accepted': 2 }
+      return (priority[b.resubmissionStatus] || 3) - (priority[a.resubmissionStatus] || 3)
     })
 
     var activeTab = req.query['mvp-coc-tab'] || req.session.data[SESSION_KEYS.TAB] || 'pending'
@@ -1151,6 +1156,20 @@ function registerMvpCocRoutes (router) {
         cert.reviewedBy = null
         cert.reviewDate = null
         cert.actionTime = null
+        // Re-submission shows the producer's new claim: obligation met at 100%.
+        // Mirror this consistently across the overall status and per-material
+        // breakdown (CLAUDE.md domain rule: 'met' overall implies every material met).
+        cert.obligationStatus = 'met'
+        cert.obligationPercent = 100
+        cert.breakdown = (cert.breakdown || []).map(function (m) {
+          return Object.assign({}, m, {
+            acquiredTonnes: m.obligationTonnes,
+            awaitingTonnes: 0,
+            shortfall: 0,
+            surplus: 0,
+            status: 'met'
+          })
+        })
       } else {
         cert.reviewedBy = cert.reviewedBy || 'Sam Patel'
         cert.reviewDate = cert.reviewDate || cert.submissionDate
