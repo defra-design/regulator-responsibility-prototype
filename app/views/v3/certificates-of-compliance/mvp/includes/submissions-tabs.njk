@@ -139,28 +139,28 @@
   </ul>
 
   {{ renderTabPanel('pending', pendingTab,
-       'submission{n_s} to review' | replace("{n_s}", "s" if pendingTab.count != 1 else ""),
+       'pending submission{n_s}' | replace("{n_s}", "s" if pendingTab.count != 1 else ""),
        'Pending submissions',
-       'No submissions to review.',
+       'No pending',
        true, version, searchTerm) }}
 
   {{ renderTabPanel('accepted', acceptedTab,
-       'submission{n_s} accepted' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
+       'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
        'Accepted submissions',
-       'No accepted submissions.',
+       'No accepted',
        true, version, searchTerm) }}
 
-  
+
   {{ renderTabPanel('cancelled', cancelledTab,
-       'submission{n_s} cancelled' | replace("{n_s}", "s" if cancelledTab.count != 1 else ""),
+       'cancelled submission{n_s}' | replace("{n_s}", "s" if cancelledTab.count != 1 else ""),
        'Cancelled submissions',
        'No cancelled submissions.',
        true, version, searchTerm) }}
 
   {{ renderTabPanel('not-submitted', notSubmittedTab,
-       'organisation{n_s} have not yet submitted' | replace("{n_s}", "s" if notSubmittedTab.count != 1 else ""),
-       'Organisations to monitor',
-       'No organisations to monitor.',
+       'not submitted' | replace("{n_s}", "s" if notSubmittedTab.count != 1 else ""),
+       'Not submitted',
+       'All submitted',
        false, version, searchTerm) }}
 
 </div>
