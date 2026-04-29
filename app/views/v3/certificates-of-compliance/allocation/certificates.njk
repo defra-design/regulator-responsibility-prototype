@@ -142,7 +142,7 @@
           {# Tab summary #}
           {% if activeTab == 'submitted' %}
             <p class="govuk-body-l govuk-!-margin-bottom-4">
-              <strong>{{ totalItems }}</strong> submission{{ "s" if totalItems != 1 }} to review
+              <strong>{{ totalItems }}</strong> pending
             </p>
           {% elif activeTab == 'compliant' %}
             <p class="govuk-body-l govuk-!-margin-bottom-4">
@@ -158,7 +158,7 @@
             </p>
           {% elif activeTab == 'not-submitted' %}
             <p class="govuk-body-l govuk-!-margin-bottom-4">
-              <strong>{{ totalItems }}</strong> organisation{{ "s" if totalItems != 1 }} have not yet submitted
+              <strong>{{ totalItems }}</strong> not submitted
             </p>
           {% endif %}
 
