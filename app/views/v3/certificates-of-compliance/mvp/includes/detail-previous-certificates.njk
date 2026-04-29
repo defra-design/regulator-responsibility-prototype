@@ -7,8 +7,9 @@
 
     {% set previousRows = (previousRows.push([
       { text: entry.year },
-      { html: statusTagHtml },
-      { text: entry.submissionDate or "–" }
+      { text: entry.submissionDate or "–" },
+      { html: actionTagHtml },
+      { html: statusTagHtml }
     ]), previousRows) %}
   {% endfor %}
 
@@ -17,8 +18,10 @@
     captionClasses: "govuk-visually-hidden",
     head: [
       { text: "Compliance year" },
-      { text: "Obligation status" },
-      { text: "Submission date" }
+      { text: "Date submitted" },
+      { text: "Submission status" },
+      { text: "Obligation status" }
+
     ],
     rows: previousRows
   }) }}

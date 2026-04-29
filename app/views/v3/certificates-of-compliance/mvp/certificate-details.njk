@@ -31,7 +31,7 @@
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-two-thirds">
             {% set acceptBannerHtml %}
-              <p class="govuk-body govuk-!-margin-bottom-0">The producer will not notified that the {{ docType }} has been accepted.</p>
+              <p class="govuk-body govuk-!-margin-bottom-0">{{ docType }} has been accepted.</p>
             {% endset %}
             {{ govukNotificationBanner({
               html: acceptBannerHtml,
@@ -45,7 +45,7 @@
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-two-thirds">
             {% set cancelBannerHtml %}
-              <p class="govuk-body">The organisation has been notified by email with the reason for cancellation.</p>
+              <p class="govuk-body">An email with the reason for cancellation has been sent to the {{ producerType }}.</p>
             {% endset %}
             {{ govukNotificationBanner({
               html: cancelBannerHtml,
