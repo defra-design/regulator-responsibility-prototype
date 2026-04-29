@@ -91,7 +91,7 @@
             <th class="govuk-table__header" scope="col">Organisation ID</th>
             <th class="govuk-table__header" scope="col">Type</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Obligation</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Obligation amount</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Percentage met</th>
             {% if activeTab != 'not-submitted' %}
               <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date submitted</th>
             {% endif %}
@@ -121,7 +121,7 @@
                 {% endif %}
               </td>
 
-              {# Obligation amount cell — plain percentage #}
+              {# Percentage met cell — plain percentage #}
               <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
 
               {% if activeTab != 'not-submitted' %}
