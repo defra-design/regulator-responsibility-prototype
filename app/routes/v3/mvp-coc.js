@@ -376,7 +376,7 @@ function registerMvpCocRoutes (router) {
              cert.submissionStatus === 'Late' ||
              cert.reviewStatus === 'Cancelled'
     }).sort(function (a, b) {
-      return (b.obligationPercent || 0) - (a.obligationPercent || 0)
+      return (a.obligationPercent || 0) - (b.obligationPercent || 0)
     })
 
     // Cancelled tab — exploration view of cancelled submissions so regulators
