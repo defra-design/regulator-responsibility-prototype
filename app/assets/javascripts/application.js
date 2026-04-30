@@ -179,6 +179,112 @@ window.GOVUKPrototypeKit.documentReady(() => {
     setTimeout(restoreScrollPosition, 50);
   });
 
+  // --------------------------------------------
+  // Paginated Sortable Table
+  // Adds visual pagination on top of MoJ's sortable-table component.
+  //
+  // Why: MoJ sortable-table sorts only the rows in the DOM. Combining it
+  // with server-side pagination (50 rows per page) means sort only sees the
+  // visible page — broken UX. This module keeps all rows in the DOM so MoJ
+  // can sort the entire dataset, then hides rows outside the current page
+  // and renders govuk-pagination controls. After MoJ resorts, a
+  // MutationObserver resets pagination to page 1 so the user lands on the
+  // top of the newly-sorted dataset.
+  //
+  // Opt-in: <table data-module="moj-sortable-table" data-paginate-rows="50">
+  // --------------------------------------------
+  document.querySelectorAll('table[data-paginate-rows]').forEach(function (table) {
+    var pageSize = parseInt(table.getAttribute('data-paginate-rows'), 10) || 50
+    var tbody = table.querySelector('tbody')
+    if (!tbody) return
+
+    var allRows = Array.from(tbody.querySelectorAll('tr'))
+    var currentPage = 1
+
+    var nav = document.createElement('nav')
+    nav.className = 'govuk-pagination'
+    nav.setAttribute('aria-label', 'Results pages')
+    table.insertAdjacentElement('afterend', nav)
+
+    function totalPages () {
+      return Math.max(1, Math.ceil(allRows.length / pageSize))
+    }
+
+    function applyPagination () {
+      var start = (currentPage - 1) * pageSize
+      var end = start + pageSize
+      allRows.forEach(function (row, i) {
+        row.style.display = (i >= start && i < end) ? '' : 'none'
+      })
+      renderControls()
+    }
+
+    function renderControls () {
+      var total = totalPages()
+      if (total <= 1) {
+        nav.innerHTML = ''
+        return
+      }
+      var html = ''
+
+      if (currentPage > 1) {
+        html +=
+          '<div class="govuk-pagination__prev">' +
+          '<a class="govuk-link govuk-pagination__link" href="#" rel="prev" data-page="' + (currentPage - 1) + '">' +
+          '<svg class="govuk-pagination__icon govuk-pagination__icon--prev" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13"><path d="m6.5938-0.0078125-6.7266 6.7266 6.7441 6.4062 1.377-1.449-4.1856-3.9768h12.896v-2h-12.984l4.2931-4.293-1.414-1.414z"></path></svg>' +
+          '<span class="govuk-pagination__link-title">Previous</span></a>' +
+          '</div>'
+      }
+
+      html += '<ul class="govuk-pagination__list">'
+      for (var i = 1; i <= total; i++) {
+        var isCurrent = (i === currentPage)
+        html +=
+          '<li class="govuk-pagination__item' + (isCurrent ? ' govuk-pagination__item--current' : '') + '">' +
+          '<a class="govuk-link govuk-pagination__link" href="#" data-page="' + i + '"' +
+          (isCurrent ? ' aria-current="page"' : '') +
+          ' aria-label="Page ' + i + '">' +
+          i +
+          '</a></li>'
+      }
+      html += '</ul>'
+
+      if (currentPage < total) {
+        html +=
+          '<div class="govuk-pagination__next">' +
+          '<a class="govuk-link govuk-pagination__link" href="#" rel="next" data-page="' + (currentPage + 1) + '">' +
+          '<span class="govuk-pagination__link-title">Next</span>' +
+          '<svg class="govuk-pagination__icon govuk-pagination__icon--next" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13"><path d="m8.107-0.0078125-1.4136 1.414 4.2926 4.293h-12.986v2h12.896l-4.1855 3.9766 1.377 1.4492 6.7441-6.4062-6.7246-6.7266z"></path></svg></a>' +
+          '</div>'
+      }
+
+      nav.innerHTML = html
+    }
+
+    nav.addEventListener('click', function (e) {
+      var link = e.target.closest('a[data-page]')
+      if (!link) return
+      e.preventDefault()
+      var page = parseInt(link.getAttribute('data-page'), 10)
+      if (page && page >= 1 && page <= totalPages()) {
+        currentPage = page
+        applyPagination()
+        table.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    })
+
+    // After MoJ sortable-table reorders rows, refresh our row reference and
+    // reset to page 1 so the user lands at the top of the new sort order.
+    var observer = new MutationObserver(function () {
+      allRows = Array.from(tbody.querySelectorAll('tr'))
+      currentPage = 1
+      applyPagination()
+    })
+    observer.observe(tbody, { childList: true })
+
+    applyPagination()
+  })
+
   // ============================================
   // PAGE-SPECIFIC CODE - Only used on specific pages
   // ============================================

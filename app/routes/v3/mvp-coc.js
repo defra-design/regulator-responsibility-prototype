@@ -361,16 +361,22 @@ function registerMvpCocRoutes (router) {
       return cert.submissionStatus !== 'Not submitted' &&
              cert.submissionStatus !== 'Late' &&
              cert.reviewStatus === 'Pending'
+    }).sort(function (a, b) {
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
     })
 
     var acceptedData = allCerts.filter(function (cert) {
       return cert.reviewStatus === 'Accepted'
+    }).sort(function (a, b) {
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
     })
 
     var notSubmittedData = allCerts.filter(function (cert) {
       return cert.submissionStatus === 'Not submitted' ||
              cert.submissionStatus === 'Late' ||
              cert.reviewStatus === 'Cancelled'
+    }).sort(function (a, b) {
+      return (a.obligationPercent || 0) - (b.obligationPercent || 0)
     })
 
     // Cancelled tab — exploration view of cancelled submissions so regulators
@@ -385,6 +391,9 @@ function registerMvpCocRoutes (router) {
       })
     }).filter(function (cert) {
       return cert.resubmissionStatus !== 'accepted'
+    }).sort(function (a, b) {
+      var priority = { 'pending': 1, 'accepted': 2 }
+      return (priority[b.resubmissionStatus] || 3) - (priority[a.resubmissionStatus] || 3)
     })
 
     var activeTab = req.query['mvp-coc-tab'] || req.session.data[SESSION_KEYS.TAB] || 'pending'
@@ -411,69 +420,18 @@ function registerMvpCocRoutes (router) {
       })
     })
 
-    // Server-side sort + pagination. Sorting is applied to the full tab
-    // dataset BEFORE slicing to a page so column-header sort links operate
-    // across all data, not just the visible page. Inactive tabs always show
-    // page 1 with the per-tab default sort so snapshots capture sensible
-    // content for every panel.
-    var TAB_DEFAULT_SORT = {
-      'pending': { sort: 'date', dir: 'desc' },
-      'accepted': { sort: 'date', dir: 'desc' },
-      'cancelled': { sort: 'resubmission', dir: 'desc' },
-      'not-submitted': { sort: 'percent', dir: 'asc' }
-    }
-    var ALLOWED_SORT_KEYS = { name: 1, status: 1, percent: 1, date: 1, resubmission: 1 }
-    var PER_PAGE = 50
-
-    function buildSortComparator (sortKey, sortDir) {
-      var sign = sortDir === 'asc' ? 1 : -1
-      return function (a, b) {
-        var diff = 0
-        if (sortKey === 'name') {
-          diff = (a.orgName || '').localeCompare(b.orgName || '')
-        } else if (sortKey === 'status') {
-          diff = (a.obligationStatus === 'met' ? 1 : 0) - (b.obligationStatus === 'met' ? 1 : 0)
-        } else if (sortKey === 'percent') {
-          diff = (a.obligationPercent || 0) - (b.obligationPercent || 0)
-        } else if (sortKey === 'date') {
-          diff = new Date(a.submissionDate || 0) - new Date(b.submissionDate || 0)
-        } else if (sortKey === 'resubmission') {
-          var priority = { 'pending': 1, 'accepted': 2 }
-          diff = (priority[a.resubmissionStatus] || 3) - (priority[b.resubmissionStatus] || 3)
-        }
-        return diff * sign
-      }
+    // No server-side pagination — each tab renders its full pre-sorted
+    // dataset so MoJ sortable-table can sort across all rows. Visual
+    // pagination is layered on client-side by the JS pagination module
+    // in application.js (opt-in via data-paginate-rows on the table).
+    function buildTab (data) {
+      return { data: data, count: data.length }
     }
 
-    function buildTab (data, tabId) {
-      var defaults = TAB_DEFAULT_SORT[tabId]
-      var sortKey, sortDir, pageNumber
-      if (tabId === activeTab) {
-        sortKey = ALLOWED_SORT_KEYS[req.query.sort] ? req.query.sort : defaults.sort
-        sortDir = (req.query.dir === 'asc' || req.query.dir === 'desc') ? req.query.dir : defaults.dir
-        pageNumber = Math.max(1, parseInt(req.query.page, 10) || 1)
-      } else {
-        sortKey = defaults.sort
-        sortDir = defaults.dir
-        pageNumber = 1
-      }
-      var sortedData = data.slice().sort(buildSortComparator(sortKey, sortDir))
-      var totalPages = Math.ceil(sortedData.length / PER_PAGE) || 1
-      if (pageNumber > totalPages) pageNumber = totalPages
-      return {
-        data: sortedData.slice((pageNumber - 1) * PER_PAGE, pageNumber * PER_PAGE),
-        count: sortedData.length,
-        pageNumber: pageNumber,
-        totalPages: totalPages,
-        sortKey: sortKey,
-        sortDir: sortDir
-      }
-    }
-
-    var pendingTab = buildTab(pendingData, 'pending')
-    var acceptedTab = buildTab(acceptedData, 'accepted')
-    var cancelledTab = buildTab(cancelledData, 'cancelled')
-    var notSubmittedTab = buildTab(notSubmittedData, 'not-submitted')
+    var pendingTab = buildTab(pendingData)
+    var acceptedTab = buildTab(acceptedData)
+    var cancelledTab = buildTab(cancelledData)
+    var notSubmittedTab = buildTab(notSubmittedData)
 
     return {
       activeTab: activeTab,
