@@ -82,33 +82,6 @@
         }) }}
       {% endif %}
 
-      {# Action buttons — under heading for pending/accepted certs #}
-      {% if not isMonitoring and cert.reviewStatus != 'Cancelled' %}
-        {% if cert.reviewStatus == 'Pending' %}
-          <div class="govuk-button-group govuk-!-margin-bottom-6">
-            {{ govukButton({
-              text: "Accept " + docTypeLower,
-              href: "/" + version + "/certificates-of-compliance/mvp/accept-certificate?orgId=" + cert.orgId
-            }) }}
-            {% if not deadlinePassed %}
-              {{ govukButton({
-                text: "Cancel " + docTypeLower,
-                classes: "govuk-button--secondary",
-                href: "/" + version + "/certificates-of-compliance/mvp/cancel-certificate?orgId=" + cert.orgId
-              }) }}
-            {% endif %}
-          </div>
-        {% elif cert.reviewStatus == 'Accepted' and not deadlinePassed %}
-          <div class="govuk-button-group govuk-!-margin-bottom-6">
-            {{ govukButton({
-              text: "Cancel " + docTypeLower,
-              classes: "govuk-button--secondary",
-              href: "/" + version + "/certificates-of-compliance/mvp/cancel-certificate?orgId=" + cert.orgId
-            }) }}
-          </div>
-        {% endif %}
-      {% endif %}
-
       {# Review status tag — built here for use in merged status list #}
       {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
         {% if cert.reviewStatus == 'Accepted' %}
@@ -230,6 +203,17 @@
       <h2 class="govuk-heading-m">Previous compliance years</h2>
       {% include version + "/certificates-of-compliance/mvp/includes/detail-previous-certificates.njk" %}
 
+      {# Action buttons — at the bottom of the page so regulators read all
+         the information before deciding. The sticky-footer variant
+         (?layout=sticky-footer) keeps the same buttons pinned to the
+         viewport bottom on a light-grey strip so they're always visible. #}
+      {% if not isMonitoring and cert.reviewStatus != 'Cancelled' and (cert.reviewStatus == 'Pending' or (cert.reviewStatus == 'Accepted' and not deadlinePassed)) %}
+        {% if not stickyFooter %}
+          <hr class="govuk-section-break govuk-section-break--l">
+          {% include version + "/certificates-of-compliance/mvp/includes/detail-action-buttons.njk" %}
+        {% endif %}
+      {% endif %}
+
       {# Prototype helper: persistent link to view the email sent to the organisation #}
       {% if cert.reviewStatus == 'Cancelled' %}
         <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
@@ -239,4 +223,16 @@
 
     </div>
   </div>
+
+  {# Sticky-footer variant — pins the action buttons to the viewport
+     bottom on a light-grey strip so regulators always see them while
+     scrolling. Activated when stickyFooter is set by the route. #}
+  {% if stickyFooter and not isMonitoring and cert.reviewStatus != 'Cancelled' and (cert.reviewStatus == 'Pending' or (cert.reviewStatus == 'Accepted' and not deadlinePassed)) %}
+    <div class="v3-sticky-actions" role="region" aria-label="Actions">
+      <div class="govuk-width-container">
+        {% set secondaryClass = "govuk-button--inverse" %}
+        {% include version + "/certificates-of-compliance/mvp/includes/detail-action-buttons.njk" %}
+      </div>
+    </div>
+  {% endif %}
 {% endblock %}

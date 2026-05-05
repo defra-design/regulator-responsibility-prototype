@@ -1196,6 +1196,7 @@ function registerMvpCocRoutes (router) {
       returnTo: req.query.returnTo || null,
       returnSearch: req.query.search || null,
       previousCertificates: buildPreviousCertificates(cert),
+      stickyFooter: req.query.layout === 'sticky-footer',
       version: version
     })
   })

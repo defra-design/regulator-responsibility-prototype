@@ -1272,5 +1272,33 @@
     }
   }
 
+  // Sticky-footer action bar — pins to the viewport bottom on a light-grey
+  // strip with a grey top border. Used by the certificate-details
+  // ?layout=sticky-footer variant so regulators always see Accept/Cancel
+  // while scrolling. Removed from flow (position: fixed) so the inner
+  // content scrolls under it.
+  .v3-sticky-actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: govuk-colour("light-grey");
+    border-top: 1px solid $govuk-border-colour;
+    padding: govuk-spacing(5) 0;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
 
+    .govuk-button-group,
+    .govuk-button {
+      margin-bottom: 0;
+    }
+  }
 }
+
+// Reserve space below the page content so the last section isn't
+// obscured by the fixed action bar. Outside the .v3 wrapper because
+// we're targeting <body>, which sits above .v3.
+body:has(.v3-sticky-actions) {
+  padding-bottom: 140px;
+}
+

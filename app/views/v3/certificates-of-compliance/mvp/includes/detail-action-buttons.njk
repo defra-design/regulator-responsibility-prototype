@@ -1,0 +1,42 @@
+{# ============================================================
+   Detail page action buttons — Accept / Cancel.
+   Shared by certificate-details.njk and the sticky-footer variant.
+
+   Expects:
+     cert            full certificate object
+     version         current version slug (for URLs)
+     docTypeLower    'certificate' or 'statement'
+     isMonitoring    true for not-submitted/late certs (no actions)
+     deadlinePassed  true to hide the Cancel button on accepted certs
+     secondaryClass  optional override for the Cancel button class —
+                     defaults to 'govuk-button--secondary'. The sticky-
+                     footer variant passes 'govuk-button--inverse' (the
+                     GDS on-dark button) for better contrast against the
+                     darker footer background.
+   ============================================================ #}
+{% set secondaryClass = secondaryClass or 'govuk-button--secondary' %}
+{% if not isMonitoring and cert.reviewStatus != 'Cancelled' %}
+  {% if cert.reviewStatus == 'Pending' %}
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Accept " + docTypeLower,
+        href: "/" + version + "/certificates-of-compliance/mvp/accept-certificate?orgId=" + cert.orgId
+      }) }}
+      {% if not deadlinePassed %}
+        {{ govukButton({
+          text: "Cancel " + docTypeLower,
+          classes: secondaryClass,
+          href: "/" + version + "/certificates-of-compliance/mvp/cancel-certificate?orgId=" + cert.orgId
+        }) }}
+      {% endif %}
+    </div>
+  {% elif cert.reviewStatus == 'Accepted' and not deadlinePassed %}
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Cancel " + docTypeLower,
+        classes: secondaryClass,
+        href: "/" + version + "/certificates-of-compliance/mvp/cancel-certificate?orgId=" + cert.orgId
+      }) }}
+    </div>
+  {% endif %}
+{% endif %}
