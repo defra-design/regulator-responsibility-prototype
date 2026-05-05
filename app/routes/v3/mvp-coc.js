@@ -500,7 +500,13 @@ function registerMvpCocRoutes (router) {
 
   // ------------------------------------------
   // HELPER: Build previous 3 compliance years for a cert
-  // Uses a deterministic pattern to guarantee a met/not-met mix per org.
+  // Each year uses one of three states:
+  //   submitted-met       — submitted, obligations met
+  //   submitted-not-met   — submitted, obligations not met
+  //   not-submitted       — no certificate submitted at all
+  // Rule: obligation status can only be 'Met' if submitted AND obligations
+  // met. A year with no submission shows obligation as 'Not met'.
+  // Patterns are seeded from orgId so each org keeps a stable history.
   // ------------------------------------------
   function buildPreviousCertificates (cert) {
     var complianceYear = parseInt(cert.complianceYear, 10) || 2026
@@ -513,25 +519,42 @@ function registerMvpCocRoutes (router) {
       orgHash = orgHash & orgHash
     }
     var patterns = [
-      ['met', 'not-met', 'met'],
-      ['not-met', 'met', 'met'],
-      ['met', 'met', 'not-met'],
-      ['not-met', 'met', 'not-met']
+      ['submitted-met',     'submitted-met',     'submitted-met'],
+      ['submitted-not-met', 'submitted-met',     'submitted-met'],
+      ['submitted-met',     'submitted-met',     'submitted-not-met'],
+      ['submitted-met',     'submitted-not-met', 'submitted-met'],
+      ['not-submitted',     'submitted-met',     'submitted-met'],
+      ['submitted-met',     'not-submitted',     'submitted-met'],
+      ['submitted-met',     'submitted-not-met', 'not-submitted'],
+      ['submitted-not-met', 'submitted-not-met', 'submitted-met']
     ]
     var pattern = patterns[Math.abs(orgHash) % patterns.length]
 
     for (var offset = 3; offset >= 1; offset--) {
       var year = complianceYear - offset
-      var idx = 3 - offset
-      var isMet = pattern[idx] === 'met'
-      previous.push({
-        year: year,
-        status: isMet ? 'Met' : 'Not met',
-        statusClass: isMet ? 'govuk-tag--green' : 'govuk-tag--red',
-        submissionDate: getHistoricalDate(cert.orgId, year),
-        reference: getHistoricalRef(cert.orgId, year),
-        linkUrl: detailBase + '?orgId=' + encodeURIComponent(cert.orgId) + '&year=' + year
-      })
+      var state = pattern[3 - offset]
+      var entry = { year: year }
+
+      if (state === 'not-submitted') {
+        entry.submissionStatus = 'Not submitted'
+        entry.submissionStatusClass = 'govuk-tag--grey'
+        entry.obligationStatus = 'Not met'
+        entry.obligationStatusClass = 'govuk-tag--red'
+        entry.submissionDate = null
+        entry.reference = '–'
+        entry.linkUrl = null
+      } else {
+        var isMet = state === 'submitted-met'
+        entry.submissionStatus = 'Submitted'
+        entry.submissionStatusClass = 'govuk-tag--blue'
+        entry.obligationStatus = isMet ? 'Met' : 'Not met'
+        entry.obligationStatusClass = isMet ? 'govuk-tag--green' : 'govuk-tag--red'
+        entry.submissionDate = getHistoricalDate(cert.orgId, year)
+        entry.reference = getHistoricalRef(cert.orgId, year)
+        entry.linkUrl = detailBase + '?orgId=' + encodeURIComponent(cert.orgId) + '&year=' + year
+      }
+
+      previous.push(entry)
     }
     return previous
   }
