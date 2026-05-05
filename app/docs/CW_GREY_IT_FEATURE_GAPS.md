@@ -16,7 +16,6 @@ The Environment Agency (EA) and Northern Ireland Environment Agency (NIEA) both 
 | Compliance depth | Multi-team investigations combining RAG scores, audit findings, packaging data cross-checks, and RAM | Producer-level profile checks — does not take on wider compliance investigations |
 | Caseworker model | Team-level task queues across specialist teams | Individual caseworkers owning their producers, with personal spreadsheets and views |
 
----
 
 ## 1. Workflow and case management
 
@@ -36,7 +35,6 @@ At NIEA, the pattern is different. Caseworkers have "their own" producers and ma
 
 **Data groups used:** Tasks, Case activity and decisions, Audit trail
 
----
 
 ## 2. Dashboard and management reporting
 
@@ -54,7 +52,6 @@ There are two distinct dashboard needs: operational dashboards (workload, SLA, t
 
 **Data groups used:** Compliance status across all organisations, Submission monitoring, Workload and capacity, Data quality flag trends, Compliance scheme performance, PRN/PERN obligation progress (aggregate), Trend and forecast
 
----
 
 ## 3. Organisation overview page
 
@@ -70,7 +67,6 @@ The Audit team needs to find correct producer contact details across several dif
 
 **Data groups used:** Organisation details, People, Tasks, Registration data submitted, Packaging data submitted, PRN/PERN obligations, Payments and fees, Data quality flags, Submission history, Case activity and decisions, Audit visit records, Audit trail
 
----
 
 ## 4. Historical data retention and comparison
 
@@ -86,7 +82,6 @@ The Data and risk profiling team explicitly reports that the 6-month retention l
 
 **Data groups used:** Submission history, Packaging data submitted, Trend and forecast
 
----
 
 ## 5. Re-submission audit trail
 
@@ -104,7 +99,6 @@ For EA, viewing the version difference is not sufficient on its own. Regulators 
 
 **Data groups used:** Submission history, Audit trail
 
----
 
 ## 6. Payment and finance integration
 
@@ -124,7 +118,6 @@ NIEA has only one compliance scheme based in Northern Ireland, so finance integr
 
 **Data groups used:** Payments and fees, Payments and fees (aggregate)
 
----
 
 ## 7. Companies House and FAME data integration
 
@@ -142,7 +135,6 @@ For the Compliance team, Companies House integration also supports free rider id
 
 **Data groups used:** Organisation details, People, External intelligence and leads
 
----
 
 ## 8. Live data and single source of truth
 
@@ -168,7 +160,6 @@ The solution needs to serve different levels of analytical depth. NIEA needs a r
 
 **Data groups used:** All data groups — this is an infrastructure concern that affects every feature
 
----
 
 ## 9. Compliance investigation tooling
 
@@ -186,7 +177,6 @@ EA's compliance investigations go beyond drop-off and free-rider detection. EA c
 
 **Data groups used:** Registration continuity, External intelligence and leads, Submission monitoring, Data quality flags, Audit visit records, Packaging data submitted
 
----
 
 ## 10. Audit visit management
 
@@ -202,7 +192,6 @@ The Audit team also reports that RPD reports are not sufficient for their data a
 
 **Data groups used:** Audit visit records, Organisation details, Case activity and decisions
 
----
 
 ## 11. Public register and enforcement reporting
 
@@ -216,7 +205,6 @@ The Audit team also reports that RPD reports are not sufficient for their data a
 
 **Data groups used:** Public register, Enforcement escalations
 
----
 
 ## 12. Obligation calculation tool
 
@@ -232,7 +220,6 @@ The Schemes team has a related problem: fee calculations managed in a separate o
 
 **Data groups used:** PRN/PERN obligations, Packaging data submitted, Payments and fees
 
----
 
 ## 13. Scheme member management
 
@@ -250,7 +237,6 @@ NIEA has only one compliance scheme, so this is primarily an EA need.
 
 **Data groups used:** Compliance scheme performance, Payments and fees, Organisation details
 
----
 
 ## Feature coverage by team
 
@@ -265,7 +251,7 @@ NIEA has only one compliance scheme, so this is primarily an EA need.
 | **Civil sanctions** | F3, F4, F5, F8, F9, F11, F12 |
 | **IT cross-team support** | F2, F8 |
 
----
+
 
 ## Feature coverage by data group
 

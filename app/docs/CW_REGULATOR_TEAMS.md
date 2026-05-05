@@ -17,7 +17,6 @@ Documenting the different teams, pain points and needs for Regulators.
 - Currently 40 team members, will be 120 when recruitment finishes
 - Managing 5% of producers
 
----
 
 ## Schemes team
 
@@ -33,7 +32,6 @@ Documenting the different teams, pain points and needs for Regulators.
 - 5 team members
 - Managing 95% of all producers
 
----
 
 ## Enrolments
 
@@ -52,7 +50,6 @@ Documenting the different teams, pain points and needs for Regulators.
 - National team has 6 team members
 - Team is growing
 
----
 
 ## Data and risk profiling
 
@@ -65,7 +62,6 @@ Documenting the different teams, pain points and needs for Regulators.
 - RPD only retains data for 6 months, complicates comparison of data over time
 - RPD reports don't support their needs for cross checks and more complex analysis
 
----
 
 ## Compliance
 
@@ -83,7 +79,6 @@ Documenting the different teams, pain points and needs for Regulators.
 
 - 7 team members, 1 team lead
 
----
 
 ## Audit
 
@@ -98,7 +93,6 @@ Documenting the different teams, pain points and needs for Regulators.
 - On NPWD you could upload audit reports for each producer, not on RPD
 - Finding correct producer contact details. Dealing with several different address types
 
----
 
 ## Civil sanctions
 
@@ -115,7 +109,6 @@ Documenting the different teams, pain points and needs for Regulators.
 
 - 6 team members
 
----
 
 ## IT — cross team support
 
