@@ -4,16 +4,12 @@
   {% for entry in previousCertificates %}
     {% set submissionTagHtml %}{{ govukTag({ text: entry.submissionStatus, classes: entry.submissionStatusClass }) }}{% endset %}
     {% set obligationTagHtml %}{{ govukTag({ text: entry.obligationStatus, classes: entry.obligationStatusClass }) }}{% endset %}
-    {% set yearHtml %}
-      {% if entry.linkUrl %}
-        <a href="{{ entry.linkUrl }}" class="govuk-link govuk-link--no-visited-state">{{ entry.year }}<span class="govuk-visually-hidden"> — view certificate</span></a>
-      {% else %}
-        {{ entry.year }}
-      {% endif %}
-    {% endset %}
 
+    {# Year is plain text for now. The route still populates entry.linkUrl
+       so we can re-enable a link to the historical certificate later by
+       wrapping {{ entry.year }} in an anchor again. #}
     {% set previousRows = (previousRows.push([
-      { html: yearHtml },
+      { text: entry.year },
       { text: entry.submissionDate or "–" },
       { html: submissionTagHtml },
       { html: obligationTagHtml }
