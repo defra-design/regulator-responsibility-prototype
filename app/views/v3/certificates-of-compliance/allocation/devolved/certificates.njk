@@ -6,7 +6,7 @@
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: "Back to prototype index",
+    text: "Back",
     href: "/"
   }) }}
 {% endblock %}
@@ -26,14 +26,9 @@
       }) }}
     {% endif %}
 
-    <p class="govuk-body">
-      Showing producers in <strong>{{ region }}</strong>. Each producer has a regional point of contact —
-      there's no team-lead distribution, you pick up cases yourself.
-    </p>
-
     {# ── View toggle ───────────────────────────────── #}
     {% set basePath = "/" + version + "/certificates-of-compliance/allocation/devolved/certificates" %}
-    {% set allLabel = "All " + region + " submissions" %}
+    {% set allLabel = "All " + " submissions" %}
     {% include "v3/certificates-of-compliance/allocation/includes/view-toggle.njk" %}
 
     {% if activeView == 'mine' %}
