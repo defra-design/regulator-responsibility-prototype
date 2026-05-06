@@ -322,6 +322,14 @@ router.get('/page-name', function(req, res) {
 - Always include "Select all that apply" hint text on checkboxes
 - Error handling: use `govukErrorSummary` at page top + inline `errorMessage` on each field
 
+### Page sub-captions (`govuk-caption-l`) — don't reference the regulator persona
+
+The sub-caption above an H1 should describe the **subject** of the page (e.g. "Compliance year 2026", "Certificate of compliance 2026"), not the regulator type or role viewing it. Don't put strings like "Environment Agency · Team lead view", "Caseworker view", or "Devolved nations regulator · Wales" in the sub-caption — they're noise once a user is inside a journey, and they drift from the matching mvp page.
+
+The one exception is a **persona-picker / regulator-index** page whose entire job is to disambiguate regulator type. There, the caption can name the persona model.
+
+When mirroring a page from the mvp folder, copy the caption verbatim. If you find yourself wanting to add persona context to a caption, that's a smell — it usually means the page heading or the persona link wording isn't doing enough work.
+
 ### Tabbed list pages — snapshot rule
 
 Any tabbed page that may be snapshotted (`scripts/snapshot-page.js`) **must render every tab panel into the DOM**, with `govuk-tabs__panel--hidden` on the inactive ones. The route helper passes data for all tabs; the template renders all panels; GOV.UK Tabs JS handles toggling.
