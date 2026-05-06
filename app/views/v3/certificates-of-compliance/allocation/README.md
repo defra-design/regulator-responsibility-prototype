@@ -2,7 +2,10 @@
 
 **Status:** Active
 
-**Entry point:** `/v3/certificates-of-compliance/allocation/regulator-index`
+**Entry points:** the three persona links live in the iteration-2 card on the master prototype index (`/`):
+- `/v3/certificates-of-compliance/allocation/ea-team-lead/certificates`
+- `/v3/certificates-of-compliance/allocation/ea-caseworker/certificates`
+- `/v3/certificates-of-compliance/allocation/devolved/certificates`
 
 **Route file:** `app/routes/v3/allocation.js`
 
@@ -18,7 +21,7 @@ How allocation works differs between regulator types and roles. Iteration 2 puts
 
 ## Persona switching
 
-Personas are picked on the regulator-index milestone cards. Each card POSTs to `/set-persona` which writes the persona's `currentUser` into session and redirects into the journey. Session-only flag — no RBAC plumbing.
+Each journey route auto-applies its persona on entry — the first GET in any journey sets `currentUser` to the matching persona if it isn't already. So clicking any persona link from the master index lands the user in the right context. Session-only flag — no RBAC plumbing.
 
 | Persona | `currentUser.id` | Name |
 |---------|------------------|------|
@@ -30,7 +33,6 @@ Personas are picked on the regulator-index milestone cards. Each card POSTs to `
 
 ```
 allocation/
-├── regulator-index.njk           Landing with three persona cards
 ├── ea-team-lead/                 List + details + stats + distribute/assign entries
 ├── ea-caseworker/                List + details + assign-to-me / unassign actions
 ├── devolved/                     Region-filtered list + details + assign-to-me action

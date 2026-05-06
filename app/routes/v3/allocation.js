@@ -267,7 +267,7 @@ function filterToRegion (certs, region) {
 }
 
 // ============================================
-// PERSONAS — three regulator personas the iter2 regulator-index switches between
+// PERSONAS — three regulator personas the iter2 journeys auto-apply on entry
 // ============================================
 
 var PERSONAS = {
@@ -279,8 +279,7 @@ var PERSONAS = {
       team: 'compliance-schemes',
       teamLabel: 'Environment Agency',
       roleLabel: 'Team Lead'
-    },
-    landing: '/certificates-of-compliance/allocation/ea-team-lead/certificates'
+    }
   },
   'ea-caseworker': {
     currentUser: {
@@ -290,8 +289,7 @@ var PERSONAS = {
       team: 'compliance-schemes',
       teamLabel: 'Environment Agency',
       roleLabel: 'Caseworker'
-    },
-    landing: '/certificates-of-compliance/allocation/ea-caseworker/certificates'
+    }
   },
   'devolved': {
     currentUser: {
@@ -302,8 +300,19 @@ var PERSONAS = {
       teamLabel: 'Devolved nations regulator',
       roleLabel: 'Caseworker',
       region: 'Wales'
-    },
-    landing: '/certificates-of-compliance/allocation/devolved/certificates'
+    }
+  }
+}
+
+// Set currentUser to a journey's persona if it isn't already set to that persona.
+// Called at the start of each journey GET so any direct link (from the master
+// index, a bookmark, or a snapshot) lands the user in the right persona context.
+function applyPersonaForJourney (req, key) {
+  var persona = PERSONAS[key]
+  if (!persona) return
+  var current = req.session.data['currentUser']
+  if (!current || current.id !== persona.currentUser.id) {
+    req.session.data['currentUser'] = persona.currentUser
   }
 }
 
@@ -313,19 +322,6 @@ var PERSONAS = {
 
 function registerM3AllocationRoutes (router) {
 
-  // ------------------------------------------
-  // POST /allocation/set-persona — switch persona from regulator-index cards
-  // ------------------------------------------
-  router.post('/certificates-of-compliance/allocation/set-persona', function (req, res) {
-    var key = req.body.persona
-    var persona = PERSONAS[key]
-    if (!persona) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/regulator-index')
-    }
-    req.session.data['currentUser'] = persona.currentUser
-    res.redirect('/' + version + persona.landing)
-  })
-
   // ============================================
   // EA TEAM LEAD JOURNEY
   // ============================================
@@ -334,6 +330,7 @@ function registerM3AllocationRoutes (router) {
   // GET /allocation/ea-team-lead/certificates
   // ------------------------------------------
   router.get('/certificates-of-compliance/allocation/ea-team-lead/certificates', function (req, res) {
+    applyPersonaForJourney(req, 'ea-team-lead')
     var currentUser = req.session.data['currentUser'] || {}
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -364,6 +361,7 @@ function registerM3AllocationRoutes (router) {
   // GET /allocation/ea-team-lead/certificate-details
   // ------------------------------------------
   router.get('/certificates-of-compliance/allocation/ea-team-lead/certificate-details', function (req, res) {
+    applyPersonaForJourney(req, 'ea-team-lead')
     var orgId = req.query.orgId
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -393,6 +391,7 @@ function registerM3AllocationRoutes (router) {
   // GET /allocation/ea-caseworker/certificates
   // ------------------------------------------
   router.get('/certificates-of-compliance/allocation/ea-caseworker/certificates', function (req, res) {
+    applyPersonaForJourney(req, 'ea-caseworker')
     var currentUser = req.session.data['currentUser'] || {}
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -423,6 +422,7 @@ function registerM3AllocationRoutes (router) {
   // GET /allocation/ea-caseworker/certificate-details
   // ------------------------------------------
   router.get('/certificates-of-compliance/allocation/ea-caseworker/certificate-details', function (req, res) {
+    applyPersonaForJourney(req, 'ea-caseworker')
     var orgId = req.query.orgId
     var currentUser = req.session.data['currentUser'] || {}
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
@@ -455,7 +455,7 @@ function registerM3AllocationRoutes (router) {
   router.post('/certificates-of-compliance/allocation/ea-caseworker/assign-to-me', function (req, res) {
     var currentUser = req.session.data['currentUser'] || {}
     if (!currentUser.id) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/regulator-index')
+      return res.redirect('/')
     }
 
     var selected = req.body['selected-orgs']
@@ -488,7 +488,7 @@ function registerM3AllocationRoutes (router) {
   router.post('/certificates-of-compliance/allocation/ea-caseworker/unassign', function (req, res) {
     var currentUser = req.session.data['currentUser'] || {}
     if (!currentUser.id) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/regulator-index')
+      return res.redirect('/')
     }
 
     var selected = req.body['selected-orgs']
@@ -523,6 +523,7 @@ function registerM3AllocationRoutes (router) {
   // GET /allocation/devolved/certificates
   // ------------------------------------------
   router.get('/certificates-of-compliance/allocation/devolved/certificates', function (req, res) {
+    applyPersonaForJourney(req, 'devolved')
     var currentUser = req.session.data['currentUser'] || {}
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -560,6 +561,7 @@ function registerM3AllocationRoutes (router) {
   // GET /allocation/devolved/certificate-details
   // ------------------------------------------
   router.get('/certificates-of-compliance/allocation/devolved/certificate-details', function (req, res) {
+    applyPersonaForJourney(req, 'devolved')
     var orgId = req.query.orgId
     var currentUser = req.session.data['currentUser'] || {}
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
@@ -596,7 +598,7 @@ function registerM3AllocationRoutes (router) {
   router.post('/certificates-of-compliance/allocation/devolved/assign-to-me', function (req, res) {
     var currentUser = req.session.data['currentUser'] || {}
     if (!currentUser.id) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/regulator-index')
+      return res.redirect('/')
     }
 
     var selected = req.body['selected-orgs']
