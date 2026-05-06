@@ -1,0 +1,63 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance — {{ region }} — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Switch persona",
+    href: "/" + version + "/certificates-of-compliance/allocation/regulator-index"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <span class="govuk-caption-l">Devolved nations regulator · {{ region }}</span>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Certificates and statements of compliance</h1>
+
+    {# ── Success banner ───────────────────────────── #}
+    {% if successBanner and successBanner.type == 'self-assign' %}
+      {{ govukNotificationBanner({
+        type: "success",
+        text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " assigned to you."
+      }) }}
+    {% endif %}
+
+    <p class="govuk-body">
+      Showing producers in <strong>{{ region }}</strong>. Each producer has a regional point of contact —
+      there's no team-lead distribution, you pick up cases yourself.
+    </p>
+
+    {# ── View toggle ───────────────────────────────── #}
+    {% set basePath = "/" + version + "/certificates-of-compliance/allocation/devolved/certificates" %}
+    {% set allLabel = "All " + region + " submissions" %}
+    {% include "v3/certificates-of-compliance/allocation/includes/view-toggle.njk" %}
+
+    {% if activeView == 'mine' %}
+      <p class="govuk-hint govuk-!-margin-bottom-4">Cases assigned to you in {{ region }}.</p>
+      {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/devolved/certificate-details" %}
+      {% set multiSelect = false %}
+      {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
+    {% else %}
+      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/devolved/assign-to-me" novalidate>
+        <p class="govuk-body govuk-hint govuk-!-margin-bottom-4">
+          Select unallocated cases in {{ region }} to assign them to yourself.
+        </p>
+        {{ govukButton({
+          text: "Assign selected cases to me",
+          classes: "govuk-!-margin-bottom-4"
+        }) }}
+
+        {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/devolved/certificate-details" %}
+        {% set multiSelect = true %}
+        {% set selectableWhen = 'unallocated' %}
+        {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
+      </form>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

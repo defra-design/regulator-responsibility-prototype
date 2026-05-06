@@ -239,6 +239,34 @@ function filterToMine (allCerts, currentUserId) {
 }
 
 // ============================================
+// HELPER: Derive a region from orgId for the devolved-nations journey
+// ============================================
+//
+// The prototype doesn't carry region data on certs, so we derive
+// it deterministically by hashing orgId. Real data would come from
+// the producer's registered nation.
+
+var DEVOLVED_REGIONS = ['Wales', 'Scotland', 'Northern Ireland']
+
+function regionForOrgId (orgId) {
+  var s = String(orgId || '')
+  var sum = 0
+  for (var i = 0; i < s.length; i++) sum += s.charCodeAt(i)
+  return DEVOLVED_REGIONS[sum % DEVOLVED_REGIONS.length]
+}
+
+function tagCertsWithRegion (certs) {
+  return certs.map(function (c) {
+    return Object.assign({}, c, { region: regionForOrgId(c.orgId) })
+  })
+}
+
+function filterToRegion (certs, region) {
+  if (!region) return certs
+  return certs.filter(function (c) { return c.region === region })
+}
+
+// ============================================
 // PERSONAS — three regulator personas the iter2 regulator-index switches between
 // ============================================
 
@@ -485,6 +513,114 @@ function registerM3AllocationRoutes (router) {
       }
     }
     res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificates?view=mine')
+  })
+
+  // ============================================
+  // DEVOLVED NATIONS JOURNEY
+  // ============================================
+
+  // ------------------------------------------
+  // GET /allocation/devolved/certificates
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/devolved/certificates', function (req, res) {
+    var currentUser = req.session.data['currentUser'] || {}
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getTeamMembers().concat(
+      teamConfig.teams['devolved-nations'].members.caseworker
+    ))
+    allCerts = tagCertsWithRegion(allCerts)
+
+    // Devolved persona only sees cases in their region.
+    var regionCerts = filterToRegion(allCerts, currentUser.region)
+
+    var activeView = req.query.view === 'mine' ? 'mine' : 'all'
+    var visibleCerts = activeView === 'mine'
+      ? filterToMine(regionCerts, currentUser.id)
+      : regionCerts
+
+    var data = buildListPageData(visibleCerts, currentUser.id)
+    data.allCount = regionCerts.length
+    data.mineCount = filterToMine(regionCerts, currentUser.id).length
+
+    var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+
+    res.render(version + '/certificates-of-compliance/allocation/devolved/certificates', Object.assign(data, {
+      activeView: activeView,
+      activeTab: req.query.tab || 'pending',
+      currentUserId: currentUser.id,
+      region: currentUser.region,
+      successBanner: successBanner,
+      version: version
+    }))
+  })
+
+  // ------------------------------------------
+  // GET /allocation/devolved/certificate-details
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/devolved/certificate-details', function (req, res) {
+    var orgId = req.query.orgId
+    var currentUser = req.session.data['currentUser'] || {}
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getTeamMembers().concat(
+      teamConfig.teams['devolved-nations'].members.caseworker
+    ))
+    allCerts = tagCertsWithRegion(allCerts)
+
+    var cert = allCerts.find(function (c) { return c.orgId === orgId })
+    if (!cert) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/devolved/certificates')
+    }
+
+    var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+    var isMine = cert.allocatedTo === currentUser.id
+    var isUnallocated = !cert.allocatedTo
+
+    res.render(version + '/certificates-of-compliance/allocation/devolved/certificate-details', {
+      cert: cert,
+      obligationStatus: cert.obligationStatus,
+      breakdown: cert.breakdown,
+      isMonitoring: isMonitoring,
+      isMine: isMine,
+      isUnallocated: isUnallocated,
+      region: currentUser.region,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // POST /allocation/devolved/assign-to-me
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/devolved/assign-to-me', function (req, res) {
+    var currentUser = req.session.data['currentUser'] || {}
+    if (!currentUser.id) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/regulator-index')
+    }
+
+    var selected = req.body['selected-orgs']
+    if (!selected) selected = []
+    if (!Array.isArray(selected)) selected = [selected]
+
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var assigned = 0
+    selected.forEach(function (orgId) {
+      // Only allow self-assigning unallocated cases inside the current user's region.
+      if (!allocations[orgId] && regionForOrgId(orgId) === currentUser.region) {
+        allocations[orgId] = currentUser.id
+        assigned++
+      }
+    })
+    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+
+    if (assigned > 0) {
+      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
+        type: 'self-assign',
+        count: assigned
+      }
+    }
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/devolved/certificates?view=mine')
   })
 
   // ============================================

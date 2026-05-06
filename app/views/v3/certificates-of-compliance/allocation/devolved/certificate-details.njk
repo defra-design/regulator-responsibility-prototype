@@ -1,0 +1,89 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ cert.orgName }} — {{ region }} — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to all submissions",
+    href: "/" + version + "/certificates-of-compliance/allocation/devolved/certificates"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance · {{ region }}</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
+
+      {# ── Allocation action panel ─────────────── #}
+      <div class="govuk-inset-text govuk-!-margin-bottom-6">
+        {% if isMine %}
+          <p class="govuk-body">This case is <strong>assigned to you</strong> as the {{ region }} point of contact.</p>
+        {% elif isUnallocated %}
+          <p class="govuk-body">
+            This case is <strong>unallocated</strong>. Assign it to yourself to take it on.
+          </p>
+          <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/devolved/assign-to-me" novalidate>
+            <input type="hidden" name="selected-orgs" value="{{ cert.orgId }}">
+            {{ govukButton({
+              text: "Assign to me",
+              classes: "govuk-!-margin-bottom-0"
+            }) }}
+          </form>
+        {% else %}
+          <p class="govuk-body">
+            This case is assigned to <strong>{{ cert.allocatedToName }}</strong>.
+          </p>
+        {% endif %}
+      </div>
+
+      {# ── Cert summary ─────────────────────────── #}
+      {{ govukSummaryList({
+        rows: [
+          { key: { text: "Type" }, value: { text: cert.typeLabel } },
+          { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
+          { key: { text: "Region" }, value: { text: cert.region } },
+          { key: { text: "Submission status" }, value: { text: cert.submissionStatus or "—" } },
+          { key: { text: "Review status" }, value: { text: cert.reviewStatus or "—" } },
+          {
+            key: { text: "Obligation status" },
+            value: {
+              html: '<strong class="govuk-tag govuk-tag--' + ('green' if obligationStatus == 'met' else 'red') + '">' + ('Met' if obligationStatus == 'met' else 'Not met') + '</strong>'
+            }
+          }
+        ]
+      }) }}
+
+      {# ── Material obligations ────────────────────── #}
+      <h2 class="govuk-heading-l govuk-!-margin-top-8">Material obligations</h2>
+      {% include "v3/certificates-of-compliance/mvp/includes/detail-materials.njk" %}
+
+      {# ── Review actions (only when assigned to current user, and there's something to review) ── #}
+      {% if isMine and cert.reviewStatus == 'Pending' and not isMonitoring %}
+        <h2 class="govuk-heading-l govuk-!-margin-top-8">Review</h2>
+        <p class="govuk-body">
+          Use the standard review flow to accept or cancel this {{ docTypeLower }}.
+        </p>
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Accept " + docTypeLower,
+            href: "/" + version + "/certificates-of-compliance/mvp/accept-certificate?orgId=" + cert.orgId
+          }) }}
+          {{ govukButton({
+            text: "Cancel " + docTypeLower,
+            href: "/" + version + "/certificates-of-compliance/mvp/cancel-certificate?orgId=" + cert.orgId,
+            classes: "govuk-button--warning"
+          }) }}
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}
