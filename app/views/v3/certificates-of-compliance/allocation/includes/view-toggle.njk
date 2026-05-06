@@ -1,0 +1,29 @@
+{# ============================================================
+   View toggle — All submissions / Assigned to me
+
+   State held in querystring (?view=all|mine) so it's snapshot-stable.
+
+   Expects:
+     activeView   'all' | 'mine'
+     basePath     URL of the certificates page (no querystring)
+     allCount     number  (total visible to this persona)
+     mineCount    number  (assigned to current user)
+     allLabel     optional override for the 'all' option label
+   ============================================================ #}
+
+{% set _allLabel = allLabel or 'All submissions' %}
+
+<nav class="moj-sub-navigation govuk-!-margin-bottom-4" aria-label="Filter submissions by assignment">
+  <ul class="moj-sub-navigation__list">
+    <li class="moj-sub-navigation__item">
+      <a class="moj-sub-navigation__link"
+        {% if activeView == 'all' %}aria-current="page"{% endif %}
+        href="{{ basePath }}?view=all">{{ _allLabel }} ({{ allCount | numComma }})</a>
+    </li>
+    <li class="moj-sub-navigation__item">
+      <a class="moj-sub-navigation__link"
+        {% if activeView == 'mine' %}aria-current="page"{% endif %}
+        href="{{ basePath }}?view=mine">Assigned to me ({{ mineCount | numComma }})</a>
+    </li>
+  </ul>
+</nav>

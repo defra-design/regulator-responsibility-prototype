@@ -1,0 +1,37 @@
+{# ============================================================
+   Compliance progress stats — Met submitted / Not met submitted /
+   Not submitted / Pending. Shown on the EA Team Lead certificates page.
+
+   Expects:
+     complianceStats {
+       metSubmitted:    number  (Accepted, obligationStatus = met)
+       notMetSubmitted: number  (Accepted, obligationStatus != met)
+       notSubmitted:    number  (submissionStatus Not submitted/Late)
+       pending:         number  (Submitted, reviewStatus Pending)
+     }
+   ============================================================ #}
+
+<div class="govuk-grid-row govuk-!-margin-bottom-6">
+  <div class="govuk-grid-column-full">
+    <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Compliance progress</h2>
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-one-quarter">
+        <p class="govuk-body-s govuk-!-margin-bottom-1">Pending</p>
+        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ complianceStats.pending | numComma }}</p>
+      </div>
+      <div class="govuk-grid-column-one-quarter">
+        <p class="govuk-body-s govuk-!-margin-bottom-1">Met submitted</p>
+        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ complianceStats.metSubmitted | numComma }}</p>
+      </div>
+      <div class="govuk-grid-column-one-quarter">
+        <p class="govuk-body-s govuk-!-margin-bottom-1">Not met submitted</p>
+        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ complianceStats.notMetSubmitted | numComma }}</p>
+      </div>
+      <div class="govuk-grid-column-one-quarter">
+        <p class="govuk-body-s govuk-!-margin-bottom-1">Not submitted</p>
+        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ complianceStats.notSubmitted | numComma }}</p>
+      </div>
+    </div>
+  </div>
+</div>

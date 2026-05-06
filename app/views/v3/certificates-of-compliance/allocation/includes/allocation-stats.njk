@@ -1,0 +1,32 @@
+{# ============================================================
+   Allocation stats — Allocated / Unallocated / Completed
+   Shown on the EA Team Lead certificates page.
+
+   Expects:
+     allocationStats {
+       allocated:   number  (assigned + still pending review)
+       unallocated: number  (submitted + pending + no caseworker)
+       completed:   number  (assigned + reviewStatus Accepted or Cancelled)
+     }
+   ============================================================ #}
+
+<div class="govuk-grid-row govuk-!-margin-bottom-6">
+  <div class="govuk-grid-column-full">
+    <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Allocation progress</h2>
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-one-third">
+        <p class="govuk-body-s govuk-!-margin-bottom-1">Unallocated</p>
+        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.unallocated | numComma }}</p>
+      </div>
+      <div class="govuk-grid-column-one-third">
+        <p class="govuk-body-s govuk-!-margin-bottom-1">Allocated</p>
+        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.allocated | numComma }}</p>
+      </div>
+      <div class="govuk-grid-column-one-third">
+        <p class="govuk-body-s govuk-!-margin-bottom-1">Completed</p>
+        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.completed | numComma }}</p>
+      </div>
+    </div>
+  </div>
+</div>
