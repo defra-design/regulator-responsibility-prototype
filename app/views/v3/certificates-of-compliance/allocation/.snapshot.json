@@ -1,28 +1,29 @@
 {
-  "name": "v3-allocation-iter1",
-  "description": "Folder snapshot of allocation iteration 1 (overview dashboard + embedded notifications + my-certs + data-transfer variants), captured before iteration 2 refactor splits the folder into three persona journeys (EA team lead, EA caseworker, devolved nations).",
+  "name": "v3-allocation-iter2",
+  "description": "Folder snapshot of allocation iteration 2 — three regulator persona journeys (EA team lead, EA caseworker, devolved nations) sharing review state with the MVP folder via mvp-coc-status-overrides.",
   "pages": [
     { "url": "/v3/certificates-of-compliance/allocation/regulator-index", "saveAs": "regulator-index.html" },
-    { "url": "/v3/certificates-of-compliance/allocation/scenario", "saveAs": "scenario.html" },
-    { "url": "/v3/certificates-of-compliance/allocation/overview", "saveAs": "overview.html" },
-    { "url": "/v3/certificates-of-compliance/allocation/dashboard", "saveAs": "dashboard.html" },
-    { "url": "/v3/certificates-of-compliance/allocation/notifications", "saveAs": "notifications.html" },
-    { "url": "/v3/certificates-of-compliance/allocation/notifications/select-scenario", "saveAs": "notifications-select-scenario.html" },
-    { "url": "/v3/certificates-of-compliance/allocation/certificates", "saveAs": "certificates.html" },
-    { "url": "/v3/certificates-of-compliance/allocation/my-certs", "saveAs": "my-certs.html" },
-    { "url": "/v3/certificates-of-compliance/allocation/assign", "saveAs": "assign.html" },
-    { "url": "/v3/certificates-of-compliance/allocation/distribute-settings", "saveAs": "distribute-settings.html" }
+    { "url": "/v3/certificates-of-compliance/allocation/ea-team-lead/certificates", "saveAs": "ea-team-lead-certificates.html" },
+    { "url": "/v3/certificates-of-compliance/allocation/ea-team-lead/certificates?view=mine", "saveAs": "ea-team-lead-certificates-mine.html" },
+    { "url": "/v3/certificates-of-compliance/allocation/ea-caseworker/certificates", "saveAs": "ea-caseworker-certificates-all.html" },
+    { "url": "/v3/certificates-of-compliance/allocation/ea-caseworker/certificates?view=mine", "saveAs": "ea-caseworker-certificates-mine.html" },
+    { "url": "/v3/certificates-of-compliance/allocation/devolved/certificates", "saveAs": "devolved-certificates-all.html" },
+    { "url": "/v3/certificates-of-compliance/allocation/devolved/certificates?view=mine", "saveAs": "devolved-certificates-mine.html" },
+    { "url": "/v3/certificates-of-compliance/allocation/distribute-settings", "saveAs": "distribute-settings.html" },
+    { "url": "/v3/certificates-of-compliance/allocation/assign", "saveAs": "assign.html" }
   ],
   "deadHrefs": [
-    "/v3/certificates-of-compliance/allocation/certificate-details"
+    "/v3/certificates-of-compliance/allocation/ea-team-lead/certificate-details",
+    "/v3/certificates-of-compliance/allocation/ea-caseworker/certificate-details",
+    "/v3/certificates-of-compliance/allocation/devolved/certificate-details"
   ],
   "entryPages": [
-    { "saveAs": "regulator-index.html", "label": "Regulator home" },
-    { "saveAs": "overview.html", "label": "Team lead overview" },
-    { "saveAs": "certificates.html", "label": "Certificates list" },
-    { "saveAs": "my-certs.html", "label": "Caseworker — My certs" },
-    { "saveAs": "notifications.html", "label": "Notifications" },
-    { "saveAs": "assign.html", "label": "Assign cases" },
-    { "saveAs": "distribute-settings.html", "label": "Distribute — settings" }
+    { "saveAs": "regulator-index.html", "label": "Regulator home — pick a persona" },
+    { "saveAs": "ea-team-lead-certificates.html", "label": "EA Team lead — certificates list" },
+    { "saveAs": "ea-caseworker-certificates-all.html", "label": "EA Caseworker — all submissions" },
+    { "saveAs": "ea-caseworker-certificates-mine.html", "label": "EA Caseworker — assigned to me" },
+    { "saveAs": "devolved-certificates-all.html", "label": "Devolved nations — all in region" },
+    { "saveAs": "distribute-settings.html", "label": "Distribute — settings" },
+    { "saveAs": "assign.html", "label": "Assign individual cases" }
   ]
 }
