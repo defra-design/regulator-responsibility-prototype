@@ -1,7 +1,9 @@
 {# Variant: auto-accept tabs
    Rationale: Auto-accept proof of concept. Submitted certificates are
-   automatically accepted, so the Pending tab is removed. Regulators
-   review the Accepted tab and cancel any cert that should not stand. #}
+   automatically accepted, so the Pending tab is removed. Accepted is
+   split by obligation status (Met / Not met) so regulators can focus on
+   the producers most likely to need intervention. Obligation status
+   column is dropped — the active tab already conveys that information. #}
 
 {# ============================================================
    Submissions tabs — auto-accept variant
@@ -12,11 +14,13 @@
    CLAUDE.md.
 
    Expects:
-     activeTab           'accepted' | 'cancelled' | 'not-submitted'
-     acceptedTab         { data, count }
+     activeTab           'accepted-met' | 'accepted-not-met' | 'cancelled' | 'not-submitted'
+     acceptedMetTab      { data, count }
+     acceptedNotMetTab   { data, count }
      cancelledTab        { data, count }
      notSubmittedTab     { data, count }
-     acceptedCount, cancelledCount, notSubmittedCount   (totals)
+     acceptedMetCount, acceptedNotMetCount,
+     cancelledCount, notSubmittedCount   (totals)
      searchTerm, version
    ============================================================ #}
 
@@ -34,10 +38,9 @@
           <tr class="govuk-table__row">
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
             <th class="govuk-table__header" scope="col">Organisation ID</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Obligation status</th>
             <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if id == 'not-submitted' else 'none' }}">Percentage met</th>
             {% if includeDateColumn %}
-              <th class="govuk-table__header" scope="col" aria-sort="{{ 'descending' if id == 'accepted' else 'none' }}" data-type="date">Date submitted</th>
+              <th class="govuk-table__header" scope="col" aria-sort="{{ 'descending' if id == 'accepted-met' or id == 'accepted-not-met' else 'none' }}" data-type="date">Date submitted</th>
             {% endif %}
           </tr>
         </thead>
@@ -52,13 +55,6 @@
                 {% endif %}
               </td>
               <td class="govuk-table__cell">{{ cert.orgId }}</td>
-              <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
-                {% if cert.obligationStatus == 'met' %}
-                  {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                {% else %}
-                  {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                {% endif %}
-              </td>
               <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
               {% if includeDateColumn %}
                 <td class="govuk-table__cell" data-sort-value="{{ cert.submissionDate | isoDate }}">
@@ -81,9 +77,14 @@
   <h2 class="govuk-tabs__title">Contents</h2>
 
   <ul class="govuk-tabs__list">
-    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'accepted' }}">
-      <a class="govuk-tabs__tab" href="#accepted" id="tab-accepted">
-        Accepted
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'accepted-met' }}">
+      <a class="govuk-tabs__tab" href="#accepted-met" id="tab-accepted-met">
+        Accepted {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16 govuk-!-margin-left-2" }) }}
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'accepted-not-met' }}">
+      <a class="govuk-tabs__tab" href="#accepted-not-met" id="tab-accepted-not-met">
+        Accepted {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16 govuk-!-margin-left-2" }) }}
       </a>
     </li>
     {# TEMP: Cancelled tab hidden — restore when needed #}
@@ -99,10 +100,16 @@
     </li>
   </ul>
 
-  {{ renderTabPanel('accepted', acceptedTab,
-       'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
-       'Accepted submissions',
-       'No accepted',
+  {{ renderTabPanel('accepted-met', acceptedMetTab,
+       'accepted with obligations met' | replace("{n_s}", ""),
+       'Accepted - obligations met',
+       'No accepted certificates with obligations met.',
+       true, version, searchTerm) }}
+
+  {{ renderTabPanel('accepted-not-met', acceptedNotMetTab,
+       'accepted with obligations not met' | replace("{n_s}", ""),
+       'Accepted - obligations not met',
+       'No accepted certificates with obligations not met.',
        true, version, searchTerm) }}
 
   {# TEMP: Cancelled panel hidden — restore when needed #}

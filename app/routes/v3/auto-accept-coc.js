@@ -194,8 +194,14 @@ function registerAutoAcceptCocRoutes (router) {
 
     var searchResults = searchTerm ? filterBySearch(allCerts, searchTerm) : []
 
-    var acceptedData = allCerts.filter(function (cert) {
-      return cert.reviewStatus === 'Accepted'
+    var acceptedMetData = allCerts.filter(function (cert) {
+      return cert.reviewStatus === 'Accepted' && cert.obligationStatus === 'met'
+    }).sort(function (a, b) {
+      return new Date(b.submissionDate) - new Date(a.submissionDate)
+    })
+
+    var acceptedNotMetData = allCerts.filter(function (cert) {
+      return cert.reviewStatus === 'Accepted' && cert.obligationStatus !== 'met'
     }).sort(function (a, b) {
       return new Date(b.submissionDate) - new Date(a.submissionDate)
     })
@@ -214,9 +220,10 @@ function registerAutoAcceptCocRoutes (router) {
       return (a.obligationPercent || 0) - (b.obligationPercent || 0)
     })
 
-    var activeTab = req.query['mvp-coc-tab'] || req.session.data[SESSION_KEYS.TAB] || 'accepted'
-    if (activeTab !== 'accepted' && activeTab !== 'cancelled' && activeTab !== 'not-submitted') {
-      activeTab = 'accepted'
+    var activeTab = req.query['mvp-coc-tab'] || req.session.data[SESSION_KEYS.TAB] || 'accepted-met'
+    var validTabs = ['accepted-met', 'accepted-not-met', 'cancelled', 'not-submitted']
+    if (validTabs.indexOf(activeTab) === -1) {
+      activeTab = 'accepted-met'
     }
     req.session.data[SESSION_KEYS.TAB] = activeTab
 
@@ -245,13 +252,15 @@ function registerAutoAcceptCocRoutes (router) {
     return {
       activeTab: activeTab,
       producerType: producerType,
-      acceptedTab: buildTab(acceptedData),
+      acceptedMetTab: buildTab(acceptedMetData),
+      acceptedNotMetTab: buildTab(acceptedNotMetData),
       cancelledTab: buildTab(cancelledData),
       notSubmittedTab: buildTab(notSubmittedData),
-      acceptedCount: acceptedData.length,
+      acceptedMetCount: acceptedMetData.length,
+      acceptedNotMetCount: acceptedNotMetData.length,
       cancelledCount: cancelledData.length,
       notSubmittedCount: notSubmittedData.length,
-      totalOrgs: acceptedData.length + cancelledData.length + notSubmittedData.length,
+      totalOrgs: acceptedMetData.length + acceptedNotMetData.length + cancelledData.length + notSubmittedData.length,
       searchTerm: searchTerm,
       searchResults: searchResults,
       deadlinePassed: false,
@@ -348,7 +357,7 @@ function registerAutoAcceptCocRoutes (router) {
   // GET /auto-accept/certificate-details — detail page
   // ------------------------------------------
   router.get('/certificates-of-compliance/auto-accept/certificate-details', function (req, res) {
-    var activeTab = req.query['mvp-coc-tab'] || req.session.data[SESSION_KEYS.TAB] || 'accepted'
+    var activeTab = req.query['mvp-coc-tab'] || req.session.data[SESSION_KEYS.TAB] || 'accepted-met'
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
 
