@@ -30,7 +30,10 @@
       {# ============================================================ #}
       <div class="v3-search-panel govuk-!-margin-bottom-4">
         <div class="moj-search v3-search-flush">
-          <form method="get">
+          {# Explicit action drops any hash from the current URL (tabs set
+             location.hash on click) so submitting Search lands at the top
+             instead of jumping to the tab panel anchor. #}
+          <form method="get" action="/{{ version }}/certificates-of-compliance/auto-accept/certificates">
             <input type="hidden" name="mvp-coc-tab" value="{{ activeTab }}">
             <input type="hidden" name="producer-type" value="{{ producerType }}">
             {{ govukInput({

@@ -339,9 +339,14 @@ function registerMvpCocRoutes (router) {
   // ------------------------------------------
   function getSimplifiedTabsData(req) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var searchTerm = (req.query['mvp-coc-search'] || req.session.data[SESSION_KEYS.SEARCH] || '').trim()
+    // When the search input is present in the URL (even if empty — that's
+    // how the Clear search link works) it wins over any session value.
+    var searchTerm
     if (req.query['mvp-coc-search'] !== undefined) {
+      searchTerm = String(req.query['mvp-coc-search']).trim()
       req.session.data[SESSION_KEYS.SEARCH] = searchTerm
+    } else {
+      searchTerm = (req.session.data[SESSION_KEYS.SEARCH] || '').trim()
     }
     if (searchTerm === '') {
       delete req.session.data[SESSION_KEYS.SEARCH]
@@ -876,9 +881,14 @@ function registerMvpCocRoutes (router) {
   // ------------------------------------------
   function getSubNavData (req) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var searchTerm = (req.query['mvp-coc-search'] || req.session.data[SESSION_KEYS.SEARCH] || '').trim()
+    // When the search input is present in the URL (even if empty — that's
+    // how the Clear search link works) it wins over any session value.
+    var searchTerm
     if (req.query['mvp-coc-search'] !== undefined) {
+      searchTerm = String(req.query['mvp-coc-search']).trim()
       req.session.data[SESSION_KEYS.SEARCH] = searchTerm
+    } else {
+      searchTerm = (req.session.data[SESSION_KEYS.SEARCH] || '').trim()
     }
     if (searchTerm === '') {
       delete req.session.data[SESSION_KEYS.SEARCH]
