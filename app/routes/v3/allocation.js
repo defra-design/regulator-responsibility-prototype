@@ -1,13 +1,10 @@
 // ============================================
-// M3 ALLOCATION ROUTES
+// V3 ALLOCATION ROUTES — iteration 2 (in progress)
 // ============================================
 //
-// Case allocation and resource planning for team leads.
-// Overview with stats panel and workload table,
-// distribute settings with custom per-person counts,
-// distribute review and confirm, individual assign,
-// caseworker my-certs view, and cert list/detail
-// variants with allocation data.
+// Currently exposes only the team-lead distribute and assign flows.
+// The three-journey structure (EA team lead, EA caseworker, devolved
+// nations) is being added in subsequent commits.
 //
 // Exports: registerM3AllocationRoutes
 // ============================================
@@ -18,17 +15,13 @@ var teamConfig = require('../../data/team-config.json')
 var getObligationStatus = cocUtils.getObligationStatus
 var getMaterialBreakdown = cocUtils.getMaterialBreakdown
 var getObligationPercent = cocUtils.getObligationPercent
-var filterBySearch = cocUtils.filterBySearch
 var version = 'v3'
 
 var SESSION_KEYS = {
   ALLOCATIONS: 'm3-allocations',
   PROPOSED: 'm3-proposed-allocations',
   SUCCESS_BANNER: 'm3-allocation-success',
-  STATUS_OVERRIDES: 'mvp-coc-status-overrides',
-  TAB: 'mvp-coc-tab',
-  SEARCH: 'mvp-coc-search',
-  DEADLINE_PASSED: 'mvp-coc-deadline-passed'
+  STATUS_OVERRIDES: 'mvp-coc-status-overrides'
 }
 
 // ============================================
@@ -163,126 +156,6 @@ function distributeByCustomCounts (unallocatedOrgIds, teamMembers, customCounts)
   }
 
   return result
-}
-
-// ============================================
-// HELPER: Get certificates render data (tab/filter/sort)
-// ============================================
-
-function getCertificatesRenderData (req, allCerts) {
-  var activeTab = req.query[SESSION_KEYS.TAB] || 'submitted'
-  var searchTerm = (req.query[SESSION_KEYS.SEARCH] || '').trim()
-
-  // Clean up session keys
-  delete req.session.data[SESSION_KEYS.TAB]
-  delete req.session.data[SESSION_KEYS.SEARCH]
-
-  var searchResults = searchTerm ? filterBySearch(allCerts, searchTerm) : []
-
-  var submittedData = allCerts.filter(function (cert) {
-    return cert.submissionStatus !== 'Not submitted' &&
-           cert.submissionStatus !== 'Late' &&
-           cert.reviewStatus === 'Pending'
-  }).sort(function (a, b) {
-    return new Date(a.submissionDate) - new Date(b.submissionDate)
-  })
-
-  var compliantData = allCerts.filter(function (cert) {
-    return cert.reviewStatus === 'Accepted' && cert.obligationStatus === 'met'
-  }).sort(function (a, b) {
-    return new Date(b.submissionDate) - new Date(a.submissionDate)
-  })
-
-  var nonCompliantData = allCerts.filter(function (cert) {
-    return cert.reviewStatus === 'Accepted' && cert.obligationStatus !== 'met'
-  }).sort(function (a, b) {
-    return new Date(b.submissionDate) - new Date(a.submissionDate)
-  })
-
-  var cancelledData = allCerts.filter(function (cert) {
-    return cert.reviewStatus === 'Cancelled'
-  }).sort(function (a, b) {
-    return new Date(b.submissionDate) - new Date(a.submissionDate)
-  })
-
-  var notSubmittedData = allCerts.filter(function (cert) {
-    return cert.submissionStatus === 'Not submitted' ||
-           cert.submissionStatus === 'Late'
-  }).sort(function (a, b) {
-    return (b.obligationPercent || 0) - (a.obligationPercent || 0)
-  })
-
-  var tabData
-  if (activeTab === 'compliant') {
-    tabData = compliantData
-  } else if (activeTab === 'non-compliant') {
-    tabData = nonCompliantData
-  } else if (activeTab === 'cancelled') {
-    tabData = cancelledData
-  } else if (activeTab === 'not-submitted') {
-    tabData = notSubmittedData
-  } else {
-    tabData = submittedData
-  }
-
-  // Enrich search results with display status
-  searchResults = searchResults.map(function (cert) {
-    var statusLabel, statusClass
-    if (cert.reviewStatus === 'Cancelled') {
-      statusLabel = 'Cancelled'
-      statusClass = 'govuk-tag--red'
-    } else if (cert.reviewStatus === 'Accepted' && cert.obligationStatus === 'met') {
-      statusLabel = 'Compliant'
-      statusClass = 'govuk-tag--green'
-    } else if (cert.reviewStatus === 'Accepted') {
-      statusLabel = 'Non-compliant'
-      statusClass = 'govuk-tag--red'
-    } else if (cert.submissionStatus === 'Not submitted') {
-      statusLabel = 'Not submitted'
-      statusClass = 'govuk-tag--grey'
-    } else if (cert.submissionStatus === 'Late') {
-      statusLabel = 'Late'
-      statusClass = 'govuk-tag--orange'
-    } else {
-      statusLabel = 'Submitted'
-      statusClass = 'govuk-tag--blue'
-    }
-    return Object.assign({}, cert, {
-      displayStatus: statusLabel,
-      displayStatusClass: statusClass
-    })
-  })
-
-  var totalOrgs = submittedData.length + compliantData.length + nonCompliantData.length + cancelledData.length + notSubmittedData.length
-
-  // Pagination
-  var perPage = 50
-  var currentPage = parseInt(req.query.page, 10) || 1
-  var totalItems = tabData.length
-  var totalPages = Math.ceil(totalItems / perPage)
-  if (currentPage > totalPages) currentPage = totalPages
-  if (currentPage < 1) currentPage = 1
-  var paginatedData = tabData.slice((currentPage - 1) * perPage, currentPage * perPage)
-
-  delete req.session.data['page']
-
-  return {
-    tabData: paginatedData,
-    activeTab: activeTab,
-    submittedCount: submittedData.length,
-    compliantCount: compliantData.length,
-    nonCompliantCount: nonCompliantData.length,
-    cancelledCount: cancelledData.length,
-    notSubmittedCount: notSubmittedData.length,
-    totalOrgs: totalOrgs,
-    totalItems: totalItems,
-    searchTerm: searchTerm,
-    searchResults: searchResults,
-    deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
-    version: version,
-    pageNumber: currentPage,
-    totalPages: totalPages
-  }
 }
 
 // ============================================
@@ -461,77 +334,6 @@ function registerM3AllocationRoutes (router) {
       memberName: caseworkerName
     }
     res.redirect('/' + version + '/certificates-of-compliance/allocation/overview')
-  })
-
-  // ------------------------------------------
-  // GET /m3/my-certs
-  // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/my-certs', function (req, res) {
-    // Switch to caseworker view
-    req.session.data['currentUser'] = {
-      id: 'cs-cw-01',
-      name: 'Sarah Sheridan',
-      role: 'caseworker',
-      team: 'compliance-schemes',
-      teamLabel: 'Compliance Schemes',
-      roleLabel: 'Caseworker'
-    }
-
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
-
-    var myCerts = allCerts.filter(function (cert) {
-      return cert.allocatedTo === 'cs-cw-01'
-    })
-
-    res.render(version + '/certificates-of-compliance/allocation/my-certs', {
-      myCerts: myCerts,
-      version: version
-    })
-  })
-
-  // ------------------------------------------
-  // GET /m3/certificates
-  // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/certificates', function (req, res) {
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
-
-    var data = getCertificatesRenderData(req, allCerts)
-    data.allCerts = allCerts
-
-    res.render(version + '/certificates-of-compliance/allocation/certificates', data)
-  })
-
-  // ------------------------------------------
-  // GET /m3/certificate-details
-  // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/certificate-details', function (req, res) {
-    var orgId = req.query.orgId
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
-
-    var cert = allCerts.find(function (c) { return c.orgId === orgId })
-    if (!cert) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/overview')
-    }
-
-    var activeTab = req.query['mvp-coc-tab'] || 'submitted'
-    var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
-    var deadlinePassed = !!req.session.data[SESSION_KEYS.DEADLINE_PASSED]
-
-    res.render(version + '/certificates-of-compliance/allocation/certificate-details', {
-      cert: cert,
-      obligationStatus: cert.obligationStatus,
-      breakdown: cert.breakdown,
-      version: version,
-      activeTab: activeTab,
-      isMonitoring: isMonitoring,
-      deadlinePassed: deadlinePassed
-    })
   })
 
 }
