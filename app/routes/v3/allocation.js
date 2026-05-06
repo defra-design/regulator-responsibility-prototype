@@ -292,57 +292,6 @@ function getCertificatesRenderData (req, allCerts) {
 function registerM3AllocationRoutes (router) {
 
   // ------------------------------------------
-  // GET /m3/overview
-  // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/overview', function (req, res) {
-    // Set currentUser to team lead for m3 allocation routes
-    req.session.data['currentUser'] = {
-      id: 'cs-tl-01',
-      name: 'Rachel Adams',
-      role: 'team-lead',
-      team: 'compliance-schemes',
-      teamLabel: 'Compliance Schemes',
-      roleLabel: 'Team Lead'
-    }
-
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
-
-    // Filter awaiting review: submitted and pending
-    var awaitingReview = allCerts.filter(function (cert) {
-      return cert.submissionStatus !== 'Not submitted' &&
-             cert.submissionStatus !== 'Late' &&
-             cert.reviewStatus === 'Pending'
-    })
-
-    var totalAwaitingReview = awaitingReview.length
-    var allocatedCount = awaitingReview.filter(function (c) { return !!c.allocatedTo }).length
-    var unallocatedCount = totalAwaitingReview - allocatedCount
-
-    var unallocatedCerts = awaitingReview.filter(function (c) { return !c.allocatedTo })
-
-    var caseworkers = getWorkloadBreakdown(allCerts, allocations, getTeamMembers())
-
-    var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-    delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-
-    var assignError = req.query.assignError || null
-
-    res.render(version + '/certificates-of-compliance/allocation/overview', {
-      caseworkers: caseworkers,
-      teamMembers: getTeamMembers(),
-      totalAwaitingReview: totalAwaitingReview,
-      allocatedCount: allocatedCount,
-      unallocatedCount: unallocatedCount,
-      unallocatedCerts: unallocatedCerts,
-      successBanner: successBanner,
-      assignError: assignError,
-      version: version
-    })
-  })
-
-  // ------------------------------------------
   // GET /m3/distribute-settings
   // ------------------------------------------
   router.get('/certificates-of-compliance/allocation/distribute-settings', function (req, res) {
@@ -583,17 +532,6 @@ function registerM3AllocationRoutes (router) {
       isMonitoring: isMonitoring,
       deadlinePassed: deadlinePassed
     })
-  })
-
-  // ------------------------------------------
-  // GET /m3/dashboard (Overview tab)
-  // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/dashboard', function (req, res) {
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
-    var data = getCertificatesRenderData(req, allCerts)
-    res.render(version + '/certificates-of-compliance/allocation/dashboard', data)
   })
 
 }
