@@ -159,6 +159,86 @@ function distributeByCustomCounts (unallocatedOrgIds, teamMembers, customCounts)
 }
 
 // ============================================
+// HELPER: Build per-tab data + stat panels for an allocation list page
+// ============================================
+//
+// Takes the full enriched+allocation-stamped cert list and returns
+// everything needed to render submissions-tabs--allocation +
+// allocation-stats + compliance-progress-stats.
+//
+// Tab definitions:
+//   Pending       reviewStatus Pending, submission status not "Not submitted"
+//   Accepted      reviewStatus Accepted
+//   Not submitted submission status "Not submitted" or "Late"
+
+function buildListPageData (allCerts, currentUserId) {
+  var pending = allCerts.filter(function (c) {
+    return c.submissionStatus !== 'Not submitted' &&
+           c.submissionStatus !== 'Late' &&
+           c.reviewStatus === 'Pending'
+  }).sort(function (a, b) {
+    return new Date(a.submissionDate) - new Date(b.submissionDate)
+  })
+
+  var accepted = allCerts.filter(function (c) {
+    return c.reviewStatus === 'Accepted'
+  }).sort(function (a, b) {
+    return new Date(b.submissionDate) - new Date(a.submissionDate)
+  })
+
+  var notSubmitted = allCerts.filter(function (c) {
+    return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late'
+  }).sort(function (a, b) {
+    return (b.obligationPercent || 0) - (a.obligationPercent || 0)
+  })
+
+  // Allocation stats — based on submitted+pending (the "live" pile of work).
+  // Completed = anything Accepted/Cancelled that was at some point assigned.
+  var awaiting = pending
+  var allocatedCount = awaiting.filter(function (c) { return !!c.allocatedTo }).length
+  var unallocatedCount = awaiting.length - allocatedCount
+  var completedCount = allCerts.filter(function (c) {
+    return (c.reviewStatus === 'Accepted' || c.reviewStatus === 'Cancelled') && c.allocatedTo
+  }).length
+
+  // Compliance progress stats — across all certs.
+  var metSubmitted = accepted.filter(function (c) { return c.obligationStatus === 'met' }).length
+  var notMetSubmitted = accepted.filter(function (c) { return c.obligationStatus !== 'met' }).length
+
+  // Mine vs all count (used by view toggle).
+  var mineCount = currentUserId
+    ? allCerts.filter(function (c) { return c.allocatedTo === currentUserId }).length
+    : 0
+
+  return {
+    pendingTab: { data: pending, count: pending.length },
+    acceptedTab: { data: accepted, count: accepted.length },
+    notSubmittedTab: { data: notSubmitted, count: notSubmitted.length },
+    pendingCount: pending.length,
+    acceptedCount: accepted.length,
+    notSubmittedCount: notSubmitted.length,
+    allocationStats: {
+      allocated: allocatedCount,
+      unallocated: unallocatedCount,
+      completed: completedCount
+    },
+    complianceStats: {
+      metSubmitted: metSubmitted,
+      notMetSubmitted: notMetSubmitted,
+      notSubmitted: notSubmitted.length,
+      pending: pending.length
+    },
+    mineCount: mineCount,
+    allCount: allCerts.length
+  }
+}
+
+// Filter cert list to only those assigned to a specific caseworker.
+function filterToMine (allCerts, currentUserId) {
+  return allCerts.filter(function (c) { return c.allocatedTo === currentUserId })
+}
+
+// ============================================
 // PERSONAS — three regulator personas the iter2 regulator-index switches between
 // ============================================
 
@@ -217,6 +297,69 @@ function registerM3AllocationRoutes (router) {
     req.session.data['currentUser'] = persona.currentUser
     res.redirect('/' + version + persona.landing)
   })
+
+  // ============================================
+  // EA TEAM LEAD JOURNEY
+  // ============================================
+
+  // ------------------------------------------
+  // GET /allocation/ea-team-lead/certificates
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/ea-team-lead/certificates', function (req, res) {
+    var currentUser = req.session.data['currentUser'] || {}
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
+
+    var activeView = req.query.view === 'mine' ? 'mine' : 'all'
+    var visibleCerts = activeView === 'mine'
+      ? filterToMine(allCerts, currentUser.id)
+      : allCerts
+
+    var data = buildListPageData(visibleCerts, currentUser.id)
+    data.allCount = allCerts.length
+    data.mineCount = filterToMine(allCerts, currentUser.id).length
+
+    var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+
+    res.render(version + '/certificates-of-compliance/allocation/ea-team-lead/certificates', Object.assign(data, {
+      activeView: activeView,
+      activeTab: req.query.tab || 'pending',
+      currentUserId: currentUser.id,
+      successBanner: successBanner,
+      version: version
+    }))
+  })
+
+  // ------------------------------------------
+  // GET /allocation/ea-team-lead/certificate-details
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/ea-team-lead/certificate-details', function (req, res) {
+    var orgId = req.query.orgId
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
+
+    var cert = allCerts.find(function (c) { return c.orgId === orgId })
+    if (!cert) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-team-lead/certificates')
+    }
+
+    var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+
+    res.render(version + '/certificates-of-compliance/allocation/ea-team-lead/certificate-details', {
+      cert: cert,
+      obligationStatus: cert.obligationStatus,
+      breakdown: cert.breakdown,
+      isMonitoring: isMonitoring,
+      version: version
+    })
+  })
+
+  // ============================================
+  // TEAM-LEAD DISTRIBUTE & ASSIGN (kept at original URLs, used by EA team lead)
+  // ============================================
 
   // ------------------------------------------
   // GET /m3/distribute-settings
@@ -321,7 +464,7 @@ function registerM3AllocationRoutes (router) {
     delete req.session.data['m3-custom-counts']
 
     req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'distribute', count: count }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/overview')
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-team-lead/certificates')
   })
 
   // ------------------------------------------
@@ -353,12 +496,12 @@ function registerM3AllocationRoutes (router) {
     var selectedOrgs = req.body['m3-selected-orgs']
     var memberId = req.body['m3-assign-to']
 
-    // Validate — redirect back to overview with error flags
+    // Validate — redirect back to assign page with error flags
     if (!memberId || !selectedOrgs) {
       var errors = []
       if (!memberId) errors.push('no-member')
       if (!selectedOrgs) errors.push('no-selection')
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/overview?assignError=' + errors.join(','))
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/assign?assignError=' + errors.join(','))
     }
 
     // Normalize to array
@@ -387,7 +530,7 @@ function registerM3AllocationRoutes (router) {
       count: selectedOrgs.length,
       memberName: caseworkerName
     }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/overview')
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-team-lead/certificates')
   })
 
 }

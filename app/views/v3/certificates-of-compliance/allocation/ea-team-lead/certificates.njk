@@ -1,0 +1,64 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance — Team lead — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Switch persona",
+    href: "/" + version + "/certificates-of-compliance/allocation/regulator-index"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <span class="govuk-caption-l">Environment Agency · Team lead view</span>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Certificates and statements of compliance</h1>
+
+    {# ── Success banner ───────────────────────────── #}
+    {% if successBanner %}
+      {% if successBanner.type == 'distribute' %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: successBanner.count + " submissions distributed to caseworkers."
+        }) }}
+      {% elif successBanner.type == 'assign' %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: successBanner.count + " submissions assigned to " + successBanner.memberName + "."
+        }) }}
+      {% endif %}
+    {% endif %}
+
+    {# ── Allocation + compliance stats ─────────────── #}
+    {% include "v3/certificates-of-compliance/allocation/includes/allocation-stats.njk" %}
+    {% include "v3/certificates-of-compliance/allocation/includes/compliance-progress-stats.njk" %}
+
+    {# ── View toggle ───────────────────────────────── #}
+    {% set basePath = "/" + version + "/certificates-of-compliance/allocation/ea-team-lead/certificates" %}
+    {% include "v3/certificates-of-compliance/allocation/includes/view-toggle.njk" %}
+
+    {# ── Action buttons ────────────────────────────── #}
+    <div class="govuk-button-group govuk-!-margin-bottom-6">
+      {{ govukButton({
+        text: "Distribute submissions",
+        href: "/" + version + "/certificates-of-compliance/allocation/distribute-settings"
+      }) }}
+      {{ govukButton({
+        text: "Assign individual cases",
+        href: "/" + version + "/certificates-of-compliance/allocation/assign",
+        classes: "govuk-button--secondary"
+      }) }}
+    </div>
+
+    {# ── Submissions tabs ──────────────────────────── #}
+    {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/ea-team-lead/certificate-details" %}
+    {% set multiSelect = false %}
+    {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
+
+  </div>
+</div>
+{% endblock %}

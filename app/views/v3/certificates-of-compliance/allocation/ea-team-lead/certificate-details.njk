@@ -1,0 +1,84 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ cert.orgName }} — Team lead view — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to all submissions",
+    href: "/" + version + "/certificates-of-compliance/allocation/ea-team-lead/certificates"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance · Team lead view</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
+
+      {# ── Allocation summary ─────────────────────── #}
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Assigned to" },
+            value: {
+              html: ('<strong>' + cert.allocatedToName + '</strong>') if cert.allocatedToName else '<span class="govuk-hint">Unallocated</span>'
+            },
+            actions: {
+              items: [
+                {
+                  href: "/" + version + "/certificates-of-compliance/allocation/assign",
+                  text: ("Re-assign" if cert.allocatedTo else "Assign"),
+                  visuallyHiddenText: "case for " + cert.orgName
+                }
+              ]
+            }
+          },
+          {
+            key: { text: "Submission status" },
+            value: { text: cert.submissionStatus or "—" }
+          },
+          {
+            key: { text: "Review status" },
+            value: { text: cert.reviewStatus or "—" }
+          },
+          {
+            key: { text: "Obligation status" },
+            value: {
+              html: '<strong class="govuk-tag govuk-tag--' + ('green' if obligationStatus == 'met' else 'red') + '">' + ('Met' if obligationStatus == 'met' else 'Not met') + '</strong>'
+            }
+          }
+        ]
+      }) }}
+
+      {# ── Organisation details ────────────────────── #}
+      <h2 class="govuk-heading-l govuk-!-margin-top-8">Organisation</h2>
+      {{ govukSummaryList({
+        rows: [
+          { key: { text: "Type" }, value: { text: cert.typeLabel } },
+          { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
+          { key: { text: "Companies House" }, value: { text: cert.companyNumber or "—" } }
+        ]
+      }) }}
+
+      {# ── Material obligations ────────────────────── #}
+      <h2 class="govuk-heading-l govuk-!-margin-top-8">Material obligations</h2>
+      {% include "v3/certificates-of-compliance/mvp/includes/detail-materials.njk" %}
+
+      {# ── Note on actions ─────────────────────────── #}
+      <p class="govuk-inset-text govuk-!-margin-top-8">
+        Reviewing certificates (Accept / Cancel) is the caseworker's job.
+        Switch to the caseworker persona on the
+        <a href="/{{ version }}/certificates-of-compliance/allocation/regulator-index" class="govuk-link">allocation home page</a>
+        to act on this {{ docTypeLower }}.
+      </p>
+
+    </div>
+  </div>
+{% endblock %}
