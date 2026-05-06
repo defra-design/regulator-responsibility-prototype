@@ -1,0 +1,77 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance — Caseworker — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Switch persona",
+    href: "/" + version + "/certificates-of-compliance/allocation/regulator-index"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <span class="govuk-caption-l">Environment Agency · Caseworker view</span>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Certificates and statements of compliance</h1>
+
+    {# ── Success banner ───────────────────────────── #}
+    {% if successBanner %}
+      {% if successBanner.type == 'self-assign' %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " assigned to you."
+        }) }}
+      {% elif successBanner.type == 'unassign' %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " unassigned and returned to the pot."
+        }) }}
+      {% endif %}
+    {% endif %}
+
+    {# ── View toggle ───────────────────────────────── #}
+    {% set basePath = "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificates" %}
+    {% include "v3/certificates-of-compliance/allocation/includes/view-toggle.njk" %}
+
+    {# ── Action form wraps the tabs so checkbox selections submit together ── #}
+    {% if activeView == 'mine' %}
+      {# "Assigned to me" view: checkboxes + "Unassign selected" action #}
+      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/ea-caseworker/unassign" novalidate>
+        <p class="govuk-body govuk-hint govuk-!-margin-bottom-4">
+          Select cases below and unassign them to put them back in the pot for other caseworkers to pick up.
+        </p>
+        {{ govukButton({
+          text: "Unassign selected cases",
+          classes: "govuk-button--secondary govuk-!-margin-bottom-4"
+        }) }}
+
+        {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificate-details" %}
+        {% set multiSelect = true %}
+        {% set selectableWhen = 'mine' %}
+        {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
+      </form>
+    {% else %}
+      {# "All submissions" view: checkboxes + "Assign selected to me" action (only unallocated rows are selectable) #}
+      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/ea-caseworker/assign-to-me" novalidate>
+        <p class="govuk-body govuk-hint govuk-!-margin-bottom-4">
+          Select unallocated cases below to assign them to yourself. Cases already assigned to other caseworkers can't be selected.
+        </p>
+        {{ govukButton({
+          text: "Assign selected cases to me",
+          classes: "govuk-!-margin-bottom-4"
+        }) }}
+
+        {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificate-details" %}
+        {% set multiSelect = true %}
+        {% set selectableWhen = 'unallocated' %}
+        {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
+      </form>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

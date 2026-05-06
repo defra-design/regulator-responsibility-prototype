@@ -1,0 +1,95 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ cert.orgName }} — Caseworker view — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to all submissions",
+    href: "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificates"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance · Caseworker view</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
+
+      {# ── Allocation action panel ─────────────── #}
+      <div class="govuk-inset-text govuk-!-margin-bottom-6">
+        {% if isMine %}
+          <p class="govuk-body">This case is <strong>assigned to you</strong>.</p>
+          <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/ea-caseworker/unassign" novalidate>
+            <input type="hidden" name="selected-orgs" value="{{ cert.orgId }}">
+            {{ govukButton({
+              text: "Unassign and put back in pot",
+              classes: "govuk-button--secondary govuk-!-margin-bottom-0"
+            }) }}
+          </form>
+        {% elif isUnallocated %}
+          <p class="govuk-body">This case is <strong>unallocated</strong>.</p>
+          <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/ea-caseworker/assign-to-me" novalidate>
+            <input type="hidden" name="selected-orgs" value="{{ cert.orgId }}">
+            {{ govukButton({
+              text: "Assign to me",
+              classes: "govuk-!-margin-bottom-0"
+            }) }}
+          </form>
+        {% else %}
+          <p class="govuk-body">
+            This case is assigned to <strong>{{ cert.allocatedToName }}</strong>.
+            Only the assigned caseworker (or a team lead) can change the assignment.
+          </p>
+        {% endif %}
+      </div>
+
+      {# ── Cert summary ─────────────────────────── #}
+      {{ govukSummaryList({
+        rows: [
+          { key: { text: "Type" }, value: { text: cert.typeLabel } },
+          { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
+          { key: { text: "Submission status" }, value: { text: cert.submissionStatus or "—" } },
+          { key: { text: "Review status" }, value: { text: cert.reviewStatus or "—" } },
+          {
+            key: { text: "Obligation status" },
+            value: {
+              html: '<strong class="govuk-tag govuk-tag--' + ('green' if obligationStatus == 'met' else 'red') + '">' + ('Met' if obligationStatus == 'met' else 'Not met') + '</strong>'
+            }
+          }
+        ]
+      }) }}
+
+      {# ── Material obligations ────────────────────── #}
+      <h2 class="govuk-heading-l govuk-!-margin-top-8">Material obligations</h2>
+      {% include "v3/certificates-of-compliance/mvp/includes/detail-materials.njk" %}
+
+      {# ── Review actions (only when assigned to current user, and there's something to review) ── #}
+      {% if isMine and cert.reviewStatus == 'Pending' and not isMonitoring %}
+        <h2 class="govuk-heading-l govuk-!-margin-top-8">Review</h2>
+        <p class="govuk-body">
+          Use the standard review flow to accept or cancel this {{ docTypeLower }}. Actions are shared
+          across the prototype — accepting here is reflected in the MVP review queue.
+        </p>
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Accept " + docTypeLower,
+            href: "/" + version + "/certificates-of-compliance/mvp/accept-certificate?orgId=" + cert.orgId
+          }) }}
+          {{ govukButton({
+            text: "Cancel " + docTypeLower,
+            href: "/" + version + "/certificates-of-compliance/mvp/cancel-certificate?orgId=" + cert.orgId,
+            classes: "govuk-button--warning"
+          }) }}
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

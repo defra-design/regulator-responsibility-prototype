@@ -358,6 +358,136 @@ function registerM3AllocationRoutes (router) {
   })
 
   // ============================================
+  // EA CASEWORKER JOURNEY
+  // ============================================
+
+  // ------------------------------------------
+  // GET /allocation/ea-caseworker/certificates
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/ea-caseworker/certificates', function (req, res) {
+    var currentUser = req.session.data['currentUser'] || {}
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
+
+    var activeView = req.query.view === 'mine' ? 'mine' : 'all'
+    var visibleCerts = activeView === 'mine'
+      ? filterToMine(allCerts, currentUser.id)
+      : allCerts
+
+    var data = buildListPageData(visibleCerts, currentUser.id)
+    data.allCount = allCerts.length
+    data.mineCount = filterToMine(allCerts, currentUser.id).length
+
+    var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+
+    res.render(version + '/certificates-of-compliance/allocation/ea-caseworker/certificates', Object.assign(data, {
+      activeView: activeView,
+      activeTab: req.query.tab || 'pending',
+      currentUserId: currentUser.id,
+      successBanner: successBanner,
+      version: version
+    }))
+  })
+
+  // ------------------------------------------
+  // GET /allocation/ea-caseworker/certificate-details
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/ea-caseworker/certificate-details', function (req, res) {
+    var orgId = req.query.orgId
+    var currentUser = req.session.data['currentUser'] || {}
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
+
+    var cert = allCerts.find(function (c) { return c.orgId === orgId })
+    if (!cert) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificates')
+    }
+
+    var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+    var isMine = cert.allocatedTo === currentUser.id
+    var isUnallocated = !cert.allocatedTo
+
+    res.render(version + '/certificates-of-compliance/allocation/ea-caseworker/certificate-details', {
+      cert: cert,
+      obligationStatus: cert.obligationStatus,
+      breakdown: cert.breakdown,
+      isMonitoring: isMonitoring,
+      isMine: isMine,
+      isUnallocated: isUnallocated,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // POST /allocation/ea-caseworker/assign-to-me
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/ea-caseworker/assign-to-me', function (req, res) {
+    var currentUser = req.session.data['currentUser'] || {}
+    if (!currentUser.id) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/regulator-index')
+    }
+
+    var selected = req.body['selected-orgs']
+    if (!selected) selected = []
+    if (!Array.isArray(selected)) selected = [selected]
+
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var assigned = 0
+    selected.forEach(function (orgId) {
+      // Only allow self-assigning unallocated cases.
+      if (!allocations[orgId]) {
+        allocations[orgId] = currentUser.id
+        assigned++
+      }
+    })
+    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+
+    if (assigned > 0) {
+      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
+        type: 'self-assign',
+        count: assigned
+      }
+    }
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificates?view=mine')
+  })
+
+  // ------------------------------------------
+  // POST /allocation/ea-caseworker/unassign
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/ea-caseworker/unassign', function (req, res) {
+    var currentUser = req.session.data['currentUser'] || {}
+    if (!currentUser.id) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/regulator-index')
+    }
+
+    var selected = req.body['selected-orgs']
+    if (!selected) selected = []
+    if (!Array.isArray(selected)) selected = [selected]
+
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var unassigned = 0
+    selected.forEach(function (orgId) {
+      // Only allow unassigning own cases — never others'.
+      if (allocations[orgId] === currentUser.id) {
+        delete allocations[orgId]
+        unassigned++
+      }
+    })
+    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+
+    if (unassigned > 0) {
+      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
+        type: 'unassign',
+        count: unassigned
+      }
+    }
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificates?view=mine')
+  })
+
+  // ============================================
   // TEAM-LEAD DISTRIBUTE & ASSIGN (kept at original URLs, used by EA team lead)
   // ============================================
 
