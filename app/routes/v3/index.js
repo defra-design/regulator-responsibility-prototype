@@ -66,6 +66,7 @@ const { registerManageOrganisationDetailsRoutes } = require('./manage-organisati
 const { registerChangeOrgAndApprovedPersonsRoutes } = require('./change-org-and-approved-persons');
 const { registerCocRoutes } = require('./certificates-of-compliance');
 const { registerMvpCocRoutes } = require('./mvp-coc');
+const { registerAutoAcceptCocRoutes } = require('./auto-accept-coc');
 const { registerM2NotificationRoutes } = require('./notifications');
 const { registerM3AllocationRoutes } = require('./allocation');
 const { registerOrgSingleViewRoutes } = require('./org-single-view');
@@ -95,6 +96,7 @@ registerPackagingDataRoutes(router);
 registerManageOrganisationDetailsRoutes(router);
 registerCocRoutes(router);
 registerMvpCocRoutes(router);
+registerAutoAcceptCocRoutes(router);
 registerM2NotificationRoutes(router);
 registerM3AllocationRoutes(router);
 registerOrgSingleViewRoutes(router);

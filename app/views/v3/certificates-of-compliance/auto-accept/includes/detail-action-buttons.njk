@@ -1,0 +1,23 @@
+{# ============================================================
+   Detail page action buttons — Cancel only (auto-accept POC).
+   Submitted certs are auto-accepted, so the Accept button is removed.
+   Regulators only need a Cancel action when a cert should not stand.
+
+   Expects:
+     cert            full certificate object
+     version         current version slug (for URLs)
+     docTypeLower    'certificate' or 'statement'
+     isMonitoring    true for not-submitted/late certs (no actions)
+     deadlinePassed  true to hide the Cancel button after the deadline
+     secondaryClass  optional override for the Cancel button class
+   ============================================================ #}
+{% set secondaryClass = secondaryClass or 'govuk-button--secondary' %}
+{% if not isMonitoring and cert.reviewStatus != 'Cancelled' and not deadlinePassed %}
+  <div class="govuk-button-group">
+    {{ govukButton({
+      text: "Cancel " + docTypeLower,
+      classes: secondaryClass,
+      href: "/" + version + "/certificates-of-compliance/auto-accept/cancel-certificate?orgId=" + cert.orgId
+    }) }}
+  </div>
+{% endif %}

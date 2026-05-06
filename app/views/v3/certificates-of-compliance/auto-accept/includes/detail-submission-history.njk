@@ -1,0 +1,35 @@
+{% if cert.submissionHistory and cert.submissionHistory.length > 0 %}
+
+  {% set historyRows = [] %}
+  {% for entry in cert.submissionHistory | reverse %}
+    {% set actionTagHtml %}
+      {% if entry.action == 'Cancelled' %}
+        {{ govukTag({ text: "Cancelled", classes: "govuk-tag--grey" }) }}
+      {% elif entry.action == 'Accepted' %}
+        {{ govukTag({ text: "Accepted", classes: "govuk-tag--blue" }) }}
+      {% endif %}
+    {% endset %}
+
+    {% set dateText = entry.date + (" at " + entry.time if entry.time else "") %}
+
+    {% set historyRows = (historyRows.push([
+      { text: dateText },
+      { html: actionTagHtml },
+      { text: entry.by },
+      { text: entry.reason or "" }
+    ]), historyRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    head: [
+      { text: "Date" },
+      { text: "Action" },
+      { text: "By" },
+      { text: "Reason" }
+    ],
+    rows: historyRows
+  }) }}
+
+{% else %}
+  <p class="govuk-body">No previous submissions.</p>
+{% endif %}

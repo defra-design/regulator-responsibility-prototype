@@ -1,0 +1,33 @@
+{% if previousCertificates and previousCertificates.length > 0 %}
+
+  {% set previousRows = [] %}
+  {% for entry in previousCertificates %}
+    {% set submissionTagHtml %}{{ govukTag({ text: entry.submissionStatus, classes: entry.submissionStatusClass }) }}{% endset %}
+    {% set obligationTagHtml %}{{ govukTag({ text: entry.obligationStatus, classes: entry.obligationStatusClass }) }}{% endset %}
+
+    {# Year is plain text for now. The route still populates entry.linkUrl
+       so we can re-enable a link to the historical certificate later by
+       wrapping {{ entry.year }} in an anchor again. #}
+    {% set previousRows = (previousRows.push([
+      { text: entry.year },
+      { text: entry.submissionDate or "–" },
+      { html: submissionTagHtml },
+      { html: obligationTagHtml }
+    ]), previousRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    caption: "Last 3 compliance years",
+    captionClasses: "govuk-visually-hidden",
+    head: [
+      { text: "Compliance year" },
+      { text: "Date submitted" },
+      { text: "Submission status" },
+      { text: "Obligation status" }
+    ],
+    rows: previousRows
+  }) }}
+
+{% else %}
+  <p class="govuk-body">No previous certificates of compliance.</p>
+{% endif %}

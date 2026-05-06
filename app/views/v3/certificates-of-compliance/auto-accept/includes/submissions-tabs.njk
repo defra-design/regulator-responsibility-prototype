@@ -1,0 +1,121 @@
+{# Variant: auto-accept tabs
+   Rationale: Auto-accept proof of concept. Submitted certificates are
+   automatically accepted, so the Pending tab is removed. Regulators
+   review the Accepted tab and cancel any cert that should not stand. #}
+
+{# ============================================================
+   Submissions tabs — auto-accept variant
+
+   SNAPSHOT-SAFE: every panel is rendered into the DOM. Inactive
+   panels carry govuk-tabs__panel--hidden so the GOV.UK Tabs JS
+   can toggle them. See "Tabbed list pages — snapshot rule" in
+   CLAUDE.md.
+
+   Expects:
+     activeTab           'accepted' | 'cancelled' | 'not-submitted'
+     acceptedTab         { data, count }
+     cancelledTab        { data, count }
+     notSubmittedTab     { data, count }
+     acceptedCount, cancelledCount, notSubmittedCount   (totals)
+     searchTerm, version
+   ============================================================ #}
+
+{# ----- Macro: render one tab panel ----- #}
+{% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, includeDateColumn, version, searchTerm) %}
+  <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
+    <p class="govuk-body-l govuk-!-margin-bottom-4">
+      <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
+    </p>
+
+    {% if tab.data and tab.data.length > 0 %}
+      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+        <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
+            <th class="govuk-table__header" scope="col">Organisation ID</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Obligation status</th>
+            <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if id == 'not-submitted' else 'none' }}">Percentage met</th>
+            {% if includeDateColumn %}
+              <th class="govuk-table__header" scope="col" aria-sort="{{ 'descending' if id == 'accepted' else 'none' }}" data-type="date">Date submitted</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for cert in tab.data %}
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell" data-sort-value="{{ cert.orgName | lower }}">
+                {% if id == 'cancelled' %}
+                  <a href="/{{ version }}/certificates-of-compliance/auto-accept/cancelled-submission?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                {% else %}
+                  <a href="/{{ version }}/certificates-of-compliance/auto-accept/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                {% endif %}
+              </td>
+              <td class="govuk-table__cell">{{ cert.orgId }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
+                {% if cert.obligationStatus == 'met' %}
+                  {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                {% else %}
+                  {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                {% endif %}
+              </td>
+              <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
+              {% if includeDateColumn %}
+                <td class="govuk-table__cell" data-sort-value="{{ cert.submissionDate | isoDate }}">
+                  {{ cert.submissionDate | displayDate or '—' }}
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+    {% else %}
+      <p class="govuk-body">{{ emptyText }}</p>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+<div class="govuk-tabs" data-module="govuk-tabs">
+
+  <h2 class="govuk-tabs__title">Contents</h2>
+
+  <ul class="govuk-tabs__list">
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'accepted' }}">
+      <a class="govuk-tabs__tab" href="#accepted" id="tab-accepted">
+        Accepted
+      </a>
+    </li>
+    {# TEMP: Cancelled tab hidden — restore when needed #}
+    {# <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
+      <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
+        Cancelled
+      </a>
+    </li> #}
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'not-submitted' }}">
+      <a class="govuk-tabs__tab" href="#not-submitted" id="tab-not-submitted">
+        Not submitted
+      </a>
+    </li>
+  </ul>
+
+  {{ renderTabPanel('accepted', acceptedTab,
+       'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
+       'Accepted submissions',
+       'No accepted',
+       true, version, searchTerm) }}
+
+  {# TEMP: Cancelled panel hidden — restore when needed #}
+  {# {{ renderTabPanel('cancelled', cancelledTab,
+       'cancelled submission{n_s}' | replace("{n_s}", "s" if cancelledTab.count != 1 else ""),
+       'Cancelled submissions',
+       'No cancelled submissions.',
+       true, version, searchTerm) }} #}
+
+  {{ renderTabPanel('not-submitted', notSubmittedTab,
+       'not submitted' | replace("{n_s}", "s" if notSubmittedTab.count != 1 else ""),
+       'Not submitted',
+       'All submitted',
+       false, version, searchTerm) }}
+
+</div>

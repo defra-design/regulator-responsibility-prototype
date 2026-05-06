@@ -1,0 +1,47 @@
+{% extends "layouts/" + version + ".njk" %}
+{% from version + "/certificates-of-compliance/auto-accept/includes/email-preview.njk" import emailPreview %}
+
+{% block pageTitle %}
+  Email: submission cancelled – {{ cert.orgName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/auto-accept/certificate-details?orgId=" + cert.orgId
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+
+  {% call emailPreview({ to: cert.contact.email, subject: "Your " + docTypeLower + " of compliance submission has been cancelled" }) %}
+
+    <p class="govuk-body">Dear {{ cert.contact.name }},</p>
+
+    <p class="govuk-body">Your {{ docTypeLower }} of compliance for <strong>{{ cert.orgName }}</strong> ({{ cert.orgId }}) for the {{ cert.complianceYear }} compliance year has been cancelled by your regulator.</p>
+
+    {% if cancelReason %}
+      <h2 class="govuk-heading-s">Reason for cancellation</h2>
+      <p class="govuk-body">{{ cancelReason }}</p>
+    {% endif %}
+
+    {% if cancelNote %}
+      <h2 class="govuk-heading-s">Note from your regulator</h2>
+      <p class="govuk-body">{{ cancelNote }}</p>
+    {% endif %}
+
+    <hr>
+
+    <h2 class="govuk-heading-s">What you need to do</h2>
+
+    <p class="govuk-body">Review the reason for cancellation and resubmit your {{ docTypeLower }} of compliance before the deadline of <strong>31 January {{ cert.complianceYear | int + 1 }}</strong>.</p>
+
+    <p class="govuk-body">Sign in to the pEPR service to resubmit:</p>
+    <p class="govuk-body"><a href="#" class="govuk-link">https://packaging-extended-producer-responsibility.service.gov.uk</a></p>
+
+    <p class="govuk-body">If you have any questions, contact your regulator.</p>
+
+  {% endcall %}
+{% endblock %}
