@@ -159,10 +159,64 @@ function distributeByCustomCounts (unallocatedOrgIds, teamMembers, customCounts)
 }
 
 // ============================================
+// PERSONAS — three regulator personas the iter2 regulator-index switches between
+// ============================================
+
+var PERSONAS = {
+  'ea-team-lead': {
+    currentUser: {
+      id: 'cs-tl-01',
+      name: 'Rachel Adams',
+      role: 'team-lead',
+      team: 'compliance-schemes',
+      teamLabel: 'Environment Agency',
+      roleLabel: 'Team Lead'
+    },
+    landing: '/certificates-of-compliance/allocation/ea-team-lead/certificates'
+  },
+  'ea-caseworker': {
+    currentUser: {
+      id: 'cs-cw-01',
+      name: 'Sarah Sheridan',
+      role: 'caseworker',
+      team: 'compliance-schemes',
+      teamLabel: 'Environment Agency',
+      roleLabel: 'Caseworker'
+    },
+    landing: '/certificates-of-compliance/allocation/ea-caseworker/certificates'
+  },
+  'devolved': {
+    currentUser: {
+      id: 'dn-cw-01',
+      name: 'Bethan Williams',
+      role: 'caseworker',
+      team: 'devolved-nations',
+      teamLabel: 'Devolved nations regulator',
+      roleLabel: 'Caseworker',
+      region: 'Wales'
+    },
+    landing: '/certificates-of-compliance/allocation/devolved/certificates'
+  }
+}
+
+// ============================================
 // ROUTE REGISTRATION
 // ============================================
 
 function registerM3AllocationRoutes (router) {
+
+  // ------------------------------------------
+  // POST /allocation/set-persona — switch persona from regulator-index cards
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/set-persona', function (req, res) {
+    var key = req.body.persona
+    var persona = PERSONAS[key]
+    if (!persona) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/regulator-index')
+    }
+    req.session.data['currentUser'] = persona.currentUser
+    res.redirect('/' + version + persona.landing)
+  })
 
   // ------------------------------------------
   // GET /m3/distribute-settings

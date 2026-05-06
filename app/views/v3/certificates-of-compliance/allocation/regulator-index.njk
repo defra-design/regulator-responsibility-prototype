@@ -1,5 +1,9 @@
 {% extends "layouts/" + version + ".njk" %}
 
+{% block pageTitle %}
+  Allocation iteration 2 – pick a regulator persona – pEPR – GOV.UK
+{% endblock %}
+
 {% block beforeContent %}
 {% endblock %}
 
@@ -7,44 +11,91 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">
-      pEPR: Regulators' Service
+    <span class="govuk-caption-l">Allocation – iteration 2</span>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">
+      Pick a regulator persona to explore
     </h1>
-    <h2 class="govuk-heading-l govuk-!-margin-bottom-2">
-      Regulator Org - Nation 1
-    </h2>
-    <span class="govuk-caption-l govuk-!-margin-bottom-5">Syed Raza</span>
 
-    <ul class="govuk-list">
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage your account</a>
-        <p class="govuk-body govuk-!-margin-top-2">Add or remove team members from your account</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage applications for approved and delegated people</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject applications for approved and delegated persons</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage registration submissions</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject registration application submissions</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage packaging data submissions</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject packaging data submissions</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage organisation details submissions</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject organisation details submissions</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage organisation and their approved person</a>
-        <p class="govuk-body govuk-!-margin-top-2">Remove or invite approved persons</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="/{{ version }}/certificates-of-compliance/allocation/scenario">View certificates and statements of compliance</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or cancel certificates and statements of compliance</p>
-      </li>
-    </ul>
+    <p class="govuk-body">
+      Allocation works differently for each regulator and for each role inside a regulator.
+      This page lets you switch between three personas to compare how each one would manage
+      certificate-of-compliance review.
+    </p>
+
+    <p class="govuk-body govuk-!-margin-bottom-6">
+      Picking a persona sets it for the rest of your session. Come back to this page to switch.
+    </p>
+
+    {# ── Environment Agency: Team Lead ─────────────── #}
+    <div class="index__card--milestone govuk-!-margin-top-4">
+      <h2 class="govuk-heading-m govuk-!-margin-bottom-2">
+        Environment Agency — Team lead
+      </h2>
+      <p class="govuk-body govuk-!-margin-bottom-2">
+        High-volume regulator. Team lead distributes new submissions to caseworkers in bulk
+        or assigns individual cases. Top of the list shows allocation progress
+        (allocated / unallocated / completed) and compliance progress
+        (met submitted / not-met submitted / not submitted / pending) so the team lead can see at a glance how the work is moving.
+      </p>
+      <p class="govuk-body-s govuk-!-margin-bottom-4">
+        <strong>Persona:</strong> Rachel Adams · Team lead · Environment Agency
+      </p>
+
+      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/set-persona" novalidate>
+        <input type="hidden" name="persona" value="ea-team-lead">
+        {{ govukButton({
+          text: "Explore as team lead",
+          classes: "govuk-!-margin-bottom-0"
+        }) }}
+      </form>
+    </div>
+
+    {# ── Environment Agency: Caseworker ─────────────── #}
+    <div class="index__card--milestone govuk-!-margin-top-4">
+      <h2 class="govuk-heading-m govuk-!-margin-bottom-2">
+        Environment Agency — Caseworker
+      </h2>
+      <p class="govuk-body govuk-!-margin-bottom-2">
+        Caseworker view. Toggle between all submissions and submissions assigned to me.
+        Multi-select unallocated cases to assign them to yourself, or unassign your own
+        cases to put them back in the pot.
+      </p>
+      <p class="govuk-body-s govuk-!-margin-bottom-4">
+        <strong>Persona:</strong> Sarah Sheridan · Caseworker · Environment Agency
+      </p>
+
+      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/set-persona" novalidate>
+        <input type="hidden" name="persona" value="ea-caseworker">
+        {{ govukButton({
+          text: "Explore as caseworker",
+          classes: "govuk-!-margin-bottom-0"
+        }) }}
+      </form>
+    </div>
+
+    {# ── Devolved nations regulator ────────────────── #}
+    <div class="index__card--milestone govuk-!-margin-top-4">
+      <h2 class="govuk-heading-m govuk-!-margin-bottom-2">
+        Devolved nations regulator
+      </h2>
+      <p class="govuk-body govuk-!-margin-bottom-2">
+        Low-volume regulator (Wales, Scotland, Northern Ireland). Each producer has a
+        regional point of contact. No team-lead distribution — caseworkers self-assign
+        cases from their region using a multi-select action bar.
+      </p>
+      <p class="govuk-body-s govuk-!-margin-bottom-4">
+        <strong>Persona:</strong> Bethan Williams · Wales region · Devolved nations regulator
+      </p>
+
+      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/set-persona" novalidate>
+        <input type="hidden" name="persona" value="devolved">
+        {{ govukButton({
+          text: "Explore as devolved nations regulator",
+          classes: "govuk-!-margin-bottom-0"
+        }) }}
+      </form>
+    </div>
+
   </div>
 </div>
 {% endblock %}
