@@ -260,7 +260,7 @@ function registerAutoAcceptCocRoutes (router) {
       } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
         statusLabel = 'Not submitted'; statusClass = 'govuk-tag--grey'
       } else {
-        statusLabel = 'Pending'; statusClass = 'govuk-tag--blue'
+        statusLabel = 'Pending'; statusClass = 'govuk-tag--dark-grey'
       }
       return {
         orgId: cert.orgId,

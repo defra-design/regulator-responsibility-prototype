@@ -417,7 +417,7 @@ function registerMvpCocRoutes (router) {
         statusClass = 'govuk-tag--grey'
       } else {
         statusLabel = 'Pending'
-        statusClass = 'govuk-tag--blue'
+        statusClass = 'govuk-tag--dark-grey'
       }
       return Object.assign({}, cert, {
         displayStatus: statusLabel,
@@ -449,7 +449,7 @@ function registerMvpCocRoutes (router) {
       } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
         statusLabel = 'Not submitted'; statusClass = 'govuk-tag--grey'
       } else {
-        statusLabel = 'Pending'; statusClass = 'govuk-tag--blue'
+        statusLabel = 'Pending'; statusClass = 'govuk-tag--dark-grey'
       }
       return {
         orgId: cert.orgId,
@@ -996,7 +996,7 @@ function registerMvpCocRoutes (router) {
         statusClass = 'govuk-tag--grey'
       } else {
         statusLabel = 'Pending'
-        statusClass = 'govuk-tag--blue'
+        statusClass = 'govuk-tag--dark-grey'
       }
       return Object.assign({}, cert, {
         displayStatus: statusLabel,
