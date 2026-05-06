@@ -397,14 +397,20 @@ function registerM3AllocationRoutes (router) {
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
 
+    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var directProducerCount = allCerts.filter(function (c) { return c.type === 'direct-producer' }).length
+    var complianceSchemeCount = allCerts.filter(function (c) { return c.type === 'compliance-scheme' }).length
+
+    var typeFilteredCerts = allCerts.filter(function (c) { return c.type === producerType })
+
     var activeView = req.query.view === 'mine' ? 'mine' : 'all'
     var visibleCerts = activeView === 'mine'
-      ? filterToMine(allCerts, currentUser.id)
-      : allCerts
+      ? filterToMine(typeFilteredCerts, currentUser.id)
+      : typeFilteredCerts
 
     var data = buildListPageData(visibleCerts, currentUser.id)
-    data.allCount = allCerts.length
-    data.mineCount = filterToMine(allCerts, currentUser.id).length
+    data.allCount = typeFilteredCerts.length
+    data.mineCount = filterToMine(typeFilteredCerts, currentUser.id).length
 
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
@@ -413,6 +419,9 @@ function registerM3AllocationRoutes (router) {
       activeView: activeView,
       activeTab: req.query.tab || 'pending',
       currentUserId: currentUser.id,
+      producerType: producerType,
+      directProducerCount: directProducerCount,
+      complianceSchemeCount: complianceSchemeCount,
       successBanner: successBanner,
       version: version
     }))

@@ -33,9 +33,36 @@
       {% endif %}
     {% endif %}
 
-    {# ── View toggle ───────────────────────────────── #}
-    {% set basePath = "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificates" %}
-    {% include "v3/certificates-of-compliance/allocation/includes/view-toggle.njk" %}
+    {# ── Producer-type sub-navigation ───────────────── #}
+    {% set _viewSuffix = "&view=" + activeView %}
+    <nav class="moj-sub-navigation govuk-!-margin-bottom-5" aria-label="Filter by producer type">
+      <ul class="moj-sub-navigation__list">
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link"
+            {% if producerType == 'direct-producer' %}aria-current="page"{% endif %}
+            href="?producer-type=direct-producer{{ _viewSuffix }}">Direct producers ({{ directProducerCount | numComma }})</a>
+        </li>
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link"
+            {% if producerType == 'compliance-scheme' %}aria-current="page"{% endif %}
+            href="?producer-type=compliance-scheme{{ _viewSuffix }}">Compliance schemes ({{ complianceSchemeCount | numComma }})</a>
+        </li>
+      </ul>
+    </nav>
+
+    {# ── View toggle (All submissions / Assigned to me) ── #}
+    <div class="govuk-button-group govuk-!-margin-bottom-4">
+      {{ govukButton({
+        text: "All submissions (" + (allCount | numComma) + ")",
+        href: "?producer-type=" + producerType + "&view=all",
+        classes: "" if activeView == 'all' else "govuk-button--secondary"
+      }) }}
+      {{ govukButton({
+        text: "Assigned to me (" + (mineCount | numComma) + ")",
+        href: "?producer-type=" + producerType + "&view=mine",
+        classes: "" if activeView == 'mine' else "govuk-button--secondary"
+      }) }}
+    </div>
 
     {# ── Action form wraps the tabs so checkbox selections submit together ── #}
     {% if activeView == 'mine' %}
