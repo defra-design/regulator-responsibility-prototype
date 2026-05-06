@@ -98,6 +98,12 @@
     .moj-search__button {
       margin-left: 0;
     }
+
+    @include govuk-media-query($until: tablet) {
+      .govuk-form-group {
+        flex: 1 1 100%;
+      }
+    }
   }
 
   .v3-search-flush--full-width {
@@ -495,6 +501,11 @@
     flex-wrap: wrap;
     align-items: flex-end;
     gap: govuk-spacing(3);
+
+    @include govuk-media-query($until: tablet) {
+      flex-direction: column;
+      align-items: stretch;
+    }
   }
 
   .v3-segment-radios {
@@ -505,6 +516,17 @@
     .govuk-radios__label {
       font-weight: bold;
       white-space: nowrap;
+    }
+
+    @include govuk-media-query($until: tablet) {
+      .govuk-radios__item {
+        display: block;
+        margin-right: 0;
+      }
+
+      .govuk-radios__label {
+        white-space: normal;
+      }
     }
   }
 
@@ -1300,5 +1322,9 @@
 // we're targeting <body>, which sits above .v3.
 body:has(.v3-sticky-actions) {
   padding-bottom: 140px;
+
+  @include govuk-media-query($until: tablet) {
+    padding-bottom: 100px;
+  }
 }
 
