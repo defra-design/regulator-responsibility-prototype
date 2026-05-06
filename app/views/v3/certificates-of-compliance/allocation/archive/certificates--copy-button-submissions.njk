@@ -1,6 +1,6 @@
-{# Variant: clipboard-submissions
-   Rationale: MoJ multi-select checkboxes with bulk copy to clipboard as tab-separated text — pastes directly into spreadsheet cells without file download
-   Trade-offs: No file artifact, but clipboard API requires HTTPS in some browsers #}
+{# Variant: copy-button-submissions
+   Rationale: Per-row copy button next to each org name — copies orgName + orgId to clipboard as tab-separated text for pasting into spreadsheet cells
+   Trade-offs: Low friction for single-row copying, but tedious for bulk operations #}
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
@@ -37,7 +37,7 @@
             <a class="moj-sub-navigation__link" href="/{{ version }}/certificates-of-compliance/allocation/overview">Overview</a>
           </li>
           <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link" aria-current="page" href="/{{ version }}/certificates-of-compliance/allocation/certificates--clipboard-submissions">Submissions</a>
+            <a class="moj-sub-navigation__link" aria-current="page" href="/{{ version }}/certificates-of-compliance/allocation/archive/certificates--copy-button-submissions">Submissions</a>
           </li>
         </ul>
       </nav>
@@ -110,7 +110,7 @@
         {% endif %}
       </div>
 
-      {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--clipboard.njk" %}
+      {% include "v3/certificates-of-compliance/allocation/archive/includes/submissions-tabs--copy-button.njk" %}
 
     </div>
   </div>
