@@ -28,7 +28,11 @@
       {# ============================================================ #}
       {# Search                                                        #}
       {# ============================================================ #}
-      <div class="v3-search-panel govuk-!-margin-bottom-4">
+      <div class="v3-search-panel govuk-!-margin-bottom-4"
+           data-module="v3-fuzzy-search"
+           data-input-id="mvp-coc-search"
+           data-source-id="mvp-coc-search-data"
+           data-detail-base="/{{ version }}/certificates-of-compliance/mvp/certificate-details">
         <div class="moj-search v3-search-flush">
           {# Explicit action drops any hash from the current URL (tabs set
              location.hash on click) so submitting Search lands at the top
@@ -46,8 +50,12 @@
                 text: "Search by organisation name or ID",
                 classes: "moj-search__label govuk-!-font-weight-bold"
               },
+              hint: {
+                text: "Start typing to see live matches (3+ characters)."
+              },
               attributes: {
-                spellcheck: "false"
+                spellcheck: "false",
+                autocomplete: "off"
               }
             }) }}
             {{ govukButton({
@@ -56,44 +64,53 @@
             }) }}
           </form>
         </div>
-        {% if searchTerm %}
-          <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-            {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
-            <a href="?mvp-coc-tab={{ activeTab }}&producer-type={{ producerType }}&mvp-coc-search=" class="govuk-link govuk-!-margin-left-2">Clear search</a>
-          </p>
-          {% if searchResults | length > 0 %}
-            <table class="govuk-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th class="govuk-table__header" scope="col">Organisation name</th>
-                  <th class="govuk-table__header" scope="col">Organisation ID</th>
-                  <th class="govuk-table__header" scope="col">Submission status</th>
-                  <th class="govuk-table__header" scope="col">Obligation status</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                {% for cert in searchResults %}
+
+        {# Inline JSON dataset for the client-side fuzzy search. Filtered
+           server-side by producerType so we only ship what's relevant. #}
+        <script type="application/json" id="mvp-coc-search-data">{{ searchData | dump | safe }}</script>
+
+        {# Live results container — JS overwrites this once the user has
+           typed 3+ characters. Server-rendered fallback below for no-JS. #}
+        <div data-results>
+          {% if searchTerm %}
+            <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+              {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
+              <a href="?mvp-coc-tab={{ activeTab }}&producer-type={{ producerType }}&mvp-coc-search=" class="govuk-link govuk-!-margin-left-2">Clear search</a>
+            </p>
+            {% if searchResults | length > 0 %}
+              <table class="govuk-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+                <thead class="govuk-table__head">
                   <tr class="govuk-table__row">
-                    <td class="govuk-table__cell">
-                      <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
-                    </td>
-                    <td class="govuk-table__cell">{{ cert.orgId }}</td>
-                    <td class="govuk-table__cell">
-                      {{ govukTag({ text: cert.displayStatus, classes: cert.displayStatusClass + " govuk-!-font-size-16" }) }}
-                    </td>
-                    <td class="govuk-table__cell">
-                      {% if cert.obligationStatus == 'met' %}
-                        {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                      {% else %}
-                        {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                      {% endif %}
-                    </td>
+                    <th class="govuk-table__header" scope="col">Organisation name</th>
+                    <th class="govuk-table__header" scope="col">Organisation ID</th>
+                    <th class="govuk-table__header" scope="col">Submission status</th>
+                    <th class="govuk-table__header" scope="col">Obligation status</th>
                   </tr>
-                {% endfor %}
-              </tbody>
-            </table>
+                </thead>
+                <tbody class="govuk-table__body">
+                  {% for cert in searchResults %}
+                    <tr class="govuk-table__row">
+                      <td class="govuk-table__cell">
+                        <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                      </td>
+                      <td class="govuk-table__cell">{{ cert.orgId }}</td>
+                      <td class="govuk-table__cell">
+                        {{ govukTag({ text: cert.displayStatus, classes: cert.displayStatusClass + " govuk-!-font-size-16" }) }}
+                      </td>
+                      <td class="govuk-table__cell">
+                        {% if cert.obligationStatus == 'met' %}
+                          {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                        {% else %}
+                          {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            {% endif %}
           {% endif %}
-        {% endif %}
+        </div>
       </div>
 
       {# ============================================================ #}

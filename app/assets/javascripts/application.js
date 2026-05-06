@@ -444,4 +444,127 @@ window.GOVUKPrototypeKit.documentReady(() => {
     })
   }
 
+  // --------------------------------------------
+  // V3 fuzzy search — incremental client-side filter
+  //
+  // Opt-in via data-module="v3-fuzzy-search" on a wrapper that contains:
+  //   - the search <input> (looked up by id from data-input-id)
+  //   - a <script type="application/json" id="..."> with [{orgId, orgName, type, displayStatus, displayStatusClass, obligationStatus}]
+  //   - a results container (data-results) that the JS updates
+  //
+  // Behaviour:
+  //   - Triggers when input has >= 3 characters
+  //   - Substring match (highest score) + subsequence match (lower score)
+  //     so typos like "tsco" still match "Tesco"
+  //   - Keeps the no-JS form submit path intact — this just layers
+  //     live filtering on top
+  // --------------------------------------------
+  document.querySelectorAll('[data-module="v3-fuzzy-search"]').forEach(function (wrapper) {
+    var inputId = wrapper.getAttribute('data-input-id')
+    var dataId = wrapper.getAttribute('data-source-id')
+    var detailBase = wrapper.getAttribute('data-detail-base')
+    var input = inputId ? document.getElementById(inputId) : null
+    var dataEl = dataId ? document.getElementById(dataId) : null
+    var resultsEl = wrapper.querySelector('[data-results]')
+    if (!input || !dataEl || !resultsEl) return
+
+    var rows = []
+    try { rows = JSON.parse(dataEl.textContent || '[]') } catch (e) { rows = [] }
+
+    function score (query, target) {
+      query = (query || '').toLowerCase()
+      target = (target || '').toLowerCase()
+      if (!query) return 0
+      var idx = target.indexOf(query)
+      if (idx !== -1) return 1000 - idx
+      // Subsequence match — chars appear in order with gaps
+      var qi = 0
+      for (var ti = 0; ti < target.length && qi < query.length; ti++) {
+        if (target.charAt(ti) === query.charAt(qi)) qi++
+      }
+      if (qi === query.length) return 100 - (target.length - query.length)
+      return 0
+    }
+
+    function escapeHtml (s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+    }
+
+    function render (query, matches) {
+      if (!query || query.length < 3) {
+        resultsEl.innerHTML = ''
+        return
+      }
+      if (matches.length === 0) {
+        resultsEl.innerHTML =
+          '<p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">' +
+          '0 results for "<strong>' + escapeHtml(query) + '</strong>".' +
+          '</p>'
+        return
+      }
+
+      var rowsHtml = matches.map(function (cert) {
+        var obligationTag = cert.obligationStatus === 'met'
+          ? '<strong class="govuk-tag govuk-tag--green govuk-!-font-size-16">Met</strong>'
+          : '<strong class="govuk-tag govuk-tag--red govuk-!-font-size-16">Not met</strong>'
+        var statusTag = '<strong class="govuk-tag ' + escapeHtml(cert.displayStatusClass || '') + ' govuk-!-font-size-16">' + escapeHtml(cert.displayStatus || '') + '</strong>'
+        return '<tr class="govuk-table__row">' +
+          '<td class="govuk-table__cell"><a href="' + escapeHtml(detailBase) + '?orgId=' + encodeURIComponent(cert.orgId) + '" class="govuk-link govuk-link--no-visited-state">' + escapeHtml(cert.orgName) + '</a></td>' +
+          '<td class="govuk-table__cell">' + escapeHtml(cert.orgId) + '</td>' +
+          '<td class="govuk-table__cell">' + statusTag + '</td>' +
+          '<td class="govuk-table__cell">' + obligationTag + '</td>' +
+          '</tr>'
+      }).join('')
+
+      resultsEl.innerHTML =
+        '<p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">' +
+        '<strong>' + matches.length + '</strong> result' + (matches.length === 1 ? '' : 's') + ' for "<strong>' + escapeHtml(query) + '</strong>".' +
+        '</p>' +
+        '<table class="govuk-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">' +
+        '<thead class="govuk-table__head"><tr class="govuk-table__row">' +
+        '<th class="govuk-table__header" scope="col">Organisation name</th>' +
+        '<th class="govuk-table__header" scope="col">Organisation ID</th>' +
+        '<th class="govuk-table__header" scope="col">Submission status</th>' +
+        '<th class="govuk-table__header" scope="col">Obligation status</th>' +
+        '</tr></thead>' +
+        '<tbody class="govuk-table__body">' + rowsHtml + '</tbody>' +
+        '</table>'
+    }
+
+    var filterTimer = null
+    function runFilter () {
+      var query = (input.value || '').trim()
+      if (query.length < 3) {
+        render('', [])
+        return
+      }
+      var scored = []
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i]
+        var s = Math.max(score(query, r.orgName), score(query, r.orgId))
+        if (s > 0) scored.push({ row: r, score: s })
+      }
+      scored.sort(function (a, b) { return b.score - a.score })
+      // Cap at 50 to keep DOM light — the no-JS form path still returns full results
+      var top = scored.slice(0, 50).map(function (x) { return x.row })
+      render(query, top)
+    }
+
+    input.addEventListener('input', function () {
+      clearTimeout(filterTimer)
+      filterTimer = setTimeout(runFilter, 120)
+    })
+
+    // If the page loaded with a server-side searchTerm in the input,
+    // immediately replace the server-rendered table with live results.
+    if ((input.value || '').trim().length >= 3) {
+      runFilter()
+    }
+  })
+
 })

@@ -438,6 +438,28 @@ function registerMvpCocRoutes (router) {
     var cancelledTab = buildTab(cancelledData)
     var notSubmittedTab = buildTab(notSubmittedData)
 
+    // Trimmed dataset for the client-side fuzzy search — only the fields
+    // the live results table needs. Keeps the inline JSON small.
+    var searchData = allCerts.map(function (cert) {
+      var statusLabel, statusClass
+      if (cert.reviewStatus === 'Cancelled') {
+        statusLabel = 'Cancelled'; statusClass = 'govuk-tag--grey'
+      } else if (cert.reviewStatus === 'Accepted') {
+        statusLabel = 'Accepted'; statusClass = 'govuk-tag--blue'
+      } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
+        statusLabel = 'Not submitted'; statusClass = 'govuk-tag--grey'
+      } else {
+        statusLabel = 'Pending'; statusClass = 'govuk-tag--blue'
+      }
+      return {
+        orgId: cert.orgId,
+        orgName: cert.orgName,
+        displayStatus: statusLabel,
+        displayStatusClass: statusClass,
+        obligationStatus: cert.obligationStatus
+      }
+    })
+
     return {
       activeTab: activeTab,
       producerType: producerType,
@@ -452,6 +474,7 @@ function registerMvpCocRoutes (router) {
       totalOrgs: pendingData.length + acceptedData.length + notSubmittedData.length,
       searchTerm: searchTerm,
       searchResults: searchResults,
+      searchData: searchData,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
       version: version
     }
