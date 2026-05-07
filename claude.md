@@ -340,6 +340,28 @@ Any tabbed page that may be snapshotted (`scripts/snapshot-page.js`) **must rend
 
 `scripts/snapshot-page.js` enforces this rule — it aborts if it detects a `<div class="govuk-tabs">` block with only one `govuk-tabs__panel` child. Fix the include before snapshotting.
 
+### MoJ Frontend modules — one module per `data-module` attribute
+
+Two MoJ Frontend modules **cannot share a single `data-module` attribute** on the same element. govuk-frontend's `createAll` (which MoJ's `initAll` delegates to) uses an exact-match selector — `[data-module="moj-multi-select"]` — and a value like `"moj-multi-select moj-sortable-table"` matches neither selector. Both modules silently fail to attach. No console error.
+
+**Symptoms:** the table looks like normal HTML — column headers don't become sort buttons, the select-all checkbox never appears in the thead, action-bar/select-all UI is missing.
+
+**Pattern to use:** put each module on its own element. For multi-select tables that also need sorting, wrap the table:
+
+```nunjucks
+<div data-module="moj-multi-select" data-moj-multi-select-id-prefix="select-{{ id }}-">
+  <table class="govuk-table" data-module="moj-sortable-table">
+    <thead>
+      <tr>
+        <th id="select-{{ id }}-select-all"></th>          {# MultiSelect injects select-all here #}
+        <th aria-sort="none">Organisation name</th>        {# SortableTable wires this column #}
+        ...
+```
+
+The wrapper is the multi-select root; MultiSelect queries inside it for `#${idPrefix}select-all` to find where to inject the select-all checkbox, and for `tbody input.govuk-checkboxes__input` to find the row checkboxes. The table is the sortable-table root, independent of the wrapper.
+
+**Reference implementation:** `app/views/v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk`. The pre-existing `allocation/assign.njk` pattern (`data-module="moj-multi-select moj-sortable-table"` on one `<table>`) is **broken** — don't copy it.
+
 ---
 
 ## Best practices
