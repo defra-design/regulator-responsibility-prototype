@@ -1,0 +1,108 @@
+{# ============================================================
+   Search panel — allocation pages
+
+   Mirrors the mvp/auto-accept search panel: a moj-search input
+   that submits via GET (no-JS fallback), a JSON dataset for the
+   client-side v3-search module, and a server-rendered results
+   table for the no-JS path.
+
+   Expects (from parent scope):
+     pagePath          form action (GET URL of the certificates page)
+     detailBasePath    URL of the certificate-details page
+     dataSourceId      unique id for the inline JSON dataset
+     searchTerm        current search term (string)
+     searchResults     server-side filtered + enriched cert list
+     searchData        trimmed dataset for the client-side filter
+     activeTab         'pending' | 'accepted' | 'not-submitted'
+     activeView        'all' | 'mine'
+     version
+   Optional:
+     producerType      'direct-producer' | 'compliance-scheme'
+   ============================================================ #}
+
+{% set _clearHref = pagePath + "?tab=" + activeTab + "&view=" + activeView %}
+{% if producerType %}
+  {% set _clearHref = _clearHref + "&producer-type=" + producerType %}
+{% endif %}
+
+<div class="v3-search-panel govuk-!-margin-bottom-4">
+  <div class="moj-search v3-search-flush">
+    {# Explicit action drops any hash from the current URL (tabs set
+       location.hash on click) so submitting Search lands at the top
+       instead of jumping to the tab panel anchor. #}
+    <form method="get" action="{{ pagePath }}">
+      <input type="hidden" name="tab" value="{{ activeTab }}">
+      <input type="hidden" name="view" value="{{ activeView }}">
+      {% if producerType %}
+        <input type="hidden" name="producer-type" value="{{ producerType }}">
+      {% endif %}
+      {{ govukInput({
+        id: dataSourceId + "-input",
+        name: "mvp-coc-search",
+        type: "search",
+        value: searchTerm,
+        classes: "moj-search__input",
+        label: {
+          text: "Search by organisation name or ID",
+          classes: "moj-search__label govuk-!-font-weight-bold"
+        },
+        attributes: {
+          spellcheck: "false",
+          autocomplete: "off"
+        }
+      }) }}
+      {{ govukButton({
+        text: "Search",
+        classes: "moj-search__button"
+      }) }}
+    </form>
+  </div>
+
+  {# Inline JSON dataset for the client-side substring search. Filtered
+     server-side to the current scope (producer-type / region) so we only
+     ship what's relevant. #}
+  <script type="application/json" id="{{ dataSourceId }}">{{ searchData | dump | safe }}</script>
+
+  {# Live results container — JS overwrites this as soon as the user
+     types 1+ characters. Server-rendered fallback below for no-JS. #}
+  <div data-results>
+    {% if searchTerm %}
+      <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+        {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
+        <a href="{{ _clearHref }}" class="govuk-link govuk-!-margin-left-2">Clear search</a>
+      </p>
+      {% if searchResults | length > 0 %}
+        <table class="govuk-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th class="govuk-table__header" scope="col">Organisation name</th>
+              <th class="govuk-table__header" scope="col">Organisation ID</th>
+              <th class="govuk-table__header" scope="col">Submission status</th>
+              <th class="govuk-table__header" scope="col">Obligation status</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for cert in searchResults %}
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">
+                  <a href="{{ detailBasePath }}?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                </td>
+                <td class="govuk-table__cell">{{ cert.orgId }}</td>
+                <td class="govuk-table__cell">
+                  {{ govukTag({ text: cert.displayStatus, classes: cert.displayStatusClass + " govuk-!-font-size-16" }) }}
+                </td>
+                <td class="govuk-table__cell">
+                  {% if cert.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

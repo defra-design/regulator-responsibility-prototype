@@ -26,6 +26,12 @@
       }) }}
     {% endif %}
 
+    {# ── Search ───────────────────────────────────── #}
+    {% set pagePath = "/" + version + "/certificates-of-compliance/allocation/devolved/certificates" %}
+    {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/devolved/certificate-details" %}
+    {% set dataSourceId = "devolved-search-data" %}
+    {% include "v3/certificates-of-compliance/allocation/includes/search-panel.njk" %}
+
     {# ── View switch ───────────────────────────────── #}
     {% set basePath = "/" + version + "/certificates-of-compliance/allocation/devolved/certificates" %}
     {% include "v3/certificates-of-compliance/allocation/includes/view-toggle.njk" %}

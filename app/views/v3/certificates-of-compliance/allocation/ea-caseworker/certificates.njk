@@ -33,6 +33,12 @@
       {% endif %}
     {% endif %}
 
+    {# ── Search ───────────────────────────────────── #}
+    {% set pagePath = "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificates" %}
+    {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificate-details" %}
+    {% set dataSourceId = "ea-caseworker-search-data" %}
+    {% include "v3/certificates-of-compliance/allocation/includes/search-panel.njk" %}
+
     {# ── Producer-type sub-navigation ───────────────── #}
     {% set _viewSuffix = "&view=" + activeView %}
     <nav class="moj-sub-navigation govuk-!-margin-bottom-5" aria-label="Filter by producer type">

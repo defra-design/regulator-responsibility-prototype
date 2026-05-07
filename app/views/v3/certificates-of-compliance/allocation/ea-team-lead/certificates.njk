@@ -33,6 +33,12 @@
       {% endif %}
     {% endif %}
 
+    {# ── Search ───────────────────────────────────── #}
+    {% set pagePath = "/" + version + "/certificates-of-compliance/allocation/ea-team-lead/certificates" %}
+    {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/ea-team-lead/certificate-details" %}
+    {% set dataSourceId = "ea-team-lead-search-data" %}
+    {% include "v3/certificates-of-compliance/allocation/includes/search-panel.njk" %}
+
     {# ── Allocation + compliance stats ─────────────── #}
     {% include "v3/certificates-of-compliance/allocation/includes/allocation-stats.njk" %}
     {% include "v3/certificates-of-compliance/allocation/includes/compliance-progress-stats.njk" %}

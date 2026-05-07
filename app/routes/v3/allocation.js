@@ -15,6 +15,7 @@ var teamConfig = require('../../data/team-config.json')
 var getObligationStatus = cocUtils.getObligationStatus
 var getMaterialBreakdown = cocUtils.getMaterialBreakdown
 var getObligationPercent = cocUtils.getObligationPercent
+var filterBySearch = cocUtils.filterBySearch
 var version = 'v3'
 
 var SESSION_KEYS = {
@@ -307,6 +308,53 @@ function filterToRegion (certs, region) {
 }
 
 // ============================================
+// HELPER: Derive submission display status (used by search-results table)
+// ============================================
+
+function deriveDisplayStatus (cert) {
+  if (cert.reviewStatus === 'Cancelled') {
+    return { displayStatus: 'Cancelled', displayStatusClass: 'govuk-tag--grey' }
+  }
+  if (cert.reviewStatus === 'Accepted') {
+    return { displayStatus: 'Accepted', displayStatusClass: 'govuk-tag--blue' }
+  }
+  if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
+    return { displayStatus: 'Not submitted', displayStatusClass: 'govuk-tag--grey' }
+  }
+  return { displayStatus: 'Pending', displayStatusClass: 'govuk-tag--dark-grey' }
+}
+
+// ============================================
+// HELPER: Build search variables for list pages
+// ============================================
+//
+// Reads ?mvp-coc-search=, runs a substring filter against the scoped
+// cert list (already filtered to producer-type / region as relevant),
+// and returns the term + enriched server-side results + the trimmed
+// JSON dataset the client-side v3-search module uses for live results.
+
+function buildSearchVars (req, scopedCerts) {
+  var searchTerm = String(req.query['mvp-coc-search'] || '').trim()
+  var searchResults = []
+  if (searchTerm) {
+    searchResults = filterBySearch(scopedCerts, searchTerm).map(function (cert) {
+      return Object.assign({}, cert, deriveDisplayStatus(cert))
+    })
+  }
+  var searchData = scopedCerts.map(function (cert) {
+    var d = deriveDisplayStatus(cert)
+    return {
+      orgId: cert.orgId,
+      orgName: cert.orgName,
+      displayStatus: d.displayStatus,
+      displayStatusClass: d.displayStatusClass,
+      obligationStatus: cert.obligationStatus
+    }
+  })
+  return { searchTerm: searchTerm, searchResults: searchResults, searchData: searchData }
+}
+
+// ============================================
 // PERSONAS — three regulator personas the iter2 journeys auto-apply on entry
 // ============================================
 
@@ -386,10 +434,12 @@ function registerM3AllocationRoutes (router) {
     data.allCount = allCerts.length
     data.mineCount = filterToMine(allCerts, currentUser.id).length
 
+    var search = buildSearchVars(req, allCerts)
+
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
 
-    res.render(version + '/certificates-of-compliance/allocation/ea-team-lead/certificates', Object.assign(data, {
+    res.render(version + '/certificates-of-compliance/allocation/ea-team-lead/certificates', Object.assign(data, search, {
       activeView: activeView,
       activeTab: req.query.tab || 'pending',
       currentUserId: currentUser.id,
@@ -454,10 +504,12 @@ function registerM3AllocationRoutes (router) {
     data.allCount = typeFilteredCerts.length
     data.mineCount = filterToMine(typeFilteredCerts, currentUser.id).length
 
+    var search = buildSearchVars(req, typeFilteredCerts)
+
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
 
-    res.render(version + '/certificates-of-compliance/allocation/ea-caseworker/certificates', Object.assign(data, {
+    res.render(version + '/certificates-of-compliance/allocation/ea-caseworker/certificates', Object.assign(data, search, {
       activeView: activeView,
       activeTab: req.query.tab || 'pending',
       currentUserId: currentUser.id,
@@ -596,10 +648,12 @@ function registerM3AllocationRoutes (router) {
     data.allCount = regionCerts.length
     data.mineCount = filterToMine(regionCerts, currentUser.id).length
 
+    var search = buildSearchVars(req, regionCerts)
+
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
 
-    res.render(version + '/certificates-of-compliance/allocation/devolved/certificates', Object.assign(data, {
+    res.render(version + '/certificates-of-compliance/allocation/devolved/certificates', Object.assign(data, search, {
       activeView: activeView,
       activeTab: req.query.tab || 'pending',
       currentUserId: currentUser.id,
