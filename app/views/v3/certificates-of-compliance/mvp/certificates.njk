@@ -28,11 +28,7 @@
       {# ============================================================ #}
       {# Search                                                        #}
       {# ============================================================ #}
-      <div class="v3-search-panel govuk-!-margin-bottom-4"
-           data-module="v3-fuzzy-search"
-           data-input-id="mvp-coc-search"
-           data-source-id="mvp-coc-search-data"
-           data-detail-base="/{{ version }}/certificates-of-compliance/mvp/certificate-details">
+      <div class="v3-search-panel govuk-!-margin-bottom-4">
         <div class="moj-search v3-search-flush">
           {# Explicit action drops any hash from the current URL (tabs set
              location.hash on click) so submitting Search lands at the top
@@ -62,12 +58,12 @@
           </form>
         </div>
 
-        {# Inline JSON dataset for the client-side fuzzy search. Filtered
+        {# Inline JSON dataset for the client-side substring search. Filtered
            server-side by producerType so we only ship what's relevant. #}
         <script type="application/json" id="mvp-coc-search-data">{{ searchData | dump | safe }}</script>
 
-        {# Live results container — JS overwrites this once the user has
-           typed 3+ characters. Server-rendered fallback below for no-JS. #}
+        {# Live results container — JS overwrites this as soon as the user
+           types 1+ characters. Server-rendered fallback below for no-JS. #}
         <div data-results>
           {% if searchTerm %}
             <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">

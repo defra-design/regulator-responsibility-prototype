@@ -438,7 +438,7 @@ function registerMvpCocRoutes (router) {
     var cancelledTab = buildTab(cancelledData)
     var notSubmittedTab = buildTab(notSubmittedData)
 
-    // Trimmed dataset for the client-side fuzzy search — only the fields
+    // Trimmed dataset for the client-side substring search — only the fields
     // the live results table needs. Keeps the inline JSON small.
     var searchData = allCerts.map(function (cert) {
       var statusLabel, statusClass

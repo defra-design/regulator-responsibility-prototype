@@ -445,21 +445,21 @@ window.GOVUKPrototypeKit.documentReady(() => {
   }
 
   // --------------------------------------------
-  // V3 fuzzy search — incremental client-side filter
+  // V3 search — incremental client-side substring filter
   //
-  // Opt-in via data-module="v3-fuzzy-search" on a wrapper that contains:
+  // Opt-in via data-module="v3-search" on a wrapper that contains:
   //   - the search <input> (looked up by id from data-input-id)
   //   - a <script type="application/json" id="..."> with [{orgId, orgName, type, displayStatus, displayStatusClass, obligationStatus}]
   //   - a results container (data-results) that the JS updates
   //
   // Behaviour:
-  //   - Triggers when input has >= 3 characters
-  //   - Substring match (highest score) + subsequence match (lower score)
-  //     so typos like "tsco" still match "Tesco"
+  //   - Triggers as soon as the input has 1+ characters
+  //   - Plain case-insensitive substring match against orgName and orgId,
+  //     ranked by match position (earlier match = higher rank)
   //   - Keeps the no-JS form submit path intact — this just layers
   //     live filtering on top
   // --------------------------------------------
-  document.querySelectorAll('[data-module="v3-fuzzy-search"]').forEach(function (wrapper) {
+  document.querySelectorAll('[data-module="v3-search"]').forEach(function (wrapper) {
     var inputId = wrapper.getAttribute('data-input-id')
     var dataId = wrapper.getAttribute('data-source-id')
     var detailBase = wrapper.getAttribute('data-detail-base')
@@ -477,12 +477,6 @@ window.GOVUKPrototypeKit.documentReady(() => {
       if (!query) return 0
       var idx = target.indexOf(query)
       if (idx !== -1) return 1000 - idx
-      // Subsequence match — chars appear in order with gaps
-      var qi = 0
-      for (var ti = 0; ti < target.length && qi < query.length; ti++) {
-        if (target.charAt(ti) === query.charAt(qi)) qi++
-      }
-      if (qi === query.length) return 100 - (target.length - query.length)
       return 0
     }
 
@@ -496,7 +490,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
     }
 
     function render (query, matches) {
-      if (!query || query.length < 3) {
+      if (!query || query.length < 1) {
         resultsEl.innerHTML = ''
         return
       }
@@ -539,7 +533,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
     var filterTimer = null
     function runFilter () {
       var query = (input.value || '').trim()
-      if (query.length < 3) {
+      if (query.length < 1) {
         render('', [])
         return
       }
@@ -562,7 +556,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
 
     // If the page loaded with a server-side searchTerm in the input,
     // immediately replace the server-rendered table with live results.
-    if ((input.value || '').trim().length >= 3) {
+    if ((input.value || '').trim().length >= 1) {
       runFilter()
     }
   })
