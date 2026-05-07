@@ -172,25 +172,26 @@ function distributeByCustomCounts (unallocatedOrgIds, teamMembers, customCounts)
 //   Not submitted submission status "Not submitted" or "Late"
 
 function buildListPageData (allCerts, currentUserId) {
+  // Default DOM order is alphabetical by orgName. The "Assigned to"
+  // column header carries aria-sort="ascending" so the MoJ sortable-table
+  // module re-sorts on init to put unallocated rows first; ties (within
+  // unallocated, or within an assignee) fall back to the orgName order
+  // we set here.
+  var byOrgName = function (a, b) { return a.orgName.localeCompare(b.orgName) }
+
   var pending = allCerts.filter(function (c) {
     return c.submissionStatus !== 'Not submitted' &&
            c.submissionStatus !== 'Late' &&
            c.reviewStatus === 'Pending'
-  }).sort(function (a, b) {
-    return new Date(a.submissionDate) - new Date(b.submissionDate)
-  })
+  }).sort(byOrgName)
 
   var accepted = allCerts.filter(function (c) {
     return c.reviewStatus === 'Accepted'
-  }).sort(function (a, b) {
-    return new Date(b.submissionDate) - new Date(a.submissionDate)
-  })
+  }).sort(byOrgName)
 
   var notSubmitted = allCerts.filter(function (c) {
     return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late'
-  }).sort(function (a, b) {
-    return (b.obligationPercent || 0) - (a.obligationPercent || 0)
-  })
+  }).sort(byOrgName)
 
   // Allocation stats — based on submitted+pending (the "live" pile of work).
   // Completed = anything Accepted/Cancelled that was at some point assigned.
