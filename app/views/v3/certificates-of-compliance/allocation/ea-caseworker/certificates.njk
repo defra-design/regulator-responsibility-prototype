@@ -50,19 +50,33 @@
       </ul>
     </nav>
 
-    {# ── View toggle (All submissions / Assigned to me) ── #}
-    <div class="govuk-button-group govuk-!-margin-bottom-4">
-      {{ govukButton({
-        text: "All submissions (" + (allCount | numComma) + ")",
-        href: "?producer-type=" + producerType + "&view=all",
-        classes: "" if activeView == 'all' else "govuk-button--secondary"
-      }) }}
-      {{ govukButton({
-        text: "Assigned to me (" + (mineCount | numComma) + ")",
-        href: "?producer-type=" + producerType + "&view=mine",
-        classes: "" if activeView == 'mine' else "govuk-button--secondary"
-      }) }}
-    </div>
+    {# ── View switch (All submissions / Assigned to me) ── #}
+    {# Real <input type="checkbox" role="switch"> so it's accessible by
+       default. JS auto-submits on change; without JS the visible Apply
+       button works as a fallback. #}
+    <form method="get" action="/{{ version }}/certificates-of-compliance/allocation/ea-caseworker/certificates" class="v3-view-switch">
+      <input type="hidden" name="producer-type" value="{{ producerType }}">
+      <label class="v3-view-switch__label" for="view-switch">
+        <span class="v3-view-switch__option {{ 'v3-view-switch__option--active' if activeView == 'all' }}">All submissions ({{ allCount | numComma }})</span>
+        <input
+          id="view-switch"
+          name="view"
+          type="checkbox"
+          role="switch"
+          value="mine"
+          class="v3-view-switch__input"
+          {% if activeView == 'mine' %}checked{% endif %}
+          onchange="this.form.submit()">
+        <span class="v3-view-switch__track" aria-hidden="true"></span>
+        <span class="v3-view-switch__option {{ 'v3-view-switch__option--active' if activeView == 'mine' }}">Assigned to me ({{ mineCount | numComma }})</span>
+      </label>
+      <noscript>
+        {{ govukButton({
+          text: "Apply",
+          classes: "govuk-button--secondary govuk-!-margin-bottom-0"
+        }) }}
+      </noscript>
+    </form>
 
     {# ── Action form wraps the tabs so checkbox selections submit together ── #}
     {% if activeView == 'mine' %}
@@ -82,18 +96,16 @@
         {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
       </form>
     {% else %}
-      {# "All submissions" view: checkboxes + "Assign selected to me" action (only unallocated rows are selectable) #}
+      {# "All submissions" view: checkboxes + "Assign to me" action (only unallocated rows are selectable). #}
+      {# Button is rendered inside each tab panel via the include's actionButtonText param. #}
       <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/ea-caseworker/assign-to-me" novalidate>
         <p class="govuk-body govuk-hint govuk-!-margin-bottom-4">
           Select unallocated cases below to assign them to yourself. Cases already assigned to other caseworkers can't be selected.
         </p>
-        {{ govukButton({
-          text: "Assign selected cases to me",
-          classes: "govuk-!-margin-bottom-4"
-        }) }}
 
         {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificate-details" %}
         {% set multiSelect = true %}
+        {% set actionButtonText = "Assign to me" %}
         {% set selectableWhen = 'unallocated' %}
         {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
       </form>

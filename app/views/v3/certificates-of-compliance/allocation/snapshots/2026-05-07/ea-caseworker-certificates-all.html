@@ -111,7 +111,7 @@
   
   </div>
 </header>
-<div class="snapshot-banner" style="background:#fff7bf;border-bottom:5px solid #fd0;padding:10px 0;"><div class="govuk-width-container"><p class="govuk-body govuk-!-margin-0" style="font-size:16px;"><strong>Snapshot:</strong> 2026-05-06 — frozen click-through demo of the v3-allocation-iter2. <a href="/" class="govuk-link">Exit</a></p></div></div>
+<div class="snapshot-banner" style="background:#fff7bf;border-bottom:5px solid #fd0;padding:10px 0;"><div class="govuk-width-container"><p class="govuk-body govuk-!-margin-0" style="font-size:16px;"><strong>Snapshot:</strong> 2026-05-07 — frozen click-through demo of the v3-allocation-iter2. <a href="/" class="govuk-link">Exit</a></p></div></div>
 
 
 
@@ -147,45 +147,64 @@
 
     
     
+    <nav class="moj-sub-navigation govuk-!-margin-bottom-5" aria-label="Filter by producer type">
+      <ul class="moj-sub-navigation__list">
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link"
+            aria-current="page"
+            href="?producer-type=direct-producer&amp;view=all">Direct producers (336)</a>
+        </li>
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link"
+            
+            href="?producer-type=compliance-scheme&amp;view=all">Compliance schemes (14)</a>
+        </li>
+      </ul>
+    </nav>
+
     
-
-
-
-<nav class="moj-sub-navigation govuk-!-margin-bottom-4" aria-label="Filter submissions by assignment">
-  <ul class="moj-sub-navigation__list">
-    <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link"
-        aria-current="page"
-        href="/v3/certificates-of-compliance/allocation/ea-caseworker/certificates?view=all">All submissions (336)</a>
-    </li>
-    <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link"
+    
+    <form method="get" action="/v3/certificates-of-compliance/allocation/ea-caseworker/certificates" class="v3-view-switch">
+      <input type="hidden" name="producer-type" value="direct-producer">
+      <label class="v3-view-switch__label" for="view-switch">
+        <span class="v3-view-switch__option v3-view-switch__option--active">All submissions (336)</span>
+        <input
+          id="view-switch"
+          name="view"
+          type="checkbox"
+          role="switch"
+          value="mine"
+          class="v3-view-switch__input"
+          
+          onchange="this.form.submit()">
+        <span class="v3-view-switch__track" aria-hidden="true"></span>
+        <span class="v3-view-switch__option ">Assigned to me (0)</span>
+      </label>
+      <noscript>
         
-        href="ea-caseworker-certificates-mine">Assigned to me (0)</a>
-    </li>
-  </ul>
-</nav>
+  
 
+  
+    
+  
+
+<button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-module="govuk-button">
+  Apply
+</button>
+
+      </noscript>
+    </form>
 
     
     
+      
       
       <form method="post" action="/v3/certificates-of-compliance/allocation/ea-caseworker/assign-to-me" novalidate>
         <p class="govuk-body govuk-hint govuk-!-margin-bottom-4">
           Select unallocated cases below to assign them to yourself. Cases already assigned to other caseworkers can't be selected.
         </p>
+
         
-  
-
-  
-    
-  
-
-<button type="submit" class="govuk-button govuk-!-margin-bottom-4" data-module="govuk-button">
-  Assign selected cases to me
-</button>
-
-
         
         
         
@@ -226,8 +245,21 @@
     </p>
 
     
+      
+        
+  
+
+  
+    
+  
+
+<button type="submit" class="govuk-button govuk-!-margin-bottom-4" data-module="govuk-button">
+  Assign to me
+</button>
+
+      
       <table class="govuk-table v3-compact-table"
-        data-module="moj-multi-select moj-sortable-table"
+        data-module="moj-multi-select moj-sortable-table" data-moj-multi-select-id-prefix="select-pending-"
         data-paginate-rows="50">
         <caption class="govuk-table__caption govuk-visually-hidden">Pending submissions</caption>
         <thead class="govuk-table__head">
@@ -12764,8 +12796,21 @@
     </p>
 
     
+      
+        
+  
+
+  
+    
+  
+
+<button type="submit" class="govuk-button govuk-!-margin-bottom-4" data-module="govuk-button">
+  Assign to me
+</button>
+
+      
       <table class="govuk-table v3-compact-table"
-        data-module="moj-multi-select moj-sortable-table"
+        data-module="moj-multi-select moj-sortable-table" data-moj-multi-select-id-prefix="select-accepted-"
         data-paginate-rows="50">
         <caption class="govuk-table__caption govuk-visually-hidden">Accepted submissions</caption>
         <thead class="govuk-table__head">
@@ -14586,8 +14631,21 @@
     </p>
 
     
+      
+        
+  
+
+  
+    
+  
+
+<button type="submit" class="govuk-button govuk-!-margin-bottom-4" data-module="govuk-button">
+  Assign to me
+</button>
+
+      
       <table class="govuk-table v3-compact-table"
-        data-module="moj-multi-select moj-sortable-table"
+        data-module="moj-multi-select moj-sortable-table" data-moj-multi-select-id-prefix="select-not-submitted-"
         data-paginate-rows="50">
         <caption class="govuk-table__caption govuk-visually-hidden">Not submitted</caption>
         <thead class="govuk-table__head">
