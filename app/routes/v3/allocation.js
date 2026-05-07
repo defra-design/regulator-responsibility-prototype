@@ -22,7 +22,118 @@ var SESSION_KEYS = {
   ALLOCATIONS: 'm3-allocations',
   PROPOSED: 'm3-proposed-allocations',
   SUCCESS_BANNER: 'm3-allocation-success',
-  STATUS_OVERRIDES: 'mvp-coc-status-overrides'
+  STATUS_OVERRIDES: 'mvp-coc-status-overrides',
+  COMMENTS: 'm3-case-comments'
+}
+
+// ============================================
+// HELPER: Case comments (shared across all 3 personas)
+// ============================================
+//
+// Append-only log of case notes per orgId. Visible to all personas.
+// Each entry: { id, author, roleLabel, teamLabel, region, timestamp, text }
+
+function getCommentsFor (req, orgId) {
+  var bag = req.session.data[SESSION_KEYS.COMMENTS] || {}
+  var list = bag[orgId] || []
+  // Newest first for display.
+  return list.slice().sort(function (a, b) {
+    return new Date(b.timestamp) - new Date(a.timestamp)
+  })
+}
+
+function addCommentForUser (req, orgId, text, currentUser) {
+  var trimmed = (text || '').trim()
+  if (!trimmed || !orgId) return false
+  var bag = req.session.data[SESSION_KEYS.COMMENTS] || {}
+  if (!bag[orgId]) bag[orgId] = []
+  bag[orgId].push({
+    id: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+    author: currentUser.name || 'Unknown user',
+    roleLabel: currentUser.roleLabel || '',
+    teamLabel: currentUser.teamLabel || '',
+    region: currentUser.region || '',
+    timestamp: new Date().toISOString(),
+    text: trimmed
+  })
+  req.session.data[SESSION_KEYS.COMMENTS] = bag
+  return true
+}
+
+// ============================================
+// HELPER: Build previous-3-years history for a cert
+// ============================================
+//
+// Duplicated from mvp-coc.js so the allocation pages can render the same
+// "Previous years" block as the mvp detail page without coupling to the
+// mvp routes. The seeding is deterministic per orgId — both pages will
+// show identical history for the same producer.
+
+function _orgHash (str) {
+  var h = 0
+  for (var i = 0; i < str.length; i++) {
+    h = ((h << 5) - h) + str.charCodeAt(i)
+    h = h & h
+  }
+  return h
+}
+
+function _historicalDate (orgId, year) {
+  var h = _orgHash(orgId + '-date-' + year)
+  var month = Math.abs(h % 11) + 1
+  var day = Math.abs((h >> 4) % 28) + 1
+  var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+  return day + ' ' + months[month] + ' ' + (year + 1)
+}
+
+function _historicalRef (orgId, year) {
+  var h = _orgHash(orgId + '-ref-' + year)
+  var num = Math.abs(h % 9000000) + 1000000
+  return 'C' + (year % 100) + 'EP' + num
+}
+
+function buildPreviousCertificates (cert) {
+  var complianceYear = parseInt(cert.complianceYear, 10) || 2026
+  var detailBase = '/' + version + '/certificates-of-compliance/mvp/historical-certificate-details'
+  var previous = []
+  var orgHash = _orgHash(cert.orgId)
+  var patterns = [
+    ['submitted-met',     'submitted-met',     'submitted-met'],
+    ['submitted-not-met', 'submitted-met',     'submitted-met'],
+    ['submitted-met',     'submitted-met',     'submitted-not-met'],
+    ['submitted-met',     'submitted-not-met', 'submitted-met'],
+    ['not-submitted',     'submitted-met',     'submitted-met'],
+    ['submitted-met',     'not-submitted',     'submitted-met'],
+    ['submitted-met',     'submitted-not-met', 'not-submitted'],
+    ['submitted-not-met', 'submitted-not-met', 'submitted-met']
+  ]
+  var pattern = patterns[Math.abs(orgHash) % patterns.length]
+
+  for (var offset = 3; offset >= 1; offset--) {
+    var year = complianceYear - offset
+    var state = pattern[3 - offset]
+    var entry = { year: year }
+    if (state === 'not-submitted') {
+      entry.submissionStatus = 'Not submitted'
+      entry.submissionStatusClass = 'govuk-tag--grey'
+      entry.obligationStatus = 'Not met'
+      entry.obligationStatusClass = 'govuk-tag--red'
+      entry.submissionDate = null
+      entry.reference = '–'
+      entry.linkUrl = null
+    } else {
+      var isMet = state === 'submitted-met'
+      entry.submissionStatus = 'Submitted'
+      entry.submissionStatusClass = 'govuk-tag--blue'
+      entry.obligationStatus = isMet ? 'Met' : 'Not met'
+      entry.obligationStatusClass = isMet ? 'govuk-tag--green' : 'govuk-tag--red'
+      entry.submissionDate = _historicalDate(cert.orgId, year)
+      entry.reference = _historicalRef(cert.orgId, year)
+      entry.linkUrl = detailBase + '?orgId=' + encodeURIComponent(cert.orgId) + '&year=' + year
+    }
+    previous.push(entry)
+  }
+  return previous
 }
 
 // ============================================
@@ -470,8 +581,23 @@ function registerM3AllocationRoutes (router) {
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
       isMonitoring: isMonitoring,
+      previousCertificates: buildPreviousCertificates(cert),
+      deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
+      comments: getCommentsFor(req, orgId),
+      addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/ea-team-lead/add-comment',
       version: version
     })
+  })
+
+  // ------------------------------------------
+  // POST /allocation/ea-team-lead/add-comment
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/ea-team-lead/add-comment', function (req, res) {
+    var orgId = req.body.orgId
+    var text = req.body['comment-text']
+    var currentUser = req.session.data['currentUser'] || {}
+    addCommentForUser(req, orgId, text, currentUser)
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-team-lead/certificate-details?orgId=' + encodeURIComponent(orgId) + '#case-notes')
   })
 
   // ============================================
@@ -541,6 +667,13 @@ function registerM3AllocationRoutes (router) {
     var isMine = cert.allocatedTo === currentUser.id
     var isUnallocated = !cert.allocatedTo
 
+    // One-time "Case assigned to you" banner after a self-assign POST.
+    var banner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    var assignSuccess = !!(banner && banner.type === 'self-assign' && banner.orgId === orgId)
+    if (assignSuccess) {
+      delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    }
+
     res.render(version + '/certificates-of-compliance/allocation/ea-caseworker/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
@@ -548,8 +681,24 @@ function registerM3AllocationRoutes (router) {
       isMonitoring: isMonitoring,
       isMine: isMine,
       isUnallocated: isUnallocated,
+      assignSuccess: assignSuccess,
+      previousCertificates: buildPreviousCertificates(cert),
+      deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
+      comments: getCommentsFor(req, orgId),
+      addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/ea-caseworker/add-comment',
       version: version
     })
+  })
+
+  // ------------------------------------------
+  // POST /allocation/ea-caseworker/add-comment
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/ea-caseworker/add-comment', function (req, res) {
+    var orgId = req.body.orgId
+    var text = req.body['comment-text']
+    var currentUser = req.session.data['currentUser'] || {}
+    addCommentForUser(req, orgId, text, currentUser)
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificate-details?orgId=' + encodeURIComponent(orgId) + '#case-notes')
   })
 
   // ------------------------------------------
@@ -579,10 +728,69 @@ function registerM3AllocationRoutes (router) {
     if (assigned > 0) {
       req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
         type: 'self-assign',
-        count: assigned
+        count: assigned,
+        orgId: selected[0]
       }
     }
+
+    // When triggered from the certificate-details page, return there so the
+    // user sees the in-context confirmation rather than being bounced to the list.
+    if (req.body['return-to'] === 'detail' && selected[0]) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificate-details?orgId=' + encodeURIComponent(selected[0]))
+    }
     res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificates?view=mine')
+  })
+
+  // ------------------------------------------
+  // GET /allocation/ea-caseworker/assign-self?orgId=X
+  // Link-style self-assign — used by the "Assign to me" action in the
+  // certificate-details summary list. Performs the same effect as the
+  // POST /assign-to-me handler but accepts a single orgId in the query
+  // string so it can sit inside a govukSummaryList actions item.
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/ea-caseworker/assign-self', function (req, res) {
+    applyPersonaForJourney(req, 'ea-caseworker')
+    var currentUser = req.session.data['currentUser'] || {}
+    var orgId = req.query.orgId
+    if (!currentUser.id || !orgId) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificates')
+    }
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    if (!allocations[orgId]) {
+      allocations[orgId] = currentUser.id
+      req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
+        type: 'self-assign',
+        count: 1,
+        orgId: orgId
+      }
+    }
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificate-details?orgId=' + encodeURIComponent(orgId))
+  })
+
+  // ------------------------------------------
+  // GET /allocation/ea-caseworker/unassign-self?orgId=X
+  // Link-style unassign — only unassigns when the case is currently the
+  // caller's, never another caseworker's.
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/ea-caseworker/unassign-self', function (req, res) {
+    applyPersonaForJourney(req, 'ea-caseworker')
+    var currentUser = req.session.data['currentUser'] || {}
+    var orgId = req.query.orgId
+    if (!currentUser.id || !orgId) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificates')
+    }
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    if (allocations[orgId] === currentUser.id) {
+      delete allocations[orgId]
+      req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
+        type: 'self-unassign',
+        count: 1,
+        orgId: orgId
+      }
+    }
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificate-details?orgId=' + encodeURIComponent(orgId))
   })
 
   // ------------------------------------------
@@ -686,6 +894,12 @@ function registerM3AllocationRoutes (router) {
     var isMine = cert.allocatedTo === currentUser.id
     var isUnallocated = !cert.allocatedTo
 
+    var banner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    var assignSuccess = !!(banner && banner.type === 'self-assign' && banner.orgId === orgId)
+    if (assignSuccess) {
+      delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    }
+
     res.render(version + '/certificates-of-compliance/allocation/devolved/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
@@ -693,9 +907,25 @@ function registerM3AllocationRoutes (router) {
       isMonitoring: isMonitoring,
       isMine: isMine,
       isUnallocated: isUnallocated,
+      assignSuccess: assignSuccess,
       region: currentUser.region,
+      previousCertificates: buildPreviousCertificates(cert),
+      deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
+      comments: getCommentsFor(req, orgId),
+      addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/devolved/add-comment',
       version: version
     })
+  })
+
+  // ------------------------------------------
+  // POST /allocation/devolved/add-comment
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/devolved/add-comment', function (req, res) {
+    var orgId = req.body.orgId
+    var text = req.body['comment-text']
+    var currentUser = req.session.data['currentUser'] || {}
+    addCommentForUser(req, orgId, text, currentUser)
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/devolved/certificate-details?orgId=' + encodeURIComponent(orgId) + '#case-notes')
   })
 
   // ------------------------------------------
@@ -725,10 +955,39 @@ function registerM3AllocationRoutes (router) {
     if (assigned > 0) {
       req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
         type: 'self-assign',
-        count: assigned
+        count: assigned,
+        orgId: selected[0]
       }
     }
+
+    if (req.body['return-to'] === 'detail' && selected[0]) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/devolved/certificate-details?orgId=' + encodeURIComponent(selected[0]))
+    }
     res.redirect('/' + version + '/certificates-of-compliance/allocation/devolved/certificates?view=mine')
+  })
+
+  // ------------------------------------------
+  // GET /allocation/devolved/assign-self?orgId=X
+  // Link-style self-assign for the certificate-details summary list.
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/devolved/assign-self', function (req, res) {
+    applyPersonaForJourney(req, 'devolved')
+    var currentUser = req.session.data['currentUser'] || {}
+    var orgId = req.query.orgId
+    if (!currentUser.id || !orgId) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/devolved/certificates')
+    }
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    if (!allocations[orgId] && regionForOrgId(orgId) === currentUser.region) {
+      allocations[orgId] = currentUser.id
+      req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
+        type: 'self-assign',
+        count: 1,
+        orgId: orgId
+      }
+    }
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/devolved/certificate-details?orgId=' + encodeURIComponent(orgId))
   })
 
   // ============================================

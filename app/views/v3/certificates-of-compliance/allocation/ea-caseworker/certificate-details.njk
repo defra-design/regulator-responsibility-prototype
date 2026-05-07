@@ -1,7 +1,16 @@
+{# ============================================================
+   EA Caseworker — certificate details
+   Design baseline: mvp/certificate-details.njk
+   Allocation-specific extras:
+     - Assignment summary list at top + Assign-to-me / Unassign button
+     - Case notes section before the action buttons
+   Action buttons (Accept / Cancel) only render when isMine.
+   ============================================================ #}
+
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  {{ cert.orgName }} — Caseworker view — pEPR – GOV.UK
+  {{ cert.orgName }} – {{ "Certificate" if cert.type != "compliance-scheme" else "Statement" }} of compliance – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -15,80 +24,205 @@
 
   {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
   {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+  {% set producerType = "producer" if cert.type != "compliance-scheme" else "compliance scheme" %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
+      {# One-time success banner after self-assigning from this page. #}
+      {% if assignSuccess %}
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+            {% set assignBannerHtml %}
+              <p class="govuk-body govuk-!-margin-bottom-0">This case is now assigned to you.</p>
+            {% endset %}
+            {{ govukNotificationBanner({
+              html: assignBannerHtml,
+              titleText: "Case assigned",
+              type: "success"
+            }) }}
+          </div>
+        </div>
+      {% endif %}
+
+      {# Page heading with caption #}
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ cert.complianceYear }}</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
 
-      {# ── Allocation action panel ─────────────── #}
-      {# <div class="govuk-inset-text govuk-!-margin-bottom-6">
-        {% if isMine %}
-          <p class="govuk-body">This case is <strong>assigned to you</strong>.</p>
-          <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/ea-caseworker/unassign" novalidate>
-            <input type="hidden" name="selected-orgs" value="{{ cert.orgId }}">
-            {{ govukButton({
-              text: "Unassign and put back in pot",
-              classes: "govuk-button--secondary govuk-!-margin-bottom-0"
-            }) }}
-          </form>
-        {% elif isUnallocated %}
-          <p class="govuk-body">This case is <strong>unallocated</strong>.</p>
-          <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/ea-caseworker/assign-to-me" novalidate>
-            <input type="hidden" name="selected-orgs" value="{{ cert.orgId }}">
-            {{ govukButton({
-              text: "Assign to me",
-              classes: "govuk-!-margin-bottom-0"
-            }) }}
-          </form>
-        {% else %}
-          <p class="govuk-body">
-            This case is assigned to <strong>{{ cert.allocatedToName }}</strong>.
-            Only the assigned caseworker (or a team lead) can change the assignment.
-          </p>
-        {% endif %}
-      </div> #}
+      {# Allocation summary — caseworker view.
+         Mirrors the team-lead pattern: value shows the assignee name
+         (or plain "Unallocated"), action link sits on the right. #}
+      {% set assignedDisplay = cert.allocatedToName or "Unallocated" %}
+      {% set assignActionItems = [] %}
+      {% if isUnallocated %}
+        {% set assignActionItems = (assignActionItems.push({
+          href: "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/assign-self?orgId=" + cert.orgId,
+          text: "Assign to me",
+          visuallyHiddenText: "case for " + cert.orgName
+        }), assignActionItems) %}
+      {% elif isMine %}
+        {% set assignActionItems = (assignActionItems.push({
+          href: "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/unassign-self?orgId=" + cert.orgId,
+          text: "Unassign",
+          visuallyHiddenText: "case for " + cert.orgName
+        }), assignActionItems) %}
+      {% endif %}
 
-      {# ── Cert summary ─────────────────────────── #}
-      {{ govukSummaryList({
-        rows: [
-          { key: { text: "Type" }, value: { text: cert.typeLabel } },
-          { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
-          { key: { text: "Submission status" }, value: { text: cert.submissionStatus or "—" } },
-          { key: { text: "Review status" }, value: { text: cert.reviewStatus or "—" } },
-          {
-            key: { text: "Obligation status" },
-            value: {
-              html: '<strong class="govuk-tag govuk-tag--' + ('green' if obligationStatus == 'met' else 'red') + '">' + ('Met' if obligationStatus == 'met' else 'Not met') + '</strong>'
-            }
-          }
-        ]
-      }) }}
-
-      {# ── Material obligations ────────────────────── #}
-      <h2 class="govuk-heading-l govuk-!-margin-top-8">Material obligations</h2>
-      {% include "v3/certificates-of-compliance/mvp/includes/detail-materials.njk" %}
-
-      {# ── Review actions (only when assigned to current user, and there's something to review) ── #}
-      {% if isMine and cert.reviewStatus == 'Pending' and not isMonitoring %}
-        <h2 class="govuk-heading-l govuk-!-margin-top-8">Review</h2>
-        <p class="govuk-body">
-          Use the standard review flow to accept or cancel this {{ docTypeLower }}. Actions are shared
-          across the prototype — accepting here is reflected in the MVP review queue.
-        </p>
-        <div class="govuk-button-group">
-          {{ govukButton({
-            text: "Accept " + docTypeLower,
-            href: "/" + version + "/certificates-of-compliance/mvp/accept-certificate?orgId=" + cert.orgId
-          }) }}
-          {{ govukButton({
-            text: "Cancel " + docTypeLower,
-            href: "/" + version + "/certificates-of-compliance/mvp/cancel-certificate?orgId=" + cert.orgId,
-            classes: "govuk-button--warning"
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ govukSummaryList({
+            classes: "govuk-!-margin-bottom-6",
+            rows: [
+              {
+                key: { text: "Assigned to" },
+                value: { text: assignedDisplay },
+                actions: { items: assignActionItems }
+              }
+            ]
           }) }}
         </div>
+      </div>
+
+      {# Page-level data freshness disclaimer (mirrors mvp). #}
+      {% if not isMonitoring %}
+        {% set snapshotInsetHtml %}
+          <p class="govuk-body">The information on this {{ docTypeLower }} was correct at the time of submission.</p>
+        {% endset %}
+        {{ govukInsetText({
+          html: snapshotInsetHtml,
+          classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
+        }) }}
+      {% else %}
+        {% set liveInsetHtml %}
+          <p class="govuk-body">This {{ docTypeLower }} is not submitted so the information will update if changed by the {{ producerType }}.</p>
+        {% endset %}
+        {{ govukInsetText({
+          html: liveInsetHtml,
+          classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
+        }) }}
       {% endif %}
+
+      {# Review status tag — built here for use in merged status list #}
+      {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
+        {% if cert.reviewStatus == 'Accepted' %}
+          {% set reviewStatusTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--blue" }) }}{% endset %}
+        {% elif cert.reviewStatus == 'Cancelled' %}
+          {% set reviewStatusTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--grey" }) }}{% endset %}
+        {% endif %}
+      {% endif %}
+
+      {# Build obligation status tag #}
+      {% set obligationTagHtml %}
+        {% if obligationStatus == 'met' %}
+          {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+        {% elif obligationStatus == 'not-met' %}
+          {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+        {% endif %}
+      {% endset %}
+
+      {# Companies House link #}
+      {% set chLinkHtml %}
+        {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">View on Companies House<span class="govuk-visually-hidden"> (opens in new tab)</span></a>
+      {% endset %}
+
+      {# Status summary list — mirrors mvp #}
+      {% set statusRows = [] %}
+      {% set statusRows = (statusRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), statusRows) %}
+      {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
+        {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: reviewStatusTagHtml } }), statusRows) %}
+      {% endif %}
+      {% if isMonitoring %}
+        {% set submissionStatusHtml %}{{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey" }) }}{% endset %}
+        {% set statusRows = (statusRows.push({ key: { text: "Submission status" }, value: { html: submissionStatusHtml } }), statusRows) %}
+      {% else %}
+        {% set submittedText = (cert.submissionDate | displayDate) + (" at " + cert.submissionTime if cert.submissionTime else "") %}
+        {% set statusRows = (statusRows.push({ key: { text: "Submitted on" }, value: { text: submittedText } }), statusRows) %}
+      {% endif %}
+      {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
+        {% set actionVerb = "Accepted" if cert.reviewStatus == 'Accepted' else "Cancelled" %}
+        {% set statusRows = (statusRows.push({ key: { text: actionVerb + " by" }, value: { text: cert.reviewedBy } }), statusRows) %}
+        {% set statusRows = (statusRows.push({ key: { text: actionVerb + " date" }, value: { text: (cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "") } }), statusRows) %}
+        {% if cert.reviewStatus == 'Cancelled' and cert.cancelReason %}
+          {% set statusRows = (statusRows.push({ key: { text: "Reason for cancellation" }, value: { text: cert.cancelReason } }), statusRows) %}
+        {% endif %}
+      {% endif %}
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ govukSummaryList({ rows: statusRows }) }}
+        </div>
+      </div>
+
+      {# Organisation details summary list — mirrors mvp #}
+      {% if isMonitoring %}
+        {% set certRows = [
+          { key: { text: "Organisation type" }, value: { text: cert.typeLabel } },
+          { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
+          { key: { text: "Company number" }, value: { html: chLinkHtml } },
+          { key: { text: "Email address" }, value: { text: cert.contact.email } },
+          { key: { text: "Phone number" }, value: { text: cert.contact.phone } }
+        ] %}
+      {% else %}
+        {% set certRows = [] %}
+        {% set certRows = (certRows.push({ key: { text: "Organisation type" }, value: { text: cert.typeLabel } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Organisation ID" }, value: { text: cert.orgId } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Company number" }, value: { html: chLinkHtml } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: cert.signer.personType }, value: { text: cert.signer.name } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Email address" }, value: { text: cert.contact.email } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Phone number" }, value: { text: cert.contact.phone } }), certRows) %}
+      {% endif %}
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ govukSummaryList({ rows: certRows, classes: "govuk-!-margin-bottom-0" }) }}
+        </div>
+      </div>
+
+      <hr class="govuk-section-break govuk-section-break--l">
+
+      {# Declaration section — only for submitted certs #}
+      {% if not isMonitoring %}
+        <div class="v3-declaration-box govuk-!-padding-4">
+          <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
+          <p class="govuk-body">{{ cert.signer.name }} declared that:</p>
+          <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+            <li>they are an approved or delegated person authorised to act on behalf of {{ cert.orgName }}</li>
+            <li>the information in this submission is accurate and complete</li>
+            {% if obligationStatus == 'met' %}
+              <li>{{ cert.orgName }} has complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+            {% else %}
+              <li>{{ cert.orgName }} has not complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+            {% endif %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <hr class="govuk-section-break govuk-section-break--l">
+
+      {# Material obligations — shared mvp include #}
+      <h2 class="govuk-heading-m">Material obligations</h2>
+      {% include version + "/certificates-of-compliance/mvp/includes/detail-materials.njk" %}
+
+      <hr class="govuk-section-break govuk-section-break--l">
+
+      {# Current year submission history — shared mvp include #}
+      <h2 class="govuk-heading-m">Current year</h2>
+      {% include version + "/certificates-of-compliance/mvp/includes/detail-submission-history.njk" %}
+
+      <hr class="govuk-section-break govuk-section-break--l">
+
+      {# Previous certificates of compliance — shared mvp include #}
+      <h2 class="govuk-heading-m">Previous years</h2>
+      {% include version + "/certificates-of-compliance/mvp/includes/detail-previous-certificates.njk" %}
+
+      <hr class="govuk-section-break govuk-section-break--l">
+
+      {# Case notes (allocation extra) #}
+      {% include "v3/certificates-of-compliance/allocation/includes/case-notes.njk" %}
+
+      {# Action buttons (Accept / Cancel) — mirrors mvp #}
+      <hr class="govuk-section-break govuk-section-break--l">
+      {% include version + "/certificates-of-compliance/mvp/includes/detail-action-buttons.njk" %}
 
     </div>
   </div>
