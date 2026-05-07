@@ -106,7 +106,7 @@
               <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
               <td class="govuk-table__cell" data-sort-value="{{ cert.allocatedToName or '!' }}">
                 {% if _isMine %}
-                  <strong>You</strong>
+                  {{ cert.allocatedToName }}
                 {% elif cert.allocatedToName %}
                   {{ cert.allocatedToName }}
                 {% else %}
