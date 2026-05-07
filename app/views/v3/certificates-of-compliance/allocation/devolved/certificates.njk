@@ -36,17 +36,12 @@
       {% set multiSelect = false %}
       {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
     {% else %}
+      {# "All submissions" view: checkboxes + "Assign to me" action (only unallocated rows in the user's region are selectable). #}
+      {# Button is rendered inside each tab panel via the include's actionButtonText param. #}
       <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/devolved/assign-to-me" novalidate>
-        <p class="govuk-body govuk-hint govuk-!-margin-bottom-4">
-          Select unallocated cases in {{ region }} to assign them to yourself.
-        </p>
-        {{ govukButton({
-          text: "Assign selected cases to me",
-          classes: "govuk-!-margin-bottom-4"
-        }) }}
-
         {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/devolved/certificate-details" %}
         {% set multiSelect = true %}
+        {% set actionButtonText = "Assign to me" %}
         {% set selectableWhen = 'unallocated' %}
         {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
       </form>

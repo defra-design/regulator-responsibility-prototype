@@ -56,18 +56,12 @@
 
     {# ── Action form wraps the tabs so checkbox selections submit together ── #}
     {% if activeView == 'mine' %}
-      {# "Assigned to me" view: checkboxes + "Unassign selected" action #}
+      {# "Assigned to me" view: checkboxes + "Unassign cases" action. #}
+      {# Button is rendered inside each tab panel via the include's actionButtonText param. #}
       <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/ea-caseworker/unassign" novalidate>
-        <p class="govuk-body govuk-hint govuk-!-margin-bottom-4">
-          Select cases below and unassign them to put them back in the pot for other caseworkers to pick up.
-        </p>
-        {{ govukButton({
-          text: "Unassign selected cases",
-          classes: "govuk-button--secondary govuk-!-margin-bottom-4"
-        }) }}
-
         {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificate-details" %}
         {% set multiSelect = true %}
+        {% set actionButtonText = "Unassign cases" %}
         {% set selectableWhen = 'mine' %}
         {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
       </form>
@@ -75,10 +69,6 @@
       {# "All submissions" view: checkboxes + "Assign to me" action (only unallocated rows are selectable). #}
       {# Button is rendered inside each tab panel via the include's actionButtonText param. #}
       <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/ea-caseworker/assign-to-me" novalidate>
-        <p class="govuk-body govuk-hint govuk-!-margin-bottom-4">
-          Select unallocated cases below to assign them to yourself. Cases already assigned to other caseworkers can't be selected.
-        </p>
-
         {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificate-details" %}
         {% set multiSelect = true %}
         {% set actionButtonText = "Assign to me" %}
