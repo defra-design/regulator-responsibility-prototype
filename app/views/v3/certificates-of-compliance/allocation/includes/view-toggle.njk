@@ -1,29 +1,43 @@
 {# ============================================================
-   View toggle — All submissions / Assigned to me
+   View switch — All submissions / Assigned to me
 
    State held in querystring (?view=all|mine) so it's snapshot-stable.
+
+   Built around a real <input type="checkbox" role="switch"> so it's
+   accessible by default. JS auto-submits on change; without JS the
+   visible Apply button works as a fallback.
 
    Expects:
      activeView   'all' | 'mine'
      basePath     URL of the certificates page (no querystring)
-     allCount     number  (total visible to this persona)
-     mineCount    number  (assigned to current user)
-     allLabel     optional override for the 'all' option label
+
+   Optional (read from parent scope):
+     producerType   if set, preserved as a hidden field so the switch
+                    doesn't reset the producer-type filter on toggle
    ============================================================ #}
 
-{% set _allLabel = allLabel or 'All submissions' %}
-
-<nav class="moj-sub-navigation govuk-!-margin-bottom-4" aria-label="Filter submissions by assignment">
-  <ul class="moj-sub-navigation__list">
-    <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link"
-        {% if activeView == 'all' %}aria-current="page"{% endif %}
-        href="{{ basePath }}?view=all">{{ _allLabel }} ({{ allCount | numComma }})</a>
-    </li>
-    <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link"
-        {% if activeView == 'mine' %}aria-current="page"{% endif %}
-        href="{{ basePath }}?view=mine">Assigned to me ({{ mineCount | numComma }})</a>
-    </li>
-  </ul>
-</nav>
+<form method="get" action="{{ basePath }}" class="v3-view-switch">
+  {% if producerType %}
+    <input type="hidden" name="producer-type" value="{{ producerType }}">
+  {% endif %}
+  <label class="v3-view-switch__label" for="view-switch">
+    <span class="v3-view-switch__option {{ 'v3-view-switch__option--active' if activeView == 'all' }}">All submissions</span>
+    <input
+      id="view-switch"
+      name="view"
+      type="checkbox"
+      role="switch"
+      value="mine"
+      class="v3-view-switch__input"
+      {% if activeView == 'mine' %}checked{% endif %}
+      onchange="this.form.submit()">
+    <span class="v3-view-switch__track" aria-hidden="true"></span>
+    <span class="v3-view-switch__option {{ 'v3-view-switch__option--active' if activeView == 'mine' }}">Assigned to me</span>
+  </label>
+  <noscript>
+    {{ govukButton({
+      text: "Apply",
+      classes: "govuk-button--secondary govuk-!-margin-bottom-0"
+    }) }}
+  </noscript>
+</form>
