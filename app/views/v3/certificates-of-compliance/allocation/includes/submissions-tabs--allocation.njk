@@ -41,8 +41,15 @@
           classes: "govuk-!-margin-bottom-4"
         }) }}
       {% endif %}
+      {# moj-multi-select and moj-sortable-table can't share a single
+         data-module attribute (govuk-frontend's createAll uses an exact-
+         match selector). Wrap the table in a multi-select root when
+         needed, leave moj-sortable-table on the table itself. #}
+      {% if multiSelect %}
+      <div data-module="moj-multi-select" data-moj-multi-select-id-prefix="select-{{ id }}-">
+      {% endif %}
       <table class="govuk-table v3-compact-table"
-        {% if multiSelect %}data-module="moj-multi-select moj-sortable-table" data-moj-multi-select-id-prefix="select-{{ id }}-"{% else %}data-module="moj-sortable-table"{% endif %}
+        data-module="moj-sortable-table"
         data-paginate-rows="50">
         <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
         <thead class="govuk-table__head">
@@ -115,6 +122,9 @@
           {% endfor %}
         </tbody>
       </table>
+      {% if multiSelect %}
+      </div>
+      {% endif %}
 
     {% else %}
       <p class="govuk-body">{{ emptyText }}</p>
