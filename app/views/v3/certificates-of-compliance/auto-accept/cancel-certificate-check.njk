@@ -1,7 +1,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Check your answers - Cancel submission - {{ cert.orgName }} - GOV.UK
+  Confirm and send cancellation email - {{ cert.orgName }} - GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -16,13 +16,13 @@
   {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Check your answers before cancelling</h1>
+      <h1 class="govuk-heading-l">Confirm and send cancellation email</h1>
 
       {% set emailHtml %}
-        <p class="govuk-body govuk-!-margin-bottom-2">Dear {{ cert.orgName }},</p>
-        <p class="govuk-body govuk-!-margin-bottom-2">Your {{ docTypeLower }} of compliance for the {{ cert.complianceYear }} compliance year has been cancelled.</p>
+        <p class="govuk-body govuk-!-margin-bottom-2">Dear {{ cert.signer.name }}</p>
+        <p class="govuk-body govuk-!-margin-bottom-2">We've cancelled your {{ cert.complianceYear }} {{ docTypeLower }} because:</p>
         <p class="govuk-body govuk-!-margin-bottom-2">{{ reasonNote }}</p>
-        <p class="govuk-body govuk-!-margin-bottom-0">If you believe this is an error, contact us.</p>
+        <p class="govuk-body govuk-!-margin-bottom-0">Contact packagingproducers@environment-agency.gov.uk if you need more information.</p>
       {% endset %}
 
       {{ govukSummaryList({
@@ -32,7 +32,7 @@
             value: { text: cert.orgName }
           },
           {
-            key: { text: "Reason for cancelling" },
+            key: { text: "Cancel reason" },
             value: { text: reasonLabel },
             actions: {
               items: [
@@ -45,7 +45,7 @@
             }
           },
           {
-            key: { text: "Email to organisation" },
+            key: { text: "Email content" },
             value: { html: emailHtml }
           }
         ]
@@ -56,11 +56,11 @@
         <input type="hidden" name="cancel-reason" value="{{ reasonKey }}">
 
         {{ govukInsetText({
-          text: "An email will be sent to the producer with the cancellation reason."
+          text: "When you confirm and send, we'll cancel the " + docTypeLower + " and email the person who submitted it from the report packaging data service."
         }) }}
 
         {{ govukButton({
-          text: "Confirm cancellation"
+          text: "Confirm and send"
         }) }}
       </form>
     </div>
