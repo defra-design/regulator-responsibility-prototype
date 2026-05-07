@@ -173,18 +173,9 @@ function registerAutoAcceptCocRoutes (router) {
 
   function getTabsData (req) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    // When the search input is present in the URL (even if empty — that's
-    // how the Clear search link works) it wins over any session value.
-    var searchTerm
-    if (req.query['mvp-coc-search'] !== undefined) {
-      searchTerm = String(req.query['mvp-coc-search']).trim()
-      req.session.data[SESSION_KEYS.SEARCH] = searchTerm
-    } else {
-      searchTerm = (req.session.data[SESSION_KEYS.SEARCH] || '').trim()
-    }
-    if (searchTerm === '') {
-      delete req.session.data[SESSION_KEYS.SEARCH]
-    }
+    // Search term is read from the URL only — leaving and returning to the
+    // page clears the search. (Don't persist in session.)
+    var searchTerm = String(req.query['mvp-coc-search'] || '').trim()
 
     var producerType = req.query['producer-type'] || 'direct-producer'
     if (producerType !== 'direct-producer' && producerType !== 'compliance-scheme') {
