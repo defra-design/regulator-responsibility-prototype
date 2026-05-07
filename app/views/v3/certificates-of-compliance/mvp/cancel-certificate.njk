@@ -1,7 +1,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Cancel submission - {{ cert.orgName }} - GOV.UK
+  Cancel {{ docTypeLower }} - {{ cert.orgName }} - GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -23,30 +23,43 @@
           name: "cancel-reason",
           fieldset: {
             legend: {
-              text: "Why are you cancelling this " + docTypeLower + " for " + cert.orgName + "?",
+              text: "Why are you cancelling " + cert.orgName + "'s " + docTypeLower + "",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "Select a reason. A pre-written email will be sent to the organisation."
+            text: ""
           },
           items: [
             {
               value: "incorrect-signer",
-              text: "Person signing the declaration doesn't match approved or delegated person"
+              text: "Not signed by correct person",
+              hint: {
+                text: "Name entered is not an approved or delegated person"
+                    }
             },
             {
               value: "obligations-changed",
-              text: "Obligations have changed"
+              text: "Recycling obligations changed",
+              hint: {
+                text: "For example, due to an audit or resubmitted POM data"
+                    }
+
             },
             {
               value: "submitted-early",
-              text: "Submitted early with time to purchase PRNs"
+              text: "Producer can meet recycling obligations",
+              hint: {
+                text: "Certificate submitted as not met with time to buy PRNs"
+                    }
             },
             {
               value: "producer-request",
-              text: "Requested by the producer"
+              text: "Producer requested to cancel",
+              hint: {
+                text: "For example, to update information and resubmit"
+                    }
             }
           ]
         }) }}

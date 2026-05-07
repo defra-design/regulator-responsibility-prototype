@@ -48,19 +48,19 @@ var SESSION_KEYS = {
 // cancels in-session). Keep the keys/labels in sync with cancel-certificate.njk.
 var CANCEL_REASON_TEMPLATES = {
   'incorrect-signer': {
-    label: 'Person signing the declaration doesn\'t match approved or delegated person',
+    label: 'Not signed by correct person',
     note: 'The person who signed the declaration does not match the approved person or delegated person we hold on record. Please check the approved and delegated persons listed on your account and resubmit with the correct signatory.'
   },
   'obligations-changed': {
-    label: 'Obligations have changed',
+    label: 'Recycling obligations changed',
     note: 'Your recycling obligations have changed since this certificate was submitted. The declaration no longer reflects your current obligation data. Please review your updated obligations and resubmit your certificate.'
   },
   'submitted-early': {
-    label: 'Submitted early with time to purchase PRNs',
+    label: 'Producer can meet recycling obligations',
     note: 'This certificate was submitted before the deadline and there is still time to purchase PRNs or PERNs to meet your recycling obligations. We encourage you to acquire any outstanding evidence before resubmitting your certificate.'
   },
   'producer-request': {
-    label: 'Requested by the producer',
+    label: 'Producer requested to cancel',
     note: 'You asked us to cancel this certificate. We have actioned the cancellation on your behalf. You can submit a new certificate at any time before the deadline.'
   }
 }
