@@ -106,6 +106,45 @@ function getTeamMembers () {
 }
 
 // ============================================
+// HELPER: Seed prototype allocations on first visit
+// ============================================
+//
+// Gives the EA caseworker (cs-cw-01) a realistic starting state:
+// 10 cases assigned to them, 50 distributed across the other 9
+// compliance-schemes caseworkers. Runs once per session — won't
+// overwrite once the user has clicked Distribute or Assign.
+function seedAllocationsIfEmpty (req) {
+  if (req.session.data[SESSION_KEYS.ALLOCATIONS]) return
+  var caseworkers = getTeamMembers()
+  if (!caseworkers || caseworkers.length === 0) return
+
+  // Use only certs that are still in flight (Pending review, submitted) —
+  // seeding allocations onto Accepted/Cancelled cases is meaningless.
+  var certs = enrichCertificates({}).filter(function (c) {
+    return c.reviewStatus === 'Pending' &&
+      c.submissionStatus !== 'Not submitted' &&
+      c.submissionStatus !== 'Late'
+  })
+
+  // Stable order: alphabetical by orgName so the seed is deterministic.
+  certs.sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+
+  var allocations = {}
+  var i = 0
+  // 10 to the current EA caseworker persona (cs-cw-01).
+  for (; i < 10 && i < certs.length; i++) {
+    allocations[certs[i].orgId] = caseworkers[0].id
+  }
+  // 50 round-robined across the other 9 caseworkers.
+  var others = caseworkers.slice(1)
+  for (var j = 0; j < 50 && i < certs.length && others.length > 0; j++, i++) {
+    allocations[certs[i].orgId] = others[j % others.length].id
+  }
+
+  req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+}
+
+// ============================================
 // HELPER: Workload breakdown per caseworker
 // ============================================
 
@@ -332,6 +371,7 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   router.get('/certificates-of-compliance/allocation/ea-team-lead/certificates', function (req, res) {
     applyPersonaForJourney(req, 'ea-team-lead')
+    seedAllocationsIfEmpty(req)
     var currentUser = req.session.data['currentUser'] || {}
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -393,6 +433,7 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   router.get('/certificates-of-compliance/allocation/ea-caseworker/certificates', function (req, res) {
     applyPersonaForJourney(req, 'ea-caseworker')
+    seedAllocationsIfEmpty(req)
     var currentUser = req.session.data['currentUser'] || {}
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -534,6 +575,7 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   router.get('/certificates-of-compliance/allocation/devolved/certificates', function (req, res) {
     applyPersonaForJourney(req, 'devolved')
+    seedAllocationsIfEmpty(req)
     var currentUser = req.session.data['currentUser'] || {}
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
