@@ -23,7 +23,7 @@
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
 
       {# ── Allocation action panel ─────────────── #}
-      <div class="govuk-inset-text govuk-!-margin-bottom-6">
+      {# <div class="govuk-inset-text govuk-!-margin-bottom-6">
         {% if isMine %}
           <p class="govuk-body">This case is <strong>assigned to you</strong>.</p>
           <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/ea-caseworker/unassign" novalidate>
@@ -48,7 +48,7 @@
             Only the assigned caseworker (or a team lead) can change the assignment.
           </p>
         {% endif %}
-      </div>
+      </div> #}
 
       {# ── Cert summary ─────────────────────────── #}
       {{ govukSummaryList({
