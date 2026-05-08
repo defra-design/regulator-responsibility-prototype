@@ -447,7 +447,8 @@ function registerMvpCocRoutes (router) {
         orgName: cert.orgName,
         displayStatus: statusLabel,
         displayStatusClass: statusClass,
-        obligationStatus: cert.obligationStatus
+        obligationStatus: cert.obligationStatus,
+        obligationPercent: cert.obligationPercent
       }
     })
 

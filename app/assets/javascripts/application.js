@@ -507,11 +507,13 @@ window.GOVUKPrototypeKit.documentReady(() => {
           ? '<strong class="govuk-tag govuk-tag--green govuk-!-font-size-16">Met</strong>'
           : '<strong class="govuk-tag govuk-tag--red govuk-!-font-size-16">Not met</strong>'
         var statusTag = '<strong class="govuk-tag ' + escapeHtml(cert.displayStatusClass || '') + ' govuk-!-font-size-16">' + escapeHtml(cert.displayStatus || '') + '</strong>'
+        var percentCell = (cert.obligationPercent == null ? '' : escapeHtml(cert.obligationPercent) + '%')
         return '<tr class="govuk-table__row">' +
           '<td class="govuk-table__cell"><a href="' + escapeHtml(detailBase) + '?orgId=' + encodeURIComponent(cert.orgId) + '" class="govuk-link govuk-link--no-visited-state">' + escapeHtml(cert.orgName) + '</a></td>' +
           '<td class="govuk-table__cell">' + escapeHtml(cert.orgId) + '</td>' +
           '<td class="govuk-table__cell">' + statusTag + '</td>' +
           '<td class="govuk-table__cell">' + obligationTag + '</td>' +
+          '<td class="govuk-table__cell">' + percentCell + '</td>' +
           '</tr>'
       }).join('')
 
@@ -525,6 +527,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
         '<th class="govuk-table__header" scope="col">Organisation ID</th>' +
         '<th class="govuk-table__header" scope="col">Submission status</th>' +
         '<th class="govuk-table__header" scope="col">Obligation status</th>' +
+        '<th class="govuk-table__header" scope="col">Percentage met</th>' +
         '</tr></thead>' +
         '<tbody class="govuk-table__body">' + rowsHtml + '</tbody>' +
         '</table>'
