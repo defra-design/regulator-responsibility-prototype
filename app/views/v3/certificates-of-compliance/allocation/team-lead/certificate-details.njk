@@ -1,10 +1,10 @@
 {# ============================================================
-   Devolved nations regulator — certificate details
+   EA Team lead — certificate details
    Design baseline: mvp/certificate-details.njk
    Allocation-specific extras:
-     - Assignment summary list at top + Assign-to-me button (no unassign — single point of contact)
-     - Case notes section before the action buttons
-   Action buttons (Accept / Cancel) only render when isMine.
+     - Assignment summary list at top with Re-assign / Assign action link
+     - Case notes section before the action-pointer inset
+   Team lead doesn't accept/cancel — links to caseworker view to act.
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
@@ -16,7 +16,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back to all submissions",
-    href: "/" + version + "/certificates-of-compliance/allocation/devolved/certificates"
+    href: "/" + version + "/certificates-of-compliance/allocation/team-lead/certificates"
   }) }}
 {% endblock %}
 
@@ -29,16 +29,16 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      {# One-time success banner after self-assigning from this page. #}
-      {% if assignSuccess %}
+      {# One-time success banner after a single-case re-assign. #}
+      {% if reassignSuccess %}
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-two-thirds">
-            {% set assignBannerHtml %}
-              <p class="govuk-body govuk-!-margin-bottom-0">This case is now assigned to you.</p>
+            {% set reassignBannerHtml %}
+              <p class="govuk-body govuk-!-margin-bottom-0">This case is now assigned to <strong>{{ reassignSuccess }}</strong>.</p>
             {% endset %}
             {{ govukNotificationBanner({
-              html: assignBannerHtml,
-              titleText: "Case assigned",
+              html: reassignBannerHtml,
+              titleText: "Case re-assigned",
               type: "success"
             }) }}
           </div>
@@ -49,19 +49,9 @@
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ cert.complianceYear }}</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
 
-      {# Allocation summary — devolved view.
-         Mirrors the team-lead pattern: value shows the assignee name
-         (or plain "Unallocated"), action link sits on the right. #}
+      {# Allocation summary — team-lead view: Re-assign / Assign action link in the row.
+         Goes to the single-case picker (not the bulk-assign page). #}
       {% set assignedDisplay = cert.allocatedToName or "Unallocated" %}
-      {% set assignActionItems = [] %}
-      {% if isUnallocated %}
-        {% set assignActionItems = (assignActionItems.push({
-          href: "/" + version + "/certificates-of-compliance/allocation/devolved/assign-self?orgId=" + cert.orgId,
-          text: "Assign to me",
-          visuallyHiddenText: "case for " + cert.orgName
-        }), assignActionItems) %}
-      {% endif %}
-
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           {{ govukSummaryList({
@@ -70,7 +60,15 @@
               {
                 key: { text: "Assigned to" },
                 value: { text: assignedDisplay },
-                actions: { items: assignActionItems }
+                actions: {
+                  items: [
+                    {
+                      href: "/" + version + "/certificates-of-compliance/allocation/team-lead/reassign-case?orgId=" + cert.orgId,
+                      text: ("Re-assign" if cert.allocatedTo else "Assign"),
+                      visuallyHiddenText: "case for " + cert.orgName
+                    }
+                  ]
+                }
               }
             ]
           }) }}
@@ -214,7 +212,7 @@
       {# Case notes (allocation extra) #}
       {% include "v3/certificates-of-compliance/allocation/includes/case-notes.njk" %}
 
-      {# Action buttons — only when assigned to current user #}
+      {# Action buttons (Accept / Cancel) — mirrors mvp #}
       <hr class="govuk-section-break govuk-section-break--l">
       {% include version + "/certificates-of-compliance/mvp/includes/detail-action-buttons.njk" %}
 

@@ -1,0 +1,26 @@
+{# ============================================================
+   EA Team Lead — list page.
+   Wraps the shared team-lead-list-body include with EA-specific bits:
+   - distinct page title
+   - showDistributeButton: true (Distribute submissions is EA-only)
+   - assignUrl: the existing EA bulk-assign URL "/allocation/assign"
+   - dataSourceId scoped to this persona for the search index
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance — Team lead — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/" }) }}
+{% endblock %}
+
+{% block content %}
+  {% set journeyBase = "/" + version + "/certificates-of-compliance/allocation/team-lead" %}
+  {% set dataSourceId = "team-lead-search-data" %}
+  {% set showDistributeButton = true %}
+  {% set showProducerTypeSubNav = true %}
+  {% set assignUrl = "/" + version + "/certificates-of-compliance/allocation/assign" %}
+  {% include "v3/certificates-of-compliance/allocation/includes/team-lead-list-body.njk" %}
+{% endblock %}

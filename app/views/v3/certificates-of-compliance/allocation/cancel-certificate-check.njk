@@ -1,0 +1,67 @@
+{# ============================================================
+   Cancel certificate — check answers — allocation flow
+   Used by the caseworker journey.
+   Inputs:
+     cert, orgId, reasonKey, reasonLabel, reasonNote, journeyBase
+   Mirrors mvp/cancel-certificate-check.njk but with persona-specific URLs.
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Confirm and send cancellation email - {{ cert.orgName }} - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: journeyBase + "/cancel-certificate?orgId=" + orgId
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Confirm and send cancellation email</h1>
+
+      {% set emailHtml %}
+        <p class="govuk-body govuk-!-margin-bottom-2">Dear {{ cert.signer.name }}</p>
+        <p class="govuk-body govuk-!-margin-bottom-2">We've cancelled your {{ cert.complianceYear }} {{ docTypeLower }} because:</p>
+        <p class="govuk-body govuk-!-margin-bottom-2">{{ reasonNote }}</p>
+        <p class="govuk-body govuk-!-margin-bottom-0">Contact packagingproducers@environment-agency.gov.uk if you need more information.</p>
+      {% endset %}
+
+      {{ govukSummaryList({
+        rows: [
+          { key: { text: "Organisation" }, value: { text: cert.orgName } },
+          {
+            key: { text: "Cancel reason" },
+            value: { text: reasonLabel },
+            actions: {
+              items: [
+                {
+                  href: journeyBase + "/cancel-certificate?orgId=" + orgId,
+                  text: "Change",
+                  visuallyHiddenText: "reason for cancelling"
+                }
+              ]
+            }
+          },
+          { key: { text: "Email content" }, value: { html: emailHtml } }
+        ]
+      }) }}
+
+      <form method="post" action="cancel-certificate-confirm">
+        <input type="hidden" name="orgId" value="{{ orgId }}">
+        <input type="hidden" name="cancel-reason" value="{{ reasonKey }}">
+
+        {{ govukInsetText({
+          text: "When you confirm and send, we'll cancel the " + docTypeLower + " and email the person who submitted it from the report packaging data service."
+        }) }}
+
+        {{ govukButton({ text: "Confirm and send" }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

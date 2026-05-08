@@ -1,0 +1,41 @@
+{# ============================================================
+   Allocation flow detail action buttons — Accept / Cancel.
+   Mirrors mvp/includes/detail-action-buttons.njk but routes through the
+   allocation accept/cancel journey instead of the mvp one.
+
+   Expects:
+     cert            full certificate object
+     version         current version slug
+     docTypeLower    'certificate' or 'statement'
+     isMonitoring    true for not-submitted/late certs (no actions)
+     deadlinePassed  true to hide the Cancel button on accepted certs
+     journeyBase     persona-specific base, e.g.
+                     "/v3/certificates-of-compliance/allocation/caseworker"
+     secondaryClass  optional override for the Cancel button class
+   ============================================================ #}
+{% set secondaryClass = secondaryClass or 'govuk-button--secondary' %}
+{% if not isMonitoring and cert.reviewStatus != 'Cancelled' %}
+  {% if cert.reviewStatus == 'Pending' %}
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Accept " + docTypeLower,
+        href: journeyBase + "/accept-certificate?orgId=" + cert.orgId
+      }) }}
+      {% if not deadlinePassed %}
+        {{ govukButton({
+          text: "Cancel " + docTypeLower,
+          classes: secondaryClass,
+          href: journeyBase + "/cancel-certificate?orgId=" + cert.orgId
+        }) }}
+      {% endif %}
+    </div>
+  {% elif cert.reviewStatus == 'Accepted' and not deadlinePassed %}
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Cancel " + docTypeLower,
+        classes: secondaryClass,
+        href: journeyBase + "/cancel-certificate?orgId=" + cert.orgId
+      }) }}
+    </div>
+  {% endif %}
+{% endif %}

@@ -16,7 +16,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back to all submissions",
-    href: "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificates"
+    href: "/" + version + "/certificates-of-compliance/allocation/caseworker/certificates"
   }) }}
 {% endblock %}
 
@@ -29,7 +29,10 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      {# One-time success banner after self-assigning from this page. #}
+      {# One-time success banners.
+         assignSuccess — after self-assigning from this page
+         acceptSuccess — after the allocation accept journey
+         cancelSuccess — after the allocation cancel journey #}
       {% if assignSuccess %}
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-two-thirds">
@@ -40,6 +43,34 @@
               html: assignBannerHtml,
               titleText: "Case assigned",
               type: "success"
+            }) }}
+          </div>
+        </div>
+      {% endif %}
+      {% if acceptSuccess %}
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+            {% set acceptBannerHtml %}
+              <p class="govuk-body govuk-!-margin-bottom-0">{{ docType }} has been accepted.</p>
+            {% endset %}
+            {{ govukNotificationBanner({
+              html: acceptBannerHtml,
+              titleText: docType + " accepted",
+              titleHeadingLevel: 3,
+              type: "success"
+            }) }}
+          </div>
+        </div>
+      {% elif cancelSuccess %}
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+            {% set cancelBannerHtml %}
+              <p class="govuk-body">{{ docType }} has been cancelled and an email sent to the {{ producerType }}.</p>
+            {% endset %}
+            {{ govukNotificationBanner({
+              html: cancelBannerHtml,
+              titleText: docType + " cancelled",
+              classes: "v3-notification-banner--grey"
             }) }}
           </div>
         </div>
@@ -56,13 +87,13 @@
       {% set assignActionItems = [] %}
       {% if isUnallocated %}
         {% set assignActionItems = (assignActionItems.push({
-          href: "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/assign-self?orgId=" + cert.orgId,
+          href: "/" + version + "/certificates-of-compliance/allocation/caseworker/assign-self?orgId=" + cert.orgId,
           text: "Assign to me",
           visuallyHiddenText: "case for " + cert.orgName
         }), assignActionItems) %}
       {% elif isMine %}
         {% set assignActionItems = (assignActionItems.push({
-          href: "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/unassign-self?orgId=" + cert.orgId,
+          href: "/" + version + "/certificates-of-compliance/allocation/caseworker/unassign-self?orgId=" + cert.orgId,
           text: "Unassign",
           visuallyHiddenText: "case for " + cert.orgName
         }), assignActionItems) %}
@@ -220,9 +251,11 @@
       {# Case notes (allocation extra) #}
       {% include "v3/certificates-of-compliance/allocation/includes/case-notes.njk" %}
 
-      {# Action buttons (Accept / Cancel) — mirrors mvp #}
+      {# Action buttons (Accept / Cancel) — allocation flow.
+         journeyBase is set by the route; routes through the allocation
+         accept/cancel journey instead of the mvp one. #}
       <hr class="govuk-section-break govuk-section-break--l">
-      {% include version + "/certificates-of-compliance/mvp/includes/detail-action-buttons.njk" %}
+      {% include "v3/certificates-of-compliance/allocation/includes/detail-action-buttons.njk" %}
 
     </div>
   </div>

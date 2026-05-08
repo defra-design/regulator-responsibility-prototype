@@ -4,15 +4,18 @@
   Assign cases – pEPR case management – GOV.UK
 {% endblock %}
 
+{% set backLinkHref = backLink or ("/" + version + "/certificates-of-compliance/allocation/team-lead/certificates") %}
+{% set formActionUrl = formAction or ("/" + version + "/certificates-of-compliance/allocation/assign") %}
+
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/allocation/ea-team-lead/certificates"
+    href: backLinkHref
   }) }}
 {% endblock %}
 
 {% block content %}
-  <form action="/{{ version }}/certificates-of-compliance/allocation/assign" method="post">
+  <form action="{{ formActionUrl }}" method="post">
 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">

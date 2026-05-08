@@ -1,0 +1,80 @@
+{# ============================================================
+   Re-assign single case — used by the team-lead reassign route.
+   Inputs:
+     cert              the certificate being reassigned
+     members           array of { id, name, region?, awaitingReview, totalAllocated, isCurrent }
+     currentAssigneeId currently allocated member id (or null)
+     formAction        POST URL for the persona
+     cancelHref        link back to the cert-details page
+   Design: dedicated picker page (Option 1+2 from design exploration).
+   Each radio shows the caseworker's name + active case count, with the
+   current assignee marked. Lets the team lead pick the right person from
+   one screen instead of going via the bulk-assign list.
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+{% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+
+{% block pageTitle %}
+  Re-assign {{ docTypeLower }} — {{ cert.orgName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: cancelHref
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <span class="govuk-caption-l">{{ cert.orgName }}</span>
+      <h1 class="govuk-heading-l">Re-assign this {{ docTypeLower }}</h1>
+
+      <p class="govuk-body">
+        Pick the caseworker this case should sit with. The numbers next to each
+        name show how many cases they're currently working on.
+      </p>
+
+      <form method="post" action="{{ formAction }}" novalidate>
+        <input type="hidden" name="orgId" value="{{ cert.orgId }}">
+
+        {% set radioItems = [] %}
+        {% for m in members %}
+          {% set hintParts = [] %}
+          {% if m.region %}{% set hintParts = (hintParts.push(m.region), hintParts) %}{% endif %}
+          {% set hintParts = (hintParts.push(m.awaitingReview + " awaiting review · " + m.totalAllocated + " total"), hintParts) %}
+          {% set hintText = hintParts | join("  ·  ") %}
+          {% set itemLabel = m.name + (" (current)" if m.isCurrent else "") %}
+          {% set radioItems = (radioItems.push({
+            value: m.id,
+            text: itemLabel,
+            hint: { text: hintText },
+            checked: m.isCurrent
+          }), radioItems) %}
+        {% endfor %}
+
+        {{ govukRadios({
+          name: "assign-to",
+          fieldset: {
+            legend: {
+              text: "Who should this " + docTypeLower + " be assigned to?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: radioItems
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({ text: "Confirm assignment" }) }}
+          <a class="govuk-link" href="{{ cancelHref }}">Cancel</a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

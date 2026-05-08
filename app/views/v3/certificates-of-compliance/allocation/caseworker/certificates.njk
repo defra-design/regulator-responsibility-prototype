@@ -34,38 +34,24 @@
     {% endif %}
 
     {# ── Search ───────────────────────────────────── #}
-    {% set pagePath = "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificates" %}
-    {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificate-details" %}
-    {% set dataSourceId = "ea-caseworker-search-data" %}
+    {% set pagePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificates" %}
+    {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificate-details" %}
+    {% set dataSourceId = "caseworker-search-data" %}
     {% include "v3/certificates-of-compliance/allocation/includes/search-panel.njk" %}
 
     {# ── Producer-type sub-navigation ───────────────── #}
-    {% set _viewSuffix = "&view=" + activeView %}
-    <nav class="moj-sub-navigation govuk-!-margin-bottom-5" aria-label="Filter by producer type">
-      <ul class="moj-sub-navigation__list">
-        <li class="moj-sub-navigation__item">
-          <a class="moj-sub-navigation__link"
-            {% if producerType == 'direct-producer' %}aria-current="page"{% endif %}
-            href="?producer-type=direct-producer{{ _viewSuffix }}">Direct producers ({{ directProducerCount | numComma }})</a>
-        </li>
-        <li class="moj-sub-navigation__item">
-          <a class="moj-sub-navigation__link"
-            {% if producerType == 'compliance-scheme' %}aria-current="page"{% endif %}
-            href="?producer-type=compliance-scheme{{ _viewSuffix }}">Compliance schemes ({{ complianceSchemeCount | numComma }})</a>
-        </li>
-      </ul>
-    </nav>
+    {% include "v3/certificates-of-compliance/allocation/includes/producer-type-sub-nav.njk" %}
 
     {# ── View switch (All submissions / Assigned to me) ── #}
-    {% set basePath = "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificates" %}
+    {% set basePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificates" %}
     {% include "v3/certificates-of-compliance/allocation/includes/view-toggle.njk" %}
 
     {# ── Action form wraps the tabs so checkbox selections submit together ── #}
     {% if activeView == 'mine' %}
       {# "Assigned to me" view: checkboxes + "Unassign cases" action. #}
       {# Button is rendered inside each tab panel via the include's actionButtonText param. #}
-      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/ea-caseworker/unassign" novalidate>
-        {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificate-details" %}
+      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/caseworker/unassign" novalidate>
+        {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificate-details" %}
         {% set multiSelect = true %}
         {% set actionButtonText = "Unassign cases" %}
         {% set selectableWhen = 'mine' %}
@@ -74,8 +60,8 @@
     {% else %}
       {# "All submissions" view: checkboxes + "Assign to me" action (only unallocated rows are selectable). #}
       {# Button is rendered inside each tab panel via the include's actionButtonText param. #}
-      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/ea-caseworker/assign-to-me" novalidate>
-        {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/ea-caseworker/certificate-details" %}
+      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/caseworker/assign-to-me" novalidate>
+        {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificate-details" %}
         {% set multiSelect = true %}
         {% set actionButtonText = "Assign to me" %}
         {% set selectableWhen = 'unallocated' %}

@@ -1,23 +1,23 @@
-# Allocation — Three regulator personas (iteration 2)
+# Allocation — Two regulator personas (iteration 2)
 
 **Status:** Active
 
-**Entry points:** the three persona links live in the iteration-2 card on the master prototype index (`/`):
-- `/v3/certificates-of-compliance/allocation/ea-team-lead/certificates`
-- `/v3/certificates-of-compliance/allocation/ea-caseworker/certificates`
-- `/v3/certificates-of-compliance/allocation/devolved/certificates`
+**Entry points:** the persona links live in the iteration-2 card on the master prototype index (`/`):
+- `/v3/certificates-of-compliance/allocation/team-lead/certificates`
+- `/v3/certificates-of-compliance/allocation/caseworker/certificates`
 
 **Route file:** `app/routes/v3/allocation.js`
 
 ## What this folder explores
 
-How allocation works differs between regulator types and roles. Iteration 2 puts three personas side by side so we can demo and compare each model:
+How allocation works between a team lead (oversight, distributes work) and a caseworker (self-service, picks up cases, reviews them). Both personas operate against the same dataset and use the same allocation state — the difference is what they can do.
 
 | Persona | Sub-folder | Model |
 |---------|------------|-------|
-| **Environment Agency — Team lead** | `ea-team-lead/` | High volume. Team lead distributes work to caseworkers in bulk or assigns individual cases. Top of list shows allocation + compliance progress. |
-| **Environment Agency — Caseworker** | `ea-caseworker/` | Caseworker self-service. Multi-select unallocated cases to assign to yourself. Multi-select your own to unassign back into the pot. |
-| **Devolved nations regulator** | `devolved/` | Regional point of contact (Wales / Scotland / NI). Region derived from `orgId` hash for the prototype. Multi-select self-assign within your region. |
+| **Team lead** | `team-lead/` | Oversees the queue. Bulk distribute work to caseworkers, assign individual cases, re-assign existing ones. Top of list shows allocation + compliance progress. |
+| **Caseworker** | `caseworker/` | Picks up cases. Multi-select unallocated cases to assign to yourself, multi-select your own to unassign back into the pot. Accept/cancel certificates. |
+
+Both pages share a **producer-type sub-navigation** (Direct producers / Compliance schemes) so the team lead and caseworker can focus on one stream at a time.
 
 ## Persona switching
 
@@ -25,26 +25,33 @@ Each journey route auto-applies its persona on entry — the first GET in any jo
 
 | Persona | `currentUser.id` | Name |
 |---------|------------------|------|
-| `ea-team-lead`     | `cs-tl-01` | Rachel Adams |
-| `ea-caseworker`    | `cs-cw-01` | Sarah Sheridan |
-| `devolved`         | `dn-cw-01` | Bethan Williams (Wales) |
+| `team-lead`  | `cs-tl-01` | Rachel Adams |
+| `caseworker` | `cs-cw-01` | Sarah Sheridan |
 
 ## Folder structure
 
 ```
 allocation/
-├── ea-team-lead/                 List + details + stats + distribute/assign entries
-├── ea-caseworker/                List + details + assign-to-me / unassign actions
-├── devolved/                     Region-filtered list + details + assign-to-me action
-├── distribute-settings.njk       (Team-lead distribute step 1)
-├── distribute-review.njk         (Team-lead distribute step 2)
-├── assign.njk                    (Team-lead individual assign)
+├── team-lead/                       List + details (uses shared body include)
+├── caseworker/                      List + details + assign-to-me / unassign actions
+├── accept-certificate.njk           Accept journey (page 1, used by caseworker)
+├── cancel-certificate.njk           Cancel journey (pick reason)
+├── cancel-certificate-check.njk     Cancel journey (check answers + send)
+├── reassign-case.njk                Single-case re-assign picker (used by team lead)
+├── distribute-settings.njk          Team-lead bulk distribute (step 1)
+├── distribute-review.njk            Team-lead bulk distribute (step 2)
+├── assign.njk                       Team-lead bulk individual-assign
 ├── includes/
-│   ├── allocation-stats.njk            3-column stat panel
-│   ├── compliance-progress-stats.njk   4-column stat panel
-│   ├── view-toggle.njk                 All / Mine sub-nav
+│   ├── team-lead-list-body.njk        Shared body for the team-lead list page
+│   ├── producer-type-sub-nav.njk      Direct producers / Compliance schemes tabs
+│   ├── case-notes.njk                 Append-only case notes section
+│   ├── detail-action-buttons.njk      Accept / Cancel buttons (allocation flow)
+│   ├── allocation-stats.njk           3-column stat panel
+│   ├── compliance-progress-stats.njk  4-column stat panel
+│   ├── view-toggle.njk                All / Mine sub-nav
+│   ├── search-panel.njk               Type-ahead organisation search
 │   └── submissions-tabs--allocation.njk  Tabs with "Assigned to" column + optional checkboxes
-└── archive/                      Iteration-1 data-transfer variants (kept for reference)
+└── archive/                         Iteration-1 data-transfer variants (kept for reference)
 ```
 
 ## Shared session keys
@@ -52,13 +59,15 @@ allocation/
 | Key | Owner | Notes |
 |-----|-------|-------|
 | `m3-allocations`              | this folder | `{ orgId: memberId }` allocation map |
-| `m3-allocation-success`       | this folder | One-time success banner ({ type, count, ... }) |
+| `m3-allocation-success`       | this folder | One-time banner ({ type, count, orgId, memberName }) |
 | `m3-proposed-allocations`     | this folder | Bulk-distribute staging |
+| `m3-case-comments`            | this folder | `{ orgId: [comment, …] }` append-only log |
+| `m3-accept-success` / `m3-cancel-success` / `m3-cancel-reason` | this folder | One-time flags scoped to the allocation accept/cancel flow |
 | `mvp-coc-status-overrides`    | shared with `mvp/` | Accept/cancel actions cross over both folders |
 
 ## Accept and cancel
 
-Per CLAUDE.md "shared session data": certificate-details pages link to **MVP's** accept/cancel routes (`/mvp/accept-certificate`, `/mvp/cancel-certificate`). Actions taken from any allocation journey are reflected in the MVP review queue, and vice versa.
+The allocation pages have their own accept/cancel routes (under `/allocation/caseworker/...`) so the journey stays inside the allocation experience. These write into the same `mvp-coc-status-overrides` bag the mvp routes use, so the underlying state stays consistent — actions taken from either folder are reflected in the other.
 
 ## Snapshots
 

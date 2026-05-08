@@ -1,10 +1,11 @@
 // ============================================
-// V3 ALLOCATION ROUTES — iteration 2 (in progress)
+// V3 ALLOCATION ROUTES — iteration 2
 // ============================================
 //
-// Currently exposes only the team-lead distribute and assign flows.
-// The three-journey structure (EA team lead, EA caseworker, devolved
-// nations) is being added in subsequent commits.
+// Two persona journeys: team-lead (oversight + bulk distribute/assign)
+// and caseworker (self-assign + review). Both rendered against the EA
+// compliance-schemes team, with a producer-type sub-nav splitting direct
+// producers from compliance schemes.
 //
 // Exports: registerM3AllocationRoutes
 // ============================================
@@ -23,7 +24,114 @@ var SESSION_KEYS = {
   PROPOSED: 'm3-proposed-allocations',
   SUCCESS_BANNER: 'm3-allocation-success',
   STATUS_OVERRIDES: 'mvp-coc-status-overrides',
-  COMMENTS: 'm3-case-comments'
+  COMMENTS: 'm3-case-comments',
+  ACCEPT_SUCCESS: 'm3-accept-success',
+  CANCEL_SUCCESS: 'm3-cancel-success',
+  CANCEL_REASON: 'm3-cancel-reason'
+}
+
+// ============================================
+// Cancel reason templates
+// ============================================
+//
+// Duplicated from mvp-coc.js so the allocation accept/cancel journey can
+// run independently. Keep semantically aligned — the underlying state
+// (STATUS_OVERRIDES) is shared, so a cancel from the allocation page must
+// produce the same data shape as a cancel from the mvp page.
+
+var CANCEL_REASON_TEMPLATES = {
+  'incorrect-signer': {
+    label: 'Not signed by correct person',
+    note: 'The person who signed the declaration does not match the approved person or delegated person we hold on record. Please check the approved and delegated persons listed on your account and resubmit with the correct signatory.'
+  },
+  'obligations-changed': {
+    label: 'Recycling obligations changed',
+    note: 'Your recycling obligations have changed since this certificate was submitted. The declaration no longer reflects your current obligation data. Please review your updated obligations and resubmit your certificate.'
+  },
+  'submitted-early': {
+    label: 'Producer can meet recycling obligations',
+    note: 'This certificate was submitted before the deadline and there is still time to purchase PRNs or PERNs to meet your recycling obligations. We encourage you to acquire any outstanding evidence before resubmitting your certificate.'
+  },
+  'producer-request': {
+    label: 'Producer requested to cancel',
+    note: 'You asked us to cancel this certificate. We have actioned the cancellation on your behalf. You can submit a new certificate at any time before the deadline.'
+  }
+}
+
+// ============================================
+// HELPERS: Accept / Cancel state mutations
+// ============================================
+//
+// Used by the caseworker accept/cancel routes. Writes into the same
+// STATUS_OVERRIDES bag the mvp routes use, so the underlying state
+// stays consistent across all entry points.
+
+function _findCertRaw (orgId) {
+  if (!orgId) return null
+  return certificatesData.certificates && certificatesData.certificates[orgId] ? certificatesData.certificates[orgId] : null
+}
+
+function applyAcceptOverride (req, orgId) {
+  var cert = _findCertRaw(orgId)
+  if (!cert) return false
+  var currentUser = req.session.data['currentUser'] || {}
+  if (!req.session.data[SESSION_KEYS.STATUS_OVERRIDES]) {
+    req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = {}
+  }
+  var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId]
+  var now = new Date()
+  var actionDateDisplay = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  var actionTimeDisplay = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+  var userName = currentUser.name || 'Current user'
+  var existingHistory = (existingOverride && existingOverride.historyEntries) || []
+  existingHistory = existingHistory.concat([{
+    action: 'Accepted',
+    date: actionDateDisplay,
+    time: actionTimeDisplay,
+    by: userName
+  }])
+  req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
+    reviewStatus: 'Accepted',
+    reviewedBy: userName,
+    actionDate: now.toISOString(),
+    actionTime: actionTimeDisplay,
+    resubmission: (existingOverride && existingOverride.resubmission) || false,
+    historyEntries: existingHistory
+  }
+  return true
+}
+
+function applyCancelOverride (req, orgId, reasonKey) {
+  var cert = _findCertRaw(orgId)
+  if (!cert) return false
+  var template = CANCEL_REASON_TEMPLATES[reasonKey] || { label: 'Other', note: '' }
+  var currentUser = req.session.data['currentUser'] || {}
+  if (!req.session.data[SESSION_KEYS.STATUS_OVERRIDES]) {
+    req.session.data[SESSION_KEYS.STATUS_OVERRIDES] = {}
+  }
+  var existingOverride = req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId]
+  var now = new Date()
+  var actionDateDisplay = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  var actionTimeDisplay = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+  var userName = currentUser.name || 'Current user'
+  var existingHistory = (existingOverride && existingOverride.historyEntries) || []
+  existingHistory = existingHistory.concat([{
+    action: 'Cancelled',
+    date: actionDateDisplay,
+    time: actionTimeDisplay,
+    by: userName,
+    reason: template.label
+  }])
+  req.session.data[SESSION_KEYS.STATUS_OVERRIDES][orgId] = {
+    reviewStatus: 'Cancelled',
+    reviewedBy: userName,
+    actionDate: now.toISOString(),
+    actionTime: actionTimeDisplay,
+    cancelReason: template.label,
+    cancelNote: template.note,
+    historyEntries: existingHistory
+  }
+  return true
 }
 
 // ============================================
@@ -391,34 +499,6 @@ function filterToMine (allCerts, currentUserId) {
 }
 
 // ============================================
-// HELPER: Derive a region from orgId for the devolved-nations journey
-// ============================================
-//
-// The prototype doesn't carry region data on certs, so we derive
-// it deterministically by hashing orgId. Real data would come from
-// the producer's registered nation.
-
-var DEVOLVED_REGIONS = ['Wales', 'Scotland', 'Northern Ireland']
-
-function regionForOrgId (orgId) {
-  var s = String(orgId || '')
-  var sum = 0
-  for (var i = 0; i < s.length; i++) sum += s.charCodeAt(i)
-  return DEVOLVED_REGIONS[sum % DEVOLVED_REGIONS.length]
-}
-
-function tagCertsWithRegion (certs) {
-  return certs.map(function (c) {
-    return Object.assign({}, c, { region: regionForOrgId(c.orgId) })
-  })
-}
-
-function filterToRegion (certs, region) {
-  if (!region) return certs
-  return certs.filter(function (c) { return c.region === region })
-}
-
-// ============================================
 // HELPER: Derive submission display status (used by search-results table)
 // ============================================
 
@@ -470,7 +550,7 @@ function buildSearchVars (req, scopedCerts) {
 // ============================================
 
 var PERSONAS = {
-  'ea-team-lead': {
+  'team-lead': {
     currentUser: {
       id: 'cs-tl-01',
       name: 'Rachel Adams',
@@ -480,7 +560,7 @@ var PERSONAS = {
       roleLabel: 'Team Lead'
     }
   },
-  'ea-caseworker': {
+  'caseworker': {
     currentUser: {
       id: 'cs-cw-01',
       name: 'Sarah Sheridan',
@@ -488,17 +568,6 @@ var PERSONAS = {
       team: 'compliance-schemes',
       teamLabel: 'Environment Agency',
       roleLabel: 'Caseworker'
-    }
-  },
-  'devolved': {
-    currentUser: {
-      id: 'dn-cw-01',
-      name: 'Bethan Williams',
-      role: 'caseworker',
-      team: 'devolved-nations',
-      teamLabel: 'Devolved nations regulator',
-      roleLabel: 'Caseworker',
-      region: 'Wales'
     }
   }
 }
@@ -526,44 +595,53 @@ function registerM3AllocationRoutes (router) {
   // ============================================
 
   // ------------------------------------------
-  // GET /allocation/ea-team-lead/certificates
+  // GET /allocation/team-lead/certificates
   // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/ea-team-lead/certificates', function (req, res) {
-    applyPersonaForJourney(req, 'ea-team-lead')
+  router.get('/certificates-of-compliance/allocation/team-lead/certificates', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
     seedAllocationsIfEmpty(req)
     var currentUser = req.session.data['currentUser'] || {}
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
 
+    // Producer-type sub-navigation (mirrors the EA caseworker pattern).
+    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var directProducerCount = allCerts.filter(function (c) { return c.type === 'direct-producer' }).length
+    var complianceSchemeCount = allCerts.filter(function (c) { return c.type === 'compliance-scheme' }).length
+    var typeFilteredCerts = allCerts.filter(function (c) { return c.type === producerType })
+
     var activeView = req.query.view === 'mine' ? 'mine' : 'all'
     var visibleCerts = activeView === 'mine'
-      ? filterToMine(allCerts, currentUser.id)
-      : allCerts
+      ? filterToMine(typeFilteredCerts, currentUser.id)
+      : typeFilteredCerts
 
     var data = buildListPageData(visibleCerts, currentUser.id)
-    data.allCount = allCerts.length
-    data.mineCount = filterToMine(allCerts, currentUser.id).length
+    data.allCount = typeFilteredCerts.length
+    data.mineCount = filterToMine(typeFilteredCerts, currentUser.id).length
 
-    var search = buildSearchVars(req, allCerts)
+    var search = buildSearchVars(req, typeFilteredCerts)
 
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
 
-    res.render(version + '/certificates-of-compliance/allocation/ea-team-lead/certificates', Object.assign(data, search, {
+    res.render(version + '/certificates-of-compliance/allocation/team-lead/certificates', Object.assign(data, search, {
       activeView: activeView,
       activeTab: req.query.tab || 'pending',
       currentUserId: currentUser.id,
+      producerType: producerType,
+      directProducerCount: directProducerCount,
+      complianceSchemeCount: complianceSchemeCount,
       successBanner: successBanner,
       version: version
     }))
   })
 
   // ------------------------------------------
-  // GET /allocation/ea-team-lead/certificate-details
+  // GET /allocation/team-lead/certificate-details
   // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/ea-team-lead/certificate-details', function (req, res) {
-    applyPersonaForJourney(req, 'ea-team-lead')
+  router.get('/certificates-of-compliance/allocation/team-lead/certificate-details', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
     var orgId = req.query.orgId
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -571,33 +649,40 @@ function registerM3AllocationRoutes (router) {
 
     var cert = allCerts.find(function (c) { return c.orgId === orgId })
     if (!cert) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-team-lead/certificates')
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
     }
 
     var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
 
-    res.render(version + '/certificates-of-compliance/allocation/ea-team-lead/certificate-details', {
+    // One-time reassign banner. SUCCESS_BANNER is shared with bulk flows so
+    // we match on type AND orgId to avoid leaking a stale bulk-assign banner.
+    var banner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    var reassignSuccess = (banner && banner.type === 'reassign' && banner.orgId === orgId) ? banner.memberName : null
+    if (reassignSuccess) delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+
+    res.render(version + '/certificates-of-compliance/allocation/team-lead/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
       isMonitoring: isMonitoring,
+      reassignSuccess: reassignSuccess,
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
-      addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/ea-team-lead/add-comment',
+      addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/team-lead/add-comment',
       version: version
     })
   })
 
   // ------------------------------------------
-  // POST /allocation/ea-team-lead/add-comment
+  // POST /allocation/team-lead/add-comment
   // ------------------------------------------
-  router.post('/certificates-of-compliance/allocation/ea-team-lead/add-comment', function (req, res) {
+  router.post('/certificates-of-compliance/allocation/team-lead/add-comment', function (req, res) {
     var orgId = req.body.orgId
     var text = req.body['comment-text']
     var currentUser = req.session.data['currentUser'] || {}
     addCommentForUser(req, orgId, text, currentUser)
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-team-lead/certificate-details?orgId=' + encodeURIComponent(orgId) + '#case-notes')
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=' + encodeURIComponent(orgId) + '#case-notes')
   })
 
   // ============================================
@@ -605,10 +690,10 @@ function registerM3AllocationRoutes (router) {
   // ============================================
 
   // ------------------------------------------
-  // GET /allocation/ea-caseworker/certificates
+  // GET /allocation/caseworker/certificates
   // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/ea-caseworker/certificates', function (req, res) {
-    applyPersonaForJourney(req, 'ea-caseworker')
+  router.get('/certificates-of-compliance/allocation/caseworker/certificates', function (req, res) {
+    applyPersonaForJourney(req, 'caseworker')
     seedAllocationsIfEmpty(req)
     var currentUser = req.session.data['currentUser'] || {}
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
@@ -635,7 +720,7 @@ function registerM3AllocationRoutes (router) {
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
 
-    res.render(version + '/certificates-of-compliance/allocation/ea-caseworker/certificates', Object.assign(data, search, {
+    res.render(version + '/certificates-of-compliance/allocation/caseworker/certificates', Object.assign(data, search, {
       activeView: activeView,
       activeTab: req.query.tab || 'pending',
       currentUserId: currentUser.id,
@@ -648,10 +733,10 @@ function registerM3AllocationRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /allocation/ea-caseworker/certificate-details
+  // GET /allocation/caseworker/certificate-details
   // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/ea-caseworker/certificate-details', function (req, res) {
-    applyPersonaForJourney(req, 'ea-caseworker')
+  router.get('/certificates-of-compliance/allocation/caseworker/certificate-details', function (req, res) {
+    applyPersonaForJourney(req, 'caseworker')
     var orgId = req.query.orgId
     var currentUser = req.session.data['currentUser'] || {}
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
@@ -660,7 +745,7 @@ function registerM3AllocationRoutes (router) {
 
     var cert = allCerts.find(function (c) { return c.orgId === orgId })
     if (!cert) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificates')
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
     }
 
     var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
@@ -674,7 +759,13 @@ function registerM3AllocationRoutes (router) {
       delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     }
 
-    res.render(version + '/certificates-of-compliance/allocation/ea-caseworker/certificate-details', {
+    // One-time accept / cancel banners after the allocation accept/cancel flow.
+    var acceptSuccess = req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] === orgId
+    var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS] === orgId
+    if (acceptSuccess) delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
+    if (cancelSuccess) delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
+
+    res.render(version + '/certificates-of-compliance/allocation/caseworker/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
@@ -682,29 +773,32 @@ function registerM3AllocationRoutes (router) {
       isMine: isMine,
       isUnallocated: isUnallocated,
       assignSuccess: assignSuccess,
+      acceptSuccess: acceptSuccess,
+      cancelSuccess: cancelSuccess,
+      journeyBase: '/' + version + '/certificates-of-compliance/allocation/caseworker',
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
-      addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/ea-caseworker/add-comment',
+      addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/caseworker/add-comment',
       version: version
     })
   })
 
   // ------------------------------------------
-  // POST /allocation/ea-caseworker/add-comment
+  // POST /allocation/caseworker/add-comment
   // ------------------------------------------
-  router.post('/certificates-of-compliance/allocation/ea-caseworker/add-comment', function (req, res) {
+  router.post('/certificates-of-compliance/allocation/caseworker/add-comment', function (req, res) {
     var orgId = req.body.orgId
     var text = req.body['comment-text']
     var currentUser = req.session.data['currentUser'] || {}
     addCommentForUser(req, orgId, text, currentUser)
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificate-details?orgId=' + encodeURIComponent(orgId) + '#case-notes')
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(orgId) + '#case-notes')
   })
 
   // ------------------------------------------
-  // POST /allocation/ea-caseworker/assign-to-me
+  // POST /allocation/caseworker/assign-to-me
   // ------------------------------------------
-  router.post('/certificates-of-compliance/allocation/ea-caseworker/assign-to-me', function (req, res) {
+  router.post('/certificates-of-compliance/allocation/caseworker/assign-to-me', function (req, res) {
     var currentUser = req.session.data['currentUser'] || {}
     if (!currentUser.id) {
       return res.redirect('/')
@@ -736,24 +830,24 @@ function registerM3AllocationRoutes (router) {
     // When triggered from the certificate-details page, return there so the
     // user sees the in-context confirmation rather than being bounced to the list.
     if (req.body['return-to'] === 'detail' && selected[0]) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificate-details?orgId=' + encodeURIComponent(selected[0]))
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(selected[0]))
     }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificates?view=mine')
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?view=mine')
   })
 
   // ------------------------------------------
-  // GET /allocation/ea-caseworker/assign-self?orgId=X
+  // GET /allocation/caseworker/assign-self?orgId=X
   // Link-style self-assign — used by the "Assign to me" action in the
   // certificate-details summary list. Performs the same effect as the
   // POST /assign-to-me handler but accepts a single orgId in the query
   // string so it can sit inside a govukSummaryList actions item.
   // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/ea-caseworker/assign-self', function (req, res) {
-    applyPersonaForJourney(req, 'ea-caseworker')
+  router.get('/certificates-of-compliance/allocation/caseworker/assign-self', function (req, res) {
+    applyPersonaForJourney(req, 'caseworker')
     var currentUser = req.session.data['currentUser'] || {}
     var orgId = req.query.orgId
     if (!currentUser.id || !orgId) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificates')
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
     }
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     if (!allocations[orgId]) {
@@ -765,20 +859,20 @@ function registerM3AllocationRoutes (router) {
         orgId: orgId
       }
     }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificate-details?orgId=' + encodeURIComponent(orgId))
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(orgId))
   })
 
   // ------------------------------------------
-  // GET /allocation/ea-caseworker/unassign-self?orgId=X
+  // GET /allocation/caseworker/unassign-self?orgId=X
   // Link-style unassign — only unassigns when the case is currently the
   // caller's, never another caseworker's.
   // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/ea-caseworker/unassign-self', function (req, res) {
-    applyPersonaForJourney(req, 'ea-caseworker')
+  router.get('/certificates-of-compliance/allocation/caseworker/unassign-self', function (req, res) {
+    applyPersonaForJourney(req, 'caseworker')
     var currentUser = req.session.data['currentUser'] || {}
     var orgId = req.query.orgId
     if (!currentUser.id || !orgId) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificates')
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
     }
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     if (allocations[orgId] === currentUser.id) {
@@ -790,13 +884,13 @@ function registerM3AllocationRoutes (router) {
         orgId: orgId
       }
     }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificate-details?orgId=' + encodeURIComponent(orgId))
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(orgId))
   })
 
   // ------------------------------------------
-  // POST /allocation/ea-caseworker/unassign
+  // POST /allocation/caseworker/unassign
   // ------------------------------------------
-  router.post('/certificates-of-compliance/allocation/ea-caseworker/unassign', function (req, res) {
+  router.post('/certificates-of-compliance/allocation/caseworker/unassign', function (req, res) {
     var currentUser = req.session.data['currentUser'] || {}
     if (!currentUser.id) {
       return res.redirect('/')
@@ -823,172 +917,95 @@ function registerM3AllocationRoutes (router) {
         count: unassigned
       }
     }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-caseworker/certificates?view=mine')
-  })
-
-  // ============================================
-  // DEVOLVED NATIONS JOURNEY
-  // ============================================
-
-  // ------------------------------------------
-  // GET /allocation/devolved/certificates
-  // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/devolved/certificates', function (req, res) {
-    applyPersonaForJourney(req, 'devolved')
-    seedAllocationsIfEmpty(req)
-    var currentUser = req.session.data['currentUser'] || {}
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    allCerts = addAllocationData(allCerts, allocations, getTeamMembers().concat(
-      teamConfig.teams['devolved-nations'].members.caseworker
-    ))
-    allCerts = tagCertsWithRegion(allCerts)
-
-    // Devolved persona only sees cases in their region.
-    var regionCerts = filterToRegion(allCerts, currentUser.region)
-
-    var activeView = req.query.view === 'mine' ? 'mine' : 'all'
-    var visibleCerts = activeView === 'mine'
-      ? filterToMine(regionCerts, currentUser.id)
-      : regionCerts
-
-    var data = buildListPageData(visibleCerts, currentUser.id)
-    data.allCount = regionCerts.length
-    data.mineCount = filterToMine(regionCerts, currentUser.id).length
-
-    var search = buildSearchVars(req, regionCerts)
-
-    var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-    delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-
-    res.render(version + '/certificates-of-compliance/allocation/devolved/certificates', Object.assign(data, search, {
-      activeView: activeView,
-      activeTab: req.query.tab || 'pending',
-      currentUserId: currentUser.id,
-      region: currentUser.region,
-      successBanner: successBanner,
-      version: version
-    }))
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?view=mine')
   })
 
   // ------------------------------------------
-  // GET /allocation/devolved/certificate-details
+  // ACCEPT / CANCEL JOURNEY (EA caseworker)
   // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/devolved/certificate-details', function (req, res) {
-    applyPersonaForJourney(req, 'devolved')
+  // Replicates the mvp accept/cancel flows under the allocation route prefix
+  // so the back/forward navigation stays inside the allocation experience.
+  // Underlying state writes (STATUS_OVERRIDES) match the mvp shape so the
+  // case shows the same status on either page.
+
+  router.get('/certificates-of-compliance/allocation/caseworker/accept-certificate', function (req, res) {
+    applyPersonaForJourney(req, 'caseworker')
     var orgId = req.query.orgId
-    var currentUser = req.session.data['currentUser'] || {}
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    allCerts = addAllocationData(allCerts, allocations, getTeamMembers().concat(
-      teamConfig.teams['devolved-nations'].members.caseworker
-    ))
-    allCerts = tagCertsWithRegion(allCerts)
-
-    var cert = allCerts.find(function (c) { return c.orgId === orgId })
-    if (!cert) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/devolved/certificates')
-    }
-
-    var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
-    var isMine = cert.allocatedTo === currentUser.id
-    var isUnallocated = !cert.allocatedTo
-
-    var banner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-    var assignSuccess = !!(banner && banner.type === 'self-assign' && banner.orgId === orgId)
-    if (assignSuccess) {
-      delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-    }
-
-    res.render(version + '/certificates-of-compliance/allocation/devolved/certificate-details', {
+    var cert = _findCertRaw(orgId)
+    if (!cert) return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
+    res.render(version + '/certificates-of-compliance/allocation/accept-certificate', {
       cert: cert,
-      obligationStatus: cert.obligationStatus,
-      breakdown: cert.breakdown,
-      isMonitoring: isMonitoring,
-      isMine: isMine,
-      isUnallocated: isUnallocated,
-      assignSuccess: assignSuccess,
-      region: currentUser.region,
-      previousCertificates: buildPreviousCertificates(cert),
-      deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
-      comments: getCommentsFor(req, orgId),
-      addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/devolved/add-comment',
+      orgId: cert.orgId,
+      journeyBase: '/' + version + '/certificates-of-compliance/allocation/caseworker',
       version: version
     })
   })
 
-  // ------------------------------------------
-  // POST /allocation/devolved/add-comment
-  // ------------------------------------------
-  router.post('/certificates-of-compliance/allocation/devolved/add-comment', function (req, res) {
+  router.post('/certificates-of-compliance/allocation/caseworker/accept-certificate', function (req, res) {
     var orgId = req.body.orgId
-    var text = req.body['comment-text']
-    var currentUser = req.session.data['currentUser'] || {}
-    addCommentForUser(req, orgId, text, currentUser)
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/devolved/certificate-details?orgId=' + encodeURIComponent(orgId) + '#case-notes')
+    if (!_findCertRaw(orgId)) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
+    }
+    if (req.body['confirm-accept'] !== 'yes') {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(orgId))
+    }
+    applyAcceptOverride(req, orgId)
+    req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(orgId))
   })
 
-  // ------------------------------------------
-  // POST /allocation/devolved/assign-to-me
-  // ------------------------------------------
-  router.post('/certificates-of-compliance/allocation/devolved/assign-to-me', function (req, res) {
-    var currentUser = req.session.data['currentUser'] || {}
-    if (!currentUser.id) {
-      return res.redirect('/')
-    }
-
-    var selected = req.body['selected-orgs']
-    if (!selected) selected = []
-    if (!Array.isArray(selected)) selected = [selected]
-
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    var assigned = 0
-    selected.forEach(function (orgId) {
-      // Only allow self-assigning unallocated cases inside the current user's region.
-      if (!allocations[orgId] && regionForOrgId(orgId) === currentUser.region) {
-        allocations[orgId] = currentUser.id
-        assigned++
-      }
-    })
-    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
-
-    if (assigned > 0) {
-      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
-        type: 'self-assign',
-        count: assigned,
-        orgId: selected[0]
-      }
-    }
-
-    if (req.body['return-to'] === 'detail' && selected[0]) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/devolved/certificate-details?orgId=' + encodeURIComponent(selected[0]))
-    }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/devolved/certificates?view=mine')
-  })
-
-  // ------------------------------------------
-  // GET /allocation/devolved/assign-self?orgId=X
-  // Link-style self-assign for the certificate-details summary list.
-  // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/devolved/assign-self', function (req, res) {
-    applyPersonaForJourney(req, 'devolved')
-    var currentUser = req.session.data['currentUser'] || {}
+  router.get('/certificates-of-compliance/allocation/caseworker/cancel-certificate', function (req, res) {
+    applyPersonaForJourney(req, 'caseworker')
     var orgId = req.query.orgId
-    if (!currentUser.id || !orgId) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/devolved/certificates')
-    }
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    if (!allocations[orgId] && regionForOrgId(orgId) === currentUser.region) {
-      allocations[orgId] = currentUser.id
-      req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
-      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
-        type: 'self-assign',
-        count: 1,
-        orgId: orgId
-      }
-    }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/devolved/certificate-details?orgId=' + encodeURIComponent(orgId))
+    var cert = _findCertRaw(orgId)
+    if (!cert) return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
+    res.render(version + '/certificates-of-compliance/allocation/cancel-certificate', {
+      cert: cert,
+      orgId: cert.orgId,
+      journeyBase: '/' + version + '/certificates-of-compliance/allocation/caseworker',
+      version: version
+    })
   })
+
+  router.post('/certificates-of-compliance/allocation/caseworker/cancel-certificate', function (req, res) {
+    var orgId = req.body.orgId
+    if (!_findCertRaw(orgId)) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
+    }
+    req.session.data[SESSION_KEYS.CANCEL_REASON] = req.body['cancel-reason']
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/cancel-certificate-check?orgId=' + encodeURIComponent(orgId))
+  })
+
+  router.get('/certificates-of-compliance/allocation/caseworker/cancel-certificate-check', function (req, res) {
+    applyPersonaForJourney(req, 'caseworker')
+    var orgId = req.query.orgId
+    var cert = _findCertRaw(orgId)
+    if (!cert) return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
+    var reasonKey = req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
+    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
+    res.render(version + '/certificates-of-compliance/allocation/cancel-certificate-check', {
+      cert: cert,
+      orgId: cert.orgId,
+      reasonKey: reasonKey,
+      reasonLabel: template.label,
+      reasonNote: template.note,
+      journeyBase: '/' + version + '/certificates-of-compliance/allocation/caseworker',
+      version: version
+    })
+  })
+
+  router.post('/certificates-of-compliance/allocation/caseworker/cancel-certificate-confirm', function (req, res) {
+    var orgId = req.body.orgId
+    if (!_findCertRaw(orgId)) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
+    }
+    var reasonKey = req.body['cancel-reason'] || req.session.data[SESSION_KEYS.CANCEL_REASON] || ''
+    applyCancelOverride(req, orgId, reasonKey)
+    delete req.session.data[SESSION_KEYS.CANCEL_REASON]
+    req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(orgId))
+  })
+
 
   // ============================================
   // TEAM-LEAD DISTRIBUTE & ASSIGN (kept at original URLs, used by EA team lead)
@@ -1097,7 +1114,7 @@ function registerM3AllocationRoutes (router) {
     delete req.session.data['m3-custom-counts']
 
     req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'distribute', count: count }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-team-lead/certificates')
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
   })
 
   // ------------------------------------------
@@ -1163,7 +1180,81 @@ function registerM3AllocationRoutes (router) {
       count: selectedOrgs.length,
       memberName: caseworkerName
     }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/ea-team-lead/certificates')
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
+  })
+
+
+  // ============================================
+  // SINGLE-CASE RE-ASSIGN (team leads only)
+  // ============================================
+  // Replaces the bulk-page Re-assign action on the cert-details summary list.
+  // Shows a per-case picker with workload counts so the team lead can pick
+  // the right caseworker without leaving the case context.
+
+  function buildReassignContext (req, persona, members) {
+    var orgId = req.query.orgId
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var enrichedCerts = addAllocationData(allCerts, allocations, members)
+    var cert = enrichedCerts.find(function (c) { return c.orgId === orgId })
+    if (!cert) return null
+
+    // Workload counts for each member, formatted for radio hints.
+    var workload = getWorkloadBreakdown(enrichedCerts, allocations, members)
+    var workloadById = {}
+    for (var i = 0; i < workload.length; i++) workloadById[workload[i].id] = workload[i]
+    var radioMembers = members.map(function (m) {
+      var w = workloadById[m.id] || { awaitingReview: 0, totalAllocated: 0 }
+      return {
+        id: m.id,
+        name: m.name,
+        region: m.region || null,
+        awaitingReview: w.awaitingReview,
+        totalAllocated: w.totalAllocated,
+        isCurrent: cert.allocatedTo === m.id
+      }
+    })
+    return { cert: cert, members: radioMembers, currentAssigneeId: cert.allocatedTo }
+  }
+
+  function applyReassign (req, persona, members, orgId, memberId) {
+    if (!orgId || !memberId) return null
+    // Validate member is in the persona's allowed list.
+    var valid = members.some(function (m) { return m.id === memberId })
+    if (!valid) return null
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    allocations[orgId] = memberId
+    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+    var name = memberId
+    for (var i = 0; i < members.length; i++) if (members[i].id === memberId) { name = members[i].name; break }
+    req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
+      type: 'reassign',
+      orgId: orgId,
+      memberName: name
+    }
+    return name
+  }
+
+  // EA team-lead reassign
+  router.get('/certificates-of-compliance/allocation/team-lead/reassign-case', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    var ctx = buildReassignContext(req, 'team-lead', getTeamMembers())
+    if (!ctx) return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
+    res.render(version + '/certificates-of-compliance/allocation/reassign-case', {
+      cert: ctx.cert,
+      members: ctx.members,
+      currentAssigneeId: ctx.currentAssigneeId,
+      formAction: '/' + version + '/certificates-of-compliance/allocation/team-lead/reassign-case',
+      cancelHref: '/' + version + '/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=' + encodeURIComponent(ctx.cert.orgId),
+      version: version
+    })
+  })
+
+  router.post('/certificates-of-compliance/allocation/team-lead/reassign-case', function (req, res) {
+    var orgId = req.body.orgId
+    var memberId = req.body['assign-to']
+    applyReassign(req, 'team-lead', getTeamMembers(), orgId, memberId)
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=' + encodeURIComponent(orgId))
   })
 
 }
