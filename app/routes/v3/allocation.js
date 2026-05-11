@@ -758,7 +758,7 @@ function registerM3AllocationRoutes (router) {
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
 
     if (selected.length === 0) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending#pending')
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending')
     }
 
     req.session.data[PENDING_ASSIGN_KEY] = { orgIds: selected, producerType: producerType }
@@ -802,7 +802,7 @@ function registerM3AllocationRoutes (router) {
       selectedCount: selectedCerts.length,
       members: radioMembers,
       producerType: pending.producerType,
-      cancelHref: '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending#pending',
+      cancelHref: '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending',
       version: version
     })
   })
@@ -834,7 +834,7 @@ function registerM3AllocationRoutes (router) {
     }
     delete req.session.data[PENDING_ASSIGN_KEY]
 
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending#pending')
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending')
   })
 
   // ============================================
@@ -1018,12 +1018,12 @@ function registerM3AllocationRoutes (router) {
       return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(selected[0]))
     }
     // Stay on the Pending tab so the caseworker can keep claiming work;
-    // the banner offers a link to switch to the Assigned-to-me tab.
-    // The #pending hash is required: govuk-frontend's tabs JS reads
-    // window.location.hash on load and falls back to the first tab when
-    // it's empty, which would visually flip us to "Assigned to me".
+    // the banner offers a link to switch to the Assigned-to-me tab. The
+    // submissions-tabs include re-activates the desired tab after init
+    // via a synthetic click, so we don't need a #pending hash here
+    // (and omitting it stops Chromium scrolling to the panel on load).
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?producer-type=' + producerType + '&tab=pending#pending')
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?producer-type=' + producerType + '&tab=pending')
   })
 
   // ------------------------------------------
