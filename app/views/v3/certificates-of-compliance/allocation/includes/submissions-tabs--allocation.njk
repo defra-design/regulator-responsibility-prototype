@@ -156,16 +156,25 @@
 {% endmacro %}
 
 {# govuk-frontend's tabs JS reads window.location.hash on init and falls
-   back to the FIRST tab if it's empty — which would visually flip a
-   page rendered with activeTab="pending" back to "Assigned to me".
-   Sync the hash from activeTab here so the JS picks the server's choice.
-   history.replaceState (rather than setting location.hash) avoids
-   scrolling the page to the matching element. #}
+   back to the FIRST tab if it's empty — so a page rendered with
+   activeTab="pending" would visually flip back to "Assigned to me".
+   Setting the hash up-front (via location.hash or replaceState) causes
+   Chromium to scroll to the matching panel after layout. Instead, wait
+   for the tabs JS to initialise, then synthesise a click on the desired
+   tab — that goes through govuk-tabs' own id-removal trick so the hash
+   gets updated without the browser scrolling. #}
 <script>
   (function () {
-    if (!window.location.hash) {
-      history.replaceState(null, '', '#{{ activeTab }}')
-    }
+    if (window.location.hash) return
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () {
+        var desired = document.querySelector('a.govuk-tabs__tab[href="#{{ activeTab }}"]')
+        if (!desired) return
+        var li = desired.closest('.govuk-tabs__list-item')
+        if (li && li.classList.contains('govuk-tabs__list-item--selected')) return
+        desired.click()
+      }, 0)
+    })
   })()
 </script>
 
