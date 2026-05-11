@@ -34,23 +34,17 @@
       <span class="govuk-caption-l">Compliance year 2026</span>
       <h1 class="govuk-heading-l">Assign {{ selectedCount }} submission{{ "s" if selectedCount != 1 else "" }} to a caseworker</h1>
 
-      <p class="govuk-body">
-        Pick the caseworker these submissions should go to. The numbers next
-        to each name show how many cases they're currently working on.
-      </p>
-
       <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/team-lead/assign-to-caseworker/confirm" novalidate>
 
         {% set radioItems = [] %}
         {% for m in members %}
-          {% set hintParts = [] %}
-          {% if m.region %}{% set hintParts = (hintParts.push(m.region), hintParts) %}{% endif %}
-          {% set hintParts = (hintParts.push(m.awaitingReview + " awaiting review · " + m.totalAllocated + " total"), hintParts) %}
-          {% set hintText = hintParts | join("  ·  ") %}
+          {% set _caseLabel = "case" if m.awaitingReview == 1 else "cases" %}
+          {% set _hintText = m.awaitingReview + " " + _caseLabel + " to review" %}
+          {% if m.region %}{% set _hintText = m.region + "  ·  " + _hintText %}{% endif %}
           {% set radioItems = (radioItems.push({
             value: m.id,
             text: m.name,
-            hint: { text: hintText }
+            hint: { text: _hintText }
           }), radioItems) %}
         {% endfor %}
 
