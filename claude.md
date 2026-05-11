@@ -265,6 +265,18 @@ For common code patterns and utility class references, see `CLAUDE-REFERENCE.md`
 - Use temporary flags for one-time displays (clear after showing)
 - Pattern: Check flag → Display → Clear flag
 
+**Checkbox POST handlers — strip Prototype Kit's `_unchecked` sentinel:**
+Prototype Kit's `auto-store-data.js` appends a hidden `<input value="_unchecked">` for every checkbox name on submit, so unchecked boxes leave a session trail. This means **any** POST body that reads a checkbox group (e.g. `selected-orgs`, `task-key`) will receive an extra `_unchecked` value alongside the real selections. If the handler counts or iterates the array, that sentinel becomes a phantom row — e.g. "selected 1, assigned 2". Always filter it out before counting/iterating:
+
+```javascript
+var selected = req.body['selected-orgs']
+if (!selected) selected = []
+if (!Array.isArray(selected)) selected = [selected]
+selected = selected.filter(function (v) { return v && v !== '_unchecked' })
+```
+
+Applies to every POST that reads a checkbox array, not just `selected-orgs`.
+
 **Route Pattern:**
 ```javascript
 router.get('/page-name', function(req, res) {
