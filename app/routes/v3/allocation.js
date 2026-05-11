@@ -807,6 +807,9 @@ function registerM3AllocationRoutes (router) {
     var selected = req.body['selected-orgs']
     if (!selected) selected = []
     if (!Array.isArray(selected)) selected = [selected]
+    // Prototype Kit's auto-store-data.js appends a hidden '_unchecked' value
+    // for every checkbox name on submit — strip it so it isn't counted as a row.
+    selected = selected.filter(function (v) { return v && v !== '_unchecked' })
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     var assigned = 0
@@ -899,6 +902,7 @@ function registerM3AllocationRoutes (router) {
     var selected = req.body['selected-orgs']
     if (!selected) selected = []
     if (!Array.isArray(selected)) selected = [selected]
+    selected = selected.filter(function (v) { return v && v !== '_unchecked' })
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     var unassigned = 0
