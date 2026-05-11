@@ -541,7 +541,9 @@ function deriveDisplayStatus (cert) {
   if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
     return { displayStatus: 'Not submitted', displayStatusClass: 'govuk-tag--grey' }
   }
-  return { displayStatus: 'Pending', displayStatusClass: 'govuk-tag--dark-grey' }
+  // Pending uses the same blue tag as the v1 manage-registration list so the
+  // "awaiting action" signal is consistent across versions.
+  return { displayStatus: 'Pending', displayStatusClass: 'govuk-tag--blue' }
 }
 
 // ============================================
