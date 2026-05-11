@@ -896,8 +896,11 @@ function registerM3AllocationRoutes (router) {
     }
     // Stay on the Pending tab so the caseworker can keep claiming work;
     // the banner offers a link to switch to the Assigned-to-me tab.
+    // The #pending hash is required: govuk-frontend's tabs JS reads
+    // window.location.hash on load and falls back to the first tab when
+    // it's empty, which would visually flip us to "Assigned to me".
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?producer-type=' + producerType + '&tab=pending')
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?producer-type=' + producerType + '&tab=pending#pending')
   })
 
   // ------------------------------------------
