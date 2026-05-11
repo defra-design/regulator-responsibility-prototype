@@ -31,9 +31,6 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <span class="govuk-caption-l">Compliance year 2026</span>
-      <h1 class="govuk-heading-l">Assign {{ selectedCount }} submission{{ "s" if selectedCount != 1 else "" }} to a caseworker</h1>
-
       <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/team-lead/assign-to-caseworker/confirm" novalidate>
 
         {% set radioItems = [] %}
@@ -52,8 +49,9 @@
           name: "assign-to",
           fieldset: {
             legend: {
-              text: "Who should these submissions be assigned to?",
-              classes: "govuk-fieldset__legend--m"
+              text: "Who should " + (("these " + selectedCount + " submissions") if selectedCount != 1 else "this submission") + " be assigned to?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
             }
           },
           items: radioItems
