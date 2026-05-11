@@ -7,10 +7,9 @@
                            — used to build pagePath / detailBasePath / basePath / button hrefs
      dataSourceId          unique scope for the search index
      showDistributeButton  true to render the "Distribute submissions" button
-     assignUrl             optional override for the bulk-assign link
 
    Inputs the route already passes through:
-     successBanner, search vars, currentUserId, activeView, activeTab, etc.
+     successBanner, search vars, currentUserId, activeTab, etc.
    ============================================================ #}
 
 <div class="govuk-grid-row">
@@ -29,7 +28,7 @@
       {% elif successBanner.type == 'assign' %}
         {{ govukNotificationBanner({
           type: "success",
-          text: successBanner.count + " submissions assigned to " + successBanner.memberName + "."
+          text: successBanner.count + " submission" + ("s" if successBanner.count != 1 else "") + " assigned to " + successBanner.memberName + "."
         }) }}
       {% endif %}
     {% endif %}
@@ -48,30 +47,26 @@
     {% include "v3/certificates-of-compliance/allocation/includes/allocation-stats.njk" %}
     {% include "v3/certificates-of-compliance/allocation/includes/compliance-progress-stats.njk" %}
 
-    {# ── View switch ───────────────────────────────── #}
-    {% set basePath = journeyBase + "/certificates" %}
-    {% include "v3/certificates-of-compliance/allocation/includes/view-toggle.njk" %}
-
-    {# ── Action buttons ────────────────────────────── #}
-    {% set _assignUrl = assignUrl or (journeyBase + "/assign") %}
-    <div class="govuk-button-group govuk-!-margin-bottom-6">
-      {% if showDistributeButton %}
+    {# ── Distribute action (bulk auto-distribute is separate from the
+         per-row multi-select Assign-to-caseworker action below) ───── #}
+    {% if showDistributeButton %}
+      <div class="govuk-button-group govuk-!-margin-bottom-6">
         {{ govukButton({
           text: "Distribute submissions",
           href: "/" + version + "/certificates-of-compliance/allocation/distribute-settings"
         }) }}
-      {% endif %}
-      {{ govukButton({
-        text: "Assign individual cases",
-        href: _assignUrl,
-        classes: "govuk-button--secondary" if showDistributeButton else ""
-      }) }}
-    </div>
+      </div>
+    {% endif %}
 
-    {# ── Submissions tabs ──────────────────────────── #}
+    {# ── Submissions tabs — multi-select assigns to caseworker ── #}
     {% set detailBasePath = journeyBase + "/certificate-details" %}
-    {% set multiSelect = false %}
-    {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
+    <form method="post" action="{{ journeyBase }}/assign-to-caseworker" novalidate>
+      <input type="hidden" name="producer-type" value="{{ producerType }}">
+      {% set multiSelect = true %}
+      {% set actionButtonText = "Assign to caseworker" %}
+      {% set selectableWhen = 'unallocated' %}
+      {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
+    </form>
 
   </div>
 </div>

@@ -3,8 +3,9 @@
    Wraps the shared team-lead-list-body include with EA-specific bits:
    - distinct page title
    - showDistributeButton: true (Distribute submissions is EA-only)
-   - assignUrl: the existing EA bulk-assign URL "/allocation/assign"
    - dataSourceId scoped to this persona for the search index
+   Multi-select on each tab assigns cases to caseworkers via the
+   /team-lead/assign-to-caseworker picker.
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
 
@@ -21,6 +22,5 @@
   {% set dataSourceId = "team-lead-search-data" %}
   {% set showDistributeButton = true %}
   {% set showProducerTypeSubNav = true %}
-  {% set assignUrl = "/" + version + "/certificates-of-compliance/allocation/assign" %}
   {% include "v3/certificates-of-compliance/allocation/includes/team-lead-list-body.njk" %}
 {% endblock %}

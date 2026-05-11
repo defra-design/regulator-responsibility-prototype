@@ -151,6 +151,20 @@
   </div>
 {% endmacro %}
 
+{# govuk-frontend's tabs JS reads window.location.hash on init and falls
+   back to the FIRST tab if it's empty — which would visually flip a
+   page rendered with activeTab="pending" back to "Assigned to me".
+   Sync the hash from activeTab here so the JS picks the server's choice.
+   history.replaceState (rather than setting location.hash) avoids
+   scrolling the page to the matching element. #}
+<script>
+  (function () {
+    if (!window.location.hash) {
+      history.replaceState(null, '', '#{{ activeTab }}')
+    }
+  })()
+</script>
+
 <div class="govuk-tabs" data-module="govuk-tabs">
 
   <h2 class="govuk-tabs__title">Contents</h2>

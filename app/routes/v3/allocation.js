@@ -640,14 +640,37 @@ function registerM3AllocationRoutes (router) {
     var complianceSchemeCount = allCerts.filter(function (c) { return c.type === 'compliance-scheme' }).length
     var typeFilteredCerts = allCerts.filter(function (c) { return c.type === producerType })
 
-    var activeView = req.query.view === 'mine' ? 'mine' : 'all'
-    var visibleCerts = activeView === 'mine'
-      ? filterToMine(typeFilteredCerts, currentUser.id)
-      : typeFilteredCerts
+    var data = buildListPageData(typeFilteredCerts, currentUser.id)
 
-    var data = buildListPageData(visibleCerts, currentUser.id)
-    data.allCount = typeFilteredCerts.length
-    data.mineCount = filterToMine(typeFilteredCerts, currentUser.id).length
+    // "Assigned to me" tab — mirrors the caseworker pattern so the team lead
+    // sees the same tab layout. Team leads rarely hold cases themselves, so
+    // this tab is usually empty.
+    var STATUS_SORT_ORDER = { 'Pending': 1, 'Not submitted': 2, 'Accepted': 3, 'Cancelled': 4 }
+    var toIsoDate = function (value) {
+      if (!value) return ''
+      var d = new Date(value)
+      if (isNaN(d.getTime())) return ''
+      var y = d.getFullYear()
+      var m = String(d.getMonth() + 1).padStart(2, '0')
+      var day = String(d.getDate()).padStart(2, '0')
+      return y + '-' + m + '-' + day
+    }
+    var mineCerts = filterToMine(typeFilteredCerts, currentUser.id)
+      .map(function (cert) {
+        var d = deriveDisplayStatus(cert)
+        var rank = STATUS_SORT_ORDER[d.displayStatus] || 9
+        var secondary = d.displayStatus === 'Pending'
+          ? (toIsoDate(cert.submissionDate) || 'zzzz')
+          : 'zzzz'
+        return Object.assign({}, cert, d, {
+          displayStatusSortKey: rank + '-' + secondary + '-' + cert.orgName
+        })
+      })
+      .sort(function (a, b) {
+        return a.displayStatusSortKey.localeCompare(b.displayStatusSortKey)
+      })
+    data.mineTab = { data: mineCerts, count: mineCerts.length }
+    data.mineCount = mineCerts.length
 
     var search = buildSearchVars(req, typeFilteredCerts)
 
@@ -655,7 +678,6 @@ function registerM3AllocationRoutes (router) {
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
 
     res.render(version + '/certificates-of-compliance/allocation/team-lead/certificates', Object.assign(data, search, {
-      activeView: activeView,
       activeTab: req.query.tab || 'pending',
       currentUserId: currentUser.id,
       producerType: producerType,
@@ -712,6 +734,107 @@ function registerM3AllocationRoutes (router) {
     var currentUser = req.session.data['currentUser'] || {}
     addCommentForUser(req, orgId, text, currentUser)
     res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=' + encodeURIComponent(orgId) + '#case-notes')
+  })
+
+  // ------------------------------------------
+  // Multi-select assign-to-caseworker flow
+  //
+  // Two steps:
+  //   POST /assign-to-caseworker          — stash selected orgs in session,
+  //                                         redirect to the picker GET
+  //   GET  /assign-to-caseworker          — render the caseworker radio picker
+  //   POST /assign-to-caseworker/confirm  — apply allocations, banner, redirect
+  //
+  // The session bag holds the orgs in flight so the picker can survive a
+  // browser refresh and so the POST handler stays render-free (per CLAUDE.md).
+  // ------------------------------------------
+  var PENDING_ASSIGN_KEY = 'team-lead-pending-assignment'
+
+  router.post('/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', function (req, res) {
+    var selected = req.body['selected-orgs']
+    if (!selected) selected = []
+    if (!Array.isArray(selected)) selected = [selected]
+    selected = selected.filter(function (v) { return v && v !== '_unchecked' })
+    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+
+    if (selected.length === 0) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending#pending')
+    }
+
+    req.session.data[PENDING_ASSIGN_KEY] = { orgIds: selected, producerType: producerType }
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker')
+  })
+
+  router.get('/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    var pending = req.session.data[PENDING_ASSIGN_KEY]
+    if (!pending || !pending.orgIds || pending.orgIds.length === 0) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
+    }
+
+    var members = getTeamMembers()
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var enrichedCerts = addAllocationData(allCerts, allocations, members)
+
+    // Resolve the selected orgs to full cert rows so the picker can summarise them.
+    var selectedCerts = pending.orgIds
+      .map(function (orgId) { return enrichedCerts.find(function (c) { return c.orgId === orgId }) })
+      .filter(Boolean)
+
+    // Workload counts for each member to display in the radio hints.
+    var workload = getWorkloadBreakdown(enrichedCerts, allocations, members)
+    var workloadById = {}
+    for (var i = 0; i < workload.length; i++) workloadById[workload[i].id] = workload[i]
+    var radioMembers = members.map(function (m) {
+      var w = workloadById[m.id] || { awaitingReview: 0, totalAllocated: 0 }
+      return {
+        id: m.id,
+        name: m.name,
+        region: m.region || null,
+        awaitingReview: w.awaitingReview,
+        totalAllocated: w.totalAllocated
+      }
+    })
+
+    res.render(version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', {
+      selectedCerts: selectedCerts,
+      selectedCount: selectedCerts.length,
+      members: radioMembers,
+      producerType: pending.producerType,
+      cancelHref: '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending#pending',
+      version: version
+    })
+  })
+
+  router.post('/certificates-of-compliance/allocation/team-lead/assign-to-caseworker/confirm', function (req, res) {
+    var pending = req.session.data[PENDING_ASSIGN_KEY]
+    var memberId = req.body['assign-to']
+    if (!pending || !pending.orgIds || pending.orgIds.length === 0 || !memberId) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker')
+    }
+
+    var members = getTeamMembers()
+    var validMember = members.some(function (m) { return m.id === memberId })
+    if (!validMember) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker')
+    }
+
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    pending.orgIds.forEach(function (orgId) { allocations[orgId] = memberId })
+    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+
+    var memberName = memberId
+    for (var i = 0; i < members.length; i++) if (members[i].id === memberId) { memberName = members[i].name; break }
+
+    req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
+      type: 'assign',
+      count: pending.orgIds.length,
+      memberName: memberName
+    }
+    delete req.session.data[PENDING_ASSIGN_KEY]
+
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending#pending')
   })
 
   // ============================================
