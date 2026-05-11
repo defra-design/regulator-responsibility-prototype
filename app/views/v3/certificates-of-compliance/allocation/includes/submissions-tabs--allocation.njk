@@ -33,7 +33,8 @@
 #}
 {% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, includeDateColumn,
                          version, multiSelect, detailBasePath, currentUserId, selectable, activeTab,
-                         actionButtonText, panelFormAction, includeStatusColumn, sortColumn) %}
+                         actionButtonText, panelFormAction, includeStatusColumn, sortColumn,
+                         actionButtonSecondary) %}
   {% set _sortCol = sortColumn or 'assigned-to' %}
   <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
     <p class="govuk-body-l govuk-!-margin-bottom-4">
@@ -45,10 +46,13 @@
         {# Panels that override the wrapping form action (currently only the
            "Assigned to me" panel, posting to /unassign) use the secondary
            button style — unassign is a less-emphasised counterpart to the
-           primary "Assign to me" action. #}
+           primary "Assign to me" action. The parent template can also opt
+           the default button into secondary via `actionButtonSecondary`
+           (e.g. team-lead, where Distribute is the primary CTA). #}
+        {% set _useSecondary = panelFormAction or actionButtonSecondary %}
         {{ govukButton({
           text: actionButtonText,
-          classes: ("govuk-!-margin-bottom-4 govuk-button--secondary" if panelFormAction else "govuk-!-margin-bottom-4"),
+          classes: ("govuk-!-margin-bottom-4 govuk-button--secondary" if _useSecondary else "govuk-!-margin-bottom-4"),
           attributes: ({ formaction: panelFormAction } if panelFormAction else {})
         }) }}
       {% endif %}
@@ -203,7 +207,7 @@
          'You have no cases assigned to you. Claim work from the Pending tab.',
          true, version, multiSelect, detailBasePath, currentUserId, 'mine', activeTab,
          ('Unassign cases' if multiSelect else null),
-         mineFormAction, true, 'status') }}
+         mineFormAction, true, 'status', actionButtonSecondary) }}
   {% endif %}
 
   {{ renderTabPanel('pending', pendingTab,
@@ -211,20 +215,20 @@
        'Pending submissions',
        'No pending submissions.',
        true, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
-       actionButtonText, null, false, 'assigned-to') }}
+       actionButtonText, null, false, 'assigned-to', actionButtonSecondary) }}
 
   {{ renderTabPanel('accepted', acceptedTab,
        'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
        'Accepted submissions',
        'No accepted submissions.',
        true, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
-       actionButtonText, null, false, 'date') }}
+       actionButtonText, null, false, 'date', actionButtonSecondary) }}
 
   {{ renderTabPanel('not-submitted', notSubmittedTab,
        'not submitted',
        'Not submitted',
        'All submitted.',
        false, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
-       actionButtonText, null, false, 'percentage') }}
+       actionButtonText, null, false, 'percentage', actionButtonSecondary) }}
 
 </div>

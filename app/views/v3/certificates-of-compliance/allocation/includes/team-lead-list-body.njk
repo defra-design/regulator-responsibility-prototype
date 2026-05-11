@@ -43,27 +43,32 @@
       {% include "v3/certificates-of-compliance/allocation/includes/producer-type-sub-nav.njk" %}
     {% endif %}
 
-    {# ── Allocation + compliance stats ─────────────── #}
-    {% include "v3/certificates-of-compliance/allocation/includes/allocation-stats.njk" %}
-    {% include "v3/certificates-of-compliance/allocation/includes/compliance-progress-stats.njk" %}
+    {# ── Allocation progress + Distribute action ─────
+         Wrapped in a light-grey panel to visually separate it from
+         the submissions tabs below. Compliance progress stats are
+         hidden for now to keep the page focused on allocation. ── #}
+    <div class="v3-allocation-panel govuk-!-margin-bottom-6">
+      {% include "v3/certificates-of-compliance/allocation/includes/allocation-stats.njk" %}
 
-    {# ── Distribute action (bulk auto-distribute is separate from the
-         per-row multi-select Assign-to-caseworker action below) ───── #}
-    {% if showDistributeButton %}
-      <div class="govuk-button-group govuk-!-margin-bottom-6">
-        {{ govukButton({
-          text: "Distribute submissions",
-          href: "/" + version + "/certificates-of-compliance/allocation/distribute-settings"
-        }) }}
-      </div>
-    {% endif %}
+      {% if showDistributeButton %}
+        <div class="govuk-button-group govuk-!-margin-bottom-2">
+          {{ govukButton({
+            text: "Distribute submissions",
+            href: "/" + version + "/certificates-of-compliance/allocation/distribute-settings"
+          }) }}
+        </div>
+      {% endif %}
+    </div>
 
-    {# ── Submissions tabs — multi-select assigns to caseworker ── #}
+    {# ── Submissions tabs — multi-select assigns to caseworker.
+         Action button is rendered secondary so Distribute stays the
+         primary call-to-action at the top of the page. ── #}
     {% set detailBasePath = journeyBase + "/certificate-details" %}
     <form method="post" action="{{ journeyBase }}/assign-to-caseworker" novalidate>
       <input type="hidden" name="producer-type" value="{{ producerType }}">
       {% set multiSelect = true %}
       {% set actionButtonText = "Assign to caseworker" %}
+      {% set actionButtonSecondary = true %}
       {% set selectableWhen = 'unallocated' %}
       {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
     </form>
