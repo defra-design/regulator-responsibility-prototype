@@ -25,10 +25,16 @@
 
 {% set _selectable = selectableWhen or 'unallocated' %}
 
-{# ----- Macro: render one tab panel ----- #}
+{# ----- Macro: render one tab panel -----
+   sortColumn: which column receives aria-sort="ascending" so moj-sortable-table
+   sorts on init. One of: 'assigned-to' (default), 'date', 'percentage', 'status'.
+   Per-row data-sort-value uses cert.<tab>SortKey when present, so the
+   client-side re-sort mirrors the server-side order.
+#}
 {% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, includeDateColumn,
                          version, multiSelect, detailBasePath, currentUserId, selectable, activeTab,
-                         actionButtonText) %}
+                         actionButtonText, panelFormAction, includeStatusColumn, sortColumn) %}
+  {% set _sortCol = sortColumn or 'assigned-to' %}
   <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
     <p class="govuk-body-l govuk-!-margin-bottom-4">
       <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
@@ -36,9 +42,14 @@
 
     {% if tab.data and tab.data.length > 0 %}
       {% if multiSelect and actionButtonText %}
+        {# Panels that override the wrapping form action (currently only the
+           "Assigned to me" panel, posting to /unassign) use the secondary
+           button style — unassign is a less-emphasised counterpart to the
+           primary "Assign to me" action. #}
         {{ govukButton({
           text: actionButtonText,
-          classes: "govuk-!-margin-bottom-4"
+          classes: ("govuk-!-margin-bottom-4 govuk-button--secondary" if panelFormAction else "govuk-!-margin-bottom-4"),
+          attributes: ({ formaction: panelFormAction } if panelFormAction else {})
         }) }}
       {% endif %}
       {# moj-multi-select and moj-sortable-table can't share a single
@@ -60,10 +71,13 @@
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
             <th class="govuk-table__header" scope="col">Organisation ID</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Obligation status</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Percentage met</th>
-            <th class="govuk-table__header" scope="col" aria-sort="ascending">Assigned to</th>
+            <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'percentage' else 'none' }}">Percentage met</th>
+            <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'assigned-to' else 'none' }}">Assigned to</th>
+            {% if includeStatusColumn %}
+              <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'status' else 'none' }}">Status</th>
+            {% endif %}
             {% if includeDateColumn %}
-              <th class="govuk-table__header" scope="col" aria-sort="none" data-type="date">Date submitted</th>
+              <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'date' else 'none' }}" data-type="date">Date submitted</th>
             {% endif %}
           </tr>
         </thead>
@@ -103,8 +117,8 @@
                   {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
                 {% endif %}
               </td>
-              <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
-              <td class="govuk-table__cell" data-sort-value="{{ cert.allocatedToName or '!' }}">
+              <td class="govuk-table__cell" data-sort-value="{{ cert.notSubmittedSortKey if _sortCol == 'percentage' else cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
+              <td class="govuk-table__cell" data-sort-value="{{ cert.pendingSortKey if _sortCol == 'assigned-to' and cert.pendingSortKey else (cert.allocatedToName or '!') }}">
                 {% if _isMine %}
                   {{ cert.allocatedToName }}
                 {% elif cert.allocatedToName %}
@@ -113,8 +127,13 @@
                   <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unallocated</span>
                 {% endif %}
               </td>
+              {% if includeStatusColumn %}
+                <td class="govuk-table__cell" data-sort-value="{{ cert.displayStatusSortKey or cert.displayStatus }}">
+                  {{ govukTag({ text: cert.displayStatus, classes: cert.displayStatusClass + ' govuk-!-font-size-16' }) }}
+                </td>
+              {% endif %}
               {% if includeDateColumn %}
-                <td class="govuk-table__cell" data-sort-value="{{ cert.submissionDate | isoDate }}">
+                <td class="govuk-table__cell" data-sort-value="{{ cert.acceptedSortKey if _sortCol == 'date' and cert.acceptedSortKey else (cert.submissionDate | isoDate) }}">
                   {{ cert.submissionDate | displayDate or '—' }}
                 </td>
               {% endif %}
@@ -137,6 +156,14 @@
   <h2 class="govuk-tabs__title">Contents</h2>
 
   <ul class="govuk-tabs__list">
+    {% if mineTab %}
+      <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'mine' }}">
+        <a class="govuk-tabs__tab" href="#mine" id="tab-mine">
+          Assigned to me
+          <span class="moj-notification-badge">{{ mineTab.count }}</span>
+        </a>
+      </li>
+    {% endif %}
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'pending' }}">
       <a class="govuk-tabs__tab" href="#pending" id="tab-pending">
         Pending
@@ -155,25 +182,35 @@
     </li>
   </ul>
 
+  {% if mineTab %}
+    {{ renderTabPanel('mine', mineTab,
+         'case{n_s} assigned to you' | replace("{n_s}", "s" if mineTab.count != 1 else ""),
+         'Cases assigned to you',
+         'You have no cases assigned to you. Claim work from the Pending tab.',
+         true, version, multiSelect, detailBasePath, currentUserId, 'mine', activeTab,
+         ('Unassign cases' if multiSelect else null),
+         mineFormAction, true, 'status') }}
+  {% endif %}
+
   {{ renderTabPanel('pending', pendingTab,
        'pending submission{n_s}' | replace("{n_s}", "s" if pendingTab.count != 1 else ""),
        'Pending submissions',
        'No pending submissions.',
        true, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
-       actionButtonText) }}
+       actionButtonText, null, false, 'assigned-to') }}
 
   {{ renderTabPanel('accepted', acceptedTab,
        'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
        'Accepted submissions',
        'No accepted submissions.',
        true, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
-       actionButtonText) }}
+       actionButtonText, null, false, 'date') }}
 
   {{ renderTabPanel('not-submitted', notSubmittedTab,
        'not submitted',
        'Not submitted',
        'All submitted.',
        false, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
-       actionButtonText) }}
+       actionButtonText, null, false, 'percentage') }}
 
 </div>

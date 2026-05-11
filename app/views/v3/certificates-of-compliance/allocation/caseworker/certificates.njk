@@ -21,14 +21,15 @@
     {# ── Success banner ───────────────────────────── #}
     {% if successBanner %}
       {% if successBanner.type == 'self-assign' %}
+        {% set _mineHref = "?tab=mine&producer-type=" + producerType %}
         {{ govukNotificationBanner({
           type: "success",
-          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " assigned to you."
+          html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' case' + ('s' if successBanner.count != 1 else '') + ' assigned to you.</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View submissions assigned to you</a></p>'
         }) }}
       {% elif successBanner.type == 'unassign' %}
         {{ govukNotificationBanner({
           type: "success",
-          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " unassigned and returned to the pot."
+          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " now unallocated."
         }) }}
       {% endif %}
     {% endif %}
@@ -42,32 +43,19 @@
     {# ── Producer-type sub-navigation ───────────────── #}
     {% include "v3/certificates-of-compliance/allocation/includes/producer-type-sub-nav.njk" %}
 
-    {# ── View switch (All submissions / Assigned to me) ── #}
-    {% set basePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificates" %}
-    {% include "v3/certificates-of-compliance/allocation/includes/view-toggle.njk" %}
-
-    {# ── Action form wraps the tabs so checkbox selections submit together ── #}
-    {% if activeView == 'mine' %}
-      {# "Assigned to me" view: checkboxes + "Unassign cases" action. #}
-      {# Button is rendered inside each tab panel via the include's actionButtonText param. #}
-      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/caseworker/unassign" novalidate>
-        {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificate-details" %}
-        {% set multiSelect = true %}
-        {% set actionButtonText = "Unassign cases" %}
-        {% set selectableWhen = 'mine' %}
-        {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
-      </form>
-    {% else %}
-      {# "All submissions" view: checkboxes + "Assign to me" action (only unallocated rows are selectable). #}
-      {# Button is rendered inside each tab panel via the include's actionButtonText param. #}
-      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/caseworker/assign-to-me" novalidate>
-        {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificate-details" %}
-        {% set multiSelect = true %}
-        {% set actionButtonText = "Assign to me" %}
-        {% set selectableWhen = 'unallocated' %}
-        {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
-      </form>
-    {% endif %}
+    {# ── Action form wraps the tabs so checkbox selections submit together.
+       Default action is "Assign to me" (used by Pending tab on unallocated
+       rows). The "Assigned to me" panel's button overrides via formaction
+       to post to /unassign instead. ── #}
+    <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/caseworker/assign-to-me" novalidate>
+      <input type="hidden" name="producer-type" value="{{ producerType }}">
+      {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificate-details" %}
+      {% set multiSelect = true %}
+      {% set actionButtonText = "Assign to me" %}
+      {% set selectableWhen = 'unallocated' %}
+      {% set mineFormAction = "/" + version + "/certificates-of-compliance/allocation/caseworker/unassign" %}
+      {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
+    </form>
 
   </div>
 </div>

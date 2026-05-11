@@ -431,26 +431,55 @@ function distributeByCustomCounts (unallocatedOrgIds, teamMembers, customCounts)
 //   Not submitted submission status "Not submitted" or "Late"
 
 function buildListPageData (allCerts, currentUserId) {
-  // Default DOM order is alphabetical by orgName. The "Assigned to"
-  // column header carries aria-sort="ascending" so the MoJ sortable-table
-  // module re-sorts on init to put unallocated rows first; ties (within
-  // unallocated, or within an assignee) fall back to the orgName order
-  // we set here.
-  var byOrgName = function (a, b) { return a.orgName.localeCompare(b.orgName) }
+  // Each tab has its own default sort.
+  //   Pending       → unallocated first, then oldest submission date first
+  //   Accepted      → oldest submission date first
+  //   Not submitted → percentage met low → high
+  // Sort keys are computed per-row and exposed as cert.<tab>SortKey so the
+  // moj-sortable-table data-sort-value can mirror the server-side order.
+  var toIsoDate = function (value) {
+    if (!value) return ''
+    var d = new Date(value)
+    if (isNaN(d.getTime())) return ''
+    var y = d.getFullYear()
+    var m = String(d.getMonth() + 1).padStart(2, '0')
+    var day = String(d.getDate()).padStart(2, '0')
+    return y + '-' + m + '-' + day
+  }
+  var padPercent = function (value) {
+    var n = Math.max(0, Math.min(9999, Math.round(Number(value) || 0)))
+    return String(n).padStart(4, '0')
+  }
 
   var pending = allCerts.filter(function (c) {
     return c.submissionStatus !== 'Not submitted' &&
            c.submissionStatus !== 'Late' &&
            c.reviewStatus === 'Pending'
-  }).sort(byOrgName)
+  }).map(function (cert) {
+    var iso = toIsoDate(cert.submissionDate) || 'zzzz'
+    // Compound key on the "Assigned to" column: unallocated rows (rank 0)
+    // surface first sorted by oldest submission date; allocated rows
+    // (rank 1) sort by assignee name then date.
+    var key = cert.allocatedTo
+      ? '1-' + String(cert.allocatedToName || '').toLowerCase() + '-' + iso + '-' + cert.orgName
+      : '0-' + iso + '-' + cert.orgName
+    return Object.assign({}, cert, { pendingSortKey: key })
+  }).sort(function (a, b) { return a.pendingSortKey.localeCompare(b.pendingSortKey) })
 
   var accepted = allCerts.filter(function (c) {
     return c.reviewStatus === 'Accepted'
-  }).sort(byOrgName)
+  }).map(function (cert) {
+    var iso = toIsoDate(cert.submissionDate) || 'zzzz'
+    return Object.assign({}, cert, { acceptedSortKey: iso + '-' + cert.orgName })
+  }).sort(function (a, b) { return a.acceptedSortKey.localeCompare(b.acceptedSortKey) })
 
   var notSubmitted = allCerts.filter(function (c) {
     return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late'
-  }).sort(byOrgName)
+  }).map(function (cert) {
+    return Object.assign({}, cert, {
+      notSubmittedSortKey: padPercent(cert.obligationPercent) + '-' + cert.orgName
+    })
+  }).sort(function (a, b) { return a.notSubmittedSortKey.localeCompare(b.notSubmittedSortKey) })
 
   // Allocation stats — based on submitted+pending (the "live" pile of work).
   // Completed = anything Accepted/Cancelled that was at some point assigned.
@@ -706,14 +735,45 @@ function registerM3AllocationRoutes (router) {
 
     var typeFilteredCerts = allCerts.filter(function (c) { return c.type === producerType })
 
-    var activeView = req.query.view === 'mine' ? 'mine' : 'all'
-    var visibleCerts = activeView === 'mine'
-      ? filterToMine(typeFilteredCerts, currentUser.id)
-      : typeFilteredCerts
+    var data = buildListPageData(typeFilteredCerts, currentUser.id)
 
-    var data = buildListPageData(visibleCerts, currentUser.id)
-    data.allCount = typeFilteredCerts.length
-    data.mineCount = filterToMine(typeFilteredCerts, currentUser.id).length
+    // "Assigned to me" tab — caseworker's full pile across all statuses.
+    // Each row is enriched with displayStatus so the panel can render a
+    // status tag column (the panel mixes pending / accepted / not-submitted).
+    // Default sort puts Pending first (action needed), then Not submitted
+    // (chase), Accepted, Cancelled. Within Pending, oldest submission date
+    // first so the most-overdue review surfaces at the top.
+    // displayStatusSortKey is used by the sortable-table data-sort-value so
+    // client-side re-sort matches the server-rendered order.
+    var STATUS_SORT_ORDER = { 'Pending': 1, 'Not submitted': 2, 'Accepted': 3, 'Cancelled': 4 }
+    var toIsoDate = function (value) {
+      if (!value) return ''
+      var d = new Date(value)
+      if (isNaN(d.getTime())) return ''
+      var y = d.getFullYear()
+      var m = String(d.getMonth() + 1).padStart(2, '0')
+      var day = String(d.getDate()).padStart(2, '0')
+      return y + '-' + m + '-' + day
+    }
+    var mineCerts = filterToMine(typeFilteredCerts, currentUser.id)
+      .map(function (cert) {
+        var d = deriveDisplayStatus(cert)
+        var rank = STATUS_SORT_ORDER[d.displayStatus] || 9
+        // For Pending rows, include the submission date as the secondary key
+        // so oldest-first sort surfaces the most overdue review at the top.
+        // No date present → 'zzzz' pushes it after dated rows in the same group.
+        var secondary = d.displayStatus === 'Pending'
+          ? (toIsoDate(cert.submissionDate) || 'zzzz')
+          : 'zzzz'
+        return Object.assign({}, cert, d, {
+          displayStatusSortKey: rank + '-' + secondary + '-' + cert.orgName
+        })
+      })
+      .sort(function (a, b) {
+        return a.displayStatusSortKey.localeCompare(b.displayStatusSortKey)
+      })
+    data.mineTab = { data: mineCerts, count: mineCerts.length }
+    data.mineCount = mineCerts.length
 
     var search = buildSearchVars(req, typeFilteredCerts)
 
@@ -721,8 +781,7 @@ function registerM3AllocationRoutes (router) {
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
 
     res.render(version + '/certificates-of-compliance/allocation/caseworker/certificates', Object.assign(data, search, {
-      activeView: activeView,
-      activeTab: req.query.tab || 'pending',
+      activeTab: req.query.tab || 'mine',
       currentUserId: currentUser.id,
       producerType: producerType,
       directProducerCount: directProducerCount,
@@ -835,7 +894,10 @@ function registerM3AllocationRoutes (router) {
     if (req.body['return-to'] === 'detail' && selected[0]) {
       return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(selected[0]))
     }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?view=mine')
+    // Stay on the Pending tab so the caseworker can keep claiming work;
+    // the banner offers a link to switch to the Assigned-to-me tab.
+    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?producer-type=' + producerType + '&tab=pending')
   })
 
   // ------------------------------------------

@@ -48,7 +48,7 @@ allocation/
 │   ├── detail-action-buttons.njk      Accept / Cancel buttons (allocation flow)
 │   ├── allocation-stats.njk           3-column stat panel
 │   ├── compliance-progress-stats.njk  4-column stat panel
-│   ├── view-toggle.njk                All / Mine sub-nav
+│   ├── view-toggle.njk                All / Mine sub-nav (team-lead only — caseworker uses a first "Assigned to me" tab instead)
 │   ├── search-panel.njk               Type-ahead organisation search
 │   └── submissions-tabs--allocation.njk  Tabs with "Assigned to" column + optional checkboxes
 └── archive/                         Iteration-1 data-transfer variants (kept for reference)
@@ -68,6 +68,37 @@ allocation/
 ## Accept and cancel
 
 The allocation pages have their own accept/cancel routes (under `/allocation/caseworker/...`) so the journey stays inside the allocation experience. These write into the same `mvp-coc-status-overrides` bag the mvp routes use, so the underlying state stays consistent — actions taken from either folder are reflected in the other.
+
+## Caseworker list page — tab structure and default sorts
+
+The caseworker list (`caseworker/certificates.njk`) replaces the old "All submissions / Assigned to me" toggle switch with a first tab inside the existing tab strip. The role="switch" pattern was the wrong affordance (a switch represents on/off per ARIA spec, not view selection); this folds the scope choice into the same level as the status tabs.
+
+**Tabs (left to right):**
+
+| Tab | Source data | Default sort | `sortColumn` param | Action button |
+|---|---|---|---|---|
+| **Assigned to me** | All my cases at any status (Pending / Accepted / Not submitted / Cancelled) | Status: Pending → Not submitted → Accepted → Cancelled. Within Pending, oldest submission date first. | `status` | "Unassign cases" (uses `formaction` to override the wrapping form to POST `/unassign`) |
+| **Pending** | Pending review across the whole producer-type pool | Unallocated first (oldest date), then allocated (by assignee name, oldest date) | `assigned-to` | "Assign to me" — only unallocated rows are selectable |
+| **Accepted** | All accepted | Submission date, oldest first | `date` | None |
+| **Not submitted** | Not submitted + Late | Percentage met, low to high | `percentage` | None |
+
+**Why this structure:**
+
+- One tab strip rather than two stacked sub-navs. Caseworker lands on "Assigned to me" by default (their daily work) and can flip to Pending to scout the unallocated pool for self-assignment.
+- "Assigned to me" mixes statuses so it shows the full workload at a glance. The status column tag is the primary visual cue.
+- Each tab independently picks the most useful sort default. Caseworkers can still click any column header to re-sort.
+
+**Where the logic lives:**
+
+- **Sort keys** are computed server-side in `buildListPageData` (`app/routes/v3/allocation.js`). Each tab attaches a per-tab key to every row:
+  - `cert.pendingSortKey` — `0-<iso-date>-<orgName>` for unallocated, `1-<assignee>-<iso-date>-<orgName>` for allocated. Used by the Pending tab's "Assigned to" column data-sort-value.
+  - `cert.acceptedSortKey` — `<iso-date>-<orgName>`. Used by the Accepted tab's "Date submitted" column.
+  - `cert.notSubmittedSortKey` — `<4-digit-percent>-<orgName>`. Used by the Not submitted tab's "Percentage met" column.
+  - `cert.displayStatusSortKey` — `<status-rank>-<iso-date>-<orgName>`. Used by the "Assigned to me" tab's "Status" column. Built in the caseworker GET (not in `buildListPageData`) because the mine tab is caseworker-only.
+- **Initial sort indicator** comes from the `sortColumn` param passed to `renderTabPanel` in `submissions-tabs--allocation.njk`. The macro switches `aria-sort="ascending"` onto the matching `<th>`, which moj-sortable-table reads on init.
+- **Server pre-sort + client re-sort are aligned** — the route sorts the rows in the same order the client would produce by reading the data-sort-values. So the snapshot HTML and the JS-enhanced page render identically, and clicking a header to re-sort always works from a known starting state.
+
+**Persona scope:** the per-tab sort logic affects both caseworker and team-lead (they share `buildListPageData`). The "Assigned to me" tab is caseworker-only — team-lead doesn't pass `mineTab` to the include, so the tab doesn't appear there.
 
 ## Snapshots
 
