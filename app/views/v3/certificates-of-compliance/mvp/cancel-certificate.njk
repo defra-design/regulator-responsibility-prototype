@@ -1,7 +1,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Cancel {{ docTypeLower }} - {{ cert.orgName }} - GOV.UK
+  {{ "Error: " if errors }}Cancel {{ docTypeLower }} - {{ cert.orgName }} - GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -16,6 +16,14 @@
   {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+
+      {% if errors %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errors.summary
+        }) }}
+      {% endif %}
+
       <form method="post" action="cancel-certificate">
         <input type="hidden" name="orgId" value="{{ orgId }}">
 
@@ -31,6 +39,7 @@
           hint: {
             text: ""
           },
+          errorMessage: errors.cancelReason if errors,
           items: [
             {
               value: "incorrect-signer",

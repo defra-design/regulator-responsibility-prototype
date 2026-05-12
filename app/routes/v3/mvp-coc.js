@@ -1296,7 +1296,28 @@ function registerMvpCocRoutes (router) {
       return res.redirect('/' + version + '/certificates-of-compliance/mvp/certificates')
     }
 
-    if (req.body['confirm-accept'] !== 'yes') {
+    var choice = req.body['confirm-accept']
+
+    // No selection — re-render the form with an inline error so the user
+    // knows why they're back on the same page.
+    if (choice !== 'yes' && choice !== 'no') {
+      var cert = findCertOrRedirect(req, res)
+      if (!cert) return
+      var docTypeLower = cert.type === 'compliance-scheme' ? 'statement' : 'certificate'
+      var errText = 'Select yes if you want to accept this ' + docTypeLower
+      return res.render(version + '/certificates-of-compliance/mvp/accept-certificate', {
+        cert: cert,
+        orgId: cert.orgId,
+        deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
+        version: version,
+        errors: {
+          summary: [{ text: errText, href: '#confirm-accept' }],
+          confirmAccept: { text: errText }
+        }
+      })
+    }
+
+    if (choice !== 'yes') {
       return res.redirect('/' + version + '/certificates-of-compliance/mvp/certificate-details?orgId=' + orgId)
     }
 
@@ -1362,7 +1383,24 @@ function registerMvpCocRoutes (router) {
       return res.redirect('/' + version + '/certificates-of-compliance/mvp/certificates')
     }
 
-    req.session.data['mvp-cancel-reason'] = req.body['cancel-reason']
+    var reason = req.body['cancel-reason']
+    var validReasons = Object.keys(cancelReasonTemplates)
+    if (!reason || validReasons.indexOf(reason) === -1) {
+      var cert = findCertOrRedirect(req, res)
+      if (!cert) return
+      return res.render(version + '/certificates-of-compliance/mvp/cancel-certificate', {
+        cert: cert,
+        orgId: cert.orgId,
+        deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
+        version: version,
+        errors: {
+          summary: [{ text: 'Select a reason for cancelling', href: '#cancel-reason' }],
+          cancelReason: { text: 'Select a reason for cancelling' }
+        }
+      })
+    }
+
+    req.session.data['mvp-cancel-reason'] = reason
     res.redirect('/' + version + '/certificates-of-compliance/mvp/cancel-certificate-check?orgId=' + orgId)
   })
 
