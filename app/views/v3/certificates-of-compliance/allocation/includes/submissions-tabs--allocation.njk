@@ -186,25 +186,23 @@
     {% if mineTab %}
       <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'mine' }}">
         <a class="govuk-tabs__tab" href="#mine" id="tab-mine">
-          Assigned to me
-          <span class="moj-notification-badge">{{ mineTab.count }}</span>
+          Assigned to me ({{ mineTab.count | numComma }})
         </a>
       </li>
     {% endif %}
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'pending' }}">
       <a class="govuk-tabs__tab" href="#pending" id="tab-pending">
-        Pending
-        <span class="moj-notification-badge moj-notification-badge--grey">{{ pendingCount }}</span>
+        Pending ({{ pendingCount | numComma }})
       </a>
     </li>
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'accepted' }}">
       <a class="govuk-tabs__tab" href="#accepted" id="tab-accepted">
-        Accepted
+        Accepted ({{ acceptedCount | numComma }})
       </a>
     </li>
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'not-submitted' }}">
       <a class="govuk-tabs__tab" href="#not-submitted" id="tab-not-submitted">
-        Not submitted
+        Not submitted ({{ notSubmittedCount | numComma }})
       </a>
     </li>
   </ul>
