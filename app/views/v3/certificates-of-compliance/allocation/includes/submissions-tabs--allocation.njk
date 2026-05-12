@@ -77,11 +77,11 @@
             <th class="govuk-table__header" scope="col" aria-sort="none">Obligation status</th>
             <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'percentage' else 'none' }}">Percentage met</th>
             <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'assigned-to' else 'none' }}">Assigned to</th>
-            {% if includeStatusColumn %}
-              <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'status' else 'none' }}">Status</th>
-            {% endif %}
             {% if includeDateColumn %}
               <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'date' else 'none' }}" data-type="date">Date submitted</th>
+            {% endif %}
+            {% if includeStatusColumn %}
+              <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'status' else 'none' }}">Status</th>
             {% endif %}
           </tr>
         </thead>
@@ -131,14 +131,14 @@
                   <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unallocated</span>
                 {% endif %}
               </td>
-              {% if includeStatusColumn %}
-                <td class="govuk-table__cell" data-sort-value="{{ cert.displayStatusSortKey or cert.displayStatus }}">
-                  {{ govukTag({ text: cert.displayStatus, classes: cert.displayStatusClass + ' govuk-!-font-size-16' }) }}
-                </td>
-              {% endif %}
               {% if includeDateColumn %}
                 <td class="govuk-table__cell" data-sort-value="{{ cert.acceptedSortKey if _sortCol == 'date' and cert.acceptedSortKey else (cert.submissionDate | isoDate) }}">
                   {{ cert.submissionDate | displayDate or '—' }}
+                </td>
+              {% endif %}
+              {% if includeStatusColumn %}
+                <td class="govuk-table__cell" data-sort-value="{{ cert.displayStatusSortKey or cert.displayStatus }}">
+                  {{ govukTag({ text: cert.displayStatus, classes: cert.displayStatusClass + ' govuk-!-font-size-16' }) }}
                 </td>
               {% endif %}
             </tr>
