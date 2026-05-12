@@ -775,24 +775,21 @@ function registerM3AllocationRoutes (router) {
     res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker')
   })
 
-  router.get('/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
+  // Build the locals object used by both the GET picker and the POST
+  // error-path re-render. Returns null if there's nothing pending.
+  function buildAssignPickerLocals (req) {
     var pending = req.session.data[PENDING_ASSIGN_KEY]
-    if (!pending || !pending.orgIds || pending.orgIds.length === 0) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
-    }
+    if (!pending || !pending.orgIds || pending.orgIds.length === 0) return null
 
     var members = getTeamMembers()
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     var enrichedCerts = addAllocationData(allCerts, allocations, members)
 
-    // Resolve the selected orgs to full cert rows so the picker can summarise them.
     var selectedCerts = pending.orgIds
       .map(function (orgId) { return enrichedCerts.find(function (c) { return c.orgId === orgId }) })
       .filter(Boolean)
 
-    // Workload counts for each member to display in the radio hints.
     var workload = getWorkloadBreakdown(enrichedCerts, allocations, members)
     var workloadById = {}
     for (var i = 0; i < workload.length; i++) workloadById[workload[i].id] = workload[i]
@@ -807,27 +804,48 @@ function registerM3AllocationRoutes (router) {
       }
     })
 
-    res.render(version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', {
+    return {
       selectedCerts: selectedCerts,
       selectedCount: selectedCerts.length,
       members: radioMembers,
       producerType: pending.producerType,
       cancelHref: '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending',
       version: version
-    })
+    }
+  }
+
+  router.get('/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    var locals = buildAssignPickerLocals(req)
+    if (!locals) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
+    }
+    res.render(version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', locals)
   })
 
   router.post('/certificates-of-compliance/allocation/team-lead/assign-to-caseworker/confirm', function (req, res) {
     var pending = req.session.data[PENDING_ASSIGN_KEY]
     var memberId = req.body['assign-to']
-    if (!pending || !pending.orgIds || pending.orgIds.length === 0 || !memberId) {
+    if (!pending || !pending.orgIds || pending.orgIds.length === 0) {
       return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker')
     }
 
     var members = getTeamMembers()
-    var validMember = members.some(function (m) { return m.id === memberId })
+    var validMember = !!memberId && members.some(function (m) { return m.id === memberId })
+
+    // Missing or invalid caseworker — re-render the picker with an inline
+    // error rather than silently bouncing back to the GET (which dropped
+    // the user with no feedback before).
     if (!validMember) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker')
+      var locals = buildAssignPickerLocals(req)
+      if (!locals) {
+        return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker')
+      }
+      locals.errors = {
+        summary: [{ text: 'Select a caseworker', href: '#assign-to' }],
+        assignTo: { text: 'Select a caseworker' }
+      }
+      return res.render(version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', locals)
     }
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -1145,10 +1163,26 @@ function registerM3AllocationRoutes (router) {
 
   router.post('/certificates-of-compliance/allocation/caseworker/accept-certificate', function (req, res) {
     var orgId = req.body.orgId
-    if (!_findCertRaw(orgId)) {
+    var cert = _findCertRaw(orgId)
+    if (!cert) {
       return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
     }
-    if (req.body['confirm-accept'] !== 'yes') {
+    var choice = req.body['confirm-accept']
+    if (choice !== 'yes' && choice !== 'no') {
+      var docTypeLower = cert.type === 'compliance-scheme' ? 'statement' : 'certificate'
+      var errText = 'Select yes if you want to accept this ' + docTypeLower
+      return res.render(version + '/certificates-of-compliance/allocation/accept-certificate', {
+        cert: cert,
+        orgId: cert.orgId,
+        journeyBase: '/' + version + '/certificates-of-compliance/allocation/caseworker',
+        version: version,
+        errors: {
+          summary: [{ text: errText, href: '#confirm-accept' }],
+          confirmAccept: { text: errText }
+        }
+      })
+    }
+    if (choice !== 'yes') {
       return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(orgId))
     }
     applyAcceptOverride(req, orgId)
@@ -1171,10 +1205,25 @@ function registerM3AllocationRoutes (router) {
 
   router.post('/certificates-of-compliance/allocation/caseworker/cancel-certificate', function (req, res) {
     var orgId = req.body.orgId
-    if (!_findCertRaw(orgId)) {
+    var cert = _findCertRaw(orgId)
+    if (!cert) {
       return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
     }
-    req.session.data[SESSION_KEYS.CANCEL_REASON] = req.body['cancel-reason']
+    var reason = req.body['cancel-reason']
+    var validReasons = Object.keys(CANCEL_REASON_TEMPLATES)
+    if (!reason || validReasons.indexOf(reason) === -1) {
+      return res.render(version + '/certificates-of-compliance/allocation/cancel-certificate', {
+        cert: cert,
+        orgId: cert.orgId,
+        journeyBase: '/' + version + '/certificates-of-compliance/allocation/caseworker',
+        version: version,
+        errors: {
+          summary: [{ text: 'Select a reason for cancelling', href: '#cancel-reason' }],
+          cancelReason: { text: 'Select a reason for cancelling' }
+        }
+      })
+    }
+    req.session.data[SESSION_KEYS.CANCEL_REASON] = reason
     res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/cancel-certificate-check?orgId=' + encodeURIComponent(orgId))
   })
 
@@ -1414,8 +1463,8 @@ function registerM3AllocationRoutes (router) {
   // Shows a per-case picker with workload counts so the team lead can pick
   // the right caseworker without leaving the case context.
 
-  function buildReassignContext (req, persona, members) {
-    var orgId = req.query.orgId
+  function buildReassignContext (req, persona, members, orgIdOverride) {
+    var orgId = orgIdOverride || req.query.orgId
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     var enrichedCerts = addAllocationData(allCerts, allocations, members)
@@ -1476,7 +1525,25 @@ function registerM3AllocationRoutes (router) {
   router.post('/certificates-of-compliance/allocation/team-lead/reassign-case', function (req, res) {
     var orgId = req.body.orgId
     var memberId = req.body['assign-to']
-    applyReassign(req, 'team-lead', getTeamMembers(), orgId, memberId)
+    var members = getTeamMembers()
+    var validMember = members.some(function (m) { return m.id === memberId })
+    if (!memberId || !validMember) {
+      var ctx = buildReassignContext(req, 'team-lead', members, orgId)
+      if (!ctx) return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
+      return res.render(version + '/certificates-of-compliance/allocation/reassign-case', {
+        cert: ctx.cert,
+        members: ctx.members,
+        currentAssigneeId: ctx.currentAssigneeId,
+        formAction: '/' + version + '/certificates-of-compliance/allocation/team-lead/reassign-case',
+        cancelHref: '/' + version + '/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=' + encodeURIComponent(ctx.cert.orgId),
+        version: version,
+        errors: {
+          summary: [{ text: 'Select a caseworker', href: '#assign-to' }],
+          assignTo: { text: 'Select a caseworker' }
+        }
+      })
+    }
+    applyReassign(req, 'team-lead', members, orgId, memberId)
     res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=' + encodeURIComponent(orgId))
   })
 

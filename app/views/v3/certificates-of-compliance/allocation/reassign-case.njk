@@ -18,7 +18,7 @@
 {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
 
 {% block pageTitle %}
-  Re-assign {{ docTypeLower }} — {{ cert.orgName }} – GOV.UK
+  {{ "Error: " if errors }}Re-assign {{ docTypeLower }} — {{ cert.orgName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -31,6 +31,13 @@
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+
+      {% if errors %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errors.summary
+        }) }}
+      {% endif %}
 
       <span class="govuk-caption-l">{{ cert.orgName }}</span>
       <h1 class="govuk-heading-l">Re-assign this {{ docTypeLower }}</h1>
@@ -66,6 +73,7 @@
               classes: "govuk-fieldset__legend--m"
             }
           },
+          errorMessage: errors.assignTo if errors,
           items: radioItems
         }) }}
 
