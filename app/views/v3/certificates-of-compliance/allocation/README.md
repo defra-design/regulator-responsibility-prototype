@@ -46,7 +46,7 @@ allocation/
 │   ├── producer-type-sub-nav.njk      Direct producers / Compliance schemes tabs
 │   ├── case-notes.njk                 Append-only case notes section
 │   ├── detail-action-buttons.njk      Accept / Cancel buttons (allocation flow)
-│   ├── allocation-stats.njk           3-column stat panel
+│   ├── allocation-stats.njk           4-column stat panel
 │   ├── compliance-progress-stats.njk  4-column stat panel
 │   ├── view-toggle.njk                All / Mine sub-nav (team-lead only — caseworker uses a first "Assigned to me" tab instead)
 │   ├── search-panel.njk               Type-ahead organisation search

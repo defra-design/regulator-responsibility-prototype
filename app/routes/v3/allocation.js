@@ -481,14 +481,20 @@ function buildListPageData (allCerts, currentUserId) {
     })
   }).sort(function (a, b) { return a.notSubmittedSortKey.localeCompare(b.notSubmittedSortKey) })
 
-  // Allocation stats — based on submitted+pending (the "live" pile of work).
-  // Completed = anything Accepted/Cancelled that was at some point assigned.
+  // Allocation stats — four buckets that cover all *actionable* submissions.
+  //   Not submitted   submissionStatus 'Not submitted' or 'Late'
+  //   Unallocated     submitted + reviewStatus Pending + no caseworker
+  //   Allocated       submitted + reviewStatus Pending + has caseworker
+  //   Accepted        reviewStatus Accepted
+  // Cancelled certs are historical records (a new "Not submitted" record is
+  // generated for the producer to re-submit), so they sit outside this panel.
   var awaiting = pending
   var allocatedCount = awaiting.filter(function (c) { return !!c.allocatedTo }).length
   var unallocatedCount = awaiting.length - allocatedCount
-  var completedCount = allCerts.filter(function (c) {
-    return (c.reviewStatus === 'Accepted' || c.reviewStatus === 'Cancelled') && c.allocatedTo
-  }).length
+  var notSubmittedStatCount = notSubmitted.length
+  var acceptedStatCount = accepted.length
+  // Total submissions not yet accepted — shown in the "Allocation progress" heading.
+  var toActionCount = notSubmittedStatCount + unallocatedCount + allocatedCount
 
   // Compliance progress stats — across all certs.
   var metSubmitted = accepted.filter(function (c) { return c.obligationStatus === 'met' }).length
@@ -507,9 +513,11 @@ function buildListPageData (allCerts, currentUserId) {
     acceptedCount: accepted.length,
     notSubmittedCount: notSubmitted.length,
     allocationStats: {
-      allocated: allocatedCount,
+      notSubmitted: notSubmittedStatCount,
       unallocated: unallocatedCount,
-      completed: completedCount
+      allocated: allocatedCount,
+      accepted: acceptedStatCount,
+      toAction: toActionCount
     },
     complianceStats: {
       metSubmitted: metSubmitted,
