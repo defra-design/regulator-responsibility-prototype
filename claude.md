@@ -478,13 +478,29 @@ Use `--variant-name` suffix on filenames (e.g., `organisation--tabbed.njk`). Inc
 
 ## Quality agents and pipeline
 
-After completing work, proactively run the appropriate quality agent:
+Claude must spawn these agents automatically on the listed triggers — do not wait for the user to ask. Run them in the background where possible so the user can keep working.
 
-- **design-reviewer** — after modifying `.njk` files (haiku, background)
-- **data-auditor** — after modifying JSON data files (haiku, background)
-- **route-checker** — after modifying route files in `app/routes/` (haiku, background)
-- **qa-reviewer** — after completing feature implementations (sonnet, sequential)
-- **doc-reviewer** — after QA passes (sonnet, sequential)
+### Post-change reviewers (always run after the matching change)
+
+- **design-reviewer** — after modifying any `.njk` file (haiku, background)
+- **data-auditor** — after modifying any JSON data file in `app/data/` (haiku, background)
+- **route-checker** — after modifying any route file in `app/routes/` (haiku, background)
+- **content-designer** — after modifying any `.njk` file that contains user-facing copy (haiku, background)
+- **cross-folder-consistency-checker** — after modifying any `.njk` in `app/views/v3/certificates-of-compliance/mvp/`, or any time the user says "mirror to", "apply across folders", "align with mvp" (haiku, background)
+- **persona-journey-tracer** — after modifying anything that branches on `currentUser`, `req.session.data['v2-team']`, `req.session.data['v2-role']`, `assignedTo`, or files under `app/lib/allocation.js`, `app/lib/rbac.js`, or `app/routes/v3/allocation.js` (sonnet, sequential)
+
+### Build-on-request agents (spawn on intent, not on file changes)
+
+- **mock-data-builder** — when the user asks to "add test data", "create scenarios", "generate certificates", "seed allocations", "add a producer who…", "add a CoC that…", or to extend `app/data/*.json` with new records (sonnet, sequential)
+- **design-explorer** — when the user asks for design options, variants, or alternatives before committing (sonnet, sequential)
+- **business-analyst** / **context-police** — before starting any new feature or significant change when the request is vague (sonnet, sequential)
+
+### Final sweep (run after a feature is complete, not after every small change)
+
+- **qa-reviewer** — after completing a set of feature implementations (sonnet, sequential)
+- **doc-reviewer** — after qa-reviewer passes (sonnet, sequential)
+
+**Trigger rule:** if the user's prompt or your own changes match any trigger above, spawn the agent **without asking permission**. Only skip if the same agent ran successfully on the same file set earlier in the conversation.
 
 **Design history snapshots:** Before replacing a design, freeze the current version. Per-page: `node scripts/snapshot-page.js <page-url> [date]` writes `<page>--YYYY-MM-DD.html` next to the live file. Folder-wide (preferred for journeys/stakeholder demos): `npm run snapshot:folder <target-folder>` reads `.snapshot.json` and writes a self-contained `<target-folder>/snapshots/<date>/` bundle. Both surface in the "View other versions" modal under "Page iterations".
 
