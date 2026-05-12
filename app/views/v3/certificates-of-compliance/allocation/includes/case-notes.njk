@@ -25,6 +25,8 @@
       </li>
     {% endfor %}
   </ul>
+{% else %}
+  <p class="govuk-body govuk-hint">No notes yet. Add a note to record decisions, follow-ups or context for the next person reviewing this case.</p>
 {% endif %}
 
 <form method="post" action="{{ addCommentUrl }}" novalidate>

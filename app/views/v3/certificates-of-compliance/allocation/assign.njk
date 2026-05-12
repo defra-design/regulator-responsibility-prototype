@@ -41,6 +41,7 @@
 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-full">
+        {% if unallocatedCerts and unallocatedCerts.length > 0 %}
         <table class="govuk-table v3-compact-table" data-module="moj-multi-select moj-sortable-table" data-moj-multi-select-id-prefix="m3-select-">
           <caption class="govuk-table__caption govuk-table__caption--m">Unallocated cases</caption>
           <thead class="govuk-table__head">
@@ -79,6 +80,10 @@
             {% endfor %}
           </tbody>
         </table>
+        {% else %}
+          <h2 class="govuk-heading-m">No cases to assign</h2>
+          <p class="govuk-body">There are no unallocated cases in the pending queue right now. New submissions will appear here once producers send them in.</p>
+        {% endif %}
       </div>
     </div>
 

@@ -47,6 +47,7 @@
         name show how many cases they're currently working on.
       </p>
 
+      {% if members and members.length > 0 %}
       <form method="post" action="{{ formAction }}" novalidate>
         <input type="hidden" name="orgId" value="{{ cert.orgId }}">
 
@@ -82,6 +83,11 @@
           <a class="govuk-link" href="{{ cancelHref }}">Cancel</a>
         </div>
       </form>
+      {% else %}
+        <h2 class="govuk-heading-m">No caseworkers available</h2>
+        <p class="govuk-body">This case can't be re-assigned because there are no caseworkers on your team. Add a caseworker, or contact your service administrator.</p>
+        <p class="govuk-body"><a class="govuk-link" href="{{ cancelHref }}">Back to {{ docTypeLower }} details</a></p>
+      {% endif %}
 
     </div>
   </div>

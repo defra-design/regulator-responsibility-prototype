@@ -26,6 +26,7 @@
             {{ govukTag({ text: "Total unallocated submissions: " + unallocatedCount, classes: "govuk-tag--blue" }) }}
           </p>
 
+          {% if teamMembers and teamMembers.length > 0 %}
           <table class="govuk-table">
             <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Set submissions per team member</caption>
             <thead class="govuk-table__head">
@@ -55,6 +56,12 @@
         </fieldset>
 
         {{ govukButton({ text: "Continue" }) }}
+        {% else %}
+        </fieldset>
+
+        <h2 class="govuk-heading-m">No caseworkers available</h2>
+        <p class="govuk-body">You need at least one caseworker on your team before you can distribute submissions. Add a caseworker, or contact your service administrator.</p>
+        {% endif %}
 
       </form>
 
