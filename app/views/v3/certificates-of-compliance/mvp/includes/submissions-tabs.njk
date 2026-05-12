@@ -146,13 +146,13 @@
   {{ renderTabPanel('pending', pendingTab,
        'pending submission{n_s}' | replace("{n_s}", "s" if pendingTab.count != 1 else ""),
        'Pending submissions',
-       'No pending',
+       'No submissions waiting for review. New submissions will appear here as they arrive.',
        true, version, searchTerm) }}
 
   {{ renderTabPanel('accepted', acceptedTab,
        'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
        'Accepted submissions',
-       'No accepted',
+       'No accepted submissions yet. Submissions you accept will be listed here.',
        true, version, searchTerm) }}
 
 
@@ -166,7 +166,7 @@
   {{ renderTabPanel('not-submitted', notSubmittedTab,
        'not submitted' | replace("{n_s}", "s" if notSubmittedTab.count != 1 else ""),
        'Not submitted',
-       'All submitted',
+       'All producers have submitted. There is nothing outstanding.',
        false, version, searchTerm) }}
 
 </div>
