@@ -1388,6 +1388,29 @@ function registerMvpCocRoutes (router) {
   })
 
   // ------------------------------------------
+  // GET /mvp/cancel-certificate-email-preview — Read-only preview of the
+  // cancellation email so reviewers can see what the producer will get
+  // before they hit "Confirm and send".
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/mvp/cancel-certificate-email-preview', function (req, res) {
+    var cert = findCertOrRedirect(req, res)
+    if (!cert) return
+
+    var reasonKey = req.session.data['mvp-cancel-reason'] || 'incorrect-signer'
+    var template = cancelReasonTemplates[reasonKey] || cancelReasonTemplates['incorrect-signer']
+
+    res.render(version + '/certificates-of-compliance/mvp/cancel-certificate-email-preview', {
+      cert: cert,
+      orgId: cert.orgId,
+      reasonKey: reasonKey,
+      reasonLabel: template.label,
+      reasonNote: template.note,
+      reasonNote2: template.note2,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
   // POST /mvp/cancel-certificate-confirm — Confirm cancellation
   // ------------------------------------------
   router.post('/certificates-of-compliance/mvp/cancel-certificate-confirm', function (req, res) {
