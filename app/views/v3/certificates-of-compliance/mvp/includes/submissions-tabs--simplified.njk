@@ -136,23 +136,22 @@
   <ul class="govuk-tabs__list">
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'pending' }}">
       <a class="govuk-tabs__tab" href="#pending" id="tab-pending">
-        Pending
-        <span class="moj-notification-badge">{{ pendingCount }}</span>
+        Pending ({{ pendingCount | numComma }})
       </a>
     </li>
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'accepted' }}">
       <a class="govuk-tabs__tab" href="#accepted" id="tab-accepted">
-        Accepted
+        Accepted ({{ acceptedCount | numComma }})
       </a>
     </li>
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
       <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
-        Cancelled
+        Cancelled ({{ cancelledCount | numComma }})
       </a>
     </li>
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'not-submitted' }}">
       <a class="govuk-tabs__tab" href="#not-submitted" id="tab-not-submitted">
-        Not submitted
+        Not submitted ({{ notSubmittedCount | numComma }})
       </a>
     </li>
   </ul>

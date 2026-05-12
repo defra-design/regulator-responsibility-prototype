@@ -12,28 +12,27 @@
   <ul class="govuk-tabs__list">
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'submitted' }}">
       <a class="govuk-tabs__tab" href="?mvp-coc-tab=submitted" id="tab-submitted">
-        Submitted
-        <span class="moj-notification-badge">{{ submittedCount }}</span>
+        Submitted ({{ submittedCount | numComma }})
       </a>
     </li>
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'compliant' }}">
       <a class="govuk-tabs__tab" href="?mvp-coc-tab=compliant" id="tab-compliant">
-        Compliant
+        Compliant ({{ compliantCount | numComma }})
       </a>
     </li>
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'non-compliant' }}">
       <a class="govuk-tabs__tab" href="?mvp-coc-tab=non-compliant" id="tab-non-compliant">
-        Non-compliant
+        Non-compliant ({{ nonCompliantCount | numComma }})
       </a>
     </li>
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'cancelled' }}">
       <a class="govuk-tabs__tab" href="?mvp-coc-tab=cancelled" id="tab-cancelled">
-        Cancelled
+        Cancelled ({{ cancelledCount | numComma }})
       </a>
     </li>
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'not-submitted' }}">
       <a class="govuk-tabs__tab" href="?mvp-coc-tab=not-submitted" id="tab-not-submitted">
-        Not submitted
+        Not submitted ({{ notSubmittedCount | numComma }})
       </a>
     </li>
   </ul>
