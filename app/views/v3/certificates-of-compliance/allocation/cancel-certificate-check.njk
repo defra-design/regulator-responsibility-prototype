@@ -25,11 +25,8 @@
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">Confirm and send cancellation email</h1>
 
-      {% set emailHtml %}
-        <p class="govuk-body govuk-!-margin-bottom-2">Dear {{ cert.signer.name }}</p>
-        <p class="govuk-body govuk-!-margin-bottom-2">We've cancelled your {{ cert.complianceYear }} {{ docTypeLower }} because:</p>
-        <p class="govuk-body govuk-!-margin-bottom-2">{{ reasonNote }}</p>
-        <p class="govuk-body govuk-!-margin-bottom-0">Contact packagingproducers@environment-agency.gov.uk if you need more information.</p>
+      {% set emailLinkHtml %}
+        <a class="govuk-link" href="{{ journeyBase }}/cancel-certificate-email-preview?orgId={{ orgId }}">View the cancellation email</a>
       {% endset %}
 
       {{ govukSummaryList({
@@ -48,7 +45,7 @@
               ]
             }
           },
-          { key: { text: "Email content" }, value: { html: emailHtml } }
+          { key: { text: "Email" }, value: { html: emailLinkHtml } }
         ]
       }) }}
 

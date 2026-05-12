@@ -1196,6 +1196,27 @@ function registerM3AllocationRoutes (router) {
     })
   })
 
+  // GET /allocation/caseworker/cancel-certificate-email-preview — read-only
+  // preview of the cancellation email surfaced from the check page so the
+  // caseworker can see what the producer will receive before confirming.
+  router.get('/certificates-of-compliance/allocation/caseworker/cancel-certificate-email-preview', function (req, res) {
+    applyPersonaForJourney(req, 'caseworker')
+    var orgId = req.query.orgId
+    var cert = _findCertRaw(orgId)
+    if (!cert) return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
+    var reasonKey = req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
+    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
+    res.render(version + '/certificates-of-compliance/allocation/cancel-certificate-email-preview', {
+      cert: cert,
+      orgId: cert.orgId,
+      reasonKey: reasonKey,
+      reasonLabel: template.label,
+      reasonNote: template.note,
+      journeyBase: '/' + version + '/certificates-of-compliance/allocation/caseworker',
+      version: version
+    })
+  })
+
   router.post('/certificates-of-compliance/allocation/caseworker/cancel-certificate-confirm', function (req, res) {
     var orgId = req.body.orgId
     if (!_findCertRaw(orgId)) {

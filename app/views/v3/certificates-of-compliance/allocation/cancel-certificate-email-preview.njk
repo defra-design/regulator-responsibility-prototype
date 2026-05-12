@@ -1,0 +1,54 @@
+{# ============================================================
+   Preview of the cancellation email — allocation flow
+
+   Renders the same email body that would be sent on "Confirm and send"
+   so caseworkers can read the full template before committing. Uses the
+   shared emailPreview macro for GOV.UK Notify chrome.
+
+   Email body strings mirror the content previously shown inline on
+   allocation/cancel-certificate-check.njk — do not edit copy without
+   consulting the content designer.
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+{% from version + "/certificates-of-compliance/allocation/includes/email-preview.njk" import emailPreview %}
+
+{% block pageTitle %}
+  Cancellation email preview – {{ cert.orgName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: journeyBase + "/cancel-certificate-check?orgId=" + orgId
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">Preview</span>
+      <h1 class="govuk-heading-l">Cancellation email</h1>
+      <p class="govuk-body">This is the email {{ cert.orgName }} will receive when you confirm the cancellation.</p>
+    </div>
+  </div>
+
+  {% call emailPreview({
+    to: cert.signer.email or cert.contact.email,
+    subject: "Your " + docTypeLower + " of compliance has been cancelled"
+  }) %}
+    <p class="govuk-body">Dear {{ cert.signer.name }}</p>
+    <p class="govuk-body">We've cancelled your {{ cert.complianceYear }} {{ docTypeLower }} because:</p>
+    <p class="govuk-body">{{ reasonNote }}</p>
+    <p class="govuk-body">Contact <a href="mailto:packagingproducers@environment-agency.gov.uk" class="govuk-link">packagingproducers@environment-agency.gov.uk</a> if you need more information.</p>
+  {% endcall %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <p class="govuk-body">
+        <a class="govuk-link" href="{{ journeyBase }}/cancel-certificate-check?orgId={{ orgId }}">Return to check your answers</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}
