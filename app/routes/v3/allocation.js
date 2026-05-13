@@ -39,22 +39,29 @@ var SESSION_KEYS = {
 // (STATUS_OVERRIDES) is shared, so a cancel from the allocation page must
 // produce the same data shape as a cancel from the mvp page.
 
+// Cancellation email content — kept in sync with mvp-coc.js
+// CANCEL_REASON_TEMPLATES (mvp is the source of truth). If you edit
+// either copy, edit both.
 var CANCEL_REASON_TEMPLATES = {
   'incorrect-signer': {
     label: 'Not signed by correct person',
-    note: 'The person who signed the declaration does not match the approved person or delegated person we hold on record. Please check the approved and delegated persons listed on your account and resubmit with the correct signatory.'
+    note: 'The name you typed into the certificate of compliance declaration does not match the name on your account.',
+    note2: 'Resubmit your certificate of compliance before 31 January 2027 making sure that the name you type into the declaration exactly matches: {{ cert.signer.name }}'
   },
   'obligations-changed': {
     label: 'Recycling obligations changed',
-    note: 'Your recycling obligations have changed since this certificate was submitted. The declaration no longer reflects your current obligation data. Please review your updated obligations and resubmit your certificate.'
+    note: 'Your recycling obligations have changed since you submitted your certificate of compliance.',
+    note2: 'Meet your new recyling obligations and resubmit your certificate of compliance before 31 January 2027.'
   },
   'submitted-early': {
     label: 'Producer can meet recycling obligations',
-    note: 'This certificate was submitted before the deadline and there is still time to purchase PRNs or PERNs to meet your recycling obligations. We encourage you to acquire any outstanding evidence before resubmitting your certificate.'
+    note: 'You have time to buy enough packaging recycling notes (PRNs) or packaging export recycling notes (PERNs) to meet your recycling obligations.',
+    note2: 'Buy enough PRNs or PERNs to meet the recycling obligations detailed in the report packaging data service and resubmit your certificate of compliance before 31 January 2027.'
   },
   'producer-request': {
     label: 'Producer requested to cancel',
-    note: 'You asked us to cancel this certificate. We have actioned the cancellation on your behalf. You can submit a new certificate at any time before the deadline.'
+    note: 'You have asked us to cancel your certificate of compliance.',
+    note2: 'Resubmit your certificate of compliance before 31 January 2027.'
   }
 }
 
@@ -1240,6 +1247,7 @@ function registerM3AllocationRoutes (router) {
       reasonKey: reasonKey,
       reasonLabel: template.label,
       reasonNote: template.note,
+      reasonNote2: template.note2,
       journeyBase: '/' + version + '/certificates-of-compliance/allocation/caseworker',
       version: version
     })
@@ -1261,6 +1269,7 @@ function registerM3AllocationRoutes (router) {
       reasonKey: reasonKey,
       reasonLabel: template.label,
       reasonNote: template.note,
+      reasonNote2: template.note2,
       journeyBase: '/' + version + '/certificates-of-compliance/allocation/caseworker',
       version: version
     })
