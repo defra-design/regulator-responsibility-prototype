@@ -10,6 +10,10 @@
     { "url": "/v3/certificates-of-compliance/mvp/certificate-details?orgId=100049", "saveAs": "certificate-details-not-submitted.html" },
     { "url": "/v3/certificates-of-compliance/mvp/cancel-certificate?orgId=100061", "saveAs": "cancel-certificate.html" },
     { "url": "/v3/certificates-of-compliance/mvp/cancel-certificate-check?orgId=100061", "saveAs": "cancel-certificate-check.html" },
+    { "url": "/v3/certificates-of-compliance/mvp/cancel-certificate-email-preview?orgId=100196&reason=incorrect-signer", "saveAs": "cancel-certificate-email-preview-incorrect-signer.html" },
+    { "url": "/v3/certificates-of-compliance/mvp/cancel-certificate-email-preview?orgId=100196&reason=obligations-changed", "saveAs": "cancel-certificate-email-preview-obligations-changed.html" },
+    { "url": "/v3/certificates-of-compliance/mvp/cancel-certificate-email-preview?orgId=100196&reason=submitted-early", "saveAs": "cancel-certificate-email-preview-submitted-early.html" },
+    { "url": "/v3/certificates-of-compliance/mvp/cancel-certificate-email-preview?orgId=100196&reason=producer-request", "saveAs": "cancel-certificate-email-preview-producer-request.html" },
     { "url": "/v3/certificates-of-compliance/mvp/accept-certificate?orgId=100061", "saveAs": "accept-certificate.html" },
     { "url": "/v3/certificates-of-compliance/mvp/cancelled-submission?orgId=100245", "saveAs": "cancelled-submission.html" },
     { "url": "/v3/certificates-of-compliance/mvp/email-cancelled?orgId=100245", "saveAs": "email-cancelled.html" }
@@ -29,7 +33,8 @@
     }
   ],
   "pathFallbacks": [
-    { "matchPath": "/v3/certificates-of-compliance/mvp/certificate-details", "saveAs": "certificate-details-pending.html" }
+    { "matchPath": "/v3/certificates-of-compliance/mvp/certificate-details", "saveAs": "certificate-details-pending.html" },
+    { "matchPath": "/v3/certificates-of-compliance/mvp/cancel-certificate-email-preview", "saveAs": "cancel-certificate-email-preview-incorrect-signer.html" }
   ],
   "formTransitions": [
     { "match": "<form method=\"post\" action=\"accept-certificate\">", "rewrite": "<form method=\"get\" action=\"certificate-details-accepted\">" },
@@ -46,6 +51,10 @@
     { "saveAs": "certificate-details-pending.html", "label": "Pending certificate (ZEINA FOODS)" },
     { "saveAs": "certificate-details-accepted.html", "label": "Accepted certificate (Ornua Foods)" },
     { "saveAs": "certificate-details-cancelled.html", "label": "Cancelled certificate (O-I Glass)" },
-    { "saveAs": "certificate-details-not-submitted.html", "label": "Not submitted (Raynor Foods)" }
+    { "saveAs": "certificate-details-not-submitted.html", "label": "Not submitted (Raynor Foods)" },
+    { "saveAs": "cancel-certificate-email-preview-incorrect-signer.html", "label": "Cancellation email — not signed by correct person" },
+    { "saveAs": "cancel-certificate-email-preview-obligations-changed.html", "label": "Cancellation email — recycling obligations changed" },
+    { "saveAs": "cancel-certificate-email-preview-submitted-early.html", "label": "Cancellation email — producer can meet recycling obligations" },
+    { "saveAs": "cancel-certificate-email-preview-producer-request.html", "label": "Cancellation email — producer requested to cancel" }
   ]
 }
