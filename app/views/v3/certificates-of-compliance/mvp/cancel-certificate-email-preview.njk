@@ -1,57 +1,129 @@
 {# ============================================================
-   Preview of the cancellation email — mvp flow
+   Standalone preview of the cancellation email — mvp flow.
 
-   Renders the same email body that would be sent on "Confirm and send"
-   so reviewers can read the full template before committing. Uses the
-   shared emailPreview macro for GOV.UK Notify chrome.
+   Renders as a standalone HTML page (no v3 layout, no service
+   chrome) so the reviewer sees the email itself rather than the
+   email embedded inside the prototype.
 
-   Email body strings mirror the content previously shown inline on
-   cancel-certificate-check.njk — do not edit copy without consulting
-   the content designer.
+   Email chrome modelled on the GOV.UK Notify default template:
+     - 580px max-width, centred on a light grey background
+     - Black GOV.UK header band, 10px #1d70b8 stripe
+     - White body in Helvetica/Arial (email-safe)
+     - Plain Notify footer line ("Sent by GOV.UK Notify on behalf of…")
+
+   A From / To / Subject strip frames the email like an email client
+   would, so the reviewer can see recipient + subject at a glance.
    ============================================================ #}
-{% extends "layouts/" + version + ".njk" %}
-{% from version + "/certificates-of-compliance/mvp/includes/email-preview.njk" import emailPreview %}
+{% set subject = "You need to resubmit your certificate of compliance" %}
+{% set recipient = cert.signer.email or cert.contact.email %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ subject }}</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 30px 15px;
+      background-color: #e8ebed;
+      font-family: Helvetica, Arial, sans-serif;
+      color: #0b0c0c;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .email {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(11, 12, 12, 0.12);
+    }
+    .email__client-meta {
+      padding: 16px 24px;
+      border-bottom: 1px solid #e8ebed;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #505a5f;
+      background: #f8f8f8;
+    }
+    .email__client-meta p { margin: 0 0 4px; }
+    .email__client-meta p:last-child { margin: 0; }
+    .email__client-meta strong {
+      color: #0b0c0c;
+      font-weight: 700;
+      display: inline-block;
+      min-width: 64px;
+    }
+    .email__header {
+      background-color: #0b0c0c;
+      padding: 14px 24px;
+    }
+    .email__header-logo {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      font-family: Arial, sans-serif;
+    }
+    .email__bar {
+      height: 10px;
+      background-color: #1d70b8;
+    }
+    .email__body {
+      padding: 32px 28px 24px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .email__body p { margin: 0 0 18px; }
+    .email__body h2 {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 28px 0 12px;
+      line-height: 1.3;
+    }
+    .email__body a { color: #1d70b8; }
+    .email__footer {
+      padding: 16px 28px 28px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #6f777b;
+      text-align: center;
+    }
+    .email__footer p { margin: 0; }
+  </style>
+</head>
+<body>
 
-{% block pageTitle %}
-  Cancellation email preview – {{ cert.orgName }} – GOV.UK
-{% endblock %}
+  <div class="email" role="article" aria-label="Cancellation email preview">
 
-{% block beforeContent %}
-  {{ govukBackLink({
-    text: "Back",
-    href: "/" + version + "/certificates-of-compliance/mvp/cancel-certificate-check?orgId=" + orgId
-  }) }}
-{% endblock %}
-
-{% block content %}
-  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
-  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
-
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
-      <span class="govuk-caption-l">Preview</span>
-      <h1 class="govuk-heading-l">Cancellation email</h1>
-      <p class="govuk-body">This is the email {{ cert.orgName }} will receive when you confirm the cancellation.</p>
+    <div class="email__client-meta">
+      <p><strong>From:</strong> Extended Producer Responsibility for Packaging (pEPR) &lt;noreply@notifications.service.gov.uk&gt;</p>
+      <p><strong>To:</strong> {{ recipient }}</p>
+      <p><strong>Subject:</strong> {{ subject }}</p>
     </div>
+
+    <div class="email__header">
+      <span class="email__header-logo">GOV.UK</span>
+    </div>
+    <div class="email__bar" aria-hidden="true"></div>
+
+    <div class="email__body">
+      <p>Dear {{ cert.signer.name }}</p>
+
+      <p>{{ reasonNote }}</p>
+
+      <h2>What you need to do</h2>
+      <p>{{ reasonNote2 }}</p>
+
+      <h2>Need help?</h2>
+      <p>Contact <a href="mailto:packagingproducers@environment-agency.gov.uk">packagingproducers@environment-agency.gov.uk</a>.</p>
+    </div>
+
+    <div class="email__footer">
+      <p>Sent by GOV.UK Notify on behalf of the Environment Agency</p>
+    </div>
+
   </div>
 
-  {% call emailPreview({
-    to: cert.signer.email or cert.contact.email,
-    subject: "You need to resubmit your certificate of compliance"
-  }) %}
-    <p class="govuk-body">Dear {{ cert.signer.name }}</p>
-    <p class="govuk-body">{{ reasonNote }}</p>
-    <h2 class="govuk-heading-s">What you need to do</h2>
-    <p class="govuk-body">{{ reasonNote2 }}</p>
-    <h2 class="govuk-heading-s">Need help?</h2>
-    <p class="govuk-body">Contact <a href="mailto:packagingproducers@environment-agency.gov.uk" class="govuk-link">packagingproducers@environment-agency.gov.uk</a>.</p>
-  {% endcall %}
-
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
-      <p class="govuk-body">
-        <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/mvp/cancel-certificate-check?orgId={{ orgId }}">Return to check your answers</a>
-      </p>
-    </div>
-  </div>
-{% endblock %}
+</body>
+</html>
