@@ -78,7 +78,11 @@
               <th class="govuk-table__header" scope="col">Organisation name</th>
               <th class="govuk-table__header" scope="col">Organisation ID</th>
               <th class="govuk-table__header" scope="col">Submission status</th>
-              <th class="govuk-table__header" scope="col">Obligation status</th>
+              {% if producerType == 'compliance-scheme' %}
+                <th class="govuk-table__header" scope="col">Regulation 43 requirements</th>
+              {% else %}
+                <th class="govuk-table__header" scope="col">Obligation status</th>
+              {% endif %}
             </tr>
           </thead>
           <tbody class="govuk-table__body">
@@ -91,13 +95,23 @@
                 <td class="govuk-table__cell">
                   {{ govukTag({ text: cert.displayStatus, classes: cert.displayStatusClass + " govuk-!-font-size-16" }) }}
                 </td>
-                <td class="govuk-table__cell">
-                  {% if cert.obligationStatus == 'met' %}
-                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                  {% else %}
-                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                  {% endif %}
-                </td>
+                {% if producerType == 'compliance-scheme' %}
+                  <td class="govuk-table__cell">
+                    {% if cert.reg43Status == 'compliant' %}
+                      {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                    {% else %}
+                      {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                    {% endif %}
+                  </td>
+                {% else %}
+                  <td class="govuk-table__cell">
+                    {% if cert.obligationStatus == 'met' %}
+                      {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                    {% else %}
+                      {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                    {% endif %}
+                  </td>
+                {% endif %}
               </tr>
             {% endfor %}
           </tbody>

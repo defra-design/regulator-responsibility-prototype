@@ -34,8 +34,9 @@
 {% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, includeDateColumn,
                          version, multiSelect, detailBasePath, currentUserId, selectable, activeTab,
                          actionButtonText, panelFormAction, includeStatusColumn, sortColumn,
-                         actionButtonSecondary) %}
+                         actionButtonSecondary, producerType) %}
   {% set _sortCol = sortColumn or 'assigned-to' %}
+  {% set isCs = (producerType == 'compliance-scheme') %}
   <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
     <p class="govuk-body-l govuk-!-margin-bottom-4">
       <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
@@ -74,8 +75,12 @@
             {% endif %}
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
             <th class="govuk-table__header" scope="col">Organisation ID</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Obligation status</th>
-            <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'percentage' else 'none' }}">Percentage met</th>
+            {% if not isCs %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Obligation status</th>
+              <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'percentage' else 'none' }}">Percentage met</th>
+            {% elif id != 'not-submitted' %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Regulation 43 requirements</th>
+            {% endif %}
             <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'assigned-to' else 'none' }}">Assigned to</th>
             {% if includeDateColumn %}
               <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'date' else 'none' }}" data-type="date">Date submitted</th>
@@ -114,14 +119,24 @@
                 <a href="{{ detailBasePath }}?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
               </td>
               <td class="govuk-table__cell">{{ cert.orgId }}</td>
-              <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
-                {% if cert.obligationStatus == 'met' %}
-                  {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                {% else %}
-                  {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                {% endif %}
-              </td>
-              <td class="govuk-table__cell" data-sort-value="{{ cert.notSubmittedSortKey if _sortCol == 'percentage' else cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
+              {% if not isCs %}
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
+                  {% if cert.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+                <td class="govuk-table__cell" data-sort-value="{{ cert.notSubmittedSortKey if _sortCol == 'percentage' else cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
+              {% elif id != 'not-submitted' %}
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.reg43Status == 'compliant' else '0' }}">
+                  {% if cert.reg43Status == 'compliant' %}
+                    {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+              {% endif %}
               <td class="govuk-table__cell" data-sort-value="{{ cert.pendingSortKey if _sortCol == 'assigned-to' and cert.pendingSortKey else (cert.allocatedToName or '!') }}">
                 {% if _isMine %}
                   {{ cert.allocatedToName }}
@@ -214,7 +229,7 @@
          'You have no cases assigned to you. Claim work from the Pending tab.',
          true, version, multiSelect, detailBasePath, currentUserId, 'mine', activeTab,
          ('Unassign cases' if multiSelect else null),
-         mineFormAction, true, 'status', actionButtonSecondary) }}
+         mineFormAction, true, 'status', actionButtonSecondary, producerType) }}
   {% endif %}
 
   {{ renderTabPanel('pending', pendingTab,
@@ -222,20 +237,20 @@
        'Pending submissions',
        'No pending submissions.',
        true, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
-       actionButtonText, null, false, 'assigned-to', actionButtonSecondary) }}
+       actionButtonText, null, false, 'assigned-to', actionButtonSecondary, producerType) }}
 
   {{ renderTabPanel('accepted', acceptedTab,
        'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
        'Accepted submissions',
        'No accepted submissions.',
        true, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
-       actionButtonText, null, false, 'date', actionButtonSecondary) }}
+       actionButtonText, null, false, 'date', actionButtonSecondary, producerType) }}
 
   {{ renderTabPanel('not-submitted', notSubmittedTab,
        'not submitted',
        'Not submitted',
        'All submitted.',
        false, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
-       actionButtonText, null, false, 'percentage', actionButtonSecondary) }}
+       actionButtonText, null, false, 'percentage', actionButtonSecondary, producerType) }}
 
 </div>

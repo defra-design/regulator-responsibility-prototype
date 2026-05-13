@@ -585,7 +585,9 @@ function buildSearchVars (req, scopedCerts) {
       orgName: cert.orgName,
       displayStatus: d.displayStatus,
       displayStatusClass: d.displayStatusClass,
-      obligationStatus: cert.obligationStatus
+      obligationStatus: cert.obligationStatus,
+      reg43Status: cert.reg43Status,
+      type: cert.type
     }
   })
   return { searchTerm: searchTerm, searchResults: searchResults, searchData: searchData }
