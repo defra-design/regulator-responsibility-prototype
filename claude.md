@@ -4,6 +4,8 @@
 
 Make minimal, targeted changes. Do not refactor, split tables, rename files, or restructure code unless explicitly asked. Do not add extra UI elements (headings, sections, journeys) beyond what was requested.
 
+**Never change content without being explicitly told to.** Do not edit headings, labels, hint text, button text, error messages, body copy, or any other user-facing wording unless the user has asked for that change. If a content change seems necessary to complete a task (e.g. you spot a typo, or copy that conflicts with the requested change), stop and ask before editing — do not make the change unilaterally.
+
 **Commits:** Always commit in small, feature-scoped increments — one logical change per commit. Never batch unrelated changes into a single commit. Smaller is better.
 
 ---
