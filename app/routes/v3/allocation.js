@@ -1261,7 +1261,9 @@ function registerM3AllocationRoutes (router) {
     var orgId = req.query.orgId
     var cert = _findCertRaw(orgId)
     if (!cert) return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
-    var reasonKey = req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
+    // Allow ?reason=<key> to override session so the index can deep-link
+    // directly to a specific template variant for demo purposes.
+    var reasonKey = req.query.reason || req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
     var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
     res.render(version + '/certificates-of-compliance/allocation/cancel-certificate-email-preview', {
       cert: cert,

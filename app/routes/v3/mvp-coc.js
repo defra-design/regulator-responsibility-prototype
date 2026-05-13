@@ -1434,7 +1434,9 @@ function registerMvpCocRoutes (router) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
 
-    var reasonKey = req.session.data['mvp-cancel-reason'] || 'incorrect-signer'
+    // Allow ?reason=<key> to override session so the index can deep-link
+    // directly to a specific template variant for demo purposes.
+    var reasonKey = req.query.reason || req.session.data['mvp-cancel-reason'] || 'incorrect-signer'
     var template = cancelReasonTemplates[reasonKey] || cancelReasonTemplates['incorrect-signer']
 
     res.render(version + '/certificates-of-compliance/mvp/cancel-certificate-email-preview', {

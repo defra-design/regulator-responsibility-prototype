@@ -112,6 +112,26 @@
               </ul>'
             }) }}
 
+            {{ govukDetails({
+              summaryText: "Cancellation email templates",
+              html: '
+              <p class="govuk-body">Emails sent to the producer when a regulator cancels their certificate. One template per cancellation reason.</p>
+              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                <li>
+                  <a class="govuk-link" href="/v3/certificates-of-compliance/mvp/cancel-certificate-email-preview?orgId=100196&reason=incorrect-signer" target="_blank" rel="noreferrer noopener">Not signed by correct person (opens in new tab)</a>
+                </li>
+                <li>
+                  <a class="govuk-link" href="/v3/certificates-of-compliance/mvp/cancel-certificate-email-preview?orgId=100196&reason=obligations-changed" target="_blank" rel="noreferrer noopener">Recycling obligations changed (opens in new tab)</a>
+                </li>
+                <li>
+                  <a class="govuk-link" href="/v3/certificates-of-compliance/mvp/cancel-certificate-email-preview?orgId=100196&reason=submitted-early" target="_blank" rel="noreferrer noopener">Producer can meet recycling obligations (opens in new tab)</a>
+                </li>
+                <li>
+                  <a class="govuk-link" href="/v3/certificates-of-compliance/mvp/cancel-certificate-email-preview?orgId=100196&reason=producer-request" target="_blank" rel="noreferrer noopener">Producer requested to cancel (opens in new tab)</a>
+                </li>
+              </ul>'
+            }) }}
+
           </div>
 
           {# ── Iteration 1.1 ─────────────────────────────── #}
