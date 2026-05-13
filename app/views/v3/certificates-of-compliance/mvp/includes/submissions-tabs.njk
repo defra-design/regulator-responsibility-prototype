@@ -18,11 +18,13 @@
      notSubmittedTab     { data, count }
      pendingCount, acceptedCount, cancelledCount,
      notSubmittedCount   (totals)
+     producerType        'direct-producer' | 'compliance-scheme'
      searchTerm, version
    ============================================================ #}
 
 {# ----- Macro: render one tab panel ----- #}
-{% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, includeDateColumn, version, searchTerm) %}
+{% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, includeDateColumn, version, searchTerm, producerType) %}
+  {% set isCs = (producerType == 'compliance-scheme') %}
   <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
     <p class="govuk-body-l govuk-!-margin-bottom-4">
       <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
@@ -45,8 +47,12 @@
           <tr class="govuk-table__row">
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col">Organisation name</th>
             <th class="govuk-table__header" scope="col">Organisation ID</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Obligation status</th>
-            <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if id == 'not-submitted' else 'none' }}">Percentage met</th>
+            {% if not isCs %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Obligation status</th>
+              <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if id == 'not-submitted' else 'none' }}">Percentage met</th>
+            {% elif id != 'not-submitted' %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Regulation 43 requirements</th>
+            {% endif %}
             {% if includeDateColumn %}
               <th class="govuk-table__header" scope="col" aria-sort="{{ 'descending' if id == 'pending' or id == 'accepted' else 'none' }}" data-type="date">Date submitted</th>
             {% endif %}
@@ -66,14 +72,24 @@
                 {% endif %}
               </td>
               <td class="govuk-table__cell">{{ cert.orgId }}</td>
-              <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
-                {% if cert.obligationStatus == 'met' %}
-                  {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                {% else %}
-                  {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                {% endif %}
-              </td>
-              <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
+              {% if not isCs %}
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
+                  {% if cert.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+                <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
+              {% elif id != 'not-submitted' %}
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.reg43Status == 'compliant' else '0' }}">
+                  {% if cert.reg43Status == 'compliant' %}
+                    {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+              {% endif %}
               {% if includeDateColumn %}
                 <td class="govuk-table__cell" data-sort-value="{{ cert.submissionDate | isoDate }}">
                   {{ cert.submissionDate | displayDate or '—' }}
@@ -147,13 +163,13 @@
        'pending submission{n_s}' | replace("{n_s}", "s" if pendingTab.count != 1 else ""),
        'Pending submissions',
        'No submissions waiting for review. New submissions will appear here as they arrive.',
-       true, version, searchTerm) }}
+       true, version, searchTerm, producerType) }}
 
   {{ renderTabPanel('accepted', acceptedTab,
        'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
        'Accepted submissions',
        'No accepted submissions yet. Submissions you accept will be listed here.',
-       true, version, searchTerm) }}
+       true, version, searchTerm, producerType) }}
 
 
   {# TEMP: Cancelled panel hidden for stakeholder demo — restore after demo #}
@@ -161,12 +177,12 @@
        'cancelled submission{n_s}' | replace("{n_s}", "s" if cancelledTab.count != 1 else ""),
        'Cancelled submissions',
        'No cancelled submissions.',
-       true, version, searchTerm) }} #}
+       true, version, searchTerm, producerType) }} #}
 
   {{ renderTabPanel('not-submitted', notSubmittedTab,
        'not submitted' | replace("{n_s}", "s" if notSubmittedTab.count != 1 else ""),
        'Not submitted',
        'All producers have submitted. There is nothing outstanding.',
-       false, version, searchTerm) }}
+       false, version, searchTerm, producerType) }}
 
 </div>

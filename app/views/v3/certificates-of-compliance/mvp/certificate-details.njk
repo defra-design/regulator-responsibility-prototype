@@ -101,6 +101,17 @@
         {% endif %}
       {% endset %}
 
+      {# Build Regulation 43 requirements tag (compliance schemes only) #}
+      {% if cert.type == 'compliance-scheme' %}
+        {% set reg43TagHtml %}
+          {% if cert.reg43Status == 'compliant' %}
+            {{ govukTag({ text: "Compliant", classes: "govuk-tag--green" }) }}
+          {% else %}
+            {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red" }) }}
+          {% endif %}
+        {% endset %}
+      {% endif %}
+
       {# Companies House link #}
       {% set chLinkHtml %}
         {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">View on Companies House<span class="govuk-visually-hidden"> (opens in new tab)</span></a>
@@ -110,6 +121,10 @@
       {% set statusRows = [] %}
 
       {% set statusRows = (statusRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), statusRows) %}
+
+      {% if cert.type == 'compliance-scheme' %}
+        {% set statusRows = (statusRows.push({ key: { text: "Other regulation 43 requirements" }, value: { html: reg43TagHtml } }), statusRows) %}
+      {% endif %}
 
       {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
         {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: reviewStatusTagHtml } }), statusRows) %}

@@ -452,7 +452,9 @@ function registerMvpCocRoutes (router) {
         displayStatus: statusLabel,
         displayStatusClass: statusClass,
         obligationStatus: cert.obligationStatus,
-        obligationPercent: cert.obligationPercent
+        obligationPercent: cert.obligationPercent,
+        reg43Status: cert.reg43Status,
+        type: cert.type
       }
     })
 
