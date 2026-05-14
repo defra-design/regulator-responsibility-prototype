@@ -23,15 +23,27 @@
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ cert.orgName }}</h1>
 
       {# Tags used in the status summary list #}
-      {% set obligationTagHtml %}
-        {% if entry.status == 'Met' %}
-          {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
-        {% elif entry.status == 'Not met' %}
-          {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
-        {% else %}
-          {{ govukTag({ text: entry.status, classes: entry.statusClass }) }}
-        {% endif %}
-      {% endset %}
+      {% if cert.type != 'compliance-scheme' %}
+        {% set obligationTagHtml %}
+          {% if entry.status == 'Met' %}
+            {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+          {% elif entry.status == 'Not met' %}
+            {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+          {% else %}
+            {{ govukTag({ text: entry.status, classes: entry.statusClass }) }}
+          {% endif %}
+        {% endset %}
+      {% else %}
+        {% set reg43TagHtml %}
+          {% if entry.status == 'Met' %}
+            {{ govukTag({ text: "Compliant", classes: "govuk-tag--green" }) }}
+          {% elif entry.status == 'Not met' %}
+            {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red" }) }}
+          {% else %}
+            {{ govukTag({ text: entry.status, classes: entry.statusClass }) }}
+          {% endif %}
+        {% endset %}
+      {% endif %}
 
       {% set reviewStatusTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--blue" }) }}{% endset %}
 
@@ -43,13 +55,16 @@
       {# Status summary list — mirrors the mvp "Accepted" detail state #}
       {% set submittedText = entry.submissionDate + (" at " + mock.submissionTime if mock.submissionTime else "") %}
 
-      {% set statusRows = [
-        { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
-        { key: { text: docType + " status" }, value: { html: reviewStatusTagHtml } },
-        { key: { text: "Submitted" }, value: { text: submittedText } },
-        { key: { text: "Accepted by" }, value: { text: mock.reviewer } },
-        { key: { text: "Accepted date" }, value: { text: mock.reviewDate } }
-      ] %}
+      {% set statusRows = [] %}
+      {% if cert.type == 'compliance-scheme' %}
+        {% set statusRows = (statusRows.push({ key: { text: "Regulation 43 requirements" }, value: { html: reg43TagHtml } }), statusRows) %}
+      {% else %}
+        {% set statusRows = (statusRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), statusRows) %}
+      {% endif %}
+      {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: reviewStatusTagHtml } }), statusRows) %}
+      {% set statusRows = (statusRows.push({ key: { text: "Submitted" }, value: { text: submittedText } }), statusRows) %}
+      {% set statusRows = (statusRows.push({ key: { text: "Accepted by" }, value: { text: mock.reviewer } }), statusRows) %}
+      {% set statusRows = (statusRows.push({ key: { text: "Accepted date" }, value: { text: mock.reviewDate } }), statusRows) %}
 
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">

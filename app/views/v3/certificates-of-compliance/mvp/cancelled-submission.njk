@@ -32,14 +32,27 @@
         classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
       }) }}
 
-      {# Obligation status tag #}
-      {% set obligationTagHtml %}
-        {% if obligationStatus == 'met' %}
-          {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
-        {% elif obligationStatus == 'not-met' %}
-          {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
-        {% endif %}
-      {% endset %}
+      {# Obligation status tag (producers only — compliance schemes use Regulation 43) #}
+      {% if cert.type != 'compliance-scheme' %}
+        {% set obligationTagHtml %}
+          {% if obligationStatus == 'met' %}
+            {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+          {% elif obligationStatus == 'not-met' %}
+            {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+          {% endif %}
+        {% endset %}
+      {% endif %}
+
+      {# Regulation 43 requirements tag (compliance schemes only) #}
+      {% if cert.type == 'compliance-scheme' %}
+        {% set reg43TagHtml %}
+          {% if cert.reg43Status == 'compliant' %}
+            {{ govukTag({ text: "Compliant", classes: "govuk-tag--green" }) }}
+          {% else %}
+            {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red" }) }}
+          {% endif %}
+        {% endset %}
+      {% endif %}
 
       {# Cancelled tag #}
       {% set cancelledTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--grey" }) }}{% endset %}
@@ -53,7 +66,11 @@
       {% set submittedText = (cert.submissionDate | displayDate) + (" at " + cert.submissionTime if cert.submissionTime else "") %}
 
       {% set statusRows = [] %}
-      {% set statusRows = (statusRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), statusRows) %}
+      {% if cert.type == 'compliance-scheme' %}
+        {% set statusRows = (statusRows.push({ key: { text: "Regulation 43 requirements" }, value: { html: reg43TagHtml } }), statusRows) %}
+      {% else %}
+        {% set statusRows = (statusRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), statusRows) %}
+      {% endif %}
       {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: cancelledTagHtml } }), statusRows) %}
       {% set statusRows = (statusRows.push({ key: { text: "Submitted" }, value: { text: submittedText } }), statusRows) %}
       {% if cert.reviewedBy %}
