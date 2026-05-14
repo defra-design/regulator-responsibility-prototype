@@ -297,10 +297,19 @@ function enrichCertificates (sessionOverrides) {
       obligationPercent = override.obligationPercent
     }
 
+    // Reg 43(3)(c) is the recycling obligation, so a compliance scheme
+    // that hasn't met its recycling obligations cannot be compliant with
+    // reg 43 overall — cascade the failure regardless of the source value.
+    var reg43Status = cert.reg43Status
+    if (cert.type === 'compliance-scheme' && reg43Status && obligationStatus !== 'met') {
+      reg43Status = 'not-compliant'
+    }
+
     return Object.assign({}, cert, {
       obligationStatus: obligationStatus,
       obligationPercent: obligationPercent,
-      breakdown: breakdown
+      breakdown: breakdown,
+      reg43Status: reg43Status
     })
   })
 }

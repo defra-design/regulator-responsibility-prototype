@@ -187,11 +187,20 @@ function enrichCertificates (sessionOverrides) {
       submissionTime = ('0' + hours).slice(-2) + ':' + ('0' + minutes).slice(-2)
     }
 
+    // Reg 43(3)(c) is the recycling obligation, so a compliance scheme
+    // that hasn't met its recycling obligations cannot be compliant with
+    // reg 43 overall — cascade the failure regardless of the source value.
+    var reg43Status = cert.reg43Status
+    if (cert.type === 'compliance-scheme' && reg43Status && obligationStatus !== 'met') {
+      reg43Status = 'not-compliant'
+    }
+
     return Object.assign({}, cert, {
       obligationStatus: obligationStatus,
       obligationPercent: obligationPercent,
       breakdown: breakdown,
-      submissionTime: submissionTime
+      submissionTime: submissionTime,
+      reg43Status: reg43Status
     })
   })
 }
