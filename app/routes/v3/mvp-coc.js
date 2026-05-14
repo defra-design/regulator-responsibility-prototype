@@ -1315,11 +1315,24 @@ function registerMvpCocRoutes (router) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
 
+    // Support ?showError=1 so the error-audit doc can deep-link directly
+    // into the error state without making the user submit the form first.
+    var errors = null
+    if (req.query.showError) {
+      var docTypeLower = cert.type === 'compliance-scheme' ? 'statement' : 'certificate'
+      var errText = 'Select yes if you want to accept this ' + docTypeLower
+      errors = {
+        summary: [{ text: errText, href: '#confirm-accept' }],
+        confirmAccept: { text: errText }
+      }
+    }
+
     res.render(version + '/certificates-of-compliance/mvp/accept-certificate', {
       cert: cert,
       orgId: cert.orgId,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
-      version: version
+      version: version,
+      errors: errors
     })
   })
 
@@ -1399,11 +1412,22 @@ function registerMvpCocRoutes (router) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
 
+    // Support ?showError=1 so the error-audit doc can deep-link directly
+    // into the error state without making the user submit the form first.
+    var errors = null
+    if (req.query.showError) {
+      errors = {
+        summary: [{ text: 'Select a reason for cancelling', href: '#cancel-reason' }],
+        cancelReason: { text: 'Select a reason for cancelling' }
+      }
+    }
+
     res.render(version + '/certificates-of-compliance/mvp/cancel-certificate', {
       cert: cert,
       orgId: cert.orgId,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
-      version: version
+      version: version,
+      errors: errors
     })
   })
 
