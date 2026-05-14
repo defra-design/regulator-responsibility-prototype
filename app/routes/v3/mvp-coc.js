@@ -891,6 +891,18 @@ function registerMvpCocRoutes (router) {
   // ------------------------------------------
   router.get('/certificates-of-compliance/mvp/certificates', function (req, res) {
     var data = getSimplifiedTabsData(req)
+
+    // Support ?showEmpty=<tab> so the empty-states audit doc can deep-link
+    // directly to a tab in its empty state. Empties one tab and activates it.
+    var emptyTab = req.query.showEmpty
+    if (emptyTab === 'pending' || emptyTab === 'accepted' || emptyTab === 'not-submitted') {
+      var tabKey = emptyTab === 'not-submitted' ? 'notSubmittedTab' : (emptyTab + 'Tab')
+      var countKey = emptyTab === 'not-submitted' ? 'notSubmittedCount' : (emptyTab + 'Count')
+      data[tabKey] = { data: [], count: 0 }
+      data[countKey] = 0
+      data.activeTab = emptyTab
+    }
+
     res.render(version + '/certificates-of-compliance/mvp/certificates', data)
   })
 
@@ -1238,18 +1250,32 @@ function registerMvpCocRoutes (router) {
     var isMonitoring = cert.submissionStatus === 'Not submitted' ||
                        cert.submissionStatus === 'Late'
 
+    // Support ?showEmpty=<key> so the empty-states audit doc can deep-link
+    // directly to a section in its empty state.
+    var showEmpty = req.query.showEmpty
+    var breakdown = cert.breakdown
+    var previousCertificates = buildPreviousCertificates(cert)
+    var renderedCert = cert
+    if (showEmpty === 'materials') {
+      breakdown = []
+    } else if (showEmpty === 'previous-certificates') {
+      previousCertificates = []
+    } else if (showEmpty === 'submission-history') {
+      renderedCert = Object.assign({}, cert, { submissionHistory: [] })
+    }
+
     res.render(version + '/certificates-of-compliance/mvp/certificate-details', {
-      cert: cert,
-      obligationStatus: cert.obligationStatus,
-      breakdown: cert.breakdown,
+      cert: renderedCert,
+      obligationStatus: renderedCert.obligationStatus,
+      breakdown: breakdown,
       activeTab: activeTab,
-      acceptSuccess: acceptSuccess === cert.orgId,
-      cancelSuccess: cancelSuccess === cert.orgId,
+      acceptSuccess: acceptSuccess === renderedCert.orgId,
+      cancelSuccess: cancelSuccess === renderedCert.orgId,
       isMonitoring: isMonitoring,
       deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
       returnTo: req.query.returnTo || null,
       returnSearch: req.query.search || null,
-      previousCertificates: buildPreviousCertificates(cert),
+      previousCertificates: previousCertificates,
       stickyFooter: req.query.layout === 'sticky-footer',
       version: version
     })
