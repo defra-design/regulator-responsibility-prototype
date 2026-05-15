@@ -186,7 +186,6 @@
 
       {# Declaration section — only for submitted certs #}
       {% if not isMonitoring %}
-        <div class="v3-declaration-box govuk-!-padding-4">
           <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
           <p class="govuk-body">{{ cert.signer.name }} declared that:</p>
           <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
@@ -198,13 +197,12 @@
               <li>{{ cert.orgName }} has not complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
             {% endif %}
           </ul>
-        </div>
       {% endif %}
 
       <hr class="govuk-section-break govuk-section-break--l">
 
       {# Material obligations section #}
-      <h2 class="govuk-heading-m">Material obligations</h2>
+      <h2 class="govuk-heading-m">Recycling obligations</h2>
       {% include version + "/certificates-of-compliance/mvp/includes/detail-materials.njk" %}
 
 
