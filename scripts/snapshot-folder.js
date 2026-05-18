@@ -259,6 +259,16 @@ function injectBanner (html, banner) {
   return html.replace(/(<body[^>]*>)/, '$1\n' + banner + '\n')
 }
 
+// The variants modal is frozen at capture time with currentVariantSlug=null,
+// so inside a snapshot it incorrectly marks "Current version" as Viewing
+// (and its iterations list is missing this snapshot's own date because the
+// folder didn't exist yet at capture). Flip the data-attribute the modal JS
+// keys off so the trigger button stays hidden — the snapshot banner is the
+// "you're on a snapshot" affordance.
+function suppressVariantsModal (html) {
+  return html.replace(/data-variants-exists="true"/g, 'data-variants-exists="false"')
+}
+
 function postProcess (html, opts) {
   let out = html
   out = stripAnyExistingSnapshotBanner(out)
@@ -267,6 +277,7 @@ function postProcess (html, opts) {
   out = applyPathFallbacks(out, opts.pathFallbacks)
   out = applyFormTransitions(out, opts.formTransitions)
   out = applyDeadHrefs(out, opts.deadHrefs)
+  out = suppressVariantsModal(out)
   out = injectBanner(out, opts.banner)
   return out
 }
