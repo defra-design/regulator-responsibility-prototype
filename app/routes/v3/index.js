@@ -39,7 +39,11 @@ router.use(function (req, res, next) {
   const baseName = suffixMatch ? suffixMatch[1] : lastSegment;
   const isVariant = Boolean(suffixMatch);
 
-  const found = findVariants(folderAbs, baseName);
+  // urlBasePath matches what the snapshot manifest stores (path without
+  // query). req.path here is mount-relative; prefix with '/v3' so the
+  // comparison lines up with manifest entries like "/v3/.../page".
+  const urlBasePath = '/v3' + req.path;
+  const found = findVariants(folderAbs, baseName, urlBasePath);
   if (found.iterations.length === 0 && found.layouts.length === 0) { return next(); }
 
   const urlFolderPath = '/v3/' + folderSegments.join('/') + (folderSegments.length ? '/' : '');

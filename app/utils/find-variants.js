@@ -15,7 +15,53 @@ function humaniseSlug (slug) {
   return slug.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase() })
 }
 
-function findVariants (folderAbsPath, baseName) {
+// For a single snapshot bundle, find every captured page whose URL path
+// matches the live page being viewed. Reads _manifest.json — when there is
+// no manifest, falls back to the legacy "<baseName>.html" exact match so
+// older snapshot bundles still surface.
+function matchSnapshotsForPage (bundleAbs, dateName, baseName, urlBasePath) {
+  var manifest = null
+  try {
+    manifest = JSON.parse(fs.readFileSync(path.join(bundleAbs, '_manifest.json'), 'utf8'))
+  } catch (e) { /* legacy bundle, no manifest */ }
+
+  var matches = []
+  if (manifest && Array.isArray(manifest.pages) && urlBasePath) {
+    var labelMap = {}
+    ;(manifest.entryPages || []).forEach(function (e) { labelMap[e.saveAs] = e.label })
+    manifest.pages.forEach(function (page) {
+      var pagePath = (page.url || '').split('?')[0]
+      if (pagePath !== urlBasePath) return
+      if (!fs.existsSync(path.join(bundleAbs, page.saveAs))) return
+      var slug = page.saveAs.replace(/\.html$/, '')
+      var label = labelMap[page.saveAs] || slug
+      matches.push({
+        date: dateName,
+        fileName: 'snapshots/' + dateName + '/' + page.saveAs,
+        variantSlug: 'snapshots/' + dateName + '/' + slug,
+        label: dateName + ' — ' + label
+      })
+    })
+  }
+
+  // Legacy fallback: bundles without a manifest, or pages not listed in the
+  // manifest, still surface via exact <baseName>.html match.
+  if (matches.length === 0) {
+    var fileAbs = path.join(bundleAbs, baseName + '.html')
+    if (fs.existsSync(fileAbs)) {
+      matches.push({
+        date: dateName,
+        fileName: 'snapshots/' + dateName + '/' + baseName + '.html',
+        variantSlug: 'snapshots/' + dateName + '/' + baseName,
+        label: dateName + ' (folder snapshot)'
+      })
+    }
+  }
+
+  return matches
+}
+
+function findVariants (folderAbsPath, baseName, urlBasePath) {
   var files
   try {
     files = fs.readdirSync(folderAbsPath)
@@ -54,9 +100,10 @@ function findVariants (folderAbsPath, baseName) {
   })
 
   // Folder snapshots — produced by scripts/snapshot-folder.js — live in
-  // <folder>/snapshots/<YYYY-MM-DD>/<basename>.html. Surface them
-  // alongside per-page snapshots so the modal lists every dated capture
-  // of this page in one place.
+  // <folder>/snapshots/<YYYY-MM-DD>/. Each bundle's _manifest.json maps
+  // captured URLs to saveAs filenames. We surface every saveAs whose URL
+  // path matches the current page, so multi-state pages (e.g. the four
+  // certificate-details captures) all appear under "Page iterations".
   var snapshotsDir = path.join(folderAbsPath, 'snapshots')
   if (fs.existsSync(snapshotsDir)) {
     var dateDirs
@@ -67,14 +114,9 @@ function findVariants (folderAbsPath, baseName) {
     }
     dateDirs.forEach(function (dateName) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dateName)) return
-      var fileAbs = path.join(snapshotsDir, dateName, baseName + '.html')
-      if (!fs.existsSync(fileAbs)) return
-      iterations.push({
-        date: dateName,
-        fileName: 'snapshots/' + dateName + '/' + baseName + '.html',
-        variantSlug: 'snapshots/' + dateName + '/' + baseName,
-        label: dateName + ' (folder snapshot)'
-      })
+      var bundleAbs = path.join(snapshotsDir, dateName)
+      var matches = matchSnapshotsForPage(bundleAbs, dateName, baseName, urlBasePath)
+      matches.forEach(function (m) { iterations.push(m) })
     })
   }
 
