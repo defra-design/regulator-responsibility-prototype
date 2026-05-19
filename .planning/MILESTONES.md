@@ -2,53 +2,28 @@
 
 ## v3.0 CoC MVP (Shipped: 2026-05-19)
 
-**Phases completed:** 3 phases, 7 plans, 9 tasks
+**Phases completed:** 6 phases (22-24, 26-28), 11 plans
+**Requirements:** 15/16 complete (REG-01 deferred — Phase 25 dropped)
+**Architecture:** All work in `app/views/v3/certificates-of-compliance/` feature folders (mvp, dashboard, allocation, notifications, historical-certificates), shared session keys across folders
 
 **Key accomplishments:**
 
-- totalOrgs route data, half-doughnut and big-stat SCSS classes, and two reusable Nunjucks includes for charts and stats dashboard variants
-- Two design variant pages (charts and stats) with shared route helper for comparing dashboard approaches
-- M3 allocation route file with session-based orgId allocation map, custom-count distribution, team lead overview with stats panel and per-caseworker workload table
-- Certificate list with Assigned to column, detail page with Assigned to summary row, and My cases caseworker workqueue with MoJ sortable tables and sub-navigation
+1. Built MVP scaffold with v3 layout, dedicated regulator index, `coc-utils.js` library, and self-contained `mvp/` feature folder separating the stakeholder deliverable from design exploration
+2. Certificate list with tab-based interface, search, and MoJ sortable tables; certificate detail with summary lists, declaration, and materials breakdown
+3. Accept and cancel action flows (pre- and post-acceptance, including resubmissions) with reason capture, audit-trail rows, success banners, and resubmission tagging; cancel sets reviewStatus to Pending to simulate resubmission
+4. Half-doughnut and big-stat dashboard variants above the certificates list — two design options for stakeholders comparing chart and typography approaches
+5. Bulk email notifications for producers with scenario-driven campaign selection, review/send flow, sent history log, and Contacted tags on submissions table and detail
+6. Case allocation with session-based orgId allocation map, custom-count distribute settings, team lead overview with workload stats, and caseworker "My cases" workqueue
+7. Historical certificates feature with producer organisation search, details interstitial, and 7-year compliance history view
+8. Post-deadline time machine toggle (banner, conditional actions, CSV export) and bulk move of not-submitted certs to awaiting review on advance-deadline for scenario testing
+9. Copy/download exploration: 3 variants on submissions table (per-row copy, multi-select CSV, multi-select clipboard)
+10. Design-history snapshot tooling: per-page (`snapshot-page.js`) and folder-wide (`snapshot:folder` with `.snapshot.json` manifest, internal-link rewriting, GET-style form rewiring, "Snapshot" banner) — surfaced via "View other versions" modal
 
----
+**Scope changes during milestone:**
 
-## v3.0 CoC MVP (Shipped: 2026-05-19)
-
-**Phases completed:** 3 phases, 7 plans, 9 tasks
-
-**Key accomplishments:**
-
-- totalOrgs route data, half-doughnut and big-stat SCSS classes, and two reusable Nunjucks includes for charts and stats dashboard variants
-- Two design variant pages (charts and stats) with shared route helper for comparing dashboard approaches
-- M3 allocation route file with session-based orgId allocation map, custom-count distribution, team lead overview with stats panel and per-caseworker workload table
-- Certificate list with Assigned to column, detail page with Assigned to summary row, and My cases caseworker workqueue with MoJ sortable tables and sub-navigation
-
----
-
-## v3.0 v3.0 (Shipped: 2026-05-19)
-
-**Phases completed:** 3 phases, 7 plans, 9 tasks
-
-**Key accomplishments:**
-
-- totalOrgs route data, half-doughnut and big-stat SCSS classes, and two reusable Nunjucks includes for charts and stats dashboard variants
-- Two design variant pages (charts and stats) with shared route helper for comparing dashboard approaches
-- M3 allocation route file with session-based orgId allocation map, custom-count distribution, team lead overview with stats panel and per-caseworker workload table
-- Certificate list with Assigned to column, detail page with Assigned to summary row, and My cases caseworker workqueue with MoJ sortable tables and sub-navigation
-
----
-
-## --milestone CoC MVP (Shipped: 2026-05-19)
-
-**Phases completed:** 3 phases, 7 plans, 9 tasks
-
-**Key accomplishments:**
-
-- totalOrgs route data, half-doughnut and big-stat SCSS classes, and two reusable Nunjucks includes for charts and stats dashboard variants
-- Two design variant pages (charts and stats) with shared route helper for comparing dashboard approaches
-- M3 allocation route file with session-based orgId allocation map, custom-count distribution, team lead overview with stats panel and per-caseworker workload table
-- Certificate list with Assigned to column, detail page with Assigned to summary row, and My cases caseworker workqueue with MoJ sortable tables and sub-navigation
+- Phase 25 (Public Register and Audit) **dropped** — REG-01 (public register compliance column) moved to deferred; REG-02 (audit trail) shipped in Phase 24 as part of accept/cancel
+- Query concept **removed** from v3 CoC after stakeholder feedback — affected tags, email workflow, activity log, action pages (quick task 260320-irb)
+- Phases 26–28 **added mid-milestone** — dashboard, bulk email, and case allocation not in original v3.0 scope but became part of the MVP demo
 
 ---
 

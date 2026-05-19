@@ -39,56 +39,51 @@ Regulators can see everything they need to do, in priority order, and complete t
 - ✓ In-year PRN obligation tracking with needs-attention flags — v2.0
 - ✓ Simple allocation with MOJ multi-select pattern — v2.0
 - ✓ Organisation notes and templated email flow — v2.0
+- ✓ MVP certificate list with tab interface, search, and sortable tables — v3.0
+- ✓ MVP certificate detail with summary lists, declaration, and materials breakdown — v3.0
+- ✓ Accept and cancel actions with reason, resubmission handling, and audit trail rows — v3.0
+- ✓ Cancellation notification (pre- and post-acceptance) — v3.0
+- ✓ Regulator ID and timestamp audit trail — v3.0
+- ✓ CoC dashboard progress overview (half-doughnut and big-stats variants) — v3.0
+- ✓ Bulk email notifications with scenarios, review/send, sent history, and Contacted tags — v3.0
+- ✓ Case allocation: distribute, assign, team lead overview, caseworker My cases workqueue — v3.0
+- ✓ Historical certificates: producer search, organisation interstitial, 7-year compliance history — v3.0
+- ✓ Design-history snapshot tooling (per-page and folder-wide) with variants modal — v3.0
 
 ### Active
 
-<!-- Current milestone: v3.0 CoC MVP -->
+<!-- Set by /gsd-new-milestone -->
 
-- [ ] Certificate/statement list with submission status and met/not met sorting
-- [ ] Certificate/statement detail with obligation progress, contact details, and signer info
-- [ ] Accept action for compliance/non-compliance confirmations (including resubmissions)
-- [ ] Cancel action with reason (before and after acceptance, including resubmissions)
-- [ ] Cancellation notification to producer/CSO
-- [ ] Public register compliance status column
-- [ ] Regulator ID and timestamp audit trail
+- [ ] _Pending next milestone definition_
 
-## Current Milestone: v3.0 CoC MVP
+### Deferred
 
-**Goal:** Create a stakeholder-ready MVP prototype for Certificate of Compliance within v3, scoped to Increment 1 requirements from the product requirements document.
-
-**Target features:**
-- Certificate/statement list with submission and obligation status
-- Certificate/statement detail with per-material obligations, contact details, and signer
-- Accept and cancel actions (pre- and post-acceptance, with resubmissions)
-- Cancellation notification flow
-- Public register compliance column
-- Audit trail (regulator ID, date, timestamp)
+- [ ] **REG-01** Public register compliance status column — Phase 25 dropped during v3.0; public-register output is a separate workstream from the regulator-facing prototype
 
 ### Out of Scope
 
 - Manual priority assignment by managers — priority is derived from age/SLA
 - Real authentication or login — prototype uses session data only
-- Notifications or alerts — focus is on the dashboard and task flow
 - Reporting or analytics dashboards — this is about task completion, not oversight
 - Companies House validation for person removal requests — removal doesn't need external verification
 - Auto-reject on mismatch — regulator always makes the final decision
 - Real PRN marketplace integration — prototype uses mock data to simulate obligations
 - PRN purchasing/trading functionality — prototype shows obligation status only, not transactions
-- Public register fields beyond compliance status column — public-facing output, not part of regulator prototype
+- Public register beyond a status column — public-facing output, not part of regulator prototype
 - Power BI report — separate deliverable aligned with data team
-- Email notifications — RPD has no notification infrastructure; prototype trigger points only
 - Scheme per-member drill-down — unknown if member-level data will be available
 - Producer/CS submission journey — separate workstream
 
 ## Context
 
-Shipped v2.0 with 4 versions in the prototype:
+Shipped v3.0 with 4 versions in the prototype:
 - **baseline/v1**: Original task-based submission management (registrations, packaging data, approved persons, org details)
 - **v2**: Case management dashboard with priority ordering, org views, allocation, RBAC, Companies House validation, PRN obligation tracking
-- **v3**: Certificate of compliance review tool with 3-tab list, per-material obligations, actions, outreach, allocation, notes, and email
+- **v3**: Certificate of compliance review tool — exploration folder (3-tab list, per-material obligations, actions, outreach, allocation, notes, email) **plus** dedicated MVP feature folders (`mvp`, `dashboard`, `allocation`, `notifications`, `historical-certificates`) for the stakeholder-ready deliverable
 
 Tech stack: GOV.UK Prototype Kit v13, Nunjucks, Express, GOV.UK Frontend v5.13.0, MoJ Frontend v8.
-Shared libraries: `lib/companies-house.js`, `lib/person-validator.js`, `lib/prn-obligations.js`, `lib/coc-filtering.js`, `lib/coc-utils.js`.
+Shared libraries: `lib/companies-house.js`, `lib/person-validator.js`, `lib/prn-obligations.js`, `lib/coc-filtering.js`, `lib/coc-utils.js`, `lib/allocation.js`, `lib/rbac.js`.
+Design-history tooling: per-page (`scripts/snapshot-page.js`) and folder-wide (`npm run snapshot:folder` with `.snapshot.json` manifest) snapshot capture, surfaced via "View other versions" modal.
 
 ## Constraints
 
@@ -116,7 +111,11 @@ Shared libraries: `lib/companies-house.js`, `lib/person-validator.js`, `lib/prn-
 | Activity log over action sections | Unified chronological timeline replaces separate query/cancel detail sections | ✓ Good |
 | MoJ sub-nav on cert detail | Organise Materials, Signer, History, Activity into navigable sections | ✓ Good |
 | Templated email with edit step | Pre-populated templates with free-text editing balance consistency and flexibility | ✓ Good |
-| MVP section within v3 | Keeps exploration and MVP prototypes coexisting — stakeholders see the deliverable, team retains design exploration evidence | — Pending |
+| MVP section within v3 | Keeps exploration and MVP prototypes coexisting — stakeholders see the deliverable, team retains design exploration evidence | ✓ Good |
+| Feature folders inside MVP (dashboard, allocation, notifications, historical-certificates) | Each feature self-contained and demoable independently while sharing session keys with mvp | ✓ Good |
+| Drop Phase 25 (Public Register column) | Public register is a separate workstream from the regulator-facing prototype; REG-01 deferred | ✓ Good |
+| Remove query concept from v3 CoC | Stakeholder feedback: query/cancel are the same action; simpler model with accept/cancel only | ✓ Good |
+| Folder-wide snapshot tooling | Per-page snapshots lose the journey context stakeholders need to assess flows; folder bundles preserve the journey with rewired links | ✓ Good |
 
 ## Evolution
 
@@ -136,4 +135,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-24 after Phase 22 complete — MVP scaffold established*
+*Last updated: 2026-05-19 — v3.0 CoC MVP milestone closed. Awaiting next milestone definition via /gsd-new-milestone.*
