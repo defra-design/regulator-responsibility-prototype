@@ -76,10 +76,10 @@
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
             <th class="govuk-table__header" scope="col">Organisation ID</th>
             {% if not isCs %}
-              <th class="govuk-table__header" scope="col" aria-sort="none">Obligation status</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
               <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'percentage' else 'none' }}">Percentage met</th>
             {% elif id != 'not-submitted' %}
-              <th class="govuk-table__header" scope="col" aria-sort="none">Regulation 43 requirements</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Regulation 43</th>
             {% endif %}
             <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'assigned-to' else 'none' }}">Assigned to</th>
             {% if includeDateColumn %}
