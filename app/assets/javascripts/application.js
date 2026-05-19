@@ -564,4 +564,99 @@ window.GOVUKPrototypeKit.documentReady(() => {
     }
   })
 
+  // --------------------------------------------
+  // Variants modal: persist MoJ sub-nav state across versions
+  //
+  // On the certificates list page the producer-type sub-nav and the
+  // submission-status tabs are driven by `producer-type` and `mvp-coc-tab`
+  // query params. The live page renders the right state server-side. Static
+  // snapshot HTML was captured for one frozen state, so navigating via the
+  // "View other versions" modal would otherwise drop the user's selection.
+  //
+  // This block does two things, both no-ops when the params aren't present:
+  //   1. Read the params on load and update the rendered sub-nav + active
+  //      tab to match — adapts frozen snapshot markup to the carried query.
+  //   2. Append those params to every variants-modal link on click so the
+  //      destination version (live, another iteration, a layout variant)
+  //      keeps the same sub-nav state. Live links already include this
+  //      server-side via variantsQuery; this only changes hard-coded hrefs
+  //      inside snapshot bundles.
+  // --------------------------------------------
+  ;(function () {
+    var params = new URLSearchParams(window.location.search)
+    var producerType = params.get('producer-type')
+    var activeTab = params.get('mvp-coc-tab')
+    var hasState = Boolean(producerType || activeTab)
+
+    function applyProducerType () {
+      if (!producerType) return
+      var links = document.querySelectorAll('.moj-sub-navigation__link')
+      if (!links.length) return
+      links.forEach(function (a) {
+        var href = a.getAttribute('href') || ''
+        // Cheap parse — links use "?producer-type=...&..." form
+        var match = href.match(/[?&]producer-type=([^&#]+)/)
+        var linkType = match ? decodeURIComponent(match[1]) : null
+        if (linkType === producerType) {
+          a.setAttribute('aria-current', 'page')
+        } else {
+          a.removeAttribute('aria-current')
+        }
+      })
+    }
+
+    function applyActiveTab () {
+      if (!activeTab) return
+      var tabsRoot = document.querySelector('.govuk-tabs')
+      if (!tabsRoot) return
+      var targetPanel = tabsRoot.querySelector('#' + activeTab)
+      if (!targetPanel || !targetPanel.classList.contains('govuk-tabs__panel')) return
+
+      tabsRoot.querySelectorAll('.govuk-tabs__list-item').forEach(function (li) {
+        var link = li.querySelector('.govuk-tabs__tab')
+        var hash = link && link.getAttribute('href')
+        if (hash === '#' + activeTab) {
+          li.classList.add('govuk-tabs__list-item--selected')
+        } else {
+          li.classList.remove('govuk-tabs__list-item--selected')
+        }
+      })
+      tabsRoot.querySelectorAll('.govuk-tabs__panel').forEach(function (panel) {
+        if (panel.id === activeTab) {
+          panel.classList.remove('govuk-tabs__panel--hidden')
+        } else {
+          panel.classList.add('govuk-tabs__panel--hidden')
+        }
+      })
+    }
+
+    if (hasState) {
+      // Run after GOV.UK Tabs initAll so our class changes stick on load.
+      // initAll runs synchronously when govuk-frontend loads; a rAF defers
+      // us past any same-tick init work without a hard timeout.
+      window.requestAnimationFrame(function () {
+        applyProducerType()
+        applyActiveTab()
+      })
+    }
+
+    // Carry current params into modal link clicks. Works for both live and
+    // snapshot pages, only writes the params we own.
+    var modal = document.getElementById('variants-modal')
+    if (modal) {
+      modal.addEventListener('click', function (event) {
+        var link = event.target.closest && event.target.closest('a')
+        if (!link || !link.getAttribute('href')) return
+        if (!producerType && !activeTab) return
+        var url
+        try {
+          url = new URL(link.href, window.location.origin)
+        } catch (e) { return }
+        if (producerType) url.searchParams.set('producer-type', producerType)
+        if (activeTab) url.searchParams.set('mvp-coc-tab', activeTab)
+        link.href = url.pathname + url.search + url.hash
+      })
+    }
+  })()
+
 })
