@@ -29,6 +29,7 @@ This file contains detailed patterns, examples, and reference material extracted
 
 *Component reference:*
 - `app/docs/MOJ_FRONTEND.md` — MoJ Frontend v8 component reference. Lists all available components, when to use MoJ over GDS equivalents, overlapping component comparison, and setup requirements. Prefer MoJ components for internal staff-facing patterns (sortable tables, filters, sub-navigation, identity bars, timelines). Check this before building custom components.
+- `app/docs/DWP_FRONTEND.md` — DWP Frontend v3 component and pattern reference (<https://design-system.dwp.gov.uk/>). Covers the installed macros (internal-service header/footer, side/horizontal navigation, timeline, quick reference, key details bar, language toggle, UC section/action cards) plus DWP's published patterns, templates, guidance, and research write-ups. Use as a third source of approved patterns after GOV.UK and MoJ — particularly for internal services without GOV.UK branding. Pinned to v3.4.0 (v4.x requires the GOV.UK Frontend rebrand colour API).
 
 ---
 

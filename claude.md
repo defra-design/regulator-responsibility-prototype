@@ -22,6 +22,7 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 - Guidance and regulations: `app/docs/guidance/`
 - Certificates of compliance: `app/docs/COC_*`
 - MoJ Frontend v8 components: `app/docs/MOJ_FRONTEND.md`
+- DWP Frontend v3 components and patterns: `app/docs/DWP_FRONTEND.md`
 
 **Key domain timing (pEPR annual cycle):**
 The annual cycle spans three years. Recycling obligations for a compliance year are based on packaging data from the **preceding** year, and certified in the **following** year:
@@ -42,7 +43,7 @@ Example: 2025 obligations are based on 2024 packaging data, and certified by 31 
 - **Framework:** GOV.UK Prototype Kit v13.18.1
 - **Templating:** Nunjucks (`.njk` files)
 - **Backend:** Node.js with Express.js
-- **Frontend:** GOV.UK Frontend v5.13.0, MoJ Frontend v8
+- **Frontend:** GOV.UK Frontend v5.13.0, MoJ Frontend v8, DWP Frontend v3
 - **Styling:** Sass/SCSS
 - **Data:** JSON-based with session management
 - **Markdown:** Marked library for documentation rendering
