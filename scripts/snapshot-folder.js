@@ -259,14 +259,107 @@ function injectBanner (html, banner) {
   return html.replace(/(<body[^>]*>)/, '$1\n' + banner + '\n')
 }
 
-// The variants modal is frozen at capture time with currentVariantSlug=null,
-// so inside a snapshot it incorrectly marks "Current version" as Viewing
-// (and its iterations list is missing this snapshot's own date because the
-// folder didn't exist yet at capture). Flip the data-attribute the modal JS
-// keys off so the trigger button stays hidden — the snapshot banner is the
-// "you're on a snapshot" affordance.
-function suppressVariantsModal (html) {
-  return html.replace(/data-variants-exists="true"/g, 'data-variants-exists="false"')
+// The captured modal is rendered against the LIVE page, so it has the wrong
+// "Viewing" state (live marked Viewing, this snapshot not in the list) and
+// its href URLs are resolved relative to the live page's folder. From inside
+// a snapshot the slugs don't resolve correctly. Instead of patching, we strip
+// the captured modal and inject a fresh one wired for snapshot context:
+//   • "Current version" links back to the live page URL
+//   • "Page iterations" lists this URL across every dated bundle in this
+//     folder's snapshots/ (including today, which the live page doesn't
+//     see yet because the manifest is written at the end)
+//   • This snapshot is marked as the one being Viewed
+function stripCapturedVariantsModal (html) {
+  return html.replace(
+    /<div class="govuk-modal-overlay" id="variants-modal-overlay"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>\s*<\/div>\s*/,
+    ''
+  )
+}
+
+function buildVariantsModalHtml (currentPage, currentDate, allBundles) {
+  // currentPage   { url, saveAs }
+  // currentDate   YYYY-MM-DD of the bundle being written
+  // allBundles    [{ date, manifest }] sorted newest-first
+  const liveHref = currentPage.url
+  const iterations = []
+  for (const b of allBundles) {
+    const match = (b.manifest.pages || []).find(p => p.url === currentPage.url)
+    if (!match) continue
+    iterations.push({
+      date: b.date,
+      saveAs: match.saveAs,
+      isViewing: b.date === currentDate && match.saveAs === currentPage.saveAs
+    })
+  }
+
+  let items = ''
+  for (const it of iterations) {
+    if (it.isViewing) {
+      items += '<li><strong>' + it.date + '</strong> <strong class="govuk-tag govuk-tag--blue govuk-!-margin-left-2">Viewing</strong></li>'
+    } else {
+      const slug = relativeHref(it.saveAs)
+      items += '<li><a href="../' + it.date + '/' + slug + '" class="govuk-link govuk-link--no-visited-state">' + it.date + '</a></li>'
+    }
+  }
+
+  let iterationsBlock = ''
+  if (iterations.length > 0) {
+    iterationsBlock = [
+      '<h3 class="govuk-heading-s govuk-!-margin-bottom-2">Page iterations</h3>',
+      '<p class="govuk-hint govuk-!-margin-bottom-2">Dated snapshots of previous designs.</p>',
+      '<ul class="govuk-list govuk-!-margin-bottom-0">',
+      items,
+      '</ul>'
+    ].join('')
+  }
+
+  return [
+    '<div class="govuk-modal-overlay" id="variants-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="variants-modal-title" data-variants-exists="true" hidden>',
+    '<div class="govuk-modal" id="variants-modal">',
+    '<div class="govuk-modal__content">',
+    '<div class="govuk-modal__header">',
+    '<h2 class="govuk-heading-m govuk-modal__title" id="variants-modal-title">Page versions</h2>',
+    '<button type="button" class="govuk-modal__close" aria-label="Close modal" id="variants-modal-close">',
+    '<svg class="govuk-modal__close-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">',
+    '<path d="M13.41 12l5.3-5.29a1 1 0 1 0-1.42-1.42L12 10.59l-5.29-5.3a1 1 0 0 0-1.42 1.42l5.3 5.29-5.3 5.29a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l5.29-5.3 5.29 5.3a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.42z"/>',
+    '</svg>',
+    '</button>',
+    '</div>',
+    '<div class="govuk-modal__body">',
+    '<ul class="govuk-list govuk-!-margin-bottom-4">',
+    '<li><a href="' + liveHref + '" class="govuk-link govuk-link--no-visited-state">Current version</a></li>',
+    '</ul>',
+    iterationsBlock,
+    '</div>',
+    '<div class="govuk-modal__footer">',
+    '<button type="button" class="govuk-button govuk-modal__button" id="variants-modal-close-button">Close</button>',
+    '</div>',
+    '</div>',
+    '</div>',
+    '</div>'
+  ].join('\n')
+}
+
+function injectVariantsModal (html, modalHtml) {
+  // Inject just before </body>; if no </body> (unlikely), append.
+  if (html.indexOf('</body>') !== -1) {
+    return html.replace('</body>', modalHtml + '\n</body>')
+  }
+  return html + '\n' + modalHtml
+}
+
+function scanSiblingBundles (snapshotsRoot) {
+  if (!fs.existsSync(snapshotsRoot)) return []
+  const dates = fs.readdirSync(snapshotsRoot).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
+  const bundles = []
+  for (const d of dates) {
+    const mfPath = path.join(snapshotsRoot, d, '_manifest.json')
+    if (!fs.existsSync(mfPath)) continue
+    try {
+      bundles.push({ date: d, manifest: JSON.parse(fs.readFileSync(mfPath, 'utf8')) })
+    } catch (e) { /* skip unreadable */ }
+  }
+  return bundles
 }
 
 function postProcess (html, opts) {
@@ -277,7 +370,8 @@ function postProcess (html, opts) {
   out = applyPathFallbacks(out, opts.pathFallbacks)
   out = applyFormTransitions(out, opts.formTransitions)
   out = applyDeadHrefs(out, opts.deadHrefs)
-  out = suppressVariantsModal(out)
+  out = stripCapturedVariantsModal(out)
+  out = injectVariantsModal(out, opts.variantsModal)
   out = injectBanner(out, opts.banner)
   return out
 }
@@ -290,6 +384,14 @@ async function main () {
   console.log('')
 
   const banner = buildBanner(manifest.name, date)
+
+  // Cross-bundle navigation: collect every dated bundle in this folder's
+  // snapshots/ (other dates' manifests + today's in-memory manifest) so
+  // each captured page can list every prior capture of the same URL.
+  const snapshotsRoot = path.join(targetFolder, 'snapshots')
+  const otherBundles = scanSiblingBundles(snapshotsRoot).filter(b => b.date !== date)
+  const allBundles = [{ date: date, manifest: manifest }, ...otherBundles]
+    .sort((a, b) => a.date < b.date ? 1 : -1)
 
   for (const page of manifest.pages) {
     const url = SERVER_URL + page.url
@@ -310,13 +412,15 @@ async function main () {
       console.error('    ' + err.message)
       process.exit(1)
     }
+    const variantsModal = buildVariantsModalHtml(page, date, allBundles)
     const processed = postProcess(html, {
       pages: manifest.pages,
       tabFallbacks: manifest.tabFallbacks,
       pathFallbacks: manifest.pathFallbacks,
       formTransitions: manifest.formTransitions,
       deadHrefs: manifest.deadHrefs,
-      banner: banner
+      banner: banner,
+      variantsModal: variantsModal
     })
     fs.writeFileSync(path.join(outDir, page.saveAs), processed)
     console.log('OK (' + processed.length + ' bytes)')
