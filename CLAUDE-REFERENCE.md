@@ -473,45 +473,143 @@ The "View other versions" modal in the v3 layout auto-detects these files — da
 
 ---
 
-## Development workflow — agent team pipeline
+## Coding conventions — detail
 
-When implementing new features, use a structured pipeline of specialized sub-agents that research, build, test, and document in sequence.
+### Nunjucks page template
 
-### 1. Requirements first
+```nunjucks
+{% extends "layouts/" + version + ".njk" %}
 
-Before any code is written, document the features as numbered requirements in a REQUIREMENTS.md. Each requirement gets a unique ID (e.g., FR-01, VA-07) for traceability. Ask clarifying questions until you have a complete picture.
+{% block pageTitle %}
+  Question or page title – Service name – GOV.UK
+{% endblock %}
 
-### 2. Parallel implementation agents
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
 
-Launch one agent per independent feature. Each agent:
-- Reads the existing codebase to understand conventions
-- Implements its feature end-to-end (shared logic + platform UI)
-- Verifies its own build compiles
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <!-- Content here -->
+    </div>
+  </div>
+{% endblock %}
+```
 
-Features that touch different files can run in parallel. If agents touch shared files, a post-merge build verification is required.
+When editing templates, preserve existing grid wrappers (`govuk-grid-row`, `govuk-grid-column-*`) unless explicitly asked to remove them. Be careful with Nunjucks variable scoping — variables set inside blocks/loops may not be accessible outside them.
 
-### 3. QA agent (`qa-reviewer`)
+### Question page heading patterns
 
-After all implementation agents complete, spawn the **qa-reviewer** agent. It:
-- Reads every modified file
-- Walks through each requirement checking correctness
-- Tests edge cases and cross-feature integration (e.g., Feature A + Feature B interacting)
-- Reports PASS/FAIL/WARNING with file:line references
-- Fixes any bugs it finds, then rebuilds to confirm
+```nunjucks
+{# Single input — label IS the heading #}
+{{ govukInput({
+  label: {
+    text: "What is your email address?",
+    isPageHeading: true,
+    classes: "govuk-label--l"
+  },
+  id: "email",
+  name: "email"
+}) }}
 
-This is where most integration bugs are caught — individual agents don't see how their work interacts with other agents' changes.
+{# Radios/checkboxes — legend IS the heading #}
+{{ govukRadios({
+  fieldset: {
+    legend: {
+      text: "Where do you live?",
+      isPageHeading: true,
+      classes: "govuk-fieldset__legend--l"
+    }
+  },
+  name: "where-do-you-live",
+  items: [...]
+}) }}
+```
 
-### 4. Documentation review agent (`doc-reviewer`)
+### Express route GET pattern
 
-After QA passes, spawn the **doc-reviewer** agent. It:
-- Reads all project docs (CLAUDE.md, REQUIREMENTS.md, memory files)
-- Reads the actual code to verify docs match implementation
-- Updates any outdated sections, adds missing information
-- Ensures future agents will have accurate context
+```javascript
+router.get('/page-name', function (req, res) {
+  const submissions = req.session.data['submissions'] || [];
+  const id = req.query.id;
+  const submission = submissions.find(s => s.orgId === id);
+  res.render('v1/folder/page-name', { submission: submission });
+});
+```
 
-### Key principles
+### Express POST handlers
 
-- **CLAUDE.md** is the primary context file — it must always reflect the true state of the architecture, patterns, and conventions
-- **REQUIREMENTS.md** tracks what the app is supposed to do — updated when features are added or behaviour changes
-- **Memory files** (`.claude/projects/*/memory/MEMORY.md`) persist lessons learned, gotchas, and quick-reference notes across sessions
-- After any implementation + QA cycle, always run the documentation review pass to keep all three in sync
+- Validate required fields, store data in session, redirect (never render directly from POST).
+- Always include the version prefix in `res.redirect()` URLs. Use `'/' + version + '/path'` — `res.redirect('/path')` is absolute and does NOT auto-prepend the mount prefix.
+
+### Checkbox handler — full pattern
+
+```javascript
+router.post('/assign-to-caseworker', function (req, res) {
+  var selected = req.body['selected-orgs']
+  if (!selected) selected = []
+  if (!Array.isArray(selected)) selected = [selected]
+  // Filter Prototype Kit's `_unchecked` sentinel before counting/iterating
+  selected = selected.filter(function (v) { return v && v !== '_unchecked' })
+
+  selected.forEach(function (orgId) { /* ... */ })
+  res.redirect('/' + version + '/next-page')
+})
+```
+
+Applies to every POST that reads a checkbox array, not just `selected-orgs`.
+
+---
+
+## Data structure
+
+### `submissions.json`
+
+```json
+{
+  "orgName": "Organisation Name",
+  "type": ["compliance-scheme"],
+  "typeLabel": "Compliance scheme",
+  "orgId": "123456",
+  "refNumber": "R25EP1234567891",
+  "date": "15 Nov 2025",
+  "time": "14:32:00",
+  "status": "Pending",
+  "persons": [{ "name": "Person Name", "type": "Approved person" }]
+}
+```
+
+### Key field rules
+
+- `orgName` — organisation name (use this instead of `name`).
+- `persons[].name` — person name (nested, stays as `name`).
+- `refNumber` only applies to Registration submissions — don't display for other types.
+- Always check field existence before accessing; use fallback values for optional fields.
+
+---
+
+## Best practices
+
+### Data consistency
+
+- Use `orgName` for organisation names, `name` for person names in `persons[]`.
+- Keep field names consistent across versions.
+- Document data usage (see `app/docs/CW_DATA_AUDIT.md`).
+
+### Forms
+
+- Button text is usually "Continue" (not "Next" or "Submit"); final submit "Accept and send".
+- **Always clear session data after multi-step flow completion** — create a GET route that deletes session keys and redirects to the landing page.
+
+### Notifications
+
+- `govukNotificationBanner` macro with types: `"success"`, `"information"`, `"error"`.
+- Clear session flags immediately after display (the "check flag → display → clear" pattern).
+
+---
+
+> **Note:** Workflow, agent pipeline, snapshot capture, and PR sharing now live in `CLAUDE-AGENTS.md`.
