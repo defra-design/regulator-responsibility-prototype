@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <title>
-  Cancel submission - ZEINA FOODS LIMITED - GOV.UK
+  Cancel  - ZEINA FOODS LIMITED - GOV.UK
 </title>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#0b0c0c">
@@ -140,6 +140,9 @@
   
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+
+      
+
       <form method="get" action="cancel-certificate-check">
         <input type="hidden" name="orgId" value="100061">
 
@@ -154,14 +157,14 @@
   <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
   
     <h1 class="govuk-fieldset__heading">
-      Why are you cancelling this certificate for ZEINA FOODS LIMITED?
+      Why are you cancelling ZEINA FOODS LIMITED&#39;s certificate
     </h1>
   
   </legend>
   
 
   <div id="cancel-reason-hint" class="govuk-hint">
-    Select a reason. A pre-written email will be sent to the organisation.
+    
   </div>
 
 
@@ -174,10 +177,14 @@
     
     
     <div class="govuk-radios__item">
-      <input class="govuk-radios__input" id="cancel-reason" name="cancel-reason" type="radio" value="incorrect-signer">
+      <input class="govuk-radios__input" id="cancel-reason" name="cancel-reason" type="radio" value="incorrect-signer" aria-describedby="cancel-reason-item-hint">
       <label class="govuk-label govuk-radios__label" for="cancel-reason">
-        Person signing the declaration doesn&#39;t match approved or delegated person
+        Not signed by correct person
       </label>
+      
+      <div id="cancel-reason-item-hint" class="govuk-hint govuk-radios__hint">
+        Name entered is not an approved or delegated person
+      </div>
       
     </div>
     
@@ -189,10 +196,14 @@
     
     
     <div class="govuk-radios__item">
-      <input class="govuk-radios__input" id="cancel-reason-2" name="cancel-reason" type="radio" value="obligations-changed">
+      <input class="govuk-radios__input" id="cancel-reason-2" name="cancel-reason" type="radio" value="obligations-changed" aria-describedby="cancel-reason-2-item-hint">
       <label class="govuk-label govuk-radios__label" for="cancel-reason-2">
-        Obligations have changed
+        Recycling obligations changed
       </label>
+      
+      <div id="cancel-reason-2-item-hint" class="govuk-hint govuk-radios__hint">
+        For example, due to an audit or resubmitted POM data
+      </div>
       
     </div>
     
@@ -204,10 +215,14 @@
     
     
     <div class="govuk-radios__item">
-      <input class="govuk-radios__input" id="cancel-reason-3" name="cancel-reason" type="radio" value="submitted-early">
+      <input class="govuk-radios__input" id="cancel-reason-3" name="cancel-reason" type="radio" value="submitted-early" aria-describedby="cancel-reason-3-item-hint">
       <label class="govuk-label govuk-radios__label" for="cancel-reason-3">
-        Submitted early with time to purchase PRNs
+        Producer can meet recycling obligations
       </label>
+      
+      <div id="cancel-reason-3-item-hint" class="govuk-hint govuk-radios__hint">
+        Certificate submitted as not met with time to buy PRNs
+      </div>
       
     </div>
     
@@ -219,10 +234,14 @@
     
     
     <div class="govuk-radios__item">
-      <input class="govuk-radios__input" id="cancel-reason-4" name="cancel-reason" type="radio" value="producer-request">
+      <input class="govuk-radios__input" id="cancel-reason-4" name="cancel-reason" type="radio" value="producer-request" aria-describedby="cancel-reason-4-item-hint">
       <label class="govuk-label govuk-radios__label" for="cancel-reason-4">
-        Requested by the producer
+        Producer requested to cancel
       </label>
+      
+      <div id="cancel-reason-4-item-hint" class="govuk-hint govuk-radios__hint">
+        For example, to update information and resubmit
+      </div>
       
     </div>
     
@@ -289,6 +308,11 @@
           <p class="govuk-body">Monday to Friday, 8am to 6pm</p>
           <h2 class="govuk-visually-hidden">Support links</h2>
           <ul class="govuk-footer__inline-list govuk-!-margin-top-7">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/snapshots">
+                Design history
+              </a>
+            </li>
             <li class="govuk-footer__inline-list-item">
               <a class="govuk-footer__link" href="#">
                 Cookies
@@ -1152,57 +1176,28 @@ body.wireframe-mode .govuk-table__cell .govuk-hint {
   
 
 
-  <div class="govuk-modal-overlay" id="variants-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="variants-modal-title" data-variants-exists="false" hidden>
-    <div class="govuk-modal" id="variants-modal">
-      <div class="govuk-modal__content">
-        <div class="govuk-modal__header">
-          <h2 class="govuk-heading-m govuk-modal__title" id="variants-modal-title">Page versions</h2>
-          <button type="button" class="govuk-modal__close" aria-label="Close modal" id="variants-modal-close">
-            <svg class="govuk-modal__close-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-              <path d="M13.41 12l5.3-5.29a1 1 0 1 0-1.42-1.42L12 10.59l-5.29-5.3a1 1 0 0 0-1.42 1.42l5.3 5.29-5.3 5.29a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l5.29-5.3 5.29 5.3a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.42z"/>
-            </svg>
-          </button>
-        </div>
-        <div class="govuk-modal__body">
-          
-
-          <ul class="govuk-list govuk-!-margin-bottom-4">
-            <li>
-              
-                <strong>Current version</strong>
-                <strong class="govuk-tag govuk-tag--blue govuk-!-margin-left-2">
-  Viewing
-</strong>
-
-              
-            </li>
-          </ul>
-
-          
-            <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Page iterations</h3>
-            <p class="govuk-hint govuk-!-margin-bottom-2">Dated snapshots of previous designs.</p>
-            <ul class="govuk-list govuk-!-margin-bottom-4">
-              
-                
-                <li>
-                  
-                    <a href="/v3/certificates-of-compliance/mvp/cancel-certificate--2026-04-23?orgId=100061" class="govuk-link govuk-link--no-visited-state">2026-04-23</a>
-                  
-                </li>
-              
-            </ul>
-          
-
-          
-        </div>
-        <div class="govuk-modal__footer">
-          <button type="button" class="govuk-button govuk-modal__button" id="variants-modal-close-button">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-
-  </body>
+  <div class="govuk-modal-overlay" id="variants-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="variants-modal-title" data-variants-exists="true" hidden>
+<div class="govuk-modal" id="variants-modal">
+<div class="govuk-modal__content">
+<div class="govuk-modal__header">
+<h2 class="govuk-heading-m govuk-modal__title" id="variants-modal-title">Page versions</h2>
+<button type="button" class="govuk-modal__close" aria-label="Close modal" id="variants-modal-close">
+<svg class="govuk-modal__close-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+<path d="M13.41 12l5.3-5.29a1 1 0 1 0-1.42-1.42L12 10.59l-5.29-5.3a1 1 0 0 0-1.42 1.42l5.3 5.29-5.3 5.29a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l5.29-5.3 5.29 5.3a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.42z"/>
+</svg>
+</button>
+</div>
+<div class="govuk-modal__body">
+<ul class="govuk-list govuk-!-margin-bottom-4">
+<li><a href="/v3/certificates-of-compliance/mvp/cancel-certificate?orgId=100061" class="govuk-link govuk-link--no-visited-state">Current version</a></li>
+</ul>
+<h3 class="govuk-heading-s govuk-!-margin-bottom-2">Page iterations</h3><p class="govuk-hint govuk-!-margin-bottom-2">Dated snapshots of previous designs.</p><ul class="govuk-list govuk-!-margin-bottom-0"><li><a href="../2026-05-18/cancel-certificate" class="govuk-link govuk-link--no-visited-state">2026-05-18</a></li><li><a href="../2026-05-15/cancel-certificate" class="govuk-link govuk-link--no-visited-state">2026-05-15</a></li><li><a href="../2026-05-14/cancel-certificate" class="govuk-link govuk-link--no-visited-state">2026-05-14</a></li><li><a href="../2026-05-13/cancel-certificate" class="govuk-link govuk-link--no-visited-state">2026-05-13</a></li><li><a href="../2026-05-12/cancel-certificate" class="govuk-link govuk-link--no-visited-state">2026-05-12</a></li><li><a href="../2026-05-05/cancel-certificate" class="govuk-link govuk-link--no-visited-state">2026-05-05</a></li><li><strong>2026-04-28</strong> <strong class="govuk-tag govuk-tag--blue govuk-!-margin-left-2">Viewing</strong></li><li><a href="../2026-04-23/cancel-certificate" class="govuk-link govuk-link--no-visited-state">2026-04-23</a></li></ul>
+</div>
+<div class="govuk-modal__footer">
+<button type="button" class="govuk-button govuk-modal__button" id="variants-modal-close-button">Close</button>
+</div>
+</div>
+</div>
+</div>
+</body>
 </html>
