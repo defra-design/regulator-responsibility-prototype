@@ -1,5 +1,57 @@
 # Milestones
 
+## v3.0 CoC MVP (Shipped: 2026-05-19)
+
+**Phases completed:** 3 phases, 7 plans, 9 tasks
+
+**Key accomplishments:**
+
+- totalOrgs route data, half-doughnut and big-stat SCSS classes, and two reusable Nunjucks includes for charts and stats dashboard variants
+- Two design variant pages (charts and stats) with shared route helper for comparing dashboard approaches
+- M3 allocation route file with session-based orgId allocation map, custom-count distribution, team lead overview with stats panel and per-caseworker workload table
+- Certificate list with Assigned to column, detail page with Assigned to summary row, and My cases caseworker workqueue with MoJ sortable tables and sub-navigation
+
+---
+
+## v3.0 CoC MVP (Shipped: 2026-05-19)
+
+**Phases completed:** 3 phases, 7 plans, 9 tasks
+
+**Key accomplishments:**
+
+- totalOrgs route data, half-doughnut and big-stat SCSS classes, and two reusable Nunjucks includes for charts and stats dashboard variants
+- Two design variant pages (charts and stats) with shared route helper for comparing dashboard approaches
+- M3 allocation route file with session-based orgId allocation map, custom-count distribution, team lead overview with stats panel and per-caseworker workload table
+- Certificate list with Assigned to column, detail page with Assigned to summary row, and My cases caseworker workqueue with MoJ sortable tables and sub-navigation
+
+---
+
+## v3.0 v3.0 (Shipped: 2026-05-19)
+
+**Phases completed:** 3 phases, 7 plans, 9 tasks
+
+**Key accomplishments:**
+
+- totalOrgs route data, half-doughnut and big-stat SCSS classes, and two reusable Nunjucks includes for charts and stats dashboard variants
+- Two design variant pages (charts and stats) with shared route helper for comparing dashboard approaches
+- M3 allocation route file with session-based orgId allocation map, custom-count distribution, team lead overview with stats panel and per-caseworker workload table
+- Certificate list with Assigned to column, detail page with Assigned to summary row, and My cases caseworker workqueue with MoJ sortable tables and sub-navigation
+
+---
+
+## --milestone CoC MVP (Shipped: 2026-05-19)
+
+**Phases completed:** 3 phases, 7 plans, 9 tasks
+
+**Key accomplishments:**
+
+- totalOrgs route data, half-doughnut and big-stat SCSS classes, and two reusable Nunjucks includes for charts and stats dashboard variants
+- Two design variant pages (charts and stats) with shared route helper for comparing dashboard approaches
+- M3 allocation route file with session-based orgId allocation map, custom-count distribution, team lead overview with stats panel and per-caseworker workload table
+- Certificate list with Assigned to column, detail page with Assigned to summary row, and My cases caseworker workqueue with MoJ sortable tables and sub-navigation
+
+---
+
 ## v2.0 Certificate of Compliance (Shipped: 2026-03-19)
 
 **Phases completed:** 7 phases (15-21), 15 plans
