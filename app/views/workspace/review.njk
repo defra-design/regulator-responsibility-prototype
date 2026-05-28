@@ -80,6 +80,11 @@
         {% for f in files %}
           {% if f.status != 'identical' %}
             {% set anyShown = true %}
+            {% if f.status == 'differs' and (loop.first or files[loop.index0 - 1].status != 'differs') %}
+              <h2 class="govuk-heading-m govuk-!-margin-top-4 govuk-!-margin-bottom-2">Edits to main pages <span class="ws-mtime">({{ summary.differs }})</span></h2>
+            {% elif f.status == 'new' and (loop.first or files[loop.index0 - 1].status != 'new') %}
+              <h2 class="govuk-heading-m govuk-!-margin-top-4 govuk-!-margin-bottom-2">New in this feature <span class="ws-mtime">({{ summary.new }})</span></h2>
+            {% endif %}
             {% if f.hash %}<input type="hidden" name="filehash" value="{{ f.rel }}::{{ f.hash }}">{% endif %}
             <div class="ws-file" data-file="{{ loop.index }}" data-name="{{ f.rel }}">
               <div class="ws-file__hd">
