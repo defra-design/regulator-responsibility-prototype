@@ -19,7 +19,7 @@ One JSON file per CoC feature folder. Each file is named `scenarios.json` and si
 
 | Feature | File |
 |---|---|
-| mvp | `app/views/v3/certificates-of-compliance/mvp/scenarios.json` |
+| main | `app/views/v3/certificates-of-compliance/main/scenarios.json` |
 | allocation | `app/views/v3/certificates-of-compliance/allocation/scenarios.json` |
 | dashboard | `app/views/v3/certificates-of-compliance/dashboard/scenarios.json` |
 | notifications | `app/views/v3/certificates-of-compliance/notifications/scenarios.json` |
@@ -53,7 +53,7 @@ Each file has two top-level sections: `journey` (shown on the scenario page) and
     "additionalConsiderations": [
       "Reject and cancel are the same action — terminology still being validated."
     ],
-    "continueHref": "/v3/certificates-of-compliance/mvp/certificates"
+    "continueHref": "/v3/certificates-of-compliance/main/certificates"
   },
   "pages": {
     "certificates": {

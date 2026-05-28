@@ -1,0 +1,58 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ "Error: " if errors }}Accept {{ "certificate" if cert.type != "compliance-scheme" else "statement" }} - {{ cert.orgName }} - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/main/certificate-details?orgId=" + orgId
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errors %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errors.summary
+        }) }}
+      {% endif %}
+
+      <form method="post" action="accept-certificate">
+        <input type="hidden" name="orgId" value="{{ orgId }}">
+
+        {{ govukRadios({
+          name: "confirm-accept",
+          fieldset: {
+            legend: {
+              text: "Are you sure you want to accept this " + docTypeLower + " for " + cert.orgName + "?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          errorMessage: errors.confirmAccept if errors,
+          items: [
+            {
+              value: "yes",
+              text: "Yes"
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

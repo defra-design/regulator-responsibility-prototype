@@ -8,7 +8,7 @@ Each `.njk` file in this folder is an alternative layout for the regulator-index
 
 - One `.njk` file per layout idea.
 - Named `regulator-index--<slug>.njk` if you want it to appear in the variants modal alongside the live page (see `CLAUDE.md` → "Tabbed list pages — snapshot rule" and the date-suffix iteration convention).
-- Self-contained: only include from this folder's `includes/` (if any), `app/views/v3/certificates-of-compliance/mvp/includes/` (if reusing those components is intentional), or `app/views/includes/` (global).
+- Self-contained: only include from this folder's `includes/` (if any), `app/views/v3/certificates-of-compliance/main/includes/` (if reusing those components is intentional), or `app/views/includes/` (global).
 
 ## Status
 

@@ -71,7 +71,7 @@
       {{ govukButton({
         text: "Download list (CSV)",
         classes: "govuk-button--secondary govuk-!-margin-bottom-4",
-        href: "/" + version + "/certificates-of-compliance/mvp/export-list?tab=" + activeTab + ("&search=" + searchTerm if searchTerm)
+        href: "/" + version + "/certificates-of-compliance/main/export-list?tab=" + activeTab + ("&search=" + searchTerm if searchTerm)
       }) }}
 
       <div id="multi-select-actions" style="display:none" class="govuk-!-margin-bottom-4">
@@ -125,7 +125,7 @@
 
               {# Organisation cell #}
               <td class="govuk-table__cell">
-                <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                <a href="/{{ version }}/certificates-of-compliance/main/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
                 {% if cert.resubmission and cert.reviewStatus == 'Pending' %}
                   {{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-14 govuk-!-margin-left-1" }) }}
                 {% endif %}

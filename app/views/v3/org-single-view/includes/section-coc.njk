@@ -27,7 +27,7 @@
       {{ govukTag({ text: cert.reviewStatus or 'Not submitted', classes: cocStatusClasses[cert.reviewStatus] or 'govuk-tag--grey' }) }}
     {% endset %}
     {% set linkHtml %}
-      <a href="/{{ version }}/certificates-of-compliance/mvp/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">View certificate</a>
+      <a href="/{{ version }}/certificates-of-compliance/main/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">View certificate</a>
     {% endset %}
     {% set cocRows = (cocRows.push([
       { text: cert.complianceYear or '—' },

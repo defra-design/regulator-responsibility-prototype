@@ -1,12 +1,12 @@
 # Auto-accept — proof of concept
 
-**Status:** Throwaway proof of concept. Isolated copy of `mvp/` exploring auto-accept behaviour. Not part of the live demo flow.
+**Status:** Throwaway proof of concept. Isolated copy of `main/` exploring auto-accept behaviour. Not part of the live demo flow.
 
 **Entry point:** `/v3/certificates-of-compliance/auto-accept/regulator-index`
 
 **Route file:** `app/routes/v3/auto-accept-coc.js`
 
-## What changes vs mvp
+## What changes vs main
 
 - Tabs reduced to **Accepted, Cancelled, Not submitted** — no Pending tab.
 - All submitted certificates are automatically treated as Accepted (regulators only intervene to cancel).
@@ -15,8 +15,8 @@
 
 ## Isolation
 
-- Separate session keys (`auto-accept-coc-*`) — does not read or write the mvp prototype's overrides.
-- Does not share route handlers, template includes, or session state with `mvp/` or other feature folders.
+- Separate session keys (`auto-accept-coc-*`) — does not read or write the main prototype's overrides.
+- Does not share route handlers, template includes, or session state with `main/` or other feature folders.
 
 ## Key pages
 

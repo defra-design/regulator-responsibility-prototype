@@ -9,7 +9,7 @@
 //     name,           // from manifest.name (or folder slug fallback)
 //     description,    // from manifest.description (may be empty)
 //     date,           // 'YYYY-MM-DD'
-//     url,            // e.g. '/v3/.../mvp/snapshots/2026-04-28/index'
+//     url,            // e.g. '/v3/.../main/snapshots/2026-04-28/index'
 //     pageCount,      // number of .html files in the bundle (excl. index)
 //     featureFolder   // relative path from app/views, e.g. 'v3/.../mvp'
 //   }

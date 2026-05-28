@@ -9,7 +9,7 @@
 //
 // Isolated from mvp-coc.js:
 //   - Separate session keys (no cross-contamination
-//     with the mvp prototype's overrides)
+//     with the main prototype's overrides)
 //   - Reuses the same certificates.json data (read-only)
 //   - Routes mounted under /v3/certificates-of-compliance/auto-accept
 //
@@ -27,7 +27,7 @@ var formatDisplayDate = dateUtils.formatDisplayDate
 var version = 'v3'
 
 // All session keys are namespaced "auto-accept-coc-*" so this POC
-// never reads or writes the mvp prototype's session state.
+// never reads or writes the main prototype's session state.
 var SESSION_KEYS = {
   TAB: 'auto-accept-coc-tab',
   SEARCH: 'auto-accept-coc-search',
@@ -105,7 +105,7 @@ function enrichCertificates (sessionOverrides) {
   })
 
   // Synthesise cancellation details so every cancelled cert renders
-  // with a reason/note (matches mvp behaviour for static-JSON cancellations).
+  // with a reason/note (matches main behaviour for static-JSON cancellations).
   certs = certs.map(function (cert) {
     if (cert.reviewStatus !== 'Cancelled') return cert
     var synth = synthesizeCancellationDetails(cert.orgId)
@@ -282,7 +282,7 @@ function registerAutoAcceptCocRoutes (router) {
     }
   }
 
-  // Historical helpers (mirrors mvp-coc — kept local so we don't reach into mvp internals)
+  // Historical helpers (mirrors mvp-coc — kept local so we don't reach into main internals)
   function historicalHash (seed) {
     var h = 0
     for (var i = 0; i < seed.length; i++) {

@@ -549,12 +549,12 @@ function registerCocRoutes (router) {
 
   // ============================================
   // GET: mvp-folder copy of task-filters variant
-  // URL: /v3/certificates-of-compliance/mvp/certificates--task-filters
+  // URL: /v3/certificates-of-compliance/main/certificates--task-filters
   // Uses the same data as the exploration URL so it's viewable from the
-  // mvp variants modal without duplicating buildListPageContext.
+  // main variants modal without duplicating buildListPageContext.
   // ============================================
-  var mvpTaskFiltersPath = '/certificates-of-compliance/mvp/certificates--task-filters'
-  var mvpTaskFiltersTemplate = version + '/certificates-of-compliance/mvp/certificates--task-filters'
+  var mvpTaskFiltersPath = '/certificates-of-compliance/main/certificates--task-filters'
+  var mvpTaskFiltersTemplate = version + '/certificates-of-compliance/main/certificates--task-filters'
 
   router.get(mvpTaskFiltersPath, function (req, res) {
     try {
@@ -578,7 +578,7 @@ function registerCocRoutes (router) {
       context.activeSegment = segment
       res.render(mvpTaskFiltersTemplate, context)
     } catch (error) {
-      console.error('Error in mvp certificates--task-filters route:', error)
+      console.error('Error in main certificates--task-filters route:', error)
       console.error(error.stack)
       res.status(500).send('An error occurred. Please try again.')
     }

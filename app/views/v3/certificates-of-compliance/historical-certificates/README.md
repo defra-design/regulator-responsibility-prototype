@@ -4,7 +4,7 @@
 
 **Entry point:** `/v3/certificates-of-compliance/historical-certificates/regulator-index--historical`
 
-**Route file:** `app/routes/v3/mvp-coc.js`
+**Route file:** `app/routes/v3/main-coc.js`
 
 ## Key pages
 

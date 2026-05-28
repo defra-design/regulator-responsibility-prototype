@@ -1,6 +1,6 @@
 {# ============================================================
    EA Team lead — certificate details
-   Design baseline: mvp/certificate-details.njk
+   Design baseline: main/certificate-details.njk
    Allocation-specific extras:
      - Assignment summary list at top with Re-assign / Assign action link
      - Case notes section before the action-pointer inset
@@ -75,7 +75,7 @@
         </div>
       </div>
 
-      {# Page-level data freshness disclaimer (mirrors mvp). #}
+      {# Page-level data freshness disclaimer (mirrors main). #}
       {% if not isMonitoring %}
         {% set snapshotInsetHtml %}
           <p class="govuk-body">The information on this {{ docTypeLower }} was correct at the time of submission.</p>
@@ -130,7 +130,7 @@
         {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">View on Companies House<span class="govuk-visually-hidden"> (opens in new tab)</span></a>
       {% endset %}
 
-      {# Status summary list — mirrors mvp #}
+      {# Status summary list — mirrors main #}
       {% set statusRows = [] %}
       {% if cert.type == 'compliance-scheme' %}
         {% set statusRows = (statusRows.push({ key: { text: "Regulation 43 requirements" }, value: { html: reg43TagHtml } }), statusRows) %}
@@ -162,7 +162,7 @@
         </div>
       </div>
 
-      {# Organisation details summary list — mirrors mvp #}
+      {# Organisation details summary list — mirrors main #}
       {% if isMonitoring %}
         {% set certRows = [
           { key: { text: "Organisation type" }, value: { text: cert.typeLabel } },
@@ -208,30 +208,30 @@
 
       <hr class="govuk-section-break govuk-section-break--l">
 
-      {# Material obligations — shared mvp include #}
+      {# Material obligations — shared main include #}
       <h2 class="govuk-heading-m">Material obligations</h2>
-      {% include version + "/certificates-of-compliance/mvp/includes/detail-materials.njk" %}
+      {% include version + "/certificates-of-compliance/main/includes/detail-materials.njk" %}
 
       <hr class="govuk-section-break govuk-section-break--l">
 
-      {# Current year submission history — shared mvp include #}
+      {# Current year submission history — shared main include #}
       <h2 class="govuk-heading-m">Current year</h2>
-      {% include version + "/certificates-of-compliance/mvp/includes/detail-submission-history.njk" %}
+      {% include version + "/certificates-of-compliance/main/includes/detail-submission-history.njk" %}
 
       <hr class="govuk-section-break govuk-section-break--l">
 
-      {# Previous certificates of compliance — shared mvp include #}
+      {# Previous certificates of compliance — shared main include #}
       <h2 class="govuk-heading-m">Previous years</h2>
-      {% include version + "/certificates-of-compliance/mvp/includes/detail-previous-certificates.njk" %}
+      {% include version + "/certificates-of-compliance/main/includes/detail-previous-certificates.njk" %}
 
       <hr class="govuk-section-break govuk-section-break--l">
 
       {# Case notes (allocation extra) #}
       {% include "v3/certificates-of-compliance/allocation/includes/case-notes.njk" %}
 
-      {# Action buttons (Accept / Cancel) — mirrors mvp #}
+      {# Action buttons (Accept / Cancel) — mirrors main #}
       <hr class="govuk-section-break govuk-section-break--l">
-      {% include version + "/certificates-of-compliance/mvp/includes/detail-action-buttons.njk" %}
+      {% include version + "/certificates-of-compliance/main/includes/detail-action-buttons.njk" %}
 
     </div>
   </div>

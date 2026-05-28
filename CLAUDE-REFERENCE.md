@@ -460,7 +460,7 @@ npm run dev                                            # dev server must be runn
 node scripts/snapshot-page.js <page-url> [date]        # defaults to today
 ```
 
-Example: `node scripts/snapshot-page.js /v3/certificates-of-compliance/mvp/certificates 2026-04-23`
+Example: `node scripts/snapshot-page.js /v3/certificates-of-compliance/main/certificates 2026-04-23`
 
 The "View other versions" modal in the v3 layout auto-detects these files — dated `.html` appears under "Page iterations", slug `.njk` appears under "Design exploration". See `app/utils/find-variants.js`.
 
@@ -469,7 +469,7 @@ The "View other versions" modal in the v3 layout auto-detects these files — da
 **Snapshot gotchas:**
 
 - **Conditional sections** — `{% if %}` branches not taken at capture time are absent from the snapshot forever. Pick a record (e.g. an orgId) whose state exercises the sections you want preserved.
-- **Tabs** — the snapshot script enforces that any `<div class="govuk-tabs">` block has more than one `govuk-tabs__panel` child. The GOV.UK Tabs pattern requires every panel to be in the DOM so JS can toggle them; rendering only the active panel breaks tab navigation in static HTML. See "Tabbed list pages — snapshot rule" in `CLAUDE.md` and the reference implementation at `app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs--simplified.njk`.
+- **Tabs** — the snapshot script enforces that any `<div class="govuk-tabs">` block has more than one `govuk-tabs__panel` child. The GOV.UK Tabs pattern requires every panel to be in the DOM so JS can toggle them; rendering only the active panel breaks tab navigation in static HTML. See "Tabbed list pages — snapshot rule" in `CLAUDE.md` and the reference implementation at `app/views/v3/certificates-of-compliance/main/includes/submissions-tabs--simplified.njk`.
 
 ---
 

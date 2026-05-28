@@ -31,7 +31,7 @@ Make minimal, targeted changes. Do not refactor, split tables, rename files, or 
 }) }}
 ```
 
-This makes content-design gaps obvious in the prototype and easy to grep. The content designer fills them in later when prompted. Copying an existing finalised page (e.g. when mirroring from mvp) is fine — the rule only applies to fresh work that has no source of truth yet.
+This makes content-design gaps obvious in the prototype and easy to grep. The content designer fills them in later when prompted. Copying an existing finalised page (e.g. when mirroring from main) is fine — the rule only applies to fresh work that has no source of truth yet.
 
 **Ask follow-up questions when requirements are unclear.** Before building, if any of these are unclear — what the feature does, what data drives it, which user/persona triggers it, where it sits in the journey, or which version/folder to apply it to — stop and ask. Use 1–3 short, targeted questions; pick the questions where the answer materially changes the build. Don't ask trivia. Then proceed.
 
@@ -103,18 +103,18 @@ Use only macros available in Prototype Kit v13 — do NOT use `govukSectionBreak
 When changes affect versioned folders (v1, v2, v3, m1, m2, m3), ask which version(s) to apply to. Default to applying across ALL relevant versions unless told otherwise. Never create a new version folder unless explicitly asked.
 
 ### Feature folders (v3 CoC work)
-Within v3, certificate-of-compliance work lives under `app/views/v3/certificates-of-compliance/` in feature folders: `mvp/` (canonical), `dashboard/`, `allocation/`, `notifications/`, `historical-certificates/`, `auto-accept/`, `exploration/`. Each folder has a README.md, a `.snapshot.json` manifest where appropriate, and its own route file in `app/routes/v3/`.
+Within v3, certificate-of-compliance work lives under `app/views/v3/certificates-of-compliance/` in feature folders: `main/` (canonical), `dashboard/`, `allocation/`, `notifications/`, `historical-certificates/`, `auto-accept/`, `exploration/`. Each folder has a README.md, a `.snapshot.json` manifest where appropriate, and its own route file in `app/routes/v3/`.
 
 **Key principles:**
-- **mvp/ stays clean** — never modify mvp files to add feature-specific explorations.
+- **main/ stays clean** — never modify main files to add feature-specific explorations.
 - **Self-contained features** — each folder can be demoed independently.
 - **Shared session data** — folders share session keys (e.g. `mvp-coc-status-overrides`) so actions in one folder are visible in others.
-- **Accept/cancel actions** — feature detail pages link to the shared mvp action routes.
+- **Accept/cancel actions** — feature detail pages link to the shared main action routes.
 
 For the per-feature page-and-route layout and the shared-include conventions, see `CLAUDE-REFERENCE.md`.
 
 ### Static demo folders — HARD RULE
-When building or updating a dated demo folder (e.g. `mvp/demo-YYYY-MM-DD/`), the demo represents the design as it stood on that date. Therefore:
+When building or updating a dated demo folder (e.g. `main/demo-YYYY-MM-DD/`), the demo represents the design as it stood on that date. Therefore:
 
 1. **Only use information from dated snapshot files** with the matching suffix (e.g. `cancel-certificate-check--2026-04-23.html`). Treat the snapshot as the source of truth for content, copy, layout, components, table columns, and data.
 2. **Never copy from the live `.njk` file or the most recent design** unless the user explicitly asks. The live file has moved on — pulling from it contaminates the demo with post-snapshot changes.
@@ -165,10 +165,10 @@ Use `{{ value | numComma }}` for thousands separators. Defined in `app/filters.j
 Use `lowercase-with-hyphens` for input `name` attributes (e.g. `full-name`, `date-of-birth`).
 
 ### Page sub-captions — don't reference the regulator persona
-The `govuk-caption-l` above an H1 describes the **subject** of the page (e.g. "Compliance year 2026"), not the regulator type or role. The exception is a persona-picker / regulator-index page whose entire job is to disambiguate regulator type. When mirroring a page from mvp, copy the caption verbatim.
+The `govuk-caption-l` above an H1 describes the **subject** of the page (e.g. "Compliance year 2026"), not the regulator type or role. The exception is a persona-picker / regulator-index page whose entire job is to disambiguate regulator type. When mirroring a page from main, copy the caption verbatim.
 
 ### Tabbed list pages — render every panel
-Any tabbed page that may be snapshotted must render every tab panel into the DOM (use `govuk-tabs__panel--hidden` for inactive panels). Snapshots are static HTML; inactive panels are lost forever. `scripts/snapshot-page.js` enforces this and aborts if a `govuk-tabs` block has only one panel. Reference: `app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs.njk`.
+Any tabbed page that may be snapshotted must render every tab panel into the DOM (use `govuk-tabs__panel--hidden` for inactive panels). Snapshots are static HTML; inactive panels are lost forever. `scripts/snapshot-page.js` enforces this and aborts if a `govuk-tabs` block has only one panel. Reference: `app/views/v3/certificates-of-compliance/main/includes/submissions-tabs.njk`.
 
 ### `govukTabs` macro does not support HTML in labels
 Build tabs manually using `govuk-tabs` CSS classes if you need HTML (e.g. `govukTag`) inside tab labels.
@@ -236,7 +236,7 @@ When the user gives design feedback (spacing, font size, margins, tag colours), 
 Detail in `CLAUDE-AGENTS.md`. Headline points:
 
 - **Human-facing deliverables go in `artifacts/` as self-contained HTML** — plans, flow maps, design-option comparisons, audits, QA/test reports, research summaries. Copy `artifacts/_template.html`, fill the head meta tags, use the decision/warning callouts to make intentions explicit, and tell the user the URL (`localhost:3000/artifacts/...`). Short answers and quick edits stay as chat. CLAUDE.md, `app/docs/`, and `.planning/` stay Markdown. Full convention in `CLAUDE-AGENTS.md`.
-- **Quality agents auto-spawn** on file-change triggers (e.g. `design-reviewer` after editing a `.njk`, `route-checker` after editing a route, `cross-folder-consistency-checker` after editing mvp). Run in background. Don't ask permission — `CLAUDE-AGENTS.md` lists every trigger.
+- **Quality agents auto-spawn** on file-change triggers (e.g. `design-reviewer` after editing a `.njk`, `route-checker` after editing a route, `cross-folder-consistency-checker` after editing main). Run in background. Don't ask permission — `CLAUDE-AGENTS.md` lists every trigger.
 - **Before working in a version**, read `app/views/{version}/VERSION.md`.
 - **Before replacing a design**, snapshot it. Per-page: `node scripts/snapshot-page.js <url> [date]`. Folder/journey: `npm run snapshot:folder <target-folder>`.
 - **Sharing changes**: `feat/<short-name>` branch → `npm run screenshot-page <url>` → PR with screenshot in the template.

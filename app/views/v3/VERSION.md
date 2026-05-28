@@ -24,7 +24,7 @@ Regulator dashboard and certificate review — explore certificate acceptance, e
 ```
 v3/
 ├── certificates-of-compliance/     # All CoC milestone iterations
-│   ├── mvp/                        # Milestone 0: core review workflow
+│   ├── main/                        # Milestone 0: core review workflow
 │   ├── notifications/               # Bulk email notifications and contacted tags
 │   ├── allocation/                  # Case allocation, distribution, and assignment
 │   └── exploration/                # Early filter variant experiments (7 variants)
@@ -42,12 +42,12 @@ v3/
 
 | Page | Path | Purpose |
 |---|---|---|
-| MVP overview | /v3/certificates-of-compliance/mvp/coc/certificates--cards-overview | Main MVP entry point |
+| MVP overview | /v3/certificates-of-compliance/main/coc/certificates--cards-overview | Main MVP entry point |
 | Notifications overview | /v3/certificates-of-compliance/notifications/certificates--cards-overview | Notifications with bulk sends |
 | Allocation dashboard | /v3/certificates-of-compliance/allocation/dashboard | Case allocation and distribution |
-| Certificate details | /v3/certificates-of-compliance/mvp/coc/certificate-details?orgId= | Detail view with materials, declaration, status |
-| Accept certificate | /v3/certificates-of-compliance/mvp/coc/accept-certificate?orgId= | Acceptance confirmation |
-| Cancel certificate | /v3/certificates-of-compliance/mvp/coc/cancel-certificate?orgId= | Cancellation with reason |
+| Certificate details | /v3/certificates-of-compliance/main/coc/certificate-details?orgId= | Detail view with materials, declaration, status |
+| Accept certificate | /v3/certificates-of-compliance/main/coc/accept-certificate?orgId= | Acceptance confirmation |
+| Cancel certificate | /v3/certificates-of-compliance/main/coc/cancel-certificate?orgId= | Cancellation with reason |
 | Exploration (tabs) | /v3/certificates-of-compliance/exploration/certificates-of-compliance | Tab-based list variant |
 | Exploration (MoJ) | /v3/certificates-of-compliance/exploration/certificates-of-compliance--moj-filters | Sidebar filter variant |
 | Org single view (search) | /v3/org-single-view/regulator-index--single-org | Search-first entry point |
@@ -55,7 +55,7 @@ v3/
 
 ## Route files
 
-- `app/routes/v3/mvp-coc.js` — MVP certificate review, accept, cancel, email workflows
+- `app/routes/v3/main-coc.js` — MVP certificate review, accept, cancel, email workflows
 - `app/routes/v3/notifications.js` — Bulk email notifications
 - `app/routes/v3/allocation.js` — Case allocation and distribution
 - `app/routes/v3/certificates-of-compliance.js` — Exploration filter variants

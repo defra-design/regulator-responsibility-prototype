@@ -63,11 +63,11 @@ allocation/
 | `m3-proposed-allocations`     | this folder | Bulk-distribute staging |
 | `m3-case-comments`            | this folder | `{ orgId: [comment, …] }` append-only log |
 | `m3-accept-success` / `m3-cancel-success` / `m3-cancel-reason` | this folder | One-time flags scoped to the allocation accept/cancel flow |
-| `mvp-coc-status-overrides`    | shared with `mvp/` | Accept/cancel actions cross over both folders |
+| `mvp-coc-status-overrides`    | shared with `main/` | Accept/cancel actions cross over both folders |
 
 ## Accept and cancel
 
-The allocation pages have their own accept/cancel routes (under `/allocation/caseworker/...`) so the journey stays inside the allocation experience. These write into the same `mvp-coc-status-overrides` bag the mvp routes use, so the underlying state stays consistent — actions taken from either folder are reflected in the other.
+The allocation pages have their own accept/cancel routes (under `/allocation/caseworker/...`) so the journey stays inside the allocation experience. These write into the same `mvp-coc-status-overrides` bag the main routes use, so the underlying state stays consistent — actions taken from either folder are reflected in the other.
 
 ## Caseworker list page — tab structure and default sorts
 

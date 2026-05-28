@@ -36,7 +36,7 @@
           <div class="govuk-grid-column-two-thirds">
             {% set cancelBannerHtml %}
               <h3 class="govuk-notification-banner__heading">Submission cancelled</h3>
-              <p class="govuk-body">A cancellation email has been sent to {{ cert.orgName }} with the reason and your note. <a href="/{{ version }}/certificates-of-compliance/mvp/email-cancelled?orgId={{ cert.orgId }}" class="govuk-notification-banner__link">View the email</a></p>
+              <p class="govuk-body">A cancellation email has been sent to {{ cert.orgName }} with the reason and your note. <a href="/{{ version }}/certificates-of-compliance/main/email-cancelled?orgId={{ cert.orgId }}" class="govuk-notification-banner__link">View the email</a></p>
             {% endset %}
             {{ govukNotificationBanner({
               html: cancelBannerHtml,
@@ -192,7 +192,7 @@
 
       {# Material obligations section #}
       <h2 class="govuk-heading-m">Material obligations</h2>
-      {% include version + "/certificates-of-compliance/mvp/includes/detail-materials.njk" %}
+      {% include version + "/certificates-of-compliance/main/includes/detail-materials.njk" %}
 
       {# Sticky action panel — only for pending/accepted, not monitoring or cancelled #}
       {% if not isMonitoring and cert.reviewStatus != 'Cancelled' %}
@@ -202,13 +202,13 @@
               <div class="govuk-button-group">
                 {{ govukButton({
                   text: "Accept " + docTypeLower,
-                  href: "/" + version + "/certificates-of-compliance/mvp/accept-certificate?orgId=" + cert.orgId
+                  href: "/" + version + "/certificates-of-compliance/main/accept-certificate?orgId=" + cert.orgId
                 }) }}
                 {% if not deadlinePassed %}
                   {{ govukButton({
                     text: "Cancel submission",
                     classes: "govuk-button--warning",
-                    href: "/" + version + "/certificates-of-compliance/mvp/cancel-certificate?orgId=" + cert.orgId
+                    href: "/" + version + "/certificates-of-compliance/main/cancel-certificate?orgId=" + cert.orgId
                   }) }}
                 {% endif %}
               </div>
@@ -221,7 +221,7 @@
                 {{ govukButton({
                   text: "Cancel submission",
                   classes: "govuk-button--warning",
-                  href: "/" + version + "/certificates-of-compliance/mvp/cancel-certificate?orgId=" + cert.orgId
+                  href: "/" + version + "/certificates-of-compliance/main/cancel-certificate?orgId=" + cert.orgId
                 }) }}
               </div>
             </div>
@@ -232,7 +232,7 @@
       {# Prototype helper: persistent link to view the email sent to the organisation #}
       {% if cert.reviewStatus == 'Cancelled' %}
         <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-          <a href="/{{ version }}/certificates-of-compliance/mvp/email-cancelled?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
+          <a href="/{{ version }}/certificates-of-compliance/main/email-cancelled?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
         </p>
       {% endif %}
 

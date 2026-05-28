@@ -17,7 +17,7 @@
  *   node scripts/screenshot-page.js <page-url> [output-path]
  *
  * Examples:
- *   node scripts/screenshot-page.js /v3/certificates-of-compliance/mvp/certificate-details?orgId=100061
+ *   node scripts/screenshot-page.js /v3/certificates-of-compliance/main/certificate-details?orgId=100061
  *   # → writes /tmp/certificate-details.png
  *
  *   node scripts/screenshot-page.js /v3/.../certificates ./before.png
@@ -36,7 +36,7 @@ const DEVICE_SCALE_FACTOR = 2
 
 function usage () {
   console.error('Usage: node scripts/screenshot-page.js <page-url> [output-path]')
-  console.error('Example: node scripts/screenshot-page.js /v3/certificates-of-compliance/mvp/certificate-details?orgId=100061')
+  console.error('Example: node scripts/screenshot-page.js /v3/certificates-of-compliance/main/certificate-details?orgId=100061')
   process.exit(1)
 }
 

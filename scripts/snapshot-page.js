@@ -13,8 +13,8 @@
  *   node scripts/snapshot-page.js <page-url> [date]
  *
  * Examples:
- *   node scripts/snapshot-page.js /v3/certificates-of-compliance/mvp/certificates
- *   node scripts/snapshot-page.js /v3/certificates-of-compliance/mvp/certificate-details?orgId=554433 2026-04-23
+ *   node scripts/snapshot-page.js /v3/certificates-of-compliance/main/certificates
+ *   node scripts/snapshot-page.js /v3/certificates-of-compliance/main/certificate-details?orgId=554433 2026-04-23
  *
  * Output file:
  *   app/views/<folder>/<basename>--<date>.html
@@ -38,7 +38,7 @@
  *   script aborts if it detects fewer panels than tab links — fix the
  *   include first, then re-run. See "Tabbed list pages — snapshot rule"
  *   in CLAUDE.md and the reference implementation at
- *   app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs.njk.
+ *   app/views/v3/certificates-of-compliance/main/includes/submissions-tabs.njk.
  */
 
 const fs = require('fs')
@@ -49,7 +49,7 @@ const SERVER_URL = process.env.PROTOTYPE_URL || 'http://localhost:3000'
 
 function usage () {
   console.error('Usage: node scripts/snapshot-page.js <page-url> [date]')
-  console.error('Example: node scripts/snapshot-page.js /v3/certificates-of-compliance/mvp/certificates')
+  console.error('Example: node scripts/snapshot-page.js /v3/certificates-of-compliance/main/certificates')
   process.exit(1)
 }
 
@@ -111,7 +111,7 @@ http.get(url, function (res) {
       console.error('    then re-run.')
       console.error('')
       console.error('    Reference implementation:')
-      console.error('      app/views/v3/certificates-of-compliance/mvp/includes/submissions-tabs.njk')
+      console.error('      app/views/v3/certificates-of-compliance/main/includes/submissions-tabs.njk')
       console.error('')
       process.exit(1)
     }

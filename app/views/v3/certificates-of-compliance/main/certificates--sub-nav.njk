@@ -1,0 +1,213 @@
+{# Variant: sub-nav
+   Rationale: MoJ sub-navigation for top-level status (Pending, Accepted, Not submitted) instead of GDS tabs. Within Accepted, GDS tabs split Compliant and Non-compliant. Clearer hierarchy — sub-nav for sections, tabs for sub-categories.
+   Trade-offs: Two levels of navigation may feel heavier; gains explicit compliant/non-compliant split without a separate tab at the top level #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/main/regulator-index"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l">Compliance year 2026</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Certificates and statements of compliance</h1>
+
+      {% if deadlinePassed %}
+        {{ govukNotificationBanner({
+          text: "The submission deadline of 31 January 2027 has passed.",
+          classes: "govuk-!-margin-bottom-4"
+        }) }}
+      {% endif %}
+
+      {# ============================================================ #}
+      {# Search                                                        #}
+      {# ============================================================ #}
+      <div class="v3-search-panel govuk-!-margin-bottom-6">
+        <div class="moj-search v3-search-flush">
+          <form method="get">
+            <input type="hidden" name="section" value="{{ activeSection }}">
+            {% if activeSection == 'accepted' %}
+              <input type="hidden" name="accepted-tab" value="{{ activeAcceptedTab }}">
+            {% endif %}
+            {{ govukInput({
+              id: "mvp-coc-search",
+              name: "mvp-coc-search",
+              type: "search",
+              value: searchTerm,
+              classes: "moj-search__input",
+              label: {
+                text: "Search by organisation name or ID",
+                classes: "moj-search__label govuk-!-font-weight-bold"
+              },
+              attributes: {
+                spellcheck: "false"
+              }
+            }) }}
+            {{ govukButton({
+              text: "Search",
+              classes: "moj-search__button"
+            }) }}
+          </form>
+        </div>
+        {% if searchTerm %}
+          <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+            {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
+            <a href="?section={{ activeSection }}{% if activeSection == 'accepted' %}&accepted-tab={{ activeAcceptedTab }}{% endif %}" class="govuk-link govuk-!-margin-left-2">Clear search</a>
+          </p>
+          {% if searchResults | length > 0 %}
+            <table class="govuk-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th class="govuk-table__header" scope="col">Organisation name</th>
+                  <th class="govuk-table__header" scope="col">Registration type</th>
+                  <th class="govuk-table__header" scope="col">Obligation status</th>
+                  <th class="govuk-table__header" scope="col">Submission status</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                {% for cert in searchResults %}
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">
+                      <a href="/{{ version }}/certificates-of-compliance/main/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                      <br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ cert.orgId }}</span>
+                    </td>
+                    <td class="govuk-table__cell">{{ cert.typeLabel }}</td>
+                    <td class="govuk-table__cell">
+                      {% if cert.obligationStatus == 'met' %}
+                        {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                      {% else %}
+                        {{ govukTag({ text: "Not met · " + cert.obligationPercent + "%", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                      {% endif %}
+                    </td>
+                    <td class="govuk-table__cell">
+                      {{ govukTag({ text: cert.displayStatus, classes: cert.displayStatusClass + " govuk-!-font-size-16" }) }}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% endif %}
+        {% endif %}
+      </div>
+
+      {# ============================================================ #}
+      {# MoJ sub-navigation                                           #}
+      {# ============================================================ #}
+      <nav class="moj-sub-navigation" aria-label="Certificate sections">
+        <ul class="moj-sub-navigation__list">
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if activeSection == 'pending' %}aria-current="page"{% endif %}
+              href="?section=pending">
+              Pending
+              <span class="moj-notification-badge">{{ pendingCount }}</span>
+            </a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if activeSection == 'accepted' %}aria-current="page"{% endif %}
+              href="?section=accepted">
+              Accepted
+            </a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if activeSection == 'cancelled' %}aria-current="page"{% endif %}
+              href="?section=cancelled">
+              Cancelled
+            </a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if activeSection == 'not-submitted' %}aria-current="page"{% endif %}
+              href="?section=not-submitted">
+              Not submitted
+            </a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if activeSection == 'all' %}aria-current="page"{% endif %}
+              href="?section=all">
+              All submissions
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      {# ============================================================ #}
+      {# Section content                                               #}
+      {# ============================================================ #}
+
+      {% if activeSection == 'accepted' %}
+
+        {# ── GDS tabs for Compliant / Non-compliant ──────────── #}
+        <div class="govuk-tabs">
+          <h2 class="govuk-tabs__title">Accepted certificates</h2>
+          <ul class="govuk-tabs__list">
+            <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeAcceptedTab == 'compliant' }}">
+              <a class="govuk-tabs__tab" href="?section=accepted&accepted-tab=compliant">
+                Compliant
+              </a>
+            </li>
+            <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeAcceptedTab == 'non-compliant' }}">
+              <a class="govuk-tabs__tab" href="?section=accepted&accepted-tab=non-compliant">
+                Non-compliant
+              </a>
+            </li>
+          </ul>
+
+          <div class="govuk-tabs__panel" id="{{ activeAcceptedTab }}">
+            {% if activeAcceptedTab == 'compliant' %}
+              <p class="govuk-body-l govuk-!-margin-bottom-4">
+                <strong>{{ totalItems }}</strong> compliant submission{{ "s" if totalItems != 1 }} accepted
+              </p>
+            {% else %}
+              <p class="govuk-body-l govuk-!-margin-bottom-4">
+                <strong>{{ totalItems }}</strong> non-compliant submission{{ "s" if totalItems != 1 }} accepted
+              </p>
+            {% endif %}
+
+            {% include "v3/certificates-of-compliance/main/includes/sub-nav-table.njk" %}
+          </div>
+        </div>
+
+      {% else %}
+
+        {# ── All / Pending / Not submitted ────────────────────── #}
+        {% if activeSection == 'all' %}
+          <p class="govuk-body-l govuk-!-margin-bottom-4 govuk-!-margin-top-4">
+            <strong>{{ totalItems }}</strong> submission{{ "s" if totalItems != 1 }} across all categories
+          </p>
+        {% elif activeSection == 'cancelled' %}
+          <p class="govuk-body-l govuk-!-margin-bottom-2 govuk-!-margin-top-4">
+            <strong>{{ totalItems }}</strong> cancelled submission{{ "s" if totalItems != 1 }}
+          </p>
+          <p class="govuk-body govuk-!-margin-bottom-4">
+            This table displays cancelled submissions that have not been re-submitted. Once a new submission is received, the organisation is removed from this list.
+          </p>
+        {% elif activeSection == 'pending' %}
+          <p class="govuk-body-l govuk-!-margin-bottom-4 govuk-!-margin-top-4">
+            <strong>{{ totalItems }}</strong> pending
+          </p>
+        {% elif activeSection == 'not-submitted' %}
+          <p class="govuk-body-l govuk-!-margin-bottom-4 govuk-!-margin-top-4">
+            <strong>{{ totalItems }}</strong> not submitted
+          </p>
+        {% endif %}
+
+        {% include "v3/certificates-of-compliance/main/includes/sub-nav-table.njk" %}
+
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

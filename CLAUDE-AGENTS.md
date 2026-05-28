@@ -40,7 +40,7 @@ Claude must spawn these agents automatically on the listed triggers — do not w
 | `data-auditor` | After modifying any JSON data file in `app/data/` | haiku | background |
 | `route-checker` | After modifying any route file in `app/routes/` | haiku | background |
 | `content-designer` | After modifying any `.njk` file that contains user-facing copy | haiku | background |
-| `cross-folder-consistency-checker` | After modifying any `.njk` in `app/views/v3/certificates-of-compliance/mvp/`, or when the user says "mirror to", "apply across folders", "align with mvp" | haiku | background |
+| `cross-folder-consistency-checker` | After modifying any `.njk` in `app/views/v3/certificates-of-compliance/main/`, or when the user says "mirror to", "apply across folders", "align with main" | haiku | background |
 | `persona-journey-tracer` | After modifying anything that branches on `currentUser`, `req.session.data['v2-team']`, `req.session.data['v2-role']`, `assignedTo`, or files under `app/lib/allocation.js`, `app/lib/rbac.js`, or `app/routes/v3/allocation.js` | sonnet | sequential |
 
 ### Build-on-request agents (spawn on intent, not on file changes)
@@ -109,7 +109,7 @@ node scripts/snapshot-page.js <page-url> [date]
 
 Writes a single `{page-name}--YYYY-MM-DD.html` next to the live file. Use for small evidence captures of one page.
 
-Example: `node scripts/snapshot-page.js /v3/certificates-of-compliance/mvp/certificates 2026-04-23`.
+Example: `node scripts/snapshot-page.js /v3/certificates-of-compliance/main/certificates 2026-04-23`.
 
 ### Folder snapshot (preferred for stakeholder demos and journeys)
 
@@ -127,7 +127,7 @@ Reads `<target-folder>/.snapshot.json` and writes a self-contained dated bundle 
 - A fresh `variants-modal` injected per page so users can navigate between snapshots and back to the live version.
 - Auto-generated `index.html` listing entry pages — that URL is the stakeholder demo.
 
-Reference manifest: `app/views/v3/certificates-of-compliance/mvp/.snapshot.json`.
+Reference manifest: `app/views/v3/certificates-of-compliance/main/.snapshot.json`.
 
 `find-variants.js` walks ancestor folders looking for `snapshots/` directories, so a single bundle at the feature root surfaces for every page it captures — including pages nested in sub-folders like `caseworker/` or `team-lead/`.
 
@@ -140,7 +140,7 @@ Reference manifest: `app/views/v3/certificates-of-compliance/mvp/.snapshot.json`
 
 ## Automatic snapshots on UI change
 
-Snapshots also fire **automatically** whenever a user-facing change is made, so design history isn't lost to a forgotten manual capture. This is content-driven: a `.njk` change that alters rendered HTML triggers a capture; data/route/`.scss` changes do not (SCSS visual-freeze is a deferred phase). Everything lives in `scripts/snapshot/` and is config-driven by `scripts/snapshot/watch.config.json`.
+Snapshots also fire **automatically** whenever a user-facing change is made, so design history isn't lost to a forgotten manual capture. Both **content** (`.njk` → rendered HTML) and **visual** (`.scss` → compiled CSS) changes trigger a capture; data and route changes do not. Everything lives in `scripts/snapshot/` and is config-driven by `scripts/snapshot/watch.config.json` (`extensions`, `captureCss`, `autoDiscover`, `onePerDay`).
 
 ### How it works
 
@@ -151,19 +151,21 @@ Snapshots also fire **automatically** whenever a user-facing change is made, so 
 3. **`capture.js`** — renders each affected URL from the dev server, **strips the variants modal** (which grows with each snapshot — leaving it in would make every snapshot trigger another), hashes the result, and compares to `.hash-cache.json`. Only a genuine difference counts as changed.
 4. Changed manifest folders are re-captured with `snapshot-folder.js` (handles multi-state pages + tabs); changed standalone pages with `snapshot-page.js`. **One bundle per folder per day** — same-day re-runs overwrite. Captures surface in the variants modal automatically via `find-variants.js`.
 
+**SCSS / visual changes** (`captureCss: true`): a `.scss` edit doesn't change rendered HTML, so the per-page diff can't see it. Instead `on-change.js` watches the *compiled* stylesheet (`/public/stylesheets/application.css`) — polling briefly because the kit recompiles asynchronously — and when it genuinely changes, re-snapshots **all** folders. Because snapshots normally link the live stylesheet (so old captures silently restyle), every auto-captured bundle is also **CSS-frozen**: the compiled CSS is written once to `app/assets/snapshot-css/app-<hash>.css` (content-addressed → identical CSS stored once, served at `/public/snapshot-css/…`) and the bundle's stylesheet link is repointed at it. Cosmetic SCSS edits with no compiled effect do nothing.
+
 It never throws into the caller: a stopped dev server, render error, or capture failure is logged to `scripts/snapshot/snapshot.log` and skipped.
 
 ### The two triggers
 
 - **Claude session** — a `PostToolUse` hook (`Edit|Write|MultiEdit`) in `.claude/settings.local.json` runs `scripts/snapshot/claude-hook.js`, which fires `on-change.js` **detached** so edits stay instant.
-- **Manual edits** — `.git/hooks/post-commit` re-snapshots any `.njk` changed in the commit. Source of truth is the committed `scripts/snapshot/git-post-commit.sh` (`.git/hooks/` isn't tracked — reinstall with `cp scripts/snapshot/git-post-commit.sh .git/hooks/post-commit && chmod +x .git/hooks/post-commit`).
+- **Manual edits** — `.git/hooks/post-commit` re-snapshots any `.njk` or `.scss` changed in the commit. Source of truth is the committed `scripts/snapshot/git-post-commit.sh` (`.git/hooks/` isn't tracked — reinstall with `cp scripts/snapshot/git-post-commit.sh .git/hooks/post-commit && chmod +x .git/hooks/post-commit`).
 
 Both call the same idempotent engine, so they never double-capture. **The dev server must be running** (`npm run dev`) for any capture to happen.
 
 ### Requirements & limits
 
-- A page can only auto-snapshot if it's in some `.snapshot.json`. All seven v3 CoC folders now have one: `mvp/`, `allocation/`, `historical-certificates/`, `auto-accept/`, `notifications/`, `dashboard/`, `exploration/`.
-- **Tabbed list pages must render every panel** to be in a manifest — `snapshot-folder.js` aborts otherwise. Several list/dashboard pages (e.g. `notifications/certificates--cards-submissions`, `dashboard/certificates--charts|stats|five-tabs`, `exploration/certificates-of-compliance`) only render the active panel, so they're deliberately omitted until their tabs include is fixed to the `mvp/includes/submissions-tabs.njk` all-panels pattern. Each manifest's `description` notes its exclusions.
+- A page can only auto-snapshot if it's in some `.snapshot.json`. All seven v3 CoC folders now have one: `main/`, `allocation/`, `historical-certificates/`, `auto-accept/`, `notifications/`, `dashboard/`, `exploration/`.
+- **Tabbed list pages must render every panel** to be in a manifest — `snapshot-folder.js` aborts otherwise. Several list/dashboard pages (e.g. `notifications/certificates--cards-submissions`, `dashboard/certificates--charts|stats|five-tabs`, `exploration/certificates-of-compliance`) only render the active panel, so they're deliberately omitted until their tabs include is fixed to the `main/includes/submissions-tabs.njk` all-panels pattern. Each manifest's `description` notes its exclusions.
 - **Cover a future version:** add its views root to `watchedRoots` and drop a `.snapshot.json` in its feature folder(s).
 - Run manually any time: `npm run snapshot:on-change <changed-file>`.
 

@@ -15,8 +15,8 @@
  *   node scripts/snapshot-folder.js <target-folder> [date] [--force]
  *
  * Examples:
- *   node scripts/snapshot-folder.js app/views/v3/certificates-of-compliance/mvp
- *   node scripts/snapshot-folder.js app/views/v3/certificates-of-compliance/mvp 2026-04-23
+ *   node scripts/snapshot-folder.js app/views/v3/certificates-of-compliance/main
+ *   node scripts/snapshot-folder.js app/views/v3/certificates-of-compliance/main 2026-04-23
  *
  * Output:
  *   <target-folder>/snapshots/<date>/
@@ -25,7 +25,7 @@
  *     _manifest.json     ← copy of manifest used (audit trail)
  *
  * Manifest:
- *   <target-folder>/.snapshot.json — see app/views/v3/.../mvp/.snapshot.json
+ *   <target-folder>/.snapshot.json — see app/views/v3/.../main/.snapshot.json
  *   for a worked example.
  */
 
@@ -38,7 +38,7 @@ const REPO_ROOT = path.resolve(__dirname, '..')
 
 function usage () {
   console.error('Usage: node scripts/snapshot-folder.js <target-folder> [date] [--force]')
-  console.error('Example: node scripts/snapshot-folder.js app/views/v3/certificates-of-compliance/mvp')
+  console.error('Example: node scripts/snapshot-folder.js app/views/v3/certificates-of-compliance/main')
   process.exit(1)
 }
 
@@ -66,7 +66,7 @@ if (!fs.existsSync(targetFolder) || !fs.statSync(targetFolder).isDirectory()) {
 const manifestPath = path.join(targetFolder, '.snapshot.json')
 if (!fs.existsSync(manifestPath)) {
   console.error('No .snapshot.json found in', targetFolder)
-  console.error('Author one — see app/views/v3/certificates-of-compliance/mvp/.snapshot.json for the format.')
+  console.error('Author one — see app/views/v3/certificates-of-compliance/main/.snapshot.json for the format.')
   process.exit(1)
 }
 

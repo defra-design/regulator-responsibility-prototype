@@ -37,7 +37,7 @@ var SESSION_KEYS = {
 // Duplicated from mvp-coc.js so the allocation accept/cancel journey can
 // run independently. Keep semantically aligned — the underlying state
 // (STATUS_OVERRIDES) is shared, so a cancel from the allocation page must
-// produce the same data shape as a cancel from the mvp page.
+// produce the same data shape as a cancel from the main page.
 
 // Cancellation email content — kept in sync with mvp-coc.js
 // CANCEL_REASON_TEMPLATES (mvp is the source of truth). If you edit
@@ -70,7 +70,7 @@ var CANCEL_REASON_TEMPLATES = {
 // ============================================
 //
 // Used by the caseworker accept/cancel routes. Writes into the same
-// STATUS_OVERRIDES bag the mvp routes use, so the underlying state
+// STATUS_OVERRIDES bag the main routes use, so the underlying state
 // stays consistent across all entry points.
 
 function _findCertRaw (orgId) {
@@ -180,8 +180,8 @@ function addCommentForUser (req, orgId, text, currentUser) {
 // ============================================
 //
 // Duplicated from mvp-coc.js so the allocation pages can render the same
-// "Previous years" block as the mvp detail page without coupling to the
-// mvp routes. The seeding is deterministic per orgId — both pages will
+// "Previous years" block as the main detail page without coupling to the
+// main routes. The seeding is deterministic per orgId — both pages will
 // show identical history for the same producer.
 
 function _orgHash (str) {
@@ -209,7 +209,7 @@ function _historicalRef (orgId, year) {
 
 function buildPreviousCertificates (cert) {
   var complianceYear = parseInt(cert.complianceYear, 10) || 2026
-  var detailBase = '/' + version + '/certificates-of-compliance/mvp/historical-certificate-details'
+  var detailBase = '/' + version + '/certificates-of-compliance/main/historical-certificate-details'
   var previous = []
   var orgHash = _orgHash(cert.orgId)
   var patterns = [
@@ -1161,9 +1161,9 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // ACCEPT / CANCEL JOURNEY (EA caseworker)
   // ------------------------------------------
-  // Replicates the mvp accept/cancel flows under the allocation route prefix
+  // Replicates the main accept/cancel flows under the allocation route prefix
   // so the back/forward navigation stays inside the allocation experience.
-  // Underlying state writes (STATUS_OVERRIDES) match the mvp shape so the
+  // Underlying state writes (STATUS_OVERRIDES) match the main shape so the
   // case shows the same status on either page.
 
   router.get('/certificates-of-compliance/allocation/caseworker/accept-certificate', function (req, res) {

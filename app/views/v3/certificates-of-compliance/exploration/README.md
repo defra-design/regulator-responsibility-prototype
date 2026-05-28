@@ -1,6 +1,6 @@
 # Exploration — Archived early-stage design variants
 
-**Status:** Archived (superseded by mvp/ and dashboard/ implementations)
+**Status:** Archived (superseded by main/ and dashboard/ implementations)
 
 **Entry point:** `/v3/certificates-of-compliance/exploration/certificates-of-compliance`
 
@@ -22,7 +22,7 @@ These explored different approaches to filtering the certificates list before th
 
 ## Workflow pages
 
-Early versions of action flows (now implemented in mvp/):
+Early versions of action flows (now implemented in main/):
 
 | File | Purpose |
 |------|---------|

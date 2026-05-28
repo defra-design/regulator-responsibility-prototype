@@ -18,7 +18,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      {# Page heading with caption — matches mvp detail pattern #}
+      {# Page heading with caption — matches main detail pattern #}
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ year }}</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ cert.orgName }}</h1>
 
@@ -40,7 +40,7 @@
         {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">View on Companies House<span class="govuk-visually-hidden"> (opens in new tab)</span></a>
       {% endset %}
 
-      {# Status summary list — mirrors the mvp "Accepted" detail state #}
+      {# Status summary list — mirrors the main "Accepted" detail state #}
       {% set submittedText = entry.submissionDate + (" at " + mock.submissionTime if mock.submissionTime else "") %}
 
       {% set statusRows = [
@@ -75,7 +75,7 @@
 
       <hr class="govuk-section-break govuk-section-break--l">
 
-      {# Declaration — mirrors the mvp detail page #}
+      {# Declaration — mirrors the main detail page #}
       <div class="v3-declaration-box govuk-!-padding-4">
         <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
         {% if mock.isMet %}
