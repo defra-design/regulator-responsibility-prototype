@@ -1,0 +1,59 @@
+{% extends "layouts/main.html" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back to workspace", href: "/workspace" }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">New iteration</h1>
+      <p class="govuk-body">An iteration is a thin exploration based on <strong>main</strong>. Pick pages to start from — they're copied from main and keep their include-from-main lines, so the iteration begins in sync. Edit a page to create a change, then push it back from the review screen.</p>
+
+      {% if error and error.message %}
+        {{ govukErrorSummary({ titleText: "There is a problem", errorList: [ { text: error.message } ] }) }}
+      {% endif %}
+
+      <form method="post" action="/workspace/new">
+
+        {% set capItems = [] %}
+        {% for cap in capabilities %}
+          {% set capItems = (capItems.push({ value: cap.name, text: cap.name, checked: cap.name == prefillCapability }), capItems) %}
+        {% endfor %}
+        {% set capItems = (capItems.push({ value: "__new__", text: "New capability", conditional: { html:
+          '<div class="govuk-form-group"><label class="govuk-label" for="capability-new">New capability name</label><input class="govuk-input govuk-input--width-20" id="capability-new" name="capability-new" type="text" spellcheck="false"></div>'
+        } }), capItems) %}
+
+        {{ govukRadios({
+          name: "capability-existing",
+          fieldset: { legend: { text: "Capability", classes: "govuk-fieldset__legend--s" } },
+          hint: { text: "The theme this exploration belongs to." },
+          items: capItems
+        }) }}
+
+        {{ govukInput({
+          label: { text: "Iteration name", classes: "govuk-label--s" },
+          hint: { text: "Lowercase letters, numbers and hyphens. For example: sticky-actions" },
+          id: "iteration",
+          name: "iteration",
+          classes: "govuk-input--width-20",
+          spellcheck: false
+        }) }}
+
+        {% set pageItems = [] %}
+        {% for p in mainPages %}
+          {% set pageItems = (pageItems.push({ value: p, text: p, checked: p == "certificates.njk" }), pageItems) %}
+        {% endfor %}
+        {{ govukCheckboxes({
+          name: "pages",
+          fieldset: { legend: { text: "Pages to start from (copied from main)", classes: "govuk-fieldset__legend--s" } },
+          hint: { text: "Select the pages you want to explore. Leave all unticked to start empty." },
+          classes: "govuk-checkboxes--small",
+          items: pageItems
+        }) }}
+
+        {{ govukButton({ text: "Create iteration" }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

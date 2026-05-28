@@ -22,7 +22,14 @@
 
       {% for cap in capabilities %}
         <div class="govuk-!-margin-bottom-4" style="border:1px solid #b1b4b6; border-radius:6px; padding:16px 20px;">
-          <h2 class="govuk-heading-m govuk-!-margin-bottom-2">{{ cap.name }} {{ govukTag({ text: "Capability", classes: "govuk-tag--blue" }) }}</h2>
+          <div class="govuk-grid-row">
+            <div class="govuk-grid-column-two-thirds">
+              <h2 class="govuk-heading-m govuk-!-margin-bottom-2">{{ cap.name }} {{ govukTag({ text: "Capability", classes: "govuk-tag--blue" }) }}</h2>
+            </div>
+            <div class="govuk-grid-column-one-third govuk-!-text-align-right">
+              <a class="govuk-link govuk-link--no-visited-state" href="/workspace/new?capability={{ cap.name }}">+ New iteration</a>
+            </div>
+          </div>
           {% for it in cap.iterations %}
             <div class="govuk-!-margin-bottom-1" style="border:1px solid #d2d6da; border-radius:4px; padding:12px 14px; background:#fbfbfb;">
               <div class="govuk-grid-row">
@@ -39,7 +46,7 @@
                   </p>
                 </div>
                 <div class="govuk-grid-column-one-third govuk-!-text-align-right">
-                  <a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="/workspace/review/{{ cap.name }}">Review changes &rarr;</a>
+                  <a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="/workspace/review/{{ it.root }}">Review changes &rarr;</a>
                 </div>
               </div>
             </div>
@@ -47,9 +54,10 @@
         </div>
       {% endfor %}
 
-      {{ govukInsetText({ text: "Read-only preview. Push, pull, new and retire actions arrive in the next phase — for now this shows where each folder has drifted from main." }) }}
-
-      {{ govukButton({ text: "Back to prototype", classes: "govuk-button--secondary", href: "/" }) }}
+      <div class="govuk-!-margin-top-4">
+        {{ govukButton({ text: "New iteration", href: "/workspace/new" }) }}
+        {{ govukButton({ text: "Back to prototype", classes: "govuk-button--secondary govuk-!-margin-left-2", href: "/" }) }}
+      </div>
     </div>
   </div>
 {% endblock %}

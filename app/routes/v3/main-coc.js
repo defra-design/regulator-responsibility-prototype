@@ -10,6 +10,8 @@
 // Exports: registerMainCocRoutes
 // ============================================
 
+var fs = require('fs')
+var path = require('path')
 var certificatesData = require('../../data/certificates.json')
 var cocUtils = require('../../lib/coc-utils')
 var dateUtils = require('../../utils/date-utils')
@@ -904,6 +906,26 @@ function registerMainCocRoutes (router) {
     }
 
     res.render(version + '/certificates-of-compliance/main/certificates', data)
+  })
+
+  // ------------------------------------------
+  // Thin-iteration list pages — serve a scaffolded iteration's certificates
+  // page with main's list data so it renders fully. Guarded by a
+  // .iteration.json marker so it never shadows main/ or the flat feature
+  // folders (no marker → next(), letting their own routes / auto-serve win).
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/:capability/:iteration/:page', function (req, res, next) {
+    var cap = req.params.capability
+    var iter = req.params.iteration
+    var page = req.params.page
+    var iterDir = path.join(__dirname, '..', '..', 'views', 'v3', 'certificates-of-compliance', cap, iter)
+    if (!fs.existsSync(path.join(iterDir, '.iteration.json'))) return next()
+    if (!fs.existsSync(path.join(iterDir, page + '.njk'))) return next()
+    // Only list pages need main's data; other pages auto-serve via next().
+    if (page === 'certificates' || page.indexOf('certificates--') === 0) {
+      return res.render(version + '/certificates-of-compliance/' + cap + '/' + iter + '/' + page, getSimplifiedTabsData(req))
+    }
+    return next()
   })
 
   // Dated iteration snapshots are served as static .html files by

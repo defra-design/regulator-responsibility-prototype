@@ -54,21 +54,74 @@ function listNjk (root, rel = '', out = []) {
 
 // ---- Listing --------------------------------------------------------------
 
-// Each capability is a top-level folder under COC_DIR (except main). For now
-// every capability is treated as a single flat iteration = the folder itself
-// (pre-migration). Once a capability holds named iteration sub-folders, this
-// can be extended to detect them.
+// Each capability is a top-level folder under COC_DIR (except main). Its
+// iterations are: (a) named sub-folders carrying a `.iteration.json` marker
+// (thin iterations created via the scaffold), and (b) the capability folder
+// itself if it still holds top-level pages (the pre-migration flat folders
+// like allocation/). Each iteration carries a drift summary vs main.
 function listCapabilities () {
   let entries
   try { entries = fs.readdirSync(COC_DIR, { withFileTypes: true }) } catch (e) { return [] }
   const caps = []
   for (const e of entries) {
     if (!e.isDirectory() || NOT_CAPABILITY.has(e.name)) continue
-    const iteration = { name: e.name, capability: e.name, root: e.name, flat: true }
-    const summary = summarise(diffIteration(e.name))
-    caps.push({ name: e.name, iterations: [{ ...iteration, summary }] })
+    const capDir = path.join(COC_DIR, e.name)
+    const iterations = []
+
+    // (a) marker iteration sub-folders
+    let subs = []
+    try { subs = fs.readdirSync(capDir, { withFileTypes: true }) } catch (x) {}
+    for (const sub of subs) {
+      if (sub.isDirectory() && exists(path.join(capDir, sub.name, '.iteration.json'))) {
+        const root = e.name + '/' + sub.name
+        iterations.push({ name: sub.name, capability: e.name, root: root, flat: false, summary: summarise(diffIteration(e.name, root)) })
+      }
+    }
+
+    // (b) the flat folder itself, if it has top-level .njk pages
+    const hasTopPages = subs.some(function (f) { return f.isFile() && f.name.endsWith('.njk') })
+    if (hasTopPages) {
+      iterations.push({ name: '(folder root)', capability: e.name, root: e.name, flat: true, summary: summarise(diffIteration(e.name, e.name)) })
+    }
+
+    if (iterations.length) caps.push({ name: e.name, iterations: iterations })
   }
   return caps.sort((a, b) => a.name < b.name ? -1 : 1)
+}
+
+// List main's pages (excluding includes/) — used to seed a new iteration.
+function listMainPages () {
+  return listNjk(path.join(COC_DIR, MAIN))
+    .filter(function (f) { return f.indexOf('includes' + path.sep) !== 0 })
+    .sort()
+}
+
+// Create a new thin iteration folder under a capability, optionally seeding
+// it by copying chosen main pages (which keep their include-from-main lines,
+// so the iteration starts in sync with main). Writes a .iteration.json marker.
+function scaffoldIteration (capability, iteration, pages) {
+  const nameRe = /^[a-z0-9][a-z0-9-]*$/
+  if (!nameRe.test(capability)) throw new Error('Capability must be lowercase letters, numbers and hyphens.')
+  if (!nameRe.test(iteration)) throw new Error('Iteration must be lowercase letters, numbers and hyphens.')
+  if (capability === MAIN) throw new Error('Cannot use "main" as a capability.')
+  const root = path.join(COC_DIR, capability, iteration)
+  if (fs.existsSync(root)) throw new Error('That iteration already exists.')
+  fs.mkdirSync(root, { recursive: true })
+  fs.writeFileSync(
+    path.join(root, '.iteration.json'),
+    JSON.stringify({ capability: capability, iteration: iteration, created: new Date().toISOString().slice(0, 10) }, null, 2) + '\n'
+  )
+  const copied = []
+  ;(pages || []).forEach(function (rel) {
+    let src
+    try { src = resolveSafe(MAIN, rel) } catch (e) { return }
+    if (!exists(src)) return
+    const dst = path.join(root, rel)
+    fs.mkdirSync(path.dirname(dst), { recursive: true })
+    fs.copyFileSync(src, dst)
+    copied.push(rel)
+  })
+  return { capability: capability, iteration: iteration, root: capability + '/' + iteration, copied: copied }
 }
 
 function mainSummary () {
@@ -317,6 +370,8 @@ module.exports = {
   COC_DIR,
   MAIN,
   listCapabilities,
+  listMainPages,
+  scaffoldIteration,
   mainSummary,
   diffIteration,
   fileDiff,

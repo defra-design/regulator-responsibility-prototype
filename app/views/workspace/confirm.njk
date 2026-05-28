@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block beforeContent %}
-  {{ govukBackLink({ text: "Back to review", href: "/workspace/review/" + capability }) }}
+  {{ govukBackLink({ text: "Back to review", href: "/workspace/review/" + root }) }}
 {% endblock %}
 
 {% block content %}
@@ -43,6 +43,7 @@
 
       <form method="post" action="/workspace/apply">
         <input type="hidden" name="capability" value="{{ capability }}">
+        <input type="hidden" name="root" value="{{ root }}">
         <input type="hidden" name="direction" value="{{ direction }}">
         {% for tok in hunkTokens %}
           <input type="hidden" name="hunk" value="{{ tok }}">
@@ -57,7 +58,7 @@
           {% else %}
             {{ govukButton({ text: "Confirm and pull from main" }) }}
           {% endif %}
-          <a class="govuk-link" href="/workspace/review/{{ capability }}">Cancel</a>
+          <a class="govuk-link" href="/workspace/review/{{ root }}">Cancel</a>
         </div>
       </form>
     </div>

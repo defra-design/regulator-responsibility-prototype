@@ -27,10 +27,20 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
       <span class="govuk-caption-l">Review changes</span>
-      <h1 class="govuk-heading-l govuk-!-margin-bottom-2">{{ capability }}</h1>
+      <h1 class="govuk-heading-l govuk-!-margin-bottom-2">{{ root }}</h1>
 
       {% if applyResult %}
-        {% if applyResult.ok and applyResult.applied %}
+        {% if applyResult.created %}
+          {% set _createdHtml %}
+            <h3 class="govuk-notification-banner__heading">Iteration created: <code>{{ applyResult.root }}</code></h3>
+            {% if applyResult.copied | length %}
+              <p class="govuk-body">Seeded from main: {% for r in applyResult.copied %}<code>{{ r }}</code>{% if not loop.last %}, {% endif %}{% endfor %}. It starts in sync with main — edit a page to create a change, then push it back.</p>
+            {% else %}
+              <p class="govuk-body">Empty iteration. Pull pages from main, or add files, then they'll appear here.</p>
+            {% endif %}
+          {% endset %}
+          {{ govukNotificationBanner({ type: "success", html: _createdHtml }) }}
+        {% elif applyResult.ok and applyResult.applied %}
           {% set _bannerHtml %}
             <h3 class="govuk-notification-banner__heading">
               {{ applyResult.applied | length }} file{{ "s" if applyResult.applied | length != 1 }}
@@ -53,6 +63,7 @@
       {% set anyShown = false %}
       <form method="post" action="/workspace/apply">
         <input type="hidden" name="capability" value="{{ capability }}">
+        <input type="hidden" name="root" value="{{ root }}">
 
         {% for f in files %}
           {% if f.status != 'identical' %}
