@@ -57,6 +57,21 @@
         </form>
       {% endif %}
 
+      {% if (summary.differs + summary.new) > 1 %}
+        <div class="ws-controls">
+          <div class="govuk-form-group govuk-!-margin-bottom-0">
+            <label class="govuk-label govuk-label--s govuk-!-margin-bottom-1" for="ws-filter">Filter files</label>
+            <input class="govuk-input govuk-input--width-20" id="ws-filter" type="text" spellcheck="false" placeholder="filename…">
+          </div>
+          <div class="govuk-checkboxes govuk-checkboxes--small">
+            <div class="govuk-checkboxes__item">
+              <input class="govuk-checkboxes__input" id="ws-select-all" type="checkbox">
+              <label class="govuk-label govuk-checkboxes__label" for="ws-select-all">Select all visible changes</label>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+
       {% set anyShown = false %}
       <form method="post" action="/workspace/apply">
         <input type="hidden" name="ws" value="{{ ws.id }}">
@@ -66,7 +81,7 @@
           {% if f.status != 'identical' %}
             {% set anyShown = true %}
             {% if f.hash %}<input type="hidden" name="filehash" value="{{ f.rel }}::{{ f.hash }}">{% endif %}
-            <div class="ws-file" data-file="{{ loop.index }}">
+            <div class="ws-file" data-file="{{ loop.index }}" data-name="{{ f.rel }}">
               <div class="ws-file__hd">
                 <span class="ws-file__name">{{ f.rel }}</span>
                 {% if f.status == 'differs' %}
@@ -148,5 +163,27 @@
         file.querySelectorAll('input.ws-hunk').forEach(function (cb) { cb.checked = master.checked; });
       });
     });
+
+    var filter = document.getElementById('ws-filter');
+    if (filter) {
+      filter.addEventListener('input', function () {
+        var q = filter.value.trim().toLowerCase();
+        document.querySelectorAll('.ws-file').forEach(function (el) {
+          el.hidden = el.getAttribute('data-name').toLowerCase().indexOf(q) === -1;
+        });
+      });
+    }
+
+    var selectAll = document.getElementById('ws-select-all');
+    if (selectAll) {
+      selectAll.addEventListener('change', function () {
+        document.querySelectorAll('.ws-file').forEach(function (el) {
+          if (el.hidden) return;
+          el.querySelectorAll('input.ws-hunk, input[name="file"], [data-all-for]').forEach(function (cb) {
+            cb.checked = selectAll.checked;
+          });
+        });
+      });
+    }
   </script>
 {% endblock %}
