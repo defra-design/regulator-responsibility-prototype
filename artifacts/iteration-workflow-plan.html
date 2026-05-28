@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Iteration workflow — a Workspace GUI to push/pull changes, no CLI to memorise</title>
+  <meta name="description" content="GUI-first plan: a Workspace screen in the prototype shows main + iterations as cards with push/pull buttons and PR-style before/after review. CLI optional.">
+  <meta name="artifact-type" content="plan">
+  <meta name="artifact-date" content="2026-05-28">
+
+  <style>
+    :root {
+      --ink: #0b0c0c; --muted: #505a5f; --line: #d2d6da; --bg: #f5f6f7; --card: #ffffff;
+      --accent: #1d70b8; --accent-dark: #0f4b80; --good: #00703c; --warn: #b35900; --bad: #d4351c; --decision: #4c2c92;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 80px; }
+    header.masthead { background: var(--ink); color: #fff; padding: 28px 0 24px; border-bottom: 6px solid var(--accent); }
+    header.masthead .wrap { padding-bottom: 0; }
+    .eyebrow { font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: #b1b4b6; margin: 0 0 6px; }
+    header.masthead h1 { font-size: 31px; line-height: 1.15; margin: 0 0 14px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; color: #b1b4b6; }
+    .tag { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; background: var(--accent); color: #fff; }
+    main { margin-top: 32px; }
+    section.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 24px 28px; margin-bottom: 20px; }
+    h2 { font-size: 24px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+    h2 .n { color: var(--muted); font-weight: 400; margin-right: 8px; }
+    h3 { font-size: 19px; margin: 24px 0 8px; }
+    p, li { font-size: 17px; }
+    a { color: var(--accent); }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 4px; font-size: 16px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f3f2f1; font-weight: 700; }
+    tbody tr:last-child td { border-bottom: 0; }
+    code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14.5px; background: #f3f2f1; padding: 1px 5px; border-radius: 3px; }
+    pre { background: var(--ink); color: #f3f2f1; padding: 16px 18px; border-radius: 6px; overflow: auto; font-size: 13.5px; line-height: 1.45; }
+    pre code { background: none; color: inherit; padding: 0; }
+    .callout { border-left: 5px solid var(--accent); background: #f0f6fb; padding: 14px 18px; margin: 16px 0; border-radius: 0 4px 4px 0; }
+    .callout--decision { border-left-color: var(--decision); background: #f3effa; }
+    .callout--warn { border-left-color: var(--warn); background: #fdf3e8; }
+    .callout--good { border-left-color: var(--good); background: #e9f4ee; }
+    .callout--bad { border-left-color: var(--bad); background: #fbeceb; }
+    .callout p:first-child { margin-top: 0; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout .label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+    .pill { display:inline-block; font-size:13px; font-weight:700; padding:1px 8px; border-radius:3px; }
+    .pill--main { background:#cce2d8; color:var(--good); }
+    .pill--branch { background:#d3e1f0; color:var(--accent-dark); }
+    .pill--ahead { background:#cce2d8; color:var(--good); }
+    .pill--behind { background:#fcd7b3; color:var(--warn); }
+    .pill--new { background:#e2dcf2; color:var(--decision); }
+    .phase { display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:#fff; background:var(--decision); padding:2px 9px; border-radius:3px; margin-right:8px; }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 24px; }
+    .btn { font: inherit; font-size: 15px; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 8px 14px; border-radius: 4px; text-decoration: none; }
+    .btn:hover { background: #f3f2f1; }
+
+    /* ---- Mockup styling (a fake screenshot of the GUI we'd build) ---- */
+    .mock { border:2px solid var(--ink); border-radius:8px; overflow:hidden; margin:18px 0; box-shadow:0 6px 20px rgba(0,0,0,.08); }
+    .mock__bar { background:#e8eaec; padding:8px 12px; font-size:13px; color:var(--muted); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px; }
+    .mock__dot { width:11px; height:11px; border-radius:50%; background:#c0c4c8; display:inline-block; }
+    .mock__url { background:#fff; border:1px solid var(--line); border-radius:4px; padding:2px 10px; font-family:ui-monospace,monospace; font-size:12px; color:var(--muted); flex:1; }
+    .mock__body { background:#fff; padding:22px; }
+    .mock h3.mock-title { margin:0 0 4px; font-size:22px; }
+    .mock .sub { color:var(--muted); font-size:14px; margin:0 0 18px; }
+
+    .repo-card { border:1px solid var(--line); border-radius:8px; padding:16px 18px; margin-bottom:14px; }
+    .repo-card--main { border-color:var(--good); border-left:5px solid var(--good); background:#f6fbf8; }
+    .repo-card__head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .repo-card__title { font-size:18px; font-weight:700; margin:0; }
+    .repo-card__meta { font-size:13px; color:var(--muted); margin:2px 0 0; }
+    .iter { border:1px solid var(--line); border-radius:6px; padding:12px 14px; margin-top:12px; background:#fbfbfb; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .iter__left { display:flex; flex-direction:column; gap:4px; }
+    .iter__name { font-weight:700; font-size:16px; }
+    .iter__status { font-size:13px; color:var(--muted); display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .iter__actions { display:flex; gap:6px; flex-wrap:wrap; }
+    .b { font-size:13px; font-weight:600; padding:6px 11px; border-radius:4px; border:1px solid var(--line); background:#fff; cursor:default; }
+    .b--review { border-color:var(--accent); color:var(--accent); }
+    .b--promote { background:var(--good); color:#fff; border-color:var(--good); }
+    .b--refresh { background:#fff; color:var(--warn); border-color:var(--warn); }
+    .b--retire { color:var(--muted); }
+    .b--new { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+    .diff { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); border-radius:6px; overflow:hidden; font-family:ui-monospace,monospace; font-size:12.5px; margin:8px 0 4px; }
+    .diff__col { padding:0; }
+    .diff__hd { background:#f3f2f1; padding:6px 10px; font-weight:700; font-size:12px; border-bottom:1px solid var(--line); }
+    .diff__hd--l { border-right:1px solid var(--line); }
+    .diff__col--l { border-right:1px solid var(--line); }
+    .ln { padding:1px 10px; white-space:pre-wrap; }
+    .ln--del { background:#fbe9e7; }
+    .ln--add { background:#e7f4ec; }
+    .ln--ctx { color:#505a5f; }
+    .filehd { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:18px 0 4px; flex-wrap:wrap; }
+    .filehd__name { font-family:ui-monospace,monospace; font-size:14px; font-weight:700; }
+    .chk { font-size:13px; color:var(--muted); }
+
+    @media (max-width:640px){ .diff{ grid-template-columns:1fr; } }
+    @media print { body { background: #fff; } .toolbar, header.masthead { display: none; } section.card { border: 0; padding: 0; } }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">Working artifact · Plan (revised — GUI-first)</p>
+      <h1>Push and pull changes from the prototype's own UI — no CLI to memorise</h1>
+      <div class="meta">
+        <span class="tag">Plan</span>
+        <span>2026-05-28</span>
+        <span>·</span>
+        <span>Status: proposed — awaiting your approval</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main>
+      <div class="toolbar">
+        <a class="btn" href="/artifacts">&larr; All artifacts</a>
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+
+      <section class="card">
+        <h2>What changed in this revision</h2>
+        <p>The earlier draft leaned on CLI commands (<code>npm run iteration:promote</code> …). Fair objection: commands you use occasionally get forgotten, and a workflow that needs you to remember to type things won't survive a busy week. So the controls move into <strong>a Workspace screen inside the prototype</strong> — you see your folders as cards and click <strong>Push</strong> / <strong>Pull</strong> / <strong>Review</strong>. The file operations still happen; they're just behind buttons, not keystrokes.</p>
+        <div class="callout callout--good">
+          <span class="label">The principle is unchanged — only the interface</span>
+          <p><code>main</code> is still the source of truth; iterations still hold only their deltas and include the rest from main; promotion is still a reviewed, bidirectional, PR-style merge. We're swapping the steering wheel from a command line to buttons.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Mockup — the Workspace screen</h2>
+        <p>Reached from a card on the homepage ("Manage workspace"). It lists <code>main</code> and every capability with its iterations, each showing how far ahead/behind main it is, with the actions inline:</p>
+
+        <div class="mock">
+          <div class="mock__bar"><span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__url">localhost:3000/workspace</span></div>
+          <div class="mock__body">
+            <h3 class="mock-title">Workspace</h3>
+            <p class="sub">Certificates of compliance · v3 — manage the source of truth and its explorations</p>
+
+            <div class="repo-card repo-card--main">
+              <div class="repo-card__head">
+                <div>
+                  <p class="repo-card__title">main <span class="pill pill--main">Source of truth</span></p>
+                  <p class="repo-card__meta">23 pages · the current deliverable</p>
+                </div>
+                <a class="b b--review" href="#">View live &rarr;</a>
+              </div>
+            </div>
+
+            <div class="repo-card">
+              <div class="repo-card__head">
+                <div>
+                  <p class="repo-card__title">allocation <span class="pill pill--branch">Capability</span></p>
+                  <p class="repo-card__meta">1 iteration</p>
+                </div>
+                <span class="b b--new">+ New iteration</span>
+              </div>
+
+              <div class="iter">
+                <div class="iter__left">
+                  <span class="iter__name">case-assignment</span>
+                  <span class="iter__status">
+                    <span class="pill pill--ahead">3 ahead</span>
+                    <span class="pill pill--behind">2 behind</span>
+                    new: 2 files
+                  </span>
+                </div>
+                <div class="iter__actions">
+                  <span class="b b--review">Review changes</span>
+                  <span class="b b--promote">Push to main &#9650;</span>
+                  <span class="b b--refresh">Pull from main &#9660;</span>
+                  <span class="b b--retire">Retire</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="repo-card">
+              <div class="repo-card__head">
+                <div>
+                  <p class="repo-card__title">notifications <span class="pill pill--branch">Capability</span></p>
+                  <p class="repo-card__meta">1 iteration</p>
+                </div>
+                <span class="b b--new">+ New iteration</span>
+              </div>
+              <div class="iter">
+                <div class="iter__left">
+                  <span class="iter__name">bulk-email</span>
+                  <span class="iter__status"><span class="pill pill--main">In sync with main</span> new: 3 files</span>
+                </div>
+                <div class="iter__actions">
+                  <span class="b b--review">Review changes</span>
+                  <span class="b b--promote">Push to main &#9650;</span>
+                  <span class="b b--refresh">Pull from main &#9660;</span>
+                  <span class="b b--retire">Retire</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:15px;color:var(--muted)">"Ahead" = files this iteration changed that main doesn't have yet (ready to push). "Behind" = files main changed since you branched (a pull is available). "New" = files that only exist in the iteration.</p>
+      </section>
+
+      <section class="card">
+        <h2>Mockup — the Review screen (the safety step)</h2>
+        <p>Clicking <strong>Review changes</strong> opens a pull-request view: every diverging file, before/after side by side, with a tick to include it and a direction. Nothing is written until you press the button at the bottom — so a stray click can never overwrite your work.</p>
+
+        <div class="mock">
+          <div class="mock__bar"><span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__url">localhost:3000/workspace/review/allocation/case-assignment</span></div>
+          <div class="mock__body">
+            <h3 class="mock-title">Review: allocation / case-assignment</h3>
+            <p class="sub">5 files differ from main — 3 ahead, 2 behind, 2 new. Tick what to apply, then choose a direction.</p>
+
+            <div class="filehd">
+              <span class="filehd__name">certificate-details.njk <span class="pill pill--behind">behind main</span></span>
+              <span class="chk">☑ include · main changed this since you branched</span>
+            </div>
+            <div class="diff">
+              <div class="diff__col diff__col--l">
+                <div class="diff__hd diff__hd--l">main (newer)</div>
+                <div class="ln ln--ctx">{% block content %}</div>
+                <div class="ln ln--add">  {{ govukTag({ text: "2026", classes: "blue" }) }}</div>
+                <div class="ln ln--ctx">  {% include ".../detail-materials.njk" %}</div>
+              </div>
+              <div class="diff__col">
+                <div class="diff__hd">case-assignment (yours)</div>
+                <div class="ln ln--ctx">{% block content %}</div>
+                <div class="ln ln--del">  {{ govukTag({ text: "Year", classes: "blue" }) }}</div>
+                <div class="ln ln--ctx">  {% include ".../detail-materials.njk" %}</div>
+              </div>
+            </div>
+
+            <div class="filehd">
+              <span class="filehd__name">case-notes.njk <span class="pill pill--new">new in iteration</span></span>
+              <span class="chk">☑ include · would be added to main on push</span>
+            </div>
+            <div class="diff">
+              <div class="diff__col diff__col--l">
+                <div class="diff__hd diff__hd--l">main</div>
+                <div class="ln ln--ctx" style="color:#959aa0">(file does not exist)</div>
+              </div>
+              <div class="diff__col">
+                <div class="diff__hd">case-assignment (yours)</div>
+                <div class="ln ln--add">{% set notes = case.notes %}</div>
+                <div class="ln ln--add">&lt;h2&gt;Case notes&lt;/h2&gt;</div>
+              </div>
+            </div>
+
+            <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+              <span class="b b--promote">Push 3 ticked &rarr; main</span>
+              <span class="b b--refresh">Pull 2 ticked &larr; main</span>
+              <span class="b" style="color:var(--muted)">Cancel</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>How it works under the hood</h2>
+        <p>Three thin layers — and crucially, the logic lives in one place so a future CLI (if ever wanted) and the GUI share it:</p>
+        <table>
+          <thead><tr><th>Layer</th><th>Responsibility</th></tr></thead>
+          <tbody>
+            <tr><td><code>app/lib/iterations.js</code></td><td>Pure logic, no HTML: list capabilities/iterations, diff an iteration vs main (per-file status + line diff), push files to main, pull files from main, scaffold a new iteration, retire one. The single source of behaviour.</td></tr>
+            <tr><td><code>app/routes/workspace.js</code></td><td>GET <code>/workspace</code> (dashboard), GET <code>/workspace/review/:cap/:iter</code> (review), POST <code>/workspace/apply</code> (push/pull ticked files), POST <code>/workspace/new</code>, POST <code>/workspace/retire</code>. Routes call the lib, render views, redirect with a success banner — no HTML built in routes (house rule).</td></tr>
+            <tr><td><code>app/views/workspace/*.njk</code></td><td>GOV.UK-styled <code>dashboard.njk</code> and <code>review.njk</code>. The diff is rendered by Nunjucks from data the lib returns.</td></tr>
+          </tbody>
+        </table>
+        <div class="callout callout--warn">
+          <span class="label">Safety</span>
+          <p>This screen mutates files, so: (1) every write goes through the Review step — buttons on the dashboard that would change files actually open Review first; (2) the routes only mount on the local dev server, never in a hosted build; (3) push/pull operate only on the files you tick; (4) Retire takes a snapshot before deleting. Each apply is one small git-friendly change you can undo.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>The model behind it (unchanged from the agreed plan)</h2>
+        <ul>
+          <li><strong><code>main</code> is the single source of truth</strong> — the <code>mvp/</code> folder is renamed to <code>main/</code> (Phase 0). Self-contained, the definition of "correct". Works the same before and after MVP release — only the meaning of "main" changes.</li>
+          <li><strong>Iterations hold only deltas</strong> — unchanged pages are <code>{% include ".../main/includes/..." %}</code>, so shared parts have exactly one copy and cannot drift.</li>
+          <li><strong>Only overrides can diverge</strong> — and those are exactly what the Workspace "ahead/behind" status and the Review screen watch.</li>
+          <li><strong>Capability &rarr; iteration folders</strong>; versions (v3/v4) stay reserved for fundamental shifts.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="phase">Phase 0</span> Rename <code>mvp/</code> &rarr; <code>main/</code> (still first)</h2>
+        <p>Foundational and unchanged. Wide but mechanical: the folder (+ its 23 pages, includes, 8 snapshot bundles), <strong>31</strong> templates referencing <code>mvp</code> paths, <strong>6</strong> route files, the <code>mvp-coc.js</code> route file, the snapshot manifest, ~14 doc lines. Recommendation: <strong>leave the shared <code>mvp-coc-*</code> session keys as-is</strong> (internal, risky to rename, no user value). I'll present the whole rename as a Review screen / artifact first so you see every touched file before it's applied.</p>
+      </section>
+
+      <section class="card">
+        <h2>Proposed rollout order</h2>
+        <ol>
+          <li><strong>Phase 0</strong> — rename <code>mvp/</code> &rarr; <code>main/</code>, shown as a review before applying.</li>
+          <li><strong>Build the Workspace read-only first</strong> — <code>lib/iterations.js</code> + the dashboard + the Review screen, with <em>no</em> apply buttons yet. Point it at today's <code>allocation/</code> so you can <em>see</em> every drifted file in the GUI before we move anything. Lowest risk, proves the centrepiece.</li>
+          <li><strong>Allocation pilot</strong> — migrate allocation into the <code>capability/iteration</code> + include-from-main model.</li>
+          <li><strong>Enable the apply actions</strong> (push / pull / new / retire) once you've seen the read-only review behave.</li>
+          <li><strong>Roll out</strong> to dashboard, notifications, etc.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>Decisions for you</h2>
+        <div class="callout callout--warn">
+          <span class="label">1. Where the entry point lives</span>
+          <p>A dedicated <code>/workspace</code> screen linked from a homepage card (keeps dev-tooling out of the stakeholder-facing index) — my recommendation — or controls embedded directly into the existing homepage version/milestone cards as you first suggested?</p>
+        </div>
+        <div class="callout callout--warn">
+          <span class="label">2. Push granularity</span>
+          <p>Tick individual files (shown in the mockup) or push/pull the whole iteration at once? File-level is safer and matches the PR feel; whole-iteration is fewer clicks.</p>
+        </div>
+        <div class="callout callout--warn">
+          <span class="label">3. Session keys during Phase 0</span>
+          <p>Leave the shared <code>mvp-coc-*</code> keys (recommended) or rename to <code>main-coc-*</code> in the same pass?</p>
+        </div>
+        <div class="callout callout--decision">
+          <span class="label">Decision needed</span>
+          <p>Confirm the GUI-first direction, answer the three decisions, and confirm we start with Phase 0 then the read-only Workspace against today's <code>allocation/</code>.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Plan artifact (revised, GUI-first) for the Regulator Responsibility Prototype · proposed, not yet implemented · see <a href="/artifacts">all artifacts</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
