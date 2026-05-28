@@ -12,8 +12,18 @@
     <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Workspace</h1>
       <p class="govuk-body-l">Each area keeps a live version (the source of truth) and its explorations as lightweight iterations.</p>
-      <p class="govuk-body-s ws-muted">Changes ignore formatting and comments — counts reflect real content changes only.</p>
+      <p class="govuk-body-s ws-muted">Changes ignore formatting and comments — counts reflect real content changes only. Iterations with changes are listed first.</p>
 
+      {% if inSyncCount %}
+        <div class="govuk-checkboxes govuk-checkboxes--small govuk-!-margin-bottom-4" data-module="ws-insync-toggle">
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="ws-show-insync" type="checkbox">
+            <label class="govuk-label govuk-checkboxes__label" for="ws-show-insync">Show {{ inSyncCount }} in-sync iteration{{ "s" if inSyncCount != 1 }}</label>
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="ws-board" id="ws-board">
       {% for ws in workspaces %}
         <h2 class="govuk-heading-l govuk-!-margin-top-6 govuk-!-margin-bottom-2">{{ ws.label }}</h2>
 
@@ -35,7 +45,7 @@
               </div>
             </div>
             {% for it in cap.iterations %}
-              <div class="ws-iter">
+              <div class="ws-iter{% if not it.hasChanges %} ws-iter--in-sync{% endif %}">
                 <div class="govuk-grid-row">
                   <div class="govuk-grid-column-two-thirds">
                     <p class="govuk-body govuk-!-margin-bottom-1">
@@ -64,10 +74,21 @@
 
         {{ govukButton({ text: "New iteration in " + ws.label, classes: "govuk-button--secondary", href: "/workspace/new?ws=" + ws.id }) }}
       {% endfor %}
+      </div>
 
       <div class="govuk-!-margin-top-4">
         {{ govukButton({ text: "Back to prototype", classes: "govuk-button--secondary", href: "/" }) }}
       </div>
     </div>
   </div>
+
+  <script>
+    var insync = document.getElementById('ws-show-insync');
+    if (insync) {
+      var board = document.getElementById('ws-board');
+      insync.addEventListener('change', function () {
+        board.classList.toggle('ws-board--show-insync', insync.checked);
+      });
+    }
+  </script>
 {% endblock %}

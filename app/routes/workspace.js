@@ -48,16 +48,27 @@ function notFound (res, message) {
 }
 
 // Dashboard — every workspace, its source summary, capabilities + iterations.
+// Iterations are flagged by readiness (has changes vs in sync) and sorted
+// changed-first so the dashboard can group/hide the in-sync ones.
 router.get('/workspace', devOnly, function (req, res) {
+  let inSyncCount = 0
   const workspaces = iterations.listWorkspaces().map(function (ws) {
+    const capabilities = iterations.listCapabilities(ws).map(function (cap) {
+      const its = cap.iterations.map(function (it) {
+        const hasChanges = (it.summary.differs + it.summary.new) > 0
+        if (!hasChanges) inSyncCount++
+        return Object.assign({}, it, { hasChanges: hasChanges })
+      }).sort(function (a, b) { return (b.hasChanges ? 1 : 0) - (a.hasChanges ? 1 : 0) })
+      return Object.assign({}, cap, { iterations: its })
+    })
     return {
       id: ws.id,
       label: ws.label,
       source: iterations.sourceSummary(ws),
-      capabilities: iterations.listCapabilities(ws)
+      capabilities: capabilities
     }
   })
-  res.render('workspace/dashboard', { workspaces: workspaces })
+  res.render('workspace/dashboard', { workspaces: workspaces, inSyncCount: inSyncCount })
 })
 
 // New iteration — form.
