@@ -97,7 +97,7 @@
                         <div class="govuk-checkboxes govuk-checkboxes--small">
                           <div class="govuk-checkboxes__item">
                             <input class="govuk-checkboxes__input ws-hunk" type="checkbox" name="hunk" value="{{ f.rel }}::{{ seg.index }}" id="h-{{ loop.index }}-{{ seg.index }}">
-                            <label class="govuk-label govuk-checkboxes__label" for="h-{{ loop.index }}-{{ seg.index }}">Change {{ seg.index + 1 }} — {{ seg.removed }} removed, {{ seg.added }} added</label>
+                            <label class="govuk-label govuk-checkboxes__label" for="h-{{ loop.index }}-{{ seg.index }}">Change {{ seg.index + 1 }}{% if seg.summary %}: {{ seg.summary }}{% endif %} <span class="ws-mtime">({{ seg.removed }} removed, {{ seg.added }} added)</span></label>
                           </div>
                         </div>
                       </div>

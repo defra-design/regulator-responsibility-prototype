@@ -225,9 +225,39 @@ function fileSegments (ws, root, rel) {
       mainLines: seg.mainLines,
       iterLines: seg.iterLines,
       removed: seg.mainLines.length,
-      added: seg.iterLines.length
+      added: seg.iterLines.length,
+      summary: summariseHunk(seg.mainLines, seg.iterLines)
     }
   })
+}
+
+// A short, human label for what a hunk touches, so "Change 1/2/3" carries
+// meaning. Pattern-matches the changed lines (both sides) for common GOV.UK /
+// Nunjucks constructs; falls back to a snippet of the changed text content.
+function summariseHunk (mainLines, iterLines) {
+  const all = mainLines.concat(iterLines).map(function (l) { return l.trim() }).filter(Boolean)
+  if (!all.length) return null
+  const joined = all.join(' ')
+  if (/<h[1-6][\s>]|govuk-heading|isPageHeading|fieldset__legend|govuk-label--[lm]/.test(joined)) return 'heading'
+  if (/govukButton|<button|type=["']submit|govuk-button\b/.test(joined)) return 'button'
+  if (/href=|https?:\/\/|res\.redirect|url\(/.test(joined)) return 'link or URL'
+  if (/govukTag|govuk-tag/.test(joined)) return 'tag'
+  if (/govukTable|<t[hdr][\s>]|govuk-table/.test(joined)) return 'table'
+  if (/govukSummaryList|summary-list/.test(joined)) return 'summary list'
+  if (/<li[\s>]|govuk-list|<[uo]l[\s>]/.test(joined)) return 'list'
+  if (/govuk-hint|"hint"|'hint'/.test(joined)) return 'hint text'
+  if (/\{%\s*(if|for|set|else|elif|endif|endfor|include|extends|block)/.test(joined)) return 'template logic'
+  if (/\bclass=/.test(joined)) return 'styling'
+  const text = joined
+    .replace(/\{[{%][\s\S]*?[%}]\}/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (text) {
+    const snippet = text.length > 40 ? text.slice(0, 40).replace(/\s\S*$/, '') + '…' : text
+    return 'text: “' + snippet + '”'
+  }
+  return null
 }
 
 function srcText (ws, rel) { const p = path.join(sourceDir(ws), rel); return exists(p) ? fs.readFileSync(p, 'utf8') : '' }
