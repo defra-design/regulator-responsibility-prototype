@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Workspace improvement plan — clearer, safer push/pull of the right changes</title>
+  <meta name="description" content="Synthesis of a 4-agent review of the Workspace GUI, with a prioritised plan focused on directional clarity, confidence before writing, and correctness guards.">
+  <meta name="artifact-type" content="plan">
+  <meta name="artifact-date" content="2026-05-28">
+
+  <style>
+    :root { --ink:#0b0c0c; --muted:#505a5f; --line:#d2d6da; --bg:#f5f6f7; --card:#fff; --accent:#1d70b8; --accent-dark:#0f4b80; --good:#00703c; --warn:#b35900; --bad:#d4351c; --decision:#4c2c92; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+    .wrap { max-width:960px; margin:0 auto; padding:0 20px 80px; }
+    header.masthead { background:var(--ink); color:#fff; padding:28px 0 24px; border-bottom:6px solid var(--accent); }
+    header.masthead .wrap { padding-bottom:0; }
+    .eyebrow { font-size:14px; letter-spacing:.04em; text-transform:uppercase; color:#b1b4b6; margin:0 0 6px; }
+    header.masthead h1 { font-size:30px; line-height:1.15; margin:0 0 14px; }
+    .meta { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; font-size:14px; color:#b1b4b6; }
+    .tag { display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; padding:2px 8px; border-radius:3px; background:var(--accent); color:#fff; }
+    main { margin-top:32px; }
+    section.card { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:24px 28px; margin-bottom:20px; }
+    h2 { font-size:23px; margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid var(--line); }
+    h3 { font-size:18px; margin:22px 0 6px; }
+    p,li { font-size:17px; }
+    a { color:var(--accent); }
+    ul,ol { padding-left:22px; }
+    li { margin-bottom:6px; }
+    table { width:100%; border-collapse:collapse; margin:12px 0 4px; font-size:15.5px; }
+    th,td { text-align:left; padding:9px 11px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { background:#f3f2f1; font-weight:700; }
+    tbody tr:last-child td { border-bottom:0; }
+    code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:14px; background:#f3f2f1; padding:1px 5px; border-radius:3px; }
+    .callout { border-left:5px solid var(--accent); background:#f0f6fb; padding:14px 18px; margin:16px 0; border-radius:0 4px 4px 0; }
+    .callout--decision { border-left-color:var(--decision); background:#f3effa; }
+    .callout--warn { border-left-color:var(--warn); background:#fdf3e8; }
+    .callout--good { border-left-color:var(--good); background:#e9f4ee; }
+    .callout--bad { border-left-color:var(--bad); background:#fbeceb; }
+    .callout p:first-child { margin-top:0; } .callout p:last-child { margin-bottom:0; }
+    .callout .label { display:block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px; }
+    .phase { display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:#fff; background:var(--decision); padding:2px 9px; border-radius:3px; margin-right:8px; }
+    .pri { font-size:12px; font-weight:700; padding:1px 7px; border-radius:3px; white-space:nowrap; }
+    .pri--must { background:#f6d7d2; color:var(--bad); }
+    .pri--should { background:#fcd7b3; color:var(--warn); }
+    .pri--could { background:#e2dcf2; color:var(--decision); }
+    .src { font-size:12px; color:var(--muted); }
+    footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
+    .toolbar { display:flex; gap:10px; margin-bottom:24px; }
+    .btn { font:inherit; font-size:15px; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--ink); padding:8px 14px; border-radius:4px; text-decoration:none; }
+    .btn:hover { background:#f3f2f1; }
+    @media print { body{background:#fff;} .toolbar,header.masthead{display:none;} section.card{border:0;padding:0;} }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">Working artifact · Plan</p>
+      <h1>Workspace: clearer, safer push/pull of the right changes</h1>
+      <div class="meta">
+        <span class="tag">Plan</span>
+        <span>2026-05-28</span>
+        <span>·</span>
+        <span>Synthesised from a 5-agent review (front-end, content, product, architecture, design)</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main>
+      <div class="toolbar">
+        <a class="btn" href="/artifacts">&larr; All artifacts</a>
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+
+      <section class="card">
+        <h2>Headline: the engine is accurate — the gap is the human side</h2>
+        <p>Your goal is to "push and pull the <em>right</em> changes." The architecture review raised two "critical corruption" risks; I tested both against the real code and <strong>they don't reproduce</strong>:</p>
+        <div class="callout callout--good">
+          <span class="label">Verified by byte-for-byte test</span>
+          <ul style="margin:0;">
+            <li>A no-op push and a no-op pull reproduce the files <strong>byte-identical</strong> — trailing newline included.</li>
+            <li>Applying one change block alters <strong>only</strong> that block; everything else is preserved exactly, with the target file keeping its own formatting on untouched lines.</li>
+            <li>Edge cases (newline mismatch, empty files, newline-only differences) behave correctly — newline-only diffs are classed "in sync" and never touched.</li>
+          </ul>
+        </div>
+        <p>So the mechanics already write the right bytes. What's missing is everything that lets <em>you</em> confidently choose the right change and direction: the tool doesn't show which side is newer, which way is "safe", or what you're about to write — and the wording is ambiguous. That's where all four reviews converged. The plan below is ordered by that.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="phase">Phase 1</span> Directional clarity &amp; safety <span class="src">— the unanimous #1 theme</span></h2>
+        <p>Every reviewer independently flagged that it's too easy to lose track of which way data flows. Fixes:</p>
+        <table>
+          <thead><tr><th>Change</th><th>Why</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><strong>Rename the actions in plain, active language.</strong> "Pull ← main" → <strong>"Update this iteration from main"</strong>; "Push → main" → <strong>"Send my change to main"</strong>. Banners/confirm in active voice: "Your change was copied to main" / "main's version was copied here".</td><td>"Pull" on an iteration screen reads as "pull my work out". Active voice names who does what to which folder.</td><td class="src">content, product</td></tr>
+            <tr><td><strong>Replace "source of truth" with "main version"</strong> everywhere user-facing; keep "main" as the one consistent name for the trusted copy.</td><td>Undefined jargon; "main version (what's live)" is self-explanatory.</td><td class="src">content</td></tr>
+            <tr><td><strong>Show direction on the dashboard.</strong> Per iteration: "→ 3 to send to main", "← 1 to update from main", or "in sync". Sort/group by what needs action.</td><td>Right now counts ("3 changed") don't say which way they flow or what to do next.</td><td class="src">product</td></tr>
+            <tr><td><strong>Show which side is newer</strong> on the review columns (file mtime), and make "main" unmistakably labelled as the trusted copy.</td><td>Prevents sending stale work into main, or overwriting newer iteration work.</td><td class="src">product</td></tr>
+            <tr><td><strong>Keep the action buttons in view</strong> — sticky/repeated bar at top and bottom of the file list; distinct styling (send = warning colour, update = secondary).</td><td>Buttons currently sit below all files; you select, scroll, and forget which direction you meant.</td><td class="src">front-end, product</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2><span class="phase">Phase 2</span> Confidence before writing</h2>
+        <table>
+          <thead><tr><th>Change</th><th>Why</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><span class="pri pri--must">must</span> <strong>Stale-state guard.</strong> On the review screen, hash each file's two sides; on apply, re-check and <strong>abort with "this file changed since you reviewed it — reload"</strong> if it differs.</td><td>The only genuine correctness gap: hunk indices are recomputed at apply time. If a file changed between viewing and confirming, the wrong block could be written. Low-probability for one user, but it writes to main, so guard it.</td><td class="src">architecture</td></tr>
+            <tr><td><span class="pri pri--should">should</span> <strong>Preview the actual lines on the confirm screen</strong>, not just "3 changes". Show the selected diff blocks so the last click is "safe to make".</td><td>You currently confirm against counts; you can't see what you're about to write to main.</td><td class="src">product</td></tr>
+            <tr><td><span class="pri pri--should">should</span> <strong>Auto-commit after each apply</strong> (e.g. "workspace: sent 2 changes from allocation/v2 to main") and surface an <strong>Undo</strong> affordance.</td><td>Makes every write reversible from the UI, not just <code>git restore</code> — removes fear of using it.</td><td class="src">product</td></tr>
+            <tr><td><span class="pri pri--should">should</span> <strong>Wrap <code>applyHunks</code> in try/catch</strong> (parity with <code>applyFiles</code>) so one failing file can't 500 the route after partial writes.</td><td>Minor robustness; avoids a half-applied multi-file action throwing.</td><td class="src">architecture</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2><span class="phase">Phase 3</span> Accessibility &amp; robustness</h2>
+        <table>
+          <thead><tr><th>Change</th><th>Why</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><span class="pri pri--must">must</span> <strong>Don't rely on colour alone</strong> for removed/added lines — add <code>−</code>/<code>+</code> glyphs (with visually-hidden "removed"/"added" text).</td><td>Red/green is invisible to colour-blind users and in print/high-contrast. WCAG 1.4.1.</td><td class="src">front-end</td></tr>
+            <tr><td><span class="pri pri--should">should</span> <strong>Use the GOV.UK checkbox component</strong> for the change/file tick boxes so they get proper focus rings; add an <code>aria-describedby</code> summary to each "Change N" (e.g. "1 line removed, 1 added").</td><td>Bare <code>&lt;input&gt;</code> has no visible focus; "Change 1" alone is meaningless to a screen reader.</td><td class="src">front-end</td></tr>
+            <tr><td><span class="pri pri--should">should</span> <strong>Sticky diff column headers</strong>, and a <strong>single-column stacked layout on mobile</strong> (main above iteration).</td><td>Headers scroll away inside long hunks; the 2-column grid is illegible on a phone.</td><td class="src">front-end</td></tr>
+            <tr><td><span class="pri pri--should">should</span> <strong>Move <code>.slice()</code> out of the template</strong> — pre-compute the collapsed context (lead/tail lines + hidden count) in the route.</td><td>Calling <code>.slice()</code> in Nunjucks is fragile and breaks if the array ever passes through <code>{% set %}</code>.</td><td class="src">front-end</td></tr>
+            <tr><td><span class="pri pri--could">could</span> Move the inline <code>&lt;style&gt;</code> to <code>app/assets/sass/_workspace.scss</code>; replace dashboard inline <code>style=</code> with GOV.UK utilities.</td><td>Caching + maintainability for a tool that's now sizeable.</td><td class="src">front-end</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2><span class="phase">Phase 4</span> Efficiency <span class="src">— nice-to-have</span></h2>
+        <ul>
+          <li><span class="pri pri--could">could</span> <strong>"Update everything from main"</strong> one-click on an iteration, for the common "main moved on, bring me up to date" job.</li>
+          <li><span class="pri pri--could">could</span> <strong>Bulk select + filename filter</strong> on the review screen for large iterations.</li>
+          <li><span class="pri pri--could">could</span> <strong>Per-change descriptions</strong> — let the user annotate a change, or auto-summarise ("heading text", "URL"), so "Change 1/2/3" carries meaning.</li>
+          <li><span class="pri pri--could">could</span> <strong>Group the dashboard by readiness</strong> (to send / to update / in sync), hide in-sync by default.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="phase">Phase 5</span> Visual &amp; interaction polish <span class="src">— design review</span></h2>
+        <p>The tool is functional but reads as a rough prototype in places. These raise the visual quality while staying within the GOV.UK Frontend look. (Accessibility-driven items — focus rings, +/− glyphs, GOV.UK checkbox macro — live in Phase 3; these are the visual/interaction-quality complements.)</p>
+        <table>
+          <thead><tr><th>Change</th><th>Why</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><span class="pri pri--should">should</span> <strong>Make the diff more legible</strong> — bump the monospace to 13–14px, add line-height/padding to <code>.ws-ln</code>, and give the "Change N" bar more weight (e.g. <code>govuk-tag--yellow</code>-style) with a 44px min-height so the checkbox is a comfortable target.</td><td>The diff is currently cramped and the tan change-bar is low-contrast and easy to skim past — it's the screen you stare at most.</td><td class="src">design, front-end</td></tr>
+            <tr><td><span class="pri pri--should">should</span> <strong>Centralise all the inline <code>&lt;style&gt;</code> into <code>app/assets/sass/_workspace.scss</code></strong> with semantic classes (<code>.ws-card</code>, <code>.ws-diff</code>, <code>.ws-hunk-bar</code>) and GOV.UK colour/spacing tokens instead of hard-coded hex/px.</td><td>Styling is scattered across templates with ad-hoc hex (#00703c, #b1b4b6, #fbe9e7…) — fragile and visually inconsistent across the three card levels.</td><td class="src">design, front-end</td></tr>
+            <tr><td><span class="pri pri--should">should</span> <strong>Unify the dashboard cards</strong> — consistent borders, padding and spacing via shared classes; keep the green "main version" accent but align the capability/iteration card rhythm.</td><td>Three card levels currently use different inline padding/borders, fragmenting the layout.</td><td class="src">design</td></tr>
+            <tr><td><span class="pri pri--should">should</span> <strong>Simplify the confirm heading</strong> to a static "Confirm: update from main" / "Confirm: send to main", with the file/▢change counts in a <code>govukSummaryList</code> or list below.</td><td>The current heading builds a fragile multi-line sentence from counts; a static heading + structured summary reads better and is sturdier.</td><td class="src">design, content</td></tr>
+            <tr><td><span class="pri pri--could">could</span> <strong>Group the New-iteration form</strong> into labelled sections (capability / name / pages to seed) for rhythm, and harden the success-banner copy so a 0-count never produces odd text.</td><td>The form is visually monotonous; banner copy is built from counts and can read awkwardly at the edges.</td><td class="src">design</td></tr>
+            <tr><td class="src" colspan="3">Verified: <code>govuk-tag--grey</code> and <code>govuk-tag--yellow</code> both exist in GOV.UK Frontend v5.13 — the "Empty" grey tag is valid, and yellow is available for the change bars. Keep the tag colour map consistent: green = in sync, orange = changed, purple = new, grey = empty, blue = structural.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Recommended sequence</h2>
+        <ol>
+          <li><strong>Phase 1 + the two Phase-2 "must/should"</strong> (stale-state guard, confirm preview) — this is the bulk of "push/pull the right changes with confidence". Mostly copy + small UI + one guard.</li>
+          <li><strong>Phase 3 + Phase 5 together</strong> — the accessibility musts and the visual/interaction polish touch the same templates and the same new <code>_workspace.scss</code>, so do them as one "tidy the diff screen" pass.</li>
+          <li><strong>Phase 4</strong> as you feel the friction.</li>
+        </ol>
+        <div class="callout callout--decision">
+          <span class="label">Decision needed</span>
+          <p>Confirm the ordering. My recommendation: do Phase 1 + the stale-state guard + confirm-preview as one focused pass (it directly answers your goal), then the accessibility musts. Want me to start there?</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Plan artifact · proposed, not yet implemented · synthesised from front-end-engineer, content-designer, product-manager and tech-architect reviews · see <a href="/artifacts">all artifacts</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
