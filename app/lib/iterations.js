@@ -95,12 +95,14 @@ function listCapabilities (ws) {
     for (const sub of subs) {
       if (sub.isDirectory() && exists(path.join(capDir, sub.name, '.iteration.json'))) {
         const root = e.name + '/' + sub.name
-        iterations.push({ name: sub.name, capability: e.name, root: root, flat: false, summary: summarise(diffIteration(ws, root)) })
+        const files = diffIteration(ws, root)
+        iterations.push({ name: sub.name, capability: e.name, root: root, flat: false, summary: summarise(files), delta: classifyDelta(files) })
       }
     }
     const hasTopPages = subs.some(function (f) { return f.isFile() && f.name.endsWith('.njk') })
     if (hasTopPages) {
-      iterations.push({ name: '(folder root)', capability: e.name, root: e.name, flat: true, summary: summarise(diffIteration(ws, e.name)) })
+      const files = diffIteration(ws, e.name)
+      iterations.push({ name: '(folder root)', capability: e.name, root: e.name, flat: true, summary: summarise(files), delta: classifyDelta(files) })
     }
     if (iterations.length) caps.push({ name: e.name, iterations: iterations })
   }
@@ -429,6 +431,21 @@ function summarise (fileStatuses) {
   return s
 }
 
+// Partials live under an includes/ folder; everything else is a page.
+function isPartial (rel) { return rel.split('/').indexOf('includes') !== -1 }
+
+// A feature-shaped breakdown of a delta: new vs changed, pages vs partials.
+function classifyDelta (fileStatuses) {
+  const d = { newPages: 0, newPartials: 0, changedPages: 0, changedPartials: 0, inSync: 0, total: fileStatuses.length }
+  for (const f of fileStatuses) {
+    const partial = isPartial(f.rel)
+    if (f.status === 'new') partial ? d.newPartials++ : d.newPages++
+    else if (f.status === 'differs') partial ? d.changedPartials++ : d.changedPages++
+    else d.inSync++
+  }
+  return d
+}
+
 module.exports = {
   listWorkspaces,
   getWorkspace,
@@ -445,5 +462,6 @@ module.exports = {
   rewritePaths,
   applyHunks,
   applyFiles,
-  summarise
+  summarise,
+  classifyDelta
 }

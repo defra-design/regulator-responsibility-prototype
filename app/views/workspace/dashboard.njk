@@ -7,12 +7,21 @@
   }) }}
 {% endblock %}
 
+{% macro deltaTags(d) %}
+  {% set totalChanges = d.newPages + d.newPartials + d.changedPages + d.changedPartials %}
+  {% if d.newPages %}{{ govukTag({ text: d.newPages + (" new page" if d.newPages == 1 else " new pages"), classes: "govuk-tag--purple" }) }} {% endif %}
+  {% if d.changedPages %}{{ govukTag({ text: d.changedPages + (" changed page" if d.changedPages == 1 else " changed pages"), classes: "govuk-tag--orange" }) }} {% endif %}
+  {% set partials = d.newPartials + d.changedPartials %}
+  {% if partials %}{{ govukTag({ text: partials + (" partial" if partials == 1 else " partials"), classes: "govuk-tag--blue" }) }} {% endif %}
+  {% if totalChanges == 0 %}{{ govukTag({ text: "In sync", classes: "govuk-tag--green" }) }}{% endif %}
+{% endmacro %}
+
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Workspace</h1>
-      <p class="govuk-body-l">Each area keeps a live version (the source of truth) and its explorations as lightweight iterations.</p>
-      <p class="govuk-body-s ws-muted">Changes ignore formatting and comments — counts reflect real content changes only. Iterations with changes are listed first.</p>
+      <p class="govuk-body-l">Each area keeps a live version (main) and the features being designed against it. A feature borrows pages from main, adds its own, and edits what it needs — then sends only its real changes back.</p>
+      <p class="govuk-body-s ws-muted">Changes ignore formatting and self-contained folder references — counts reflect real content changes only. Features with changes are listed first.</p>
 
       {% if inSyncCount %}
         <div class="govuk-checkboxes govuk-checkboxes--small govuk-!-margin-bottom-4" data-module="ws-insync-toggle">
@@ -35,37 +44,48 @@
         </div>
 
         {% for cap in ws.capabilities %}
-          <div class="ws-cap-card">
-            <div class="govuk-grid-row">
-              <div class="govuk-grid-column-two-thirds">
-                <h3 class="govuk-heading-m govuk-!-margin-bottom-2">{{ cap.name }} {{ govukTag({ text: "Capability", classes: "govuk-tag--blue" }) }}</h3>
-              </div>
-              <div class="govuk-grid-column-one-third govuk-!-text-align-right">
-                <a class="govuk-link govuk-link--no-visited-state" href="/workspace/new?ws={{ ws.id }}&capability={{ cap.name }}">+ New iteration</a>
-              </div>
-            </div>
-            {% for it in cap.iterations %}
-              <div class="ws-iter{% if not it.hasChanges %} ws-iter--in-sync{% endif %}">
-                <div class="govuk-grid-row">
-                  <div class="govuk-grid-column-two-thirds">
-                    <p class="govuk-body govuk-!-margin-bottom-1">
-                      <strong>{{ it.name }}</strong>
-                      {% if it.flat %}<span class="ws-mtime"> &middot; flat folder</span>{% endif %}
-                    </p>
-                    <p class="govuk-body-s govuk-!-margin-bottom-0">
-                      {% if it.summary.differs %}{{ govukTag({ text: it.summary.differs + " changed", classes: "govuk-tag--orange" }) }} {% endif %}
-                      {% if it.summary.new %}{{ govukTag({ text: it.summary.new + " new", classes: "govuk-tag--purple" }) }} {% endif %}
-                      {% if it.summary.identical %}{{ govukTag({ text: it.summary.identical + " in sync", classes: "govuk-tag--green" }) }}{% endif %}
-                      {% if it.summary.differs == 0 and it.summary.new == 0 and it.summary.identical == 0 %}{{ govukTag({ text: "Empty", classes: "govuk-tag--grey" }) }}{% endif %}
-                    </p>
-                  </div>
-                  <div class="govuk-grid-column-one-third govuk-!-text-align-right">
-                    <a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="/workspace/review/{{ ws.id }}/{{ it.root }}">Review changes &rarr;</a>
-                  </div>
+          {% if cap.iterations | length == 1 and cap.iterations[0].flat %}
+            {# Single flat folder — present the capability itself as the feature. #}
+            {% set it = cap.iterations[0] %}
+            <div class="ws-cap-card ws-feature{% if not it.hasChanges %} ws-iter--in-sync{% endif %}">
+              <div class="govuk-grid-row">
+                <div class="govuk-grid-column-two-thirds">
+                  <h3 class="govuk-heading-m govuk-!-margin-bottom-1">{{ cap.name }} {{ govukTag({ text: "Feature", classes: "govuk-tag--blue" }) }}</h3>
+                  <p class="govuk-body-s govuk-!-margin-bottom-0">{{ deltaTags(it.delta) }}</p>
+                </div>
+                <div class="govuk-grid-column-one-third govuk-!-text-align-right">
+                  <a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="/workspace/review/{{ ws.id }}/{{ it.root }}">Review changes &rarr;</a>
+                  <p class="govuk-body-s govuk-!-margin-top-1 govuk-!-margin-bottom-0">
+                    <a class="govuk-link govuk-link--no-visited-state" href="/workspace/new?ws={{ ws.id }}&capability={{ cap.name }}">+ New iteration</a>
+                  </p>
                 </div>
               </div>
-            {% endfor %}
-          </div>
+            </div>
+          {% else %}
+            <div class="ws-cap-card">
+              <div class="govuk-grid-row">
+                <div class="govuk-grid-column-two-thirds">
+                  <h3 class="govuk-heading-m govuk-!-margin-bottom-2">{{ cap.name }} {{ govukTag({ text: "Capability", classes: "govuk-tag--blue" }) }}</h3>
+                </div>
+                <div class="govuk-grid-column-one-third govuk-!-text-align-right">
+                  <a class="govuk-link govuk-link--no-visited-state" href="/workspace/new?ws={{ ws.id }}&capability={{ cap.name }}">+ New iteration</a>
+                </div>
+              </div>
+              {% for it in cap.iterations %}
+                <div class="ws-iter{% if not it.hasChanges %} ws-iter--in-sync{% endif %}">
+                  <div class="govuk-grid-row">
+                    <div class="govuk-grid-column-two-thirds">
+                      <p class="govuk-body govuk-!-margin-bottom-1"><strong>{{ it.name }}</strong></p>
+                      <p class="govuk-body-s govuk-!-margin-bottom-0">{{ deltaTags(it.delta) }}</p>
+                    </div>
+                    <div class="govuk-grid-column-one-third govuk-!-text-align-right">
+                      <a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="/workspace/review/{{ ws.id }}/{{ it.root }}">Review changes &rarr;</a>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
         {% endfor %}
 
         {% if not ws.capabilities | length %}
