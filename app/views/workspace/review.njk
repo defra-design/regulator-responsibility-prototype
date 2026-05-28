@@ -24,6 +24,22 @@
     <div class="govuk-grid-column-full">
       <span class="govuk-caption-l">Review changes</span>
       <h1 class="govuk-heading-l govuk-!-margin-bottom-2">{{ capability }}</h1>
+
+      {% if applyResult %}
+        {% if applyResult.ok and applyResult.applied %}
+          {% set _bannerHtml %}
+            <h3 class="govuk-notification-banner__heading">
+              {{ applyResult.applied | length }} file{{ "s" if applyResult.applied | length != 1 }}
+              {{ "pushed into main" if applyResult.direction == "push" else "pulled from main" }}
+            </h3>
+            <p class="govuk-body">{% for r in applyResult.applied %}<code>{{ r }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+          {% endset %}
+          {{ govukNotificationBanner({ type: "success", html: _bannerHtml }) }}
+        {% elif applyResult.message %}
+          {{ govukNotificationBanner({ titleText: "Nothing applied", html: "<p class='govuk-body'>" + applyResult.message + "</p>" }) }}
+        {% endif %}
+      {% endif %}
+
       <p class="govuk-body">
         Compared with <strong>main</strong>:
         {{ summary.differs }} changed · {{ summary.new }} new · {{ summary.identical }} in sync.
@@ -31,39 +47,52 @@
       <p class="govuk-body-s" style="color:#505a5f">Formatting (indentation, blank lines) and comments are ignored, so this shows real content changes only.</p>
 
       {% set anyShown = false %}
-      {% for f in files %}
-        {% if f.status != 'identical' %}
-          {% set anyShown = true %}
-          <div class="ws-file">
-            <div class="ws-file__hd">
-              <span class="ws-file__name">{{ f.rel }}</span>
+      <form method="post" action="/workspace/apply">
+        <input type="hidden" name="capability" value="{{ capability }}">
+
+        {% for f in files %}
+          {% if f.status != 'identical' %}
+            {% set anyShown = true %}
+            <div class="ws-file">
+              <div class="ws-file__hd">
+                <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+                  <div class="govuk-checkboxes__item govuk-!-margin-0">
+                    <input class="govuk-checkboxes__input" id="file-{{ loop.index }}" name="files" type="checkbox" value="{{ f.rel }}">
+                    <label class="govuk-label govuk-checkboxes__label ws-file__name" for="file-{{ loop.index }}">{{ f.rel }}</label>
+                  </div>
+                </div>
+                {% if f.status == 'differs' %}
+                  {{ govukTag({ text: "changed", classes: "govuk-tag--orange" }) }}
+                {% else %}
+                  {{ govukTag({ text: "new in iteration", classes: "govuk-tag--purple" }) }}
+                {% endif %}
+              </div>
               {% if f.status == 'differs' %}
-                {{ govukTag({ text: "changed", classes: "govuk-tag--orange" }) }}
+                <div class="ws-diff">
+                  <div class="ws-diff__hd">main (source of truth)</div>
+                  <div class="ws-diff__hd">{{ capability }} (yours)</div>
+                  {% for row in f.diff %}
+                    <div class="ws-ln ws-ln--{{ 'del' if row.type == 'del' else ('empty' if row.type == 'add' else 'ctx') }}">{% if row.left != null %}{{ row.left }}{% endif %}</div>
+                    <div class="ws-ln ws-ln--{{ 'add' if row.type == 'add' else ('empty' if row.type == 'del' else 'ctx') }}">{% if row.right != null %}{{ row.right }}{% endif %}</div>
+                  {% endfor %}
+                </div>
               {% else %}
-                {{ govukTag({ text: "new in iteration", classes: "govuk-tag--purple" }) }}
+                <p class="ws-file__note">Only exists in this iteration — pushing adds it to main. (Cannot pull — main has no version.)</p>
               {% endif %}
             </div>
-            {% if f.status == 'differs' %}
-              <div class="ws-diff">
-                <div class="ws-diff__hd">main (source of truth)</div>
-                <div class="ws-diff__hd">{{ capability }} (yours)</div>
-                {% for row in f.diff %}
-                  <div class="ws-ln ws-ln--{{ 'del' if row.type == 'del' else ('empty' if row.type == 'add' else 'ctx') }}">{% if row.left != null %}{{ row.left }}{% endif %}</div>
-                  <div class="ws-ln ws-ln--{{ 'add' if row.type == 'add' else ('empty' if row.type == 'del' else 'ctx') }}">{% if row.right != null %}{{ row.right }}{% endif %}</div>
-                {% endfor %}
-              </div>
-            {% else %}
-              <p class="ws-file__note">Only exists in this iteration — would be added to main when pushed.</p>
-            {% endif %}
+          {% endif %}
+        {% endfor %}
+
+        {% if anyShown %}
+          <div class="govuk-button-group govuk-!-margin-top-4">
+            {{ govukButton({ text: "Push selected → main", name: "direction", value: "push" }) }}
+            {{ govukButton({ text: "Pull selected ← main", name: "direction", value: "pull", classes: "govuk-button--secondary" }) }}
           </div>
+          <p class="govuk-body-s" style="color:#505a5f">Tick the files to apply, then choose a direction. You'll confirm before anything is written.</p>
+        {% else %}
+          <p class="govuk-body">Nothing differs — this iteration is in sync with main.</p>
         {% endif %}
-      {% endfor %}
-
-      {% if not anyShown %}
-        <p class="govuk-body">Nothing differs — this iteration is in sync with main.</p>
-      {% endif %}
-
-      {{ govukInsetText({ text: "Read-only preview. File-level push (→ main) and pull (← main) tick boxes arrive in the next phase." }) }}
+      </form>
     </div>
   </div>
 {% endblock %}

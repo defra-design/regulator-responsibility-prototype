@@ -1,0 +1,51 @@
+{% extends "layouts/main.html" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back to review", href: "/workspace/review/" + capability }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">
+        {% if direction == "push" %}
+          Push {{ files | length }} file{{ "s" if files | length != 1 }} into main?
+        {% else %}
+          Pull {{ files | length }} file{{ "s" if files | length != 1 }} from main?
+        {% endif %}
+      </h1>
+
+      {% if direction == "push" %}
+        {{ govukWarningText({ text: "This overwrites main (the source of truth) with this iteration's versions.", iconFallbackText: "Warning" }) }}
+      {% else %}
+        {{ govukWarningText({ text: "This overwrites this iteration's files with main's versions.", iconFallbackText: "Warning" }) }}
+      {% endif %}
+
+      <p class="govuk-body">Files to {{ direction }}:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        {% for f in files %}
+          <li><code>{{ f }}</code></li>
+        {% endfor %}
+      </ul>
+
+      <p class="govuk-body-s" style="color:#505a5f">Both folders are git-tracked, so this is reversible with <code>git restore</code> if needed.</p>
+
+      <form method="post" action="/workspace/apply">
+        <input type="hidden" name="capability" value="{{ capability }}">
+        <input type="hidden" name="direction" value="{{ direction }}">
+        {% for f in files %}
+          <input type="hidden" name="files" value="{{ f }}">
+        {% endfor %}
+        <input type="hidden" name="confirm" value="1">
+        <div class="govuk-button-group">
+          {% if direction == "push" %}
+            {{ govukButton({ text: "Confirm and push into main", classes: "govuk-button--warning" }) }}
+          {% else %}
+            {{ govukButton({ text: "Confirm and pull from main" }) }}
+          {% endif %}
+          <a class="govuk-link" href="/workspace/review/{{ capability }}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

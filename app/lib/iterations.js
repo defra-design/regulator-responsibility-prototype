@@ -175,6 +175,49 @@ function fileDiff (capability, rel, iterationRoot) {
   return lineDiff(normalizeText(mainText), normalizeText(iterText))
 }
 
+// ---- Apply (push / pull) --------------------------------------------------
+
+// Resolve a relative file path within a folder under COC_DIR, refusing
+// anything that escapes the folder (path traversal) or isn't a .njk file.
+function resolveSafe (folder, rel) {
+  if (!/^[\w][\w./-]*\.njk$/.test(rel) || rel.indexOf('..') !== -1) {
+    throw new Error('Invalid file path: ' + rel)
+  }
+  const base = path.join(COC_DIR, folder)
+  const target = path.join(base, rel)
+  if (target !== base && target.indexOf(base + path.sep) !== 0) {
+    throw new Error('Path escapes folder: ' + rel)
+  }
+  return target
+}
+
+// Copy ticked files between an iteration and main.
+//   direction 'push'  → write iteration files INTO main (promote)
+//   direction 'pull'  → write main files INTO the iteration (refresh)
+// Creates parent directories as needed. Returns a per-file result list.
+function applyFiles (capability, relPaths, direction, iterationRoot) {
+  const root = iterationRoot || capability
+  const results = []
+  for (const rel of relPaths) {
+    try {
+      const mainPath = resolveSafe(MAIN, rel)
+      const iterPath = resolveSafe(root, rel)
+      const src = direction === 'push' ? iterPath : mainPath
+      const dst = direction === 'push' ? mainPath : iterPath
+      if (!exists(src)) {
+        results.push({ rel: rel, ok: false, reason: direction === 'pull' ? 'no version in main to pull' : 'source missing' })
+        continue
+      }
+      fs.mkdirSync(path.dirname(dst), { recursive: true })
+      fs.copyFileSync(src, dst)
+      results.push({ rel: rel, ok: true })
+    } catch (err) {
+      results.push({ rel: rel, ok: false, reason: err.message })
+    }
+  }
+  return results
+}
+
 function summarise (fileStatuses) {
   const s = { differs: 0, identical: 0, new: 0, total: fileStatuses.length }
   for (const f of fileStatuses) s[f.status]++
@@ -189,5 +232,6 @@ module.exports = {
   diffIteration,
   fileDiff,
   summarise,
-  lineDiff
+  lineDiff,
+  applyFiles
 }
