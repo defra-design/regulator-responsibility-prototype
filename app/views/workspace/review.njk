@@ -1,0 +1,68 @@
+{% extends "layouts/main.html" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back to workspace", href: "/workspace" }) }}
+{% endblock %}
+
+{% block content %}
+  <style>
+    .ws-file { border: 1px solid #b1b4b6; border-radius: 6px; margin-bottom: 22px; overflow: hidden; }
+    .ws-file__hd { background: #f3f2f1; padding: 10px 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #b1b4b6; }
+    .ws-file__name { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 700; font-size: 15px; }
+    .ws-file__note { padding: 12px 14px; margin: 0; color: #505a5f; font-size: 15px; }
+    .ws-diff { display: grid; grid-template-columns: 1fr 1fr; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+    .ws-diff__hd { background: #eef0f1; padding: 6px 12px; font-weight: 700; font-size: 12px; border-bottom: 1px solid #d2d6da; }
+    .ws-diff__hd:first-child { border-right: 1px solid #d2d6da; }
+    .ws-ln { padding: 1px 12px; white-space: pre-wrap; word-break: break-word; min-height: 20px; border-right: 1px solid #eceeef; }
+    .ws-ln--ctx { color: #3d4448; }
+    .ws-ln--del { background: #fbe9e7; }
+    .ws-ln--add { background: #e7f4ec; }
+    .ws-ln--empty { background: #fafbfb; }
+  </style>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <span class="govuk-caption-l">Review changes</span>
+      <h1 class="govuk-heading-l govuk-!-margin-bottom-2">{{ capability }}</h1>
+      <p class="govuk-body">
+        Compared with <strong>main</strong>:
+        {{ summary.differs }} changed · {{ summary.new }} new · {{ summary.identical }} in sync.
+      </p>
+
+      {% set anyShown = false %}
+      {% for f in files %}
+        {% if f.status != 'identical' %}
+          {% set anyShown = true %}
+          <div class="ws-file">
+            <div class="ws-file__hd">
+              <span class="ws-file__name">{{ f.rel }}</span>
+              {% if f.status == 'differs' %}
+                {{ govukTag({ text: "changed", classes: "govuk-tag--orange" }) }}
+              {% else %}
+                {{ govukTag({ text: "new in iteration", classes: "govuk-tag--purple" }) }}
+              {% endif %}
+            </div>
+            {% if f.status == 'differs' %}
+              <div class="ws-diff">
+                <div class="ws-diff__hd">main (source of truth)</div>
+                <div class="ws-diff__hd">{{ capability }} (yours)</div>
+                {% for row in f.diff %}
+                  <div class="ws-ln ws-ln--{{ 'del' if row.type == 'del' else ('empty' if row.type == 'add' else 'ctx') }}">{% if row.left != null %}{{ row.left }}{% endif %}</div>
+                  <div class="ws-ln ws-ln--{{ 'add' if row.type == 'add' else ('empty' if row.type == 'del' else 'ctx') }}">{% if row.right != null %}{{ row.right }}{% endif %}</div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p class="ws-file__note">Only exists in this iteration — would be added to main when pushed.</p>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      {% if not anyShown %}
+        <p class="govuk-body">Nothing differs — this iteration is in sync with main.</p>
+      {% endif %}
+
+      {{ govukInsetText({ text: "Read-only preview. File-level push (→ main) and pull (← main) tick boxes arrive in the next phase." }) }}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "layouts/main.html" %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { html: "Workspace", classes: 'govuk-tag--purple' },
+    text: 'Manage iterations against main (the source of truth).'
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Workspace</h1>
+      <p class="govuk-body-l">Certificates of compliance · v3 — the source of truth and its explorations.</p>
+
+      <div class="govuk-!-margin-bottom-6" style="border-left:5px solid #00703c; background:#f3f9f5; padding:16px 20px; border-radius:4px;">
+        <h2 class="govuk-heading-m govuk-!-margin-bottom-1">main {{ govukTag({ text: "Source of truth", classes: "govuk-tag--green" }) }}</h2>
+        <p class="govuk-body-s govuk-!-margin-bottom-2">{{ main.pageCount }} pages · the current deliverable</p>
+        <a class="govuk-link govuk-link--no-visited-state" href="/v3/certificates-of-compliance/main/regulator-index">View live &rarr;</a>
+      </div>
+
+      {% for cap in capabilities %}
+        <div class="govuk-!-margin-bottom-4" style="border:1px solid #b1b4b6; border-radius:6px; padding:16px 20px;">
+          <h2 class="govuk-heading-m govuk-!-margin-bottom-2">{{ cap.name }} {{ govukTag({ text: "Capability", classes: "govuk-tag--blue" }) }}</h2>
+          {% for it in cap.iterations %}
+            <div class="govuk-!-margin-bottom-1" style="border:1px solid #d2d6da; border-radius:4px; padding:12px 14px; background:#fbfbfb;">
+              <div class="govuk-grid-row">
+                <div class="govuk-grid-column-two-thirds">
+                  <p class="govuk-body govuk-!-margin-bottom-1">
+                    <strong>{{ it.name }}</strong>
+                    {% if it.flat %}<span class="govuk-body-s" style="color:#505a5f"> &middot; flat folder (not yet migrated to an iteration)</span>{% endif %}
+                  </p>
+                  <p class="govuk-body-s govuk-!-margin-bottom-0">
+                    {% if it.summary.differs %}{{ govukTag({ text: it.summary.differs + " changed", classes: "govuk-tag--orange" }) }} {% endif %}
+                    {% if it.summary.new %}{{ govukTag({ text: it.summary.new + " new", classes: "govuk-tag--purple" }) }} {% endif %}
+                    {% if it.summary.identical %}{{ govukTag({ text: it.summary.identical + " in sync", classes: "govuk-tag--green" }) }}{% endif %}
+                    {% if it.summary.differs == 0 and it.summary.new == 0 and it.summary.identical == 0 %}{{ govukTag({ text: "Empty", classes: "govuk-tag--grey" }) }}{% endif %}
+                  </p>
+                </div>
+                <div class="govuk-grid-column-one-third govuk-!-text-align-right">
+                  <a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="/workspace/review/{{ cap.name }}">Review changes &rarr;</a>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      {{ govukInsetText({ text: "Read-only preview. Push, pull, new and retire actions arrive in the next phase — for now this shows where each folder has drifted from main." }) }}
+
+      {{ govukButton({ text: "Back to prototype", classes: "govuk-button--secondary", href: "/" }) }}
+    </div>
+  </div>
+{% endblock %}

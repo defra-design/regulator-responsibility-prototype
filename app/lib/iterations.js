@@ -1,0 +1,168 @@
+// ============================================
+// ITERATIONS — core logic for the Workspace GUI
+// ============================================
+// Pure logic, no HTML. Shared by app/routes/workspace.js (and any future
+// CLI). Models the "main as source of truth, iterations as deltas" workflow:
+//
+//   v3/certificates-of-compliance/
+//     main/                 ← source of truth
+//     <capability>/         ← a theme of exploration
+//       <iteration>/        ← one exploration (or the capability folder
+//                             itself, while still flat / pre-migration)
+//
+// This module compares an iteration's files against main and classifies
+// each as identical / differs / new, with a line-level diff for the
+// "differs" case. Direction (promote vs refresh) is chosen by the user at
+// apply time — content alone can't tell ahead from behind.
+
+const fs = require('fs')
+const path = require('path')
+
+const COC_DIR = path.join(__dirname, '..', 'views', 'v3', 'certificates-of-compliance')
+const MAIN = 'main'
+// Folders under COC_DIR that are not explorable capabilities.
+const NOT_CAPABILITY = new Set([MAIN])
+// Sub-folders inside a capability/iteration that aren't part of the diff set.
+const SKIP_DIRS = new Set(['snapshots', 'archive'])
+
+// ---- Filesystem helpers ---------------------------------------------------
+
+function isDir (p) {
+  try { return fs.statSync(p).isDirectory() } catch (e) { return false }
+}
+
+function exists (p) {
+  try { fs.accessSync(p); return true } catch (e) { return false }
+}
+
+// Recursively list .njk files under `root`, returning paths relative to root.
+// Skips snapshots/ and archive/ subtrees.
+function listNjk (root, rel = '', out = []) {
+  let entries
+  try { entries = fs.readdirSync(path.join(root, rel), { withFileTypes: true }) } catch (e) { return out }
+  for (const e of entries) {
+    const relPath = rel ? path.join(rel, e.name) : e.name
+    if (e.isDirectory()) {
+      if (SKIP_DIRS.has(e.name)) continue
+      listNjk(root, relPath, out)
+    } else if (e.isFile() && e.name.endsWith('.njk')) {
+      out.push(relPath)
+    }
+  }
+  return out
+}
+
+// ---- Listing --------------------------------------------------------------
+
+// Each capability is a top-level folder under COC_DIR (except main). For now
+// every capability is treated as a single flat iteration = the folder itself
+// (pre-migration). Once a capability holds named iteration sub-folders, this
+// can be extended to detect them.
+function listCapabilities () {
+  let entries
+  try { entries = fs.readdirSync(COC_DIR, { withFileTypes: true }) } catch (e) { return [] }
+  const caps = []
+  for (const e of entries) {
+    if (!e.isDirectory() || NOT_CAPABILITY.has(e.name)) continue
+    const iteration = { name: e.name, capability: e.name, root: e.name, flat: true }
+    const summary = summarise(diffIteration(e.name))
+    caps.push({ name: e.name, iterations: [{ ...iteration, summary }] })
+  }
+  return caps.sort((a, b) => a.name < b.name ? -1 : 1)
+}
+
+function mainSummary () {
+  const pages = listNjk(path.join(COC_DIR, MAIN)).filter(f => !f.startsWith('includes' + path.sep))
+  return { pageCount: pages.length }
+}
+
+// ---- Diff -----------------------------------------------------------------
+
+// Minimal LCS line diff. Returns side-by-side rows:
+//   { type: 'context'|'del'|'add', left: string|null, right: string|null }
+// left  = main (source of truth), right = iteration (yours).
+function lineDiff (mainText, iterText) {
+  const a = mainText.split('\n')
+  const b = iterText.split('\n')
+  const n = a.length
+  const m = b.length
+  // LCS table
+  const lcs = Array.from({ length: n + 1 }, () => new Int32Array(m + 1))
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      lcs[i][j] = a[i] === b[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1])
+    }
+  }
+  const rows = []
+  let i = 0
+  let j = 0
+  while (i < n && j < m) {
+    if (a[i] === b[j]) {
+      rows.push({ type: 'context', left: a[i], right: b[j] }); i++; j++
+    } else if (lcs[i + 1][j] >= lcs[i][j + 1]) {
+      rows.push({ type: 'del', left: a[i], right: null }); i++
+    } else {
+      rows.push({ type: 'add', left: null, right: b[j] }); j++
+    }
+  }
+  while (i < n) { rows.push({ type: 'del', left: a[i], right: null }); i++ }
+  while (j < m) { rows.push({ type: 'add', left: null, right: b[j] }); j++ }
+  return rows
+}
+
+// Compare one iteration's files against main. Returns per-file status objects.
+// status: 'differs' | 'identical' | 'new'  (new = iteration-only, no main twin)
+function diffIteration (capability, iterationRoot) {
+  const root = iterationRoot || capability
+  const iterDir = path.join(COC_DIR, root)
+  const mainDir = path.join(COC_DIR, MAIN)
+  const files = listNjk(iterDir)
+  const result = []
+  for (const rel of files) {
+    const iterPath = path.join(iterDir, rel)
+    const mainPath = path.join(mainDir, rel)
+    if (!exists(mainPath)) {
+      result.push({ rel: rel, status: 'new' })
+      continue
+    }
+    const iterText = fs.readFileSync(iterPath, 'utf8')
+    const mainText = fs.readFileSync(mainPath, 'utf8')
+    if (iterText === mainText) {
+      result.push({ rel: rel, status: 'identical' })
+    } else {
+      result.push({ rel: rel, status: 'differs', mainPath: 'main/' + rel, iterPath: root + '/' + rel })
+    }
+  }
+  return result.sort((a, b) => {
+    const order = { differs: 0, new: 1, identical: 2 }
+    if (order[a.status] !== order[b.status]) return order[a.status] - order[b.status]
+    return a.rel < b.rel ? -1 : 1
+  })
+}
+
+// Build the line diff for a single differing file (loaded on the review page).
+function fileDiff (capability, rel, iterationRoot) {
+  const root = iterationRoot || capability
+  const mainPath = path.join(COC_DIR, MAIN, rel)
+  const iterPath = path.join(COC_DIR, root, rel)
+  const mainText = exists(mainPath) ? fs.readFileSync(mainPath, 'utf8') : ''
+  const iterText = exists(iterPath) ? fs.readFileSync(iterPath, 'utf8') : ''
+  return lineDiff(mainText, iterText)
+}
+
+function summarise (fileStatuses) {
+  const s = { differs: 0, identical: 0, new: 0, total: fileStatuses.length }
+  for (const f of fileStatuses) s[f.status]++
+  return s
+}
+
+module.exports = {
+  COC_DIR,
+  MAIN,
+  listCapabilities,
+  mainSummary,
+  diffIteration,
+  fileDiff,
+  summarise,
+  lineDiff
+}

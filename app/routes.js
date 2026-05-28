@@ -957,6 +957,7 @@ router.get('/artifacts/:filename', function (req, res) {
  * information set by the middleware above.
  */
 require("./routes/comments");
+require("./routes/workspace");
 require("./routes/baseline");
 require("./routes/v1");
 require("./routes/v2");
