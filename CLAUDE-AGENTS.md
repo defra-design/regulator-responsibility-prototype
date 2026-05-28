@@ -138,6 +138,36 @@ Reference manifest: `app/views/v3/certificates-of-compliance/mvp/.snapshot.json`
 
 ---
 
+## Automatic snapshots on UI change
+
+Snapshots also fire **automatically** whenever a user-facing change is made, so design history isn't lost to a forgotten manual capture. This is content-driven: a `.njk` change that alters rendered HTML triggers a capture; data/route/`.scss` changes do not (SCSS visual-freeze is a deferred phase). Everything lives in `scripts/snapshot/` and is config-driven by `scripts/snapshot/watch.config.json`.
+
+### How it works
+
+`scripts/snapshot/on-change.js <changed-file>…` is the engine both triggers call:
+
+1. **`deps.js`** — Nunjucks include/extends graph. Expands a changed file to every page that renders it. Editing a shared include (e.g. `submissions-tabs.njk`) or `layouts/v3.njk` correctly fans out to all dependent pages.
+2. **`registry.js`** — the union of every `.snapshot.json` under `watchedRoots` (currently `app/views/v3`). These manifests supply each page's URL *with the query for a full render*, so we never guess query params. (`autoDiscover` can also pull in standalone page templates at their bare URL — off by default.)
+3. **`capture.js`** — renders each affected URL from the dev server, **strips the variants modal** (which grows with each snapshot — leaving it in would make every snapshot trigger another), hashes the result, and compares to `.hash-cache.json`. Only a genuine difference counts as changed.
+4. Changed manifest folders are re-captured with `snapshot-folder.js` (handles multi-state pages + tabs); changed standalone pages with `snapshot-page.js`. **One bundle per folder per day** — same-day re-runs overwrite. Captures surface in the variants modal automatically via `find-variants.js`.
+
+It never throws into the caller: a stopped dev server, render error, or capture failure is logged to `scripts/snapshot/snapshot.log` and skipped.
+
+### The two triggers
+
+- **Claude session** — a `PostToolUse` hook (`Edit|Write|MultiEdit`) in `.claude/settings.local.json` runs `scripts/snapshot/claude-hook.js`, which fires `on-change.js` **detached** so edits stay instant.
+- **Manual edits** — `.git/hooks/post-commit` re-snapshots any `.njk` changed in the commit. Source of truth is the committed `scripts/snapshot/git-post-commit.sh` (`.git/hooks/` isn't tracked — reinstall with `cp scripts/snapshot/git-post-commit.sh .git/hooks/post-commit && chmod +x .git/hooks/post-commit`).
+
+Both call the same idempotent engine, so they never double-capture. **The dev server must be running** (`npm run dev`) for any capture to happen.
+
+### Requirements & limits
+
+- A page can only auto-snapshot if it's in some `.snapshot.json`. Today: `mvp/`, `allocation/`, `historical-certificates/`. Other v3 folders (`dashboard/`, `notifications/`, `auto-accept/`, `exploration/`) need a manifest authored before they're covered.
+- **Cover a future version:** add its views root to `watchedRoots` and drop a `.snapshot.json` in its feature folder(s).
+- Run manually any time: `npm run snapshot:on-change <changed-file>`.
+
+---
+
 ## Sharing design changes via PR
 
 Each feature change ships as a small Pull Request so the team has one shareable link with a visual record.

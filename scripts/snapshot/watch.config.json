@@ -1,0 +1,19 @@
+{
+  "$comment": "Drives auto-snapshot-on-change. Read by scripts/snapshot/on-change.js. To cover a future version, add its views root to watchedRoots and drop a .snapshot.json in its feature folder(s). See the 'Automatic snapshots on UI change' section in CLAUDE-AGENTS.md.",
+
+  "watchedRoots": ["app/views/v3"],
+
+  "extensions": [".njk"],
+
+  "onePerDay": true,
+
+  "captureCss": false,
+
+  "autoDiscover": false,
+
+  "serverUrl": "http://localhost:3000",
+
+  "excludeDirs": ["snapshots", "includes", "partials", "layouts", "automated emails"],
+
+  "logFile": "scripts/snapshot/snapshot.log"
+}
