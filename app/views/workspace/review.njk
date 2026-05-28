@@ -41,6 +41,22 @@
       </p>
       <p class="govuk-body-s ws-muted">Tick whole files or individual changes, then choose a direction. Only what you tick is copied; formatting and comments on untouched lines are kept. You'll confirm before anything is written.</p>
 
+      {% if summary.differs %}
+        <form method="post" action="/workspace/apply" class="ws-quick">
+          <input type="hidden" name="ws" value="{{ ws.id }}">
+          <input type="hidden" name="root" value="{{ root }}">
+          <input type="hidden" name="direction" value="pull">
+          {% for f in files %}
+            {% if f.status == 'differs' %}
+              {% if f.hash %}<input type="hidden" name="filehash" value="{{ f.rel }}::{{ f.hash }}">{% endif %}
+              {% for seg in f.segments %}{% if seg.kind == 'hunk' %}<input type="hidden" name="hunk" value="{{ f.rel }}::{{ seg.index }}">{% endif %}{% endfor %}
+            {% endif %}
+          {% endfor %}
+          {{ govukButton({ text: "Update everything from " + sourceLabel, classes: "govuk-button--secondary govuk-!-margin-bottom-0" }) }}
+          <span class="ws-mtime">Brings every changed file up to date with {{ sourceLabel }}. New files in your iteration are left alone.</span>
+        </form>
+      {% endif %}
+
       {% set anyShown = false %}
       <form method="post" action="/workspace/apply">
         <input type="hidden" name="ws" value="{{ ws.id }}">
