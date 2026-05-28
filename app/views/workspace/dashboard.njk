@@ -3,7 +3,7 @@
 {% block beforeContent %}
   {{ govukPhaseBanner({
     tag: { html: "Workspace", classes: 'govuk-tag--purple' },
-    text: 'Manage iterations against each area\'s source of truth.'
+    text: 'Manage the live version of each area and its trial edits (iterations).'
   }) }}
 {% endblock %}
 
@@ -11,23 +11,21 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Workspace</h1>
-      <p class="govuk-body-l">Each area keeps a source of truth and its explorations as thin iterations.</p>
-      <p class="govuk-body-s" style="color:#505a5f">Comparison ignores formatting (indentation, blank lines) and comments — counts reflect real content changes only.</p>
+      <p class="govuk-body-l">Each area keeps a live version (the source of truth) and its explorations as lightweight iterations.</p>
+      <p class="govuk-body-s ws-muted">Changes ignore formatting and comments — counts reflect real content changes only.</p>
 
       {% for ws in workspaces %}
-        <div class="govuk-!-margin-top-6 govuk-!-margin-bottom-2">
-          <h2 class="govuk-heading-l govuk-!-margin-bottom-1">{{ ws.label }}</h2>
-        </div>
+        <h2 class="govuk-heading-l govuk-!-margin-top-6 govuk-!-margin-bottom-2">{{ ws.label }}</h2>
 
-        <div class="govuk-!-margin-bottom-4" style="border-left:5px solid #00703c; background:#f3f9f5; padding:14px 18px; border-radius:4px;">
+        <div class="ws-source-card">
           <p class="govuk-body govuk-!-margin-bottom-0">
-            <strong>{{ ws.source.label }}</strong> {{ govukTag({ text: "Source of truth", classes: "govuk-tag--green" }) }}
-            <span class="govuk-body-s" style="color:#505a5f"> &middot; {{ ws.source.pageCount }} pages</span>
+            <strong>{{ ws.source.label }}</strong> {{ govukTag({ text: "Live version", classes: "govuk-tag--green" }) }}
+            <span class="ws-mtime"> &middot; {{ ws.source.pageCount }} pages · the source of truth</span>
           </p>
         </div>
 
         {% for cap in ws.capabilities %}
-          <div class="govuk-!-margin-bottom-4" style="border:1px solid #b1b4b6; border-radius:6px; padding:16px 20px;">
+          <div class="ws-cap-card">
             <div class="govuk-grid-row">
               <div class="govuk-grid-column-two-thirds">
                 <h3 class="govuk-heading-m govuk-!-margin-bottom-2">{{ cap.name }} {{ govukTag({ text: "Capability", classes: "govuk-tag--blue" }) }}</h3>
@@ -37,12 +35,12 @@
               </div>
             </div>
             {% for it in cap.iterations %}
-              <div class="govuk-!-margin-bottom-1" style="border:1px solid #d2d6da; border-radius:4px; padding:12px 14px; background:#fbfbfb;">
+              <div class="ws-iter">
                 <div class="govuk-grid-row">
                   <div class="govuk-grid-column-two-thirds">
                     <p class="govuk-body govuk-!-margin-bottom-1">
                       <strong>{{ it.name }}</strong>
-                      {% if it.flat %}<span class="govuk-body-s" style="color:#505a5f"> &middot; flat folder</span>{% endif %}
+                      {% if it.flat %}<span class="ws-mtime"> &middot; flat folder</span>{% endif %}
                     </p>
                     <p class="govuk-body-s govuk-!-margin-bottom-0">
                       {% if it.summary.differs %}{{ govukTag({ text: it.summary.differs + " changed", classes: "govuk-tag--orange" }) }} {% endif %}
@@ -64,7 +62,7 @@
           <p class="govuk-body">No iterations yet.</p>
         {% endif %}
 
-        <p class="govuk-body">{{ govukButton({ text: "New iteration in " + ws.label, classes: "govuk-button--secondary", href: "/workspace/new?ws=" + ws.id }) }}</p>
+        {{ govukButton({ text: "New iteration in " + ws.label, classes: "govuk-button--secondary", href: "/workspace/new?ws=" + ws.id }) }}
       {% endfor %}
 
       <div class="govuk-!-margin-top-4">

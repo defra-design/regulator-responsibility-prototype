@@ -16,6 +16,7 @@
 
 const fs = require('fs')
 const path = require('path')
+const crypto = require('crypto')
 
 const VIEWS_V3 = path.join(__dirname, '..', 'views', 'v3')
 const SEP = path.sep
@@ -23,9 +24,10 @@ const SEP = path.sep
 // ---- Workspace registry ---------------------------------------------------
 // Add an area here to bring it under the Workspace. `source` is the
 // source-of-truth folder relative to the area ('' = the area root itself).
+// `sourceLabel` is the friendly display name for that source of truth.
 const WORKSPACES = [
-  { id: 'coc', label: 'Certificates of compliance', area: 'certificates-of-compliance', source: 'main' },
-  { id: 'org-single-view', label: 'Org single view', area: 'org-single-view', source: '' }
+  { id: 'coc', label: 'Certificates of compliance', area: 'certificates-of-compliance', source: 'main', sourceLabel: 'main' },
+  { id: 'org-single-view', label: 'Org single view', area: 'org-single-view', source: '', sourceLabel: 'main' }
 ]
 
 function listWorkspaces () {
@@ -116,7 +118,7 @@ function listSourcePages (ws) {
 }
 
 function sourceSummary (ws) {
-  return { pageCount: listSourcePages(ws).length, label: ws.source || ws.area }
+  return { pageCount: listSourcePages(ws).length, label: ws.sourceLabel || ws.source || ws.area }
 }
 
 // ---- Diff -----------------------------------------------------------------
@@ -204,12 +206,50 @@ function hunkDiff (srcRaw, iterRaw) {
   return { segments: segments, hunkCount: hunkIndex }
 }
 
-function fileHunks (ws, root, rel) {
-  const srcPath = path.join(sourceDir(ws), rel)
-  const iterPath = path.join(areaDir(ws), root, rel)
-  const srcText = exists(srcPath) ? fs.readFileSync(srcPath, 'utf8') : ''
-  const iterText = exists(iterPath) ? fs.readFileSync(iterPath, 'utf8') : ''
-  return hunkDiff(srcText, iterText).segments
+// Display-ready segments for the review screen: context runs longer than 6
+// lines are pre-collapsed (lead/tail + hidden count) so the template needs no
+// array slicing; hunks carry a removed/added summary for labels + aria.
+function fileSegments (ws, root, rel) {
+  const segments = hunkDiff(srcText(ws, rel), iterText(ws, root, rel)).segments
+  return segments.map(function (seg) {
+    if (seg.kind === 'context') {
+      const pairs = seg.mainLines.map(function (l, i) { return { l: l, r: seg.iterLines[i] } })
+      if (pairs.length > 6) {
+        return { kind: 'context', collapsed: true, lead: pairs.slice(0, 3), hidden: pairs.length - 6, tail: pairs.slice(-3) }
+      }
+      return { kind: 'context', collapsed: false, lines: pairs }
+    }
+    return {
+      kind: 'hunk',
+      index: seg.index,
+      mainLines: seg.mainLines,
+      iterLines: seg.iterLines,
+      removed: seg.mainLines.length,
+      added: seg.iterLines.length
+    }
+  })
+}
+
+function srcText (ws, rel) { const p = path.join(sourceDir(ws), rel); return exists(p) ? fs.readFileSync(p, 'utf8') : '' }
+function iterText (ws, root, rel) { const p = path.join(areaDir(ws), root, rel); return exists(p) ? fs.readFileSync(p, 'utf8') : '' }
+
+// A hash of both sides of a file — embedded in the review form and re-checked
+// at apply time, so we never write against a file that changed since review.
+function fileHash (ws, root, rel) {
+  return crypto.createHash('sha1').update(srcText(ws, rel) + ' ' + iterText(ws, root, rel)).digest('hex').slice(0, 12)
+}
+
+// Which side was edited more recently — a hint so the user doesn't push stale
+// work or overwrite newer work. Returns { source, iteration, newer }.
+function fileMtimes (ws, root, rel) {
+  function mtime (p) { try { return fs.statSync(p).mtimeMs } catch (e) { return 0 } }
+  const s = mtime(path.join(sourceDir(ws), rel))
+  const i = mtime(path.join(areaDir(ws), root, rel))
+  return {
+    source: s ? new Date(s).toISOString().slice(0, 10) : null,
+    iteration: i ? new Date(i).toISOString().slice(0, 10) : null,
+    newer: s === i ? 'same' : (s > i ? 'source' : 'iteration')
+  }
 }
 
 // ---- Apply ----------------------------------------------------------------
@@ -217,22 +257,26 @@ function fileHunks (ws, root, rel) {
 // push: selected hunks adopt the iteration's version → written into source
 // pull: selected hunks adopt source's version → written into the iteration
 function applyHunks (ws, root, rel, direction, selectedIndices) {
-  const srcPath = resolveSafe(sourceDir(ws), rel)
-  const iterPath = resolveSafe(path.join(areaDir(ws), root), rel)
-  if (!exists(srcPath) || !exists(iterPath)) return { rel: rel, ok: false, reason: 'file missing on one side' }
-  const diff = hunkDiff(fs.readFileSync(srcPath, 'utf8'), fs.readFileSync(iterPath, 'utf8'))
-  const sel = new Set((selectedIndices || []).map(Number))
-  const out = []
-  for (const seg of diff.segments) {
-    if (seg.kind === 'context') {
-      out.push.apply(out, direction === 'push' ? seg.mainLines : seg.iterLines)
-    } else {
-      const useMain = direction === 'push' ? !sel.has(seg.index) : sel.has(seg.index)
-      out.push.apply(out, useMain ? seg.mainLines : seg.iterLines)
+  try {
+    const srcPath = resolveSafe(sourceDir(ws), rel)
+    const iterPath = resolveSafe(path.join(areaDir(ws), root), rel)
+    if (!exists(srcPath) || !exists(iterPath)) return { rel: rel, ok: false, reason: 'file missing on one side' }
+    const diff = hunkDiff(fs.readFileSync(srcPath, 'utf8'), fs.readFileSync(iterPath, 'utf8'))
+    const sel = new Set((selectedIndices || []).map(Number))
+    const out = []
+    for (const seg of diff.segments) {
+      if (seg.kind === 'context') {
+        out.push.apply(out, direction === 'push' ? seg.mainLines : seg.iterLines)
+      } else {
+        const useMain = direction === 'push' ? !sel.has(seg.index) : sel.has(seg.index)
+        out.push.apply(out, useMain ? seg.mainLines : seg.iterLines)
+      }
     }
+    fs.writeFileSync(direction === 'push' ? srcPath : iterPath, out.join('\n'))
+    return { rel: rel, ok: true, hunks: sel.size }
+  } catch (err) {
+    return { rel: rel, ok: false, reason: err.message }
   }
-  fs.writeFileSync(direction === 'push' ? srcPath : iterPath, out.join('\n'))
-  return { rel: rel, ok: true, hunks: sel.size }
 }
 
 // Whole-file copy (used for new files: push adds them to the source).
@@ -296,7 +340,9 @@ module.exports = {
   scaffoldIteration,
   sourceSummary,
   diffIteration,
-  fileHunks,
+  fileSegments,
+  fileHash,
+  fileMtimes,
   hunkDiff,
   applyHunks,
   applyFiles,

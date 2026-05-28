@@ -9,55 +9,39 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        {% if direction == "push" %}
-          Push {{ hunkCount }} change{{ "s" if hunkCount != 1 }}{% if newFiles | length %} and {{ newFiles | length }} new file{{ "s" if newFiles | length != 1 }}{% endif %} into {{ sourceLabel }}?
-        {% else %}
-          Pull {{ hunkCount }} change{{ "s" if hunkCount != 1 }} from {{ sourceLabel }}?
-        {% endif %}
+        {% if direction == "push" %}Confirm: send to {{ sourceLabel }}{% else %}Confirm: update from {{ sourceLabel }}{% endif %}
       </h1>
 
       {% if direction == "push" %}
-        {{ govukWarningText({ text: "This overwrites the selected parts of " + sourceLabel + " (the source of truth) with this iteration's versions.", iconFallbackText: "Warning" }) }}
+        {{ govukWarningText({ text: "Your selected changes will replace those parts of " + sourceLabel + ", the live version.", iconFallbackText: "Warning" }) }}
       {% else %}
-        {{ govukWarningText({ text: "This overwrites the selected parts of this iteration with " + sourceLabel + "'s versions.", iconFallbackText: "Warning" }) }}
+        {{ govukWarningText({ text: sourceLabel + "'s version will replace those parts of your iteration.", iconFallbackText: "Warning" }) }}
       {% endif %}
 
-      {% if filesSummary | length %}
-        <p class="govuk-body">Changes to {{ direction }}:</p>
-        <ul class="govuk-list govuk-list--bullet">
-          {% for f in filesSummary %}
-            <li><code>{{ f.rel }}</code> — {{ f.hunks }} change{{ "s" if f.hunks != 1 }}</li>
-          {% endfor %}
-        </ul>
-      {% endif %}
+      {% set rows = [] %}
+      {% for f in filesSummary %}
+        {% set rows = (rows.push({ key: { text: f.rel }, value: { text: f.hunks + (" changes" if f.hunks != 1 else " change") } }), rows) %}
+      {% endfor %}
+      {% for rel in newFiles %}
+        {% set rows = (rows.push({ key: { text: rel }, value: { text: "whole new file" } }), rows) %}
+      {% endfor %}
+      {{ govukSummaryList({ rows: rows }) }}
 
-      {% if newFiles | length and direction == "push" %}
-        <p class="govuk-body">New files to add to {{ sourceLabel }}:</p>
-        <ul class="govuk-list govuk-list--bullet">
-          {% for rel in newFiles %}
-            <li><code>{{ rel }}</code></li>
-          {% endfor %}
-        </ul>
-      {% endif %}
-
-      <p class="govuk-body-s" style="color:#505a5f">Both folders are git-tracked, so this is reversible with <code>git restore</code> if needed.</p>
+      <p class="govuk-body-s ws-muted">You can undo this with <code>git restore</code> if needed — both folders are version-controlled.</p>
 
       <form method="post" action="/workspace/apply">
         <input type="hidden" name="ws" value="{{ ws.id }}">
         <input type="hidden" name="root" value="{{ root }}">
         <input type="hidden" name="direction" value="{{ direction }}">
-        {% for tok in hunkTokens %}
-          <input type="hidden" name="hunk" value="{{ tok }}">
-        {% endfor %}
-        {% for rel in newFiles %}
-          <input type="hidden" name="file" value="{{ rel }}">
-        {% endfor %}
+        {% for tok in hunkTokens %}<input type="hidden" name="hunk" value="{{ tok }}">{% endfor %}
+        {% for rel in newFiles %}<input type="hidden" name="file" value="{{ rel }}">{% endfor %}
+        {% for tok in filehashTokens %}<input type="hidden" name="filehash" value="{{ tok }}">{% endfor %}
         <input type="hidden" name="confirm" value="1">
         <div class="govuk-button-group">
           {% if direction == "push" %}
-            {{ govukButton({ text: "Confirm and push into " + sourceLabel, classes: "govuk-button--warning" }) }}
+            {{ govukButton({ text: "Confirm and send to " + sourceLabel, classes: "govuk-button--warning" }) }}
           {% else %}
-            {{ govukButton({ text: "Confirm and pull from " + sourceLabel }) }}
+            {{ govukButton({ text: "Confirm and update from " + sourceLabel }) }}
           {% endif %}
           <a class="govuk-link" href="/workspace/review/{{ ws.id }}/{{ root }}">Cancel</a>
         </div>

@@ -6,25 +6,6 @@
 
 {% block content %}
   {% set sourceLabel = ws.source or "source" %}
-  <style>
-    .ws-file { border: 1px solid #b1b4b6; border-radius: 6px; margin-bottom: 22px; overflow: hidden; }
-    .ws-file__hd { background: #f3f2f1; padding: 10px 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #b1b4b6; }
-    .ws-file__name { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 700; font-size: 15px; }
-    .ws-file__note { padding: 12px 14px; margin: 0; color: #505a5f; font-size: 15px; }
-    .ws-diff { display: grid; grid-template-columns: 1fr 1fr; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
-    .ws-diff__hd { background: #eef0f1; padding: 6px 12px; font-weight: 700; font-size: 12px; border-bottom: 1px solid #d2d6da; }
-    .ws-diff__hd:first-child { border-right: 1px solid #d2d6da; }
-    .ws-ln { padding: 1px 12px; white-space: pre-wrap; word-break: break-word; min-height: 20px; border-right: 1px solid #eceeef; }
-    .ws-ln--ctx { color: #3d4448; }
-    .ws-ln--del { background: #fbe9e7; }
-    .ws-ln--add { background: #e7f4ec; }
-    .ws-ln--empty { background: #fafbfb; }
-    .ws-ln--more { grid-column: 1 / -1; background: #fafbfb; color: #768089; font-style: italic; text-align: center; border-right: 0; }
-    .ws-hunk-bar { grid-column: 1 / -1; background: #fff7e6; border-top: 1px solid #f0d9a8; border-bottom: 1px solid #f0d9a8; padding: 6px 12px; display: flex; align-items: center; gap: 8px; }
-    .ws-hunk-bar label { font-size: 13px; font-weight: 600; color: #6b4e00; }
-    .ws-fileall { font-size: 13px; }
-  </style>
-
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
       <span class="govuk-caption-l">{{ ws.label }} · review changes</span>
@@ -35,17 +16,16 @@
           {% set _createdHtml %}
             <h3 class="govuk-notification-banner__heading">Iteration created: <code>{{ applyResult.root }}</code></h3>
             {% if applyResult.copied | length %}
-              <p class="govuk-body">Seeded from {{ sourceLabel }}: {% for r in applyResult.copied %}<code>{{ r }}</code>{% if not loop.last %}, {% endif %}{% endfor %}. It starts in sync — edit a page to create a change, then push it back.</p>
+              <p class="govuk-body">Started from {{ sourceLabel }} ({{ applyResult.copied | length }} page{{ "s" if applyResult.copied | length != 1 }}). It's in sync with {{ sourceLabel }} — edit a page to create a change, then send it to {{ sourceLabel }}.</p>
             {% else %}
-              <p class="govuk-body">Empty iteration. Pull pages from {{ sourceLabel }}, or add files, then they'll appear here.</p>
+              <p class="govuk-body">Empty iteration. Update pages from {{ sourceLabel }}, or add files, then they'll appear here.</p>
             {% endif %}
           {% endset %}
           {{ govukNotificationBanner({ type: "success", html: _createdHtml }) }}
-        {% elif applyResult.ok and applyResult.applied %}
+        {% elif applyResult.ok and applyResult.applied and applyResult.applied | length %}
           {% set _bannerHtml %}
             <h3 class="govuk-notification-banner__heading">
-              {{ applyResult.applied | length }} file{{ "s" if applyResult.applied | length != 1 }}
-              {{ "pushed into " + sourceLabel if applyResult.direction == "push" else "pulled from " + sourceLabel }}
+              {% if applyResult.direction == "push" %}Sent to {{ sourceLabel }}{% else %}Updated from {{ sourceLabel }}{% endif %}: {{ applyResult.applied | length }} file{{ "s" if applyResult.applied | length != 1 }}
             </h3>
             <p class="govuk-body">{% for r in applyResult.applied %}<code>{{ r }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</p>
           {% endset %}
@@ -56,10 +36,10 @@
       {% endif %}
 
       <p class="govuk-body">
-        Compared with <strong>{{ sourceLabel }}</strong>:
+        Compared with <strong>{{ sourceLabel }}</strong> (the live version):
         {{ summary.differs }} changed · {{ summary.new }} new · {{ summary.identical }} in sync.
       </p>
-      <p class="govuk-body-s" style="color:#505a5f">Tick whole files or individual change blocks, then Push&nbsp;&rarr;&nbsp;{{ sourceLabel }} or Pull&nbsp;&larr;&nbsp;{{ sourceLabel }}. Formatting and comments are ignored, so unticked lines keep their formatting. You'll confirm before anything is written.</p>
+      <p class="govuk-body-s ws-muted">Tick whole files or individual changes, then choose a direction. Only what you tick is copied; formatting and comments on untouched lines are kept. You'll confirm before anything is written.</p>
 
       {% set anyShown = false %}
       <form method="post" action="/workspace/apply">
@@ -69,59 +49,65 @@
         {% for f in files %}
           {% if f.status != 'identical' %}
             {% set anyShown = true %}
+            {% if f.hash %}<input type="hidden" name="filehash" value="{{ f.rel }}::{{ f.hash }}">{% endif %}
             <div class="ws-file" data-file="{{ loop.index }}">
               <div class="ws-file__hd">
                 <span class="ws-file__name">{{ f.rel }}</span>
                 {% if f.status == 'differs' %}
                   {{ govukTag({ text: "changed", classes: "govuk-tag--orange" }) }}
+                  {% if f.mtimes and f.mtimes.newer != 'same' %}
+                    <span class="ws-mtime">{% if f.mtimes.newer == 'iteration' %}your copy edited more recently ({{ f.mtimes.iteration }}){% else %}{{ sourceLabel }} edited more recently ({{ f.mtimes.source }}){% endif %}</span>
+                  {% endif %}
                   <span class="ws-fileall">
-                    <input type="checkbox" id="all-{{ loop.index }}" data-all-for="{{ loop.index }}">
-                    <label for="all-{{ loop.index }}">Select all changes in this file</label>
+                    <div class="govuk-checkboxes govuk-checkboxes--small">
+                      <div class="govuk-checkboxes__item">
+                        <input class="govuk-checkboxes__input" id="all-{{ loop.index }}" type="checkbox" data-all-for="{{ loop.index }}">
+                        <label class="govuk-label govuk-checkboxes__label" for="all-{{ loop.index }}">Select all changes</label>
+                      </div>
+                    </div>
                   </span>
                 {% else %}
                   {{ govukTag({ text: "new in iteration", classes: "govuk-tag--purple" }) }}
                   <span class="ws-fileall">
-                    <input type="checkbox" name="file" value="{{ f.rel }}" id="newfile-{{ loop.index }}">
-                    <label for="newfile-{{ loop.index }}">Include this whole file</label>
+                    <div class="govuk-checkboxes govuk-checkboxes--small">
+                      <div class="govuk-checkboxes__item">
+                        <input class="govuk-checkboxes__input" name="file" value="{{ f.rel }}" id="newfile-{{ loop.index }}" type="checkbox">
+                        <label class="govuk-label govuk-checkboxes__label" for="newfile-{{ loop.index }}">Include this whole file</label>
+                      </div>
+                    </div>
                   </span>
                 {% endif %}
               </div>
 
               {% if f.status == 'differs' %}
                 <div class="ws-diff">
-                  <div class="ws-diff__hd">{{ sourceLabel }} (source of truth)</div>
-                  <div class="ws-diff__hd">{{ root }} (yours)</div>
+                  <div class="ws-diff__hd">{{ sourceLabel }} (live version)</div>
+                  <div class="ws-diff__hd">{{ root }} (your iteration)</div>
                   {% for seg in f.segments %}
                     {% if seg.kind == 'context' %}
-                      {% if seg.mainLines | length > 6 %}
-                        {% for line in seg.mainLines.slice(0, 3) %}
-                          <div class="ws-ln ws-ln--ctx">{{ line }}</div><div class="ws-ln ws-ln--ctx">{{ seg.iterLines[loop.index0] }}</div>
-                        {% endfor %}
-                        <div class="ws-ln ws-ln--more">… {{ seg.mainLines | length - 6 }} unchanged lines …</div>
-                        {% for line in seg.mainLines.slice(seg.mainLines.length - 3) %}
-                          <div class="ws-ln ws-ln--ctx">{{ line }}</div><div class="ws-ln ws-ln--ctx">{{ seg.iterLines[seg.iterLines.length - 3 + loop.index0] }}</div>
-                        {% endfor %}
+                      {% if seg.collapsed %}
+                        {% for p in seg.lead %}<div class="ws-ln ws-ln--ctx">{{ p.l }}</div><div class="ws-ln ws-ln--ctx">{{ p.r }}</div>{% endfor %}
+                        <div class="ws-ln ws-ln--more">… {{ seg.hidden }} unchanged lines …</div>
+                        {% for p in seg.tail %}<div class="ws-ln ws-ln--ctx">{{ p.l }}</div><div class="ws-ln ws-ln--ctx">{{ p.r }}</div>{% endfor %}
                       {% else %}
-                        {% for line in seg.mainLines %}
-                          <div class="ws-ln ws-ln--ctx">{{ line }}</div><div class="ws-ln ws-ln--ctx">{{ seg.iterLines[loop.index0] }}</div>
-                        {% endfor %}
+                        {% for p in seg.lines %}<div class="ws-ln ws-ln--ctx">{{ p.l }}</div><div class="ws-ln ws-ln--ctx">{{ p.r }}</div>{% endfor %}
                       {% endif %}
                     {% else %}
                       <div class="ws-hunk-bar">
-                        <input class="ws-hunk" type="checkbox" name="hunk" value="{{ f.rel }}::{{ seg.index }}" id="h-{{ loop.index }}-{{ seg.index }}">
-                        <label for="h-{{ loop.index }}-{{ seg.index }}">Change {{ seg.index + 1 }}</label>
+                        <div class="govuk-checkboxes govuk-checkboxes--small">
+                          <div class="govuk-checkboxes__item">
+                            <input class="govuk-checkboxes__input ws-hunk" type="checkbox" name="hunk" value="{{ f.rel }}::{{ seg.index }}" id="h-{{ loop.index }}-{{ seg.index }}">
+                            <label class="govuk-label govuk-checkboxes__label" for="h-{{ loop.index }}-{{ seg.index }}">Change {{ seg.index + 1 }} — {{ seg.removed }} removed, {{ seg.added }} added</label>
+                          </div>
+                        </div>
                       </div>
-                      {% for line in seg.mainLines %}
-                        <div class="ws-ln ws-ln--del">{{ line }}</div><div class="ws-ln ws-ln--empty"></div>
-                      {% endfor %}
-                      {% for line in seg.iterLines %}
-                        <div class="ws-ln ws-ln--empty"></div><div class="ws-ln ws-ln--add">{{ line }}</div>
-                      {% endfor %}
+                      {% for line in seg.mainLines %}<div class="ws-ln ws-ln--del">{{ line }}</div><div class="ws-ln ws-ln--empty"></div>{% endfor %}
+                      {% for line in seg.iterLines %}<div class="ws-ln ws-ln--empty"></div><div class="ws-ln ws-ln--add">{{ line }}</div>{% endfor %}
                     {% endif %}
                   {% endfor %}
                 </div>
               {% else %}
-                <p class="ws-file__note">Only exists in this iteration — push adds it to {{ sourceLabel }}. (Cannot pull — {{ sourceLabel }} has no version.)</p>
+                <p class="ws-file__note">Only in your iteration — sending it adds it to {{ sourceLabel }}. (Can't update from {{ sourceLabel }} — it has no version of this file.)</p>
               {% endif %}
             </div>
           {% endif %}
@@ -129,8 +115,8 @@
 
         {% if anyShown %}
           <div class="govuk-button-group govuk-!-margin-top-4">
-            {{ govukButton({ text: "Push selected → " + sourceLabel, name: "direction", value: "push" }) }}
-            {{ govukButton({ text: "Pull selected ← " + sourceLabel, name: "direction", value: "pull", classes: "govuk-button--secondary" }) }}
+            {{ govukButton({ text: "Send selected to " + sourceLabel, name: "direction", value: "push" }) }}
+            {{ govukButton({ text: "Update selected from " + sourceLabel, name: "direction", value: "pull", classes: "govuk-button--secondary" }) }}
           </div>
         {% else %}
           <p class="govuk-body">Nothing differs — this iteration is in sync with {{ sourceLabel }}.</p>

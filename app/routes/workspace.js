@@ -99,7 +99,13 @@ function renderReview (req, res, ws, root) {
     return notFound(res, 'No folder "' + root + '" was found.')
   }
   const files = statuses.map(function (f) {
-    if (f.status === 'differs') return Object.assign({}, f, { segments: iterations.fileHunks(ws, root, f.rel) })
+    if (f.status === 'differs') {
+      return Object.assign({}, f, {
+        segments: iterations.fileSegments(ws, root, f.rel),
+        hash: iterations.fileHash(ws, root, f.rel),
+        mtimes: iterations.fileMtimes(ws, root, f.rel)
+      })
+    }
     return f
   })
   res.render('workspace/review', {
@@ -139,6 +145,23 @@ router.post('/workspace/apply', devOnly, function (req, res) {
     return res.redirect(backUrl)
   }
 
+  // Stale-state guard: each file's hash was embedded at review time. If a
+  // file changed since (another tab, git, an edit), abort rather than write
+  // against a diff the user never saw — the submitted hunk indices would map
+  // to the wrong blocks.
+  const submittedHashes = {}
+  cleanList(req.body.filehash).forEach(function (tok) {
+    const sep = tok.lastIndexOf('::')
+    if (sep !== -1) submittedHashes[tok.slice(0, sep)] = tok.slice(sep + 2)
+  })
+  const stale = fileWithHunks.filter(function (rel) {
+    return submittedHashes[rel] && submittedHashes[rel] !== iterations.fileHash(ws, root, rel)
+  })
+  if (stale.length) {
+    req.session.data['workspace-apply-result'] = { ok: false, message: 'These files changed since you opened this review, so nothing was applied: ' + stale.join(', ') + '. Reload and review again.' }
+    return res.redirect(backUrl)
+  }
+
   if (!req.body.confirm) {
     return res.render('workspace/confirm', {
       ws: ws,
@@ -146,6 +169,7 @@ router.post('/workspace/apply', devOnly, function (req, res) {
       direction: direction,
       hunkTokens: hunkTokens,
       newFiles: newFiles,
+      filehashTokens: cleanList(req.body.filehash),
       filesSummary: fileWithHunks.map(function (rel) { return { rel: rel, hunks: byFile[rel].length } }),
       hunkCount: hunkTokens.length
     })
