@@ -1,7 +1,37 @@
 {% extends "layouts/" + version + ".njk" %}
 
+{# Enable the new GOV.UK brand (blue) for this page only. Propagates up the
+   extends chain to template.njk, which adds the govuk-template--rebranded class. #}
+{% set govukRebrand = true %}
+
 {% block pageTitle %}
   pEPR: Regulators' Service – pEPR – GOV.UK
+{% endblock %}
+
+{# Page-specific header: GOV.UK header + service navigation. Overrides the shared
+   header in layouts/main.njk for this page only — every other page is unaffected.
+   Primary header carries the service name and Sign out (regular weight, underlined).
+   Environment Agency and the signed-in user's name are identity text (no href)
+   shown left-aligned in the sub navigation.
+   navigationId avoids a duplicate id="navigation" clash with the header's nav. #}
+{% block header %}
+  {{ govukHeader({
+    rebrand: true,
+    homepageUrl: "/",
+    serviceName: "pEPR: Regulators' Service",
+    serviceUrl: "/" ~ version ~ "/certificates-of-compliance/main/regulator-index",
+    navigation: [
+      { href: "#", html: '<span class="v3-header-signout">Sign out</span>' }
+    ]
+  }) }}
+
+  {{ govukServiceNavigation({
+    navigationId: "service-navigation",
+    navigation: [
+      { text: "Environment Agency" },
+      { text: "Syed Raza" }
+    ]
+  }) }}
 {% endblock %}
 
 {% block beforeContent %}
@@ -13,13 +43,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">
-      pEPR: Regulators' Service
-    </h1>
-    <h2 class="govuk-heading-l govuk-!-margin-bottom-2">
-      Regulator Org - Nation 1
-    </h2>
-    <span class="govuk-caption-l govuk-!-margin-bottom-5">Syed Raza</span>
+    <h1 class="govuk-visually-hidden">pEPR: Regulators' Service</h1>
 
     <ul class="govuk-list">
       <li>

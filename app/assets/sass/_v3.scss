@@ -1,4 +1,11 @@
 .v3 {
+  // Regulator index header (regulator-index page only)
+  // Persistent underline on the Sign out link (header links only
+  // underline on hover by default).
+  .v3-header-signout {
+    text-decoration: underline;
+  }
+
   // Declaration box — grey container used on certificate details page
   .v3-declaration-box {
     background-color: govuk-colour("light-grey");
@@ -1424,6 +1431,20 @@ body:has(.v3-sticky-actions) {
 
   @include govuk-media-query($until: tablet) {
     padding-bottom: 100px;
+  }
+}
+
+// Vertically align the header navigation (Sign out) with the service name.
+// In the rebrand, GOV.UK zeroes the nav's top padding when a service name is
+// present, so the link sits at the top of the bar. Restore the standalone nav
+// rhythm (+/-7px offset) so it aligns to the GOV.UK logo baseline like the
+// service name. Targets the --rebranded class on <html> (an ancestor of .v3),
+// so it must sit outside the .v3 wrapper. The regulator-index page is the only
+// rebranded page, so this is effectively page-scoped.
+.govuk-template--rebranded .govuk-header__service-name + .govuk-header__navigation {
+  @include govuk-media-query($from: desktop) {
+    padding-top: govuk-spacing(3) + 7px;
+    padding-bottom: govuk-spacing(3) - 7px;
   }
 }
 
