@@ -1,6 +1,30 @@
 # Claude AI Agents, Workflow, and Capture Reference
 
-Process-side detail extracted from CLAUDE.md so the main rules file stays light. Read this when you're about to spawn an agent, start a new version, capture a snapshot, or open a PR.
+Process-side detail extracted from CLAUDE.md so the main rules file stays light. Read this when you're about to spawn an agent, start a new version, capture a snapshot, open a PR, or produce a plan/report.
+
+---
+
+## HTML working artifacts
+
+When producing a **human-facing deliverable** — an implementation plan, journey/flow map, design-option comparison, prototype audit, QA/test report, or research summary — write it as a **self-contained HTML artifact** in the top-level `artifacts/` folder, not as a wall of chat text or a throwaway `.md`. Based on Anthropic's article *"the unreasonable effectiveness of HTML"*: laid-out HTML makes intentions visible (tables, status colours, decision callouts) so the user can see what's about to be built before any code is written.
+
+**Do this for:** plans, flow maps, comparisons, audits, reports, research, guides — anything worth keeping and looking at.
+
+**Don't do this for:** short answers, quick edits, or direct questions — those stay as plain chat. And these files **stay Markdown** deliberately:
+- `CLAUDE.md`, `CLAUDE-REFERENCE.md`, `CLAUDE-AGENTS.md` — loaded into context every turn; HTML would waste tokens and isn't browser-shared.
+- `app/docs/*.md` — already rendered to HTML via the `marked` pipeline at `/docs`.
+- `.planning/*.md` — schema-bound, GSD-managed.
+
+**How to create one:**
+1. Copy `artifacts/_template.html` to a descriptive name (e.g. `artifacts/allocation-reassign-plan.html`).
+2. Fill in the four head tags — `<title>`, `<meta name="description">`, `<meta name="artifact-type">` (`plan | flow-map | comparison | audit | report | research | guide`), `<meta name="artifact-date">` (today, `YYYY-MM-DD`). The index reads these.
+3. Use the built-in callouts (`callout--decision`, `callout--warn`, `callout--good`, `callout--bad`) to make decisions, open questions, and risks explicit.
+4. Keep each artifact **self-contained** — its own inline CSS, no external dependencies — so it renders anywhere and is shareable as a single file.
+5. Files prefixed with `_` (like the template) are hidden from the index.
+
+**Viewing:** while `npm run dev` is running, the list is at `localhost:3000/artifacts` (served by `app/routes.js`; the dynamic index reads each file's head tags, individual files are sent by a validated `GET /artifacts/:filename` route — no `express.static`, because `express` isn't resolvable from the project root).
+
+**Tell the user the URL** when you produce an artifact, e.g. "Plan ready at `localhost:3000/artifacts/allocation-reassign-plan.html`."
 
 ---
 

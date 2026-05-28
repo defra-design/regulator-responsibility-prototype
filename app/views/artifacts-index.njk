@@ -1,0 +1,49 @@
+{% extends "layouts/main.html" %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+      tag: {
+      html: "Artifacts",
+      classes: 'govuk-tag--purple'
+  },
+  text: 'Plans, reports and analysis produced as self-contained HTML.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-xl">Working artifacts</h1>
+      <p class="govuk-body-l">Plans, flow maps, design comparisons, audits, reports and research — each a self-contained HTML page you can open, print or share.</p>
+
+      {% if artifacts and artifacts.length %}
+        <ul class="govuk-list govuk-!-margin-top-6">
+          {% for a in artifacts %}
+            <li class="govuk-!-margin-bottom-4 govuk-!-padding-bottom-3" style="border-bottom: 1px solid #b1b4b6;">
+              <h2 class="govuk-heading-m govuk-!-margin-bottom-1">
+                <a href="/artifacts/{{ a.filename }}" class="govuk-link govuk-link--no-visited-state">{{ a.title }}</a>
+              </h2>
+              <p class="govuk-body-s govuk-!-margin-bottom-1">
+                {% if a.type %}{{ govukTag({ text: a.type, classes: "govuk-tag--purple" }) }}{% endif %}
+                {% if a.date %}<span class="govuk-!-margin-left-1">{{ a.date }}</span>{% endif %}
+              </p>
+              {% if a.description %}
+                <p class="govuk-body govuk-!-margin-bottom-0">{{ a.description }}</p>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="govuk-body govuk-!-margin-top-6">No artifacts yet. They appear here as Claude produces plans, reports and analysis.</p>
+      {% endif %}
+
+      <div class="govuk-!-margin-top-6">
+        {{ govukButton({
+          text: "Back to prototype",
+          classes: "govuk-button--secondary",
+          href: "/"
+        }) }}
+      </div>
+    </div>
+  </div>
+{% endblock %}

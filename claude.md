@@ -235,6 +235,7 @@ When the user gives design feedback (spacing, font size, margins, tag colours), 
 
 Detail in `CLAUDE-AGENTS.md`. Headline points:
 
+- **Human-facing deliverables go in `artifacts/` as self-contained HTML** — plans, flow maps, design-option comparisons, audits, QA/test reports, research summaries. Copy `artifacts/_template.html`, fill the head meta tags, use the decision/warning callouts to make intentions explicit, and tell the user the URL (`localhost:3000/artifacts/...`). Short answers and quick edits stay as chat. CLAUDE.md, `app/docs/`, and `.planning/` stay Markdown. Full convention in `CLAUDE-AGENTS.md`.
 - **Quality agents auto-spawn** on file-change triggers (e.g. `design-reviewer` after editing a `.njk`, `route-checker` after editing a route, `cross-folder-consistency-checker` after editing mvp). Run in background. Don't ask permission — `CLAUDE-AGENTS.md` lists every trigger.
 - **Before working in a version**, read `app/views/{version}/VERSION.md`.
 - **Before replacing a design**, snapshot it. Per-page: `node scripts/snapshot-page.js <url> [date]`. Folder/journey: `npm run snapshot:folder <target-folder>`.

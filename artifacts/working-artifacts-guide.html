@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Working artifacts — how Claude shares plans and reports</title>
+  <meta name="description" content="Why and how Claude produces plans, audits, reports and flow maps as self-contained HTML you can open in a browser.">
+  <meta name="artifact-type" content="guide">
+  <meta name="artifact-date" content="2026-05-28">
+
+  <style>
+    :root {
+      --ink: #0b0c0c; --muted: #505a5f; --line: #d2d6da; --bg: #f5f6f7; --card: #ffffff;
+      --accent: #1d70b8; --accent-dark: #0f4b80; --good: #00703c; --warn: #b35900; --bad: #d4351c; --decision: #4c2c92;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px 80px; }
+    header.masthead { background: var(--ink); color: #fff; padding: 28px 0 24px; border-bottom: 6px solid var(--accent); }
+    header.masthead .wrap { padding-bottom: 0; }
+    .eyebrow { font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: #b1b4b6; margin: 0 0 6px; }
+    header.masthead h1 { font-size: 32px; line-height: 1.15; margin: 0 0 14px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; color: #b1b4b6; }
+    .tag { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; background: var(--accent); color: #fff; }
+    main { margin-top: 32px; }
+    section.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 24px 28px; margin-bottom: 20px; }
+    h2 { font-size: 24px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+    h3 { font-size: 19px; margin: 24px 0 8px; }
+    p, li { font-size: 17px; }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-dark); }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 4px; font-size: 16px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f3f2f1; font-weight: 700; }
+    tbody tr:last-child td { border-bottom: 0; }
+    code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 15px; background: #f3f2f1; padding: 1px 5px; border-radius: 3px; }
+    .callout { border-left: 5px solid var(--accent); background: #f0f6fb; padding: 14px 18px; margin: 16px 0; border-radius: 0 4px 4px 0; }
+    .callout--decision { border-left-color: var(--decision); background: #f3effa; }
+    .callout--warn { border-left-color: var(--warn); background: #fdf3e8; }
+    .callout--good { border-left-color: var(--good); background: #e9f4ee; }
+    .callout p:first-child { margin-top: 0; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout .label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 24px; }
+    .btn { font: inherit; font-size: 15px; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 8px 14px; border-radius: 4px; text-decoration: none; }
+    .btn:hover { background: #f3f2f1; }
+    @media print { body { background: #fff; } .toolbar, header.masthead { display: none; } section.card { border: 0; padding: 0; } }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">Working artifact</p>
+      <h1>Working artifacts</h1>
+      <div class="meta">
+        <span class="tag">Guide</span>
+        <span>2026-05-28</span>
+        <span>·</span>
+        <span>How Claude shares plans, reports and analysis you can open in a browser</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main>
+      <div class="toolbar">
+        <a class="btn" href="/artifacts">&larr; All artifacts</a>
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+
+      <section class="card">
+        <h2>What this is</h2>
+        <p>When Claude plans a feature, maps a journey, weighs design options, audits the prototype, or reports test results, it now produces a <strong>self-contained HTML artifact</strong> in the <code>artifacts/</code> folder instead of dumping a wall of text in chat or leaving a throwaway Markdown file.</p>
+        <p>Each artifact is a single HTML file with its own styling, viewable in any browser. While the dev server is running you can open the list at <code>localhost:3000/artifacts</code>.</p>
+        <div class="callout callout--good">
+          <span class="label">Why</span>
+          <p>HTML lets intentions show up visually — tables, status colours, decision callouts, flow diagrams — so you can scan a plan in seconds and see <em>what Claude means to build</em> before any code is written. Markdown walls are easy to skim past; a laid-out page is not.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>When you'll get an artifact</h2>
+        <table>
+          <thead><tr><th>Type</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td><code>plan</code></td><td>Implementation plans before building — what changes, in what order, with mockups or data flows.</td></tr>
+            <tr><td><code>flow-map</code></td><td>A journey or route map — pages, branches, entry and exit points.</td></tr>
+            <tr><td><code>comparison</code></td><td>Two or more design options side by side, with trade-offs.</td></tr>
+            <tr><td><code>audit</code></td><td>A sweep of the prototype — consistency, accessibility, content, broken links.</td></tr>
+            <tr><td><code>report</code></td><td>Results of a task — what changed, test results, before/after.</td></tr>
+            <tr><td><code>research</code></td><td>Synthesised findings or domain notes for a feature.</td></tr>
+          </tbody>
+        </table>
+        <p>Short answers, quick edits, and direct questions still come back as plain chat — artifacts are for things worth keeping and looking at.</p>
+      </section>
+
+      <section class="card">
+        <h2>What stays as Markdown (and why)</h2>
+        <p>HTML is for human-facing outputs. These stay Markdown deliberately:</p>
+        <ul>
+          <li><strong><code>CLAUDE.md</code>, <code>CLAUDE-REFERENCE.md</code>, <code>CLAUDE-AGENTS.md</code></strong> — loaded into Claude's context every turn. HTML would burn tokens on every message and isn't browser-shared.</li>
+          <li><strong><code>app/docs/*.md</code></strong> — already rendered to styled HTML through the <code>marked</code> pipeline at <code>/docs</code>. Converting the source would break that.</li>
+          <li><strong><code>.planning/*.md</code></strong> — schema-bound and managed by the GSD tooling.</li>
+        </ul>
+        <div class="callout callout--decision">
+          <span class="label">Decision</span>
+          <p>Working artifacts only become HTML. Persistent instruction and tooling files stay Markdown — this matches the source article's own caveat that Markdown remains right for what the model reads and edits constantly.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>How a new artifact is made</h2>
+        <ol>
+          <li>Copy <code>artifacts/_template.html</code> to a descriptive name, e.g. <code>artifacts/allocation-reassign-plan.html</code>.</li>
+          <li>Fill in the four head tags — <code>&lt;title&gt;</code>, <code>description</code>, <code>artifact-type</code>, <code>artifact-date</code>. The <code>/artifacts</code> list reads these.</li>
+          <li>Write the content using the built-in callouts (<em>decision</em>, <em>open question</em>, <em>warning</em>) so intentions and risks are explicit.</li>
+          <li>Files prefixed with <code>_</code> (like the template) are hidden from the list.</li>
+        </ol>
+        <div class="callout callout--warn">
+          <span class="label">Note</span>
+          <p>Each artifact carries its own inline CSS so it stays shareable as a single file — open it, email it, or drop it in a ticket and it renders anywhere with no build step.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Based on Anthropic's article "the unreasonable effectiveness of HTML". Working artifact for the Regulator Responsibility Prototype — see <a href="/artifacts">all artifacts</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>

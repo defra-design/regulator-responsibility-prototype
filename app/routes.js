@@ -861,6 +861,85 @@ router.get('/snapshots', function (req, res) {
 });
 
 // ============================================
+// HTML WORKING ARTIFACTS
+// ============================================
+//
+// Plans, flow maps, design comparisons, audits, reports and research —
+// produced as self-contained HTML files in the top-level artifacts/ folder
+// and served here so they're viewable in a browser. The dynamic index reads
+// each file's <title> and meta tags; individual files are served statically.
+//
+// See CLAUDE-AGENTS.md "HTML working artifacts" for the convention.
+
+const artifactsDir = path.join(__dirname, '..', 'artifacts');
+
+/**
+ * Extract listing metadata from an artifact's head tags.
+ */
+function extractArtifactMeta (filePath, filename) {
+  const content = fs.readFileSync(filePath, 'utf8');
+  const titleMatch = content.match(/<title>([\s\S]*?)<\/title>/i);
+  const descMatch = content.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
+  const typeMatch = content.match(/<meta\s+name=["']artifact-type["']\s+content=["']([^"']*)["']/i);
+  const dateMatch = content.match(/<meta\s+name=["']artifact-date["']\s+content=["']([^"']*)["']/i);
+  const stats = fs.statSync(filePath);
+  return {
+    filename: filename,
+    title: titleMatch ? titleMatch[1].trim() : filename,
+    description: descMatch ? descMatch[1] : null,
+    type: typeMatch ? typeMatch[1] : null,
+    date: dateMatch ? dateMatch[1] : null,
+    lastModified: stats.mtime
+  };
+}
+
+/**
+ * Artifacts index — lists every .html artifact (excluding _-prefixed files
+ * like the template), newest first by artifact-date then file mtime.
+ *
+ * Route: GET /artifacts
+ */
+router.get(['/artifacts', '/artifacts/'], function (req, res) {
+  let artifacts = [];
+  try {
+    artifacts = fs.readdirSync(artifactsDir)
+      .filter(f => f.endsWith('.html') && !f.startsWith('_'))
+      .map(f => extractArtifactMeta(path.join(artifactsDir, f), f))
+      .sort((a, b) => {
+        if (a.date && b.date && a.date !== b.date) return a.date < b.date ? 1 : -1;
+        return b.lastModified - a.lastModified;
+      });
+  } catch (err) {
+    // artifacts/ folder doesn't exist yet — render the empty state.
+  }
+  res.render('artifacts-index', { artifacts: artifacts });
+});
+
+/**
+ * Serve an individual artifact file (e.g. /artifacts/plan-x.html).
+ *
+ * Artifacts are self-contained HTML with inline CSS, so sending the raw file
+ * is sufficient — no static asset pipeline needed. Filename is validated to
+ * prevent path traversal.
+ *
+ * Route: GET /artifacts/:filename
+ */
+router.get('/artifacts/:filename', function (req, res) {
+  const filename = req.params.filename;
+  if (!/^[a-zA-Z0-9_-]+\.html$/.test(filename)) {
+    return res.status(400).send('Invalid filename');
+  }
+  const filePath = path.join(artifactsDir, filename);
+  if (!fs.existsSync(filePath)) {
+    return res.status(404).render('error', {
+      error: 'Artifact not found',
+      message: 'The artifact "' + filename + '" could not be found.'
+    });
+  }
+  res.type('html').send(fs.readFileSync(filePath, 'utf8'));
+});
+
+// ============================================
 // VERSION-SPECIFIC ROUTE HANDLERS
 // ============================================
 
