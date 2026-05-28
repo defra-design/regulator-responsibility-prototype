@@ -104,26 +104,45 @@ router.post('/workspace/new', devOnly, function (req, res) {
 })
 
 // Review — shared renderer for flat and nested iterations.
+const ATTR_RANK = { feature: 0, conflict: 1, 'main-moved-on': 2, unattributed: 3 }
+
 function renderReview (req, res, ws, root) {
   const statuses = iterations.diffIteration(ws, root)
   if (statuses.length === 0 && root === ws.id) {
     return notFound(res, 'No folder "' + root + '" was found.')
   }
+  const baseline = iterations.readBaseline(ws, root)
+  const baseSha = baseline ? baseline.baseSha : null
+  const attrCounts = { feature: 0, 'main-moved-on': 0, conflict: 0, unattributed: 0 }
   const files = statuses.map(function (f) {
     if (f.status === 'differs') {
+      const attribution = iterations.attributeFile(ws, root, f.rel, baseSha)
+      attrCounts[attribution]++
       return Object.assign({}, f, {
         segments: iterations.fileSegments(ws, root, f.rel),
         hash: iterations.fileHash(ws, root, f.rel),
-        mtimes: iterations.fileMtimes(ws, root, f.rel)
+        mtimes: iterations.fileMtimes(ws, root, f.rel),
+        attribution: attribution
       })
     }
     return f
+  })
+  // Keep status order (differs, new, identical); within differs, order by
+  // attribution so your-changes / conflicts / main-moved-on cluster.
+  const STATUS_RANK = { differs: 0, new: 1, identical: 2 }
+  files.sort(function (a, b) {
+    if (STATUS_RANK[a.status] !== STATUS_RANK[b.status]) return STATUS_RANK[a.status] - STATUS_RANK[b.status]
+    if (a.status === 'differs' && a.attribution !== b.attribution) return ATTR_RANK[a.attribution] - ATTR_RANK[b.attribution]
+    return a.rel < b.rel ? -1 : 1
   })
   res.render('workspace/review', {
     ws: ws,
     root: root,
     files: files,
     summary: iterations.summarise(statuses),
+    baseline: baseline,
+    baselineStale: baseline ? baseline.baseSha !== iterations.headSha() : false,
+    attrCounts: attrCounts,
     applyResult: takeApplyResult(req)
   })
 }
@@ -137,6 +156,21 @@ router.get('/workspace/review/:ws/:capability', devOnly, function (req, res) {
   const ws = iterations.getWorkspace(req.params.ws)
   if (!ws) return notFound(res, 'Unknown workspace.')
   renderReview(req, res, ws, req.params.capability)
+})
+
+// Set / re-stamp a capability's baseline to the current main commit.
+router.post('/workspace/baseline', devOnly, function (req, res) {
+  const ws = iterations.getWorkspace(req.body.ws)
+  if (!ws) return notFound(res, 'Unknown workspace.')
+  const root = req.body.root
+  const backUrl = '/workspace/review/' + ws.id + '/' + root.split('/').map(encodeURIComponent).join('/')
+  try {
+    const data = iterations.writeBaseline(ws, root)
+    req.session.data['workspace-apply-result'] = { ok: true, baselineSet: true, baseDate: data.baseDate }
+  } catch (err) {
+    req.session.data['workspace-apply-result'] = { ok: false, message: 'Could not set the baseline: ' + err.message }
+  }
+  res.redirect(backUrl)
 })
 
 // Apply selected hunks (+ whole new files) in a direction. Two-step confirm.

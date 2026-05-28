@@ -17,8 +17,10 @@
 const fs = require('fs')
 const path = require('path')
 const crypto = require('crypto')
+const { execFileSync } = require('child_process')
 
 const VIEWS_V3 = path.join(__dirname, '..', 'views', 'v3')
+const REPO_ROOT = path.join(__dirname, '..', '..')
 const SEP = path.sep
 
 // ---- Workspace registry ---------------------------------------------------
@@ -339,6 +341,58 @@ function fileMtimes (ws, root, rel) {
   }
 }
 
+// ---- Baseline & attribution -----------------------------------------------
+// A capability records the main commit it last synced with (`baseSha`). With
+// that common ancestor we can attribute each difference: did the feature change
+// this, or has main moved on since? Baselines live in a `.capability.json`
+// marker at the iteration root (separate from the `.iteration.json` scaffold
+// marker, which only flags nested iterations).
+
+function git (args) {
+  return execFileSync('git', args, { cwd: REPO_ROOT, maxBuffer: 8 * 1024 * 1024 }).toString()
+}
+
+function headSha () {
+  try { return git(['rev-parse', 'HEAD']).trim() } catch (e) { return null }
+}
+
+function baselinePath (ws, root) { return path.join(areaDir(ws), root, '.capability.json') }
+
+function readBaseline (ws, root) {
+  try { return JSON.parse(fs.readFileSync(baselinePath(ws, root), 'utf8')) } catch (e) { return null }
+}
+
+function writeBaseline (ws, root) {
+  const data = { workspace: ws.id, root: root, baseSha: headSha(), baseDate: new Date().toISOString().slice(0, 10) }
+  fs.writeFileSync(baselinePath(ws, root), JSON.stringify(data, null, 2) + '\n')
+  return data
+}
+
+// The source's committed version of `rel` at the baseline commit (null if the
+// file didn't exist then).
+function baseText (ws, rel, baseSha) {
+  const abs = path.join(sourceDir(ws), rel)
+  const repoRel = path.relative(REPO_ROOT, abs).split(SEP).join('/')
+  try { return git(['show', baseSha + ':' + repoRel]) } catch (e) { return null }
+}
+
+// Attribute a differing file against the baseline: 'feature' (only the
+// capability changed it), 'main-moved-on' (only the source changed it),
+// 'conflict' (both), or 'unattributed' (no baseline / file is newer than it).
+// Folder noise is ignored, same as the diff.
+function attributeFile (ws, root, rel, baseSha) {
+  if (!baseSha) return 'unattributed'
+  const base = baseText(ws, rel, baseSha)
+  if (base == null) return 'unattributed'
+  const canon = makeCanon(ws, root)
+  const baseN = normalizeText(base, canon)
+  const mainChanged = normalizeText(srcText(ws, rel), canon) !== baseN
+  const capChanged = normalizeText(iterText(ws, root, rel), canon) !== baseN
+  if (capChanged && mainChanged) return 'conflict'
+  if (mainChanged) return 'main-moved-on'
+  return 'feature'
+}
+
 // ---- Apply ----------------------------------------------------------------
 
 // push: selected hunks adopt the iteration's version → written into source
@@ -422,6 +476,7 @@ function scaffoldIteration (ws, capability, iteration, pages) {
     fs.copyFileSync(src, dst)
     copied.push(rel)
   })
+  writeBaseline(ws, capability + '/' + iteration)
   return { capability: capability, iteration: iteration, root: capability + '/' + iteration, copied: copied }
 }
 
@@ -460,6 +515,10 @@ module.exports = {
   hunkDiff,
   makeCanon,
   rewritePaths,
+  headSha,
+  readBaseline,
+  writeBaseline,
+  attributeFile,
   applyHunks,
   applyFiles,
   summarise,

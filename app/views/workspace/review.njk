@@ -4,6 +4,20 @@
   {{ govukBackLink({ text: "Back to workspace", href: "/workspace" }) }}
 {% endblock %}
 
+{% macro attrHeading(a, counts) %}
+  {% if a == 'feature' %}Your changes — safe to send to main ({{ counts.feature }})
+  {% elif a == 'conflict' %}Conflicts — both sides changed ({{ counts.conflict }})
+  {% elif a == 'main-moved-on' %}Main moved on — update yours instead ({{ counts['main-moved-on'] }})
+  {% else %}Edits ({{ counts.unattributed }}){% endif %}
+{% endmacro %}
+
+{% macro attrTag(a) %}
+  {% if a == 'feature' %}{{ govukTag({ text: "your change", classes: "govuk-tag--green" }) }}
+  {% elif a == 'conflict' %}{{ govukTag({ text: "conflict", classes: "govuk-tag--red" }) }}
+  {% elif a == 'main-moved-on' %}{{ govukTag({ text: "main moved on", classes: "govuk-tag--blue" }) }}
+  {% else %}{{ govukTag({ text: "changed", classes: "govuk-tag--orange" }) }}{% endif %}
+{% endmacro %}
+
 {% block content %}
   {% set sourceLabel = ws.source or "source" %}
   <div class="govuk-grid-row">
@@ -12,7 +26,9 @@
       <h1 class="govuk-heading-l govuk-!-margin-bottom-2">{{ root }}</h1>
 
       {% if applyResult %}
-        {% if applyResult.created %}
+        {% if applyResult.baselineSet %}
+          {{ govukNotificationBanner({ type: "success", html: "<h3 class='govuk-notification-banner__heading'>Baseline set to main as of " + applyResult.baseDate + "</h3><p class='govuk-body'>Changes are now attributed: your edits, where main has moved on, and conflicts.</p>" }) }}
+        {% elif applyResult.created %}
           {% set _createdHtml %}
             <h3 class="govuk-notification-banner__heading">Iteration created: <code>{{ applyResult.root }}</code></h3>
             {% if applyResult.copied | length %}
@@ -39,9 +55,44 @@
         Compared with <strong>{{ sourceLabel }}</strong> (the live version):
         {{ summary.differs }} changed · {{ summary.new }} new · {{ summary.identical }} in sync.
       </p>
+
+      {# Baseline status — the common ancestor that lets us attribute changes. #}
+      {% if baseline %}
+        <p class="govuk-body-s ws-muted">
+          Baseline: {{ sourceLabel }} as of {{ baseline.baseDate }}.
+          {% if baselineStale %}<strong>{{ sourceLabel }} has new commits since</strong> — “main moved on” reflects them.{% endif %}
+        </p>
+      {% else %}
+        {% set _noBaseHtml %}
+          <p class="govuk-body">No baseline set, so changes can't be told apart from {{ sourceLabel }}'s. Set one to enable attribution (your changes vs main moved on vs conflicts).</p>
+          <form method="post" action="/workspace/baseline">
+            <input type="hidden" name="ws" value="{{ ws.id }}">
+            <input type="hidden" name="root" value="{{ root }}">
+            {{ govukButton({ text: "Set baseline to current " + sourceLabel, classes: "govuk-button--secondary govuk-!-margin-bottom-0" }) }}
+          </form>
+        {% endset %}
+        {{ govukNotificationBanner({ titleText: "No baseline", html: _noBaseHtml }) }}
+      {% endif %}
+
       <p class="govuk-body-s ws-muted">Tick whole files or individual changes, then choose a direction. Only what you tick is copied; formatting and comments on untouched lines are kept. You'll confirm before anything is written.</p>
 
-      {% if summary.differs %}
+      {% if baseline and attrCounts.feature %}
+        <form method="post" action="/workspace/apply" class="ws-quick">
+          <input type="hidden" name="ws" value="{{ ws.id }}">
+          <input type="hidden" name="root" value="{{ root }}">
+          <input type="hidden" name="direction" value="push">
+          {% for f in files %}
+            {% if f.status == 'differs' and f.attribution == 'feature' %}
+              {% if f.hash %}<input type="hidden" name="filehash" value="{{ f.rel }}::{{ f.hash }}">{% endif %}
+              {% for seg in f.segments %}{% if seg.kind == 'hunk' %}<input type="hidden" name="hunk" value="{{ f.rel }}::{{ seg.index }}">{% endif %}{% endfor %}
+            {% endif %}
+          {% endfor %}
+          {{ govukButton({ text: "Send all your changes to " + sourceLabel, classes: "govuk-!-margin-bottom-0" }) }}
+          <span class="ws-mtime">Sends only the {{ attrCounts.feature }} file{{ "s" if attrCounts.feature != 1 }} you changed. Leaves “main moved on” and conflicts alone.</span>
+        </form>
+      {% endif %}
+
+      {% if not baseline and summary.differs %}
         <form method="post" action="/workspace/apply" class="ws-quick">
           <input type="hidden" name="ws" value="{{ ws.id }}">
           <input type="hidden" name="root" value="{{ root }}">
@@ -80,8 +131,14 @@
         {% for f in files %}
           {% if f.status != 'identical' %}
             {% set anyShown = true %}
-            {% if f.status == 'differs' and (loop.first or files[loop.index0 - 1].status != 'differs') %}
-              <h2 class="govuk-heading-m govuk-!-margin-top-4 govuk-!-margin-bottom-2">Edits to main pages <span class="ws-mtime">({{ summary.differs }})</span></h2>
+            {% if f.status == 'differs' %}
+              {% if baseline %}
+                {% if loop.first or files[loop.index0 - 1].status != 'differs' or files[loop.index0 - 1].attribution != f.attribution %}
+                  <h2 class="govuk-heading-m govuk-!-margin-top-4 govuk-!-margin-bottom-2">{{ attrHeading(f.attribution, attrCounts) }}</h2>
+                {% endif %}
+              {% elif loop.first or files[loop.index0 - 1].status != 'differs' %}
+                <h2 class="govuk-heading-m govuk-!-margin-top-4 govuk-!-margin-bottom-2">Edits to main pages <span class="ws-mtime">({{ summary.differs }})</span></h2>
+              {% endif %}
             {% elif f.status == 'new' and (loop.first or files[loop.index0 - 1].status != 'new') %}
               <h2 class="govuk-heading-m govuk-!-margin-top-4 govuk-!-margin-bottom-2">New in this feature <span class="ws-mtime">({{ summary.new }})</span></h2>
             {% endif %}
@@ -90,7 +147,7 @@
               <div class="ws-file__hd">
                 <span class="ws-file__name">{{ f.rel }}</span>
                 {% if f.status == 'differs' %}
-                  {{ govukTag({ text: "changed", classes: "govuk-tag--orange" }) }}
+                  {{ attrTag(f.attribution) }}
                   {% if f.mtimes and f.mtimes.newer != 'same' %}
                     <span class="ws-mtime">{% if f.mtimes.newer == 'iteration' %}your copy edited more recently ({{ f.mtimes.iteration }}){% else %}{{ sourceLabel }} edited more recently ({{ f.mtimes.source }}){% endif %}</span>
                   {% endif %}
