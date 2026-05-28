@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Capabilities &amp; main — pulling back only what a feature changed</title>
+  <meta name="description" content="Why capability folders feel tangled against main, and a baseline-aware plan to merge back only a feature's real changes — separating intentional edits from main drift.">
+  <meta name="artifact-type" content="plan">
+  <meta name="artifact-date" content="2026-05-28">
+
+  <style>
+    :root { --ink:#0b0c0c; --muted:#505a5f; --line:#d2d6da; --bg:#f5f6f7; --card:#fff; --accent:#1d70b8; --accent-dark:#0f4b80; --good:#00703c; --warn:#b35900; --bad:#d4351c; --decision:#4c2c92; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+    .wrap { max-width:920px; margin:0 auto; padding:0 20px 80px; }
+    header.masthead { background:var(--ink); color:#fff; padding:28px 0 24px; border-bottom:6px solid var(--accent); }
+    header.masthead .wrap { padding-bottom:0; }
+    .eyebrow { font-size:14px; letter-spacing:.04em; text-transform:uppercase; color:#b1b4b6; margin:0 0 6px; }
+    header.masthead h1 { font-size:30px; line-height:1.15; margin:0 0 14px; }
+    .meta { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; font-size:14px; color:#b1b4b6; }
+    .tag { display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; padding:2px 8px; border-radius:3px; background:var(--accent); color:#fff; }
+    main { margin-top:32px; }
+    section.card { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:24px 28px; margin-bottom:20px; }
+    h2 { font-size:23px; margin:0 0 12px; padding-bottom:8px; border-bottom:2px solid var(--line); }
+    h3 { font-size:18px; margin:22px 0 6px; }
+    p,li { font-size:17px; }
+    a { color:var(--accent); }
+    ul,ol { padding-left:22px; }
+    li { margin-bottom:6px; }
+    table { width:100%; border-collapse:collapse; margin:12px 0 4px; font-size:15.5px; }
+    th,td { text-align:left; padding:9px 11px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { background:#f3f2f1; font-weight:700; }
+    tbody tr:last-child td { border-bottom:0; }
+    code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:14px; background:#f3f2f1; padding:1px 5px; border-radius:3px; }
+    .callout { border-left:5px solid var(--accent); background:#f0f6fb; padding:14px 18px; margin:16px 0; border-radius:0 4px 4px 0; }
+    .callout--decision { border-left-color:var(--decision); background:#f3effa; }
+    .callout--warn { border-left-color:var(--warn); background:#fdf3e8; }
+    .callout--good { border-left-color:var(--good); background:#e9f4ee; }
+    .callout--bad { border-left-color:var(--bad); background:#fbeceb; }
+    .callout p:first-child { margin-top:0; } .callout p:last-child { margin-bottom:0; }
+    .callout .label { display:block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px; }
+    .phase { display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:#fff; background:var(--decision); padding:2px 9px; border-radius:3px; margin-right:8px; }
+    .pill { font-size:12px; font-weight:700; padding:1px 7px; border-radius:3px; white-space:nowrap; }
+    .pill--feat { background:#cce2d8; color:var(--good); }
+    .pill--drift { background:#cfe2f3; color:var(--accent-dark); }
+    .pill--conf { background:#f6d7d2; color:var(--bad); }
+    .rec { font-size:12px; font-weight:700; padding:1px 7px; border-radius:3px; background:#e2dcf2; color:var(--decision); white-space:nowrap; }
+    .src { font-size:12px; color:var(--muted); }
+    footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
+    .toolbar { display:flex; gap:10px; margin-bottom:24px; }
+    .btn { font:inherit; font-size:15px; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--ink); padding:8px 14px; border-radius:4px; text-decoration:none; }
+    .btn:hover { background:#f3f2f1; }
+    @media print { body{background:#fff;} .toolbar,header.masthead{display:none;} section.card{border:0;padding:0;} }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">Working artifact · Plan</p>
+      <h1>Capabilities &amp; main: pulling back only what a feature changed</h1>
+      <div class="meta">
+        <span class="tag">Plan</span>
+        <span>2026-05-28</span>
+        <span>·</span>
+        <span>Untangling capability folders from main, grounded in the current state</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main>
+      <div class="toolbar">
+        <a class="btn" href="/artifacts">&larr; All artifacts</a>
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+
+      <section class="card">
+        <h2>What you're trying to do</h2>
+        <p>Each capability — <code>allocation</code>, <code>auto-accept</code>, <code>dashboard</code>, <code>exploration</code>, <code>historical-certificates</code>, <code>notifications</code> — is a <strong>new feature</strong>. It borrows existing pages from <strong>main</strong> to explore against, adds its own pages, and edits the bits it needs to. When the design is good, only <em>the bits the feature changed</em> should flow back into main.</p>
+        <p>The job, in one line: <strong>see a feature's real delta against main, and merge back only that — without dragging in unintended or stale content.</strong></p>
+      </section>
+
+      <section class="card">
+        <h2>The current state (measured today)</h2>
+        <p>I diffed every capability against main with the Workspace engine. The deltas are real but modest — the problem isn't size, it's <em>legibility and attribution</em>.</p>
+        <table>
+          <thead><tr><th>Capability</th><th>Pages it changed</th><th>New pages/partials</th><th>Unchanged copies</th></tr></thead>
+          <tbody>
+            <tr><td><code>allocation</code></td><td>4</td><td>17</td><td>2</td></tr>
+            <tr><td><code>auto-accept</code></td><td>12</td><td>0</td><td>2</td></tr>
+            <tr><td><code>dashboard</code></td><td>6</td><td>18</td><td>0</td></tr>
+            <tr><td><code>exploration</code></td><td>4</td><td>19</td><td>0</td></tr>
+            <tr><td><code>historical-certificates</code></td><td>2</td><td>3</td><td>0</td></tr>
+            <tr><td><code>notifications</code></td><td>4</td><td>6</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p class="src">main has 14 pages. Each capability also keeps its <strong>own copy</strong> of the includes it touches (e.g. <code>auto-accept/includes/</code> mirrors <code>main/includes/</code>), so a feature is self-contained — but its real change set is spread across pages <em>and</em> partials.</p>
+      </section>
+
+      <section class="card">
+        <h2>Why it feels tangled — three causes</h2>
+
+        <h3>1. There's no common ancestor, so a difference can't be attributed</h3>
+        <p>The tool compares a capability directly against <em>today's</em> main. When a file differs, that tells you <em>that</em> it differs — not <em>who</em> changed it. Did the feature deliberately edit this page, or has main moved on underneath since the capability was copied? Right now everything was last touched on the same day, so it's manageable. But the moment main evolves, every capability's diff will mix two very different things:</p>
+        <ul>
+          <li><span class="pill pill--feat">feature change</span> the capability deliberately edited this — <strong>this is what to send back</strong>.</li>
+          <li><span class="pill pill--drift">main moved on</span> main changed here after the copy; the capability is simply stale — <strong>this should come <em>in</em>, not go back</strong>.</li>
+          <li><span class="pill pill--conf">both changed</span> a genuine conflict that needs a human.</li>
+        </ul>
+        <p>Without a baseline the tool can't draw these lines, so "send to main" risks overwriting newer canonical content with a feature's stale copy of a part it never meant to touch. <strong>This is the core of the tangle.</strong></p>
+
+        <h3>2. The delta is legible per file, but not per feature</h3>
+        <p>The review screen already hides unchanged copies and shows hunks. But it intermixes "new pages this feature adds" with "existing pages it edits", across both templates and their partials. There's no one-glance answer to "<em>what does this feature actually contribute?</em>"</p>
+
+        <h3>3. An unused layer adds confusion</h3>
+        <p>The model is described as <em>capability → iteration</em>, but in practice none of the six capabilities use the iteration sub-level (no <code>.iteration.json</code>) — each is a single flat folder. So a "capability" <em>is</em> the feature. The extra vocabulary is noise.</p>
+      </section>
+
+      <section class="card">
+        <h2>The reframe</h2>
+        <div class="callout callout--good">
+          <span class="label">Mental model</span>
+          <p>A <strong>capability is one feature</strong>: a <strong>delta against a known baseline of main</strong>. The Workspace's job is to keep that delta legible and to merge back <em>only the feature's own changes</em> — automatically setting aside parts where main has simply moved on.</p>
+        </div>
+        <p>To do that the tool needs one new thing it doesn't have today: a <strong>baseline</strong> — a record of what main looked like when the capability last synced with it. With a baseline, every change becomes a three-way comparison (baseline → main, baseline → capability) and attribution falls out for free.</p>
+      </section>
+
+      <section class="card">
+        <h2>How to capture the baseline — three options</h2>
+        <table>
+          <thead><tr><th>Option</th><th>How</th><th>Trade-off</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>A. Git SHA</strong> <span class="rec">recommended</span></td>
+              <td>Store the main commit SHA at sync time in a small <code>.capability.json</code>. Read the baseline on demand with <code>git show &lt;sha&gt;:main/&lt;file&gt;</code>.</td>
+              <td>Near-zero storage, always exact, leverages the VCS we already have. Needs a couple of <code>git</code> shell-outs in the lib (read-only). New files simply have no baseline → always "feature change".</td>
+            </tr>
+            <tr>
+              <td><strong>B. Stored baseline copies</strong></td>
+              <td>On sync, copy main's version of each touched file into a hidden <code>capability/.baseline/</code> tree (excluded from diffs).</td>
+              <td>No git dependency and fully inspectable, but duplicates files and the baseline can silently rot if someone edits it. Adds a skip rule.</td>
+            </tr>
+            <tr>
+              <td><strong>C. Per-file hashes</strong></td>
+              <td>Store only a hash of each file at sync time. Classify <em>files</em> (not hunks) as feature-edited / unchanged / main-moved-on.</td>
+              <td>Tiny and simple, but file-level only — can't untangle a single file that has both a feature edit and main drift. A lighter fallback.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout callout--decision">
+          <span class="label">Decision needed</span>
+          <p>I recommend <strong>Option A (git SHA)</strong> — it's the cheapest and most accurate for a repo that's already fully version-controlled. Confirm that's acceptable, or pick B/C.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Plan</h2>
+
+        <h3><span class="phase">Phase A</span> Make the feature delta legible <span class="src">— cheap, no baseline needed</span></h3>
+        <ul>
+          <li>Drop the "iteration" vocabulary for flat capabilities: present each capability as a single <strong>feature</strong> with a one-glance delta summary — "<em>adds N pages · changes M pages · touches K partials</em>".</li>
+          <li>On the review screen, group changes into <strong>"New in this feature"</strong> and <strong>"Edits to main pages"</strong> instead of one flat list.</li>
+          <li>When sending edits back, make sure the matching <strong>new partials are carried along</strong> — a page edit that depends on a new include shouldn't land in main half-wired.</li>
+        </ul>
+        <p class="src">This alone fixes cause #2 and #3 and makes the immediate "pull back what changed" job clear, using the engine exactly as it is.</p>
+
+        <h3><span class="phase">Phase B</span> Baseline-aware attribution <span class="src">— the real untangle</span></h3>
+        <ul>
+          <li>Record a baseline (Option A) per capability. For the six existing ones, set the baseline to <strong>main as it stands now</strong> — so all current divergence reads as legitimate feature work, and drift tracking arms from today forward.</li>
+          <li>Three-way classify every change as <span class="pill pill--feat">feature change</span>, <span class="pill pill--drift">main moved on</span>, or <span class="pill pill--conf">both changed</span> — at the hunk level, reusing the existing diff.</li>
+          <li>"Send to main" defaults to <strong>feature changes only</strong>; main-moved-on hunks are set aside (offered as "update from main" instead); conflicts are flagged for a human.</li>
+        </ul>
+
+        <h3><span class="phase">Phase C</span> Stay in sync <span class="src">— optional, prevents future tangle</span></h3>
+        <ul>
+          <li>A "bring this feature up to date with main" action that pulls in the <span class="pill pill--drift">main moved on</span> hunks and re-stamps the baseline — so a capability never drifts far enough to tangle again.</li>
+        </ul>
+
+        <div class="callout callout--warn">
+          <span class="label">Open question</span>
+          <p>Is the sharper pain right now <strong>legibility</strong> (Phase A — "I can't see a feature's contribution at a glance") or <strong>attribution</strong> (Phase B — "I can't tell my change from main's")? If main is changing under you, Phase B is the priority and A becomes polish. If main is currently stable, Phase A delivers most of the value first.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Recommended sequence</h2>
+        <ol>
+          <li><strong>Phase A</strong> first — it's low-risk, needs no new data, and immediately answers "what did this feature change?".</li>
+          <li><strong>Phase B</strong> with Option A baselines — this is the durable fix for "only the bits that changed", and the part that stops main and capabilities tangling as both evolve.</li>
+          <li><strong>Phase C</strong> when you feel a capability falling behind main.</li>
+        </ol>
+        <div class="callout callout--decision">
+          <span class="label">Next step</span>
+          <p>Nothing is built yet — this is exploration. Tell me (1) git-SHA baseline OK? and (2) lead with Phase A or Phase B? and I'll turn the chosen path into an executable plan.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Plan artifact · proposed, not yet implemented · grounded in a live diff of the six capabilities against main · see <a href="/artifacts">all artifacts</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
