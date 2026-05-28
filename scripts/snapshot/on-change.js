@@ -124,53 +124,80 @@ function runSnapshotPage (registry, url, date) {
   })
 }
 
+function delay (ms) {
+  return new Promise(function (resolve) { setTimeout(resolve, ms) })
+}
+
+// A .scss edit doesn't change rendered HTML, so the per-page diff can't see it.
+// Instead we watch the *compiled* stylesheet. The Prototype Kit recompiles SCSS
+// asynchronously, so poll until the compiled CSS differs from the last frozen
+// one (a real visual change) or we give up (a cosmetic edit with no effect).
+async function pollCssChange (capture, serverUrl) {
+  const prev = capture.loadCache().__css__
+  const attempts = 6
+  let body = null
+  for (let i = 0; i < attempts; i++) {
+    body = await capture.fetchCss(serverUrl)
+    if (body && capture.cssHash(body) !== prev) return { changed: true, body: body }
+    if (i < attempts - 1) await delay(800)
+  }
+  return { changed: false, body: body }
+}
+
 async function processBatch (registry, changedFiles) {
   const capture = require('./capture')
-  const urls = affectedUrls(registry, changedFiles)
-  if (urls.size === 0) {
-    log(registry, 'No registry pages affected by: ' + changedFiles.map(function (f) { return path.relative(REPO_ROOT, f) }).join(', '))
-    return
-  }
+  const serverUrl = registry.config.serverUrl
+  const date = today()
 
-  // Decide what to re-check: every affected URL.
-  const results = await capture.checkUrls([...urls], registry.config.serverUrl)
-
-  const serverDown = results.every(function (r) { return r.status === 0 })
-  if (serverDown) {
-    log(registry, 'Dev server unreachable at ' + registry.config.serverUrl + ' — skipping (run `npm run dev`).')
-    return
-  }
-
-  // Build per-page lookup and group changed pages by manifest folder.
   const pageByUrl = {}
   for (const p of registry.pages) { pageByUrl[p.url] = p }
 
   const changedFolders = {} // folderDir -> true
   const changedStandalone = [] // [{ url, hash }]
   const hashesToCommit = []
-  const date = today()
 
-  for (const r of results) {
-    if (!r.changed) continue
-    const page = pageByUrl[r.url]
-    if (!page) continue
-    if (page.folder) {
-      changedFolders[page.folder] = true
-    } else {
-      changedStandalone.push({ url: r.url, hash: r.hash })
+  // --- NJK path: pages whose rendered HTML actually changed ---
+  const urls = affectedUrls(registry, changedFiles)
+  let results = []
+  if (urls.size) {
+    results = await capture.checkUrls([...urls], serverUrl)
+    if (results.length && results.every(function (r) { return r.status === 0 })) {
+      log(registry, 'Dev server unreachable at ' + serverUrl + ' — skipping (run `npm run dev`).')
+      return
     }
-    hashesToCommit.push({ url: r.url, hash: r.hash })
+    for (const r of results) {
+      if (!r.changed) continue
+      const page = pageByUrl[r.url]
+      if (!page) continue
+      if (page.folder) changedFolders[page.folder] = true
+      else changedStandalone.push({ url: r.url, hash: r.hash })
+      hashesToCommit.push({ url: r.url, hash: r.hash })
+    }
+  }
+
+  // --- SCSS path: a real compiled-CSS change re-snapshots every folder ---
+  let cssBody = null
+  const scssChanged = changedFiles.some(function (f) { return f.endsWith('.scss') })
+  if (scssChanged && registry.config.captureCss) {
+    const probe = await pollCssChange(capture, serverUrl)
+    cssBody = probe.body
+    if (probe.changed) {
+      log(registry, 'Compiled CSS changed — re-snapshotting all folders.')
+      for (const mf of registry.manifestFolders) changedFolders[mf.dir] = true
+    }
   }
 
   if (Object.keys(changedFolders).length === 0 && changedStandalone.length === 0) {
-    log(registry, 'Checked ' + results.length + ' page(s); none changed — no snapshot needed.')
+    log(registry, 'Checked ' + results.length + ' page(s)' + (scssChanged ? ' + CSS' : '') + '; nothing changed — no snapshot needed.')
     return
   }
 
   // Capture affected manifest folders (each writes/overwrites today's bundle).
+  const capturedFolders = []
   for (const folderDir of Object.keys(changedFolders)) {
     try {
       runSnapshotFolder(registry, folderDir, date)
+      capturedFolders.push(folderDir)
     } catch (err) {
       log(registry, '  FAILED folder ' + path.relative(REPO_ROOT, folderDir) + ': ' + firstLine(err))
     }
@@ -185,8 +212,25 @@ async function processBatch (registry, changedFiles) {
     }
   }
 
+  // Freeze CSS into every captured bundle so the snapshot keeps its look even
+  // after future CSS edits. Content-addressed, so identical CSS is stored once.
+  if (registry.config.captureCss && capturedFolders.length) {
+    if (!cssBody) cssBody = await capture.fetchCss(serverUrl)
+    if (cssBody) {
+      const frozen = capture.writeFrozenCss(cssBody)
+      let relinked = 0
+      for (const folderDir of capturedFolders) {
+        relinked += capture.relinkBundleCss(path.join(folderDir, 'snapshots', date), frozen.href)
+      }
+      const cache = capture.loadCache()
+      cache.__css__ = frozen.hash
+      capture.saveCache(cache)
+      log(registry, '  froze CSS ' + frozen.href + ' across ' + relinked + ' page(s)')
+    }
+  }
+
   capture.commitHashes(hashesToCommit)
-  log(registry, 'Done — ' + Object.keys(changedFolders).length + ' folder bundle(s), ' + changedStandalone.length + ' page(s).')
+  log(registry, 'Done — ' + capturedFolders.length + ' folder bundle(s), ' + changedStandalone.length + ' page(s).')
 }
 
 function firstLine (err) {

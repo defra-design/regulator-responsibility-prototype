@@ -20,6 +20,12 @@ const https = require('https')
 const crypto = require('crypto')
 
 const CACHE_PATH = path.join(__dirname, '.hash-cache.json')
+const REPO_ROOT = path.resolve(__dirname, '..', '..')
+// Frozen stylesheets live under app/assets, which the Prototype Kit serves at
+// /public — so snapshots can link a dated copy that survives later CSS edits.
+const FROZEN_CSS_DIR = path.join(REPO_ROOT, 'app', 'assets', 'snapshot-css')
+const LIVE_CSS_HREF = '/public/stylesheets/application.css'
+const LIVE_CSS_PATH = '/public/stylesheets/application.css'
 
 function fetchHtml (fullUrl) {
   return new Promise(function (resolve, reject) {
@@ -104,6 +110,57 @@ function commitHashes (entries) {
   saveCache(cache)
 }
 
+// ---- CSS freeze -------------------------------------------------------
+// Snapshots normally link the live stylesheet, so they restyle whenever the
+// CSS changes. To make a snapshot a true visual record we freeze the compiled
+// CSS: write it once under a content-addressed name and repoint the bundle's
+// stylesheet link at that frozen copy.
+
+function fetchCss (serverUrl) {
+  const base = (serverUrl || 'http://localhost:3000').replace(/\/+$/, '')
+  return fetchHtml(base + LIVE_CSS_PATH).then(function (res) {
+    return res.status === 200 ? res.body : null
+  })
+}
+
+// Write the compiled CSS to app/assets/snapshot-css/app-<hash>.css (only if a
+// copy of that exact CSS isn't already there), and return its /public href.
+// Content-addressing means identical CSS across dates/folders is stored once.
+function writeFrozenCss (cssBody) {
+  const fullHash = crypto.createHash('md5').update(cssBody).digest('hex')
+  const fileName = 'app-' + fullHash.slice(0, 8) + '.css'
+  const dest = path.join(FROZEN_CSS_DIR, fileName)
+  if (!fs.existsSync(dest)) {
+    fs.mkdirSync(FROZEN_CSS_DIR, { recursive: true })
+    fs.writeFileSync(dest, cssBody)
+  }
+  return { href: '/public/snapshot-css/' + fileName, hash: fullHash }
+}
+
+// Repoint every captured page in a bundle from the live stylesheet to a frozen one.
+function relinkBundleCss (bundleDir, frozenHref) {
+  let count = 0
+  let files
+  try {
+    files = fs.readdirSync(bundleDir)
+  } catch (e) {
+    return 0
+  }
+  for (const f of files) {
+    if (!f.endsWith('.html')) continue
+    const full = path.join(bundleDir, f)
+    const html = fs.readFileSync(full, 'utf8')
+    if (html.indexOf(LIVE_CSS_HREF) === -1) continue
+    fs.writeFileSync(full, html.split(LIVE_CSS_HREF).join(frozenHref))
+    count++
+  }
+  return count
+}
+
+function cssHash (cssBody) {
+  return crypto.createHash('md5').update(cssBody).digest('hex')
+}
+
 module.exports = {
   fetchHtml: fetchHtml,
   normalize: normalize,
@@ -112,5 +169,9 @@ module.exports = {
   commitHashes: commitHashes,
   loadCache: loadCache,
   saveCache: saveCache,
+  fetchCss: fetchCss,
+  writeFrozenCss: writeFrozenCss,
+  relinkBundleCss: relinkBundleCss,
+  cssHash: cssHash,
   CACHE_PATH: CACHE_PATH
 }

@@ -14,7 +14,7 @@
 
 root=$(git rev-parse --show-toplevel)
 
-git diff-tree --no-commit-id --name-only -r HEAD | grep '\.njk$' | while IFS= read -r f; do
+git diff-tree --no-commit-id --name-only -r HEAD | grep -E '\.(njk|scss)$' | while IFS= read -r f; do
   nohup node "$root/scripts/snapshot/on-change.js" "$f" >/dev/null 2>&1 &
 done
 
