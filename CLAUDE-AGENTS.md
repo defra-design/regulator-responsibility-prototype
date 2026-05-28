@@ -162,7 +162,8 @@ Both call the same idempotent engine, so they never double-capture. **The dev se
 
 ### Requirements & limits
 
-- A page can only auto-snapshot if it's in some `.snapshot.json`. Today: `mvp/`, `allocation/`, `historical-certificates/`. Other v3 folders (`dashboard/`, `notifications/`, `auto-accept/`, `exploration/`) need a manifest authored before they're covered.
+- A page can only auto-snapshot if it's in some `.snapshot.json`. All seven v3 CoC folders now have one: `mvp/`, `allocation/`, `historical-certificates/`, `auto-accept/`, `notifications/`, `dashboard/`, `exploration/`.
+- **Tabbed list pages must render every panel** to be in a manifest — `snapshot-folder.js` aborts otherwise. Several list/dashboard pages (e.g. `notifications/certificates--cards-submissions`, `dashboard/certificates--charts|stats|five-tabs`, `exploration/certificates-of-compliance`) only render the active panel, so they're deliberately omitted until their tabs include is fixed to the `mvp/includes/submissions-tabs.njk` all-panels pattern. Each manifest's `description` notes its exclusions.
 - **Cover a future version:** add its views root to `watchedRoots` and drop a `.snapshot.json` in its feature folder(s).
 - Run manually any time: `npm run snapshot:on-change <changed-file>`.
 

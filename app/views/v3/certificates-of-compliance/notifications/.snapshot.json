@@ -1,0 +1,16 @@
+{
+  "name": "v3-notifications-coc",
+  "description": "Folder snapshot manifest for the v3 notifications feature (bulk email, contacted tags). Read by scripts/snapshot-folder.js and the auto-snapshot engine (scripts/snapshot/). Omitted: review-send (302-redirects without prior session state) and certificates--cards-submissions (tabbed list that only renders the active panel — not snapshot-safe until its tabs include renders every panel, per the mvp submissions-tabs.njk pattern).",
+  "pages": [
+    { "url": "/v3/certificates-of-compliance/notifications/regulator-index", "saveAs": "regulator-index.html" },
+    { "url": "/v3/certificates-of-compliance/notifications/certificates--cards-overview", "saveAs": "certificates--cards-overview.html" },
+    { "url": "/v3/certificates-of-compliance/notifications/certificate-details?orgId=100455", "saveAs": "certificate-details.html" },
+    { "url": "/v3/certificates-of-compliance/notifications/notifications/select-scenario", "saveAs": "select-scenario.html" },
+    { "url": "/v3/certificates-of-compliance/notifications/notifications/sent-history", "saveAs": "sent-history.html" }
+  ],
+  "entryPages": [
+    { "saveAs": "regulator-index.html", "label": "Regulator home" },
+    { "saveAs": "certificates--cards-overview.html", "label": "Submissions overview" },
+    { "saveAs": "certificate-details.html", "label": "Certificate detail with contact history" }
+  ]
+}
