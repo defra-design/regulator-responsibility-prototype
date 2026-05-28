@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Auto-snapshot on UI change — implementation plan</title>
+  <meta name="description" content="Plan to automatically capture a dated snapshot whenever a user-facing (content/visual) change is made to a v3 page, via a Claude hook plus a git safety net.">
+  <meta name="artifact-type" content="plan">
+  <meta name="artifact-date" content="2026-05-28">
+
+  <style>
+    :root {
+      --ink: #0b0c0c;
+      --muted: #505a5f;
+      --line: #d2d6da;
+      --bg: #f5f6f7;
+      --card: #ffffff;
+      --accent: #1d70b8;
+      --accent-dark: #0f4b80;
+      --good: #00703c;
+      --warn: #b35900;
+      --bad: #d4351c;
+      --decision: #4c2c92;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px 80px; }
+
+    header.masthead {
+      background: var(--ink);
+      color: #fff;
+      padding: 28px 0 24px;
+      border-bottom: 6px solid var(--accent);
+    }
+    header.masthead .wrap { padding-bottom: 0; }
+    .eyebrow { font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: #b1b4b6; margin: 0 0 6px; }
+    header.masthead h1 { font-size: 32px; line-height: 1.15; margin: 0 0 14px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; color: #b1b4b6; }
+    .tag {
+      display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .02em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 3px;
+      background: var(--accent); color: #fff;
+    }
+
+    main { margin-top: 32px; }
+    section.card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+      padding: 24px 28px; margin-bottom: 20px;
+    }
+    h2 { font-size: 24px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+    h3 { font-size: 19px; margin: 24px 0 8px; }
+    p, li { font-size: 17px; }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-dark); }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 4px; font-size: 16px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f3f2f1; font-weight: 700; }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 15px; background: #f3f2f1; padding: 1px 5px; border-radius: 3px; }
+    pre { background: var(--ink); color: #f3f2f1; padding: 16px 18px; border-radius: 6px; overflow: auto; font-size: 14px; }
+    pre code { background: none; color: inherit; padding: 0; }
+
+    .callout { border-left: 5px solid var(--accent); background: #f0f6fb; padding: 14px 18px; margin: 16px 0; border-radius: 0 4px 4px 0; }
+    .callout--decision { border-left-color: var(--decision); background: #f3effa; }
+    .callout--warn { border-left-color: var(--warn); background: #fdf3e8; }
+    .callout--good { border-left-color: var(--good); background: #e9f4ee; }
+    .callout--bad { border-left-color: var(--bad); background: #fbeceb; }
+    .callout p:first-child { margin-top: 0; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout .label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; }
+    .status--good { background: #cce2d8; color: var(--good); }
+    .status--warn { background: #fcd7b3; color: var(--warn); }
+    .status--bad { background: #f6d7d2; color: var(--bad); }
+
+    .phase { display:inline-block; font-size:13px; font-weight:700; padding:1px 8px; border-radius:3px; background:#e1e7ea; color:var(--ink); }
+
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 24px; }
+    .btn {
+      font: inherit; font-size: 15px; cursor: pointer; border: 1px solid var(--line);
+      background: #fff; color: var(--ink); padding: 8px 14px; border-radius: 4px; text-decoration: none;
+    }
+    .btn:hover { background: #f3f2f1; }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar, header.masthead { display: none; }
+      section.card { border: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">Working artifact</p>
+      <h1>Auto-snapshot on UI change</h1>
+      <div class="meta">
+        <span class="tag">Plan</span>
+        <span>2026-05-28</span>
+        <span>·</span>
+        <span>Freeze a dated snapshot automatically whenever a user-facing change is made</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main>
+      <div class="toolbar">
+        <a class="btn" href="/artifacts">&larr; All artifacts</a>
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+
+      <!-- ===================== GOAL ===================== -->
+      <section class="card">
+        <h2>Goal</h2>
+        <p>Stop manually remembering to snapshot. Whenever a change alters <strong>what the user sees</strong> on a v3 page, a dated snapshot is captured automatically — no command to run, nothing to forget. Pure data/backend changes are ignored.</p>
+
+        <h3>What counts as a "UI change"</h3>
+        <table>
+          <thead>
+            <tr><th>Change to…</th><th>Snapshot?</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>.njk</code> page templates &amp; includes/layouts</td><td><span class="status status--good">Yes</span></td><td>Directly changes rendered HTML — headings, labels, tables, components.</td></tr>
+            <tr><td><code>.scss</code> stylesheets</td><td><span class="status status--warn">Phase&nbsp;3</span></td><td>Visual change, but the rendered HTML is identical — needs CSS-freeze handling (see below).</td></tr>
+            <tr><td>Route files <code>app/routes/**.js</code></td><td><span class="status status--warn">Indirect</span></td><td>Can change what renders. Not a direct trigger — caught when the resulting HTML diff shows up on the next page edit or commit.</td></tr>
+            <tr><td>Data <code>app/data/*.json</code></td><td><span class="status status--bad">No</span></td><td>Backend/content-of-record, not design. Explicitly out of scope per your ask.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout--decision">
+          <span class="label">Decision — trigger &amp; scope (confirmed)</span>
+          <p><strong>Triggers:</strong> a Claude Code <code>PostToolUse</code> hook (snapshots right after I edit a UI file mid-session) <em>plus</em> a git <code>post-commit</code> hook as a safety net for edits made by hand outside Claude. <strong>Scope:</strong> all of <code>app/views/v3/</code> now, with a config-driven design so any future version folder is added by listing one new root.</p>
+        </div>
+      </section>
+
+      <!-- ===================== THE HARD PART ===================== -->
+      <section class="card">
+        <h2>Why this isn't just "watch a file and snapshot it"</h2>
+        <p>The existing tools (<code>scripts/snapshot-page.js</code>, <code>scripts/snapshot-folder.js</code>) both need you to hand them a <strong>URL</strong>. A changed <code>.njk</code> file does not map cleanly to a URL. Three problems make this the real work:</p>
+
+        <h3>1. Shared includes fan out to many pages</h3>
+        <p>Editing <code>includes/submissions-tabs.njk</code> changes every page that <code>{% include %}</code>s it. Editing <code>layouts/v3.njk</code> changes <em>every</em> v3 page. A naïve watcher that snapshots "the file that changed" would capture nothing useful for an include — and that is exactly the kind of change you said you're missing.</p>
+
+        <h3>2. Pages only render fully with the right query</h3>
+        <p><code>certificate-details</code> renders a different page for <code>?orgId=100061</code> (pending) vs <code>?orgId=100455</code> (accepted) vs no query (empty). The system must know which URL+query exercises the fullest, intended state.</p>
+
+        <h3>3. Snapshot spam</h3>
+        <p>If every keystroke-save wrote a file, you'd drown in near-identical dated HTML. We only want a new snapshot when the rendered output <em>actually changed</em>.</p>
+
+        <div class="callout callout--good">
+          <span class="label">Leverage what already exists</span>
+          <p>Your <code>.snapshot.json</code> manifests already solve problem&nbsp;2 — they list each page's URL <em>with the query for a full render</em> (e.g. <code>certificate-details?orgId=100061</code>). The plan treats the union of all manifests as the <strong>page registry</strong>, so coverage grows by extending a manifest, a workflow you already use.</p>
+        </div>
+      </section>
+
+      <!-- ===================== ARCHITECTURE ===================== -->
+      <section class="card">
+        <h2>How it works — four small pieces</h2>
+        <p>All four live under a new <code>scripts/snapshot/</code> folder and are plain Node, CLI-testable in isolation. The triggers are thin wrappers that call the same core, so they never double-capture.</p>
+
+        <table>
+          <thead>
+            <tr><th>Piece</th><th>File</th><th>Job</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Registry</strong></td>
+              <td><code>registry.js</code></td>
+              <td>Walk every <code>.snapshot.json</code> under the watched roots and union their <code>pages[]</code> into one list of <code>{ url, slug, template }</code>. This is the set of pages eligible for auto-snapshot, each with its full-render query.</td>
+            </tr>
+            <tr>
+              <td><strong>Dependency tracer</strong></td>
+              <td><code>deps.js</code></td>
+              <td>Parse <code>{% include %}</code>, <code>{% extends %}</code>, <code>{% import %}/{% from %}</code> across all v3 <code>.njk</code> + layouts to build a graph. Given a changed file, return every <em>registry page</em> that transitively depends on it. Solves problem&nbsp;1.</td>
+            </tr>
+            <tr>
+              <td><strong>Capture + dedup</strong></td>
+              <td><code>capture.js</code></td>
+              <td>For each affected URL: fetch rendered HTML from the dev server, normalise it (strip banner / modal / volatile tokens), diff against the most recent existing snapshot of that URL, and write a new dated <code>.html</code> <em>only if it meaningfully differs</em>. Reuses the proven write logic from <code>snapshot-page.js</code>. Solves problem&nbsp;3.</td>
+            </tr>
+            <tr>
+              <td><strong>Orchestrator</strong></td>
+              <td><code>on-change.js</code></td>
+              <td>Entry point: <code>node scripts/snapshot/on-change.js &lt;changed-file&gt; [&lt;more files&gt;]</code>. Runs tracer → capture for the affected pages. Both triggers call this. Logs exactly what it snapshotted (and what it skipped as unchanged).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>The flow, end to end</h3>
+        <pre><code>edit a .njk  ──▶  on-change.js
+                     │
+                     ├─ deps.js:     which registry pages use this file?
+                     │                (direct page OR via include/layout)
+                     │
+                     └─ capture.js:  for each affected URL …
+                          fetch http://localhost:3000&lt;url&gt;
+                          normalise   (drop banner, modal, tokens, dates)
+                          diff vs latest snapshot of this URL
+                          ├─ identical  ▶  skip  (no spam)
+                          └─ different  ▶  write page--YYYY-MM-DD.html</code></pre>
+
+        <div class="callout">
+          <span class="label">Why the two triggers don't fight</span>
+          <p>The Claude hook captures changes as I make them during a session. The git hook re-runs the same core on commit. Because capture is <strong>idempotent</strong> (it skips when the rendered output already matches the latest snapshot), the git hook does real work <em>only</em> for hand-edits Claude never saw. No duplicates.</p>
+        </div>
+      </section>
+
+      <!-- ===================== TRIGGERS ===================== -->
+      <section class="card">
+        <h2>The two triggers</h2>
+
+        <h3>1. Claude Code hook — during sessions</h3>
+        <p>A <code>PostToolUse</code> hook in <code>.claude/settings.json</code> matched to <code>Edit|Write|MultiEdit</code>. It reads the tool payload from stdin (which carries the edited <code>file_path</code>), and if that path is a watched <code>.njk</code>, runs <code>on-change.js</code> in the background. Non-blocking — it never slows me down or interrupts the edit.</p>
+        <pre><code>// .claude/settings.json  (shape, not final)
+"hooks": {
+  "PostToolUse": [{
+    "matcher": "Edit|Write|MultiEdit",
+    "hooks": [{ "type": "command",
+      "command": "node scripts/snapshot/claude-hook.js" }]
+  }]
+}</code></pre>
+        <p><code>claude-hook.js</code> parses the stdin JSON, filters to watched paths, and shells out to <code>on-change.js</code>. If nothing relevant changed, it exits silently.</p>
+
+        <h3>2. Git post-commit hook — safety net for manual edits</h3>
+        <p>A <code>post-commit</code> hook lists the files in the commit (<code>git diff-tree --no-commit-id --name-only -r HEAD</code>), filters to watched <code>.njk</code>, and runs <code>on-change.js</code>. Post-commit (not pre-commit) is chosen so commits stay fast and can never be blocked by snapshotting.</p>
+
+        <div class="callout callout--decision">
+          <span class="label">Decision — where the new snapshot files land</span>
+          <p>Post-commit writes snapshots <em>after</em> the commit, so they appear as new untracked files for you to include in your next small commit. This keeps snapshotting off the commit's critical path. <strong>Tradeoff:</strong> the snapshot isn't in the same commit as the change. If you'd rather they always ride along with the change, switch to a <code>pre-commit</code> hook that captures and <code>git add</code>s them before the commit completes — at the cost of slower commits and a hard dependency on the dev server being up at commit time. Recommended: start with post-commit.</p>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="label">Hard dependency — dev server must be running</span>
+          <p>Capture renders pages by fetching <code>localhost:3000</code>. If <code>npm run dev</code> isn't running, the hook logs a clear one-line warning and skips — it never crashes a commit or an edit. Since you run the dev server during active design work, this is rarely a gap, but it's worth knowing snapshots only happen while the server is up.</p>
+        </div>
+      </section>
+
+      <!-- ===================== VISUAL / SCSS ===================== -->
+      <section class="card">
+        <h2>Content changes vs visual changes</h2>
+        <p>You asked for both "content or visual" changes. These split cleanly, and visual is the harder half:</p>
+        <ul>
+          <li><strong>Content changes</strong> (HTML — headings, labels, tables, layout markup): the rendered HTML differs, so the diff fires. <span class="status status--good">Phase&nbsp;1</span></li>
+          <li><strong>Visual changes</strong> (SCSS — colours, spacing, type): the rendered HTML is <em>identical</em> because snapshots link a live stylesheet. So an HTML diff won't fire, and worse — existing snapshots silently restyle whenever the live CSS changes. <span class="status status--warn">Phase&nbsp;3</span></li>
+        </ul>
+
+        <div class="callout callout--warn">
+          <span class="label">Pre-existing limitation worth fixing</span>
+          <p>Today's snapshots reference <code>/public/stylesheets/application.css</code> — the <em>live</em> stylesheet. A snapshot from April, viewed today, is styled with today's CSS. So the current system doesn't truly "freeze" visuals at all. To make visual snapshots meaningful, capture must <strong>inline the compiled CSS</strong> into the snapshot HTML at capture time.</p>
+        </div>
+
+        <div class="callout callout--decision">
+          <span class="label">Decision — phase the visual side</span>
+          <p>Ship content-change capture first (Phase&nbsp;1–2) — it's the bulk of "changes I'm missing" and needs no CSS work. Then in Phase&nbsp;3, add CSS inlining to <code>capture.js</code> so visual freezes are real, and turn on <code>.scss</code> edits as a trigger (an SCSS change re-snapshots every page of the affected version). I recommend confirming Phase&nbsp;3 scope after you've used Phase&nbsp;1–2 for a bit.</p>
+        </div>
+      </section>
+
+      <!-- ===================== DEDUP ===================== -->
+      <section class="card">
+        <h2>Keeping the snapshot count sane</h2>
+        <ul>
+          <li><strong>Meaningful-diff only.</strong> A snapshot is written only when normalised rendered HTML differs from the latest existing snapshot of that URL. Saving a file with no visible change writes nothing.</li>
+          <li><strong>One file per page per day.</strong> The naming scheme is <code>page--YYYY-MM-DD.html</code>, so same-day changes overwrite — the dated file ends up reflecting that day's latest state. Distinct days create distinct files. This matches how <code>snapshot-page.js</code> and the variants modal already key on date, and keeps the timeline one-entry-per-day-per-page.</li>
+          <li><strong>Debounce.</strong> Rapid successive edits to the same file collapse into a single capture run (short trailing debounce in <code>on-change.js</code>).</li>
+        </ul>
+        <div class="callout callout--warn">
+          <span class="label">Open question — intra-day iterations</span>
+          <p>One-file-per-day means if you make two meaningfully different versions of a page on the same day, only the later survives under that date. That's the right default for design history (you care about days/versions, not keystrokes), but if you want every distinct state kept, we'd add a <code>-2</code>, <code>-3</code> suffix instead of overwriting. Flagging so you can choose.</p>
+        </div>
+      </section>
+
+      <!-- ===================== EXTENSIBILITY ===================== -->
+      <section class="card">
+        <h2>Covering future versions</h2>
+        <p>A single config drives scope. Adding a future version is two steps: list its root, and drop a <code>.snapshot.json</code> in its feature folder(s).</p>
+        <pre><code>// scripts/snapshot/watch.config.json
+{
+  "watchedRoots": ["app/views/v3"],   // add "app/views/v4" later
+  "extensions":   [".njk"],            // add ".scss" in Phase 3
+  "onePerDay":    true,
+  "captureCss":   false               // flip true in Phase 3
+}</code></pre>
+        <div class="callout callout--warn">
+          <span class="label">Open question — registry coverage for v3</span>
+          <p>Auto-snapshot can only cover pages that appear in <em>some</em> <code>.snapshot.json</code>. Today three exist: <code>mvp/</code>, <code>allocation/</code>, <code>historical-certificates/</code>. The other v3 feature folders (<code>dashboard/</code>, <code>notifications/</code>, <code>auto-accept/</code>, <code>exploration/</code>) have no manifest, so their pages won't auto-snapshot until one is authored. <strong>Phase&nbsp;0 below adds these manifests.</strong> Pages needing a query for a full render must be listed with that query, exactly as <code>mvp/.snapshot.json</code> does.</p>
+        </div>
+      </section>
+
+      <!-- ===================== PHASES ===================== -->
+      <section class="card">
+        <h2>Build order</h2>
+        <table>
+          <thead>
+            <tr><th>Phase</th><th>Delivers</th><th>You can test by…</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="phase">0</span> Registry coverage</td>
+              <td>Author <code>.snapshot.json</code> for the v3 folders that lack one (dashboard, notifications, auto-accept, exploration), each listing pages with full-render queries.</td>
+              <td>Running <code>snapshot:folder</code> on each new folder produces a clean bundle.</td>
+            </tr>
+            <tr>
+              <td><span class="phase">1</span> Core engine</td>
+              <td><code>registry.js</code>, <code>deps.js</code>, <code>capture.js</code>, <code>on-change.js</code>. Content (HTML) changes only.</td>
+              <td><code>node scripts/snapshot/on-change.js app/views/v3/.../certificate-details.njk</code> writes only the pages that use it, skips unchanged ones.</td>
+            </tr>
+            <tr>
+              <td><span class="phase">2</span> Triggers</td>
+              <td>Claude <code>PostToolUse</code> hook + git <code>post-commit</code> hook, both calling <code>on-change.js</code> in the background.</td>
+              <td>Editing a page via Claude, or committing a hand-edit, silently drops a dated snapshot next to the live file.</td>
+            </tr>
+            <tr>
+              <td><span class="phase">3</span> Visual freeze <em>(optional)</em></td>
+              <td>Inline compiled CSS into snapshots; enable <code>.scss</code> as a trigger.</td>
+              <td>A colour/spacing change in <code>_v3.scss</code> re-snapshots affected pages, and old snapshots keep their original look.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout callout--good">
+          <span class="label">Smallest useful first step</span>
+          <p>Phases 0–1 alone already solve "I'm missing content changes" — run <code>on-change.js</code> by hand and you have reliable, deduped, dependency-aware capture. Phase 2 just makes it automatic; Phase 3 extends it to visuals.</p>
+        </div>
+      </section>
+
+      <!-- ===================== FILES ===================== -->
+      <section class="card">
+        <h2>Files this touches</h2>
+        <table>
+          <thead>
+            <tr><th>File</th><th>New / change</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>scripts/snapshot/registry.js</code></td><td>New</td><td>Union of all <code>.snapshot.json</code> pages under watched roots.</td></tr>
+            <tr><td><code>scripts/snapshot/deps.js</code></td><td>New</td><td>Nunjucks include/extends graph; changed-file → affected pages.</td></tr>
+            <tr><td><code>scripts/snapshot/capture.js</code></td><td>New</td><td>Render, normalise, diff, dedup, write dated <code>.html</code>.</td></tr>
+            <tr><td><code>scripts/snapshot/on-change.js</code></td><td>New</td><td>Orchestrator + debounce; the entry point both triggers call.</td></tr>
+            <tr><td><code>scripts/snapshot/claude-hook.js</code></td><td>New</td><td>Parses Claude <code>PostToolUse</code> stdin JSON → calls <code>on-change.js</code>.</td></tr>
+            <tr><td><code>scripts/snapshot/watch.config.json</code></td><td>New</td><td>Watched roots, extensions, dedup &amp; CSS toggles.</td></tr>
+            <tr><td><code>.claude/settings.json</code></td><td>Change</td><td>Register the <code>PostToolUse</code> hook.</td></tr>
+            <tr><td><code>.git/hooks/post-commit</code> (or husky)</td><td>New</td><td>Safety-net trigger for hand-edits.</td></tr>
+            <tr><td><code>package.json</code></td><td>Change</td><td>Optional <code>npm run snapshot:on-change</code> convenience script.</td></tr>
+            <tr><td>v3 folder <code>.snapshot.json</code> ×4</td><td>New</td><td>Phase 0 registry coverage for folders that lack one.</td></tr>
+            <tr><td><code>scripts/snapshot-page.js</code></td><td>Reuse</td><td>Capture borrows its proven write/banner/modal logic — no rewrite.</td></tr>
+            <tr><td><code>CLAUDE-AGENTS.md</code></td><td>Change</td><td>Document the new auto-snapshot trigger alongside the existing snapshot section.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ===================== RISKS ===================== -->
+      <section class="card">
+        <h2>Risks &amp; things to watch</h2>
+        <table>
+          <thead>
+            <tr><th>Risk</th><th>Mitigation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Shared-include or layout edit floods you with snapshots.</td><td>One-per-day dedup + meaningful-diff means a layout edit writes at most one file per genuinely-changed page, once that day.</td></tr>
+            <tr><td>Registry picks the wrong query, so a page snapshots in an empty/partial state.</td><td>Same known gotcha the manifests already manage — pages are listed with the query that triggers their fullest branch. Phase 0 sets these deliberately.</td></tr>
+            <tr><td>Dev server down when a hook fires.</td><td>Hook logs a one-line warning and skips; never blocks an edit or commit.</td></tr>
+            <tr><td>Tabbed pages lose inactive panels in the snapshot.</td><td>Reuse the existing tab-safety abort from <code>snapshot-page.js</code> — capture refuses an unsafe tabbed page and logs why.</td></tr>
+            <tr><td>Claude hook misfires on non-UI edits (routes, data, docs).</td><td><code>claude-hook.js</code> filters by extension + watched root before doing anything.</td></tr>
+            <tr><td>Snapshots accumulate in git.</td><td>You commit them with their change (post-commit leaves them staged-ready); they're the intended design-history record, so growth is expected and bounded by distinct days × pages.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ===================== DECISIONS NEEDED ===================== -->
+      <section class="card">
+        <h2>Before I build — three things to confirm</h2>
+        <ol>
+          <li><strong>Same-day iterations:</strong> overwrite (one file per day, recommended) or keep every distinct state (<code>-2</code>, <code>-3</code> suffixes)?</li>
+          <li><strong>Phase 3 (visual/SCSS freeze):</strong> in scope now, or park it until you've lived with content-capture? I recommend parking.</li>
+          <li><strong>Snapshot commit timing:</strong> post-commit (fast commits, snapshots land as new files — recommended) or pre-commit (snapshots ride along in the same commit, slower commits)?</li>
+        </ol>
+        <p>Answer those and I'll start at Phase 0/1.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Working artifact for the Regulator Responsibility Prototype. Not a published page — see <a href="/artifacts">all artifacts</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
