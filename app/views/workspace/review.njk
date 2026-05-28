@@ -60,7 +60,7 @@
       {% if baseline %}
         <p class="govuk-body-s ws-muted">
           Baseline: {{ sourceLabel }} as of {{ baseline.baseDate }}.
-          {% if baselineStale %}<strong>{{ sourceLabel }} has new commits since</strong> — “main moved on” reflects them.{% endif %}
+          {% if attrCounts['main-moved-on'] %}<strong>{{ sourceLabel }} has newer content in {{ attrCounts['main-moved-on'] }} file{{ "s" if attrCounts['main-moved-on'] != 1 }}</strong> — see “main moved on” below.{% endif %}
         </p>
       {% else %}
         {% set _noBaseHtml %}
@@ -90,6 +90,34 @@
           {{ govukButton({ text: "Send all your changes to " + sourceLabel, classes: "govuk-!-margin-bottom-0" }) }}
           <span class="ws-mtime">Sends only the {{ attrCounts.feature }} file{{ "s" if attrCounts.feature != 1 }} you changed. Leaves “main moved on” and conflicts alone.</span>
         </form>
+      {% endif %}
+
+      {% if baseline and attrCounts['main-moved-on'] %}
+        <form method="post" action="/workspace/apply" class="ws-quick">
+          <input type="hidden" name="ws" value="{{ ws.id }}">
+          <input type="hidden" name="root" value="{{ root }}">
+          <input type="hidden" name="direction" value="pull">
+          {% for f in files %}
+            {% if f.status == 'differs' and f.attribution == 'main-moved-on' %}
+              {% if f.hash %}<input type="hidden" name="filehash" value="{{ f.rel }}::{{ f.hash }}">{% endif %}
+              {% for seg in f.segments %}{% if seg.kind == 'hunk' %}<input type="hidden" name="hunk" value="{{ f.rel }}::{{ seg.index }}">{% endif %}{% endfor %}
+            {% endif %}
+          {% endfor %}
+          {{ govukButton({ text: "Update the " + attrCounts['main-moved-on'] + " file" + ("s" if attrCounts['main-moved-on'] != 1 else "") + " where " + sourceLabel + " moved on", classes: "govuk-button--secondary govuk-!-margin-bottom-0" }) }}
+          <span class="ws-mtime">Brings {{ sourceLabel }}'s newer content into this feature. Leaves your changes and conflicts alone.</span>
+        </form>
+      {% endif %}
+
+      {% if baseline and baselineStale and not attrCounts['main-moved-on'] and not attrCounts.conflict and summary.differs %}
+        <form method="post" action="/workspace/baseline" class="ws-quick">
+          <input type="hidden" name="ws" value="{{ ws.id }}">
+          <input type="hidden" name="root" value="{{ root }}">
+          {{ govukButton({ text: "Re-baseline to current " + sourceLabel, classes: "govuk-button--secondary govuk-!-margin-bottom-0" }) }}
+          <span class="ws-mtime">This feature is reconciled with {{ sourceLabel }} apart from its own changes — advance the baseline so future drift is measured from here.</span>
+        </form>
+      {% endif %}
+      {% if baseline and attrCounts.conflict %}
+        <p class="govuk-body-s ws-muted">Resolve the {{ attrCounts.conflict }} conflict{{ "s" if attrCounts.conflict != 1 }} below before re-baselining.</p>
       {% endif %}
 
       {% if not baseline and summary.differs %}
