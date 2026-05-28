@@ -121,15 +121,66 @@ function sourceSummary (ws) {
   return { pageCount: listSourcePages(ws).length, label: ws.sourceLabel || ws.source || ws.area }
 }
 
+// ---- Include-path canonicalisation ----------------------------------------
+// Self-contained capabilities keep their own copy of the includes they touch,
+// so a shared page references …/<area>/<capability>/includes/… while the
+// source references …/<area>/main/…. That folder-only difference is not a real
+// change. `makeCanon` folds the source folder and the iteration's own folder(s)
+// to a neutral token so such lines compare equal; `rewritePaths` does the
+// inverse at apply time, so a file always references the folder it lives in.
+
+const PATH_TOKEN = '§' // § — unlikely to occur in a real path
+
+function pathFolders (ws, root) {
+  const folders = []
+  if (ws.source) folders.push(ws.source)
+  folders.push(root)
+  if (root.indexOf('/') !== -1) folders.push(root.split('/')[0])
+  return folders
+}
+
+// A capability is self-contained under its own folder: it references both its
+// own includes (`v3/<area>/<cap>/includes/…`) and its own routes
+// (`/<area>/<cap>/…`). The shared token in both is `<area>/<folder>/`, so we
+// fold that — for the source folder and this iteration's folder only — to a
+// neutral token. Other folders (e.g. a genuine cross-link to a different
+// capability) are left intact, so they still read as real differences.
+function areaToken (ws, folder) { return ws.area + '/' + folder + '/' }
+
+function makeCanon (ws, root) {
+  const folders = pathFolders(ws, root)
+  return function (line) {
+    let out = line
+    for (const f of folders) out = out.split(areaToken(ws, f)).join(ws.area + '/' + PATH_TOKEN + '/')
+    return out
+  }
+}
+
+// Rewrite this iteration's / the source's folder token to `targetFolder`. Only
+// ever applied to the *foreign* side being merged in (never the target's own
+// content), so a folder reference always matches the folder it now lives in
+// without disturbing the target or genuine cross-folder links.
+function rewritePaths (line, ws, root, targetFolder) {
+  if (!targetFolder) return line
+  let out = line
+  for (const f of pathFolders(ws, root)) {
+    if (f === targetFolder) continue
+    out = out.split(areaToken(ws, f)).join(areaToken(ws, targetFolder))
+  }
+  return out
+}
+
 // ---- Diff -----------------------------------------------------------------
 
-function normalizeText (text) {
-  return text
+function normalizeText (text, canon) {
+  let lines = text
     .replace(/\{#[\s\S]*?#\}/g, '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/\r\n/g, '\n')
     .split('\n')
     .map(function (l) { return l.trim() })
+  if (canon) lines = lines.map(canon)
+  return lines
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')
     .replace(/^\n+/, '')
@@ -142,13 +193,14 @@ function normLine (l) { return l.trim() }
 function diffIteration (ws, root) {
   const iterDir = path.join(areaDir(ws), root)
   const srcDir = sourceDir(ws)
+  const canon = makeCanon(ws, root)
   const files = listNjk(iterDir)
   const result = []
   for (const rel of files) {
     const iterPath = path.join(iterDir, rel)
     const srcPath = path.join(srcDir, rel)
     if (!exists(srcPath)) { result.push({ rel: rel, status: 'new' }); continue }
-    if (normalizeText(fs.readFileSync(iterPath, 'utf8')) === normalizeText(fs.readFileSync(srcPath, 'utf8'))) {
+    if (normalizeText(fs.readFileSync(iterPath, 'utf8'), canon) === normalizeText(fs.readFileSync(srcPath, 'utf8'), canon)) {
       result.push({ rel: rel, status: 'identical' })
     } else {
       result.push({ rel: rel, status: 'differs' })
@@ -162,13 +214,16 @@ function diffIteration (ws, root) {
 }
 
 // LCS line diff over whitespace-normalised equality, keeping RAW lines.
-function hunkDiff (srcRaw, iterRaw) {
+// `canon` (optional) folds include-path folder differences so they don't read
+// as changes.
+function hunkDiff (srcRaw, iterRaw, canon) {
   const a = srcRaw.replace(/\r\n/g, '\n').split('\n')
   const b = iterRaw.replace(/\r\n/g, '\n').split('\n')
   const n = a.length
   const m = b.length
-  const na = a.map(normLine)
-  const nb = b.map(normLine)
+  const key = canon ? function (l) { return canon(normLine(l)) } : normLine
+  const na = a.map(key)
+  const nb = b.map(key)
   const lcs = Array.from({ length: n + 1 }, function () { return new Int32Array(m + 1) })
   for (let i = n - 1; i >= 0; i--) {
     for (let j = m - 1; j >= 0; j--) {
@@ -210,7 +265,7 @@ function hunkDiff (srcRaw, iterRaw) {
 // lines are pre-collapsed (lead/tail + hidden count) so the template needs no
 // array slicing; hunks carry a removed/added summary for labels + aria.
 function fileSegments (ws, root, rel) {
-  const segments = hunkDiff(srcText(ws, rel), iterText(ws, root, rel)).segments
+  const segments = hunkDiff(srcText(ws, rel), iterText(ws, root, rel), makeCanon(ws, root)).segments
   return segments.map(function (seg) {
     if (seg.kind === 'context') {
       const pairs = seg.mainLines.map(function (l, i) { return { l: l, r: seg.iterLines[i] } })
@@ -291,15 +346,22 @@ function applyHunks (ws, root, rel, direction, selectedIndices) {
     const srcPath = resolveSafe(sourceDir(ws), rel)
     const iterPath = resolveSafe(path.join(areaDir(ws), root), rel)
     if (!exists(srcPath) || !exists(iterPath)) return { rel: rel, ok: false, reason: 'file missing on one side' }
-    const diff = hunkDiff(fs.readFileSync(srcPath, 'utf8'), fs.readFileSync(iterPath, 'utf8'))
+    const diff = hunkDiff(fs.readFileSync(srcPath, 'utf8'), fs.readFileSync(iterPath, 'utf8'), makeCanon(ws, root))
     const sel = new Set((selectedIndices || []).map(Number))
+    const targetFolder = direction === 'push' ? (ws.source || '') : root
     const out = []
     for (const seg of diff.segments) {
       if (seg.kind === 'context') {
+        // Context keeps the target side's own lines verbatim — never rewritten.
         out.push.apply(out, direction === 'push' ? seg.mainLines : seg.iterLines)
       } else {
         const useMain = direction === 'push' ? !sel.has(seg.index) : sel.has(seg.index)
-        out.push.apply(out, useMain ? seg.mainLines : seg.iterLines)
+        const lines = useMain ? seg.mainLines : seg.iterLines
+        // The adopted side is "foreign" (merged from the other folder): push
+        // adopts iterLines, pull adopts mainLines. Only foreign lines get their
+        // folder token rewritten to match where the file now lives.
+        const foreign = direction === 'push' ? !useMain : useMain
+        out.push.apply(out, foreign ? lines.map(function (l) { return rewritePaths(l, ws, root, targetFolder) }) : lines)
       }
     }
     fs.writeFileSync(direction === 'push' ? srcPath : iterPath, out.join('\n'))
@@ -319,8 +381,13 @@ function applyFiles (ws, root, relPaths, direction) {
       const from = direction === 'push' ? iterPath : srcPath
       const to = direction === 'push' ? srcPath : iterPath
       if (!exists(from)) { results.push({ rel: rel, ok: false, reason: direction === 'pull' ? 'no version in source to pull' : 'source missing' }); continue }
+      const targetFolder = direction === 'push' ? (ws.source || '') : root
+      const content = fs.readFileSync(from, 'utf8')
+        .split('\n')
+        .map(function (l) { return rewritePaths(l, ws, root, targetFolder) })
+        .join('\n')
       fs.mkdirSync(path.dirname(to), { recursive: true })
-      fs.copyFileSync(from, to)
+      fs.writeFileSync(to, content)
       results.push({ rel: rel, ok: true })
     } catch (err) {
       results.push({ rel: rel, ok: false, reason: err.message })
@@ -374,6 +441,8 @@ module.exports = {
   fileHash,
   fileMtimes,
   hunkDiff,
+  makeCanon,
+  rewritePaths,
   applyHunks,
   applyFiles,
   summarise
