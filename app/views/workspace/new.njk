@@ -5,16 +5,19 @@
 {% endblock %}
 
 {% block content %}
+  {% set sourceLabel = ws.source or "source" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">{{ ws.label }}</span>
       <h1 class="govuk-heading-l">New iteration</h1>
-      <p class="govuk-body">An iteration is a thin exploration based on <strong>main</strong>. Pick pages to start from — they're copied from main and keep their include-from-main lines, so the iteration begins in sync. Edit a page to create a change, then push it back from the review screen.</p>
+      <p class="govuk-body">A thin exploration based on <strong>{{ sourceLabel }}</strong>. Pick pages to start from — they're copied from {{ sourceLabel }} and keep their include lines, so the iteration begins in sync. Edit a page to create a change, then push it back from the review screen.</p>
 
       {% if error and error.message %}
         {{ govukErrorSummary({ titleText: "There is a problem", errorList: [ { text: error.message } ] }) }}
       {% endif %}
 
       <form method="post" action="/workspace/new">
+        <input type="hidden" name="ws" value="{{ ws.id }}">
 
         {% set capItems = [] %}
         {% for cap in capabilities %}
@@ -41,12 +44,12 @@
         }) }}
 
         {% set pageItems = [] %}
-        {% for p in mainPages %}
-          {% set pageItems = (pageItems.push({ value: p, text: p, checked: p == "certificates.njk" }), pageItems) %}
+        {% for p in sourcePages %}
+          {% set pageItems = (pageItems.push({ value: p, text: p }), pageItems) %}
         {% endfor %}
         {{ govukCheckboxes({
           name: "pages",
-          fieldset: { legend: { text: "Pages to start from (copied from main)", classes: "govuk-fieldset__legend--s" } },
+          fieldset: { legend: { text: "Pages to start from (copied from " + sourceLabel + ")", classes: "govuk-fieldset__legend--s" } },
           hint: { text: "Select the pages you want to explore. Leave all unticked to start empty." },
           classes: "govuk-checkboxes--small",
           items: pageItems

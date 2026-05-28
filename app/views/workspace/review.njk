@@ -5,6 +5,7 @@
 {% endblock %}
 
 {% block content %}
+  {% set sourceLabel = ws.source or "source" %}
   <style>
     .ws-file { border: 1px solid #b1b4b6; border-radius: 6px; margin-bottom: 22px; overflow: hidden; }
     .ws-file__hd { background: #f3f2f1; padding: 10px 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #b1b4b6; }
@@ -26,7 +27,7 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
-      <span class="govuk-caption-l">Review changes</span>
+      <span class="govuk-caption-l">{{ ws.label }} · review changes</span>
       <h1 class="govuk-heading-l govuk-!-margin-bottom-2">{{ root }}</h1>
 
       {% if applyResult %}
@@ -34,9 +35,9 @@
           {% set _createdHtml %}
             <h3 class="govuk-notification-banner__heading">Iteration created: <code>{{ applyResult.root }}</code></h3>
             {% if applyResult.copied | length %}
-              <p class="govuk-body">Seeded from main: {% for r in applyResult.copied %}<code>{{ r }}</code>{% if not loop.last %}, {% endif %}{% endfor %}. It starts in sync with main — edit a page to create a change, then push it back.</p>
+              <p class="govuk-body">Seeded from {{ sourceLabel }}: {% for r in applyResult.copied %}<code>{{ r }}</code>{% if not loop.last %}, {% endif %}{% endfor %}. It starts in sync — edit a page to create a change, then push it back.</p>
             {% else %}
-              <p class="govuk-body">Empty iteration. Pull pages from main, or add files, then they'll appear here.</p>
+              <p class="govuk-body">Empty iteration. Pull pages from {{ sourceLabel }}, or add files, then they'll appear here.</p>
             {% endif %}
           {% endset %}
           {{ govukNotificationBanner({ type: "success", html: _createdHtml }) }}
@@ -44,7 +45,7 @@
           {% set _bannerHtml %}
             <h3 class="govuk-notification-banner__heading">
               {{ applyResult.applied | length }} file{{ "s" if applyResult.applied | length != 1 }}
-              {{ "pushed into main" if applyResult.direction == "push" else "pulled from main" }}
+              {{ "pushed into " + sourceLabel if applyResult.direction == "push" else "pulled from " + sourceLabel }}
             </h3>
             <p class="govuk-body">{% for r in applyResult.applied %}<code>{{ r }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</p>
           {% endset %}
@@ -55,14 +56,14 @@
       {% endif %}
 
       <p class="govuk-body">
-        Compared with <strong>main</strong>:
+        Compared with <strong>{{ sourceLabel }}</strong>:
         {{ summary.differs }} changed · {{ summary.new }} new · {{ summary.identical }} in sync.
       </p>
-      <p class="govuk-body-s" style="color:#505a5f">Tick whole files or individual change blocks (hunks), then Push&nbsp;&rarr;&nbsp;main or Pull&nbsp;&larr;&nbsp;main. Formatting and comments are ignored, so unticked lines keep their formatting. You'll confirm before anything is written.</p>
+      <p class="govuk-body-s" style="color:#505a5f">Tick whole files or individual change blocks, then Push&nbsp;&rarr;&nbsp;{{ sourceLabel }} or Pull&nbsp;&larr;&nbsp;{{ sourceLabel }}. Formatting and comments are ignored, so unticked lines keep their formatting. You'll confirm before anything is written.</p>
 
       {% set anyShown = false %}
       <form method="post" action="/workspace/apply">
-        <input type="hidden" name="capability" value="{{ capability }}">
+        <input type="hidden" name="ws" value="{{ ws.id }}">
         <input type="hidden" name="root" value="{{ root }}">
 
         {% for f in files %}
@@ -88,8 +89,8 @@
 
               {% if f.status == 'differs' %}
                 <div class="ws-diff">
-                  <div class="ws-diff__hd">main (source of truth)</div>
-                  <div class="ws-diff__hd">{{ capability }} (yours)</div>
+                  <div class="ws-diff__hd">{{ sourceLabel }} (source of truth)</div>
+                  <div class="ws-diff__hd">{{ root }} (yours)</div>
                   {% for seg in f.segments %}
                     {% if seg.kind == 'context' %}
                       {% if seg.mainLines | length > 6 %}
@@ -120,7 +121,7 @@
                   {% endfor %}
                 </div>
               {% else %}
-                <p class="ws-file__note">Only exists in this iteration — push adds it to main. (Cannot pull — main has no version.)</p>
+                <p class="ws-file__note">Only exists in this iteration — push adds it to {{ sourceLabel }}. (Cannot pull — {{ sourceLabel }} has no version.)</p>
               {% endif %}
             </div>
           {% endif %}
@@ -128,18 +129,17 @@
 
         {% if anyShown %}
           <div class="govuk-button-group govuk-!-margin-top-4">
-            {{ govukButton({ text: "Push selected → main", name: "direction", value: "push" }) }}
-            {{ govukButton({ text: "Pull selected ← main", name: "direction", value: "pull", classes: "govuk-button--secondary" }) }}
+            {{ govukButton({ text: "Push selected → " + sourceLabel, name: "direction", value: "push" }) }}
+            {{ govukButton({ text: "Pull selected ← " + sourceLabel, name: "direction", value: "pull", classes: "govuk-button--secondary" }) }}
           </div>
         {% else %}
-          <p class="govuk-body">Nothing differs — this iteration is in sync with main.</p>
+          <p class="govuk-body">Nothing differs — this iteration is in sync with {{ sourceLabel }}.</p>
         {% endif %}
       </form>
     </div>
   </div>
 
   <script>
-    // "Select all changes in this file" toggles that file's hunk checkboxes.
     document.querySelectorAll('[data-all-for]').forEach(function (master) {
       var file = master.closest('.ws-file');
       master.addEventListener('change', function () {

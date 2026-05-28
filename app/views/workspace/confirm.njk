@@ -1,24 +1,25 @@
 {% extends "layouts/main.html" %}
 
 {% block beforeContent %}
-  {{ govukBackLink({ text: "Back to review", href: "/workspace/review/" + root }) }}
+  {{ govukBackLink({ text: "Back to review", href: "/workspace/review/" + ws.id + "/" + root }) }}
 {% endblock %}
 
 {% block content %}
+  {% set sourceLabel = ws.source or "source" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
         {% if direction == "push" %}
-          Push {{ hunkCount }} change{{ "s" if hunkCount != 1 }}{% if newFiles | length %} and {{ newFiles | length }} new file{{ "s" if newFiles | length != 1 }}{% endif %} into main?
+          Push {{ hunkCount }} change{{ "s" if hunkCount != 1 }}{% if newFiles | length %} and {{ newFiles | length }} new file{{ "s" if newFiles | length != 1 }}{% endif %} into {{ sourceLabel }}?
         {% else %}
-          Pull {{ hunkCount }} change{{ "s" if hunkCount != 1 }} from main?
+          Pull {{ hunkCount }} change{{ "s" if hunkCount != 1 }} from {{ sourceLabel }}?
         {% endif %}
       </h1>
 
       {% if direction == "push" %}
-        {{ govukWarningText({ text: "This overwrites the selected parts of main (the source of truth) with this iteration's versions.", iconFallbackText: "Warning" }) }}
+        {{ govukWarningText({ text: "This overwrites the selected parts of " + sourceLabel + " (the source of truth) with this iteration's versions.", iconFallbackText: "Warning" }) }}
       {% else %}
-        {{ govukWarningText({ text: "This overwrites the selected parts of this iteration with main's versions.", iconFallbackText: "Warning" }) }}
+        {{ govukWarningText({ text: "This overwrites the selected parts of this iteration with " + sourceLabel + "'s versions.", iconFallbackText: "Warning" }) }}
       {% endif %}
 
       {% if filesSummary | length %}
@@ -31,7 +32,7 @@
       {% endif %}
 
       {% if newFiles | length and direction == "push" %}
-        <p class="govuk-body">New files to add to main:</p>
+        <p class="govuk-body">New files to add to {{ sourceLabel }}:</p>
         <ul class="govuk-list govuk-list--bullet">
           {% for rel in newFiles %}
             <li><code>{{ rel }}</code></li>
@@ -42,7 +43,7 @@
       <p class="govuk-body-s" style="color:#505a5f">Both folders are git-tracked, so this is reversible with <code>git restore</code> if needed.</p>
 
       <form method="post" action="/workspace/apply">
-        <input type="hidden" name="capability" value="{{ capability }}">
+        <input type="hidden" name="ws" value="{{ ws.id }}">
         <input type="hidden" name="root" value="{{ root }}">
         <input type="hidden" name="direction" value="{{ direction }}">
         {% for tok in hunkTokens %}
@@ -54,11 +55,11 @@
         <input type="hidden" name="confirm" value="1">
         <div class="govuk-button-group">
           {% if direction == "push" %}
-            {{ govukButton({ text: "Confirm and push into main", classes: "govuk-button--warning" }) }}
+            {{ govukButton({ text: "Confirm and push into " + sourceLabel, classes: "govuk-button--warning" }) }}
           {% else %}
-            {{ govukButton({ text: "Confirm and pull from main" }) }}
+            {{ govukButton({ text: "Confirm and pull from " + sourceLabel }) }}
           {% endif %}
-          <a class="govuk-link" href="/workspace/review/{{ root }}">Cancel</a>
+          <a class="govuk-link" href="/workspace/review/{{ ws.id }}/{{ root }}">Cancel</a>
         </div>
       </form>
     </div>
