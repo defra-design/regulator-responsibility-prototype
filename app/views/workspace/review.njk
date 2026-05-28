@@ -18,6 +18,10 @@
     .ws-ln--del { background: #fbe9e7; }
     .ws-ln--add { background: #e7f4ec; }
     .ws-ln--empty { background: #fafbfb; }
+    .ws-ln--more { grid-column: 1 / -1; background: #fafbfb; color: #768089; font-style: italic; text-align: center; border-right: 0; }
+    .ws-hunk-bar { grid-column: 1 / -1; background: #fff7e6; border-top: 1px solid #f0d9a8; border-bottom: 1px solid #f0d9a8; padding: 6px 12px; display: flex; align-items: center; gap: 8px; }
+    .ws-hunk-bar label { font-size: 13px; font-weight: 600; color: #6b4e00; }
+    .ws-fileall { font-size: 13px; }
   </style>
 
   <div class="govuk-grid-row">
@@ -44,7 +48,7 @@
         Compared with <strong>main</strong>:
         {{ summary.differs }} changed · {{ summary.new }} new · {{ summary.identical }} in sync.
       </p>
-      <p class="govuk-body-s" style="color:#505a5f">Formatting (indentation, blank lines) and comments are ignored, so this shows real content changes only.</p>
+      <p class="govuk-body-s" style="color:#505a5f">Tick whole files or individual change blocks (hunks), then Push&nbsp;&rarr;&nbsp;main or Pull&nbsp;&larr;&nbsp;main. Formatting and comments are ignored, so unticked lines keep their formatting. You'll confirm before anything is written.</p>
 
       {% set anyShown = false %}
       <form method="post" action="/workspace/apply">
@@ -53,31 +57,59 @@
         {% for f in files %}
           {% if f.status != 'identical' %}
             {% set anyShown = true %}
-            <div class="ws-file">
+            <div class="ws-file" data-file="{{ loop.index }}">
               <div class="ws-file__hd">
-                <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
-                  <div class="govuk-checkboxes__item govuk-!-margin-0">
-                    <input class="govuk-checkboxes__input" id="file-{{ loop.index }}" name="files" type="checkbox" value="{{ f.rel }}">
-                    <label class="govuk-label govuk-checkboxes__label ws-file__name" for="file-{{ loop.index }}">{{ f.rel }}</label>
-                  </div>
-                </div>
+                <span class="ws-file__name">{{ f.rel }}</span>
                 {% if f.status == 'differs' %}
                   {{ govukTag({ text: "changed", classes: "govuk-tag--orange" }) }}
+                  <span class="ws-fileall">
+                    <input type="checkbox" id="all-{{ loop.index }}" data-all-for="{{ loop.index }}">
+                    <label for="all-{{ loop.index }}">Select all changes in this file</label>
+                  </span>
                 {% else %}
                   {{ govukTag({ text: "new in iteration", classes: "govuk-tag--purple" }) }}
+                  <span class="ws-fileall">
+                    <input type="checkbox" name="file" value="{{ f.rel }}" id="newfile-{{ loop.index }}">
+                    <label for="newfile-{{ loop.index }}">Include this whole file</label>
+                  </span>
                 {% endif %}
               </div>
+
               {% if f.status == 'differs' %}
                 <div class="ws-diff">
                   <div class="ws-diff__hd">main (source of truth)</div>
                   <div class="ws-diff__hd">{{ capability }} (yours)</div>
-                  {% for row in f.diff %}
-                    <div class="ws-ln ws-ln--{{ 'del' if row.type == 'del' else ('empty' if row.type == 'add' else 'ctx') }}">{% if row.left != null %}{{ row.left }}{% endif %}</div>
-                    <div class="ws-ln ws-ln--{{ 'add' if row.type == 'add' else ('empty' if row.type == 'del' else 'ctx') }}">{% if row.right != null %}{{ row.right }}{% endif %}</div>
+                  {% for seg in f.segments %}
+                    {% if seg.kind == 'context' %}
+                      {% if seg.mainLines | length > 6 %}
+                        {% for line in seg.mainLines.slice(0, 3) %}
+                          <div class="ws-ln ws-ln--ctx">{{ line }}</div><div class="ws-ln ws-ln--ctx">{{ seg.iterLines[loop.index0] }}</div>
+                        {% endfor %}
+                        <div class="ws-ln ws-ln--more">… {{ seg.mainLines | length - 6 }} unchanged lines …</div>
+                        {% for line in seg.mainLines.slice(seg.mainLines.length - 3) %}
+                          <div class="ws-ln ws-ln--ctx">{{ line }}</div><div class="ws-ln ws-ln--ctx">{{ seg.iterLines[seg.iterLines.length - 3 + loop.index0] }}</div>
+                        {% endfor %}
+                      {% else %}
+                        {% for line in seg.mainLines %}
+                          <div class="ws-ln ws-ln--ctx">{{ line }}</div><div class="ws-ln ws-ln--ctx">{{ seg.iterLines[loop.index0] }}</div>
+                        {% endfor %}
+                      {% endif %}
+                    {% else %}
+                      <div class="ws-hunk-bar">
+                        <input class="ws-hunk" type="checkbox" name="hunk" value="{{ f.rel }}::{{ seg.index }}" id="h-{{ loop.index }}-{{ seg.index }}">
+                        <label for="h-{{ loop.index }}-{{ seg.index }}">Change {{ seg.index + 1 }}</label>
+                      </div>
+                      {% for line in seg.mainLines %}
+                        <div class="ws-ln ws-ln--del">{{ line }}</div><div class="ws-ln ws-ln--empty"></div>
+                      {% endfor %}
+                      {% for line in seg.iterLines %}
+                        <div class="ws-ln ws-ln--empty"></div><div class="ws-ln ws-ln--add">{{ line }}</div>
+                      {% endfor %}
+                    {% endif %}
                   {% endfor %}
                 </div>
               {% else %}
-                <p class="ws-file__note">Only exists in this iteration — pushing adds it to main. (Cannot pull — main has no version.)</p>
+                <p class="ws-file__note">Only exists in this iteration — push adds it to main. (Cannot pull — main has no version.)</p>
               {% endif %}
             </div>
           {% endif %}
@@ -88,11 +120,20 @@
             {{ govukButton({ text: "Push selected → main", name: "direction", value: "push" }) }}
             {{ govukButton({ text: "Pull selected ← main", name: "direction", value: "pull", classes: "govuk-button--secondary" }) }}
           </div>
-          <p class="govuk-body-s" style="color:#505a5f">Tick the files to apply, then choose a direction. You'll confirm before anything is written.</p>
         {% else %}
           <p class="govuk-body">Nothing differs — this iteration is in sync with main.</p>
         {% endif %}
       </form>
     </div>
   </div>
+
+  <script>
+    // "Select all changes in this file" toggles that file's hunk checkboxes.
+    document.querySelectorAll('[data-all-for]').forEach(function (master) {
+      var file = master.closest('.ws-file');
+      master.addEventListener('change', function () {
+        file.querySelectorAll('input.ws-hunk').forEach(function (cb) { cb.checked = master.checked; });
+      });
+    });
+  </script>
 {% endblock %}

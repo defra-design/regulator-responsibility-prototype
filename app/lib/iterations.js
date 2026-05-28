@@ -218,6 +218,95 @@ function applyFiles (capability, relPaths, direction, iterationRoot) {
   return results
 }
 
+// ---- Hunk-level diff + apply ----------------------------------------------
+
+function normLine (l) { return l.trim() }
+
+// Diff raw main vs raw iteration using whitespace-insensitive line equality
+// (so indentation drift never forms a hunk). Returns ordered segments that
+// carry the RAW lines for both sides — essential for apply, so that lines
+// you don't touch keep their original formatting and comments.
+//   segment: { kind:'context', mainLines, iterLines }
+//          | { kind:'hunk', index, mainLines, iterLines }
+function hunkDiff (mainRaw, iterRaw) {
+  const a = mainRaw.replace(/\r\n/g, '\n').split('\n')
+  const b = iterRaw.replace(/\r\n/g, '\n').split('\n')
+  const n = a.length
+  const m = b.length
+  const na = a.map(normLine)
+  const nb = b.map(normLine)
+  const lcs = Array.from({ length: n + 1 }, () => new Int32Array(m + 1))
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      lcs[i][j] = na[i] === nb[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1])
+    }
+  }
+  const ops = []
+  let i = 0
+  let j = 0
+  while (i < n && j < m) {
+    if (na[i] === nb[j]) { ops.push({ t: 'eq', l: a[i], r: b[j] }); i++; j++ } else if (lcs[i + 1][j] >= lcs[i][j + 1]) { ops.push({ t: 'del', l: a[i] }); i++ } else { ops.push({ t: 'add', r: b[j] }); j++ }
+  }
+  while (i < n) { ops.push({ t: 'del', l: a[i] }); i++ }
+  while (j < m) { ops.push({ t: 'add', r: b[j] }); j++ }
+
+  const segments = []
+  let hunkIndex = 0
+  let k = 0
+  while (k < ops.length) {
+    if (ops[k].t === 'eq') {
+      const mainLines = []
+      const iterLines = []
+      while (k < ops.length && ops[k].t === 'eq') { mainLines.push(ops[k].l); iterLines.push(ops[k].r); k++ }
+      segments.push({ kind: 'context', mainLines: mainLines, iterLines: iterLines })
+    } else {
+      const mainLines = []
+      const iterLines = []
+      while (k < ops.length && ops[k].t !== 'eq') {
+        if (ops[k].t === 'del') mainLines.push(ops[k].l); else iterLines.push(ops[k].r)
+        k++
+      }
+      segments.push({ kind: 'hunk', index: hunkIndex++, mainLines: mainLines, iterLines: iterLines })
+    }
+  }
+  return { segments: segments, hunkCount: hunkIndex }
+}
+
+// Apply selected hunks of one file in a direction, rewriting the RAW target
+// file. Unselected hunks and context keep the target's own raw lines.
+//   push: selected hunks adopt the iteration's version → written into main
+//   pull: selected hunks adopt main's version → written into the iteration
+function applyHunks (capability, rel, direction, selectedIndices, iterationRoot) {
+  const root = iterationRoot || capability
+  const mainPath = resolveSafe(MAIN, rel)
+  const iterPath = resolveSafe(root, rel)
+  if (!exists(mainPath) || !exists(iterPath)) return { rel: rel, ok: false, reason: 'file missing on one side' }
+  const diff = hunkDiff(fs.readFileSync(mainPath, 'utf8'), fs.readFileSync(iterPath, 'utf8'))
+  const sel = new Set((selectedIndices || []).map(Number))
+  const out = []
+  for (const seg of diff.segments) {
+    if (seg.kind === 'context') {
+      // keep the target file's own raw lines for unchanged regions
+      out.push.apply(out, direction === 'push' ? seg.mainLines : seg.iterLines)
+    } else {
+      const useMain = direction === 'push' ? !sel.has(seg.index) : sel.has(seg.index)
+      out.push.apply(out, useMain ? seg.mainLines : seg.iterLines)
+    }
+  }
+  fs.writeFileSync(direction === 'push' ? mainPath : iterPath, out.join('\n'))
+  return { rel: rel, ok: true, hunks: sel.size }
+}
+
+// Segments (context/hunk) for one differing file, for the review screen.
+function fileHunks (capability, rel, iterationRoot) {
+  const root = iterationRoot || capability
+  const mainPath = path.join(COC_DIR, MAIN, rel)
+  const iterPath = path.join(COC_DIR, root, rel)
+  const mainText = exists(mainPath) ? fs.readFileSync(mainPath, 'utf8') : ''
+  const iterText = exists(iterPath) ? fs.readFileSync(iterPath, 'utf8') : ''
+  return hunkDiff(mainText, iterText).segments
+}
+
 function summarise (fileStatuses) {
   const s = { differs: 0, identical: 0, new: 0, total: fileStatuses.length }
   for (const f of fileStatuses) s[f.status]++
@@ -233,5 +322,8 @@ module.exports = {
   fileDiff,
   summarise,
   lineDiff,
-  applyFiles
+  applyFiles,
+  hunkDiff,
+  fileHunks,
+  applyHunks
 }
