@@ -78,6 +78,28 @@ function mainSummary () {
 
 // ---- Diff -----------------------------------------------------------------
 
+// Normalise away non-functional differences so the diff surfaces real
+// content/code changes, not noise between copies:
+//   - strip njk comments {# ... #} and HTML comments <!-- ... --> (these
+//     don't affect rendered output, and folders often carry a customised
+//     header comment that would otherwise read as a change)
+//   - normalise line endings
+//   - trim leading + trailing whitespace on every line (drops indentation
+//     drift, which doesn't affect rendered output)
+//   - collapse runs of blank lines, and trim leading/trailing blank lines
+function normalizeText (text) {
+  return text
+    .replace(/\{#[\s\S]*?#\}/g, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .map(function (l) { return l.trim() })
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .replace(/^\n+/, '')
+    .replace(/\n+$/, '')
+}
+
 // Minimal LCS line diff. Returns side-by-side rows:
 //   { type: 'context'|'del'|'add', left: string|null, right: string|null }
 // left  = main (source of truth), right = iteration (yours).
@@ -127,7 +149,8 @@ function diffIteration (capability, iterationRoot) {
     }
     const iterText = fs.readFileSync(iterPath, 'utf8')
     const mainText = fs.readFileSync(mainPath, 'utf8')
-    if (iterText === mainText) {
+    // Compare normalised text so formatting-only drift counts as identical.
+    if (normalizeText(iterText) === normalizeText(mainText)) {
       result.push({ rel: rel, status: 'identical' })
     } else {
       result.push({ rel: rel, status: 'differs', mainPath: 'main/' + rel, iterPath: root + '/' + rel })
@@ -147,7 +170,9 @@ function fileDiff (capability, rel, iterationRoot) {
   const iterPath = path.join(COC_DIR, root, rel)
   const mainText = exists(mainPath) ? fs.readFileSync(mainPath, 'utf8') : ''
   const iterText = exists(iterPath) ? fs.readFileSync(iterPath, 'utf8') : ''
-  return lineDiff(mainText, iterText)
+  // Diff the normalised text so the review shows real content changes,
+  // not indentation/blank-line noise.
+  return lineDiff(normalizeText(mainText), normalizeText(iterText))
 }
 
 function summarise (fileStatuses) {
