@@ -707,21 +707,42 @@
   }
 
   .v3-email-preview__header {
-    background-color: govuk-colour("black");
-    padding: govuk-spacing(4) govuk-spacing(5);
-  }
-
-  .v3-email-preview__govuk-logo {
-    @include govuk-font($size: 24, $weight: bold);
-    color: govuk-colour("white");
-    text-decoration: none;
-    font-family: "GDS Transport", Arial, sans-serif;
-    letter-spacing: 0.5px;
-  }
-
-  .v3-email-preview__bar {
-    height: 10px;
     background-color: govuk-colour("blue");
+    padding: govuk-spacing(3) govuk-spacing(5);
+  }
+
+  .v3-email-preview__govuk-logo svg {
+    display: block;
+    height: 30px;
+    width: auto;
+  }
+
+  // Department identity, GOV.UK org-logo pattern: green keyline + crest + name.
+  .v3-email-preview__org {
+    background-color: govuk-colour("white");
+    border-left: 1px solid $govuk-border-colour;
+    border-right: 1px solid $govuk-border-colour;
+    padding: govuk-spacing(4) govuk-spacing(5) 0;
+  }
+
+  .v3-email-preview__org-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    border-left: 4px solid #00a33b;
+    padding-left: 11px;
+
+    img {
+      display: block;
+      width: 36px;
+      height: auto;
+    }
+
+    span {
+      @include govuk-font($size: 19);
+      font-family: Helvetica, Arial, sans-serif;
+      color: govuk-colour("black");
+    }
   }
 
   .v3-email-preview__meta {
