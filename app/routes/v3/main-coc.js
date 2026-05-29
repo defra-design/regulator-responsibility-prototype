@@ -48,6 +48,17 @@ var SESSION_KEYS = {
 // Shared between enrichCertificates (synthesises reasons for static-JSON
 // cancellations) and the cancel-certificate flow (uses them when a regulator
 // cancels in-session). Keep the keys/labels in sync with cancel-certificate.njk.
+// Reason templates can embed {{ cert.<path> }} tokens (e.g. the signer name).
+// The view prints these strings verbatim, so fill the tokens with live values
+// here — otherwise the unresolved braces show literally in the email.
+function fillReasonTokens (str, cert) {
+  if (!str) return str
+  return str.replace(/\{\{\s*cert\.([\w.]+)\s*\}\}/g, function (match, path) {
+    var val = path.split('.').reduce(function (obj, key) { return obj == null ? undefined : obj[key] }, cert)
+    return val == null ? '' : String(val)
+  })
+}
+
 var CANCEL_REASON_TEMPLATES = {
   'incorrect-signer': {
     label: 'Not signed by correct person',
@@ -1518,8 +1529,8 @@ function registerMainCocRoutes (router) {
       orgId: cert.orgId,
       reasonKey: reasonKey,
       reasonLabel: template.label,
-      reasonNote: template.note,
-      reasonNote2: template.note2,
+      reasonNote: fillReasonTokens(template.note, cert),
+      reasonNote2: fillReasonTokens(template.note2, cert),
       version: version
     })
   })
@@ -1543,8 +1554,8 @@ function registerMainCocRoutes (router) {
       orgId: cert.orgId,
       reasonKey: reasonKey,
       reasonLabel: template.label,
-      reasonNote: template.note,
-      reasonNote2: template.note2,
+      reasonNote: fillReasonTokens(template.note, cert),
+      reasonNote2: fillReasonTokens(template.note2, cert),
       version: version
     })
   })

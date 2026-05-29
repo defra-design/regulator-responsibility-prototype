@@ -42,6 +42,17 @@ var SESSION_KEYS = {
 // Cancellation email content — kept in sync with mvp-coc.js
 // CANCEL_REASON_TEMPLATES (mvp is the source of truth). If you edit
 // either copy, edit both.
+// Reason templates can embed {{ cert.<path> }} tokens (e.g. the signer name).
+// The view prints these strings verbatim, so fill the tokens with live values
+// here — otherwise the unresolved braces show literally in the email.
+function fillReasonTokens (str, cert) {
+  if (!str) return str
+  return str.replace(/\{\{\s*cert\.([\w.]+)\s*\}\}/g, function (match, path) {
+    var val = path.split('.').reduce(function (obj, key) { return obj == null ? undefined : obj[key] }, cert)
+    return val == null ? '' : String(val)
+  })
+}
+
 var CANCEL_REASON_TEMPLATES = {
   'incorrect-signer': {
     label: 'Not signed by correct person',
@@ -1257,8 +1268,8 @@ function registerM3AllocationRoutes (router) {
       orgId: cert.orgId,
       reasonKey: reasonKey,
       reasonLabel: template.label,
-      reasonNote: template.note,
-      reasonNote2: template.note2,
+      reasonNote: fillReasonTokens(template.note, cert),
+      reasonNote2: fillReasonTokens(template.note2, cert),
       journeyBase: '/' + version + '/certificates-of-compliance/allocation/caseworker',
       version: version
     })
@@ -1281,8 +1292,8 @@ function registerM3AllocationRoutes (router) {
       orgId: cert.orgId,
       reasonKey: reasonKey,
       reasonLabel: template.label,
-      reasonNote: template.note,
-      reasonNote2: template.note2,
+      reasonNote: fillReasonTokens(template.note, cert),
+      reasonNote2: fillReasonTokens(template.note2, cert),
       journeyBase: '/' + version + '/certificates-of-compliance/allocation/caseworker',
       version: version
     })
