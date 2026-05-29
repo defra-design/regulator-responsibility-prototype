@@ -356,6 +356,13 @@ function headSha () {
   try { return git(['rev-parse', 'HEAD']).trim() } catch (e) { return null }
 }
 
+// How many commits the source has advanced since the baseline commit (0 = the
+// baseline is current; null if it can't be worked out, e.g. an unknown sha).
+function commitsSince (baseSha) {
+  if (!baseSha) return null
+  try { return parseInt(git(['rev-list', '--count', baseSha + '..HEAD']).trim(), 10) } catch (e) { return null }
+}
+
 // Does the workspace source folder have uncommitted changes? Attribution reads
 // "main now" from the working tree but "main at baseline" from a commit, so an
 // uncommitted source makes attribution unreliable and re-baselining a no-op for
@@ -553,6 +560,7 @@ module.exports = {
   makeCanon,
   rewritePaths,
   headSha,
+  commitsSince,
   sourceDirty,
   readBaseline,
   writeBaseline,

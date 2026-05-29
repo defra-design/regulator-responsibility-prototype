@@ -147,6 +147,8 @@ function renderReview (req, res, ws, root) {
     summary: iterations.summarise(statuses),
     baseline: baseline,
     baselineStale: baseline ? baseline.baseSha !== iterations.headSha() : false,
+    baselineShort: baseline ? baseline.baseSha.slice(0, 7) : null,
+    baselineBehind: baseline ? iterations.commitsSince(baseline.baseSha) : null,
     mainDirty: iterations.sourceDirty(ws),
     attrCounts: attrCounts,
     applyResult: takeApplyResult(req)
@@ -267,11 +269,25 @@ router.post('/workspace/apply', devOnly, function (req, res) {
   const applied = results.filter(function (r) { return r && r.ok })
   const failed = results.filter(function (r) { return r && !r.ok })
   const directions = applied.map(function (r) { return r.direction })
+
+  // Auto-advance the baseline if this apply fully reconciled the feature with a
+  // clean source — the common ancestor moves forward without an extra click.
+  // Only fires when nothing differs any more (the feature is byte-identical to
+  // the source apart from new files / folder noise), so it never discards a
+  // feature's own changes.
+  let autoBaselined = false
+  const reBl = iterations.readBaseline(ws, root)
+  if (failed.length === 0 && reBl && reBl.baseSha !== iterations.headSha() && !iterations.sourceDirty(ws) &&
+      iterations.summarise(iterations.diffIteration(ws, root)).differs === 0) {
+    try { iterations.writeBaseline(ws, root); autoBaselined = true } catch (e) {}
+  }
+
   req.session.data['workspace-apply-result'] = {
     ok: failed.length === 0,
     direction: directions.indexOf('pull') !== -1 && directions.indexOf('push') !== -1 ? 'both' : (directions[0] || 'push'),
     applied: applied.map(function (r) { return r.rel }),
-    failed: failed
+    failed: failed,
+    autoBaselined: autoBaselined
   }
   res.redirect(backUrl)
 })
