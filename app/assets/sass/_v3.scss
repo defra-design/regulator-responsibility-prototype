@@ -701,14 +701,14 @@
 
   // Email notification preview — simulates a GOV.UK Notify email
   .v3-email-preview {
-    max-width: 580px;
+    max-width: 640px;
     margin: 0 auto govuk-spacing(6);
     font-family: Helvetica, Arial, sans-serif;
   }
 
   .v3-email-preview__header {
     background-color: govuk-colour("blue");
-    padding: govuk-spacing(3) govuk-spacing(5);
+    padding: govuk-spacing(3) 48px;
   }
 
   .v3-email-preview__govuk-logo svg {
@@ -722,7 +722,7 @@
     background-color: govuk-colour("white");
     border-left: 1px solid $govuk-border-colour;
     border-right: 1px solid $govuk-border-colour;
-    padding: govuk-spacing(4) govuk-spacing(5) 0;
+    padding: govuk-spacing(4) 48px 0;
   }
 
   .v3-email-preview__org-logo {
@@ -749,7 +749,7 @@
     background-color: #f8f8f8;
     border-left: 1px solid $govuk-border-colour;
     border-right: 1px solid $govuk-border-colour;
-    padding: govuk-spacing(3) govuk-spacing(5);
+    padding: govuk-spacing(3) 48px;
 
     p {
       @include govuk-font($size: 14);
@@ -768,7 +768,7 @@
     border-left: 1px solid $govuk-border-colour;
     border-right: 1px solid $govuk-border-colour;
     border-bottom: 1px solid $govuk-border-colour;
-    padding: govuk-spacing(6) govuk-spacing(5);
+    padding: 48px;
 
     // Override GOV.UK font to look more like a real email
     p, li, h2 {
@@ -779,16 +779,6 @@
       border: 0;
       border-top: 1px solid $govuk-border-colour;
       margin: govuk-spacing(5) 0;
-    }
-  }
-
-  .v3-email-preview__footer {
-    padding: govuk-spacing(4) govuk-spacing(5);
-    text-align: center;
-
-    p {
-      @include govuk-font($size: 14);
-      color: govuk-colour("dark-grey");
     }
   }
 
