@@ -175,15 +175,27 @@ async function processBatch (registry, changedFiles) {
     }
   }
 
-  // --- SCSS path: a real compiled-CSS change re-snapshots every folder ---
+  // --- SCSS path: a real compiled-CSS change re-snapshots the reference folder(s) ---
+  // A CSS change is global, but re-snapshotting every folder churns hundreds of
+  // (byte-identical) HTML files into git on every styling tweak. Instead we refresh
+  // only the folders listed in config.cssReferenceFolders, so a visual change is
+  // still recorded in a canonical place without the all-folders blast. If that
+  // config is missing or matches nothing, fall back to all folders so visual
+  // capture is never silently lost.
   let cssBody = null
   const scssChanged = changedFiles.some(function (f) { return f.endsWith('.scss') })
   if (scssChanged && registry.config.captureCss) {
     const probe = await pollCssChange(capture, serverUrl)
     cssBody = probe.body
     if (probe.changed) {
-      log(registry, 'Compiled CSS changed — re-snapshotting all folders.')
-      for (const mf of registry.manifestFolders) changedFolders[mf.dir] = true
+      const refAbs = (registry.config.cssReferenceFolders || [])
+        .map(function (r) { return path.resolve(REPO_ROOT, r) })
+      const matched = registry.manifestFolders.filter(function (mf) {
+        return refAbs.indexOf(path.resolve(mf.dir)) !== -1
+      })
+      const targets = matched.length ? matched : registry.manifestFolders
+      log(registry, 'Compiled CSS changed — re-snapshotting ' + targets.length + ' reference folder(s).')
+      for (const mf of targets) changedFolders[mf.dir] = true
     }
   }
 
