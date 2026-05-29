@@ -13,7 +13,12 @@ This file is the primary context Claude loads on every turn. Keep it lean. Detai
 
 Make minimal, targeted changes. Do not refactor, split tables, rename files, or restructure code unless explicitly asked. Do not add extra UI elements (headings, sections, journeys) beyond what was requested.
 
-**Never change content without being explicitly told to.** Do not edit headings, labels, hint text, button text, error messages, body copy, or any other user-facing wording unless the user has asked for that change. If a content change seems necessary to complete a task (e.g. you spot a typo, or copy that conflicts with the requested change), stop and ask before editing.
+**NEVER change content without explicit permission — this is critical.** Content in the prototype must remain EXACTLY as it is. Do not edit, reword, "improve", correct, or rephrase any user-facing copy — headings, labels, hint text, button text, error messages, body copy, captions, link text, table headers, or any other wording — unless the user has explicitly asked for that specific change. This holds even when:
+- The copy looks like a typo, grammatical error, or inconsistency.
+- A content change seems necessary to complete the requested task.
+- You are moving, mirroring, refactoring, or restructuring code that contains the copy (carry the wording across verbatim, character-for-character).
+
+If you believe content needs to change to complete a task, STOP and ask first. Only change content when the user requests that change. When in doubt, leave the wording untouched and flag it.
 
 **Placeholder copy for new pages.** When creating a new page or component without being given final copy, use bracketed placeholder tokens — never invent copy:
 
