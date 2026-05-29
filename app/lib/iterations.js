@@ -404,6 +404,32 @@ function attributeFile (ws, root, rel, baseSha) {
   return 'feature'
 }
 
+// Per-hunk attribution against the baseline blob, keyed by hunk index. For each
+// hunk (a region where main and the iteration differ) we ask whether the main
+// side is new since the baseline, the iteration side is new, both ('conflict'),
+// or neither. Uses a contiguous-block match against the baseline text —
+// pragmatic rather than a full 3-way merge, but enough to flag real clashes so
+// a file-level 'feature' can still surface the one hunk where main moved on.
+function hunkAttributions (ws, root, rel, baseSha) {
+  const out = {}
+  if (!baseSha) return out
+  const base = baseText(ws, rel, baseSha)
+  if (base == null) return out
+  const canon = makeCanon(ws, root)
+  const key = function (l) { return canon(normLine(l)) }
+  const baseN = base.replace(/\r\n/g, '\n').split('\n').map(key).join('\n')
+  const segs = hunkDiff(srcText(ws, rel), iterText(ws, root, rel), canon).segments
+  for (const seg of segs) {
+    if (seg.kind !== 'hunk') continue
+    const mainBlock = seg.mainLines.map(key).join('\n')
+    const iterBlock = seg.iterLines.map(key).join('\n')
+    const mainNew = mainBlock !== '' && baseN.indexOf(mainBlock) === -1
+    const iterNew = iterBlock !== '' && baseN.indexOf(iterBlock) === -1
+    out[seg.index] = (mainNew && iterNew) ? 'conflict' : (mainNew ? 'main-moved-on' : 'feature')
+  }
+  return out
+}
+
 // ---- Apply ----------------------------------------------------------------
 
 // push: selected hunks adopt the iteration's version → written into source
@@ -531,6 +557,7 @@ module.exports = {
   readBaseline,
   writeBaseline,
   attributeFile,
+  hunkAttributions,
   applyHunks,
   applyFiles,
   summarise,

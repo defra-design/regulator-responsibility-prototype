@@ -118,8 +118,13 @@ function renderReview (req, res, ws, root) {
     if (f.status === 'differs') {
       const attribution = iterations.attributeFile(ws, root, f.rel, baseSha)
       attrCounts[attribution]++
+      const segments = iterations.fileSegments(ws, root, f.rel)
+      if (baseSha) {
+        const hattr = iterations.hunkAttributions(ws, root, f.rel, baseSha)
+        segments.forEach(function (seg) { if (seg.kind === 'hunk') seg.attribution = hattr[seg.index] })
+      }
       return Object.assign({}, f, {
-        segments: iterations.fileSegments(ws, root, f.rel),
+        segments: segments,
         hash: iterations.fileHash(ws, root, f.rel),
         mtimes: iterations.fileMtimes(ws, root, f.rel),
         attribution: attribution

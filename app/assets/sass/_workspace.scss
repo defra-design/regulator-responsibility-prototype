@@ -154,6 +154,22 @@
 .ws-hunk-bar__label { font-weight: 700; flex: 1 1 50%; }
 .ws-hunk-bar__choices { flex: 0 0 auto; }
 
+// A hunk where both sides changed since the baseline — needs a manual choice.
+.ws-hunk-bar--conflict {
+  background: #f6d7d2;
+  border-top-color: $govuk-error-colour;
+  border-bottom-color: $govuk-error-colour;
+}
+
+.ws-hunk-note {
+  grid-column: 1 / -1;
+  background: #fbeceb;
+  border-bottom: 1px solid #e6b3ab;
+  padding: govuk-spacing(1) govuk-spacing(3);
+  font-size: 14px;
+  color: $govuk-text-colour;
+}
+
 .ws-fileall {
   .govuk-checkboxes__item { margin-bottom: 0; min-height: 0; }
   .govuk-checkboxes__label { padding-top: 0; padding-bottom: 0; font-size: 16px; }

@@ -18,6 +18,12 @@
   {% else %}{{ govukTag({ text: "changed", classes: "govuk-tag--orange" }) }}{% endif %}
 {% endmacro %}
 
+{% macro hunkTag(a) %}
+  {% if a == 'conflict' %}{{ govukTag({ text: "conflict", classes: "govuk-tag--red" }) }}
+  {% elif a == 'main-moved-on' %}{{ govukTag({ text: "main moved on", classes: "govuk-tag--blue" }) }}
+  {% elif a == 'feature' %}{{ govukTag({ text: "your change", classes: "govuk-tag--green" }) }}{% endif %}
+{% endmacro %}
+
 {% block content %}
   {% set sourceLabel = ws.source or "source" %}
   <div class="govuk-grid-row">
@@ -220,12 +226,12 @@
                         {% for p in seg.lines %}<div class="ws-ln ws-ln--ctx">{{ p.l }}</div><div class="ws-ln ws-ln--ctx">{{ p.r }}</div>{% endfor %}
                       {% endif %}
                     {% else %}
-                      <div class="ws-hunk-bar">
-                        <span class="ws-hunk-bar__label">Change {{ seg.index + 1 }}{% if seg.summary %}: {{ seg.summary }}{% endif %} <span class="ws-mtime">({{ seg.removed }} removed, {{ seg.added }} added)</span></span>
+                      <div class="ws-hunk-bar{% if seg.attribution == 'conflict' %} ws-hunk-bar--conflict{% endif %}">
+                        <span class="ws-hunk-bar__label">Change {{ seg.index + 1 }}{% if seg.summary %}: {{ seg.summary }}{% endif %} <span class="ws-mtime">({{ seg.removed }} removed, {{ seg.added }} added)</span> {% if seg.attribution %}{{ hunkTag(seg.attribution) }}{% endif %}</span>
                         <span class="ws-hunk-bar__choices">
                           <div class="govuk-checkboxes govuk-checkboxes--small govuk-checkboxes--inline">
                             <div class="govuk-checkboxes__item">
-                              <input class="govuk-checkboxes__input ws-hunk ws-hunk--pull" type="checkbox" name="pull" value="{{ f.rel }}::{{ seg.index }}" id="pull-{{ fileIdx }}-{{ seg.index }}">
+                              <input class="govuk-checkboxes__input ws-hunk ws-hunk--pull" type="checkbox" name="pull" value="{{ f.rel }}::{{ seg.index }}" id="pull-{{ fileIdx }}-{{ seg.index }}"{% if seg.attribution == 'main-moved-on' %} checked{% endif %}>
                               <label class="govuk-label govuk-checkboxes__label" for="pull-{{ fileIdx }}-{{ seg.index }}">Take {{ sourceLabel }}'s</label>
                             </div>
                             <div class="govuk-checkboxes__item">
@@ -235,6 +241,9 @@
                           </div>
                         </span>
                       </div>
+                      {% if seg.attribution == 'conflict' %}
+                        <div class="ws-hunk-note">Both {{ sourceLabel }} and your feature changed these lines since the baseline. Choose which to keep.</div>
+                      {% endif %}
                       {% for line in seg.mainLines %}<div class="ws-ln ws-ln--del">{{ line }}</div><div class="ws-ln ws-ln--empty"></div>{% endfor %}
                       {% for line in seg.iterLines %}<div class="ws-ln ws-ln--empty"></div><div class="ws-ln ws-ln--add">{{ line }}</div>{% endfor %}
                     {% endif %}
