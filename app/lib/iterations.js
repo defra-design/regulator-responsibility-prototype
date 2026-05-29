@@ -423,6 +423,10 @@ function hunkAttributions (ws, root, rel, baseSha) {
   const base = baseText(ws, rel, baseSha)
   if (base == null) return out
   const canon = makeCanon(ws, root)
+  // Normalise the baseline the SAME way hunkDiff keys lines (trim + canon) — not
+  // the way attributeFile does (normalizeText also strips comments / collapses
+  // blanks). Hunk attribution must line up with the hunks actually shown and
+  // applied, so it intentionally tracks hunkDiff, not the file-level summary.
   const key = function (l) { return canon(normLine(l)) }
   const baseN = base.replace(/\r\n/g, '\n').split('\n').map(key).join('\n')
   const segs = hunkDiff(srcText(ws, rel), iterText(ws, root, rel), canon).segments
@@ -485,6 +489,10 @@ function applyFileMixed (ws, root, rel, pullIndices, pushIndices) {
     const diff = hunkDiff(fs.readFileSync(srcPath, 'utf8'), fs.readFileSync(iterPath, 'utf8'), makeCanon(ws, root))
     const pushSel = new Set((pushIndices || []).map(Number))
     const pullSel = new Set((pullIndices || []).map(Number))
+    // A hunk can't go both ways — that would swap the two files' content for it.
+    // The route already rejects this, but guard here so the function is safe in
+    // isolation.
+    for (const i of pullSel) { if (pushSel.has(i)) return { rel: rel, ok: false, reason: 'hunk ' + i + ' was set to both directions' } }
 
     // New source content: pushed hunks adopt the iteration's lines (foreign →
     // folder token rewritten to the source); everything else keeps the source's.

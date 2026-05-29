@@ -201,22 +201,36 @@ router.post('/workspace/apply', devOnly, function (req, res) {
   let pullTokens = cleanList(req.body.pull)
   let pushTokens = cleanList(req.body.push)
   let pushFiles = cleanList(req.body['push-file'])
-  let pullFiles = []
 
   // Fold a legacy single-direction submit (the quick-action forms) into the
-  // per-hunk lists so the rest of the handler has one code path.
+  // per-hunk lists so the rest of the handler has one code path. Whole new
+  // files only flow one way (the source has no version to pull), so a legacy
+  // pull of a `file` is dropped — only push-files are carried.
   const legacyDir = req.body.direction === 'pull' ? 'pull' : (req.body.direction === 'push' ? 'push' : null)
   if (legacyDir) {
     const legacyHunks = cleanList(req.body.hunk)
-    const legacyFiles = cleanList(req.body.file)
-    if (legacyDir === 'pull') { pullTokens = pullTokens.concat(legacyHunks); pullFiles = pullFiles.concat(legacyFiles) } else { pushTokens = pushTokens.concat(legacyHunks); pushFiles = pushFiles.concat(legacyFiles) }
+    if (legacyDir === 'pull') { pullTokens = pullTokens.concat(legacyHunks) } else { pushTokens = pushTokens.concat(legacyHunks); pushFiles = pushFiles.concat(cleanList(req.body.file)) }
   }
 
   const pullByFile = groupHunks(pullTokens)
   const pushByFile = groupHunks(pushTokens)
 
-  if (!root || (pullTokens.length + pushTokens.length + pullFiles.length + pushFiles.length) === 0) {
+  if (!root || (pullTokens.length + pushTokens.length + pushFiles.length) === 0) {
     req.session.data['workspace-apply-result'] = { ok: false, message: 'Nothing was selected to apply.' }
+    return res.redirect(backUrl)
+  }
+
+  // Server-side mutual exclusivity: a hunk can't go both ways at once. The UI
+  // enforces this client-side, but guard here too so a tampered or JS-off
+  // submit can't apply one hunk as both a pull and a push (which would swap the
+  // two files' content for that hunk).
+  const bothWays = []
+  Object.keys(pullByFile).forEach(function (rel) {
+    if (!pushByFile[rel]) return
+    pullByFile[rel].forEach(function (idx) { if (pushByFile[rel].indexOf(idx) !== -1) bothWays.push(rel + '::' + idx) })
+  })
+  if (bothWays.length) {
+    req.session.data['workspace-apply-result'] = { ok: false, message: 'Some changes were set to both take from ' + (ws.source || 'main') + ' and send to it: ' + bothWays.join(', ') + '. Pick one direction per change.' }
     return res.redirect(backUrl)
   }
 
@@ -244,7 +258,6 @@ router.post('/workspace/apply', devOnly, function (req, res) {
       root: root,
       pull: Object.keys(pullByFile).map(function (rel) { return { rel: rel, hunks: pullByFile[rel].length } }),
       push: Object.keys(pushByFile).map(function (rel) { return { rel: rel, hunks: pushByFile[rel].length } }),
-      pullFiles: pullFiles,
       pushFiles: pushFiles,
       pullTokens: pullTokens,
       pushTokens: pushTokens,
@@ -261,7 +274,6 @@ router.post('/workspace/apply', devOnly, function (req, res) {
     results.push(Object.assign({ direction: r.pulled && r.pushed ? 'both' : (r.pushed ? 'push' : 'pull') }, r))
   })
   pushFiles.forEach(function (rel) { results.push(Object.assign({ direction: 'push' }, iterations.applyFiles(ws, root, [rel], 'push')[0])) })
-  pullFiles.forEach(function (rel) { results.push(Object.assign({ direction: 'pull' }, iterations.applyFiles(ws, root, [rel], 'pull')[0])) })
   const applied = results.filter(function (r) { return r && r.ok })
   const failed = results.filter(function (r) { return r && !r.ok })
   const anyPull = applied.some(function (r) { return r.direction === 'pull' || r.direction === 'both' })
