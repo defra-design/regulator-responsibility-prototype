@@ -356,6 +356,17 @@ function headSha () {
   try { return git(['rev-parse', 'HEAD']).trim() } catch (e) { return null }
 }
 
+// Does the workspace source folder have uncommitted changes? Attribution reads
+// "main now" from the working tree but "main at baseline" from a commit, so an
+// uncommitted source makes attribution unreliable and re-baselining a no-op for
+// those files. We block re-baselining until the source is committed.
+function sourceDirty (ws) {
+  try {
+    const rel = path.relative(REPO_ROOT, sourceDir(ws)).split(SEP).join('/')
+    return git(['status', '--porcelain', '--', rel]).trim().length > 0
+  } catch (e) { return false }
+}
+
 function baselinePath (ws, root) { return path.join(areaDir(ws), root, '.capability.json') }
 
 function readBaseline (ws, root) {
@@ -516,6 +527,7 @@ module.exports = {
   makeCanon,
   rewritePaths,
   headSha,
+  sourceDirty,
   readBaseline,
   writeBaseline,
   attributeFile,

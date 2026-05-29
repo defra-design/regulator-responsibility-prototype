@@ -62,14 +62,21 @@
           Baseline: {{ sourceLabel }} as of {{ baseline.baseDate }}.
           {% if attrCounts['main-moved-on'] %}<strong>{{ sourceLabel }} has newer content in {{ attrCounts['main-moved-on'] }} file{{ "s" if attrCounts['main-moved-on'] != 1 }}</strong> — see “main moved on” below.{% endif %}
         </p>
+        {% if mainDirty %}
+          {{ govukWarningText({ text: sourceLabel + " has uncommitted changes, so attribution may be inaccurate and re-baselining is blocked. Commit " + sourceLabel + " first.", iconFallbackText: "Warning" }) }}
+        {% endif %}
       {% else %}
         {% set _noBaseHtml %}
           <p class="govuk-body">No baseline set, so changes can't be told apart from {{ sourceLabel }}'s. Set one to enable attribution (your changes vs main moved on vs conflicts).</p>
-          <form method="post" action="/workspace/baseline">
-            <input type="hidden" name="ws" value="{{ ws.id }}">
-            <input type="hidden" name="root" value="{{ root }}">
-            {{ govukButton({ text: "Set baseline to current " + sourceLabel, classes: "govuk-button--secondary govuk-!-margin-bottom-0" }) }}
-          </form>
+          {% if mainDirty %}
+            <p class="govuk-body">{{ sourceLabel }} has uncommitted changes — commit it first, then set the baseline so it records a real commit.</p>
+          {% else %}
+            <form method="post" action="/workspace/baseline">
+              <input type="hidden" name="ws" value="{{ ws.id }}">
+              <input type="hidden" name="root" value="{{ root }}">
+              {{ govukButton({ text: "Set baseline to current " + sourceLabel, classes: "govuk-button--secondary govuk-!-margin-bottom-0" }) }}
+            </form>
+          {% endif %}
         {% endset %}
         {{ govukNotificationBanner({ titleText: "No baseline", html: _noBaseHtml }) }}
       {% endif %}
@@ -108,7 +115,7 @@
         </form>
       {% endif %}
 
-      {% if baseline and baselineStale and not attrCounts['main-moved-on'] and not attrCounts.conflict and summary.differs %}
+      {% if baseline and baselineStale and not mainDirty and not attrCounts['main-moved-on'] and not attrCounts.conflict and summary.differs %}
         <form method="post" action="/workspace/baseline" class="ws-quick">
           <input type="hidden" name="ws" value="{{ ws.id }}">
           <input type="hidden" name="root" value="{{ root }}">

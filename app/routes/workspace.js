@@ -142,6 +142,7 @@ function renderReview (req, res, ws, root) {
     summary: iterations.summarise(statuses),
     baseline: baseline,
     baselineStale: baseline ? baseline.baseSha !== iterations.headSha() : false,
+    mainDirty: iterations.sourceDirty(ws),
     attrCounts: attrCounts,
     applyResult: takeApplyResult(req)
   })
@@ -164,6 +165,10 @@ router.post('/workspace/baseline', devOnly, function (req, res) {
   if (!ws) return notFound(res, 'Unknown workspace.')
   const root = req.body.root
   const backUrl = '/workspace/review/' + ws.id + '/' + root.split('/').map(encodeURIComponent).join('/')
+  if (iterations.sourceDirty(ws)) {
+    req.session.data['workspace-apply-result'] = { ok: false, message: (ws.source || 'The source') + ' has uncommitted changes. Commit it first so the baseline records a real commit — otherwise attribution stays inaccurate.' }
+    return res.redirect(backUrl)
+  }
   try {
     const data = iterations.writeBaseline(ws, root)
     req.session.data['workspace-apply-result'] = { ok: true, baselineSet: true, baseDate: data.baseDate }
