@@ -10,17 +10,18 @@
 
 {# Page-specific header: GOV.UK header + service navigation. Overrides the shared
    header in layouts/main.njk for this page only — every other page is unaffected.
-   Reflects an organisation > person > scheme > account taxonomy: Environment Agency,
-   the signed-in user and Sign out (regular weight, underlined) sit in the primary
-   header; the service name (the current scheme) and a Manage your account link sit
-   in the sub navigation.
+   Reflects an organisation > person > scheme > account taxonomy: Environment Agency
+   sits as the header service name beside the GOV.UK logo; the signed-in user and
+   Sign out (regular weight, underlined) sit in the primary header; the service name
+   (the current scheme) and a Manage account link sit in the sub navigation.
    navigationId avoids a duplicate id="navigation" clash with the header's nav. #}
 {% block header %}
   {{ govukHeader({
     rebrand: true,
     homepageUrl: "/",
+    serviceName: "Environment Agency",
+    serviceUrl: "/",
     navigation: [
-      { text: "Environment Agency" },
       { text: "Syed Raza" },
       { href: "#", html: '<span class="v3-header-signout">Sign out</span>' }
     ]
@@ -31,7 +32,7 @@
     serviceUrl: "/" ~ version ~ "/certificates-of-compliance/main/regulator-index",
     navigationId: "service-navigation",
     navigation: [
-      { href: "#", text: "Manage your account" }
+      { href: "#", text: "Manage account" }
     ]
   }) }}
 {% endblock %}
