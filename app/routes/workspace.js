@@ -220,15 +220,6 @@ router.post('/workspace/apply', devOnly, function (req, res) {
     return res.redirect(backUrl)
   }
 
-  // Same-file mixed direction isn't supported yet: applying a pull and a push
-  // to one file in one pass shifts the hunk indices mid-write. Ask for one
-  // direction per file for now (the other can go in a second pass).
-  const bothWays = Object.keys(pullByFile).filter(function (rel) { return pushByFile[rel] })
-  if (bothWays.length) {
-    req.session.data['workspace-apply-result'] = { ok: false, message: 'For ' + bothWays.join(', ') + ' you chose to both take from ' + (ws.source || 'main') + ' and send to it. Apply one direction per file for now, then do the other in a second pass.' }
-    return res.redirect(backUrl)
-  }
-
   // Stale-state guard: each file's hash was embedded at review time. If a
   // file changed since (another tab, git, an edit), abort rather than write
   // against a diff the user never saw — the submitted hunk indices would map
@@ -261,14 +252,20 @@ router.post('/workspace/apply', devOnly, function (req, res) {
     })
   }
 
+  // One write per file, covering both directions from a single diff snapshot —
+  // so a file can take some hunks from the source and send others back at once.
   const results = []
-  Object.keys(pullByFile).forEach(function (rel) { results.push(Object.assign({ direction: 'pull' }, iterations.applyHunks(ws, root, rel, 'pull', pullByFile[rel]))) })
-  Object.keys(pushByFile).forEach(function (rel) { results.push(Object.assign({ direction: 'push' }, iterations.applyHunks(ws, root, rel, 'push', pushByFile[rel]))) })
+  const hunkRels = Object.keys(pullByFile).concat(Object.keys(pushByFile)).filter(function (rel, i, a) { return a.indexOf(rel) === i })
+  hunkRels.forEach(function (rel) {
+    const r = iterations.applyFileMixed(ws, root, rel, pullByFile[rel] || [], pushByFile[rel] || [])
+    results.push(Object.assign({ direction: r.pulled && r.pushed ? 'both' : (r.pushed ? 'push' : 'pull') }, r))
+  })
   pushFiles.forEach(function (rel) { results.push(Object.assign({ direction: 'push' }, iterations.applyFiles(ws, root, [rel], 'push')[0])) })
   pullFiles.forEach(function (rel) { results.push(Object.assign({ direction: 'pull' }, iterations.applyFiles(ws, root, [rel], 'pull')[0])) })
   const applied = results.filter(function (r) { return r && r.ok })
   const failed = results.filter(function (r) { return r && !r.ok })
-  const directions = applied.map(function (r) { return r.direction })
+  const anyPull = applied.some(function (r) { return r.direction === 'pull' || r.direction === 'both' })
+  const anyPush = applied.some(function (r) { return r.direction === 'push' || r.direction === 'both' })
 
   // Auto-advance the baseline if this apply fully reconciled the feature with a
   // clean source — the common ancestor moves forward without an extra click.
@@ -284,7 +281,7 @@ router.post('/workspace/apply', devOnly, function (req, res) {
 
   req.session.data['workspace-apply-result'] = {
     ok: failed.length === 0,
-    direction: directions.indexOf('pull') !== -1 && directions.indexOf('push') !== -1 ? 'both' : (directions[0] || 'push'),
+    direction: anyPull && anyPush ? 'both' : (anyPush ? 'push' : 'pull'),
     applied: applied.map(function (r) { return r.rel }),
     failed: failed,
     autoBaselined: autoBaselined

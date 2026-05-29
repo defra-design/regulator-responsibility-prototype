@@ -471,6 +471,49 @@ function applyHunks (ws, root, rel, direction, selectedIndices) {
   }
 }
 
+// Apply both directions to one file from a single diff snapshot. Push hunks
+// adopt the iteration's version into the source; pull hunks adopt the source's
+// version into the iteration. Push writes the source file, pull writes the
+// iteration file — two independent targets — so a file can take some hunks
+// from the source while sending others back in the same pass. The diff is read
+// once up front, so applying both sides never shifts hunk indices mid-write.
+function applyFileMixed (ws, root, rel, pullIndices, pushIndices) {
+  try {
+    const srcPath = resolveSafe(sourceDir(ws), rel)
+    const iterPath = resolveSafe(path.join(areaDir(ws), root), rel)
+    if (!exists(srcPath) || !exists(iterPath)) return { rel: rel, ok: false, reason: 'file missing on one side' }
+    const diff = hunkDiff(fs.readFileSync(srcPath, 'utf8'), fs.readFileSync(iterPath, 'utf8'), makeCanon(ws, root))
+    const pushSel = new Set((pushIndices || []).map(Number))
+    const pullSel = new Set((pullIndices || []).map(Number))
+
+    // New source content: pushed hunks adopt the iteration's lines (foreign →
+    // folder token rewritten to the source); everything else keeps the source's.
+    if (pushSel.size) {
+      const out = []
+      for (const seg of diff.segments) {
+        if (seg.kind === 'context') out.push.apply(out, seg.mainLines)
+        else if (pushSel.has(seg.index)) out.push.apply(out, seg.iterLines.map(function (l) { return rewritePaths(l, ws, root, ws.source || '') }))
+        else out.push.apply(out, seg.mainLines)
+      }
+      fs.writeFileSync(srcPath, out.join('\n'))
+    }
+    // New iteration content: pulled hunks adopt the source's lines (foreign →
+    // folder token rewritten to the iteration); everything else keeps yours.
+    if (pullSel.size) {
+      const out = []
+      for (const seg of diff.segments) {
+        if (seg.kind === 'context') out.push.apply(out, seg.iterLines)
+        else if (pullSel.has(seg.index)) out.push.apply(out, seg.mainLines.map(function (l) { return rewritePaths(l, ws, root, root) }))
+        else out.push.apply(out, seg.iterLines)
+      }
+      fs.writeFileSync(iterPath, out.join('\n'))
+    }
+    return { rel: rel, ok: true, pulled: pullSel.size, pushed: pushSel.size }
+  } catch (err) {
+    return { rel: rel, ok: false, reason: err.message }
+  }
+}
+
 // Whole-file copy (used for new files: push adds them to the source).
 function applyFiles (ws, root, relPaths, direction) {
   const results = []
@@ -567,6 +610,7 @@ module.exports = {
   attributeFile,
   hunkAttributions,
   applyHunks,
+  applyFileMixed,
   applyFiles,
   summarise,
   classifyDelta
