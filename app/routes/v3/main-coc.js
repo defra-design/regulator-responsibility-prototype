@@ -591,6 +591,22 @@ function registerMainCocRoutes (router) {
         entry.linkUrl = detailBase + '?orgId=' + encodeURIComponent(cert.orgId) + '&year=' + year
       }
 
+      // Regulation 43 status — only meaningful for compliance schemes (Statements
+      // of compliance). Tied to the obligation outcome: not met => not compliant
+      // (mirrors the current-year rule above). Not submitted => not compliant.
+      if (cert.type === 'compliance-scheme') {
+        if (state === 'not-submitted') {
+          entry.reg43Status = 'Not compliant'
+          entry.reg43StatusClass = 'govuk-tag--red'
+        } else if (state === 'submitted-met') {
+          entry.reg43Status = 'Compliant'
+          entry.reg43StatusClass = 'govuk-tag--green'
+        } else {
+          entry.reg43Status = 'Not compliant'
+          entry.reg43StatusClass = 'govuk-tag--red'
+        }
+      }
+
       previous.push(entry)
     }
     return previous
