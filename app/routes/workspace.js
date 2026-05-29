@@ -178,20 +178,47 @@ router.post('/workspace/baseline', devOnly, function (req, res) {
   res.redirect(backUrl)
 })
 
-// Apply selected hunks (+ whole new files) in a direction. Two-step confirm.
+// Apply a mixed batch in one pass. Each hunk carries its own direction — pull
+// (take main's version) or push (send mine to main) — so you can merge both
+// ways across files in a single confirm. Two-step confirm.
+//
+// Inputs: `pull`/`push` = lists of "rel::hunkIndex" tokens; `push-file` = whole
+// new files to add to main. The legacy quick-action forms still post a single
+// `direction` + `hunk`/`file`, which we fold into the per-hunk lists here.
 router.post('/workspace/apply', devOnly, function (req, res) {
   const ws = iterations.getWorkspace(req.body.ws)
   if (!ws) return notFound(res, 'Unknown workspace.')
   const root = req.body.root
-  const direction = req.body.direction === 'pull' ? 'pull' : 'push'
-  const hunkTokens = cleanList(req.body.hunk)
-  const newFiles = cleanList(req.body.file)
-  const byFile = groupHunks(hunkTokens)
-  const fileWithHunks = Object.keys(byFile)
   const backUrl = '/workspace/review/' + ws.id + '/' + root.split('/').map(encodeURIComponent).join('/')
 
-  if (!root || (hunkTokens.length === 0 && newFiles.length === 0)) {
+  let pullTokens = cleanList(req.body.pull)
+  let pushTokens = cleanList(req.body.push)
+  let pushFiles = cleanList(req.body['push-file'])
+  let pullFiles = []
+
+  // Fold a legacy single-direction submit (the quick-action forms) into the
+  // per-hunk lists so the rest of the handler has one code path.
+  const legacyDir = req.body.direction === 'pull' ? 'pull' : (req.body.direction === 'push' ? 'push' : null)
+  if (legacyDir) {
+    const legacyHunks = cleanList(req.body.hunk)
+    const legacyFiles = cleanList(req.body.file)
+    if (legacyDir === 'pull') { pullTokens = pullTokens.concat(legacyHunks); pullFiles = pullFiles.concat(legacyFiles) } else { pushTokens = pushTokens.concat(legacyHunks); pushFiles = pushFiles.concat(legacyFiles) }
+  }
+
+  const pullByFile = groupHunks(pullTokens)
+  const pushByFile = groupHunks(pushTokens)
+
+  if (!root || (pullTokens.length + pushTokens.length + pullFiles.length + pushFiles.length) === 0) {
     req.session.data['workspace-apply-result'] = { ok: false, message: 'Nothing was selected to apply.' }
+    return res.redirect(backUrl)
+  }
+
+  // Same-file mixed direction isn't supported yet: applying a pull and a push
+  // to one file in one pass shifts the hunk indices mid-write. Ask for one
+  // direction per file for now (the other can go in a second pass).
+  const bothWays = Object.keys(pullByFile).filter(function (rel) { return pushByFile[rel] })
+  if (bothWays.length) {
+    req.session.data['workspace-apply-result'] = { ok: false, message: 'For ' + bothWays.join(', ') + ' you chose to both take from ' + (ws.source || 'main') + ' and send to it. Apply one direction per file for now, then do the other in a second pass.' }
     return res.redirect(backUrl)
   }
 
@@ -204,7 +231,8 @@ router.post('/workspace/apply', devOnly, function (req, res) {
     const sep = tok.lastIndexOf('::')
     if (sep !== -1) submittedHashes[tok.slice(0, sep)] = tok.slice(sep + 2)
   })
-  const stale = fileWithHunks.filter(function (rel) {
+  const touchedRels = Object.keys(pullByFile).concat(Object.keys(pushByFile))
+  const stale = touchedRels.filter(function (rel) {
     return submittedHashes[rel] && submittedHashes[rel] !== iterations.fileHash(ws, root, rel)
   })
   if (stale.length) {
@@ -216,23 +244,27 @@ router.post('/workspace/apply', devOnly, function (req, res) {
     return res.render('workspace/confirm', {
       ws: ws,
       root: root,
-      direction: direction,
-      hunkTokens: hunkTokens,
-      newFiles: newFiles,
-      filehashTokens: cleanList(req.body.filehash),
-      filesSummary: fileWithHunks.map(function (rel) { return { rel: rel, hunks: byFile[rel].length } }),
-      hunkCount: hunkTokens.length
+      pull: Object.keys(pullByFile).map(function (rel) { return { rel: rel, hunks: pullByFile[rel].length } }),
+      push: Object.keys(pushByFile).map(function (rel) { return { rel: rel, hunks: pushByFile[rel].length } }),
+      pullFiles: pullFiles,
+      pushFiles: pushFiles,
+      pullTokens: pullTokens,
+      pushTokens: pushTokens,
+      filehashTokens: cleanList(req.body.filehash)
     })
   }
 
   const results = []
-  fileWithHunks.forEach(function (rel) { results.push(iterations.applyHunks(ws, root, rel, direction, byFile[rel])) })
-  newFiles.forEach(function (rel) { results.push(iterations.applyFiles(ws, root, [rel], direction)[0]) })
+  Object.keys(pullByFile).forEach(function (rel) { results.push(Object.assign({ direction: 'pull' }, iterations.applyHunks(ws, root, rel, 'pull', pullByFile[rel]))) })
+  Object.keys(pushByFile).forEach(function (rel) { results.push(Object.assign({ direction: 'push' }, iterations.applyHunks(ws, root, rel, 'push', pushByFile[rel]))) })
+  pushFiles.forEach(function (rel) { results.push(Object.assign({ direction: 'push' }, iterations.applyFiles(ws, root, [rel], 'push')[0])) })
+  pullFiles.forEach(function (rel) { results.push(Object.assign({ direction: 'pull' }, iterations.applyFiles(ws, root, [rel], 'pull')[0])) })
   const applied = results.filter(function (r) { return r && r.ok })
   const failed = results.filter(function (r) { return r && !r.ok })
+  const directions = applied.map(function (r) { return r.direction })
   req.session.data['workspace-apply-result'] = {
     ok: failed.length === 0,
-    direction: direction,
+    direction: directions.indexOf('pull') !== -1 && directions.indexOf('push') !== -1 ? 'both' : (directions[0] || 'push'),
     applied: applied.map(function (r) { return r.rel }),
     failed: failed
   }

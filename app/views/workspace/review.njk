@@ -41,7 +41,7 @@
         {% elif applyResult.ok and applyResult.applied and applyResult.applied | length %}
           {% set _bannerHtml %}
             <h3 class="govuk-notification-banner__heading">
-              {% if applyResult.direction == "push" %}Sent to {{ sourceLabel }}{% else %}Updated from {{ sourceLabel }}{% endif %}: {{ applyResult.applied | length }} file{{ "s" if applyResult.applied | length != 1 }}
+              {% if applyResult.direction == "both" %}Merged with {{ sourceLabel }}{% elif applyResult.direction == "push" %}Sent to {{ sourceLabel }}{% else %}Updated from {{ sourceLabel }}{% endif %}: {{ applyResult.applied | length }} file{{ "s" if applyResult.applied | length != 1 }}
             </h3>
             <p class="govuk-body">{% for r in applyResult.applied %}<code>{{ r }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</p>
           {% endset %}
@@ -81,7 +81,7 @@
         {{ govukNotificationBanner({ titleText: "No baseline", html: _noBaseHtml }) }}
       {% endif %}
 
-      <p class="govuk-body-s ws-muted">Tick whole files or individual changes, then choose a direction. Only what you tick is copied; formatting and comments on untouched lines are kept. You'll confirm before anything is written.</p>
+      <p class="govuk-body-s ws-muted">For each change choose <strong>Take {{ sourceLabel }}'s</strong> (bring it into your feature) or <strong>Send mine</strong> (push it to {{ sourceLabel }}). Mix both in one pass. Only what you choose is copied; formatting and comments on untouched lines are kept. You'll confirm before anything is written.</p>
 
       {% if baseline and attrCounts.feature %}
         <form method="post" action="/workspace/apply" class="ws-quick">
@@ -149,10 +149,12 @@
             <label class="govuk-label govuk-label--s govuk-!-margin-bottom-1" for="ws-filter">Filter files</label>
             <input class="govuk-input govuk-input--width-20" id="ws-filter" type="text" spellcheck="false" placeholder="filename…">
           </div>
-          <div class="govuk-checkboxes govuk-checkboxes--small">
-            <div class="govuk-checkboxes__item">
-              <input class="govuk-checkboxes__input" id="ws-select-all" type="checkbox">
-              <label class="govuk-label govuk-checkboxes__label" for="ws-select-all">Select all visible changes</label>
+          <div class="ws-bulk-group">
+            <span class="govuk-label govuk-label--s govuk-!-margin-bottom-1">All visible changes</span>
+            <div>
+              <button type="button" class="ws-bulk" id="ws-all-pull">Take all from {{ sourceLabel }}</button>
+              <button type="button" class="ws-bulk" id="ws-all-push">Send all to {{ sourceLabel }}</button>
+              <button type="button" class="ws-bulk ws-bulk--clear" id="ws-all-clear">Clear</button>
             </div>
           </div>
         </div>
@@ -166,6 +168,7 @@
         {% for f in files %}
           {% if f.status != 'identical' %}
             {% set anyShown = true %}
+            {% set fileIdx = loop.index %}
             {% if f.status == 'differs' %}
               {% if baseline %}
                 {% if loop.first or files[loop.index0 - 1].status != 'differs' or files[loop.index0 - 1].attribution != f.attribution %}
@@ -187,20 +190,16 @@
                     <span class="ws-mtime">{% if f.mtimes.newer == 'iteration' %}your copy edited more recently ({{ f.mtimes.iteration }}){% else %}{{ sourceLabel }} edited more recently ({{ f.mtimes.source }}){% endif %}</span>
                   {% endif %}
                   <span class="ws-fileall">
-                    <div class="govuk-checkboxes govuk-checkboxes--small">
-                      <div class="govuk-checkboxes__item">
-                        <input class="govuk-checkboxes__input" id="all-{{ loop.index }}" type="checkbox" data-all-for="{{ loop.index }}">
-                        <label class="govuk-label govuk-checkboxes__label" for="all-{{ loop.index }}">Select all changes</label>
-                      </div>
-                    </div>
+                    <button type="button" class="ws-bulk" data-bulk="pull">Take all from {{ sourceLabel }}</button>
+                    <button type="button" class="ws-bulk" data-bulk="push">Send all mine</button>
                   </span>
                 {% else %}
                   {{ govukTag({ text: "new in iteration", classes: "govuk-tag--purple" }) }}
                   <span class="ws-fileall">
                     <div class="govuk-checkboxes govuk-checkboxes--small">
                       <div class="govuk-checkboxes__item">
-                        <input class="govuk-checkboxes__input" name="file" value="{{ f.rel }}" id="newfile-{{ loop.index }}" type="checkbox">
-                        <label class="govuk-label govuk-checkboxes__label" for="newfile-{{ loop.index }}">Include this whole file</label>
+                        <input class="govuk-checkboxes__input ws-newfile" name="push-file" value="{{ f.rel }}" id="newfile-{{ fileIdx }}" type="checkbox">
+                        <label class="govuk-label govuk-checkboxes__label" for="newfile-{{ fileIdx }}">Include this whole file (send to {{ sourceLabel }})</label>
                       </div>
                     </div>
                   </span>
@@ -222,12 +221,19 @@
                       {% endif %}
                     {% else %}
                       <div class="ws-hunk-bar">
-                        <div class="govuk-checkboxes govuk-checkboxes--small">
-                          <div class="govuk-checkboxes__item">
-                            <input class="govuk-checkboxes__input ws-hunk" type="checkbox" name="hunk" value="{{ f.rel }}::{{ seg.index }}" id="h-{{ loop.index }}-{{ seg.index }}">
-                            <label class="govuk-label govuk-checkboxes__label" for="h-{{ loop.index }}-{{ seg.index }}">Change {{ seg.index + 1 }}{% if seg.summary %}: {{ seg.summary }}{% endif %} <span class="ws-mtime">({{ seg.removed }} removed, {{ seg.added }} added)</span></label>
+                        <span class="ws-hunk-bar__label">Change {{ seg.index + 1 }}{% if seg.summary %}: {{ seg.summary }}{% endif %} <span class="ws-mtime">({{ seg.removed }} removed, {{ seg.added }} added)</span></span>
+                        <span class="ws-hunk-bar__choices">
+                          <div class="govuk-checkboxes govuk-checkboxes--small govuk-checkboxes--inline">
+                            <div class="govuk-checkboxes__item">
+                              <input class="govuk-checkboxes__input ws-hunk ws-hunk--pull" type="checkbox" name="pull" value="{{ f.rel }}::{{ seg.index }}" id="pull-{{ fileIdx }}-{{ seg.index }}">
+                              <label class="govuk-label govuk-checkboxes__label" for="pull-{{ fileIdx }}-{{ seg.index }}">Take {{ sourceLabel }}'s</label>
+                            </div>
+                            <div class="govuk-checkboxes__item">
+                              <input class="govuk-checkboxes__input ws-hunk ws-hunk--push" type="checkbox" name="push" value="{{ f.rel }}::{{ seg.index }}" id="push-{{ fileIdx }}-{{ seg.index }}">
+                              <label class="govuk-label govuk-checkboxes__label" for="push-{{ fileIdx }}-{{ seg.index }}">Send mine</label>
+                            </div>
                           </div>
-                        </div>
+                        </span>
                       </div>
                       {% for line in seg.mainLines %}<div class="ws-ln ws-ln--del">{{ line }}</div><div class="ws-ln ws-ln--empty"></div>{% endfor %}
                       {% for line in seg.iterLines %}<div class="ws-ln ws-ln--empty"></div><div class="ws-ln ws-ln--add">{{ line }}</div>{% endfor %}
@@ -242,9 +248,9 @@
         {% endfor %}
 
         {% if anyShown %}
-          <div class="govuk-button-group govuk-!-margin-top-4">
-            {{ govukButton({ text: "Send selected to " + sourceLabel, name: "direction", value: "push" }) }}
-            {{ govukButton({ text: "Update selected from " + sourceLabel, name: "direction", value: "pull", classes: "govuk-button--secondary" }) }}
+          <div class="ws-apply-bar govuk-!-margin-top-4">
+            {{ govukButton({ text: "Apply choices", classes: "govuk-!-margin-bottom-0" }) }}
+            <span class="ws-mtime">Takes from {{ sourceLabel }} and sends to {{ sourceLabel }} in one pass — you'll confirm first.</span>
           </div>
         {% else %}
           <p class="govuk-body">Nothing differs — this iteration is in sync with {{ sourceLabel }}.</p>
@@ -254,12 +260,45 @@
   </div>
 
   <script>
-    document.querySelectorAll('[data-all-for]').forEach(function (master) {
-      var file = master.closest('.ws-file');
-      master.addEventListener('change', function () {
-        file.querySelectorAll('input.ws-hunk').forEach(function (cb) { cb.checked = master.checked; });
+    // A hunk has two checkboxes (take main's / send mine) — they're mutually
+    // exclusive, so checking one clears the other within the same hunk bar.
+    document.querySelectorAll('.ws-hunk').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        if (!cb.checked) return;
+        cb.closest('.ws-hunk-bar').querySelectorAll('.ws-hunk').forEach(function (other) {
+          if (other !== cb) other.checked = false;
+        });
       });
     });
+
+    // Set every hunk in a scope to one direction (or clear). New files only
+    // have a "send mine" checkbox, set on push.
+    function setScope (scope, dir) {
+      scope.querySelectorAll('.ws-hunk-bar').forEach(function (bar) {
+        bar.querySelectorAll('.ws-hunk').forEach(function (cb) {
+          var isPull = cb.classList.contains('ws-hunk--pull');
+          cb.checked = (dir === 'pull' && isPull) || (dir === 'push' && !isPull);
+        });
+      });
+      scope.querySelectorAll('.ws-newfile').forEach(function (cb) { cb.checked = (dir === 'push'); });
+    }
+
+    // Per-file bulk buttons (inside a .ws-file header).
+    document.querySelectorAll('.ws-bulk[data-bulk]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setScope(btn.closest('.ws-file'), btn.getAttribute('data-bulk'));
+      });
+    });
+
+    function eachVisibleFile (fn) {
+      document.querySelectorAll('.ws-file').forEach(function (el) { if (!el.hidden) fn(el); });
+    }
+    var allPull = document.getElementById('ws-all-pull');
+    var allPush = document.getElementById('ws-all-push');
+    var allClear = document.getElementById('ws-all-clear');
+    if (allPull) allPull.addEventListener('click', function () { eachVisibleFile(function (el) { setScope(el, 'pull'); }); });
+    if (allPush) allPush.addEventListener('click', function () { eachVisibleFile(function (el) { setScope(el, 'push'); }); });
+    if (allClear) allClear.addEventListener('click', function () { eachVisibleFile(function (el) { setScope(el, 'clear'); }); });
 
     var filter = document.getElementById('ws-filter');
     if (filter) {
@@ -267,18 +306,6 @@
         var q = filter.value.trim().toLowerCase();
         document.querySelectorAll('.ws-file').forEach(function (el) {
           el.hidden = el.getAttribute('data-name').toLowerCase().indexOf(q) === -1;
-        });
-      });
-    }
-
-    var selectAll = document.getElementById('ws-select-all');
-    if (selectAll) {
-      selectAll.addEventListener('change', function () {
-        document.querySelectorAll('.ws-file').forEach(function (el) {
-          if (el.hidden) return;
-          el.querySelectorAll('input.ws-hunk, input[name="file"], [data-all-for]').forEach(function (cb) {
-            cb.checked = selectAll.checked;
-          });
         });
       });
     }
