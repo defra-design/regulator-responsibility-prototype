@@ -28,6 +28,9 @@ function sourceDir (ws) { return ws.source ? path.join(areaDir(ws), ws.source) :
 
 function exists (p) { try { fs.accessSync(p); return true } catch (e) { return false } }
 
+// archive/ holds redundant, unused explorations and snapshots/ holds static
+// captures — neither is live work, so both are excluded from the change tags
+// (a folder named either, at any depth, is skipped entirely).
 const SKIP_DIRS = new Set(['snapshots', 'archive'])
 
 // Recursively list .njk files under `root`, relative to root. Skips snapshots/
