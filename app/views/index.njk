@@ -15,6 +15,20 @@
   }) }}
 {% endblock %}
 
+{% macro changeBadge(d) %}
+  {% if d and d.total > 0 %}
+    <p class="govuk-body-s govuk-!-margin-bottom-3">
+      {% if d.newPages == 0 and d.changedPages == 0 %}
+        <strong class="govuk-tag govuk-tag--grey">In sync with main</strong>
+      {% else %}
+        {% if d.newPages > 0 %}<strong class="govuk-tag govuk-tag--green">{{ d.newPages }} new</strong>{% endif %}
+        {% if d.changedPages > 0 %}<strong class="govuk-tag govuk-tag--blue govuk-!-margin-left-1">{{ d.changedPages }} changed</strong>{% endif %}
+        <span class="govuk-!-margin-left-1">vs main</span>
+      {% endif %}
+    </p>
+  {% endif %}
+{% endmacro %}
+
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
@@ -208,6 +222,7 @@
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
               Dashboards
             </h3>
+            {{ changeBadge(cocChanges['dashboard']) }}
             <p class="govuk-body govuk-!-margin-bottom-4">Get a high level view of SCoC progress before going into the submission review process</p>
 
             {{ govukButton({
@@ -268,6 +283,7 @@
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
               Auto-accept certificates of compliance
             </h3>
+            {{ changeBadge(cocChanges['auto-accept']) }}
             <p class="govuk-body govuk-!-margin-bottom-4">Throwaway proof of concept: certificates are automatically accepted on submission. Regulators only intervene to cancel.</p>
 
             {{ govukButton({
@@ -283,6 +299,7 @@
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
               View historical compliance years
             </h3>
+            {{ changeBadge(cocChanges['historical-certificates']) }}
             <p class="govuk-body govuk-!-margin-bottom-4">Viewing previous SCoC on a single organisation basis.</p>
 
             {{ govukButton({
@@ -310,6 +327,7 @@
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
               Email notifications
             </h3>
+            {{ changeBadge(cocChanges['notifications']) }}
             <p class="govuk-body govuk-!-margin-bottom-4">Exploring how emails could be triggered in the service</p>
 
             {{ govukButton({
@@ -326,6 +344,7 @@
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
               [ARCHIVE] Data transfer for allocation tracking
             </h3>
+            {{ changeBadge(cocChanges['allocation']) }}
             <p class="govuk-body govuk-!-margin-bottom-4">Exploring how we could make small improvements to the task allocation grey IT process.</p>
 
             <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
@@ -532,11 +551,6 @@
             <li class="govuk-footer__inline-list-item">
               <a class="govuk-footer__link" href="/artifacts">
                 Artefacts
-              </a>
-            </li>
-            <li class="govuk-footer__inline-list-item">
-              <a class="govuk-footer__link" href="/workspace">
-                Workspace
               </a>
             </li>
             <li class="govuk-footer__inline-list-item">

@@ -17,6 +17,7 @@ const router = govukPrototypeKit.requests.setupRouter();
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
+const { featureDelta } = require('./lib/iterations');
 
 // Sanitise rendered markdown HTML to prevent XSS
 function sanitiseHtml (html) {
@@ -495,6 +496,13 @@ router.get('/', function (req, res) {
   // ============================================
   var activeTab = req.query.tab || 'coc';
 
+  // Change flags for the milestone cards: how each CoC feature folder differs
+  // from the canonical main/ folder (new pages vs changed pages).
+  var cocChanges = {};
+  ['dashboard', 'auto-accept', 'historical-certificates', 'notifications', 'allocation'].forEach(function (folder) {
+    try { cocChanges[folder] = featureDelta(folder); } catch (e) { cocChanges[folder] = null; }
+  });
+
   res.render('index', {
     activeTab: activeTab,
     currentVersion: currentVersion,
@@ -504,7 +512,8 @@ router.get('/', function (req, res) {
     hasPreviousVersions: previousVersions.length > 0,
     journeys: journeys,
     experiments: experiments,
-    archivedPages: archivedPages
+    archivedPages: archivedPages,
+    cocChanges: cocChanges
   });
 });
 
