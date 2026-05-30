@@ -956,7 +956,6 @@ router.get('/artifacts/:filename', function (req, res) {
  * These route files are loaded here so they can use the version
  * information set by the middleware above.
  */
-require("./routes/workspace");
 require("./routes/baseline");
 require("./routes/v1");
 require("./routes/v2");
