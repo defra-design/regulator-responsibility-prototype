@@ -124,8 +124,11 @@ function isPartial (rel) { return rel.split('/').indexOf('includes') !== -1 }
 // A feature-shaped breakdown of a folder's delta vs main: new vs changed pages
 // (partials are tracked separately and not shown on the card). `total` is the
 // number of pages compared — 0 means the folder is missing or empty.
+// `newPageFiles` / `changedPageFiles` carry the page names (relative path minus
+// the .njk extension) for the "Files added or changed" reveal on each card —
+// prepared here, in Node, because Nunjucks has no map/slice array filters.
 function classifyDelta (fileStatuses) {
-  const d = { newPages: 0, newPartials: 0, changedPages: 0, changedPartials: 0, inSync: 0, total: 0 }
+  const d = { newPages: 0, newPartials: 0, changedPages: 0, changedPartials: 0, inSync: 0, total: 0, newPageFiles: [], changedPageFiles: [] }
   for (const f of fileStatuses) {
     if (isPartial(f.rel)) {
       if (f.status === 'new') d.newPartials++
@@ -133,10 +136,13 @@ function classifyDelta (fileStatuses) {
       continue
     }
     d.total++
-    if (f.status === 'new') d.newPages++
-    else if (f.status === 'differs') d.changedPages++
+    const name = f.rel.replace(/\.njk$/, '')
+    if (f.status === 'new') { d.newPages++; d.newPageFiles.push(name) }
+    else if (f.status === 'differs') { d.changedPages++; d.changedPageFiles.push(name) }
     else d.inSync++
   }
+  d.newPageFiles.sort()
+  d.changedPageFiles.sort()
   return d
 }
 
