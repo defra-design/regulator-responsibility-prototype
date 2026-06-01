@@ -228,6 +228,18 @@
 
       <hr class="govuk-section-break govuk-section-break--l">
 
+      {# Regulation 43 — compliance schemes only #}
+      {% if cert.type == 'compliance-scheme' %}
+        <div class="v3-declaration-box govuk-!-padding-4 govuk-!-margin-bottom-6">
+          <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Regulation 43</h2>
+          {% if cert.reg43Status == 'compliant' %}
+            <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.orgName }} declared they have complied with all other requirements in regulation 43.</p>
+          {% else %}
+            <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.orgName }} declared they have not complied with all other requirements in regulation 43.</p>
+          {% endif %}
+        </div>
+      {% endif %}
+
       {# Declaration section — only for submitted certs #}
       {% if not isMonitoring %}
         <div class="v3-declaration-box govuk-!-padding-4">
