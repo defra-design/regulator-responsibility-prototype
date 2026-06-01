@@ -1369,7 +1369,7 @@ function registerMainCocRoutes (router) {
     var errors = null
     if (req.query.showError) {
       var docTypeLower = cert.type === 'compliance-scheme' ? 'statement' : 'certificate'
-      var errText = 'Select yes if you want to accept this ' + docTypeLower
+      var errText = 'Select yes or no'
       errors = {
         summary: [{ text: errText, href: '#confirm-accept' }],
         confirmAccept: { text: errText }
@@ -1403,7 +1403,7 @@ function registerMainCocRoutes (router) {
       var cert = findCertOrRedirect(req, res)
       if (!cert) return
       var docTypeLower = cert.type === 'compliance-scheme' ? 'statement' : 'certificate'
-      var errText = 'Select yes if you want to accept this ' + docTypeLower
+      var errText = 'Select yes or no'
       return res.render(version + '/certificates-of-compliance/main/accept-certificate', {
         cert: cert,
         orgId: cert.orgId,
@@ -1504,8 +1504,8 @@ function registerMainCocRoutes (router) {
         deadlinePassed: !!req.session.data[SESSION_KEYS.DEADLINE_PASSED],
         version: version,
         errors: {
-          summary: [{ text: 'Select a reason for cancelling', href: '#cancel-reason' }],
-          cancelReason: { text: 'Select a reason for cancelling' }
+          summary: [{ text: 'Select why you are cancelling this certificate', href: '#cancel-reason' }],
+          cancelReason: { text: 'Select why you are cancelling this certificate' }
         }
       })
     }

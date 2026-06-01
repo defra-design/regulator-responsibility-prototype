@@ -1199,7 +1199,7 @@ function registerM3AllocationRoutes (router) {
     var choice = req.body['confirm-accept']
     if (choice !== 'yes' && choice !== 'no') {
       var docTypeLower = cert.type === 'compliance-scheme' ? 'statement' : 'certificate'
-      var errText = 'Select yes if you want to accept this ' + docTypeLower
+      var errText = 'Select yes or no'
       return res.render(version + '/certificates-of-compliance/allocation/accept-certificate', {
         cert: cert,
         orgId: cert.orgId,
