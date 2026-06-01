@@ -1,5 +1,24 @@
 {% extends "layouts/" + version + ".html" %}
 
+{# Enable the new GOV.UK brand (blue) for this page only. Propagates up the
+   extends chain to template.njk, which adds the govuk-template--rebranded class. #}
+{% set govukRebrand = true %}
+
+{# Page-specific header: rebranded GOV.UK header with the organisation, signed-in
+   user and Sign out — matches the 2026-05-29 regulator-index snapshot. Overrides
+   the shared header in layouts/main.njk for this page only; the body is unchanged. #}
+{% block header %}
+  {{ govukHeader({
+    rebrand: true,
+    homepageUrl: "/",
+    navigation: [
+      { text: "Environment Agency" },
+      { text: "Syed Raza" },
+      { href: "#", html: '<span class="v3-header-signout">Sign out</span>' }
+    ]
+  }) }}
+{% endblock %}
+
 {% block beforeContent %}
   {% set showBackLink = false %}
   {% include version ~ "/includes/before-content.njk" %}
