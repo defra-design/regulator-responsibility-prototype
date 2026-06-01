@@ -363,29 +363,6 @@
 
           </div>
 
-          {# ── Exploration ─────────────────────────────── #}
-          <div class="index__card--milestone govuk-!-margin-top-4">
-            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              [ARCHIVE] Data transfer for allocation tracking{{ changeTags(cocChanges['allocation']) }}
-            </h3>
-            <p class="govuk-body govuk-!-margin-bottom-4">Exploring how we could make small improvements to the task allocation grey IT process.</p>
-
-            <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-              <li>
-                <a href="/v3/certificates-of-compliance/allocation/archive/certificates--copy-button-submissions" class="govuk-link">A. Copy button (per-row)</a><br>
-                <span class="govuk-body-s">Small copy button next to each org name, copies org name and ID to clipboard</span>
-              </li>
-              <li>
-                <a href="/v3/certificates-of-compliance/allocation/archive/certificates--multi-select-submissions" class="govuk-link">B. Multi-select + CSV download</a><br>
-                <span class="govuk-body-s">MoJ multi-select checkboxes with bulk CSV download of selected rows</span>
-              </li>
-              <li>
-                <a href="/v3/certificates-of-compliance/allocation/archive/certificates--clipboard-submissions" class="govuk-link">C. Multi-select + Copy to clipboard</a><br>
-                <span class="govuk-body-s">MoJ multi-select checkboxes with bulk copy as tab-separated text for pasting into spreadsheets</span>
-              </li>
-            </ul>
-          </div>
-
           {{ govukDetails({
             summaryText: "Portfolio list variants (2)",
             html: '<p class="govuk-body-s govuk-!-margin-bottom-2">Two approaches to filtering and organising the certificate portfolio list.</p>
@@ -424,6 +401,25 @@
                 <li>
                   <a href="/v3/certificates-of-compliance/exploration/certificates-of-compliance--task-filters" class="govuk-link">Task-first segments</a><br>
                   <span class="govuk-body-s">Inline radio segments with counts — precursor to minimal filters variant</span>
+                </li>
+              </ul>'
+          }) }}
+
+          {{ govukDetails({
+            summaryText: "[ARCHIVE] Data transfer for allocation tracking (3)",
+            html: '<p class="govuk-body-s govuk-!-margin-bottom-2">Exploring how we could make small improvements to the task allocation grey IT process.</p>
+              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                <li>
+                  <a href="/v3/certificates-of-compliance/allocation/archive/certificates--copy-button-submissions" class="govuk-link">A. Copy button (per-row)</a><br>
+                  <span class="govuk-body-s">Small copy button next to each org name, copies org name and ID to clipboard</span>
+                </li>
+                <li>
+                  <a href="/v3/certificates-of-compliance/allocation/archive/certificates--multi-select-submissions" class="govuk-link">B. Multi-select + CSV download</a><br>
+                  <span class="govuk-body-s">MoJ multi-select checkboxes with bulk CSV download of selected rows</span>
+                </li>
+                <li>
+                  <a href="/v3/certificates-of-compliance/allocation/archive/certificates--clipboard-submissions" class="govuk-link">C. Multi-select + Copy to clipboard</a><br>
+                  <span class="govuk-body-s">MoJ multi-select checkboxes with bulk copy as tab-separated text for pasting into spreadsheets</span>
                 </li>
               </ul>'
           }) }}
