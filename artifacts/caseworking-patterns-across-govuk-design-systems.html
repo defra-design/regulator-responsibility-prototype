@@ -24,7 +24,7 @@
       --decision: #4c2c92;
     }
     * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -56,9 +56,11 @@
       padding: 24px 28px; margin-bottom: 20px;
     }
     h2 { font-size: 24px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
-    h2 .src { font-size: 14px; font-weight: 400; color: var(--muted); }
     h3 { font-size: 19px; margin: 24px 0 8px; }
+    h3.sys { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 0; font-size: 20px; }
+    h3.sys .src { font-size: 13px; font-weight: 400; color: var(--muted); }
     p, li { font-size: 17px; }
+    .lead { color: var(--muted); }
     a { color: var(--accent); }
     a:hover { color: var(--accent-dark); }
     ul, ol { padding-left: 22px; }
@@ -68,8 +70,9 @@
     th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { background: #f3f2f1; font-weight: 700; }
     tbody tr:last-child td { border-bottom: 0; }
-    td .why { color: var(--muted); display: block; margin-top: 3px; font-size: 14px; }
     td.name { white-space: nowrap; font-weight: 600; }
+    td.sys { white-space: nowrap; color: var(--muted); }
+    td.note { min-width: 280px; }
 
     code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; background: #f3f2f1; padding: 1px 5px; border-radius: 3px; }
 
@@ -81,14 +84,24 @@
     .callout p:last-child { margin-bottom: 0; }
     .callout .label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
 
-    .badge { display: inline-block; font-size: 13px; font-weight: 700; padding: 1px 7px; border-radius: 3px; background: #cce2d8; color: var(--good); }
+    .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 3px; background: #cce2d8; color: var(--good); vertical-align: middle; }
     .badge--rich { background: #cce2d8; color: var(--good); }
     .badge--some { background: #fcd7b3; color: var(--warn); }
     .badge--sparse { background: #f6d7d2; color: var(--bad); }
 
-    .toc { columns: 2; column-gap: 28px; }
-    .toc li { font-size: 16px; }
-    @media (max-width: 640px) { .toc { columns: 1; } }
+    /* Compact per-system reference */
+    .sys-blurb { color: var(--muted); margin: 0 0 10px; font-size: 16px; }
+    ul.patterns { padding-left: 20px; margin: 0; }
+    ul.patterns li { margin-bottom: 7px; font-size: 16px; }
+    ul.patterns li .n { color: var(--muted); }
+
+    /* Contents grid */
+    .contents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 20px; margin: 8px 0 0; padding: 0; list-style: none; }
+    .contents li { margin: 0; font-size: 16px; }
+    @media (max-width: 640px) { .contents { grid-template-columns: 1fr 1fr; } }
+
+    .backtotop { margin: 14px 0 0; font-size: 14px; }
+    .note { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; }
 
     footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
     .toolbar { display: flex; gap: 10px; margin-bottom: 24px; }
@@ -100,12 +113,12 @@
 
     @media print {
       body { background: #fff; }
-      .toolbar, header.masthead { display: none; }
+      .toolbar, header.masthead, .backtotop { display: none; }
       section.card { border: 0; padding: 0; }
     }
   </style>
 </head>
-<body>
+<body id="top">
   <header class="masthead">
     <div class="wrap">
       <p class="eyebrow">Working artifact &middot; Research</p>
@@ -114,7 +127,7 @@
         <span class="tag">Research</span>
         <span>2026-06-02</span>
         <span>&middot;</span>
-        <span>Internal-tool patterns mined from the design systems listed on <a href="https://x-govuk.org/" style="color:#fff">x-govuk.org</a></span>
+        <span>Internal-tool patterns found in the design systems listed on <a href="https://x-govuk.org/" style="color:#fff">x-govuk.org</a></span>
         <span>&middot;</span>
         <span>All links verified live 2026-06-02</span>
       </div>
@@ -132,148 +145,140 @@
       <section class="card">
         <h2>What this is</h2>
         <p>
-          x-govuk.org lists 24 UK public-sector design systems. I analysed the 13 most likely to hold
-          <strong>caseworking and internal (staff-facing) patterns</strong> &mdash; the kind of components that
-          power case lists, case records, audit trails, work allocation and decision-recording, rather than
-          one-thing-per-page public transactions.
+          x-govuk.org lists 24 UK public-sector design systems. I analysed the 13 with the strongest
+          caseworking and staff-facing patterns &mdash; the components behind case lists, case records, audit trails
+          and work allocation, not one-page public transactions.
         </p>
-        <p>
-          The goal: surface reusable patterns for the regulator's internal CoC review tooling
-          (worklists, case detail pages, status tags, history/audit, filtering and assignment).
-          Each finding links straight to the source pattern page.
+        <p class="lead">
+          The aim: find reusable patterns for the regulator's internal certificate-of-compliance (CoC) review tooling.
         </p>
 
         <div class="callout callout--decision">
           <span class="label">Headline finding</span>
           <p>
-            No single design system covers caseworking end-to-end. The richest sources are
-            <strong>MoJ Frontend</strong> (case-list mechanics: filter, sortable table, multi-select/batch, button menu, identity bar, timeline),
-            <strong>Hackney</strong> (explicitly staff-facing: case-history timeline, workflow status tags, dashboard stats, conversation/case-notes),
-            <strong>HMRC</strong> (internal framing &amp; security: internal header, caseworker guidance banner, session timeout, reference-number patterns, entity matching) and
-            <strong>DWP</strong> (internal chrome + the "quick reference" case-context bar).
-            GOV.UK, ONS and NHS supply the foundations (task list, summary list, tags, tabs). MOD.UK and the public HMLR system add nothing caseworking-specific.
+            No single system covers caseworking end to end. The richest sources are
+            <strong>MoJ</strong> (case-list mechanics: filter, sortable table, batch select, button menu, case header, timeline),
+            <strong>Hackney</strong> (explicitly staff-facing: case-history timeline, workflow status tags, dashboard stats, case notes),
+            <strong>HMRC</strong> (internal framing, security and reference numbers) and
+            <strong>DWP</strong> (internal chrome plus a case-context bar).
+            GOV.UK, ONS and NHS supply the foundations. MOD.UK and the public HMLR system add nothing caseworking-specific.
           </p>
         </div>
       </section>
 
       <!-- ===================== VERIFIED CASEWORK-SPECIFIC ===================== -->
       <section class="card" id="verified">
-        <h2>Verified casework-specific pages (with on-page evidence)</h2>
+        <h2>Pages explicitly built for casework</h2>
         <p>
-          Every link below was opened and checked on 2026-06-02. These are the pages whose <strong>own documentation</strong>
-          explicitly frames them for casework, case management, or staff-facing internal use &mdash; quoted verbatim so you can
-          confirm it on the page. (Many other components in this report are casework-<em>suitable</em> but documented neutrally;
-          those are in the per-system inventories further down.)
+          These pages say so in their <strong>own documentation</strong>. Each quote below is taken verbatim from the page,
+          so you can confirm it. (Other patterns in this report suit casework but are documented neutrally &mdash; those are
+          in the per-system reference further down.)
         </p>
         <table>
           <thead>
-            <tr><th>Pattern &amp; link</th><th>System</th><th>What the page itself says (verbatim)</th></tr>
+            <tr><th>Pattern</th><th>System</th><th>What the page says (verbatim)</th></tr>
           </thead>
           <tbody>
             <tr>
               <td class="name"><a href="https://design.homeoffice.gov.uk/design-system/components?name=Status%20message">Status message</a></td>
-              <td>Home Office</td>
+              <td class="sys">Home Office</td>
               <td>&ldquo;They are like alerts but are <strong>primarily used for internal services</strong> and can include actions for users to take.&rdquo; Case-handover example on the page: &ldquo;Read only &middot; Liam Davies is working on these results &middot; Last active: 5 minutes ago&rdquo; with a <strong>Take over</strong> action.</td>
             </tr>
             <tr>
               <td class="name"><a href="https://design-system.dwp.gov.uk/components/timeline">Timeline</a></td>
-              <td>DWP</td>
+              <td class="sys">DWP</td>
               <td>&ldquo;A record of past events <strong>for case management systems</strong>&hellip; a history of actions taken on a particular case.&rdquo; &ldquo;Only been researched on agent-facing services.&rdquo;</td>
             </tr>
             <tr>
               <td class="name"><a href="https://design-system.dwp.gov.uk/components/quick-reference">Quick reference</a></td>
-              <td>DWP</td>
+              <td class="sys">DWP</td>
               <td>&ldquo;Quick reference allows <strong>agents to check they are looking at the right case</strong> when working on a task&rdquo; &mdash; a static place for reference info that stays visible across screens.</td>
             </tr>
             <tr>
               <td class="name"><a href="https://design-system.hackney.gov.uk/components/timeline">Timeline</a></td>
-              <td>Hackney</td>
+              <td class="sys">Hackney</td>
               <td>&ldquo;Use a timeline to show how something has changed over time, like <strong>a resident&rsquo;s case history</strong>.&rdquo; &ldquo;This component is <strong>intended for staff-facing use only</strong>.&rdquo;</td>
             </tr>
             <tr>
               <td class="name"><a href="https://design-system.hackney.gov.uk/components/tag">Status tag</a></td>
-              <td>Hackney</td>
+              <td class="sys">Hackney</td>
               <td>&ldquo;Use a status tag <strong>in staff-facing tools to show the progress of a case through a workflow</strong>.&rdquo; Variants: New, Approved, In review, Overdue, Archived.</td>
             </tr>
             <tr>
               <td class="name"><a href="https://design-system.hackney.gov.uk/components/conversation">Conversation</a></td>
-              <td>Hackney</td>
+              <td class="sys">Hackney</td>
               <td>&ldquo;Show messages between two or more people&hellip; a good fit for tools with a chat feature.&rdquo; &ldquo;<strong>Intended for staff-facing use only</strong>.&rdquo;</td>
             </tr>
             <tr>
               <td class="name"><a href="https://design-system.hackney.gov.uk/components/stat">Stat</a></td>
-              <td>Hackney</td>
+              <td class="sys">Hackney</td>
               <td>&ldquo;Show key performance indicators or important impact numbers for a service.&rdquo; &ldquo;<strong>Intended for staff-facing use only</strong>.&rdquo;</td>
             </tr>
             <tr>
               <td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/caseworker-guidance-banner">Caseworker guidance banner</a></td>
-              <td>HMRC</td>
-              <td>Named for the role: a banner reserved for critical <strong>caseworker</strong> instructions (e.g. &ldquo;enter internal data, not user-provided&rdquo;).</td>
+              <td class="sys">HMRC</td>
+              <td>Named for the role: a banner for critical <strong>caseworker</strong> instructions (e.g. &ldquo;enter internal data, not user-provided&rdquo;).</td>
             </tr>
             <tr>
               <td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/internal-header">Internal header</a></td>
-              <td>HMRC</td>
-              <td>A distinct header that visually marks a service as <strong>internal / staff-only</strong> versus public GOV.UK services.</td>
+              <td class="sys">HMRC</td>
+              <td>A distinct header that marks a service as <strong>internal / staff-only</strong>, not public GOV.UK.</td>
             </tr>
             <tr>
               <td class="name"><a href="https://design.homeoffice.gov.uk/design-system/components?name=Timeline">Timeline</a></td>
-              <td>Home Office</td>
-              <td>&ldquo;Time-ordered activity showing the history of a person or object&rdquo; with a <strong>&ldquo;by&rdquo; (actor) field</strong> (&ldquo;by Douglas Pollock&rdquo;) &mdash; who did what, for an audit trail.</td>
+              <td class="sys">Home Office</td>
+              <td>&ldquo;Time-ordered activity showing the history of a person or object&rdquo; with a <strong>&ldquo;by&rdquo; (actor) field</strong> (&ldquo;by Douglas Pollock&rdquo;) &mdash; who did what.</td>
             </tr>
             <tr>
               <td class="name"><a href="https://service-manual.ons.gov.uk/design-system/components/section-navigation">Section navigation</a></td>
-              <td>ONS</td>
+              <td class="sys">ONS</td>
               <td>&ldquo;Moving between different <strong>views on a survey list (such as: completed, to do and archived)</strong>&rdquo; &mdash; the worklist tab pattern.</td>
             </tr>
             <tr>
               <td class="name"><a href="https://service-manual.nhs.uk/design-system/components/task-list">Task list</a></td>
-              <td>NHS</td>
-              <td>&ldquo;Let users complete tasks in <strong>whatever order they like</strong>&rdquo;, with a <strong>&ldquo;Cannot start yet&rdquo;</strong> dependency status for blocked steps.</td>
+              <td class="sys">NHS</td>
+              <td>&ldquo;Let users complete tasks in <strong>whatever order they like</strong>&rdquo;, with a <strong>&ldquo;Cannot start yet&rdquo;</strong> status for blocked steps.</td>
             </tr>
             <tr>
               <td class="name"><a href="https://design.education.gov.uk/design-system/components/filter">Filter</a></td>
-              <td>DfE</td>
-              <td>DfE&rsquo;s adoption of the MoJ filter for list-heavy internal services (Manage free school projects, Manage school improvement, etc.): &ldquo;place filters on the left&hellip; results take up the middle and right.&rdquo;</td>
+              <td class="sys">DfE</td>
+              <td>DfE&rsquo;s use of the MoJ filter for list-heavy internal services (Manage free school projects, Manage school improvement): &ldquo;place filters on the left&hellip; results take up the middle and right.&rdquo;</td>
             </tr>
             <tr>
               <td class="name"><a href="https://design.education.gov.uk/design-system/patterns/select-a-school">Select a school</a></td>
-              <td>DfE</td>
-              <td>&ldquo;Search for a school using its <strong>name or a reference number</strong>, and then select&hellip;&rdquo; with disambiguation &mdash; the entity-lookup model for an org/producer picker.</td>
+              <td class="sys">DfE</td>
+              <td>&ldquo;Search for a school using its <strong>name or a reference number</strong>, and then select&hellip;&rdquo; &mdash; the entity-lookup model for an org or producer picker.</td>
             </tr>
           </tbody>
         </table>
-        <div class="callout callout--good">
-          <span class="label">How to read the per-system tables below</span>
-          <p>
-            MoJ and HMRC document their components <em>neutrally</em> &mdash; the pages don&rsquo;t print the word &ldquo;caseworking&rdquo;,
-            but the components (identity bar, sortable table, multi-select/batch, button menu, timeline, entity-matching) are built for it.
-            <strong>Hackney, DWP and Home Office</strong> are the systems that state the casework/staff-facing intent on the page itself (quoted above).
-          </p>
-        </div>
+        <p class="lead" style="margin-top:14px;">
+          MoJ and HMRC describe their components neutrally, so the word &ldquo;caseworking&rdquo; rarely appears &mdash; but the
+          components are built for it. Hackney, DWP and Home Office state the intent on the page, as quoted above.
+        </p>
       </section>
 
       <!-- ===================== COVERAGE MATRIX ===================== -->
       <section class="card">
         <h2>Coverage at a glance</h2>
-        <p>How each system rates as a source of caseworking/internal-tool patterns, and what it is uniquely good for.</p>
+        <p>Each system's strength as a source, and what it does best.</p>
         <table>
           <thead>
             <tr><th>Design system</th><th>Strength</th><th>Best for</th></tr>
           </thead>
           <tbody>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk">Ministry of Justice</a></td><td><span class="badge badge--rich">Rich</span></td><td>Case lists &amp; tables: filter, sortable table, multi-select/batch, button menu, identity bar (case header), timeline, side/sub nav, badges, contextual dates</td></tr>
-            <tr><td class="name"><a href="https://design-system.hackney.gov.uk">Hackney</a></td><td><span class="badge badge--rich">Rich</span></td><td>Explicitly staff-facing: case-history timeline, workflow status tags, dashboard stats, conversation/case-notes, summary lists</td></tr>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/">HMRC</a></td><td><span class="badge badge--rich">Rich</span></td><td>Internal framing &amp; security: internal header, caseworker guidance banner, timeout, sign-out, hiding info, reference numbers, entity matching</td></tr>
-            <tr><td class="name"><a href="https://design-system.dwp.gov.uk">DWP</a></td><td><span class="badge badge--some">Moderate</span></td><td>Internal chrome (header/footer/side-nav), case-management timeline, "quick reference" case-context bar</td></tr>
-            <tr><td class="name"><a href="https://design.homeoffice.gov.uk">Home Office</a></td><td><span class="badge badge--some">Moderate</span></td><td>Timeline w/ actor, status message, document data-capture, search (narrow vs wide), compare information</td></tr>
-            <tr><td class="name"><a href="https://design-system.service.gov.uk">GOV.UK</a></td><td><span class="badge badge--some">Moderate</span></td><td>Foundations: task list, summary list, tabs, tag, table, pagination, service navigation, check answers</td></tr>
-            <tr><td class="name"><a href="https://service-manual.ons.gov.uk/design-system/">ONS</a></td><td><span class="badge badge--some">Moderate</span></td><td>Status tag (5 states), timeline, section navigation (list views: to-do/done/archived), hub &amp; spoke</td></tr>
-            <tr><td class="name"><a href="https://design-system.nationalarchives.gov.uk/">National Archives</a></td><td><span class="badge badge--some">Moderate</span></td><td>Search-driven lists: compound filters (chips), quick filters, date search, secondary nav, files list</td></tr>
-            <tr><td class="name"><a href="https://design-system.nice.org.uk">NICE</a></td><td><span class="badge badge--some">Moderate</span></td><td>Filters panel w/ applied-filter summary, stacked side nav, action banner, in-page nav</td></tr>
-            <tr><td class="name"><a href="https://service-manual.nhs.uk/design-system">NHS</a></td><td><span class="badge badge--some">Moderate</span></td><td>Dependency-aware task list, richest status-tag vocabulary (10 states incl. received/sent/declined/delayed)</td></tr>
-            <tr><td class="name"><a href="https://design.education.gov.uk/design-system">Dept for Education</a></td><td><span class="badge badge--some">Moderate</span></td><td>Filter (from MoJ), card, authenticated header, entity-lookup ("select a school"), branching triage</td></tr>
-            <tr><td class="name"><a href="https://design-system.service.mod.gov.uk">MOD.UK</a></td><td><span class="badge badge--sparse">Sparse</span></td><td>GOV.UK Frontend rebranded; no caseworking-specific components</td></tr>
-            <tr><td class="name"><a href="https://hmlr-design-system.herokuapp.com">HM Land Registry</a></td><td><span class="badge badge--sparse">Sparse</span></td><td>Only public pattern of note: non-disclosing reference-number search ("search by title number")</td></tr>
+            <tr><td class="name"><a href="#moj">Ministry of Justice</a></td><td><span class="badge badge--rich">Rich</span></td><td>Case lists and tables: filter, sortable table, batch select, button menu, case header, timeline, badges</td></tr>
+            <tr><td class="name"><a href="#hackney">Hackney</a></td><td><span class="badge badge--rich">Rich</span></td><td>Explicitly staff-facing: case-history timeline, workflow status tags, dashboard stats, case notes</td></tr>
+            <tr><td class="name"><a href="#hmrc">HMRC</a></td><td><span class="badge badge--rich">Rich</span></td><td>Internal framing and security: internal header, caseworker banner, timeout, reference numbers, entity matching</td></tr>
+            <tr><td class="name"><a href="#dwp">DWP</a></td><td><span class="badge badge--some">Moderate</span></td><td>Internal chrome, a case-management timeline, and a case-context bar</td></tr>
+            <tr><td class="name"><a href="#ho">Home Office</a></td><td><span class="badge badge--some">Moderate</span></td><td>Timeline with actor, status message, document data capture, search, compare records</td></tr>
+            <tr><td class="name"><a href="#govuk">GOV.UK</a></td><td><span class="badge badge--some">Moderate</span></td><td>Foundations: task list, summary list, tabs, tag, table, pagination, service navigation</td></tr>
+            <tr><td class="name"><a href="#ons">ONS</a></td><td><span class="badge badge--some">Moderate</span></td><td>Status tag, timeline, section navigation (to-do / done / archived views), hub and spoke</td></tr>
+            <tr><td class="name"><a href="#archives">National Archives</a></td><td><span class="badge badge--some">Moderate</span></td><td>Search-driven lists: removable filter chips, quick filters, date search, files list</td></tr>
+            <tr><td class="name"><a href="#nice">NICE</a></td><td><span class="badge badge--some">Moderate</span></td><td>Filter panel with applied-filter summary, stacked side nav, action banner</td></tr>
+            <tr><td class="name"><a href="#nhs">NHS</a></td><td><span class="badge badge--some">Moderate</span></td><td>Dependency-aware task list, the widest status-tag vocabulary (10 states)</td></tr>
+            <tr><td class="name"><a href="#dfe">Dept for Education</a></td><td><span class="badge badge--some">Moderate</span></td><td>Filter, card, signed-in header, entity lookup, branching triage</td></tr>
+            <tr><td class="name"><a href="#mod">MOD.UK</a></td><td><span class="badge badge--sparse">Sparse</span></td><td>GOV.UK Frontend rebranded; nothing caseworking-specific</td></tr>
+            <tr><td class="name"><a href="#hmlr">HM Land Registry</a></td><td><span class="badge badge--sparse">Sparse</span></td><td>One useful pattern: privacy-conscious reference-number search</td></tr>
           </tbody>
         </table>
       </section>
@@ -281,101 +286,105 @@
       <!-- ===================== PATTERNS BY NEED ===================== -->
       <section class="card">
         <h2>Patterns grouped by caseworking need</h2>
-        <p>The same job (e.g. "show case status") appears in several systems. This is the cross-system shortlist &mdash; pick the strongest source per need. Jump to a system below for the full inventory.</p>
+        <p>
+          <strong>Start here.</strong> Pick a job below and the table shows the strongest source for it across all systems,
+          so you don't have to read every system in full. To deep-dive one system, use the
+          <a href="#reference">per-system reference</a>.
+        </p>
 
-        <h3>1. Worklist / case-list views</h3>
+        <h3>1. Worklist and case-list views</h3>
         <table>
           <thead><tr><th>Pattern</th><th>System</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/sortable-table/">Sortable table</a></td><td>MoJ</td><td>Column ascending/descending sort &mdash; reorder by date, priority, status for fast triage.</td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/multi-select/">Multi-select</a></td><td>MoJ</td><td>Row checkboxes + select-all &rarr; the basis for batch actions (reassign, close, export).</td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/button-menu/">Button menu</a></td><td>MoJ</td><td>Collapses many row/page actions into one control &mdash; keeps crowded case screens tidy.</td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/contextual-date/">Contextual date</a></td><td>MoJ</td><td>Highlights overdue/upcoming dates inside a table so staff prioritise.</td></tr>
-            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/table/">Table</a> / <a href="https://design-system.service.gov.uk/components/pagination/">Pagination</a></td><td>GOV.UK</td><td>Base list display + paging long result sets (most systems re-skin these).</td></tr>
+            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/sortable-table/">Sortable table</a></td><td class="sys">MoJ</td><td class="note">Sort a worklist by date, priority or status.</td></tr>
+            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/multi-select/">Multi-select</a></td><td class="sys">MoJ</td><td class="note">Row checkboxes plus select-all &mdash; the basis for batch actions.</td></tr>
+            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/button-menu/">Button menu</a></td><td class="sys">MoJ</td><td class="note">Collapses many actions into one control, keeping busy screens tidy.</td></tr>
+            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/contextual-date/">Contextual date</a></td><td class="sys">MoJ</td><td class="note">Highlights overdue and upcoming dates inside a table.</td></tr>
+            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/table/">Table</a> / <a href="https://design-system.service.gov.uk/components/pagination/">Pagination</a></td><td class="sys">GOV.UK</td><td class="note">The base list and paging that most systems re-skin.</td></tr>
           </tbody>
         </table>
 
-        <h3>2. Filtering &amp; searching a list</h3>
+        <h3>2. Filtering and searching a list</h3>
         <table>
           <thead><tr><th>Pattern</th><th>System</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/patterns/filter-a-list/">Filter a list</a></td><td>MoJ</td><td>The canonical multi-control filter with selected filters shown as removable tags.</td></tr>
-            <tr><td class="name"><a href="https://design-system.nice.org.uk/components/filters">Filters</a></td><td>NICE</td><td>Filter panel + an applied-filters summary with individual removal + "Apply" in one component.</td></tr>
-            <tr><td class="name"><a href="https://design-system.nationalarchives.gov.uk/components/compound-filters/">Compound filters</a> + <a href="https://design-system.nationalarchives.gov.uk/components/quick-filters/">Quick filters</a></td><td>Nat. Archives</td><td>Removable filter chips for visibility, plus one-click link filters for fast status triage.</td></tr>
-            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/patterns/help-users-to/search-for-something">Search for something</a></td><td>Home Office</td><td>Distinguishes "narrow" search (known reference &rarr; exact match) from "wide" search (name/DOB/address + filter).</td></tr>
-            <tr><td class="name"><a href="https://hmlr-design-system.herokuapp.com/patterns/search-by-title-number/">Search by reference number</a></td><td>HM Land Registry</td><td>Single-ID lookup with deliberately <em>non-disclosing</em> validation ("we do not recognise that number") &mdash; good security pattern for <code>refNumber</code> lookups.</td></tr>
-            <tr><td class="name"><a href="https://design.education.gov.uk/design-system/patterns/select-a-school">Select a school</a></td><td>DfE</td><td>Autocomplete over ~50,000 entities by name/reference with disambiguation context &mdash; model for an org/producer picker.</td></tr>
+            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/patterns/filter-a-list/">Filter a list</a></td><td class="sys">MoJ</td><td class="note">The standard multi-filter, with selected filters shown as removable tags.</td></tr>
+            <tr><td class="name"><a href="https://design-system.nice.org.uk/components/filters">Filters</a></td><td class="sys">NICE</td><td class="note">A filter panel plus a live summary of applied filters, in one component.</td></tr>
+            <tr><td class="name"><a href="https://design-system.nationalarchives.gov.uk/components/compound-filters/">Compound filters</a> / <a href="https://design-system.nationalarchives.gov.uk/components/quick-filters/">Quick filters</a></td><td class="sys">Nat. Archives</td><td class="note">Removable filter chips, plus one-click links for fast status triage.</td></tr>
+            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/patterns/help-users-to/search-for-something">Search for something</a></td><td class="sys">Home Office</td><td class="note">Two modes: exact lookup by reference, or broad search by name, date of birth or address.</td></tr>
+            <tr><td class="name"><a href="https://hmlr-design-system.herokuapp.com/patterns/search-by-title-number/">Search by reference number</a></td><td class="sys">HM Land Registry</td><td class="note">Single-ID lookup that won't confirm whether a number is real &mdash; a good security model for <code>refNumber</code>.</td></tr>
+            <tr><td class="name"><a href="https://design.education.gov.uk/design-system/patterns/select-a-school">Select a school</a></td><td class="sys">DfE</td><td class="note">Autocomplete over a large list by name or reference, with disambiguation &mdash; a model for an org or producer picker.</td></tr>
           </tbody>
         </table>
 
-        <h3>3. Case status &amp; flags</h3>
+        <h3>3. Case status and flags</h3>
         <table>
           <thead><tr><th>Pattern</th><th>System</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr><td class="name"><a href="https://design-system.hackney.gov.uk/components/tag">Tag (staff-facing)</a></td><td>Hackney</td><td>Explicitly "shows the progress of a case through a workflow" (New / In review / Approved / Overdue / Archived); built to sit in tables.</td></tr>
-            <tr><td class="name"><a href="https://service-manual.nhs.uk/design-system/components/tag">Tag</a></td><td>NHS</td><td>Richest status vocabulary: 10 states incl. Received, Sent, Declined, Delayed &mdash; covers most case lifecycles.</td></tr>
-            <tr><td class="name"><a href="https://service-manual.ons.gov.uk/design-system/components/status">Status tag</a></td><td>ONS</td><td>Five semantic variants (Success / Pending / Dead / Error / Info) + a small size for dense tables.</td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/badge/">Badge</a> + <a href="https://design-patterns.service.justice.gov.uk/components/notification-badge/">Notification badge</a></td><td>MoJ</td><td>Risk/status flags, plus numeric "needs attention" counts on navigation.</td></tr>
-            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/tag/">Tag</a></td><td>GOV.UK</td><td>The 9-colour baseline (what this prototype already uses).</td></tr>
+            <tr><td class="name"><a href="https://design-system.hackney.gov.uk/components/tag">Tag (staff-facing)</a></td><td class="sys">Hackney</td><td class="note">Built to show a case's progress through a workflow, and to sit in tables.</td></tr>
+            <tr><td class="name"><a href="https://service-manual.nhs.uk/design-system/components/tag">Tag</a></td><td class="sys">NHS</td><td class="note">The widest vocabulary: 10 states, including Received, Sent, Declined and Delayed.</td></tr>
+            <tr><td class="name"><a href="https://service-manual.ons.gov.uk/design-system/components/status">Status tag</a></td><td class="sys">ONS</td><td class="note">Five semantic states, plus a small size for dense tables.</td></tr>
+            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/badge/">Badge</a> / <a href="https://design-patterns.service.justice.gov.uk/components/notification-badge/">Notification badge</a></td><td class="sys">MoJ</td><td class="note">Status flags, plus numeric "needs attention" counts on navigation.</td></tr>
+            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/tag/">Tag</a></td><td class="sys">GOV.UK</td><td class="note">The 9-colour baseline this prototype already uses.</td></tr>
           </tbody>
         </table>
 
-        <h3>4. Case record / overview page</h3>
+        <h3>4. Case record and overview page</h3>
         <table>
           <thead><tr><th>Pattern</th><th>System</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/identity-bar/">Identity bar</a></td><td>MoJ</td><td>The classic "case header" &mdash; shows the active case reference/person and holds action buttons across every subsection.</td></tr>
-            <tr><td class="name"><a href="https://design-system.dwp.gov.uk/components/quick-reference">Quick reference</a></td><td>DWP</td><td>Understated case-context bar that stays visible so an agent confirms they're on the right record (replaced "Key details bar").</td></tr>
-            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/summary-list/">Summary list</a></td><td>GOV.UK / Hackney / NHS</td><td>Key-value record details with inline change links; summary cards group related items.</td></tr>
-            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/tabs/">Tabs</a></td><td>GOV.UK (+ most)</td><td>Split a case into panels (submissions / history / notes) without long scroll &mdash; suits power users.</td></tr>
-            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/patterns/help-users-to/compare-information">Compare information</a></td><td>Home Office</td><td>Side-by-side record comparison with changed values highlighted &mdash; verification casework (e.g. this vs last submission).</td></tr>
+            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/identity-bar/">Identity bar</a></td><td class="sys">MoJ</td><td class="note">The case header &mdash; shows the current case or person and stays visible across sections.</td></tr>
+            <tr><td class="name"><a href="https://design-system.dwp.gov.uk/components/quick-reference">Quick reference</a></td><td class="sys">DWP</td><td class="note">A quiet case-context bar so an agent confirms they're on the right record.</td></tr>
+            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/summary-list/">Summary list</a></td><td class="sys">GOV.UK / Hackney / NHS</td><td class="note">Key-value record details with inline change links.</td></tr>
+            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/tabs/">Tabs</a></td><td class="sys">GOV.UK (+ most)</td><td class="note">Split a case into panels (submissions, history, notes) without long scrolling.</td></tr>
+            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/patterns/help-users-to/compare-information">Compare information</a></td><td class="sys">Home Office</td><td class="note">Two records side by side with changes highlighted &mdash; for verification.</td></tr>
           </tbody>
         </table>
 
-        <h3>5. Case history / audit trail</h3>
+        <h3>5. Case history and audit trail</h3>
         <table>
           <thead><tr><th>Pattern</th><th>System</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr><td class="name"><a href="https://design-system.hackney.gov.uk/components/timeline">Timeline</a></td><td>Hackney</td><td>Built for "a resident's case history": reverse-chronological, with action-needed/major markers and collapsible detail.</td></tr>
-            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/components?name=Timeline">Timeline</a></td><td>Home Office</td><td>Adds a "by" (actor) field &mdash; accountability: who did what, when.</td></tr>
-            <tr><td class="name"><a href="https://design-system.dwp.gov.uk/components/timeline">Timeline</a></td><td>DWP</td><td>Explicitly "for case management systems" &mdash; brief entries per event.</td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/timeline/">Timeline</a> + <a href="https://design.tax.service.gov.uk/hmrc-design-patterns/timeline">Timeline</a></td><td>MoJ / HMRC / ONS</td><td>Linear event records &mdash; the common audit-trail building block across systems.</td></tr>
+            <tr><td class="name"><a href="https://design-system.hackney.gov.uk/components/timeline">Timeline</a></td><td class="sys">Hackney</td><td class="note">Built for case history: newest first, with action-needed markers and collapsible detail.</td></tr>
+            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/components?name=Timeline">Timeline</a></td><td class="sys">Home Office</td><td class="note">Adds a "by" field, so you see who did what.</td></tr>
+            <tr><td class="name"><a href="https://design-system.dwp.gov.uk/components/timeline">Timeline</a></td><td class="sys">DWP</td><td class="note">Made for case-management systems; brief entry per event.</td></tr>
+            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/timeline/">Timeline</a> / <a href="https://design.tax.service.gov.uk/hmrc-design-patterns/timeline">Timeline</a></td><td class="sys">MoJ / HMRC / ONS</td><td class="note">The common audit-trail building block across systems.</td></tr>
           </tbody>
         </table>
 
-        <h3>6. Case notes &amp; correspondence</h3>
+        <h3>6. Case notes and correspondence</h3>
         <table>
           <thead><tr><th>Pattern</th><th>System</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr><td class="name"><a href="https://design-system.hackney.gov.uk/components/conversation">Conversation</a></td><td>Hackney</td><td>"Staff-facing use only" message thread with sender attribution &amp; delivery metadata &mdash; case notes / internal correspondence.</td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/messages/">Messages</a></td><td>MoJ</td><td>Chronological thread styling sent vs received differently.</td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/ticket-panel/">Ticket panel</a></td><td>MoJ</td><td>Colour-coded bordered container for case-note-style items that don't fit a table.</td></tr>
+            <tr><td class="name"><a href="https://design-system.hackney.gov.uk/components/conversation">Conversation</a></td><td class="sys">Hackney</td><td class="note">A staff-only message thread with sender and delivery details.</td></tr>
+            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/messages/">Messages</a></td><td class="sys">MoJ</td><td class="note">A thread that styles sent and received messages differently.</td></tr>
+            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/ticket-panel/">Ticket panel</a></td><td class="sys">MoJ</td><td class="note">A colour-coded panel for note-style items that don't fit a table.</td></tr>
           </tbody>
         </table>
 
-        <h3>7. Internal chrome &amp; "this is a staff tool" framing</h3>
+        <h3>7. Internal chrome and "this is a staff tool" framing</h3>
         <table>
           <thead><tr><th>Pattern</th><th>System</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/internal-header">Internal header</a></td><td>HMRC</td><td>Distinct (teal) header that marks a service as internal/staff-only vs public GOV.UK.</td></tr>
-            <tr><td class="name"><a href="https://design-system.dwp.gov.uk/components/internal-service-header">Internal service header/footer</a></td><td>DWP</td><td>Chrome with no GOV.UK crest/Transport typeface (you must not use the public header on internal tools).</td></tr>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/caseworker-guidance-banner">Caseworker guidance banner</a></td><td>HMRC</td><td>Reserved banner for critical caseworker instructions (e.g. "enter internal data, not user-provided").</td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/side-navigation/">Side</a> / <a href="https://design-patterns.service.justice.gov.uk/components/sub-navigation/">sub navigation</a></td><td>MoJ / DWP / NICE / ONS</td><td>Second-level nav between a case's sub-areas (details / documents / history). NICE "Stacked Nav", ONS "Section navigation".</td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/organisation-switcher/">Organisation switcher</a></td><td>MoJ</td><td>Switch org/account context without re-logging in &mdash; staff working across multiple bodies.</td></tr>
+            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/internal-header">Internal header</a></td><td class="sys">HMRC</td><td class="note">Marks a service as internal, so staff don't mistake it for a public site.</td></tr>
+            <tr><td class="name"><a href="https://design-system.dwp.gov.uk/components/internal-service-header">Internal header / footer</a></td><td class="sys">DWP</td><td class="note">Internal chrome without the GOV.UK crest or Transport typeface.</td></tr>
+            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/caseworker-guidance-banner">Caseworker guidance banner</a></td><td class="sys">HMRC</td><td class="note">A banner for critical caseworker instructions.</td></tr>
+            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/side-navigation/">Side</a> / <a href="https://design-patterns.service.justice.gov.uk/components/sub-navigation/">sub navigation</a></td><td class="sys">MoJ / DWP / NICE / ONS</td><td class="note">Second-level nav between a case's sections (details, documents, history).</td></tr>
+            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/organisation-switcher/">Organisation switcher</a></td><td class="sys">MoJ</td><td class="note">Lets staff switch between organisations without signing out again.</td></tr>
           </tbody>
         </table>
 
-        <h3>8. Multi-step work, decisions &amp; security</h3>
+        <h3>8. Multi-step work, decisions and security</h3>
         <table>
           <thead><tr><th>Pattern</th><th>System</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr><td class="name"><a href="https://service-manual.nhs.uk/design-system/components/task-list">Task list</a></td><td>NHS / GOV.UK</td><td>Dependency-aware (Completed / Incomplete / Cannot start yet); out-of-order completion for multi-step cases spanning sessions.</td></tr>
-            <tr><td class="name"><a href="https://service-manual.ons.gov.uk/design-system/patterns/hub-and-spoke">Hub and spoke</a></td><td>ONS</td><td>Central hub lists sections tagged done/partial/not-started, completable in any order &mdash; survey-flavoured task list.</td></tr>
-            <tr><td class="name"><a href="https://design-system.service.gov.uk/patterns/check-answers/">Check answers</a></td><td>GOV.UK / ONS / NHS</td><td>Review-before-commit step &mdash; valuable before high-consequence caseworking decisions.</td></tr>
-            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/patterns/ask-users-for/information-document">Information on a document</a></td><td>Home Office</td><td>Inline document images point staff to exactly where a value sits &mdash; cuts transcription errors in data capture.</td></tr>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/service-timeout">Service timeout</a> + <a href="https://design.tax.service.gov.uk/hmrc-design-patterns/sign-out">Sign out</a></td><td>HMRC / DWP</td><td>Protects sensitive case data on shared machines; graceful "extend session" path.</td></tr>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/match-an-organisation-to-HMRC-records">Match an organisation to records</a></td><td>HMRC</td><td>Multi-screen entity-matching workflow &mdash; highly relevant to matching producers/schemes to records.</td></tr>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/hiding-information">Hiding information</a></td><td>HMRC</td><td>Reveals only part of sensitive data ("ending 7564") so staff confirm a match without full exposure.</td></tr>
+            <tr><td class="name"><a href="https://service-manual.nhs.uk/design-system/components/task-list">Task list</a></td><td class="sys">NHS / GOV.UK</td><td class="note">Dependency-aware and out-of-order &mdash; for work staff pause and resume.</td></tr>
+            <tr><td class="name"><a href="https://service-manual.ons.gov.uk/design-system/patterns/hub-and-spoke">Hub and spoke</a></td><td class="sys">ONS</td><td class="note">A hub of sections tagged done, partial or not started &mdash; a survey-style task list.</td></tr>
+            <tr><td class="name"><a href="https://design-system.service.gov.uk/patterns/check-answers/">Check answers</a></td><td class="sys">GOV.UK / ONS / NHS</td><td class="note">A review-before-commit step ahead of a high-consequence decision.</td></tr>
+            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/patterns/ask-users-for/information-document">Information on a document</a></td><td class="sys">Home Office</td><td class="note">Inline document images show staff exactly where a value sits, cutting transcription errors.</td></tr>
+            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/service-timeout">Service timeout</a> / <a href="https://design.tax.service.gov.uk/hmrc-design-patterns/sign-out">Sign out</a></td><td class="sys">HMRC / DWP</td><td class="note">Protects sensitive case data on shared machines; warns before timeout and lets staff extend.</td></tr>
+            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/match-an-organisation-to-HMRC-records">Match an organisation to records</a></td><td class="sys">HMRC</td><td class="note">A multi-screen entity match &mdash; relevant to matching producers and schemes.</td></tr>
+            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/hiding-information">Hiding information</a></td><td class="sys">HMRC</td><td class="note">Shows only part of sensitive data ("ending 7564") so staff confirm a match safely.</td></tr>
           </tbody>
         </table>
       </section>
@@ -383,38 +392,44 @@
       <!-- ===================== RELEVANCE TO THIS PROTOTYPE ===================== -->
       <section class="card">
         <h2>What's most relevant to the CoC tooling</h2>
-        <p>Mapping the strongest finds onto features this prototype already explores (worklists, case detail, allocation, audit, status):</p>
+        <div class="callout callout--good">
+          <span class="label">Use these first</span>
+          <p>The strongest finds, mapped onto features this prototype already explores:</p>
+        </div>
         <ul>
-          <li><strong>Allocation / assignment</strong> &mdash; MoJ <a href="https://design-patterns.service.justice.gov.uk/components/multi-select/">multi-select</a> + <a href="https://design-patterns.service.justice.gov.uk/components/button-menu/">button menu</a> give a proven batch-assign mechanic on a worklist (the prototype already uses the MoJ sortable-table + multi-select combo &mdash; see <code>allocation/includes/submissions-tabs--allocation.njk</code>).</li>
-          <li><strong>Case-context header</strong> &mdash; DWP <a href="https://design-system.dwp.gov.uk/components/quick-reference">quick reference</a> or MoJ <a href="https://design-patterns.service.justice.gov.uk/components/identity-bar/">identity bar</a> for a persistent "which CoC am I in" bar on detail pages.</li>
-          <li><strong>Audit trail / case history</strong> &mdash; Hackney <a href="https://design-system.hackney.gov.uk/components/timeline">timeline</a> (action-needed markers) or Home Office <a href="https://design.homeoffice.gov.uk/design-system/components?name=Timeline">timeline</a> (actor field) for accept/cancel/reassign history. Ties to the allocation case-notes feature already in the prototype.</li>
-          <li><strong>Status tags</strong> &mdash; Hackney's <a href="https://design-system.hackney.gov.uk/components/tag">workflow tag</a> and NHS's <a href="https://service-manual.nhs.uk/design-system/components/tag">10-state vocabulary</a> are richer references than the base GOV.UK tag for Met / Not met / Pending / Overdue states (note the prototype's obligation-status consistency rules).</li>
-          <li><strong>Filtering worklists</strong> &mdash; NICE <a href="https://design-system.nice.org.uk/components/filters">filters</a> (applied-filter summary) and National Archives <a href="https://design-system.nationalarchives.gov.uk/components/compound-filters/">compound filters</a> (removable chips) refine the MoJ filter pattern.</li>
-          <li><strong>Reference-number lookup</strong> &mdash; HMLR's <a href="https://hmlr-design-system.herokuapp.com/patterns/search-by-title-number/">non-disclosing validation</a> is a clean model for <code>refNumber</code> registration lookups.</li>
+          <li><strong>Allocation and assignment</strong> &mdash; MoJ <a href="https://design-patterns.service.justice.gov.uk/components/multi-select/">multi-select</a> plus <a href="https://design-patterns.service.justice.gov.uk/components/button-menu/">button menu</a> give a proven batch-assign on a worklist. The prototype already uses this combo in <code>allocation/includes/submissions-tabs--allocation.njk</code>.</li>
+          <li><strong>Case-context header</strong> &mdash; DWP <a href="https://design-system.dwp.gov.uk/components/quick-reference">quick reference</a> or MoJ <a href="https://design-patterns.service.justice.gov.uk/components/identity-bar/">identity bar</a> for a persistent "which CoC am I in" bar.</li>
+          <li><strong>Audit trail</strong> &mdash; Hackney <a href="https://design-system.hackney.gov.uk/components/timeline">timeline</a> (action-needed markers) or Home Office <a href="https://design.homeoffice.gov.uk/design-system/components?name=Timeline">timeline</a> (actor field) for accept, cancel and reassign history.</li>
+          <li><strong>Status tags</strong> &mdash; Hackney's <a href="https://design-system.hackney.gov.uk/components/tag">workflow tag</a> and NHS's <a href="https://service-manual.nhs.uk/design-system/components/tag">10-state set</a> are richer references than the base GOV.UK tag for Met, Not met, Pending and Overdue.</li>
+          <li><strong>Filtering worklists</strong> &mdash; NICE <a href="https://design-system.nice.org.uk/components/filters">filters</a> and National Archives <a href="https://design-system.nationalarchives.gov.uk/components/compound-filters/">compound filters</a> refine the MoJ filter.</li>
+          <li><strong>Reference lookup</strong> &mdash; HMLR's <a href="https://hmlr-design-system.herokuapp.com/patterns/search-by-title-number/">non-confirming validation</a> is a clean model for <code>refNumber</code> lookups.</li>
         </ul>
 
         <div class="callout callout--warn">
           <span class="label">Gaps every system shares</span>
           <p>
-            None of the 13 publishes a true <strong>work-allocation / assign-to-a-caseworker</strong> pattern, and only MoJ publishes <strong>batch actions</strong> and <strong>sortable/filterable tables</strong> as components. For those, MoJ Frontend remains the de-facto source &mdash; which is why this prototype already leans on it.
+            None of the 13 publishes a true <strong>assign-to-a-caseworker</strong> pattern, and only MoJ publishes
+            <strong>batch actions</strong> and <strong>sortable, filterable tables</strong> as components. For those, MoJ Frontend
+            stays the default source &mdash; which is why this prototype already leans on it.
           </p>
         </div>
-        <div class="callout callout--warn">
-          <span class="label">Verification notes</span>
-          <p>
-            All links in this report were opened and confirmed live on 2026-06-02. Watch the URL shapes: Hackney's <code>/components</code> index 404s but every individual <code>/components/&lt;name&gt;</code> deep link resolves &mdash; navigate straight to the deep link, not via a menu. Home Office component pages use a <code>?name=</code> query form (e.g. <code>?name=Timeline</code>), not a path. NICE component URLs omit a trailing slash; Archives/HMLR use one. DfE is mid-migration to a consolidated DDT manual, so its inventory may shift. HMLR's real caseworking system ("Application Processing") is documented in blogs, not as reusable public patterns.
-          </p>
-        </div>
+
+        <p class="note">
+          <strong>Link notes (all checked 2026-06-02).</strong> URL shapes vary: Hackney's <code>/components</code> index 404s but each
+          <code>/components/&lt;name&gt;</code> deep link works &mdash; go straight to the deep link. Home Office pages use a <code>?name=</code>
+          query (e.g. <code>?name=Timeline</code>), not a path. NICE URLs omit a trailing slash; Archives and HMLR use one. DfE is mid-migration
+          to a consolidated manual, so its inventory may shift. HMLR's real caseworking system ("Application Processing") is documented in blogs, not as reusable patterns.
+        </p>
       </section>
 
-      <!-- ===================== FULL INVENTORY BY SYSTEM ===================== -->
-      <section class="card">
-        <h2>Full inventory by design system</h2>
-        <p class="toc-intro">Every caseworking-relevant pattern found, grouped by source.</p>
-        <ul class="toc">
+      <!-- ===================== PER-SYSTEM REFERENCE ===================== -->
+      <section class="card" id="reference">
+        <h2>Per-system reference</h2>
+        <p>Every caseworking-relevant pattern, grouped by system. Jump to one:</p>
+        <ul class="contents">
           <li><a href="#moj">Ministry of Justice</a></li>
-          <li><a href="#hmrc">HMRC</a></li>
           <li><a href="#hackney">Hackney</a></li>
+          <li><a href="#hmrc">HMRC</a></li>
           <li><a href="#dwp">DWP</a></li>
           <li><a href="#ho">Home Office</a></li>
           <li><a href="#govuk">GOV.UK</a></li>
@@ -430,226 +445,213 @@
 
       <!-- MOJ -->
       <section class="card" id="moj">
-        <h2>Ministry of Justice <span class="src">design-patterns.service.justice.gov.uk &middot; <span class="badge badge--rich">Rich</span></span></h2>
-        <p>MoJ Frontend is the single richest source for internal-tool components, built for HMPPS / probation / court casework.</p>
-        <table>
-          <tbody>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/patterns/filter-a-list/">Filter a list</a></td><td>Combine multiple filter controls; selected filters shown as removable tags.<span class="why">Narrow large case lists by status/type/date/owner without heavy advanced search.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/sortable-table/">Sortable table</a></td><td>Ascending/descending column sorting.<span class="why">Reorder case lists by date/priority/status; pairs with filtering for triage.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/multi-select/">Multi-select</a></td><td>Row checkboxes + select-all.<span class="why">Basis for batch actions: reassign / close / export multiple cases.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/button-menu/">Button menu</a></td><td>Groups multiple action buttons into one collapsible control.<span class="why">Keeps many case actions reachable without clutter.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/pagination/">Pagination</a></td><td>Navigates long lists, shows total/position.<span class="why">Manages large case lists and conveys volume.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/search/">Search</a></td><td>Text-query input.<span class="why">Quick lookup by name / DOB / reference number.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/identity-bar/">Identity bar</a></td><td>Contextual bar showing current case/person + actions.<span class="why">The classic case header, persistent across subsections.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/page-header-actions/">Page header actions</a></td><td>Primary actions beside the heading, sticky on scroll.<span class="why">Keeps Create / Upload reachable above long lists.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/timeline/">Timeline</a></td><td>Linear chronological record of events.<span class="why">Case history / audit trail of status changes &amp; worker actions.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/messages/">Messages</a></td><td>Thread of communications, sent vs received styled differently.<span class="why">Correspondence within a case.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/ticket-panel/">Ticket panel</a></td><td>Bordered container with optional colour-coded left border.<span class="why">Case-note-style items that don't fit a table.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/badge/">Badge</a> / <a href="https://design-patterns.service.justice.gov.uk/components/notification-badge/">Notification badge</a></td><td>Coloured status label / numeric unread count.<span class="why">At-a-glance status &amp; "needs attention" counts.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/contextual-date/">Contextual date</a></td><td>Highlights time-sensitive dates in a table.<span class="why">Flags overdue/upcoming deadlines for prioritisation.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/numeric-data/">Numeric data</a> / <a href="https://design-patterns.service.justice.gov.uk/components/card/">Card</a></td><td>Prominent figures / linked dashboard tiles.<span class="why">Dashboard metrics &amp; entry points (case counts, overdue totals).</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/side-navigation/">Side</a> / <a href="https://design-patterns.service.justice.gov.uk/components/sub-navigation/">Sub</a> / <a href="https://design-patterns.service.justice.gov.uk/components/primary-navigation/">Primary navigation</a></td><td>Multi-level navigation, optional inline search.<span class="why">Organise a case's sub-areas; move across major tool areas.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/organisation-switcher/">Organisation switcher</a></td><td>Switch org/account context.<span class="why">Staff working across multiple bodies without re-login.</span></td></tr>
-            <tr><td class="name"><a href="https://design-patterns.service.justice.gov.uk/components/alert/">Alert</a></td><td>Dismissible info / success / warning / error.<span class="why">Inline status changes (uploaded, reassigned, missing info).</span></td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- HMRC -->
-      <section class="card" id="hmrc">
-        <h2>HMRC <span class="src">design.tax.service.gov.uk/hmrc-design-patterns &middot; <span class="badge badge--rich">Rich</span></span></h2>
-        <p>Strongest for internal-context framing, security, and reference-number / entity-matching patterns.</p>
-        <table>
-          <tbody>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/caseworker-guidance-banner">Caseworker guidance banner</a></td><td>Prominent banner reserved for critical caseworker instructions.<span class="why">Surfaces operational/compliance rules at the point of work &mdash; purpose-built for internal services.</span></td></tr>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/internal-header">Internal header</a></td><td>Distinct teal header marking a service as staff-only.<span class="why">Stops staff confusing internal tools with public services.</span></td></tr>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/timeline">Timeline</a></td><td>Chronological events with date/time + description.<span class="why">Case history / audit trail.</span></td></tr>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/notification-badge">Notification badge</a></td><td>Numeric count of new items on a nav item.<span class="why">At-a-glance signal of pending items.</span></td></tr>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/match-an-organisation-to-HMRC-records">Match an organisation to records</a></td><td>Multi-screen entity-matching workflow.<span class="why">Standardises verifying an entity &mdash; relevant to producer/scheme matching.</span></td></tr>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/hiding-information">Hiding information</a></td><td>Reveals only part of sensitive data.<span class="why">Confirm the right record without exposing full details.</span></td></tr>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/confirmed-identity">Confirmed identity</a> / <a href="https://design.tax.service.gov.uk/hmrc-design-patterns/sign-out">Sign out</a></td><td>Auth confirmation / secure session end.<span class="why">Standardised staff authentication &amp; sign-out.</span></td></tr>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/service-timeout">Service timeout</a></td><td>2-minute warning, auto sign-out ~15 mins.<span class="why">Protects sensitive case data on shared machines.</span></td></tr>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/add-to-a-list">Add to a list</a></td><td>Repeatable add-with-review workflow.<span class="why">Managing variable-length sets of related records in a case.</span></td></tr>
-            <tr><td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/unique-taxpayer-reference">Reference numbers</a></td><td>UTR, Accounts office ref, PAYE ref, EORI, VAT reg &mdash; flexible formats + precise errors.<span class="why">Directly applicable to capturing/validating regulator reference numbers.</span></td></tr>
-          </tbody>
-        </table>
+        <h3 class="sys"><a href="https://design-patterns.service.justice.gov.uk">Ministry of Justice</a> <span class="badge badge--rich">Rich</span></h3>
+        <p class="sys-blurb">The richest source for internal-tool components, built for HMPPS, probation and court casework.</p>
+        <ul class="patterns">
+          <li><a href="https://design-patterns.service.justice.gov.uk/patterns/filter-a-list/">Filter a list</a> <span class="n">&mdash; multi-filter with selected filters shown as removable tags.</span></li>
+          <li><a href="https://design-patterns.service.justice.gov.uk/components/sortable-table/">Sortable table</a> <span class="n">&mdash; sort case lists by date, priority or status.</span></li>
+          <li><a href="https://design-patterns.service.justice.gov.uk/components/multi-select/">Multi-select</a> <span class="n">&mdash; row checkboxes for batch actions (reassign, close, export).</span></li>
+          <li><a href="https://design-patterns.service.justice.gov.uk/components/button-menu/">Button menu</a> <span class="n">&mdash; groups many actions into one control.</span></li>
+          <li><a href="https://design-patterns.service.justice.gov.uk/components/identity-bar/">Identity bar</a> <span class="n">&mdash; the case header, visible across every section.</span></li>
+          <li><a href="https://design-patterns.service.justice.gov.uk/components/timeline/">Timeline</a> <span class="n">&mdash; case history and audit trail.</span></li>
+          <li><a href="https://design-patterns.service.justice.gov.uk/components/messages/">Messages</a> <span class="n">&mdash; correspondence thread within a case.</span></li>
+          <li><a href="https://design-patterns.service.justice.gov.uk/components/ticket-panel/">Ticket panel</a> <span class="n">&mdash; colour-coded panel for note-style items.</span></li>
+          <li><a href="https://design-patterns.service.justice.gov.uk/components/badge/">Badge</a> / <a href="https://design-patterns.service.justice.gov.uk/components/notification-badge/">Notification badge</a> <span class="n">&mdash; status flags and "needs attention" counts.</span></li>
+          <li><a href="https://design-patterns.service.justice.gov.uk/components/contextual-date/">Contextual date</a> <span class="n">&mdash; highlights overdue and upcoming dates in a table.</span></li>
+          <li><a href="https://design-patterns.service.justice.gov.uk/components/numeric-data/">Numeric data</a> / <a href="https://design-patterns.service.justice.gov.uk/components/card/">Card</a> <span class="n">&mdash; dashboard counts and links to worklists.</span></li>
+          <li><a href="https://design-patterns.service.justice.gov.uk/components/side-navigation/">Side</a> / <a href="https://design-patterns.service.justice.gov.uk/components/sub-navigation/">sub</a> / <a href="https://design-patterns.service.justice.gov.uk/components/primary-navigation/">primary navigation</a> <span class="n">&mdash; multi-level nav with optional inline search.</span></li>
+          <li><a href="https://design-patterns.service.justice.gov.uk/components/organisation-switcher/">Organisation switcher</a> <span class="n">&mdash; switch organisation without signing out.</span></li>
+          <li><a href="https://design-patterns.service.justice.gov.uk/components/page-header-actions/">Page header actions</a> <span class="n">&mdash; primary actions beside the heading, sticky on scroll.</span></li>
+          <li><a href="https://design-patterns.service.justice.gov.uk/components/alert/">Alert</a> <span class="n">&mdash; inline status changes (uploaded, reassigned, missing info).</span></li>
+        </ul>
+        <p class="backtotop"><a href="#reference">&uarr; Back to contents</a></p>
       </section>
 
       <!-- HACKNEY -->
       <section class="card" id="hackney">
-        <h2>Hackney <span class="src">design-system.hackney.gov.uk &middot; <span class="badge badge--rich">Rich</span></span></h2>
-        <p>The most explicitly caseworking-oriented system &mdash; several components are labelled "staff-facing use only". Built on GOV.UK Frontend.</p>
-        <table>
-          <tbody>
-            <tr><td class="name"><a href="https://design-system.hackney.gov.uk/components/timeline">Timeline</a></td><td>Reverse-chronological event list with action-needed/major markers, time gaps, collapsible detail; docs cite "a resident's case history".<span class="why">The strongest direct match for a case-history/audit trail.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.hackney.gov.uk/components/conversation">Conversation</a></td><td>"Staff-facing use only" message thread with sender attribution + delivery metadata.<span class="why">Case notes / internal correspondence within a record.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.hackney.gov.uk/components/tag">Tag</a></td><td>Staff-facing tag that "shows the progress of a case through a workflow" (New / In review / Approved / Overdue / Archived); table-ready.<span class="why">Case-status display at a glance &mdash; mirrors the CoC status tags.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.hackney.gov.uk/components/stat">Stat</a></td><td>KPI / impact numbers for staff-facing dashboards, best grouped in a row.<span class="why">Dashboard headline metrics (cases pending / accepted / overdue).</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.hackney.gov.uk/components/summary-list">Summary list</a></td><td>Key-value pairs with action links, borderless option, custom widths.<span class="why">Case overview "at a glance" panels.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.hackney.gov.uk/components/table">Table</a> / <a href="https://design-system.hackney.gov.uk/components/pagination">Pagination</a></td><td>Worklist display + paging (full + simple variants).<span class="why">Core case-list display.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.hackney.gov.uk/components/contact-block">Contact block</a></td><td>Structured contact details.<span class="why">The org/person attached to a case.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.hackney.gov.uk/components/announcement">Announcement</a> / <a href="https://design-system.hackney.gov.uk/patterns/navigation">Navigate a service</a></td><td>Banner notices / end-to-end navigation pattern.<span class="why">System alerts + structuring nav across a multi-section tool.</span></td></tr>
-          </tbody>
-        </table>
+        <h3 class="sys"><a href="https://design-system.hackney.gov.uk">Hackney</a> <span class="badge badge--rich">Rich</span></h3>
+        <p class="sys-blurb">The most explicitly caseworking-oriented system &mdash; several components are labelled "staff-facing use only". Built on GOV.UK Frontend.</p>
+        <ul class="patterns">
+          <li><a href="https://design-system.hackney.gov.uk/components/timeline">Timeline</a> <span class="n">&mdash; built for a "resident's case history", newest first, with action-needed markers.</span></li>
+          <li><a href="https://design-system.hackney.gov.uk/components/conversation">Conversation</a> <span class="n">&mdash; staff-only message thread with sender and delivery details.</span></li>
+          <li><a href="https://design-system.hackney.gov.uk/components/tag">Tag</a> <span class="n">&mdash; shows a case's progress through a workflow; table-ready.</span></li>
+          <li><a href="https://design-system.hackney.gov.uk/components/stat">Stat</a> <span class="n">&mdash; dashboard metrics like cases pending, accepted or overdue.</span></li>
+          <li><a href="https://design-system.hackney.gov.uk/components/summary-list">Summary list</a> <span class="n">&mdash; case-overview details with action links.</span></li>
+          <li><a href="https://design-system.hackney.gov.uk/components/table">Table</a> / <a href="https://design-system.hackney.gov.uk/components/pagination">Pagination</a> <span class="n">&mdash; worklist display and paging.</span></li>
+          <li><a href="https://design-system.hackney.gov.uk/components/contact-block">Contact block</a> <span class="n">&mdash; the org or person attached to a case.</span></li>
+          <li><a href="https://design-system.hackney.gov.uk/components/announcement">Announcement</a> / <a href="https://design-system.hackney.gov.uk/patterns/navigation">Navigate a service</a> <span class="n">&mdash; banner notices and service navigation.</span></li>
+        </ul>
+        <p class="backtotop"><a href="#reference">&uarr; Back to contents</a></p>
+      </section>
+
+      <!-- HMRC -->
+      <section class="card" id="hmrc">
+        <h3 class="sys"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/">HMRC</a> <span class="badge badge--rich">Rich</span></h3>
+        <p class="sys-blurb">Strongest for internal framing, security, and reference-number and entity-matching patterns.</p>
+        <ul class="patterns">
+          <li><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/caseworker-guidance-banner">Caseworker guidance banner</a> <span class="n">&mdash; shows critical caseworker rules where staff need them.</span></li>
+          <li><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/internal-header">Internal header</a> <span class="n">&mdash; marks a service as staff-only.</span></li>
+          <li><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/timeline">Timeline</a> <span class="n">&mdash; case history and audit trail.</span></li>
+          <li><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/notification-badge">Notification badge</a> <span class="n">&mdash; a count of new items on a nav item.</span></li>
+          <li><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/match-an-organisation-to-HMRC-records">Match an organisation to records</a> <span class="n">&mdash; multi-screen entity matching.</span></li>
+          <li><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/hiding-information">Hiding information</a> <span class="n">&mdash; reveals only part of sensitive data to confirm a match.</span></li>
+          <li><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/confirmed-identity">Confirmed identity</a> / <a href="https://design.tax.service.gov.uk/hmrc-design-patterns/sign-out">Sign out</a> <span class="n">&mdash; auth confirmation and secure session end.</span></li>
+          <li><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/service-timeout">Service timeout</a> <span class="n">&mdash; warns before timeout; protects data on shared machines.</span></li>
+          <li><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/add-to-a-list">Add to a list</a> <span class="n">&mdash; add-with-review for variable-length sets of records.</span></li>
+          <li><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/unique-taxpayer-reference">Reference numbers</a> <span class="n">&mdash; UTR, PAYE, EORI, VAT and more, with precise error messages.</span></li>
+        </ul>
+        <p class="backtotop"><a href="#reference">&uarr; Back to contents</a></p>
       </section>
 
       <!-- DWP -->
       <section class="card" id="dwp">
-        <h2>DWP <span class="src">design-system.dwp.gov.uk &middot; <span class="badge badge--some">Moderate</span></span></h2>
-        <p>Has an explicit "agent-facing / internal services" strand with dedicated chrome plus a case-management timeline and case-context bar.</p>
-        <table>
-          <tbody>
-            <tr><td class="name"><a href="https://design-system.dwp.gov.uk/components/timeline">Timeline</a></td><td>Linear time-ordered record explicitly "for case management systems".<span class="why">Standard agent-facing case-history component.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.dwp.gov.uk/components/quick-reference">Quick reference</a></td><td>Minimal case-context display that stays visible (replaced the retired Key details bar); deliberately understated to avoid banner blindness.<span class="why">The "who am I looking at" header for caseworkers.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.dwp.gov.uk/components/internal-service-header">Internal service header</a> / <a href="https://design-system.dwp.gov.uk/components/internal-service-footer">footer</a></td><td>Internal chrome with no GOV.UK crest/Transport typeface.<span class="why">Consistent non-public branding for internal tools.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.dwp.gov.uk/components/side-navigation">Side</a> / <a href="https://design-system.dwp.gov.uk/components/horizontal-navigation">Horizontal navigation</a></td><td>Secondary nav within an internal service.<span class="why">Move between related pages of a case area.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.dwp.gov.uk/patterns/manage-a-session-timeout">Manage a session timeout</a></td><td>Warn + extend-session path.<span class="why">Secure timeouts for sensitive case data.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.dwp.gov.uk/patterns/make-a-declaration">Make a declaration</a> / <a href="https://design-system.dwp.gov.uk/patterns/add-another-thing">Add another</a></td><td>Formal attestation / repeating entries.<span class="why">Decision-recording &amp; case data capture.</span></td></tr>
-          </tbody>
-        </table>
+        <h3 class="sys"><a href="https://design-system.dwp.gov.uk">DWP</a> <span class="badge badge--some">Moderate</span></h3>
+        <p class="sys-blurb">Has a clear agent-facing strand: internal chrome, a case-management timeline, and a case-context bar.</p>
+        <ul class="patterns">
+          <li><a href="https://design-system.dwp.gov.uk/components/timeline">Timeline</a> <span class="n">&mdash; a record of events for case-management systems.</span></li>
+          <li><a href="https://design-system.dwp.gov.uk/components/quick-reference">Quick reference</a> <span class="n">&mdash; a quiet case-context bar confirming the right record.</span></li>
+          <li><a href="https://design-system.dwp.gov.uk/components/internal-service-header">Internal header</a> / <a href="https://design-system.dwp.gov.uk/components/internal-service-footer">footer</a> <span class="n">&mdash; internal chrome, no GOV.UK crest.</span></li>
+          <li><a href="https://design-system.dwp.gov.uk/components/side-navigation">Side</a> / <a href="https://design-system.dwp.gov.uk/components/horizontal-navigation">horizontal navigation</a> <span class="n">&mdash; secondary nav within a case area.</span></li>
+          <li><a href="https://design-system.dwp.gov.uk/patterns/manage-a-session-timeout">Manage a session timeout</a> <span class="n">&mdash; warns staff before timeout and lets them extend.</span></li>
+          <li><a href="https://design-system.dwp.gov.uk/patterns/make-a-declaration">Make a declaration</a> / <a href="https://design-system.dwp.gov.uk/patterns/add-another-thing">Add another</a> <span class="n">&mdash; attestation and repeating entries.</span></li>
+        </ul>
+        <p class="backtotop"><a href="#reference">&uarr; Back to contents</a></p>
       </section>
 
       <!-- HOME OFFICE -->
       <section class="card" id="ho">
-        <h2>Home Office <span class="src">design.homeoffice.gov.uk &middot; <span class="badge badge--some">Moderate</span></span></h2>
-        <p>Strongly casework-oriented (immigration / passports / entity search). Strengths: timelines, document data capture, search, record comparison. No native tables/tags/task-list (expected to come from GOV.UK Frontend).</p>
-        <table>
-          <tbody>
-            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/components?name=Timeline">Timeline</a></td><td>Time-ordered events with action, date-time, actor ("by") and description.<span class="why">Audit trail with accountability &mdash; who did what, when.</span></td></tr>
-            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/components?name=Status%20message">Status message</a></td><td>1&ndash;2 word status + supporting text + inline verb actions; designed for internal services.<span class="why">Current state plus next action in one component (e.g. "Submitted" + Accept/Reject).</span></td></tr>
-            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/components?name=Expandable%20banner">Expandable banner</a></td><td>Status label (Draft / Renewed / Expired) that expands for detail.<span class="why">Status + progressive disclosure in record lists.</span></td></tr>
-            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/patterns/ask-users-for/information-document">Information on a document</a></td><td>Inline document images point staff to where a value sits.<span class="why">Reduces transcription errors in data entry.</span></td></tr>
-            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/patterns/help-users-to/search-for-something">Search for something</a></td><td>Narrow (known ID &rarr; exact) vs wide (name/DOB/address + filter) search.<span class="why">Canonical pattern for locating a case in a large system.</span></td></tr>
-            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/patterns/help-users-to/compare-information">Compare information</a></td><td>Two record sets side-by-side, differences highlighted.<span class="why">Verification casework &mdash; spot what changed between submissions.</span></td></tr>
-            <tr><td class="name"><a href="https://design.homeoffice.gov.uk/design-system/patterns/help-users-to/long-lists">Choose from a long list</a></td><td>Autocomplete / categorised / guided-question strategies.<span class="why">Narrowing long option or case lists.</span></td></tr>
-          </tbody>
-        </table>
+        <h3 class="sys"><a href="https://design.homeoffice.gov.uk">Home Office</a> <span class="badge badge--some">Moderate</span></h3>
+        <p class="sys-blurb">Strongly casework-oriented (immigration, passports, entity search). Strong on timelines, document capture, search and record comparison. Tables and tags come from GOV.UK Frontend.</p>
+        <ul class="patterns">
+          <li><a href="https://design.homeoffice.gov.uk/design-system/components?name=Timeline">Timeline</a> <span class="n">&mdash; history with a "by" field, so you see who did what.</span></li>
+          <li><a href="https://design.homeoffice.gov.uk/design-system/components?name=Status%20message">Status message</a> <span class="n">&mdash; status and action buttons together (e.g. "Submitted" with Accept and Reject).</span></li>
+          <li><a href="https://design.homeoffice.gov.uk/design-system/components?name=Expandable%20banner">Expandable banner</a> <span class="n">&mdash; a status label (Draft, Renewed, Expired) that expands for detail.</span></li>
+          <li><a href="https://design.homeoffice.gov.uk/design-system/patterns/ask-users-for/information-document">Information on a document</a> <span class="n">&mdash; inline images show staff where a value sits.</span></li>
+          <li><a href="https://design.homeoffice.gov.uk/design-system/patterns/help-users-to/search-for-something">Search for something</a> <span class="n">&mdash; exact lookup by reference, or broad search by name, date of birth or address.</span></li>
+          <li><a href="https://design.homeoffice.gov.uk/design-system/patterns/help-users-to/compare-information">Compare information</a> <span class="n">&mdash; two records side by side, changes highlighted.</span></li>
+          <li><a href="https://design.homeoffice.gov.uk/design-system/patterns/help-users-to/long-lists">Choose from a long list</a> <span class="n">&mdash; autocomplete, categorised or guided-question strategies.</span></li>
+        </ul>
+        <p class="backtotop"><a href="#reference">&uarr; Back to contents</a></p>
       </section>
 
       <!-- GOVUK -->
       <section class="card" id="govuk">
-        <h2>GOV.UK <span class="src">design-system.service.gov.uk &middot; <span class="badge badge--some">Foundations</span></span></h2>
-        <p>The baseline every other system extends. Caseworking-relevant building blocks rather than bespoke internal patterns.</p>
-        <table>
-          <tbody>
-            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/task-list/">Task list</a> / <a href="https://design-system.service.gov.uk/patterns/complete-multiple-tasks/">Complete multiple tasks</a></td><td>All tasks with per-task status, any order.<span class="why">Multi-step caseworking that spans sessions.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/summary-list/">Summary list</a></td><td>Key-value pairs with inline change links; summary cards group items.<span class="why">Case detail / review screens.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/table/">Table</a> / <a href="https://design-system.service.gov.uk/components/pagination/">Pagination</a></td><td>Base list display + paging (note: sortable behaviour comes from MoJ Frontend).<span class="why">Case lists / queues.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/tabs/">Tabs</a></td><td>Switch between related sections, one panel at a time.<span class="why">Organise a single case record without long scroll.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/tag/">Tag</a></td><td>Status indicator, 9 colour variants.<span class="why">Scan lists and identify status at a glance.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/notification-banner/">Notification banner</a></td><td>Important info / success variant.<span class="why">Confirm completed actions, surface workload changes.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.service.gov.uk/components/service-navigation/">Service navigation</a> / <a href="https://design-system.service.gov.uk/patterns/navigate-a-service/">Navigate a service</a></td><td>Persistent orientation + nav between main sections.<span class="why">Non-linear internal tools used repeatedly.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.service.gov.uk/patterns/check-answers/">Check answers</a></td><td>Review entered info before submission.<span class="why">Catch errors before high-consequence decisions.</span></td></tr>
-          </tbody>
-        </table>
+        <h3 class="sys"><a href="https://design-system.service.gov.uk">GOV.UK</a> <span class="badge badge--some">Foundations</span></h3>
+        <p class="sys-blurb">The baseline every other system extends &mdash; building blocks rather than bespoke internal patterns.</p>
+        <ul class="patterns">
+          <li><a href="https://design-system.service.gov.uk/components/task-list/">Task list</a> / <a href="https://design-system.service.gov.uk/patterns/complete-multiple-tasks/">Complete multiple tasks</a> <span class="n">&mdash; multi-step work staff can pause and resume.</span></li>
+          <li><a href="https://design-system.service.gov.uk/components/summary-list/">Summary list</a> <span class="n">&mdash; record details with inline change links.</span></li>
+          <li><a href="https://design-system.service.gov.uk/components/table/">Table</a> / <a href="https://design-system.service.gov.uk/components/pagination/">Pagination</a> <span class="n">&mdash; base list display and paging (sortable behaviour comes from MoJ).</span></li>
+          <li><a href="https://design-system.service.gov.uk/components/tabs/">Tabs</a> <span class="n">&mdash; organise a case record without long scrolling.</span></li>
+          <li><a href="https://design-system.service.gov.uk/components/tag/">Tag</a> <span class="n">&mdash; status at a glance, 9 colour variants.</span></li>
+          <li><a href="https://design-system.service.gov.uk/components/notification-banner/">Notification banner</a> <span class="n">&mdash; confirm actions and surface workload changes.</span></li>
+          <li><a href="https://design-system.service.gov.uk/components/service-navigation/">Service navigation</a> / <a href="https://design-system.service.gov.uk/patterns/navigate-a-service/">Navigate a service</a> <span class="n">&mdash; orientation in non-linear tools.</span></li>
+          <li><a href="https://design-system.service.gov.uk/patterns/check-answers/">Check answers</a> <span class="n">&mdash; review before a high-consequence decision.</span></li>
+        </ul>
+        <p class="backtotop"><a href="#reference">&uarr; Back to contents</a></p>
       </section>
 
       <!-- ONS -->
       <section class="card" id="ons">
-        <h2>ONS <span class="src">service-manual.ons.gov.uk/design-system &middot; <span class="badge badge--some">Moderate</span></span></h2>
-        <p>Reflects survey-collection / respondent-management focus. Caseworking value mostly in components.</p>
-        <table>
-          <tbody>
-            <tr><td class="name"><a href="https://service-manual.ons.gov.uk/design-system/components/status">Status tag</a></td><td>Five variants (Success / Pending / Dead / Error / Info) + small size.<span class="why">Case/record state columns in lists.</span></td></tr>
-            <tr><td class="name"><a href="https://service-manual.ons.gov.uk/design-system/components/timeline">Timeline</a></td><td>Linear record of 3+ past/future events with period headings.<span class="why">Audit trail + "what happens next" workflow stages.</span></td></tr>
-            <tr><td class="name"><a href="https://service-manual.ons.gov.uk/design-system/components/section-navigation">Section navigation</a></td><td>Horizontal variant switches list views (completed / to-do / archived); vertical gives sub-nav.<span class="why">List filtering-by-view and internal sub-nav.</span></td></tr>
-            <tr><td class="name"><a href="https://service-manual.ons.gov.uk/design-system/components/table">Table</a> / <a href="https://service-manual.ons.gov.uk/design-system/components/pagination">Pagination</a> / <a href="https://service-manual.ons.gov.uk/design-system/components/description-list">Description list</a></td><td>List display, paging, key/value overview panels.<span class="why">Register views + case overview details.</span></td></tr>
-            <tr><td class="name"><a href="https://service-manual.ons.gov.uk/design-system/components/warning-panels">Warning</a> / <a href="https://service-manual.ons.gov.uk/design-system/components/announcement-banner">Announcement banner</a></td><td>Risk/context panels + service-wide notices.<span class="why">Flag blocked cases / missing data; staff notices.</span></td></tr>
-            <tr><td class="name"><a href="https://service-manual.ons.gov.uk/design-system/patterns/hub-and-spoke">Hub and spoke</a></td><td>Hub lists sections tagged done/partial/not-started, any order.<span class="why">ONS equivalent of a task list for section-by-section work.</span></td></tr>
-          </tbody>
-        </table>
+        <h3 class="sys"><a href="https://service-manual.ons.gov.uk/design-system/">ONS</a> <span class="badge badge--some">Moderate</span></h3>
+        <p class="sys-blurb">Survey-focused, but most caseworking components are here.</p>
+        <ul class="patterns">
+          <li><a href="https://service-manual.ons.gov.uk/design-system/components/status">Status tag</a> <span class="n">&mdash; five states, plus a small size for dense tables.</span></li>
+          <li><a href="https://service-manual.ons.gov.uk/design-system/components/timeline">Timeline</a> <span class="n">&mdash; audit trail and "what happens next" stages.</span></li>
+          <li><a href="https://service-manual.ons.gov.uk/design-system/components/section-navigation">Section navigation</a> <span class="n">&mdash; switch list views (completed, to-do, archived) and sub-nav.</span></li>
+          <li><a href="https://service-manual.ons.gov.uk/design-system/components/table">Table</a> / <a href="https://service-manual.ons.gov.uk/design-system/components/pagination">Pagination</a> / <a href="https://service-manual.ons.gov.uk/design-system/components/description-list">Description list</a> <span class="n">&mdash; lists, paging and overview details.</span></li>
+          <li><a href="https://service-manual.ons.gov.uk/design-system/components/warning-panels">Warning</a> / <a href="https://service-manual.ons.gov.uk/design-system/components/announcement-banner">Announcement banner</a> <span class="n">&mdash; flag blocked cases and post staff notices.</span></li>
+          <li><a href="https://service-manual.ons.gov.uk/design-system/patterns/hub-and-spoke">Hub and spoke</a> <span class="n">&mdash; section-by-section work, any order &mdash; ONS's task list.</span></li>
+        </ul>
+        <p class="backtotop"><a href="#reference">&uarr; Back to contents</a></p>
       </section>
 
       <!-- NHS -->
       <section class="card" id="nhs">
-        <h2>NHS <span class="src">service-manual.nhs.uk/design-system &middot; <span class="badge badge--some">Moderate</span></span></h2>
-        <p>Public-and-staff oriented; strongest of all for an explicit, status-rich task list and tag vocabulary.</p>
-        <table>
-          <tbody>
-            <tr><td class="name"><a href="https://service-manual.nhs.uk/design-system/components/task-list">Task list</a> / <a href="https://service-manual.nhs.uk/design-system/patterns/complete-multiple-tasks">Complete multiple tasks</a></td><td>Colour-coded status incl. "Cannot start yet" dependency blocking, out-of-order completion.<span class="why">Multi-step casework where staff pause and resume.</span></td></tr>
-            <tr><td class="name"><a href="https://service-manual.nhs.uk/design-system/components/tag">Tag</a></td><td>10-colour palette: In progress / Completed / New / Pending / Received / Sent / Rejected / Declined / Delayed / Inactive.<span class="why">The most caseworking-ready status vocabulary across all systems.</span></td></tr>
-            <tr><td class="name"><a href="https://service-manual.nhs.uk/design-system/components/summary-list">Summary list</a> / <a href="https://service-manual.nhs.uk/design-system/components/table">Table</a> / <a href="https://service-manual.nhs.uk/design-system/components/pagination">Pagination</a></td><td>Record details + list/register views + paging.<span class="why">Case overview &amp; worklists.</span></td></tr>
-            <tr><td class="name"><a href="https://service-manual.nhs.uk/design-system/components/warning-callout">Warning callout</a> / <a href="https://service-manual.nhs.uk/design-system/components/notification-banners">Notification banners</a> / <a href="https://service-manual.nhs.uk/design-system/components/action-link">Action link</a></td><td>Risk callout / action confirmation / primary CTA.<span class="why">Flag cases, confirm actions, surface the next action.</span></td></tr>
-            <tr><td class="name"><a href="https://service-manual.nhs.uk/design-system/patterns/hub-page">Hub page</a> / <a href="https://service-manual.nhs.uk/design-system/patterns/mini-hub">Mini-hub</a></td><td>Landing pages grouping related tasks/sub-pages.<span class="why">Case home / internal-tool dashboard entry.</span></td></tr>
-          </tbody>
-        </table>
+        <h3 class="sys"><a href="https://service-manual.nhs.uk/design-system">NHS</a> <span class="badge badge--some">Moderate</span></h3>
+        <p class="sys-blurb">The strongest source for task lists and status tags in a caseworking context.</p>
+        <ul class="patterns">
+          <li><a href="https://service-manual.nhs.uk/design-system/components/task-list">Task list</a> / <a href="https://service-manual.nhs.uk/design-system/patterns/complete-multiple-tasks">Complete multiple tasks</a> <span class="n">&mdash; out-of-order with a "Cannot start yet" dependency status.</span></li>
+          <li><a href="https://service-manual.nhs.uk/design-system/components/tag">Tag</a> <span class="n">&mdash; 10 states, including Received, Sent, Declined and Delayed.</span></li>
+          <li><a href="https://service-manual.nhs.uk/design-system/components/summary-list">Summary list</a> / <a href="https://service-manual.nhs.uk/design-system/components/table">Table</a> / <a href="https://service-manual.nhs.uk/design-system/components/pagination">Pagination</a> <span class="n">&mdash; case overview and worklists.</span></li>
+          <li><a href="https://service-manual.nhs.uk/design-system/components/warning-callout">Warning callout</a> / <a href="https://service-manual.nhs.uk/design-system/components/notification-banners">Notification banners</a> / <a href="https://service-manual.nhs.uk/design-system/components/action-link">Action link</a> <span class="n">&mdash; flag, confirm and surface the next action.</span></li>
+          <li><a href="https://service-manual.nhs.uk/design-system/patterns/hub-page">Hub page</a> / <a href="https://service-manual.nhs.uk/design-system/patterns/mini-hub">Mini-hub</a> <span class="n">&mdash; landing pages grouping related tasks.</span></li>
+        </ul>
+        <p class="backtotop"><a href="#reference">&uarr; Back to contents</a></p>
       </section>
 
       <!-- NICE -->
       <section class="card" id="nice">
-        <h2>NICE <span class="src">design-system.nice.org.uk &middot; <span class="badge badge--some">Moderate</span></span></h2>
-        <p>Several components explicitly staff-facing; strong on filtering and side navigation. (Component URLs have no trailing slash.)</p>
-        <table>
-          <tbody>
-            <tr><td class="name"><a href="https://design-system.nice.org.uk/components/filters">Filters</a></td><td>Grouped filter inputs + applied-filters summary with individual removal + "Apply".<span class="why">Complete filtering solution for long case lists in one component.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.nice.org.uk/components/stacked-nav">Stacked Nav</a> / <a href="https://design-system.nice.org.uk/components/in-page-nav">In-page Nav</a></td><td>Vertical sidebar (indented 2nd tier) / anchored intra-page nav.<span class="why">Side nav within a case; jump between sections of a long record.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.nice.org.uk/components/action-banner">Action banner</a></td><td>Highlights a CTA with short heading + minimal text.<span class="why">Prompt the next caseworking action prominently.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.nice.org.uk/components/tag">Tag</a> / <a href="https://design-system.nice.org.uk/components/table">Table</a> / <a href="https://design-system.nice.org.uk/components/pagination">Pagination</a> / <a href="https://design-system.nice.org.uk/components/page-header">Page header</a></td><td>Status, list display, paging, record header.<span class="why">Case-list and case-record building blocks.</span></td></tr>
-          </tbody>
-        </table>
+        <h3 class="sys"><a href="https://design-system.nice.org.uk">NICE</a> <span class="badge badge--some">Moderate</span></h3>
+        <p class="sys-blurb">Strong on filtering and side navigation. (Component URLs have no trailing slash.)</p>
+        <ul class="patterns">
+          <li><a href="https://design-system.nice.org.uk/components/filters">Filters</a> <span class="n">&mdash; filter panel plus a live applied-filters summary.</span></li>
+          <li><a href="https://design-system.nice.org.uk/components/stacked-nav">Stacked nav</a> / <a href="https://design-system.nice.org.uk/components/in-page-nav">In-page nav</a> <span class="n">&mdash; side nav within a case; jump between sections of a long record.</span></li>
+          <li><a href="https://design-system.nice.org.uk/components/action-banner">Action banner</a> <span class="n">&mdash; prompt the next caseworking action.</span></li>
+          <li><a href="https://design-system.nice.org.uk/components/tag">Tag</a> / <a href="https://design-system.nice.org.uk/components/table">Table</a> / <a href="https://design-system.nice.org.uk/components/pagination">Pagination</a> / <a href="https://design-system.nice.org.uk/components/page-header">Page header</a> <span class="n">&mdash; case-list and case-record building blocks.</span></li>
+        </ul>
+        <p class="backtotop"><a href="#reference">&uarr; Back to contents</a></p>
       </section>
 
       <!-- ARCHIVES -->
       <section class="card" id="archives">
-        <h2>National Archives <span class="src">design-system.nationalarchives.gov.uk &middot; <span class="badge badge--some">Moderate</span></span></h2>
-        <p>Record-search heavy; rich building blocks for search-driven internal lists rather than high-level case patterns.</p>
-        <table>
-          <tbody>
-            <tr><td class="name"><a href="https://design-system.nationalarchives.gov.uk/components/compound-filters/">Compound filters</a></td><td>Selected filters as removable chips; adjust without restarting.<span class="why">Clear visibility/control of active filters on long lists.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.nationalarchives.gov.uk/components/quick-filters/">Quick filters</a></td><td>Link-based one-click category filtering.<span class="why">Fast status/category triage at the top of a worklist.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.nationalarchives.gov.uk/components/date-search/">Date search</a> / <a href="https://design-system.nationalarchives.gov.uk/components/search-field/">Search field</a></td><td>Date-range + free-text search.<span class="why">Date-driven casework + primary lookup.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.nationalarchives.gov.uk/components/secondary-navigation/">Secondary navigation</a> / <a href="https://design-system.nationalarchives.gov.uk/components/sidebar/">Sidebar</a></td><td>Horizontal sub-nav (scrolls when long) + side nav.<span class="why">Switch between case sections; persistent left rail.</span></td></tr>
-            <tr><td class="name"><a href="https://design-system.nationalarchives.gov.uk/components/files-list/">Files list</a> / <a href="https://design-system.nationalarchives.gov.uk/components/pagination/">Pagination</a> / <a href="https://design-system.nationalarchives.gov.uk/components/index-grid/">Index grid</a></td><td>Document lists, paging, hub of links.<span class="why">Case attachments, large result sets, tool landing pages.</span></td></tr>
-          </tbody>
-        </table>
+        <h3 class="sys"><a href="https://design-system.nationalarchives.gov.uk/">National Archives</a> <span class="badge badge--some">Moderate</span></h3>
+        <p class="sys-blurb">Search-focused, with strong filtering and list components, but fewer high-level case patterns.</p>
+        <ul class="patterns">
+          <li><a href="https://design-system.nationalarchives.gov.uk/components/compound-filters/">Compound filters</a> <span class="n">&mdash; selected filters as removable chips.</span></li>
+          <li><a href="https://design-system.nationalarchives.gov.uk/components/quick-filters/">Quick filters</a> <span class="n">&mdash; one-click category filtering for fast triage.</span></li>
+          <li><a href="https://design-system.nationalarchives.gov.uk/components/date-search/">Date search</a> / <a href="https://design-system.nationalarchives.gov.uk/components/search-field/">Search field</a> <span class="n">&mdash; date-range and free-text search.</span></li>
+          <li><a href="https://design-system.nationalarchives.gov.uk/components/secondary-navigation/">Secondary navigation</a> / <a href="https://design-system.nationalarchives.gov.uk/components/sidebar/">Sidebar</a> <span class="n">&mdash; switch case sections; persistent left rail.</span></li>
+          <li><a href="https://design-system.nationalarchives.gov.uk/components/files-list/">Files list</a> / <a href="https://design-system.nationalarchives.gov.uk/components/pagination/">Pagination</a> / <a href="https://design-system.nationalarchives.gov.uk/components/index-grid/">Index grid</a> <span class="n">&mdash; case attachments, paging and landing pages.</span></li>
+        </ul>
+        <p class="backtotop"><a href="#reference">&uarr; Back to contents</a></p>
       </section>
 
       <!-- DFE -->
       <section class="card" id="dfe">
-        <h2>Department for Education <span class="src">design.education.gov.uk/design-system &middot; <span class="badge badge--some">Moderate</span></span></h2>
-        <p>Extends GOV.UK with a small set of additions (mid-migration to a consolidated DDT manual, so in flux).</p>
-        <table>
-          <tbody>
-            <tr><td class="name"><a href="https://design.education.gov.uk/design-system/components/filter">Filter</a></td><td>Categorised left-hand filters (adapted from MoJ Frontend).<span class="why">Built for internal tools managing complex datasets.</span></td></tr>
-            <tr><td class="name"><a href="https://design.education.gov.uk/design-system/components/card">Card</a> / <a href="https://design.education.gov.uk/design-system/components/header">Header</a></td><td>Grouped info blocks / DfE header with My account + Sign out.<span class="why">Dashboard sections + authenticated staff-facing chrome.</span></td></tr>
-            <tr><td class="name"><a href="https://design.education.gov.uk/design-system/patterns/select-a-school">Select a school</a></td><td>Autocomplete over ~50,000 schools by name/reference with disambiguation.<span class="why">Reference model for any caseworking entity/org lookup.</span></td></tr>
-            <tr><td class="name"><a href="https://design.education.gov.uk/design-system/patterns/get-to-an-answer">Get to an answer</a></td><td>Branching questions route to an outcome.<span class="why">Eligibility/triage decision flows for caseworkers.</span></td></tr>
-          </tbody>
-        </table>
+        <h3 class="sys"><a href="https://design.education.gov.uk/design-system">Department for Education</a> <span class="badge badge--some">Moderate</span></h3>
+        <p class="sys-blurb">Builds on GOV.UK with a small set of additions.</p>
+        <ul class="patterns">
+          <li><a href="https://design.education.gov.uk/design-system/components/filter">Filter</a> <span class="n">&mdash; the MoJ filter, used in list-heavy internal services.</span></li>
+          <li><a href="https://design.education.gov.uk/design-system/components/card">Card</a> / <a href="https://design.education.gov.uk/design-system/components/header">Header</a> <span class="n">&mdash; grouped info, plus a header with My account and Sign out.</span></li>
+          <li><a href="https://design.education.gov.uk/design-system/patterns/select-a-school">Select a school</a> <span class="n">&mdash; entity lookup by name or reference, with disambiguation.</span></li>
+          <li><a href="https://design.education.gov.uk/design-system/patterns/get-to-an-answer">Get to an answer</a> <span class="n">&mdash; branching questions for eligibility or triage.</span></li>
+        </ul>
+        <p class="backtotop"><a href="#reference">&uarr; Back to contents</a></p>
       </section>
 
       <!-- MOD + HMLR -->
       <section class="card" id="mod">
-        <h2>MOD.UK &amp; HM Land Registry <span class="src"><span class="badge badge--sparse">Sparse</span></span></h2>
-        <h3 id="hmlr" style="margin-top:8px;">MOD.UK <span class="src">design-system.service.mod.gov.uk</span></h3>
-        <p>
-          The newest and sparsest &mdash; a GOV.UK-Frontend-based foundation with MOD branding, 33 general components,
-          <strong>no patterns section and no caseworking-specific components</strong>. Usable building blocks only:
-          <a href="https://design-system.service.mod.gov.uk/components/tag/">Tag</a>,
-          <a href="https://design-system.service.mod.gov.uk/components/table/">Table</a>,
-          <a href="https://design-system.service.mod.gov.uk/components/summary-list/">Summary list</a>,
-          <a href="https://design-system.service.mod.gov.uk/components/tabs/">Tabs</a>,
-          <a href="https://design-system.service.mod.gov.uk/components/pagination/">Pagination</a>.
-          For internal-tool patterns it provides no guidance &mdash; source those from MoJ / Hackney / GOV.UK and rebrand.
-        </p>
-        <h3>HM Land Registry <span class="src">hmlr-design-system.herokuapp.com</span></h3>
-        <p>
-          Reachable but very sparse &mdash; only Header, Footer and one pattern published. HMLR defers to GOV.UK first.
-          The one notable find:
-          <a href="https://hmlr-design-system.herokuapp.com/patterns/search-by-title-number/">Search by title number</a>
-          &mdash; a single reference-number input whose validation deliberately does <em>not</em> confirm whether a number is real
-          ("we do not recognise that title number"). A strong, security-conscious model for reference-number lookups.
-          HMLR's real caseworking system ("Application Processing", a task-list-style UI) is documented in
+        <h3 class="sys"><a href="https://design-system.service.mod.gov.uk">MOD.UK</a> <span class="badge badge--sparse">Sparse</span></h3>
+        <p class="sys-blurb">GOV.UK Frontend rebranded &mdash; 33 general components, no patterns section, nothing caseworking-specific.</p>
+        <ul class="patterns">
+          <li>Usable building blocks only:
+            <a href="https://design-system.service.mod.gov.uk/components/tag/">Tag</a>,
+            <a href="https://design-system.service.mod.gov.uk/components/table/">Table</a>,
+            <a href="https://design-system.service.mod.gov.uk/components/summary-list/">Summary list</a>,
+            <a href="https://design-system.service.mod.gov.uk/components/tabs/">Tabs</a>,
+            <a href="https://design-system.service.mod.gov.uk/components/pagination/">Pagination</a>.
+            <span class="n">For internal-tool patterns, source from MoJ, Hackney or GOV.UK and rebrand.</span></li>
+        </ul>
+
+        <h3 class="sys" id="hmlr" style="margin-top:24px;"><a href="https://hmlr-design-system.herokuapp.com">HM Land Registry</a> <span class="badge badge--sparse">Sparse</span></h3>
+        <p class="sys-blurb">Reachable but very sparse &mdash; only a header, footer and one pattern. HMLR defers to GOV.UK first.</p>
+        <ul class="patterns">
+          <li><a href="https://hmlr-design-system.herokuapp.com/patterns/search-by-title-number/">Search by title number</a> <span class="n">&mdash; reference-number lookup whose validation won't confirm if a number is real ("we do not recognise that title number") &mdash; a privacy-conscious model.</span></li>
+        </ul>
+        <p class="sys-blurb" style="margin-top:10px;">
+          HMLR's real caseworking system ("Application Processing") is a task-list-style UI described in
           <a href="https://hmlandregistry.blog.gov.uk/2022/11/25/working-in-user-centred-design-at-hm-land-registry/">blogs</a> and
           <a href="https://www.scottlogic.com/our-work/hm-land-registry-delivering-modern-land-register">case studies</a>, not as reusable public patterns.
         </p>
+        <p class="backtotop"><a href="#reference">&uarr; Back to contents</a></p>
       </section>
 
       <footer>
         <p>
-          Working artifact for the Regulator Responsibility Prototype &mdash; research compiled 2026-06-02 from the design systems listed on
-          <a href="https://x-govuk.org/">x-govuk.org</a>. Pattern descriptions paraphrase each system's own documentation; follow the links for canonical guidance.
-          See <a href="/artifacts">all artifacts</a>.
+          Working artifact for the Regulator Responsibility Prototype &mdash; compiled 2026-06-02 from the design systems listed on
+          <a href="https://x-govuk.org/">x-govuk.org</a>, all links verified live that day. Descriptions paraphrase each system's own
+          documentation; follow the links for the canonical guidance. See <a href="/artifacts">all artifacts</a>.
         </p>
       </footer>
     </main>
