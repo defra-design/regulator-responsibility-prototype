@@ -115,6 +115,8 @@
         <span>2026-06-02</span>
         <span>&middot;</span>
         <span>Internal-tool patterns mined from the design systems listed on <a href="https://x-govuk.org/" style="color:#fff">x-govuk.org</a></span>
+        <span>&middot;</span>
+        <span>All links verified live 2026-06-02</span>
       </div>
     </div>
   </header>
@@ -150,6 +152,102 @@
             <strong>HMRC</strong> (internal framing &amp; security: internal header, caseworker guidance banner, session timeout, reference-number patterns, entity matching) and
             <strong>DWP</strong> (internal chrome + the "quick reference" case-context bar).
             GOV.UK, ONS and NHS supply the foundations (task list, summary list, tags, tabs). MOD.UK and the public HMLR system add nothing caseworking-specific.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================== VERIFIED CASEWORK-SPECIFIC ===================== -->
+      <section class="card" id="verified">
+        <h2>Verified casework-specific pages (with on-page evidence)</h2>
+        <p>
+          Every link below was opened and checked on 2026-06-02. These are the pages whose <strong>own documentation</strong>
+          explicitly frames them for casework, case management, or staff-facing internal use &mdash; quoted verbatim so you can
+          confirm it on the page. (Many other components in this report are casework-<em>suitable</em> but documented neutrally;
+          those are in the per-system inventories further down.)
+        </p>
+        <table>
+          <thead>
+            <tr><th>Pattern &amp; link</th><th>System</th><th>What the page itself says (verbatim)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name"><a href="https://design.homeoffice.gov.uk/design-system/components?name=Status%20message">Status message</a></td>
+              <td>Home Office</td>
+              <td>&ldquo;They are like alerts but are <strong>primarily used for internal services</strong> and can include actions for users to take.&rdquo; Case-handover example on the page: &ldquo;Read only &middot; Liam Davies is working on these results &middot; Last active: 5 minutes ago&rdquo; with a <strong>Take over</strong> action.</td>
+            </tr>
+            <tr>
+              <td class="name"><a href="https://design-system.dwp.gov.uk/components/timeline">Timeline</a></td>
+              <td>DWP</td>
+              <td>&ldquo;A record of past events <strong>for case management systems</strong>&hellip; a history of actions taken on a particular case.&rdquo; &ldquo;Only been researched on agent-facing services.&rdquo;</td>
+            </tr>
+            <tr>
+              <td class="name"><a href="https://design-system.dwp.gov.uk/components/quick-reference">Quick reference</a></td>
+              <td>DWP</td>
+              <td>&ldquo;Quick reference allows <strong>agents to check they are looking at the right case</strong> when working on a task&rdquo; &mdash; a static place for reference info that stays visible across screens.</td>
+            </tr>
+            <tr>
+              <td class="name"><a href="https://design-system.hackney.gov.uk/components/timeline">Timeline</a></td>
+              <td>Hackney</td>
+              <td>&ldquo;Use a timeline to show how something has changed over time, like <strong>a resident&rsquo;s case history</strong>.&rdquo; &ldquo;This component is <strong>intended for staff-facing use only</strong>.&rdquo;</td>
+            </tr>
+            <tr>
+              <td class="name"><a href="https://design-system.hackney.gov.uk/components/tag">Status tag</a></td>
+              <td>Hackney</td>
+              <td>&ldquo;Use a status tag <strong>in staff-facing tools to show the progress of a case through a workflow</strong>.&rdquo; Variants: New, Approved, In review, Overdue, Archived.</td>
+            </tr>
+            <tr>
+              <td class="name"><a href="https://design-system.hackney.gov.uk/components/conversation">Conversation</a></td>
+              <td>Hackney</td>
+              <td>&ldquo;Show messages between two or more people&hellip; a good fit for tools with a chat feature.&rdquo; &ldquo;<strong>Intended for staff-facing use only</strong>.&rdquo;</td>
+            </tr>
+            <tr>
+              <td class="name"><a href="https://design-system.hackney.gov.uk/components/stat">Stat</a></td>
+              <td>Hackney</td>
+              <td>&ldquo;Show key performance indicators or important impact numbers for a service.&rdquo; &ldquo;<strong>Intended for staff-facing use only</strong>.&rdquo;</td>
+            </tr>
+            <tr>
+              <td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/caseworker-guidance-banner">Caseworker guidance banner</a></td>
+              <td>HMRC</td>
+              <td>Named for the role: a banner reserved for critical <strong>caseworker</strong> instructions (e.g. &ldquo;enter internal data, not user-provided&rdquo;).</td>
+            </tr>
+            <tr>
+              <td class="name"><a href="https://design.tax.service.gov.uk/hmrc-design-patterns/internal-header">Internal header</a></td>
+              <td>HMRC</td>
+              <td>A distinct header that visually marks a service as <strong>internal / staff-only</strong> versus public GOV.UK services.</td>
+            </tr>
+            <tr>
+              <td class="name"><a href="https://design.homeoffice.gov.uk/design-system/components?name=Timeline">Timeline</a></td>
+              <td>Home Office</td>
+              <td>&ldquo;Time-ordered activity showing the history of a person or object&rdquo; with a <strong>&ldquo;by&rdquo; (actor) field</strong> (&ldquo;by Douglas Pollock&rdquo;) &mdash; who did what, for an audit trail.</td>
+            </tr>
+            <tr>
+              <td class="name"><a href="https://service-manual.ons.gov.uk/design-system/components/section-navigation">Section navigation</a></td>
+              <td>ONS</td>
+              <td>&ldquo;Moving between different <strong>views on a survey list (such as: completed, to do and archived)</strong>&rdquo; &mdash; the worklist tab pattern.</td>
+            </tr>
+            <tr>
+              <td class="name"><a href="https://service-manual.nhs.uk/design-system/components/task-list">Task list</a></td>
+              <td>NHS</td>
+              <td>&ldquo;Let users complete tasks in <strong>whatever order they like</strong>&rdquo;, with a <strong>&ldquo;Cannot start yet&rdquo;</strong> dependency status for blocked steps.</td>
+            </tr>
+            <tr>
+              <td class="name"><a href="https://design.education.gov.uk/design-system/components/filter">Filter</a></td>
+              <td>DfE</td>
+              <td>DfE&rsquo;s adoption of the MoJ filter for list-heavy internal services (Manage free school projects, Manage school improvement, etc.): &ldquo;place filters on the left&hellip; results take up the middle and right.&rdquo;</td>
+            </tr>
+            <tr>
+              <td class="name"><a href="https://design.education.gov.uk/design-system/patterns/select-a-school">Select a school</a></td>
+              <td>DfE</td>
+              <td>&ldquo;Search for a school using its <strong>name or a reference number</strong>, and then select&hellip;&rdquo; with disambiguation &mdash; the entity-lookup model for an org/producer picker.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout callout--good">
+          <span class="label">How to read the per-system tables below</span>
+          <p>
+            MoJ and HMRC document their components <em>neutrally</em> &mdash; the pages don&rsquo;t print the word &ldquo;caseworking&rdquo;,
+            but the components (identity bar, sortable table, multi-select/batch, button menu, timeline, entity-matching) are built for it.
+            <strong>Hackney, DWP and Home Office</strong> are the systems that state the casework/staff-facing intent on the page itself (quoted above).
           </p>
         </div>
       </section>
@@ -304,7 +402,7 @@
         <div class="callout callout--warn">
           <span class="label">Verification notes</span>
           <p>
-            Hackney's homepage currently returns a Docusaurus error but <code>/components/&lt;name&gt;</code> pages resolve. NICE component URLs omit a trailing slash; Archives/HMLR use one. Home Office component pages use a <code>?name=</code> query form. DfE is mid-migration to a consolidated DDT manual, so its inventory may shift. HMLR's real caseworking system ("Application Processing") is documented in blogs, not as reusable public patterns.
+            All links in this report were opened and confirmed live on 2026-06-02. Watch the URL shapes: Hackney's <code>/components</code> index 404s but every individual <code>/components/&lt;name&gt;</code> deep link resolves &mdash; navigate straight to the deep link, not via a menu. Home Office component pages use a <code>?name=</code> query form (e.g. <code>?name=Timeline</code>), not a path. NICE component URLs omit a trailing slash; Archives/HMLR use one. DfE is mid-migration to a consolidated DDT manual, so its inventory may shift. HMLR's real caseworking system ("Application Processing") is documented in blogs, not as reusable public patterns.
           </p>
         </div>
       </section>
