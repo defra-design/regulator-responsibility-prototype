@@ -1264,8 +1264,8 @@ function registerM3AllocationRoutes (router) {
         journeyBase: '/' + version + '/certificates-of-compliance/allocation/caseworker',
         version: version,
         errors: {
-          summary: [{ text: 'Select a reason for cancelling', href: '#cancel-reason' }],
-          cancelReason: { text: 'Select a reason for cancelling' }
+          summary: [{ text: 'Select why you are cancelling this certificate', href: '#cancel-reason' }],
+          cancelReason: { text: 'Select why you are cancelling this certificate' }
         }
       })
     }
