@@ -701,7 +701,9 @@ function findDocByFilename (filename) {
  */
 router.get('/docs', function (req, res) {
   try {
-    res.render('docs-index', { topics: buildDocsTree() });
+    const topics = buildDocsTree();
+    const active = topics.find(function (t) { return t.slug === req.query.topic; }) || topics[0];
+    res.render('docs-index', { topics: topics, activeTopic: active ? active.slug : null });
   } catch (err) {
     console.error('Error loading documentation index:', err);
     res.status(500).render('error', { error: 'Error loading documentation', message: err.message });

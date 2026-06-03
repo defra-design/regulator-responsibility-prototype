@@ -13,11 +13,22 @@
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Documentation</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Documentation</h1>
+
+      <nav class="moj-sub-navigation govuk-!-margin-bottom-6" aria-label="Documentation topics">
+        <ul class="moj-sub-navigation__list">
+          {% for topic in topics %}
+            <li class="moj-sub-navigation__item">
+              <a class="moj-sub-navigation__link"
+                {% if topic.slug == activeTopic %}aria-current="page"{% endif %}
+                href="?topic={{ topic.slug }}">{{ topic.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
 
       {% for topic in topics %}
-        <h2 class="govuk-heading-l govuk-!-margin-top-8">{{ topic.title }}</h2>
-
+        {% if topic.slug == activeTopic %}
         {% for type in topic.types %}
           {% set rows = [] %}
           {% for doc in type.docs %}
@@ -35,6 +46,7 @@
             rows: rows
           }) }}
         {% endfor %}
+        {% endif %}
       {% endfor %}
 
       {{ govukButton({
