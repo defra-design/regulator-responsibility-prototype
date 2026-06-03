@@ -2,7 +2,6 @@
    EA Caseworker — certificate details
    Design baseline: main/certificate-details.njk
    Allocation-specific extras:
-     - Assignment summary list at top + Assign-to-me / Unassign button
      - Case notes section before the action buttons
    Action buttons (Accept / Cancel) only render when isMine.
    ============================================================ #}
@@ -79,40 +78,6 @@
       {# Page heading with caption #}
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ cert.complianceYear }} {{ docTypeLower }} of compliance</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
-
-      {# Allocation summary — caseworker view.
-         Mirrors the team-lead pattern: value shows the assignee name
-         (or plain "Unallocated"), action link sits on the right. #}
-      {% set assignedDisplay = cert.allocatedToName or "Unallocated" %}
-      {% set assignActionItems = [] %}
-      {% if isUnallocated %}
-        {% set assignActionItems = (assignActionItems.push({
-          href: "/" + version + "/certificates-of-compliance/allocation/caseworker/assign-self?orgId=" + cert.orgId,
-          text: "Assign to me",
-          visuallyHiddenText: "case for " + cert.orgName
-        }), assignActionItems) %}
-      {% elif isMine %}
-        {% set assignActionItems = (assignActionItems.push({
-          href: "/" + version + "/certificates-of-compliance/allocation/caseworker/unassign-self?orgId=" + cert.orgId,
-          text: "Unassign",
-          visuallyHiddenText: "case for " + cert.orgName
-        }), assignActionItems) %}
-      {% endif %}
-
-      <div class="govuk-grid-row">
-        <div class="govuk-grid-column-two-thirds">
-          {{ govukSummaryList({
-            classes: "govuk-!-margin-bottom-8",
-            rows: [
-              {
-                key: { text: "Assigned to" },
-                value: { text: assignedDisplay },
-                actions: { items: assignActionItems }
-              }
-            ]
-          }) }}
-        </div>
-      </div>
 
       {# Page-level data freshness disclaimer (mirrors main). #}
       {% if not isMonitoring %}
