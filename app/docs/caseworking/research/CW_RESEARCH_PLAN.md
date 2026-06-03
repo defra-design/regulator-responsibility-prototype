@@ -1,6 +1,6 @@
 # Research questions
 
-This document extracts every research question from the [caseworking tool roadmap](ROADMAP), adds missing activities identified in review, and organises them into a structured plan that a user research lead can use to plan their work.
+This document extracts every research question from the [caseworking tool roadmap](/docs/caseworking/overview/CW_ROADMAP), adds missing activities identified in review, and organises them into a structured plan that a user research lead can use to plan their work.
 
 Research runs alongside delivery, not after it. Each milestone has questions that must be answered before, during, or immediately after that milestone's features are built. Some questions are critical blockers — without an answer, the team risks building the wrong thing. Others improve design quality but do not block progress. The priority column makes this distinction explicit.
 

@@ -6,7 +6,7 @@ End-to-end service design view of the certificate of compliance (CoC) process, c
 
 This document covers two parallel tracks: **large direct producers** submitting certificates under [Regulation 41](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41), and **compliance scheme operators** submitting statements of compliance under [Regulation 56](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56).
 
-For full regulatory detail, see the [certificates of compliance reference](COC_OVERVIEW).
+For full regulatory detail, see the [certificates of compliance reference](/docs/certificates-of-compliance/overview/COC_OVERVIEW).
 
 ## Contents
 
@@ -244,7 +244,7 @@ Compliance year (Y):
 Note: PRN validity (whether individual notes are genuine and correctly issued) is not checked at the CoC stage. That is controlled upstream by the reprocessor and exporter accreditation regime ([Regulations 92–100](https://www.legislation.gov.uk/uksi/2024/1332/regulation/92/made)). The regulator's job here is a numerical comparison — do the PRNs acquired match the obligation per material?
 
 **References:**
-- 3.2: In the current service, task pickup is tracked via team spreadsheets — [Grey IT feature gaps](GREY_IT_FEATURE_GAPS) F1: Workflow and case management
+- 3.2: In the current service, task pickup is tracked via team spreadsheets — [Grey IT feature gaps](/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS) F1: Workflow and case management
 - 3.3: [Regulation 40(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A large producer may only demonstrate compliance with its recycling obligations through the acquisition of PRNs or PERNs or both."* Recycling targets per material — [Schedule 5](https://www.legislation.gov.uk/uksi/2024/1332/schedule/5/made)
 - 3.4: [Regulation 41(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must... be signed by an approved person of the producer to verify that statement."* / [Regulation 56(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made): *"The statement must... be signed by an approved person of the scheme operator to verify that statement."* In the current service, Companies House is checked manually via the website
 - 3.5: Review approach is "intelligence-led and risk-based" — [EA monitoring plan (2024)](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024)
@@ -349,7 +349,7 @@ Steps continue from stage 3's review numbering, as query resolution is a branch 
 
 ## What the regulator sees at each stage
 
-| Task | Data needed | Source ([data sets reference](DATA_SETS)) |
+| Task | Data needed | Source ([data sets reference](/docs/caseworking/reference/CW_DATA_SETS)) |
 |---|---|---|
 | 1.7 Monitor PRN acquisition | PRN/PERN progress per material, all orgs | PRN/PERN obligation progress (aggregate) |
 | 1.8 Proactive outreach | Contact details, case history | Organisation details, Case activity |
@@ -363,13 +363,13 @@ Steps continue from stage 3's review numbering, as query resolution is a branch 
 
 ## Known pain points in the current service
 
-These are pain points in the live RPD service, identified through research with regulators. For full detail, see the [Grey IT feature gaps](GREY_IT_FEATURE_GAPS) and [regulator teams research](REGULATOR_TEAMS).
+These are pain points in the live RPD service, identified through research with regulators. For full detail, see the [Grey IT feature gaps](/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS) and [regulator teams research](/docs/caseworking/reference/CW_REGULATOR_TEAMS).
 
 | Task | Pain point | Feature gap | Reported by |
 |---|---|---|---|
-| 3.3 Obligation calculation | RPD calculator insufficient — cannot break down by material correctly | [F12: Obligation calculation tool](GREY_IT_FEATURE_GAPS#12-obligation-calculation-tool) | [Civil sanctions](REGULATOR_TEAMS#civil-sanctions) |
-| 3.3 Locate packaging data | RPD deletes data after 6 months — H1 data may be gone | [F4: Historical data retention](GREY_IT_FEATURE_GAPS#4-historical-data-retention-and-comparison) | [Data and risk profiling](REGULATOR_TEAMS#data-and-risk-profiling) |
-| 3.4 PRN evidence vs packaging data | Re-submitted packaging data overwrites original — obligation figure may not match | [F5: Re-submission audit trail](GREY_IT_FEATURE_GAPS#5-re-submission-audit-trail) | — |
-| 3.3–3.6 Full review | No single view combining all data needed for review | [F3: Organisation overview page](GREY_IT_FEATURE_GAPS#3-organisation-overview-page) | [Compliance](REGULATOR_TEAMS#compliance), [Audit](REGULATOR_TEAMS#audit) |
-| 3.6 Check payments | Payment status in separate system | [F6: Payment and finance integration](GREY_IT_FEATURE_GAPS#6-payment-and-finance-integration) | [Schemes](REGULATOR_TEAMS#schemes-team) |
-| All steps | Working from stale data snapshots, not live system | [F8: Live data and single source of truth](GREY_IT_FEATURE_GAPS#8-live-data-and-single-source-of-truth) | [Compliance](REGULATOR_TEAMS#compliance), [Civil sanctions](REGULATOR_TEAMS#civil-sanctions), [IT](REGULATOR_TEAMS#it--cross-team-support) |
+| 3.3 Obligation calculation | RPD calculator insufficient — cannot break down by material correctly | [F12: Obligation calculation tool](/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#12-obligation-calculation-tool) | [Civil sanctions](/docs/caseworking/reference/CW_REGULATOR_TEAMS#civil-sanctions) |
+| 3.3 Locate packaging data | RPD deletes data after 6 months — H1 data may be gone | [F4: Historical data retention](/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#4-historical-data-retention-and-comparison) | [Data and risk profiling](/docs/caseworking/reference/CW_REGULATOR_TEAMS#data-and-risk-profiling) |
+| 3.4 PRN evidence vs packaging data | Re-submitted packaging data overwrites original — obligation figure may not match | [F5: Re-submission audit trail](/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#5-re-submission-audit-trail) | — |
+| 3.3–3.6 Full review | No single view combining all data needed for review | [F3: Organisation overview page](/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#3-organisation-overview-page) | [Compliance](/docs/caseworking/reference/CW_REGULATOR_TEAMS#compliance), [Audit](/docs/caseworking/reference/CW_REGULATOR_TEAMS#audit) |
+| 3.6 Check payments | Payment status in separate system | [F6: Payment and finance integration](/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#6-payment-and-finance-integration) | [Schemes](/docs/caseworking/reference/CW_REGULATOR_TEAMS#schemes-team) |
+| All steps | Working from stale data snapshots, not live system | [F8: Live data and single source of truth](/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#8-live-data-and-single-source-of-truth) | [Compliance](/docs/caseworking/reference/CW_REGULATOR_TEAMS#compliance), [Civil sanctions](/docs/caseworking/reference/CW_REGULATOR_TEAMS#civil-sanctions), [IT](/docs/caseworking/reference/CW_REGULATOR_TEAMS#it--cross-team-support) |

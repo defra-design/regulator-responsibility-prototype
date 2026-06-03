@@ -152,7 +152,7 @@ Regulators also **monitor throughout the year**, proactively contacting producer
 
 ## What data does the regulator need?
 
-Mapped to the data groups defined in [DATA_SETS.md](DATA_SETS):
+Mapped to the data groups defined in [DATA_SETS.md](/docs/caseworking/reference/CW_DATA_SETS):
 
 | Data group | Why it is needed for certificate review |
 |---|---|

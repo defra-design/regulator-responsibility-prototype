@@ -2,7 +2,7 @@
 
 What we're going to build and test in the prototype. This document translates research findings and requirements into actionable design direction — principles, scope decisions, and themed feature areas.
 
-Related documents: [Research findings](COC_RESEARCH_FINDINGS), [Requirements](COC_REQUIREMENTS), [Process map](COC_PROCESS_MAP), [Regulatory reference](COC_OVERVIEW).
+Related documents: [Research findings](/docs/certificates-of-compliance/research/COC_RESEARCH_FINDINGS), [Requirements](/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS), [Process map](/docs/certificates-of-compliance/reference/COC_PROCESS_MAP), [Regulatory reference](/docs/certificates-of-compliance/overview/COC_OVERVIEW).
 
 ---
 
@@ -19,7 +19,7 @@ Related documents: [Research findings](COC_RESEARCH_FINDINGS), [Requirements](CO
 
 ## Design principles
 
-Derived from the [research findings](COC_RESEARCH_FINDINGS). These should guide all CoC prototype design decisions.
+Derived from the [research findings](/docs/certificates-of-compliance/research/COC_RESEARCH_FINDINGS). These should guide all CoC prototype design decisions.
 
 1. **Obligation first, certificate second** — The review screen should lead with obligation data (per-material PRN/PERN status), not the certificate document. The certificate is a formality; the obligation is the substance.
 
@@ -41,7 +41,7 @@ Derived from the [research findings](COC_RESEARCH_FINDINGS). These should guide 
 
 ## Pain points to design around
 
-Problems in the current live service (RPD) that directly affect CoC review. Each pain point has a corresponding design response the prototype should demonstrate. From the process map's [pain points analysis](COC_PROCESS_MAP#known-pain-points-in-the-current-service).
+Problems in the current live service (RPD) that directly affect CoC review. Each pain point has a corresponding design response the prototype should demonstrate. From the process map's [pain points analysis](/docs/certificates-of-compliance/reference/COC_PROCESS_MAP#known-pain-points-in-the-current-service).
 
 | Current problem | Impact on CoC review | Prototype response |
 |---|---|---|
@@ -56,7 +56,7 @@ Problems in the current live service (RPD) that directly affect CoC review. Each
 
 ## Automation opportunities
 
-Ranked by confidence and risk, from the [research findings](COC_RESEARCH_FINDINGS).
+Ranked by confidence and risk, from the [research findings](/docs/certificates-of-compliance/research/COC_RESEARCH_FINDINGS).
 
 | Opportunity | Confidence | Risk | Prototype approach |
 |---|---|---|---|
@@ -75,7 +75,7 @@ Ranked by confidence and risk, from the [research findings](COC_RESEARCH_FINDING
 | Feature | Rationale |
 |---|---|
 | Portfolio dashboard (all organisations for a compliance year) | Primary entry point — principle 2. Needed for triage during the review spike |
-| Single organisation review page | Core caseworker task — principle 7. Must bring together all data from [requirements](COC_REQUIREMENTS#data-requirements--single-organisation-review) |
+| Single organisation review page | Core caseworker task — principle 7. Must bring together all data from [requirements](/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS#data-requirements--single-organisation-review) |
 | Accept action | Confirmed by both regulators. Simplest action to prototype |
 | Query action with material-specific detail | Most common non-accept outcome in practice. Needs tracking |
 | Cancel action with reason | Returns certificate to producer for resubmission (e.g., packaging data changed, time to purchase PRNs) |
