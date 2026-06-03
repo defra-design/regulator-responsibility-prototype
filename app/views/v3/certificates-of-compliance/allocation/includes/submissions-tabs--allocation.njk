@@ -272,15 +272,14 @@
   </ul>
 
   {% if mineTab %}
-    {# When mineActionable (team-lead), the "Assigned to me" panel mirrors the
-       other tabs: every row selectable, the shared Assign/Unassign buttons and
-       the select-all checkbox. Otherwise it falls back to the legacy
-       mineFormAction behaviour (currently unused). #}
+    {# When mineActionable (team-lead), the "Assigned to me" panel keeps every
+       row selectable + the select-all checkbox, but offers ONLY "Unassign
+       cases" — these cases are already the team lead's, so "Assign to
+       caseworker" and "Assign to me" don't apply. Otherwise it falls back to
+       the legacy mineFormAction behaviour (currently unused). #}
     {% set _mineSelectable = 'all' if mineActionable else ('mine' if mineFormAction else 'none') %}
-    {% set _mineButton = actionButtonText if mineActionable else ('Unassign cases' if mineFormAction else null) %}
-    {% set _mineFormAction = null if mineActionable else mineFormAction %}
-    {% set _mineSecondaryText = secondaryButtonText if mineActionable else null %}
-    {% set _mineSecondaryForm = secondaryButtonFormAction if mineActionable else null %}
+    {% set _mineButton = secondaryButtonText if mineActionable else ('Unassign cases' if mineFormAction else null) %}
+    {% set _mineFormAction = secondaryButtonFormAction if mineActionable else mineFormAction %}
     {{ renderTabPanel('mine', mineTab,
          'case{n_s} assigned to you' | replace("{n_s}", "s" if mineTab.count != 1 else ""),
          'Cases assigned to you',
@@ -289,8 +288,8 @@
          _mineSelectable, activeTab,
          _mineButton,
          _mineFormAction, true, 'status', actionButtonSecondary, producerType,
-         _mineSecondaryText, _mineSecondaryForm, showSelectAll,
-         tertiaryButtonText, tertiaryButtonFormAction) }}
+         null, null, showSelectAll,
+         null, null) }}
   {% endif %}
 
   {{ renderTabPanel('pending', pendingTab,
