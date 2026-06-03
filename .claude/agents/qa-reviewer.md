@@ -14,7 +14,7 @@ You will be given either:
 - A list of recently modified files
 - Both
 
-If no requirements file is specified, look for `docs/requirements/` or ask what was just built.
+If no requirements file is specified, look in `app/docs/{topic}/requirements/` or ask what was just built.
 
 ## Process
 

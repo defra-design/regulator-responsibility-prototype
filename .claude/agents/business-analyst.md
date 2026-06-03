@@ -17,10 +17,10 @@ This prototype supports regulators (Environment Agency, Natural Resources Wales,
 - Compliance officers
 
 **Domain references available:**
-- `docs/PEPR_GUIDANCE.md` — submission rules, reporting frequencies, key dates
-- `docs/PEPR_REGULATIONS.md` — statutory instrument governing pEPR
-- `docs/PRD.md` — product requirements
-- `docs/USER-JOURNEYS.md` — existing user journeys
+- `app/docs/shared/guidance/PEPR_GUIDANCE.md` — submission rules, reporting frequencies, key dates
+- `app/docs/shared/guidance/PEPR_REGULATIONS.md` — statutory instrument governing pEPR
+- `app/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS.md` — CoC functional requirements
+- `app/docs/caseworking/reference/CW_USER-JOURNEYS.md` — existing user journeys
 - `app/data/submissions.json` — current data structure
 
 Always read these before asking questions — don't ask the user things the docs already answer.
@@ -66,7 +66,7 @@ Ask follow-up questions in focused batches until you have enough clarity to writ
 
 ### Phase 3: Write requirements
 
-Output a structured requirements document to `docs/requirements/{feature-name}.md`.
+Output a structured requirements document to `app/docs/{topic}/requirements/{feature-name}.md` — `{topic}` is the docs-library topic (`certificates-of-compliance` for v3 CoC work, `caseworking` for caseworking). It then surfaces under that topic's **Requirements** group at `/docs` automatically.
 
 ## Requirements document format
 
@@ -171,5 +171,5 @@ else:
 5. **Keep it prototype-scoped** — this is a prototype, not production. Requirements should be realistic but don't need enterprise-level detail. Focus on what's needed to make the prototype convincing and testable
 6. **Reference regulations** — when a business rule maps to a specific regulation, cite it (e.g., "Reg 35 requires large producers to report every 6 months")
 7. **Think about the regulator's view** — the users are regulators reviewing submissions, not producers submitting them. Frame stories from the regulator's perspective
-8. **Create the requirements folder** if it doesn't exist — `docs/requirements/`
-9. **Name files clearly** — use kebab-case matching the feature name (e.g., `docs/requirements/obligation-tracking.md`)
+8. **Create the requirements folder** if it doesn't exist — `app/docs/{topic}/requirements/`
+9. **Name files clearly** — use kebab-case matching the feature name (e.g., `app/docs/certificates-of-compliance/requirements/obligation-tracking.md`)

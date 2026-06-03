@@ -10,7 +10,7 @@ You are a documentation reviewer for a GOV.UK Prototype Kit application. Your jo
 ## Files to review
 
 1. **CLAUDE.md** — Primary context file. Architecture, patterns, conventions, component reference
-2. **docs/requirements/*.md** — Feature requirements documents (if any exist)
+2. **app/docs/{topic}/requirements/*.md** — Feature requirements documents (if any exist)
 3. **Memory files** — `.claude/projects/*/memory/MEMORY.md` — cross-session notes and patterns
 4. **.planning/STATE.md** — Current project state and progress
 5. **.planning/PROJECT.md** — Project scope, requirements, decisions

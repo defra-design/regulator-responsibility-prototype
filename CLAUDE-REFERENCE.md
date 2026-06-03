@@ -6,30 +6,30 @@ This file contains detailed patterns, examples, and reference material extracted
 
 ## Domain references
 
-*Guidance and regulations (`app/docs/guidance/`):*
-- `app/docs/guidance/PEPR_GUIDANCE.md` — pEPR submission rules, reporting frequencies, key dates, and typical organisation lifecycle. Use when building timeline data, setting realistic submission periods, or creating prototype content.
-- `app/docs/guidance/PEPR_REGULATIONS.md` — Summary of The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024. The statutory instrument governing pEPR. Use when checking regulatory accuracy, understanding producer classes, compliance scheme rules, approved person requirements, enforcement powers, and how prototype features map to specific regulations.
-- `app/docs/guidance/PRN_OBLIGATIONS.md` — PRN/PERN obligations under EPR. Covers recycling targets by material (2025–2027), obligation calculation formulas, waste disposal fee rates, key dates/deadlines, compliance scheme responsibilities, and obligation status tracking. Use when building PRN dashboards, obligation tracking features, or compliance views.
-- `app/docs/guidance/epr-regs.md` — Full text of The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024 (SI 2024/1332). Use as the authoritative statutory reference when you need to check exact regulation wording.
-- `app/docs/guidance/gov-guidance.md` — Government guidance on EPR exported from GOV.UK. Covers producers, fees, recycling obligations, compliance schemes, reprocessors, exporters, materials facilities, and online marketplaces. Use for scheme operation details, policy intent, and how guidance applies in practice.
-- `app/docs/guidance/q-and-a.md` — EPR Q&A reference. Covers common questions about payments, direct debits, registration, and scheme operation. Use for edge cases, practical interpretations, and helpdesk-level answers.
-- `app/docs/guidance/roles/rpd_roles.md` — RPD roles and permissions matrix. Maps capabilities (inviting users, uploading/submitting data, approving/rejecting) to service roles (approved user, delegated user, admin, basic) and regulator roles (admin, basic). Use when building RBAC features or checking what actions each role can perform.
+*Guidance and regulations (`app/docs/shared/guidance/`):*
+- `app/docs/shared/guidance/PEPR_GUIDANCE.md` — pEPR submission rules, reporting frequencies, key dates, and typical organisation lifecycle. Use when building timeline data, setting realistic submission periods, or creating prototype content.
+- `app/docs/shared/guidance/PEPR_REGULATIONS.md` — Summary of The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024. The statutory instrument governing pEPR. Use when checking regulatory accuracy, understanding producer classes, compliance scheme rules, approved person requirements, enforcement powers, and how prototype features map to specific regulations.
+- `app/docs/shared/guidance/PRN_OBLIGATIONS.md` — PRN/PERN obligations under EPR. Covers recycling targets by material (2025–2027), obligation calculation formulas, waste disposal fee rates, key dates/deadlines, compliance scheme responsibilities, and obligation status tracking. Use when building PRN dashboards, obligation tracking features, or compliance views.
+- `app/docs/shared/guidance/epr-regs.md` — Full text of The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024 (SI 2024/1332). Use as the authoritative statutory reference when you need to check exact regulation wording.
+- `app/docs/shared/guidance/gov-guidance.md` — Government guidance on EPR exported from GOV.UK. Covers producers, fees, recycling obligations, compliance schemes, reprocessors, exporters, materials facilities, and online marketplaces. Use for scheme operation details, policy intent, and how guidance applies in practice.
+- `app/docs/shared/guidance/q-and-a.md` — EPR Q&A reference. Covers common questions about payments, direct debits, registration, and scheme operation. Use for edge cases, practical interpretations, and helpdesk-level answers.
+- `app/docs/shared/guidance/rpd_roles.md` — RPD roles and permissions matrix. Maps capabilities (inviting users, uploading/submitting data, approving/rejecting) to service roles (approved user, delegated user, admin, basic) and regulator roles (admin, basic). Use when building RBAC features or checking what actions each role can perform.
 
-*Certificates of compliance (`app/docs/COC_*`):*
-- `app/docs/COC_OVERVIEW.md` — Certificate of compliance (CoC) and statement of compliance reference. Covers the statutory basis (Regs 41 and 56), who needs one, what it certifies, recycling targets, the regulator review process, data needed, enforcement consequences, and open questions. Use when building CoC review workflows, obligation verification features, or annual compliance cycle views.
-- `app/docs/COC_REQUIREMENTS.md` — Functional requirements for the CoC feature. User stories, business rules, certificate actions, data requirements for review and portfolio views, system constraints, and scope. Use when building or checking CoC features.
-- `app/docs/coc_context/COC_RESEARCH_FINDINGS.md` — Research findings from DAERA and NRW regulators. Observed behaviours, mental models, cross-regulator differences, compliance scheme specifics, and enforcement context. Use to understand how regulators actually work with certificates today.
-- `app/docs/coc_context/atos_product_doc.md` — Confluence product document for Certificates and Statements of Compliance regulator workflow.
-- `app/docs/coc_context/atos_ur_doc.md` — User research document for CoC feature.
+*Certificates of compliance (`app/docs/certificates-of-compliance/`):*
+- `app/docs/certificates-of-compliance/overview/COC_OVERVIEW.md` — Certificate of compliance (CoC) and statement of compliance reference. Covers the statutory basis (Regs 41 and 56), who needs one, what it certifies, recycling targets, the regulator review process, data needed, enforcement consequences, and open questions. Use when building CoC review workflows, obligation verification features, or annual compliance cycle views.
+- `app/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS.md` — Functional requirements for the CoC feature. User stories, business rules, certificate actions, data requirements for review and portfolio views, system constraints, and scope. Use when building or checking CoC features.
+- `app/docs/certificates-of-compliance/research/COC_RESEARCH_FINDINGS.md` — Research findings from DAERA and NRW regulators. Observed behaviours, mental models, cross-regulator differences, compliance scheme specifics, and enforcement context. Use to understand how regulators actually work with certificates today.
+- `app/docs/certificates-of-compliance/research/atos_product_doc.md` — Confluence product document for Certificates and Statements of Compliance regulator workflow.
+- `app/docs/certificates-of-compliance/research/atos_ur_doc.md` — User research document for CoC feature.
 
 *Archived CoC context (not up to date — only use when explicitly requested):*
-- `app/docs/coc_context/Archive/COC_PROCESS_MAP.md` — Certificate of compliance user journeys and regulator workload stages.
-- `app/docs/coc_context/Archive/COC_PROTOTYPING_BRIEF.md` — Design direction for CoC prototyping. Design principles, pain points, scope decisions.
-- `app/docs/coc_context/Archive/COC_MINIMUM_REGULATORY_REQUIREMENTS.md` — Minimum regulatory requirements analysis for CoC.
+- `app/docs/certificates-of-compliance/reference/COC_PROCESS_MAP.md` — Certificate of compliance user journeys and regulator workload stages.
+- `app/docs/certificates-of-compliance/research/COC_PROTOTYPING_BRIEF.md` — Design direction for CoC prototyping. Design principles, pain points, scope decisions.
+- `app/docs/certificates-of-compliance/reference/COC_MINIMUM_REGULATORY_REQUIREMENTS.md` — Minimum regulatory requirements analysis for CoC.
 
 *Component reference:*
-- `app/docs/MOJ_FRONTEND.md` — MoJ Frontend v8 component reference. Lists all available components, when to use MoJ over GDS equivalents, overlapping component comparison, and setup requirements. Prefer MoJ components for internal staff-facing patterns (sortable tables, filters, sub-navigation, identity bars, timelines). Check this before building custom components.
-- `app/docs/DWP_FRONTEND.md` — DWP Frontend v3 component and pattern reference (<https://design-system.dwp.gov.uk/>). Covers the installed macros (internal-service header/footer, side/horizontal navigation, timeline, quick reference, key details bar, language toggle, UC section/action cards) plus DWP's published patterns, templates, guidance, and research write-ups. Use as a third source of approved patterns after GOV.UK and MoJ — particularly for internal services without GOV.UK branding. Pinned to v3.4.0 (v4.x requires the GOV.UK Frontend rebrand colour API).
+- `app/docs/shared/reference/MOJ_FRONTEND.md` — MoJ Frontend v8 component reference. Lists all available components, when to use MoJ over GDS equivalents, overlapping component comparison, and setup requirements. Prefer MoJ components for internal staff-facing patterns (sortable tables, filters, sub-navigation, identity bars, timelines). Check this before building custom components.
+- `app/docs/shared/reference/DWP_FRONTEND.md` — DWP Frontend v3 component and pattern reference (<https://design-system.dwp.gov.uk/>). Covers the installed macros (internal-service header/footer, side/horizontal navigation, timeline, quick reference, key details bar, language toggle, UC section/action cards) plus DWP's published patterns, templates, guidance, and research write-ups. Use as a third source of approved patterns after GOV.UK and MoJ — particularly for internal services without GOV.UK branding. Pinned to v3.4.0 (v4.x requires the GOV.UK Frontend rebrand colour API).
 
 ---
 
@@ -598,7 +598,7 @@ Applies to every POST that reads a checkbox array, not just `selected-orgs`.
 
 - Use `orgName` for organisation names, `name` for person names in `persons[]`.
 - Keep field names consistent across versions.
-- Document data usage (see `app/docs/CW_DATA_AUDIT.md`).
+- Document data usage (see `app/docs/caseworking/audits/CW_DATA_AUDIT.md`).
 
 ### Forms
 

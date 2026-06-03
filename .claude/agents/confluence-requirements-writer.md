@@ -54,7 +54,7 @@ node scripts/screenshot-page.js <page-path> app/assets/images/requirements/<feat
 
 ### 3. Write the doc
 
-Write to `app/docs/REQ_<feature>.md` — the `REQ_` prefix groups it under the **Requirements** card on the prototype's `/docs` index automatically (no route changes needed). The dev server serves it at `http://localhost:3000/docs/REQ_<feature>`.
+Write to `app/docs/<topic>/requirements/REQ_<feature>.md`, where `<topic>` is the docs-library topic the page belongs to — for v3 certificate-of-compliance pages that is `certificates-of-compliance`, for caseworking pages `caseworking` (create the `requirements/` folder if it doesn't exist). The `/docs` index scans the tree and lists it under that topic's **Requirements** group automatically (no route changes needed). The dev server serves it at `http://localhost:3000/docs/<topic>/requirements/REQ_<feature>`.
 
 Reference screenshots with their **served web path**, not a relative file path: `/public/images/requirements/<feature>/<name>.png` (the `app/assets/images/...` files above are served under `/public/images/...`). This absolute path works in the prototype viewer; in Confluence the reader replaces it by attaching the PNGs.
 
@@ -124,6 +124,6 @@ The capabilities the prototype demonstrates. Each is one line at scoping altitud
 5. **Screenshots earn their place.** One per distinct view/state/step. Save them under `app/assets/images/requirements/<feature>/`, reference them with their served `/public/images/requirements/<feature>/...` path so they render in the prototype `/docs` viewer.
 6. **Cover the milestone, not just one screen.** If the page is part of a journey (assign, distribute, accept, cancel…), map the whole journey, but keep each part at the same high altitude.
 7. **Plain markdown.** No HTML, no GOV.UK macros — it has to paste/import into Confluence cleanly.
-8. **Tell the user where it is.** End by reporting (a) the live prototype URL `http://localhost:3000/docs/REQ_<feature>`, (b) the source file path, and (c) the prototype page URL(s) documented — so they can open it, review it in the browser, and copy it into Confluence.
+8. **Tell the user where it is.** End by reporting (a) the live prototype URL `http://localhost:3000/docs/<topic>/requirements/REQ_<feature>`, (b) the source file path, and (c) the prototype page URL(s) documented — so they can open it, review it in the browser, and copy it into Confluence.
 9. **One question max.** Only ask if the entry point is genuinely ambiguous. Otherwise proceed from the URL.
 ```

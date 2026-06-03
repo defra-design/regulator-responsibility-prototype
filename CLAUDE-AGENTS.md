@@ -4,27 +4,37 @@ Process-side detail extracted from CLAUDE.md so the main rules file stays light.
 
 ---
 
-## HTML working artifacts
+## Documentation library (docs + artefacts, unified)
 
-When producing a **human-facing deliverable** — an implementation plan, journey/flow map, design-option comparison, prototype audit, QA/test report, or research summary — write it as a **self-contained HTML artifact** in the top-level `artifacts/` folder, not as a wall of chat text or a throwaway `.md`. Based on Anthropic's article *"the unreasonable effectiveness of HTML"*: laid-out HTML makes intentions visible (tables, status colours, decision callouts) so the user can see what's about to be built before any code is written.
+All human-facing documentation — markdown reference docs **and** rich HTML artefacts (plans, flow maps, design-option comparisons, audits, QA/test reports, research) — lives under one tree:
 
-**Do this for:** plans, flow maps, comparisons, audits, reports, research, guides — anything worth keeping and looking at.
+```
+app/docs/<topic>/<type>/
+```
 
-**Don't do this for:** short answers, quick edits, or direct questions — those stay as plain chat. And these files **stay Markdown** deliberately:
-- `CLAUDE.md`, `CLAUDE-REFERENCE.md`, `CLAUDE-AGENTS.md` — loaded into context every turn; HTML would waste tokens and isn't browser-shared.
-- `app/docs/*.md` — already rendered to HTML via the `marked` pipeline at `/docs`.
-- `.planning/*.md` — schema-bound, GSD-managed.
+- **Topics** (top-level folders): `certificates-of-compliance`, `caseworking`, `shared`. Add a new topic by adding it to `DOCS_TOPICS` in `app/routes.js`.
+- **Types** (sub-folders, display order): `overview`, `requirements`, `design-options`, `audits`, `research`, `reference`, `guidance`.
 
-**How to create one:**
-1. Copy `artifacts/_template.html` to a descriptive name (e.g. `artifacts/allocation-reassign-plan.html`).
-2. Fill in the four head tags — `<title>`, `<meta name="description">`, `<meta name="artifact-type">` (`plan | flow-map | comparison | audit | report | research | guide`), `<meta name="artifact-date">` (today, `YYYY-MM-DD`). The index reads these.
+Each type folder can hold **`.md`** (rendered via the `marked` pipeline) and **`.html`** (self-contained artefacts, served raw and tagged "Interactive" on the index). The `/docs` index scans the tree on every request and groups it topic → type, so a new file appears with no route change. Files prefixed with `_` (e.g. `app/docs/_template.html`) are hidden from the index. URL shape: `/docs/<topic>/<type>/<file>` (no extension). Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
+
+### When to write a rich HTML artefact
+
+For a deliverable that benefits from layout — an implementation plan, journey/flow map, design-option comparison, prototype audit, QA/test report — write a **self-contained HTML artefact**. Per Anthropic's *"the unreasonable effectiveness of HTML"*: laid-out HTML makes intentions visible (tables, status colours, decision callouts) so the user can see what's about to be built before any code is written.
+
+1. Copy `app/docs/_template.html` into the right `app/docs/<topic>/<type>/` folder with a descriptive name (e.g. `app/docs/certificates-of-compliance/design-options/allocation-reassign.html`).
+2. Fill the head tags — `<title>`, `<meta name="description">`, `<meta name="artifact-type">`, `<meta name="artifact-date">` (today, `YYYY-MM-DD`).
 3. Use the built-in callouts (`callout--decision`, `callout--warn`, `callout--good`, `callout--bad`) to make decisions, open questions, and risks explicit.
-4. Keep each artifact **self-contained** — its own inline CSS, no external dependencies — so it renders anywhere and is shareable as a single file.
-5. Files prefixed with `_` (like the template) are hidden from the index.
+4. Keep it **self-contained** — inline CSS, base64 images, no external deps — so it renders anywhere and is shareable as a single file.
 
-**Viewing:** while `npm run dev` is running, the list is at `localhost:3000/artifacts` (served by `app/routes.js`; the dynamic index reads each file's head tags, individual files are sent by a validated `GET /artifacts/:filename` route — no `express.static`, because `express` isn't resolvable from the project root).
+### When to write markdown instead
 
-**Tell the user the URL** when you produce an artifact, e.g. "Plan ready at `localhost:3000/artifacts/allocation-reassign-plan.html`."
+Reference material, requirements, research notes, guidance — anything that's mostly prose and worth editing later — write as `.md` in the matching `app/docs/<topic>/<type>/` folder.
+
+**Stays Markdown outside the library, deliberately:** `CLAUDE.md`, `CLAUDE-REFERENCE.md`, `CLAUDE-AGENTS.md` (loaded into context every turn) and `.planning/*.md` (GSD-managed).
+
+**Don't make a deliverable for** short answers, quick edits, or direct questions — those stay as plain chat.
+
+**Tell the user the URL** when you produce one, e.g. "Plan ready at `localhost:3000/docs/certificates-of-compliance/design-options/allocation-reassign`."
 
 ---
 

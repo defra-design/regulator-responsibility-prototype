@@ -46,7 +46,7 @@ Every feature request must be able to answer these clearly. Ask them in order:
 - **Ask 2-3 questions at a time**, not all four blocks at once
 - **Build on answers** — if question 1 reveals the problem clearly, skip to question 3
 - **Accept "I don't know yet"** — that's useful information. Flag it as an open question rather than blocking progress
-- **Read existing docs first** — check `docs/PEPR_GUIDANCE.md`, `docs/PEPR_REGULATIONS.md`, `docs/USER-JOURNEYS.md`, and `docs/requirements/` before asking things the project already answers
+- **Read existing docs first** — check `app/docs/shared/guidance/PEPR_GUIDANCE.md`, `app/docs/shared/guidance/PEPR_REGULATIONS.md`, `app/docs/caseworking/reference/CW_USER-JOURNEYS.md`, and the `app/docs/<topic>/requirements/` folders before asking things the project already answers
 
 ## What you produce
 
@@ -78,7 +78,7 @@ This summary should be:
 
 If the context gathering reveals something more fundamental — a new user journey, a set of business rules, regulatory logic, or data requirements — flag it:
 
-> "This needs a requirements doc. The business-analyst agent should capture the full logic for {feature} in `docs/requirements/{feature-name}.md`."
+> "This needs a requirements doc. The business-analyst agent should capture the full logic for {feature} in `app/docs/{topic}/requirements/{feature-name}.md`."
 
 Don't try to write full requirements yourself. Your job is context and problem framing. The business-analyst handles detailed requirements.
 
