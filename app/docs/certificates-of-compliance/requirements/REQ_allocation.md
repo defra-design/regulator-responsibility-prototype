@@ -45,9 +45,9 @@ High-level requirements grouped by who can do what. IDs are stable so they can b
 | ID | Requirement | Description |
 |---|---|---|
 | TL-1 | See allocation and review progress | View counts by status, plus submissions to action and total allocated. |
-| TL-2 | Bulk assign submissions | Split the unallocated pending pool across caseworkers, then review and confirm. |
+| TL-2 | Bulk assign submissions to caseworkers | Split the unallocated pending pool across caseworkers, then review and confirm. |
 | TL-3 | Assign selected cases to a caseworker | Multi-select cases and assign them to one caseworker. |
-| TL-4 | Unassign selected cases | Return selected cases to the unallocated pool. |
+| TL-4 | Unassign selected cases from a caseworker | Return selected cases to the unallocated pool. |
 
 
 
