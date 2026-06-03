@@ -35,7 +35,7 @@
                          version, multiSelect, detailBasePath, currentUserId, selectable, activeTab,
                          actionButtonText, panelFormAction, includeStatusColumn, sortColumn,
                          actionButtonSecondary, producerType, secondaryButtonText, secondaryButtonFormAction,
-                         showSelectAll) %}
+                         showSelectAll, tertiaryButtonText, tertiaryButtonFormAction) %}
   {% set _sortCol = sortColumn or 'assigned-to' %}
   {% set isCs = (producerType == 'compliance-scheme') %}
   <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
@@ -60,6 +60,13 @@
               classes: ("govuk-button--secondary" if _useSecondary else ""),
               attributes: ({ formaction: panelFormAction } if panelFormAction else {})
             }) }}
+            {% if tertiaryButtonText %}
+              {{ govukButton({
+                text: tertiaryButtonText,
+                classes: "govuk-button--secondary",
+                attributes: ({ formaction: tertiaryButtonFormAction } if tertiaryButtonFormAction else {})
+              }) }}
+            {% endif %}
             {{ govukButton({
               text: secondaryButtonText,
               classes: "govuk-button--secondary",
@@ -282,7 +289,8 @@
          _mineSelectable, activeTab,
          _mineButton,
          _mineFormAction, true, 'status', actionButtonSecondary, producerType,
-         _mineSecondaryText, _mineSecondaryForm, showSelectAll) }}
+         _mineSecondaryText, _mineSecondaryForm, showSelectAll,
+         tertiaryButtonText, tertiaryButtonFormAction) }}
   {% endif %}
 
   {{ renderTabPanel('pending', pendingTab,
@@ -291,7 +299,8 @@
        'No pending submissions.',
        true, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
        actionButtonText, null, false, 'assigned-to', actionButtonSecondary, producerType,
-       secondaryButtonText, secondaryButtonFormAction, showSelectAll) }}
+       secondaryButtonText, secondaryButtonFormAction, showSelectAll,
+       tertiaryButtonText, tertiaryButtonFormAction) }}
 
   {{ renderTabPanel('accepted', acceptedTab,
        'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
@@ -299,7 +308,8 @@
        'No accepted submissions.',
        true, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
        actionButtonText, null, false, 'date', actionButtonSecondary, producerType,
-       secondaryButtonText, secondaryButtonFormAction, showSelectAll) }}
+       secondaryButtonText, secondaryButtonFormAction, showSelectAll,
+       tertiaryButtonText, tertiaryButtonFormAction) }}
 
   {{ renderTabPanel('not-submitted', notSubmittedTab,
        'not submitted',
@@ -307,6 +317,7 @@
        'All submitted.',
        false, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
        actionButtonText, null, false, 'percentage', actionButtonSecondary, producerType,
-       secondaryButtonText, secondaryButtonFormAction, showSelectAll) }}
+       secondaryButtonText, secondaryButtonFormAction, showSelectAll,
+       tertiaryButtonText, tertiaryButtonFormAction) }}
 
 </div>

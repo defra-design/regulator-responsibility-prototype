@@ -950,6 +950,49 @@ function registerM3AllocationRoutes (router) {
     res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending')
   })
 
+  // ------------------------------------------
+  // POST /allocation/team-lead/assign-to-me
+  // Team leads can pick up work themselves. Assigns the selected cases to
+  // the current team lead — reusing the same checkbox selection as the
+  // "Assign to caseworker" / "Unassign cases" buttons on each tab. Cases
+  // already allocated elsewhere are reassigned to the team lead.
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/team-lead/assign-to-me', function (req, res) {
+    var currentUser = req.session.data['currentUser'] || {}
+    if (!currentUser.id) {
+      return res.redirect('/')
+    }
+
+    var selected = req.body['selected-orgs']
+    if (!selected) selected = []
+    if (!Array.isArray(selected)) selected = [selected]
+    selected = selected.filter(function (v) { return v && v !== '_unchecked' })
+    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+
+    if (selected.length === 0) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending')
+    }
+
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var assigned = 0
+    selected.forEach(function (orgId) {
+      if (allocations[orgId] !== currentUser.id) {
+        allocations[orgId] = currentUser.id
+        assigned++
+      }
+    })
+    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+
+    if (assigned > 0) {
+      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
+        type: 'assign',
+        count: assigned,
+        memberName: currentUser.name
+      }
+    }
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending')
+  })
+
   // ============================================
   // EA CASEWORKER JOURNEY
   // ============================================
