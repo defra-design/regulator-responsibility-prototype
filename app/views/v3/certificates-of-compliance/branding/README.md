@@ -1,9 +1,16 @@
 # Branding / design system exploration
 
-Experimental version of the regulator index that explores the **new GOV.UK
-brand** (`govukRebrand`) plus a page-specific `govukHeader` + `govukServiceNavigation`
-header, reflecting an organisation > person > scheme > account taxonomy
-(Environment Agency as the header service name).
+Experimental versions of the regulator index that explore alternative branding
+directions. Two variants sit side by side:
+
+- **GDS** — the **new GOV.UK brand** (`govukRebrand`) plus a page-specific
+  `govukHeader` + `govukServiceNavigation` header, reflecting an
+  organisation > person > scheme > account taxonomy (Environment Agency as the
+  header service name).
+- **Defra** — the `internal-defra` design system: a Defra-branded header and
+  footer (extracted from the Home Office Design System / `defra-design/reex-regulator-prototype`)
+  with Arial in place of GDS Transport. Same content and header information as
+  the GDS variant.
 
 This work is **not validated** — it was moved here out of `main/` so the
 canonical `main/regulator-index` stays on the standard header while the branding
@@ -11,8 +18,13 @@ direction can be explored and tested separately.
 
 ## Pages
 
-- `regulator-index.njk` — served at `/v3/certificates-of-compliance/branding/regulator-index`
+- `regulator-index-gds.njk` — served at `/v3/certificates-of-compliance/branding/regulator-index-gds`
+- `regulator-index-defra.njk` — served at `/v3/certificates-of-compliance/branding/regulator-index-defra`
 
-Linked from the "Branding and design system exploration" card on the home page.
+Both are linked from the "Branding and design system exploration" card on the home page.
 
-The supporting `.v3-header-signout` style lives in the shared `app/assets/sass/_v3.scss`.
+## Supporting code
+
+- `.v3-header-signout` style lives in the shared `app/assets/sass/_v3.scss`.
+- The Defra header/footer markup lives in `app/views/internal-defra/` and its
+  styles in `app/assets/sass/_internal-defra.scss`. See `app/views/internal-defra/README.md`.
