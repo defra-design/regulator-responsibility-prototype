@@ -16,30 +16,29 @@
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Documentation</h1>
 
       {% for topic in topics %}
-        {% set rows = [] %}
+        <h2 class="govuk-heading-l govuk-!-margin-top-8">{{ topic.title }}</h2>
+
         {% for type in topic.types %}
+          {% set rows = [] %}
           {% for doc in type.docs %}
-            {% set typeCell %}{% if loop.first %}{{ type.title }}{% endif %}{% endset %}
             {% set docCell %}<a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a>{% if doc.format == 'html' %} {{ govukTag({ text: "Interactive", classes: "govuk-tag--purple" }) }}{% endif %}{% endset %}
             {% set rows = (rows.push([
-              { html: typeCell, classes: "govuk-!-font-weight-bold govuk-!-width-one-quarter" },
-              { html: docCell, classes: "govuk-!-width-one-quarter" },
+              { html: docCell, classes: "govuk-!-width-one-third" },
               { text: doc.description, classes: "govuk-body-s" }
             ]), rows) %}
           {% endfor %}
-        {% endfor %}
 
-        {{ govukTable({
-          caption: topic.title,
-          captionClasses: "govuk-table__caption--l",
-          classes: "govuk-!-margin-bottom-8 govuk-body-s",
-          head: [
-            { text: "Type" },
-            { text: "Document" },
-            { text: "About" }
-          ],
-          rows: rows
-        }) }}
+          {{ govukTable({
+            caption: type.title,
+            captionClasses: "govuk-table__caption--m",
+            classes: "govuk-!-margin-bottom-6 govuk-body-s",
+            head: [
+              { text: "Document" },
+              { text: "About" }
+            ],
+            rows: rows
+          }) }}
+        {% endfor %}
       {% endfor %}
 
       {{ govukButton({
