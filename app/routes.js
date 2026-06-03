@@ -593,6 +593,12 @@ const docFolders = [
     description: 'Research, data audits, user journeys, roadmap, and feature gap analysis for the caseworking prototype.',
     prefix: 'CW_',
     archiveFiles: ['CW_ROADMAP', 'CW_RESEARCH_PLAN', 'CW_PROTOTYPE-OVERVIEW', 'CW_USER-JOURNEYS']
+  },
+  {
+    slug: 'requirements',
+    title: 'Requirements',
+    description: 'High-level requirements breakdowns of prototype pages, journeys, and milestones — for handing designs to business analysts and engineers to scope and build.',
+    prefix: 'REQ_'
   }
 ];
 
