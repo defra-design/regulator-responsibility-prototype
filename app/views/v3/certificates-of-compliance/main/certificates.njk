@@ -60,7 +60,9 @@
 
         {# Inline JSON dataset for the client-side substring search. Filtered
            server-side by producerType so we only ship what's relevant. #}
-        <script type="application/json" id="mvp-coc-search-data">{{ searchData | dump | safe }}</script>
+        <script type="application/json" id="mvp-coc-search-data">
+          {{ searchData | dump | safe }}
+        </script>
 
         {# Live results container — JS overwrites this as soon as the user
            types 1+ characters. Server-rendered fallback below for no-JS. #}
@@ -77,10 +79,10 @@
                     <th class="govuk-table__header" scope="col">Organisation name</th>
                     <th class="govuk-table__header" scope="col">Organisation ID</th>
                     <th class="govuk-table__header" scope="col">Submission status</th>
-                    <th class="govuk-table__header" scope="col">Recycling obligations</th>
                     {% if producerType == 'compliance-scheme' %}
                       <th class="govuk-table__header" scope="col">Regulation 43</th>
                     {% else %}
+                      <th class="govuk-table__header" scope="col">Recycling obligations</th>
                       <th class="govuk-table__header" scope="col">Percentage met</th>
                     {% endif %}
                   </tr>
