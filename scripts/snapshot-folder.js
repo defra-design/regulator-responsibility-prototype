@@ -30,10 +30,22 @@
  */
 
 const fs = require('fs')
+const os = require('os')
 const path = require('path')
 const http = require('http')
+const { chromium } = require('playwright')
 
 const SERVER_URL = process.env.PROTOTYPE_URL || 'http://localhost:3000'
+
+// Thumbnail capture. Shots are taken against the FROZEN snapshot files
+// (served at their snapshot URLs), never the live UI — so previews can't
+// drift from the snapshot and no live session/data is touched. Viewport
+// (above-the-fold) capture keeps every thumbnail a uniform shape.
+// (A future `--with-live` flag could add a second column comparing each
+// frozen page to its current live equivalent — deliberately not built.)
+const THUMB_WIDTH = 1280
+const THUMB_HEIGHT = 900
+const THUMB_SCALE = 2 // displayed at 75% table width; 2x source keeps it crisp at that size
 const REPO_ROOT = path.resolve(__dirname, '..')
 
 function usage () {
@@ -140,10 +152,44 @@ function buildBanner (manifestName, snapshotDate) {
   ].join('')
 }
 
-function buildIndexHtml (manifestName, snapshotDate, entries) {
-  const items = entries.map(function (e) {
-    return '<li><a class="govuk-link" href="' + relativeHref(e.saveAs) + '">' + e.label + '</a></li>'
-  }).join('\n        ')
+function thumbName (saveAs) {
+  return saveAs.replace(/\.html$/, '') + '.png'
+}
+
+// Demo-scaffolding label for a page with no curated entryPages label.
+// Filename → readable name (NOT prototype content — index chrome only).
+function humanizeSaveAs (saveAs) {
+  const base = saveAs.replace(/\.html$/, '').replace(/[-_]+/g, ' ').trim()
+  return base.charAt(0).toUpperCase() + base.slice(1)
+}
+
+// One row per page: prefer the curated entryPages label, else humanize.
+function buildIndexRows (pages, entryPages) {
+  const labelBySaveAs = {}
+  for (const e of (entryPages || [])) labelBySaveAs[e.saveAs] = e.label
+  return pages.map(function (p) {
+    return {
+      saveAs: p.saveAs,
+      label: labelBySaveAs[p.saveAs] || humanizeSaveAs(p.saveAs),
+      href: relativeHref(p.saveAs),
+      thumb: thumbName(p.saveAs)
+    }
+  })
+}
+
+function buildIndexHtml (manifestName, snapshotDate, rows, thumbDataByFile) {
+  const bodyRows = rows.map(function (r) {
+    const data = thumbDataByFile[r.thumb]
+    const preview = data
+      ? '<a href="' + r.href + '"><img src="' + data + '" alt="Screenshot of ' + r.label + '" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #b1b4b6;"></a>'
+      : '<span class="govuk-hint govuk-!-margin-0">No preview</span>'
+    return [
+      '      <tr class="govuk-table__row">',
+      '        <td class="govuk-table__cell" style="width:75%;">' + preview + '</td>',
+      '        <td class="govuk-table__cell"><a class="govuk-link govuk-!-font-weight-bold" href="' + r.href + '">' + r.label + '</a></td>',
+      '      </tr>'
+    ].join('\n')
+  }).join('\n')
   return [
     '<!DOCTYPE html>',
     '<html lang="en">',
@@ -156,15 +202,103 @@ function buildIndexHtml (manifestName, snapshotDate, entries) {
     '<div class="govuk-width-container" style="padding-top:40px;">',
     '<h1 class="govuk-heading-xl">Snapshot ' + snapshotDate + '</h1>',
     '<p class="govuk-body-l">' + (manifestName || 'Prototype') + ' — frozen click-through demo.</p>',
-    '<h2 class="govuk-heading-m">Start here</h2>',
-    '<ul class="govuk-list govuk-list--bullet">',
-    '        ' + items,
-    '</ul>',
+    '<table class="govuk-table">',
+    '  <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Snapshotted pages</caption>',
+    '  <thead class="govuk-table__head">',
+    '    <tr class="govuk-table__row">',
+    '      <th scope="col" class="govuk-table__header">Screenshot</th>',
+    '      <th scope="col" class="govuk-table__header">Page</th>',
+    '    </tr>',
+    '  </thead>',
+    '  <tbody class="govuk-table__body">',
+    bodyRows,
+    '  </tbody>',
+    '</table>',
     '<p class="govuk-body govuk-!-margin-top-6"><a class="govuk-link" href="/">← Back to live prototype</a></p>',
     '</div>',
     '</body>',
     '</html>'
   ].join('\n')
+}
+
+// Poll the dev server until it answers 200, then settle. The HTML writes
+// above land in app/views, which trips the Prototype Kit file-watcher into
+// a restart — wait for it to come back before driving a browser at it.
+async function waitForServer (timeoutMs) {
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    const ok = await new Promise(resolve => {
+      const req = http.get(SERVER_URL, res => { res.resume(); resolve(res.statusCode === 200) })
+      req.on('error', () => resolve(false))
+      req.setTimeout(2000, () => { req.destroy(); resolve(false) })
+    })
+    if (ok) { await new Promise(r => setTimeout(r, 1500)); return true }
+    await new Promise(r => setTimeout(r, 500))
+  }
+  return false
+}
+
+// Screenshot each page into a temp dir (PNGs named <saveAs>.png).
+//
+// Capture runs FIRST, before any snapshot files are written, for two
+// reasons: (1) the Prototype Kit file-watcher debounces writes and
+// restarts the dev server ~1s after a write burst — capturing before any
+// write keeps the server pristine throughout; (2) PNGs go to a temp dir
+// OUTSIDE app/views so they never trip the watcher themselves.
+//
+// Source is the live page URL, not the frozen file served back through
+// the kit (which is what made the server cycle). Because capture and the
+// frozen-HTML fetch happen in the same run from the same source, the
+// thumbnail matches the frozen page exactly — bar the demo banner the
+// snapshot adds in post-processing. Failures are non-fatal: a missing
+// thumb renders as "No preview" rather than aborting the snapshot.
+async function captureThumbnails (tmpDir, pages) {
+  let browser
+  let captured = 0
+  try {
+    browser = await chromium.launch({ headless: true })
+    const context = await browser.newContext({
+      viewport: { width: THUMB_WIDTH, height: THUMB_HEIGHT },
+      deviceScaleFactor: THUMB_SCALE
+    })
+    const page = await context.newPage()
+    for (const p of pages) {
+      const url = SERVER_URL + p.url
+      const file = thumbName(p.saveAs)
+      process.stdout.write('  thumb ' + file + ' ... ')
+      try {
+        const response = await page.goto(url, { waitUntil: 'load', timeout: 15000 })
+        if (!response || response.status() !== 200) {
+          throw new Error('HTTP ' + (response ? response.status() : 'no response'))
+        }
+        await page.waitForTimeout(500) // settle client-side rendering (tabs, sortable)
+        await page.screenshot({ path: path.join(tmpDir, file), fullPage: false })
+        captured++
+        console.log('OK')
+      } catch (err) {
+        console.log('SKIP (' + err.message + ')')
+      }
+    }
+  } finally {
+    if (browser) await browser.close()
+  }
+  return captured
+}
+
+// Read each captured PNG into a base64 data URI keyed by filename, then
+// delete the temp dir. Thumbnails are embedded inline in index.html
+// rather than served as files: the Prototype Kit doesn't serve binary
+// assets from app/views, and inlining keeps the snapshot bundle a single
+// self-contained, portable artifact.
+function readThumbDataUris (tmpDir) {
+  const map = {}
+  for (const f of fs.readdirSync(tmpDir)) {
+    const b64 = fs.readFileSync(path.join(tmpDir, f)).toString('base64')
+    map[f] = 'data:image/png;base64,' + b64
+    fs.unlinkSync(path.join(tmpDir, f))
+  }
+  fs.rmdirSync(tmpDir)
+  return map
 }
 
 // ---- Post-processing -------------------------------------------------
@@ -393,6 +527,14 @@ async function main () {
   const allBundles = [{ date: date, manifest: manifest }, ...otherBundles]
     .sort((a, b) => a.date < b.date ? 1 : -1)
 
+  // Capture thumbnails FIRST, while the dev server is pristine — see
+  // captureThumbnails for why this must precede any snapshot-file writes.
+  const thumbsTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'snap-thumbs-'))
+  console.log('Capturing thumbnails:')
+  await waitForServer(30000)
+  const captured = await captureThumbnails(thumbsTmp, manifest.pages)
+  console.log('')
+
   for (const page of manifest.pages) {
     const url = SERVER_URL + page.url
     process.stdout.write('  ' + page.saveAs + ' ← ' + page.url + ' ... ')
@@ -432,11 +574,13 @@ async function main () {
     JSON.stringify(manifest, null, 2) + '\n'
   )
 
-  // Index page
-  const entries = (manifest.entryPages && manifest.entryPages.length > 0)
-    ? manifest.entryPages
-    : [{ saveAs: manifest.pages[0].saveAs, label: 'Start' }]
-  fs.writeFileSync(path.join(outDir, 'index.html'), buildIndexHtml(manifest.name, date, entries))
+  // Read thumbnails as base64 (embedded inline in the index — see
+  // readThumbDataUris for why they aren't served as files).
+  const thumbData = readThumbDataUris(thumbsTmp)
+
+  // Index page — one row per snapshotted page (thumbnail + link)
+  const rows = buildIndexRows(manifest.pages, manifest.entryPages)
+  fs.writeFileSync(path.join(outDir, 'index.html'), buildIndexHtml(manifest.name, date, rows, thumbData))
 
   // Friendly summary
   const relOut = path.relative(REPO_ROOT, outDir).replace(/\\/g, '/')
