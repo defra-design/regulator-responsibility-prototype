@@ -37,31 +37,18 @@ High-level requirements grouped by who can do what. IDs are stable so they can b
 
 | ID | Requirement | Description |
 |---|---|---|
-| SH-1 | View the full case list | See all certificates and statements of compliance for the relevant year in one list. |
-| SH-2 | Filter by producer type | Switch between direct producers and compliance schemes. |
-| SH-3 | Filter by review status | Filter the list using tabs: Pending, Accepted, Not submitted, Assigned to me. |
-| SH-4 | Search the list | Find a submission by organisation name or ID. |
-| SH-5 | Sort the list | Sort by any column, with a sensible default sort for each tab. |
-| SH-6 | Open a case | Open a case to see its full detail: status, material breakdown, history, and notes. |
-| SH-7 | Add a case note | Add a shared note to a case, visible to the whole team. |
+| SH-1 | Add a case note | Add a shared note to a case, visible to the whole team. |
+| SH-2 | Self-assign cases | Claim one or more unallocated cases from the Pending tab. |
 
 ### Team lead only (TL)
 
 | ID | Requirement | Description |
 |---|---|---|
 | TL-1 | See allocation and review progress | View counts by status, plus submissions to action and total allocated. |
-| TL-2 | Distribute pending submissions | Split the unallocated pending pool across caseworkers, then review and confirm. |
+| TL-2 | Bulk assign submissions | Split the unallocated pending pool across caseworkers, then review and confirm. |
 | TL-3 | Assign selected cases to a caseworker | Multi-select cases and assign them to one caseworker. |
 | TL-4 | Unassign selected cases | Return selected cases to the unallocated pool. |
 
-### Caseworker only (CW)
-
-| ID | Requirement | Description |
-|---|---|---|
-| CW-1 | Land on "Assigned to me" by default | Open the list on the caseworker's own cases, across every status. |
-| CW-2 | Self-assign unallocated cases | Claim one or more unallocated cases from the Pending tab. Cannot assign to others or bulk-distribute. |
-| CW-3 | Accept a certificate or statement | Record that a submission meets requirements. |
-| CW-4 | Cancel a certificate or statement | Cancel with a reason; creates a new "Not submitted" record so the producer can resubmit. |
 
 
 ## Journeys
