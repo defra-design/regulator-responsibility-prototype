@@ -1,40 +1,51 @@
 {# ============================================================
-   Allocation stats — four buckets covering all actionable submissions
-   for the current producer type. Cancelled certs are historical and
-   sit outside this panel (a new "Not submitted" record is created
-   when a cert is cancelled).
+   Allocation stats — top row shows the distribution across the three
+   status buckets; the bottom row (split off by a divider) shows the two
+   totals. Cancelled certs are historical and sit outside this panel
+   (a new "Not submitted" record is created when a cert is cancelled).
 
    Expects:
      allocationStats {
        notSubmitted: number  (submissionStatus 'Not submitted' or 'Late')
-       unallocated:  number  (submitted + pending review + no caseworker)
-       allocated:    number  (submitted + pending review + has caseworker)
+       pending:      number  (submitted + reviewStatus Pending, allocated or not)
        accepted:     number  (reviewStatus 'Accepted')
-       toAction:     number  (submissions not yet accepted — shown in heading)
+       toAction:     number  (submissions not yet accepted)
+       allocated:    number  (live count of cases with a caseworker, any status)
      }
    ============================================================ #}
 
 <div class="govuk-grid-row govuk-!-margin-bottom-7">
   <div class="govuk-grid-column-full">
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-7"> {{ allocationStats.toAction | numComma }} submissions to action</h2>
 
+    {# Distribution across the three status buckets #}
     <div class="govuk-grid-row">
-      <div class="govuk-grid-column-one-quarter">
+      <div class="govuk-grid-column-one-third">
         <p class="govuk-body-s govuk-!-margin-bottom-1">Not submitted</p>
         <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.notSubmitted | numComma }}</p>
       </div>
-      <div class="govuk-grid-column-one-quarter">
-        <p class="govuk-body-s govuk-!-margin-bottom-1">Pending &ndash; unallocated</p>
-        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.unallocated | numComma }}</p>
+      <div class="govuk-grid-column-one-third">
+        <p class="govuk-body-s govuk-!-margin-bottom-1">Pending</p>
+        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.pending | numComma }}</p>
       </div>
-      <div class="govuk-grid-column-one-quarter">
-        <p class="govuk-body-s govuk-!-margin-bottom-1">Allocated</p>
-        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.allocated | numComma }}</p>
-      </div>
-      <div class="govuk-grid-column-one-quarter">
+      <div class="govuk-grid-column-one-third">
         <p class="govuk-body-s govuk-!-margin-bottom-1">Accepted</p>
         <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.accepted | numComma }}</p>
       </div>
     </div>
+
+    <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--l">
+
+    {# Totals #}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-one-third">
+        <p class="govuk-body-s govuk-!-margin-bottom-1">Submissions to action</p>
+        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.toAction | numComma }}</p>
+      </div>
+      <div class="govuk-grid-column-one-third">
+        <p class="govuk-body-s govuk-!-margin-bottom-1">Total allocated</p>
+        <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.allocated | numComma }}</p>
+      </div>
+    </div>
+
   </div>
 </div>

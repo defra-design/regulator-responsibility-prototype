@@ -525,20 +525,22 @@ function buildListPageData (allCerts, currentUserId) {
     })
   }).sort(function (a, b) { return a.notSubmittedSortKey.localeCompare(b.notSubmittedSortKey) })
 
-  // Allocation stats — four buckets that cover all *actionable* submissions.
+  // Allocation stats — three status buckets plus a live "total allocated".
   //   Not submitted   submissionStatus 'Not submitted' or 'Late'
-  //   Unallocated     submitted + reviewStatus Pending + no caseworker
-  //   Allocated       submitted + reviewStatus Pending + has caseworker
+  //   Pending         submitted + reviewStatus Pending (allocated or not)
   //   Accepted        reviewStatus Accepted
   // Cancelled certs are historical records (a new "Not submitted" record is
-  // generated for the producer to re-submit), so they sit outside this panel.
-  var awaiting = pending
-  var allocatedCount = awaiting.filter(function (c) { return !!c.allocatedTo }).length
-  var unallocatedCount = awaiting.length - allocatedCount
+  // generated for the producer to re-submit), so they sit outside the buckets.
   var notSubmittedStatCount = notSubmitted.length
+  var pendingStatCount = pending.length
   var acceptedStatCount = accepted.length
-  // Total submissions not yet accepted — shown in the "Allocation progress" heading.
-  var toActionCount = notSubmittedStatCount + unallocatedCount + allocatedCount
+  // Total allocated — every cert of this producer type that currently has a
+  // caseworker, taken straight from the live allocation state. Recomputed each
+  // request, so it tracks assigns, unassigns and session resets (and counts
+  // allocated cases at any status, cancelled included).
+  var allocatedCount = allCerts.filter(function (c) { return !!c.allocatedTo }).length
+  // Total submissions not yet accepted.
+  var toActionCount = notSubmittedStatCount + pendingStatCount
 
   // Compliance progress stats — across all certs.
   var metSubmitted = accepted.filter(function (c) { return c.obligationStatus === 'met' }).length
@@ -558,9 +560,9 @@ function buildListPageData (allCerts, currentUserId) {
     notSubmittedCount: notSubmitted.length,
     allocationStats: {
       notSubmitted: notSubmittedStatCount,
-      unallocated: unallocatedCount,
-      allocated: allocatedCount,
+      pending: pendingStatCount,
       accepted: acceptedStatCount,
+      allocated: allocatedCount,
       toAction: toActionCount
     },
     complianceStats: {
