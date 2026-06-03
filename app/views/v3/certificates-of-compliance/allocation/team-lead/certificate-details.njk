@@ -175,7 +175,7 @@
         {% set certRows = (certRows.push({ key: { text: "Organisation type" }, value: { text: cert.typeLabel } }), certRows) %}
         {% set certRows = (certRows.push({ key: { text: "Organisation ID" }, value: { text: cert.orgId } }), certRows) %}
         {% set certRows = (certRows.push({ key: { text: "Company number" }, value: { html: chLinkHtml } }), certRows) %}
-        {% set certRows = (certRows.push({ key: { text: cert.signer.personType }, value: { text: cert.signer.name } }), certRows) %}
+        {% set certRows = (certRows.push({ key: { text: "Name on account" }, value: { text: cert.signer.name } }), certRows) %}
         {% set certRows = (certRows.push({ key: { text: "Email address" }, value: { text: cert.contact.email } }), certRows) %}
         {% set certRows = (certRows.push({ key: { text: "Phone number" }, value: { text: cert.contact.phone } }), certRows) %}
       {% endif %}
