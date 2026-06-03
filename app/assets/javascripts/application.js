@@ -180,6 +180,48 @@ window.GOVUKPrototypeKit.documentReady(() => {
   });
 
   // --------------------------------------------
+  // Table "select all" checkbox (v3 allocation)
+  // A header checkbox (.v3-table-select-all) toggles every row checkbox in
+  // the same table, and reflects checked / indeterminate state as individual
+  // rows change. Wired here because MoJ's multi-select module doesn't reliably
+  // inject its own toggle when combined with moj-sortable-table on the same
+  // table. Operates on every row in the table (all pagination pages), so a
+  // checked-but-hidden row still submits with the bulk action.
+  // --------------------------------------------
+  document.querySelectorAll('.v3-table-select-all').forEach(function (selectAll) {
+    var table = selectAll.closest('table');
+    if (!table) return;
+    var tbody = table.querySelector('tbody');
+    if (!tbody) return;
+
+    function rowBoxes () {
+      return Array.from(tbody.querySelectorAll('input.govuk-checkboxes__input'));
+    }
+
+    function syncHeader () {
+      var boxes = rowBoxes();
+      var checked = boxes.filter(function (cb) { return cb.checked; }).length;
+      selectAll.checked = boxes.length > 0 && checked === boxes.length;
+      selectAll.indeterminate = checked > 0 && checked < boxes.length;
+    }
+
+    selectAll.addEventListener('change', function () {
+      rowBoxes().forEach(function (cb) { cb.checked = selectAll.checked; });
+      selectAll.indeterminate = false;
+    });
+
+    // Delegate row changes so the handler survives pagination re-rendering rows.
+    tbody.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('govuk-checkboxes__input')) {
+        syncHeader();
+      }
+    });
+
+    syncHeader();
+  });
+
+  // --------------------------------------------
   // Paginated Sortable Table
   // Adds visual pagination on top of MoJ's sortable-table component.
   //

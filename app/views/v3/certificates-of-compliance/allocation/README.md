@@ -14,8 +14,8 @@ How allocation works between a team lead (oversight, distributes work) and a cas
 
 | Persona | Sub-folder | Model |
 |---------|------------|-------|
-| **Team lead** | `team-lead/` | Oversees the queue. Bulk distribute work to caseworkers, assign individual cases, re-assign existing ones. Top of list shows allocation + compliance progress. |
-| **Caseworker** | `caseworker/` | Picks up cases. Multi-select unallocated cases to assign to yourself, multi-select your own to unassign back into the pot. Accept/cancel certificates. |
+| **Team lead** | `team-lead/` | Oversees the queue. Bulk distribute work to caseworkers, assign individual cases, re-assign existing ones, and bulk-unassign cases back into the pot. Top of list shows allocation + compliance progress. |
+| **Caseworker** | `caseworker/` | Picks up cases. Multi-select unallocated cases to assign to yourself (single or multiple, never a bulk distribute). Cannot unassign — only a team lead can. Accept/cancel certificates. |
 
 Both pages share a **producer-type sub-navigation** (Direct producers / Compliance schemes) so the team lead and caseworker can focus on one stream at a time.
 
@@ -33,7 +33,7 @@ Each journey route auto-applies its persona on entry — the first GET in any jo
 ```
 allocation/
 ├── team-lead/                       List + details (uses shared body include)
-├── caseworker/                      List + details + assign-to-me / unassign actions
+├── caseworker/                      List + details + assign-to-me action
 ├── accept-certificate.njk           Accept journey (page 1, used by caseworker)
 ├── cancel-certificate.njk           Cancel journey (pick reason)
 ├── cancel-certificate-check.njk     Cancel journey (check answers + send)
@@ -46,11 +46,11 @@ allocation/
 │   ├── producer-type-sub-nav.njk      Direct producers / Compliance schemes tabs
 │   ├── case-notes.njk                 Append-only case notes section
 │   ├── detail-action-buttons.njk      Accept / Cancel buttons (allocation flow)
-│   ├── allocation-stats.njk           4-column stat panel
+│   ├── allocation-stats.njk           Stat panel — status distribution row + totals row
 │   ├── compliance-progress-stats.njk  4-column stat panel
 │   ├── view-toggle.njk                All / Mine sub-nav (team-lead only — caseworker uses a first "Assigned to me" tab instead)
 │   ├── search-panel.njk               Type-ahead organisation search
-│   └── submissions-tabs--allocation.njk  Tabs with "Assigned to" column + optional checkboxes
+│   └── submissions-tabs--allocation.njk  Tabs with "Assigned to" column + optional checkboxes (+ header "select all" for team lead)
 └── archive/                         Iteration-1 data-transfer variants (kept for reference)
 ```
 
@@ -77,7 +77,7 @@ The caseworker list (`caseworker/certificates.njk`) replaces the old "All submis
 
 | Tab | Source data | Default sort | `sortColumn` param | Action button |
 |---|---|---|---|---|
-| **Assigned to me** | All my cases at any status (Pending / Accepted / Not submitted / Cancelled) | Status: Pending → Not submitted → Accepted → Cancelled. Within Pending, oldest submission date first. | `status` | "Unassign cases" (uses `formaction` to override the wrapping form to POST `/unassign`) |
+| **Assigned to me** | All my cases at any status (Pending / Accepted / Not submitted / Cancelled) | Status: Pending → Not submitted → Accepted → Cancelled. Within Pending, oldest submission date first. | `status` | None — caseworkers cannot unassign their own cases (only a team lead can) |
 | **Pending** | Pending review across the whole producer-type pool | Unallocated first (oldest date), then allocated (by assignee name, oldest date) | `assigned-to` | "Assign to me" — only unallocated rows are selectable |
 | **Accepted** | All accepted | Submission date, oldest first | `date` | None |
 | **Not submitted** | Not submitted + Late | Percentage met, low to high | `percentage` | None |

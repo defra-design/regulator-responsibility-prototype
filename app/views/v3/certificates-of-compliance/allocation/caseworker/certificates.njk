@@ -26,11 +26,6 @@
           type: "success",
           html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' case' + ('s' if successBanner.count != 1 else '') + ' assigned to you.</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View submissions assigned to you</a></p>'
         }) }}
-      {% elif successBanner.type == 'unassign' %}
-        {{ govukNotificationBanner({
-          type: "success",
-          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " now unallocated."
-        }) }}
       {% endif %}
     {% endif %}
 
@@ -44,16 +39,15 @@
     {% include "v3/certificates-of-compliance/allocation/includes/producer-type-sub-nav.njk" %}
 
     {# ── Action form wraps the tabs so checkbox selections submit together.
-       Default action is "Assign to me" (used by Pending tab on unallocated
-       rows). The "Assigned to me" panel's button overrides via formaction
-       to post to /unassign instead. ── #}
+       Action is "Assign to me", used by the Pending tab on unallocated rows.
+       Caseworkers can self-assign single or multiple cases but cannot
+       unassign — the "Assigned to me" panel has no action button. ── #}
     <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/caseworker/assign-to-me" novalidate>
       <input type="hidden" name="producer-type" value="{{ producerType }}">
       {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificate-details" %}
       {% set multiSelect = true %}
       {% set actionButtonText = "Assign to me" %}
       {% set selectableWhen = 'unallocated' %}
-      {% set mineFormAction = "/" + version + "/certificates-of-compliance/allocation/caseworker/unassign" %}
       {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
     </form>
 

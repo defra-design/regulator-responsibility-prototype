@@ -30,6 +30,11 @@
           type: "success",
           text: successBanner.count + " submission" + ("s" if successBanner.count != 1 else "") + " assigned to " + successBanner.memberName + "."
         }) }}
+      {% elif successBanner.type == 'unassign' %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " now unallocated."
+        }) }}
       {% endif %}
     {% endif %}
 
@@ -69,7 +74,11 @@
       {% set multiSelect = true %}
       {% set actionButtonText = "Assign to caseworker" %}
       {% set actionButtonSecondary = true %}
-      {% set selectableWhen = 'unallocated' %}
+      {% set secondaryButtonText = "Unassign cases" %}
+      {% set secondaryButtonFormAction = journeyBase + "/unassign" %}
+      {% set selectableWhen = 'all' %}
+      {% set showSelectAll = true %}
+      {% set mineActionable = true %}
       {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
     </form>
 

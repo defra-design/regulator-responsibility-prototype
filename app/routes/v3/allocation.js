@@ -911,6 +911,43 @@ function registerM3AllocationRoutes (router) {
     res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending')
   })
 
+  // ------------------------------------------
+  // POST /allocation/team-lead/unassign
+  // Bulk unassign — team leads can unassign any caseworker's cases,
+  // returning them to the unallocated pool. Shares the same checkbox
+  // selection as the "Assign to caseworker" button (secondary button on
+  // each tab panel).
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/team-lead/unassign', function (req, res) {
+    var selected = req.body['selected-orgs']
+    if (!selected) selected = []
+    if (!Array.isArray(selected)) selected = [selected]
+    selected = selected.filter(function (v) { return v && v !== '_unchecked' })
+    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+
+    if (selected.length === 0) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending')
+    }
+
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var unassigned = 0
+    selected.forEach(function (orgId) {
+      if (allocations[orgId]) {
+        delete allocations[orgId]
+        unassigned++
+      }
+    })
+    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+
+    if (unassigned > 0) {
+      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
+        type: 'unassign',
+        count: unassigned
+      }
+    }
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending')
+  })
+
   // ============================================
   // EA CASEWORKER JOURNEY
   // ============================================
@@ -1125,65 +1162,6 @@ function registerM3AllocationRoutes (router) {
       }
     }
     res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(orgId))
-  })
-
-  // ------------------------------------------
-  // GET /allocation/caseworker/unassign-self?orgId=X
-  // Link-style unassign — only unassigns when the case is currently the
-  // caller's, never another caseworker's.
-  // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/caseworker/unassign-self', function (req, res) {
-    applyPersonaForJourney(req, 'caseworker')
-    var currentUser = req.session.data['currentUser'] || {}
-    var orgId = req.query.orgId
-    if (!currentUser.id || !orgId) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
-    }
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    if (allocations[orgId] === currentUser.id) {
-      delete allocations[orgId]
-      req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
-      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
-        type: 'self-unassign',
-        count: 1,
-        orgId: orgId
-      }
-    }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(orgId))
-  })
-
-  // ------------------------------------------
-  // POST /allocation/caseworker/unassign
-  // ------------------------------------------
-  router.post('/certificates-of-compliance/allocation/caseworker/unassign', function (req, res) {
-    var currentUser = req.session.data['currentUser'] || {}
-    if (!currentUser.id) {
-      return res.redirect('/')
-    }
-
-    var selected = req.body['selected-orgs']
-    if (!selected) selected = []
-    if (!Array.isArray(selected)) selected = [selected]
-    selected = selected.filter(function (v) { return v && v !== '_unchecked' })
-
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    var unassigned = 0
-    selected.forEach(function (orgId) {
-      // Only allow unassigning own cases — never others'.
-      if (allocations[orgId] === currentUser.id) {
-        delete allocations[orgId]
-        unassigned++
-      }
-    })
-    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
-
-    if (unassigned > 0) {
-      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
-        type: 'unassign',
-        count: unassigned
-      }
-    }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?view=mine')
   })
 
   // ------------------------------------------

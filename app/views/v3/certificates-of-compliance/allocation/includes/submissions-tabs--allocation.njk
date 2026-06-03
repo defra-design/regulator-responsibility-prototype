@@ -34,7 +34,8 @@
 {% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, includeDateColumn,
                          version, multiSelect, detailBasePath, currentUserId, selectable, activeTab,
                          actionButtonText, panelFormAction, includeStatusColumn, sortColumn,
-                         actionButtonSecondary, producerType) %}
+                         actionButtonSecondary, producerType, secondaryButtonText, secondaryButtonFormAction,
+                         showSelectAll) %}
   {% set _sortCol = sortColumn or 'assigned-to' %}
   {% set isCs = (producerType == 'compliance-scheme') %}
   <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
@@ -44,25 +45,49 @@
 
     {% if tab.data and tab.data.length > 0 %}
       {% if multiSelect and actionButtonText %}
-        {# Panels that override the wrapping form action (currently only the
-           "Assigned to me" panel, posting to /unassign) use the secondary
-           button style — unassign is a less-emphasised counterpart to the
-           primary "Assign to me" action. The parent template can also opt
-           the default button into secondary via `actionButtonSecondary`
-           (e.g. team-lead, where Distribute is the primary CTA). #}
+        {# Panels that override the wrapping form action use the secondary
+           button style. The parent template can also opt the default button
+           into secondary via `actionButtonSecondary` (e.g. team-lead, where
+           Distribute is the primary CTA). A second action button posting to a
+           different route (e.g. team-lead "Unassign cases") can be added via
+           secondaryButtonText / secondaryButtonFormAction — rendered alongside
+           the primary in a govuk-button-group. #}
         {% set _useSecondary = panelFormAction or actionButtonSecondary %}
-        {{ govukButton({
-          text: actionButtonText,
-          classes: ("govuk-!-margin-bottom-4 govuk-button--secondary" if _useSecondary else "govuk-!-margin-bottom-4"),
-          attributes: ({ formaction: panelFormAction } if panelFormAction else {})
-        }) }}
+        {% if secondaryButtonText %}
+          <div class="govuk-button-group govuk-!-margin-bottom-4">
+            {{ govukButton({
+              text: actionButtonText,
+              classes: ("govuk-button--secondary" if _useSecondary else ""),
+              attributes: ({ formaction: panelFormAction } if panelFormAction else {})
+            }) }}
+            {{ govukButton({
+              text: secondaryButtonText,
+              classes: "govuk-button--secondary",
+              attributes: ({ formaction: secondaryButtonFormAction } if secondaryButtonFormAction else {})
+            }) }}
+          </div>
+        {% else %}
+          {{ govukButton({
+            text: actionButtonText,
+            classes: ("govuk-!-margin-bottom-4 govuk-button--secondary" if _useSecondary else "govuk-!-margin-bottom-4"),
+            attributes: ({ formaction: panelFormAction } if panelFormAction else {})
+          }) }}
+        {% endif %}
       {% endif %}
       {# moj-multi-select and moj-sortable-table can't share a single
          data-module attribute (govuk-frontend's createAll uses an exact-
          match selector). Wrap the table in a multi-select root when
-         needed, leave moj-sortable-table on the table itself. #}
+         needed, leave moj-sortable-table on the table itself.
+         When showSelectAll is set we render our own header "select all"
+         checkbox + JS (application.js) instead of relying on the MoJ
+         module, which doesn't reliably inject its toggle here — so we
+         use a plain wrapper to keep MoJ off these tables entirely. #}
       {% if multiSelect %}
+        {% if showSelectAll %}
+      <div class="v3-multi-select">
+        {% else %}
       <div data-module="moj-multi-select" data-moj-multi-select-id-prefix="select-{{ id }}-">
+        {% endif %}
       {% endif %}
       <table class="govuk-table v3-compact-table"
         data-module="moj-sortable-table"
@@ -71,7 +96,16 @@
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
             {% if multiSelect %}
-              <th class="govuk-table__header" scope="col" id="select-{{ id }}-select-all" style="width: 40px;"></th>
+              <th class="govuk-table__header" scope="col" id="select-{{ id }}-select-all" style="width: 40px;">
+                {% if showSelectAll and selectable == 'all' %}
+                  <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+                    <input type="checkbox" class="govuk-checkboxes__input v3-table-select-all" id="select-all-{{ id }}">
+                    <label class="govuk-label govuk-checkboxes__label" for="select-all-{{ id }}">
+                      <span class="govuk-visually-hidden">Select all</span>
+                    </label>
+                  </div>
+                {% endif %}
+              </th>
             {% endif %}
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
             <th class="govuk-table__header" scope="col">Organisation ID</th>
@@ -231,13 +265,24 @@
   </ul>
 
   {% if mineTab %}
+    {# When mineActionable (team-lead), the "Assigned to me" panel mirrors the
+       other tabs: every row selectable, the shared Assign/Unassign buttons and
+       the select-all checkbox. Otherwise it falls back to the legacy
+       mineFormAction behaviour (currently unused). #}
+    {% set _mineSelectable = 'all' if mineActionable else ('mine' if mineFormAction else 'none') %}
+    {% set _mineButton = actionButtonText if mineActionable else ('Unassign cases' if mineFormAction else null) %}
+    {% set _mineFormAction = null if mineActionable else mineFormAction %}
+    {% set _mineSecondaryText = secondaryButtonText if mineActionable else null %}
+    {% set _mineSecondaryForm = secondaryButtonFormAction if mineActionable else null %}
     {{ renderTabPanel('mine', mineTab,
          'case{n_s} assigned to you' | replace("{n_s}", "s" if mineTab.count != 1 else ""),
          'Cases assigned to you',
          'You have no cases assigned to you. Claim work from the Pending tab.',
-         true, version, multiSelect, detailBasePath, currentUserId, 'mine', activeTab,
-         ('Unassign cases' if multiSelect else null),
-         mineFormAction, true, 'status', actionButtonSecondary, producerType) }}
+         true, version, multiSelect, detailBasePath, currentUserId,
+         _mineSelectable, activeTab,
+         _mineButton,
+         _mineFormAction, true, 'status', actionButtonSecondary, producerType,
+         _mineSecondaryText, _mineSecondaryForm, showSelectAll) }}
   {% endif %}
 
   {{ renderTabPanel('pending', pendingTab,
@@ -245,20 +290,23 @@
        'Pending submissions',
        'No pending submissions.',
        true, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
-       actionButtonText, null, false, 'assigned-to', actionButtonSecondary, producerType) }}
+       actionButtonText, null, false, 'assigned-to', actionButtonSecondary, producerType,
+       secondaryButtonText, secondaryButtonFormAction, showSelectAll) }}
 
   {{ renderTabPanel('accepted', acceptedTab,
        'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
        'Accepted submissions',
        'No accepted submissions.',
        true, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
-       actionButtonText, null, false, 'date', actionButtonSecondary, producerType) }}
+       actionButtonText, null, false, 'date', actionButtonSecondary, producerType,
+       secondaryButtonText, secondaryButtonFormAction, showSelectAll) }}
 
   {{ renderTabPanel('not-submitted', notSubmittedTab,
        'not submitted',
        'Not submitted',
        'All submitted.',
        false, version, multiSelect, detailBasePath, currentUserId, _selectable, activeTab,
-       actionButtonText, null, false, 'percentage', actionButtonSecondary, producerType) }}
+       actionButtonText, null, false, 'percentage', actionButtonSecondary, producerType,
+       secondaryButtonText, secondaryButtonFormAction, showSelectAll) }}
 
 </div>
