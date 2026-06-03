@@ -1,0 +1,186 @@
+// =============================================================================
+// internal-defra
+// -----------------------------------------------------------------------------
+// Defra-branded design system for internal regulator services. Components and
+// styles extracted from the Home Office Design System (HODS) header/footer and
+// the Defra theme used in defra-design/reex-regulator-prototype, re-authored
+// here as a self-contained, dependency-free partial (no home-office-kit needed).
+//
+// Scoped to the unique `.hods-*`, `.app-organisation-logo` and `.internal-defra`
+// class names, which only appear on the regulator-index-defra page — so nothing
+// here leaks into the standard GDS-branded pages.
+//
+// Brand: Defra green #00a33b. Typeface: Arial (replacing GDS Transport).
+// =============================================================================
+
+$internal-defra-brand: #00a33b;
+
+// -----------------------------------------------------------------------------
+// Typeface — Arial instead of GDS Transport, across the branded chrome and the
+// page content wrapped in `.internal-defra`.
+// -----------------------------------------------------------------------------
+.internal-defra,
+.hods-header,
+.hods-footer {
+  &,
+  * {
+    font-family: arial, sans-serif !important;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Header
+// -----------------------------------------------------------------------------
+.hods-header {
+  background-color: govuk-colour("white");
+  border-bottom: 10px solid $internal-defra-brand;
+
+  // All header links — including the service navigation — are default black
+  // with no underline, gaining an underline on hover only.
+  a,
+  .govuk-service-navigation__link {
+    color: govuk-colour("black");
+    text-decoration: none;
+
+    &:link,
+    &:visited,
+    &:active,
+    &:hover,
+    &:focus {
+      color: govuk-colour("black");
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__container {
+    align-items: center;
+  }
+
+  &__main {
+    @include govuk-responsive-padding(4, "top");
+    @include govuk-responsive-padding(4, "bottom");
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: govuk-spacing(4);
+
+    // Make the header row a query container so the account menu reacts to the
+    // space it actually has, not to the device screen size.
+    container-type: inline-size;
+    container-name: defra-header;
+  }
+
+  &__logo {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  &__account-menu {
+    @include govuk-font($size: 19);
+    margin-left: auto;
+
+    // Default: name and agency sit inline with a pipe between them.
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    li {
+      margin-bottom: 0;
+
+      // Vertical pipe separating each item from the previous one.
+      & + li::before {
+        content: "|";
+        margin: 0 govuk-spacing(3);
+        color: govuk-colour("mid-grey");
+      }
+    }
+  }
+
+  // Once the name and agency run out of room beside the logo, stack the agency
+  // under the name (right-aligned) and drop the pipe — both driven by the
+  // header's own width via a container query.
+  @container defra-header (max-width: 620px) {
+    .hods-header__account-menu ul {
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .hods-header__account-menu li + li::before {
+      content: none;
+    }
+  }
+}
+
+// Defra organisation logo — text lock-up with a govuk crest and a green keyline,
+// standing in for the GOV.UK logo.
+.app-organisation-logo {
+  display: block;
+  @include govuk-font($size: 19, $line-height: 1);
+  text-decoration: none;
+  padding-left: 50px;
+  border-left: 2px solid $internal-defra-brand;
+  background: url(/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-crest.svg) 4px 1px / auto 34px no-repeat;
+  user-select: none;
+}
+
+// Service navigation — strip the GDS grey band so it sits cleanly under the
+// Defra header keyline.
+.hods-header .govuk-service-navigation {
+  background: none;
+  border: 0;
+}
+
+// -----------------------------------------------------------------------------
+// Footer
+// -----------------------------------------------------------------------------
+.hods-footer {
+  border-top: 1px solid govuk-colour("mid-grey");
+  background-color: govuk-colour("white");
+
+  &__inner {
+    @include govuk-width-container;
+  }
+
+  &__container {
+    @include govuk-font($size: 16);
+    @include govuk-responsive-padding(6, "top");
+    @include govuk-responsive-padding(6, "bottom");
+    margin: 0 auto;
+  }
+
+  &__content {
+    margin-bottom: govuk-spacing(2);
+  }
+
+  &__navigation-list {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  &__navigation-item {
+    @include govuk-font($size: 16);
+    @include govuk-responsive-padding(4, "right");
+    list-style: none;
+  }
+
+  &__link {
+    color: #3b3b3b;
+
+    &:active,
+    &:hover,
+    &:link,
+    &:visited {
+      color: #3b3b3b;
+    }
+  }
+}

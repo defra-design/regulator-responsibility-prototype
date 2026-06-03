@@ -1,0 +1,38 @@
+{#
+  internal-defra — header
+  -----------------------------------------------------------------------------
+  Defra-branded header extracted from the Home Office Design System (HODS) and
+  the Defra theme in defra-design/reex-regulator-prototype. Self-contained — no
+  home-office-kit dependency. Styles live in app/assets/sass/_internal-defra.scss.
+
+  Replaces the GOV.UK logo with the Defra organisation lock-up, and carries the
+  same header information as the GDS variant: organisation name, signed-in user,
+  Sign out, service name and Manage account.
+#}
+<header class="hods-header" role="banner">
+  <div class="hods-header__container hods-width-container govuk-width-container">
+    <div class="hods-header__main">
+      <div class="hods-header__logo">
+        <div class="app-organisation-logo">
+          Department for Environment,<br>Food &amp; Rural Affairs
+        </div>
+      </div>
+      <div class="hods-header__account-menu">
+        <ul>
+          <li>Syed Raza</li>
+          <li><a href="/">Environment Agency</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  {{ govukServiceNavigation({
+    serviceName: "pEPR: Regulators' Service",
+    serviceUrl: "/" ~ version ~ "/certificates-of-compliance/branding/regulator-index-defra",
+    navigationId: "service-navigation",
+    navigation: [
+      { href: "#", text: "Manage account" },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+</header>
