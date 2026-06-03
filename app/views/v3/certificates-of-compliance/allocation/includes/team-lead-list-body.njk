@@ -33,7 +33,7 @@
       {% elif successBanner.type == 'unassign' %}
         {{ govukNotificationBanner({
           type: "success",
-          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " now unallocated."
+          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " now unassigned."
         }) }}
       {% endif %}
     {% endif %}

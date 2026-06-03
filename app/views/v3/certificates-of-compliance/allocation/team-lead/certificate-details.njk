@@ -51,7 +51,7 @@
 
       {# Allocation summary — team-lead view: Re-assign / Assign action link in the row.
          Goes to the single-case picker (not the bulk-assign page). #}
-      {% set assignedDisplay = cert.allocatedToName or "Unallocated" %}
+      {% set assignedDisplay = cert.allocatedToName or "Unassigned" %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           {{ govukSummaryList({
