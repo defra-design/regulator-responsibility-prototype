@@ -80,6 +80,7 @@
               <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'percentage' else 'none' }}">Percentage met</th>
             {% elif id != 'not-submitted' %}
               <th class="govuk-table__header" scope="col" aria-sort="none">Regulation 43</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
             {% endif %}
             <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'assigned-to' else 'none' }}">Assigned to</th>
             {% if includeDateColumn %}
@@ -134,6 +135,13 @@
                     {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
                   {% else %}
                     {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
+                  {% if cert.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
                   {% endif %}
                 </td>
               {% endif %}
