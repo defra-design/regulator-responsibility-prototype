@@ -53,10 +53,10 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 **Developer:** Interaction Designer in a UK government digital delivery team with coding experience, seeking help with complex coding concepts and creating interactive, data-driven prototypes.
 
 **Domain references:** See `CLAUDE-REFERENCE.md` for the full index. Key locations:
-- Guidance and regulations: `app/docs/guidance/`
-- Certificates of compliance: `app/docs/COC_*`
-- MoJ Frontend v8 components: `app/docs/MOJ_FRONTEND.md`
-- DWP Frontend v3 components and patterns: `app/docs/DWP_FRONTEND.md`
+- Guidance and regulations: `app/docs/shared/guidance/`
+- Certificates of compliance: `app/docs/certificates-of-compliance/`
+- MoJ Frontend v8 components: `app/docs/shared/reference/MOJ_FRONTEND.md`
+- DWP Frontend v3 components and patterns: `app/docs/shared/reference/DWP_FRONTEND.md`
 
 **Key domain timing (pEPR annual cycle):** Spans three years. Recycling obligations for a compliance year are based on packaging data from the **preceding** year, and certified in the **following** year:
 - **Year Y−1 (data year):** Producer collects and reports packaging data. H1 due 1 Oct (Y−1), H2 due ~1 Apr (Y).
@@ -240,9 +240,10 @@ When the user gives design feedback (spacing, font size, margins, tag colours), 
 
 Detail in `CLAUDE-AGENTS.md`. Headline points:
 
-- **Human-facing deliverables go in `artifacts/` as self-contained HTML** — plans, flow maps, design-option comparisons, audits, QA/test reports, research summaries. Copy `artifacts/_template.html`, fill the head meta tags, use the decision/warning callouts to make intentions explicit, and tell the user the URL (`localhost:3000/artifacts/...`). Short answers and quick edits stay as chat. CLAUDE.md, `app/docs/`, and `.planning/` stay Markdown. Full convention in `CLAUDE-AGENTS.md`.
-- **Exploring a design challenge → create a design options doc by default.** Whenever there's more than one way to approach a design decision (header layout, component placement, journey, page structure, etc.), build a self-contained HTML "design options" artifact: one section per option with a **screenshot** and a one-line description, the chosen option clearly tagged. Capture each option by temporarily building it, screenshotting with `node scripts/screenshot-page.js <url> [out]`, then restoring; embed the PNGs as base64 so the doc is portable. Keep the doc updated as new options emerge so it stays the running reference of what's been explored. Tell the user the URL.
+- **Human-facing deliverables go in the docs library as self-contained HTML** — plans, flow maps, design-option comparisons, audits, QA/test reports, research summaries. Copy `app/docs/_template.html` into the matching `app/docs/<topic>/<type>/` folder (e.g. `certificates-of-compliance/design-options/`), fill the head meta tags, use the decision/warning callouts to make intentions explicit, and tell the user the URL (`localhost:3000/docs/<topic>/<type>/<file>`). Short answers and quick edits stay as chat. CLAUDE.md and `.planning/` stay Markdown. Full convention in `CLAUDE-AGENTS.md` "Documentation library".
+- **Exploring a design challenge → create a design options doc by default.** Whenever there's more than one way to approach a design decision (header layout, component placement, journey, page structure, etc.), build a self-contained HTML "design options" artefact in `app/docs/<topic>/design-options/`: one section per option with a **screenshot** and a one-line description, the chosen option clearly tagged. Capture each option by temporarily building it, screenshotting with `node scripts/screenshot-page.js <url> [out]`, then restoring; embed the PNGs as base64 so the doc is portable. Keep the doc updated as new options emerge so it stays the running reference of what's been explored. Tell the user the URL.
 - **Quality agents auto-spawn** on file-change triggers (e.g. `design-reviewer` after editing a `.njk`, `route-checker` after editing a route, `cross-folder-consistency-checker` after editing main). Run in background. Don't ask permission — `CLAUDE-AGENTS.md` lists every trigger.
+- **Always run the `content-designer` agent on content you write or are asked to change** — new or reworded `.njk` copy (headings, labels, hint text, buttons, errors, body copy) and any docs, requirements or artefacts under `app/docs/`. After drafting, run the agent to review, then apply its suggestions. Write everything in **plain English**: short sentences, everyday words, active voice, no jargon, and simple, human-readable phrasing (GOV.UK style guide). This does **not** override "never change existing prototype copy without permission" above — it applies only to content you are creating or have explicit permission to change.
 - **Before working in a version**, read `app/views/{version}/VERSION.md`.
 - **Before replacing a design**, snapshot it. Per-page: `node scripts/snapshot-page.js <url> [date]`. Folder/journey: `npm run snapshot:folder <target-folder>`.
 - **Sharing changes**: `feat/<short-name>` branch → `npm run screenshot-page <url>` → PR with screenshot in the template.
@@ -252,8 +253,8 @@ Detail in `CLAUDE-AGENTS.md`. Headline points:
 
 ## Documentation
 
-- Markdown in `app/docs/`, rendered via `marked`.
-- Inter-doc links must omit the `.md` extension — docs are served at `/docs/FILENAME`; the route handler appends `.md`.
+- All docs + artefacts live under `app/docs/<topic>/<type>/` (topics: `certificates-of-compliance`, `caseworking`, `shared`; types: `overview`, `requirements`, `design-options`, `audits`, `research`, `reference`, `guidance`). Markdown is rendered via `marked`; self-contained `.html` artefacts are served raw. See `CLAUDE-AGENTS.md` "Documentation library".
+- Served at `/docs/<topic>/<type>/<file>` (no extension). Inter-doc links should use this full path. Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
 - Always include source links — inline hyperlinks to source material throughout the document.
 
 ---
