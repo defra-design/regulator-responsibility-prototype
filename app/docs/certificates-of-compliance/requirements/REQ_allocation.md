@@ -10,7 +10,6 @@
 - [Functional requirements](#functional-requirements)
 - [Journeys](#journeys)
 - [Prototype links](#prototype-links)
-- [Screenshots](#screenshots)
 
 
 
@@ -96,35 +95,3 @@ High-level requirements grouped by who can do what. IDs are stable so they can b
 | Certificate / statement detail | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=107643 |
 | Accept a certificate | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/caseworker/accept-certificate?orgId=107643 |
 | Cancel a certificate (step 1 — reason) | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/caseworker/cancel-certificate?orgId=107643 |
-
-
-
-## Screenshots
-
-### Team lead — Pending tab (default landing)
-![Team-lead pending list with progress stats and pending submissions table](/public/images/requirements/allocation-team-lead/team-lead-pending.png)
-The default view shows the 2026 relevant year, search, the producer-type filter, allocation-progress stats (Not submitted / Pending / Accepted, plus Submissions to action and Total allocated), the Distribute button, and the Pending table with multi-select and Assign / Unassign actions.
-
-### Team lead — compliance schemes stream
-![Team-lead list filtered to compliance schemes showing Regulation 43 and Recycling obligations columns](/public/images/requirements/allocation-team-lead/team-lead-compliance-schemes.png)
-The same page filtered to compliance schemes. The table shows Regulation 43 and Recycling obligations columns instead of the direct-producer columns.
-
-### Team lead — certificate / statement detail
-![Certificate of compliance detail page for a single organisation](/public/images/requirements/allocation-team-lead/team-lead-certificate-details.png)
-A case opened from the list, showing obligation status, material breakdown, previous years, and case notes.
-
-### Team lead — distribute pending submissions (step 1)
-![Distribute settings page for splitting the unallocated pool across caseworkers](/public/images/requirements/allocation-team-lead/distribute-settings.png)
-Step 1: split the unallocated pending pool across the team's caseworkers.
-
-### Caseworker — Assigned to me (default landing)
-![Caseworker list showing the Assigned to me tab with their own cases](/public/images/requirements/allocation-caseworker/caseworker-assigned-to-me.png)
-The caseworker's view of their own cases, with search, the producer-type filter, and status tabs.
-
-### Caseworker — Pending tab (claim work)
-![Caseworker Pending tab showing unallocated cases with an Assign to me action](/public/images/requirements/allocation-caseworker/caseworker-pending.png)
-The Pending tab shows unallocated cases. The caseworker can select one or more and claim them with "Assign to me".
-
-### Caseworker — certificate / statement detail
-![Caseworker certificate detail with Accept and Cancel actions](/public/images/requirements/allocation-caseworker/caseworker-certificate-details.png)
-A case opened for review, showing obligation status, material breakdown, previous years, and case notes. The caseworker can accept or cancel it.
