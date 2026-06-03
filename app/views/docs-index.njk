@@ -21,7 +21,7 @@
         {% for type in topic.types %}
           {% set rows = [] %}
           {% for doc in type.docs %}
-            {% set docCell %}<a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a>{% if doc.format == 'html' %} {{ govukTag({ text: "Interactive", classes: "govuk-tag--purple" }) }}{% endif %}{% endset %}
+            {% set docCell %}<a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a>{% endset %}
             {% set rows = (rows.push([
               { html: docCell, classes: "govuk-!-width-one-third" },
               { text: doc.description, classes: "govuk-body-s" }
