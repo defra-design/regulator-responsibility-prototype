@@ -103,16 +103,14 @@
         {% endif %}
       {% endif %}
 
-      {# Build obligation status tag (producers only — compliance schemes use Regulation 43) #}
-      {% if cert.type != 'compliance-scheme' %}
-        {% set obligationTagHtml %}
-          {% if obligationStatus == 'met' %}
-            {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
-          {% elif obligationStatus == 'not-met' %}
-            {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
-          {% endif %}
-        {% endset %}
-      {% endif %}
+      {# Build obligation status tag — shown for all producer types #}
+      {% set obligationTagHtml %}
+        {% if obligationStatus == 'met' %}
+          {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+        {% elif obligationStatus == 'not-met' %}
+          {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+        {% endif %}
+      {% endset %}
 
       {# Build Regulation 43 requirements tag (compliance schemes only) #}
       {% if cert.type == 'compliance-scheme' %}
@@ -134,6 +132,7 @@
       {% set statusRows = [] %}
       {% if cert.type == 'compliance-scheme' %}
         {% set statusRows = (statusRows.push({ key: { text: "Regulation 43 requirements" }, value: { html: reg43TagHtml } }), statusRows) %}
+        {% set statusRows = (statusRows.push({ key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } }), statusRows) %}
       {% else %}
         {% set statusRows = (statusRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), statusRows) %}
       {% endif %}
