@@ -131,7 +131,7 @@ High-level requirements grouped by who can do what. IDs are stable so they can b
 
 | Page / view | URL |
 |---|---|
-| {Page / tab name} | {full http://localhost:3000/... URL — keep #fragment / ?query} |
+| {Page / tab name} | {full https://regulator-responsibility-app-359d82a07820.herokuapp.com/... URL — keep #fragment / ?query} |
 
 ### {Persona B}
 
@@ -157,7 +157,7 @@ High-level requirements grouped by who can do what. IDs are stable so they can b
 - **Contents** links use the heading text lowercased with spaces as hyphens (`## Functional requirements` → `#functional-requirements`). The six links above are the standard set — list them in the same order, and do not list Contents itself.
 - **Personas** is a four-column table: Persona | Name (prototype) | Organisation | Role. Pull the name and organisation from the prototype's persona logic.
 - **Functional requirements** is always one "Shared" group plus one group per persona. Give each group a stable two-letter prefix in brackets in the heading — `Shared (SH)`, `{Team lead} only (TL)`, `{Caseworker} only (CW)` — and number rows within the group from 1 (`SH-1`, `TL-1`, `CW-1`). Each row is `ID | Requirement | Description`: a short capability title and a one-line description. No acceptance criteria.
-- **Journeys** and **Prototype links** both split into one `###` subsection per persona. Journeys are short numbered, page-level steps. Prototype links are `Page / view | URL` tables with full clickable URLs.
+- **Journeys** and **Prototype links** both split into one `###` subsection per persona. Journeys are short numbered, page-level steps. Prototype links are `Page / view | URL` tables. The URLs must use the **deployed Heroku base** `https://regulator-responsibility-app-359d82a07820.herokuapp.com` (not `localhost`) — the doc is read by people who don't run the prototype locally. Keep `#fragment` / `?query` anchors that select the right view.
 - **Screenshots** use `### {Persona} — {view}` headings, each followed by the image and a single caption line.
 
 ## Rules
@@ -166,7 +166,7 @@ High-level requirements grouped by who can do what. IDs are stable so they can b
 2. **Reverse-engineer, don't invent.** Document what the prototype does. If a requirement seems missing or a decision is open, leave it out — do **not** invent scope and do **not** add an Open questions / Notes for scoping section. The structure is fixed.
 3. **Match the structure exactly.** Same sections, same order, same tables, same headings as the Document format above. Do not add, rename, merge, or reorder sections.
 4. **Never change prototype content.** You are read-only against the prototype. You only write the requirements doc and screenshots. Do not edit `.njk`, route, or data files.
-5. **Real, clickable URLs.** Always give full `http://localhost:3000/...` URLs so the reader can open the live prototype. Preserve `#fragment` and `?query` anchors that select the right view.
+5. **Real, clickable URLs.** Prototype-link URLs use the deployed Heroku base `https://regulator-responsibility-app-359d82a07820.herokuapp.com/...` (not `localhost`), so a reader who doesn't run the prototype locally can open them. Preserve `#fragment` and `?query` anchors that select the right view. (Screenshots are still captured from the local dev server at `http://localhost:3000` — only the links in the doc point to Heroku.)
 6. **Screenshots earn their place.** One per distinct view/state/step, per persona. Save them under `app/assets/images/requirements/<feature>/`, reference them with their served `/public/images/requirements/<feature>/...` path so they render in the prototype `/docs` viewer.
 7. **Cover the milestone, not just one screen.** If the page is part of a journey (assign, distribute, accept, cancel…), map the whole journey across both personas, but keep each part at the same high altitude.
 8. **Plain markdown.** No HTML, no GOV.UK macros — it has to paste/import into Confluence cleanly.

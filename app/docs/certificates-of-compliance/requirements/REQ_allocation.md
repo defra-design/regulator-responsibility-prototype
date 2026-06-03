@@ -77,25 +77,25 @@ High-level requirements grouped by who can do what. IDs are stable so they can b
 
 | Page / view | URL |
 |---|---|
-| List — Pending tab (default) | http://localhost:3000/v3/certificates-of-compliance/allocation/team-lead/certificates#pending |
-| List — compliance schemes stream | http://localhost:3000/v3/certificates-of-compliance/allocation/team-lead/certificates?producer-type=compliance-scheme#pending |
-| List — Accepted tab | http://localhost:3000/v3/certificates-of-compliance/allocation/team-lead/certificates#accepted |
-| List — Not submitted tab | http://localhost:3000/v3/certificates-of-compliance/allocation/team-lead/certificates#not-submitted |
-| Certificate / statement detail | http://localhost:3000/v3/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=100032 |
-| Distribute pending submissions (step 1 — settings) | http://localhost:3000/v3/certificates-of-compliance/allocation/distribute-settings |
-| Distribute pending submissions (step 2 — review) | http://localhost:3000/v3/certificates-of-compliance/allocation/distribute-review |
-| Assign selected cases to a caseworker (picker) | http://localhost:3000/v3/certificates-of-compliance/allocation/team-lead/assign-to-caseworker |
+| List — Pending tab (default) | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/team-lead/certificates#pending |
+| List — compliance schemes stream | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/team-lead/certificates?producer-type=compliance-scheme#pending |
+| List — Accepted tab | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/team-lead/certificates#accepted |
+| List — Not submitted tab | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/team-lead/certificates#not-submitted |
+| Certificate / statement detail | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=100032 |
+| Distribute pending submissions (step 1 — settings) | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/distribute-settings |
+| Distribute pending submissions (step 2 — review) | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/distribute-review |
+| Assign selected cases to a caseworker (picker) | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/team-lead/assign-to-caseworker |
 
 ### Caseworker
 
 | Page / view | URL |
 |---|---|
-| List — Assigned to me (default) | http://localhost:3000/v3/certificates-of-compliance/allocation/caseworker/certificates |
-| List — Pending tab (claim work) | http://localhost:3000/v3/certificates-of-compliance/allocation/caseworker/certificates?tab=pending |
-| List — compliance schemes stream | http://localhost:3000/v3/certificates-of-compliance/allocation/caseworker/certificates?producer-type=compliance-scheme |
-| Certificate / statement detail | http://localhost:3000/v3/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=107643 |
-| Accept a certificate | http://localhost:3000/v3/certificates-of-compliance/allocation/caseworker/accept-certificate?orgId=107643 |
-| Cancel a certificate (step 1 — reason) | http://localhost:3000/v3/certificates-of-compliance/allocation/caseworker/cancel-certificate?orgId=107643 |
+| List — Assigned to me (default) | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/caseworker/certificates |
+| List — Pending tab (claim work) | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/caseworker/certificates?tab=pending |
+| List — compliance schemes stream | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/caseworker/certificates?producer-type=compliance-scheme |
+| Certificate / statement detail | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=107643 |
+| Accept a certificate | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/caseworker/accept-certificate?orgId=107643 |
+| Cancel a certificate (step 1 — reason) | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/caseworker/cancel-certificate?orgId=107643 |
 
 
 
