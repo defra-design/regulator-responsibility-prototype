@@ -567,298 +567,203 @@ router.use(function (req, res, next) {
 });
 
 // ============================================
-// DOCUMENTATION ROUTES
+// DOCUMENTATION ROUTES (unified docs + artefacts)
 // ============================================
+//
+// Human-facing deliverables live under app/docs/<topic>/<type>/ as either
+// markdown (.md, rendered via marked) or self-contained HTML (.html, served
+// raw). The /docs index groups them topic -> type. Legacy /artifacts and flat
+// /docs/<file> URLs redirect into the tree. See CLAUDE-AGENTS.md.
 
-/**
- * Documentation folders — group related docs under a single card on the index page.
- *
- * Each folder has:
- *   slug: URL path segment (used in /docs/folder/:slug)
- *   title: Display name on the index page
- *   description: Short summary shown on the folder card
- *   prefix: Filename prefix to auto-match (e.g., 'COC_' matches all COC_*.md files)
- *   files: (optional) Additional filenames to include that don't match the prefix
- */
-const docFolders = [
+const docsDir = path.join(__dirname, 'docs');
+const SAFE_DOC_SEGMENT = /^[a-zA-Z0-9_-]+$/;
+
+// Topics in display order. Folders not listed here (Archive, screenshots) are
+// ignored by the index. Add a topic here to surface it.
+const DOCS_TOPICS = [
   {
     slug: 'certificates-of-compliance',
     title: 'Certificates of compliance',
-    description: 'Research findings, requirements, prototyping brief, process maps, and regulatory reference for the CoC feature.',
-    prefix: 'COC_'
+    description: 'Requirements, design options, audits, research and reference for the certificates of compliance work (v3).'
   },
   {
     slug: 'caseworking',
     title: 'Caseworking',
-    description: 'Research, data audits, user journeys, roadmap, and feature gap analysis for the caseworking prototype.',
-    prefix: 'CW_',
-    archiveFiles: ['CW_ROADMAP', 'CW_RESEARCH_PLAN', 'CW_PROTOTYPE-OVERVIEW', 'CW_USER-JOURNEYS']
+    description: 'Overview, data audits, research and reference for the caseworking prototype.'
   },
   {
-    slug: 'requirements',
-    title: 'Requirements',
-    description: 'High-level requirements breakdowns of prototype pages, journeys, and milestones — for handing designs to business analysts and engineers to scope and build.',
-    prefix: 'REQ_'
+    slug: 'shared',
+    title: 'Shared',
+    description: 'Cross-cutting guidance, frontend references and prototype-wide documentation.'
   }
 ];
 
+// Type sub-folders in display order. Unknown types fall to the end.
+const DOCS_TYPE_LABELS = {
+  overview: 'Overview',
+  requirements: 'Requirements',
+  'design-options': 'Design options',
+  audits: 'Audits',
+  research: 'Research',
+  reference: 'Reference',
+  guidance: 'Guidance'
+};
+
+function humaniseSlug (slug) {
+  return slug.replace(/[-_]/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+}
+
 /**
- * Resolve folder file lists dynamically by scanning docs/ for prefix matches.
- * Runs once at startup and on each request (to pick up new files without restart).
+ * Build a listing entry for one doc file (.md or .html).
  */
-function resolveFolderFiles(docsDir) {
-  const allFiles = fs.readdirSync(docsDir).filter(f => f.endsWith('.md'));
-  docFolders.forEach(folder => {
-    const matched = allFiles
-      .filter(f => folder.prefix && f.startsWith(folder.prefix))
-      .map(f => f.replace('.md', ''));
-    const extra = (folder.files || []).filter(f => !matched.includes(f));
-    folder._resolvedFiles = [...matched, ...extra];
-  });
-}
-
-// Build the set of foldered files for exclusion from the ungrouped list
-function getFolderedFiles() {
-  const set = new Set();
-  docFolders.forEach(folder => {
-    (folder._resolvedFiles || []).forEach(f => set.add(f));
-  });
-  return set;
+function buildDocEntry (topicSlug, typeSlug, file) {
+  const fullPath = path.join(docsDir, topicSlug, typeSlug, file);
+  const isHtml = file.endsWith('.html');
+  const base = file.replace(/\.(md|html)$/, '');
+  const content = fs.readFileSync(fullPath, 'utf8');
+  const stats = fs.statSync(fullPath);
+  let title;
+  let description = null;
+  if (isHtml) {
+    const t = content.match(/<title>([\s\S]*?)<\/title>/i);
+    title = t ? t[1].trim() : humaniseSlug(base);
+    const d = content.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
+    description = d ? d[1] : null;
+  } else {
+    const t = content.match(/^#\s+(.+)$/m);
+    title = t ? t[1] : humaniseSlug(base);
+    const d = content.match(/^#\s+.+$\n+([^\n>].*?)(?:\n\n|$)/m);
+    description = d ? d[1].substring(0, 200) : null;
+  }
+  return {
+    filename: base,
+    title: title,
+    description: description,
+    format: isHtml ? 'html' : 'md',
+    href: '/docs/' + topicSlug + '/' + typeSlug + '/' + base,
+    lastModified: stats.mtime
+  };
 }
 
 /**
- * Helper: extract metadata from a markdown file
+ * Scan app/docs/<topic>/<type>/ and build the topic -> type -> docs tree.
+ * Runs on each request so new files appear without a restart.
  */
-function extractDocMeta(filePath, filename) {
-  const content = fs.readFileSync(filePath, 'utf8');
-  const titleMatch = content.match(/^#\s+(.+)$/m);
-  const title = titleMatch ? titleMatch[1] : filename.replace(/_/g, ' ').replace(/-/g, ' ');
-  const descriptionMatch = content.match(/^#\s+.+$\n\n(.+?)(?:\n\n|$)/m);
-  const description = descriptionMatch ? descriptionMatch[1].substring(0, 200) : null;
-  const stats = fs.statSync(filePath);
-  return { filename, title, description, lastModified: stats.mtime };
+function buildDocsTree () {
+  const typeOrder = Object.keys(DOCS_TYPE_LABELS);
+  return DOCS_TOPICS.map(function (topic) {
+    const topicPath = path.join(docsDir, topic.slug);
+    let types = [];
+    if (fs.existsSync(topicPath)) {
+      types = fs.readdirSync(topicPath)
+        .filter(function (t) {
+          return SAFE_DOC_SEGMENT.test(t) && fs.statSync(path.join(topicPath, t)).isDirectory();
+        })
+        .map(function (typeSlug) {
+          const typePath = path.join(topicPath, typeSlug);
+          const docs = fs.readdirSync(typePath)
+            .filter(function (f) { return (f.endsWith('.md') || f.endsWith('.html')) && !f.startsWith('_'); })
+            .map(function (f) { return buildDocEntry(topic.slug, typeSlug, f); })
+            .sort(function (a, b) { return b.lastModified - a.lastModified; });
+          return { slug: typeSlug, title: DOCS_TYPE_LABELS[typeSlug] || humaniseSlug(typeSlug), docs: docs };
+        })
+        .filter(function (t) { return t.docs.length; })
+        .sort(function (a, b) {
+          const ai = typeOrder.indexOf(a.slug);
+          const bi = typeOrder.indexOf(b.slug);
+          return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+        });
+    }
+    const docCount = types.reduce(function (n, t) { return n + t.docs.length; }, 0);
+    return { slug: topic.slug, title: topic.title, description: topic.description, types: types, docCount: docCount };
+  }).filter(function (t) { return t.docCount; });
 }
 
 /**
- * Route to display documentation index page
- *
- * Shows doc folders first, then ungrouped files below.
+ * Find a doc anywhere in the tree by its base filename (for legacy redirects).
+ */
+function findDocByFilename (filename) {
+  const tree = buildDocsTree();
+  for (let i = 0; i < tree.length; i++) {
+    for (let j = 0; j < tree[i].types.length; j++) {
+      const hit = tree[i].types[j].docs.find(function (d) { return d.filename === filename; });
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
+
+/**
+ * Documentation index - topics, each with type sub-groups listing both
+ * markdown docs and HTML artefacts.
  *
  * Route: GET /docs
  */
 router.get('/docs', function (req, res) {
   try {
-    const docsDir = path.join(__dirname, 'docs');
-    const files = fs.readdirSync(docsDir);
-
-    // Resolve folder file lists from prefixes (picks up new files each request)
-    resolveFolderFiles(docsDir);
-    const folderedFiles = getFolderedFiles();
-
-    // Build folder cards with doc count and most recent modified date
-    const folders = docFolders.map(folder => {
-      let docCount = 0;
-      let latestModified = new Date(0);
-      folder._resolvedFiles.forEach(f => {
-        const filePath = path.join(docsDir, f + '.md');
-        if (fs.existsSync(filePath)) {
-          docCount++;
-          const stats = fs.statSync(filePath);
-          if (stats.mtime > latestModified) latestModified = stats.mtime;
-        }
-      });
-      return {
-        slug: folder.slug,
-        title: folder.title,
-        description: folder.description,
-        docCount: docCount,
-        lastModified: latestModified
-      };
-    });
-
-    // Filter for ungrouped markdown files
-    const docs = files
-      .filter(file => file.endsWith('.md'))
-      .filter(file => !folderedFiles.has(file.replace('.md', '')))
-      .map(file => {
-        const filename = file.replace('.md', '');
-        const filePath = path.join(docsDir, file);
-        return extractDocMeta(filePath, filename);
-      })
-      .sort((a, b) => b.lastModified - a.lastModified);
-
-    res.render('docs-index', {
-      folders: folders,
-      docs: docs
-    });
+    res.render('docs-index', { topics: buildDocsTree() });
   } catch (err) {
     console.error('Error loading documentation index:', err);
-    res.status(500).render('error', {
-      error: 'Error loading documentation',
-      message: err.message
-    });
+    res.status(500).render('error', { error: 'Error loading documentation', message: err.message });
   }
 });
 
 /**
- * Route to display a documentation folder listing
+ * Serve a single doc: app/docs/<topic>/<type>/<file>.
+ * Markdown is rendered via marked; HTML artefacts are sent raw.
  *
- * Shows all docs belonging to a folder, with back link to /docs.
- *
- * Route: GET /docs/folder/:slug
+ * Route: GET /docs/:topic/:type/:file
  */
-router.get('/docs/folder/:slug', function (req, res) {
-  try {
-    const folder = docFolders.find(f => f.slug === req.params.slug);
-    if (!folder) {
-      return res.status(404).render('error', {
-        error: 'Folder not found',
-        message: 'The documentation folder could not be found.'
-      });
-    }
-
-    const docsDir = path.join(__dirname, 'docs');
-    resolveFolderFiles(docsDir);
-    const archiveSet = new Set(folder.archiveFiles || []);
-    const allDocs = folder._resolvedFiles
-      .filter(f => fs.existsSync(path.join(docsDir, f + '.md')))
-      .map(f => {
-        const filePath = path.join(docsDir, f + '.md');
-        const meta = extractDocMeta(filePath, f);
-        meta.href = f.includes('/') ? '/docs/folder/' + folder.slug + '/' + f.split('/').pop() : '/docs/' + f;
-        return meta;
-      })
-      .sort((a, b) => b.lastModified - a.lastModified);
-
-    const docs = allDocs.filter(d => !archiveSet.has(d.filename));
-    const archiveDocs = allDocs.filter(d => archiveSet.has(d.filename));
-
-    res.render('docs-folder', {
-      folder: folder,
-      docs: docs,
-      archiveDocs: archiveDocs
-    });
-  } catch (err) {
-    console.error('Error loading documentation folder:', err);
-    res.status(500).render('error', {
-      error: 'Error loading documentation',
-      message: err.message
-    });
+router.get('/docs/:topic/:type/:file', function (req, res) {
+  const topic = req.params.topic;
+  const type = req.params.type;
+  const file = req.params.file;
+  if (![topic, type, file].every(function (s) { return SAFE_DOC_SEGMENT.test(s); })) {
+    return res.status(400).send('Invalid request');
   }
-});
+  const dir = path.join(docsDir, topic, type);
+  const htmlPath = path.join(dir, file + '.html');
+  const mdPath = path.join(dir, file + '.md');
 
-/**
- * Route to display a doc from within a folder's subfolder
- *
- * Handles files that live in subdirectories (e.g., coc_docs/atos_ur_doc.md)
- * and renders them with a back link to the folder listing.
- *
- * Route: GET /docs/folder/:slug/:filename
- */
-router.get('/docs/folder/:slug/:filename', function (req, res) {
-  try {
-    const folder = docFolders.find(f => f.slug === req.params.slug);
-    const filename = req.params.filename;
-
-    if (!folder || !/^[a-zA-Z0-9_-]+$/.test(filename)) {
-      return res.status(400).send('Invalid request');
-    }
-
-    // Find the matching file in the folder's file list (check subfolder paths)
-    resolveFolderFiles(path.join(__dirname, 'docs'));
-    const matchingFile = folder._resolvedFiles.find(f => {
-      const basename = f.includes('/') ? f.split('/').pop() : f;
-      return basename === filename;
-    });
-
-    if (!matchingFile) {
-      return res.status(404).render('error', {
-        error: 'Documentation not found',
-        message: 'The documentation file could not be found in this folder.'
-      });
-    }
-
-    const docsDir = path.join(__dirname, 'docs');
-    const docsPath = path.join(docsDir, matchingFile + '.md');
-
-    if (!fs.existsSync(docsPath)) {
-      return res.status(404).render('error', {
-        error: 'Documentation not found',
-        message: 'The documentation file could not be found.'
-      });
-    }
-
-    const markdown = fs.readFileSync(docsPath, 'utf8');
+  if (fs.existsSync(htmlPath)) {
+    return res.type('html').send(fs.readFileSync(htmlPath, 'utf8'));
+  }
+  if (fs.existsSync(mdPath)) {
+    const markdown = fs.readFileSync(mdPath, 'utf8');
     const html = sanitiseHtml(marked.parse(markdown));
     const titleMatch = markdown.match(/^#\s+(.+)$/m);
-    const title = titleMatch ? titleMatch[1] : filename.replace(/_/g, ' ').replace(/-/g, ' ');
-
-    res.render('docs', {
+    const title = titleMatch ? titleMatch[1] : humaniseSlug(file);
+    return res.render('docs', {
       title: title,
       content: html,
-      backLink: '/docs/folder/' + folder.slug,
-      backLinkText: folder.title
-    });
-  } catch (err) {
-    console.error('Error rendering documentation:', err);
-    res.status(500).render('error', {
-      error: 'Error loading documentation',
-      message: err.message
+      backLink: '/docs',
+      backLinkText: 'Documentation'
     });
   }
+  return res.status(404).render('error', {
+    error: 'Documentation not found',
+    message: 'The documentation file could not be found.'
+  });
 });
 
 /**
- * Route to display markdown documentation files as HTML
- * 
- * This route allows viewing markdown files from the docs/ folder
- * as formatted HTML pages with GOV.UK styling.
- * 
+ * Legacy redirect - old flat /docs/<file> URLs resolve to the new tree path.
+ *
  * Route: GET /docs/:filename
- * Example: /docs/CREATING_NEW_VERSION
  */
 router.get('/docs/:filename', function (req, res) {
-  try {
-    const filename = req.params.filename;
-    
-    // Security: Only allow alphanumeric, hyphens, and underscores
-    if (!/^[a-zA-Z0-9_-]+$/.test(filename)) {
-      return res.status(400).send('Invalid filename');
-    }
-    
-    // Construct file path
-    const docsPath = path.join(__dirname, 'docs', `${filename}.md`);
-    
-    // Check if file exists
-    if (!fs.existsSync(docsPath)) {
-      return res.status(404).render('error', {
-        error: 'Documentation not found',
-        message: `The documentation file "${filename}.md" could not be found.`
-      });
-    }
-    
-    // Read markdown file
-    const markdown = fs.readFileSync(docsPath, 'utf8');
-    
-    // Convert markdown to HTML
-    const html = sanitiseHtml(marked.parse(markdown));
-    
-    // Extract title from first H1 or use filename
-    const titleMatch = markdown.match(/^#\s+(.+)$/m);
-    const title = titleMatch ? titleMatch[1] : filename.replace(/_/g, ' ').replace(/-/g, ' ');
-    
-    // Render template
-    res.render('docs', {
-      title: title,
-      content: html
-    });
-  } catch (err) {
-    console.error('Error rendering documentation:', err);
-    res.status(500).render('error', {
-      error: 'Error loading documentation',
-      message: err.message
-    });
+  const filename = req.params.filename;
+  if (!SAFE_DOC_SEGMENT.test(filename)) {
+    return res.status(400).send('Invalid filename');
   }
+  const hit = findDocByFilename(filename);
+  if (hit) {
+    return res.redirect(301, hit.href);
+  }
+  return res.status(404).render('error', {
+    error: 'Documentation not found',
+    message: 'The documentation file "' + filename + '" could not be found.'
+  });
 });
 
 /**
@@ -876,82 +781,21 @@ router.get('/snapshots', function (req, res) {
 });
 
 // ============================================
-// HTML WORKING ARTIFACTS
+// LEGACY ARTEFACT REDIRECTS
 // ============================================
 //
-// Plans, flow maps, design comparisons, audits, reports and research —
-// produced as self-contained HTML files in the top-level artifacts/ folder
-// and served here so they're viewable in a browser. The dynamic index reads
-// each file's <title> and meta tags; individual files are served statically.
-//
-// See CLAUDE-AGENTS.md "HTML working artifacts" for the convention.
+// HTML artefacts now live under app/docs/<topic>/<type>/ alongside markdown
+// docs (see DOCUMENTATION ROUTES above). These redirects keep old /artifacts
+// links working by resolving them into the unified /docs tree.
 
-const artifactsDir = path.join(__dirname, '..', 'artifacts');
-
-/**
- * Extract listing metadata from an artifact's head tags.
- */
-function extractArtifactMeta (filePath, filename) {
-  const content = fs.readFileSync(filePath, 'utf8');
-  const titleMatch = content.match(/<title>([\s\S]*?)<\/title>/i);
-  const descMatch = content.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
-  const typeMatch = content.match(/<meta\s+name=["']artifact-type["']\s+content=["']([^"']*)["']/i);
-  const dateMatch = content.match(/<meta\s+name=["']artifact-date["']\s+content=["']([^"']*)["']/i);
-  const stats = fs.statSync(filePath);
-  return {
-    filename: filename,
-    title: titleMatch ? titleMatch[1].trim() : filename,
-    description: descMatch ? descMatch[1] : null,
-    type: typeMatch ? typeMatch[1] : null,
-    date: dateMatch ? dateMatch[1] : null,
-    lastModified: stats.mtime
-  };
-}
-
-/**
- * Artifacts index — lists every .html artifact (excluding _-prefixed files
- * like the template), newest first by artifact-date then file mtime.
- *
- * Route: GET /artifacts
- */
 router.get(['/artifacts', '/artifacts/'], function (req, res) {
-  let artifacts = [];
-  try {
-    artifacts = fs.readdirSync(artifactsDir)
-      .filter(f => f.endsWith('.html') && !f.startsWith('_'))
-      .map(f => extractArtifactMeta(path.join(artifactsDir, f), f))
-      .sort((a, b) => {
-        if (a.date && b.date && a.date !== b.date) return a.date < b.date ? 1 : -1;
-        return b.lastModified - a.lastModified;
-      });
-  } catch (err) {
-    // artifacts/ folder doesn't exist yet — render the empty state.
-  }
-  res.render('artifacts-index', { artifacts: artifacts });
+  res.redirect(301, '/docs');
 });
 
-/**
- * Serve an individual artifact file (e.g. /artifacts/plan-x.html).
- *
- * Artifacts are self-contained HTML with inline CSS, so sending the raw file
- * is sufficient — no static asset pipeline needed. Filename is validated to
- * prevent path traversal.
- *
- * Route: GET /artifacts/:filename
- */
 router.get('/artifacts/:filename', function (req, res) {
-  const filename = req.params.filename;
-  if (!/^[a-zA-Z0-9_-]+\.html$/.test(filename)) {
-    return res.status(400).send('Invalid filename');
-  }
-  const filePath = path.join(artifactsDir, filename);
-  if (!fs.existsSync(filePath)) {
-    return res.status(404).render('error', {
-      error: 'Artifact not found',
-      message: 'The artifact "' + filename + '" could not be found.'
-    });
-  }
-  res.type('html').send(fs.readFileSync(filePath, 'utf8'));
+  const base = req.params.filename.replace(/\.html$/, '');
+  const hit = SAFE_DOC_SEGMENT.test(base) ? findDocByFilename(base) : null;
+  res.redirect(301, hit ? hit.href : '/docs');
 });
 
 // ============================================

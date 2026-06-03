@@ -15,47 +15,35 @@
     <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-xl">Documentation</h1>
 
-      {% if folders and folders.length %}
-        <div class="govuk-!-margin-top-6">
-          {% for folder in folders %}
-            <a href="/docs/folder/{{ folder.slug }}" class="docs-folder govuk-!-margin-bottom-4">
-              <div class="docs-folder__icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true" focusable="false">
-                  <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/>
-                </svg>
-              </div>
-              <div class="docs-folder__content">
-                <h2 class="govuk-heading-m govuk-!-margin-bottom-1">{{ folder.title }}</h2>
-                {% if folder.description %}
-                  <p class="govuk-body govuk-!-margin-bottom-1">{{ folder.description }}</p>
-                {% endif %}
-                <p class="govuk-body-s docs-folder__meta">{{ folder.docCount }} document{{ 's' if folder.docCount != 1 }}</p>
-              </div>
-            </a>
+      {% for topic in topics %}
+        <section class="govuk-!-margin-top-8">
+          <h2 class="govuk-heading-l govuk-!-margin-bottom-1">{{ topic.title }}</h2>
+          {% if topic.description %}
+            <p class="govuk-body">{{ topic.description }}</p>
+          {% endif %}
+
+          {% for type in topic.types %}
+            <h3 class="govuk-heading-m govuk-!-margin-top-6 govuk-!-margin-bottom-2">{{ type.title }}</h3>
+            <ul class="govuk-list docs-list">
+              {% for doc in type.docs %}
+                <li class="docs-list__item govuk-!-margin-bottom-3">
+                  <h4 class="govuk-heading-s govuk-!-margin-top-0 govuk-!-margin-bottom-1">
+                    <a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a>
+                    {% if doc.format == 'html' %}
+                      {{ govukTag({ text: "Interactive", classes: "govuk-tag--purple govuk-!-margin-left-2" }) }}
+                    {% endif %}
+                  </h4>
+                  {% if doc.description %}
+                    <p class="govuk-body govuk-!-margin-bottom-0">{{ doc.description }}{% if doc.description | length >= 200 %}...{% endif %}</p>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
           {% endfor %}
-        </div>
-      {% endif %}
+        </section>
+      {% endfor %}
 
-      {% if docs and docs.length %}
-        <div class="govuk-!-margin-top-6">
-          <ul class="govuk-list docs-list">
-            {% for doc in docs %}
-              <li class="docs-list__item govuk-!-margin-bottom-3">
-                <h2 class="govuk-heading-m govuk-!-margin-top-0 govuk-!-margin-bottom-3">
-                  <a href="/docs/{{ doc.filename }}" class="govuk-link govuk-link--no-visited-state">
-                    {{ doc.title }}
-                  </a>
-                </h2>
-                {% if doc.description %}
-                  <p class="govuk-body govuk-!-margin-bottom-3">{{ doc.description }}{% if doc.description | length >= 200 %}...{% endif %}</p>
-                {% endif %}
-              </li>
-            {% endfor %}
-          </ul>
-        </div>
-      {% endif %}
-
-      <div class="govuk-!-margin-top-6">
+      <div class="govuk-!-margin-top-8">
         {{ govukButton({
           text: "Back to prototype",
           classes: "govuk-button--secondary",
