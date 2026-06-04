@@ -1050,11 +1050,16 @@ function registerM3AllocationRoutes (router) {
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
 
-    // Block if any selected case is already assigned — the team lead must
-    // unassign it before they can take it on.
-    var alreadyAssigned = selected.filter(function (orgId) { return !!allocations[orgId] })
-    if (alreadyAssigned.length > 0) {
-      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { count: alreadyAssigned.length }
+    // Block if any selected case is already assigned. Distinguish cases already
+    // assigned to the team lead themselves (just tell them) from cases assigned
+    // to someone else (they must unassign it first).
+    var assignedToOther = selected.filter(function (orgId) { return allocations[orgId] && allocations[orgId] !== currentUser.id })
+    var assignedToSelf = selected.filter(function (orgId) { return allocations[orgId] === currentUser.id })
+    if (assignedToOther.length > 0 || assignedToSelf.length > 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = {
+        count: (assignedToOther.length + assignedToSelf.length),
+        reason: (assignedToOther.length > 0 ? 'other' : 'self')
+      }
       return res.redirect(listUrl)
     }
 

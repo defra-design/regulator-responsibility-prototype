@@ -48,10 +48,15 @@
 
     {# ── Assign error — selected a case that is already assigned ───── #}
     {% if assignError %}
+      {% if assignError.reason == 'self' %}
+        {% set assignErrorText = "This case is already assigned to you." if assignError.count == 1 else "These cases are already assigned to you." %}
+      {% else %}
+        {% set assignErrorText = "You must unassign a case before you can assign it to yourself." %}
+      {% endif %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
         errorList: [
-          { text: "You must unassign a case before you can assign it to yourself." }
+          { text: assignErrorText }
         ]
       }) }}
     {% endif %}
