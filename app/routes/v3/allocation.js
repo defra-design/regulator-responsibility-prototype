@@ -39,7 +39,8 @@ var SESSION_KEYS = {
 // stay in sync (mirrors the cancel-reason templates below).
 var UNASSIGN_REASONS = [
   'The caseworker is on leave or away from work',
-  'The caseworker\'s workload is at capacity'
+  'The caseworker\'s workload is at capacity',
+  'The case was assigned to the wrong caseworker'
 ]
 
 // ============================================
@@ -1032,6 +1033,7 @@ function registerM3AllocationRoutes (router) {
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
       activity: buildActivityFor(req, orgId, cert),
+      isTeamLead: true,
       addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/team-lead/add-comment',
       version: version
     })
@@ -1264,8 +1266,8 @@ function registerM3AllocationRoutes (router) {
       }
     } else if (reasonChoice === 'other' && !otherText) {
       errors = {
-        summary: [{ text: 'Enter a reason for unassigning', href: '#unassign-reason-other' }],
-        other: { text: 'Enter a reason for unassigning' }
+        summary: [{ text: 'Give a reason for unassigning', href: '#unassign-reason-other' }],
+        other: { text: 'Give a reason for unassigning' }
       }
     }
     if (errors) {
@@ -1484,6 +1486,7 @@ function registerM3AllocationRoutes (router) {
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
       activity: buildActivityFor(req, orgId, cert),
+      isTeamLead: false,
       addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/caseworker/add-comment',
       version: version
     })
@@ -1498,6 +1501,89 @@ function registerM3AllocationRoutes (router) {
     var currentUser = req.session.data['currentUser'] || {}
     addCommentForUser(req, orgId, text, currentUser)
     res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(orgId) + '#case-notes')
+  })
+
+  // ------------------------------------------
+  // GET /allocation/examples/submission-history
+  // Component preview — renders ONLY the submission history (activity)
+  // component, with no page chrome. Embedded by the docs patterns library.
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/examples/submission-history', function (req, res) {
+    applyPersonaForJourney(req, 'caseworker')
+    var orgId = req.query.orgId || '100105'
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
+
+    var cert = allCerts.find(function (c) { return c.orgId === orgId })
+    if (!cert) {
+      return res.status(404).send('Example certificate not found')
+    }
+
+    res.render(version + '/certificates-of-compliance/allocation/examples/submission-history', {
+      cert: cert,
+      activity: buildActivityFor(req, orgId, cert),
+      isTeamLead: false,
+      addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/examples/submission-history-add-comment',
+      version: version
+    })
+  })
+
+  // POST companion — adds a note then returns to the component preview.
+  router.post('/certificates-of-compliance/allocation/examples/submission-history-add-comment', function (req, res) {
+    var orgId = req.body.orgId
+    var text = req.body['comment-text']
+    var currentUser = req.session.data['currentUser'] || {}
+    addCommentForUser(req, orgId, text, currentUser)
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/examples/submission-history?orgId=' + encodeURIComponent(orgId) + '#case-notes')
+  })
+
+  // ------------------------------------------
+  // GET /allocation/examples/assignment?part=bulk-assign|self-assign|unassign
+  // Component preview — renders ONE focused allocation assignment panel
+  // (the real multi-select table component) with no page chrome. Each
+  // "part" is a granular allocation action. Embedded by the docs patterns
+  // library.
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/examples/assignment', function (req, res) {
+    var part = req.query.part || 'bulk-assign'
+    applyPersonaForJourney(req, part === 'self-assign' ? 'caseworker' : 'team-lead')
+    seedAllocationsIfEmpty(req)
+    var currentUser = req.session.data['currentUser'] || {}
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
+
+    // Focused dataset: a handful of pending direct-producer submissions.
+    var pending = allCerts.filter(function (c) {
+      return c.type === 'direct-producer' &&
+        c.submissionStatus !== 'Not submitted' && c.submissionStatus !== 'Late' &&
+        c.reviewStatus === 'Pending'
+    })
+
+    var rows
+    if (part === 'unassign') {
+      // Assigned cases — so the "Assigned to" names show and rows can be unassigned.
+      rows = pending.filter(function (c) { return c.allocatedTo }).slice(0, 6)
+    } else {
+      // Unassigned cases — for bulk assign and self assign.
+      rows = pending.filter(function (c) { return !c.allocatedTo }).slice(0, 6)
+    }
+
+    res.render(version + '/certificates-of-compliance/allocation/examples/assignment', {
+      part: part,
+      tab: { data: rows, count: rows.length },
+      currentUserId: currentUser.id,
+      version: version
+    })
+  })
+
+  // POST companion — the preview buttons are visual affordances; this just
+  // returns to the same component preview (the full flow lives on the real
+  // allocation pages, linked from the doc's "Open in new tab").
+  router.post('/certificates-of-compliance/allocation/examples/assignment-action', function (req, res) {
+    var part = req.query.part || 'bulk-assign'
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/examples/assignment?part=' + encodeURIComponent(part))
   })
 
   // ------------------------------------------
