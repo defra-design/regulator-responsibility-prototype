@@ -1,7 +1,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Distribute submissions – pEPR case management – GOV.UK
+  Bulk assign submissions – pEPR case management – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -19,6 +19,7 @@
 
         <fieldset class="govuk-fieldset">
           <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+            {% if statusCaption %}<span class="govuk-caption-l">{{ statusCaption }}</span>{% endif %}
             <h1 class="govuk-fieldset__heading">How many submissions should each team member review?</h1>
           </legend>
 
@@ -60,7 +61,7 @@
         </fieldset>
 
         <h2 class="govuk-heading-m">No caseworkers available</h2>
-        <p class="govuk-body">You need at least one caseworker on your team before you can distribute submissions. Add a caseworker, or contact your service administrator.</p>
+        <p class="govuk-body">You need at least one caseworker on your team before you can bulk assign submissions. Add a caseworker, or contact your service administrator.</p>
         {% endif %}
 
       </form>

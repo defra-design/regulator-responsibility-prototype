@@ -1,7 +1,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Review case distribution – pEPR case management – GOV.UK
+  Review bulk assignment – pEPR case management – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -15,7 +15,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <h1 class="govuk-heading-l">Review case distribution</h1>
+      <h1 class="govuk-heading-l">Review bulk assignment</h1>
 
       {% set reviewRows = [] %}
       {% for item in reviewData %}
@@ -29,7 +29,7 @@
 
       {% if reviewRows.length > 0 %}
         {{ govukTable({
-          caption: "Proposed distribution",
+          caption: "Proposed bulk assignment",
           captionClasses: "govuk-table__caption--m",
           head: [
             { text: "Team member" },
@@ -44,7 +44,7 @@
         }) }}
 
         <form action="/{{ version }}/certificates-of-compliance/allocation/distribute-review" method="post">
-          {{ govukButton({ text: "Confirm distribution" }) }}
+          {{ govukButton({ text: "Confirm bulk assignment" }) }}
         </form>
       {% else %}
         <h2 class="govuk-heading-m">Nothing to assign yet</h2>
