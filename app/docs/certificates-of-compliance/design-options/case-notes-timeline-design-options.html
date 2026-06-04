@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Index metadata — read by the /artifacts listing. Keep these accurate. -->
+  <title>Case notes timeline — design options</title>
+  <meta name="description" content="Design options explored for a case notes timeline that records caseworker notes and system events together on the submission detail page.">
+  <meta name="artifact-type" content="comparison">
+  <meta name="artifact-date" content="2026-06-04">
+
+  <style>
+    :root {
+      --ink: #0b0c0c;
+      --muted: #505a5f;
+      --line: #d2d6da;
+      --bg: #f5f6f7;
+      --card: #ffffff;
+      --accent: #1d70b8;
+      --accent-dark: #0f4b80;
+      --good: #00703c;
+      --warn: #b35900;
+      --bad: #d4351c;
+      --decision: #4c2c92;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px 80px; }
+
+    header.masthead {
+      background: var(--ink);
+      color: #fff;
+      padding: 28px 0 24px;
+      border-bottom: 6px solid var(--accent);
+    }
+    header.masthead .wrap { padding-bottom: 0; }
+    .eyebrow { font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: #b1b4b6; margin: 0 0 6px; }
+    header.masthead h1 { font-size: 32px; line-height: 1.15; margin: 0 0 14px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; color: #b1b4b6; }
+    .tag {
+      display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .02em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 3px;
+      background: var(--accent); color: #fff;
+    }
+
+    main { margin-top: 32px; }
+    section.card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+      padding: 24px 28px; margin-bottom: 20px;
+    }
+    h2 { font-size: 24px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+    h3 { font-size: 19px; margin: 24px 0 8px; }
+    p, li { font-size: 17px; }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-dark); }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 15px; background: #f3f2f1; padding: 1px 5px; border-radius: 3px; }
+
+    /* Callouts */
+    .callout { border-left: 5px solid var(--accent); background: #f0f6fb; padding: 14px 18px; margin: 16px 0; border-radius: 0 4px 4px 0; }
+    .callout--good { border-left-color: var(--good); background: #e9f4ee; }
+    .callout p:first-child { margin-top: 0; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout .label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; }
+    .status--good { background: #cce2d8; color: var(--good); }
+    .status--proposed { background: #e2e3e4; color: #383f43; }
+
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 24px; }
+    .btn {
+      font: inherit; font-size: 15px; cursor: pointer; border: 1px solid var(--line);
+      background: #fff; color: var(--ink); padding: 8px 14px; border-radius: 4px; text-decoration: none;
+    }
+    .btn:hover { background: #f3f2f1; }
+
+    .section-head { margin: 40px 0 20px; }
+    .section-head h2 { margin-bottom: 6px; border: 0; padding: 0; }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    .takeaway { font-size: 15px; color: var(--muted); margin: 12px 0 0; }
+    .takeaway strong { color: var(--ink); }
+
+    /* ── GOV.UK-style inline mockups ───────────────────────────────── */
+    .gds {
+      font-family: arial, helvetica, sans-serif;
+      color: #0b0c0c;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 24px;
+      margin: 6px 0 14px;
+    }
+    .gds-mock-label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; margin: 0 0 12px; }
+    .gds-panel { background: #f3f2f1; padding: 20px 20px 24px; margin-bottom: 16px; }
+    .gds-h2 { font-size: 19px; font-weight: 700; margin: 0 0 16px; }
+    .gds-row { display: flex; gap: 24px; flex-wrap: wrap; }
+    .gds-stat { flex: 1 1 0; min-width: 120px; }
+    .gds-stat .lbl { font-size: 16px; color: #0b0c0c; margin: 0 0 4px; }
+    .gds-stat .num { font-size: 47px; font-weight: 700; line-height: 1.05; margin: 0; }
+    .gds-stat .sub { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
+    .gds-hr { border: 0; border-top: 1px solid #b1b4b6; margin: 20px 0; }
+    .gds-inset { border-left: 10px solid #b1b4b6; padding: 4px 0 4px 18px; margin: 0 0 18px; }
+    .gds-inset p { font-size: 19px; margin: 0 0 6px; }
+    .gds-inset p:last-child { margin-bottom: 0; }
+    .gds-link { color: #1d70b8; text-decoration: underline; }
+    .gds-quiet { font-size: 16px; color: var(--muted); margin: 4px 0 0; }
+    .gds-btn { display: inline-block; background: #00703c; color: #fff; font-weight: 700; font-size: 16px; padding: 8px 14px; border-radius: 0; box-shadow: 0 2px 0 #002d18; text-decoration: none; }
+    .gds table { font-family: arial, helvetica, sans-serif; }
+    .gds table th, .gds table td { border-bottom: 1px solid #b1b4b6; padding: 10px 12px; text-align: left; }
+    .gds .num-cell { text-align: right; font-variant-numeric: tabular-nums; }
+    .gds .row-total td { font-weight: 700; border-bottom: 0; }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar, header.masthead { display: none; }
+      section.card { border: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">Design options</p>
+      <h1>Case notes timeline — design options</h1>
+      <div class="meta">
+        <span class="tag">Comparison</span>
+        <span>4 June 2026</span>
+        <span>·</span>
+        <span>Submission detail page</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main>
+      <div class="toolbar">
+        <a class="btn" href="/artifacts">&larr; All artifacts</a>
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+
+      <!-- ───────────────────────── The problem ───────────────────────── -->
+      <section class="card">
+        <h2>The problem</h2>
+        <p>Today, case notes on a submission are a simple free-text box. Caseworkers type in what they need to record, and the notes sit on their own.</p>
+        <p>We want a timeline that also records system events on its own — when a submission is submitted, assigned, unassigned (with a reason), accepted or cancelled. That way the team lead, and any future audit of the producer, can see the whole history of a submission in one place, instead of piecing it together from emails and SharePoint.</p>
+
+        <h3>What matters most</h3>
+        <ul>
+          <li><strong>Simplicity</strong> — the history should be easy to scan and easy to understand.</li>
+          <li><strong>Automatic system events</strong> — the service records key actions without anyone having to write them down.</li>
+          <li><strong>Quick note-adding</strong> — adding a note stays fast and gets in no one's way.</li>
+        </ul>
+        <p class="takeaway">Numbers and notes in the mockups are illustrative.</p>
+      </section>
+
+      <!-- ───────────────────────── Option A ───────────────────────── -->
+      <section class="card">
+        <h2>Option A — Single activity table <span class="status status--proposed">Proposed</span></h2>
+        <p>One chronological table of everything that has happened to a submission — system events and caseworker notes sit together as rows, newest first, with a date and a description.</p>
+        <div class="gds">
+  <p class="gds-mock-label">Mockup — Option A</p>
+
+  <p class="gds-h2">Activity</p>
+  <p class="gds-quiet" style="margin:0 0 16px;">Everything that has happened to this submission, newest first.</p>
+
+  <table style="width:100%; border-collapse:collapse;">
+    <thead>
+      <tr>
+        <th style="width:90px;">Type</th>
+        <th style="width:150px;">Date</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f3f2f1; color:#383f43;">System</span></td>
+        <td>28 January 2026</td>
+        <td>Cancelled by Tom Okafor (caseworker). Reason: recycling obligations changed.</td>
+      </tr>
+      <tr>
+        <td><span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#d2e2f1; color:#0c2d4a;">Note</span></td>
+        <td>25 January 2026</td>
+        <td>
+          <span style="font-weight:700;">Tom Okafor (caseworker)</span><br>
+          Producer confirmed they will buy more PRNs before the deadline.
+        </td>
+      </tr>
+      <tr>
+        <td><span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f3f2f1; color:#383f43;">System</span></td>
+        <td>23 January 2026</td>
+        <td>Assigned to Tom Okafor (caseworker).</td>
+      </tr>
+      <tr>
+        <td><span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f3f2f1; color:#383f43;">System</span></td>
+        <td>22 January 2026</td>
+        <td>Unassigned by Rachel Adams (team lead). Reason: balancing team workload.</td>
+      </tr>
+      <tr>
+        <td><span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#d2e2f1; color:#0c2d4a;">Note</span></td>
+        <td>20 January 2026</td>
+        <td>
+          <span style="font-weight:700;">Sarah Sheridan (caseworker)</span><br>
+          Phoned producer about the plastic tonnage mismatch. Awaiting revised figures.
+        </td>
+      </tr>
+      <tr>
+        <td><span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f3f2f1; color:#383f43;">System</span></td>
+        <td>16 January 2026</td>
+        <td>Assigned to Sarah Sheridan (caseworker) by Rachel Adams (team lead).</td>
+      </tr>
+      <tr>
+        <td><span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f3f2f1; color:#383f43;">System</span></td>
+        <td>14 January 2026</td>
+        <td>Statement of compliance submitted.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr class="gds-hr">
+
+  <p class="gds-h2" style="font-size:19px;">Add a note</p>
+  <textarea rows="3" style="width:100%; box-sizing:border-box; padding:8px; border:2px solid #0b0c0c; font-size:19px; margin-bottom:16px;" placeholder=""></textarea>
+  <div>
+    <a class="gds-btn" href="#">Add note</a>
+  </div>
+</div>
+        <p class="takeaway"><strong>Watch out:</strong> Long notes can stretch the description column and make it harder to scan the table.</p>
+        <p class="takeaway"><strong>Best for:</strong> When the team needs a calm, dense, audit-ready record they can scan at a glance.</p>
+      </section>
+
+      <!-- ───────────────────────── Option B ───────────────────────── -->
+      <section class="card">
+        <h2>Option B — Vertical timeline feed <span class="status status--proposed">Proposed</span></h2>
+        <p>A single stream of events down a vertical line, with system events and caseworker notes mixed together in date order, newest first.</p>
+        <div class="gds">
+<p class="gds-mock-label">Mockup — Vertical timeline feed</p>
+
+<p class="gds-h2">Case activity</p>
+<p class="gds-quiet" style="margin-top:-8px;">Greenfield Packaging Ltd — 2025 compliance year</p>
+
+<div class="gds-panel" style="margin-bottom:24px;">
+  <label for="new-note" style="display:block;font-weight:700;margin-bottom:8px;">Add a note</label>
+  <p class="gds-quiet" style="margin-top:0;margin-bottom:8px;">Use this for context, phone calls, follow-ups or reasons for a decision.</p>
+  <textarea id="new-note" rows="3" style="width:100%;box-sizing:border-box;padding:8px;border:2px solid #0b0c0c;font-size:16px;font-family:inherit;"></textarea>
+  <p style="margin-top:12px;margin-bottom:0;"><a href="#" class="gds-btn">Add note</a></p>
+</div>
+
+<ul style="list-style:none;margin:0;padding:0;position:relative;">
+
+  <li style="position:relative;padding:0 0 28px 32px;border-left:2px solid #b1b4b6;">
+    <span style="position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:#1d70b8;"></span>
+    <span style="display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;color:#0b0c0c;background:#dbd5f9;padding:1px 6px;margin-bottom:6px;">SYSTEM</span>
+    <p style="margin:0;font-weight:700;">Cancelled</p>
+    <p class="gds-quiet" style="margin:2px 0 0;">By Tom Okafor, caseworker · 28 January 2026</p>
+    <p style="margin:6px 0 0;">Reason: recycling obligations changed.</p>
+  </li>
+
+  <li style="position:relative;padding:0 0 28px 32px;border-left:2px solid #b1b4b6;">
+    <span style="position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:#00703c;"></span>
+    <span style="display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;color:#0b0c0c;background:#cce2d8;padding:1px 6px;margin-bottom:6px;">NOTE</span>
+    <p style="margin:0;font-weight:700;">Note</p>
+    <p class="gds-quiet" style="margin:2px 0 0;">By Tom Okafor, caseworker · 25 January 2026</p>
+    <div class="gds-inset" style="margin:8px 0 0;">Producer confirmed they will buy more PRNs before the deadline.</div>
+  </li>
+
+  <li style="position:relative;padding:0 0 28px 32px;border-left:2px solid #b1b4b6;">
+    <span style="position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:#1d70b8;"></span>
+    <span style="display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;color:#0b0c0c;background:#dbd5f9;padding:1px 6px;margin-bottom:6px;">SYSTEM</span>
+    <p style="margin:0;font-weight:700;">Assigned to Tom Okafor</p>
+    <p class="gds-quiet" style="margin:2px 0 0;">Caseworker · 23 January 2026</p>
+  </li>
+
+  <li style="position:relative;padding:0 0 28px 32px;border-left:2px solid #b1b4b6;">
+    <span style="position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:#1d70b8;"></span>
+    <span style="display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;color:#0b0c0c;background:#dbd5f9;padding:1px 6px;margin-bottom:6px;">SYSTEM</span>
+    <p style="margin:0;font-weight:700;">Unassigned</p>
+    <p class="gds-quiet" style="margin:2px 0 0;">By Rachel Adams, team lead · 22 January 2026</p>
+    <p style="margin:6px 0 0;">Reason: balancing team workload.</p>
+  </li>
+
+  <li style="position:relative;padding:0 0 28px 32px;border-left:2px solid #b1b4b6;">
+    <span style="position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:#00703c;"></span>
+    <span style="display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;color:#0b0c0c;background:#cce2d8;padding:1px 6px;margin-bottom:6px;">NOTE</span>
+    <p style="margin:0;font-weight:700;">Note</p>
+    <p class="gds-quiet" style="margin:2px 0 0;">By Sarah Sheridan, caseworker · 20 January 2026</p>
+    <div class="gds-inset" style="margin:8px 0 0;">Phoned producer about the plastic tonnage mismatch. Awaiting revised figures.</div>
+  </li>
+
+  <li style="position:relative;padding:0 0 28px 32px;border-left:2px solid #b1b4b6;">
+    <span style="position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:#1d70b8;"></span>
+    <span style="display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;color:#0b0c0c;background:#dbd5f9;padding:1px 6px;margin-bottom:6px;">SYSTEM</span>
+    <p style="margin:0;font-weight:700;">Assigned to Sarah Sheridan</p>
+    <p class="gds-quiet" style="margin:2px 0 0;">Caseworker, by Rachel Adams (team lead) · 16 January 2026</p>
+  </li>
+
+  <li style="position:relative;padding:0 0 4px 32px;">
+    <span style="position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:#1d70b8;"></span>
+    <span style="display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;color:#0b0c0c;background:#dbd5f9;padding:1px 6px;margin-bottom:6px;">SYSTEM</span>
+    <p style="margin:0;font-weight:700;">Statement of compliance submitted</p>
+    <p class="gds-quiet" style="margin:2px 0 0;">14 January 2026</p>
+  </li>
+
+</ul>
+</div>
+        <p class="takeaway"><strong>Watch out:</strong> A long-running case can make the feed very tall to scroll, and the vertical line takes up horizontal space.</p>
+        <p class="takeaway"><strong>Best for:</strong> When you want to read a case as a story and see the human notes in full alongside what the system did.</p>
+      </section>
+
+      <!-- ───────────────────────── Option C ───────────────────────── -->
+      <section class="card">
+        <h2>Option C — Split: read-only activity log + separate notes box <span class="status status--proposed">Proposed</span></h2>
+        <p>Keep the notes box unchanged, and add a separate read-only "Activity" list above it that records system events automatically.</p>
+        <div class="gds">
+<p class="gds-mock-label">Mockup — Option C: split activity log and notes box</p>
+
+<p class="gds-h2">Case history</p>
+
+<div class="gds-panel">
+  <h3 class="gds-h2" style="font-size:19px; margin-top:0;">Activity</h3>
+  <p class="gds-quiet" style="margin-top:0;">Recorded automatically by the service. You cannot edit this.</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%;">Date</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>28 January 2026</td>
+        <td>Cancelled by Tom Okafor (caseworker). Reason: recycling obligations changed.</td>
+      </tr>
+      <tr>
+        <td>23 January 2026</td>
+        <td>Assigned to Tom Okafor (caseworker)</td>
+      </tr>
+      <tr>
+        <td>22 January 2026</td>
+        <td>Unassigned by Rachel Adams (team lead). Reason: balancing team workload.</td>
+      </tr>
+      <tr>
+        <td>16 January 2026</td>
+        <td>Assigned to Sarah Sheridan (caseworker) by Rachel Adams (team lead)</td>
+      </tr>
+      <tr>
+        <td>14 January 2026</td>
+        <td>Statement of compliance submitted</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="gds-hr">
+
+<h3 class="gds-h2" style="font-size:19px;">Case notes</h3>
+<p class="gds-quiet" style="margin-top:0;">Notes added by caseworkers. Once added, they cannot be deleted.</p>
+
+<div style="margin-bottom:15px;">
+  <div class="gds-inset">
+    <p style="margin:0 0 5px;">Producer confirmed they will buy more PRNs before the deadline.</p>
+    <p class="gds-quiet" style="margin:0;">Tom Okafor (caseworker) — 25 January 2026</p>
+  </div>
+</div>
+
+<div style="margin-bottom:20px;">
+  <div class="gds-inset">
+    <p style="margin:0 0 5px;">Phoned producer about the plastic tonnage mismatch. Awaiting revised figures.</p>
+    <p class="gds-quiet" style="margin:0;">Sarah Sheridan (caseworker) — 20 January 2026</p>
+  </div>
+</div>
+
+<label class="gds-h2" style="font-size:16px; display:block; margin-bottom:5px;" for="case-note">Add a note</label>
+<textarea id="case-note" rows="4" style="width:100%; box-sizing:border-box; border:2px solid #0b0c0c; padding:5px; font-family:inherit; font-size:16px;"></textarea>
+<p style="margin-top:10px;"><span class="gds-btn">Add note</span></p>
+
+</div>
+        <p class="takeaway"><strong>Watch out:</strong> Two lists means the team lead has to scan both to reconstruct the full story in date order.</p>
+        <p class="takeaway"><strong>Best for:</strong> When you want the lowest-risk change — add the automatic record without touching how people add notes today.</p>
+      </section>
+
+      <!-- ───────────────────────── Option D ───────────────────────── -->
+      <section class="card">
+        <h2>Option D — Unified feed with type tags and filter <span class="status status--proposed">Proposed</span></h2>
+        <p>One time-ordered feed of everything that happened to a submission, where each entry is labelled "System" or "Note", with a filter to show all, notes only, or system events only.</p>
+        <div class="gds">
+<p class="gds-mock-label">Mockup — Unified feed with type tags and filter</p>
+
+<p class="gds-h2">Activity</p>
+<p class="gds-quiet" style="margin-top:-6px;">Greenfield Packaging Ltd — 2025 compliance year</p>
+
+<p style="margin:16px 0;"><a class="gds-btn" href="#" role="button">Add note</a></p>
+
+<div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+  <span class="gds-quiet" style="white-space:nowrap;">Show:</span>
+  <a class="gds-link" href="#" style="text-decoration:none; font-weight:700; color:#0b0c0c;">All</a>
+  <a class="gds-link" href="#">Notes only</a>
+  <a class="gds-link" href="#">System only</a>
+</div>
+
+<table style="width:100%; border-collapse:collapse;">
+  <thead>
+    <tr>
+      <th style="width:140px;">Date</th>
+      <th style="width:90px;">Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="white-space:nowrap; vertical-align:top;">28 January 2026</td>
+      <td style="vertical-align:top;"><span style="display:inline-block; padding:1px 8px; font-size:14px; font-weight:700; color:#0c2d4a; background:#bfe3f7;">System</span></td>
+      <td style="vertical-align:top;">Cancelled by Tom Okafor (caseworker).<br><span class="gds-quiet">Reason: recycling obligations changed.</span></td>
+    </tr>
+    <tr>
+      <td style="white-space:nowrap; vertical-align:top;">25 January 2026</td>
+      <td style="vertical-align:top;"><span style="display:inline-block; padding:1px 8px; font-size:14px; font-weight:700; color:#4a2b06; background:#fcd9a8;">Note</span></td>
+      <td style="vertical-align:top;">Note by Tom Okafor (caseworker)<br>Producer confirmed they will buy more PRNs before the deadline.</td>
+    </tr>
+    <tr>
+      <td style="white-space:nowrap; vertical-align:top;">23 January 2026</td>
+      <td style="vertical-align:top;"><span style="display:inline-block; padding:1px 8px; font-size:14px; font-weight:700; color:#0c2d4a; background:#bfe3f7;">System</span></td>
+      <td style="vertical-align:top;">Assigned to Tom Okafor (caseworker).</td>
+    </tr>
+    <tr>
+      <td style="white-space:nowrap; vertical-align:top;">22 January 2026</td>
+      <td style="vertical-align:top;"><span style="display:inline-block; padding:1px 8px; font-size:14px; font-weight:700; color:#0c2d4a; background:#bfe3f7;">System</span></td>
+      <td style="vertical-align:top;">Unassigned by Rachel Adams (team lead).<br><span class="gds-quiet">Reason: balancing team workload.</span></td>
+    </tr>
+    <tr>
+      <td style="white-space:nowrap; vertical-align:top;">20 January 2026</td>
+      <td style="vertical-align:top;"><span style="display:inline-block; padding:1px 8px; font-size:14px; font-weight:700; color:#4a2b06; background:#fcd9a8;">Note</span></td>
+      <td style="vertical-align:top;">Note by Sarah Sheridan (caseworker)<br>Phoned producer about the plastic tonnage mismatch. Awaiting revised figures.</td>
+    </tr>
+    <tr>
+      <td style="white-space:nowrap; vertical-align:top;">16 January 2026</td>
+      <td style="vertical-align:top;"><span style="display:inline-block; padding:1px 8px; font-size:14px; font-weight:700; color:#0c2d4a; background:#bfe3f7;">System</span></td>
+      <td style="vertical-align:top;">Assigned to Sarah Sheridan (caseworker) by Rachel Adams (team lead).</td>
+    </tr>
+    <tr>
+      <td style="white-space:nowrap; vertical-align:top;">14 January 2026</td>
+      <td style="vertical-align:top;"><span style="display:inline-block; padding:1px 8px; font-size:14px; font-weight:700; color:#0c2d4a; background:#bfe3f7;">System</span></td>
+      <td style="vertical-align:top;">Statement of compliance submitted.</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+        <p class="takeaway"><strong>Watch out:</strong> The filter adds a control most caseworkers won't use, so it can feel like clutter on a list that is usually short.</p>
+        <p class="takeaway"><strong>Best for:</strong> A team lead who needs to switch between reading the human notes and reading the clean audit trail.</p>
+      </section>
+
+      <!-- ───────────────────────── Where we are leaning ───────────────────────── -->
+      <section class="card">
+        <h2>Where we are leaning</h2>
+        <p>Option A (single table) and Option C (split log plus notes box) both serve the simplicity and audit priorities well, so they are the front-runners for now.</p>
+        <p>The choice comes down to whether system events and caseworker notes should share one stream, or sit apart. We have not picked one yet.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Working artifact for the Regulator Responsibility Prototype. Not a published page — see <a href="/artifacts">all artifacts</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
