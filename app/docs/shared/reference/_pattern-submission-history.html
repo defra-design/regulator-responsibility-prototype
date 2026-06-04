@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Submission history</title>
+  <meta name="description" content="Show a complete, time-ordered record of everything that has happened to a submission.">
+  <meta name="artifact-type" content="reference">
+  <meta name="artifact-date" content="2026-06-04">
+
+  <style>
+    :root {
+      --black: #0b0c0c;
+      --blue: #1d70b8;
+      --blue-dark: #003078;
+      --purple: #4c2c92;
+      --grey: #505a5f;
+      --mid-grey: #b1b4b6;
+      --light-grey: #f3f2f1;
+      --yellow: #ffdd00;
+      --green: #00703c;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; background: var(--light-grey); }
+    body {
+      margin: 0;
+      font-family: "GDS Transport", arial, sans-serif;
+      font-weight: 400; color: var(--black); background: var(--white);
+      line-height: 1.25; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); }
+    a:hover { color: var(--blue-dark); text-decoration-thickness: 3px; }
+    a:visited { color: var(--purple); }
+    a:focus {
+      outline: 3px solid transparent; color: var(--black);
+      background-color: var(--yellow); box-shadow: 0 -2px var(--yellow), 0 4px var(--black);
+      text-decoration: none;
+    }
+
+    .width-container { max-width: 1300px; margin: 0 auto; padding: 0 15px; }
+    @media (min-width: 40.0625em) { .width-container { padding: 0 30px; } }
+
+    .masthead { background: var(--black); color: var(--white); }
+    .masthead a, .masthead a:visited, .masthead a:hover { color: var(--white); }
+    .masthead__top { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #2e3133; }
+    .masthead__logo { display: inline-block; font-weight: 700; font-size: 16px; letter-spacing: .02em; background: var(--white); color: var(--black); padding: 2px 8px; text-decoration: none; }
+    .masthead__product { font-weight: 700; font-size: 16px; }
+
+    .subnav { background: var(--light-grey); border-bottom: 1px solid var(--mid-grey); }
+    .subnav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+    .subnav a { display: inline-block; padding: 13px 0; margin-right: 25px; font-size: 16px; font-weight: 700; color: var(--blue); text-decoration: none; border-bottom: 4px solid transparent; }
+    .subnav a:hover { color: var(--blue-dark); }
+    .subnav a[aria-current] { color: var(--black); border-bottom-color: var(--blue); }
+
+    main { display: block; padding: 20px 0 60px; }
+
+    /* Left pattern-navigation sidebar (shared with the index) */
+    .app-pane { display: block; }
+    @media (min-width: 48.0625em) {
+      .app-pane { display: flex; gap: 48px; align-items: flex-start; }
+      .app-pane__subnav { flex: 0 0 240px; position: sticky; top: 20px; }
+      .app-pane__main { flex: 1 1 auto; min-width: 0; }
+    }
+    .app-subnav { margin: 0; }
+    .app-subnav__heading { margin: 0 0 5px; padding-top: 12px; border-top: 2px solid var(--blue); }
+    .app-subnav__heading a { font-size: 19px; font-weight: 700; text-decoration: none; }
+    .app-subnav__group-title { font-size: 14px; font-weight: 700; color: var(--grey); margin: 22px 0 4px; text-transform: uppercase; letter-spacing: .03em; }
+    .app-subnav ul { list-style: none; margin: 0; padding: 0; }
+    .app-subnav li { margin: 0; }
+    .app-subnav li a {
+      display: block; padding: 8px 10px; font-size: 16px; text-decoration: none;
+      border-left: 4px solid transparent; line-height: 1.3; color: var(--blue);
+    }
+    .app-subnav li a:hover { background: var(--light-grey); color: var(--blue-dark); }
+    .app-subnav li a[aria-current] { font-weight: 700; color: var(--black); border-left-color: var(--blue); }
+
+    .back-link {
+      display: inline-block; font-size: 16px; margin: 15px 0 5px; padding-left: 14px; position: relative;
+      text-decoration: underline; color: var(--black);
+    }
+    .back-link::before {
+      content: ""; position: absolute; left: 0; top: 50%; width: 7px; height: 7px;
+      margin-top: -4px; border: solid; border-width: 1px 0 0 1px; border-color: var(--black); transform: rotate(-45deg);
+    }
+
+    h1 { font-size: 36px; font-weight: 700; line-height: 1.1; margin: 15px 0 20px; }
+    @media (min-width: 40.0625em) { h1 { font-size: 53px; } }
+    h2 { font-size: 27px; font-weight: 700; line-height: 1.1; margin: 40px 0 15px; }
+    @media (min-width: 40.0625em) { h2 { font-size: 34px; } }
+    h3 { font-size: 19px; font-weight: 700; line-height: 1.2; margin: 30px 0 10px; }
+    @media (min-width: 40.0625em) { h3 { font-size: 24px; } }
+
+    p, li { font-size: 16px; line-height: 1.4; }
+    @media (min-width: 40.0625em) { p, li { font-size: 19px; } }
+    .lede { font-size: 19px; max-width: 40em; }
+    @media (min-width: 40.0625em) { .lede { font-size: 24px; } }
+    /* Keep prose readable, but let the example fill the full content column. */
+    .app-pane__main p, .app-pane__main ul.bullets, .app-pane__main ol { max-width: 40em; }
+    .app-pane__main .example { max-width: none; }
+    ul.bullets { padding-left: 20px; }
+    ul.bullets li { margin-bottom: 8px; }
+
+    /* Contents nav — sits in the left sidebar, below the pattern navigation */
+    .contents-nav { margin-top: 28px; }
+    .contents-nav h2 { font-size: 14px; font-weight: 700; color: var(--grey); text-transform: uppercase; letter-spacing: .03em; margin: 0 0 4px; padding-top: 22px; border-top: 1px solid var(--mid-grey); }
+    .contents-nav ol { list-style: none; margin: 0; padding: 0; }
+    .contents-nav li { margin: 0; }
+    .contents-nav a { display: block; padding: 7px 10px; font-size: 16px; text-decoration: none; border-left: 4px solid transparent; line-height: 1.3; }
+    .contents-nav a:hover { background: var(--light-grey); color: var(--blue-dark); }
+
+    /* Example block — mirrors the GOV.UK Design System example frame */
+    .example { border: 1px solid var(--mid-grey); margin: 15px 0 10px; }
+    .example__bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: var(--light-grey); border-bottom: 1px solid var(--mid-grey); padding: 12px 15px; font-size: 16px;
+    }
+    .example__bar .label { font-weight: 700; }
+    .example__frame { width: 100%; border: 0; display: block; background: var(--white); }
+
+    .inset { border-left: 10px solid var(--mid-grey); padding: 12px 0 12px 18px; margin: 20px 0; }
+    .inset p { margin: 0; }
+
+    footer.app-footer { background: var(--light-grey); border-top: 1px solid var(--mid-grey); padding: 25px 0; font-size: 16px; color: var(--grey); }
+    footer.app-footer a { color: var(--blue); }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="width-container">
+      <div class="masthead__top">
+        <a class="masthead__logo" href="/docs">Prototype</a>
+        <span class="masthead__product">Regulator design patterns</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="subnav" aria-label="Sections">
+    <div class="width-container">
+      <ul>
+        <li><a href="patterns">Patterns</a></li>
+        <li><a href="/docs">All documentation</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <div class="width-container">
+      <a class="back-link" href="patterns">Patterns</a>
+
+      <div class="app-pane">
+
+        <div class="app-pane__subnav">
+          <nav class="app-subnav" aria-label="Patterns">
+            <p class="app-subnav__heading"><a href="patterns">Patterns</a></p>
+            <ul>
+              <li><a href="_pattern-submission-history" aria-current="page">Submission history</a></li>
+              <li><a href="_pattern-allocation">Allocation</a></li>
+            </ul>
+          </nav>
+
+          <nav class="contents-nav" aria-label="Contents">
+            <h2>Contents</h2>
+            <ol>
+              <li><a href="#example">Example</a></li>
+              <li><a href="#when-to-use">When to use this pattern</a></li>
+              <li><a href="#when-not-to-use">When not to use this pattern</a></li>
+              <li><a href="#how-it-works">How it works</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="app-pane__main">
+          <h1>Submission history</h1>
+          <p class="lede">Show a complete, time-ordered record of what has happened to a submission, so users can see what was done, when, and by whom &mdash; and add notes to capture context for the next person.</p>
+
+          <h2 id="example">Example</h2>
+          <p>This example shows the submission history on a certificate of compliance. It combines automatic system events &mdash; such as submitted, assigned, accepted or cancelled &mdash; with case notes that the team adds by hand. Entries are listed newest first, and anyone reviewing the case can add a note.</p>
+          <div class="example">
+            <div class="example__bar">
+              <span class="label">Submission history component</span>
+              <a href="/v3/certificates-of-compliance/allocation/examples/submission-history?orgId=100105" target="_blank" rel="noopener">Open in new tab</a>
+            </div>
+            <iframe class="example__frame" src="/v3/certificates-of-compliance/allocation/examples/submission-history?orgId=100105" title="Submission history component example" height="760" loading="lazy"></iframe>
+          </div>
+
+          <h2 id="when-to-use">When to use this pattern</h2>
+          <p>Use this pattern when users need to understand a submission or case history, including actions taken by others. For example:</p>
+          <ul class="bullets">
+            <li>when more than one person works on the same case and needs to see what others have done</li>
+            <li>when a decision needs a clear audit trail</li>
+            <li>when a user comes back to a case after time away and needs to catch up quickly</li>
+          </ul>
+
+          <h2 id="when-not-to-use">When not to use this pattern</h2>
+          <p>Submission history is a record of what happened. It is not a to-do list or a live status.</p>
+          <ul class="bullets">
+            <li>do not use it to tell users what to do next &mdash; show the current status and actions separately</li>
+            <li>do not use it as the only way to find a case &mdash; users also need search, filters and a clear case status</li>
+          </ul>
+
+          <h2 id="how-it-works">How it works</h2>
+          <ul class="bullets">
+            <li>combine automatic system events and case notes in one timeline, so the full story sits in one place</li>
+            <li>list entries newest first, so the most recent activity is at the top</li>
+            <li>for each entry, record the date and time, what happened, who did it, and the reason (if given)</li>
+            <li>let anyone reviewing the case add a note, to capture decisions, follow-ups or context for the next person</li>
+            <li>keep the timeline append-only &mdash; do not let people edit or delete entries, so it stays a reliable record</li>
+            <li>show a clear prompt when there is no activity yet, rather than hiding the section</li>
+          </ul>
+
+          <div class="inset">
+            <p>This pattern is used in the certificates of compliance journey, where regulators accept and cancel certificates and need a clear record of every decision.</p>
+          </div>
+        </div><!-- /app-pane__main -->
+      </div><!-- /app-pane -->
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="width-container">
+      <p>Patterns library for the Regulator Responsibility Prototype. Part of the <a href="/docs">documentation</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
