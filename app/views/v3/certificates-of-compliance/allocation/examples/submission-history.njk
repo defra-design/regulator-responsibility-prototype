@@ -1,0 +1,27 @@
+{# ============================================================
+   Component preview — Submission history (activity.njk) in isolation.
+   Used by the docs patterns library example embed. No header, footer,
+   service nav or phase banner — just the component on a plain page so
+   it can be framed cleanly.
+   Rendered by: GET /v3/certificates-of-compliance/allocation/examples/submission-history
+   ============================================================ #}
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+
+{% block pageTitle %}Submission history – component example – GOV.UK{% endblock %}
+
+{# Strip all page chrome — the embed should show only the component. #}
+{% block skipLink %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block beforeContent %}{% endblock %}
+
+{% block content %}
+  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% include "v3/certificates-of-compliance/allocation/includes/activity.njk" %}
+    </div>
+  </div>
+{% endblock %}

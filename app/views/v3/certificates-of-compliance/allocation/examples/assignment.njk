@@ -1,0 +1,75 @@
+{# ============================================================
+   Component preview — allocation assignment actions, in isolation.
+   Renders ONE focused multi-select submissions panel (the real
+   allocation table component, submissions-tabs--allocation.njk) for one
+   of three actions, with no page chrome and the tab navigation hidden so
+   only the relevant table + action shows. Embedded by the docs patterns
+   library.
+
+   Query: ?part=bulk-assign | self-assign | unassign
+   Rendered by: GET /v3/certificates-of-compliance/allocation/examples/assignment
+   ============================================================ #}
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+
+{% block pageTitle %}Allocation – component example – GOV.UK{% endblock %}
+
+{# Strip all page chrome — the embed should show only the component. #}
+{% block skipLink %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block beforeContent %}{% endblock %}
+
+{% block content %}
+  {# Focus on a single action: hide the tabbed navigation so only the
+     relevant submissions panel is shown. #}
+  <style>
+    .govuk-tabs__list { display: none; }
+    .govuk-tabs { margin-top: 0; }
+    /* Sit the component near the top of the framed preview. */
+    .govuk-main-wrapper { padding-top: 15px; padding-bottom: 15px; }
+  </style>
+
+  {# Shared component inputs. Only the pending tab carries data — the other
+     panels render empty and stay hidden. #}
+  {% set activeTab = 'pending' %}
+  {% set pendingTab = tab %}
+  {% set pendingCount = tab.count %}
+  {% set acceptedCount = 0 %}
+  {% set notSubmittedCount = 0 %}
+  {% set multiSelect = true %}
+  {% set detailBasePath = '#' %}
+  {% set producerType = 'direct-producer' %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {% if part == 'self-assign' %}
+        {% set actionButtonText = 'Assign to me' %}
+        {% set selectableWhen = 'unallocated' %}
+        <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/examples/assignment-action?part=self-assign" novalidate>
+          <input type="hidden" name="producer-type" value="direct-producer">
+          {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
+        </form>
+
+      {% elif part == 'unassign' %}
+        {% set actionButtonText = 'Unassign cases' %}
+        {% set selectableWhen = 'all' %}
+        {% set showSelectAll = true %}
+        <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/examples/assignment-action?part=unassign" novalidate>
+          <input type="hidden" name="producer-type" value="direct-producer">
+          {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
+        </form>
+
+      {% else %}
+        {% set actionButtonText = 'Assign to caseworker' %}
+        {% set selectableWhen = 'all' %}
+        {% set showSelectAll = true %}
+        <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/examples/assignment-action?part=bulk-assign" novalidate>
+          <input type="hidden" name="producer-type" value="direct-producer">
+          {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
+        </form>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}
