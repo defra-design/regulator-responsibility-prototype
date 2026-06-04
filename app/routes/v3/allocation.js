@@ -348,9 +348,13 @@ function enrichCertificates (sessionOverrides) {
 
 function addAllocationData (certs, allocations, teamMembers) {
   var memberLookup = {}
-  for (var i = 0; i < teamMembers.length; i++) {
-    memberLookup[teamMembers[i].id] = teamMembers[i].name
-  }
+  // Resolve names for everyone who could hold a case — caseworkers AND team
+  // leads. Most callers pass getTeamMembers() (caseworkers only), so a case a
+  // team lead assigned to themselves would show no name; merge in the full
+  // roster so it resolves (e.g. "Rachel Adams").
+  getAllTeamMembers().concat(teamMembers || []).forEach(function (m) {
+    memberLookup[m.id] = m.name
+  })
 
   return certs.map(function (cert) {
     var memberId = allocations[cert.orgId] || null
@@ -367,6 +371,14 @@ function addAllocationData (certs, allocations, teamMembers) {
 
 function getTeamMembers () {
   return teamConfig.teams['compliance-schemes'].members.caseworker
+}
+
+// Full roster — caseworkers plus team lead(s). Used for resolving the
+// "Assigned to" name (a team lead can hold cases too); the caseworker-only
+// getTeamMembers() stays the source for distribute/assign pickers.
+function getAllTeamMembers () {
+  var members = teamConfig.teams['compliance-schemes'].members
+  return (members.caseworker || []).concat(members['team-lead'] || [])
 }
 
 // ============================================
