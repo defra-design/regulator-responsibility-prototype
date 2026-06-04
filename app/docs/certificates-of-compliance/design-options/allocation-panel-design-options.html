@@ -310,6 +310,53 @@
         </div>
         <p>The other panels are kept so we can compare them again later.</p>
       </section>
+
+      <!-- ───────────────────────── Exploration 3 ───────────────────────── -->
+      <div class="section-head">
+        <h2>Third exploration — caseworker distribution behind a details component</h2>
+        <p>A further idea layered on top of the live panel. The status table tells a team lead how much work is unassigned. It does not tell them who is already carrying it — and that's the thing they most need to know before they assign more.</p>
+      </div>
+
+      <section class="card">
+        <h2>Option 4 — Caseworker breakdown in a details component <span class="status status--good">Exploring</span></h2>
+        <p>A details component, collapsed by default, that opens to a table of every caseworker and how many cases they currently have. The full breakdown is information overload most of the time, so it stays out of the way — but it's exactly what a team lead wants to study before bulk-assigning or reassigning. It sits between Submission progress and Allocation, so the team lead reads the overall picture, checks who holds the work, then acts.</p>
+
+        <div class="gds">
+          <p class="gds-mock-label">Mockup — Option 4 · collapsed by default</p>
+          <p style="margin:0;font-size:19px;">
+            <span style="color:#1d70b8;">▸ </span><a class="gds-link" href="#">View current allocation by caseworker</a>
+          </p>
+        </div>
+
+        <div class="gds">
+          <p class="gds-mock-label">Mockup — Option 4 · expanded</p>
+          <p style="margin:0 0 14px;font-size:19px;">
+            <span style="color:#1d70b8;">▾ </span><a class="gds-link" href="#">View current allocation by caseworker</a>
+          </p>
+          <p class="gds-quiet" style="margin:0 0 14px;">Each caseworker can handle up to 15 cases.</p>
+          <table>
+            <thead>
+              <tr><th>Caseworker</th><th class="num-cell">Cases assigned</th><th class="num-cell">Remaining capacity</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Michael O'Brien</td><td class="num-cell">14</td><td class="num-cell">1</td></tr>
+              <tr><td>Sarah Sheridan</td><td class="num-cell">13</td><td class="num-cell">2</td></tr>
+              <tr><td>Priya Patel</td><td class="num-cell">12</td><td class="num-cell">3</td></tr>
+              <tr><td>Hannah Lee</td><td class="num-cell">11</td><td class="num-cell">4</td></tr>
+              <tr><td>James Cooper</td><td class="num-cell">9</td><td class="num-cell">6</td></tr>
+              <tr><td>Fatima Khan</td><td class="num-cell">7</td><td class="num-cell">8</td></tr>
+              <tr><td>Daniel Wright</td><td class="num-cell">6</td><td class="num-cell">9</td></tr>
+              <tr><td>Ben Taylor</td><td class="num-cell">4</td><td class="num-cell">11</td></tr>
+              <tr><td>Sophie Clarke</td><td class="num-cell">2</td><td class="num-cell">13</td></tr>
+              <tr><td>Liam Murray</td><td class="num-cell">0</td><td class="num-cell">15</td></tr>
+              <tr class="row-total"><td>Total</td><td class="num-cell">78</td><td class="num-cell">72</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="takeaway">Rows are sorted by cases assigned, heaviest first, so anyone near their cap shows at the top and anyone with room shows at the bottom. The totals row gives the team's headroom at a glance.</p>
+        <p class="takeaway"><strong>Watch out:</strong> the breakdown is hidden until the team lead opens it, so an uneven spread of work is easy to miss unless someone thinks to look.</p>
+      </section>
     </main>
 
     <footer>
