@@ -1,10 +1,10 @@
 {# ============================================================
-   EA Team Lead — list page (PANEL ASSESSMENT VARIANT).
+   EA Team Lead — list page (PANEL VARIANT FOR COMPARISON).
    Identical to certificates.njk but swaps the allocation panel for the
-   "split allocation by submission status" design via `allocationPanelInclude`:
-   a Progress panel plus a status × allocation table that scopes every
-   number, with Pending as the happy path. Built as an additional page to
-   assess against the live panel — see
+   "two honest stat rows" hybrid variant (Progress panel + an Unassigned /
+   Assigned pair) via `allocationPanelInclude`. The live page now uses the
+   "split by submission status" panel; this page keeps the earlier hybrid
+   variant viewable for comparison — see
    /docs/certificates-of-compliance/design-options/allocation-panel-design-options
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
@@ -22,6 +22,6 @@
   {% set dataSourceId = "team-lead-search-data" %}
   {% set showDistributeButton = true %}
   {% set showProducerTypeSubNav = true %}
-  {% set allocationPanelInclude = "v3/certificates-of-compliance/allocation/includes/allocation-panel-block--by-status.njk" %}
+  {% set allocationPanelInclude = "v3/certificates-of-compliance/allocation/includes/allocation-panel-block--hybrid.njk" %}
   {% include "v3/certificates-of-compliance/allocation/includes/team-lead-list-body.njk" %}
 {% endblock %}

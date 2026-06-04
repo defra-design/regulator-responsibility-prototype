@@ -3,9 +3,9 @@
 **Status:** Active
 
 **Entry points:** the persona links live in the iteration-2 card on the master prototype index (`/`):
-- `/v3/certificates-of-compliance/allocation/team-lead/certificates`
+- `/v3/certificates-of-compliance/allocation/team-lead/certificates` — uses the "split by submission status" panel (status × allocation table with per-row Bulk assign links).
 - `/v3/certificates-of-compliance/allocation/caseworker/certificates`
-- `/v3/certificates-of-compliance/allocation/team-lead/certificates-hybrid-panel` — team-lead list with an alternative allocation panel that splits allocation by submission status (Progress panel + a status × allocation table, Pending as the happy path), built to assess against the live panel. See [design options](/docs/certificates-of-compliance/design-options/allocation-panel-design-options).
+- `/v3/certificates-of-compliance/allocation/team-lead/certificates-hybrid-panel` — same list with the earlier two-panel hybrid variant, kept viewable for comparison. See [design options](/docs/certificates-of-compliance/design-options/allocation-panel-design-options).
 
 **Route file:** `app/routes/v3/allocation.js`
 
