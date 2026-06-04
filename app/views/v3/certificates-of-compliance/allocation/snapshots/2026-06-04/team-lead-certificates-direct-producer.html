@@ -141,6 +141,8 @@
   
   
   
+  
+  
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
@@ -265,59 +267,85 @@
     
     
     
-<div class="v3-allocation-panel govuk-!-margin-bottom-6">
-  
 
-<div class="govuk-grid-row govuk-!-margin-bottom-7">
-  <div class="govuk-grid-column-full">
 
-    
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-one-third">
-        <p class="govuk-body-s govuk-!-margin-bottom-1">Not submitted</p>
-        <p class="govuk-heading-xl govuk-!-margin-bottom-0">18</p>
-      </div>
-      <div class="govuk-grid-column-one-third">
-        <p class="govuk-body-s govuk-!-margin-bottom-1">Pending</p>
-        <p class="govuk-heading-xl govuk-!-margin-bottom-0">266</p>
-      </div>
-      <div class="govuk-grid-column-one-third">
-        <p class="govuk-body-s govuk-!-margin-bottom-1">Accepted</p>
-        <p class="govuk-heading-xl govuk-!-margin-bottom-0">38</p>
-      </div>
+
+
+
+<div class="v3-allocation-panel govuk-!-margin-bottom-4">
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Submission progress</h2>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-third">
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Not submitted</p>
+      <p class="govuk-heading-xl govuk-!-margin-bottom-0">18</p>
     </div>
-
-    <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--l">
-
-    
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-one-third">
-        <p class="govuk-body-s govuk-!-margin-bottom-1">Submissions to action</p>
-        <p class="govuk-heading-xl govuk-!-margin-bottom-0">284</p>
-      </div>
-      <div class="govuk-grid-column-one-third">
-        <p class="govuk-body-s govuk-!-margin-bottom-1">Total assigned</p>
-        <p class="govuk-heading-xl govuk-!-margin-bottom-0">58</p>
-      </div>
+    <div class="govuk-grid-column-one-third">
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Pending</p>
+      <p class="govuk-heading-xl govuk-!-margin-bottom-0">266</p>
     </div>
-
+    <div class="govuk-grid-column-one-third">
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Accepted</p>
+      <p class="govuk-heading-xl govuk-!-margin-bottom-4">38</p>
+    </div>
   </div>
 </div>
 
 
-  
-    <div class="govuk-button-group govuk-!-margin-bottom-2">
+<div class="v3-allocation-panel govuk-!-margin-bottom-6">
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Allocation</h2>
+
+  <table class="govuk-table govuk-!-margin-bottom-4">
+    <caption class="govuk-table__caption govuk-visually-hidden">Allocation by submission status</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Submission status</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Assigned to a caseworker</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Unassigned</th>
+        
+          <th scope="col" class="govuk-table__header">Actions</th>
+        
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+
       
-  
-    
-  
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Pending</th>
+        <td class="govuk-table__cell govuk-table__cell--numeric">58</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">208</td>
+        
+          <td class="govuk-table__cell">
+            <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/distribute-settings?status=pending">Bulk assign</a>
+          </td>
+        
+      </tr>
 
-<a href="distribute-settings" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
-  Bulk assign pending submissions
-</a>
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Not submitted</th>
+        <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">18</td>
+        
+          <td class="govuk-table__cell">
+            <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/distribute-settings?status=not-submitted">Bulk assign</a>
+          </td>
+        
+      </tr>
 
-    </div>
-  
+      
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Accepted</th>
+        <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">38</td>
+        
+          <td class="govuk-table__cell"><span class="govuk-visually-hidden">Accepted certificates are assigned individually only</span></td>
+        
+      </tr>
+
+    </tbody>
+  </table>
+
 </div>
 
 
