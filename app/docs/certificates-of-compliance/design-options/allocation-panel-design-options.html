@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Index metadata — read by the /artifacts listing. Keep these accurate. -->
+  <title>Allocation panel — design options</title>
+  <meta name="description" content="Three options to fix the confusing team-lead allocation panel: separating progress from allocation and showing assigned vs unassigned.">
+  <meta name="artifact-type" content="comparison">
+  <meta name="artifact-date" content="2026-06-04">
+
+  <style>
+    :root {
+      --ink: #0b0c0c;
+      --muted: #505a5f;
+      --line: #d2d6da;
+      --bg: #f5f6f7;
+      --card: #ffffff;
+      --accent: #1d70b8;
+      --accent-dark: #0f4b80;
+      --good: #00703c;
+      --warn: #b35900;
+      --bad: #d4351c;
+      --decision: #4c2c92;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px 80px; }
+
+    header.masthead {
+      background: var(--ink);
+      color: #fff;
+      padding: 28px 0 24px;
+      border-bottom: 6px solid var(--accent);
+    }
+    header.masthead .wrap { padding-bottom: 0; }
+    .eyebrow { font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: #b1b4b6; margin: 0 0 6px; }
+    header.masthead h1 { font-size: 32px; line-height: 1.15; margin: 0 0 14px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; color: #b1b4b6; }
+    .tag {
+      display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .02em;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 3px;
+      background: var(--accent); color: #fff;
+    }
+
+    main { margin-top: 32px; }
+    section.card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+      padding: 24px 28px; margin-bottom: 20px;
+    }
+    h2 { font-size: 24px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+    h3 { font-size: 19px; margin: 24px 0 8px; }
+    p, li { font-size: 17px; }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-dark); }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 4px; font-size: 16px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f3f2f1; font-weight: 700; }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 15px; background: #f3f2f1; padding: 1px 5px; border-radius: 3px; }
+    pre { background: var(--ink); color: #f3f2f1; padding: 16px 18px; border-radius: 6px; overflow: auto; font-size: 14px; }
+    pre code { background: none; color: inherit; padding: 0; }
+
+    /* Callouts — make intentions and risks explicit */
+    .callout { border-left: 5px solid var(--accent); background: #f0f6fb; padding: 14px 18px; margin: 16px 0; border-radius: 0 4px 4px 0; }
+    .callout--decision { border-left-color: var(--decision); background: #f3effa; }
+    .callout--warn { border-left-color: var(--warn); background: #fdf3e8; }
+    .callout--good { border-left-color: var(--good); background: #e9f4ee; }
+    .callout--bad { border-left-color: var(--bad); background: #fbeceb; }
+    .callout p:first-child { margin-top: 0; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout .label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; }
+    .status--good { background: #cce2d8; color: var(--good); }
+    .status--warn { background: #fcd7b3; color: var(--warn); }
+    .status--bad { background: #f6d7d2; color: var(--bad); }
+
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 24px; }
+    .btn {
+      font: inherit; font-size: 15px; cursor: pointer; border: 1px solid var(--line);
+      background: #fff; color: var(--ink); padding: 8px 14px; border-radius: 4px; text-decoration: none;
+    }
+    .btn:hover { background: #f3f2f1; }
+
+    .section-head { margin: 40px 0 20px; }
+    .section-head h2 { margin-bottom: 6px; border: 0; padding: 0; }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    /* ── GOV.UK-style inline mockups ─────────────────────────────────
+       Faithful static rendering of each panel option (not a screenshot)
+       so the doc stays portable. Numbers are illustrative — see Overview. */
+    .gds {
+      font-family: arial, helvetica, sans-serif;
+      color: #0b0c0c;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 24px;
+      margin: 6px 0 14px;
+    }
+    .gds-mock-label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; margin: 0 0 12px; }
+    .gds-panel { background: #f3f2f1; padding: 20px 20px 24px; margin-bottom: 16px; }
+    .gds-h2 { font-size: 19px; font-weight: 700; margin: 0 0 16px; }
+    .gds-row { display: flex; gap: 24px; flex-wrap: wrap; }
+    .gds-stat { flex: 1 1 0; min-width: 120px; }
+    .gds-stat .lbl { font-size: 16px; color: #0b0c0c; margin: 0 0 4px; }
+    .gds-stat .num { font-size: 47px; font-weight: 700; line-height: 1.05; margin: 0; }
+    .gds-stat .sub { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
+    .gds-hr { border: 0; border-top: 1px solid #b1b4b6; margin: 20px 0; }
+    .gds-inset { border-left: 10px solid #b1b4b6; padding: 4px 0 4px 18px; margin: 0 0 18px; }
+    .gds-inset p { font-size: 19px; margin: 0 0 6px; }
+    .gds-inset p:last-child { margin-bottom: 0; }
+    .gds-link { color: #1d70b8; text-decoration: underline; }
+    .gds-quiet { font-size: 16px; color: var(--muted); margin: 4px 0 0; }
+    .gds-btn { display: inline-block; background: #00703c; color: #fff; font-weight: 700; font-size: 16px; padding: 8px 14px; border-radius: 0; box-shadow: 0 2px 0 #002d18; text-decoration: none; }
+    .gds table { font-family: arial, helvetica, sans-serif; }
+    .gds table th, .gds table td { border-bottom: 1px solid #b1b4b6; }
+    .gds .num-cell { text-align: right; font-variant-numeric: tabular-nums; }
+    .gds .row-total td { font-weight: 700; border-bottom: 0; }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar, header.masthead { display: none; }
+      section.card { border: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">Working artifact</p>
+      <h1>Allocation panel — design options</h1>
+      <div class="meta">
+        <span class="tag">Comparison</span>
+        <span>4 June 2026</span>
+        <span>·</span>
+        <span>Fixing the confusing team-lead allocation panel — now split by submission status</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main>
+      <div class="toolbar">
+        <a class="btn" href="/artifacts">&larr; All artifacts</a>
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+
+      <!-- ───────────────────────── Overview ───────────────────────── -->
+      <section class="card">
+        <h2>The problem</h2>
+        <p>The team-lead allocation panel on
+          <code>/v3/certificates-of-compliance/allocation/team-lead/certificates</code>
+          tries to answer two different questions in one block, and team leads find it confusing. The current panel
+          (<a href="/v3/certificates-of-compliance/allocation/team-lead/certificates">live</a>,
+          source: <code>allocation/includes/allocation-stats.njk</code>) shows a status row with three figures:
+          Not submitted, Pending and Accepted. Below that is a totals row with two more:
+          <strong>Submissions to action</strong> and <strong>Total assigned</strong>.</p>
+        <ul>
+          <li><strong>"Submissions to action" is unclear.</strong> It is silently <code>Not submitted + Pending</code> — people can't see how it's calculated.</li>
+          <li><strong>"Total assigned" is unclear.</strong> It never shows the inverse — how many are <em>unassigned</em> and still need assigning — which is what a team lead actually needs to act.</li>
+          <li><strong>Two dimensions are mixed in one block</strong> — the <em>progress</em> of the work and the <em>allocation</em> of the work to people sit side by side, so neither reads cleanly.</li>
+        </ul>
+
+        <h3>What team leads need to know</h3>
+        <p>Two separate questions:</p>
+        <ol>
+          <li><strong>Progress</strong> — how many certificates are complete (accepted), how many are not submitted, and how many are pending and need reviewing or allocating.</li>
+          <li><strong>Allocation</strong> — how many are assigned to caseworkers and how many are waiting for assignment.</li>
+        </ol>
+
+        <div class="callout callout--decision">
+          <span class="label">Recommendation</span>
+          <p>Build a hybrid — <strong>"two honest stat rows"</strong>: take Option A's clean split of <em>Progress</em> from <em>Allocation</em>, and fix the data so the assigned/unassigned pair is computed from a single honest base. See <a href="#recommendation">the recommended design</a> below.</p>
+        </div>
+
+        <div class="callout callout--warn">
+          <span class="label">Illustrative numbers</span>
+          <p>All mockups use one consistent illustrative dataset. <strong>38</strong> not submitted, <strong>47</strong> pending, <strong>124</strong> accepted. Of the <strong>85</strong> outstanding (not&nbsp;submitted&nbsp;+&nbsp;pending): <strong>29</strong> assigned to a caseworker, <strong>56</strong> unassigned. Real figures come from the route at render time.</p>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── Critical finding ───────────────────────── -->
+      <section class="card">
+        <h2>Critical finding — applies to every option</h2>
+        <p>While reviewing the options we found a data bug that any fix must address. The obvious formula
+          <code>unassigned = toAction − allocated</code> is <strong>invalid</strong> against the real route data
+          (<code>app/routes/v3/allocation.js</code>):</p>
+        <ul>
+          <li><code>allocated</code> counts every certificate with a caseworker <strong>at any status</strong> — including accepted and cancelled cases.</li>
+          <li><code>toAction</code> counts only <strong>not submitted + pending</strong>.</li>
+        </ul>
+        <p>These are two different populations, so subtracting one from the other mixes them and
+          <strong>can produce a negative number</strong>, which makes no sense and breaks the figure. It never reliably means "actionable work with no caseworker".</p>
+        <div class="callout callout--bad">
+          <span class="label">Fix the data, not just the layout</span>
+          <p>Add a route-computed field that counts only actionable certificates with no caseworker:</p>
+          <pre><code>var unassignedCount = allCerts.filter(function (c) {
+  var actionable = c.submissionStatus === 'Not submitted' ||
+                   c.submissionStatus === 'Late' ||
+                   c.reviewStatus === 'Pending'
+  return actionable && !c.allocatedTo
+}).length
+var assignedActionableCount = toActionCount - unassignedCount</code></pre>
+          <p>Now the two allocation figures share one base (<code>toAction</code>), always sum correctly, and can never go negative.</p>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h2>The three options</h2>
+        <p>All three options separate <em>progress</em> from <em>allocation</em> but differ in layout and component choice. Each is built on GOV.UK Design System patterns.</p>
+      </div>
+
+      <!-- ───────────────────────── Option A ───────────────────────── -->
+      <section class="card">
+        <h2>Option A — Two labelled panels <span class="status status--good">Recommended basis</span></h2>
+        <p>Split the block into two separate, headed panels stacked vertically: a <strong>Progress</strong> panel
+          (the three status counts) and an <strong>Allocation</strong> panel (Unassigned and Assigned shown as a pair,
+          with Unassigned leading because it is the number that drives action).</p>
+
+        <div class="gds">
+          <p class="gds-mock-label">Mockup — Option A</p>
+
+          <div class="gds-panel">
+            <p class="gds-h2">Progress</p>
+            <div class="gds-row">
+              <div class="gds-stat"><p class="lbl">Not submitted</p><p class="num">38</p></div>
+              <div class="gds-stat"><p class="lbl">Pending</p><p class="num">47</p></div>
+              <div class="gds-stat"><p class="lbl">Accepted</p><p class="num">124</p></div>
+            </div>
+          </div>
+
+          <div class="gds-panel" style="margin-bottom:0;">
+            <p class="gds-h2">Allocation</p>
+            <div class="gds-row">
+              <div class="gds-stat" style="flex:0 0 48%;"><p class="lbl">Unassigned</p><p class="num">56</p></div>
+              <div class="gds-stat" style="flex:0 0 48%;"><p class="lbl">Assigned to a caseworker</p><p class="num">29</p></div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Why it works</h3>
+        <p>Each dimension gets its own heading, so the two never blur. Replacing "Total assigned" with
+          "Assigned to a caseworker" and adding "Unassigned" as the lead stat gives team leads the gap they
+          currently have to work out in their head. Reuses the existing <code>.v3-allocation-panel</code> styling.</p>
+        <h3>Trade-offs</h3>
+        <ul>
+          <li>Two grey panels add vertical height, pushing the Distribute button and tabs down.</li>
+          <li>Two identically-styled panels can read as a design error if the headings are missed — keep the <code>h2</code>s clear.</li>
+          <li>Use a two-column (one-half) layout for the Allocation row so it isn't left-crammed with an empty third.</li>
+        </ul>
+        <div class="callout callout--bad">
+          <span class="label">Must fix</span>
+          <p>As written, Option A claims "no route change needed" and derives <code>unassigned = toAction − allocated</code>. That is the invalid formula above. Adopt the route fix, and keep the status label as <code>Pending</code> (not "Pending review") to match the tab below.</p>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── Option B ───────────────────────── -->
+      <section class="card">
+        <h2>Option B — Action-oriented attention summary</h2>
+        <p>Reframe the panel around the team lead's two <em>decisions</em>, written as plain-English statements
+          with the number first and a direct action link. The accepted count drops to a quiet line beneath.</p>
+
+        <div class="gds">
+          <p class="gds-mock-label">Mockup — Option B</p>
+          <div class="gds-inset">
+            <p><strong>85 submissions need reviewing</strong> — 47 pending, 38 not yet submitted</p>
+            <p><a class="gds-link" href="#">View pending submissions</a></p>
+          </div>
+          <div class="gds-inset">
+            <p><strong>56 submissions unassigned</strong> — not yet allocated to a caseworker</p>
+            <p><a class="gds-link" href="#">Distribute unassigned submissions</a></p>
+          </div>
+          <p class="gds-quiet">124 submissions accepted and complete</p>
+        </div>
+
+        <h3>Why it works</h3>
+        <p>Answers "what do I need to do?" rather than "what are the counts?". Action links sit beside the
+          numbers, so the team lead can act immediately.</p>
+        <h3>Trade-offs</h3>
+        <ul>
+          <li><strong>Loses the status breakdown</strong> — the three counts are compressed, so the lead can't judge how much is done at a glance (Accepted is the faintest thing on the panel).</li>
+          <li><strong>Drops the "Assigned" figure</strong> — the user asked for assigned <em>vs</em> unassigned as a pair; this shows only unassigned.</li>
+          <li><strong>"Needs reviewing" mis-describes not-submitted work</strong> — you can't review submissions that haven't arrived.</li>
+          <li><strong>Off-pattern component</strong> — <code>govuk-inset-text</code> is for supplementary/quoted content, not alerts. Two stacked insets read as two quotations, not two priorities. It also turns the primary Distribute button into a plain link, downgrading it.</li>
+        </ul>
+      </section>
+
+      <!-- ───────────────────────── Option C ───────────────────────── -->
+      <section class="card">
+        <h2>Option C — Breakdown table</h2>
+        <p>Frame overall progress (complete vs outstanding) at the top, then break the outstanding work down in a
+          small table: status as rows, assigned/unassigned as columns — so "to action" is visibly the sum of its parts.</p>
+
+        <div class="gds">
+          <p class="gds-mock-label">Mockup — Option C</p>
+          <div class="gds-row" style="margin-bottom:8px;">
+            <div class="gds-stat"><p class="lbl">Complete</p><p class="num">124</p><p class="sub">Accepted</p></div>
+            <div class="gds-stat"><p class="lbl">Outstanding</p><p class="num">85</p><p class="sub">Pending and not submitted</p></div>
+          </div>
+          <hr class="gds-hr">
+          <p class="gds-h2" style="font-size:19px;">How outstanding work is allocated</p>
+          <table>
+            <thead>
+              <tr><th>Status</th><th class="num-cell">Assigned</th><th class="num-cell">Unassigned</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Pending</td><td class="num-cell">29</td><td class="num-cell">18</td></tr>
+              <tr><td>Not submitted</td><td class="num-cell">0</td><td class="num-cell">38</td></tr>
+              <tr class="row-total"><td>Total outstanding</td><td class="num-cell">29</td><td class="num-cell">56</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Why it works</h3>
+        <p>Makes the assigned/unassigned split fully transparent by showing "submissions to action" as a visible sum
+          instead of a derived figure. Surfaces Unassigned as a first-class number.</p>
+        <h3>Trade-offs</h3>
+        <ul>
+          <li><strong>The per-status split is not in the data.</strong> The route exposes a single <code>allocated</code> count, not pending-assigned vs not-submitted-assigned — so the per-row cells are fabricated.</li>
+          <li><strong>Will not render as written.</strong> It relies on a <code>min</code> filter (none exists in <code>app/filters.js</code>) and <code>govuk-!-colour-secondary</code> (not a real GOV.UK class).</li>
+          <li><strong>Two stacked tables</strong> — a stat table directly above the real submissions tabs table hurts scanning.</li>
+          <li>Demotes the standalone Pending count into "Outstanding", which the lead and the tabs rely on.</li>
+        </ul>
+      </section>
+
+      <!-- ───────────────────────── Recommendation ───────────────────────── -->
+      <section class="card" id="recommendation">
+        <h2>Recommended design — two honest stat rows <span class="status status--good">Recommended</span></h2>
+        <p>Take Option A's two-dimension layout and labels, and apply Option C's approach to accurate data.
+          Show two rows of real, honest figures, and compute the allocation pair correctly in the route.</p>
+
+        <div class="gds">
+          <p class="gds-mock-label">Mockup — recommended</p>
+          <div class="gds-panel">
+            <p class="gds-h2">Progress</p>
+            <div class="gds-row">
+              <div class="gds-stat"><p class="lbl">Not submitted</p><p class="num">38</p></div>
+              <div class="gds-stat"><p class="lbl">Pending</p><p class="num">47</p></div>
+              <div class="gds-stat"><p class="lbl">Accepted</p><p class="num">124</p></div>
+            </div>
+          </div>
+          <div class="gds-panel">
+            <p class="gds-h2">Allocation</p>
+            <div class="gds-row">
+              <div class="gds-stat" style="flex:0 0 48%;"><p class="lbl">Unassigned</p><p class="num">56</p></div>
+              <div class="gds-stat" style="flex:0 0 48%;"><p class="lbl">Assigned to a caseworker</p><p class="num">29</p></div>
+            </div>
+          </div>
+          <a class="gds-btn" href="#">Distribute pending submissions</a>
+        </div>
+
+        <h3>What changes</h3>
+        <ul>
+          <li><strong>Route:</strong> add <code>unassignedCount</code> (actionable certs with no caseworker) and <code>assignedActionableCount = toAction − unassignedCount</code>. Retire the panel's use of the any-status <code>allocated</code> figure.</li>
+          <li><strong>Labels:</strong> retire "Submissions to action" and "Total assigned". Use "Unassigned" (leading) and "Assigned to a caseworker". Keep "Pending" — do not introduce "Pending review".</li>
+          <li><strong>Layout:</strong> two panels reusing <code>.v3-allocation-panel</code>; Allocation row uses <code>govuk-grid-column-one-half</code>. Keep the real <code>govukButton</code> "Distribute pending submissions" below, tied visually to the Unassigned figure.</li>
+        </ul>
+
+        <h3>Options at a glance</h3>
+        <table>
+          <thead>
+            <tr><th>Option</th><th>Answers both questions?</th><th>GOV.UK-clean?</th><th>Renders / valid data?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Recommended</strong> — two honest stat rows</td><td>Yes — both shown as pairs</td><td>Yes</td><td>Yes, after the route fix</td></tr>
+            <tr><td>A — two labelled panels</td><td>Yes</td><td>Yes</td><td>No — invalid unassigned formula</td></tr>
+            <tr><td>B — action summary</td><td>Partly — drops Assigned; hides Accepted</td><td>No — misuses inset-text</td><td>Yes, but mis-frames not-submitted</td></tr>
+            <tr><td>C — breakdown table</td><td>Progress yes; allocation fabricated</td><td>No — fake class, heavy</td><td>No — <code>min</code> filter render error</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout callout--good">
+          <span class="label">Resolved — see update below</span>
+          <p>The open question ("should Unassigned count pending only, or pending + not submitted?") is now answered. Pending is the happy path — it's the only status the bulk Distribute flow acts on. A caseworker <em>can</em> be assigned a not-submitted or accepted case via the per-row action, but that's an edge case. The follow-up explored <a href="#by-status">splitting allocation by submission status</a> so every number is unambiguous.</p>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── Round 2: split by status ───────────────────────── -->
+      <div class="section-head" id="by-status">
+        <h2>Update — splitting allocation by submission status</h2>
+        <p>Even with the split panel, the Allocation pair was still ambiguous: "Unassigned 208" didn't say <em>pending</em> unassigned or <em>overall</em> unassigned. This round makes submission status an explicit axis of the allocation figures, keeps Pending as the happy path, and shows not-submitted / accepted allocation honestly as an edge case.</p>
+      </div>
+
+      <section class="card">
+        <h2>The refined problem</h2>
+        <ul>
+          <li><strong>The numbers had no scope.</strong> The allocation pair was silently counting Pending only, but nothing on the panel said so — so a team lead couldn't tell "pending or overall?".</li>
+          <li><strong>Pending is the happy path.</strong> The bulk "Distribute pending submissions" action only ever distributes Pending (submitted, awaiting review) work — that's the day-to-day allocation task.</li>
+          <li><strong>Other statuses are an edge case, not impossible.</strong> A caseworker can be assigned a not-submitted or accepted case via the per-row "Assign to caseworker" action. The panel must keep these auditable without letting them muddy the pending focus.</li>
+        </ul>
+        <div class="callout callout--decision">
+          <span class="label">Key insight</span>
+          <p>"Pending or overall?" is a <strong>missing-scope-label</strong> problem, not a missing-number problem. The fix is to make submission status a <em>visible, labelled axis</em> of the allocation figures rather than a silent filter. Once status is labelled, every number is anchored to exactly one bucket and the ambiguity disappears.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Option 1 — Pending-first, edge cases behind a details toggle</h2>
+        <p>Lead the Allocation panel with a "Pending submissions" sub-heading and the pending Unassigned / Assigned pair, Distribute button below. Allocation on other statuses collapses into a GOV.UK Details component.</p>
+        <div class="gds">
+          <p class="gds-mock-label">Mockup — Option 1</p>
+          <div class="gds-panel" style="margin-bottom:0;">
+            <p class="gds-h2" style="margin-bottom:2px;">Allocation</p>
+            <p class="gds-quiet" style="margin:0 0 14px;">Pending submissions</p>
+            <div class="gds-row" style="margin-bottom:16px;">
+              <div class="gds-stat" style="flex:0 0 48%;"><p class="lbl">Unassigned</p><p class="num">208</p></div>
+              <div class="gds-stat" style="flex:0 0 48%;"><p class="lbl">Assigned to a caseworker</p><p class="num">58</p></div>
+            </div>
+            <a class="gds-btn" href="#">Distribute pending submissions</a>
+            <p style="margin:16px 0 0;font-size:16px;color:#1d70b8;">▸ Assignments on other statuses</p>
+          </div>
+        </div>
+        <p><strong>Trade-off:</strong> cleanest happy-path scan, but the edge-case numbers are hidden by default, and the agent's version built the Details table by string concatenation — which drops the <code>numComma</code> thousands separator. Needs care to be shippable.</p>
+      </section>
+
+      <section class="card">
+        <h2>Option 2 — Status × allocation table <span class="status status--good">Recommended &amp; built</span></h2>
+        <p>One compact table: a row per submission status, columns Unassigned / Assigned to a caseworker / Total. Every cell is self-labelling — the row says the status, the column says the assignment state — so no number is ambiguous. Pending is the first row, bold.</p>
+        <p><strong>Bulk assign moved onto the rows.</strong> Instead of one button below the panel, Pending and Not submitted each carry their own "Bulk assign" button, so it's unmistakable which submissions you're assigning. Accepted has no bulk button — accepted certs are assigned individually only. The word "Distribute" is now "Bulk assign" throughout the flow.</p>
+        <div class="gds">
+          <p class="gds-mock-label">Mockup — Option 2 (illustrative figures)</p>
+          <div class="gds-panel" style="margin-bottom:0;">
+            <p class="gds-h2">Allocation</p>
+            <table>
+              <thead>
+                <tr><th>Submission status</th><th class="num-cell">Unassigned</th><th class="num-cell">Assigned to a caseworker</th><th class="num-cell">Total</th><th></th></tr>
+              </thead>
+              <tbody>
+                <tr style="font-weight:700;"><td>Pending</td><td class="num-cell">208</td><td class="num-cell">58</td><td class="num-cell">266</td><td><span style="display:inline-block;background:#f3f2f1;color:#0b0c0c;border:2px solid #929191;font-size:14px;font-weight:400;padding:4px 10px;">Bulk assign</span></td></tr>
+                <tr><td>Not submitted</td><td class="num-cell">18</td><td class="num-cell">0</td><td class="num-cell">18</td><td><span style="display:inline-block;background:#f3f2f1;color:#0b0c0c;border:2px solid #929191;font-size:14px;padding:4px 10px;">Bulk assign</span></td></tr>
+                <tr><td>Accepted</td><td class="num-cell">38</td><td class="num-cell">0</td><td class="num-cell">38</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <h3>Why it won</h3>
+        <p>It's the only option that <em>literally</em> splits allocation by status, so every number is self-scoping with no surrounding prose needed. Pending stays the focus by weight (bold first row) rather than by hiding the edge cases, which keeps them honest and auditable. All figures come from real route fields that each sum to their bucket total.</p>
+        <p><strong>Per-row bulk assign is wired for real.</strong> Each button carries its status into the bulk-assign flow (<code>?status=pending</code> / <code>?status=not-submitted</code>), which scopes the unassigned pool, the page caption ("Pending submissions" / "Submissions not yet submitted"), and the assignment to that status. The Not-submitted flow genuinely assigns not-submitted certs — verified end to end.</p>
+        <p><strong>Built on the assessment page:</strong> <a href="/v3/certificates-of-compliance/allocation/team-lead/certificates-hybrid-panel">team-lead list with the by-status panel</a> (compare with the <a href="/v3/certificates-of-compliance/allocation/team-lead/certificates">live panel</a>).</p>
+        <div class="callout callout--warn">
+          <span class="label">Note for the demo</span>
+          <p>On a clean session the seed only assigns Pending cases, so the Not-submitted and Accepted "Assigned" cells read 0 — honest, but the edge case isn't visible until you use the Not submitted "Bulk assign" button (which now works). I can also seed a couple of edge-case assignments so the non-zero state shows on load, if useful.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Option 3 — Scoped pending pair + one edge-case line</h2>
+        <p>The smallest change: keep the two big numbers but caption them "Of the 266 pending submissions", and add a single quiet line summarising assignments at other statuses (shown only when non-zero).</p>
+        <div class="gds">
+          <p class="gds-mock-label">Mockup — Option 3</p>
+          <div class="gds-panel" style="margin-bottom:0;">
+            <p class="gds-h2" style="margin-bottom:2px;">Allocation</p>
+            <p class="gds-quiet" style="margin:0 0 14px;">Of the 266 pending submissions</p>
+            <div class="gds-row" style="margin-bottom:12px;">
+              <div class="gds-stat" style="flex:0 0 48%;"><p class="lbl">Unassigned</p><p class="num">208</p></div>
+              <div class="gds-stat" style="flex:0 0 48%;"><p class="lbl">Assigned to a caseworker</p><p class="num">58</p></div>
+            </div>
+            <p class="gds-quiet" style="margin:0 0 14px;">3 cases at other statuses are also assigned to caseworkers</p>
+            <a class="gds-btn" href="#">Distribute pending submissions</a>
+          </div>
+        </div>
+        <p><strong>Trade-off:</strong> minimal and safe, and it resolves the pending-pair ambiguity — but it only partially answers the brief. It rolls not-submitted + accepted into one "other statuses" figure that is itself slightly ambiguous, and that line is a dead end (no way to see which cases).</p>
+      </section>
+
+      <section class="card">
+        <h2>Round 2 — options at a glance</h2>
+        <table>
+          <thead>
+            <tr><th>Option</th><th>Splits by status?</th><th>Pending stays the focus?</th><th>Edge case visible &amp; honest?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>2 — status × allocation table</strong> (built)</td><td>Yes — fully</td><td>Yes — bold first row</td><td>Yes — own rows</td></tr>
+            <tr><td>1 — pending-first + details toggle</td><td>Partly — in the toggle</td><td>Yes — strongest scan</td><td>Hidden by default; numComma bug</td></tr>
+            <tr><td>3 — scoped pair + one line</td><td>No — rolled into one figure</td><td>Yes</td><td>Summed, not broken down</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      <p>Working artifact for the Regulator Responsibility Prototype. Not a published page — see <a href="/artifacts">all artifacts</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
