@@ -1,0 +1,27 @@
+{# ============================================================
+   EA Team Lead — list page (PANEL ASSESSMENT VARIANT).
+   Identical to certificates.njk but swaps the allocation panel for the
+   "split allocation by submission status" design via `allocationPanelInclude`:
+   a Progress panel plus a status × allocation table that scopes every
+   number, with Pending as the happy path. Built as an additional page to
+   assess against the live panel — see
+   /docs/certificates-of-compliance/design-options/allocation-panel-design-options
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance — Team lead — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/" }) }}
+{% endblock %}
+
+{% block content %}
+  {% set journeyBase = "/" + version + "/certificates-of-compliance/allocation/team-lead" %}
+  {% set dataSourceId = "team-lead-search-data" %}
+  {% set showDistributeButton = true %}
+  {% set showProducerTypeSubNav = true %}
+  {% set allocationPanelInclude = "v3/certificates-of-compliance/allocation/includes/allocation-panel-block--by-status.njk" %}
+  {% include "v3/certificates-of-compliance/allocation/includes/team-lead-list-body.njk" %}
+{% endblock %}

@@ -5,6 +5,7 @@
 **Entry points:** the persona links live in the iteration-2 card on the master prototype index (`/`):
 - `/v3/certificates-of-compliance/allocation/team-lead/certificates`
 - `/v3/certificates-of-compliance/allocation/caseworker/certificates`
+- `/v3/certificates-of-compliance/allocation/team-lead/certificates-hybrid-panel` — team-lead list with an alternative allocation panel that splits allocation by submission status (Progress panel + a status × allocation table, Pending as the happy path), built to assess against the live panel. See [design options](/docs/certificates-of-compliance/design-options/allocation-panel-design-options).
 
 **Route file:** `app/routes/v3/allocation.js`
 
@@ -46,6 +47,9 @@ allocation/
 │   ├── producer-type-sub-nav.njk      Direct producers / Compliance schemes tabs
 │   ├── case-notes.njk                 Append-only case notes section
 │   ├── detail-action-buttons.njk      Accept / Cancel buttons (allocation flow)
+│   ├── allocation-panel-block.njk     Panel region (live) — wraps allocation-stats + Distribute button
+│   ├── allocation-panel-block--hybrid.njk     Panel region (variant) — two panels: Progress + Allocation pair
+│   ├── allocation-panel-block--by-status.njk  Panel region (variant, on the assessment page) — Progress + a status × allocation table
 │   ├── allocation-stats.njk           Stat panel — status distribution row + totals row
 │   ├── compliance-progress-stats.njk  4-column stat panel
 │   ├── view-toggle.njk                All / Mine sub-nav (team-lead only — caseworker uses a first "Assigned to me" tab instead)

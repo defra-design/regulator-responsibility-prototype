@@ -1,0 +1,21 @@
+{# ============================================================
+   Allocation panel block — current (live) design.
+   A single light-grey panel: status distribution + totals, with the
+   Bulk assign action below. Extracted from team-lead-list-body.njk so
+   the panel region can be swapped for an alternative design via the
+   `allocationPanelInclude` variable (see allocation-panel-block--hybrid.njk).
+
+   Expects: allocationStats, showDistributeButton, version
+   ============================================================ #}
+<div class="v3-allocation-panel govuk-!-margin-bottom-6">
+  {% include "v3/certificates-of-compliance/allocation/includes/allocation-stats.njk" %}
+
+  {% if showDistributeButton %}
+    <div class="govuk-button-group govuk-!-margin-bottom-2">
+      {{ govukButton({
+        text: "Bulk assign pending submissions",
+        href: "/" + version + "/certificates-of-compliance/allocation/distribute-settings"
+      }) }}
+    </div>
+  {% endif %}
+</div>

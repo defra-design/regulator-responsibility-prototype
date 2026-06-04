@@ -1,0 +1,107 @@
+{# ============================================================
+   Allocation panel block — "split allocation by submission status".
+   See: /docs/certificates-of-compliance/design-options/allocation-panel-design-options
+
+   Two panels:
+     1. Progress   — Not submitted / Pending / Accepted (status distribution)
+     2. Allocation — a table with one row per submission status and
+        Unassigned / Assigned to a caseworker / Total columns, so every
+        cell is self-labelling and there is no "pending or overall?" doubt.
+
+   Bulk assign is offered per row in an Actions column: Pending and Not
+   submitted each have a "Bulk assign" link that carries its status into the
+   bulk-assign flow, so it's clear which submissions are being assigned.
+   Accepted has no bulk link — accepted certs are only ever assigned on an
+   individual basis. Pending is the happy path, shown bold.
+
+   Expects: allocationStats {
+     notSubmitted, pending, accepted,
+     pendingUnassigned, pendingAssigned,
+     notSubmittedUnassigned, notSubmittedAssigned,
+     acceptedUnassigned, acceptedAssigned
+   }, showDistributeButton, version
+   ============================================================ #}
+
+{# Action column (per-row Bulk assign) is team-lead only. One variable drives
+   the header cell and every body cell so they can never drift out of sync. #}
+{% set hasActionColumn = showDistributeButton %}
+
+{# ── Panel 1: Progress ──────────────────────────────────────── #}
+<div class="v3-allocation-panel govuk-!-margin-bottom-4">
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Submission progress</h2>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-third">
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Not submitted</p>
+      <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.notSubmitted | numComma }}</p>
+    </div>
+    <div class="govuk-grid-column-one-third">
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Pending</p>
+      <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.pending | numComma }}</p>
+    </div>
+    <div class="govuk-grid-column-one-third">
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Accepted</p>
+      <p class="govuk-heading-xl govuk-!-margin-bottom-4">{{ allocationStats.accepted | numComma }}</p>
+    </div>
+  </div>
+</div>
+
+{# ── Panel 2: Allocation — split by submission status ───────────
+     Hand-built table (not the govukTable macro) so the Pending row can
+     carry per-cell bold to mark it as the happy path, and so Pending /
+     Not submitted can carry a per-row "Bulk assign" button. ── #}
+<div class="v3-allocation-panel govuk-!-margin-bottom-6">
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Allocation</h2>
+
+  <table class="govuk-table govuk-!-margin-bottom-4">
+    <caption class="govuk-table__caption govuk-visually-hidden">Allocation by submission status</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Submission status</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Assigned to a caseworker</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Unassigned</th>
+        {% if hasActionColumn %}
+          <th scope="col" class="govuk-table__header">Actions</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+
+      {# Pending — happy path, emphasised, bulk assignable #}
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Pending</th>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.pendingAssigned | numComma }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.pendingUnassigned | numComma }}</td>
+        {% if hasActionColumn %}
+          <td class="govuk-table__cell">
+            <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/allocation/distribute-settings?status=pending">Bulk assign</a>
+          </td>
+        {% endif %}
+      </tr>
+
+      {# Not submitted — edge case, normal weight, bulk assignable #}
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Not submitted</th>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.notSubmittedAssigned | numComma }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.notSubmittedUnassigned | numComma }}</td>
+        {% if hasActionColumn %}
+          <td class="govuk-table__cell">
+            <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/allocation/distribute-settings?status=not-submitted">Bulk assign</a>
+          </td>
+        {% endif %}
+      </tr>
+
+      {# Accepted — edge case, normal weight, individual assignment only (no bulk link) #}
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Accepted</th>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.acceptedAssigned | numComma }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.acceptedUnassigned | numComma }}</td>
+        {% if hasActionColumn %}
+          <td class="govuk-table__cell"><span class="govuk-visually-hidden">Accepted certificates are assigned individually only</span></td>
+        {% endif %}
+      </tr>
+
+    </tbody>
+  </table>
+
+</div>

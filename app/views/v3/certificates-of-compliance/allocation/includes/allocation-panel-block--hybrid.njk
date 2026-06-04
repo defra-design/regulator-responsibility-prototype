@@ -1,0 +1,62 @@
+{# ============================================================
+   Allocation panel block — hybrid "two honest stat rows" design.
+   See: /docs/certificates-of-compliance/design-options/allocation-panel-design-options
+
+   Splits the panel into two labelled sections so the two team-lead
+   questions never blur:
+     1. Progress   — Not submitted / Pending / Accepted (status distribution)
+     2. Allocation — Unassigned / Assigned to a caseworker (the pair)
+
+   The allocation pair is scoped to Pending work — the only allocatable
+   certs — so pendingUnassigned + pendingAssigned = pending, and the
+   figures can never go negative. The Bulk assign action sits inside the
+   Allocation panel, tied to the Unassigned figure.
+
+   Expects: allocationStats { notSubmitted, pending, accepted,
+            pendingUnassigned, pendingAssigned }, showDistributeButton, version
+   ============================================================ #}
+
+{# ── Panel 1: Progress ──────────────────────────────────────── #}
+<div class="v3-allocation-panel govuk-!-margin-bottom-4">
+  <h2 class="govuk-heading-s govuk-!-margin-bottom-3">Progress</h2>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-third">
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Not submitted</p>
+      <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.notSubmitted | numComma }}</p>
+    </div>
+    <div class="govuk-grid-column-one-third">
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Pending</p>
+      <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.pending | numComma }}</p>
+    </div>
+    <div class="govuk-grid-column-one-third">
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Accepted</p>
+      <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.accepted | numComma }}</p>
+    </div>
+  </div>
+</div>
+
+{# ── Panel 2: Allocation ────────────────────────────────────── #}
+<div class="v3-allocation-panel govuk-!-margin-bottom-6">
+  <h2 class="govuk-heading-s govuk-!-margin-bottom-3">Allocation</h2>
+
+  <div class="govuk-grid-row govuk-!-margin-bottom-4">
+    <div class="govuk-grid-column-one-half">
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Unassigned</p>
+      <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.pendingUnassigned | numComma }}</p>
+    </div>
+    <div class="govuk-grid-column-one-half">
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Assigned to a caseworker</p>
+      <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.pendingAssigned | numComma }}</p>
+    </div>
+  </div>
+
+  {% if showDistributeButton %}
+    <div class="govuk-button-group govuk-!-margin-bottom-2">
+      {{ govukButton({
+        text: "Bulk assign pending submissions",
+        href: "/" + version + "/certificates-of-compliance/allocation/distribute-settings"
+      }) }}
+    </div>
+  {% endif %}
+</div>
