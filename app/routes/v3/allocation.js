@@ -26,10 +26,21 @@ var SESSION_KEYS = {
   ASSIGN_ERROR: 'm3-assign-error',
   STATUS_OVERRIDES: 'mvp-coc-status-overrides',
   COMMENTS: 'm3-case-comments',
+  UNASSIGN_EVENTS: 'm3-unassign-events',
   ACCEPT_SUCCESS: 'm3-accept-success',
   CANCEL_SUCCESS: 'm3-cancel-success',
   CANCEL_REASON: 'm3-cancel-reason'
 }
+
+// Pre-defined reasons a team lead can give when unassigning cases. The
+// chosen reason (or free-text "Other") is recorded on the case timeline and
+// is only shown to team leads — caseworkers never see why a case was
+// unassigned. Kept here as data so the radio options and the stored value
+// stay in sync (mirrors the cancel-reason templates below).
+var UNASSIGN_REASONS = [
+  'The caseworker is on leave or away from work',
+  'The caseworker\'s workload is at capacity'
+]
 
 // ============================================
 // Cancel reason templates
@@ -233,7 +244,25 @@ function _latestActivityMs (req, orgId) {
   }
   var bag = req.session.data[SESSION_KEYS.COMMENTS] || {}
   ;(bag[orgId] || []).forEach(function (c) { bump(new Date(c.timestamp).getTime() || 0) })
+  var ub = req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] || {}
+  ;(ub[orgId] || []).forEach(function (e) { bump(_activitySortTime(e.date, e.time)) })
   return max
+}
+
+// Record an unassign event on the case timeline. Stamped just after the most
+// recent activity (so it lands at the top of the newest-first timeline, the
+// same way notes are) and stored per orgId in the session. The reason is only
+// ever surfaced to team leads — see the visibility rule in activity.njk.
+function recordUnassignEvent (req, orgId, reason, byName) {
+  if (!orgId) return
+  var stampMs = Math.max(Date.now(), _latestActivityMs(req, orgId) + 60000)
+  var d = new Date(stampMs)
+  var dateStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  var timeStr = (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes()
+  var bag = req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] || {}
+  if (!bag[orgId]) bag[orgId] = []
+  bag[orgId].push({ by: byName || 'Unknown user', reason: reason || '', date: dateStr, time: timeStr })
+  req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] = bag
 }
 
 // Format a 24-hour "HH:MM" string into GOV.UK style: 12-hour clock, lowercase
@@ -296,6 +325,13 @@ function buildActivityFor (req, orgId, cert) {
       items.push(_systemActivityItem((e.action || '').toLowerCase(), e))
     })
   }
+
+  // Live unassign events (session) — recorded by the unassign-reason flow.
+  // The reason is hidden from caseworkers in the template.
+  var unassignBag = req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] || {}
+  ;(unassignBag[orgId] || []).forEach(function (e) {
+    items.push(_systemActivityItem('unassigned', e))
+  })
 
   // Live case notes (session).
   getCommentsFor(req, orgId).forEach(function (c) {
@@ -892,6 +928,19 @@ function registerM3AllocationRoutes (router) {
 
     var data = buildListPageData(typeFilteredCerts, currentUser.id)
 
+    // Caseworker allocation breakdown for the "View current allocation by
+    // caseworker" details component. Scoped to the current producer-type view
+    // so the figures line up with the allocation table above. Sorted heaviest
+    // workload first so anyone carrying the most surfaces at the top — the team
+    // lead studies this before bulk-assigning or reassigning. Capacity is not
+    // shown: what a caseworker can take on is a judgement call, not a system
+    // figure.
+    data.caseworkerAllocations = getWorkloadBreakdown(typeFilteredCerts, allocations, getTeamMembers())
+      .sort(function (a, b) { return b.totalAllocated - a.totalAllocated })
+    data.caseworkerAllocatedTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
+      return sum + cw.totalAllocated
+    }, 0)
+
     // "Assigned to me" tab — mirrors the caseworker pattern so the team lead
     // sees the same tab layout. Team leads rarely hold cases themselves, so
     // this tab is usually empty.
@@ -1012,6 +1061,7 @@ function registerM3AllocationRoutes (router) {
   // browser refresh and so the POST handler stays render-free (per CLAUDE.md).
   // ------------------------------------------
   var PENDING_ASSIGN_KEY = 'team-lead-pending-assignment'
+  var PENDING_UNASSIGN_KEY = 'team-lead-pending-unassignment'
 
   router.post('/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', function (req, res) {
     var selected = req.body['selected-orgs']
@@ -1149,26 +1199,103 @@ function registerM3AllocationRoutes (router) {
       return res.redirect(listUrl)
     }
 
+    // Only cases that currently have a caseworker can be unassigned.
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var assignable = selected.filter(function (orgId) { return !!allocations[orgId] })
+    if (assignable.length === 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'unassign', problem: 'already-unassigned', count: selected.length }
+      return res.redirect(listUrl)
+    }
+
+    // Stash and move to the reason screen — the unassign happens on confirm.
+    req.session.data[PENDING_UNASSIGN_KEY] = { orgIds: assignable, producerType: producerType }
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/unassign-reason')
+  })
+
+  // Locals for both the GET reason screen and the POST error re-render.
+  // Returns null when nothing is pending.
+  function buildUnassignReasonLocals (req) {
+    var pending = req.session.data[PENDING_UNASSIGN_KEY]
+    if (!pending || !pending.orgIds || pending.orgIds.length === 0) return null
+
+    var members = getTeamMembers()
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var enrichedCerts = addAllocationData(allCerts, allocations, members)
+    var selectedCerts = pending.orgIds
+      .map(function (orgId) { return enrichedCerts.find(function (c) { return c.orgId === orgId }) })
+      .filter(Boolean)
+
+    return {
+      selectedCerts: selectedCerts,
+      selectedCount: pending.orgIds.length,
+      reasons: UNASSIGN_REASONS,
+      cancelHref: '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending',
+      version: version
+    }
+  }
+
+  // GET reason screen — team lead gives one reason for the whole batch.
+  router.get('/certificates-of-compliance/allocation/team-lead/unassign-reason', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    var locals = buildUnassignReasonLocals(req)
+    if (!locals) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
+    }
+    res.render(version + '/certificates-of-compliance/allocation/team-lead/unassign-reason', locals)
+  })
+
+  // POST confirm — validate the reason, then unassign every pending case and
+  // record an unassign event (with the reason) on each case timeline.
+  router.post('/certificates-of-compliance/allocation/team-lead/unassign-reason/confirm', function (req, res) {
+    var pending = req.session.data[PENDING_UNASSIGN_KEY]
+    if (!pending || !pending.orgIds || pending.orgIds.length === 0) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
+    }
+
+    var reasonChoice = req.body['unassign-reason']
+    var otherText = (req.body['unassign-reason-other'] || '').trim()
+
+    var errors = null
+    if (!reasonChoice) {
+      errors = {
+        summary: [{ text: 'Select a reason for unassigning', href: '#unassign-reason' }],
+        reason: { text: 'Select a reason for unassigning' }
+      }
+    } else if (reasonChoice === 'other' && !otherText) {
+      errors = {
+        summary: [{ text: 'Enter a reason for unassigning', href: '#unassign-reason-other' }],
+        other: { text: 'Enter a reason for unassigning' }
+      }
+    }
+    if (errors) {
+      var errLocals = buildUnassignReasonLocals(req)
+      if (!errLocals) {
+        return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
+      }
+      errLocals.errors = errors
+      errLocals.reasonValue = reasonChoice
+      errLocals.otherText = otherText
+      return res.render(version + '/certificates-of-compliance/allocation/team-lead/unassign-reason', errLocals)
+    }
+
+    var reason = reasonChoice === 'other' ? otherText : reasonChoice
+    var currentUser = req.session.data['currentUser'] || {}
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     var unassigned = 0
-    selected.forEach(function (orgId) {
+    pending.orgIds.forEach(function (orgId) {
       if (allocations[orgId]) {
         delete allocations[orgId]
+        recordUnassignEvent(req, orgId, reason, currentUser.name)
         unassigned++
       }
     })
     req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+    req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'unassign', count: unassigned }
 
-    // None of the selected cases had a caseworker — they were already unassigned.
-    if (unassigned === 0) {
-      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'unassign', problem: 'already-unassigned', count: selected.length }
-    } else {
-      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
-        type: 'unassign',
-        count: unassigned
-      }
-    }
-    res.redirect(listUrl)
+    var producerType = pending.producerType
+    delete req.session.data[PENDING_UNASSIGN_KEY]
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending')
   })
 
   // ------------------------------------------
