@@ -462,6 +462,32 @@ function distributeByCustomCounts (unallocatedOrgIds, teamMembers, customCounts)
 }
 
 // ============================================
+// HELPER: Unallocated certs for a bulk-assign status pool
+// ============================================
+// Bulk assign operates on one submission-status pool at a time:
+//   'pending'        submitted + reviewStatus Pending (the happy path)
+//   'not-submitted'  submissionStatus 'Not submitted' or 'Late' (edge case —
+//                    assigning a caseworker to chase/monitor before submission)
+// Accepted is never bulk-assigned (individual only). Returns only certs with
+// no caseworker yet.
+function unallocatedForStatus (allCerts, status) {
+  return allCerts.filter(function (cert) {
+    if (cert.allocatedTo) return false
+    if (status === 'not-submitted') {
+      return cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+    }
+    return cert.submissionStatus !== 'Not submitted' &&
+           cert.submissionStatus !== 'Late' &&
+           cert.reviewStatus === 'Pending'
+  })
+}
+
+// Normalise the ?status= param / session value to a known pool.
+function normaliseBulkAssignStatus (value) {
+  return value === 'not-submitted' ? 'not-submitted' : 'pending'
+}
+
+// ============================================
 // HELPER: Build per-tab data + stat panels for an allocation list page
 // ============================================
 //
@@ -542,6 +568,21 @@ function buildListPageData (allCerts, currentUserId) {
   // Total submissions not yet accepted.
   var toActionCount = notSubmittedStatCount + pendingStatCount
 
+  // Allocation split for Pending — the happy path. Pending (submitted,
+  // awaiting review) is the work the bulk Distribute flow acts on day to day.
+  // These two always sum to pendingStatCount and can never go negative.
+  var pendingAssignedCount = pending.filter(function (c) { return !!c.allocatedTo }).length
+  var pendingUnassignedCount = pendingStatCount - pendingAssignedCount
+
+  // Per-status allocation splits for the by-status breakdown panel.
+  // A caseworker can be assigned a Not-submitted or Accepted cert via the
+  // per-row "Assign to caseworker" action (the edge case — bulk Distribute
+  // never touches these). Each pair sums to its status bucket total.
+  var notSubmittedAssignedCount = notSubmitted.filter(function (c) { return !!c.allocatedTo }).length
+  var notSubmittedUnassignedCount = notSubmittedStatCount - notSubmittedAssignedCount
+  var acceptedAssignedCount = accepted.filter(function (c) { return !!c.allocatedTo }).length
+  var acceptedUnassignedCount = acceptedStatCount - acceptedAssignedCount
+
   // Compliance progress stats — across all certs.
   var metSubmitted = accepted.filter(function (c) { return c.obligationStatus === 'met' }).length
   var notMetSubmitted = accepted.filter(function (c) { return c.obligationStatus !== 'met' }).length
@@ -563,7 +604,13 @@ function buildListPageData (allCerts, currentUserId) {
       pending: pendingStatCount,
       accepted: acceptedStatCount,
       allocated: allocatedCount,
-      toAction: toActionCount
+      toAction: toActionCount,
+      pendingAssigned: pendingAssignedCount,
+      pendingUnassigned: pendingUnassignedCount,
+      notSubmittedAssigned: notSubmittedAssignedCount,
+      notSubmittedUnassigned: notSubmittedUnassignedCount,
+      acceptedAssigned: acceptedAssignedCount,
+      acceptedUnassigned: acceptedUnassignedCount
     },
     complianceStats: {
       metSubmitted: metSubmitted,
@@ -684,7 +731,9 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // GET /allocation/team-lead/certificates
   // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/team-lead/certificates', function (req, res) {
+  // Shared renderer for the team-lead list. Used by the live page and the
+  // hybrid-panel variant — `viewName` selects which page template renders.
+  function renderTeamLeadCerts (req, res, viewName) {
     applyPersonaForJourney(req, 'team-lead')
     seedAllocationsIfEmpty(req)
     var currentUser = req.session.data['currentUser'] || {}
@@ -735,7 +784,7 @@ function registerM3AllocationRoutes (router) {
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
 
-    res.render(version + '/certificates-of-compliance/allocation/team-lead/certificates', Object.assign(data, search, {
+    res.render(viewName, Object.assign(data, search, {
       activeTab: req.query.tab || 'pending',
       currentUserId: currentUser.id,
       producerType: producerType,
@@ -744,6 +793,15 @@ function registerM3AllocationRoutes (router) {
       successBanner: successBanner,
       version: version
     }))
+  }
+
+  router.get('/certificates-of-compliance/allocation/team-lead/certificates', function (req, res) {
+    renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/team-lead/certificates')
+  })
+
+  // Hybrid panel variant — same data and actions, "two honest stat rows" panel.
+  router.get('/certificates-of-compliance/allocation/team-lead/certificates-hybrid-panel', function (req, res) {
+    renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/team-lead/certificates-hybrid-panel')
   })
 
   // ------------------------------------------
@@ -1364,12 +1422,13 @@ function registerM3AllocationRoutes (router) {
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
 
-    var unallocated = allCerts.filter(function (cert) {
-      return cert.submissionStatus !== 'Not submitted' &&
-             cert.submissionStatus !== 'Late' &&
-             cert.reviewStatus === 'Pending' &&
-             !cert.allocatedTo
-    })
+    // Which submission-status pool are we bulk assigning? Remember it for the
+    // POST (which has no query string) and for the review step.
+    var status = normaliseBulkAssignStatus(req.query.status)
+    req.session.data['m3-bulk-assign-status'] = status
+    var statusCaption = status === 'not-submitted' ? 'Submissions not yet submitted' : 'Pending submissions'
+
+    var unallocated = unallocatedForStatus(allCerts, status)
 
     var members = getTeamMembers()
     var workload = getWorkloadBreakdown(allCerts, allocations, members)
@@ -1386,6 +1445,7 @@ function registerM3AllocationRoutes (router) {
       teamMembers: teamMembers,
       unallocatedCount: unallocated.length,
       unallocatedCerts: unallocated,
+      statusCaption: statusCaption,
       version: version
     })
   })
@@ -1404,12 +1464,9 @@ function registerM3AllocationRoutes (router) {
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
 
-    var unallocatedOrgIds = allCerts.filter(function (cert) {
-      return cert.submissionStatus !== 'Not submitted' &&
-             cert.submissionStatus !== 'Late' &&
-             cert.reviewStatus === 'Pending' &&
-             !cert.allocatedTo
-    }).map(function (c) { return c.orgId })
+    var status = normaliseBulkAssignStatus(req.session.data['m3-bulk-assign-status'])
+    var unallocatedOrgIds = unallocatedForStatus(allCerts, status)
+      .map(function (c) { return c.orgId })
 
     var proposed = distributeByCustomCounts(unallocatedOrgIds, members, customCounts)
     req.session.data[SESSION_KEYS.PROPOSED] = proposed
@@ -1457,6 +1514,7 @@ function registerM3AllocationRoutes (router) {
     var count = Object.keys(proposed).length
     delete req.session.data[SESSION_KEYS.PROPOSED]
     delete req.session.data['m3-custom-counts']
+    delete req.session.data['m3-bulk-assign-status']
 
     req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'distribute', count: count }
     res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
