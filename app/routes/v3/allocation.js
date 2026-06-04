@@ -174,17 +174,147 @@ function addCommentForUser (req, orgId, text, currentUser) {
   if (!trimmed || !orgId) return false
   var bag = req.session.data[SESSION_KEYS.COMMENTS] || {}
   if (!bag[orgId]) bag[orgId] = []
+  // Stamp the note just after the most recent activity on the case so it sorts
+  // to the top of the newest-first timeline. The prototype's wall clock can sit
+  // before the case's seeded events, so a plain "now" would drop to the bottom;
+  // this keeps the new note at the top and the dates in order.
+  var stampMs = Math.max(Date.now(), _latestActivityMs(req, orgId) + 60000)
   bag[orgId].push({
     id: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
     author: currentUser.name || 'Unknown user',
     roleLabel: currentUser.roleLabel || '',
     teamLabel: currentUser.teamLabel || '',
     region: currentUser.region || '',
-    timestamp: new Date().toISOString(),
+    timestamp: new Date(stampMs).toISOString(),
     text: trimmed
   })
   req.session.data[SESSION_KEYS.COMMENTS] = bag
   return true
+}
+
+// ============================================
+// HELPER: Build the activity timeline for a cert
+// ============================================
+//
+// Builds one chronological list (newest first) from two system-event sources
+// plus live notes:
+//   - cert.activityLog        — a curated, full timeline seeded on the cert
+//     (submitted, assigned, unassigned, cancelled, accepted, and pre-baked
+//     notes). When present it is the AUTHORITATIVE source and submissionHistory
+//     is ignored here, so the timeline reads exactly as authored.
+//   - cert.submissionHistory  — Accepted / Cancelled events, used only as a
+//     fallback for certs without an activityLog. Also drives the main detail
+//     page's "Current year" table, which is left untouched either way.
+//   - The session comments log — live case notes added via the form.
+// Every item carries a `kind` ('system' | 'note'). System items also carry a
+// normalised `event` ('submitted' | 'assigned' | 'unassigned' | 'accepted' |
+// 'cancelled') so the template can build the right bold lead. Display dates
+// are strings ("2 November 2026"); session note timestamps are ISO. Both are
+// parsed to a sort key so the merged list orders correctly.
+
+function _activitySortTime (dateText, timeText) {
+  return new Date((dateText || '') + ' ' + (timeText || '')).getTime() || 0
+}
+
+// The sort key (ms) of the most recent activity item for a cert — across its
+// seeded activityLog (or submissionHistory fallback) and any live session
+// notes. Used to place a newly added note at the top of the timeline.
+function _latestActivityMs (req, orgId) {
+  var max = 0
+  function bump (t) { if (t > max) max = t }
+  var cert = certificatesData.certificates[orgId]
+  if (cert) {
+    var log = cert.activityLog || []
+    if (log.length > 0) {
+      log.forEach(function (e) { bump(_activitySortTime(e.date, e.time)) })
+    } else {
+      (cert.submissionHistory || []).forEach(function (e) { bump(_activitySortTime(e.date, e.time)) })
+    }
+  }
+  var bag = req.session.data[SESSION_KEYS.COMMENTS] || {}
+  ;(bag[orgId] || []).forEach(function (c) { bump(new Date(c.timestamp).getTime() || 0) })
+  return max
+}
+
+// Format a 24-hour "HH:MM" string into GOV.UK style: 12-hour clock, lowercase
+// am/pm, no leading zero, on-the-hour times drop the minutes (11am), and
+// 12pm / 12am for noon / midnight. Returns '' for empty input.
+function _displayTime (value) {
+  if (!value) return ''
+  var m = String(value).match(/^(\d{1,2}):(\d{2})/)
+  if (!m) return String(value)
+  var h = parseInt(m[1], 10)
+  var min = parseInt(m[2], 10)
+  if (isNaN(h) || isNaN(min)) return String(value)
+  var period = h < 12 ? 'am' : 'pm'
+  var h12 = h % 12
+  if (h12 === 0) h12 = 12
+  return min === 0 ? (h12 + period) : (h12 + ':' + (min < 10 ? '0' + min : min) + period)
+}
+
+function _systemActivityItem (event, e) {
+  return {
+    kind: 'system',
+    event: event,
+    to: e.to || '',
+    by: e.by || '',
+    reason: e.reason || '',
+    dateText: e.date || '',
+    timeText: _displayTime(e.time),
+    sortTime: _activitySortTime(e.date, e.time)
+  }
+}
+
+function buildActivityFor (req, orgId, cert) {
+  var items = []
+
+  // System events. A curated activityLog takes precedence and is the full,
+  // authoritative timeline for that cert; otherwise fall back to the
+  // accept/cancel submissionHistory that the main page also uses.
+  var log = (cert && cert.activityLog) || []
+  if (log.length > 0) {
+    log.forEach(function (e) {
+      if (e.type === 'note') {
+        items.push({
+          kind: 'note',
+          author: e.author || 'Unknown user',
+          roleLabel: e.roleLabel || '',
+          teamLabel: e.teamLabel || '',
+          region: e.region || '',
+          text: e.text || '',
+          dateText: e.date || '',
+          timeText: _displayTime(e.time),
+          sortTime: _activitySortTime(e.date, e.time)
+        })
+      } else {
+        items.push(_systemActivityItem(e.type, e))
+      }
+    })
+  } else {
+    var history = (cert && cert.submissionHistory) || []
+    history.forEach(function (e) {
+      items.push(_systemActivityItem((e.action || '').toLowerCase(), e))
+    })
+  }
+
+  // Live case notes (session).
+  getCommentsFor(req, orgId).forEach(function (c) {
+    items.push({
+      kind: 'note',
+      author: c.author || 'Unknown user',
+      roleLabel: c.roleLabel || '',
+      teamLabel: c.teamLabel || '',
+      region: c.region || '',
+      text: c.text || '',
+      timestamp: c.timestamp,
+      timeText: _displayTime((c.timestamp || '').substring(11, 16)),
+      sortTime: new Date(c.timestamp).getTime() || 0
+    })
+  })
+
+  // Newest first.
+  items.sort(function (a, b) { return b.sortTime - a.sortTime })
+  return items
 }
 
 // ============================================
@@ -852,6 +982,7 @@ function registerM3AllocationRoutes (router) {
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
+      activity: buildActivityFor(req, orgId, cert),
       addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/team-lead/add-comment',
       version: version
     })
@@ -1225,6 +1356,7 @@ function registerM3AllocationRoutes (router) {
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
+      activity: buildActivityFor(req, orgId, cert),
       addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/caseworker/add-comment',
       version: version
     })

@@ -45,7 +45,7 @@ allocation/
 ├── includes/
 │   ├── team-lead-list-body.njk        Shared body for the team-lead list page
 │   ├── producer-type-sub-nav.njk      Direct producers / Compliance schemes tabs
-│   ├── case-notes.njk                 Append-only case notes section
+│   ├── activity.njk                   Activity timeline — system events + append-only case notes
 │   ├── detail-action-buttons.njk      Accept / Cancel buttons (allocation flow)
 │   ├── allocation-panel-block.njk     Panel region (live) — wraps allocation-stats + Distribute button
 │   ├── allocation-panel-block--hybrid.njk     Panel region (variant) — two panels: Progress + Allocation pair
