@@ -29,6 +29,16 @@
       {% endif %}
     {% endif %}
 
+    {# ── Assign error — selected a case that is already assigned ───── #}
+    {% if assignError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          { text: "You cannot assign a case that is already assigned to someone." }
+        ]
+      }) }}
+    {% endif %}
+
     {# ── Search ───────────────────────────────────── #}
     {% set pagePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificates" %}
     {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificate-details" %}

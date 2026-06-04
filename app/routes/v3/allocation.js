@@ -23,6 +23,7 @@ var SESSION_KEYS = {
   ALLOCATIONS: 'm3-allocations',
   PROPOSED: 'm3-proposed-allocations',
   SUCCESS_BANNER: 'm3-allocation-success',
+  ASSIGN_ERROR: 'm3-assign-error',
   STATUS_OVERRIDES: 'mvp-coc-status-overrides',
   COMMENTS: 'm3-case-comments',
   ACCEPT_SUCCESS: 'm3-accept-success',
@@ -795,6 +796,8 @@ function registerM3AllocationRoutes (router) {
 
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
+    delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
     res.render(viewName, Object.assign(data, search, {
       activeTab: req.query.tab || 'pending',
@@ -803,6 +806,7 @@ function registerM3AllocationRoutes (router) {
       directProducerCount: directProducerCount,
       complianceSchemeCount: complianceSchemeCount,
       successBanner: successBanner,
+      assignError: assignError,
       version: version
     }))
   }
@@ -1022,10 +1026,10 @@ function registerM3AllocationRoutes (router) {
 
   // ------------------------------------------
   // POST /allocation/team-lead/assign-to-me
-  // Team leads can pick up work themselves. Assigns the selected cases to
-  // the current team lead — reusing the same checkbox selection as the
-  // "Assign to caseworker" / "Unassign cases" buttons on each tab. Cases
-  // already allocated elsewhere are reassigned to the team lead.
+  // Team leads can pick up work themselves — but only cases that are currently
+  // unassigned. If any selected case is already assigned (to a caseworker or
+  // themselves), the action is blocked with an error telling them to unassign
+  // it first. Reuses the same checkbox selection as the other tab buttons.
   // ------------------------------------------
   router.post('/certificates-of-compliance/allocation/team-lead/assign-to-me', function (req, res) {
     var currentUser = req.session.data['currentUser'] || {}
@@ -1038,29 +1042,36 @@ function registerM3AllocationRoutes (router) {
     if (!Array.isArray(selected)) selected = [selected]
     selected = selected.filter(function (v) { return v && v !== '_unchecked' })
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var listUrl = '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending'
 
     if (selected.length === 0) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending')
+      return res.redirect(listUrl)
     }
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+
+    // Block if any selected case is already assigned — the team lead must
+    // unassign it before they can take it on.
+    var alreadyAssigned = selected.filter(function (orgId) { return !!allocations[orgId] })
+    if (alreadyAssigned.length > 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { count: alreadyAssigned.length }
+      return res.redirect(listUrl)
+    }
+
     var assigned = 0
     selected.forEach(function (orgId) {
-      if (allocations[orgId] !== currentUser.id) {
-        allocations[orgId] = currentUser.id
-        assigned++
-      }
+      allocations[orgId] = currentUser.id
+      assigned++
     })
     req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
 
     if (assigned > 0) {
       req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
-        type: 'assign',
-        count: assigned,
-        memberName: currentUser.name
+        type: 'self-assign',
+        count: assigned
       }
     }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending')
+    res.redirect(listUrl)
   })
 
   // ============================================
@@ -1128,6 +1139,8 @@ function registerM3AllocationRoutes (router) {
 
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
+    delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
     res.render(version + '/certificates-of-compliance/allocation/caseworker/certificates', Object.assign(data, search, {
       activeTab: req.query.tab || 'mine',
@@ -1136,6 +1149,7 @@ function registerM3AllocationRoutes (router) {
       directProducerCount: directProducerCount,
       complianceSchemeCount: complianceSchemeCount,
       successBanner: successBanner,
+      assignError: assignError,
       version: version
     }))
   })
@@ -1220,13 +1234,23 @@ function registerM3AllocationRoutes (router) {
     selected = selected.filter(function (v) { return v && v !== '_unchecked' })
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var producerTypeCw = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+
+    // Block if any selected case is already assigned — a caseworker cannot
+    // take a case that's already assigned to someone.
+    var alreadyAssigned = selected.filter(function (orgId) { return !!allocations[orgId] })
+    if (alreadyAssigned.length > 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { count: alreadyAssigned.length }
+      if (req.body['return-to'] === 'detail' && selected[0]) {
+        return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(selected[0]))
+      }
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?producer-type=' + producerTypeCw + '&tab=pending')
+    }
+
     var assigned = 0
     selected.forEach(function (orgId) {
-      // Only allow self-assigning unallocated cases.
-      if (!allocations[orgId]) {
-        allocations[orgId] = currentUser.id
-        assigned++
-      }
+      allocations[orgId] = currentUser.id
+      assigned++
     })
     req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
 
