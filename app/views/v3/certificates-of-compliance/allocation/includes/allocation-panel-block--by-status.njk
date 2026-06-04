@@ -46,11 +46,6 @@
   </div>
 </div>
 
-{# ── Caseworker allocation breakdown (collapsed details component) ──
-     Sits between Progress and Allocation: read the overall picture, check
-     who already holds the work, then act on the allocation table below. ── #}
-{% include "v3/certificates-of-compliance/allocation/includes/caseworker-allocation-details.njk" %}
-
 {# ── Panel 2: Allocation — split by submission status ───────────
      Hand-built table (not the govukTable macro) so the Pending row can
      carry per-cell bold to mark it as the happy path, and so Pending /
@@ -108,5 +103,7 @@
 
     </tbody>
   </table>
+
+  {% include "v3/certificates-of-compliance/allocation/includes/caseworker-allocation-details.njk" %}
 
 </div>
