@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Allocation journeys — QA report</title>
+  <meta name="description" content="Functional QA of the team-lead and caseworker allocation journeys, driven against the running prototype. 46 checks, all passing.">
+  <meta name="artifact-type" content="report">
+  <meta name="artifact-date" content="2026-06-04">
+  <style>
+    :root{--ink:#0b0c0c;--muted:#505a5f;--line:#d2d6da;--bg:#f5f6f7;--card:#fff;--accent:#1d70b8;--accent-dark:#0f4b80;--good:#00703c;--warn:#b35900;--bad:#d4351c}
+    *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+    .wrap{max-width:980px;margin:0 auto;padding:0 20px 80px}
+    header.masthead{background:var(--ink);color:#fff;padding:28px 0 24px;border-bottom:6px solid var(--good)}
+    header.masthead .wrap{padding-bottom:0}
+    .eyebrow{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#b1b4b6;margin:0 0 6px}
+    header.masthead h1{font-size:32px;line-height:1.15;margin:0 0 14px}
+    .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:#b1b4b6}
+    .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:2px 8px;border-radius:3px;background:var(--good);color:#fff}
+    main{margin-top:32px}
+    section.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px 28px;margin-bottom:20px}
+    h2{font-size:24px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+    h3{font-size:19px;margin:24px 0 8px}
+    p,li{font-size:17px}a{color:var(--accent)}a:hover{color:var(--accent-dark)}
+    ul{padding-left:22px}li{margin-bottom:6px}
+    code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14px;background:#f3f2f1;padding:1px 5px;border-radius:3px}
+    .muted{color:var(--muted)}
+    .callout{border-left:5px solid var(--accent);background:#f0f6fb;padding:14px 18px;margin:16px 0;border-radius:0 4px 4px 0}
+    .callout--good{border-left-color:var(--good);background:#e9f4ee}
+    .callout--warn{border-left-color:var(--warn);background:#fdf3e7}
+    .callout p:first-child{margin-top:0}.callout p:last-child{margin-bottom:0}
+    .callout .label{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+    .scoreboard{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 4px}
+    .score{flex:1 1 0;min-width:120px;border:1px solid var(--line);border-radius:6px;padding:14px 16px;text-align:center}
+    .score .n{font-size:40px;font-weight:700;line-height:1.05;margin:0}
+    .score .l{font-size:14px;color:var(--muted);margin:4px 0 0;text-transform:uppercase;letter-spacing:.03em}
+    .score--pass .n{color:var(--good)}.score--fail .n{color:var(--bad)}.score--warn .n{color:var(--warn)}
+    table{width:100%;border-collapse:collapse;margin:8px 0 8px;font-size:15px}
+    th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+    td.muted{font-size:13px}
+    .st{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:3px}
+    .st--pass{background:#cce2d8;color:var(--good)}.st--fail{background:#f6d7d2;color:var(--bad)}.st--warn{background:#fae6cf;color:var(--warn)}
+    footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+    .toolbar{display:flex;gap:10px;margin-bottom:24px}
+    .btn{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:4px;text-decoration:none}
+    .btn:hover{background:#f3f2f1}
+    @media print{body{background:#fff}.toolbar,header.masthead{display:none}section.card{border:0;padding:0}}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">QA report</p>
+      <h1>Allocation journeys — QA report</h1>
+      <div class="meta">
+        <span class="tag">All passing</span>
+        <span>4 June 2026</span><span>·</span>
+        <span>Team lead &amp; caseworker · v3 allocation</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main>
+      <div class="toolbar">
+        <a class="btn" href="/artifacts">&larr; All artifacts</a>
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+
+      <section class="card">
+        <h2>Summary</h2>
+        <p>Both allocation journeys were tested against the running prototype to confirm every step works as expected. <strong>Nothing is broken.</strong></p>
+        <div class="scoreboard">
+          <div class="score"><p class="n">46</p><p class="l">Checks</p></div>
+          <div class="score score--pass"><p class="n">46</p><p class="l">Passed</p></div>
+          <div class="score score--fail"><p class="n">0</p><p class="l">Failed</p></div>
+          <div class="score score--warn"><p class="n">0</p><p class="l">Warnings</p></div>
+        </div>
+        <div class="callout callout--good">
+          <span class="label">Verdict</span>
+          <p>Both journeys — including the new "reason for unassigning" flow — behave correctly. List pages, detail pages in every state, case notes, assign / unassign / reassign, accept and cancel all work, and validation and error handling fire where expected. No server errors (HTTP 500) were seen on any route.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>What was tested</h2>
+        <p>Entry points:</p>
+        <ul>
+          <li><a href="/v3/certificates-of-compliance/allocation/team-lead/certificates#pending">Team lead — certificates list</a></li>
+          <li><a href="/v3/certificates-of-compliance/allocation/caseworker/certificates">Caseworker — certificates list</a></li>
+        </ul>
+        <p><strong>Team lead:</strong> list tabs (pending / accepted / not submitted), both producer types, the hybrid-panel variant, detail pages in every state, adding a case note, the full unassign-with-reason flow (guard rails, validation, confirm, and reason visibility), assign to a caseworker (picker + validation + confirm), assign to me, and reassign.</p>
+        <p><strong>Caseworker:</strong> list (incl. "assigned to me"), both producer types, detail pages (assigned vs not assigned to me), adding a case note, the accept journey (with validation), and the multi-step cancel journey. Plus that unassign reasons stay hidden from caseworkers.</p>
+      </section>
+
+      <section class="card">
+        <h2>How it was tested</h2>
+        <p>Each journey was exercised as a real session against the running app (not a code read), following redirects and inspecting the returned pages. Each step was checked for the HTTP response, whether the expected content rendered, whether validation errors appear when inputs are missing, and — for the reason feature — whether the team lead sees the reason while the caseworker does not.</p>
+        <p class="muted">Cases were chosen to match the prototype's seeded allocation so the assigned / unassigned / "assigned to me" states were realistic.</p>
+      </section>
+
+      <section class="card">
+        <h2>Results</h2>
+        
+    <h3>Team lead journey <span class="muted" style="font-weight:400;font-size:15px;">— 30 checks</span></h3>
+    <table>
+      <thead><tr><th style="width:46%;">Check</th><th style="width:90px;">Result</th><th>Observed</th></tr></thead>
+      <tbody>
+      <tr>
+        <td>TL-01 List loads (pending, direct producer)</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>TL-01b Bulk action buttons present</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">Unassign cases / Assign to caseworker buttons</td>
+      </tr>
+      <tr>
+        <td>TL-02 List tab=accepted</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>TL-02 List tab=not-submitted</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>TL-03 List (compliance schemes)</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>TL-04 Hybrid-panel variant</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>TL-05 Detail: assigned/pending</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200 org=107060 (need one of: Activity, Submission history)</td>
+      </tr>
+      <tr>
+        <td>TL-06 Detail: example (full activity)</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200 org=100105 (need one of: Activity, Submission history)</td>
+      </tr>
+      <tr>
+        <td>TL-07 Detail: accepted</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200 org=100455 (need one of: Accepted)</td>
+      </tr>
+      <tr>
+        <td>TL-08 Detail: cancelled</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200 org=100245 (need one of: Cancelled)</td>
+      </tr>
+      <tr>
+        <td>TL-09 Detail: not submitted</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200 org=100049 (need one of: Not submitted)</td>
+      </tr>
+      <tr>
+        <td>TL-10 Detail: compliance scheme</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200 org=900000 (need one of: Regulation 43)</td>
+      </tr>
+      <tr>
+        <td>TL-06b Team lead sees seeded unassign reason</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">expected reason text on example timeline</td>
+      </tr>
+      <tr>
+        <td>TL-11 Add case note</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">redirect #case-notes + note rendered</td>
+      </tr>
+      <tr>
+        <td>TL-12 Reason screen with no pending redirects</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 302 -&gt; /v3/certificates-of-compliance/allocation/team-lead/certificates</td>
+      </tr>
+      <tr>
+        <td>TL-13 Unassign empty selection errors to list</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 302 -&gt; /v3/certificates-of-compliance/allocation/team-lead/certificates?producer-type=direct-producer&amp;tab=pending</td>
+      </tr>
+      <tr>
+        <td>TL-14 Unassign selection -&gt; reason screen</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 302 -&gt; /v3/certificates-of-compliance/allocation/team-lead/unassign-reason</td>
+      </tr>
+      <tr>
+        <td>TL-15 Reason screen renders</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>TL-15b Reason screen: 3 predefined + Other</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">reason options</td>
+      </tr>
+      <tr>
+        <td>TL-16 Reason required error</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>TL-17 Other-empty error</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>TL-18 Confirm unassign</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 302 -&gt; /v3/certificates-of-compliance/allocation/team-lead/certificates?producer-type=direct-producer&amp;tab=pending</td>
+      </tr>
+      <tr>
+        <td>TL-19 Unassign event + reason shown to team lead</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">expected Unassigned + reason</td>
+      </tr>
+      <tr>
+        <td>TL-20 Assign-to-caseworker -&gt; picker</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 302 -&gt; /v3/certificates-of-compliance/allocation/team-lead/assign-to-caseworker org=111180</td>
+      </tr>
+      <tr>
+        <td>TL-21 Assign picker loads</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200 member=cs-cw-01</td>
+      </tr>
+      <tr>
+        <td>TL-22 Assign confirm requires caseworker</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>TL-23 Assign confirm succeeds</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 302 -&gt; /v3/certificates-of-compliance/allocation/team-lead/certificates?producer-type=direct-producer&amp;tab=pending</td>
+      </tr>
+      <tr>
+        <td>TL-24 Assign-to-me</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 302 -&gt; /v3/certificates-of-compliance/allocation/team-lead/certificates?producer-type=direct-producer&amp;tab=pending</td>
+      </tr>
+      <tr>
+        <td>TL-25 Reassign GET loads</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200 org=116153</td>
+      </tr>
+      <tr>
+        <td>TL-26 Reassign POST redirects to detail</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 302 -&gt; /v3/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=116153</td>
+      </tr></tbody>
+    </table>
+
+    <h3>Caseworker journey <span class="muted" style="font-weight:400;font-size:15px;">— 16 checks</span></h3>
+    <table>
+      <thead><tr><th style="width:46%;">Check</th><th style="width:90px;">Result</th><th>Observed</th></tr></thead>
+      <tbody>
+      <tr>
+        <td>CW-01 List loads (direct producer)</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>CW-02 List tab=mine loads</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>CW-03 List loads (compliance schemes)</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>CW-04 Detail (assigned to me) has Accept + Cancel actions</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200 org=107060</td>
+      </tr>
+      <tr>
+        <td>CW-05 Detail (not mine) loads</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200 org=100105</td>
+      </tr>
+      <tr>
+        <td>CW-06 Unassign reason HIDDEN from caseworker</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">event shown, reason absent</td>
+      </tr>
+      <tr>
+        <td>CW-07 Add case note</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 302 -&gt; /v3/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=100105#case-notes</td>
+      </tr>
+      <tr>
+        <td>CW-08 Accept page loads</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200 org=100388</td>
+      </tr>
+      <tr>
+        <td>CW-09 Accept requires a yes/no choice</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>CW-10 Accept confirm redirects to detail</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 302 -&gt; /v3/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=100388</td>
+      </tr>
+      <tr>
+        <td>CW-11 Accept success banner + status</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">expected accepted confirmation</td>
+      </tr>
+      <tr>
+        <td>CW-12 Cancel reason page</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>CW-13 Cancel check page</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>CW-14 Cancel email preview</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 200</td>
+      </tr>
+      <tr>
+        <td>CW-15 Cancel confirm redirects</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 302 -&gt; /v3/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=100412</td>
+      </tr>
+      <tr>
+        <td>CW-16 Unknown orgId handled (no 500)</td>
+        <td><span class="st st--pass">PASS</span></td>
+        <td class="muted">HTTP 302</td>
+      </tr></tbody>
+    </table>
+      </section>
+
+      <section class="card">
+        <h2>Observations (not bugs)</h2>
+        <p>A few things behaved as designed but are worth recording:</p>
+        <ul>
+          <li><strong>Unassigning acts on currently-assigned cases only.</strong> A case that is not assigned to anyone cannot be unassigned — selecting only unassigned cases returns a clear "already unassigned" message. This matches the model and is the expected guard.</li>
+          <li><strong>Reason privacy holds end-to-end.</strong> The team lead sees the unassign reason (both live and seeded examples); the caseworker sees the unassignment but not the reason.</li>
+          <li><strong>The accept step asks for confirmation.</strong> If the accept page is submitted without choosing yes or no, it re-displays with an error instead of accepting silently.</li>
+          <li><strong>Unknown organisation IDs are handled.</strong> A bad <code>orgId</code> redirects back to the list rather than erroring.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <p>Working artifact for the Regulator Responsibility Prototype. Functional QA of the v3 allocation journeys, 4 June 2026. See <a href="/artifacts">all artifacts</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
