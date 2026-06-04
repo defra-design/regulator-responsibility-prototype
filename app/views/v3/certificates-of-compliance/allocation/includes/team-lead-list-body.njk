@@ -46,12 +46,26 @@
       {% endif %}
     {% endif %}
 
-    {# ── Assign error — selected a case that is already assigned ───── #}
+    {# ── Action errors — nothing selected, or a case in the wrong state ───── #}
     {% if assignError %}
-      {% if assignError.reason == 'self' %}
-        {% set assignErrorText = "This case is already assigned to you." if assignError.count == 1 else "These cases are already assigned to you." %}
-      {% else %}
-        {% set assignErrorText = "You must unassign a case before you can assign it to yourself." %}
+      {% if assignError.problem == 'empty' %}
+        {% if assignError.action == 'assign-caseworker' %}
+          {% set assignErrorText = "Select a submission to assign to a caseworker" %}
+        {% elif assignError.action == 'unassign' %}
+          {% set assignErrorText = "Select a submission to unassign" %}
+        {% else %}
+          {% set assignErrorText = "Select a submission to assign to you" %}
+        {% endif %}
+      {% elif assignError.problem == 'already-unassigned' %}
+        {% set assignErrorText = "This case is already unassigned." if assignError.count == 1 else "These cases are already unassigned." %}
+      {% elif assignError.problem == 'already-assigned' %}
+        {% if assignError.action == 'assign-caseworker' %}
+          {% set assignErrorText = "This case is already assigned. Unassign it first." if assignError.count == 1 else "These cases are already assigned. Unassign them first." %}
+        {% elif assignError.reason == 'self' %}
+          {% set assignErrorText = "This case is already assigned to you." if assignError.count == 1 else "These cases are already assigned to you." %}
+        {% else %}
+          {% set assignErrorText = "You must unassign a case before you can assign it to yourself." %}
+        {% endif %}
       {% endif %}
       {{ govukErrorSummary({
         titleText: "There is a problem",

@@ -888,9 +888,20 @@ function registerM3AllocationRoutes (router) {
     if (!Array.isArray(selected)) selected = [selected]
     selected = selected.filter(function (v) { return v && v !== '_unchecked' })
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var listUrl = '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending'
 
     if (selected.length === 0) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending')
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-caseworker', problem: 'empty' }
+      return res.redirect(listUrl)
+    }
+
+    // Block if any selected case already has a caseworker — the team lead must
+    // unassign it before it can be assigned to a different caseworker.
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var alreadyAssigned = selected.filter(function (orgId) { return !!allocations[orgId] })
+    if (alreadyAssigned.length > 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-caseworker', problem: 'already-assigned', count: alreadyAssigned.length }
+      return res.redirect(listUrl)
     }
 
     req.session.data[PENDING_ASSIGN_KEY] = { orgIds: selected, producerType: producerType }
@@ -1000,9 +1011,11 @@ function registerM3AllocationRoutes (router) {
     if (!Array.isArray(selected)) selected = [selected]
     selected = selected.filter(function (v) { return v && v !== '_unchecked' })
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var listUrl = '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending'
 
     if (selected.length === 0) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending')
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'unassign', problem: 'empty' }
+      return res.redirect(listUrl)
     }
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -1015,13 +1028,16 @@ function registerM3AllocationRoutes (router) {
     })
     req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
 
-    if (unassigned > 0) {
+    // None of the selected cases had a caseworker — they were already unassigned.
+    if (unassigned === 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'unassign', problem: 'already-unassigned', count: selected.length }
+    } else {
       req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
         type: 'unassign',
         count: unassigned
       }
     }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending')
+    res.redirect(listUrl)
   })
 
   // ------------------------------------------
@@ -1045,6 +1061,7 @@ function registerM3AllocationRoutes (router) {
     var listUrl = '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending'
 
     if (selected.length === 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-me', problem: 'empty' }
       return res.redirect(listUrl)
     }
 
@@ -1057,6 +1074,8 @@ function registerM3AllocationRoutes (router) {
     var assignedToSelf = selected.filter(function (orgId) { return allocations[orgId] === currentUser.id })
     if (assignedToOther.length > 0 || assignedToSelf.length > 0) {
       req.session.data[SESSION_KEYS.ASSIGN_ERROR] = {
+        action: 'assign-me',
+        problem: 'already-assigned',
         count: (assignedToOther.length + assignedToSelf.length),
         reason: (assignedToOther.length > 0 ? 'other' : 'self')
       }
