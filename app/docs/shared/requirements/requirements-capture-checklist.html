@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
+  <title>Design coverage checklist</title>
+  <meta name="description" content="A coverage check for a prototype's UX and UI design, so nothing is left unconsidered or undocumented.">
+  <meta name="artifact-type" content="guide">
+  <meta name="artifact-date" content="2026-06-05">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    /* Callouts — make intentions and risks explicit */
+    .callout { border-left: 5px solid #1d70b8; background: #f0f6fb; padding: 14px 18px; margin: 16px 0; border-radius: 0 4px 4px 0; }
+    .callout--decision { border-left-color: #4c2c92; background: #f3effa; }
+    .callout--warn { border-left-color: #b35900; background: #fdf3e8; }
+    .callout--good { border-left-color: #00703c; background: #e9f4ee; }
+    .callout p:first-child { margin-top: 0; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout .label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+
+    .status { display: inline-block; font-size: 13px; font-weight: 700; padding: 1px 8px; border-radius: 3px; white-space: nowrap; }
+    .status--good { background: #cce2d8; color: #00703c; }
+    .status--warn { background: #fcd7b3; color: #b35900; }
+    .status--bad { background: #f6d7d2; color: #d4351c; }
+    .status--core { background: #d2e2f1; color: #0f4b80; }
+    /* Priority tags stay in the markup so they can drive analysis and prioritisation, but they are not shown on the rendered page. */
+    .item .status { display: none; }
+
+    /* Section letter accent */
+    h2 .sec-letter { color: #1d70b8; margin-right: 8px; }
+
+    /* Contents nav */
+    .contents { background: #ffffff; border: 1px solid #b1b4b6; border-radius: 6px; padding: 20px 28px 24px; margin-bottom: 20px; }
+    .contents h2 { font-size: 19px; }
+    .contents ol { padding-left: 0; list-style: none; counter-reset: sec; columns: 2; column-gap: 32px; }
+    .contents li { margin-bottom: 8px; break-inside: avoid; }
+    .contents a { text-decoration: none; font-weight: 600; }
+    .contents .c-letter { display: inline-block; width: 22px; color: #1d70b8; font-weight: 700; }
+    .contents .c-note { display: block; font-size: 14px; color: #505a5f; font-weight: 400; padding-left: 22px; }
+
+    /* Per-item rows */
+    .item { padding: 16px 0; border-bottom: 1px solid #b1b4b6; }
+    .item:last-child { border-bottom: 0; }
+    .item h3 { margin: 0 0 6px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .item .why { color: #505a5f; font-size: 15px; margin: 0 0 10px; }
+    .item .capture { margin: 0 0 8px; }
+    .item .eg { font-size: 15px; background: #f8f8f8; border-left: 3px solid #b1b4b6; padding: 8px 12px; margin: 0; border-radius: 0 4px 4px 0; }
+    .item .eg strong { color: #505a5f; text-transform: uppercase; font-size: 12px; letter-spacing: .03em; }
+
+    /* Section cards */
+    .section-card { background: #ffffff; border: 1px solid #b1b4b6; border-radius: 6px; padding: 24px 28px; margin-bottom: 20px; }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+      .section-card, .contents { border: 0; padding: 0; }
+      .contents ol { columns: 1; }
+    }
+    @media (max-width: 640px) {
+      .contents ol { columns: 1; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <g>
+              <circle cx="20" cy="17.6" r="3.7"/>
+              <circle cx="10.2" cy="23.5" r="3.7"/>
+              <circle cx="3.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <circle cx="43.3" cy="17.6" r="3.7"/>
+              <circle cx="53.2" cy="23.5" r="3.7"/>
+              <circle cx="59.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
+            </g>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulators' Service
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">All docs</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          <h1 class="govuk-heading-xl">Design coverage checklist</h1>
+          <p class="govuk-body-l">Check that every part of a prototype's design has been considered and documented</p>
+
+          <div class="section-card">
+            <h2 class="govuk-heading-l">How to use this</h2>
+            <p class="govuk-body">This is a coverage check for a prototype's design. Work through each item against the prototype and its notes. Anything you have not considered &mdash; or have considered but not written down &mdash; is a gap.</p>
+            <p class="govuk-body">The product context (the problem, who it is for, and how success is measured) lives in other product docs. This checklist is about the design itself: what the prototype shows, how it behaves, and what a user sees in every state.</p>
+            <!--
+              Each item carries a hidden priority tag in its heading, kept for analysis but not shown on the page:
+                Essential    — the design is not finished until this is considered
+                Recommended  — leave it out and you risk a gap or rework
+                Situational  — consider it when the feature touches this area
+                Your list    — the four already captured as standard
+            -->
+            <div class="callout callout--good">
+              <span class="label">How Claude uses this</span>
+              <p>Ask Claude to check a feature against this list. It reads the prototype and its notes, then flags any item that has not been considered or documented. A gap is not a failure &mdash; it is a prompt to make a decision and record it.</p>
+            </div>
+          </div>
+
+          <nav class="contents">
+            <h2 class="govuk-heading-m">Contents</h2>
+            <ol>
+              <li><a href="#a" class="govuk-link"><span class="c-letter">A</span>Scope and decisions</a><span class="c-note">What the design covers, and the choices behind it</span></li>
+              <li><a href="#b" class="govuk-link"><span class="c-letter">B</span>What it does</a><span class="c-note">Behaviour, rules, states, confirmations, bulk actions</span></li>
+              <li><a href="#c" class="govuk-link"><span class="c-letter">C</span>Who uses it</a><span class="c-note">What each role sees and can do</span></li>
+              <li><a href="#d" class="govuk-link"><span class="c-letter">D</span>Every state</a><span class="c-note">Error, empty, loading, success, overflow</span></li>
+              <li><a href="#e" class="govuk-link"><span class="c-letter">E</span>Content</a><span class="c-note">Copy, terms, formats, tone, columns</span></li>
+              <li><a href="#f" class="govuk-link"><span class="c-letter">F</span>Feedback and messages</a><span class="c-note">On-screen feedback and notifications</span></li>
+              <li><a href="#g" class="govuk-link"><span class="c-letter">G</span>Cross-cutting design needs</a><span class="c-note">Accessibility, exports, devices, help, versioning</span></li>
+            </ol>
+          </nav>
+
+          <!-- A -->
+          <div class="section-card" id="a">
+            <h2 class="govuk-heading-l"><span class="sec-letter">A</span>Scope and decisions</h2>
+            <p class="govuk-body">Other docs cover the why, the goals and how success is measured. Here, capture only the scope and the design decisions that shape what the prototype shows.</p>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Out-of-scope decisions <span class="status status--warn">Recommended</span></h3>
+              <p class="why">Scope creeps when you do not write down what is out of bounds.</p>
+              <p class="capture govuk-body">What the design deliberately does not cover, with one reason for each: deferred to later, owned by another team, or not needed yet.</p>
+              <p class="eg"><strong>Example</strong><br>The producer journey is out of scope &mdash; owned by another team. Auto-email triggers are shown as a design artifact only, not built.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Design decisions and open questions <span class="status status--bad">Essential</span></h3>
+              <p class="why">Implicit choices are invisible on screen and get re-argued later. This is exactly the kind of gap to surface.</p>
+              <p class="capture govuk-body">Decisions that are not obvious from the screen (what, why, who agreed), plus the questions still open. Give each open question an owner and a target date.</p>
+              <p class="eg"><strong>Example</strong><br>Reject and cancel are the same action with a captured reason. The terminology is still to be agreed with stakeholders &mdash; owner and date needed.</p>
+            </div>
+          </div>
+
+          <!-- B -->
+          <div class="section-card" id="b">
+            <h2 class="govuk-heading-l"><span class="sec-letter">B</span>What it does</h2>
+            <p class="govuk-body">The behaviour and the rules. Most of a feature's logic lives here, and most of it is invisible on a happy-path screen.</p>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">High-level summary <span class="status status--core">Your list</span></h3>
+              <p class="why">The headline of what the feature does.</p>
+              <p class="capture govuk-body">What the feature does, in plain statements. The other sections add the detail that makes each one complete.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Entry and exit points <span class="status status--bad">Essential</span></h3>
+              <p class="why">Without these, a journey can strand a user mid-task.</p>
+              <p class="capture govuk-body">For each journey: how the user arrives (link, button, direct URL), what must already be true to start, and what counts as done.</p>
+              <p class="eg"><strong>Example</strong><br>Accept certificate: entry is the Accept button on the detail page; the certificate must be pending; done when the user confirms and sees the success banner.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Validation and rules <span class="status status--bad">Essential</span></h3>
+              <p class="why">The most under-considered part of any feature, and where behaviour is most often left to chance.</p>
+              <p class="capture govuk-body">Which fields are required, format and length limits, and the rules that block progress. Capture each as a plain IF / THEN next to the screen, and say whether a rule is a soft warning or a hard stop.</p>
+              <p class="eg"><strong>Example</strong><br>Overall obligation status is "Met" only if every material row is "Met". A cancel reason cannot be empty &mdash; a hard stop, with an error summary and an inline message.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Conditional logic and branching <span class="status status--bad">Essential</span></h3>
+              <p class="why">Branches that are implicit in a click-through read as one linear path.</p>
+              <p class="capture govuk-body">Every fork: the condition that drives it, each outcome, and the treatment for each. Wire up every branch or annotate it &mdash; producer versus scheme, met versus not met, and role-by-role differences.</p>
+              <p class="eg"><strong>Example</strong><br>The status tag and the available actions change with both the certificate status and the user's role: a team lead sees "Unassign" where a caseworker sees nothing.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Status and states <span class="status status--bad">Essential</span></h3>
+              <p class="why">A record moves through several statuses, and each one can look different and offer different actions. Prototypes usually show only one or two.</p>
+              <p class="capture govuk-body">Every status the record can be in, how each one looks, which actions are available in it, and which action moves it to the next. Show every state with realistic data, and note any transition the prototype does not cover.</p>
+              <p class="eg"><strong>Example</strong><br>Pending &rarr; Accepted, Pending &rarr; Cancelled, Accepted &rarr; Cancelled. Can an accepted certificate be reopened, by whom? Not shown by the current screens.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Confirmation and destructive-action steps <span class="status status--warn">Recommended</span></h3>
+              <p class="why">An irreversible action usually needs a check step before it; it is often left out and added late.</p>
+              <p class="capture govuk-body">For each action that changes things: is there a check-your-answers step, what does it show, what does success look like, and is there an undo? Note whether the confirmation is a separate page or an in-place component.</p>
+              <p class="eg"><strong>Example</strong><br>Cancel certificate: reason entry &rarr; check page showing the reason &rarr; success banner &rarr; updated status. Drop the check page and no one builds it.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Bulk and multi-record actions <span class="status status--warn">Recommended</span></h3>
+              <p class="why">Caseworkers act on many records at the deadline spike; a single-record flow does not scale to that.</p>
+              <p class="capture govuk-body">Which actions work in bulk, the maximum selectable, what "select all" means across pages and filters, what happens on partial failure, and how the result is reported.</p>
+              <p class="eg"><strong>Example</strong><br>Select 20 pending certificates and assign to one caseworker. If 2 were assigned by another lead since page load, skip them: "18 assigned, 2 skipped (already assigned)".</p>
+            </div>
+          </div>
+
+          <!-- C -->
+          <div class="section-card" id="c">
+            <h2 class="govuk-heading-l"><span class="sec-letter">C</span>Who uses it</h2>
+            <p class="govuk-body">A role difference that only shows as a hidden button is easy to miss. Spell out what changes for each role.</p>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Roles <span class="status status--core">Your list</span></h3>
+              <p class="why">Who can use the feature and how their view differs.</p>
+              <p class="capture govuk-body">Show the same page as each role and make the differences visible: hidden buttons, read-only fields, a narrower list. If two roles see the same thing, say so &mdash; otherwise a difference is assumed.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">What each role sees and can do <span class="status status--bad">Essential</span></h3>
+              <p class="why">What a role sees and can do goes beyond the menu &mdash; it covers which records they reach and which actions work.</p>
+              <p class="capture govuk-body">For each role: what is visible and what is hidden, which fields are read-only, which actions are available, and which records they can reach. Note what a user sees if they open a record they should not &mdash; a hidden link is not the same as a blocked page.</p>
+              <p class="eg"><strong>Example</strong><br>Show whether a direct-producer caseworker can open a compliance-scheme certificate by direct URL, not just whether the menu link is hidden.</p>
+            </div>
+          </div>
+
+          <!-- D -->
+          <div class="section-card" id="d">
+            <h2 class="govuk-heading-l"><span class="sec-letter">D</span>Every state</h2>
+            <p class="govuk-body">Designers prototype the populated happy path. The design needs every other state too.</p>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Error states <span class="status status--core">Your list</span></h3>
+              <p class="why">What the user sees when something is wrong, and how they recover.</p>
+              <p class="capture govuk-body">For each validation point or lookup: what triggers the error, the exact message, and the recovery path (retry, go back, manual override). Show the error summary and the inline message, not just the happy path.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Empty states <span class="status status--core">Your list</span></h3>
+              <p class="why">What a list or panel shows before there is any data.</p>
+              <p class="capture govuk-body">Distinguish a normal empty list, a zero-results-after-filter state, and a first-use state. Show each with its own message and any guidance or next step.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">The other interaction states <span class="status status--warn">Recommended</span></h3>
+              <p class="why">Loading, success, disabled and in-progress are all real states that need a design and a message.</p>
+              <p class="capture govuk-body">For each action and list, show the in-between and end states: loading or saving, disabled until valid, the success confirmation, and zero results after a filter or search.</p>
+              <p class="eg"><strong>Example</strong><br>Show the zero-results state for a search that matches no organisations, and the disabled "Distribute" button once every case is assigned.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Content overflow and awkward data <span class="status status--warn">Recommended</span></h3>
+              <p class="why">Mock data is tidy; real names, long titles and extreme numbers break layouts.</p>
+              <p class="capture govuk-body">For each field and cell, the behaviour at the extremes: very long names (wrap, truncate, ellipsis), zero and very large numbers, missing optional fields, and special characters. Show at least one screen with deliberately awkward real-length data.</p>
+              <p class="eg"><strong>Example</strong><br>A 90-character scheme name wraps to two lines rather than truncating. A producer reporting 0 tonnes still renders its per-material row.</p>
+            </div>
+          </div>
+
+          <!-- E -->
+          <div class="section-card" id="e">
+            <h2 class="govuk-heading-l"><span class="sec-letter">E</span>Content</h2>
+            <p class="govuk-body">Every word a user sees is part of the design. Capture it once, in one place.</p>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Copy inventory <span class="status status--bad">Essential</span></h3>
+              <p class="why">The design is not complete without every label, button, error, banner and email.</p>
+              <p class="capture govuk-body">A list of every piece of user-facing copy, grouped by page: headings, questions, labels, hints, buttons, error messages, success banners, empty-state messages, status tags, and email subject and body. Mark each as final or placeholder.</p>
+              <p class="eg"><strong>Example</strong><br>For "Cancel certificate": heading, reason options, button label, the "select a reason" error, the success banner, and the email subject and body.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Terminology glossary <span class="status status--bad">Essential</span></h3>
+              <p class="why">Terms used inconsistently confuse users and reviewers alike.</p>
+              <p class="capture govuk-body">Define every domain or ambiguous term: what it means, when it is used, what it is not, and the one canonical word to use. Flag words that mean different things in different places, and synonyms that should collapse to one term.</p>
+              <p class="eg"><strong>Example</strong><br>Define "cancel" versus "reject", and "organisation" versus "producer" versus "compliance scheme".</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Date and number formats <span class="status status--warn">Recommended</span></h3>
+              <p class="why">Inconsistent formats confuse users and break sorting.</p>
+              <p class="capture govuk-body">One canonical format for every date, time, number, percentage and measurement. For example: dates as "15 December 2026", tonnage as whole numbers with comma separators, percentages as whole numbers with a "%" symbol.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Table and column definitions <span class="status status--warn">Recommended</span></h3>
+              <p class="why">Without each column's meaning and its missing-data rule, the wrong thing gets shown.</p>
+              <p class="capture govuk-body">For each table: the exact header text, what each column shows, its type, sort and filter options, how missing data appears, and any visual treatment such as a status tag.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Tone and voice <span class="status status--good">Situational</span></h3>
+              <p class="why">Without guidance, copy drifts between formal and informal.</p>
+              <p class="capture govuk-body">The register, pronouns, where domain terms are fine versus plain English, and a few do and don't examples.</p>
+            </div>
+          </div>
+
+          <!-- F -->
+          <div class="section-card" id="f">
+            <h2 class="govuk-heading-l"><span class="sec-letter">F</span>Feedback and messages</h2>
+            <p class="govuk-body">What the user sees after an action, and anything the system sends on their behalf.</p>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">On-screen feedback <span class="status status--bad">Essential</span></h3>
+              <p class="why">After an action, the user needs to see that it worked and what changed.</p>
+              <p class="capture govuk-body">For each action: what confirms it on screen (a banner, an updated tag, a redirect), what updates, and which other screens show the change.</p>
+              <p class="eg"><strong>Example</strong><br>A team lead shares 20 cases: a banner confirms it, the allocation updates, and both the team-lead and caseworker lists reflect the new ownership.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Notifications and messages <span class="status status--bad">Essential</span></h3>
+              <p class="why">Some actions send a message to a producer or scheme. The design needs to cover what is sent and the cases where it cannot be.</p>
+              <p class="capture govuk-body">For each action that sends a message: who receives it, what the message says, whether the regulator can preview it first, and what the screen does when there is no email to send to.</p>
+              <p class="eg"><strong>Example</strong><br>Cancelling sends an email to the producer's approved person. What if there are several approved persons, or none with an email? Does the caseworker get a warning first?</p>
+            </div>
+          </div>
+
+          <!-- G -->
+          <div class="section-card" id="g">
+            <h2 class="govuk-heading-l"><span class="sec-letter">G</span>Cross-cutting design needs</h2>
+            <p class="govuk-body">Design needs that apply across the feature. Easy to miss, hard to retrofit.</p>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Accessibility <span class="status status--bad">Essential</span></h3>
+              <p class="why">Public-sector services must meet WCAG 2.2 AA by law, and a static screen is silent on dynamic behaviour.</p>
+              <p class="capture govuk-body">Annotate what the screen hides: focus order and where focus moves after an action, what a screen reader announces for status changes and live regions, keyboard-only operation of sortable tables and multi-select, visible focus, and the text alternative for any icon-only control. Colour is never the only signal.</p>
+              <p class="eg"><strong>Example</strong><br>Sorting announces "Sorted by due date, ascending". The amber "Approaching" tag reads "Approaching deadline" to a screen reader, not by colour alone.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Outputs, exports and print <span class="status status--warn">Recommended</span></h3>
+              <p class="why">Regulators need records outside the system; leave this out and it comes back as a late request.</p>
+              <p class="capture govuk-body">For each export or print view: what triggers it, the exact fields and order, the format, whether it reflects current filters or the full dataset, the filename, and what is excluded.</p>
+              <p class="eg"><strong>Example</strong><br>"Download certificate (PDF)" renders the certificate as it stood at submission, excludes internal notes, and uses a fixed filename pattern.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Browser, device and responsive <span class="status status--good">Situational</span></h3>
+              <p class="why">GOV.UK Frontend is responsive, but data-dense tables are not.</p>
+              <p class="capture govuk-body">Supported browsers, whether the tool is desktop-only or must work on tablets, the minimum viewport, and how wide tables behave at smaller viewports.</p>
+              <p class="eg"><strong>Example</strong><br>Designed for desktop. Below the minimum width the table scrolls horizontally with a sticky organisation-name column, rather than stacking.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Help and onboarding <span class="status status--good">Situational</span></h3>
+              <p class="why">New caseworkers need the domain rules in context, or support and training costs rise after launch.</p>
+              <p class="capture govuk-body">Where in-service help appears and in what form &mdash; details components, hint text, links to guidance &mdash; who owns the content, and any first-use state distinct from a normal empty list.</p>
+              <p class="eg"><strong>Example</strong><br>A details component on the obligations panel explains why there is no data yet, owned by the policy team.</p>
+            </div>
+
+            <div class="item">
+              <h3 class="govuk-heading-m">Change control and versioning <span class="status status--warn">Recommended</span></h3>
+              <p class="why">The prototype keeps moving, so reviewers need to know which screen state is the authoritative one.</p>
+              <p class="capture govuk-body">Which snapshot or version a review was done against, a "last changed" marker on screens that have moved, a short changelog versus the previous version, and which areas are signed off versus still in flux.</p>
+              <p class="eg"><strong>Example</strong><br>Reviewed against the 2026-06-04 snapshot. The caseworker breakdown moved below the table since the last handover. Bulk reassign is still in flux.</p>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <h2 class="govuk-heading-l">Where this came from</h2>
+            <p class="govuk-body">This checklist was built from several review passes &mdash; design, content, product and engineering &mdash; plus a completeness check for anything they missed. It sits alongside the rest of the <a href="/docs" class="govuk-link">documentation library</a>.</p>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41">
+            <path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"/>
+          </svg>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

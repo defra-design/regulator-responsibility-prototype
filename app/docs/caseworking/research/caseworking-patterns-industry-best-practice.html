@@ -1,550 +1,526 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="govuk-template">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
 
+  <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
   <title>Caseworking patterns: industry best practice</title>
   <meta name="description" content="The best caseworking patterns from outside government, rated for quality and value, with wireframe thumbnails">
   <meta name="artifact-type" content="research">
   <meta name="artifact-date" content="2026-06-02">
 
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <!-- The real compiled GOV.UK Frontend + app stylesheet — same as the rest of the docs. -->
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
   <style>
-    :root {
-      --ink: #0b0c0c;
-      --muted: #505a5f;
-      --line: #d2d6da;
-      --bg: #f5f6f7;
-      --card: #ffffff;
-      --accent: #1d70b8;
-      --accent-dark: #0f4b80;
-      --good: #00703c;
-      --warn: #b35900;
-      --bad: #d4351c;
-      --decision: #4c2c92;
-    }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
-    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px 80px; }
-
-    header.masthead { background: var(--ink); color: #fff; padding: 28px 0 24px; border-bottom: 6px solid var(--accent); }
-    header.masthead .wrap { padding-bottom: 0; }
-    .eyebrow { font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: #b1b4b6; margin: 0 0 6px; }
-    header.masthead h1 { font-size: 32px; line-height: 1.15; margin: 0 0 14px; }
-    .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; color: #b1b4b6; }
-    .tag { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; background: var(--accent); color: #fff; }
-
-    main { margin-top: 32px; }
-    section.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 24px 28px; margin-bottom: 20px; }
-    h2 { font-size: 24px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
-    h3 { font-size: 19px; margin: 24px 0 8px; }
-    p, li { font-size: 17px; }
-    .lead { color: var(--muted); }
-    a { color: var(--accent); }
-    a:hover { color: var(--accent-dark); }
-    ul, ol { padding-left: 22px; }
-    li { margin-bottom: 6px; }
-
-    table { width: 100%; border-collapse: collapse; margin: 12px 0 4px; font-size: 15px; }
-    th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { background: #f3f2f1; font-weight: 700; }
-    tbody tr:last-child td { border-bottom: 0; }
-    td.name { font-weight: 600; }
-    td.ctr { white-space: nowrap; }
-
-    code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px; background: #f3f2f1; padding: 1px 5px; border-radius: 3px; }
-
-    .callout { border-left: 5px solid var(--accent); background: #f0f6fb; padding: 14px 18px; margin: 16px 0; border-radius: 0 4px 4px 0; }
-    .callout--decision { border-left-color: var(--decision); background: #f3effa; }
-    .callout--warn { border-left-color: var(--warn); background: #fdf3e8; }
-    .callout--good { border-left-color: var(--good); background: #e9f4ee; }
+    /* Bespoke callout boxes — colour-coded intent is load-bearing, not replaceable with govuk-inset-text. */
+    .callout { border-left: 5px solid #1d70b8; background: #f0f6fb; padding: 14px 18px; margin: 16px 0; }
+    .callout--decision { border-left-color: #4c2c92; background: #f3effa; }
+    .callout--warn { border-left-color: #b35900; background: #fdf3e8; }
+    .callout--good { border-left-color: #00703c; background: #e9f4ee; }
     .callout p:first-child { margin-top: 0; }
     .callout p:last-child { margin-bottom: 0; }
     .callout .label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
 
     /* Quality + value badges */
     .b { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 3px; vertical-align: middle; white-space: nowrap; }
-    .b-strong { background: #cce2d8; color: var(--good); }
-    .b-good   { background: #d2e2f1; color: var(--accent-dark); }
-    .b-mixed  { background: #fcd7b3; color: var(--warn); }
-    .b-must   { background: #f6d7d2; color: var(--bad); }
-    .b-high   { background: #cce2d8; color: var(--good); }
-    .b-sit    { background: #fcd7b3; color: var(--warn); }
-    .b-skip   { background: #e2e3e5; color: var(--muted); }
+    .b-strong { background: #cce2d8; color: #00703c; }
+    .b-good   { background: #d2e2f1; color: #0f4b80; }
+    .b-mixed  { background: #fcd7b3; color: #b35900; }
+    .b-must   { background: #f6d7d2; color: #d4351c; }
+    .b-high   { background: #cce2d8; color: #00703c; }
+    .b-sit    { background: #fcd7b3; color: #b35900; }
+    .b-skip   { background: #e2e3e5; color: #505a5f; }
 
-    /* Theme header with thumbnail */
+    /* Theme header with wireframe thumbnail */
     .theme-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 8px; }
-    .thumb { flex: 0 0 auto; width: 132px; height: 88px; border: 1px solid var(--line); border-radius: 6px; background: #fff; overflow: hidden; }
+    .thumb { flex: 0 0 auto; width: 132px; height: 88px; border: 1px solid #d2d6da; background: #fff; overflow: hidden; }
     .thumb svg { display: block; width: 100%; height: 100%; }
-    .theme-head h3 { margin: 2px 0 6px; font-size: 20px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .theme-meta { margin: 0; font-size: 15px; color: var(--muted); }
     @media (max-width: 560px) { .theme-head { flex-direction: column; } .thumb { width: 100%; height: 120px; } }
 
-    .a11y { font-size: 15px; background: #fdf6ef; border: 1px solid #f0d9bf; border-radius: 4px; padding: 8px 12px; margin: 10px 0 0; }
-    .a11y .label { font-weight: 700; color: var(--warn); }
-    .a11y--skip { background: #fbeceb; border-color: #f0c9c4; }
-    .a11y--skip .label { color: var(--bad); }
-    .a11y--note { background: #eef4fb; border-color: #cfe0f1; }
-    .a11y--note .label { color: var(--accent-dark); }
+    /* Small note text */
+    .note { font-size: 14px; color: #505a5f; border-top: 1px solid #d2d6da; padding-top: 14px; margin-top: 4px; }
 
+    /* Contents list — three-column grid */
     .contents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 20px; margin: 8px 0 0; padding: 0; list-style: none; }
-    .contents li { margin: 0; font-size: 16px; }
+    .contents li { margin: 0; }
     @media (max-width: 640px) { .contents { grid-template-columns: 1fr 1fr; } }
 
-    .backtotop { margin: 14px 0 0; font-size: 14px; }
-    .note { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; }
+    /* "Back to top" link margin */
+    .backtotop { margin: 14px 0 0; }
 
-    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-    .toolbar { display: flex; gap: 10px; margin-bottom: 24px; }
-    .btn { font: inherit; font-size: 15px; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 8px 14px; border-radius: 4px; text-decoration: none; }
-    .btn:hover { background: #f3f2f1; }
+    /* Table cell modifiers */
+    td.name { font-weight: 600; }
+    td.ctr { white-space: nowrap; }
 
-    @media print { body { background: #fff; } .toolbar, header.masthead, .backtotop { display: none; } section.card { border: 0; padding: 0; } }
+    /* Accessibility note panels */
+    .a11y { background: #fdf6ef; border: 1px solid #f0d9bf; padding: 8px 12px; margin: 10px 0 0; }
+    .a11y .label { font-weight: 700; color: #b35900; }
+    .a11y--skip { background: #fbeceb; border-color: #f0c9c4; }
+    .a11y--skip .label { color: #d4351c; }
+    .a11y--note { background: #eef4fb; border-color: #cfe0f1; }
+    .a11y--note .label { color: #0f4b80; }
+
+    /* Muted body text helper */
+    .lead { color: #505a5f; }
   </style>
 </head>
-<body id="top">
-  <header class="masthead">
-    <div class="wrap">
-      <p class="eyebrow">Working artifact &middot; Research</p>
-      <h1>Caseworking patterns: industry best practice</h1>
-      <div class="meta">
-        <span class="tag">Research</span>
-        <span>2026-06-02</span>
-        <span>&middot;</span>
-        <span>The best caseworking patterns from outside government, rated for quality and value</span>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <g>
+              <circle cx="20" cy="17.6" r="3.7"/>
+              <circle cx="10.2" cy="23.5" r="3.7"/>
+              <circle cx="3.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <circle cx="43.3" cy="17.6" r="3.7"/>
+              <circle cx="53.2" cy="23.5" r="3.7"/>
+              <circle cx="59.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
+            </g>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulators' Service
+        </a>
       </div>
     </div>
   </header>
 
-  <div class="wrap">
-    <main>
-      <div class="toolbar">
-        <a class="btn" href="/artifacts">&larr; All artifacts</a>
-        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">Documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          <span class="govuk-caption-l">Working artifact &middot; Research</span>
+          <h1 class="govuk-heading-xl">Caseworking patterns: industry best practice</h1>
+          <p class="govuk-body govuk-hint"><strong class="govuk-tag">Research</strong> <span>2026-06-02</span> <span>&middot;</span> <span>The best caseworking patterns from outside government, rated for quality and value</span></p>
+
+          <!-- ===================== METHOD ===================== -->
+          <h2 class="govuk-heading-l" id="what-this-is">What this is</h2>
+          <p class="govuk-body">
+            A companion to the <a class="govuk-link" href="/docs/caseworking/research/caseworking-patterns-across-govuk-design-systems">GOV.UK design-systems report</a>.
+            We searched enterprise design systems, case-management products and UX research, then had design agents grade what we found.
+          </p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li><strong>Enterprise design systems</strong> &mdash; Salesforce, SAP Fiori, IBM Carbon, Shopify Polaris, Ant Design Pro, Atlassian, Adobe Spectrum, Zendesk, Microsoft Fluent.</li>
+            <li><strong>Case-management products</strong> &mdash; ServiceNow, Zendesk, Linear, Pega, Appian, Clio, Front, Intercom, Retool.</li>
+            <li><strong>UX research and pattern libraries</strong> &mdash; Nielsen Norman Group, Pencil &amp; Paper, Smashing Magazine.</li>
+          </ul>
+          <p class="govuk-body-l">
+            A <strong>front-end engineer</strong> agent rated each theme for engineering and accessibility quality (WCAG 2.2 AA).
+            A <strong>product manager</strong> agent ranked each pattern by value for a regulator's certificate-of-compliance (CoC) tool.
+            Their verdicts are built into every theme. Each theme has a wireframe thumbnail to show the pattern at a glance.
+          </p>
+
+          <div class="callout callout--decision">
+            <span class="label">Headline finding</span>
+            <p>
+              The strongest, safest patterns are <strong>IBM Carbon</strong> and <strong>Adobe Spectrum/React Aria</strong> (accessible data tables and bulk actions);
+              <strong>Shopify Polaris</strong> (filters, saved views, bulk actions, empty states); and <strong>Nielsen Norman Group</strong> (guidance on tables, status, error and empty states).
+              <strong>SAP Fiori</strong> is best for case-page layout, and <strong>Linear</strong> for keyboard speed.
+              Avoid <strong>chevron stage bars</strong> (Salesforce Path, Pega) and <strong>colour-coded SLA ribbons</strong> (ServiceNow) &mdash; they use colour and shape alone, which fails WCAG 1.4.1 without text labels.
+            </p>
+          </div>
+
+          <p class="note">
+            <strong>How to read the badges.</strong>
+            Quality (from the engineer): <span class="b b-strong">Strong</span> <span class="b b-good">Good</span> <span class="b b-mixed">Mixed</span>.
+            Value for the CoC tool (from the PM): <span class="b b-must">Must-have</span> <span class="b b-high">High-value</span> <span class="b b-sit">Situational</span> <span class="b b-skip">Skip</span>.
+          </p>
+
+          <!-- ===================== VERDICT AT A GLANCE ===================== -->
+          <h2 class="govuk-heading-l" id="verdict">Verdict at a glance</h2>
+          <p class="govuk-body">The best source to emulate per theme, with both agents' grades. Themes are listed in the order you'd build them. Jump to any theme for detail, a wireframe and accessibility watch-outs.</p>
+          <table class="govuk-table">
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row"><th class="govuk-table__header">Theme</th><th class="govuk-table__header">Best-practice example</th><th class="govuk-table__header">Quality</th><th class="govuk-table__header">Value</th></tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row"><td class="govuk-table__cell name"><a class="govuk-link" href="#triage">Triage &amp; allocation</a></td><td class="govuk-table__cell">Pega worklist vs workbasket, Linear Triage</td><td class="govuk-table__cell ctr"><span class="b b-good">Good</span></td><td class="govuk-table__cell ctr"><span class="b b-must">Must-have</span></td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell name"><a class="govuk-link" href="#lists">Case list / queue</a></td><td class="govuk-table__cell">IBM Carbon, Shopify Polaris, Adobe Spectrum/React Aria</td><td class="govuk-table__cell ctr"><span class="b b-strong">Strong</span></td><td class="govuk-table__cell ctr"><span class="b b-must">Must-have</span></td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell name"><a class="govuk-link" href="#detail">Master-detail / case page</a></td><td class="govuk-table__cell">SAP Object Page, Retool drawer, NN/g</td><td class="govuk-table__cell ctr"><span class="b b-good">Good</span></td><td class="govuk-table__cell ctr"><span class="b b-must">Must-have</span></td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell name"><a class="govuk-link" href="#bulk">Bulk actions</a></td><td class="govuk-table__cell">IBM Carbon, Shopify Polaris</td><td class="govuk-table__cell ctr"><span class="b b-strong">Strong</span></td><td class="govuk-table__cell ctr"><span class="b b-must">Must-have</span></td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell name"><a class="govuk-link" href="#sla">SLA &amp; deadline pressure</a></td><td class="govuk-table__cell">ServiceNow SLA ribbon (adapt with text)</td><td class="govuk-table__cell ctr"><span class="b b-mixed">Mixed</span></td><td class="govuk-table__cell ctr"><span class="b b-must">Must-have</span></td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell name"><a class="govuk-link" href="#audit">Audit trail / activity log</a></td><td class="govuk-table__cell">NN/g status-tracker rules, Salesforce Activity Timeline</td><td class="govuk-table__cell ctr"><span class="b b-mixed">Mixed</span></td><td class="govuk-table__cell ctr"><span class="b b-must">Must-have</span></td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell name"><a class="govuk-link" href="#filter">Filtering &amp; saved views</a></td><td class="govuk-table__cell">Polaris IndexFilters + tabs-as-views, NN/g</td><td class="govuk-table__cell ctr"><span class="b b-good">Good</span></td><td class="govuk-table__cell ctr"><span class="b b-high">High-value</span></td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell name"><a class="govuk-link" href="#states">Empty / loading / error</a></td><td class="govuk-table__cell">Polaris empty states, NN/g guidelines</td><td class="govuk-table__cell ctr"><span class="b b-strong">Strong</span></td><td class="govuk-table__cell ctr"><span class="b b-high">High-value</span></td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell name"><a class="govuk-link" href="#power">Power-user / keyboard</a></td><td class="govuk-table__cell">Linear keyboard-first + command palette</td><td class="govuk-table__cell ctr"><span class="b b-good">Good</span></td><td class="govuk-table__cell ctr"><span class="b b-high">High-value</span></td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell name"><a class="govuk-link" href="#lifecycle">Lifecycle / stages</a></td><td class="govuk-table__cell">Salesforce Path, Pega (use MoJ Timeline instead)</td><td class="govuk-table__cell ctr"><span class="b b-mixed">Mixed</span></td><td class="govuk-table__cell ctr"><span class="b b-sit">Situational</span></td></tr>
+            </tbody>
+          </table>
+
+          <!-- ===================== THEMES ===================== -->
+
+          <!-- TRIAGE -->
+          <h2 class="govuk-heading-l" id="triage">Triage &amp; allocation <span class="b b-good">Good</span> <span class="b b-must">Must-have</span></h2>
+          <div class="theme-head">
+            <div class="thumb">
+              <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: a team queue on the left, an arrow, and a personal queue on the right">
+                <rect x="8" y="14" width="44" height="60" fill="#fff" stroke="#b1b4b6"/>
+                <rect x="8" y="14" width="44" height="11" fill="#eef0f2" stroke="#b1b4b6"/>
+                <g fill="#cdd2d6"><rect x="12" y="31" width="34" height="6"/><rect x="12" y="41" width="34" height="6"/><rect x="12" y="51" width="34" height="6"/><rect x="12" y="61" width="34" height="6"/></g>
+                <line x1="56" y1="44" x2="74" y2="44" stroke="#1d70b8" stroke-width="2"/>
+                <polygon points="74,39 83,44 74,49" fill="#1d70b8"/>
+                <rect x="84" y="14" width="40" height="60" fill="#fff" stroke="#b1b4b6"/>
+                <rect x="84" y="14" width="40" height="11" fill="#eaf1f8" stroke="#9ec3e6"/>
+                <g fill="#9ec3e6"><rect x="88" y="31" width="30" height="6"/><rect x="88" y="41" width="30" height="6"/></g>
+              </svg>
+            </div>
+            <p class="govuk-body lead">Route incoming work and balance load &mdash; team queue versus personal queue. Settle this first: it decides what belongs in the list and which columns every list must show.</p>
+          </div>
+          <p class="govuk-body"><strong>Best practice:</strong>
+            <a class="govuk-link" href="https://docs.pega.com/bundle/platform/page/platform/case-management/work-queues-overview.html">Pega's worklist vs workbasket model</a> &mdash; a shared team queue that items wait in until pulled or routed, plus a personal "my work" list.
+          </p>
+          <p class="govuk-body"><strong>Why it's valuable:</strong> It settles ownership &mdash; every case is owned, but load can still be balanced by pull, which avoids duplication when work spikes near the deadline.</p>
+          <p class="backtotop govuk-body"><a class="govuk-link" href="#verdict">&uarr; Back to top</a></p>
+
+          <!-- LISTS -->
+          <h2 class="govuk-heading-l" id="lists">Case list / queue <span class="b b-strong">Strong</span> <span class="b b-must">Must-have</span></h2>
+          <div class="theme-head">
+            <div class="thumb">
+              <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: a data table with a header row, checkboxes, text rows and status tags">
+                <rect x="8" y="10" width="116" height="13" fill="#eef0f2" stroke="#b1b4b6"/>
+                <g stroke="#b1b4b6" fill="#fff"><rect x="8" y="23" width="116" height="13"/><rect x="8" y="36" width="116" height="13"/><rect x="8" y="49" width="116" height="13"/><rect x="8" y="62" width="116" height="13"/></g>
+                <g fill="#fff" stroke="#8a8f93"><rect x="12" y="27" width="5" height="5"/><rect x="12" y="40" width="5" height="5"/><rect x="12" y="53" width="5" height="5"/><rect x="12" y="66" width="5" height="5"/></g>
+                <g fill="#cdd2d6"><rect x="22" y="29" width="30" height="3"/><rect x="22" y="42" width="26" height="3"/><rect x="22" y="55" width="32" height="3"/><rect x="22" y="68" width="24" height="3"/></g>
+                <rect x="92" y="27" width="24" height="6" rx="3" fill="#cce2d8"/>
+                <rect x="92" y="40" width="24" height="6" rx="3" fill="#fcd7b3"/>
+                <rect x="92" y="53" width="24" height="6" rx="3" fill="#f6d7d2"/>
+                <rect x="92" y="66" width="24" height="6" rx="3" fill="#cce2d8"/>
+              </svg>
+            </div>
+            <p class="govuk-body lead">A scannable, sortable, selectable table of cases to triage and act on.</p>
+          </div>
+          <p class="govuk-body"><strong>Best practice:</strong>
+            <a class="govuk-link" href="https://carbondesignsystem.com/components/data-table/usage/">IBM Carbon Data Table</a> &mdash; sortable headers, row selection, bulk actions and a toolbar for search and filter, across four densities. <a class="govuk-link" href="https://react-spectrum.adobe.com/react-spectrum/TableView.html">Adobe Spectrum / React Aria</a> is the accessibility baseline.
+          </p>
+          <p class="govuk-body"><strong>Why it's valuable:</strong> A scannable, selectable table is the core of triage and bulk work near the deadline &mdash; and these two show how to do selection, sort and bulk actions accessibly.</p>
+          <p class="govuk-body lead"><strong>Avoid:</strong> Google Material (no data table in M3) and Atlassian's deprecated Page Layout.</p>
+          <p class="backtotop govuk-body"><a class="govuk-link" href="#verdict">&uarr; Back to top</a></p>
+
+          <!-- DETAIL -->
+          <h2 class="govuk-heading-l" id="detail">Master-detail / case page <span class="b b-good">Good</span> <span class="b b-must">Must-have</span></h2>
+          <div class="theme-head">
+            <div class="thumb">
+              <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: a narrow list on the left with one row selected, and a detail panel on the right">
+                <rect x="8" y="10" width="40" height="68" fill="#fff" stroke="#b1b4b6"/>
+                <rect x="8" y="10" width="40" height="12" fill="#eef0f2" stroke="#b1b4b6"/>
+                <rect x="8" y="35" width="40" height="13" fill="#eaf1f8"/>
+                <rect x="8" y="35" width="2.5" height="13" fill="#1d70b8"/>
+                <g fill="#cdd2d6"><rect x="13" y="27" width="22" height="3"/><rect x="13" y="40" width="22" height="3"/><rect x="13" y="53" width="22" height="3"/><rect x="13" y="66" width="22" height="3"/></g>
+                <rect x="52" y="10" width="72" height="68" fill="#fff" stroke="#b1b4b6"/>
+                <rect x="57" y="16" width="42" height="6" fill="#b1b4b6"/>
+                <g fill="#e3e7ea"><rect x="57" y="30" width="62" height="4"/><rect x="57" y="40" width="62" height="4"/><rect x="57" y="50" width="48" height="4"/></g>
+                <rect x="57" y="62" width="30" height="9" rx="2" fill="#1d70b8"/>
+              </svg>
+            </div>
+            <p class="govuk-body lead">Show one case's full details on a single surface, without returning to the list each time.</p>
+          </div>
+          <p class="govuk-body"><strong>Best practice:</strong>
+            <a class="govuk-link" href="https://www.salesforceben.com/your-complete-guide-to-salesforce-split-view/">Salesforce Split View</a> &mdash; the case list on the left, the full record on the right, so you can work a filtered set in sequence. (SAP's Fiori Object Page is the richer reference for a single-page case layout, but its site blocks direct links.)
+          </p>
+          <p class="govuk-body"><strong>Why it's valuable:</strong> One well-organised surface keeps caseworkers in context instead of bouncing back to the list, which cuts errors when reviewing many cases. To decide how much to show, use NN/g's detail-disclosure rule: tooltip &rarr; inline expand &rarr; side drawer &rarr; full screen.</p>
+          <p class="backtotop govuk-body"><a class="govuk-link" href="#verdict">&uarr; Back to top</a></p>
+
+          <!-- BULK -->
+          <h2 class="govuk-heading-l" id="bulk">Bulk actions <span class="b b-strong">Strong</span> <span class="b b-must">Must-have</span></h2>
+          <div class="theme-head">
+            <div class="thumb">
+              <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: a highlighted action bar above a table with two rows selected">
+                <rect x="8" y="10" width="116" height="15" rx="2" fill="#1d70b8"/>
+                <rect x="13" y="15" width="6" height="6" rx="1" fill="#fff"/>
+                <rect x="23" y="16" width="22" height="4" rx="2" fill="#9ec3e6"/>
+                <rect x="80" y="13.5" width="18" height="8" rx="2" fill="#fff"/>
+                <rect x="101" y="13.5" width="18" height="8" rx="2" fill="#fff"/>
+                <g stroke="#b1b4b6"><rect x="8" y="27" width="116" height="12" fill="#eaf1f8"/><rect x="8" y="39" width="116" height="12" fill="#eaf1f8"/><rect x="8" y="51" width="116" height="12" fill="#fff"/><rect x="8" y="63" width="116" height="12" fill="#fff"/></g>
+                <g><rect x="12" y="30" width="6" height="6" rx="1" fill="#1d70b8"/><rect x="12" y="42" width="6" height="6" rx="1" fill="#1d70b8"/><rect x="12" y="54" width="6" height="6" rx="1" fill="#fff" stroke="#8a8f93"/><rect x="12" y="66" width="6" height="6" rx="1" fill="#fff" stroke="#8a8f93"/></g>
+                <g fill="#cdd2d6"><rect x="24" y="32" width="44" height="3"/><rect x="24" y="44" width="44" height="3"/><rect x="24" y="56" width="44" height="3"/><rect x="24" y="68" width="44" height="3"/></g>
+              </svg>
+            </div>
+            <p class="govuk-body lead">Select many cases and apply one change &mdash; assign, accept, reject &mdash; from a contextual action bar. Time-critical near the 31 January deadline.</p>
+          </div>
+          <p class="govuk-body"><strong>Best practice:</strong>
+            <a class="govuk-link" href="https://react.carbondesignsystem.com/?path=/docs/components-datatable-batch-actions--overview">IBM Carbon bulk actions</a> &mdash; a contextual action bar that announces the selected count, disables incompatible row actions, and gives a clear cancel.
+          </p>
+          <p class="govuk-body"><strong>Why it's valuable:</strong> Assigning or accepting cases in bulk is the difference between minutes and hours as the 31 January deadline nears. NN/g's rules: provide select-all, a persistent bar, and feedback with undo.</p>
+          <p class="backtotop govuk-body"><a class="govuk-link" href="#verdict">&uarr; Back to top</a></p>
+
+          <!-- SLA -->
+          <h2 class="govuk-heading-l" id="sla">SLA &amp; deadline pressure <span class="b b-mixed">Mixed</span> <span class="b b-must">Must-have</span></h2>
+          <div class="theme-head">
+            <div class="thumb">
+              <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: three rows each with a coloured deadline tag, green, amber and red">
+                <g stroke="#b1b4b6" fill="#fff"><rect x="8" y="16" width="116" height="16"/><rect x="8" y="36" width="116" height="16"/><rect x="8" y="56" width="116" height="16"/></g>
+                <g fill="#cdd2d6"><rect x="12" y="22" width="46" height="4"/><rect x="12" y="42" width="46" height="4"/><rect x="12" y="62" width="46" height="4"/></g>
+                <rect x="80" y="19" width="38" height="10" rx="5" fill="#cce2d8"/><rect x="86" y="22.5" width="26" height="3" rx="1.5" fill="#00703c"/>
+                <rect x="80" y="39" width="38" height="10" rx="5" fill="#fcd7b3"/><rect x="86" y="42.5" width="20" height="3" rx="1.5" fill="#b35900"/>
+                <rect x="80" y="59" width="38" height="10" rx="5" fill="#f6d7d2"/><rect x="86" y="62.5" width="24" height="3" rx="1.5" fill="#d4351c"/>
+              </svg>
+            </div>
+            <p class="govuk-body lead">Make time-to-deadline and at-risk cases obvious &mdash; central to the 31 January statutory CoC deadline.</p>
+          </div>
+          <p class="govuk-body"><strong>Best practice:</strong> ServiceNow's active SLA ribbon &mdash; time remaining, state and breaches shown on the record &mdash; adapted for GOV.UK. (No public component page; it's a product feature.)</p>
+          <p class="govuk-body"><strong>Why it's valuable:</strong> A visible countdown and at-risk flag per case make the 31 January statutory deadline impossible to miss, and a team-wide "N at risk" metric drives prioritisation.</p>
+          <p class="govuk-body lead"><strong>Adapt, don't copy:</strong> the ribbon encodes health by colour alone (fails WCAG 1.4.1). Pair a red/amber/green flag with a text label ("5 days left", "Overdue") using <code>govukTag</code>.</p>
+          <p class="backtotop govuk-body"><a class="govuk-link" href="#verdict">&uarr; Back to top</a></p>
+
+          <!-- AUDIT -->
+          <h2 class="govuk-heading-l" id="audit">Audit trail / activity log <span class="b b-mixed">Mixed</span> <span class="b b-must">Must-have</span></h2>
+          <div class="theme-head">
+            <div class="thumb">
+              <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: a vertical timeline with three dated events">
+                <line x1="26" y1="12" x2="26" y2="78" stroke="#b1b4b6" stroke-width="2"/>
+                <circle cx="26" cy="20" r="4.5" fill="#1d70b8"/>
+                <circle cx="26" cy="44" r="4.5" fill="#1d70b8"/>
+                <circle cx="26" cy="68" r="4.5" fill="#1d70b8"/>
+                <g fill="#cdd2d6"><rect x="38" y="16" width="64" height="4"/><rect x="38" y="23" width="40" height="3"/><rect x="38" y="40" width="64" height="4"/><rect x="38" y="47" width="46" height="3"/><rect x="38" y="64" width="64" height="4"/><rect x="38" y="71" width="38" height="3"/></g>
+              </svg>
+            </div>
+            <p class="govuk-body lead">An immutable, time-ordered record of every action on a case &mdash; a legal requirement for regulated casework.</p>
+          </div>
+          <p class="govuk-body"><strong>Best practice:</strong>
+            NN/g's <a class="govuk-link" href="https://www.nngroup.com/articles/status-tracker-progress-update/">status-tracker rules</a> &mdash; latest event first, full history, plain language &mdash; shown via <a class="govuk-link" href="https://www.lightningdesignsystem.com/components/activity-timeline/">Salesforce Activity Timeline</a> or the GOV.UK-native MoJ Timeline.
+          </p>
+          <p class="govuk-body"><strong>Why it's valuable:</strong> An immutable, time-ordered record is a legal requirement for regulated casework &mdash; log assignment, notes and accept/cancel, not just submission history. Rated "Mixed" only because MoJ Timeline already meets this, so the external examples confirm rather than add.</p>
+          <p class="backtotop govuk-body"><a class="govuk-link" href="#verdict">&uarr; Back to top</a></p>
+
+          <!-- FILTER -->
+          <h2 class="govuk-heading-l" id="filter">Filtering &amp; saved views <span class="b b-good">Good</span> <span class="b b-high">High-value</span></h2>
+          <div class="theme-head">
+            <div class="thumb">
+              <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: saved-view tabs, removable filter pills, and a filtered list below">
+                <rect x="8" y="10" width="30" height="11" fill="#fff" stroke="#b1b4b6"/>
+                <rect x="40" y="10" width="30" height="11" fill="#fff" stroke="#b1b4b6"/>
+                <rect x="72" y="10" width="30" height="11" fill="#fff" stroke="#b1b4b6"/>
+                <rect x="8" y="19" width="30" height="2.5" fill="#1d70b8"/>
+                <rect x="8" y="27" width="36" height="9" rx="4.5" fill="#eaf1f8" stroke="#9ec3e6"/>
+                <rect x="48" y="27" width="30" height="9" rx="4.5" fill="#eaf1f8" stroke="#9ec3e6"/>
+                <path d="M38 30 l4 4 M42 30 l-4 4" stroke="#1d70b8" stroke-width="1.2"/>
+                <path d="M72 30 l4 4 M76 30 l-4 4" stroke="#1d70b8" stroke-width="1.2"/>
+                <g stroke="#b1b4b6" fill="#fff"><rect x="8" y="42" width="116" height="11"/><rect x="8" y="53" width="116" height="11"/><rect x="8" y="64" width="116" height="11"/></g>
+                <g fill="#cdd2d6"><rect x="12" y="46" width="50" height="3"/><rect x="12" y="57" width="44" height="3"/><rect x="12" y="68" width="54" height="3"/></g>
+              </svg>
+            </div>
+            <p class="govuk-body lead">Narrow a large queue, and let each role keep its own pre-built view.</p>
+          </div>
+          <p class="govuk-body"><strong>Best practice:</strong>
+            <a class="govuk-link" href="https://polaris-react.shopify.com/components/selection-and-input/filters">Shopify Polaris IndexFilters</a> &mdash; a query field, promoted filters and removable pills &mdash; paired with <a class="govuk-link" href="https://polaris-react.shopify.com/patterns/resource-index-layout">tabs as saved views</a>.
+          </p>
+          <p class="govuk-body"><strong>Why it's valuable:</strong> Role-based saved views (a caseworker lands on "Assigned to me") let teams narrow large queues without rebuilding filters each time. NN/g advises ordering filters by how often they're used and choosing <a class="govuk-link" href="https://www.nngroup.com/articles/applying-filters/">live vs apply-on-submit</a> by data weight.</p>
+          <p class="backtotop govuk-body"><a class="govuk-link" href="#verdict">&uarr; Back to top</a></p>
+
+          <!-- STATES -->
+          <h2 class="govuk-heading-l" id="states">Empty / loading / error states <span class="b b-strong">Strong</span> <span class="b b-high">High-value</span></h2>
+          <div class="theme-head">
+            <div class="thumb">
+              <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: an empty-state card with an icon, a line of text and a button">
+                <rect x="10" y="10" width="112" height="68" rx="4" fill="#fff" stroke="#b1b4b6" stroke-dasharray="4 3"/>
+                <circle cx="66" cy="32" r="11" fill="#eef0f2" stroke="#b1b4b6"/>
+                <circle cx="66" cy="32" r="3.5" fill="#b1b4b6"/>
+                <rect x="44" y="50" width="44" height="4" rx="2" fill="#cdd2d6"/>
+                <rect x="50" y="58" width="32" height="3" rx="1.5" fill="#dde1e4"/>
+                <rect x="51" y="65" width="30" height="9" rx="2" fill="#1d70b8"/>
+              </svg>
+            </div>
+            <p class="govuk-body lead">The states a queue spends real time in &mdash; nothing assigned, no filter matches, slow query, failed action. Foundational, not polish.</p>
+          </div>
+          <p class="govuk-body"><strong>Best practice:</strong>
+            <a class="govuk-link" href="https://polaris-react.shopify.com/components/layout-and-structure/empty-state">Shopify Polaris empty states</a> &mdash; split into "no results" (offer to clear filters), "nothing yet" (offer a first action) and "error" (explain and retry).
+          </p>
+          <p class="govuk-body"><strong>Why it's valuable:</strong> A queue spends real time in these states, so they're foundational, not polish. Pair with NN/g's timing rule: 0&ndash;1s no indicator, 1&ndash;10s spinner, 10s+ a <a class="govuk-link" href="https://www.nngroup.com/articles/progress-indicators/">progress bar</a>; and <a class="govuk-link" href="https://www.nngroup.com/articles/error-message-guidelines/">error messages</a> that are specific and suggest a fix.</p>
+          <p class="backtotop govuk-body"><a class="govuk-link" href="#verdict">&uarr; Back to top</a></p>
+
+          <!-- POWER -->
+          <h2 class="govuk-heading-l" id="power">Power-user / keyboard <span class="b b-good">Good</span> <span class="b b-high">High-value</span></h2>
+          <div class="theme-head">
+            <div class="thumb">
+              <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: a command palette with a search input and a list of results">
+                <rect x="0" y="0" width="132" height="88" fill="#0b0c0c" opacity="0.06"/>
+                <rect x="18" y="16" width="96" height="56" rx="4" fill="#fff" stroke="#b1b4b6"/>
+                <rect x="24" y="22" width="84" height="12" rx="2" fill="#f3f2f1" stroke="#d2d6da"/>
+                <rect x="28" y="26" width="38" height="4" rx="2" fill="#cdd2d6"/>
+                <rect x="91" y="24" width="14" height="8" rx="2" fill="#1d70b8"/>
+                <g fill="#e3e7ea"><rect x="24" y="40" width="84" height="7"/><rect x="24" y="50" width="84" height="7"/><rect x="24" y="60" width="84" height="7"/></g>
+                <rect x="24" y="40" width="84" height="7" fill="#eaf1f8"/>
+                <rect x="24" y="40" width="2.5" height="7" fill="#1d70b8"/>
+              </svg>
+            </div>
+            <p class="govuk-body lead">Built for trained staff handling hundreds of cases &mdash; prioritise speed over discoverability.</p>
+          </div>
+          <p class="govuk-body"><strong>Best practice:</strong>
+            <a class="govuk-link" href="https://linear.app/docs/select-issues">Linear's keyboard-first model</a> &mdash; every action reachable without a mouse, saved views as first-class navigation, and a <code>Cmd-K</code> command palette.
+          </p>
+          <p class="govuk-body"><strong>Why it's valuable:</strong> Trained staff doing hundreds of cases gain most from speed over discoverability; a command palette is the highest-leverage power-user pattern not yet common in GOV.UK tools.</p>
+          <p class="backtotop govuk-body"><a class="govuk-link" href="#verdict">&uarr; Back to top</a></p>
+
+          <!-- LIFECYCLE -->
+          <h2 class="govuk-heading-l" id="lifecycle">Lifecycle / stages <span class="b b-mixed">Mixed</span> <span class="b b-sit">Situational</span></h2>
+          <div class="theme-head">
+            <div class="thumb">
+              <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: a chevron stage bar with the first stage active — shown as a pattern to avoid using by itself">
+                <polygon points="8,34 30,34 36,44 30,54 8,54 14,44" fill="#1d70b8"/>
+                <polygon points="36,34 58,34 64,44 58,54 36,54 42,44" fill="#eef0f2" stroke="#b1b4b6"/>
+                <polygon points="64,34 86,34 92,44 86,54 64,54 70,44" fill="#eef0f2" stroke="#b1b4b6"/>
+                <polygon points="92,34 114,34 120,44 114,54 92,54 98,44" fill="#eef0f2" stroke="#b1b4b6"/>
+                <rect x="14" y="42" width="14" height="4" rx="2" fill="#fff" opacity="0.85"/>
+              </svg>
+            </div>
+            <p class="govuk-body lead">Show where a case sits in its process, from intake to decision.</p>
+          </div>
+          <p class="govuk-body"><strong>Best practice:</strong> the GOV.UK <strong>MoJ Timeline + <code>govukTag</code></strong> for status &mdash; not chevron bars. <a class="govuk-link" href="https://developer.salesforce.com/docs/component-library/bundle/lightning:path">Salesforce Path</a> and <a class="govuk-link" href="https://docs-previous.pega.com/case-management/87/processes-case-life-cycle">Pega stages</a> show the concept, but their chevrons encode stage by shape and colour, failing WCAG 1.4.1 without text.</p>
+          <p class="govuk-body"><strong>Why it's valuable:</strong> Situational &mdash; only needed if the CoC process has distinct, visible stages. Take the idea of a shared, visible lifecycle, but render it with accessible GOV.UK patterns.</p>
+          <p class="backtotop govuk-body"><a class="govuk-link" href="#verdict">&uarr; Back to top</a></p>
+
+          <!-- ===================== CROSS-CUTTING A11Y ===================== -->
+          <h2 class="govuk-heading-l" id="a11y">Accessibility gaps common to all these systems</h2>
+          <p class="govuk-body">The engineer found five issues common across all these systems. Check each before adopting a pattern.</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li><strong>Colour-only status</strong> &mdash; every system uses colour as a status cue somewhere. Always pair it with text (the <code>govukTag</code> macro already does this).</li>
+            <li><strong>Focus management on panels</strong> &mdash; fewer than half say where focus returns when a drawer or palette closes. Make it explicit.</li>
+            <li><strong>Dense tables under zoom</strong> &mdash; 200&ndash;400% magnification is rarely tested; the GOV.UK responsive grid handles it better than fixed-column enterprise grids.</li>
+            <li><strong>Touch targets</strong> &mdash; WCAG 2.5.8 needs 24&times;24px. Carbon and Spectrum meet it; older Ant Design and SAP Fiori compact densities do not.</li>
+            <li><strong>Announced changes</strong> &mdash; selection count, result count, sort direction and status changes all need <code>aria-live</code> regions that these systems spec but often omit in their code samples.</li>
+          </ul>
+
+          <!-- ===================== ADOPT FOR COC ===================== -->
+          <h2 class="govuk-heading-l" id="adopt">What to adopt for the CoC tool</h2>
+          <p class="govuk-body">How each pattern supports the CoC tool, mapped to the product manager's value tiers.</p>
+
+          <h3 class="govuk-heading-m">Must-have</h3>
+          <table class="govuk-table">
+            <thead class="govuk-table__head"><tr class="govuk-table__row"><th class="govuk-table__header">Pattern</th><th class="govuk-table__header">Job it serves</th></tr></thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row"><td class="govuk-table__cell name">Triage &amp; assignment</td><td class="govuk-table__cell">Team lead distributes; caseworker self-assigns from an unallocated pool, visible immediately to avoid duplication.</td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell name">Case list + allocation column</td><td class="govuk-table__cell">"What's my load, what's unallocated, what's mine?" &mdash; status, assignee and decision on every row.</td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell name">Case page + activity log</td><td class="govuk-table__cell">"What's the full story, and what can I do?" &mdash; overview, materials, signer, history, notes and decision on one surface.</td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell name">Bulk actions</td><td class="govuk-table__cell">Team lead mass-assigns unallocated cases; caseworker accepts or rejects a filtered tranche at once &mdash; vital as the 31 January deadline nears.</td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell name">Deadline pressure</td><td class="govuk-table__cell">Per-case "days left" flag (red/amber/green + text) and a team-wide "N at risk" metric for the 31 January deadline.</td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell name">Immutable audit trail</td><td class="govuk-table__cell">"Who did what, when, why?" &mdash; a legal requirement; log assignment, notes and accept/cancel, not just submission history.</td></tr>
+            </tbody>
+          </table>
+
+          <h3 class="govuk-heading-m">High-value (next)</h3>
+          <p class="govuk-body">Role-based saved views (caseworker lands on "Assigned to me") &middot; keyboard shortcuts + command palette &middot; a context side panel for decision support &middot; a team-health dashboard &middot; well-designed empty, loading and error states.</p>
+
+          <h3 class="govuk-heading-m">Situational / Skip</h3>
+          <p class="govuk-body">
+            <strong>Situational:</strong> 3-column console (over-engineered for GOV.UK &mdash; use 2-column master-detail) &middot; inline-edit detail (only for notes and assignment, since producers own the CoC data) &middot; cards (summary dashboards only, not the main list).
+            <strong>Skip:</strong> consumer rating and feedback widgets &middot; live chat bubbles &middot; drag-and-drop workflow builders &middot; AI recommendation engines (revisit later).
+          </p>
+
+          <div class="callout callout--warn">
+            <span class="label">Gaps no external pattern covers well</span>
+            <p>
+              Case relationships and <strong>appeals / resubmission chains</strong> (cancelled &rarr; resubmitted), <strong>multi-year producer history</strong> linked into the current case, and a <strong>producer communications log</strong> (emails sent, "contacted" state). These are CoC-specific and will need bespoke design rather than a borrowed pattern.
+            </p>
+          </div>
+
+          <!-- ===================== SOURCE INDEX ===================== -->
+          <h2 class="govuk-heading-l" id="sources">Source index</h2>
+          <p class="govuk-body">Primary references by organisation. Jump to a theme above for how each is used.</p>
+          <ul class="contents">
+            <li><a class="govuk-link" href="https://carbondesignsystem.com/components/data-table/usage/">IBM Carbon</a></li>
+            <li><a class="govuk-link" href="https://polaris-react.shopify.com/patterns/resource-index-layout">Shopify Polaris</a></li>
+            <li><a class="govuk-link" href="https://www.sap.com/design-system/fiori-design-web/">SAP Fiori</a></li>
+            <li><a class="govuk-link" href="https://www.lightningdesignsystem.com/">Salesforce Lightning</a></li>
+            <li><a class="govuk-link" href="https://react-spectrum.adobe.com/react-spectrum/TableView.html">Adobe Spectrum</a></li>
+            <li><a class="govuk-link" href="https://procomponents.ant.design/en-US/components/table">Ant Design Pro</a></li>
+            <li><a class="govuk-link" href="https://atlassian.design/components/dynamic-table">Atlassian</a></li>
+            <li><a class="govuk-link" href="https://garden.zendesk.com/components/table/">Zendesk Garden</a></li>
+            <li><a class="govuk-link" href="https://fluent2.microsoft.design/">Microsoft Fluent 2</a></li>
+            <li><a class="govuk-link" href="https://linear.app/docs/select-issues">Linear</a></li>
+            <li><a class="govuk-link" href="https://docs-previous.pega.com/case-management/87/processes-case-life-cycle">Pega</a></li>
+            <li><a class="govuk-link" href="https://docs.appian.com/suite/help/25.3/case-management-studio-overview.html">Appian</a></li>
+            <li><a class="govuk-link" href="https://www.clio.com/features/case-management/">Clio</a></li>
+            <li><a class="govuk-link" href="https://retool.com/use-case/admin-panel-template">Retool</a></li>
+            <li><a class="govuk-link" href="https://www.nngroup.com/articles/data-tables/">Nielsen Norman Group</a></li>
+            <li><a class="govuk-link" href="https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables">Pencil &amp; Paper</a></li>
+            <li><a class="govuk-link" href="https://www.smashingmagazine.com/2019/02/complex-web-tables/">Smashing Magazine</a></li>
+          </ul>
+          <p class="govuk-body" style="margin-top:14px;"><strong>Key UX-research articles:</strong>
+            NN/g <a class="govuk-link" href="https://www.nngroup.com/articles/data-tables/">Data tables: four user tasks</a>,
+            <a class="govuk-link" href="https://www.nngroup.com/articles/empty-state-interface-design/">empty states</a>,
+            <a class="govuk-link" href="https://www.nngroup.com/articles/status-tracker-progress-update/">status trackers</a>,
+            <a class="govuk-link" href="https://www.nngroup.com/articles/indicators-validations-notifications/">indicators vs notifications</a>,
+            <a class="govuk-link" href="https://www.nngroup.com/articles/enterprise-usability/">enterprise usability</a>.
+            Pencil &amp; Paper <a class="govuk-link" href="https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables">data tables</a>,
+            <a class="govuk-link" href="https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-filtering">filtering</a>,
+            <a class="govuk-link" href="https://www.pencilandpaper.io/articles/ux-pattern-analysis-data-dashboards">dashboards</a>.
+          </p>
+
+          <!-- ===================== CAVEATS ===================== -->
+          <h2 class="govuk-heading-l" id="caveats">Verification caveats</h2>
+          <p class="note" style="border:0;padding:0;">
+            Every link was re-checked on 2026-06-02 and resolves in a browser. Two &mdash; the <strong>SAP</strong> design system (<code>sap.com</code>) and the <strong>Salesforce Path</strong> developer doc &mdash; return HTTP 403 to automated tools but load normally for people. We removed SAP's fragile version-pinned deep link and now point the case-page example at Salesforce Split View instead. The wireframe thumbnails are our own simplified sketches, not screenshots of the products.
+            <strong>Adobe Spectrum</strong>, <strong>Google Material</strong> and parts of <strong>Ant Design Pro</strong> are client-rendered apps, so some detail came from search snippets corroborated by the fetched React Spectrum / React Aria docs.
+            <strong>ServiceNow</strong> SLA and Timeline specifics come from a practitioner site plus ServiceNow Community, not first-party docs.
+            <strong>Google Material</strong> data tables exist only in the deprecated M2 spec; <strong>Atlassian</strong> Page Layout is deprecated.
+            The <strong>NN/g "Bulk Actions"</strong> guideline summary is from a video page. Everything else was confirmed by direct fetch.
+          </p>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+          <p class="govuk-body govuk-!-color-secondary-text-colour">
+            Working artifact for the Regulator Responsibility Prototype &mdash; compiled 2026-06-02. Research by four parallel agents across enterprise design systems, case-management products and UX libraries; quality assessed by front-end-engineer and product-manager design agents, content reviewed by content-designer. Descriptions paraphrase each source; follow the links for canonical guidance. See <a class="govuk-link" href="/docs">all artifacts</a>.
+          </p>
+
+        </div>
       </div>
-
-      <!-- ===================== METHOD ===================== -->
-      <section class="card">
-        <h2>What this is</h2>
-        <p>
-          A companion to the <a href="/artifacts/caseworking-patterns-across-govuk-design-systems.html">GOV.UK design-systems report</a>.
-          We searched enterprise design systems, case-management products and UX research, then had design agents grade what we found.
-        </p>
-        <ul>
-          <li><strong>Enterprise design systems</strong> &mdash; Salesforce, SAP Fiori, IBM Carbon, Shopify Polaris, Ant Design Pro, Atlassian, Adobe Spectrum, Zendesk, Microsoft Fluent.</li>
-          <li><strong>Case-management products</strong> &mdash; ServiceNow, Zendesk, Linear, Pega, Appian, Clio, Front, Intercom, Retool.</li>
-          <li><strong>UX research and pattern libraries</strong> &mdash; Nielsen Norman Group, Pencil &amp; Paper, Smashing Magazine.</li>
-        </ul>
-        <p class="lead">
-          A <strong>front-end engineer</strong> agent rated each theme for engineering and accessibility quality (WCAG 2.2 AA).
-          A <strong>product manager</strong> agent ranked each pattern by value for a regulator's certificate-of-compliance (CoC) tool.
-          Their verdicts are built into every theme. Each theme has a wireframe thumbnail to show the pattern at a glance.
-        </p>
-
-        <div class="callout callout--decision">
-          <span class="label">Headline finding</span>
-          <p>
-            The strongest, safest patterns are <strong>IBM Carbon</strong> and <strong>Adobe Spectrum/React Aria</strong> (accessible data tables and bulk actions);
-            <strong>Shopify Polaris</strong> (filters, saved views, bulk actions, empty states); and <strong>Nielsen Norman Group</strong> (guidance on tables, status, error and empty states).
-            <strong>SAP Fiori</strong> is best for case-page layout, and <strong>Linear</strong> for keyboard speed.
-            Avoid <strong>chevron stage bars</strong> (Salesforce Path, Pega) and <strong>colour-coded SLA ribbons</strong> (ServiceNow) &mdash; they use colour and shape alone, which fails WCAG 1.4.1 without text labels.
-          </p>
-        </div>
-
-        <p class="note">
-          <strong>How to read the badges.</strong>
-          Quality (from the engineer): <span class="b b-strong">Strong</span> <span class="b b-good">Good</span> <span class="b b-mixed">Mixed</span>.
-          Value for the CoC tool (from the PM): <span class="b b-must">Must-have</span> <span class="b b-high">High-value</span> <span class="b b-sit">Situational</span> <span class="b b-skip">Skip</span>.
-        </p>
-      </section>
-
-      <!-- ===================== VERDICT AT A GLANCE ===================== -->
-      <section class="card">
-        <h2>Verdict at a glance</h2>
-        <p>The best source to emulate per theme, with both agents' grades. Themes are listed in the order you'd build them. Jump to any theme for detail, a wireframe and accessibility watch-outs.</p>
-        <table>
-          <thead>
-            <tr><th>Theme</th><th>Best-practice example</th><th>Quality</th><th>Value</th></tr>
-          </thead>
-          <tbody>
-            <tr><td class="name"><a href="#triage">Triage &amp; allocation</a></td><td>Pega worklist vs workbasket, Linear Triage</td><td class="ctr"><span class="b b-good">Good</span></td><td class="ctr"><span class="b b-must">Must-have</span></td></tr>
-            <tr><td class="name"><a href="#lists">Case list / queue</a></td><td>IBM Carbon, Shopify Polaris, Adobe Spectrum/React Aria</td><td class="ctr"><span class="b b-strong">Strong</span></td><td class="ctr"><span class="b b-must">Must-have</span></td></tr>
-            <tr><td class="name"><a href="#detail">Master-detail / case page</a></td><td>SAP Object Page, Retool drawer, NN/g</td><td class="ctr"><span class="b b-good">Good</span></td><td class="ctr"><span class="b b-must">Must-have</span></td></tr>
-            <tr><td class="name"><a href="#bulk">Bulk actions</a></td><td>IBM Carbon, Shopify Polaris</td><td class="ctr"><span class="b b-strong">Strong</span></td><td class="ctr"><span class="b b-must">Must-have</span></td></tr>
-            <tr><td class="name"><a href="#sla">SLA &amp; deadline pressure</a></td><td>ServiceNow SLA ribbon (adapt with text)</td><td class="ctr"><span class="b b-mixed">Mixed</span></td><td class="ctr"><span class="b b-must">Must-have</span></td></tr>
-            <tr><td class="name"><a href="#audit">Audit trail / activity log</a></td><td>NN/g status-tracker rules, Salesforce Activity Timeline</td><td class="ctr"><span class="b b-mixed">Mixed</span></td><td class="ctr"><span class="b b-must">Must-have</span></td></tr>
-            <tr><td class="name"><a href="#filter">Filtering &amp; saved views</a></td><td>Polaris IndexFilters + tabs-as-views, NN/g</td><td class="ctr"><span class="b b-good">Good</span></td><td class="ctr"><span class="b b-high">High-value</span></td></tr>
-            <tr><td class="name"><a href="#states">Empty / loading / error</a></td><td>Polaris empty states, NN/g guidelines</td><td class="ctr"><span class="b b-strong">Strong</span></td><td class="ctr"><span class="b b-high">High-value</span></td></tr>
-            <tr><td class="name"><a href="#power">Power-user / keyboard</a></td><td>Linear keyboard-first + command palette</td><td class="ctr"><span class="b b-good">Good</span></td><td class="ctr"><span class="b b-high">High-value</span></td></tr>
-            <tr><td class="name"><a href="#lifecycle">Lifecycle / stages</a></td><td>Salesforce Path, Pega (use MoJ Timeline instead)</td><td class="ctr"><span class="b b-mixed">Mixed</span></td><td class="ctr"><span class="b b-sit">Situational</span></td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- ===================== THEMES ===================== -->
-
-      <!-- TRIAGE -->
-      <section class="card" id="triage">
-        <div class="theme-head">
-          <div class="thumb">
-            <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: a team queue on the left, an arrow, and a personal queue on the right">
-              <rect x="8" y="14" width="44" height="60" fill="#fff" stroke="#b1b4b6"/>
-              <rect x="8" y="14" width="44" height="11" fill="#eef0f2" stroke="#b1b4b6"/>
-              <g fill="#cdd2d6"><rect x="12" y="31" width="34" height="6"/><rect x="12" y="41" width="34" height="6"/><rect x="12" y="51" width="34" height="6"/><rect x="12" y="61" width="34" height="6"/></g>
-              <line x1="56" y1="44" x2="74" y2="44" stroke="#1d70b8" stroke-width="2"/>
-              <polygon points="74,39 83,44 74,49" fill="#1d70b8"/>
-              <rect x="84" y="14" width="40" height="60" fill="#fff" stroke="#b1b4b6"/>
-              <rect x="84" y="14" width="40" height="11" fill="#eaf1f8" stroke="#9ec3e6"/>
-              <g fill="#9ec3e6"><rect x="88" y="31" width="30" height="6"/><rect x="88" y="41" width="30" height="6"/></g>
-            </svg>
-          </div>
-          <div>
-            <h3>Triage &amp; allocation <span class="b b-good">Good</span> <span class="b b-must">Must-have</span></h3>
-            <p class="theme-meta">Route incoming work and balance load &mdash; team queue versus personal queue. Settle this first: it decides what belongs in the list and which columns every list must show.</p>
-          </div>
-        </div>
-        <p><strong>Best practice:</strong>
-          <a href="https://docs.pega.com/bundle/platform/page/platform/case-management/work-queues-overview.html">Pega's worklist vs workbasket model</a> &mdash; a shared team queue that items wait in until pulled or routed, plus a personal "my work" list.
-        </p>
-        <p><strong>Why it's valuable:</strong> It settles ownership &mdash; every case is owned, but load can still be balanced by pull, which avoids duplication when work spikes near the deadline.</p>
-        <p class="backtotop"><a href="#top">&uarr; Back to top</a></p>
-      </section>
-
-      <!-- LISTS -->
-      <section class="card" id="lists">
-        <div class="theme-head">
-          <div class="thumb">
-            <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: a data table with a header row, checkboxes, text rows and status tags">
-              <rect x="8" y="10" width="116" height="13" fill="#eef0f2" stroke="#b1b4b6"/>
-              <g stroke="#b1b4b6" fill="#fff"><rect x="8" y="23" width="116" height="13"/><rect x="8" y="36" width="116" height="13"/><rect x="8" y="49" width="116" height="13"/><rect x="8" y="62" width="116" height="13"/></g>
-              <g fill="#fff" stroke="#8a8f93"><rect x="12" y="27" width="5" height="5"/><rect x="12" y="40" width="5" height="5"/><rect x="12" y="53" width="5" height="5"/><rect x="12" y="66" width="5" height="5"/></g>
-              <g fill="#cdd2d6"><rect x="22" y="29" width="30" height="3"/><rect x="22" y="42" width="26" height="3"/><rect x="22" y="55" width="32" height="3"/><rect x="22" y="68" width="24" height="3"/></g>
-              <rect x="92" y="27" width="24" height="6" rx="3" fill="#cce2d8"/>
-              <rect x="92" y="40" width="24" height="6" rx="3" fill="#fcd7b3"/>
-              <rect x="92" y="53" width="24" height="6" rx="3" fill="#f6d7d2"/>
-              <rect x="92" y="66" width="24" height="6" rx="3" fill="#cce2d8"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Case list / queue <span class="b b-strong">Strong</span> <span class="b b-must">Must-have</span></h3>
-            <p class="theme-meta">A scannable, sortable, selectable table of cases to triage and act on.</p>
-          </div>
-        </div>
-        <p><strong>Best practice:</strong>
-          <a href="https://carbondesignsystem.com/components/data-table/usage/">IBM Carbon Data Table</a> &mdash; sortable headers, row selection, bulk actions and a toolbar for search and filter, across four densities. <a href="https://react-spectrum.adobe.com/react-spectrum/TableView.html">Adobe Spectrum / React Aria</a> is the accessibility baseline.
-        </p>
-        <p><strong>Why it's valuable:</strong> A scannable, selectable table is the core of triage and bulk work near the deadline &mdash; and these two show how to do selection, sort and bulk actions accessibly.</p>
-        <p style="font-size:15px;color:var(--muted);"><strong>Avoid:</strong> Google Material (no data table in M3) and Atlassian's deprecated Page Layout.</p>
-        <p class="backtotop"><a href="#top">&uarr; Back to top</a></p>
-      </section>
-
-      <!-- DETAIL -->
-      <section class="card" id="detail">
-        <div class="theme-head">
-          <div class="thumb">
-            <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: a narrow list on the left with one row selected, and a detail panel on the right">
-              <rect x="8" y="10" width="40" height="68" fill="#fff" stroke="#b1b4b6"/>
-              <rect x="8" y="10" width="40" height="12" fill="#eef0f2" stroke="#b1b4b6"/>
-              <rect x="8" y="35" width="40" height="13" fill="#eaf1f8"/>
-              <rect x="8" y="35" width="2.5" height="13" fill="#1d70b8"/>
-              <g fill="#cdd2d6"><rect x="13" y="27" width="22" height="3"/><rect x="13" y="40" width="22" height="3"/><rect x="13" y="53" width="22" height="3"/><rect x="13" y="66" width="22" height="3"/></g>
-              <rect x="52" y="10" width="72" height="68" fill="#fff" stroke="#b1b4b6"/>
-              <rect x="57" y="16" width="42" height="6" fill="#b1b4b6"/>
-              <g fill="#e3e7ea"><rect x="57" y="30" width="62" height="4"/><rect x="57" y="40" width="62" height="4"/><rect x="57" y="50" width="48" height="4"/></g>
-              <rect x="57" y="62" width="30" height="9" rx="2" fill="#1d70b8"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Master-detail / case page <span class="b b-good">Good</span> <span class="b b-must">Must-have</span></h3>
-            <p class="theme-meta">Show one case's full details on a single surface, without returning to the list each time.</p>
-          </div>
-        </div>
-        <p><strong>Best practice:</strong>
-          <a href="https://www.salesforceben.com/your-complete-guide-to-salesforce-split-view/">Salesforce Split View</a> &mdash; the case list on the left, the full record on the right, so you can work a filtered set in sequence. (SAP's Fiori Object Page is the richer reference for a single-page case layout, but its site blocks direct links.)
-        </p>
-        <p><strong>Why it's valuable:</strong> One well-organised surface keeps caseworkers in context instead of bouncing back to the list, which cuts errors when reviewing many cases. To decide how much to show, use NN/g's detail-disclosure rule: tooltip &rarr; inline expand &rarr; side drawer &rarr; full screen.</p>
-        <p class="backtotop"><a href="#top">&uarr; Back to top</a></p>
-      </section>
-
-      <!-- BULK -->
-      <section class="card" id="bulk">
-        <div class="theme-head">
-          <div class="thumb">
-            <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: a highlighted action bar above a table with two rows selected">
-              <rect x="8" y="10" width="116" height="15" rx="2" fill="#1d70b8"/>
-              <rect x="13" y="15" width="6" height="6" rx="1" fill="#fff"/>
-              <rect x="23" y="16" width="22" height="4" rx="2" fill="#9ec3e6"/>
-              <rect x="80" y="13.5" width="18" height="8" rx="2" fill="#fff"/>
-              <rect x="101" y="13.5" width="18" height="8" rx="2" fill="#fff"/>
-              <g stroke="#b1b4b6"><rect x="8" y="27" width="116" height="12" fill="#eaf1f8"/><rect x="8" y="39" width="116" height="12" fill="#eaf1f8"/><rect x="8" y="51" width="116" height="12" fill="#fff"/><rect x="8" y="63" width="116" height="12" fill="#fff"/></g>
-              <g><rect x="12" y="30" width="6" height="6" rx="1" fill="#1d70b8"/><rect x="12" y="42" width="6" height="6" rx="1" fill="#1d70b8"/><rect x="12" y="54" width="6" height="6" rx="1" fill="#fff" stroke="#8a8f93"/><rect x="12" y="66" width="6" height="6" rx="1" fill="#fff" stroke="#8a8f93"/></g>
-              <g fill="#cdd2d6"><rect x="24" y="32" width="44" height="3"/><rect x="24" y="44" width="44" height="3"/><rect x="24" y="56" width="44" height="3"/><rect x="24" y="68" width="44" height="3"/></g>
-            </svg>
-          </div>
-          <div>
-            <h3>Bulk actions <span class="b b-strong">Strong</span> <span class="b b-must">Must-have</span></h3>
-            <p class="theme-meta">Select many cases and apply one change &mdash; assign, accept, reject &mdash; from a contextual action bar. Time-critical near the 31 January deadline.</p>
-          </div>
-        </div>
-        <p><strong>Best practice:</strong>
-          <a href="https://react.carbondesignsystem.com/?path=/docs/components-datatable-batch-actions--overview">IBM Carbon bulk actions</a> &mdash; a contextual action bar that announces the selected count, disables incompatible row actions, and gives a clear cancel.
-        </p>
-        <p><strong>Why it's valuable:</strong> Assigning or accepting cases in bulk is the difference between minutes and hours as the 31 January deadline nears. NN/g's rules: provide select-all, a persistent bar, and feedback with undo.</p>
-        <p class="backtotop"><a href="#top">&uarr; Back to top</a></p>
-      </section>
-
-      <!-- SLA -->
-      <section class="card" id="sla">
-        <div class="theme-head">
-          <div class="thumb">
-            <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: three rows each with a coloured deadline tag, green, amber and red">
-              <g stroke="#b1b4b6" fill="#fff"><rect x="8" y="16" width="116" height="16"/><rect x="8" y="36" width="116" height="16"/><rect x="8" y="56" width="116" height="16"/></g>
-              <g fill="#cdd2d6"><rect x="12" y="22" width="46" height="4"/><rect x="12" y="42" width="46" height="4"/><rect x="12" y="62" width="46" height="4"/></g>
-              <rect x="80" y="19" width="38" height="10" rx="5" fill="#cce2d8"/><rect x="86" y="22.5" width="26" height="3" rx="1.5" fill="#00703c"/>
-              <rect x="80" y="39" width="38" height="10" rx="5" fill="#fcd7b3"/><rect x="86" y="42.5" width="20" height="3" rx="1.5" fill="#b35900"/>
-              <rect x="80" y="59" width="38" height="10" rx="5" fill="#f6d7d2"/><rect x="86" y="62.5" width="24" height="3" rx="1.5" fill="#d4351c"/>
-            </svg>
-          </div>
-          <div>
-            <h3>SLA &amp; deadline pressure <span class="b b-mixed">Mixed</span> <span class="b b-must">Must-have</span></h3>
-            <p class="theme-meta">Make time-to-deadline and at-risk cases obvious &mdash; central to the 31 January statutory CoC deadline.</p>
-          </div>
-        </div>
-        <p><strong>Best practice:</strong> ServiceNow's active SLA ribbon &mdash; time remaining, state and breaches shown on the record &mdash; adapted for GOV.UK. (No public component page; it's a product feature.)</p>
-        <p><strong>Why it's valuable:</strong> A visible countdown and at-risk flag per case make the 31 January statutory deadline impossible to miss, and a team-wide "N at risk" metric drives prioritisation.</p>
-        <p style="font-size:15px;color:var(--muted);"><strong>Adapt, don't copy:</strong> the ribbon encodes health by colour alone (fails WCAG 1.4.1). Pair a red/amber/green flag with a text label ("5 days left", "Overdue") using <code>govukTag</code>.</p>
-        <p class="backtotop"><a href="#top">&uarr; Back to top</a></p>
-      </section>
-
-      <!-- AUDIT -->
-      <section class="card" id="audit">
-        <div class="theme-head">
-          <div class="thumb">
-            <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: a vertical timeline with three dated events">
-              <line x1="26" y1="12" x2="26" y2="78" stroke="#b1b4b6" stroke-width="2"/>
-              <circle cx="26" cy="20" r="4.5" fill="#1d70b8"/>
-              <circle cx="26" cy="44" r="4.5" fill="#1d70b8"/>
-              <circle cx="26" cy="68" r="4.5" fill="#1d70b8"/>
-              <g fill="#cdd2d6"><rect x="38" y="16" width="64" height="4"/><rect x="38" y="23" width="40" height="3"/><rect x="38" y="40" width="64" height="4"/><rect x="38" y="47" width="46" height="3"/><rect x="38" y="64" width="64" height="4"/><rect x="38" y="71" width="38" height="3"/></g>
-            </svg>
-          </div>
-          <div>
-            <h3>Audit trail / activity log <span class="b b-mixed">Mixed</span> <span class="b b-must">Must-have</span></h3>
-            <p class="theme-meta">An immutable, time-ordered record of every action on a case &mdash; a legal requirement for regulated casework.</p>
-          </div>
-        </div>
-        <p><strong>Best practice:</strong>
-          NN/g's <a href="https://www.nngroup.com/articles/status-tracker-progress-update/">status-tracker rules</a> &mdash; latest event first, full history, plain language &mdash; shown via <a href="https://www.lightningdesignsystem.com/components/activity-timeline/">Salesforce Activity Timeline</a> or the GOV.UK-native MoJ Timeline.
-        </p>
-        <p><strong>Why it's valuable:</strong> An immutable, time-ordered record is a legal requirement for regulated casework &mdash; log assignment, notes and accept/cancel, not just submission history. Rated "Mixed" only because MoJ Timeline already meets this, so the external examples confirm rather than add.</p>
-        <p class="backtotop"><a href="#top">&uarr; Back to top</a></p>
-      </section>
-
-      <!-- FILTER -->
-      <section class="card" id="filter">
-        <div class="theme-head">
-          <div class="thumb">
-            <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: saved-view tabs, removable filter pills, and a filtered list below">
-              <rect x="8" y="10" width="30" height="11" fill="#fff" stroke="#b1b4b6"/>
-              <rect x="40" y="10" width="30" height="11" fill="#fff" stroke="#b1b4b6"/>
-              <rect x="72" y="10" width="30" height="11" fill="#fff" stroke="#b1b4b6"/>
-              <rect x="8" y="19" width="30" height="2.5" fill="#1d70b8"/>
-              <rect x="8" y="27" width="36" height="9" rx="4.5" fill="#eaf1f8" stroke="#9ec3e6"/>
-              <rect x="48" y="27" width="30" height="9" rx="4.5" fill="#eaf1f8" stroke="#9ec3e6"/>
-              <path d="M38 30 l4 4 M42 30 l-4 4" stroke="#1d70b8" stroke-width="1.2"/>
-              <path d="M72 30 l4 4 M76 30 l-4 4" stroke="#1d70b8" stroke-width="1.2"/>
-              <g stroke="#b1b4b6" fill="#fff"><rect x="8" y="42" width="116" height="11"/><rect x="8" y="53" width="116" height="11"/><rect x="8" y="64" width="116" height="11"/></g>
-              <g fill="#cdd2d6"><rect x="12" y="46" width="50" height="3"/><rect x="12" y="57" width="44" height="3"/><rect x="12" y="68" width="54" height="3"/></g>
-            </svg>
-          </div>
-          <div>
-            <h3>Filtering &amp; saved views <span class="b b-good">Good</span> <span class="b b-high">High-value</span></h3>
-            <p class="theme-meta">Narrow a large queue, and let each role keep its own pre-built view.</p>
-          </div>
-        </div>
-        <p><strong>Best practice:</strong>
-          <a href="https://polaris-react.shopify.com/components/selection-and-input/filters">Shopify Polaris IndexFilters</a> &mdash; a query field, promoted filters and removable pills &mdash; paired with <a href="https://polaris-react.shopify.com/patterns/resource-index-layout">tabs as saved views</a>.
-        </p>
-        <p><strong>Why it's valuable:</strong> Role-based saved views (a caseworker lands on "Assigned to me") let teams narrow large queues without rebuilding filters each time. NN/g advises ordering filters by how often they're used and choosing <a href="https://www.nngroup.com/articles/applying-filters/">live vs apply-on-submit</a> by data weight.</p>
-        <p class="backtotop"><a href="#top">&uarr; Back to top</a></p>
-      </section>
-
-      <!-- STATES -->
-      <section class="card" id="states">
-        <div class="theme-head">
-          <div class="thumb">
-            <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: an empty-state card with an icon, a line of text and a button">
-              <rect x="10" y="10" width="112" height="68" rx="4" fill="#fff" stroke="#b1b4b6" stroke-dasharray="4 3"/>
-              <circle cx="66" cy="32" r="11" fill="#eef0f2" stroke="#b1b4b6"/>
-              <circle cx="66" cy="32" r="3.5" fill="#b1b4b6"/>
-              <rect x="44" y="50" width="44" height="4" rx="2" fill="#cdd2d6"/>
-              <rect x="50" y="58" width="32" height="3" rx="1.5" fill="#dde1e4"/>
-              <rect x="51" y="65" width="30" height="9" rx="2" fill="#1d70b8"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Empty / loading / error states <span class="b b-strong">Strong</span> <span class="b b-high">High-value</span></h3>
-            <p class="theme-meta">The states a queue spends real time in &mdash; nothing assigned, no filter matches, slow query, failed action. Foundational, not polish.</p>
-          </div>
-        </div>
-        <p><strong>Best practice:</strong>
-          <a href="https://polaris-react.shopify.com/components/layout-and-structure/empty-state">Shopify Polaris empty states</a> &mdash; split into "no results" (offer to clear filters), "nothing yet" (offer a first action) and "error" (explain and retry).
-        </p>
-        <p><strong>Why it's valuable:</strong> A queue spends real time in these states, so they're foundational, not polish. Pair with NN/g's timing rule: 0&ndash;1s no indicator, 1&ndash;10s spinner, 10s+ a <a href="https://www.nngroup.com/articles/progress-indicators/">progress bar</a>; and <a href="https://www.nngroup.com/articles/error-message-guidelines/">error messages</a> that are specific and suggest a fix.</p>
-        <p class="backtotop"><a href="#top">&uarr; Back to top</a></p>
-      </section>
-
-      <!-- POWER -->
-      <section class="card" id="power">
-        <div class="theme-head">
-          <div class="thumb">
-            <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: a command palette with a search input and a list of results">
-              <rect x="0" y="0" width="132" height="88" fill="#0b0c0c" opacity="0.06"/>
-              <rect x="18" y="16" width="96" height="56" rx="4" fill="#fff" stroke="#b1b4b6"/>
-              <rect x="24" y="22" width="84" height="12" rx="2" fill="#f3f2f1" stroke="#d2d6da"/>
-              <rect x="28" y="26" width="38" height="4" rx="2" fill="#cdd2d6"/>
-              <rect x="91" y="24" width="14" height="8" rx="2" fill="#1d70b8"/>
-              <g fill="#e3e7ea"><rect x="24" y="40" width="84" height="7"/><rect x="24" y="50" width="84" height="7"/><rect x="24" y="60" width="84" height="7"/></g>
-              <rect x="24" y="40" width="84" height="7" fill="#eaf1f8"/>
-              <rect x="24" y="40" width="2.5" height="7" fill="#1d70b8"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Power-user / keyboard <span class="b b-good">Good</span> <span class="b b-high">High-value</span></h3>
-            <p class="theme-meta">Built for trained staff handling hundreds of cases &mdash; prioritise speed over discoverability.</p>
-          </div>
-        </div>
-        <p><strong>Best practice:</strong>
-          <a href="https://linear.app/docs/select-issues">Linear's keyboard-first model</a> &mdash; every action reachable without a mouse, saved views as first-class navigation, and a <code>Cmd-K</code> command palette.
-        </p>
-        <p><strong>Why it's valuable:</strong> Trained staff doing hundreds of cases gain most from speed over discoverability; a command palette is the highest-leverage power-user pattern not yet common in GOV.UK tools.</p>
-        <p class="backtotop"><a href="#top">&uarr; Back to top</a></p>
-      </section>
-
-      <!-- LIFECYCLE -->
-      <section class="card" id="lifecycle">
-        <div class="theme-head">
-          <div class="thumb">
-            <svg viewBox="0 0 132 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireframe: a chevron stage bar with the first stage active — shown as a pattern to avoid using by itself">
-              <polygon points="8,34 30,34 36,44 30,54 8,54 14,44" fill="#1d70b8"/>
-              <polygon points="36,34 58,34 64,44 58,54 36,54 42,44" fill="#eef0f2" stroke="#b1b4b6"/>
-              <polygon points="64,34 86,34 92,44 86,54 64,54 70,44" fill="#eef0f2" stroke="#b1b4b6"/>
-              <polygon points="92,34 114,34 120,44 114,54 92,54 98,44" fill="#eef0f2" stroke="#b1b4b6"/>
-              <rect x="14" y="42" width="14" height="4" rx="2" fill="#fff" opacity="0.85"/>
-            </svg>
-          </div>
-          <div>
-            <h3>Lifecycle / stages <span class="b b-mixed">Mixed</span> <span class="b b-sit">Situational</span></h3>
-            <p class="theme-meta">Show where a case sits in its process, from intake to decision.</p>
-          </div>
-        </div>
-        <p><strong>Best practice:</strong> the GOV.UK <strong>MoJ Timeline + <code>govukTag</code></strong> for status &mdash; not chevron bars. <a href="https://developer.salesforce.com/docs/component-library/bundle/lightning:path">Salesforce Path</a> and <a href="https://docs-previous.pega.com/case-management/87/processes-case-life-cycle">Pega stages</a> show the concept, but their chevrons encode stage by shape and colour, failing WCAG 1.4.1 without text.</p>
-        <p><strong>Why it's valuable:</strong> Situational &mdash; only needed if the CoC process has distinct, visible stages. Take the idea of a shared, visible lifecycle, but render it with accessible GOV.UK patterns.</p>
-        <p class="backtotop"><a href="#top">&uarr; Back to top</a></p>
-      </section>
-
-      <!-- ===================== CROSS-CUTTING A11Y ===================== -->
-      <section class="card">
-        <h2>Accessibility gaps common to all these systems</h2>
-        <p>The engineer found five issues common across all these systems. Check each before adopting a pattern.</p>
-        <ul>
-          <li><strong>Colour-only status</strong> &mdash; every system uses colour as a status cue somewhere. Always pair it with text (the <code>govukTag</code> macro already does this).</li>
-          <li><strong>Focus management on panels</strong> &mdash; fewer than half say where focus returns when a drawer or palette closes. Make it explicit.</li>
-          <li><strong>Dense tables under zoom</strong> &mdash; 200&ndash;400% magnification is rarely tested; the GOV.UK responsive grid handles it better than fixed-column enterprise grids.</li>
-          <li><strong>Touch targets</strong> &mdash; WCAG 2.5.8 needs 24&times;24px. Carbon and Spectrum meet it; older Ant Design and SAP Fiori compact densities do not.</li>
-          <li><strong>Announced changes</strong> &mdash; selection count, result count, sort direction and status changes all need <code>aria-live</code> regions that these systems spec but often omit in their code samples.</li>
-        </ul>
-      </section>
-
-      <!-- ===================== ADOPT FOR COC ===================== -->
-      <section class="card">
-        <h2>What to adopt for the CoC tool</h2>
-        <p>How each pattern supports the CoC tool, mapped to the product manager's value tiers.</p>
-
-        <h3>Must-have</h3>
-        <table>
-          <thead><tr><th>Pattern</th><th>Job it serves</th></tr></thead>
-          <tbody>
-            <tr><td class="name">Triage &amp; assignment</td><td>Team lead distributes; caseworker self-assigns from an unallocated pool, visible immediately to avoid duplication.</td></tr>
-            <tr><td class="name">Case list + allocation column</td><td>"What's my load, what's unallocated, what's mine?" &mdash; status, assignee and decision on every row.</td></tr>
-            <tr><td class="name">Case page + activity log</td><td>"What's the full story, and what can I do?" &mdash; overview, materials, signer, history, notes and decision on one surface.</td></tr>
-            <tr><td class="name">Bulk actions</td><td>Team lead mass-assigns unallocated cases; caseworker accepts or rejects a filtered tranche at once &mdash; vital as the 31 January deadline nears.</td></tr>
-            <tr><td class="name">Deadline pressure</td><td>Per-case "days left" flag (red/amber/green + text) and a team-wide "N at risk" metric for the 31 January deadline.</td></tr>
-            <tr><td class="name">Immutable audit trail</td><td>"Who did what, when, why?" &mdash; a legal requirement; log assignment, notes and accept/cancel, not just submission history.</td></tr>
-          </tbody>
-        </table>
-
-        <h3>High-value (next)</h3>
-        <p>Role-based saved views (caseworker lands on "Assigned to me") &middot; keyboard shortcuts + command palette &middot; a context side panel for decision support &middot; a team-health dashboard &middot; well-designed empty, loading and error states.</p>
-
-        <h3>Situational / Skip</h3>
-        <p>
-          <strong>Situational:</strong> 3-column console (over-engineered for GOV.UK &mdash; use 2-column master-detail) &middot; inline-edit detail (only for notes and assignment, since producers own the CoC data) &middot; cards (summary dashboards only, not the main list).
-          <strong>Skip:</strong> consumer rating and feedback widgets &middot; live chat bubbles &middot; drag-and-drop workflow builders &middot; AI recommendation engines (revisit later).
-        </p>
-
-        <div class="callout callout--warn">
-          <span class="label">Gaps no external pattern covers well</span>
-          <p>
-            Case relationships and <strong>appeals / resubmission chains</strong> (cancelled &rarr; resubmitted), <strong>multi-year producer history</strong> linked into the current case, and a <strong>producer communications log</strong> (emails sent, "contacted" state). These are CoC-specific and will need bespoke design rather than a borrowed pattern.
-          </p>
-        </div>
-      </section>
-
-      <!-- ===================== SOURCE INDEX ===================== -->
-      <section class="card" id="sources">
-        <h2>Source index</h2>
-        <p>Primary references by organisation. Jump to a theme above for how each is used.</p>
-        <ul class="contents">
-          <li><a href="https://carbondesignsystem.com/components/data-table/usage/">IBM Carbon</a></li>
-          <li><a href="https://polaris-react.shopify.com/patterns/resource-index-layout">Shopify Polaris</a></li>
-          <li><a href="https://www.sap.com/design-system/fiori-design-web/">SAP Fiori</a></li>
-          <li><a href="https://www.lightningdesignsystem.com/">Salesforce Lightning</a></li>
-          <li><a href="https://react-spectrum.adobe.com/react-spectrum/TableView.html">Adobe Spectrum</a></li>
-          <li><a href="https://procomponents.ant.design/en-US/components/table">Ant Design Pro</a></li>
-          <li><a href="https://atlassian.design/components/dynamic-table">Atlassian</a></li>
-          <li><a href="https://garden.zendesk.com/components/table/">Zendesk Garden</a></li>
-          <li><a href="https://fluent2.microsoft.design/">Microsoft Fluent 2</a></li>
-          <li><a href="https://linear.app/docs/select-issues">Linear</a></li>
-          <li><a href="https://docs-previous.pega.com/case-management/87/processes-case-life-cycle">Pega</a></li>
-          <li><a href="https://docs.appian.com/suite/help/25.3/case-management-studio-overview.html">Appian</a></li>
-          <li><a href="https://www.clio.com/features/case-management/">Clio</a></li>
-          <li><a href="https://retool.com/use-case/admin-panel-template">Retool</a></li>
-          <li><a href="https://www.nngroup.com/articles/data-tables/">Nielsen Norman Group</a></li>
-          <li><a href="https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables">Pencil &amp; Paper</a></li>
-          <li><a href="https://www.smashingmagazine.com/2019/02/complex-web-tables/">Smashing Magazine</a></li>
-        </ul>
-        <p style="margin-top:14px;"><strong>Key UX-research articles:</strong>
-          NN/g <a href="https://www.nngroup.com/articles/data-tables/">Data tables: four user tasks</a>,
-          <a href="https://www.nngroup.com/articles/empty-state-interface-design/">empty states</a>,
-          <a href="https://www.nngroup.com/articles/status-tracker-progress-update/">status trackers</a>,
-          <a href="https://www.nngroup.com/articles/indicators-validations-notifications/">indicators vs notifications</a>,
-          <a href="https://www.nngroup.com/articles/enterprise-usability/">enterprise usability</a>.
-          Pencil &amp; Paper <a href="https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables">data tables</a>,
-          <a href="https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-filtering">filtering</a>,
-          <a href="https://www.pencilandpaper.io/articles/ux-pattern-analysis-data-dashboards">dashboards</a>.
-        </p>
-      </section>
-
-      <!-- ===================== CAVEATS ===================== -->
-      <section class="card">
-        <h2>Verification caveats</h2>
-        <p class="note" style="border:0;padding:0;">
-          Every link was re-checked on 2026-06-02 and resolves in a browser. Two &mdash; the <strong>SAP</strong> design system (<code>sap.com</code>) and the <strong>Salesforce Path</strong> developer doc &mdash; return HTTP 403 to automated tools but load normally for people. We removed SAP's fragile version-pinned deep link and now point the case-page example at Salesforce Split View instead. The wireframe thumbnails are our own simplified sketches, not screenshots of the products.
-          <strong>Adobe Spectrum</strong>, <strong>Google Material</strong> and parts of <strong>Ant Design Pro</strong> are client-rendered apps, so some detail came from search snippets corroborated by the fetched React Spectrum / React Aria docs.
-          <strong>ServiceNow</strong> SLA and Timeline specifics come from a practitioner site plus ServiceNow Community, not first-party docs.
-          <strong>Google Material</strong> data tables exist only in the deprecated M2 spec; <strong>Atlassian</strong> Page Layout is deprecated.
-          The <strong>NN/g "Bulk Actions"</strong> guideline summary is from a video page. Everything else was confirmed by direct fetch.
-        </p>
-      </section>
-
-      <footer>
-        <p>
-          Working artifact for the Regulator Responsibility Prototype &mdash; compiled 2026-06-02. Research by four parallel agents across enterprise design systems, case-management products and UX libraries; quality assessed by front-end-engineer and product-manager design agents, content reviewed by content-designer. Descriptions paraphrase each source; follow the links for canonical guidance. See <a href="/artifacts">all artifacts</a>.
-        </p>
-      </footer>
     </main>
   </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41">
+            <path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"/>
+          </svg>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
