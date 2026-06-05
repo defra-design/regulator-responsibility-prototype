@@ -35,23 +35,27 @@ $internal-defra-brand: #00a33b;
   background-color: govuk-colour("white");
   border-bottom: 10px solid $internal-defra-brand;
 
-  // All header links — including the service navigation — are default black
-  // with no underline, gaining an underline on hover only.
+  // Header links — including the service navigation — use the GOV.UK link
+  // colour with no underline by default, taking the GDS thick underline on
+  // hover. Colours and hover/focus behaviour only — the Defra typography is
+  // left untouched (no govuk-link-common, which would set the GDS font).
   a,
   .govuk-service-navigation__link {
-    color: govuk-colour("black");
+    color: $govuk-link-colour;
     text-decoration: none;
+    @include govuk-link-hover-decoration;
 
     &:link,
-    &:visited,
-    &:active,
-    &:hover,
-    &:focus {
-      color: govuk-colour("black");
+    &:visited {
+      color: $govuk-link-colour;
     }
 
     &:hover {
-      text-decoration: underline;
+      text-decoration-line: underline;
+    }
+
+    &:focus {
+      @include govuk-focused-text;
     }
   }
 
