@@ -1,5 +1,10 @@
 {% extends "layouts/" + version + ".njk" %}
 
+{# Defra-brand the whole width container so the phase banner and language
+   toggle — which render in the layout, outside the content block — pick up the
+   internal-defra Arial override too. Scoped to this page only. #}
+{% set containerClasses = "internal-defra" %}
+
 {% block pageTitle %}
   pEPR: Regulators' Service – pEPR – GOV.UK
 {% endblock %}
