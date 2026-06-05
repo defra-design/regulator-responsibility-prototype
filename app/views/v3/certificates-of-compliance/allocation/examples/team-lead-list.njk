@@ -1,0 +1,58 @@
+{# ============================================================
+   Component preview — team-lead submissions tabs, in isolation.
+   Renders ONLY the tabbed submissions panel (submissions-tabs--allocation.njk)
+   with the multi-select Assign / Unassign actions, in team-lead context.
+   No page chrome, no heading, no allocation panel, no search or sub-nav —
+   just the tabs, so the Unassign action can be shown. Embedded by the docs
+   patterns library.
+
+   Data is built by the shared renderTeamLeadCerts renderer (the same one the
+   live team-lead list uses), so every tab carries real data.
+
+   Rendered by: GET /v3/certificates-of-compliance/allocation/examples/team-lead-list
+   ============================================================ #}
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+
+{% block pageTitle %}Unassign – component example – GOV.UK{% endblock %}
+
+{# Apply the v3 body class so v3-scoped SCSS (e.g. .v3-compact-table,
+   .v3-multi-select) renders exactly as it does on the live page. #}
+{% set bodyClasses = "v3" %}
+
+{# Strip all page chrome — the embed should show only the tabs. #}
+{% block skipLink %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block beforeContent %}{% endblock %}
+
+{% block content %}
+  <style>
+    /* Sit the component near the top of the framed preview. */
+    .govuk-main-wrapper { padding-top: 15px; padding-bottom: 15px; }
+  </style>
+
+  {% set journeyBase = "/" + version + "/certificates-of-compliance/allocation/team-lead" %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {# Submissions tabs — multi-select assigns to caseworker, or unassigns.
+         Mirrors the live team-lead-list-body tabs form. #}
+      {% set detailBasePath = journeyBase + "/certificate-details" %}
+      <form method="post" action="{{ journeyBase }}/assign-to-caseworker" novalidate>
+        <input type="hidden" name="producer-type" value="{{ producerType }}">
+        {% set multiSelect = true %}
+        {% set actionButtonText = "Assign to caseworker" %}
+        {% set actionButtonSecondary = true %}
+        {% set secondaryButtonText = "Unassign cases" %}
+        {% set secondaryButtonFormAction = journeyBase + "/unassign" %}
+        {% set tertiaryButtonText = "Assign to me" %}
+        {% set tertiaryButtonFormAction = journeyBase + "/assign-to-me" %}
+        {% set selectableWhen = 'all' %}
+        {% set showSelectAll = true %}
+        {% set mineActionable = true %}
+        {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

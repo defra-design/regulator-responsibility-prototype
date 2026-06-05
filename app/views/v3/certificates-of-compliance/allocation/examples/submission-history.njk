@@ -9,6 +9,10 @@
 
 {% block pageTitle %}Submission history – component example – GOV.UK{% endblock %}
 
+{# Apply the v3 body class so any v3-scoped SCSS renders exactly as it
+   does on the live page. #}
+{% set bodyClasses = "v3" %}
+
 {# Strip all page chrome — the embed should show only the component. #}
 {% block skipLink %}{% endblock %}
 {% block header %}{% endblock %}

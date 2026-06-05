@@ -1,0 +1,40 @@
+{# ============================================================
+   Component preview — team-lead workload overview, in isolation.
+   Renders ONLY the "split by submission status" allocation panel
+   (allocation-panel-block--by-status.njk): the Submission progress
+   counts, the Allocation table (assigned / unassigned by status with
+   per-row Bulk assign links), and the "View current allocation by
+   caseworker" breakdown. No page chrome. Embedded by the docs patterns
+   library.
+
+   Rendered by: GET /v3/certificates-of-compliance/allocation/examples/team-lead-overview
+   ============================================================ #}
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+
+{% block pageTitle %}Workload overview – component example – GOV.UK{% endblock %}
+
+{# Apply the v3 body class so v3-scoped SCSS (e.g. the .v3-allocation-panel
+   grey container) renders exactly as it does on the live page. #}
+{% set bodyClasses = "v3" %}
+
+{# Strip all page chrome — the embed should show only the component. #}
+{% block skipLink %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block beforeContent %}{% endblock %}
+
+{% block content %}
+  <style>
+    /* Sit the component near the top of the framed preview. */
+    .govuk-main-wrapper { padding-top: 15px; padding-bottom: 15px; }
+  </style>
+
+  {# The per-row Bulk assign action column is team-lead only. #}
+  {% set showDistributeButton = true %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% include "v3/certificates-of-compliance/allocation/includes/allocation-panel-block--by-status.njk" %}
+    </div>
+  </div>
+{% endblock %}

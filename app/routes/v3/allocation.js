@@ -1539,6 +1539,52 @@ function registerM3AllocationRoutes (router) {
   })
 
   // ------------------------------------------
+  // GET /allocation/examples/team-lead-overview
+  // Component preview — renders ONLY the team-lead workload overview panel
+  // (the "split by submission status" allocation-panel-block--by-status),
+  // with no page chrome. Embedded by the docs patterns library.
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/examples/team-lead-overview', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    seedAllocationsIfEmpty(req)
+    var currentUser = req.session.data['currentUser'] || {}
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
+
+    // Default to the direct-producer view, matching the live team-lead page.
+    var typeFilteredCerts = allCerts.filter(function (c) { return c.type === 'direct-producer' })
+    var data = buildListPageData(typeFilteredCerts, currentUser.id)
+
+    // Caseworker allocation breakdown for the "View current allocation by
+    // caseworker" details — same logic as the live team-lead route.
+    var caseworkerAllocations = getWorkloadBreakdown(typeFilteredCerts, allocations, getTeamMembers())
+      .sort(function (a, b) { return b.totalAllocated - a.totalAllocated })
+    var caseworkerAllocatedTotal = caseworkerAllocations.reduce(function (sum, cw) {
+      return sum + cw.totalAllocated
+    }, 0)
+
+    res.render(version + '/certificates-of-compliance/allocation/examples/team-lead-overview', {
+      allocationStats: data.allocationStats,
+      caseworkerAllocations: caseworkerAllocations,
+      caseworkerAllocatedTotal: caseworkerAllocatedTotal,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // GET /allocation/examples/team-lead-list
+  // Component preview — renders ONLY the team-lead tabbed submissions panel
+  // (submissions-tabs--allocation.njk) with the multi-select Assign / Unassign
+  // actions, no page chrome. Reuses the live team-lead data renderer so every
+  // tab carries real data. Embedded by the docs patterns library to show the
+  // Unassign action.
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/examples/team-lead-list', function (req, res) {
+    renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/examples/team-lead-list')
+  })
+
+  // ------------------------------------------
   // GET /allocation/examples/assignment?part=bulk-assign|self-assign|unassign
   // Component preview — renders ONE focused allocation assignment panel
   // (the real multi-select table component) with no page chrome. Each
