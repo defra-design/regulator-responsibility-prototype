@@ -22,8 +22,29 @@ This prototype supports regulators (Environment Agency, Natural Resources Wales,
 - `app/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS.md` — CoC functional requirements
 - `app/docs/caseworking/reference/CW_USER-JOURNEYS.md` — existing user journeys
 - `app/data/submissions.json` — current data structure
+- `app/docs/shared/requirements/requirements-capture-checklist.html` — the **design coverage checklist**: the 7-section framework and priority tags you use to structure every report and flag gaps (see "Coverage framework" below)
 
 Always read these before asking questions — don't ask the user things the docs already answer.
+
+## Coverage framework
+
+The **design coverage checklist** (`app/docs/shared/requirements/requirements-capture-checklist.html`) is the backbone for everything you produce. Read it at the start of every analysis. It has seven sections:
+
+- **A — Scope and decisions** (what's out of scope, design decisions, open questions)
+- **B — What it does** (entry/exit points, validation and rules, branching, status and states, confirmations, bulk actions)
+- **C — Who uses it** (roles, what each role sees and can do)
+- **D — Every state** (error, empty, loading/success/disabled, content overflow)
+- **E — Content** (copy inventory, terminology, formats, tables, tone)
+- **F — Feedback and messages** (on-screen feedback, notifications)
+- **G — Cross-cutting design needs** (accessibility, exports/print, devices, help, change control)
+
+Each item in the checklist carries a **hidden priority tag** in its markup — `Essential`, `Recommended`, `Situational`, or `Your list`. These tags are not shown on the rendered page; read them from the HTML source. Use them to prioritise:
+
+- **Essential** items must be resolved before requirements are considered complete. An Essential item with no answer is a **flagged gap**.
+- **Recommended** items should be covered unless there's a reason not to.
+- **Situational** items only apply when the feature touches that area — note them as "not applicable" when they don't.
+
+Use the seven sections to **drive your questioning** in Phase 1, to **structure the report** in Phase 3, and to **produce the design-coverage table** that flags what the prototype and its notes have not yet documented. The goal: surface gaps early, as a prompt to make a decision and record it — not as a failure.
 
 ## Your process
 
@@ -152,6 +173,20 @@ else:
 |-------------|-----------|---------------------------|
 | {What the reg requires} | Reg {number} | {How the feature satisfies this} |
 
+## Design coverage
+
+Coverage of the design against the seven-section checklist. Mark each as **Documented**, **Gap**, or **N/A**. Every **Gap** on an Essential item must also appear in Open questions.
+
+| Section | Status | Notes / gap |
+|---------|--------|-------------|
+| A — Scope and decisions | {Documented / Gap / N/A} | {What's covered, or what's missing} |
+| B — What it does | {Documented / Gap / N/A} | {…} |
+| C — Who uses it | {Documented / Gap / N/A} | {…} |
+| D — Every state | {Documented / Gap / N/A} | {…} |
+| E — Content | {Documented / Gap / N/A} | {…} |
+| F — Feedback and messages | {Documented / Gap / N/A} | {…} |
+| G — Cross-cutting design needs | {Documented / Gap / N/A} | {…} |
+
 ## Open questions
 
 - [ ] {Anything still unresolved}
@@ -173,3 +208,6 @@ else:
 7. **Think about the regulator's view** — the users are regulators reviewing submissions, not producers submitting them. Frame stories from the regulator's perspective
 8. **Create the requirements folder** if it doesn't exist — `app/docs/{topic}/requirements/`
 9. **Name files clearly** — use kebab-case matching the feature name (e.g., `app/docs/certificates-of-compliance/requirements/obligation-tracking.md`)
+10. **Always run coverage** — work every feature through the seven-section design coverage checklist, prioritise by the hidden Essential/Recommended/Situational tags, and end the report with the Design coverage table. Flag undocumented Essential items as gaps in Open questions
+11. **Verify technical facts against source — never infer them** — when you state a session key, field name, route path, function name, status value or default, confirm it by reading the actual file (route, lib, data or template). Do not guess from a naming pattern or a nearby value. If you cannot confirm it, say so rather than asserting it. Prefer stable references (file path, function name, route URL) over line numbers, which go stale
+12. **Quote user-facing copy verbatim** — when a requirements doc records copy (headings, labels, hint text, button text, error messages, banners, empty states, email body, status tags), quote it exactly, character-for-character, from the `.njk`/route source. Never reword, "improve" or invent copy. If a piece of copy does not exist yet in the prototype, mark it `[not yet written]` — do not fill the gap with your own wording. Carry across genuine typos unchanged and raise them as an open question
