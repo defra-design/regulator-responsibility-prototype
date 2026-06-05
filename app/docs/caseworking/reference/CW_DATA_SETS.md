@@ -2,8 +2,6 @@
 
 > What data do regulators need to see, grouped by how it's used? Organisation-level data helps caseworkers check individual organisations for compliance. Scheme-level data helps team leads and officers report on patterns and decide where to focus effort.
 
----
-
 ## Organisation level — caseworker compliance checks
 
 What a caseworker sees when they open a single organisation to review and action tasks.
@@ -41,8 +39,6 @@ What happened in the past — submissions, decisions, and the full chronological
 | **Audit visit records** | Scheduled and completed site visits, visit attendees, inspection findings, follow-up actions, uploaded audit reports per producer |
 | **Audit trail** | Chronological record of all events combined — submissions, case activity, status changes, decisions, approvals. Single unified feed for compliance review |
 
----
-
 ## Scheme level — reporting, compliance oversight, and strategic decisions
 
 Data that team leads, compliance officers, and leadership use to identify patterns, assess compliance across organisations, and prioritise where to focus effort.
@@ -63,8 +59,6 @@ Data that team leads, compliance officers, and leadership use to identify patter
 | **Enforcement sanctions** | Sanction types (fixed monetary penalty, variable monetary penalty, enforcement undertaking, stop notice), penalty amounts levied vs collected |
 | **Public register** | Published register of registered producers and compliance schemes. What triggers inclusion or removal, disclosed information, register update schedule, reporting outputs from register data |
 | **Trends and longitudinal views** | Compliance rates by deadline over time. Seasonal patterns in submissions and breaches. Sector-level trends. Multi-year longitudinal views — not limited to recent snapshots |
-
----
 
 ## Coverage in the prototype
 

@@ -2,8 +2,6 @@
 
 This document serves as a live tracker for the mapping of user roles to permissions within RPD. The aim is for this document to be kept up to date in line with business requirements as features and roles are delivered.
 
----
-
 ## Role types
 
 | Role | Type | Description |
@@ -14,8 +12,6 @@ This document serves as a live tracker for the mapping of user roles to permissi
 | Basic user | Service role | Can upload data but cannot submit |
 | Regulator admin user | Regulator | Can approve/reject data and manage regulator users |
 | Regulator basic user | Regulator | Can approve/reject data |
-
----
 
 ## Permissions matrix
 

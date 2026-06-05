@@ -2,8 +2,6 @@
 
 This document maps all data fields from `app/data/submissions.json` to their usage across the v1 application pages, including the UI labels displayed to users.
 
----
-
 ## 1. Manage registration
 
 ### 1.1 Manage registration list (`manage-registration.njk`)
@@ -19,8 +17,6 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `2025` | "Relevant year" column |
 | `Pending` | "Submission status" column |
 | `Accepted` | "Resubmission status" column |
-
----
 
 ### 1.2 Organisation registration details (`org-registration-details.njk`)
 
@@ -48,8 +44,6 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `103109` | "Application fees" / "Subtotal" / "Total outstanding" |
 | `0` | Number of late fees / "Late fees" total |
 
----
-
 ## 2. Manage organisation details
 
 ### 2.1 Organisation submissions list (`manage-organisation-submissions.njk`)
@@ -63,8 +57,6 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `14:32:00` | "Submission date and time" column |
 | `January to June 2025` | "Submission period" column |
 | `Pending` | "Status" column |
-
----
 
 ### 2.2 Organisation details page (`manage-organisation-details.njk`)
 
@@ -87,8 +79,6 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `brand-details.csv` | "Brand details" (Download) |
 | `partner-details.csv` | "Partner details" (Download) |
 
----
-
 ## 3. Packaging data
 
 ### 3.1 Packaging data submissions list (`packaging-data-submissions.njk`)
@@ -102,8 +92,6 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `14:32:00` | "Submission date and time" column |
 | `January to June 2025` | "Submission period" column |
 | `Pending` | "Status" column |
-
----
 
 ### 3.2 Packaging data details (`packaging-data-details.njk`)
 
@@ -122,8 +110,6 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `contact@acmerecycling.com` | "Email" |
 | `packaging-data.csv` | "Packaging data" (Download) |
 
----
-
 ## 4. Approved person applications
 
 ### 4.1 Approved person submissions list (`approved-person-submissions.njk`)
@@ -135,8 +121,6 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `Acme Recycling Ltd` | "Organisation" column |
 | `15 Nov 2025` | "Application date" column |
 | `Approved person` | "Type" column |
-
----
 
 ### 4.2 Approved person details (`approved-person-details.njk`)
 
@@ -155,8 +139,6 @@ This document maps all data fields from `app/data/submissions.json` to their usa
 | `0300 023 456` | "Telephone" |
 | `graham.king@acmerecycling.com` | "Email" |
 | `Accepted` or `Rejected` | "Status" |
-
----
 
 ## 5. Data structure reference
 
@@ -249,8 +231,6 @@ Used specifically for organisation details submissions (same as main submission 
 }
 ```
 
----
-
 ## 6. Additional notes
 
 ### 6.1 Computed/formatted fields
@@ -274,8 +254,6 @@ Common fallback patterns when data is missing:
 - **Primary source**: `app/data/submissions.json`
 - **Data loader**: `app/data/data-loader.js` flattens compliance scheme nested submissions
 - **Session data**: Temporary status overrides (e.g., "just accepted/rejected") stored in session
-
----
 
 ## 7. Summary statistics
 

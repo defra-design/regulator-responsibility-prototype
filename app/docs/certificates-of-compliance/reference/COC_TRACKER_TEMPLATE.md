@@ -6,8 +6,6 @@ This document captures the structure of the regulator's existing allocation trac
 
 > **The supplied snapshot is anonymised.** Company Name and Allocated Officer are empty on all rows; obligations, statuses, dates and comments are populated. Use this as structural reference only.
 
----
-
 ## Workbook overview
 
 The workbook has **5 tabs**. The **Tracker** tab holds the working list (351 rows in snapshot). The other four tabs are outcome buckets — categorised lists of producers for bulk actions.
@@ -19,8 +17,6 @@ The workbook has **5 tabs**. The **Tracker** tab holds the working list (351 row
 | **Received Late** | Acceptable but 2–3 days late | 5 | 0 |
 | **Incorrect sign off** | Missing correct AP/DP sign-off, no corrected version | 4 | 0 |
 | **Non-compliant** | No response from producer | 4 | 0 |
-
----
 
 ## Tracker tab — column structure
 
@@ -63,8 +59,6 @@ Five blocks (v1 through v5), each with 9 columns:
 | 68 | Registration status 12/12/25 | Point-in-time snapshot: `Granted` / `Pending` / `Queried` / `Accepted` / `Refused` |
 | 69 | Further Comments | Free-text overflow |
 
----
-
 ## Data quality observations
 
 | Field | Issue |
@@ -74,8 +68,6 @@ Five blocks (v1 through v5), each with 9 columns:
 | Registration status | One row contains a note instead of status — column overloaded. |
 | Cell colour (PRN Met) | Reliably double-encoded (322 green / 12 red / others grey). Colour is reliable fallback. |
 | Cell colour (Acceptable?) | Almost unused (1 green, 15 grey, 317 blank). Convention not applied in practice. |
-
----
 
 ## Rejection reason breakdown
 
@@ -100,8 +92,6 @@ Five blocks (v1 through v5), each with 9 columns:
 - No rejections were recorded on resubmission. All second submissions were accepted.
 
 **Implication:** A reject/cancel flow that captures *why* — dominated by sign-off variants with obligations secondary — would match real practice. The v3 prototype currently treats reject as undifferentiated.
-
----
 
 ## How to approach this for further analysis
 
@@ -132,8 +122,6 @@ Strong candidates:
 - **Chaser ladder** on certificate detail page (3 dates + status)
 - **Resubmission flow** distinct from initial accept/cancel
 - **Outcome tags** on certificate list (for bulk-email notifications feature)
-
----
 
 ## Limitations
 

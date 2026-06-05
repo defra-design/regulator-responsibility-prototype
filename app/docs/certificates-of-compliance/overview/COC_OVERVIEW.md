@@ -2,8 +2,6 @@
 
 Guidance and regulations for certificates of compliance (CoC) and statements of compliance under the Extended Producer Responsibility for packaging (pEPR).
 
----
-
 ## What is a certificate of compliance?
 
 A certificate of compliance is a statutory document required under **[Regulation 41](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41)** of [The Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/contents) (SI 2024/1332).
@@ -11,8 +9,6 @@ A certificate of compliance is a statutory document required under **[Regulation
 It is formal evidence submitted to the appropriate environmental agency confirming whether or not a producer has met their **recycling obligations** for a given compliance year. The producer self-certifies and the regulator then assesses and determines the certificate.
 
 A **statement of compliance** ([Regulation 56](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56)) is the equivalent document submitted by compliance scheme operators on behalf of their members.
-
----
 
 ## Who needs one?
 
@@ -41,8 +37,6 @@ However, individual members must provide correct information and accurate data t
 | Covers | Individual producer's PRN/PERN obligations | Aggregate obligations across all scheme members |
 | Signed by | Approved person of the producer | Approved person of the scheme operator |
 | Submitted to | Appropriate agency | Appropriate agency |
-
----
 
 ## What does it certify?
 
@@ -75,8 +69,6 @@ Glass is further subdivided into remelt and aggregate categories.
 - Signed by an approved person of the producer
 - Producer's name, approved person's name, and certificate date
 
----
-
 ## Timeline and deadlines
 
 Recycling obligations for a given compliance year are based on packaging data from the **preceding** year. The CoC then certifies those obligations in the **following** year. This creates a three-year cycle, similar to corporation tax ([Regulation 41(2)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41)).
@@ -102,8 +94,6 @@ Recycling obligations for a given compliance year are based on packaging data fr
 | Dec 2026 | PRNs/PERNs for waste received in December can count toward 2026 or 2027 ([Regulation 40(4)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/40)) |
 | **31 Jan 2027** | **Certificate of compliance deadline** for 2026 obligations |
 | Post-31 Jan 2027 | Certificate enters regulator task queue for review |
-
----
 
 ## Regulator review process
 
@@ -148,8 +138,6 @@ The Environment Agency describes an "intelligence-led and risk-based approach" f
 
 Regulators also **monitor throughout the year**, proactively contacting producers who appear at risk of non-compliance before the 31 January deadline.
 
----
-
 ## What data does the regulator need?
 
 Mapped to the data groups defined in [DATA_SETS.md](/docs/caseworking/reference/CW_DATA_SETS):
@@ -167,8 +155,6 @@ Mapped to the data groups defined in [DATA_SETS.md](/docs/caseworking/reference/
 
 | **PRN/PERN obligation progress (aggregate)** | Team-level view of how many certificates have been reviewed, how many are outstanding |
 
----
-
 ## Consequences of not complying
 
 ### Criminal offences ([Regulation 115](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/115))
@@ -184,8 +170,6 @@ Failing to submit a certificate of compliance or failing to meet recycling oblig
 | Variable monetary penalty | Up to £50,000 |
 | Compliance notice | Requiring remediation actions |
 | Enforcement undertaking | Alternative to prosecution |
-
----
 
 ## Sources
 

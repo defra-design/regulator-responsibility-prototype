@@ -12,8 +12,6 @@ The users of this prototype are information management staff, data analysts, and
 
 **Default bias: prefer MoJ components over GDS equivalents for this project** where the MoJ component better matches internal tool patterns.
 
----
-
 ## Overlapping components
 
 When MoJ and GDS both offer a component for the same purpose, consider both options:
@@ -27,8 +25,6 @@ When MoJ and GDS both offer a component for the same purpose, consider both opti
 | Search | Custom input+button | `mojSearch` | Always — cleaner markup, consistent pattern |
 | Primary nav | Custom header links | `mojPrimaryNavigation` | For service-level navigation bars |
 | Banner/alerts | `govukNotificationBanner` | `mojBanner` / `mojAlert` | When you need dismissible or auto-closing banners |
-
----
 
 ## Available components
 
@@ -70,8 +66,6 @@ Components live in `node_modules/@ministryofjustice/frontend/moj/components/`:
 | ticket-panel | `moj-ticket-panel` | Ticket/card panel | No |
 | timeline | `moj-timeline` | Chronological timeline of events | No |
 
----
-
 ## When to look for MoJ components
 
 | Pattern you're building | Check this MoJ component |
@@ -94,8 +88,6 @@ Components live in `node_modules/@ministryofjustice/frontend/moj/components/`:
 | Button with dropdown options | `mojButtonMenu` |
 | Notification count indicators | `mojNotificationBadge` |
 
----
-
 ## How to research a component
 
 To check a specific component's API and usage:
@@ -104,8 +96,6 @@ To check a specific component's API and usage:
 2. Read `node_modules/@ministryofjustice/frontend/moj/components/{component-name}/template.njk` to see HTML output
 3. Read `node_modules/@ministryofjustice/frontend/moj/components/{component-name}/macro.njk` for macro call syntax
 4. Check for `.mjs` or `.js` files — these need importing for interactive behaviour
-
----
 
 ## Setup requirements
 

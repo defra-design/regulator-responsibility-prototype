@@ -8,8 +8,6 @@ This prototype uses `@dwp/dwp-frontend` v3.4.0 alongside GOV.UK Frontend v5.13.0
 
 The project is pinned to **DWP Frontend 3.4.0**, not the latest 4.x release. DWP 4.x assumes the GOV.UK Frontend "rebrand" colour API (`govuk-colour($variant: "tint-95")`) which is not yet available in the GOV.UK Frontend v5.13.0 this prototype uses. Upgrade DWP to 4.x only after upgrading `govuk-frontend` and enabling `plugins.govuk-frontend.rebrand = true` in `app/config.json`.
 
----
-
 ## How DWP fits alongside GOV.UK and MoJ
 
 DWP's own guidance: *"DWP services should always start with standard patterns and components from the GOV.UK Design System and the DWP Design System."* It extends rather than replaces GOV.UK.
@@ -23,8 +21,6 @@ When picking a component, the order is:
 If both MoJ and DWP offer a component for the same purpose (e.g. timelines, side navigation), choose the one closest to the existing patterns in this prototype. MoJ has been the default for this project so far — only reach for DWP when MoJ doesn't fit or when DWP's variant matches a researched pattern the team wants to mirror.
 
 DWP also publishes patterns and guidance that aren't shipped as code — see [patterns and research](#patterns-and-research-not-shipped-as-code) below.
-
----
 
 ## Available components
 
@@ -55,8 +51,6 @@ Specific to DWP's UC agent/claimant interfaces. Useful as **reference patterns**
 | `ucAgentHeader` *(3.x only)* | `uc-agent-header` | Header for the agent-facing UC interface |
 | `ucClaimantHeader` *(3.x only)* | `uc-claimant-header` | Header for the claimant-facing UC interface |
 
----
-
 ## When to look for DWP components
 
 | Pattern you're building | Check this DWP component (compare with MoJ first) |
@@ -70,8 +64,6 @@ Specific to DWP's UC agent/claimant interfaces. Useful as **reference patterns**
 | Card summarising a section of a record | `ucSectionCard` / `ucSectionCards` |
 | Card grouping actions on an entity | `ucActionCard` / `ucActionCards` |
 | English / Welsh toggle | `dwpLanguageToggle` (plus the *Toggle to Welsh* pattern) |
-
----
 
 ## Patterns and research (not shipped as code)
 
@@ -115,8 +107,6 @@ The DWP site publishes patterns and research write-ups that don't ship as compon
 | Filters | `/research/filters` |
 | Internal systems | `/research/internal-systems` |
 
----
-
 ## How to research a component
 
 To check a specific component's API and usage:
@@ -125,8 +115,6 @@ To check a specific component's API and usage:
 2. Read `node_modules/@dwp/dwp-frontend/components/{component-name}/template.njk` for the rendered HTML
 3. Read `node_modules/@dwp/dwp-frontend/components/{component-name}/macro.njk` for the macro signature
 4. Cross-check at <https://design-system.dwp.gov.uk/components/{component-name}> for guidance, accessibility notes, and example HTML
-
----
 
 ## Setup notes
 

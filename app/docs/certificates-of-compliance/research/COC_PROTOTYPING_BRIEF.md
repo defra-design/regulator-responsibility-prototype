@@ -4,8 +4,6 @@ What we're going to build and test in the prototype. This document translates re
 
 Related documents: [Research findings](/docs/certificates-of-compliance/research/COC_RESEARCH_FINDINGS), [Requirements](/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS), [Process map](/docs/certificates-of-compliance/reference/COC_PROCESS_MAP), [Regulatory reference](/docs/certificates-of-compliance/overview/COC_OVERVIEW).
 
----
-
 ## Contents
 
 - [Design principles](#design-principles)
@@ -14,8 +12,6 @@ Related documents: [Research findings](/docs/certificates-of-compliance/research
 - [Scope decisions for prototyping](#scope-decisions-for-prototyping)
 - [Prototype themes](#prototype-themes)
 - [Questions to test in research](#questions-to-test-in-research)
-
----
 
 ## Design principles
 
@@ -37,8 +33,6 @@ Derived from the [research findings](/docs/certificates-of-compliance/research/C
 
 8. **Audit trail by default** — Every decision, query, and status change must be recorded with who, when, and why. Enforcement depends on defensible records.
 
----
-
 ## Pain points to design around
 
 Problems in the current live service (RPD) that directly affect CoC review. Each pain point has a corresponding design response the prototype should demonstrate. From the process map's [pain points analysis](/docs/certificates-of-compliance/reference/COC_PROCESS_MAP#known-pain-points-in-the-current-service).
@@ -52,8 +46,6 @@ Problems in the current live service (RPD) that directly affect CoC review. Each
 | Payment status in separate system | Can't check financial compliance alongside obligation compliance | Include payment status on the review page |
 | Working from stale data snapshots | Decisions based on outdated information | Present data as live, not extracted |
 
----
-
 ## Automation opportunities
 
 Ranked by confidence and risk, from the [research findings](/docs/certificates-of-compliance/research/COC_RESEARCH_FINDINGS).
@@ -65,8 +57,6 @@ Ranked by confidence and risk, from the [research findings](/docs/certificates-o
 | Certificate/statement deadline prompt in UI | High | Low | Include deadline countdown or banner in portfolio view |
 | Automated email reminders for obligation progress | Medium | Medium | Out of scope for prototype — but surface obligation progress data that would inform manual chasing |
 | Predictive dashboard based on historical PRN patterns | Low | High | Out of scope for prototype — future-state |
-
----
 
 ## Scope decisions for prototyping
 
@@ -94,8 +84,6 @@ Ranked by confidence and risk, from the [research findings](/docs/certificates-o
 | Email notifications | RPD has no notification infrastructure. Prototype the trigger points but not the notification itself |
 | Year rollover and archived views | Important but secondary to core review workflow. Add if time allows |
 | Scheme per-member drill-down | Open question — don't know if member-level data is available |
-
----
 
 ## Prototype themes
 
@@ -164,8 +152,6 @@ Identifying and acting on organisations that miss the 31 January deadline.
 - How quickly after 31 January do regulators start chasing non-submitters?
 - Is there a standard chasing cadence or is it ad hoc?
 - At what point does non-submission become an enforcement case?
-
----
 
 ## Questions to test in research
 

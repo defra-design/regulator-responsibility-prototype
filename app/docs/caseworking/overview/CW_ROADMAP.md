@@ -2,8 +2,6 @@
 
 > **This is a document exploring how we could deliver caseworking capabilities - it is not an approved roadmap. NOT FOR OFFICIAL USE**
 
----
-
 ## Summary
 
 This roadmap is based on [pain points reported by regulator teams](/docs/caseworking/reference/CW_REGULATOR_TEAMS) and the [grey IT feature gaps](/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS) they have built to work around them.
@@ -31,8 +29,6 @@ The roadmap delivers known value for transactional teams first ([Enrolments](/do
 | M6 | Full lifecycle visibility, cross-team collaboration, stakeholder reporting | All teams | All remaining grey IT | All teams work from stale snapshots and duplicated spreadsheets; IT cross-team support working with data that is never up to date; risk that key tools are maintained by a few people |
 
 **Foundation running alongside all milestones:** [F8](/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#8-live-data-and-single-source-of-truth) (live data and single source of truth). Every milestone reduces reliance on exported snapshots and spreadsheet copies. By M6, all teams work from live data.
-
----
 
 ## What each milestone delivers
 
@@ -68,8 +64,6 @@ Three teams are covered in sequence — not delivered all at once. Research duri
 
 All teams work in one tool. A registration approved in M0 flows through data checking, compliance monitoring, audit, and enforcement — all visible in one place. Stakeholder reports are generated from live data ([F8](/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#8-live-data-and-single-source-of-truth)), not manually compiled. The spreadsheets and grey IT that each milestone progressively replaced are formally retired.
 
----
-
 ## Top risks
 
 1. **No submission data API exists.** Caseworkers currently download CSV files. Building an API requires changes to how producers submit data — a major programme-level decision outside this team's control. Mitigation: M3 starts with CSV parsing while the case for an API is made.
@@ -81,8 +75,6 @@ All teams work in one tool. A registration approved in M0 flows through data che
 4. **Key-person dependency in grey IT.** A small number of people in [IT cross-team support](/docs/caseworking/reference/CW_REGULATOR_TEAMS#it--cross-team-support) maintain the spreadsheets and scripts that multiple teams depend on. If they leave, critical tools break before replacements are ready. Mitigation: prioritise replacing the most fragile grey IT early and document dependencies.
 
 5. **Enforcement teams may not want a tool.** Enforcement officers currently investigate manually and may prefer to keep doing so. Building enforcement case management without validating demand risks a solution looking for a problem. Mitigation: research with [Civil Sanctions](/docs/caseworking/reference/CW_REGULATOR_TEAMS#civil-sanctions) runs from M1 onwards, with a go/no-go decision before M5b build starts.
-
----
 
 ## What is not in this document
 

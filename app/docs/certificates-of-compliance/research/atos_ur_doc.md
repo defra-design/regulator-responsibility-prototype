@@ -30,8 +30,6 @@
 - Some producers are efficient regarding compliance, others require persistent follow-up
 - Producer lead-times to meet deadlines vary significantly — from a few days to several weeks
 
----
-
 ### Obligations: monitoring, contacting and guiding
 
 #### Direct producers
@@ -90,8 +88,6 @@ Compliance scheme managers require reports to:
 - Occasionally might let compliance scheme know — for example, not registered or potentially disqualify
 - Regulators cross-check scheme indirect producer details with registration contact details
 
----
-
 ### Certificates and statements
 
 Two stages: submit (for producers and compliance schemes) and accept/non-acceptance (for regulators).
@@ -117,8 +113,6 @@ Two stages: submit (for producers and compliance schemes) and accept/non-accepta
 
 - Compliance scheme managers also call the statement a "small admin task"
 - Schemes do not submit CoC if they haven't bought PRNs — "so we always accept"
-
----
 
 ### Enforcement
 
@@ -152,8 +146,6 @@ Two stages: submit (for producers and compliance schemes) and accept/non-accepta
 
 It is highly unusual for a scheme to be non-compliant. If a member has issues, the scheme typically notifies the regulator that the member is no longer part of the scheme, ensuring the rest remains compliant. In the only known case of non-compliance, the scheme removed the producer, making them a direct (and non-compliant) producer.
 
----
-
 ## NRW
 
 ### Team composition
@@ -168,8 +160,6 @@ It is highly unusual for a scheme to be non-compliant. If a member has issues, t
 
 - Focused on embedding policy knowledge
 - Conduct training activities including on-site training, mentoring, and new starter support
-
----
 
 ### Obligations: monitoring, contacting and guiding
 
@@ -206,8 +196,6 @@ Run off report earlier on for overall view, then focus in on the individual view
 - Monitoring both material and overall level — e.g., if a producer had large plastic obligation, would influence concern due to availability
 - Typically, most spread purchase across the year and complete CoC towards deadline
 
----
-
 ### Certificates and statements
 
 **Accept:**
@@ -233,8 +221,6 @@ Run off report earlier on for overall view, then focus in on the individual view
 ### Enforcement
 
 As within DAERA — investigation focuses on obligation. Cannot recall any cases against a producer solely for not submitting certificate.
-
----
 
 ## Recommendations
 

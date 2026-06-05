@@ -6,8 +6,6 @@ Research runs alongside delivery, not after it. Each milestone has questions tha
 
 Questions are grouped by milestone. Where a question spans multiple milestones, it appears in the milestone where it should start, with a note about when the answer is needed.
 
----
-
 ## Baselining activities (M0)
 
 These activities are missing from the current roadmap. Without baselines, the team cannot measure whether the tool improves anything. Run these before or during early M0 delivery.
@@ -20,8 +18,6 @@ These activities are missing from the current roadmap. Without baselines, the te
 | B-04 | Count daily task volume per caseworker — how many tasks arrive, how many are actioned, how many roll over | Observation and log review | 5 caseworkers over 5 working days | Baseline for "tasks processed per caseworker per day" metric. Also reveals whether current volume is manageable or overwhelming | Critical |
 | B-05 | Document what spreadsheet capabilities caseworkers rely on — sorting, filtering, custom formulas, personal columns, conditional formatting, cross-sheet lookups | Structured interview with spreadsheet walkthrough | 5 caseworkers (mix of roles and teams, both EA and NIEA) | Shapes what the tool must replicate. Identifies capabilities that are hard to replace in a web interface | High |
 | B-06 | Shadow 2-3 NIEA caseworkers through a full working session. Understand the personal producer ownership model — how they track "their" producers, what their personal spreadsheet looks like, how they decide what to work on next | Observation and contextual interview | 2-3 NIEA caseworkers | Tests whether EA's task queue patterns work for NIEA's workflow. If NIEA caseworkers do not use a queue model, the core M0 design may need a different mode | Critical |
-
----
 
 ## Milestone 0 — Replace the allocation spreadsheet
 
@@ -37,8 +33,6 @@ These activities are missing from the current roadmap. Without baselines, the te
 | M0-08 | What are the key-person dependencies in grey IT maintenance? Which tools would break if specific people left? | Interview | 2-3 IT cross-team support staff, 2 team leads | Urgency and sequencing of replacing specific grey IT. Also identifies risk if the team disrupts workflows before the replacement is ready | High |
 | M0-09 | What do producers experience when a caseworker raises a query? How long is the round-trip? What percentage of queries are caused by confusing guidance rather than genuine non-compliance? | Interview and process mapping | 3-4 caseworkers who raise queries, review of query logs if available | Whether query workflows need to account for guidance failures, not just producer errors. If most queries stem from unclear guidance, the tool should surface guidance alongside the query | Medium |
 | M0-10 | What data sharing agreements are needed for external integrations with HMRC, SEPA, NRW, and NIEA? What is the likely timeline and are there legislative barriers? | Stakeholder interview and desk research | Data governance leads, legal team, 1-2 contacts at partner organisations | M5a and M5b capabilities depend on these agreements. They take months (sometimes years) to negotiate and may require legislation. Starting the scoping now gives lead time | Critical |
-
----
 
 ## Milestone 1 — Automated person checks, submission history, resource planning
 
@@ -59,8 +53,6 @@ These activities are missing from the current roadmap. Without baselines, the te
 | M1-13 | What anomalies do caseworkers look for in downloaded data? How long does it take per submission type? | Observation and timing | Same caseworkers as M1-12 | Shapes M3 anomaly detection rules. The time measurement gives a baseline for M3 improvement | High |
 | M1-14 | What percentage of submissions have data quality issues? | Log analysis and caseworker interview | 3-4 caseworkers, query log review | Validates whether M3 is worth building. If fewer than 5% of submissions have issues, the effort may not justify the investment | High |
 
----
-
 ## Milestone 1-2 — Preparing for scale and investigative streams
 
 | # | Question | Method | Participants | What decision it informs | Priority |
@@ -69,8 +61,6 @@ These activities are missing from the current roadmap. Without baselines, the te
 | M1-2-02 | No API exists for submission data today — caseworkers download CSVs. What is the appetite and timeline for building one? What can the service achieve with CSV parsing in the meantime? | Stakeholder interview | Technical leads, RPD product team | Whether M3 should plan for API access or commit to CSV parsing. Affects architecture | High |
 | M1-2-03 | How does the Compliance Schemes team handle data received through separate templates (outside RPD)? | Ethnographic observation (follows M1-05) | 2-3 Schemes caseworkers | Whether M2 needs to ingest both RPD and template data, or can explicitly defer template-based data | High |
 | M1-2-04 | How does EA's work with the Regulator's Allocation Model (RAM) affect data checking? What cross-checks do caseworkers perform against it? | Observation and interview | 2-3 EA caseworkers who use RAM | Whether M3 anomaly detection needs RAM integration or just needs to flag discrepancies for manual RAM checks | High |
-
----
 
 ## Milestone 2 — Scale to all transactional teams
 
@@ -83,8 +73,6 @@ These activities are missing from the current roadmap. Without baselines, the te
 | M2-05 | How long does a typical data check take per submission type? | Observation and timing | 3-4 caseworkers across teams | Baseline for M3 improvement measurement | High |
 | M2-06 | What analytical data access do EA's risk and compliance teams need beyond dashboards? | Interview and workflow observation | 2-3 Data and Risk Profiling analysts, 1 IT cross-team support | Whether M4 needs structured export or API access alongside dashboards. Dashboard-only access will not replace R scripts and raw data dumps | High |
 
----
-
 ## Milestone 2-3 — Deepening investigative team understanding
 
 | # | Question | Method | Participants | What decision it informs | Priority |
@@ -93,8 +81,6 @@ These activities are missing from the current roadmap. Without baselines, the te
 | M2-3-02 | Test a risk dashboard concept with the Data and Risk Profiling team — is this useful? What is missing? | Prototype testing | 3-4 Data and Risk Profiling staff | Shapes M4 monitoring dashboard design | High |
 | M2-3-03 | Document the audit workflow: desktop audit versus site visit versus unannounced inspection. What are the stages, who is involved, and what data is needed at each stage? | Process mapping workshop | 3-4 auditors, 1 audit team lead | Shapes M5b audit management features | High |
 | M2-3-04 | Map the handoff from "compliance monitoring identifies a problem" to "enforcement team investigates." What triggers escalation? What evidence is passed? Who decides? | Cross-team process mapping | 2 compliance officers, 2 enforcement officers, 1 team lead from each | Shapes M4 escalation workflow and M5b enforcement case management | High |
-
----
 
 ## Milestone 3 — View and validate submission data
 
@@ -106,16 +92,12 @@ These activities are missing from the current roadmap. Without baselines, the te
 | M3-04 | What is the appetite and timeline for building APIs with compliance schemes for better data exchange? | Stakeholder interview | RPD product team, 2-3 compliance scheme operators | Whether obligation tracking can improve through better data exchange, or must work with current CSV-based submissions | Medium |
 | M3-05 | Which investigative team should go first in M5b — Data and Risk Profiling, Audits, or Civil Sanctions? | Synthesis of M0-M3 research findings | Research team synthesis (no new participants) | M5b sequencing. Research during M1-M4 should produce a clear prioritisation recommendation | High |
 
----
-
 ## Milestone 3-4 — Testing investigative patterns
 
 | # | Question | Method | Participants | What decision it informs | Priority |
 |---|----------|--------|-------------|------------------------|----------|
 | M3-4-01 | Test prototype investigative workflows with compliance monitoring officers — can they complete their core tasks? | Usability testing with prototype | 3-4 compliance monitoring officers | Whether the investigative design patterns work before committing to M5 delivery | High |
 | M3-4-02 | What evidence standard is needed for enforcement cases? What documentation quality will hold up in court? | Interview with legal and enforcement leads | 2 enforcement officers, 1 legal adviser | Shapes M5b case management and audit trail requirements. Affects what must be recorded and how | Critical |
-
----
 
 ## Milestone 4 — Proactive monitoring and reporting
 
@@ -127,8 +109,6 @@ These activities are missing from the current roadmap. Without baselines, the te
 | M4-04 | Are team leads using monitoring dashboards to inform resource planning? | Observation and interview | 3 team leads | Whether dashboards are changing behaviour or being ignored | High |
 | M4-05 | Has the organisation timeline view been tested with investigative teams and confirmed useful? | Usability testing | 3-4 investigative team members (compliance, audit, enforcement) | Whether timeline views carry forward to M5 or need redesign for investigative use | High |
 
----
-
 ## Milestone 5a — Detection and outreach (drop-offs and free riders)
 
 | # | Question | Method | Participants | What decision it informs | Priority |
@@ -136,8 +116,6 @@ These activities are missing from the current roadmap. Without baselines, the te
 | M5a-01 | How do the Drop-offs and Free Riders team identify non-registrants today? What data sources do they use? | Observation and interview | 3-4 team members | Shapes detection algorithm design and external data source priorities | Critical |
 | M5a-02 | How many free riders are identified through data matching versus tip-offs? | Log analysis and interview | Team lead, 2-3 caseworkers | Whether automated data matching is the primary identification method or supplementary to intelligence-led work | High |
 | M5a-03 | Which external data sources are essential versus nice-to-have for identifying non-registrants? (Companies House, HMRC turnover, trade records) | Card sorting and prioritisation exercise | 4-5 team members | Which external integrations to build first and which can wait | High |
-
----
 
 ## Milestone 5b — Audits, risk profiling, and enforcement
 
@@ -148,8 +126,6 @@ These activities are missing from the current roadmap. Without baselines, the te
 | M5b-03 | Are enforcement cases assembled faster with complete evidence from the system? | Observation and timing | 3-4 enforcement officers | Whether case management features reduce evidence-gathering time | High |
 | M5b-04 | Is the evidence quality from the system sufficient for legal proceedings? | Review with legal team | 2 enforcement officers, 1 legal adviser | Whether the audit trail and documentation meet the evidentiary standard. If not, enforcement work cannot use the tool | Critical |
 | M5b-05 | Are reporting views being used to inform team priorities and resource allocation? | Observation and interview | 3 team leads across risk, audit, and enforcement | Whether reporting features are changing decisions or being ignored | Medium |
-
----
 
 ## Research with investigative teams — continuous stream
 
@@ -173,8 +149,6 @@ The roadmap delivers transactional team features first (M0-M3) while running par
 | M3 | Map the handoff from monitoring to enforcement. Test the proposed escalation workflow | Cross-team usability testing | Validated escalation design, identified handoff gaps |
 | M3-M4 | Iterated designs based on prototype testing feedback | Design iteration and re-testing | Second-round usability results, refined designs |
 | M4 | Validated designs ready for M5 delivery — final round of testing before build | Usability testing with high-fidelity prototype | Go or no-go recommendation for M5 scope per team |
-
----
 
 ## Summary of additions not in the current roadmap
 

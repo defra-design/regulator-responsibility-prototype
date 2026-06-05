@@ -4,8 +4,6 @@
 
 For a scannable summary, see the [executive roadmap](ROADMAP_EXECUTIVE). Research questions and methods are in the [research plan](RESEARCH_PLAN). Risks and mitigations are in the [risk register](RISK_REGISTER).
 
----
-
 ## TL;DR
 
 | Milestone | What it delivers | Teams affected | Grey IT features addressed |
@@ -18,8 +16,6 @@ For a scannable summary, see the [executive roadmap](ROADMAP_EXECUTIVE). Researc
 | 5a | Drop-off detection, free rider identification, outreach tracking | Drop-offs and Free Riders, Compliance | F7, F9 |
 | 5b | Risk profiling, audit management, enforcement case management, public register reporting | Data and Risk Profiling, Audits, Civil Sanctions and Enforcement | F9, F10, F11 |
 | 6 | Single system — full lifecycle visibility, cross-team collaboration, grey IT decommissioning | All teams | All remaining |
-
----
 
 ## Context
 
@@ -44,8 +40,6 @@ The Environment Agency (EA) and Northern Ireland Environment Agency (NIEA) both 
 | Caseworker model | Team-level task queues across specialist teams | Individual caseworkers owning their producers, with personal spreadsheets and views |
 
 Where features differ between EA and NIEA, each milestone states what EA gets, what NIEA gets, and whether the design approach is progressive disclosure (hide what NIEA does not need) or separate views.
-
----
 
 ## Milestone 0 (M0): Replace the allocation spreadsheet for one team
 
@@ -121,8 +115,6 @@ Starting with one team keeps the scope small enough to validate quickly. Other s
 
 See [research plan](RESEARCH_PLAN) for research activities running alongside this milestone.
 
----
-
 ## Milestone 1 (M1): Automated person checks and resource planning
 
 **Teams affected:** Enrolment
@@ -182,8 +174,6 @@ See [research plan](RESEARCH_PLAN) for research activities running alongside thi
 - Resource planning accuracy — did the team have enough capacity during submission peaks?
 
 See [research plan](RESEARCH_PLAN) for research activities running alongside this milestone.
-
----
 
 ## Milestone 2 (M2): Scale allocation and task management to all transactional teams
 
@@ -253,8 +243,6 @@ These two scopes may be delivered sequentially (core scaling first, Schemes-spec
 
 See [research plan](RESEARCH_PLAN) for research activities running alongside this milestone.
 
----
-
 ## Milestone 3 (M3): View and validate submission data in the service
 
 **Teams affected:** Direct Producers, then Compliance Schemes
@@ -308,8 +296,6 @@ Registration and packaging data submissions currently arrive as CSV files that c
 - Query precision — do queries based on automated flags result in corrections more often than free-text queries?
 
 See [research plan](RESEARCH_PLAN) for research activities running alongside this milestone.
-
----
 
 ## Milestone 4 (M4): Proactive monitoring, organisation overview, and reporting
 
@@ -371,8 +357,6 @@ The patterns from M3 (anomaly flags, comparison views, structured workflows) car
 
 See [research plan](RESEARCH_PLAN) for research activities running alongside this milestone.
 
----
-
 ## Milestone 5a (M5a): Detection and outreach — drop-offs and free riders
 
 **Teams affected:** Drop-offs and Free Riders, Compliance
@@ -423,8 +407,6 @@ If external data integrations (HMRC, Companies House beyond current scope) are d
 - Time from first contact to resolution
 
 See [research plan](RESEARCH_PLAN) for research activities running alongside this milestone.
-
----
 
 ## Milestone 5b (M5b): Audits, risk profiling, and enforcement
 
@@ -508,8 +490,6 @@ See [research plan](RESEARCH_PLAN) for research activities running alongside thi
 
 See [research plan](RESEARCH_PLAN) for research activities running alongside this milestone.
 
----
-
 ## Milestone 6 (M6): Single system, full integration
 
 **Teams affected:** All teams
@@ -558,8 +538,6 @@ These patterns require 12+ months of operational data — they should not be bui
 - User satisfaction across all teams
 
 See [risk register](RISK_REGISTER) for risks and mitigations.
-
----
 
 ## Non-negotiables
 

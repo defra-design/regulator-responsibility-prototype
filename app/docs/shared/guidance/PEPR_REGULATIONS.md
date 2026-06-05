@@ -4,8 +4,6 @@ Summary of [The Producer Responsibility Obligations (Packaging and Packaging Was
 
 This is the statutory instrument that governs pEPR. The prototype must reflect these regulations accurately.
 
----
-
 ## Structure overview
 
 | Part | Title | Regulations |
@@ -21,8 +19,6 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 | 9 | Monitoring and enforcement | 109–113 |
 | 10 | Offences and civil sanctions | 114–126 |
 | 11 | Miscellaneous and supplementary | 127–140 |
-
----
 
 ## Key definitions (Regulation 2)
 
@@ -40,8 +36,6 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 - **Household packaging** — packaging that becomes waste via household collection (Reg 8)
 - **Approved person** — individual designated to oversee regulatory compliance for a producer or scheme (Reg 132)
 
----
-
 ## Producer classes (Part 2, Chapter 1)
 
 | Class | Regulation | Description |
@@ -54,8 +48,6 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 | Service provider | 21 | Provides packaging as part of a service |
 | Seller | 22 | Sells transit/secondary packaging |
 
----
-
 ## Registration (Part 3, Chapter 1: Regulations 28–32)
 
 - Producers **must register** with the appropriate agency before supplying packaged goods
@@ -63,8 +55,6 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 - **Annual registration renewal** required
 - Registration can be **cancelled** for non-compliance
 - Compliance schemes can register producers on their behalf
-
----
 
 ## Record-keeping and reporting (Part 3, Chapter 2: Regulations 33–39)
 
@@ -82,8 +72,6 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 - Recyclability assessments required (Reg 37)
 - Plastic/paper bag reporting for England (Reg 38)
 
----
-
 ## Recycling obligations (Part 3, Chapter 3: Regulations 40–41)
 
 - Large producers must meet **recycling targets by packaging category** (glass, paper, plastic, metal, wood)
@@ -91,8 +79,6 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 - Met by obtaining PRNs from accredited reprocessors or PERNs from accredited exporters
 - Annual certificate of compliance signed by approved person (Reg 41)
 - **Recycling obligations apply from 2025 onwards** based on 2024 data
-
----
 
 ## Compliance schemes (Part 4: Regulations 42–56)
 
@@ -120,8 +106,6 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 - Annual records compilation from members (Reg 55)
 - Statement of compliance signed by approved person (Reg 56)
 
----
-
 ## Disposal costs (Part 5: Regulations 57–83)
 
 - **Scheme administrator** manages disposal cost apportionment (Reg 58)
@@ -131,8 +115,6 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 - **Administration fee** covers regulator costs (Reg 65)
 - Payment due within 90 days of notice
 - Interest charged on late payments
-
----
 
 ## Approved persons (Part 11: Regulations 131–134)
 
@@ -149,8 +131,6 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 - May **delegate functions** to delegated persons (Reg 133–134)
 - Appropriate agency determines fit and proper status
 
----
-
 ## Monitoring and enforcement (Part 9: Regulations 109–113)
 
 ### Regulator duties
@@ -162,8 +142,6 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 - **Information notices** — require data from producers, schemes, reprocessors, exporters (Reg 110)
 - **Powers of entry** — inspect premises, records, operations (Reg 112–113)
 - Search and seizure of evidence
-
----
 
 ## Offences and penalties (Part 10: Regulations 114–126)
 
@@ -186,8 +164,6 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 - Compliance notices requiring remediation
 - Enforcement undertakings as alternatives
 
----
-
 ## Appeals (Part 8: Regulations 103–108)
 
 - Right of appeal against appropriate agency decisions (Reg 104)
@@ -198,8 +174,6 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
   - Planning Appeals Commission (Northern Ireland)
 - Registration/approval remains in effect pending appeal (Reg 107)
 
----
-
 ## Public register (Regulation 129, Schedule 14)
 
 The appropriate agency must maintain a public register containing:
@@ -207,8 +181,6 @@ The appropriate agency must maintain a public register containing:
 - Approved compliance schemes
 - Registered reprocessors and exporters
 - Enforcement actions taken
-
----
 
 ## Relevance to this prototype
 

@@ -2,8 +2,6 @@
 
 This document covers Packaging Recovery Notes (PRNs) and Packaging Export Recovery Notes (PERNs) within the Extended Producer Responsibility (EPR) scheme for packaging. Use this when building PRN obligation tracking features, dashboards, or compliance views in the prototype.
 
----
-
 ## What are PRNs and PERNs?
 
 **PRNs** (Packaging Waste Recycling Notes) and **PERNs** (Packaging Waste Export Recycling Notes) are evidence certificates proving that packaging waste has been recycled or recovered. They were introduced under the 1997 Producer Responsibility Obligations (Packaging Waste) Regulations and are retained as the compliance mechanism under the 2024 EPR regulations.
@@ -16,8 +14,6 @@ This document covers Packaging Recovery Notes (PRNs) and Packaging Export Recove
 - PRN prices fluctuate based on supply/demand, government targets, commodity values, and recycling rates
 
 Under EPR, PRNs and PERNs are tracked through the **Report Packaging Data (RPD)** service, not the old NPWD (National Packaging Waste Database).
-
----
 
 ## Who must obtain PRNs?
 
@@ -38,8 +34,6 @@ Only **large producers** must acquire PRNs/PERNs under EPR.
 
 Previously the **entire supply chain** was obligated (fillers, sellers, packers, importers each bore a share). Under EPR, the obligation is **consolidated onto a single party** — most commonly the **brand owner** or **importer**.
 
----
-
 ## How recycling obligations are calculated
 
 Obligations are calculated as a **percentage of the packaging waste reported**, per material. Defined in **Schedule 5** of the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024.
@@ -48,8 +42,6 @@ Key rules:
 - Obligations are **per-material** — excess PRNs for one material cannot substitute for a shortfall in another
 - Obligations are expressed in **weight (tonnes)**, rounded to the nearest tonne
 - Example: paper packaging obligations require paper PRNs/PERNs equivalent to 75% of total weight (2025 target)
-
----
 
 ## Material categories and recycling targets
 
@@ -68,8 +60,6 @@ Six material types require separate PRN/PERN purchases:
 - Targets escalate year-on-year across all materials
 - Steel has the highest target (80% in 2025), wood the lowest (45%)
 
----
-
 ## Compliance schemes and PRN obligations
 
 ### What compliance schemes can do on a producer's behalf
@@ -85,8 +75,6 @@ Six material types require separate PRN/PERN purchases:
 - Pay **scheme administration charges**
 
 Producers remain directly liable for waste disposal fees regardless of whether they use a compliance scheme.
-
----
 
 ## Key dates and deadlines
 
@@ -109,8 +97,6 @@ Producers remain directly liable for waste disposal fees regardless of whether t
 
 - Large producers: every **6 months**
 - Small producers: **annually** (by 1 April)
-
----
 
 ## Waste disposal fees
 
@@ -136,8 +122,6 @@ Waste disposal fees are a **new EPR mechanism**, separate from PRN/PERN obligati
 - Easier-to-recycle packaging attracts lower fees
 - Waste disposal fees **cannot be paid by compliance schemes** — producers pay directly
 
----
-
 ## PRN obligations within the wider EPR scheme
 
 PRNs/PERNs sit alongside (not in place of) the waste disposal fee system. The two mechanisms serve different purposes:
@@ -154,8 +138,6 @@ Together they represent the full producer responsibility burden under EPR.
 Producers report packaging weights and types through RPD → this determines:
 1. **Recycling obligation** (which PRNs must cover, per material)
 2. **Waste disposal fee liability** (based on household packaging weight and material)
-
----
 
 ## Obligation status tracking
 
@@ -176,8 +158,6 @@ If a large producer placed **100 tonnes of plastic packaging** on market in 2025
 - Obligation = 100 × 0.55 = **55 tonnes** of plastic PRNs/PERNs required
 - Deadline: **31 January 2026**
 
----
-
 ## Transition from old to new system
 
 | Feature | Old (1997 Regulations) | New (EPR 2024) |
@@ -189,8 +169,6 @@ If a large producer placed **100 tonnes of plastic packaging** on market in 2025
 | Fee mechanism | PRNs only | PRNs + waste disposal fees |
 | System used | NPWD | Report Packaging Data (RPD) |
 
----
-
 ## Proposed reforms to PRN/PERN system
 
 A Defra consultation (March–May 2022) proposed five reform areas:
@@ -201,8 +179,6 @@ A Defra consultation (March–May 2022) proposed five reform areas:
 4. **Technical competence testing** — formal competence requirements for scheme operators and reprocessors
 5. **Deposit Return Scheme (DRS) interface** — avoiding double-counting with incoming DRS for drinks containers
 6. **Compliance fee** (additional proposal) — financial penalty for producers failing to meet PRN/PERN obligations
-
----
 
 ## Regulatory oversight
 
@@ -217,8 +193,6 @@ Four environmental regulators oversee EPR compliance:
 
 Organisations must notify their regulator within **28 days** if they stop being obligated producers.
 
----
-
 ## Packaging data categories
 
 Producers report:
@@ -227,8 +201,6 @@ Producers report:
 - **Packaging class** — primary (direct product contact), secondary (protective/display), tertiary (transport), shipment (fulfilment/e-commerce)
 - **Material** and **weight**
 - **Nation data** — where packaging is supplied to end-users (required for waste disposal fee calculation)
-
----
 
 ## Sources
 

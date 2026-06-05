@@ -45,8 +45,6 @@ Most journeys start with these steps to establish session state:
 | 3 | select | `[value="ROLE"]` | | | |
 | 4 | click | Continue | | | |
 
----
-
 ## Journey: Caseworker queue processing
 
 - id: caseworker-queue-processing
@@ -66,8 +64,6 @@ Most journeys start with these steps to establish session state:
 | 8 | click | `a[href*="organisation?orgId="]` | | | |
 | 9 | screenshot | | | 04-organisation-view | 1000 |
 
----
-
 ## Journey: Caseworker organisation investigation
 
 - id: caseworker-org-investigation
@@ -86,8 +82,6 @@ Most journeys start with these steps to establish session state:
 | 7 | screenshot | | | 03-dashboard-after-assign | 1000 |
 | 8 | click | `a[href*="organisation?orgId="]` | | | |
 | 9 | screenshot | | | 04-organisation-view | 1000 |
-
----
 
 ## Journey: Caseworker approve with undo
 
@@ -110,8 +104,6 @@ Most journeys start with these steps to establish session state:
 | 10 | screenshot | | | 03-approved-banner | 1000 |
 | 11 | click | Undo | | | |
 | 12 | screenshot | | | 04-undo-banner | 1000 |
-
----
 
 ## Journey: Team lead work distribution
 

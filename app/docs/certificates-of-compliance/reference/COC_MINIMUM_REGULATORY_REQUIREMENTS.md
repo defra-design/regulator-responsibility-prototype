@@ -2,8 +2,6 @@
 
 This document summarises the bare minimum a regulator must do to meet their statutory obligations when handling certificates and statements of compliance under the [Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024](https://www.legislation.gov.uk/uksi/2024/1332/contents/made).
 
----
-
 ## 1. Receive certificates and statements by the deadline
 
 Regulators must be able to receive:
@@ -14,8 +12,6 @@ Regulators must be able to receive:
 The submission deadline is **31 January** each year — [Regulation 41(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must be submitted on or before 31st January in the year immediately following the relevant year."*
 
 Submissions **must be accepted even if obligations are not met**. The certificate must state compliance status either way — [Regulation 41(3)(a)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must state whether the producer has complied with its recycling obligations for the relevant year."* Failure to submit is itself a separate offence.
-
----
 
 ## 2. Verify required information
 
@@ -30,8 +26,6 @@ Each requirement comes from [Regulation 41(3)–(4)](https://www.legislation.gov
 
 Only an approved person may submit the certificate. Other users within the organisation cannot submit on their behalf.
 
----
-
 ## 3. Accept, cancel, or query submissions
 
 Regulators must be able to take the following actions on submitted certificates:
@@ -44,8 +38,6 @@ Regulators must be able to take the following actions on submitted certificates:
 
 Regulators must also be able to accept **resubmissions** following a cancellation.
 
----
-
 ## 4. Distinguish procedural and substantive compliance
 
 The regulations create two distinct types of compliance, and regulators must track both:
@@ -55,8 +47,6 @@ The regulations create two distinct types of compliance, and regulators must tra
 
 A producer who submits a "Not met" certificate on time is procedurally compliant but will face separate enforcement for unmet obligations.
 
----
-
 ## 5. Update the public register
 
 Regulators must publish compliance status data to the public register. [Schedule 14](https://www.legislation.gov.uk/uksi/2024/1332/schedule/14/made) requires the register to include:
@@ -65,8 +55,6 @@ Regulators must publish compliance status data to the public register. [Schedule
 - Whether each compliance scheme operator has complied with its obligations under [Regulation 43(3)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/43/made) and provided a statement of compliance in accordance with [Regulation 56](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made) (paragraph 4b(ii))
 
 This makes both procedural compliance (submission status) and substantive compliance (obligations met) visible to the public.
-
----
 
 ## 6. Enforce non-submission
 
@@ -78,8 +66,6 @@ Not submitting a certificate or statement is legally non-compliant and can trigg
 - The [monitoring plan](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024) sets out how regulators track and pursue non-compliance
 
 In practice, enforcement has historically focused on unmet obligations (the financial element) rather than non-submission of the certificate alone. However, the certificate remains a statutory requirement and non-submission is a prosecutable offence.
-
----
 
 ## 7. PRN validity — what regulators do and do not need to verify
 
@@ -105,8 +91,6 @@ The regulations place the burden of PRN integrity on the **reprocessor and expor
 
 The CoC regulator can trust that PRNs in the system are valid because the accreditation regime prevents invalid ones from being issued in the first place. The regulator's job at CoC stage is to confirm that the **quantity** of PRNs and PERNs acquired meets the **calculated obligation per material** — not to audit the legitimacy of each note. If a PRN validity issue is discovered separately (e.g., through a reprocessor audit), it would be handled through the accreditation enforcement route, which may then cascade into a reassessment of affected producers' compliance.
 
----
-
 ## Summary
 
 | Requirement | Regulation |
@@ -119,8 +103,6 @@ The CoC regulator can trust that PRNs in the system are valid because the accred
 | Publish compliance status on the public register | [Schedule 14, para 3d and 4b(ii)](https://www.legislation.gov.uk/uksi/2024/1332/schedule/14/made) |
 | Enforce non-submission | [Part 10](https://www.legislation.gov.uk/uksi/2024/1332/part/10/made) |
 | PRN validity — numerical check only, not individual note audit | [Reg 40(3)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made), [Reg 92](https://www.legislation.gov.uk/uksi/2024/1332/regulation/92/made) |
-
----
 
 ## Gaps against the product definition
 
@@ -136,8 +118,6 @@ The following requirements appear in the [product definition for certificates an
 | Auditing requirements | No | Flagged as a requirement in the product definition but not yet detailed |
 | Year rollover and historical access | No | Each compliance year needs its own checker; previous years must be archived |
 | Compliance scheme member-level obligations | No | Schemes must demonstrate POM submitted for each member and obligations met collectively |
-
----
 
 ## Sources
 

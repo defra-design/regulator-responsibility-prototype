@@ -6,8 +6,6 @@ Sources: [User research findings](/docs/certificates-of-compliance/research/atos
 
 Related documents: [Requirements](/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS), [Prototyping brief](/docs/certificates-of-compliance/research/COC_PROTOTYPING_BRIEF).
 
----
-
 ## Contents
 
 - [Key findings](#key-findings)
@@ -17,8 +15,6 @@ Related documents: [Requirements](/docs/certificates-of-compliance/requirements/
 - [Compliance scheme specifics](#compliance-scheme-specifics)
 - [Enforcement context](#enforcement-context)
 - [Research gaps and open questions](#research-gaps-and-open-questions)
-
----
 
 ## Key findings
 
@@ -58,8 +54,6 @@ DAERA described checking individual producers in NPWD: tally of obligation, PRNs
 
 NRW described starting from a report-level overview and then focusing in on individual producers as numbers lessen.
 
----
-
 ## Regulator mental models
 
 ### Obligation monitoring is the primary workflow
@@ -93,8 +87,6 @@ The workflow runs roughly:
 
 Both DAERA and NRW noted that most of their team members are recent joiners. DAERA described less reliance on historical knowledge as a result. NRW has 3 of 4 compliance officers currently onboarding.
 
----
-
 ## How regulators use certificate actions today
 
 ### Accept
@@ -127,8 +119,6 @@ One edge case was discussed: if obligation changes after acceptance (e.g., packa
 
 Not formally listed as a certificate action in the product document, but the process map shows it as a core decision path in practice. Caseworker requests more information, producer responds, caseworker re-reviews. This is the most common non-accept outcome.
 
----
-
 ## Cross-regulator differences
 
 | Aspect | DAERA (Northern Ireland) | NRW (Wales) |
@@ -141,8 +131,6 @@ Not formally listed as a certificate action in the product document, but the pro
 | Obligation focus | Individual producer deep dives | Portfolio reports first, then individual focus |
 | Team experience | Mostly new staff, learning on the job | 3 of 4 officers are recent joiners |
 | Enforcement experience | Has handled prosecution under 2007 regs | Cannot recall any prosecution solely for missing certificate |
-
----
 
 ## Compliance scheme specifics
 
@@ -169,8 +157,6 @@ Compliance scheme managers also call the statement a "small admin task."
 - Regulators cross-check scheme indirect producer details with registration contact details
 - Packaging data from schemes is checked manually; queries are sent via email
 - If responses are satisfactory, data is accepted; if changes are needed, data is rejected, amended by the scheme, and reuploaded
-
----
 
 ## Enforcement context
 
@@ -200,8 +186,6 @@ Both regulators confirmed: enforcement focuses on the **obligation** (not buying
 | Criminal prosecution | Up to £50,000 fine or imprisonment |
 
 Estimated fines for less severe cases range from £2,000 to £5,000 (DAERA conjecture).
-
----
 
 ## Research gaps and open questions
 

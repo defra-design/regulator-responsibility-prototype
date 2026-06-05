@@ -23,8 +23,6 @@ For full regulatory detail, see the [certificates of compliance reference](/docs
 - [What the regulator sees at each stage](#what-the-regulator-sees-at-each-stage)
 - [Known pain points in the current service](#known-pain-points-in-the-current-service)
 
----
-
 ## Annual timeline
 
 Recycling obligations for a given year are based on packaging data from the **preceding** year. The CoC then certifies those obligations in the **following** year. This creates a three-year cycle ([Regulation 41(2)](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41)).
@@ -65,8 +63,6 @@ gantt
 
 **December PRN/PERN flexibility:** [Regulation 40(4)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A PRN that is issued in respect of packaging waste received for recycling at a reprocessing site... in the December of a year may be relied on by a large producer to demonstrate compliance with its recycling obligations either in that year or in the following year."*
 
----
-
 ## Regulator work areas
 
 High-level summary of the backstage work regulators must do to comply with pEPR regulations across the certificate of compliance cycle. These follow the annual timeline: monitoring throughout the year, a review spike after 31 January, then enforcement as needed.
@@ -80,8 +76,6 @@ High-level summary of the backstage work regulators must do to comply with pEPR 
 | 5 | Respond to missing submissions | Identify producers with no submission by 31 January, contact them, process late submissions or escalate to enforcement |
 | 6 | Choose and apply enforcement action | Select enforcement route (compliance notice, monetary penalty, enforcement undertaking, or prosecution) and record the decision with a full audit trail |
 | 7 | Record and report *(cross-cutting)* | Keep an audit trail linking each decision to supporting data, update organisation compliance status, and share review progress with the team |
-
----
 
 ## User journeys
 
@@ -155,8 +149,6 @@ Compliance year (Y):
 
 > **Key decision point:** Is this producer on track to meet their obligations? If not, the regulator intervenes before the 31 January (Y+1) deadline.
 
----
-
 ### Stage 2: Prepare and submit certificate by 31 January (Y+1)
 
 #### Large direct producer path
@@ -201,8 +193,6 @@ Compliance year (Y):
 **References:**
 - 2.4s: [Regulation 56(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made): *"The statement must... be signed by an approved person of the scheme operator to verify that statement."*
 - 2.5s: [Regulation 56(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made): *"The statement required by paragraph (1) must be sent to the appropriate agency by 31st January in each year following the year to which the statement relates."*
-
----
 
 ### Stage 3: Review certificate and verify compliance (post-31 January, Y+1)
 
@@ -249,8 +239,6 @@ Note: PRN validity (whether individual notes are genuine and correctly issued) i
 - 3.4: [Regulation 41(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must... be signed by an approved person of the producer to verify that statement."* / [Regulation 56(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made): *"The statement must... be signed by an approved person of the scheme operator to verify that statement."* In the current service, Companies House is checked manually via the website
 - 3.5: Review approach is "intelligence-led and risk-based" — [EA monitoring plan (2024)](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024)
 
----
-
 ### Stage 4: Request and receive additional evidence
 
 Steps continue from stage 3's review numbering, as query resolution is a branch from step 3.5's "Query" decision.
@@ -269,8 +257,6 @@ Steps continue from stage 3's review numbering, as query resolution is a branch 
       └─→ No response / insufficient response
           → [Go to 3.8]
 ```
-
----
 
 ### Stage 5: Determine enforcement action
 
@@ -307,8 +293,6 @@ Steps continue from stage 3's review numbering, as query resolution is a branch 
 - Civil sanctions (fixed monetary penalty, variable monetary penalty, compliance notice, enforcement undertaking) — [Regulation 121(1)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/121/made): *"Where an enforcement agency... is satisfied on the balance of probabilities that a person has contravened a requirement or prohibition... the enforcement agency may... impose on that person (i) a fixed monetary penalty... (ii) a variable monetary penalty... (iii) a compliance notice... or (b) accept an enforcement undertaking."*
 - Criminal prosecution — [Regulation 115(3)(c)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/115/made): *"It is an offence for a producer... to fail to furnish a certificate of compliance as required."* Penalties — [Regulation 119](https://www.legislation.gov.uk/uksi/2024/1332/regulation/119/made): *"An offence under any of regulations 115 to 118 is punishable (a) on conviction on indictment, by a fine; or (b) on summary conviction... by a fine."*
 
----
-
 ### Stage 6: Respond to non-submission
 
 ```
@@ -332,8 +316,6 @@ Steps continue from stage 3's review numbering, as query resolution is a branch 
 **References:**
 - [Regulation 115(3)(c)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/115/made): *"It is an offence for a producer... to fail to furnish a certificate of compliance as required."*
 
----
-
 ## Scheme-specific differences
 
 | Area | Direct producer | Compliance scheme |
@@ -344,8 +326,6 @@ Steps continue from stage 3's review numbering, as query resolution is a branch 
 | Signatory | Producer's approved person | Scheme's approved person |
 | Regulator team | Direct registrants team | Schemes team |
 | Member visibility | N/A | Open question: can caseworker drill into per-member breakdown? |
-
----
 
 ## What the regulator sees at each stage
 
@@ -358,8 +338,6 @@ Steps continue from stage 3's review numbering, as query resolution is a branch 
 | 3.4 Approved person check | Person details, Companies House status | People |
 | 3.5 Decision recording | Decision (accept/query/cancel), grounds, correspondence | Case activity and decisions |
 | 3.10 Enforcement | Sanction type, penalty, outcome | Enforcement escalations |
-
----
 
 ## Known pain points in the current service
 
