@@ -1,10 +1,11 @@
-# Allocation — Two regulator personas (iteration 2)
+# Allocation — Three regulator personas (iteration 2)
 
 **Status:** Active
 
 **Entry points:** the persona links live in the iteration-2 card on the master prototype index (`/`):
 - `/v3/certificates-of-compliance/allocation/team-lead/certificates` — uses the "split by submission status" panel (status × allocation table with per-row Bulk assign links).
 - `/v3/certificates-of-compliance/allocation/caseworker/certificates`
+- `/v3/certificates-of-compliance/allocation/self-organising/certificates` — devolved-regulator small team, no team lead.
 - `/v3/certificates-of-compliance/allocation/team-lead/certificates-hybrid-panel` — same list with the earlier two-panel hybrid variant, kept viewable for comparison. See [design options](/docs/certificates-of-compliance/design-options/allocation-panel-design-options).
 
 **Route file:** `app/routes/v3/allocation.js`
@@ -17,8 +18,9 @@ How allocation works between a team lead (oversight, distributes work) and a cas
 |---------|------------|-------|
 | **Team lead** | `team-lead/` | Oversees the queue. Bulk distribute work to caseworkers, assign individual cases, re-assign existing ones, and bulk-unassign cases back into the pot. Top of list shows allocation + compliance progress. |
 | **Caseworker** | `caseworker/` | Picks up cases. Multi-select unallocated cases to assign to yourself (single or multiple, never a bulk distribute). Cannot unassign — only a team lead can. Accept/cancel certificates. |
+| **Self organising** | `self-organising/` | Small devolved-regulator team (no team lead, ~40 cases). One combined list — members self-assign unallocated cases and can unassign their own (an edge case). Same review (accept/cancel) flow. The team coordinates by talking to each other, so there is no oversight role or dashboard. |
 
-Both pages share a **producer-type sub-navigation** (Direct producers / Compliance schemes) so the team lead and caseworker can focus on one stream at a time.
+The team-lead and caseworker pages share a **producer-type sub-navigation** (Direct producers / Compliance schemes) so they can focus on one stream at a time. The self-organising list drops the sub-nav — it is one combined list scoped to a single producer type.
 
 ## Persona switching
 
@@ -28,6 +30,7 @@ Each journey route auto-applies its persona on entry — the first GET in any jo
 |---------|------------------|------|
 | `team-lead`  | `cs-tl-01` | Rachel Adams |
 | `caseworker` | `cs-cw-01` | Sarah Sheridan |
+| `self-organising` | `dn-cw-01` | Bethan Williams (Devolved nations regulator, Wales) |
 
 ## Folder structure
 
@@ -35,6 +38,7 @@ Each journey route auto-applies its persona on entry — the first GET in any jo
 allocation/
 ├── team-lead/                       List + details (uses shared body include)
 ├── caseworker/                      List + details + assign-to-me action
+├── self-organising/                 List + details — devolved small team (self-assign + self-unassign)
 ├── accept-certificate.njk           Accept journey (page 1, used by caseworker)
 ├── cancel-certificate.njk           Cancel journey (pick reason)
 ├── cancel-certificate-check.njk     Cancel journey (check answers + send)
@@ -62,7 +66,8 @@ allocation/
 
 | Key | Owner | Notes |
 |-----|-------|-------|
-| `m3-allocations`              | this folder | `{ orgId: memberId }` allocation map |
+| `m3-allocations`              | this folder | `{ orgId: memberId }` allocation map (team-lead + caseworker) |
+| `m3-dn-allocations`           | this folder | `{ orgId: memberId }` allocation map for the self-organising devolved team — kept separate from `m3-allocations` so the two journeys don't cross-contaminate |
 | `m3-allocation-success`       | this folder | One-time banner ({ type, count, orgId, memberName }) |
 | `m3-proposed-allocations`     | this folder | Bulk-distribute staging |
 | `m3-case-comments`            | this folder | `{ orgId: [comment, …] }` append-only log |

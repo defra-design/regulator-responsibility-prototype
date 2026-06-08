@@ -1,0 +1,87 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance — Self-organising team — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <span class="govuk-caption-l">2026 relevant year</span>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Certificates and statements of compliance</h1>
+
+    {# ── Success banner ───────────────────────────── #}
+    {% if successBanner %}
+      {% if successBanner.type == 'self-assign' %}
+        {% set _mineHref = "?tab=mine" %}
+        {{ govukNotificationBanner({
+          type: "success",
+          html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' case' + ('s' if successBanner.count != 1 else '') + ' assigned to you.</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View submissions assigned to you</a></p>'
+        }) }}
+      {% elif successBanner.type == 'unassign' %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " now unassigned."
+        }) }}
+      {% endif %}
+    {% endif %}
+
+    {# ── Action error — nothing selected, or a case in the wrong state.
+       Mirrors the team-lead validation messages (team-lead-list-body.njk). ── #}
+    {% if assignError %}
+      {% if assignError.problem == 'empty' %}
+        {% if assignError.action == 'unassign' %}
+          {% set assignErrorText = "Select a submission to unassign" %}
+        {% else %}
+          {% set assignErrorText = "Select a submission to assign to you" %}
+        {% endif %}
+      {% elif assignError.problem == 'already-unassigned' %}
+        {% set assignErrorText = "This case is already unassigned." if assignError.count == 1 else "These cases are already unassigned." %}
+      {% elif assignError.problem == 'already-assigned' %}
+        {% if assignError.reason == 'self' %}
+          {% set assignErrorText = "This case is already assigned to you." if assignError.count == 1 else "These cases are already assigned to you." %}
+        {% else %}
+          {% set assignErrorText = "You must unassign a case before you can assign it to yourself." %}
+        {% endif %}
+      {% endif %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [ { text: assignErrorText } ]
+      }) }}
+    {% endif %}
+
+    {# ── Search ───────────────────────────────────── #}
+    {% set pagePath = "/" + version + "/certificates-of-compliance/allocation/self-organising/certificates" %}
+    {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/self-organising/certificate-details" %}
+    {% set dataSourceId = "self-organising-search-data" %}
+    {% include "v3/certificates-of-compliance/allocation/includes/search-panel.njk" %}
+
+    {# ── Action form wraps the tabs so checkbox selections submit together.
+       Pending tab: "Assign to me" → assign-to-me. Every row is selectable —
+       including cases a teammate already holds — and the handler validates,
+       rather than hiding the checkbox on assigned rows (matches the team-lead
+       selection model). "Select all" lets a member claim a batch in one go.
+       Assigned-to-me tab: "Unassign cases" (own rows) → unassign-self, set via
+       mineFormAction. No team lead, no bulk distribute — the team self-organises. ── #}
+    <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/self-organising/assign-to-me" novalidate>
+      <input type="hidden" name="producer-type" value="{{ producerType }}">
+      {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/self-organising/certificate-details" %}
+      {% set multiSelect = true %}
+      {% set actionButtonText = "Assign to me" %}
+      {% set selectableWhen = 'all' %}
+      {% set showSelectAll = true %}
+      {% set mineFormAction = "/" + version + "/certificates-of-compliance/allocation/self-organising/unassign-self" %}
+      {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

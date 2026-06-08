@@ -21,6 +21,7 @@ var version = 'v3'
 
 var SESSION_KEYS = {
   ALLOCATIONS: 'm3-allocations',
+  DN_ALLOCATIONS: 'm3-dn-allocations',
   PROPOSED: 'm3-proposed-allocations',
   SUCCESS_BANNER: 'm3-allocation-success',
   ASSIGN_ERROR: 'm3-assign-error',
@@ -808,6 +809,74 @@ function filterToMine (allCerts, currentUserId) {
   return allCerts.filter(function (c) { return c.allocatedTo === currentUserId })
 }
 
+// Build the "Assigned to me" tab: the user's full pile across all statuses,
+// sorted Pending → Not submitted → Accepted → Cancelled (oldest pending
+// first). Mirrors the inline caseworker logic so the self-organising list
+// renders the same tab. Each row carries displayStatus + displayStatusSortKey
+// so the status-column tag and client-side re-sort line up with the server.
+function buildMineTab (allCerts, currentUserId) {
+  var STATUS_SORT_ORDER = { 'Pending': 1, 'Not submitted': 2, 'Accepted': 3, 'Cancelled': 4 }
+  var toIso = function (value) {
+    if (!value) return ''
+    var d = new Date(value)
+    if (isNaN(d.getTime())) return ''
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
+  }
+  return filterToMine(allCerts, currentUserId).map(function (cert) {
+    var d = deriveDisplayStatus(cert)
+    var rank = STATUS_SORT_ORDER[d.displayStatus] || 9
+    var secondary = d.displayStatus === 'Pending' ? (toIso(cert.submissionDate) || 'zzzz') : 'zzzz'
+    return Object.assign({}, cert, d, { displayStatusSortKey: rank + '-' + secondary + '-' + cert.orgName })
+  }).sort(function (a, b) { return a.displayStatusSortKey.localeCompare(b.displayStatusSortKey) })
+}
+
+// ============================================
+// HELPERS: Devolved-nations self-organising journey
+// ============================================
+//
+// A small devolved-regulator team that self-organises against a scoped
+// caseload, using its OWN allocation bag (DN_ALLOCATIONS) so devolved self-
+// assignment stays independent of the EA caseworker/team-lead state (they
+// share the cert pool but not the allocation map).
+
+// Devolved-nations team members — caseworkers only (no team lead).
+function getDevolvedMembers () {
+  return teamConfig.teams['devolved-nations'].members.caseworker
+}
+
+// The devolved caseload — a stable subset of the cert pool scoped to the small
+// team. Single combined list (no producer-type sub-nav), so it is scoped to
+// one producer type to keep the table columns uniform. Deterministic by
+// orgName so the list is identical every session.
+function getDevolvedScopedCerts (overrides) {
+  return enrichCertificates(overrides || {})
+    .filter(function (c) { return c.type === 'direct-producer' })
+    .sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+    .slice(0, 40)
+}
+
+// Seed a realistic starting state: a handful of cases already picked up by each
+// teammate (the signed-in user included), the rest left unassigned for the user
+// to self-assign. Runs once per session into the devolved bag only.
+function seedDevolvedAllocationsIfEmpty (req) {
+  if (req.session.data[SESSION_KEYS.DN_ALLOCATIONS]) return
+  var members = getDevolvedMembers()
+  if (!members || members.length === 0) return
+  // Only seed onto in-flight (pending, submitted) cases.
+  var certs = getDevolvedScopedCerts({}).filter(function (c) {
+    return c.reviewStatus === 'Pending' &&
+      c.submissionStatus !== 'Not submitted' && c.submissionStatus !== 'Late'
+  })
+  var allocations = {}
+  var idx = 0
+  members.forEach(function (m) {
+    for (var k = 0; k < 4 && idx < certs.length; k++, idx++) {
+      allocations[certs[idx].orgId] = m.id
+    }
+  })
+  req.session.data[SESSION_KEYS.DN_ALLOCATIONS] = allocations
+}
+
 // ============================================
 // HELPER: Derive submission display status (used by search-results table)
 // ============================================
@@ -882,6 +951,19 @@ var PERSONAS = {
       team: 'compliance-schemes',
       teamLabel: 'Environment Agency',
       roleLabel: 'Caseworker'
+    }
+  },
+  // Devolved-nations regulator caseworker. Small team (no team lead) that
+  // self-organises — see the self-organising journey below.
+  'self-organising': {
+    currentUser: {
+      id: 'dn-cw-01',
+      name: 'Bethan Williams',
+      role: 'self-organising',
+      team: 'devolved-nations',
+      teamLabel: 'Devolved nations regulator',
+      roleLabel: 'Caseworker',
+      region: 'Wales'
     }
   }
 }
@@ -1874,6 +1956,297 @@ function registerM3AllocationRoutes (router) {
     delete req.session.data[SESSION_KEYS.CANCEL_REASON]
     req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
     res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(orgId))
+  })
+
+  // ============================================
+  // DEVOLVED NATIONS — SELF-ORGANISING JOURNEY
+  // ============================================
+  //
+  // A small devolved-regulator team (no team lead, ~40 cases) that self-
+  // organises: members go through one combined list and assign work to
+  // themselves, and can unassign their own cases (an edge case). No bulk
+  // distribute, no team-lead dashboard. Reuses every caseworker building block
+  // (list data, detail page, accept/cancel templates, the multi-select tabs
+  // include); the differences are an independent allocation bag, a scoped
+  // caseload, and a self-unassign action on the "Assigned to me" tab.
+
+  var SO_BASE = '/' + version + '/certificates-of-compliance/allocation/self-organising'
+  var SO_VIEW = version + '/certificates-of-compliance/allocation/self-organising'
+
+  // ------------------------------------------
+  // GET /allocation/self-organising/certificates
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/self-organising/certificates', function (req, res) {
+    applyPersonaForJourney(req, 'self-organising')
+    seedDevolvedAllocationsIfEmpty(req)
+    var currentUser = req.session.data['currentUser'] || {}
+    var allCerts = getDevolvedScopedCerts(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.DN_ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getDevolvedMembers())
+
+    var data = buildListPageData(allCerts, currentUser.id)
+    var mineCerts = buildMineTab(allCerts, currentUser.id)
+    data.mineTab = { data: mineCerts, count: mineCerts.length }
+    data.mineCount = mineCerts.length
+
+    var search = buildSearchVars(req, allCerts)
+
+    var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
+    delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
+
+    res.render(SO_VIEW + '/certificates', Object.assign(data, search, {
+      activeTab: req.query.tab || 'mine',
+      currentUserId: currentUser.id,
+      // Single combined list — the caseload is scoped to one producer type so
+      // the tabs include renders uniform columns.
+      producerType: 'direct-producer',
+      successBanner: successBanner,
+      assignError: assignError,
+      version: version
+    }))
+  })
+
+  // ------------------------------------------
+  // GET /allocation/self-organising/certificate-details
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/self-organising/certificate-details', function (req, res) {
+    applyPersonaForJourney(req, 'self-organising')
+    var orgId = req.query.orgId
+    var currentUser = req.session.data['currentUser'] || {}
+    var allCerts = getDevolvedScopedCerts(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.DN_ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getDevolvedMembers())
+
+    var cert = allCerts.find(function (c) { return c.orgId === orgId })
+    if (!cert) {
+      return res.redirect(SO_BASE + '/certificates')
+    }
+
+    var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+    var isMine = cert.allocatedTo === currentUser.id
+    var isUnallocated = !cert.allocatedTo
+
+    var acceptSuccess = req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] === orgId
+    var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS] === orgId
+    if (acceptSuccess) delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
+    if (cancelSuccess) delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
+
+    res.render(SO_VIEW + '/certificate-details', {
+      cert: cert,
+      obligationStatus: cert.obligationStatus,
+      breakdown: cert.breakdown,
+      isMonitoring: isMonitoring,
+      isMine: isMine,
+      isUnallocated: isUnallocated,
+      acceptSuccess: acceptSuccess,
+      cancelSuccess: cancelSuccess,
+      journeyBase: SO_BASE,
+      previousCertificates: buildPreviousCertificates(cert),
+      deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
+      comments: getCommentsFor(req, orgId),
+      activity: buildActivityFor(req, orgId, cert),
+      isTeamLead: false,
+      addCommentUrl: SO_BASE + '/add-comment',
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // POST /allocation/self-organising/add-comment
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/self-organising/add-comment', function (req, res) {
+    var orgId = req.body.orgId
+    addCommentForUser(req, orgId, req.body['comment-text'], req.session.data['currentUser'] || {})
+    res.redirect(SO_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId) + '#case-notes')
+  })
+
+  // ------------------------------------------
+  // POST /allocation/self-organising/assign-to-me
+  // Multi-select self-assign from the Pending tab. Mirrors the caseworker
+  // action but writes the devolved bag.
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/self-organising/assign-to-me', function (req, res) {
+    var currentUser = req.session.data['currentUser'] || {}
+    if (!currentUser.id) {
+      return res.redirect('/')
+    }
+    var selected = req.body['selected-orgs']
+    if (!selected) selected = []
+    if (!Array.isArray(selected)) selected = [selected]
+    selected = selected.filter(function (v) { return v && v !== '_unchecked' })
+    var listUrl = SO_BASE + '/certificates?tab=pending'
+
+    // Nothing selected.
+    if (selected.length === 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-me', problem: 'empty' }
+      return res.redirect(listUrl)
+    }
+
+    // Block if any selected case is already assigned. Distinguish cases already
+    // assigned to the user themselves from cases a teammate holds (they must
+    // unassign it first). Mirrors the team-lead assign-to-me validation.
+    var allocations = req.session.data[SESSION_KEYS.DN_ALLOCATIONS] || {}
+    var assignedToOther = selected.filter(function (orgId) { return allocations[orgId] && allocations[orgId] !== currentUser.id })
+    var assignedToSelf = selected.filter(function (orgId) { return allocations[orgId] === currentUser.id })
+    if (assignedToOther.length > 0 || assignedToSelf.length > 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = {
+        action: 'assign-me',
+        problem: 'already-assigned',
+        count: assignedToOther.length + assignedToSelf.length,
+        reason: assignedToOther.length > 0 ? 'other' : 'self'
+      }
+      return res.redirect(listUrl)
+    }
+
+    var assigned = 0
+    selected.forEach(function (orgId) { allocations[orgId] = currentUser.id; assigned++ })
+    req.session.data[SESSION_KEYS.DN_ALLOCATIONS] = allocations
+    if (assigned > 0) {
+      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'self-assign', count: assigned }
+    }
+    res.redirect(listUrl)
+  })
+
+  // ------------------------------------------
+  // POST /allocation/self-organising/unassign-self
+  // Self-unassign from the "Assigned to me" tab (edge case). No reason — it's
+  // the user's own work — so this skips the team-lead reason screen.
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/self-organising/unassign-self', function (req, res) {
+    var currentUser = req.session.data['currentUser'] || {}
+    var selected = req.body['selected-orgs']
+    if (!selected) selected = []
+    if (!Array.isArray(selected)) selected = [selected]
+    selected = selected.filter(function (v) { return v && v !== '_unchecked' })
+    var listUrl = SO_BASE + '/certificates?tab=mine'
+
+    if (selected.length === 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'unassign', problem: 'empty' }
+      return res.redirect(listUrl)
+    }
+
+    // Only the user's own assigned cases can be unassigned. If none of the
+    // selection is theirs to unassign, surface the already-unassigned message
+    // (mirrors the team-lead unassign validation).
+    var allocations = req.session.data[SESSION_KEYS.DN_ALLOCATIONS] || {}
+    var assignable = selected.filter(function (orgId) { return allocations[orgId] === currentUser.id })
+    if (assignable.length === 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'unassign', problem: 'already-unassigned', count: selected.length }
+      return res.redirect(listUrl)
+    }
+
+    var unassigned = 0
+    assignable.forEach(function (orgId) { delete allocations[orgId]; unassigned++ })
+    req.session.data[SESSION_KEYS.DN_ALLOCATIONS] = allocations
+    req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'unassign', count: unassigned }
+    res.redirect(listUrl)
+  })
+
+  // ------------------------------------------
+  // ACCEPT / CANCEL JOURNEY (self-organising)
+  // ------------------------------------------
+  // Same flow and templates as the caseworker accept/cancel, routed through the
+  // self-organising base so back/forward stays in this journey. Underlying
+  // state (STATUS_OVERRIDES) is shared, so a case reads the same on every page.
+
+  router.get('/certificates-of-compliance/allocation/self-organising/accept-certificate', function (req, res) {
+    applyPersonaForJourney(req, 'self-organising')
+    var cert = _findCertRaw(req.query.orgId)
+    if (!cert) return res.redirect(SO_BASE + '/certificates')
+    res.render(version + '/certificates-of-compliance/allocation/accept-certificate', {
+      cert: cert, orgId: cert.orgId, journeyBase: SO_BASE, version: version
+    })
+  })
+
+  router.post('/certificates-of-compliance/allocation/self-organising/accept-certificate', function (req, res) {
+    var orgId = req.body.orgId
+    var cert = _findCertRaw(orgId)
+    if (!cert) return res.redirect(SO_BASE + '/certificates')
+    var choice = req.body['confirm-accept']
+    if (choice !== 'yes' && choice !== 'no') {
+      var errText = 'Select yes or no'
+      return res.render(version + '/certificates-of-compliance/allocation/accept-certificate', {
+        cert: cert, orgId: cert.orgId, journeyBase: SO_BASE, version: version,
+        errors: {
+          summary: [{ text: errText, href: '#confirm-accept' }],
+          confirmAccept: { text: errText }
+        }
+      })
+    }
+    if (choice !== 'yes') {
+      return res.redirect(SO_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId))
+    }
+    applyAcceptOverride(req, orgId)
+    req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
+    res.redirect(SO_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId))
+  })
+
+  router.get('/certificates-of-compliance/allocation/self-organising/cancel-certificate', function (req, res) {
+    applyPersonaForJourney(req, 'self-organising')
+    var cert = _findCertRaw(req.query.orgId)
+    if (!cert) return res.redirect(SO_BASE + '/certificates')
+    res.render(version + '/certificates-of-compliance/allocation/cancel-certificate', {
+      cert: cert, orgId: cert.orgId, journeyBase: SO_BASE, version: version
+    })
+  })
+
+  router.post('/certificates-of-compliance/allocation/self-organising/cancel-certificate', function (req, res) {
+    var orgId = req.body.orgId
+    var cert = _findCertRaw(orgId)
+    if (!cert) return res.redirect(SO_BASE + '/certificates')
+    var reason = req.body['cancel-reason']
+    var validReasons = Object.keys(CANCEL_REASON_TEMPLATES)
+    if (!reason || validReasons.indexOf(reason) === -1) {
+      return res.render(version + '/certificates-of-compliance/allocation/cancel-certificate', {
+        cert: cert, orgId: cert.orgId, journeyBase: SO_BASE, version: version,
+        errors: {
+          summary: [{ text: 'Select why you are cancelling this certificate', href: '#cancel-reason' }],
+          cancelReason: { text: 'Select why you are cancelling this certificate' }
+        }
+      })
+    }
+    req.session.data[SESSION_KEYS.CANCEL_REASON] = reason
+    res.redirect(SO_BASE + '/cancel-certificate-check?orgId=' + encodeURIComponent(orgId))
+  })
+
+  router.get('/certificates-of-compliance/allocation/self-organising/cancel-certificate-check', function (req, res) {
+    applyPersonaForJourney(req, 'self-organising')
+    var cert = _findCertRaw(req.query.orgId)
+    if (!cert) return res.redirect(SO_BASE + '/certificates')
+    var reasonKey = req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
+    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
+    res.render(version + '/certificates-of-compliance/allocation/cancel-certificate-check', {
+      cert: cert, orgId: cert.orgId, reasonKey: reasonKey, reasonLabel: template.label,
+      reasonNote: fillReasonTokens(template.note, cert),
+      reasonNote2: fillReasonTokens(template.note2, cert),
+      journeyBase: SO_BASE, version: version
+    })
+  })
+
+  router.get('/certificates-of-compliance/allocation/self-organising/cancel-certificate-email-preview', function (req, res) {
+    applyPersonaForJourney(req, 'self-organising')
+    var cert = _findCertRaw(req.query.orgId)
+    if (!cert) return res.redirect(SO_BASE + '/certificates')
+    var reasonKey = req.query.reason || req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
+    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
+    res.render(version + '/certificates-of-compliance/allocation/cancel-certificate-email-preview', {
+      cert: cert, orgId: cert.orgId, reasonKey: reasonKey, reasonLabel: template.label,
+      reasonNote: fillReasonTokens(template.note, cert),
+      reasonNote2: fillReasonTokens(template.note2, cert),
+      journeyBase: SO_BASE, version: version
+    })
+  })
+
+  router.post('/certificates-of-compliance/allocation/self-organising/cancel-certificate-confirm', function (req, res) {
+    var orgId = req.body.orgId
+    if (!_findCertRaw(orgId)) return res.redirect(SO_BASE + '/certificates')
+    var reasonKey = req.body['cancel-reason'] || req.session.data[SESSION_KEYS.CANCEL_REASON] || ''
+    applyCancelOverride(req, orgId, reasonKey)
+    delete req.session.data[SESSION_KEYS.CANCEL_REASON]
+    req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
+    res.redirect(SO_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId))
   })
 
 
