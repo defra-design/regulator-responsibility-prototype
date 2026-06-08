@@ -22,6 +22,7 @@ var version = 'v3'
 var SESSION_KEYS = {
   ALLOCATIONS: 'm3-allocations',
   DN_ALLOCATIONS: 'm3-dn-allocations',
+  PA_ALLOCATIONS: 'm3-pa-allocations',
   PROPOSED: 'm3-proposed-allocations',
   SUCCESS_BANNER: 'm3-allocation-success',
   ASSIGN_ERROR: 'm3-assign-error',
@@ -32,17 +33,6 @@ var SESSION_KEYS = {
   CANCEL_SUCCESS: 'm3-cancel-success',
   CANCEL_REASON: 'm3-cancel-reason'
 }
-
-// Pre-defined reasons a team lead can give when unassigning cases. The
-// chosen reason (or free-text "Other") is recorded on the case timeline and
-// is only shown to team leads — caseworkers never see why a case was
-// unassigned. Kept here as data so the radio options and the stored value
-// stay in sync (mirrors the cancel-reason templates below).
-var UNASSIGN_REASONS = [
-  'The caseworker is on leave or away from work',
-  'The caseworker\'s workload is at capacity',
-  'The case was assigned to the wrong caseworker'
-]
 
 // ============================================
 // Cancel reason templates
@@ -253,9 +243,8 @@ function _latestActivityMs (req, orgId) {
 
 // Record an unassign event on the case timeline. Stamped just after the most
 // recent activity (so it lands at the top of the newest-first timeline, the
-// same way notes are) and stored per orgId in the session. The reason is only
-// ever surfaced to team leads — see the visibility rule in activity.njk.
-function recordUnassignEvent (req, orgId, reason, byName) {
+// same way notes are) and stored per orgId in the session.
+function recordUnassignEvent (req, orgId, byName) {
   if (!orgId) return
   var stampMs = Math.max(Date.now(), _latestActivityMs(req, orgId) + 60000)
   var d = new Date(stampMs)
@@ -263,7 +252,7 @@ function recordUnassignEvent (req, orgId, reason, byName) {
   var timeStr = (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes()
   var bag = req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] || {}
   if (!bag[orgId]) bag[orgId] = []
-  bag[orgId].push({ by: byName || 'Unknown user', reason: reason || '', date: dateStr, time: timeStr })
+  bag[orgId].push({ by: byName || 'Unknown user', date: dateStr, time: timeStr })
   req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] = bag
 }
 
@@ -328,8 +317,7 @@ function buildActivityFor (req, orgId, cert) {
     })
   }
 
-  // Live unassign events (session) — recorded by the unassign-reason flow.
-  // The reason is hidden from caseworkers in the template.
+  // Live unassign events (session) — recorded by the unassign action.
   var unassignBag = req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] || {}
   ;(unassignBag[orgId] || []).forEach(function (e) {
     items.push(_systemActivityItem('unassigned', e))
@@ -878,6 +866,66 @@ function seedDevolvedAllocationsIfEmpty (req) {
 }
 
 // ============================================
+// HELPERS: Allocate-by-preassigned-list journey
+// ============================================
+//
+// Same small devolved team and cert pool as the self-organising journey, but a
+// self-service allocation model. Each member goes in and claims their own
+// producers from a shared pool at the start of the year — there is no central
+// allocator. A claimed producer leaves the pool for everyone else; unassigning
+// one returns it to the pool. Each member then works their own queue, where
+// completed work stays put (only its status changes). Uses its OWN allocation
+// bag (PA_ALLOCATIONS) so it stays independent of the self-organising state.
+
+// The caseload the team shares. A stable, deterministic subset of the
+// direct-producer pool, kept small (~60) so the claim list is realistic to work
+// through in one sitting.
+function getPreassignedScopedCerts (overrides) {
+  return enrichCertificates(overrides || {})
+    .filter(function (c) { return c.type === 'direct-producer' })
+    .sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+    .slice(0, 60)
+}
+
+// Seed a realistic starting state: the other two caseworkers have already
+// claimed some producers, so the signed-in user (dn-cw-01) opens the page to a
+// pool that is already partly taken — demonstrating that a claimed producer is
+// removed from the list for everyone else. The signed-in user starts with an
+// empty queue and claims their own. Runs once per session into the PA bag only.
+function seedPreassignedAllocationsIfEmpty (req) {
+  if (req.session.data[SESSION_KEYS.PA_ALLOCATIONS]) return
+  var certs = getPreassignedScopedCerts({})
+  var allocations = {}
+  var others = ['dn-cw-02', 'dn-cw-03']
+  var idx = 0
+  others.forEach(function (memberId) {
+    for (var k = 0; k < 12 && idx < certs.length; k++, idx++) {
+      allocations[certs[idx].orgId] = memberId
+    }
+  })
+  req.session.data[SESSION_KEYS.PA_ALLOCATIONS] = allocations
+}
+
+// Build the fresh "Not submitted" obligation that a cancellation creates. Clones
+// the cancelled cert (so it keeps the producer's identity and obligation data)
+// but presents as an outstanding, not-yet-submitted certificate. Shares the
+// producer's orgId, so it sorts and links alongside the original; the
+// isNewObligation flag lets the queue label it as a resubmission.
+function spawnNotSubmittedFor (cert) {
+  return Object.assign({}, cert, {
+    submissionStatus: 'Not submitted',
+    submissionDate: null,
+    reviewStatus: 'Pending',
+    reviewedBy: null,
+    reviewDate: null,
+    displayStatus: 'Not submitted',
+    displayStatusClass: 'govuk-tag--grey',
+    displayStatusSortKey: '2-zzzz-' + cert.orgName,
+    isNewObligation: true
+  })
+}
+
+// ============================================
 // HELPER: Derive submission display status (used by search-results table)
 // ============================================
 
@@ -965,6 +1013,22 @@ var PERSONAS = {
       roleLabel: 'Caseworker',
       region: 'Wales'
     }
+  },
+  // Same small devolved team, but a different operating model: the team
+  // pre-allocates every producer across its three caseworkers at the start of
+  // the year, then each member works their own fixed queue — see the
+  // allocate-by-preassigned-list journey below. Shares the devolved cert pool
+  // but uses its own allocation bag (PA_ALLOCATIONS).
+  'allocate-by-preassigned-list': {
+    currentUser: {
+      id: 'dn-cw-01',
+      name: 'Bethan Williams',
+      role: 'allocate-by-preassigned-list',
+      team: 'devolved-nations',
+      teamLabel: 'Devolved nations regulator',
+      roleLabel: 'Caseworker',
+      region: 'Wales'
+    }
   }
 }
 
@@ -975,7 +1039,11 @@ function applyPersonaForJourney (req, key) {
   var persona = PERSONAS[key]
   if (!persona) return
   var current = req.session.data['currentUser']
-  if (!current || current.id !== persona.currentUser.id) {
+  // Compare role as well as id: two personas can share the same person id
+  // (e.g. the devolved self-organising and allocate-by-preassigned-list
+  // journeys are both Bethan Williams) but differ in operating model, so a
+  // stale role must be refreshed when switching journeys.
+  if (!current || current.id !== persona.currentUser.id || current.role !== persona.currentUser.role) {
     req.session.data['currentUser'] = persona.currentUser
   }
 }
@@ -1099,18 +1167,11 @@ function registerM3AllocationRoutes (router) {
 
     var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
 
-    // One-time reassign banner. SUCCESS_BANNER is shared with bulk flows so
-    // we match on type AND orgId to avoid leaking a stale bulk-assign banner.
-    var banner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-    var reassignSuccess = (banner && banner.type === 'reassign' && banner.orgId === orgId) ? banner.memberName : null
-    if (reassignSuccess) delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-
     res.render(version + '/certificates-of-compliance/allocation/team-lead/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
       isMonitoring: isMonitoring,
-      reassignSuccess: reassignSuccess,
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
@@ -1133,142 +1194,10 @@ function registerM3AllocationRoutes (router) {
   })
 
   // ------------------------------------------
-  // Multi-select assign-to-caseworker flow
-  //
-  // Two steps:
-  //   POST /assign-to-caseworker          — stash selected orgs in session,
-  //                                         redirect to the picker GET
-  //   GET  /assign-to-caseworker          — render the caseworker radio picker
-  //   POST /assign-to-caseworker/confirm  — apply allocations, banner, redirect
-  //
-  // The session bag holds the orgs in flight so the picker can survive a
-  // browser refresh and so the POST handler stays render-free (per CLAUDE.md).
-  // ------------------------------------------
-  var PENDING_ASSIGN_KEY = 'team-lead-pending-assignment'
-  var PENDING_UNASSIGN_KEY = 'team-lead-pending-unassignment'
-
-  router.post('/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', function (req, res) {
-    var selected = req.body['selected-orgs']
-    if (!selected) selected = []
-    if (!Array.isArray(selected)) selected = [selected]
-    selected = selected.filter(function (v) { return v && v !== '_unchecked' })
-    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var listUrl = '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending'
-
-    if (selected.length === 0) {
-      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-caseworker', problem: 'empty' }
-      return res.redirect(listUrl)
-    }
-
-    // Block if any selected case already has a caseworker — the team lead must
-    // unassign it before it can be assigned to a different caseworker.
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    var alreadyAssigned = selected.filter(function (orgId) { return !!allocations[orgId] })
-    if (alreadyAssigned.length > 0) {
-      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-caseworker', problem: 'already-assigned', count: alreadyAssigned.length }
-      return res.redirect(listUrl)
-    }
-
-    req.session.data[PENDING_ASSIGN_KEY] = { orgIds: selected, producerType: producerType }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker')
-  })
-
-  // Build the locals object used by both the GET picker and the POST
-  // error-path re-render. Returns null if there's nothing pending.
-  function buildAssignPickerLocals (req) {
-    var pending = req.session.data[PENDING_ASSIGN_KEY]
-    if (!pending || !pending.orgIds || pending.orgIds.length === 0) return null
-
-    var members = getTeamMembers()
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    var enrichedCerts = addAllocationData(allCerts, allocations, members)
-
-    var selectedCerts = pending.orgIds
-      .map(function (orgId) { return enrichedCerts.find(function (c) { return c.orgId === orgId }) })
-      .filter(Boolean)
-
-    var workload = getWorkloadBreakdown(enrichedCerts, allocations, members)
-    var workloadById = {}
-    for (var i = 0; i < workload.length; i++) workloadById[workload[i].id] = workload[i]
-    var radioMembers = members.map(function (m) {
-      var w = workloadById[m.id] || { awaitingReview: 0, totalAllocated: 0 }
-      return {
-        id: m.id,
-        name: m.name,
-        region: m.region || null,
-        awaitingReview: w.awaitingReview,
-        totalAllocated: w.totalAllocated
-      }
-    })
-
-    return {
-      selectedCerts: selectedCerts,
-      selectedCount: selectedCerts.length,
-      members: radioMembers,
-      producerType: pending.producerType,
-      cancelHref: '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending',
-      version: version
-    }
-  }
-
-  router.get('/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    var locals = buildAssignPickerLocals(req)
-    if (!locals) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
-    }
-    res.render(version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', locals)
-  })
-
-  router.post('/certificates-of-compliance/allocation/team-lead/assign-to-caseworker/confirm', function (req, res) {
-    var pending = req.session.data[PENDING_ASSIGN_KEY]
-    var memberId = req.body['assign-to']
-    if (!pending || !pending.orgIds || pending.orgIds.length === 0) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker')
-    }
-
-    var members = getTeamMembers()
-    var validMember = !!memberId && members.some(function (m) { return m.id === memberId })
-
-    // Missing or invalid caseworker — re-render the picker with an inline
-    // error rather than silently bouncing back to the GET (which dropped
-    // the user with no feedback before).
-    if (!validMember) {
-      var locals = buildAssignPickerLocals(req)
-      if (!locals) {
-        return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker')
-      }
-      locals.errors = {
-        summary: [{ text: 'Select a caseworker', href: '#assign-to' }],
-        assignTo: { text: 'Select a caseworker' }
-      }
-      return res.render(version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', locals)
-    }
-
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    pending.orgIds.forEach(function (orgId) { allocations[orgId] = memberId })
-    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
-
-    var memberName = memberId
-    for (var i = 0; i < members.length; i++) if (members[i].id === memberId) { memberName = members[i].name; break }
-
-    req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
-      type: 'assign',
-      count: pending.orgIds.length,
-      memberName: memberName
-    }
-    delete req.session.data[PENDING_ASSIGN_KEY]
-
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending')
-  })
-
-  // ------------------------------------------
   // POST /allocation/team-lead/unassign
   // Bulk unassign — team leads can unassign any caseworker's cases,
   // returning them to the unallocated pool. Shares the same checkbox
-  // selection as the "Assign to caseworker" button (secondary button on
-  // each tab panel).
+  // selection as the other tab buttons.
   // ------------------------------------------
   router.post('/certificates-of-compliance/allocation/team-lead/unassign', function (req, res) {
     var selected = req.body['selected-orgs']
@@ -1291,95 +1220,19 @@ function registerM3AllocationRoutes (router) {
       return res.redirect(listUrl)
     }
 
-    // Stash and move to the reason screen — the unassign happens on confirm.
-    req.session.data[PENDING_UNASSIGN_KEY] = { orgIds: assignable, producerType: producerType }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/unassign-reason')
-  })
-
-  // Locals for both the GET reason screen and the POST error re-render.
-  // Returns null when nothing is pending.
-  function buildUnassignReasonLocals (req) {
-    var pending = req.session.data[PENDING_UNASSIGN_KEY]
-    if (!pending || !pending.orgIds || pending.orgIds.length === 0) return null
-
-    var members = getTeamMembers()
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    var enrichedCerts = addAllocationData(allCerts, allocations, members)
-    var selectedCerts = pending.orgIds
-      .map(function (orgId) { return enrichedCerts.find(function (c) { return c.orgId === orgId }) })
-      .filter(Boolean)
-
-    return {
-      selectedCerts: selectedCerts,
-      selectedCount: pending.orgIds.length,
-      reasons: UNASSIGN_REASONS,
-      cancelHref: '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending',
-      version: version
-    }
-  }
-
-  // GET reason screen — team lead gives one reason for the whole batch.
-  router.get('/certificates-of-compliance/allocation/team-lead/unassign-reason', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    var locals = buildUnassignReasonLocals(req)
-    if (!locals) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
-    }
-    res.render(version + '/certificates-of-compliance/allocation/team-lead/unassign-reason', locals)
-  })
-
-  // POST confirm — validate the reason, then unassign every pending case and
-  // record an unassign event (with the reason) on each case timeline.
-  router.post('/certificates-of-compliance/allocation/team-lead/unassign-reason/confirm', function (req, res) {
-    var pending = req.session.data[PENDING_UNASSIGN_KEY]
-    if (!pending || !pending.orgIds || pending.orgIds.length === 0) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
-    }
-
-    var reasonChoice = req.body['unassign-reason']
-    var otherText = (req.body['unassign-reason-other'] || '').trim()
-
-    var errors = null
-    if (!reasonChoice) {
-      errors = {
-        summary: [{ text: 'Select a reason for unassigning', href: '#unassign-reason' }],
-        reason: { text: 'Select a reason for unassigning' }
-      }
-    } else if (reasonChoice === 'other' && !otherText) {
-      errors = {
-        summary: [{ text: 'Give a reason for unassigning', href: '#unassign-reason-other' }],
-        other: { text: 'Give a reason for unassigning' }
-      }
-    }
-    if (errors) {
-      var errLocals = buildUnassignReasonLocals(req)
-      if (!errLocals) {
-        return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
-      }
-      errLocals.errors = errors
-      errLocals.reasonValue = reasonChoice
-      errLocals.otherText = otherText
-      return res.render(version + '/certificates-of-compliance/allocation/team-lead/unassign-reason', errLocals)
-    }
-
-    var reason = reasonChoice === 'other' ? otherText : reasonChoice
+    // Unassign inline — no reason screen.
     var currentUser = req.session.data['currentUser'] || {}
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     var unassigned = 0
-    pending.orgIds.forEach(function (orgId) {
+    assignable.forEach(function (orgId) {
       if (allocations[orgId]) {
         delete allocations[orgId]
-        recordUnassignEvent(req, orgId, reason, currentUser.name)
+        recordUnassignEvent(req, orgId, currentUser.name)
         unassigned++
       }
     })
     req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
     req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'unassign', count: unassigned }
-
-    var producerType = pending.producerType
-    delete req.session.data[PENDING_UNASSIGN_KEY]
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending')
+    res.redirect(listUrl)
   })
 
   // ------------------------------------------
@@ -2251,6 +2104,344 @@ function registerM3AllocationRoutes (router) {
 
 
   // ============================================
+  // DEVOLVED NATIONS — ALLOCATE-BY-PREASSIGNED-LIST JOURNEY
+  // ============================================
+  //
+  // Same small devolved team as the self-organising journey, but a self-service
+  // allocation model. Rather than a central person distributing the work, each
+  // member opens the page and claims their own producers from a shared pool at
+  // the start of the year. A claimed producer leaves the pool for everyone
+  // else; unassigning one returns it to the pool. Each member then works their
+  // own tab-less queue, where completed work stays put (only its status
+  // changes). Reuses the caseworker/self-organising detail + accept/cancel
+  // building blocks; the differences are the claim page, an independent
+  // allocation bag (PA_ALLOCATIONS), and a single tab-less queue.
+
+  var PA_BASE = '/' + version + '/certificates-of-compliance/allocation/preassigned'
+  var PA_VIEW = version + '/certificates-of-compliance/allocation/preassigned'
+
+  // ------------------------------------------
+  // GET /allocation/preassigned/certificates
+  // The signed-in member's queue — the producers they have claimed, sorted
+  // Pending (oldest first) → Not submitted → Accepted → Cancelled. Always
+  // offers an "Assign producers" button to claim more from the pool.
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/preassigned/certificates', function (req, res) {
+    applyPersonaForJourney(req, 'allocate-by-preassigned-list')
+    seedPreassignedAllocationsIfEmpty(req)
+    var currentUser = req.session.data['currentUser'] || {}
+    var allCerts = getPreassignedScopedCerts(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.PA_ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getDevolvedMembers())
+
+    // The signed-in member's own queue, sorted Pending (oldest) → Not
+    // submitted → Accepted → Cancelled — the order they should work it in.
+    var queue = buildMineTab(allCerts, currentUser.id)
+
+    // Cancelling a certificate ends that submission, but the producer still owes
+    // a compliant one — so a fresh "Not submitted" submission is spawned for
+    // each cancelled case. The cancelled submission itself drops off the queue:
+    // it's history now and is shown on the certificate details page. Only the
+    // spawned, still-outstanding work stays on the top-level list. Re-sort so the
+    // spawned rows sit with the other not-submitted work.
+    var spawned = []
+    queue.forEach(function (row) {
+      if (row.displayStatus === 'Cancelled') spawned.push(spawnNotSubmittedFor(row))
+    })
+    queue = queue.filter(function (row) { return row.displayStatus !== 'Cancelled' })
+    if (spawned.length > 0) {
+      queue = queue.concat(spawned).sort(function (a, b) {
+        return a.displayStatusSortKey.localeCompare(b.displayStatusSortKey)
+      })
+    }
+
+    var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
+    delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
+
+    res.render(PA_VIEW + '/certificates', {
+      queue: queue,
+      currentUser: currentUser,
+      successBanner: successBanner,
+      assignError: assignError,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // GET /allocation/preassigned/allocate
+  // The claim page: the pool of producers nobody has claimed yet. The member
+  // multi-selects the ones they want, then saves to add them to their queue.
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/preassigned/allocate', function (req, res) {
+    applyPersonaForJourney(req, 'allocate-by-preassigned-list')
+    seedPreassignedAllocationsIfEmpty(req)
+    var currentUser = req.session.data['currentUser'] || {}
+    var allCerts = getPreassignedScopedCerts(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.PA_ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getDevolvedMembers())
+
+    // Only producers nobody holds are available to claim. Allocation is a
+    // start-of-year activity that happens before any certificates are submitted,
+    // so every producer in the pool reads as Not submitted. Accepted producers
+    // are deliberately kept in the pool (not filtered out) so a future version
+    // can show them as complete / not needing allocation — here they simply
+    // present as Not submitted for this pre-submission demo.
+    var pool = allCerts.filter(function (c) { return !c.allocatedTo }).map(function (c) {
+      return Object.assign({}, c, { displayStatus: 'Not submitted', displayStatusClass: 'govuk-tag--grey' })
+    })
+
+    var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
+    delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
+
+    res.render(PA_VIEW + '/allocate', {
+      pool: pool,
+      currentUser: currentUser,
+      assignError: assignError,
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // POST /allocation/preassigned/allocate
+  // Claim the selected producers for the signed-in member. Skips any that have
+  // been claimed by someone else in the meantime.
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/preassigned/allocate', function (req, res) {
+    var currentUser = req.session.data['currentUser'] || {}
+    if (!currentUser.id) return res.redirect('/')
+
+    var selected = req.body['selected-orgs']
+    if (!selected) selected = []
+    if (!Array.isArray(selected)) selected = [selected]
+    selected = selected.filter(function (v) { return v && v !== '_unchecked' })
+
+    var listUrl = PA_BASE + '/allocate'
+    if (selected.length === 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-me', problem: 'empty' }
+      return res.redirect(listUrl)
+    }
+
+    var allocations = req.session.data[SESSION_KEYS.PA_ALLOCATIONS] || {}
+    // Only claim producers still free — guard against one taken by someone else.
+    var claimable = selected.filter(function (orgId) { return !allocations[orgId] })
+    claimable.forEach(function (orgId) { allocations[orgId] = currentUser.id })
+    req.session.data[SESSION_KEYS.PA_ALLOCATIONS] = allocations
+
+    if (claimable.length > 0) {
+      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'self-assign', count: claimable.length }
+    }
+    res.redirect(PA_BASE + '/certificates')
+  })
+
+  // ------------------------------------------
+  // POST /allocation/preassigned/unassign
+  // Return selected producers to the shared pool. Every queue row is selectable,
+  // but accepted work stays on the queue — trying to unassign it is blocked with
+  // a validation message rather than hidden. (Cancelled submissions no longer
+  // appear on the queue; the spawned not-submitted resubmission can be
+  // unassigned like any other in-flight work.)
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/preassigned/unassign', function (req, res) {
+    var currentUser = req.session.data['currentUser'] || {}
+    var selected = req.body['selected-orgs']
+    if (!selected) selected = []
+    if (!Array.isArray(selected)) selected = [selected]
+    selected = selected.filter(function (v) { return v && v !== '_unchecked' })
+
+    var listUrl = PA_BASE + '/certificates'
+    if (selected.length === 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'unassign', problem: 'empty' }
+      return res.redirect(listUrl)
+    }
+
+    // Block the action if any selection is an accepted submission — those stay
+    // on the queue. A cancelled producer's only visible row is the spawned
+    // not-submitted resubmission, which is in-flight work and can be unassigned.
+    // Look the status up from the override-applied cert pool.
+    var certs = getPreassignedScopedCerts(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var certById = {}
+    certs.forEach(function (c) { certById[c.orgId] = c })
+    var blocked = selected.filter(function (orgId) {
+      var c = certById[orgId]
+      return c && c.reviewStatus === 'Accepted'
+    })
+    if (blocked.length > 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'unassign', problem: 'completed', count: blocked.length }
+      return res.redirect(listUrl)
+    }
+
+    var allocations = req.session.data[SESSION_KEYS.PA_ALLOCATIONS] || {}
+    var removable = selected.filter(function (orgId) { return allocations[orgId] === currentUser.id })
+    removable.forEach(function (orgId) { delete allocations[orgId] })
+    req.session.data[SESSION_KEYS.PA_ALLOCATIONS] = allocations
+
+    if (removable.length > 0) {
+      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'unassign', count: removable.length }
+    }
+    res.redirect(listUrl)
+  })
+
+  // ------------------------------------------
+  // GET /allocation/preassigned/certificate-details
+  // ------------------------------------------
+  router.get('/certificates-of-compliance/allocation/preassigned/certificate-details', function (req, res) {
+    applyPersonaForJourney(req, 'allocate-by-preassigned-list')
+    var orgId = req.query.orgId
+    var currentUser = req.session.data['currentUser'] || {}
+    var allCerts = getPreassignedScopedCerts(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.PA_ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getDevolvedMembers())
+
+    var cert = allCerts.find(function (c) { return c.orgId === orgId })
+    if (!cert) {
+      return res.redirect(PA_BASE + '/certificates')
+    }
+
+    var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
+    var isMine = cert.allocatedTo === currentUser.id
+
+    var acceptSuccess = req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] === orgId
+    var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS] === orgId
+    if (acceptSuccess) delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
+    if (cancelSuccess) delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
+
+    res.render(PA_VIEW + '/certificate-details', {
+      cert: cert,
+      obligationStatus: cert.obligationStatus,
+      breakdown: cert.breakdown,
+      isMonitoring: isMonitoring,
+      isMine: isMine,
+      acceptSuccess: acceptSuccess,
+      cancelSuccess: cancelSuccess,
+      journeyBase: PA_BASE,
+      previousCertificates: buildPreviousCertificates(cert),
+      deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
+      comments: getCommentsFor(req, orgId),
+      activity: buildActivityFor(req, orgId, cert),
+      isTeamLead: false,
+      addCommentUrl: PA_BASE + '/add-comment',
+      version: version
+    })
+  })
+
+  // ------------------------------------------
+  // POST /allocation/preassigned/add-comment
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/preassigned/add-comment', function (req, res) {
+    var orgId = req.body.orgId
+    addCommentForUser(req, orgId, req.body['comment-text'], req.session.data['currentUser'] || {})
+    res.redirect(PA_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId) + '#case-notes')
+  })
+
+  // ------------------------------------------
+  // ACCEPT / CANCEL JOURNEY (allocate-by-preassigned-list)
+  // ------------------------------------------
+  // Same flow and templates as the caseworker accept/cancel, routed through the
+  // preassigned base so back/forward stays in this journey. Underlying state
+  // (STATUS_OVERRIDES) is shared, so a case reads the same on every page.
+
+  router.get('/certificates-of-compliance/allocation/preassigned/accept-certificate', function (req, res) {
+    applyPersonaForJourney(req, 'allocate-by-preassigned-list')
+    var cert = _findCertRaw(req.query.orgId)
+    if (!cert) return res.redirect(PA_BASE + '/certificates')
+    res.render(version + '/certificates-of-compliance/allocation/accept-certificate', {
+      cert: cert, orgId: cert.orgId, journeyBase: PA_BASE, version: version
+    })
+  })
+
+  router.post('/certificates-of-compliance/allocation/preassigned/accept-certificate', function (req, res) {
+    var orgId = req.body.orgId
+    var cert = _findCertRaw(orgId)
+    if (!cert) return res.redirect(PA_BASE + '/certificates')
+    var choice = req.body['confirm-accept']
+    if (choice !== 'yes' && choice !== 'no') {
+      var errText = 'Select yes or no'
+      return res.render(version + '/certificates-of-compliance/allocation/accept-certificate', {
+        cert: cert, orgId: cert.orgId, journeyBase: PA_BASE, version: version,
+        errors: {
+          summary: [{ text: errText, href: '#confirm-accept' }],
+          confirmAccept: { text: errText }
+        }
+      })
+    }
+    if (choice !== 'yes') {
+      return res.redirect(PA_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId))
+    }
+    applyAcceptOverride(req, orgId)
+    req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
+    res.redirect(PA_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId))
+  })
+
+  router.get('/certificates-of-compliance/allocation/preassigned/cancel-certificate', function (req, res) {
+    applyPersonaForJourney(req, 'allocate-by-preassigned-list')
+    var cert = _findCertRaw(req.query.orgId)
+    if (!cert) return res.redirect(PA_BASE + '/certificates')
+    res.render(version + '/certificates-of-compliance/allocation/cancel-certificate', {
+      cert: cert, orgId: cert.orgId, journeyBase: PA_BASE, version: version
+    })
+  })
+
+  router.post('/certificates-of-compliance/allocation/preassigned/cancel-certificate', function (req, res) {
+    var orgId = req.body.orgId
+    var cert = _findCertRaw(orgId)
+    if (!cert) return res.redirect(PA_BASE + '/certificates')
+    var reason = req.body['cancel-reason']
+    var validReasons = Object.keys(CANCEL_REASON_TEMPLATES)
+    if (!reason || validReasons.indexOf(reason) === -1) {
+      return res.render(version + '/certificates-of-compliance/allocation/cancel-certificate', {
+        cert: cert, orgId: cert.orgId, journeyBase: PA_BASE, version: version,
+        errors: {
+          summary: [{ text: 'Select why you are cancelling this certificate', href: '#cancel-reason' }],
+          cancelReason: { text: 'Select why you are cancelling this certificate' }
+        }
+      })
+    }
+    req.session.data[SESSION_KEYS.CANCEL_REASON] = reason
+    res.redirect(PA_BASE + '/cancel-certificate-check?orgId=' + encodeURIComponent(orgId))
+  })
+
+  router.get('/certificates-of-compliance/allocation/preassigned/cancel-certificate-check', function (req, res) {
+    applyPersonaForJourney(req, 'allocate-by-preassigned-list')
+    var cert = _findCertRaw(req.query.orgId)
+    if (!cert) return res.redirect(PA_BASE + '/certificates')
+    var reasonKey = req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
+    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
+    res.render(version + '/certificates-of-compliance/allocation/cancel-certificate-check', {
+      cert: cert, orgId: cert.orgId, reasonKey: reasonKey, reasonLabel: template.label,
+      reasonNote: fillReasonTokens(template.note, cert),
+      reasonNote2: fillReasonTokens(template.note2, cert),
+      journeyBase: PA_BASE, version: version
+    })
+  })
+
+  router.get('/certificates-of-compliance/allocation/preassigned/cancel-certificate-email-preview', function (req, res) {
+    applyPersonaForJourney(req, 'allocate-by-preassigned-list')
+    var cert = _findCertRaw(req.query.orgId)
+    if (!cert) return res.redirect(PA_BASE + '/certificates')
+    var reasonKey = req.query.reason || req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
+    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
+    res.render(version + '/certificates-of-compliance/allocation/cancel-certificate-email-preview', {
+      cert: cert, orgId: cert.orgId, reasonKey: reasonKey, reasonLabel: template.label,
+      reasonNote: fillReasonTokens(template.note, cert),
+      reasonNote2: fillReasonTokens(template.note2, cert),
+      journeyBase: PA_BASE, version: version
+    })
+  })
+
+  router.post('/certificates-of-compliance/allocation/preassigned/cancel-certificate-confirm', function (req, res) {
+    var orgId = req.body.orgId
+    if (!_findCertRaw(orgId)) return res.redirect(PA_BASE + '/certificates')
+    var reasonKey = req.body['cancel-reason'] || req.session.data[SESSION_KEYS.CANCEL_REASON] || ''
+    applyCancelOverride(req, orgId, reasonKey)
+    delete req.session.data[SESSION_KEYS.CANCEL_REASON]
+    req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
+    res.redirect(PA_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId))
+  })
+
+
+  // ============================================
   // TEAM-LEAD DISTRIBUTE & ASSIGN (kept at original URLs, used by EA team lead)
   // ============================================
 
@@ -2427,97 +2618,7 @@ function registerM3AllocationRoutes (router) {
   })
 
 
-  // ============================================
-  // SINGLE-CASE RE-ASSIGN (team leads only)
-  // ============================================
-  // Replaces the bulk-page Re-assign action on the cert-details summary list.
-  // Shows a per-case picker with workload counts so the team lead can pick
-  // the right caseworker without leaving the case context.
-
-  function buildReassignContext (req, persona, members, orgIdOverride) {
-    var orgId = orgIdOverride || req.query.orgId
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    var enrichedCerts = addAllocationData(allCerts, allocations, members)
-    var cert = enrichedCerts.find(function (c) { return c.orgId === orgId })
-    if (!cert) return null
-
-    // Workload counts for each member, formatted for radio hints.
-    var workload = getWorkloadBreakdown(enrichedCerts, allocations, members)
-    var workloadById = {}
-    for (var i = 0; i < workload.length; i++) workloadById[workload[i].id] = workload[i]
-    var radioMembers = members.map(function (m) {
-      var w = workloadById[m.id] || { awaitingReview: 0, totalAllocated: 0 }
-      return {
-        id: m.id,
-        name: m.name,
-        region: m.region || null,
-        awaitingReview: w.awaitingReview,
-        totalAllocated: w.totalAllocated,
-        isCurrent: cert.allocatedTo === m.id
-      }
-    })
-    return { cert: cert, members: radioMembers, currentAssigneeId: cert.allocatedTo }
-  }
-
-  function applyReassign (req, persona, members, orgId, memberId) {
-    if (!orgId || !memberId) return null
-    // Validate member is in the persona's allowed list.
-    var valid = members.some(function (m) { return m.id === memberId })
-    if (!valid) return null
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    allocations[orgId] = memberId
-    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
-    var name = memberId
-    for (var i = 0; i < members.length; i++) if (members[i].id === memberId) { name = members[i].name; break }
-    req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
-      type: 'reassign',
-      orgId: orgId,
-      memberName: name
-    }
-    return name
-  }
-
-  // EA team-lead reassign
-  router.get('/certificates-of-compliance/allocation/team-lead/reassign-case', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    var ctx = buildReassignContext(req, 'team-lead', getTeamMembers())
-    if (!ctx) return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
-    res.render(version + '/certificates-of-compliance/allocation/reassign-case', {
-      cert: ctx.cert,
-      members: ctx.members,
-      currentAssigneeId: ctx.currentAssigneeId,
-      formAction: '/' + version + '/certificates-of-compliance/allocation/team-lead/reassign-case',
-      cancelHref: '/' + version + '/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=' + encodeURIComponent(ctx.cert.orgId),
-      version: version
-    })
-  })
-
-  router.post('/certificates-of-compliance/allocation/team-lead/reassign-case', function (req, res) {
-    var orgId = req.body.orgId
-    var memberId = req.body['assign-to']
-    var members = getTeamMembers()
-    var validMember = members.some(function (m) { return m.id === memberId })
-    if (!memberId || !validMember) {
-      var ctx = buildReassignContext(req, 'team-lead', members, orgId)
-      if (!ctx) return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
-      return res.render(version + '/certificates-of-compliance/allocation/reassign-case', {
-        cert: ctx.cert,
-        members: ctx.members,
-        currentAssigneeId: ctx.currentAssigneeId,
-        formAction: '/' + version + '/certificates-of-compliance/allocation/team-lead/reassign-case',
-        cancelHref: '/' + version + '/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=' + encodeURIComponent(ctx.cert.orgId),
-        version: version,
-        errors: {
-          summary: [{ text: 'Select a caseworker', href: '#assign-to' }],
-          assignTo: { text: 'Select a caseworker' }
-        }
-      })
-    }
-    applyReassign(req, 'team-lead', members, orgId, memberId)
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=' + encodeURIComponent(orgId))
-  })
-
 }
+
 
 module.exports = { registerM3AllocationRoutes }

@@ -1,6 +1,6 @@
 # Allocation — CSOC requirements
 
-> Status: Updated · Prototype version: v3 · Originally captured: 2026-06-03 · Last updated: 2026-06-05
+> Status: Updated · Prototype version: v3 · Originally captured: 2026-06-03 · Last updated: 2026-06-08
 > Purpose: Hand the allocation prototype design over to business analysts and engineers to scope and build.
 
 ## Contents
@@ -9,6 +9,7 @@
 - [Scope and decisions](#scope-and-decisions)
 - [Personas](#personas)
 - [Functional requirements](#functional-requirements)
+- [User needs](#user-needs)
 - [Journeys](#journeys)
 - [Submission statuses and tab membership](#submission-statuses-and-tab-membership)
 - [Entry and exit points](#entry-and-exit-points)
@@ -45,16 +46,14 @@ The list is split by producer type (direct producers / compliance schemes) and f
 | Cancelled tab | Cancelled certificates fall out of all three status tabs by filter logic. They are only reachable via search or the "Assigned to me" tab. No dedicated Cancelled tab exists. See open questions. |
 | Capacity limits | No cap on cases per caseworker. The team lead uses workload counts as a judgement guide, not a system-enforced limit. |
 | Multi-team / multi-regulator | The prototype is scoped to the EA compliance-schemes team. NRW, SEPA, NIEA are not represented in the allocation model. |
-| The `assign.njk` page | An earlier bulk-assign page at `/allocation/assign`. Kept for reference but the pattern is broken — do not copy it. The current live assign flow is the team-lead multi-select picker at `/allocation/team-lead/assign-to-caseworker`. |
+| The `assign.njk` page | An earlier bulk-assign page at `/allocation/assign`. Kept for reference but the pattern is broken — do not copy it. |
 
 ### Design decisions
 
 | Decision | Notes |
 |----------|-------|
 | Caseworker cannot unassign their own cases | Only a team lead can unassign. A caseworker who needs to hand back a case must ask their team lead. |
-| Unassign requires a reason | The team lead must give a reason before the unassign is applied. Reasons are recorded on the case timeline but are only visible to team leads — caseworkers never see why a case was unassigned. |
-| Team lead does not accept or cancel | The team lead detail page has no Accept/Cancel buttons. The prototype routes the team lead to the caseworker view to act on a case. |
-| Prototype seeds 10 cases on first visit | `seedAllocationsIfEmpty` assigns 10 Pending cases to the EA caseworker persona (cs-cw-01) and 50 across the other 9 caseworkers on first visit, so both personas start in a realistic state. Runs once per session; does not overwrite after a Distribute or Assign action. |
+| Unassigning does not capture a reason | A team lead returns a case to the unallocated pool in one action. No reason is asked for or recorded. |
 | "Cancel" and "reject" | These are the same action in the prototype. Terminology is still to be confirmed with stakeholders — see open questions. |
 | Producer-type sub-navigation | Direct producers and compliance schemes are shown in separate streams, selected by a sub-nav above the tabs. Counts in each tab reflect the current producer-type view only. |
 
@@ -64,7 +63,7 @@ The list is split by producer type (direct producers / compliance schemes) and f
 
 | Persona | Organisation | Role |
 |---|---|---|
-| Team lead  | Environment Agency | Oversees the queue. Distributes, assigns, and unassigns cases. Adds case notes. Does not review. |
+| Team lead  | Environment Agency | Oversees the queue. Distributes and unassigns cases. Adds case notes. Can also accept or cancel submissions. |
 | Caseworker | Environment Agency | Claims and reviews cases. Accepts or cancels submissions. Adds case notes. Cannot distribute or unassign. |
 
 **Prototype identities**
@@ -82,29 +81,64 @@ Persona is applied automatically on first GET of any journey URL. Switching pers
 
 High-level requirements grouped by who can do what. IDs are stable so they can be referenced.
 
-### Shared (SH)
-
-| ID | Requirement | Description |
-|---|---|---|
-| SH-1 | Add a case note | Add a shared note to a case, visible to the whole team. |
-| SH-2 | Self-assign cases | Claim one or more unallocated cases from the Pending tab. |
-
-### Team lead only (TL)
+### Team lead (TL)
 
 | ID | Requirement | Description |
 |---|---|---|
 | TL-1 | See allocation and review progress | View counts by status, plus submissions to action and total allocated. |
 | TL-2 | Bulk assign submissions to caseworkers | Split the unallocated pending pool across caseworkers, then review and confirm. |
-| TL-3 | Assign selected cases to a caseworker | Multi-select cases and assign them to one caseworker. |
-| TL-4 | Unassign selected cases from a caseworker | Return selected cases to the unallocated pool, giving a reason. |
-| TL-5 | Reassign a single case | From the case detail page, move a case from one caseworker to another. |
+| TL-4 | Unassign selected cases from a caseworker | Return selected cases to the unallocated pool. |
+| TL-6 | Accept a certificate / statement | Confirm the submission is accepted; record the outcome on the case. |
+| TL-7 | Cancel a certificate / statement | Select a reason, review the check page, preview the email, confirm cancellation. |
+| TL-8 | Add a case note | Add a shared note to a case, visible to the whole team. |
+| TL-9 | Self-assign cases | Claim one or more unallocated cases from the Pending tab. |
 
-### Caseworker only (CW)
+### Caseworker (CW)
 
 | ID | Requirement | Description |
 |---|---|---|
 | CW-1 | Accept a certificate / statement | Confirm the submission is accepted; record the outcome on the case. |
 | CW-2 | Cancel a certificate / statement | Select a reason, review the check page, preview the email, confirm cancellation. |
+| CW-3 | Add a case note | Add a shared note to a case, visible to the whole team. |
+| CW-4 | Self-assign cases | Claim one or more unallocated cases from the Pending tab. |
+
+
+
+## User needs
+
+This section restates the functional requirements as user needs in GDS form. Each need identifies the real goal and outcome, not the UI mechanism.
+
+### Team lead needs
+
+| I need to | so that | Done when |
+|-----------|---------|-----------|
+| see the current status and allocation of submissions | I can spot cases at risk of missing the 31 January deadline and identify resource gaps early | Nothing is slipping toward the deadline without me knowing, and I can see where the team is overloaded. |
+| share out the unassigned cases across my team fairly | I can balance the team fairly without assigning cases one by one | The unallocated workload is split fairly across the team and every case has an owner. |
+| unassign cases when a caseworker becomes unavailable | work does not stall | Cases that can't be handled are back in the unallocated pool and ready for someone else. |
+| accept a submitted certificate or statement | the producer's submission is formally closed for this review period | The case is closed for this year and I can move on, confident the decision is on record for anyone who looks later. |
+| reject a submission that isn't right and tell the producer why | the producer understands what went wrong and knows how to resubmit before the 31 January deadline | The producer knows exactly what was wrong and what to do, with enough time to resubmit before the deadline. |
+| add a note to a case visible to everyone reviewing it | caseworkers have the context they need when they inherit a case and important decisions are not lost on handover | The next person to pick up the case has the context they need, and the reasoning behind decisions isn't lost. |
+| take on unassigned cases when I have capacity | I can share the workload fairly | I'm working on cases that suit my capacity, and none are sitting idle waiting for an owner. |
+
+### Caseworker needs
+
+| I need to | so that | Done when |
+|-----------|---------|-----------|
+| accept a submitted certificate or statement | the producer's submission is formally recorded as complete and I can move to my next case | The case is closed for this year and I can move to my next submission. |
+| reject a submission that isn't right and tell the producer why | the producer understands the issue and knows they must resubmit before the deadline | The producer knows exactly what was wrong and what to do, with enough time to resubmit before the deadline. |
+| add notes to cases visible to the whole team | if a case is passed to someone else my findings are not lost and others have the context they need | The next person to review this case has the context they need, and my work isn't lost if the case moves to someone else. |
+| take on unassigned cases when I have capacity | I can keep my workload steady and cases do not sit idle waiting to be reviewed | I'm working on cases that suit my capacity, and none are sitting idle waiting for an owner. |
+
+### Gaps and deferred needs
+
+The following user needs have been identified as important to the service but are not yet in functional requirements. They represent design debt or future scope.
+
+| As a | I need to | so that | Rationale |
+|------|-----------|---------|-----------|
+| caseworker | understand what action to take when I open a case after 31 January | I do not make a decision in uncertainty about whether the producer can still resubmit | A case may still show as pending even if the deadline is past; the caseworker has no in-service guidance about what this means or what to do. |
+| caseworker | see why my case was unassigned | I understand the decision and do not feel it was arbitrary | No reason is captured when a case is unassigned, so a caseworker has no way to find out why their case was handed back. |
+| caseworker | hand back a case I cannot handle | I do not have to ask my team lead verbally | Currently there is no self-service workflow for caseworkers to return a case they cannot or should not handle. |
+| team lead or caseworker | find a case quickly by producer name, reference, or other detail | I can locate a case quickly without scrolling through tabs and lists | Currently there is no search feature; cases can only be found by navigating tabs and sorting. |
 
 
 
@@ -115,9 +149,8 @@ High-level requirements grouped by who can do what. IDs are stable so they can b
 1. Arrives at the Pending tab (direct producers, default). Reads the progress stats.
 2. Switches between direct producers / compliance schemes and status tabs as needed.
 3. Distributes work: clicks "Distribute", sets counts per caseworker, reviews the proposed split, confirms.
-4. Or assigns selected cases: selects rows, clicks "Assign to caseworker", picks a caseworker, confirms.
-5. Or unassigns selected cases: selects rows, clicks "Unassign cases", gives a reason, confirms.
-6. Opens a case to add a note or to reassign it to a different caseworker.
+4. Or unassigns selected cases: selects rows, clicks "Unassign cases", confirms.
+5. Opens a case to add a note.
 
 ### Caseworker
 
@@ -175,9 +208,7 @@ The list table renders different status columns depending on producer type.
 |--------|-------|--------------|-------------------|
 | Bulk distribute (step 1 — settings) | Link "Bulk assign" from the allocation panel | None (but if no caseworkers exist, a "No caseworkers available" message renders instead of the form) | Submitting the form goes to step 2 (distribute-review) |
 | Bulk distribute (step 2 — review) | POST from settings page | Proposed allocation must be in session. If not, redirects to the settings page. | Confirming writes allocations to session and redirects to the team lead list with a success banner |
-| Assign to caseworker (multi-select) | POST from list form (checkboxes selected, "Assign to caseworker" button) | At least one case selected; none already assigned. If validation fails: error summary on list, no redirect to picker. If valid: pending assignment stored in session, redirect to the picker GET. | Confirming the picker writes allocations and redirects to the list with a success banner. Cancelling returns to the list. |
-| Unassign cases | POST from list form ("Unassign cases" button) | At least one case selected; at least one currently assigned. If none are assigned: error on list. | Reason screen submitted → allocations removed, unassign event recorded on each timeline, redirect to list with success banner |
-| Reassign (single case) | Link "Re-assign" on team lead detail page | `orgId` must be in session context | Confirming a new caseworker redirects to the detail page with a success banner. Cancelling returns to the detail page. |
+| Unassign cases | POST from list form ("Unassign cases" button) | At least one case selected; at least one currently assigned. If none are assigned: error on list. | Allocations removed immediately, unassign recorded on each timeline, redirect to list with success banner |
 | Self-assign (team lead) | POST "Assign to me" button from list or "Assign self" GET from detail page | Cases must be unallocated. Already-assigned cases: error summary on list. | Redirect to list (from list) or detail page (from detail) with success banner |
 
 ### Allocation actions (caseworker)
@@ -209,36 +240,15 @@ All errors use `govukErrorSummary` at the top of the page and an inline `errorMe
 |---------|--------------|----------------|
 | No reason radio selected on cancel page | "There is a problem" + "Select why you are cancelling this certificate" | "Select why you are cancelling this certificate" on the radio group |
 
-### Assign to caseworker (multi-select picker)
-
-| Trigger | Error summary | Inline message |
-|---------|--------------|----------------|
-| No caseworker radio selected | "There is a problem" + "Select a caseworker" | "Select a caseworker" on the radio group |
-
-### Unassign reason
-
-| Trigger | Error summary | Inline message |
-|---------|--------------|----------------|
-| No reason selected | "There is a problem" + "Select a reason for unassigning" | "Select a reason for unassigning" on the radio group |
-| "Other" selected but no text entered | "There is a problem" + "Give a reason for unassigning" | "Give a reason for unassigning" on the character count field |
-
 ### List page bulk actions (error summary on list, no redirect to sub-page)
 
 | Trigger | Error shown |
 |---------|------------|
-| "Assign to caseworker" clicked with nothing selected | "Select a submission to assign to a caseworker" |
 | "Unassign cases" clicked with nothing selected | "Select a submission to unassign" |
 | "Assign to me" (team lead) clicked with nothing selected | "Select a submission to assign to you" |
-| "Assign to caseworker" clicked and selected cases already assigned | "This case is already assigned. Unassign it first." (1 case) / "These cases are already assigned. Unassign them first." (multiple) |
 | "Unassign cases" clicked and selected cases already unallocated | "This case is already unassigned." (1) / "These cases are already unassigned." (multiple) |
 | "Assign to me" (team lead or caseworker) clicked and cases already assigned to someone else | "You must unassign a case before you can assign it to yourself." |
 | "Assign to me" (team lead) clicked and cases already assigned to the team lead themselves | "This case is already assigned to you." (1) / "These cases are already assigned to you." (multiple) |
-
-### Reassign (single case)
-
-| Trigger | Error summary | Inline message |
-|---------|--------------|----------------|
-| No caseworker selected | "There is a problem" + "Select a caseworker" | "Select a caseworker" on the radio group |
 
 
 
@@ -255,7 +265,7 @@ When `reviewStatus === 'Accepted'`, a Cancel button is shown only if `deadlinePa
 
 When `reviewStatus === 'Cancelled'`, no action buttons are shown.
 
-The team lead detail page never shows Accept or Cancel.
+The team lead detail page also shows Accept and Cancel, but without the `isMine` check — the team lead can act on any submitted, non-cancelled case regardless of who it is assigned to.
 
 ### Detail page — isMonitoring branch
 
@@ -282,14 +292,6 @@ These sections are not rendered for direct producers.
 ### List page — column switching by producer type
 
 See [Submission statuses and tab membership](#submission-statuses-and-tab-membership).
-
-### Activity timeline — unassign reason visibility
-
-When an unassign event is displayed in the activity timeline:
-- Team leads see: "Unassigned" + "Reason: [reason text]"
-- Caseworkers see: "Unassigned" only — the reason is not shown
-
-This is a hard rule in the template (`activity.njk`): `{% if item.reason and (item.event != 'unassigned' or isTeamLead) %}`.
 
 ### Accept journey — yes/no branch
 
@@ -332,7 +334,6 @@ The same page template is shared where possible. The differences by role are bel
 | Allocation panel (progress + allocation table) | Shown | Hidden |
 | Caseworker workload breakdown (details component) | Shown | Hidden |
 | "Distribute submissions" / "Bulk assign" links | Shown (panel) | Hidden |
-| "Assign to caseworker" button | Shown (Pending tab) | Hidden |
 | "Unassign cases" button | Shown (Pending tab) | Hidden |
 | "Assign to me" button | Shown (Pending tab, unallocated rows) | Shown (Pending tab, unallocated rows only) |
 | Select-all checkbox in table header | Shown | Hidden |
@@ -342,10 +343,8 @@ The same page template is shared where possible. The differences by role are bel
 
 | Element | Team lead | Caseworker |
 |---------|-----------|------------|
-| Accept / Cancel buttons | Never shown | Shown when `isMine` and `reviewStatus === 'Pending'` |
-| Reassign link in summary list | Shown | Hidden |
+| Accept / Cancel buttons | Shown when submitted and `reviewStatus === 'Pending'` (no `isMine` check) | Shown when `isMine` and `reviewStatus === 'Pending'` |
 | Self-assign "Assign to me" action | Shown when case is unallocated | Shown when case is unallocated |
-| Unassign reasons in activity timeline | Shown | Hidden |
 
 ### Session / state
 
@@ -391,8 +390,6 @@ Shown when the team member list is empty:
 | Interaction | State |
 |------------|-------|
 | Distribute-settings remaining-count counter | Updates live as counts are entered. `aria-live="polite"` on the counter paragraph. Reads: "[N] of [total] submissions remaining to assign". |
-| "Assign to caseworker" picker when session has expired or no pending assignment | Redirects to the team lead list. |
-| Unassign-reason page when session has expired | Redirects to the team lead list. |
 | Certificate detail page — cert not found | Redirects to the relevant persona's list page. |
 
 
@@ -408,11 +405,8 @@ Shown when the team member list is empty:
 | Accept | — | Are you sure you want to accept this [certificate/statement] for [org name]? |
 | Cancel (reason) | — | Why are you cancelling [org name]'s [certificate/statement] |
 | Cancel (check) | — | Confirm and send cancellation email |
-| Unassign reason | — | Why are you unassigning this case? / Why are you unassigning these [N] cases? |
 | Distribute settings | [Pending submissions / Submissions not yet submitted] | How many submissions should each team member review? |
 | Distribute review | — | Review bulk assignment |
-| Assign to caseworker picker | — | [not yet written — heading not currently present on the page] |
-| Reassign case | — | [not yet written] |
 
 ### Cancel reason radio labels and hint text
 
@@ -423,19 +417,6 @@ Shown when the team member list is empty:
 | `submitted-early` | Producer can meet recycling obligations | Certificate submitted as not met with time to buy PRNs |
 | `producer-request` | Producer requested to cancel | For example, to update information and resubmit |
 
-### Unassign reason radio labels
-
-Pre-defined options (values used verbatim as the stored reason):
-
-1. The caseworker is on leave or away from work
-2. The caseworker's workload is at capacity
-3. The case was assigned to the wrong caseworker
-4. Other — reveals a character-count text field (max 200 characters) labelled "Give a reason"
-
-Hint text on the radios: "Only team leads can see this reason. Caseworkers will not see it."
-
-Button label: "Unassign case" (1 case) / "Unassign cases" (multiple).
-
 ### Success banners (list page)
 
 All use `govukNotificationBanner` with `type: "success"`.
@@ -443,7 +424,6 @@ All use `govukNotificationBanner` with `type: "success"`.
 | Trigger | Banner text |
 |---------|------------|
 | Bulk distribute confirmed | "[N] submissions bulk assigned to caseworkers." |
-| Assign to caseworker confirmed | "[N] submission[s] assigned to [caseworker name]." |
 | Team lead self-assign | "[N] case[s] assigned to you." + link "View submissions assigned to you" |
 | Caseworker self-assign | "[N] case[s] assigned to you." + link "View submissions assigned to you" |
 | Unassign confirmed | "[N] case[s] now unassigned." |
@@ -455,7 +435,6 @@ All use `govukNotificationBanner` with `type: "success"`.
 | Self-assign from detail page | Case assigned | "This case is now assigned to you." |
 | Certificate accepted | Certificate accepted | "[Certificate/Statement] has been accepted." |
 | Certificate cancelled | Certificate cancelled | "[Certificate/Statement] has been cancelled and an email sent to the [producer/compliance scheme]." |
-| Case reassigned (team lead detail) | Case re-assigned | "This case is now assigned to **[caseworker name]**." |
 
 Note: the "Certificate cancelled" banner uses `classes: "v3-notification-banner--grey"` (grey, not green).
 
@@ -465,7 +444,7 @@ Note: the "Certificate cancelled" banner uses `classes: "v3-notification-banner-
 |-----------|-------------|
 | `submitted` | [Certificate/Statement] of compliance submitted |
 | `assigned` | Assigned to [name] |
-| `unassigned` | Unassigned (team lead additionally sees: "Reason: [reason]") |
+| `unassigned` | Unassigned |
 | `accepted` | Accepted [certificate/statement] |
 | `cancelled` | Cancelled [certificate/statement] |
 | Case note | Case note added by [author name] |
@@ -474,11 +453,9 @@ Note: the "Certificate cancelled" banner uses `classes: "v3-notification-banner-
 
 | Term | Definition | Notes |
 |------|-----------|-------|
-| Distribute | The team lead bulk-assigns the entire unallocated pool to caseworkers by setting a count per person. Two-step: settings → review → confirm. | Distinct from "Assign", which is multi-select. |
-| Assign (multi-select) | Team lead selects specific cases and assigns them to one named caseworker. | Distinct from "Distribute" (full-pool bulk) and "Self-assign". |
-| Self-assign / Assign to me | A user (caseworker or team lead) claims one or more unallocated cases for themselves directly, without going through a picker. | Used by both personas. |
-| Unassign | Team lead returns one or more cases to the unallocated pool. A reason is required. Caseworkers cannot unassign. | |
-| Reassign | Team lead moves a single case from one caseworker to another, from the case detail page. | |
+| Distribute | The team lead bulk-assigns the entire unallocated pool to caseworkers by setting a count per person. Two-step: settings → review → confirm. | Distinct from self-assign. |
+| Self-assign / Assign to me | A user (caseworker or team lead) claims one or more unallocated cases for themselves directly. | Used by both personas. |
+| Unassign | Team lead returns one or more cases to the unallocated pool. Caseworkers cannot unassign. | |
 | Pending | A submitted certificate/statement not yet accepted or cancelled, awaiting review. | Also the name of the list tab. |
 | Not submitted | A producer/scheme has not yet submitted their certificate/statement. The regulator may still assign a caseworker to monitor. | Also the name of the list tab. |
 | Monitoring | Internal term for the not-submitted/late state on a detail page (`isMonitoring`). Not shown to users. | |
@@ -507,20 +484,16 @@ Every action that changes state shows feedback. No action is "silent".
 | Action | Feedback |
 |--------|---------|
 | Bulk distribute | Success banner on team lead list page |
-| Assign to caseworker | Success banner on team lead list page |
 | Team lead self-assign | Success banner on list page + link to "Assigned to me" tab |
 | Unassign | Success banner on team lead list page |
 | Caseworker self-assign (from list) | Success banner on caseworker list page + link to "Assigned to me" tab |
 | Caseworker self-assign (from detail) | "Case assigned" success banner on caseworker detail page |
-| Reassign (team lead detail) | "Case re-assigned" success banner on team lead detail page |
 | Accept | "Certificate/Statement accepted" success banner on caseworker detail page |
 | Cancel | "Certificate/Statement cancelled" grey banner on caseworker detail page |
 | Any allocation action with nothing selected | Error summary on the list page, no navigation away |
 | Any allocation action with wrong case state | Error summary on the list page (see [Validation rules](#validation-rules)) |
 | Accept with no radio selected | Error summary + inline error on accept page |
 | Cancel with no reason selected | Error summary + inline error on cancel page |
-| Assign to caseworker with no caseworker selected | Error summary + inline error on picker page |
-| Unassign with no reason / no "Other" text | Error summary + inline error on reason page |
 
 ### Allocation state updates
 
@@ -619,7 +592,7 @@ These are annotations on known dynamic behaviour, not a full audit.
 | B — What it does | Documented | Entry/exit points, validation rules, conditional branching, status and tab membership, confirmation steps, and bulk actions all documented. |
 | C — Who uses it | Documented | Role table, per-role differences on list and detail pages, shared session state documented. |
 | D — Every state | Documented | Tab empty states, activity empty state, distribute zero-count and no-caseworker states, error states, and the remaining-counter live state documented. |
-| E — Content | Documented | Copy inventory for headings, banners, errors, empty states, cancel reasons, email body, unassign reasons, activity events, and terminology glossary all documented. |
+| E — Content | Documented | Copy inventory for headings, banners, errors, empty states, cancel reasons, email body, activity events, and terminology glossary all documented. |
 | F — Feedback and messages | Documented | All on-screen feedback mapped. Cancel email structure and content documented. Email recipient edge case flagged in open questions. |
 | G — Cross-cutting design needs | Documented | Accessibility annotations added. Exports/print confirmed N/A. Responsive noted as desktop-only (unconfirmed). Change control reference added. |
 
@@ -650,7 +623,6 @@ These are annotations on known dynamic behaviour, not a full audit.
 | Certificate / statement detail | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=100032 |
 | Distribute pending submissions (step 1 — settings) | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/distribute-settings |
 | Distribute pending submissions (step 2 — review) | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/distribute-review |
-| Assign selected cases to a caseworker (picker) | https://regulator-responsibility-app-359d82a07820.herokuapp.com/v3/certificates-of-compliance/allocation/team-lead/assign-to-caseworker |
 
 ### Caseworker
 

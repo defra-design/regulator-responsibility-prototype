@@ -28,22 +28,6 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      {# One-time success banner after a single-case re-assign. #}
-      {% if reassignSuccess %}
-        <div class="govuk-grid-row">
-          <div class="govuk-grid-column-two-thirds">
-            {% set reassignBannerHtml %}
-              <p class="govuk-body govuk-!-margin-bottom-0">This case is now assigned to <strong>{{ reassignSuccess }}</strong>.</p>
-            {% endset %}
-            {{ govukNotificationBanner({
-              html: reassignBannerHtml,
-              titleText: "Case re-assigned",
-              type: "success"
-            }) }}
-          </div>
-        </div>
-      {% endif %}
-
       {# Page heading with caption #}
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ cert.complianceYear }} {{ docTypeLower }} of compliance</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>

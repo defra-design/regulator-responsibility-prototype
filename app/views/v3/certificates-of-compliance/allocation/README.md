@@ -16,9 +16,10 @@ How allocation works between a team lead (oversight, distributes work) and a cas
 
 | Persona | Sub-folder | Model |
 |---------|------------|-------|
-| **Team lead** | `team-lead/` | Oversees the queue. Bulk distribute work to caseworkers, assign individual cases, re-assign existing ones, and bulk-unassign cases back into the pot. Top of list shows allocation + compliance progress. |
+| **Team lead** | `team-lead/` | Oversees the queue. Bulk distribute work to caseworkers and bulk-unassign cases back into the pot. Top of list shows allocation + compliance progress. |
 | **Caseworker** | `caseworker/` | Picks up cases. Multi-select unallocated cases to assign to yourself (single or multiple, never a bulk distribute). Cannot unassign — only a team lead can. Accept/cancel certificates. |
 | **Self organising** | `self-organising/` | Small devolved-regulator team (no team lead, ~40 cases). One combined list — members self-assign unallocated cases and can unassign their own (an edge case). Same review (accept/cancel) flow. The team coordinates by talking to each other, so there is no oversight role or dashboard. |
+| **Allocate by preassigned list** | `preassigned/` | One regulator's small team (no team lead), self-service allocation. Each member opens the page and claims their own producers from the team's shared pool at the start of the year — no central allocator, and no sharing across nations (the pool is this one regulator's producers). A claimed producer leaves the pool for the rest of the team; unassigning one returns it. Each member then works their own tab-less queue ordered Pending (oldest first) → Not submitted → Accepted. Accepted work stays on the queue; cancelled work drops off (it's history, shown on the certificate details page) and spawns a fresh "Not submitted" resubmission the producer still owes. Same review (accept/cancel) flow. **Future concept:** setting allocation once at the start of the year across *all* processes, so every producer's work is pre-allocated — not built here. |
 
 The team-lead and caseworker pages share a **producer-type sub-navigation** (Direct producers / Compliance schemes) so they can focus on one stream at a time. The self-organising list drops the sub-nav — it is one combined list scoped to a single producer type.
 
@@ -31,6 +32,7 @@ Each journey route auto-applies its persona on entry — the first GET in any jo
 | `team-lead`  | `cs-tl-01` | Rachel Adams |
 | `caseworker` | `cs-cw-01` | Sarah Sheridan |
 | `self-organising` | `dn-cw-01` | Bethan Williams (Devolved nations regulator, Wales) |
+| `allocate-by-preassigned-list` | `dn-cw-01` | Bethan Williams (Devolved nations regulator, Wales) — same person, different operating model |
 
 ## Folder structure
 
@@ -42,7 +44,6 @@ allocation/
 ├── accept-certificate.njk           Accept journey (page 1, used by caseworker)
 ├── cancel-certificate.njk           Cancel journey (pick reason)
 ├── cancel-certificate-check.njk     Cancel journey (check answers + send)
-├── reassign-case.njk                Single-case re-assign picker (used by team lead)
 ├── distribute-settings.njk          Team-lead bulk distribute (step 1)
 ├── distribute-review.njk            Team-lead bulk distribute (step 2)
 ├── assign.njk                       Team-lead bulk individual-assign
@@ -68,6 +69,7 @@ allocation/
 |-----|-------|-------|
 | `m3-allocations`              | this folder | `{ orgId: memberId }` allocation map (team-lead + caseworker) |
 | `m3-dn-allocations`           | this folder | `{ orgId: memberId }` allocation map for the self-organising devolved team — kept separate from `m3-allocations` so the two journeys don't cross-contaminate |
+| `m3-pa-allocations`           | this folder | `{ orgId: memberId }` allocation map for the allocate-by-preassigned-list journey — its own bag. Seeded once per session with the other two caseworkers' claims; members claim/unassign their own producers into it |
 | `m3-allocation-success`       | this folder | One-time banner ({ type, count, orgId, memberName }) |
 | `m3-proposed-allocations`     | this folder | Bulk-distribute staging |
 | `m3-case-comments`            | this folder | `{ orgId: [comment, …] }` append-only log |

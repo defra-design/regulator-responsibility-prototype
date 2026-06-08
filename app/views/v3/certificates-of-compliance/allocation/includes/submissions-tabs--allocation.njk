@@ -107,7 +107,11 @@
           <tr class="govuk-table__row">
             {% if _showSelectCol %}
               <th class="govuk-table__header" scope="col" id="select-{{ id }}-select-all" style="width: 40px;">
-                {% if showSelectAll and selectable == 'all' %}
+                {# Render the header "select all" wherever every visible row is
+                   selectable: the 'all' panels (pending/accepted/not-submitted)
+                   and the "Assigned to me" tab, where 'mine' means every row is
+                   the current user's. #}
+                {% if showSelectAll and (selectable == 'all' or selectable == 'mine') %}
                   <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
                     <input type="checkbox" class="govuk-checkboxes__input v3-table-select-all" id="select-all-{{ id }}">
                     <label class="govuk-label govuk-checkboxes__label" for="select-all-{{ id }}">
@@ -282,12 +286,13 @@
   {% if mineTab %}
     {# When mineActionable (team-lead), the "Assigned to me" panel keeps every
        row selectable + the select-all checkbox, but offers ONLY "Unassign
-       cases" — these cases are already the team lead's, so "Assign to
-       caseworker" and "Assign to me" don't apply. Otherwise it falls back to
-       the legacy mineFormAction behaviour (currently unused). #}
+       cases" — these cases are already the team lead's, so "Assign to me"
+       doesn't apply. The button posts to the form's main action (unassign).
+       Otherwise it falls back to the legacy mineFormAction behaviour (currently
+       unused). #}
     {% set _mineSelectable = 'all' if mineActionable else ('mine' if mineFormAction else 'none') %}
-    {% set _mineButton = secondaryButtonText if mineActionable else ('Unassign cases' if mineFormAction else null) %}
-    {% set _mineFormAction = secondaryButtonFormAction if mineActionable else mineFormAction %}
+    {% set _mineButton = actionButtonText if mineActionable else ('Unassign cases' if mineFormAction else null) %}
+    {% set _mineFormAction = null if mineActionable else mineFormAction %}
     {{ renderTabPanel('mine', mineTab,
          'case{n_s} assigned to you' | replace("{n_s}", "s" if mineTab.count != 1 else ""),
          'Cases assigned to you',

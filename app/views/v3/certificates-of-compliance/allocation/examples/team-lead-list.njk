@@ -13,7 +13,7 @@
    ============================================================ #}
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
 
-{% block pageTitle %}Unassign – component example – GOV.UK{% endblock %}
+{% block pageTitle %}Unassign / Assign to me – component example – GOV.UK{% endblock %}
 
 {# Apply the v3 body class so v3-scoped SCSS (e.g. .v3-compact-table,
    .v3-multi-select) renders exactly as it does on the live page. #}
@@ -35,18 +35,16 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      {# Submissions tabs — multi-select assigns to caseworker, or unassigns.
+      {# Submissions tabs — multi-select Unassign cases / Assign to me.
          Mirrors the live team-lead-list-body tabs form. #}
       {% set detailBasePath = journeyBase + "/certificate-details" %}
-      <form method="post" action="{{ journeyBase }}/assign-to-caseworker" novalidate>
+      <form method="post" action="{{ journeyBase }}/unassign" novalidate>
         <input type="hidden" name="producer-type" value="{{ producerType }}">
         {% set multiSelect = true %}
-        {% set actionButtonText = "Assign to caseworker" %}
+        {% set actionButtonText = "Unassign cases" %}
         {% set actionButtonSecondary = true %}
-        {% set secondaryButtonText = "Unassign cases" %}
-        {% set secondaryButtonFormAction = journeyBase + "/unassign" %}
-        {% set tertiaryButtonText = "Assign to me" %}
-        {% set tertiaryButtonFormAction = journeyBase + "/assign-to-me" %}
+        {% set secondaryButtonText = "Assign to me" %}
+        {% set secondaryButtonFormAction = journeyBase + "/assign-to-me" %}
         {% set selectableWhen = 'all' %}
         {% set showSelectAll = true %}
         {% set mineActionable = true %}
