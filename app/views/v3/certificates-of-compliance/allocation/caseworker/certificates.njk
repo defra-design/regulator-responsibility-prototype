@@ -29,12 +29,22 @@
       {% endif %}
     {% endif %}
 
-    {# ── Assign error — selected a case that is already assigned ───── #}
+    {# ── Action error — nothing selected, or a case in the wrong state.
+       Mirrors the team-lead validation messages (team-lead-list-body.njk). ── #}
     {% if assignError %}
+      {% if assignError.problem == 'empty' %}
+        {% set assignErrorText = "Select a submission to assign to you" %}
+      {% elif assignError.problem == 'already-assigned' %}
+        {% if assignError.reason == 'self' %}
+          {% set assignErrorText = "This case is already assigned to you." if assignError.count == 1 else "These cases are already assigned to you." %}
+        {% else %}
+          {% set assignErrorText = "You must unassign a case before you can assign it to yourself." %}
+        {% endif %}
+      {% endif %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
         errorList: [
-          { text: "You cannot assign a case that is already assigned to someone." }
+          { text: assignErrorText }
         ]
       }) }}
     {% endif %}
@@ -49,15 +59,18 @@
     {% include "v3/certificates-of-compliance/allocation/includes/producer-type-sub-nav.njk" %}
 
     {# ── Action form wraps the tabs so checkbox selections submit together.
-       Action is "Assign to me", used by the Pending tab on unallocated rows.
-       Caseworkers can self-assign single or multiple cases but cannot
-       unassign — the "Assigned to me" panel has no action button. ── #}
+       Action is "Assign to me". Every row is selectable — including already-
+       assigned cases — and the assign-to-me handler validates the selection,
+       rather than hiding the checkbox on assigned rows. Matches the team-lead
+       selection model. Caseworkers can self-assign single or multiple cases but
+       cannot unassign — the "Assigned to me" panel has no action button. ── #}
     <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/caseworker/assign-to-me" novalidate>
       <input type="hidden" name="producer-type" value="{{ producerType }}">
       {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificate-details" %}
       {% set multiSelect = true %}
       {% set actionButtonText = "Assign to me" %}
-      {% set selectableWhen = 'unallocated' %}
+      {% set selectableWhen = 'all' %}
+      {% set showSelectAll = true %}
       {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
     </form>
 

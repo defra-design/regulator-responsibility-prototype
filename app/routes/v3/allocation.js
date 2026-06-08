@@ -1650,16 +1650,32 @@ function registerM3AllocationRoutes (router) {
 
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     var producerTypeCw = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var listUrlCw = '/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?producer-type=' + producerTypeCw + '&tab=pending'
+    var backToDetailCw = req.body['return-to'] === 'detail' && selected[0]
 
-    // Block if any selected case is already assigned — a caseworker cannot
-    // take a case that's already assigned to someone.
-    var alreadyAssigned = selected.filter(function (orgId) { return !!allocations[orgId] })
-    if (alreadyAssigned.length > 0) {
-      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { count: alreadyAssigned.length }
-      if (req.body['return-to'] === 'detail' && selected[0]) {
+    // Nothing selected.
+    if (selected.length === 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-me', problem: 'empty' }
+      return res.redirect(listUrlCw)
+    }
+
+    // Block if any selected case is already assigned. Distinguish cases already
+    // assigned to the caseworker themselves (just tell them) from cases assigned
+    // to someone else (they must unassign it first). Mirrors the team-lead
+    // assign-to-me validation.
+    var assignedToOther = selected.filter(function (orgId) { return allocations[orgId] && allocations[orgId] !== currentUser.id })
+    var assignedToSelf = selected.filter(function (orgId) { return allocations[orgId] === currentUser.id })
+    if (assignedToOther.length > 0 || assignedToSelf.length > 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = {
+        action: 'assign-me',
+        problem: 'already-assigned',
+        count: assignedToOther.length + assignedToSelf.length,
+        reason: assignedToOther.length > 0 ? 'other' : 'self'
+      }
+      if (backToDetailCw) {
         return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(selected[0]))
       }
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?producer-type=' + producerTypeCw + '&tab=pending')
+      return res.redirect(listUrlCw)
     }
 
     var assigned = 0
