@@ -1,0 +1,53 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  About this scenario – Team lead – Allocation – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkHref = "/" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <aside class="scenario-panel" aria-label="About this scenario">
+        <p class="scenario-panel__label">About this scenario</p>
+
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Team lead</h1>
+
+        <h2 class="govuk-heading-m">A team lead can:</h2>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>view the current task allocations by individual</li>
+          <li>assign an unallocated case to an individual caseworker</li>
+          <li>unassign a case</li>
+          <li>bulk assign cases to individual caseworker</li>
+          <li>add a case note to a case</li>
+        </ul>
+
+        {{ govukButton({
+          text: "Continue",
+          href: "/" + version + "/certificates-of-compliance/allocation/team-lead/certificates"
+        }) }}
+      </aside>
+
+      {# ── Open questions — decisions still to make for the MVP ───────── #}
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <h2 class="govuk-heading-l">Open questions</h2>
+      <p class="govuk-body">Decisions needed for the MVP.</p>
+
+      <h3 class="govuk-heading-m govuk-!-margin-bottom-1">1. Scope of the team lead overview panel</h3>
+      <p class="govuk-body">What should the team lead overview panel show?</p>
+
+
+      <h3 class="govuk-heading-m govuk-!-margin-bottom-1">2. Scope for case notes and submission history</h3>
+      <p class="govuk-body">What should case notes and submission history include?</p>
+
+
+    </div>
+  </div>
+{% endblock %}

@@ -1141,6 +1141,12 @@ function registerM3AllocationRoutes (router) {
     }))
   }
 
+  // Scenario interstitial — "About this scenario" entry from the index card.
+  router.get('/certificates-of-compliance/allocation/team-lead/scenario', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    res.render(version + '/certificates-of-compliance/allocation/team-lead/scenario', { version: version })
+  })
+
   router.get('/certificates-of-compliance/allocation/team-lead/certificates', function (req, res) {
     renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/team-lead/certificates')
   })
@@ -1430,6 +1436,12 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // GET /allocation/caseworker/certificates
   // ------------------------------------------
+  // Scenario interstitial — "About this scenario" entry from the index card.
+  router.get('/certificates-of-compliance/allocation/caseworker/scenario', function (req, res) {
+    applyPersonaForJourney(req, 'caseworker')
+    res.render(version + '/certificates-of-compliance/allocation/caseworker/scenario', { version: version })
+  })
+
   router.get('/certificates-of-compliance/allocation/caseworker/certificates', function (req, res) {
     applyPersonaForJourney(req, 'caseworker')
     seedAllocationsIfEmpty(req)
