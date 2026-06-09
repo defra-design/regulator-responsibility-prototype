@@ -1194,6 +1194,136 @@ function registerM3AllocationRoutes (router) {
   })
 
   // ------------------------------------------
+  // Multi-select assign-to-caseworker flow
+  //
+  // Two steps:
+  //   POST /assign-to-caseworker          — stash selected orgs in session,
+  //                                         redirect to the picker GET
+  //   GET  /assign-to-caseworker          — render the caseworker radio picker
+  //   POST /assign-to-caseworker/confirm  — apply allocations, banner, redirect
+  //
+  // The session bag holds the orgs in flight so the picker can survive a
+  // browser refresh and so the POST handler stays render-free (per CLAUDE.md).
+  // ------------------------------------------
+  var PENDING_ASSIGN_KEY = 'team-lead-pending-assignment'
+
+  router.post('/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', function (req, res) {
+    var selected = req.body['selected-orgs']
+    if (!selected) selected = []
+    if (!Array.isArray(selected)) selected = [selected]
+    selected = selected.filter(function (v) { return v && v !== '_unchecked' })
+    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var listUrl = '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending'
+
+    if (selected.length === 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-caseworker', problem: 'empty' }
+      return res.redirect(listUrl)
+    }
+
+    // Block if any selected case already has a caseworker — the team lead must
+    // unassign it before it can be assigned to a different caseworker.
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var alreadyAssigned = selected.filter(function (orgId) { return !!allocations[orgId] })
+    if (alreadyAssigned.length > 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-caseworker', problem: 'already-assigned', count: alreadyAssigned.length }
+      return res.redirect(listUrl)
+    }
+
+    req.session.data[PENDING_ASSIGN_KEY] = { orgIds: selected, producerType: producerType }
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker')
+  })
+
+  // Build the locals object used by both the GET picker and the POST
+  // error-path re-render. Returns null if there's nothing pending.
+  function buildAssignPickerLocals (req) {
+    var pending = req.session.data[PENDING_ASSIGN_KEY]
+    if (!pending || !pending.orgIds || pending.orgIds.length === 0) return null
+
+    var members = getTeamMembers()
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var enrichedCerts = addAllocationData(allCerts, allocations, members)
+
+    var selectedCerts = pending.orgIds
+      .map(function (orgId) { return enrichedCerts.find(function (c) { return c.orgId === orgId }) })
+      .filter(Boolean)
+
+    var workload = getWorkloadBreakdown(enrichedCerts, allocations, members)
+    var workloadById = {}
+    for (var i = 0; i < workload.length; i++) workloadById[workload[i].id] = workload[i]
+    var radioMembers = members.map(function (m) {
+      var w = workloadById[m.id] || { awaitingReview: 0, totalAllocated: 0 }
+      return {
+        id: m.id,
+        name: m.name,
+        region: m.region || null,
+        awaitingReview: w.awaitingReview,
+        totalAllocated: w.totalAllocated
+      }
+    })
+
+    return {
+      selectedCerts: selectedCerts,
+      selectedCount: selectedCerts.length,
+      members: radioMembers,
+      producerType: pending.producerType,
+      cancelHref: '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending',
+      version: version
+    }
+  }
+
+  router.get('/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    var locals = buildAssignPickerLocals(req)
+    if (!locals) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
+    }
+    res.render(version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', locals)
+  })
+
+  router.post('/certificates-of-compliance/allocation/team-lead/assign-to-caseworker/confirm', function (req, res) {
+    var pending = req.session.data[PENDING_ASSIGN_KEY]
+    var memberId = req.body['assign-to']
+    if (!pending || !pending.orgIds || pending.orgIds.length === 0) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker')
+    }
+
+    var members = getTeamMembers()
+    var validMember = !!memberId && members.some(function (m) { return m.id === memberId })
+
+    // Missing or invalid caseworker — re-render the picker with an inline
+    // error rather than silently bouncing back to the GET (which dropped
+    // the user with no feedback before).
+    if (!validMember) {
+      var locals = buildAssignPickerLocals(req)
+      if (!locals) {
+        return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker')
+      }
+      locals.errors = {
+        summary: [{ text: 'Select a caseworker', href: '#assign-to' }],
+        assignTo: { text: 'Select a caseworker' }
+      }
+      return res.render(version + '/certificates-of-compliance/allocation/team-lead/assign-to-caseworker', locals)
+    }
+
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    pending.orgIds.forEach(function (orgId) { allocations[orgId] = memberId })
+    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+
+    var memberName = memberId
+    for (var i = 0; i < members.length; i++) if (members[i].id === memberId) { memberName = members[i].name; break }
+
+    req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
+      type: 'assign',
+      count: pending.orgIds.length,
+      memberName: memberName
+    }
+    delete req.session.data[PENDING_ASSIGN_KEY]
+
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending')
+  })
+
+  // ------------------------------------------
   // POST /allocation/team-lead/unassign
   // Bulk unassign — team leads can unassign any caseworker's cases,
   // returning them to the unallocated pool. Shares the same checkbox
