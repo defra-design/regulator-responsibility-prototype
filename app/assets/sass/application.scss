@@ -119,3 +119,13 @@
     background-color: #fff;
   }
 
+// Iteration 2 allocation tabs — tint the unselected tab green (matching the
+// card's green accent) instead of the default light grey.
+.index__allocation-tabs {
+    @include govuk-media-query($from: tablet) {
+        .govuk-tabs__list-item:not(.govuk-tabs__list-item--selected) {
+            background-color: rgba(#00A33B, 0.2);
+        }
+    }
+}
+

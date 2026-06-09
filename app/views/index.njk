@@ -188,26 +188,34 @@
             </h3>
             <p class="govuk-body govuk-!-margin-bottom-4">Exploring how we could introduce allocation different regulator workflows.</p>
 
-            <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-2">
-              <li>
-                <a href="/v3/certificates-of-compliance/allocation/team-lead/certificates" class="govuk-link">Team lead</a>
-              </li>
-              <li>
-                <a href="/v3/certificates-of-compliance/allocation/caseworker/certificates" class="govuk-link">Caseworker</a>
-              </li>
-              <li>
-                <a href="/v3/certificates-of-compliance/allocation/self-organising/certificates" class="govuk-link">Self-organising team</a><br>
-                <span class="govuk-body-s">A small devolved regulator team that self-organises — no team lead</span>
-              </li>
-              <li>
-                <a href="/v3/certificates-of-compliance/allocation/preassigned/certificates" class="govuk-link">Allocate by preassigned list</a><br>
-                <span class="govuk-body-s">A small devolved regulator team where each caseworker claims their own producers from a shared pool, then works their own queue</span>
-              </li>
-              <li>
-                <a href="/v3/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=100105" class="govuk-link">Activity timeline example</a><br>
-                <span class="govuk-body-s">A submission showing every activity type — system events and case notes</span>
-              </li>
-            </ul>
+            {{ govukTabs({
+              classes: "govuk-!-margin-bottom-2 index__allocation-tabs",
+              items: [
+                {
+                  label: "Stable",
+                  id: "allocation-stable",
+                  panel: { html:
+                    '
+                    <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                      <li><a href="/v3/certificates-of-compliance/allocation/team-lead/certificates" class="govuk-link">Team lead</a></li>
+                      <li><a href="/v3/certificates-of-compliance/allocation/caseworker/certificates" class="govuk-link">Caseworker</a></li>
+                      <li><a href="/v3/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=100105" class="govuk-link">Activity timeline example</a><br><span class="govuk-body-s">A submission showing every activity type — system events and case notes</span></li>
+                    </ul>'
+                  }
+                },
+                {
+                  label: "Exploration",
+                  id: "allocation-exploration",
+                  panel: { html:
+                    '<p class="govuk-body-s govuk-!-margin-bottom-2">Exploring alternative allocation models for smaller teams</p>
+                    <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                      <li><a href="/v3/certificates-of-compliance/allocation/self-organising/certificates" class="govuk-link">Self-organising team</a><br><span class="govuk-body-s">A small devolved regulator team that self-organises — no team lead</span></li>
+                      <li><a href="/v3/certificates-of-compliance/allocation/preassigned/certificates" class="govuk-link">Allocate by preassigned list</a><br><span class="govuk-body-s">A small devolved regulator team where each caseworker claims their own producers from a shared pool, then works their own queue</span></li>
+                    </ul>'
+                  }
+                }
+              ]
+            }) }}
 
             {{ changeFiles(cocChanges['allocation']) }}
           </div>
