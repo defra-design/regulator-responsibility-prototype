@@ -75,6 +75,22 @@ Claude must spawn these agents automatically on the listed triggers — do not w
 - **`qa-reviewer`** — after completing a set of feature implementations (sonnet, sequential). Walks each requirement, tests edge cases, checks cross-feature integration. Reports PASS/FAIL/WARNING with `file:line` references and fixes bugs found.
 - **`doc-reviewer`** — after `qa-reviewer` passes (sonnet, sequential). Reads project docs (CLAUDE.md, CLAUDE-REFERENCE.md, CLAUDE-AGENTS.md, REQUIREMENTS.md, memory files) and updates any sections that no longer match the implementation.
 
+### Pre-stakeholder design review (multi-agent, on request)
+
+When the user asks for a design approach to be reviewed **before a stakeholder review** (e.g. "use a team of agents to review this before stakeholder review"), run a focused panel of specialists **in parallel** over the same target, then synthesise one prioritised readout. Don't run them sequentially, and don't dump the raw reports — filter false positives and relay the conclusion.
+
+Default panel (adjust to the change under review):
+
+| Agent | Lens |
+|---|---|
+| `product-manager` | Is the approach sound? User value, Service Standard, and the questions/objections stakeholders will raise. |
+| `design-reviewer` | GOV.UK Design System + project conventions. |
+| `front-end-engineer` | Accessibility (WCAG 2.2 AA) + front-end correctness. |
+| `persona-journey-tracer` | Trace the signed-in persona step-by-step; confirm it's coherent and demo-ready. |
+| `content-designer` | Final copy pass. |
+
+Synthesise into: a **verdict** (demo-ready?), the **strategic decisions for the room**, **fix-before-demo** items, and a short **"things I'm not worried about"** list so the user sees what you triaged out (review agents do produce false positives and occasionally form-breaking fix suggestions — verify findings against the code before relaying them). Then offer to apply the small fixes and to capture the strategic decisions as a one-page artefact.
+
 ### Trigger rule
 
 If the user's prompt or your own changes match any trigger above, spawn the agent **without asking permission**. Only skip if the same agent ran successfully on the same file set earlier in the conversation.
