@@ -291,8 +291,8 @@
        Otherwise it falls back to the legacy mineFormAction behaviour (currently
        unused). #}
     {% set _mineSelectable = 'all' if mineActionable else ('mine' if mineFormAction else 'none') %}
-    {% set _mineButton = actionButtonText if mineActionable else ('Unassign cases' if mineFormAction else null) %}
-    {% set _mineFormAction = null if mineActionable else mineFormAction %}
+    {% set _mineButton = 'Unassign cases' if mineActionable else ('Unassign cases' if mineFormAction else null) %}
+    {% set _mineFormAction = secondaryButtonFormAction if mineActionable else mineFormAction %}
     {{ renderTabPanel('mine', mineTab,
          'case{n_s} assigned to you' | replace("{n_s}", "s" if mineTab.count != 1 else ""),
          'Cases assigned to you',

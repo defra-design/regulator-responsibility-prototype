@@ -94,14 +94,14 @@
     {% include allocationPanelInclude %}
 
     {# ── Submissions tabs — multi-select assigns to caseworker.
-         Action button is rendered secondary so Bulk assign stays the
-         primary call-to-action at the top of the page. ── #}
+         "Assign to caseworker" is the primary (green) action; "Unassign cases"
+         and "Assign to me" sit beside it as secondary buttons. ── #}
     {% set detailBasePath = journeyBase + "/certificate-details" %}
     <form method="post" action="{{ journeyBase }}/assign-to-caseworker" novalidate>
       <input type="hidden" name="producer-type" value="{{ producerType }}">
       {% set multiSelect = true %}
       {% set actionButtonText = "Assign to caseworker" %}
-      {% set actionButtonSecondary = true %}
+      {% set actionButtonSecondary = false %}
       {% set secondaryButtonText = "Unassign cases" %}
       {% set secondaryButtonFormAction = journeyBase + "/unassign" %}
       {% set tertiaryButtonText = "Assign to me" %}
