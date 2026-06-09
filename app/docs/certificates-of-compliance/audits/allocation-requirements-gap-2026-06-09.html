@@ -7,7 +7,7 @@
 
   <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
   <title>Allocation — requirements gap analysis (team lead and caseworker)</title>
-  <meta name="description" content="Checks the built team-lead and caseworker allocation journeys against the Increment 2 allocation requirements, and lists what is built beyond them.">
+  <meta name="description" content="Checks the built team-lead and caseworker allocation journeys against the Increment 2 allocation requirements. All seven are met; this also lists what is built beyond the requirements.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="2026-06-09">
 
@@ -70,7 +70,7 @@
         <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
           Documentation
         </strong>
-        <span class="govuk-phase-banner__text">Audit &middot; 9 June 2026</span>
+        <span class="govuk-phase-banner__text">Audit &middot; 9 June 2026 (updated — assignment gap now closed)</span>
       </p>
     </div>
 
@@ -95,7 +95,7 @@
 
             <div class="callout callout--good">
               <span class="label">At a glance</span>
-              <p><strong>6 of 7 requirements are met.</strong> The one gap is the team lead assigning a <em>specific</em> case to a <em>chosen</em> caseworker — the page for it exists but is not joined up to the live journey. The prototype also does a lot more than this list asks: accept, cancel, search, sort, status tabs, producer-type streams, and a full activity timeline.</p>
+              <p><strong>All 7 requirements are met.</strong> The team lead assigning a specific case to a chosen caseworker — the one gap in the first version of this review — is now built and live. The prototype also does a lot more than this list asks: accept, cancel, search, sort, status tabs, producer-type streams, and a full activity timeline.</p>
             </div>
 
             <p class="govuk-body">Related: <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/SCOPE_allocation">allocation product scope</a> &middot; <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/REQ_allocation">detailed allocation design</a> &middot; <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-journeys-qa-2026-06-04">earlier allocation QA</a>.</p>
@@ -120,8 +120,8 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Assign an unallocated case to an individual caseworker</td>
-                  <td class="govuk-table__cell"><span class="status status--bad">Gap</span></td>
-                  <td class="govuk-table__cell">A page that does exactly this exists (select cases &rarr; choose a caseworker), but it is <strong>not linked from the live team-lead journey</strong> and uses a pattern flagged as broken. In the live flow the team lead can only bulk assign (by count) or assign cases to themselves. See below.</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell">"Assign to caseworker" is the primary action on the team-lead list. Select one or more cases &rarr; pick a caseworker (each shown with their current workload) &rarr; confirm. Cases already assigned to someone must be unassigned first.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Unassign a case</td>
@@ -166,19 +166,15 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l">The one gap, in detail</h2>
-            <p class="govuk-body">The requirement <em>"assign an unallocated case to an individual caseworker"</em> means a team lead picks a case (or a few) and hands it to a <strong>named</strong> caseworker. In the live journey that is not possible. The team lead can:</p>
+            <h2 class="govuk-heading-l">Update — the assignment gap is now closed</h2>
+            <p class="govuk-body">The first version of this review (earlier the same day) found one gap: a team lead could not pick a specific case and hand it to a named caseworker in the live journey. They could only bulk assign by count, or claim cases for themselves.</p>
+            <p class="govuk-body">That gap has since been closed. "Assign to caseworker" is now the primary action on the team-lead list:</p>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Bulk assign</strong> — but by setting a number per caseworker, not by choosing which case goes to whom.</li>
-              <li><strong>Assign to me</strong> — claim cases for themselves, not hand them to someone else.</li>
-              <li><strong>Unassign</strong> — return cases to the pool.</li>
+              <li>Select one or more cases, then choose a caseworker from a list that shows each person's current workload.</li>
+              <li>A confirmation step shows exactly which cases are being assigned and to whom.</li>
+              <li>Cases already assigned to someone are blocked until they are unassigned, so work is never silently reassigned.</li>
             </ul>
-            <p class="govuk-body">A page that does the targeted assign-to-a-named-caseworker already exists, but nothing links to it from the team-lead list, and its multi-select pattern is the version known to be broken. So the capability is built but not usable in the flow.</p>
-
-            <div class="callout callout--warn">
-              <span class="label">Decision needed</span>
-              <p>Do team leads need to assign specific cases to specific people, or is bulk assign by count plus caseworker self-claim enough? If targeted assignment is needed, the orphaned page needs rebuilding on the working multi-select pattern and linking into the team-lead list.</p>
-            </div>
+            <p class="govuk-body">The old, unlinked assignment page has been removed to avoid two routes doing the same job.</p>
           </section>
 
           <section>
@@ -245,10 +241,10 @@
           <section>
             <h2 class="govuk-heading-l">Summary</h2>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Met:</strong> 6 of 7 — view allocations by individual, unassign, bulk assign, team-lead case note, caseworker self-assign, caseworker case note.</li>
-              <li><strong>Gap:</strong> 1 — team lead assigning a specific case to a chosen caseworker (page exists, not joined up).</li>
+              <li><strong>Met:</strong> all 7 — view allocations by individual, assign a case to a caseworker, unassign, bulk assign, team-lead case note, caseworker self-assign, caseworker case note.</li>
+              <li><strong>Gaps:</strong> none.</li>
               <li><strong>Beyond the list:</strong> accept, cancel (with email preview), full submission view, search, sort, status tabs, producer-type streams, activity timeline, "Assigned to me" tab, allocation progress panel, team-lead self-assign.</li>
-              <li><strong>Requirements to tidy:</strong> add "view submissions allocated to me" to the caseworker requirements; decide whether targeted assign-to-a-caseworker is in scope.</li>
+              <li><strong>Requirements to tidy:</strong> add "view submissions allocated to me" to the caseworker requirements; confirm whether assignment should be limited to pending cases (it is currently offered on the Accepted and Not submitted tabs too).</li>
             </ul>
           </section>
 

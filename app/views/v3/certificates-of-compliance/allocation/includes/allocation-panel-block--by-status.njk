@@ -68,16 +68,6 @@
     <tbody class="govuk-table__body">
 
       {# Pending — happy path, emphasised, bulk assignable #}
-      <tr class="govuk-table__row">
-        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Pending</th>
-        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.pendingAssigned | numComma }}</td>
-        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.pendingUnassigned | numComma }}</td>
-        {% if hasActionColumn %}
-          <td class="govuk-table__cell">
-            <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/allocation/distribute-settings?status=pending">Bulk assign</a>
-          </td>
-        {% endif %}
-      </tr>
 
       {# Not submitted — edge case, normal weight, bulk assignable #}
       <tr class="govuk-table__row">
@@ -87,6 +77,17 @@
         {% if hasActionColumn %}
           <td class="govuk-table__cell">
             <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/allocation/distribute-settings?status=not-submitted">Bulk assign</a>
+          </td>
+        {% endif %}
+      </tr>
+
+            <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Pending</th>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.pendingAssigned | numComma }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.pendingUnassigned | numComma }}</td>
+        {% if hasActionColumn %}
+          <td class="govuk-table__cell">
+            <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/allocation/distribute-settings?status=pending">Bulk assign</a>
           </td>
         {% endif %}
       </tr>
