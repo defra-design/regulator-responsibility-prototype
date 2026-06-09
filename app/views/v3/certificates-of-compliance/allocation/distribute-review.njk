@@ -22,7 +22,11 @@
         {% if item.casesToAssign > 0 %}
           {% set reviewRows = (reviewRows.push([
             { text: item.name },
-            { text: item.casesToAssign, format: "numeric" }
+            { text: item.casesToAssign, format: "numeric" },
+            {
+              html: '<a class="govuk-link" href="/' + version + '/certificates-of-compliance/allocation/distribute-settings">Change<span class="govuk-visually-hidden"> cases to be assigned to ' + item.name + '</span></a>',
+              classes: "govuk-!-text-align-right"
+            }
           ]), reviewRows) %}
         {% endif %}
       {% endfor %}
@@ -33,7 +37,8 @@
           captionClasses: "govuk-table__caption--m",
           head: [
             { text: "Team member" },
-            { text: "Cases to be assigned", format: "numeric" }
+            { text: "Cases to be assigned", format: "numeric" },
+            { html: '<span class="govuk-visually-hidden">Actions</span>', classes: "govuk-!-text-align-right" }
           ],
           rows: reviewRows
         }) }}
