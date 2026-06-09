@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
+  <title>Allocation — requirements gap analysis (team lead and caseworker)</title>
+  <meta name="description" content="Checks the built team-lead and caseworker allocation journeys against the Increment 2 allocation requirements, and lists what is built beyond them.">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-06-09">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    /* Callouts — make intentions and risks explicit */
+    .callout { border-left: 5px solid #1d70b8; background: #f0f6fb; padding: 14px 18px; margin: 16px 0; border-radius: 0 4px 4px 0; }
+    .callout--decision { border-left-color: #4c2c92; background: #f3effa; }
+    .callout--warn { border-left-color: #b35900; background: #fdf3e8; }
+    .callout--good { border-left-color: #00703c; background: #e9f4ee; }
+    .callout--bad { border-left-color: #d4351c; background: #fbeceb; }
+    .callout p:first-child { margin-top: 0; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout .label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; white-space: nowrap; }
+    .status--good { background: #cce2d8; color: #00703c; }
+    .status--warn { background: #fcd7b3; color: #b35900; }
+    .status--bad { background: #f6d7d2; color: #d4351c; }
+
+    pre { background: #0b0c0c; color: #f3f2f1; padding: 16px 18px; border-radius: 6px; overflow: auto; font-size: 14px; }
+    pre code { background: none; color: inherit; padding: 0; }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulators' Service
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text">Audit &middot; 9 June 2026</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All docs</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <h1 class="govuk-heading-xl">Allocation — requirements gap analysis</h1>
+          <p class="govuk-body-l">Does the built team-lead and caseworker allocation prototype do what the Increment 2 allocation requirements ask, and what does it do beyond them?</p>
+
+          <section>
+            <h2 class="govuk-heading-l">What this checks</h2>
+            <p class="govuk-body">This compares the <strong>Increment 2 allocation requirements</strong> against the <strong>stable</strong> allocation journeys only — team lead and caseworker. The experimental self-organising and preassigned-list models are out of scope here.</p>
+
+            <p class="govuk-body">The requirements checked:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Team lead</strong> — view current task allocations by individual; assign an unallocated case to an individual caseworker; unassign a case; bulk assign cases to caseworkers; add a case note.</li>
+              <li><strong>Caseworker</strong> — assign a case to themself; add a case note.</li>
+            </ul>
+
+            <div class="callout callout--good">
+              <span class="label">At a glance</span>
+              <p><strong>6 of 7 requirements are met.</strong> The one gap is the team lead assigning a <em>specific</em> case to a <em>chosen</em> caseworker — the page for it exists but is not joined up to the live journey. The prototype also does a lot more than this list asks: accept, cancel, search, sort, status tabs, producer-type streams, and a full activity timeline.</p>
+            </div>
+
+            <p class="govuk-body">Related: <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/SCOPE_allocation">allocation product scope</a> &middot; <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/REQ_allocation">detailed allocation design</a> &middot; <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-journeys-qa-2026-06-04">earlier allocation QA</a>.</p>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">a) Are we doing the requirements?</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Team lead</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Requirement</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Where it lives in the build</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">View current task allocations by individual</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell">"View current allocation by caseworker" reveal on the team-lead list — a table of each caseworker and how many cases they hold. Backed by the allocation progress panel.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Assign an unallocated case to an individual caseworker</td>
+                  <td class="govuk-table__cell"><span class="status status--bad">Gap</span></td>
+                  <td class="govuk-table__cell">A page that does exactly this exists (select cases &rarr; choose a caseworker), but it is <strong>not linked from the live team-lead journey</strong> and uses a pattern flagged as broken. In the live flow the team lead can only bulk assign (by count) or assign cases to themselves. See below.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Unassign a case</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell">"Unassign cases" multi-select action on the Pending tab. Returns cases to the unallocated pool and records it on the activity timeline.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Bulk assign cases to caseworkers</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell">Two-step distribute flow: set a case count per caseworker &rarr; review the proposed split &rarr; confirm.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Add a case note</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell">Case note form on the certificate detail page. Notes appear in the shared activity timeline, visible to the whole team.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Caseworker</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Requirement</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Where it lives in the build</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Assign a case to themself</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell">"Assign to me" on the Pending tab (select unallocated cases), and an "Assign to me" link on the certificate detail page.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Add a case note</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell">Same case note form and shared activity timeline as the team lead.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">The one gap, in detail</h2>
+            <p class="govuk-body">The requirement <em>"assign an unallocated case to an individual caseworker"</em> means a team lead picks a case (or a few) and hands it to a <strong>named</strong> caseworker. In the live journey that is not possible. The team lead can:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Bulk assign</strong> — but by setting a number per caseworker, not by choosing which case goes to whom.</li>
+              <li><strong>Assign to me</strong> — claim cases for themselves, not hand them to someone else.</li>
+              <li><strong>Unassign</strong> — return cases to the pool.</li>
+            </ul>
+            <p class="govuk-body">A page that does the targeted assign-to-a-named-caseworker already exists, but nothing links to it from the team-lead list, and its multi-select pattern is the version known to be broken. So the capability is built but not usable in the flow.</p>
+
+            <div class="callout callout--warn">
+              <span class="label">Decision needed</span>
+              <p>Do team leads need to assign specific cases to specific people, or is bulk assign by count plus caseworker self-claim enough? If targeted assignment is needed, the orphaned page needs rebuilding on the working multi-select pattern and linking into the team-lead list.</p>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">b) What we build beyond this list</h2>
+            <p class="govuk-body">The allocation journeys carry far more than the Increment 2 allocation list. These split into two kinds.</p>
+
+            <h3 class="govuk-heading-m">Reused from the wider certificates-of-compliance scope</h3>
+            <p class="govuk-body">Sensible reuse — these belong to other parts of the programme and the allocation pages inherit them rather than reinventing them.</p>
+            <table class="govuk-table">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Feature</th>
+                  <th scope="col" class="govuk-table__header">Both roles?</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Accept a certificate or statement</td><td class="govuk-table__cell">Team lead and caseworker</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Cancel a certificate or statement, with a reason, a check page and a cancellation email preview</td><td class="govuk-table__cell">Team lead and caseworker</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">View the full submission — declaration, material obligations, Regulation 43, previous years</td><td class="govuk-table__cell">Team lead and caseworker</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Search submissions by organisation name or ID</td><td class="govuk-table__cell">Team lead and caseworker</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Sortable columns and status tabs (Pending, Accepted, Not submitted)</td><td class="govuk-table__cell">Team lead and caseworker</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Direct producer / compliance scheme streams</td><td class="govuk-table__cell">Team lead and caseworker</td></tr>
+              </tbody>
+            </table>
+
+            <h3 class="govuk-heading-m">Genuinely additional — only in the allocation work</h3>
+            <table class="govuk-table">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Feature</th>
+                  <th scope="col" class="govuk-table__header">Note</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Activity timeline</td>
+                  <td class="govuk-table__cell">Every case shows a history of system events (submitted, assigned, unassigned, accepted, cancelled) alongside case notes. Goes beyond "add a case note".</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">"Assigned to me" tab</td>
+                  <td class="govuk-table__cell">The caseworker's view of their own cases. Core to the role, but not in the provided caseworker list — likely an omission rather than a deliberate exclusion.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Team lead "Assign to me"</td>
+                  <td class="govuk-table__cell">A team lead can claim cases for themselves. The requirements only describe a team lead assigning to caseworkers.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Allocation progress panel</td>
+                  <td class="govuk-table__cell">Counts by status, cases to action, and total allocated — a planning view beyond the per-individual breakdown the requirement asks for.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Hybrid panel design variant</td>
+                  <td class="govuk-table__cell">An alternative team-lead layout kept for comparison.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="callout callout--decision">
+              <span class="label">Worth confirming</span>
+              <p>"View submissions allocated to me" is missing from the provided caseworker requirements but is built and clearly needed. Add it to the requirements so the scope matches what we are showing stakeholders.</p>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">Summary</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Met:</strong> 6 of 7 — view allocations by individual, unassign, bulk assign, team-lead case note, caseworker self-assign, caseworker case note.</li>
+              <li><strong>Gap:</strong> 1 — team lead assigning a specific case to a chosen caseworker (page exists, not joined up).</li>
+              <li><strong>Beyond the list:</strong> accept, cancel (with email preview), full submission view, search, sort, status tabs, producer-type streams, activity timeline, "Assigned to me" tab, allocation progress panel, team-lead self-assign.</li>
+              <li><strong>Requirements to tidy:</strong> add "view submissions allocated to me" to the caseworker requirements; decide whether targeted assign-to-a-caseworker is in scope.</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41">
+            <path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"/>
+          </svg>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
