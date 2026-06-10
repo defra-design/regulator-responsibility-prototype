@@ -6,6 +6,7 @@
 ## Contents
 
 - [Overview](#overview)
+- [Team size and ways of working](#team-size-and-ways-of-working)
 - [Scope and decisions](#scope-and-decisions)
 - [Personas](#personas)
 - [Functional requirements](#functional-requirements)
@@ -22,6 +23,25 @@ The list is split by producer type (direct producers / compliance schemes) and f
 
 
 
+## Team size and ways of working
+
+The same two roles — team lead and caseworker — scale to teams of different sizes. Team size and submission volume, not regulator type, decide whether a coordinating team-lead role is needed.
+
+The devolved nations regulators — NRW (Wales), SEPA (Scotland) and NIEA (Northern Ireland) — each operate separately. They do not share cases or work across nations. Each runs its own small team. The Environment Agency (EA) runs much larger teams. The prototype models one large team and one small team to show both ways of working:
+
+| Area | Large team | Small team |
+|---|---|---|
+| Modelled as | An EA team (compliance schemes) | One devolved nation regulator (NRW, SEPA or NIEA) |
+| Team size | 11 people | 3 people |
+| Roles | 1 team lead + 10 caseworkers | 3 caseworkers — no team lead role |
+| Submission volume | High. Roughly 60 cases in-flight at any time, across two producer streams (direct producers and compliance schemes), split by a producer-type sub-navigation. | Low. Roughly 40 cases in-flight at any time, shown as a single combined list with no producer-type sub-navigation. |
+| Ways of working | Managed. The team lead shares out the unallocated pool. Caseworkers review their assigned cases and can also self-assign and self-unassign. | Self-organising. Caseworkers claim cases from a shared pool (self-assign) and hand them back (self-unassign), coordinating directly between themselves. |
+| Coordination | The team lead tracks progress and workload, and rebalances by unassigning. | No central allocator and no oversight dashboard. Members manage workload through self-assign and self-unassign. |
+
+**Design principle:** Because caseworkers can self-assign and self-unassign, a team lead is optional. A large, high-volume team needs active coordination; a small, low-volume team self-organises with caseworkers alone. Each devolved nation runs its own separate small team, so the small-team model applies to each of them independently. Configuring these permissions per regulator is future scope (see [Gaps and deferred needs](#gaps-and-deferred-needs)).
+
+
+
 ## Scope and decisions
 
 ### Out of scope
@@ -32,7 +52,7 @@ The list is split by producer type (direct producers / compliance schemes) and f
 | Auto-email triggers | The cancellation email preview is shown as a design artefact. The prototype does not actually send emails. |
 | Cancelled tab | Cancelled certificates fall out of all three status tabs by filter logic. They are only reachable via search or the "Assigned to me" tab. No dedicated Cancelled tab exists. See open questions. |
 | Capacity limits | No cap on cases per caseworker. The team lead uses workload counts as a judgement guide, not a system-enforced limit. |
-| Multi-team / multi-regulator | The prototype is scoped to the EA compliance-schemes team. NRW, SEPA, NIEA are not represented in the allocation model. |
+| Multi-team / multi-regulator | The prototype models one EA team as the large team and one devolved nation regulator as the small team (see [Team size and ways of working](#team-size-and-ways-of-working)). The devolved nations operate separately in real life; the prototype shows a single small team as an example rather than modelling NRW, SEPA and NIEA as separate regulators, and there is no cross-regulator separation of data or permissions. |
 | The `assign.njk` page | An earlier bulk-assign page at `/allocation/assign`. Kept for reference but the pattern is broken — do not copy it. |
 
 ### Design decisions
