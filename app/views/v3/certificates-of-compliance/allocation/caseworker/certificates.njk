@@ -26,11 +26,6 @@
           type: "success",
           html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' case' + ('s' if successBanner.count != 1 else '') + ' assigned to you.</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View submissions assigned to you</a></p>'
         }) }}
-      {% elif successBanner.type == 'unassign' %}
-        {{ govukNotificationBanner({
-          type: "success",
-          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " now unassigned."
-        }) }}
       {% endif %}
     {% endif %}
 
@@ -38,18 +33,12 @@
        Mirrors the team-lead validation messages (team-lead-list-body.njk). ── #}
     {% if assignError %}
       {% if assignError.problem == 'empty' %}
-        {% if assignError.action == 'unassign' %}
-          {% set assignErrorText = "Select a submission to unassign" %}
-        {% else %}
-          {% set assignErrorText = "Select a submission to assign to you" %}
-        {% endif %}
-      {% elif assignError.problem == 'already-unassigned' %}
-        {% set assignErrorText = "This case is already unassigned." if assignError.count == 1 else "These cases are already unassigned." %}
+        {% set assignErrorText = "Select a submission to assign to you" %}
       {% elif assignError.problem == 'already-assigned' %}
         {% if assignError.reason == 'self' %}
           {% set assignErrorText = "This case is already assigned to you." if assignError.count == 1 else "These cases are already assigned to you." %}
         {% else %}
-          {% set assignErrorText = "You must unassign a case before you can assign it to yourself." %}
+          {% set assignErrorText = "This case is already assigned to someone else." if assignError.count == 1 else "These cases are already assigned to someone else." %}
         {% endif %}
       {% endif %}
       {{ govukErrorSummary({
@@ -74,9 +63,8 @@
        including already-assigned cases — and the assign-to-me handler validates
        the selection, rather than hiding the checkbox on assigned rows. Matches
        the team-lead selection model.
-       Assigned-to-me tab: "Unassign cases" (own rows) → unassign-self, set via
-       mineFormAction, so caseworkers can hand a case back to the pool without a
-       team lead. ── #}
+       Assigned-to-me tab: view only — caseworkers cannot unassign their own
+       cases. Only a team lead can take work off a caseworker. ── #}
     <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/caseworker/assign-to-me" novalidate>
       <input type="hidden" name="producer-type" value="{{ producerType }}">
       {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificate-details" %}
@@ -84,7 +72,6 @@
       {% set actionButtonText = "Assign to me" %}
       {% set selectableWhen = 'all' %}
       {% set showSelectAll = true %}
-      {% set mineFormAction = "/" + version + "/certificates-of-compliance/allocation/caseworker/unassign-self" %}
       {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
     </form>
 
