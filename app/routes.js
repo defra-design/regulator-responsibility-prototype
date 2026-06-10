@@ -821,3 +821,4 @@ require("./routes/baseline");
 require("./routes/v1");
 require("./routes/v2");
 require("./routes/v3");
+require("./routes/v3/main");
