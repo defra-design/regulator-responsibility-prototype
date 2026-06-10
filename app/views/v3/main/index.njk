@@ -1,0 +1,24 @@
+{% extends "layouts/v3-main.njk" %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">[Live build heading]</h1>
+      <p class="govuk-body">[Body]</p>
+
+      {% if liveFeatures and liveFeatures.length %}
+        <ul class="govuk-list">
+          {% for feature in liveFeatures %}
+            <li>
+              <a class="govuk-link" href="/v3/main/{{ feature.slug }}">{{ feature.name }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="govuk-inset-text">[Empty state — no features promoted yet]</p>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

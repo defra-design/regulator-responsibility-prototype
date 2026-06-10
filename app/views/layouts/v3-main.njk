@@ -1,0 +1,32 @@
+{% extends "layouts/main.html" %}
+
+{#
+  Dedicated layout for the LIVE v3/main source-of-truth tier.
+
+  Deliberately self-contained: it does NOT pull in any exploration
+  scaffolding (variant switcher, changelog modal, snapshot tooling,
+  page-context card) that the v3.njk layout uses. This keeps the live
+  tier isolated — a change to a feature/exploration folder or its
+  layout can never alter a promoted, dev-ready page.
+
+  bodyClasses keeps the `.v3` SCSS scope so live pages share the v3
+  look; `v3-main` is added for any live-only styling.
+
+  When the first feature is promoted, copy any header/nav/footer
+  includes it needs into app/views/v3/main/<feature>/includes/ and
+  wire them into the blocks below — do NOT reference v3/includes/*.
+#}
+{% set bodyClasses = "v3 v3-main" %}
+
+{% block main %}
+  <div class="govuk-width-container{%- if containerClasses %} {{ containerClasses }}{% endif %}">
+    {{ govukPhaseBanner({
+      tag: { text: "Live" },
+      text: "[Live build description]"
+    }) }}
+    {% block beforeContent %}{% endblock %}
+    <main class="govuk-main-wrapper{%- if mainClasses %} {{ mainClasses }}{% endif %}" id="main-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+{% endblock %}
