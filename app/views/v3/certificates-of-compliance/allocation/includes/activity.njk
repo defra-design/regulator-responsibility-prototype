@@ -16,6 +16,15 @@
 
 <h2 class="govuk-heading-m" id="case-notes">Submission history</h2>
 
+{% if commentError %}
+  {{ govukErrorSummary({
+    titleText: "There is a problem",
+    errorList: [
+      { text: "Enter a note", href: "#comment-text" }
+    ]
+  }) }}
+{% endif %}
+
 <form method="post" action="{{ addCommentUrl }}" novalidate>
   <input type="hidden" name="orgId" value="{{ cert.orgId }}">
   {{ govukTextarea({
@@ -25,7 +34,8 @@
       text: "Add a note",
       classes: "govuk-label--s"
     },
-    rows: 4
+    rows: 4,
+    errorMessage: { text: "Enter a note" } if commentError else null
   }) }}
   {{ govukButton({
     text: "Add note",

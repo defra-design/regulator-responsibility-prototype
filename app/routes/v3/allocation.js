@@ -26,6 +26,7 @@ var SESSION_KEYS = {
   PROPOSED: 'm3-proposed-allocations',
   SUCCESS_BANNER: 'm3-allocation-success',
   ASSIGN_ERROR: 'm3-assign-error',
+  COMMENT_ERROR: 'm3-comment-error',
   STATUS_OVERRIDES: 'mvp-coc-status-overrides',
   COMMENTS: 'm3-case-comments',
   UNASSIGN_EVENTS: 'm3-unassign-events',
@@ -193,6 +194,14 @@ function addCommentForUser (req, orgId, text, currentUser) {
   })
   req.session.data[SESSION_KEYS.COMMENTS] = bag
   return true
+}
+
+// Read-and-clear the one-time "empty note" error flag, set when a case note
+// is submitted blank. Returns true once after a failed submit, then resets.
+function takeCommentError (req) {
+  var flag = req.session.data[SESSION_KEYS.COMMENT_ERROR]
+  delete req.session.data[SESSION_KEYS.COMMENT_ERROR]
+  return !!flag
 }
 
 // ============================================
@@ -1182,6 +1191,7 @@ function registerM3AllocationRoutes (router) {
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
       activity: buildActivityFor(req, orgId, cert),
+      commentError: takeCommentError(req),
       isTeamLead: true,
       addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/team-lead/add-comment',
       version: version
@@ -1195,8 +1205,13 @@ function registerM3AllocationRoutes (router) {
     var orgId = req.body.orgId
     var text = req.body['comment-text']
     var currentUser = req.session.data['currentUser'] || {}
+    var detailsUrl = '/' + version + '/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=' + encodeURIComponent(orgId)
+    if (!text || !text.trim()) {
+      req.session.data[SESSION_KEYS.COMMENT_ERROR] = true
+      return res.redirect(detailsUrl + '#case-notes')
+    }
     addCommentForUser(req, orgId, text, currentUser)
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificate-details?orgId=' + encodeURIComponent(orgId) + '#case-notes')
+    res.redirect(detailsUrl + '#case-notes')
   })
 
   // ------------------------------------------
@@ -1563,6 +1578,7 @@ function registerM3AllocationRoutes (router) {
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
       activity: buildActivityFor(req, orgId, cert),
+      commentError: takeCommentError(req),
       isTeamLead: false,
       addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/caseworker/add-comment',
       version: version
@@ -1576,8 +1592,13 @@ function registerM3AllocationRoutes (router) {
     var orgId = req.body.orgId
     var text = req.body['comment-text']
     var currentUser = req.session.data['currentUser'] || {}
+    var detailsUrl = '/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(orgId)
+    if (!text || !text.trim()) {
+      req.session.data[SESSION_KEYS.COMMENT_ERROR] = true
+      return res.redirect(detailsUrl + '#case-notes')
+    }
     addCommentForUser(req, orgId, text, currentUser)
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(orgId) + '#case-notes')
+    res.redirect(detailsUrl + '#case-notes')
   })
 
   // ------------------------------------------
