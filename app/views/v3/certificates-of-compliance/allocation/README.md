@@ -17,7 +17,7 @@ How allocation works between a team lead (oversight, distributes work) and a cas
 | Persona | Sub-folder | Model |
 |---------|------------|-------|
 | **Team lead** | `team-lead/` | Oversees the queue. Bulk distribute work to caseworkers and bulk-unassign cases back into the pot. Top of list shows allocation + compliance progress. |
-| **Caseworker** | `caseworker/` | Picks up cases. Multi-select unallocated cases to assign to yourself (single or multiple, never a bulk distribute). Cannot unassign — only a team lead can. Accept/cancel certificates. |
+| **Caseworker** | `caseworker/` | Picks up cases. Multi-select unallocated cases to assign to yourself (single or multiple, never a bulk distribute). Can hand their own cases back to the pool (self-unassign), but only a team lead can unassign another caseworker's cases. Accept/cancel certificates. |
 | **Self organising** | `self-organising/` | Small devolved-regulator team (no team lead, ~40 cases). One combined list — members self-assign unallocated cases and can unassign their own (an edge case). Same review (accept/cancel) flow. The team coordinates by talking to each other, so there is no oversight role or dashboard. |
 | **Allocate by preassigned list** | `preassigned/` | One regulator's small team (no team lead), self-service allocation. Each member opens the page and claims their own producers from the team's shared pool at the start of the year — no central allocator, and no sharing across nations (the pool is this one regulator's producers). A claimed producer leaves the pool for the rest of the team; unassigning one returns it. Each member then works their own tab-less queue ordered Pending (oldest first) → Not submitted → Accepted. Accepted work stays on the queue; cancelled work drops off (it's history, shown on the certificate details page) and spawns a fresh "Not submitted" resubmission the producer still owes. Same review (accept/cancel) flow. **Future concept:** setting allocation once at the start of the year across *all* processes, so every producer's work is pre-allocated — not built here. |
 
@@ -88,7 +88,7 @@ The caseworker list (`caseworker/certificates.njk`) replaces the old "All submis
 
 | Tab | Source data | Default sort | `sortColumn` param | Action button |
 |---|---|---|---|---|
-| **Assigned to me** | All my cases at any status (Pending / Accepted / Not submitted / Cancelled) | Status: Pending → Not submitted → Accepted → Cancelled. Within Pending, oldest submission date first. | `status` | None — caseworkers cannot unassign their own cases (only a team lead can) |
+| **Assigned to me** | All my cases at any status (Pending / Accepted / Not submitted / Cancelled) | Status: Pending → Not submitted → Accepted → Cancelled. Within Pending, oldest submission date first. | `status` | "Unassign cases" — hand your own cases back to the pool (own rows only) |
 | **Pending** | Pending review across the whole producer-type pool | Unallocated first (oldest date), then allocated (by assignee name, oldest date) | `assigned-to` | "Assign to me" — only unallocated rows are selectable |
 | **Accepted** | All accepted | Submission date, oldest first | `date` | None |
 | **Not submitted** | Not submitted + Late | Percentage met, low to high | `percentage` | None |
