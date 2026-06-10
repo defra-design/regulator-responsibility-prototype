@@ -1,6 +1,6 @@
 # Allocation — CSOC requirements
 
-> Status: Updated · Prototype version: v3 · Originally captured: 2026-06-03 · Last updated: 2026-06-08
+> Status: Updated · Prototype version: v3 · Originally captured: 2026-06-03 · Last updated: 2026-06-10
 > Purpose: Hand the allocation prototype design over to business analysts and engineers to scope and build.
 
 ## Contents
@@ -39,8 +39,8 @@ The list is split by producer type (direct producers / compliance schemes) and f
 
 | Decision | Notes |
 |----------|-------|
-| Caseworker cannot unassign their own cases | Only a team lead can unassign. A caseworker who needs to hand back a case must ask their team lead. |
-| Unassigning does not capture a reason | A team lead returns a case to the unallocated pool in one action. No reason is asked for or recorded. |
+| Caseworker can unassign their own cases | A caseworker returns their own case to the unallocated pool from the "Assigned to me" tab, without asking a team lead. This makes the team lead and caseworker roles enough on their own for a small team that self-organises — no separate self-organising journey is needed. A team lead can still unassign any caseworker's case. |
+| Unassigning does not capture a reason | A team lead or caseworker returns a case to the unallocated pool in one action. No reason is asked for or recorded. |
 | "Cancel" and "reject" | These are the same action in the prototype. Terminology is still to be confirmed with stakeholders — see open questions. |
 | Producer-type sub-navigation | Direct producers and compliance schemes are shown in separate streams, selected by a sub-nav above the tabs. Counts in each tab reflect the current producer-type view only. |
 
@@ -51,7 +51,7 @@ The list is split by producer type (direct producers / compliance schemes) and f
 | Persona | Organisation | Role |
 |---|---|---|
 | Team lead  | Environment Agency | Oversees the queue. Distributes and unassigns cases. Adds case notes. Can also accept or cancel submissions. |
-| Caseworker | Environment Agency | Claims and reviews cases. Accepts or cancels submissions. Adds case notes. Cannot distribute or unassign. |
+| Caseworker | Environment Agency | Claims and reviews cases. Returns their own cases to the unallocated pool. Accepts or cancels submissions. Adds case notes. Cannot bulk distribute or unassign another caseworker's cases. |
 
 
 
@@ -79,6 +79,7 @@ High-level requirements grouped by who can do what. IDs are stable so they can b
 | CW-2 | Cancel a certificate / statement | Select a reason, review the check page, preview the email, confirm cancellation. |
 | CW-3 | Add a case note | Add a shared note to a case, visible to the whole team. |
 | CW-4 | Self-assign cases | Claim one or more unallocated cases from the Pending tab. |
+| CW-5 | Unassign their own cases | Return one or more of their own cases to the unallocated pool from the "Assigned to me" tab. Cannot unassign another caseworker's cases. |
 
 
 
@@ -106,6 +107,7 @@ This section restates the functional requirements as user needs in GDS form. Eac
 | reject a submission that isn't right and tell the producer why | the producer understands the issue and knows they must resubmit before the deadline | The producer knows exactly what was wrong and what to do, with enough time to resubmit before the deadline. |
 | add notes to cases visible to the whole team | if a case is passed to someone else my findings are not lost and others have the context they need | The next person to review this case has the context they need, and my work isn't lost if the case moves to someone else. |
 | take on unassigned cases when I have capacity | I can keep my workload steady and cases do not sit idle waiting to be reviewed | I'm working on cases that suit my capacity, and none are sitting idle waiting for an owner. |
+| hand a case back to the pool when I cannot or should not handle it | work does not stall and the right person can pick it up | The case is back in the unallocated pool for someone else. I could return it without involving a team lead. |
 
 ### Gaps and deferred needs
 
@@ -115,8 +117,8 @@ The following user needs have been identified as important to the service but ar
 |------|-----------|---------|-----------|
 | caseworker | understand what action to take when I open a case after 31 January | I do not make a decision in uncertainty about whether the producer can still resubmit | A case may still show as pending even if the deadline is past; the caseworker has no in-service guidance about what this means or what to do. |
 | caseworker | see why my case was unassigned | I understand the decision and do not feel it was arbitrary | No reason is captured when a case is unassigned, so a caseworker has no way to find out why their case was handed back. |
-| caseworker | hand back a case I cannot handle | I do not have to ask my team lead verbally | Currently there is no self-service workflow for caseworkers to return a case they cannot or should not handle. |
 | team lead or caseworker | find a case quickly by producer name, reference, or other detail | I can locate a case quickly without scrolling through tabs and lists | Currently there is no search feature; cases can only be found by navigating tabs and sorting. |
+| product owner across nations | turn caseworker self-unassign (and other allocation permissions) on or off per regulator | each nation can run the model that suits its team size and ways of working | The team lead and caseworker roles now cover both large managed teams and small self-organising teams, with caseworker self-unassign the only difference. Whether a caseworker should self-unassign is a policy choice that differs by nation (EA, NRW, SEPA, NIEA). Role-based access control to configure these permissions per regulator is out of scope for the prototype — see scope decisions. |
 
 
 
