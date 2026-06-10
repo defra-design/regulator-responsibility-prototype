@@ -1812,6 +1812,49 @@ function registerM3AllocationRoutes (router) {
   })
 
   // ------------------------------------------
+  // POST /allocation/caseworker/unassign-self
+  // Self-unassign from the "Assigned to me" tab. A caseworker can hand their own
+  // cases back to the unallocated pool without a team lead. No reason — it's the
+  // user's own work — so this skips the team-lead reason screen. Mirrors the
+  // self-organising unassign-self, but writes the EA allocation bag and keeps
+  // the producer-type view.
+  // ------------------------------------------
+  router.post('/certificates-of-compliance/allocation/caseworker/unassign-self', function (req, res) {
+    var currentUser = req.session.data['currentUser'] || {}
+    var selected = req.body['selected-orgs']
+    if (!selected) selected = []
+    if (!Array.isArray(selected)) selected = [selected]
+    selected = selected.filter(function (v) { return v && v !== '_unchecked' })
+    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var listUrl = '/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?producer-type=' + producerType + '&tab=mine'
+
+    if (selected.length === 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'unassign', problem: 'empty' }
+      return res.redirect(listUrl)
+    }
+
+    // Only the user's own assigned cases can be unassigned. If none of the
+    // selection is theirs to unassign, surface the already-unassigned message
+    // (mirrors the team-lead and self-organising unassign validation).
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var assignable = selected.filter(function (orgId) { return allocations[orgId] === currentUser.id })
+    if (assignable.length === 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'unassign', problem: 'already-unassigned', count: selected.length }
+      return res.redirect(listUrl)
+    }
+
+    var unassigned = 0
+    assignable.forEach(function (orgId) {
+      delete allocations[orgId]
+      recordUnassignEvent(req, orgId, currentUser.name)
+      unassigned++
+    })
+    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+    req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'unassign', count: unassigned }
+    res.redirect(listUrl)
+  })
+
+  // ------------------------------------------
   // ACCEPT / CANCEL JOURNEY (EA caseworker)
   // ------------------------------------------
   // Replicates the main accept/cancel flows under the allocation route prefix
@@ -2133,7 +2176,11 @@ function registerM3AllocationRoutes (router) {
     }
 
     var unassigned = 0
-    assignable.forEach(function (orgId) { delete allocations[orgId]; unassigned++ })
+    assignable.forEach(function (orgId) {
+      delete allocations[orgId]
+      recordUnassignEvent(req, orgId, currentUser.name)
+      unassigned++
+    })
     req.session.data[SESSION_KEYS.DN_ALLOCATIONS] = allocations
     req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'unassign', count: unassigned }
     res.redirect(listUrl)
