@@ -12,7 +12,30 @@
 
     <a href="/{{ version }}/regulator-index" class="govuk-back-link govuk-!-margin-top-0 govuk-!-margin-bottom-5">Back to case list</a>
 
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">{{ org.orgName }}</h1>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ org.orgName }}</h1>
+
+    <dl class="cw-facts">
+      <div class="cw-facts__group">
+        <dt>Organisation ID</dt>
+        <dd>{{ org.orgId }}</dd>
+      </div>
+      <div class="cw-facts__group">
+        <dt>Type</dt>
+        <dd>{{ org.typeLabel }}</dd>
+      </div>
+      <div class="cw-facts__group">
+        <dt>Approved person</dt>
+        <dd>{{ org.contactName }}</dd>
+      </div>
+      <div class="cw-facts__group">
+        <dt>Phone</dt>
+        <dd>{{ org.telephone }}</dd>
+      </div>
+      <div class="cw-facts__group">
+        <dt>Email</dt>
+        <dd><a class="govuk-link govuk-link--no-visited-state" href="mailto:{{ org.email }}">{{ org.email }}</a></dd>
+      </div>
+    </dl>
 
     {% if tasks | length > 0 %}
       <div class="cw-priority-tasks">
