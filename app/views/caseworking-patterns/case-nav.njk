@@ -1,0 +1,40 @@
+{#
+  caseworking-patterns — case navigation (sub-nav)
+  ----------------------------------------------------------------------------
+  From defra-design/caseworking-ai-test (pattern-library/custom/case-nav.html).
+  Horizontal section nav built on govuk-service-navigation. Active item driven
+  by `activeSection`. Wrapped in .cw-case-nav so the custom spacing/active
+  styles are scoped to this pattern only (no leak to other service navs).
+#}
+{% set caseNavItems = [
+  { key: 'overview',         label: 'Overview' },
+  { key: 'registration',     label: 'Registration' },
+  { key: 'packaging',        label: 'Packaging data' },
+  { key: 'approved-persons', label: 'Approved persons' },
+  { key: 'certificate',      label: 'Certificate of compliance' }
+] %}
+
+<div class="cw-case-nav">
+  <nav class="govuk-service-navigation" aria-label="Sections" data-module="govuk-service-navigation">
+    <div class="govuk-width-container">
+      <div class="govuk-service-navigation__container">
+        <ul class="govuk-service-navigation__list" id="cw-case-navigation">
+          {% for item in caseNavItems %}
+            {% set isActive = (activeSection == item.key) %}
+            <li class="govuk-service-navigation__item{% if isActive %} govuk-service-navigation__item--active{% endif %}">
+              <a class="govuk-service-navigation__link"
+                 href="/{{ version }}/org-single-view-poc?section={{ item.key }}"
+                 {% if isActive %}aria-current="page"{% endif %}>
+                {% if isActive %}
+                  <strong class="govuk-service-navigation__active-fallback">{{ item.label }}</strong>
+                {% else %}
+                  {{ item.label }}
+                {% endif %}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>

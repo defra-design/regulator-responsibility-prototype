@@ -1,0 +1,223 @@
+// =============================================================================
+// caseworking-patterns
+// -----------------------------------------------------------------------------
+// Defra internal-service chrome pulled from defra-design/caseworking-ai-test
+// (pattern-library/custom): a Defra header, a light-green context strip, a
+// case sub-navigation, and a service footer.
+//
+// Self-contained and scoped to the unique `.defra-internal-*`, `.lg-div`,
+// `.cw-case-nav` class names and the `.caseworking-patterns` content wrapper,
+// so nothing here affects the standard GDS-branded pages.
+//
+// Brand: Defra green #00a33b. Context strip #E7F4EB. Typeface: Arial.
+// =============================================================================
+
+$cw-defra-brand: #00a33b;
+$cw-context-strip: #e7f4eb;
+
+// -----------------------------------------------------------------------------
+// Typeface — Arial in place of GDS Transport, across the branded chrome and the
+// page content wrapped in `.caseworking-patterns`.
+// -----------------------------------------------------------------------------
+.caseworking-patterns,
+.defra-internal-header,
+.defra-internal-footer,
+.lg-div,
+.cw-case-nav {
+  &,
+  * {
+    font-family: arial, sans-serif !important;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Header
+// -----------------------------------------------------------------------------
+.defra-internal-header {
+  background-color: govuk-colour("white");
+  padding-top: 20px;
+  border-bottom: 8px solid $cw-defra-brand;
+
+  // Top tier: logo lock-up and the signed-in identity, on one row.
+  &__main {
+    display: flex;
+    align-items: center;
+    gap: govuk-spacing(4);
+    padding-bottom: govuk-spacing(3);
+  }
+
+  // Sub-nav tier: strip the GDS grey band off the service navigation so it
+  // sits cleanly under the identity row, above the green keyline.
+  .govuk-service-navigation {
+    background: none;
+    border: 0;
+  }
+
+  // Nav items (Manage account, Sign out) take the GOV.UK link colour; the
+  // service name stays bold black (no serviceUrl, so it renders as text).
+  .govuk-service-navigation__item .govuk-service-navigation__link {
+    color: $govuk-link-colour;
+
+    &:link,
+    &:visited {
+      color: $govuk-link-colour;
+    }
+  }
+}
+
+.defra-logo {
+  border-left: 2px solid $cw-defra-brand;
+  padding-left: 8px;
+  flex-shrink: 0;
+}
+
+.defra-logo__link {
+  display: block;
+
+  &::before {
+    content: "";
+    display: block;
+    background: url("/public/images/Department_for_Environment_Food_and_Rural_Affairs_logo.png") no-repeat;
+    background-size: 100% 100%;
+    width: 138px;
+    height: 75px;
+  }
+}
+
+.defra-internal-account {
+  margin-left: auto;
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    li {
+      margin: 0;
+      font-size: 19px;
+      color: $govuk-text-colour;
+
+      // Vertical pipe separating identity items.
+      & + li::before {
+        content: "|";
+        margin: 0 govuk-spacing(3);
+        color: govuk-colour("mid-grey");
+      }
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Context strip — light-green band carrying the case in view
+// -----------------------------------------------------------------------------
+.lg-div {
+  background-color: $cw-context-strip;
+
+  .govuk-back-link {
+    margin-bottom: govuk-spacing(2);
+  }
+}
+
+// Grouped reference facts — readable label/value tiles that wrap.
+.cw-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: govuk-spacing(4) govuk-spacing(9);
+  margin: 0 0 govuk-spacing(2);
+
+  &__group {
+    margin: 0;
+
+    dt {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: $govuk-secondary-text-colour;
+    }
+
+    dd {
+      margin: 2px 0 0;
+      font-size: 16px;
+    }
+
+    &--wide {
+      flex-basis: 100%;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Case navigation — built on govuk-service-navigation, recoloured Defra green.
+// Scoped to .cw-case-nav so the active colour does not leak to other navs.
+// -----------------------------------------------------------------------------
+.cw-case-nav {
+  background-color: govuk-colour("white");
+
+  .govuk-service-navigation {
+    background-color: govuk-colour("white");
+    border-bottom: 1px solid $govuk-border-colour;
+  }
+
+  // Recolour the active item's keyline to Defra green (instead of GOV.UK blue).
+  .govuk-service-navigation__item--active {
+    border-color: $cw-defra-brand;
+  }
+
+  .govuk-service-navigation__active-fallback {
+    color: $govuk-text-colour;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Page panels — strong visual separation between sections (e.g. the Overview's
+// "Things to action" and "Activity").
+// -----------------------------------------------------------------------------
+.cw-panel {
+  margin-top: govuk-spacing(7);
+  padding-top: govuk-spacing(6);
+  border-top: 2px solid $govuk-border-colour;
+
+  &--first {
+    margin-top: govuk-spacing(4);
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Hide the prototype phase banner on caseworking-patterns pages so the Defra
+// chrome reads cleanly. Scoped to the branded width container only.
+// -----------------------------------------------------------------------------
+.govuk-width-container.caseworking-patterns > .govuk-phase-banner {
+  display: none;
+}
+
+// -----------------------------------------------------------------------------
+// Footer
+// -----------------------------------------------------------------------------
+.defra-internal-footer {
+  border-top: 4px solid $cw-defra-brand;
+  padding: govuk-spacing(5) 0;
+  margin-top: govuk-spacing(8);
+
+  &__service {
+    margin-bottom: govuk-spacing(2);
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    display: inline-block;
+    margin-right: govuk-spacing(4);
+    margin-bottom: govuk-spacing(1);
+  }
+}

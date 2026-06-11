@@ -1,0 +1,36 @@
+{#
+  caseworking-patterns — Defra internal-service header
+  ----------------------------------------------------------------------------
+  From defra-design/caseworking-ai-test (pattern-library/custom/defra-header.html).
+  Two tiers, matching the regulator-index-defra header:
+    1. Top — logo lock-up (CSS ::before image) and the signed-in identity.
+    2. Sub-nav — a service-navigation strip carrying the service name with
+       "Manage account" and "Sign out" on the right.
+  Styles in app/assets/sass/_caseworking-patterns.scss.
+#}
+<header class="defra-internal-header" role="banner">
+  <div class="govuk-width-container">
+    <div class="defra-internal-header__main">
+      <div class="defra-logo">
+        <a href="/{{ version }}/regulator-index" class="defra-logo__link" title="Department for Environment, Food &amp; Rural Affairs">
+          <span class="defra-logo__title govuk-visually-hidden">Department for Environment, Food &amp; Rural Affairs</span>
+        </a>
+      </div>
+      <div class="defra-internal-account">
+        <ul class="defra-internal-account__list">
+          <li>Syed Raza</li>
+          <li>Environment Agency</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  {{ govukServiceNavigation({
+    serviceName: "pEPR: Regulators' Service",
+    navigationId: "defra-account-nav",
+    navigation: [
+      { href: "#", text: "Manage account" },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+</header>

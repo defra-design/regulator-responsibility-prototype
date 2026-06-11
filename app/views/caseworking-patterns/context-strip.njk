@@ -1,0 +1,51 @@
+{#
+  caseworking-patterns — context strip
+  ----------------------------------------------------------------------------
+  From defra-design/caseworking-ai-test (pattern-library/custom/context-strip.html).
+  A persistent light-green band below the header that keeps the case in view:
+  back link, the producer name as the page heading, key reference facts grouped
+  for readability, and contact behind a disclosure. Reads `org`, `version`.
+#}
+<div class="lg-div">
+  <div class="govuk-width-container govuk-!-padding-top-4 govuk-!-padding-bottom-4">
+
+    <a href="/{{ version }}/regulator-index" class="govuk-back-link govuk-!-margin-top-0 govuk-!-margin-bottom-5">Back to case list</a>
+
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-5">{{ org.orgName }}</h1>
+
+    <dl class="cw-facts">
+      <div class="cw-facts__group">
+        <dt>Type</dt>
+        <dd>{{ org.typeLabel }}</dd>
+      </div>
+      <div class="cw-facts__group">
+        <dt>Organisation ID</dt>
+        <dd>{{ org.orgId }}</dd>
+      </div>
+      <div class="cw-facts__group">
+        <dt>Companies House</dt>
+        <dd><a class="govuk-link govuk-link--no-visited-state" href="https://find-and-update.company-information.service.gov.uk/company/{{ org.companyNumber }}">{{ org.companyNumber }}</a></dd>
+      </div>
+      <div class="cw-facts__group">
+        <dt>Registered address</dt>
+        <dd>{{ org.registeredAddress.street }}<br>{{ org.registeredAddress.city }}<br>{{ org.registeredAddress.postcode }}</dd>
+      </div>
+    </dl>
+
+    <dl class="cw-facts cw-facts--contact">
+      <div class="cw-facts__group">
+        <dt>Approved person</dt>
+        <dd>{{ org.contactName }}</dd>
+      </div>
+      <div class="cw-facts__group">
+        <dt>Phone</dt>
+        <dd>{{ org.telephone }}</dd>
+      </div>
+      <div class="cw-facts__group">
+        <dt>Email</dt>
+        <dd><a class="govuk-link govuk-link--no-visited-state" href="mailto:{{ org.email }}">{{ org.email }}</a></dd>
+      </div>
+    </dl>
+
+  </div>
+</div>
