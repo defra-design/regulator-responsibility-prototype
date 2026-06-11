@@ -1,55 +1,39 @@
 {#
-  Overview — Level 1. Two distinct panels:
-    1. Things to action — dynamic task list (compact table). The "do".
+  Overview — Level 1. Priority tasks now sit as CTAs in the context header
+  (see caseworking-patterns/context-strip.njk). The Overview body carries the
+  reference detail:
+    1. Organisation details — contact details for this producer.
     2. Activity — static, information-only timeline, with links to each
-       artefact for audit and reference. The "read".
+       artefact for audit and reference.
 #}
 
-{# ── Panel 1: Things to action ───────────────────────────────────────── #}
+{# ── Panel 1: Organisation details ───────────────────────────────────── #}
 <section class="cw-panel cw-panel--first">
-<h2 class="govuk-heading-l govuk-!-margin-bottom-1">Things to action</h2>
-<p class="govuk-hint govuk-!-margin-bottom-4">What needs doing for this producer now. Updates as their situation changes.</p>
+<h2 class="govuk-heading-l govuk-!-margin-bottom-1">Organisation details</h2>
+<p class="govuk-hint govuk-!-margin-bottom-4">Registration and contact details for this producer.</p>
 
-{% if tasks | length > 0 %}
-  {% set taskRows = [] %}
-  {% for t in tasks %}
-    {% set typeHtml %}
-      {{ govukTag({ text: t.tag.label, classes: t.tag.tagClass }) }}
-    {% endset %}
-    {% set titleHtml %}
-      <span class="govuk-!-font-weight-bold">{{ t.title }}</span>
-    {% endset %}
-    {% set actionsHtml %}
-      {% for link in t.actionLinks %}{% if not loop.first %} &middot; {% endif %}<a class="govuk-link govuk-link--no-visited-state" href="{{ link.href }}">{{ link.label }}</a>{% endfor %}
-    {% endset %}
-    {% set taskRows = (taskRows.push([
-      { html: typeHtml },
-      { html: titleHtml },
-      { text: t.reason },
-      { html: actionsHtml }
-    ]), taskRows) %}
-  {% endfor %}
+{% set companiesHouseHtml %}<a class="govuk-link govuk-link--no-visited-state" href="https://find-and-update.company-information.service.gov.uk/company/{{ org.companyNumber }}">{{ org.companyNumber }}</a>{% endset %}
+{% set addressHtml %}{{ org.registeredAddress.street }}<br>{{ org.registeredAddress.city }}<br>{{ org.registeredAddress.postcode }}{% endset %}
+{% set emailHtml %}<a class="govuk-link govuk-link--no-visited-state" href="mailto:{{ org.email }}">{{ org.email }}</a>{% endset %}
 
-  {{ govukTable({
-    caption: "Things to action",
-    captionClasses: "govuk-visually-hidden",
-    head: [
-      { text: "Type" },
-      { text: "Task" },
-      { text: "Why or when" },
-      { text: "Action" }
-    ],
-    rows: taskRows
-  }) }}
-
-  <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link govuk-link--no-visited-state" href="#">Add a note about this producer</a></p>
-{% else %}
-  {{ govukInsetText({ text: "Nothing to action — this producer is up to date." }) }}
-{% endif %}
+{{ govukSummaryList({
+  classes: "cw-org-details",
+  rows: [
+    { key: { text: "Type" }, value: { text: org.typeLabel } },
+    { key: { text: "Organisation ID" }, value: { text: org.orgId } },
+    { key: { text: "Companies House" }, value: { html: companiesHouseHtml } },
+    { key: { text: "Registered address" }, value: { html: addressHtml } },
+    { key: { text: "Approved person" }, value: { text: org.contactName } },
+    { key: { text: "Phone" }, value: { text: org.telephone } },
+    { key: { text: "Email" }, value: { html: emailHtml } }
+  ]
+}) }}
 </section>
 
+<hr class="govuk-section-break govuk-section-break--l">
+
 {# ── Panel 2: Activity ───────────────────────────────────────────────── #}
-<section class="cw-panel">
+<section>
 <h2 class="govuk-heading-l govuk-!-margin-bottom-1">Activity</h2>
 <p class="govuk-hint govuk-!-margin-bottom-4">A record of this producer's activity. Information only — open an artefact to view it.</p>
 

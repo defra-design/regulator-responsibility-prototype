@@ -152,6 +152,70 @@ $cw-context-strip: #e7f4eb;
 }
 
 // -----------------------------------------------------------------------------
+// Priority tasks — the producer's actionable tasks surfaced in the context
+// strip as CTAs. A white card on the green band so "what to do now" stands out
+// and stays scannable: each task is a name + reason with a primary action.
+// -----------------------------------------------------------------------------
+.cw-priority-tasks {
+  background-color: govuk-colour("white");
+  border: 1px solid $govuk-border-colour;
+  padding: 0 govuk-spacing(4);
+  margin-top: govuk-spacing(4);
+
+  &__title {
+    @include govuk-font($size: 19, $weight: bold);
+    margin: govuk-spacing(3) 0 0;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: govuk-spacing(4);
+    padding: govuk-spacing(3) 0;
+    border-top: 1px solid $govuk-border-colour;
+
+    &:first-child {
+      border-top: 0;
+      margin-top: govuk-spacing(2);
+    }
+  }
+
+  &__detail {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__name {
+    @include govuk-font($size: 19, $weight: bold);
+  }
+
+  &__reason {
+    @include govuk-font($size: 16);
+    color: $govuk-secondary-text-colour;
+    margin-top: 2px;
+  }
+
+  &__action {
+    flex-shrink: 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Organisation details — drop the trailing rule under the last summary-list row
+// so the section flows on without a hard divider beneath it.
+// -----------------------------------------------------------------------------
+.govuk-summary-list.cw-org-details .govuk-summary-list__row:last-child > * {
+  border-bottom: 0;
+}
+
+// -----------------------------------------------------------------------------
 // Case navigation — built on govuk-service-navigation, recoloured Defra green.
 // Scoped to .cw-case-nav so the active colour does not leak to other navs.
 // -----------------------------------------------------------------------------
@@ -174,19 +238,11 @@ $cw-context-strip: #e7f4eb;
 }
 
 // -----------------------------------------------------------------------------
-// Page panels — strong visual separation between sections (e.g. the Overview's
-// "Things to action" and "Activity").
+// Section top spacing — the first content section sits a little below the case
+// navigation. Sections are separated by a GOV.UK section break, not a rule.
 // -----------------------------------------------------------------------------
-.cw-panel {
-  margin-top: govuk-spacing(7);
-  padding-top: govuk-spacing(6);
-  border-top: 2px solid $govuk-border-colour;
-
-  &--first {
-    margin-top: govuk-spacing(4);
-    padding-top: 0;
-    border-top: 0;
-  }
+.cw-panel--first {
+  margin-top: govuk-spacing(4);
 }
 
 // -----------------------------------------------------------------------------
