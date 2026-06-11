@@ -1,0 +1,78 @@
+{#
+  Certificate of compliance — Level 2. Not a year-on-year compliance compare.
+  Instead, a PRN purchase monitor: how the producer is tracking against its
+  obligation through the compliance year. Scheme membership is noted here.
+#}
+
+<h2 class="govuk-heading-m">Certificate of compliance</h2>
+
+{% if certificate.schemeReports and org.scheme.isMember %}
+  {{ govukInsetText({
+    text: org.orgName ~ " is a member of " ~ org.scheme.schemeName ~ ", which reports its certificate of compliance and acquires PRNs on its behalf. The monitor below shows this producer's obligation and the PRNs acquired against it."
+  }) }}
+{% endif %}
+
+{# ── PRN purchase monitor ────────────────────────────────────────────── #}
+<h3 class="govuk-heading-s govuk-!-margin-bottom-1">PRN purchase — compliance year {{ prn.complianceYear }}</h3>
+<p class="govuk-hint govuk-!-margin-bottom-3">As at {{ prn.asAt }} &middot; about {{ prn.monthsLeft }} months left to acquire obligations.</p>
+
+{% set prnTableRows = [] %}
+{% for r in prnRows %}
+  {% set statusHtml %}
+    {{ govukTag({ text: r.status.label, classes: r.status.tagClass }) }}
+  {% endset %}
+  {% set prnTableRows = (prnTableRows.push([
+    { text: r.material },
+    { text: r.obligation },
+    { text: r.acquired },
+    { html: statusHtml }
+  ]), prnTableRows) %}
+{% endfor %}
+
+{{ govukTable({
+  caption: "PRN purchase against obligation",
+  captionClasses: "govuk-visually-hidden",
+  head: [
+    { text: "Material" },
+    { text: "Obligation" },
+    { text: "Acquired so far" },
+    { text: "On track?" }
+  ],
+  rows: prnTableRows
+}) }}
+
+{% if prn.marketNote %}
+  {{ govukInsetText({ text: prn.marketNote }) }}
+{% endif %}
+
+{# ── Certificate history ─────────────────────────────────────────────── #}
+{% if certificate.history | length > 0 %}
+  <h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Previous years</h3>
+
+  {% set certRows = [] %}
+  {% for c in certificate.history %}
+    {% set outcomeHtml %}
+      {{ govukTag({ text: c.outcome, classes: "govuk-tag--red" if c.outcome == "Not met" else "govuk-tag--green" }) }}
+    {% endset %}
+    {% set certRows = (certRows.push([
+      { text: c.year },
+      { html: outcomeHtml },
+      { text: c.status },
+      { text: c.actioned },
+      { text: c.actionedBy }
+    ]), certRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    caption: "Certificate of compliance history",
+    captionClasses: "govuk-visually-hidden",
+    head: [
+      { text: "Compliance year" },
+      { text: "Outcome" },
+      { text: "Status" },
+      { text: "Reviewed" },
+      { text: "Reviewed by" }
+    ],
+    rows: certRows
+  }) }}
+{% endif %}

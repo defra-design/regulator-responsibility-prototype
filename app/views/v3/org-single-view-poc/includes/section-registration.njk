@@ -1,0 +1,37 @@
+{#
+  Registration — Level 2. History year on year (status, fees).
+#}
+
+<section class="cw-panel cw-panel--first">
+<h2 class="govuk-heading-l govuk-!-margin-bottom-1">Registration</h2>
+<p class="govuk-hint govuk-!-margin-bottom-4">The producer's registration each compliance year.</p>
+
+{% set regRows = [] %}
+{% for r in registration.history %}
+  {% set statusHtml %}
+    {{ govukTag({ text: r.status, classes: "govuk-tag--green" if r.status == "Granted" else "govuk-tag--grey" }) }}
+  {% endset %}
+  {% set regRows = (regRows.push([
+    { text: r.year },
+    { text: r.submitted },
+    { text: r.submittedBy },
+    { text: r.actionedBy },
+    { html: statusHtml },
+    { text: r.fee, format: "numeric" }
+  ]), regRows) %}
+{% endfor %}
+
+{{ govukTable({
+  caption: "Registration history",
+  captionClasses: "govuk-visually-hidden",
+  head: [
+    { text: "Compliance year" },
+    { text: "Submitted" },
+    { text: "Submitted by" },
+    { text: "Actioned by" },
+    { text: "Status" },
+    { text: "Fee", format: "numeric" }
+  ],
+  rows: regRows
+}) }}
+</section>

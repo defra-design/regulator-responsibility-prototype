@@ -1,0 +1,128 @@
+{
+  "_note": "Isolated mock data for the organisation single view proof of concept. Self-contained: not used by any other route. Numbers, names and dates are illustrative and arranged around a fixed demo date so the timeline, tasks and PRN monitor stay coherent.",
+  "demoDate": "2026-06-10",
+  "demoDateLabel": "10 June 2026",
+  "currentComplianceYear": "2026",
+
+  "org": {
+    "orgName": "Quality Pack Ltd",
+    "orgId": "100332",
+    "typeLabel": "Direct producer",
+    "companyNumber": "09696989",
+    "nation": "England",
+    "registeredAddress": {
+      "street": "Unit 7, Basingstoke Industrial Estate",
+      "city": "Basingstoke",
+      "postcode": "RG21 4PG"
+    },
+    "contactName": "Peter Charles",
+    "contactRole": "Director",
+    "email": "p.charles@quality-pack.co.uk",
+    "telephone": "01256 325 7232",
+    "scheme": {
+      "isMember": false,
+      "schemeName": null
+    }
+  },
+
+  "tasks": [
+    {
+      "id": "task-resub-h1-2025",
+      "type": "review",
+      "title": "Review packaging data H1 2025 (resubmitted)",
+      "reason": "Resubmitted 14 May 2026 — needs checking",
+      "process": "packaging-data",
+      "actions": ["review", "note"]
+    },
+    {
+      "id": "task-ap-henderson",
+      "type": "review",
+      "title": "Verify change of approved person — Mark Henderson",
+      "reason": "Submitted 9 May 2026 — awaiting verification",
+      "process": "approved-persons",
+      "actions": ["review", "note"]
+    },
+    {
+      "id": "task-prn-behind",
+      "type": "support",
+      "title": "Producer behind on PRN purchases for 2026",
+      "reason": "Acquired 45% of plastic obligation, about 6 months left. A market shortage may be a factor.",
+      "process": "certificate",
+      "actions": ["contact", "support", "note"]
+    }
+  ],
+
+  "activity": [
+    { "date": "14 May 2026", "event": "Packaging data H1 2025 resubmitted — received, awaiting review. Supersedes the upload of 2 October 2025.", "section": "packaging", "linkText": "View packaging data" },
+    { "date": "9 May 2026", "event": "Change of approved person submitted — Mark Henderson nominated to replace Peter Charles.", "section": "approved-persons", "linkText": "View approved persons" },
+    { "date": "28 March 2026", "event": "Packaging data H2 2025 accepted by David Wilson.", "section": "packaging", "linkText": "View packaging data" },
+    { "date": "22 March 2026", "event": "Certificate of compliance 2025 accepted by David Wilson — outcome not met.", "section": "certificate", "linkText": "View certificate" },
+    { "date": "2 October 2025", "event": "Packaging data H1 2025 submitted by Elizabeth Lewis (delegated person).", "section": "packaging", "linkText": "View packaging data" },
+    { "date": "12 September 2025", "event": "Registration 2026 granted by David Wilson.", "section": "registration", "linkText": "View registration" },
+    { "date": "30 March 2025", "event": "Packaging data H2 2024 accepted.", "section": "packaging", "linkText": "View packaging data" },
+    { "date": "30 September 2024", "event": "Packaging data H1 2024 accepted.", "section": "packaging", "linkText": "View packaging data" }
+  ],
+
+  "registration": {
+    "history": [
+      { "year": "2026", "submitted": "5 September 2025", "submittedBy": "Elizabeth Lewis", "actioned": "12 September 2025", "actionedBy": "David Wilson", "status": "Granted", "fee": "£2,840" },
+      { "year": "2025", "submitted": "3 September 2024", "submittedBy": "Elizabeth Lewis", "actioned": "10 September 2024", "actionedBy": "Rachel Adams", "status": "Granted", "fee": "£2,760" },
+      { "year": "2024", "submitted": "1 September 2023", "submittedBy": "Peter Charles", "actioned": "8 September 2023", "actionedBy": "Rachel Adams", "status": "Granted", "fee": "£2,610" }
+    ]
+  },
+
+  "packagingData": {
+    "history": [
+      { "period": "H1 2025", "ref": "P25EP1003320001", "submitted": "2 October 2025", "submittedBy": "Elizabeth Lewis", "actioned": "14 May 2026", "actionedBy": "—", "status": "Resubmitted — awaiting review", "supersedes": "P25EP1003320000" },
+      { "period": "H1 2025 (superseded)", "ref": "P25EP1003320000", "submitted": "2 October 2025", "submittedBy": "Elizabeth Lewis", "actioned": "10 October 2025", "actionedBy": "David Wilson", "status": "Superseded", "supersededBy": "P25EP1003320001" },
+      { "period": "H2 2025", "ref": "P25EP1003320002", "submitted": "20 March 2026", "submittedBy": "Elizabeth Lewis", "actioned": "28 March 2026", "actionedBy": "David Wilson", "status": "Accepted" },
+      { "period": "H2 2024", "ref": "P24EP1003320002", "submitted": "18 March 2025", "submittedBy": "Peter Charles", "actioned": "30 March 2025", "actionedBy": "Rachel Adams", "status": "Accepted" },
+      { "period": "H1 2024", "ref": "P24EP1003320001", "submitted": "28 September 2024", "submittedBy": "Peter Charles", "actioned": "30 September 2024", "actionedBy": "Rachel Adams", "status": "Accepted" }
+    ],
+    "compare": {
+      "previousYear": "2024",
+      "currentYear": "2025",
+      "rows": [
+        { "figure": "Tonnage placed on market", "previous": 3260, "current": 4100, "unit": "t" },
+        { "figure": "Annual turnover", "previous": 12400000, "current": 12000000, "unit": "£" },
+        { "figure": "Glass tonnage", "previous": 2180, "current": 2220, "unit": "t" },
+        { "figure": "Plastic tonnage", "previous": 320, "current": 198, "unit": "t" },
+        { "figure": "Steel tonnage", "previous": 150, "current": 145, "unit": "t" },
+        { "figure": "Aluminium tonnage", "previous": 610, "current": 757, "unit": "t" }
+      ]
+    }
+  },
+
+  "prnPurchase": {
+    "complianceYear": "2026",
+    "asAt": "June 2026",
+    "monthsLeft": 6,
+    "expectedPacePercent": 50,
+    "marketNote": "A shortage of plastic PRNs in the market may be holding back purchases. Worth checking before chasing the producer.",
+    "materials": [
+      { "material": "Glass", "obligation": 2220, "acquired": 1500 },
+      { "material": "Plastic", "obligation": 200, "acquired": 90 },
+      { "material": "Steel", "obligation": 145, "acquired": 110 },
+      { "material": "Aluminium", "obligation": 765, "acquired": 400 }
+    ]
+  },
+
+  "approvedPersons": {
+    "people": [
+      { "name": "Peter Charles", "type": "Approved person", "role": "Director", "status": "Accepted", "since": "8 September 2023" },
+      { "name": "Elizabeth Lewis", "type": "Delegated person", "role": "Environmental Manager", "status": "Accepted", "since": "16 November 2024" },
+      { "name": "Mark Henderson", "type": "Approved person", "role": "Director", "status": "Awaiting verification", "since": "—" }
+    ],
+    "changes": [
+      { "date": "9 May 2026", "change": "Change submitted — Mark Henderson nominated to replace Peter Charles as approved person." },
+      { "date": "16 November 2024", "change": "Elizabeth Lewis added as a delegated person." }
+    ]
+  },
+
+  "certificate": {
+    "schemeReports": false,
+    "history": [
+      { "year": "2025", "outcome": "Not met", "status": "Accepted", "actioned": "22 March 2026", "actionedBy": "David Wilson" }
+    ]
+  }
+}

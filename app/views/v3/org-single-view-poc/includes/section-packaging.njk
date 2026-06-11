@@ -1,0 +1,79 @@
+{#
+  Packaging data — Level 2. Full history plus the year-on-year comparison
+  that flags anything beyond ±20% on tonnage placed on market and turnover.
+#}
+
+<h2 class="govuk-heading-m">Packaging data</h2>
+
+{# ── Compare with previous year ──────────────────────────────────────── #}
+<h3 class="govuk-heading-s govuk-!-margin-bottom-1">Compare {{ compareMeta.currentYear }} with {{ compareMeta.previousYear }}</h3>
+<p class="govuk-hint govuk-!-margin-bottom-3">Anything that moves by more than 20% up or down is flagged.</p>
+
+{% set compareTableRows = [] %}
+{% for r in compareRows %}
+  {% set flagHtml %}
+    {% if r.flag %}{{ govukTag({ text: r.flag.label, classes: r.flag.tagClass }) }}{% else %}<span class="govuk-hint">No flag</span>{% endif %}
+  {% endset %}
+  {% set compareTableRows = (compareTableRows.push([
+    { text: r.figure },
+    { text: r.previous },
+    { text: r.current },
+    { text: r.change },
+    { html: flagHtml }
+  ]), compareTableRows) %}
+{% endfor %}
+
+{{ govukTable({
+  caption: "Year-on-year change",
+  captionClasses: "govuk-visually-hidden",
+  head: [
+    { text: "Figure" },
+    { text: compareMeta.previousYear },
+    { text: compareMeta.currentYear },
+    { text: "Change" },
+    { text: "Flag" }
+  ],
+  rows: compareTableRows
+}) }}
+
+<p class="govuk-body govuk-hint">A big drop can mean under-reporting; a big rise can mean a prior-year error or genuine growth. Either way it warrants a look.</p>
+
+{# ── Submission history ──────────────────────────────────────────────── #}
+<h3 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">Submission history</h3>
+
+{% set statusClasses = {
+  'Accepted': 'govuk-tag--green',
+  'Superseded': 'govuk-tag--grey',
+  'Resubmitted — awaiting review': 'govuk-tag--blue'
+} %}
+
+{% set historyRows = [] %}
+{% for s in packagingHistory %}
+  {% set statusHtml %}
+    {{ govukTag({ text: s.status, classes: statusClasses[s.status] or 'govuk-tag--grey' }) }}
+    {% if s.supersedes %}<br><span class="govuk-hint govuk-!-font-size-16">Supersedes {{ s.supersedes }}</span>{% endif %}
+    {% if s.supersededBy %}<br><span class="govuk-hint govuk-!-font-size-16">Replaced by {{ s.supersededBy }}</span>{% endif %}
+  {% endset %}
+  {% set historyRows = (historyRows.push([
+    { text: s.period },
+    { text: s.ref },
+    { text: s.submitted },
+    { text: s.submittedBy },
+    { text: s.actionedBy },
+    { html: statusHtml }
+  ]), historyRows) %}
+{% endfor %}
+
+{{ govukTable({
+  caption: "Packaging data submission history",
+  captionClasses: "govuk-visually-hidden",
+  head: [
+    { text: "Period" },
+    { text: "Reference" },
+    { text: "Submitted" },
+    { text: "Submitted by" },
+    { text: "Actioned by" },
+    { text: "Status" }
+  ],
+  rows: historyRows
+}) }}

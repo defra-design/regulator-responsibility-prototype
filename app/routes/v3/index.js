@@ -74,6 +74,7 @@ const { registerAutoAcceptCocRoutes } = require('./auto-accept-coc');
 const { registerM2NotificationRoutes } = require('./notifications');
 const { registerM3AllocationRoutes } = require('./allocation');
 const { registerOrgSingleViewRoutes } = require('./org-single-view');
+const { registerOrgSingleViewPocRoutes } = require('./org-single-view-poc');
 const { registerScenariosRoutes } = require('./scenarios');
 
 // Set default currentUser in session for v3 so assign/activity log works
@@ -104,5 +105,6 @@ registerAutoAcceptCocRoutes(router);
 registerM2NotificationRoutes(router);
 registerM3AllocationRoutes(router);
 registerOrgSingleViewRoutes(router);
+registerOrgSingleViewPocRoutes(router);
 
 module.exports = router;
