@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
+  <title>Organisation single view — design options</title>
+  <meta name="description" content="Design options for redesigning the regulator organisation single view: a producer summary, a unified actionable activity timeline, per-process history tabs, and a compare-data view that flags risk year on year.">
+  <meta name="artifact-type" content="comparison">
+  <meta name="artifact-date" content="2026-06-10">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <!-- The real compiled GOV.UK Frontend + app stylesheet — same as the rest of the docs. -->
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    /* ── CSS custom properties — referenced by bespoke card components below ── */
+    :root {
+      --ink: #0b0c0c;
+      --muted: #505a5f;
+      --line: #d2d6da;
+      --card: #ffffff;
+      --accent: #1d70b8;
+      --good: #00703c;
+    }
+
+    /* ── Option card chrome ── */
+    section.card {
+      margin-bottom: 30px;
+    }
+    section.card h2 { padding-bottom: 8px; border-bottom: 2px solid var(--line); margin-bottom: 12px; }
+
+    .section-head { margin: 40px 0 20px; }
+    .section-head h2 { margin-bottom: 6px; }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    .takeaway { font-size: 15px; color: var(--muted); margin: 12px 0 0; }
+    .takeaway strong { color: var(--ink); }
+
+    /* ── Live / proposed status badges — used inline in card h2 ── */
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; }
+    .status--good { background: #cce2d8; color: var(--good); }
+    .status--proposed { background: #e2e3e4; color: #383f43; }
+
+    /* ── GOV.UK-style inline mockups ── */
+    .gds {
+      font-family: arial, helvetica, sans-serif;
+      color: #0b0c0c;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 24px;
+      margin: 6px 0 14px;
+    }
+    .gds-mock-label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; margin: 0 0 12px; }
+    .gds-panel { background: #f3f2f1; padding: 20px 20px 24px; margin-bottom: 16px; }
+    .gds-h2 { font-size: 19px; font-weight: 700; margin: 0 0 16px; }
+    .gds-row { display: flex; gap: 24px; flex-wrap: wrap; }
+    .gds-stat { flex: 1 1 0; min-width: 120px; }
+    .gds-stat .lbl { font-size: 16px; color: #0b0c0c; margin: 0 0 4px; }
+    .gds-stat .num { font-size: 47px; font-weight: 700; line-height: 1.05; margin: 0; }
+    .gds-stat .sub { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
+    .gds-hr { border: 0; border-top: 1px solid #b1b4b6; margin: 20px 0; }
+    .gds-inset { border-left: 10px solid #b1b4b6; padding: 4px 0 4px 18px; margin: 0 0 18px; }
+    .gds-inset p { font-size: 19px; margin: 0 0 6px; }
+    .gds-inset p:last-child { margin-bottom: 0; }
+    .gds-link { color: #1d70b8; text-decoration: underline; }
+    .gds-quiet { font-size: 16px; color: var(--muted); margin: 4px 0 0; }
+    .gds-btn { display: inline-block; background: #00703c; color: #fff; font-weight: 700; font-size: 16px; padding: 8px 14px; border-radius: 0; box-shadow: 0 2px 0 #002d18; text-decoration: none; }
+    /* Win over the app stylesheet's anchor colours so the button text stays white. */
+    .gds-btn:link, .gds-btn:visited, .gds-btn:hover, .gds-btn:active { color: #fff; }
+    .gds table { font-family: arial, helvetica, sans-serif; }
+    .gds table th, .gds table td { border-bottom: 1px solid #b1b4b6; padding: 10px 12px; text-align: left; }
+    .gds .num-cell { text-align: right; font-variant-numeric: tabular-nums; }
+    .gds .row-total td { font-weight: 700; border-bottom: 0; }
+
+    @media print {
+      body { background: #fff; }
+      section.card { border: 0; padding: 0; }
+    }
+    /* ── Added for this doc ── */
+    .status--rec { background: #cce2d8; color: #00703c; }
+    .callout { border-left: 6px solid #1d70b8; background: #f0f6fb; padding: 16px 20px; margin: 18px 0; border-radius: 0 4px 4px 0; }
+    .callout--rec { border-left-color: #00703c; background: #e9f4ee; }
+    .callout .label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 6px; color: #505a5f; }
+    .callout p:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <g>
+              <circle cx="20" cy="17.6" r="3.7"/>
+              <circle cx="10.2" cy="23.5" r="3.7"/>
+              <circle cx="3.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <circle cx="43.3" cy="17.6" r="3.7"/>
+              <circle cx="53.2" cy="23.5" r="3.7"/>
+              <circle cx="59.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
+            </g>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulators' Service
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">Documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          <span class="govuk-caption-l">Design options</span>
+          <h1 class="govuk-heading-xl">Organisation single view — design options</h1>
+          <p class="govuk-body govuk-hint"><strong class="govuk-tag">Comparison</strong> <span>10 June 2026</span> <span>&middot;</span> <span>Regulator organisation single view</span></p>
+
+          <!-- ───────────────────────── The problem ───────────────────────── -->
+          <section class="card">
+            <h2 class="govuk-heading-l">The problem</h2>
+            <p class="govuk-body">Today a caseworker has to gather a producer's compliance position from separate logs and spreadsheets. The <a class="govuk-link" href="/v3/org-single-view?orgId=100332">organisation single view</a> already pulls the basics into one place, but it lists each process on its own and gives no sense of what has been submitted, what has been actioned, and what still needs a decision.</p>
+            <p class="govuk-body">We want one page where a caseworker can read a producer's whole story, act on what is waiting, and check this year against last year — without losing sight of the producer. These options explore how to lay that out, grounded in proven caseworking patterns from our <a class="govuk-link" href="/docs/caseworking/research/caseworking-patterns-across-govuk-design-systems">GOV.UK</a> and <a class="govuk-link" href="/docs/caseworking/research/caseworking-patterns-industry-best-practice">industry</a> research. The build detail sits in the <a class="govuk-link" href="/docs/caseworking/requirements/org-single-view-redesign-requirements">requirements</a>.</p>
+
+            <h3 class="govuk-heading-m">What matters most</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>One picture</strong> — a producer summary plus a single feed of everything submitted, across registration, enrolment, packaging data, approved persons, resubmissions and certificates.</li>
+              <li><strong>Act from the case</strong> — what needs actioning stands out, and a caseworker clicks straight into the right review journey to deal with it.</li>
+              <li><strong>Audit-ready history</strong> — every process keeps its full record, with who did what and when, so a decision is defensible.</li>
+              <li><strong>Risk at a glance</strong> — compare this year with last year and flag a swing, a shortfall or a missing submission in words, not colour alone.</li>
+            </ul>
+            <p class="takeaway">Numbers, names and dates in the mockups are illustrative, based on Quality Pack Ltd (organisation 100332).</p>
+          </section>
+
+          <!-- ───────────────────────── Recommended direction ───────────────────────── -->
+          <div class="callout callout--rec">
+            <span class="label">Chosen direction</span>
+            <p class="govuk-body govuk-!-margin-bottom-2"><strong>Option A, built around a two-level model</strong> (agreed 10 June 2026). Keep the sub-navigation. The Overview answers "where is the producer at, and what do I need to do" with two panels — a dynamic <strong>"Things to action"</strong> task list and a static <strong>"Activity"</strong> timeline. Each process tab holds the detail: history, year-on-year comparison and data flags.</p>
+            <p class="govuk-body govuk-!-margin-bottom-0">The guiding principle: <strong>full detail on the process page, high-level actionable insight on the overview</strong>. Compliance and data flags stay inside the process; the overview only surfaces what needs acting on. The agreed design is shown next; the three architecture options further down are kept as the record of how we got here.</p>
+          </div>
+
+          <!-- ───────────────────────── Agreed design ───────────────────────── -->
+          <div class="section-head">
+            <h2 class="govuk-heading-l">The agreed design — a two-level model</h2>
+            <p>Level 1 (the overview) is about what needs doing. Level 2 (each process tab) holds the data and the comparison.</p>
+          </div>
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Overview — two panels <span class="status status--rec">Agreed</span></h2>
+            <p class="govuk-body">A light, identity-only header, then two distinct panels. <strong>Things to action</strong> is dynamic and all about doing — a compact task list of what the producer needs from the regulator. <strong>Activity</strong> is static and all about information — a read-only record of the producer's history. The two never blur.</p>
+            <div class="gds">
+  <p class="gds-mock-label">Mockup — Overview: Things to action + Activity</p>
+
+  <p class="gds-h2" style="margin-bottom:2px;">Quality Pack Ltd</p>
+  <p class="gds-quiet" style="margin:0;">Direct producer &middot; ID 100332 &middot; Companies House 09696989 &middot; England</p>
+  <p class="gds-quiet" style="margin:2px 0 20px;">Member of the [Compliance scheme]</p>
+
+  <p class="gds-h2">Things to action</p>
+  <p class="gds-quiet" style="margin:-8px 0 12px;">What needs doing for this producer now. Updates as their situation changes.</p>
+  <table style="width:100%;border-collapse:collapse;">
+    <thead>
+      <tr><th>Task</th><th style="width:170px;">Why / when</th><th style="width:190px;">Action</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Review packaging data H1 2024 (resubmitted)</td>
+        <td>Resubmitted 14 Nov &middot; needs checking</td>
+        <td><a class="gds-link" href="#">Review</a> &middot; <a class="gds-link" href="#">Add note</a></td>
+      </tr>
+      <tr>
+        <td>Contact producer — packaging data H2 2024 not submitted</td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">Overdue</span> since 1 April</td>
+        <td><a class="gds-link" href="#">Contact</a> &middot; <a class="gds-link" href="#">Record outreach</a></td>
+      </tr>
+      <tr>
+        <td>Producer behind on PRN purchases for 2026</td>
+        <td>Acquired 45% &middot; ~6 months left</td>
+        <td><a class="gds-link" href="#">Contact</a> &middot; <a class="gds-link" href="#">Flag for support</a></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="margin:12px 0 0;"><a class="gds-link" href="#">+ Add a note</a></p>
+
+  <hr class="gds-hr">
+
+  <p class="gds-h2">Activity</p>
+  <p class="gds-quiet" style="margin:-8px 0 12px;">A record of this producer's activity. Information only — nothing to action here.</p>
+  <table style="width:100%;border-collapse:collapse;">
+    <thead><tr><th style="width:150px;">Date</th><th>Event</th></tr></thead>
+    <tbody>
+      <tr><td>14 Nov 2025</td><td>Packaging data H1 2024 resubmitted and accepted — supersedes the upload of 4 October</td></tr>
+      <tr><td>12 Sep 2025</td><td>Registration 2026 granted</td></tr>
+      <tr><td>22 Mar 2026</td><td>Certificate of compliance 2025 accepted — outcome not met</td></tr>
+    </tbody>
+  </table>
+</div>
+            <p class="takeaway"><strong>Watch out:</strong> Keep "contacting" and "support" as task types, not timeline entries — the split between doing and reading is what makes the overview work.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Certificate tab — PRN purchase monitor <span class="status status--rec">Agreed</span></h2>
+            <p class="govuk-body">The certificate process doesn't need a year-on-year compliance comparison — producers should comply every year. What helps is watching PRN purchase through the compliance year: per material, how much has been acquired against the obligation, read against the time of year, so a caseworker can support a producer that is falling behind.</p>
+            <div class="gds">
+  <p class="gds-mock-label">Mockup — Certificate of compliance tab: PRN purchase monitor</p>
+  <p class="gds-h2">PRN purchase — compliance year 2026</p>
+  <p class="gds-quiet" style="margin:-8px 0 12px;">As at June 2026 &middot; about 6 months left to acquire obligations</p>
+  <table style="width:100%;border-collapse:collapse;">
+    <thead>
+      <tr><th>Material</th><th class="num-cell">Obligation</th><th class="num-cell">Acquired so far</th><th>On track?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Glass</td><td class="num-cell">2,220 t</td><td class="num-cell">1,500 t (68%)</td><td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">On track</span></td></tr>
+      <tr><td>Plastic</td><td class="num-cell">200 t</td><td class="num-cell">90 t (45%)</td><td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">Behind</span></td></tr>
+      <tr><td>Steel</td><td class="num-cell">145 t</td><td class="num-cell">110 t (76%)</td><td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">On track</span></td></tr>
+      <tr><td>Aluminium</td><td class="num-cell">765 t</td><td class="num-cell">400 t (52%)</td><td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#fcd7b3;color:#b35900;">Slightly behind</span></td></tr>
+    </tbody>
+  </table>
+  <div class="gds-inset" style="border-left-color:#b35900;margin-top:18px;">
+    <p style="font-size:16px;margin:0;">A shortage of plastic PRNs in the market may be holding back purchases. Worth checking before chasing the producer.</p>
+  </div>
+  <p class="gds-quiet" style="margin:16px 0 0;">This producer is a member of the [Compliance scheme], which reports its certificate of compliance.</p>
+</div>
+            <p class="takeaway"><strong>Watch out:</strong> Only the actionable read of this — behind on purchases, deadline near, market shortage — should surface as a task on the overview. The full table stays here.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Packaging data tab — compare with previous year <span class="status status--rec">Agreed</span></h2>
+            <p class="govuk-body">Once packaging data is in, compare it with the previous year and flag anything that moves by more than 20% up or down. The two figures that matter are the tonnage placed on the market and the producer's annual turnover.</p>
+            <div class="gds">
+  <p class="gds-mock-label">Mockup — Packaging data tab: 2024 compared with 2023</p>
+  <table style="width:100%;border-collapse:collapse;">
+    <caption style="text-align:left;font-weight:700;padding:0 0 8px;">Year-on-year change · flag anything beyond &plusmn;20%</caption>
+    <thead>
+      <tr><th>Figure</th><th class="num-cell">2023</th><th class="num-cell">2024</th><th class="num-cell">Change</th><th>Flag</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Tonnage on market</td><td class="num-cell">3,260 t</td><td class="num-cell">4,100 t</td><td class="num-cell">+25.8%</td><td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#fcd7b3;color:#b35900;">Up 26%</span></td></tr>
+      <tr><td>Annual turnover</td><td class="num-cell">&pound;12.4m</td><td class="num-cell">&pound;12.0m</td><td class="num-cell">&minus;3.2%</td><td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f3f2f1;color:#383f43;">No flag</span></td></tr>
+      <tr><td>Plastic tonnage</td><td class="num-cell">320 t</td><td class="num-cell">198 t</td><td class="num-cell">&minus;38.1%</td><td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">Down 38%</span></td></tr>
+      <tr><td>Glass tonnage</td><td class="num-cell">2,180 t</td><td class="num-cell">2,220 t</td><td class="num-cell">+1.8%</td><td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f3f2f1;color:#383f43;">No flag</span></td></tr>
+    </tbody>
+  </table>
+  <p class="gds-quiet" style="margin:14px 0 0;">A big drop can mean under-reporting; a big rise can mean a prior-year error or genuine growth. Either way it warrants a look.</p>
+</div>
+            <p class="takeaway"><strong>Watch out:</strong> Suppress swings below a small absolute change so a tiny material doesn't trip the flag on a meaningless few tonnes.</p>
+          </section>
+
+          <!-- ───────────────────────── Page architecture ───────────────────────── -->
+          <div class="section-head">
+            <h2 class="govuk-heading-l">Page architecture — the options we explored</h2>
+            <p>How we got to Option A. The Overview within it has since evolved into the two-panel model shown above.</p>
+          </div>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Option A — Overview + sub-navigation (evolve the current page) <span class="status status--rec">Chosen</span></h2>
+            <p class="govuk-body">Keeps the existing horizontal sub-navigation. The Overview tab becomes a real landing page: a producer summary at the top, then one chronological activity timeline that puts items needing action above the actioned history. Each process keeps its own sub-nav section with full history and a "Compare years" button.</p>
+<div class="gds">
+  <p class="gds-mock-label">Mockup — Option A: overview landing + sub-navigation</p>
+
+  <!-- Identity bar -->
+  <div style="background:#0b0c0c;color:#fff;padding:14px 18px;margin:0 0 4px;">
+    <p style="margin:0;font-size:21px;font-weight:700;">Quality Pack Ltd</p>
+    <p style="margin:4px 0 0;font-size:15px;color:#b1b4b6;">Organisation ID 100332 &middot; Companies House 07654321 &middot; England &middot; Direct producer (standalone)</p>
+  </div>
+
+  <!-- MoJ-style horizontal sub-nav -->
+  <div style="border-bottom:1px solid #b1b4b6;margin:0 0 20px;">
+    <span style="display:inline-block;padding:10px 14px;font-weight:700;border-bottom:4px solid #1d70b8;color:#0b0c0c;">Overview</span>
+    <span style="display:inline-block;padding:10px 14px;color:#1d70b8;text-decoration:underline;">Registration</span>
+    <span style="display:inline-block;padding:10px 14px;color:#1d70b8;text-decoration:underline;">Enrolment</span>
+    <span style="display:inline-block;padding:10px 14px;color:#1d70b8;text-decoration:underline;">Packaging data</span>
+    <span style="display:inline-block;padding:10px 14px;color:#1d70b8;text-decoration:underline;">Approved persons</span>
+    <span style="display:inline-block;padding:10px 14px;color:#1d70b8;text-decoration:underline;">Certificates of compliance</span>
+  </div>
+
+  <!-- Producer summary -->
+  <p class="gds-quiet" style="margin:0 0 2px;">Compliance year 2026</p>
+  <p class="gds-h2" style="margin:0 0 14px;">Overview</p>
+
+  <div class="gds-panel" style="margin-bottom:24px;">
+    <div class="gds-row" style="gap:32px;">
+      <div class="gds-stat" style="flex:1 1 160px;">
+        <p class="lbl">Registration</p>
+        <p style="margin:2px 0 0;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">LIVE</span></p>
+      </div>
+      <div class="gds-stat" style="flex:1 1 160px;">
+        <p class="lbl">2026 obligation outcome</p>
+        <p style="margin:2px 0 0;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">NOT MET</span></p>
+        <p class="sub">Plastic and aluminium short</p>
+      </div>
+      <div class="gds-stat" style="flex:1 1 160px;">
+        <p class="lbl">Certificate review</p>
+        <p style="margin:2px 0 0;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#d2e2f1;color:#1d70b8;">AWAITING REVIEW</span></p>
+      </div>
+      <div class="gds-stat" style="flex:1 1 160px;">
+        <p class="lbl">Certificate signer</p>
+        <p style="margin:2px 0 0;font-weight:700;">Elizabeth Lewis</p>
+        <p class="sub">Delegated person</p>
+      </div>
+    </div>
+
+    <div class="gds-inset" style="border-left-color:#d4351c;margin:18px 0 0;">
+      <p style="font-size:16px;margin:0;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;margin-right:6px;">AT RISK</span> Signer is a delegated person, not an accepted approved person &middot; Repeat non-compliance: also not met in 2025.</p>
+    </div>
+  </div>
+
+  <hr class="gds-hr">
+
+  <!-- Needs action zone -->
+  <p class="gds-h2" style="margin:0 0 4px;">Needs action <span style="font-size:14px;font-weight:400;color:#505a5f;">(2)</span></p>
+  <p class="gds-quiet" style="margin:0 0 12px;">Open submissions waiting for a decision. Overdue items first. Select an item to review it.</p>
+
+  <div style="border:1px solid #b1b4b6;border-left:5px solid #d4351c;padding:14px 16px;margin-bottom:10px;">
+    <p style="margin:0;">
+      <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;margin-right:6px;">OVERDUE</span>
+      <a href="#" class="gds-link" style="font-weight:700;">Packaging data H2 2024 not submitted</a>
+    </p>
+    <p class="gds-quiet" style="margin:6px 0 0;">Due 1 April 2026 &middot; 70 days overdue &middot; blocks the 2026 obligation</p>
+    <p style="margin:6px 0 0;font-size:16px;">Expected second half-year data has not arrived. Record outreach or chase the producer.</p>
+  </div>
+
+  <div style="border:1px solid #b1b4b6;border-left:5px solid #1d70b8;padding:14px 16px;margin-bottom:10px;">
+    <p style="margin:0;">
+      <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#d2e2f1;color:#1d70b8;margin-right:6px;">AWAITING REVIEW</span>
+      <a href="#" class="gds-link" style="font-weight:700;">Certificate of compliance 2026</a>
+      <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;margin-left:4px;">AT RISK</span>
+    </p>
+    <p class="gds-quiet" style="margin:6px 0 0;">Submitted 12 December 2026 by Elizabeth Lewis (Delegated person)</p>
+    <p style="margin:6px 0 0;font-size:16px;">Plastic 198t of 200t and aluminium 757t of 765t fall short. Signer not a valid approved person. Open to accept or cancel.</p>
+  </div>
+
+  <hr class="gds-hr">
+
+  <!-- History zone -->
+  <p class="gds-h2" style="margin:0 0 4px;">History</p>
+  <p class="gds-quiet" style="margin:0 0 12px;">Actioned decisions and submissions across every process, newest first. You cannot edit these.</p>
+
+  <table style="width:100%;border-collapse:collapse;">
+    <thead>
+      <tr>
+        <th style="width:130px;">Date</th>
+        <th style="width:150px;">Process</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>14 Apr 2026</td>
+        <td>Packaging data</td>
+        <td><span style="font-weight:700;">H1 2024 accepted</span> by Sarah Sheridan (caseworker). Submitted by Mark Phillips.</td>
+      </tr>
+      <tr>
+        <td>22 Mar 2026</td>
+        <td>Certificate</td>
+        <td><span style="font-weight:700;">2025 certificate accepted</span> by David Wilson (caseworker). Outcome: <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">NOT MET</span></td>
+      </tr>
+      <tr>
+        <td>05 Feb 2026</td>
+        <td>Approved persons</td>
+        <td><span style="font-weight:700;">Approved person nomination accepted</span> for Joan Carter by David Wilson (caseworker).</td>
+      </tr>
+      <tr>
+        <td>18 Jan 2026</td>
+        <td>Note</td>
+        <td><span style="font-weight:700;">Case note</span> by Sarah Sheridan (caseworker)<br><span style="font-size:16px;">Phoned producer about late H2. Said it would follow within two weeks.</span></td>
+      </tr>
+      <tr>
+        <td>30 Sep 2025</td>
+        <td>Registration</td>
+        <td><span style="font-weight:700;">2026 registration granted</span> by David Wilson (caseworker). Submitted by Mark Phillips.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr class="gds-hr">
+
+  <!-- Per-process indicator -->
+  <div class="gds-panel" style="margin-bottom:0;">
+    <p style="margin:0 0 6px;font-weight:700;">Each process has its own section</p>
+    <p class="gds-quiet" style="margin:0 0 12px;">Open a sub-nav section (for example Packaging data) for the full year-by-year history as a sortable table, with year-on-year flags.</p>
+    <a class="gds-btn" href="#">Compare years</a>
+    <span class="gds-quiet" style="margin-left:12px;">Puts this year beside last year and flags swings, shortfalls and missing data.</span>
+  </div>
+</div>
+            <p class="takeaway"><strong>Watch out:</strong> On a busy producer the single feed can grow long, so keep the "Needs action" group pinned at the top, where caseworkers find what to do without scrolling past history.</p>
+            <p class="takeaway"><strong>Best for:</strong> Caseworkers who need a landing page and an actionable feed while keeping the navigation they already know.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Option B — Single scrollable case record <span class="status status--proposed">Proposed</span></h2>
+            <p class="govuk-body">One long master-detail page with no tabs. A producer summary header sits at the top, the unified actionable timeline runs down the middle as the spine, and per-process panels stack below, each with a compact history and an inline "Compare years" control. It reads top to bottom as the whole story of the producer.</p>
+<div class="gds">
+  <p class="gds-mock-label">Single scrollable case record — summary, timeline spine, then stacked process panels</p>
+
+  <!-- ── Producer summary header ── -->
+  <div class="gds-panel">
+    <p class="gds-quiet" style="margin:0 0 4px;">Organisation</p>
+    <p class="gds-h2" style="margin:0 0 4px;">Quality Pack Ltd</p>
+    <p class="gds-quiet" style="margin:0 0 12px;">Org ID 100332 &middot; Companies House 07744120 &middot; England &middot; Direct producer (large) &middot; Standalone — files own certificate</p>
+
+    <hr class="gds-hr" style="margin:14px 0;">
+
+    <div class="gds-row">
+      <div class="gds-stat" style="flex:1 1 160px;">
+        <p class="lbl">Registration 2026</p>
+        <p style="margin:4px 0 0;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">LIVE</span></p>
+      </div>
+      <div class="gds-stat" style="flex:1 1 160px;">
+        <p class="lbl">2026 obligation</p>
+        <p style="margin:4px 0 0;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">NOT MET</span></p>
+        <p class="sub">2 of 4 materials short</p>
+      </div>
+      <div class="gds-stat" style="flex:1 1 160px;">
+        <p class="lbl">Certificate 2026</p>
+        <p style="margin:4px 0 0;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#d2e2f1;color:#1d70b8;">AWAITING REVIEW</span></p>
+      </div>
+      <div class="gds-stat" style="flex:1 1 160px;">
+        <p class="lbl">Signed by</p>
+        <p style="margin:4px 0 0;font-size:16px;">Elizabeth Lewis</p>
+        <p class="sub">Delegated person</p>
+      </div>
+    </div>
+
+    <div class="gds-inset" style="border-left-color:#d4351c;margin:18px 0 0;">
+      <p style="font-size:16px;margin:0 0 6px;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">AT RISK</span> &nbsp;Signer is a delegated person — confirm they were a validly appointed approved person before accepting the certificate.</p>
+      <p style="font-size:16px;margin:0;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">REPEAT</span> &nbsp;Not met in 2025 as well — second consecutive year.</p>
+    </div>
+  </div>
+
+  <!-- ── Unified actionable timeline (the spine) ── -->
+  <h2 class="gds-h2" style="margin:24px 0 4px;">Activity timeline</h2>
+  <p class="gds-quiet" style="margin:0 0 16px;">Everything submitted and actioned across all processes, newest first. Items needing a decision are first.</p>
+
+  <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin:0 0 10px;color:#383f43;">Needs action (3)</p>
+
+  <div style="border-left:5px solid #1d70b8;padding:2px 0 2px 16px;margin:0 0 16px;">
+    <p style="margin:0 0 2px;"><a class="gds-link" href="#">Certificate of compliance 2026 — review<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);"> for Quality Pack Ltd</span></a> &nbsp;<span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#d2e2f1;color:#1d70b8;">AWAITING REVIEW</span> <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">AT RISK</span></p>
+    <p class="gds-quiet" style="margin:0;">Certificate &middot; Submitted by Elizabeth Lewis (Delegated person), 18 Dec 2026 &middot; Plastic and aluminium short of obligation</p>
+  </div>
+
+  <div style="border-left:5px solid #1d70b8;padding:2px 0 2px 16px;margin:0 0 16px;">
+    <p style="margin:0 0 2px;"><a class="gds-link" href="#">Approved-person nomination: Robert Hale — verify</a> &nbsp;<span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#d2e2f1;color:#1d70b8;">AWAITING VERIFICATION</span></p>
+    <p class="gds-quiet" style="margin:0;">Approved persons &middot; Submitted by Elizabeth Lewis, 2 Jun 2026 &middot; Companies House directorship check needed</p>
+  </div>
+
+  <div style="border-left:5px solid #d4351c;padding:2px 0 2px 16px;margin:0 0 6px;">
+    <p style="margin:0 0 2px;"><a class="gds-link" href="#">Packaging data H2 2025 — not submitted</a> &nbsp;<span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">OVERDUE</span></p>
+    <p class="gds-quiet" style="margin:0;">Packaging data &middot; Due ~1 Apr 2026 &middot; Overdue 70 days — blocks the 2027 obligation. Record outreach.</p>
+  </div>
+
+  <hr class="gds-hr">
+
+  <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin:0 0 10px;color:#383f43;">History</p>
+
+  <div style="padding:0 0 0 21px;margin:0 0 14px;border-left:5px solid #b1b4b6;">
+    <p style="margin:0 0 2px;font-weight:700;">Certificate of compliance 2025 accepted — outcome Not met</p>
+    <p class="gds-quiet" style="margin:0;">Certificate &middot; Actioned by David Wilson, 22 Mar 2026 at 14:02 &middot; Recorded as not met</p>
+  </div>
+  <div style="padding:0 0 0 21px;margin:0 0 14px;border-left:5px solid #b1b4b6;">
+    <p style="margin:0 0 2px;font-weight:700;">Packaging data H1 2025 accepted</p>
+    <p class="gds-quiet" style="margin:0;">Packaging data &middot; Submitted by Elizabeth Lewis 28 Sep 2025 &middot; Actioned by Priya Shah 6 Oct 2025</p>
+  </div>
+  <div style="padding:0 0 0 21px;margin:0 0 14px;border-left:5px solid #b1b4b6;">
+    <p style="margin:0 0 2px;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f3f2f1;color:#383f43;">NOTE</span> Case note added by Priya Shah</p>
+    <p class="gds-quiet" style="margin:0;">Emailed producer about the missing H2 return; awaiting reply. 4 Jun 2026</p>
+  </div>
+  <div style="padding:0 0 0 21px;margin:0;border-left:5px solid #b1b4b6;">
+    <p style="margin:0 0 2px;font-weight:700;">Registration 2025 granted</p>
+    <p class="gds-quiet" style="margin:0;">Registration &middot; Actioned by David Wilson, 14 Feb 2025</p>
+  </div>
+
+  <!-- ── One stacked per-process panel with compare control ── -->
+  <hr class="gds-hr">
+  <h2 class="gds-h2" style="margin:24px 0 4px;">Packaging data</h2>
+  <p class="gds-quiet" style="margin:0 0 14px;">H1 and H2 per data year. The 2025 data feeds the 2026 obligation.</p>
+
+  <table style="width:100%;border-collapse:collapse;font-size:16px;">
+    <thead>
+      <tr>
+        <th>Period</th>
+        <th>Submitted</th>
+        <th>Status</th>
+        <th>Actioned</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>H2 2025</td>
+        <td class="gds-quiet">—</td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">OVERDUE</span></td>
+        <td class="gds-quiet">Due ~1 Apr 2026</td>
+      </tr>
+      <tr>
+        <td>H1 2025</td>
+        <td>28 Sep 2025</td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">ACCEPTED</span></td>
+        <td>Priya Shah, 6 Oct 2025</td>
+      </tr>
+      <tr>
+        <td>H2 2024</td>
+        <td>30 Mar 2025</td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">ACCEPTED</span></td>
+        <td>David Wilson, 9 Apr 2025</td>
+      </tr>
+      <tr>
+        <td>H1 2024 <span class="gds-quiet">(resubmitted)</span></td>
+        <td>20 Sep 2024</td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f3f2f1;color:#383f43;">SUPERSEDED</span></td>
+        <td><a class="gds-link" href="#">Corrected version</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gds-inset" style="border-left-color:#1d70b8;margin:18px 0;">
+    <p style="font-size:16px;margin:0;"><a class="gds-link" href="#">Compare years</a> — put two data years side by side to flag swings, shortfalls and missing materials.</p>
+  </div>
+
+  <p style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin:0 0 8px;color:#383f43;">Compare 2024 vs 2025 (tonnes acquired)</p>
+  <table style="width:100%;border-collapse:collapse;font-size:16px;">
+    <thead>
+      <tr>
+        <th>Material</th>
+        <th class="num-cell">2024</th>
+        <th class="num-cell">2025</th>
+        <th class="num-cell">Change</th>
+        <th>Flag</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Glass</td>
+        <td class="num-cell">2,180</td>
+        <td class="num-cell">2,220</td>
+        <td class="num-cell">+2%</td>
+        <td class="gds-quiet">—</td>
+      </tr>
+      <tr>
+        <td>Plastic</td>
+        <td class="num-cell">286</td>
+        <td class="num-cell">198</td>
+        <td class="num-cell">−31%</td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#fcd7b3;color:#b35900;">DOWN 31% — SWING</span></td>
+      </tr>
+      <tr>
+        <td>Steel</td>
+        <td class="num-cell">150</td>
+        <td class="num-cell">145</td>
+        <td class="num-cell">−3%</td>
+        <td class="gds-quiet">—</td>
+      </tr>
+      <tr>
+        <td>Aluminium</td>
+        <td class="num-cell">740</td>
+        <td class="num-cell">757</td>
+        <td class="num-cell">+2%</td>
+        <td class="gds-quiet">—</td>
+      </tr>
+      <tr>
+        <td>Paper</td>
+        <td class="num-cell">410</td>
+        <td class="num-cell">0</td>
+        <td class="num-cell">−100%</td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#fcd7b3;color:#b35900;">MATERIAL REMOVED</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="gds-quiet" style="margin:10px 0 0;">A sharp plastic drop and a removed material warrant a closer look for under-reporting before the certificate decision.</p>
+
+</div>
+            <p class="takeaway"><strong>Watch out:</strong> A single long scroll can bury per-process history low down — the page gets tall fast once a producer has several cycles in flight.</p>
+            <p class="takeaway"><strong>Best for:</strong> Caseworkers who want the producer's full story in one narrative read, with action and audit in the same scroll rather than hidden behind tabs.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Option C — Status dashboard + drill-down tabs <span class="status status--proposed">Proposed</span></h2>
+            <p class="govuk-body">The landing page is a dashboard: a row of process status cards (latest status, an at-risk flag and a year-on-year indicator) above a compact "needs actioning" activity feed. Tabs then drill into each process for full history and year-on-year comparison.</p>
+<div class="gds">
+  <p class="gds-mock-label">Mockup — Option C: status dashboard + drill-down tabs</p>
+
+  <!-- Org identity strip -->
+  <p style="font-size:14px;color:#505a5f;margin:0 0 2px;">Compliance year 2026</p>
+  <p class="gds-h2" style="margin:0 0 4px;">Quality Pack Ltd</p>
+  <p class="gds-quiet" style="margin:0 0 4px;">Organisation ID 100332 &middot; Companies House 04827193 &middot; England &middot; Direct producer (large)</p>
+  <p style="margin:0 0 16px;">
+    <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">2 risks to review</span>
+  </p>
+
+  <!-- Drill-down tabs (status dashboard is the active landing tab) -->
+  <div style="border-bottom:1px solid #b1b4b6;margin:0 0 20px;">
+    <span style="display:inline-block;font-size:16px;font-weight:700;padding:8px 14px;background:#fff;border:1px solid #b1b4b6;border-bottom:1px solid #fff;position:relative;top:1px;">Dashboard</span>
+    <span style="display:inline-block;font-size:16px;padding:8px 12px;"><span class="gds-link">Registration</span></span>
+    <span style="display:inline-block;font-size:16px;padding:8px 12px;"><span class="gds-link">Enrolment</span></span>
+    <span style="display:inline-block;font-size:16px;padding:8px 12px;"><span class="gds-link">Packaging data</span></span>
+    <span style="display:inline-block;font-size:16px;padding:8px 12px;"><span class="gds-link">Approved persons</span></span>
+    <span style="display:inline-block;font-size:16px;padding:8px 12px;"><span class="gds-link">Resubmissions</span></span>
+    <span style="display:inline-block;font-size:16px;padding:8px 12px;"><span class="gds-link">Certificate of compliance</span></span>
+  </div>
+
+  <!-- ── Status cards ── -->
+  <p class="gds-h2" style="font-size:16px;margin:0 0 12px;">Process status</p>
+  <div class="gds-row" style="gap:14px;margin-bottom:8px;">
+
+    <!-- Registration -->
+    <div class="gds-stat" style="flex:1 1 175px;border:1px solid #b1b4b6;border-top:4px solid #00703c;padding:14px;">
+      <p class="gds-quiet" style="margin:0 0 8px;text-transform:uppercase;font-size:12px;letter-spacing:.03em;">Registration</p>
+      <p style="margin:0 0 8px;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">Live</span></p>
+      <p class="gds-quiet" style="margin:0;">Granted for 2026 &middot; no change YoY</p>
+    </div>
+
+    <!-- Enrolment -->
+    <div class="gds-stat" style="flex:1 1 175px;border:1px solid #b1b4b6;border-top:4px solid #383f43;padding:14px;">
+      <p class="gds-quiet" style="margin:0 0 8px;text-transform:uppercase;font-size:12px;letter-spacing:.03em;">Enrolment</p>
+      <p style="margin:0 0 8px;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f3f2f1;color:#383f43;">Standalone</span></p>
+      <p class="gds-quiet" style="margin:0;">Files own certificate &middot; not scheme-covered</p>
+    </div>
+
+    <!-- Packaging data -->
+    <div class="gds-stat" style="flex:1 1 175px;border:1px solid #b1b4b6;border-top:4px solid #b35900;padding:14px;">
+      <p class="gds-quiet" style="margin:0 0 8px;text-transform:uppercase;font-size:12px;letter-spacing:.03em;">Packaging data</p>
+      <p style="margin:0 0 8px;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#fcd7b3;color:#b35900;">Swing flagged</span></p>
+      <p class="gds-quiet" style="margin:0;">H1 + H2 2024 accepted &middot; plastic up 22% YoY &uarr;</p>
+    </div>
+
+    <!-- Approved persons -->
+    <div class="gds-stat" style="flex:1 1 175px;border:1px solid #b1b4b6;border-top:4px solid #d4351c;padding:14px;">
+      <p class="gds-quiet" style="margin:0 0 8px;text-transform:uppercase;font-size:12px;letter-spacing:.03em;">Approved persons</p>
+      <p style="margin:0 0 8px;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">Check signer</span></p>
+      <p class="gds-quiet" style="margin:0;">Signer is a delegated person, not approved</p>
+    </div>
+
+    <!-- Certificate of compliance -->
+    <div class="gds-stat" style="flex:1 1 175px;border:1px solid #b1b4b6;border-top:4px solid #1d70b8;padding:14px;">
+      <p class="gds-quiet" style="margin:0 0 8px;text-transform:uppercase;font-size:12px;letter-spacing:.03em;">Certificate</p>
+      <p style="margin:0 0 8px;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#d2e2f1;color:#1d70b8;">Awaiting review</span></p>
+      <p class="gds-quiet" style="margin:0;">2026 submitted &middot; 2025 was not met &darr;</p>
+    </div>
+  </div>
+  <p class="gds-quiet" style="margin:0 0 4px;">Each card opens its tab for full history and a compare-data view.</p>
+
+  <hr class="gds-hr">
+
+  <!-- ── Needs action feed ── -->
+  <p class="gds-h2" style="font-size:16px;margin:0 0 4px;">Needs action <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#d2e2f1;color:#1d70b8;vertical-align:middle;">3</span></p>
+  <p class="gds-quiet" style="margin:0 0 12px;">Open items to action, overdue first. Click an item to go straight to its review.</p>
+
+  <div class="gds-inset" style="border-left-color:#d4351c;margin-bottom:14px;">
+    <p style="margin:0 0 4px;"><span class="gds-link" style="font-weight:700;">Packaging data H2 2024 — not submitted</span>
+      <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;margin-left:6px;">Overdue</span></p>
+    <p class="gds-quiet" style="margin:0;">Due 1 April 2026 &middot; blocks the 2026 obligation &middot; record outreach</p>
+  </div>
+
+  <div class="gds-inset" style="border-left-color:#1d70b8;margin-bottom:14px;">
+    <p style="margin:0 0 4px;"><span class="gds-link" style="font-weight:700;">Certificate of compliance 2026 — review</span>
+      <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#d2e2f1;color:#1d70b8;margin-left:6px;">Awaiting review</span>
+      <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;margin-left:4px;">At risk: signer</span></p>
+    <p class="gds-quiet" style="margin:0;">Submitted by Elizabeth Lewis (delegated person) on 14 December 2025 &middot; plastic and aluminium short &middot; accept or cancel</p>
+  </div>
+
+  <div class="gds-inset" style="border-left-color:#1d70b8;margin-bottom:6px;">
+    <p style="margin:0 0 4px;"><span class="gds-link" style="font-weight:700;">Approved-person nomination — verify</span>
+      <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#d2e2f1;color:#1d70b8;margin-left:6px;">Awaiting verification</span></p>
+    <p class="gds-quiet" style="margin:0;">Raymond Carter nominated as approved person on 9 June 2026 &middot; check fit and proper</p>
+  </div>
+
+  <hr class="gds-hr">
+
+  <!-- ── History preview ── -->
+  <p class="gds-h2" style="font-size:16px;margin:0 0 12px;">Recent history</p>
+  <table style="width:100%;border-collapse:collapse;">
+    <tbody>
+      <tr>
+        <td style="width:140px;">22 March 2026</td>
+        <td>Certificate of compliance 2025 accepted by David Wilson — outcome <strong>not met</strong> (repeat)</td>
+        <td style="width:130px;text-align:right;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">Not met</span></td>
+      </tr>
+      <tr>
+        <td>28 February 2026</td>
+        <td>Packaging data H1 2024 accepted by Priya Shah</td>
+        <td style="text-align:right;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">Accepted</span></td>
+      </tr>
+      <tr>
+        <td>3 February 2026</td>
+        <td>Registration 2026 granted by David Wilson</td>
+        <td style="text-align:right;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">Granted</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="margin:14px 0 0;"><span class="gds-link">View full activity timeline</span></p>
+</div>
+            <p class="takeaway"><strong>Watch out:</strong> Splitting status across cards, a feed and tabs risks the same item appearing three times — needs tight rules on what lives where so it reads as one source of truth, not three.</p>
+            <p class="takeaway"><strong>Best for:</strong> Caseworkers who need to scan a producer's whole compliance position and open the riskiest item quickly, especially around the busy 31 January deadline.</p>
+          </section>
+
+          <!-- ───────────────────────── Building blocks ───────────────────────── -->
+          <hr class="govuk-section-break govuk-section-break--xl">
+          <div class="section-head">
+            <h2 class="govuk-heading-l">Building blocks — initial component concepts</h2>
+            <p>The first pass at the components. The agreed design above refines them: the header is now identity-only, the actionable timeline split into a task list plus a static activity record, and the compare became year-on-year packaging data plus the PRN purchase monitor.</p>
+          </div>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Component — Producer summary header <span class="status status--proposed">Proposed</span></h2>
+            <p class="govuk-body">A persistent producer header a caseworker can read in seconds: an identity bar of reference facts, a row of headline compliance signals, and a compact details list. At-risk conditions show as text plus tag, never colour alone.</p>
+<div class="gds">
+  <p class="gds-mock-label">Mockup — Producer summary header</p>
+
+  <!-- Identity bar: who am I looking at, and is it the right org -->
+  <div style="background:#0b0c0c;color:#fff;padding:16px 20px;margin:0 0 4px;">
+    <p style="margin:0 0 4px;font-size:14px;color:#b1b4b6;text-transform:uppercase;letter-spacing:.03em;">Compliance year 2026</p>
+    <p style="margin:0;font-size:24px;font-weight:700;color:#fff;">Quality Pack Ltd</p>
+    <p style="margin:6px 0 0;font-size:15px;color:#dcdee0;">
+      Direct producer (large) &nbsp;·&nbsp; Standalone, not scheme-covered &nbsp;·&nbsp; England (EA)
+    </p>
+    <p style="margin:8px 0 0;font-size:15px;color:#dcdcdc;">
+      Organisation ID 100332 &nbsp;·&nbsp; Companies House 04417829 &nbsp;·&nbsp; Registration live
+    </p>
+  </div>
+
+  <!-- Producer-level risk banner: stated in words, not colour alone -->
+  <div style="background:#f6d7d2;border-left:5px solid #d4351c;padding:12px 16px;margin:0 0 18px;">
+    <p style="margin:0;font-size:16px;color:#0b0c0c;">
+      <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;border:1px solid #d4351c;">At risk</span>
+      &nbsp; 3 issues need a closer look — certificate awaiting review, obligation not met, repeat non-compliance.
+    </p>
+  </div>
+
+  <!-- Headline compliance signal tiles: orient in 3 seconds -->
+  <div class="gds-panel" style="margin-bottom:18px;">
+    <p class="gds-h2" style="margin:0 0 16px;">Compliance at a glance</p>
+    <div class="gds-row">
+
+      <div class="gds-stat">
+        <p class="lbl">2026 obligation</p>
+        <p class="num" style="font-size:34px;color:#d4351c;">Not met</p>
+        <p class="sub">Plastic and aluminium short</p>
+      </div>
+
+      <div class="gds-stat">
+        <p class="lbl">Certificate of compliance</p>
+        <p class="num" style="font-size:34px;color:#1d70b8;">Pending</p>
+        <p class="sub">Submitted, awaiting review</p>
+      </div>
+
+      <div class="gds-stat">
+        <p class="lbl">Awaiting your action</p>
+        <p class="num" style="color:#d4351c;">2</p>
+        <p class="sub">1 overdue</p>
+      </div>
+
+      <div class="gds-stat">
+        <p class="lbl">At-risk flags</p>
+        <p class="num" style="color:#b35900;">3</p>
+        <p class="sub">Across this producer</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Compact details list: the reference facts a caseworker checks -->
+  <p class="gds-h2" style="font-size:19px;margin:0 0 8px;">Key facts</p>
+  <table style="margin:0 0 4px;">
+    <tbody>
+      <tr>
+        <th style="width:38%;vertical-align:top;font-weight:700;">Registration status</th>
+        <td>Live for 2026 &nbsp;
+          <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">Granted</span>
+        </td>
+      </tr>
+      <tr>
+        <th style="vertical-align:top;font-weight:700;">2026 obligation outcome</th>
+        <td>Not met — 2 of 4 materials short
+          <span style="display:block;font-size:14px;color:#505a5f;margin-top:2px;">Plastic acquired 198t below 200t; aluminium 757t below 765t</span>
+        </td>
+      </tr>
+      <tr>
+        <th style="vertical-align:top;font-weight:700;">Certificate signer</th>
+        <td>Elizabeth Lewis — Delegated person &nbsp;
+          <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">Signer not a valid approved person</span>
+          <span style="display:block;font-size:14px;color:#505a5f;margin-top:2px;">Verify sign-off authority before accepting the certificate</span>
+        </td>
+      </tr>
+      <tr>
+        <th style="vertical-align:top;font-weight:700;">Prior-year outcome</th>
+        <td>2025 Not met (reviewed 22 Mar 2026, David Wilson) &nbsp;
+          <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">Repeat non-compliance</span>
+        </td>
+      </tr>
+      <tr>
+        <th style="vertical-align:top;font-weight:700;">Key contacts</th>
+        <td>Approved person: Margaret Hughes &nbsp;·&nbsp; Delegated: Elizabeth Lewis</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="gds-quiet" style="margin:14px 0 0;">
+    Summary stays pinned as you move between Overview, timeline and the per-process tabs. Figures are illustrative.
+  </p>
+</div>
+            <p class="takeaway"><strong>Watch out:</strong> Too many tiles overwhelm the header — show only the tiles that change a caseworker's next action.</p>
+            <p class="takeaway"><strong>Best for:</strong> The pinned top-of-page summary on the organisation single view, giving a caseworker instant identity confirmation and a compliance read before they touch the timeline or tabs.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Component — Unified actionable activity timeline <span class="status status--proposed">Proposed</span></h2>
+            <p class="govuk-body">One newest-first feed of everything a producer has submitted across all six processes, split into a "Needs action" zone with a link to open each item, and a "History" of what has already been actioned that cannot be changed. Items awaiting a decision stand out with an action-needed tag and a "Review" link; overdue and at-risk items are flagged in words, not colour alone.</p>
+<div class="gds">
+  <p class="gds-mock-label">Mockup — unified actionable activity timeline</p>
+
+  <p class="gds-h2">Activity</p>
+  <p class="gds-quiet" style="margin:-8px 0 16px;">Quality Pack Ltd — everything submitted across all processes, newest first.</p>
+
+  <p style="margin:0 0 20px;"><a class="gds-btn" href="#" role="button">Add note</a></p>
+
+  <!-- ── Needs action zone ── -->
+  <div style="background:#f3f2f1; padding:16px 20px; border-left:5px solid #1d70b8; margin-bottom:8px;">
+    <p style="margin:0; font-size:19px; font-weight:700;">Needs action</p>
+    <p class="gds-quiet" style="margin:2px 0 0;">3 items awaiting a decision. Overdue items first.</p>
+  </div>
+
+  <ul style="list-style:none; margin:0 0 28px; padding:0;">
+
+    <!-- Overdue packaging data H2 -->
+    <li style="position:relative; padding:18px 0 18px 32px; border-left:3px solid #d4351c;">
+      <span style="position:absolute; left:-9px; top:22px; width:14px; height:14px; border-radius:50%; background:#d4351c;"></span>
+      <div style="margin-bottom:6px;">
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f3f2f1; color:#383f43;">Packaging data</span>
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f6d7d2; color:#d4351c;">Overdue</span>
+      </div>
+      <p style="margin:0; font-size:19px; font-weight:700;"><a class="gds-link" href="#">Packaging data H2 2024 not submitted<span style="position:absolute; width:1px; height:1px; overflow:hidden;"> — record outreach for Quality Pack Ltd</span></a></p>
+      <p class="gds-quiet" style="margin:3px 0 0;">Expected by 1 April 2026 · 70 days overdue</p>
+      <p style="margin:6px 0 0;">No H2 received. The 2026 obligation cannot be finalised until H1 and H2 are both accepted. Record chase or outreach.</p>
+    </li>
+
+    <!-- CoC awaiting review — the headline item -->
+    <li style="position:relative; padding:18px 0 18px 32px; border-left:3px solid #1d70b8;">
+      <span style="position:absolute; left:-9px; top:22px; width:14px; height:14px; border-radius:50%; background:#1d70b8;"></span>
+      <div style="margin-bottom:6px;">
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f3f2f1; color:#383f43;">Certificate of compliance</span>
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#d2e2f1; color:#1d70b8;">Awaiting review</span>
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f6d7d2; color:#d4351c;">At risk</span>
+      </div>
+      <p style="margin:0; font-size:19px; font-weight:700;"><a class="gds-link" href="#">Review certificate of compliance 2026<span style="position:absolute; width:1px; height:1px; overflow:hidden;"> for Quality Pack Ltd</span></a></p>
+      <p class="gds-quiet" style="margin:3px 0 0;">Submitted by Elizabeth Lewis (Delegated person) · 18 December 2025, 14:32</p>
+      <p style="margin:6px 0 0;">At risk: plastic short by 2t (acquired 198t against 200t obligation) and aluminium short by 8t — overall not met. Signer recorded as a delegated person, not a confirmed approved person.</p>
+    </li>
+
+    <!-- Approved person nomination awaiting verification -->
+    <li style="position:relative; padding:18px 0 4px 32px; border-left:3px solid #1d70b8;">
+      <span style="position:absolute; left:-9px; top:22px; width:14px; height:14px; border-radius:50%; background:#1d70b8;"></span>
+      <div style="margin-bottom:6px;">
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f3f2f1; color:#383f43;">Approved persons</span>
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#d2e2f1; color:#1d70b8;">Awaiting verification</span>
+      </div>
+      <p style="margin:0; font-size:19px; font-weight:700;"><a class="gds-link" href="#">Verify approved person nomination — Mark Henderson<span style="position:absolute; width:1px; height:1px; overflow:hidden;"> for Quality Pack Ltd</span></a></p>
+      <p class="gds-quiet" style="margin:3px 0 0;">Submitted by Elizabeth Lewis (Delegated person) · 9 December 2025, 09:50</p>
+      <p style="margin:6px 0 0;">Nominated to replace the current signatory. Confirm fit-and-proper status and active Companies House directorship.</p>
+    </li>
+
+  </ul>
+
+  <!-- ── History zone ── -->
+  <div style="background:#f3f2f1; padding:16px 20px; border-left:5px solid #b1b4b6; margin-bottom:8px;">
+    <p style="margin:0; font-size:19px; font-weight:700;">History</p>
+    <p class="gds-quiet" style="margin:2px 0 0;">Actioned and submitted events. Cannot be edited.</p>
+  </div>
+
+  <ul style="list-style:none; margin:0; padding:0;">
+
+    <!-- Resubmission supersedes earlier upload -->
+    <li style="position:relative; padding:18px 0 18px 32px; border-left:3px solid #b1b4b6;">
+      <span style="position:absolute; left:-9px; top:22px; width:14px; height:14px; border-radius:50%; background:#b35900;"></span>
+      <div style="margin-bottom:6px;">
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f3f2f1; color:#383f43;">Resubmission</span>
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#cce2d8; color:#00703c;">Accepted</span>
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#fcd7b3; color:#b35900;">Swing</span>
+      </div>
+      <p style="margin:0; font-size:19px; font-weight:700;">Packaging data H1 2024 resubmitted and accepted</p>
+      <p class="gds-quiet" style="margin:3px 0 0;">Submitted by Elizabeth Lewis (Delegated person) · Actioned by David Wilson · 14 November 2025, 11:05</p>
+      <p style="margin:6px 0 0;">Corrected plastic tonnage up 38% on the original. <a class="gds-link" href="#">Supersedes H1 2024 uploaded 4 October 2025</a>. May affect any certificate assessed on the earlier figure.</p>
+    </li>
+
+    <!-- Superseded original -->
+    <li style="position:relative; padding:18px 0 18px 32px; border-left:3px solid #b1b4b6;">
+      <span style="position:absolute; left:-9px; top:22px; width:14px; height:14px; border-radius:50%; background:#b1b4b6;"></span>
+      <div style="margin-bottom:6px;">
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f3f2f1; color:#383f43;">Packaging data</span>
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f3f2f1; color:#383f43;">Superseded</span>
+      </div>
+      <p style="margin:0; font-size:19px; font-weight:700; color:#505a5f;">Packaging data H1 2024 submitted</p>
+      <p class="gds-quiet" style="margin:3px 0 0;">Submitted by Elizabeth Lewis (Delegated person) · 4 October 2025, 16:20</p>
+      <p style="margin:6px 0 0;">Replaced by the corrected upload of 14 November 2025. Kept for audit.</p>
+    </li>
+
+    <!-- Registration granted -->
+    <li style="position:relative; padding:18px 0 18px 32px; border-left:3px solid #b1b4b6;">
+      <span style="position:absolute; left:-9px; top:22px; width:14px; height:14px; border-radius:50%; background:#00703c;"></span>
+      <div style="margin-bottom:6px;">
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f3f2f1; color:#383f43;">Registration</span>
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#cce2d8; color:#00703c;">Granted</span>
+      </div>
+      <p style="margin:0; font-size:19px; font-weight:700;">Registration for 2026 granted</p>
+      <p class="gds-quiet" style="margin:3px 0 0;">Submitted by Elizabeth Lewis (Delegated person) · Actioned by David Wilson · 12 September 2025, 10:14</p>
+      <p style="margin:6px 0 0;">Registration live for the full compliance year.</p>
+    </li>
+
+    <!-- Prior CoC accepted — not met, with repeat pattern flag -->
+    <li style="position:relative; padding:18px 0 4px 32px; border-left:3px solid #b1b4b6;">
+      <span style="position:absolute; left:-9px; top:22px; width:14px; height:14px; border-radius:50%; background:#b1b4b6;"></span>
+      <div style="margin-bottom:6px;">
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f3f2f1; color:#383f43;">Certificate of compliance</span>
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#cce2d8; color:#00703c;">Accepted</span>
+        <span style="display:inline-block; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; background:#f6d7d2; color:#d4351c;">Not met</span>
+      </div>
+      <p style="margin:0; font-size:19px; font-weight:700;">Certificate of compliance 2025 accepted</p>
+      <p class="gds-quiet" style="margin:3px 0 0;">Submitted by Elizabeth Lewis (Delegated person) · Actioned by David Wilson · 22 March 2026, 13:40</p>
+      <p style="margin:6px 0 0;">Outcome: not met. A second not-met in 2026 would make this a repeat pattern.</p>
+    </li>
+
+  </ul>
+
+  <hr class="gds-hr">
+  <p class="gds-quiet" style="margin:0;">Actioning an item moves it from Needs action into History with the decision, who actioned it and a timestamp. System events cannot be edited; only notes can be added.</p>
+</div>
+            <p class="takeaway"><strong>Watch out:</strong> Mixing six processes and several flag types in one feed can crowd the eye — the Needs action / History split and overdue-first ordering are doing a lot of work to keep it scannable.</p>
+            <p class="takeaway"><strong>Best for:</strong> A caseworker who needs to see, in one place, what a producer has submitted versus what still needs a decision — and open the right review journey from there.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Component — Per-process history tab <span class="status status--proposed">Proposed</span></h2>
+            <p class="govuk-body">A single process tab (Packaging data) showing every submission for that process across years, with audit-grade columns and a compare-data action. Gives a data analyst the full historical record to reconstruct an obligation and verify a certificate against the figures it was assessed on.</p>
+<div class="gds">
+  <p class="gds-mock-label">Mockup — Per-process history tab</p>
+
+  <!-- Sub-nav context: which process tab is open -->
+  <p class="gds-quiet" style="margin:0 0 12px;">Overview &middot; Certificates of compliance &middot; <span style="font-weight:700;color:#0b0c0c;border-bottom:4px solid #1d70b8;padding-bottom:4px;">Packaging data</span> &middot; Registrations &middot; People</p>
+
+  <!-- Tab header: process name, status of the latest item, primary action, compare button -->
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:4px;">
+    <div>
+      <p class="gds-h2" style="margin-bottom:4px;">Packaging data</p>
+      <p class="gds-quiet" style="margin:0;">Every submission for this process, newest first. Two reports a year: H1 (Jan–Jun) and H2 (Jul–Dec).</p>
+    </div>
+    <a class="gds-btn" href="#" role="button">Compare data</a>
+  </div>
+
+  <!-- At-risk banner tied to this process -->
+  <div style="border-left:10px solid #d4351c;background:#f6d7d2;padding:12px 16px;margin:16px 0;">
+    <p style="margin:0;font-weight:700;">At risk &middot; H2 2024 not submitted</p>
+    <p style="margin:4px 0 0;font-size:16px;">Due 1 April 2025 — overdue by 14 months. The 2026 obligation cannot be finalised until both halves of 2024 are accepted.</p>
+  </div>
+
+  <table style="width:100%;border-collapse:collapse;">
+    <thead>
+      <tr>
+        <th style="width:140px;">Period</th>
+        <th style="width:120px;">Reference</th>
+        <th style="width:120px;">Submitted</th>
+        <th>Submitted by</th>
+        <th>Actioned by</th>
+        <th style="width:150px;">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- Overdue / missing — surfaced first -->
+      <tr>
+        <td>H2 2024</td>
+        <td class="gds-quiet">—</td>
+        <td class="gds-quiet">Not received</td>
+        <td class="gds-quiet">—</td>
+        <td class="gds-quiet">—</td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">Overdue</span></td>
+      </tr>
+
+      <!-- Awaiting review -->
+      <tr>
+        <td><a href="#" class="gds-link">H1 2024</a></td>
+        <td>PD-24H1-0412</td>
+        <td>28 Sep 2024</td>
+        <td>Elizabeth Lewis<br><span class="gds-quiet">Delegated person</span></td>
+        <td class="gds-quiet">—</td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#d2e2f1;color:#1d70b8;">Awaiting review</span></td>
+      </tr>
+
+      <!-- Resubmission that supersedes the original below it -->
+      <tr>
+        <td><a href="#" class="gds-link">H2 2023</a><br><span class="gds-quiet" style="font-size:14px;">Resubmission</span></td>
+        <td>PD-23H2-0388</td>
+        <td>12 Apr 2024</td>
+        <td>Mark Reece<br><span class="gds-quiet">Approved person</span></td>
+        <td>Sarah Sheridan<br><span class="gds-quiet">11 May 2024</span></td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">Accepted</span></td>
+      </tr>
+
+      <!-- Superseded original — kept visible and linked -->
+      <tr style="background:#fafafa;">
+        <td style="padding-left:24px;border-left:4px solid #b1b4b6;">H2 2023<br><span class="gds-quiet" style="font-size:14px;">Superseded by PD-23H2-0388</span></td>
+        <td>PD-23H2-0301</td>
+        <td>26 Mar 2024</td>
+        <td>Mark Reece<br><span class="gds-quiet">Approved person</span></td>
+        <td>Sarah Sheridan<br><span class="gds-quiet">2 Apr 2024</span></td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f3f2f1;color:#383f43;">Superseded</span></td>
+      </tr>
+
+      <!-- Clean prior-year accepted rows -->
+      <tr>
+        <td>H1 2023</td>
+        <td>PD-23H1-0207</td>
+        <td>29 Sep 2023</td>
+        <td>Mark Reece<br><span class="gds-quiet">Approved person</span></td>
+        <td>David Wilson<br><span class="gds-quiet">14 Oct 2023</span></td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">Accepted</span></td>
+      </tr>
+
+      <tr>
+        <td>H2 2022</td>
+        <td>PD-22H2-0156</td>
+        <td>30 Mar 2023</td>
+        <td>Mark Reece<br><span class="gds-quiet">Approved person</span></td>
+        <td>David Wilson<br><span class="gds-quiet">19 Apr 2023</span></td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">Accepted</span></td>
+      </tr>
+
+      <tr>
+        <td>H1 2022</td>
+        <td>PD-22H1-0094</td>
+        <td>27 Sep 2022</td>
+        <td>Mark Reece<br><span class="gds-quiet">Approved person</span></td>
+        <td>David Wilson<br><span class="gds-quiet">10 Oct 2022</span></td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">Accepted</span></td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <p class="gds-quiet" style="margin:14px 0 0;">Columns sort by period, submitted date and status. Superseded versions stay in the record, linked to the submission that replaced them, so an obligation can be reconstructed exactly as it was assessed.</p>
+
+</div>
+            <p class="takeaway"><strong>Watch out:</strong> Retaining superseded versions keeps the audit trail honest but lengthens the table — keep the supersedes link obvious so the live version is never confused with the one it replaced.</p>
+            <p class="takeaway"><strong>Best for:</strong> A data analyst reconstructing an obligation from H1 and H2, or tracing exactly which tonnage a certificate was assessed against.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Component — Compare data view with at-risk flags <span class="status status--proposed">Proposed</span></h2>
+            <p class="govuk-body">The view opened by "Compare data" on a process. It puts this year's packaging tonnage beside last year's, per material, with a variance column and plain-language at-risk flags. A short legend explains what counts as at risk.</p>
+<div class="gds">
+  <p class="gds-mock-label">Compare data — packaging data · Quality Pack Ltd</p>
+
+  <div class="gds-panel" style="background:#f6d7d2;">
+    <div class="gds-row" style="align-items:baseline;">
+      <div style="flex:1 1 auto;">
+        <p class="gds-h2" style="margin:0;">3 things at risk</p>
+        <p class="gds-quiet" style="margin:4px 0 0;color:#383f43;">Data year 2024 compared with 2023 · feeds the 2026 obligation</p>
+      </div>
+      <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#d4351c;color:#fff;">At risk</span>
+    </div>
+    <ul style="margin:14px 0 0;padding-left:18px;font-size:16px;line-height:1.5;">
+      <li><strong>Plastic shortfall</strong> — acquired 198t against a 200t obligation</li>
+      <li><strong>Plastic down 38%</strong> year on year — 320t in 2023, 198t in 2024</li>
+      <li><strong>H2 2024 not submitted</strong> — overdue since 1 April 2026</li>
+    </ul>
+  </div>
+
+  <table style="width:100%;border-collapse:collapse;font-size:16px;">
+    <caption style="text-align:left;font-weight:700;padding:0 0 8px;">Tonnage by material, 2024 against 2023</caption>
+    <thead>
+      <tr>
+        <th>Material</th>
+        <th class="num-cell">2023</th>
+        <th class="num-cell">2024</th>
+        <th class="num-cell">Change</th>
+        <th>What it means</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Glass</td>
+        <td class="num-cell">2,180</td>
+        <td class="num-cell">2,220</td>
+        <td class="num-cell">+1.8%</td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">Met</span></td>
+      </tr>
+      <tr>
+        <td>Plastic</td>
+        <td class="num-cell">320</td>
+        <td class="num-cell">198</td>
+        <td class="num-cell">−38.1%</td>
+        <td>
+          <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">Not met</span>
+          <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#fcd7b3;color:#b35900;margin-left:4px;">Major swing</span>
+          <br><span class="gds-quiet" style="margin:4px 0 0;">Acquired 198t below 200t obligation · down 38% on last year</span>
+        </td>
+      </tr>
+      <tr>
+        <td>Steel</td>
+        <td class="num-cell">150</td>
+        <td class="num-cell">145</td>
+        <td class="num-cell">−3.3%</td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">Met</span></td>
+      </tr>
+      <tr>
+        <td>Aluminium</td>
+        <td class="num-cell">610</td>
+        <td class="num-cell">757</td>
+        <td class="num-cell">+24.1%</td>
+        <td>
+          <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">Met</span>
+          <span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#fcd7b3;color:#b35900;margin-left:4px;">Swing</span>
+          <br><span class="gds-quiet" style="margin:4px 0 0;">Up 24% — worth a look, obligation still met</span>
+        </td>
+      </tr>
+      <tr class="row-total">
+        <td>Total</td>
+        <td class="num-cell">3,260</td>
+        <td class="num-cell">3,320</td>
+        <td class="num-cell">+1.8%</td>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">Not met overall</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gds-inset" style="border-left-color:#d4351c;margin-top:18px;">
+    <p style="font-size:16px;margin:0;"><strong>H2 2024 not submitted</strong> — overdue since 1 April 2026. The 2024 figures above use H1 only, so the obligation cannot be finalised.</p>
+  </div>
+
+  <hr class="gds-hr">
+
+  <p class="gds-h2" style="font-size:16px;">What counts as at risk</p>
+  <div class="gds-row" style="gap:16px 32px;font-size:15px;">
+    <div style="flex:1 1 240px;">
+      <p style="margin:0 0 4px;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">Red</span> Shortfall, major swing (±50%) or overdue submission</p>
+    </div>
+    <div style="flex:1 1 240px;">
+      <p style="margin:0 0 4px;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#fcd7b3;color:#b35900;">Yellow</span> Swing of ±20%, near-miss, or due soon</p>
+    </div>
+    <div style="flex:1 1 240px;">
+      <p style="margin:0 0 4px;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#cce2d8;color:#00703c;">Green</span> Obligation met, no swing</p>
+    </div>
+  </div>
+
+  <hr class="gds-hr">
+  <a href="#" class="gds-btn">Open packaging data</a>
+  <span style="margin-left:14px;"><a href="#" class="gds-link">Back to timeline</a></span>
+</div>
+            <p class="takeaway"><strong>Watch out:</strong> Flags must be text plus tag, never colour alone — and every threshold (swing, shortfall, overdue) needs sign-off from the regulator before build.</p>
+            <p class="takeaway"><strong>Best for:</strong> Letting a data analyst spot a swing, shortfall or missing half in seconds before a deadline, with each flag spelled out so the decision is audit-ready.</p>
+          </section>
+
+          <!-- ───────────────────────── Decisions ───────────────────────── -->
+          <hr class="govuk-section-break govuk-section-break--xl">
+          <section class="card">
+            <h2 class="govuk-heading-l">Decisions made</h2>
+            <p class="govuk-body">What we agreed on 10 June 2026. The <a class="govuk-link" href="/docs/caseworking/requirements/org-single-view-redesign-requirements">requirements</a> carry the detail and the few items still to confirm.</p>
+            <table class="govuk-table">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header" style="width:38%;">Decision</th>
+                  <th scope="col" class="govuk-table__header">Decided</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><strong>Page architecture</strong></td>
+              <td class="govuk-table__cell">Evolve the current page and keep the sub-navigation. The Overview is the landing page.</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><strong>Header</strong></td>
+              <td class="govuk-table__cell">Light and identity-only, plus compliance-scheme membership. No compliance or at-risk badge.</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><strong>Overview structure</strong></td>
+              <td class="govuk-table__cell">Two panels: "Things to action" (a dynamic task list, shown as a compact table) and "Activity" (a static, information-only record).</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><strong>Task actions</strong></td>
+              <td class="govuk-table__cell">Review, contact producer, record outreach, add a note, and flag for support.</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><strong>Where data flags live</strong></td>
+              <td class="govuk-table__cell">Inside each process tab. The overview only surfaces what needs actioning.</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><strong>Packaging data compare</strong></td>
+              <td class="govuk-table__cell">Year on year, flagging anything beyond &plusmn;20% — on tonnage placed on the market and annual turnover.</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><strong>Certificate of compliance</strong></td>
+              <td class="govuk-table__cell">A PRN purchase monitor (on track to meet the obligation through the year), not a year-on-year compliance compare.</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><strong>Changes vs issues</strong></td>
+              <td class="govuk-table__cell">Company structure and approved or delegated people show as changes, not risk flags.</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><strong>Resubmission</strong></td>
+              <td class="govuk-table__cell">Within its process, linked to the superseded original, with a "certificate needs re-check" flag.</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><strong>Enrolment</strong></td>
+              <td class="govuk-table__cell">Context only — shown in the header and noted on the certificate tab.</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><strong>Demo date and data</strong></td>
+              <td class="govuk-table__cell">A fixed demo date with mock data arranged around it, built as a self-contained proof of concept apart from the rest of the prototype.</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell"><strong>Still to confirm</strong></td>
+              <td class="govuk-table__cell">The at-risk thresholds (provisional for now) and the final wording.</td>
+            </tr>
+              </tbody>
+            </table>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41">
+            <path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"/>
+          </svg>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
