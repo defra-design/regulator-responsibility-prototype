@@ -9,8 +9,7 @@
 
 {# ── Panel 1: Organisation details ───────────────────────────────────── #}
 <section class="cw-panel cw-panel--first">
-<h2 class="govuk-heading-l govuk-!-margin-bottom-1">Organisation details</h2>
-<p class="govuk-hint govuk-!-margin-bottom-4">Registration and contact details for this producer.</p>
+<h2 class="govuk-heading-l govuk-!-margin-bottom-4">Organisation details</h2>
 
 {% set companiesHouseHtml %}<a class="govuk-link govuk-link--no-visited-state" href="https://find-and-update.company-information.service.gov.uk/company/{{ org.companyNumber }}">{{ org.companyNumber }}</a>{% endset %}
 {% set addressHtml %}{{ org.registeredAddress.street }}<br>{{ org.registeredAddress.city }}<br>{{ org.registeredAddress.postcode }}{% endset %}
@@ -34,8 +33,7 @@
 
 {# ── Panel 2: Activity ───────────────────────────────────────────────── #}
 <section>
-<h2 class="govuk-heading-l govuk-!-margin-bottom-1">Activity</h2>
-<p class="govuk-hint govuk-!-margin-bottom-4">A record of this producer's activity. Information only — open an artefact to view it.</p>
+<h2 class="govuk-heading-l govuk-!-margin-bottom-4">Activity</h2>
 
 {% set activityRows = [] %}
 {% for item in activity %}
