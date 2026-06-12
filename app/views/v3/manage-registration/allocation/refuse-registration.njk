@@ -1,0 +1,72 @@
+{# ============================================================
+   Refuse registration — allocation flow
+   Used by both persona journeys.
+   Inputs:
+     submission   — the registration submission
+     ref          — submission.refNumber, also rendered as a hidden field
+     journeyBase  — e.g. "/v3/manage-registration/allocation/caseworker"
+   Mirrors manage-registration/refuse-reg.njk but with persona-specific
+   URLs so the journey stays inside the allocation experience.
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+{% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
+
+{% block pageTitle %}
+  {{ "Error: " if errors }}Refuse registration - {{ submission.orgName }} - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: journeyBase + "/registration-details?ref=" + ref
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errors %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errors.summary
+        }) }}
+      {% endif %}
+
+      <form class="form" method="post" action="refuse-registration">
+        <input type="hidden" name="ref" value="{{ ref }}">
+
+        {{ govukCharacterCount({
+          name: "refuse-reason",
+          id: "refuse-reason",
+          maxlength: 500,
+          label: {
+            text: "Why are you refusing this registration submission?",
+            classes: "govuk-label--l",
+            isPageHeading: true
+          },
+          hint: {
+            html: "If you refuse this submission, the organisation will need to re-submit their application and pay any associated fee."
+          },
+          errorMessage: errors.refuseReason if errors
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Refuse registration",
+            classes: "govuk-button--warning"
+          }) }}
+
+          {{ govukButton({
+            text: "Cancel",
+            href: journeyBase + "/registration-details?ref=" + ref,
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}
