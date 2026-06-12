@@ -1193,6 +1193,126 @@
             <p class="takeaway"><strong>Best for:</strong> Letting a data analyst spot a swing, shortfall or missing half in seconds before a deadline, with each flag spelled out so the decision is audit-ready.</p>
           </section>
 
+          <!-- ───────────────────────── Acting on a submission ───────────────────────── -->
+          <hr class="govuk-section-break govuk-section-break--xl">
+          <div class="section-head">
+            <h2 class="govuk-heading-l">Acting on a submission — where decisions happen</h2>
+            <p>Added 12 June 2026. The previous view showed everything but had nowhere to record a decision. These options explore where the accept, reject and grant decisions should live. The recommended option is built in the proof of concept for review.</p>
+          </div>
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Option A — A review page per submission <span class="status status--rec">Recommended — built in the POC</span></h2>
+            <p class="govuk-body">Every pending item gets one page that holds the evidence and the decision together: what was submitted, what changed, what the automated checks found, the year-on-year context, notes — and the decision form at the bottom. A task's "Review" button, a tab's "needs review" banner and a risk signal's evidence link all land on the same page. Rejecting always asks for a reason, and the consequences are spelled out before the decision.</p>
+            <div class="gds">
+  <p class="gds-mock-label">Mockup — packaging data review page: evidence above, decision below</p>
+  <p class="gds-h2" style="margin-bottom:2px;">H1 2025 packaging data submission</p>
+  <p class="gds-quiet" style="margin:0 0 12px;">Resubmitted 14 May 2026 &middot; supersedes the upload of 2 October 2025</p>
+
+  <p style="margin:0 0 4px;font-weight:700;">What changed in this resubmission</p>
+  <table style="width:100%;border-collapse:collapse;">
+    <thead><tr><th>Figure</th><th style="width:160px;">Original upload</th><th style="width:160px;">Resubmitted</th></tr></thead>
+    <tbody>
+      <tr><td>Plastic tonnage (H1)</td><td>160 t</td><td>99 t</td></tr>
+    </tbody>
+  </table>
+
+  <p style="margin:16px 0 4px;font-weight:700;">Automated checks</p>
+  <table style="width:100%;border-collapse:collapse;">
+    <tbody>
+      <tr><td>Material totals</td><td style="width:160px;"><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">Failed</span></td></tr>
+    </tbody>
+  </table>
+
+  <hr class="gds-hr">
+  <p style="margin:0 0 6px;font-weight:700;">Accept or reject this submission?</p>
+  <p class="gds-quiet" style="margin:0 0 10px;">Rejecting asks why, and whether a resubmission is required.</p>
+  <a href="#" class="gds-btn">Save decision</a>
+</div>
+            <p class="takeaway"><strong>Watch out:</strong> One decision per page keeps it auditable — but the reject reason and "do you require a resubmission?" wording is carried from the current service and needs confirming with the regulators.</p>
+            <p class="takeaway"><strong>Best for:</strong> Deciding in context. The evidence the caseworker should weigh is on the same page as the decision, and the saved outcome lands in the activity record with who and when.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Option B — Decide inline on the tab <span class="status status--proposed">Considered</span></h2>
+            <p class="govuk-body">Accept and reject buttons sit directly in the history table row. Fastest possible action — no page change.</p>
+            <p class="takeaway"><strong>Watch out:</strong> No room for a reason, a warning or the evidence. Quick becomes careless: a regulatory decision taken from a table row is hard to defend later.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Option C — Separate decision-only pages <span class="status status--proposed">Considered</span></h2>
+            <p class="govuk-body">The current service's shape: a detail page, then a separate "are you sure?" page for accept and another page for the rejection reason.</p>
+            <p class="takeaway"><strong>Watch out:</strong> Three pages for one decision, and the evidence is left behind on page one. The extra confirmation step adds clicks without adding safety — the reason field is the real friction.</p>
+          </section>
+
+          <!-- ───────────────────────── Surfacing risk ───────────────────────── -->
+          <hr class="govuk-section-break govuk-section-break--xl">
+          <div class="section-head">
+            <h2 class="govuk-heading-l">Surfacing risk — how the system flags issues</h2>
+            <p>Added 12 June 2026. The system analyses the producer's data and flags what a caseworker should look at — from historical comparison and from errors in submissions. These options explore how those flags surface. The recommended option is built in the proof of concept for review.</p>
+          </div>
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Option A — Layered signals <span class="status status--rec">Recommended — built in the POC</span></h2>
+            <p class="govuk-body">One rule: a flag appears where its evidence lives, and rolls up to the overview as a signal. The overview gains a <strong>"Risk and compliance"</strong> panel — every signal in plain words with a severity tag and a link to its evidence. Signals that need a decision already exist as priority tasks; the panel is the "why", the task list is the "what now". No scores: every flag states what was noticed, so the reasoning is always visible.</p>
+            <p class="govuk-body">What the system flags, derived from the producer's data:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Errors in a submission</strong> — automated file checks that failed (for example, rows that do not sum to a total)</li>
+              <li><strong>Historical comparison</strong> — anything moving more than &plusmn;20% year on year</li>
+              <li><strong>Behaviour</strong> — data changed and resubmitted after first review</li>
+              <li><strong>Timeliness</strong> — submitted after the deadline</li>
+              <li><strong>Compliance history</strong> — a previous "not met" outcome</li>
+              <li><strong>Falling behind in-year</strong> — PRN purchases behind the pace for the time of year</li>
+              <li><strong>Casework waiting</strong> — a decision outstanding for months</li>
+            </ul>
+            <div class="gds">
+  <p class="gds-mock-label">Mockup — Overview: Risk and compliance panel</p>
+  <p class="gds-h2">Risk and compliance</p>
+  <p class="gds-quiet" style="margin:-8px 0 12px;">Signals flagged automatically from this producer's data. Each links to the evidence behind it.</p>
+  <table style="width:100%;border-collapse:collapse;">
+    <thead><tr><th style="width:110px;">Level</th><th>Signal</th><th style="width:170px;">Evidence</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#f6d7d2;color:#d4351c;">Investigate</span></td>
+        <td><strong>H1 2025 packaging data failed an automated check</strong><br><span class="gds-quiet">Plastic rows add up to 92 t but the plastic total is given as 99 t.</span></td>
+        <td><a class="gds-link" href="#">Review the submission</a></td>
+      </tr>
+      <tr>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#fcd6c3;color:#6e3619;">Check</span></td>
+        <td><strong>Sharp year-on-year movement in packaging data</strong><br><span class="gds-quiet">Plastic down 38%; aluminium up 24% (2025 compared with 2024).</span></td>
+        <td><a class="gds-link" href="#">View the comparison</a></td>
+      </tr>
+      <tr>
+        <td><span style="display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 6px;background:#fcd6c3;color:#6e3619;">Check</span></td>
+        <td><strong>2026 registration awaiting a decision</strong><br><span class="gds-quiet">Submitted 5 September 2025 — waiting 9 months.</span></td>
+        <td><a class="gds-link" href="#">Review the submission</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+            <p class="takeaway"><strong>Watch out:</strong> The thresholds (&plusmn;20%, the PRN pace, what counts as "waiting too long") are provisional and need sign-off from the regulators — and a signal must clear once its item is actioned, or the panel becomes wallpaper.</p>
+            <p class="takeaway"><strong>Best for:</strong> Compliance and risk identification without a black box. A caseworker can always answer "why is this flagged?" — the panel says what was noticed and shows the evidence.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Option B — Inline flags only <span class="status status--proposed">Considered</span></h2>
+            <p class="govuk-body">The position before this iteration: flags live solely inside each process tab — the comparison table, the PRN monitor.</p>
+            <p class="takeaway"><strong>Watch out:</strong> Risk is only found by visiting every tab. A producer's pattern (late, changed after review, behind on PRNs, not met last year) never assembles into one picture.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Option C — A single risk score <span class="status status--proposed">Considered</span></h2>
+            <p class="govuk-body">Roll all signals into one number or RAG status per producer, shown in the header.</p>
+            <p class="takeaway"><strong>Watch out:</strong> A score hides its reasoning, invites gaming and false confidence, and would need governance sign-off as an automated assessment. Plain-words signals keep the human judgement — and the audit trail — in the caseworker's hands.</p>
+          </section>
+
           <!-- ───────────────────────── Decisions ───────────────────────── -->
           <hr class="govuk-section-break govuk-section-break--xl">
           <section class="card">
