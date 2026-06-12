@@ -42,6 +42,11 @@ so registration allocation is an EA team-lead/caseworker concern.
 | Cancelled = history, outside the tabs | Cancelled = history, outside the tabs (still shows on "Assigned to me" if assigned) |
 | Accept / Cancel actions (`mvp-coc-status-overrides`) | Grant / Refuse actions (own `mr3-reg-status-overrides` bag) — reuses the existing grant-reg / refuse-reg page content |
 
+**Queried submissions always stay assigned** to the caseworker they were
+originally assigned to — a query is raised by whoever is reviewing the case.
+The seed assigns every queried submission, so the queried pool never holds
+unassigned work.
+
 The data pool is the 76 registration submissions in
 `app/data/submissions.json` (Compliance scheme, Large producer, Small
 producer). The Companies House / sole-trader records belong to other

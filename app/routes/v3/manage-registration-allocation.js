@@ -394,6 +394,18 @@ function seedAllocationsIfEmpty (req) {
     assignedSoFar++
   })
 
+  // A query is raised by the caseworker reviewing the case, so a queried
+  // submission always stays assigned to the person it was originally
+  // assigned to. Seed EVERY queried submission with an assignee — the
+  // queried pool never holds unassigned work. Round-robin from cs-cw-01
+  // so the signed-in caseworker persona holds a queried case too.
+  var queried = enrichRegistrations({}).filter(function (r) {
+    return r.registrationStatus === 'Queried'
+  }).sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+  queried.forEach(function (reg, idx) {
+    allocations[reg.refNumber] = caseworkers[idx % caseworkers.length].id
+  })
+
   req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
 }
 
