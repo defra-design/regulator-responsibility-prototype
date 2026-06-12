@@ -106,6 +106,15 @@
                 },
                 value: {
                     text: submission.orgId or "Not provided"
+                },
+                actions: {
+                    items: [
+                        {
+                            href: "/" + version + "/org-single-view?orgId=" + submission.orgId,
+                            text: "View organisation",
+                            visuallyHiddenText: submission.orgName
+                        }
+                    ]
                 }
             },
             {
