@@ -1,14 +1,36 @@
 {#
   Approved persons — Level 2. The people on the account, plus a record of
   changes. Structural changes are shown as changes, not risk flags.
+  When a change is selected (?review=ID) we show its review page, where the
+  verification decision can be recorded.
 #}
 
+{% if apReview %}
+  {% include version ~ "/org-single-view-poc/includes/review-approved-person.njk" %}
+{% else %}
+
 <h2 class="govuk-heading-m">Approved persons</h2>
+
+{# ── Needs actioning ─────────────────────────────────────────────────── #}
+{% if apPending %}
+  {% set bannerHtml %}
+    <p class="govuk-notification-banner__heading">Change of approved person needs verification</p>
+    <p class="govuk-body"><a class="govuk-link" href="{{ apPending.href }}">Review the change</a></p>
+  {% endset %}
+  {{ govukNotificationBanner({ titleText: "Important", titleHeadingLevel: 3, html: bannerHtml }) }}
+{% endif %}
+
+{% set personStatusClasses = {
+  'Accepted': 'govuk-tag--green',
+  'Awaiting verification': 'govuk-tag--blue',
+  'Removed': 'govuk-tag--grey',
+  'Rejected': 'govuk-tag--red'
+} %}
 
 {% set peopleRows = [] %}
 {% for p in approvedPersons.people %}
   {% set statusHtml %}
-    {{ govukTag({ text: p.status, classes: "govuk-tag--green" if p.status == "Accepted" else "govuk-tag--blue" }) }}
+    {{ govukTag({ text: p.status, classes: personStatusClasses[p.status] or 'govuk-tag--grey' }) }}
   {% endset %}
   {% set peopleRows = (peopleRows.push([
     { text: p.name },
@@ -57,4 +79,6 @@
     ],
     rows: changeRows
   }) }}
+{% endif %}
+
 {% endif %}

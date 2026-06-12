@@ -3,6 +3,7 @@
   "demoDate": "2026-06-10",
   "demoDateLabel": "10 June 2026",
   "currentComplianceYear": "2026",
+  "signedInUser": "Sarah Mitchell",
 
   "org": {
     "orgName": "Quality Pack Ltd",
@@ -48,7 +49,7 @@
       "title": "Producer behind on PRN purchases for 2026",
       "reason": "Acquired 45% of plastic obligation, about 6 months left. A market shortage may be a factor.",
       "process": "certificate",
-      "actions": ["contact", "support", "note"]
+      "actions": ["review", "note"]
     }
   ],
 
@@ -111,11 +112,31 @@
 
   "packagingData": {
     "history": [
-      { "period": "H1 2025", "ref": "P25EP1003320001", "submitted": "2 October 2025", "submittedBy": "Elizabeth Lewis", "actioned": "14 May 2026", "actionedBy": "—", "status": "Resubmitted — awaiting review", "supersedes": "P25EP1003320000" },
-      { "period": "H1 2025 (superseded)", "ref": "P25EP1003320000", "submitted": "2 October 2025", "submittedBy": "Elizabeth Lewis", "actioned": "10 October 2025", "actionedBy": "David Wilson", "status": "Superseded", "supersededBy": "P25EP1003320001" },
-      { "period": "H2 2025", "ref": "P25EP1003320002", "submitted": "20 March 2026", "submittedBy": "Elizabeth Lewis", "actioned": "28 March 2026", "actionedBy": "David Wilson", "status": "Accepted" },
-      { "period": "H2 2024", "ref": "P24EP1003320002", "submitted": "18 March 2025", "submittedBy": "Peter Charles", "actioned": "30 March 2025", "actionedBy": "Rachel Adams", "status": "Accepted" },
-      { "period": "H1 2024", "ref": "P24EP1003320001", "submitted": "28 September 2024", "submittedBy": "Peter Charles", "actioned": "30 September 2024", "actionedBy": "Rachel Adams", "status": "Accepted" }
+      {
+        "period": "H1 2025",
+        "ref": "P25EP1003320001",
+        "submitted": "2 October 2025",
+        "resubmitted": "14 May 2026",
+        "due": "1 October 2025",
+        "submittedBy": "Elizabeth Lewis",
+        "actioned": "14 May 2026",
+        "actionedBy": "—",
+        "status": "Resubmitted — awaiting review",
+        "supersedes": "P25EP1003320000",
+        "changes": [
+          { "figure": "Plastic tonnage (H1)", "original": "160 t", "resubmitted": "99 t" },
+          { "figure": "Tonnage placed on market (H1)", "original": "2,111 t", "resubmitted": "2,050 t" }
+        ],
+        "fileChecks": [
+          { "check": "File format and required columns", "outcome": "Passed" },
+          { "check": "Material codes recognised", "outcome": "Passed" },
+          { "check": "Material totals", "outcome": "Failed", "detail": "Plastic rows add up to 92 t but the plastic total is given as 99 t." }
+        ]
+      },
+      { "period": "H1 2025 (superseded)", "ref": "P25EP1003320000", "submitted": "2 October 2025", "due": "1 October 2025", "submittedBy": "Elizabeth Lewis", "actioned": "10 October 2025", "actionedBy": "David Wilson", "status": "Superseded", "supersededBy": "P25EP1003320001" },
+      { "period": "H2 2025", "ref": "P25EP1003320002", "submitted": "20 March 2026", "due": "1 April 2026", "submittedBy": "Elizabeth Lewis", "actioned": "28 March 2026", "actionedBy": "David Wilson", "status": "Accepted" },
+      { "period": "H2 2024", "ref": "P24EP1003320002", "submitted": "18 March 2025", "due": "1 April 2025", "submittedBy": "Peter Charles", "actioned": "30 March 2025", "actionedBy": "Rachel Adams", "status": "Accepted" },
+      { "period": "H1 2024", "ref": "P24EP1003320001", "submitted": "28 September 2024", "due": "1 October 2024", "submittedBy": "Peter Charles", "actioned": "30 September 2024", "actionedBy": "Rachel Adams", "status": "Accepted" }
     ],
     "compare": {
       "previousYear": "2024",
@@ -149,8 +170,15 @@
     "people": [
       { "name": "Peter Charles", "type": "Approved person", "role": "Director", "status": "Accepted", "since": "8 September 2023" },
       { "name": "Elizabeth Lewis", "type": "Delegated person", "role": "Environmental Manager", "status": "Accepted", "since": "16 November 2024" },
-      { "name": "Mark Henderson", "type": "Approved person", "role": "Director", "status": "Awaiting verification", "since": "—" }
+      { "name": "Mark Henderson", "type": "Approved person", "role": "Director", "status": "Awaiting verification", "since": "—", "email": "m.henderson@quality-pack.co.uk", "telephone": "01256 325 7240" }
     ],
+    "pendingChange": {
+      "id": "henderson",
+      "nominee": "Mark Henderson",
+      "replaces": "Peter Charles",
+      "submitted": "9 May 2026",
+      "submittedBy": "Peter Charles"
+    },
     "changes": [
       { "date": "9 May 2026", "change": "Change submitted — Mark Henderson nominated to replace Peter Charles as approved person." },
       { "date": "16 November 2024", "change": "Elizabeth Lewis added as a delegated person." }

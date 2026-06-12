@@ -33,6 +33,133 @@ function loadPoc () {
   return JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
 }
 
+// ---------------------------------------------------------------------------
+// Session state (prototype only). Decisions, notes and timeline events made in
+// the demo live in the Prototype Kit session, so the loop — task → review →
+// decide → record — persists across pages and resets with "Clear data".
+// ---------------------------------------------------------------------------
+const SK = {
+  decisions: 'osv-poc-decisions', // { 'reg-2026': {…}, 'pkg-<ref>': {…}, 'ap-<id>': {…} }
+  notes: 'osv-poc-notes',         // { '<contextKey>': [ { date, author, text } ] }
+  events: 'osv-poc-events',       // session entries prepended to the activity log
+  flash: 'osv-poc-flash',         // one-shot success banner (check → display → clear)
+  errors: 'osv-poc-errors'        // one-shot validation errors for a review page
+};
+
+function sessionData (req) {
+  req.session.data = req.session.data || {};
+  return req.session.data;
+}
+
+function getDecisions (req) { return sessionData(req)[SK.decisions] || {}; }
+
+function recordDecision (req, key, decision) {
+  const all = sessionData(req)[SK.decisions] || {};
+  all[key] = decision;
+  sessionData(req)[SK.decisions] = all;
+}
+
+function getNotes (req, key) { return (sessionData(req)[SK.notes] || {})[key] || []; }
+
+function addNote (req, key, note) {
+  const all = sessionData(req)[SK.notes] || {};
+  all[key] = (all[key] || []).concat([note]);
+  sessionData(req)[SK.notes] = all;
+}
+
+function getEvents (req) { return sessionData(req)[SK.events] || []; }
+
+function addEvent (req, event) {
+  const events = getEvents(req);
+  events.unshift(event);
+  sessionData(req)[SK.events] = events;
+}
+
+// Flash and errors are one-shot: the GET reads and clears them. The flash is a
+// data object (key + params) — the markup lives in includes/flash-banner.njk.
+function setFlash (req, flash) { sessionData(req)[SK.flash] = flash; }
+function setErrors (req, key, list, fields) { sessionData(req)[SK.errors] = { key: key, list: list, fields: fields }; }
+
+function takeFlash (req) {
+  const f = sessionData(req)[SK.flash] || null;
+  delete sessionData(req)[SK.flash];
+  return f;
+}
+
+function takeErrors (req) {
+  const e = sessionData(req)[SK.errors] || null;
+  delete sessionData(req)[SK.errors];
+  return e;
+}
+
+// ---------------------------------------------------------------------------
+// Apply session decisions to the mock data, so every panel — matrix, history,
+// people, tasks, header facts, timeline — reflects what the caseworker has
+// done this session.
+// ---------------------------------------------------------------------------
+function applyRegDecisions (data, decisions, user, dateLabel) {
+  data.registration.history.forEach(function (h) {
+    const d = decisions['reg-' + h.year];
+    if (!d) return;
+    h.status = d.decision === 'grant' ? 'Granted' : 'Rejected';
+    h.actioned = dateLabel;
+    h.actionedBy = user;
+    if (d.decision === 'grant') {
+      h.files.org = 'Accepted';
+      h.files.packaging = 'Accepted';
+    }
+    h.comments = (h.comments || []).concat([{
+      date: dateLabel,
+      author: user,
+      text: d.decision === 'grant'
+        ? 'Registration granted.'
+        : 'Registration rejected. Reason sent to the organisation: ' + d.reason
+    }]);
+  });
+}
+
+function applyPackagingDecisions (data, decisions, user, dateLabel) {
+  data.packagingData.history.forEach(function (s) {
+    const d = decisions['pkg-' + s.ref];
+    if (!d) return;
+    s.status = d.decision === 'accept' ? 'Accepted' : 'Rejected';
+    s.actioned = dateLabel;
+    s.actionedBy = user;
+  });
+}
+
+function applyApDecision (data, decisions, user, dateLabel) {
+  const change = data.approvedPersons.pendingChange;
+  if (!change) return;
+  const d = decisions['ap-' + change.id];
+  if (!d) return;
+  change.decided = d.decision;
+  change.decidedBy = user;
+  change.decidedOn = dateLabel;
+
+  const nominee = data.approvedPersons.people.find(function (p) { return p.name === change.nominee; });
+  const outgoing = data.approvedPersons.people.find(function (p) { return p.name === change.replaces; });
+
+  if (d.decision === 'accept') {
+    if (nominee) { nominee.status = 'Accepted'; nominee.since = dateLabel; }
+    if (outgoing) { outgoing.status = 'Removed'; }
+    // The header facts follow the change: the nominee is now the approved person.
+    data.org.contactName = change.nominee;
+    if (nominee && nominee.email) data.org.email = nominee.email;
+    if (nominee && nominee.telephone) data.org.telephone = nominee.telephone;
+    data.approvedPersons.changes.unshift({
+      date: dateLabel,
+      change: 'Change accepted — ' + change.nominee + ' replaces ' + change.replaces + ' as approved person.'
+    });
+  } else {
+    if (nominee) nominee.status = 'Rejected';
+    data.approvedPersons.changes.unshift({
+      date: dateLabel,
+      change: 'Change rejected — ' + change.replaces + ' remains the approved person.'
+    });
+  }
+}
+
 function formatTonnes (v) {
   return v.toLocaleString('en-GB') + ' t';
 }
@@ -108,20 +235,195 @@ const PROCESS_SECTION = {
   'registration': 'registration'
 };
 
+// Where each process's pending work can be actioned. Deep links land on the
+// live review page (the place a decision can actually be recorded), falling
+// back to the process tab when nothing is pending.
+function buildDeepLinks (data, base) {
+  const links = {};
+  Object.keys(PROCESS_SECTION).forEach(function (p) {
+    links[p] = base + '?section=' + PROCESS_SECTION[p];
+  });
+
+  const pendingPkg = data.packagingData.history.find(function (s) { return s.status.indexOf('awaiting review') !== -1; });
+  if (pendingPkg) links['packaging-data'] = base + '?section=packaging&review=' + pendingPkg.ref;
+
+  const change = data.approvedPersons.pendingChange;
+  if (change && !change.decided) links['approved-persons'] = base + '?section=approved-persons&review=' + change.id;
+
+  const pendingReg = data.registration.history.find(function (h) { return h.status === 'Pending review'; });
+  if (pendingReg) links.registration = base + '?section=registration&submission=' + pendingReg.year;
+
+  return links;
+}
+
 // Turn a task's action keys into ready-to-render { label, href } links.
-function buildActionLinks (task, version) {
-  const section = PROCESS_SECTION[task.process] || 'overview';
-  const base = '/' + version + '/org-single-view-poc';
+// "Review" goes to the place the task can be completed; "Add note" goes to the
+// notes block on the same page.
+function buildActionLinks (task, deepLinks, base) {
+  const reviewHref = deepLinks[task.process] || (base + '?section=overview');
   return (task.actions || []).map(function (a) {
     switch (a) {
-      case 'review': return { label: 'Review', href: base + '?section=' + section };
+      case 'review': return { label: 'Review', href: reviewHref };
+      case 'note': return { label: 'Add note', href: reviewHref + '#notes' };
       case 'contact': return { label: 'Contact producer', href: '#' };
       case 'outreach': return { label: 'Record outreach', href: '#' };
       case 'support': return { label: 'Flag for support', href: '#' };
-      case 'note': return { label: 'Add note', href: '#' };
       default: return { label: a, href: '#' };
     }
   });
+}
+
+// A review-type task is complete once its process has nothing left pending —
+// decisions made this session resolve their task. Support/monitoring tasks
+// stay open (closing them is a future outreach pattern, not built here).
+function taskStillOpen (task, data) {
+  if (task.type !== 'review') return true;
+  if (task.process === 'packaging-data') {
+    return data.packagingData.history.some(function (s) { return s.status.indexOf('awaiting review') !== -1; });
+  }
+  if (task.process === 'approved-persons') {
+    const change = data.approvedPersons.pendingChange;
+    return !!(change && !change.decided);
+  }
+  if (task.process === 'registration') {
+    return data.registration.history.some(function (h) { return h.status === 'Pending review'; });
+  }
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// Risk and compliance signals. Each signal is derived from the producer's
+// data — automated file checks, historical comparison, deadlines, behaviour —
+// and carries its evidence and a link to where the caseworker can verify it.
+// Red ("Investigate") needs looking at now; amber ("Check") informs a review.
+// No scores: every flag states what was noticed and why, so the reasoning is
+// always visible to the caseworker.
+// ---------------------------------------------------------------------------
+function parseUkDate (s) {
+  const d = new Date(s);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function monthsBetween (a, b) {
+  return (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
+}
+
+function buildSignals (data, compareRows, base) {
+  const signals = [];
+  const demoDate = parseUkDate(data.demoDate);
+
+  // Submission errors: failed automated checks on anything awaiting review.
+  data.packagingData.history.forEach(function (s) {
+    if (s.status.indexOf('awaiting review') === -1 || !s.fileChecks) return;
+    s.fileChecks.filter(function (c) { return c.outcome === 'Failed'; }).forEach(function (c) {
+      signals.push({
+        severity: 'red',
+        title: s.period + ' packaging data failed an automated check',
+        detail: c.detail,
+        href: base + '?section=packaging&review=' + s.ref,
+        linkText: 'Review the submission'
+      });
+    });
+  });
+
+  // PRN purchases behind the pace expected for the time of year.
+  const prn = data.prnPurchase;
+  const behind = prn.materials.filter(function (m) {
+    return m.obligation && (m.acquired / m.obligation) * 100 < prn.expectedPacePercent;
+  });
+  behind.forEach(function (m) {
+    const pct = Math.round((m.acquired / m.obligation) * 100);
+    signals.push({
+      severity: 'red',
+      title: 'Behind on ' + m.material.toLowerCase() + ' PRN purchases for ' + prn.complianceYear,
+      detail: pct + '% of the obligation acquired with about ' + prn.monthsLeft + ' months left.',
+      href: base + '?section=certificate',
+      linkText: 'View PRN monitor'
+    });
+  });
+
+  // Historical comparison: sharp year-on-year movement in packaging figures.
+  const flagged = compareRows.filter(function (r) { return r.flag; });
+  if (flagged.length > 0) {
+    const anyRed = flagged.some(function (r) { return r.flag.tagClass === TAG_CLASS.red; });
+    const parts = flagged.map(function (r) { return r.figure + ' ' + r.flag.label.toLowerCase(); });
+    signals.push({
+      severity: anyRed ? 'red' : 'amber',
+      title: 'Sharp year-on-year movement in packaging data',
+      detail: parts.join('; ') + ' (' + data.packagingData.compare.currentYear + ' compared with ' + data.packagingData.compare.previousYear + ').',
+      href: base + '?section=packaging',
+      linkText: 'View the comparison'
+    });
+  }
+
+  // Behaviour: packaging data changed and resubmitted after first review.
+  data.packagingData.history.forEach(function (s) {
+    if (!s.supersedes || s.status.indexOf('awaiting review') === -1) return;
+    signals.push({
+      severity: 'amber',
+      title: s.period + ' packaging data changed after first review',
+      detail: 'Resubmitted ' + (s.resubmitted || s.actioned) + ', superseding the upload of ' + s.submitted + '.',
+      href: base + '?section=packaging&review=' + s.ref,
+      linkText: 'Review the changes'
+    });
+  });
+
+  // Timeliness: packaging data submitted after its deadline.
+  data.packagingData.history.forEach(function (s) {
+    if (s.status === 'Superseded' || !s.due) return;
+    const sub = parseUkDate(s.submitted);
+    const due = parseUkDate(s.due);
+    if (sub && due && sub > due) {
+      signals.push({
+        severity: 'amber',
+        title: s.period + ' packaging data submitted late',
+        detail: 'Submitted ' + s.submitted + ' — due by ' + s.due + '.',
+        href: base + '?section=packaging',
+        linkText: 'View the history'
+      });
+    }
+  });
+
+  // Compliance history: a previous certificate outcome of "not met".
+  data.certificate.history.forEach(function (c) {
+    if (c.outcome !== 'Not met') return;
+    signals.push({
+      severity: 'amber',
+      title: 'Recycling obligations not met in ' + c.year,
+      detail: 'The ' + c.year + ' certificate of compliance recorded a not met outcome.',
+      href: base + '?section=certificate',
+      linkText: 'View certificate history'
+    });
+  });
+
+  // Caseworking: a registration decision outstanding for months.
+  data.registration.history.forEach(function (h) {
+    if (h.status !== 'Pending review' || !demoDate) return;
+    const sub = parseUkDate(h.submitted);
+    if (!sub) return;
+    const months = monthsBetween(sub, demoDate);
+    if (months >= 3) {
+      signals.push({
+        severity: 'amber',
+        title: h.year + ' registration awaiting a decision',
+        detail: 'Submitted ' + h.submitted + ' — waiting ' + months + ' months.',
+        href: base + '?section=registration&submission=' + h.year,
+        linkText: 'Review the submission'
+      });
+    }
+  });
+
+  // Red first, then amber; tag each for rendering.
+  signals.sort(function (a, b) {
+    if (a.severity === b.severity) return 0;
+    return a.severity === 'red' ? -1 : 1;
+  });
+  signals.forEach(function (s) {
+    s.tag = s.severity === 'red'
+      ? { label: 'Investigate', tagClass: TAG_CLASS.red }
+      : { label: 'Check', tagClass: TAG_CLASS.amber };
+  });
+  return signals;
 }
 
 // Map a registration / file / payment status to a GOV.UK tag colour.
@@ -246,16 +548,88 @@ function buildRegSubmission (history, year) {
   };
 }
 
+// Shape a packaging submission for its review page: what changed against the
+// superseded upload, the automated file checks, and the decision state.
+function buildPkgReview (data, ref, notes) {
+  const s = data.packagingData.history.find(function (x) { return x.ref === ref; });
+  if (!s) return null;
+  return {
+    ref: s.ref,
+    period: s.period,
+    submitted: s.submitted,
+    resubmitted: s.resubmitted,
+    due: s.due,
+    submittedBy: s.submittedBy,
+    actioned: s.actioned,
+    actionedBy: s.actionedBy,
+    status: s.status,
+    isPending: s.status.indexOf('awaiting review') !== -1,
+    supersedes: s.supersedes,
+    supersededBy: s.supersededBy,
+    changes: s.changes || [],
+    fileChecks: s.fileChecks || [],
+    notes: notes
+  };
+}
+
+// Shape the pending change of approved person for its review page.
+function buildApReview (data, id, notes) {
+  const change = data.approvedPersons.pendingChange;
+  if (!change || change.id !== id) return null;
+  const nominee = data.approvedPersons.people.find(function (p) { return p.name === change.nominee; }) || {};
+  let status = 'Awaiting verification';
+  if (change.decided === 'accept') status = 'Accepted';
+  if (change.decided === 'reject') status = 'Rejected';
+  return {
+    id: change.id,
+    submitted: change.submitted,
+    submittedBy: change.submittedBy,
+    nominee: change.nominee,
+    replaces: change.replaces,
+    role: nominee.role,
+    email: nominee.email,
+    telephone: nominee.telephone,
+    status: status,
+    isPending: !change.decided,
+    decided: change.decided,
+    decidedBy: change.decidedBy,
+    decidedOn: change.decidedOn,
+    notes: notes
+  };
+}
+
 const SECTIONS = ['overview', 'registration', 'packaging', 'approved-persons', 'certificate'];
 
 function registerOrgSingleViewPocRoutes (router) {
   router.get('/org-single-view-poc', function (req, res) {
     const version = getVersion(req);
+    const base = '/' + version + '/org-single-view-poc';
     const data = loadPoc();
     const section = SECTIONS.indexOf(req.query.section) !== -1 ? req.query.section : 'overview';
 
-    const tasks = data.tasks.map(function (t) {
-      return Object.assign({}, t, { tag: taskTag(t.type), actionLinks: buildActionLinks(t, version) });
+    // Reflect this session's decisions everywhere before building the view.
+    const decisions = getDecisions(req);
+    applyRegDecisions(data, decisions, data.signedInUser, data.demoDateLabel);
+    applyPackagingDecisions(data, decisions, data.signedInUser, data.demoDateLabel);
+    applyApDecision(data, decisions, data.signedInUser, data.demoDateLabel);
+
+    // Tasks: drop anything completed this session, derive a task for any
+    // registration still awaiting a decision, and deep-link every action to
+    // the page where it can actually be done.
+    const deepLinks = buildDeepLinks(data, base);
+    const openTasks = data.tasks.filter(function (t) { return taskStillOpen(t, data); });
+    data.registration.history.filter(function (h) { return h.status === 'Pending review'; }).forEach(function (h) {
+      openTasks.unshift({
+        id: 'task-reg-' + h.year,
+        type: 'review',
+        title: 'Review the ' + h.year + ' registration submission',
+        reason: 'Submitted ' + h.submitted + ' — awaiting a decision',
+        process: 'registration',
+        actions: ['review', 'note']
+      });
+    });
+    const tasks = openTasks.map(function (t) {
+      return Object.assign({}, t, { tag: taskTag(t.type), actionLinks: buildActionLinks(t, deepLinks, base) });
     });
 
     // Registration: matrix of files by year, the org/fee comparisons, and —
@@ -264,6 +638,22 @@ function registerOrgSingleViewPocRoutes (router) {
     const regSubmission = req.query.submission
       ? buildRegSubmission(data.registration.history, req.query.submission)
       : null;
+    if (regSubmission) {
+      regSubmission.comments = regSubmission.comments.concat(getNotes(req, 'reg-' + regSubmission.year));
+    }
+
+    // Packaging and approved-persons review pages (?review=).
+    const compareRows = buildCompareRows(data.packagingData.compare);
+    const pkgReview = (section === 'packaging' && req.query.review)
+      ? buildPkgReview(data, req.query.review, getNotes(req, 'pkg-' + req.query.review))
+      : null;
+    const apReview = (section === 'approved-persons' && req.query.review)
+      ? buildApReview(data, req.query.review, getNotes(req, 'ap-' + req.query.review))
+      : null;
+
+    // Banners for work waiting in a tab.
+    const pkgPendingRec = data.packagingData.history.find(function (s) { return s.status.indexOf('awaiting review') !== -1; });
+    const apChange = data.approvedPersons.pendingChange;
 
     res.render(version + '/org-single-view-poc/index', {
       version: version,
@@ -271,8 +661,12 @@ function registerOrgSingleViewPocRoutes (router) {
       org: data.org,
       demoDateLabel: data.demoDateLabel,
       currentComplianceYear: data.currentComplianceYear,
+      signedInUser: data.signedInUser,
       tasks: tasks,
-      activity: data.activity,
+      activity: getEvents(req).concat(data.activity),
+      signals: buildSignals(data, compareRows, base),
+      pocFlash: takeFlash(req),
+      pocErrors: takeErrors(req),
       registration: data.registration,
       regMatrix: regMatrix,
       regPending: regMatrix.years.find(function (y) { return y.isPending; }) || null,
@@ -280,13 +674,165 @@ function registerOrgSingleViewPocRoutes (router) {
       feeCompareRows: buildFeeCompare(data.registration.history),
       regSubmission: regSubmission,
       packagingHistory: data.packagingData.history,
-      compareRows: buildCompareRows(data.packagingData.compare),
+      compareRows: compareRows,
       compareMeta: { previousYear: data.packagingData.compare.previousYear, currentYear: data.packagingData.compare.currentYear },
+      pkgReview: pkgReview,
+      pkgPending: pkgPendingRec ? { period: pkgPendingRec.period, href: base + '?section=packaging&review=' + pkgPendingRec.ref } : null,
+      apReview: apReview,
+      apPending: (apChange && !apChange.decided) ? { href: base + '?section=approved-persons&review=' + apChange.id } : null,
       prn: data.prnPurchase,
       prnRows: buildPrnRows(data.prnPurchase),
       approvedPersons: data.approvedPersons,
-      certificate: data.certificate
+      certificate: data.certificate,
+      certNotes: getNotes(req, 'certificate')
     });
+  });
+
+  // -------------------------------------------------------------------------
+  // Decisions. Each handler validates, records the decision in the session,
+  // appends a timeline event, sets a one-shot success banner and redirects
+  // back to the page the decision was made on (PRG).
+  // -------------------------------------------------------------------------
+  router.post('/org-single-view-poc/registration-decision', function (req, res) {
+    const version = getVersion(req);
+    const base = '/' + version + '/org-single-view-poc';
+    const data = loadPoc();
+    const year = req.body['registration-year'];
+    const decision = req.body['registration-decision'];
+    const reason = (req.body['registration-reject-reason'] || '').trim();
+    const backTo = base + '?section=registration&submission=' + year;
+
+    if (!decision) {
+      setErrors(req, 'reg-' + year,
+        [{ text: 'Select whether to grant or reject this registration', href: '#registration-decision' }],
+        { 'registration-decision': 'Select whether to grant or reject this registration' });
+      return res.redirect(backTo);
+    }
+    if (decision === 'reject' && !reason) {
+      setErrors(req, 'reg-' + year,
+        [{ text: 'Enter the reason for rejecting this registration', href: '#registration-reject-reason' }],
+        { 'registration-reject-reason': 'Enter the reason for rejecting this registration' });
+      return res.redirect(backTo);
+    }
+
+    recordDecision(req, 'reg-' + year, { decision: decision, reason: reason });
+    addEvent(req, {
+      date: data.demoDateLabel,
+      event: decision === 'grant'
+        ? 'Registration ' + year + ' granted by ' + data.signedInUser + '.'
+        : 'Registration ' + year + ' rejected by ' + data.signedInUser + ' — reason sent to the organisation.',
+      section: 'registration',
+      linkText: 'View registration'
+    });
+    setFlash(req, { key: decision === 'grant' ? 'registration-granted' : 'registration-rejected', year: year });
+    res.redirect(backTo);
+  });
+
+  router.post('/org-single-view-poc/packaging-decision', function (req, res) {
+    const version = getVersion(req);
+    const base = '/' + version + '/org-single-view-poc';
+    const data = loadPoc();
+    const ref = req.body['packaging-ref'];
+    const decision = req.body['packaging-decision'];
+    const reason = (req.body['packaging-reject-reason'] || '').trim();
+    const resubmission = req.body['packaging-resubmission'];
+    const backTo = base + '?section=packaging&review=' + ref;
+    const record = data.packagingData.history.find(function (s) { return s.ref === ref; });
+    const period = record ? record.period : '';
+
+    if (!decision) {
+      setErrors(req, 'pkg-' + ref,
+        [{ text: 'Select whether to accept or reject this submission', href: '#packaging-decision' }],
+        { 'packaging-decision': 'Select whether to accept or reject this submission' });
+      return res.redirect(backTo);
+    }
+    if (decision === 'reject') {
+      const list = [];
+      const fields = {};
+      if (!reason) {
+        list.push({ text: 'Enter the reason for rejecting this submission', href: '#packaging-reject-reason' });
+        fields['packaging-reject-reason'] = 'Enter the reason for rejecting this submission';
+      }
+      if (!resubmission) {
+        list.push({ text: 'Select whether you require a resubmission', href: '#packaging-resubmission' });
+        fields['packaging-resubmission'] = 'Select whether you require a resubmission';
+      }
+      if (list.length > 0) {
+        setErrors(req, 'pkg-' + ref, list, fields);
+        return res.redirect(backTo);
+      }
+    }
+
+    recordDecision(req, 'pkg-' + ref, { decision: decision, reason: reason, resubmission: resubmission });
+    addEvent(req, {
+      date: data.demoDateLabel,
+      event: decision === 'accept'
+        ? 'Packaging data ' + period + ' accepted by ' + data.signedInUser + '.'
+        : 'Packaging data ' + period + ' rejected by ' + data.signedInUser + ' — reason sent to the organisation.' + (resubmission === 'yes' ? ' A resubmission is required.' : ''),
+      section: 'packaging',
+      linkText: 'View packaging data'
+    });
+    setFlash(req, { key: decision === 'accept' ? 'packaging-accepted' : 'packaging-rejected', period: period, resubmission: resubmission });
+    res.redirect(backTo);
+  });
+
+  router.post('/org-single-view-poc/ap-decision', function (req, res) {
+    const version = getVersion(req);
+    const base = '/' + version + '/org-single-view-poc';
+    const data = loadPoc();
+    const id = req.body['ap-change-id'];
+    const decision = req.body['ap-decision'];
+    const reason = (req.body['ap-reject-reason'] || '').trim();
+    const backTo = base + '?section=approved-persons&review=' + id;
+    const change = data.approvedPersons.pendingChange || {};
+
+    if (!decision) {
+      setErrors(req, 'ap-' + id,
+        [{ text: 'Select whether to accept or reject this change', href: '#ap-decision' }],
+        { 'ap-decision': 'Select whether to accept or reject this change' });
+      return res.redirect(backTo);
+    }
+    if (decision === 'reject' && !reason) {
+      setErrors(req, 'ap-' + id,
+        [{ text: 'Enter the reason for rejecting ' + change.nominee, href: '#ap-reject-reason' }],
+        { 'ap-reject-reason': 'Enter the reason for rejecting ' + change.nominee });
+      return res.redirect(backTo);
+    }
+
+    recordDecision(req, 'ap-' + id, { decision: decision, reason: reason });
+    addEvent(req, {
+      date: data.demoDateLabel,
+      event: decision === 'accept'
+        ? 'Change of approved person accepted by ' + data.signedInUser + ' — ' + change.nominee + ' replaces ' + change.replaces + '.'
+        : 'Change of approved person rejected by ' + data.signedInUser + ' — ' + change.replaces + ' remains the approved person.',
+      section: 'approved-persons',
+      linkText: 'View approved persons'
+    });
+    setFlash(req, { key: decision === 'accept' ? 'ap-accepted' : 'ap-rejected', nominee: change.nominee, replaces: change.replaces });
+    res.redirect(backTo);
+  });
+
+  // Notes: append-only, kept per context (a submission, a change, the PRN
+  // monitor) so the next caseworker sees them where they apply.
+  router.post('/org-single-view-poc/note', function (req, res) {
+    const version = getVersion(req);
+    const base = '/' + version + '/org-single-view-poc';
+    const data = loadPoc();
+    const context = req.body['note-context'];
+    const text = (req.body['note-text'] || '').trim();
+    // Only return to pages within the POC.
+    const returnQuery = String(req.body['note-return'] || '').indexOf('?') === 0 ? req.body['note-return'] : '';
+    const backTo = base + returnQuery + '#notes';
+
+    if (!text) {
+      setErrors(req, 'note-' + context,
+        [{ text: 'Enter a note', href: '#note-text' }],
+        { 'note-text': 'Enter a note' });
+      return res.redirect(backTo);
+    }
+
+    addNote(req, context, { date: data.demoDateLabel, author: data.signedInUser, text: text });
+    res.redirect(backTo);
   });
 }
 

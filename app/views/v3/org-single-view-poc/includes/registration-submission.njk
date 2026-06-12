@@ -7,6 +7,11 @@
 
 <section class="cw-panel cw-panel--first">
 
+{% set regErrors = pocErrors if (pocErrors and pocErrors.key == ('reg-' + regSubmission.year)) else null %}
+{% if regErrors %}
+  {{ govukErrorSummary({ titleText: "There is a problem", errorList: regErrors.list }) }}
+{% endif %}
+
 {% set submissionStatusHtml %}{{ govukTag({ text: regSubmission.status, classes: regSubmission.statusTag }) }}{% endset %}
 
 <h2 class="govuk-heading-l govuk-!-margin-bottom-4">{{ regSubmission.year }} registration submission</h2>
@@ -59,33 +64,42 @@
 {{ govukTaskList({ items: fileItems }) }}
 
 {# ── Comments ────────────────────────────────────────────────────────── #}
-<h3 class="govuk-heading-m govuk-!-margin-top-6">Comments</h3>
-
-{% if regSubmission.comments | length > 0 %}
-  {% set commentRows = [] %}
-  {% for c in regSubmission.comments %}
-    {% set commentRows = (commentRows.push({
-      key: { text: c.date },
-      value: { html: '<span class="govuk-!-font-weight-bold">' + c.author + '</span><br>' + c.text }
-    }), commentRows) %}
-  {% endfor %}
-  {{ govukSummaryList({ rows: commentRows }) }}
-{% else %}
-  <p class="govuk-body">No comments recorded.</p>
-{% endif %}
+{% set notesHeading = "Comments" %}
+{% set notesEmpty = "No comments recorded." %}
+{% set notesList = regSubmission.comments %}
+{% set notesContext = "reg-" + regSubmission.year %}
+{% set notesReturn = "?section=registration&submission=" + regSubmission.year %}
+{% include version ~ "/org-single-view-poc/includes/case-notes.njk" %}
 
 {# ── Decision ────────────────────────────────────────────────────────── #}
 {% if regSubmission.isPending %}
   <h3 class="govuk-heading-m govuk-!-margin-top-6">Decision</h3>
-  {{ govukRadios({
-    name: "registration-decision",
-    fieldset: { legend: { text: "Grant or reject this registration?", classes: "govuk-fieldset__legend--m" } },
-    items: [
-      { value: "grant", text: "Grant registration" },
-      { value: "reject", text: "Reject registration" }
-    ]
-  }) }}
-  {{ govukButton({ text: "Save decision" }) }}
+
+  {% set regRejectRevealHtml %}
+    {{ govukCharacterCount({
+      name: "registration-reject-reason",
+      id: "registration-reject-reason",
+      maxlength: 500,
+      rows: 4,
+      label: { text: "Why are you rejecting this registration submission?", classes: "govuk-label--s" },
+      hint: { text: "If you reject this submission, the organisation will need to re-submit their application and pay any associated fee." },
+      errorMessage: { text: regErrors.fields["registration-reject-reason"] } if (regErrors and regErrors.fields["registration-reject-reason"]) else null
+    }) }}
+  {% endset %}
+
+  <form method="post" action="/{{ version }}/org-single-view-poc/registration-decision" novalidate>
+    <input type="hidden" name="registration-year" value="{{ regSubmission.year }}">
+    {{ govukRadios({
+      name: "registration-decision",
+      fieldset: { legend: { text: "Grant or reject this registration?", classes: "govuk-fieldset__legend--m" } },
+      items: [
+        { value: "grant", text: "Grant registration" },
+        { value: "reject", text: "Reject registration", conditional: { html: regRejectRevealHtml } }
+      ],
+      errorMessage: { text: regErrors.fields["registration-decision"] } if (regErrors and regErrors.fields["registration-decision"]) else null
+    }) }}
+    {{ govukButton({ text: "Save decision" }) }}
+  </form>
 {% else %}
   {{ govukInsetText({ text: ("Registration " + (regSubmission.status | lower) + " by " + regSubmission.actionedBy + " on " + regSubmission.actioned + ".") }) }}
 {% endif %}

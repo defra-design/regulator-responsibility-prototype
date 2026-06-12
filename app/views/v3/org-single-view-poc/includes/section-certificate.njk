@@ -76,3 +76,11 @@
     rows: certRows
   }) }}
 {% endif %}
+
+{# ── Notes ───────────────────────────────────────────────────────────── #}
+{% set notesHeading = "Notes" %}
+{% set notesEmpty = "No notes yet. Add a note to record decisions, follow-ups or context for the next person reviewing this case." %}
+{% set notesList = certNotes %}
+{% set notesContext = "certificate" %}
+{% set notesReturn = "?section=certificate" %}
+{% include version ~ "/org-single-view-poc/includes/case-notes.njk" %}

@@ -1,0 +1,31 @@
+{#
+  Packaging year-on-year comparison table — shared by the Packaging data tab
+  and the packaging review page. Anything beyond ±20% is flagged.
+  Reads `compareRows` and `compareMeta`.
+#}
+{% set compareTableRows = [] %}
+{% for r in compareRows %}
+  {% set flagHtml %}
+    {% if r.flag %}{{ govukTag({ text: r.flag.label, classes: r.flag.tagClass }) }}{% else %}<span class="govuk-hint">No flag</span>{% endif %}
+  {% endset %}
+  {% set compareTableRows = (compareTableRows.push([
+    { text: r.figure },
+    { text: r.previous },
+    { text: r.current },
+    { text: r.change },
+    { html: flagHtml }
+  ]), compareTableRows) %}
+{% endfor %}
+
+{{ govukTable({
+  caption: "Year-on-year change",
+  captionClasses: "govuk-visually-hidden",
+  head: [
+    { text: "Figure" },
+    { text: compareMeta.previousYear },
+    { text: compareMeta.currentYear },
+    { text: "Change" },
+    { text: "Flag" }
+  ],
+  rows: compareTableRows
+}) }}

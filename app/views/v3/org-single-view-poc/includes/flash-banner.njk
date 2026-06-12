@@ -1,0 +1,29 @@
+{#
+  Flash banner — one-shot success banner shown after a decision is saved.
+  The route stores a data object ({ key, …params }) in the session; the
+  markup for each message lives here. Reads `pocFlash` and `org`.
+#}
+{% if pocFlash %}
+  {% set flashHtml %}
+    {% if pocFlash.key == 'registration-granted' %}
+      <p class="govuk-notification-banner__heading">{{ org.orgName }}'s {{ pocFlash.year }} registration has been granted.</p>
+      <p class="govuk-body">The organisation has been notified by email.</p>
+    {% elif pocFlash.key == 'registration-rejected' %}
+      <p class="govuk-notification-banner__heading">{{ org.orgName }}'s {{ pocFlash.year }} registration has been rejected.</p>
+      <p class="govuk-body">An email has been sent to the organisation with the reason.</p>
+    {% elif pocFlash.key == 'packaging-accepted' %}
+      <p class="govuk-notification-banner__heading">{{ org.orgName }}'s packaging data {{ pocFlash.period }} has been accepted.</p>
+      <p class="govuk-body">The organisation has been notified by email.</p>
+    {% elif pocFlash.key == 'packaging-rejected' %}
+      <p class="govuk-notification-banner__heading">{{ org.orgName }}'s packaging data {{ pocFlash.period }} has been rejected.</p>
+      <p class="govuk-body">An email has been sent to the organisation with the reason for rejection.{% if pocFlash.resubmission == 'yes' %} A resubmission is required.{% endif %}</p>
+    {% elif pocFlash.key == 'ap-accepted' %}
+      <p class="govuk-notification-banner__heading">Change of approved person accepted.</p>
+      <p class="govuk-body">{{ pocFlash.nominee }} replaces {{ pocFlash.replaces }} as the approved person. The organisation has been notified by email.</p>
+    {% elif pocFlash.key == 'ap-rejected' %}
+      <p class="govuk-notification-banner__heading">Change of approved person rejected.</p>
+      <p class="govuk-body">An email has been sent to the organisation with the reason. {{ pocFlash.replaces }} remains the approved person.</p>
+    {% endif %}
+  {% endset %}
+  {{ govukNotificationBanner({ type: "success", html: flashHtml }) }}
+{% endif %}
