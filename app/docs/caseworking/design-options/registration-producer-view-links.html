@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Linking a registration case to the producer view</title>
+  <meta name="description" content="Design options for getting from a registration submission to the single view of the producer">
+  <meta name="artifact-type" content="comparison">
+  <meta name="artifact-date" content="2026-06-12">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; }
+    .status--good { background: #cce2d8; color: #00703c; }
+    .status--warn { background: #fcd7b3; color: #b35900; }
+    .status--bad { background: #f6d7d2; color: #d4351c; }
+
+    .option-card { border: 1px solid #b1b4b6; padding: 20px 24px; margin: 0 0 30px; }
+    .option-card .mockup { border: 1px dashed #b1b4b6; background: #fff; padding: 16px 20px; margin: 12px 0; }
+    .watch-out { color: #505a5f; }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <span class="govuk-header__logotype">GOV.UK</span>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulators' Service
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All documents</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <h1 class="govuk-heading-xl">Linking a registration case to the producer view</h1>
+
+          <p class="govuk-body">When a caseworker reviews a registration submission, they sometimes need the bigger picture of the organisation — its history, its people and its other submissions. The <a class="govuk-link" href="/v3/org-single-view?orgId=123456">producer view</a> holds that picture. These options explore where the link to it should live in the <a class="govuk-link" href="/v3/manage-registration/allocation/caseworker/registrations">registration allocation journey</a>.</p>
+
+          <section>
+            <h2 class="govuk-heading-l">Option 1 — action link on the organisation details <span class="status status--good">Live</span></h2>
+            <p class="govuk-body">A "View organisation" action beside the organisation ID on the registration details page.</p>
+            <div class="option-card">
+              <div class="mockup">
+                <dl class="govuk-summary-list">
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Registration type</dt>
+                    <dd class="govuk-summary-list__value">Large producer</dd>
+                    <dd class="govuk-summary-list__actions"></dd>
+                  </div>
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Organisation ID</dt>
+                    <dd class="govuk-summary-list__value">100245</dd>
+                    <dd class="govuk-summary-list__actions">
+                      <a class="govuk-link" href="#">View organisation<span class="govuk-visually-hidden"> Waste Management Solutions Limited</span></a>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <p class="govuk-body watch-out">Watch out: the link sits below the page heading, so people scanning only the top of the page may miss it.</p>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">Option 2 — replace the Power BI pointer <span class="status status--warn">Not built</span></h2>
+            <p class="govuk-body">The organisation details already point people to Power BI for the fuller picture. Point that row at the producer view instead.</p>
+            <div class="option-card">
+              <div class="mockup">
+                <dl class="govuk-summary-list">
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Organisation record</dt>
+                    <dd class="govuk-summary-list__value">To see the organisation's history, people and submissions, <a class="govuk-link" href="#">view the organisation</a>.</dd>
+                  </div>
+                </dl>
+              </div>
+              <p class="govuk-body watch-out">Watch out: this changes existing content, and Power BI may still be the only home for older submissions.</p>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">Option 3 — link under the page heading <span class="status status--warn">Not built</span></h2>
+            <p class="govuk-body">A standalone link directly under the organisation name, before any case detail.</p>
+            <div class="option-card">
+              <div class="mockup">
+                <span class="govuk-caption-l">Manage registration submissions</span>
+                <h3 class="govuk-heading-l govuk-!-margin-bottom-2">Waste Management Solutions Limited</h3>
+                <p class="govuk-body"><a class="govuk-link" href="#">View organisation</a></p>
+              </div>
+              <p class="govuk-body watch-out">Watch out: it competes with the case status information for attention at the top of the page.</p>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">Option 4 — link from the case lists <span class="status status--bad">Not taken forward</span></h2>
+            <p class="govuk-body">A second link on each row of the registrations list, going straight to the producer view.</p>
+            <div class="option-card">
+              <div class="mockup">
+                <table class="govuk-table">
+                  <caption class="govuk-table__caption govuk-visually-hidden">Example list row</caption>
+                  <thead class="govuk-table__head">
+                    <tr class="govuk-table__row">
+                      <th scope="col" class="govuk-table__header">Organisation name</th>
+                      <th scope="col" class="govuk-table__header">Organisation</th>
+                    </tr>
+                  </thead>
+                  <tbody class="govuk-table__body">
+                    <tr class="govuk-table__row">
+                      <td class="govuk-table__cell"><a class="govuk-link" href="#">Waste Management Solutions Limited</a></td>
+                      <td class="govuk-table__cell"><a class="govuk-link" href="#">View organisation</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="govuk-body watch-out">Watch out: two links in one row are easy to mix up, and the list tables are already dense.</p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
