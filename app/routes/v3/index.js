@@ -63,6 +63,7 @@ router.use(function (req, res, next) {
 
 // Import route modules
 const { registerManageRegistrationRoutes } = require('./manage-registration');
+const { registerManageRegistrationAllocationRoutes } = require('./manage-registration-allocation');
 const { registerManageAccountRoutes } = require('./manage-account');
 const { registerApprovedPersonApplicationsRoutes } = require('./approved-person-applications');
 const { registerPackagingDataRoutes } = require('./packaging-data');
@@ -95,6 +96,7 @@ registerScenariosRoutes(router);
 
 // Register all route modules
 registerManageRegistrationRoutes(router);
+registerManageRegistrationAllocationRoutes(router);
 registerManageAccountRoutes(router);
 registerApprovedPersonApplicationsRoutes(router);
 registerPackagingDataRoutes(router);
