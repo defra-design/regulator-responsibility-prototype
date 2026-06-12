@@ -886,7 +886,7 @@ function registerManageRegistrationAllocationRoutes (router) {
       if (!sub) return res.redirect(journeyBase + '/registrations')
       var reason = (req.body['refuse-reason'] || '').trim()
       if (!reason) {
-        var errText = 'Enter why you are refusing this registration submission'
+        var errText = 'Enter why you are refusing this registration'
         return res.render(VIEW + '/refuse-registration', {
           submission: sub,
           ref: sub.refNumber,
