@@ -124,6 +124,128 @@ function buildActionLinks (task, version) {
   });
 }
 
+// Map a registration / file / payment status to a GOV.UK tag colour.
+const REG_STATUS_TAG = {
+  'Pending review': 'govuk-tag--blue',
+  'Granted': 'govuk-tag--green',
+  'Rejected': 'govuk-tag--red',
+  'Submitted': 'govuk-tag--blue',
+  'Accepted': 'govuk-tag--green',
+  'Paid': 'govuk-tag--green'
+};
+
+function regTag (status) {
+  return REG_STATUS_TAG[status] || 'govuk-tag--grey';
+}
+
+function feeToNumber (fee) {
+  return Number(String(fee).replace(/[^0-9.]/g, ''));
+}
+
+// The three files that make up a registration submission. Packaging data is a
+// separate process surfaced here for convenience; its year-on-year comparison
+// lives in the Packaging data tab, not here.
+const REG_FILE_TYPES = [
+  { key: 'org', label: 'Organisation details' },
+  { key: 'packaging', label: 'Packaging data' },
+  { key: 'payment', label: 'Registration fee' }
+];
+
+// Build the files-by-year matrix: a column per year (with overall status), a
+// row per file type. History is newest-first.
+function buildRegMatrix (history, version) {
+  const base = '/' + version + '/org-single-view-poc';
+  const years = history.map(function (h) {
+    return {
+      year: h.year,
+      status: h.status,
+      statusTag: regTag(h.status),
+      isPending: h.status === 'Pending review',
+      href: base + '?section=registration&submission=' + h.year
+    };
+  });
+
+  const rows = REG_FILE_TYPES.map(function (ft) {
+    return {
+      label: ft.label,
+      key: ft.key,
+      cells: history.map(function (h) {
+        if (ft.key === 'payment') {
+          return { fee: h.fee, status: h.payment.status, statusTag: regTag(h.payment.status) };
+        }
+        const st = h.files[ft.key];
+        return { status: st, statusTag: regTag(st) };
+      })
+    };
+  });
+
+  return { years: years, rows: rows };
+}
+
+// Compare the organisation-details file across years, flagging any field that
+// changed from the preceding (older) year. History is newest-first.
+function buildOrgCompare (history) {
+  const fields = [
+    { key: 'registeredAddress', label: 'Registered address' },
+    { key: 'approvedPerson', label: 'Approved person' },
+    { key: 'companyNumber', label: 'Companies House' },
+    { key: 'businessType', label: 'Business type' }
+  ];
+  return fields.map(function (f) {
+    return {
+      field: f.label,
+      values: history.map(function (h, i) {
+        const older = history[i + 1];
+        const changed = older ? (h.orgFile[f.key] !== older.orgFile[f.key]) : false;
+        return { year: h.year, value: h.orgFile[f.key], changed: changed };
+      })
+    };
+  });
+}
+
+// Compare the registration fee across years, with the change on the preceding
+// (older) year. History is newest-first.
+function buildFeeCompare (history) {
+  return history.map(function (h, i) {
+    const older = history[i + 1];
+    let change = '—';
+    if (older) {
+      const a = feeToNumber(older.fee);
+      const b = feeToNumber(h.fee);
+      if (a) {
+        const pct = ((b - a) / a) * 100;
+        change = (pct > 0 ? '+' : '−') + Math.abs(pct).toFixed(1) + '%';
+      }
+    }
+    return { year: h.year, fee: h.fee, change: change };
+  });
+}
+
+// Shape a single year's submission for the detail page (summary cards, the
+// three files as a task list, and any comments).
+function buildRegSubmission (history, year) {
+  const h = history.find(function (x) { return x.year === year; });
+  if (!h) return null;
+  return {
+    year: h.year,
+    submitted: h.submitted,
+    submittedBy: h.submittedBy,
+    actioned: h.actioned,
+    actionedBy: h.actionedBy,
+    status: h.status,
+    statusTag: regTag(h.status),
+    isPending: h.status === 'Pending review',
+    fee: h.fee,
+    payment: h.payment,
+    comments: h.comments || [],
+    files: [
+      { label: 'Organisation details', status: h.files.org, statusTag: regTag(h.files.org) },
+      { label: 'Packaging data', status: h.files.packaging, statusTag: regTag(h.files.packaging) },
+      { label: 'Registration fee', status: h.files.payment, statusTag: regTag(h.files.payment) }
+    ]
+  };
+}
+
 const SECTIONS = ['overview', 'registration', 'packaging', 'approved-persons', 'certificate'];
 
 function registerOrgSingleViewPocRoutes (router) {
@@ -136,6 +258,13 @@ function registerOrgSingleViewPocRoutes (router) {
       return Object.assign({}, t, { tag: taskTag(t.type), actionLinks: buildActionLinks(t, version) });
     });
 
+    // Registration: matrix of files by year, the org/fee comparisons, and —
+    // when a year is selected via ?submission= — that submission's detail.
+    const regMatrix = buildRegMatrix(data.registration.history, version);
+    const regSubmission = req.query.submission
+      ? buildRegSubmission(data.registration.history, req.query.submission)
+      : null;
+
     res.render(version + '/org-single-view-poc/index', {
       version: version,
       activeSection: section,
@@ -145,6 +274,11 @@ function registerOrgSingleViewPocRoutes (router) {
       tasks: tasks,
       activity: data.activity,
       registration: data.registration,
+      regMatrix: regMatrix,
+      regPending: regMatrix.years.find(function (y) { return y.isPending; }) || null,
+      orgCompareRows: buildOrgCompare(data.registration.history),
+      feeCompareRows: buildFeeCompare(data.registration.history),
+      regSubmission: regSubmission,
       packagingHistory: data.packagingData.history,
       compareRows: buildCompareRows(data.packagingData.compare),
       compareMeta: { previousYear: data.packagingData.compare.previousYear, currentYear: data.packagingData.compare.currentYear },
