@@ -89,9 +89,21 @@
     <span class="govuk-caption-xl">Manage registration submissions</span>
     <h1 class="govuk-heading-xl">{{ submission.orgName }}</h1>
 
-    {# Organisation details #}
+    {# Organisation details — first row links to the producer view. Points at
+       the POC single view, which renders one fixed mock organisation (it
+       takes no orgId), so every case links to the same POC page for now.
+       See design options:
+       /docs/caseworking/design-options/registration-producer-view-links #}
     {{ govukSummaryList({
         rows: [
+            {
+                key: {
+                    text: "Organisation record"
+                },
+                value: {
+                    html: 'To see the organisation\'s history, people and submissions, <a href="/' + version + '/org-single-view-poc" class="govuk-link govuk-link--no-visited-state">view the organisation</a>.'
+                }
+            },
             {
                 key: {
                     text: "Registration type"
@@ -106,15 +118,6 @@
                 },
                 value: {
                     text: submission.orgId or "Not provided"
-                },
-                actions: {
-                    items: [
-                        {
-                            href: "/" + version + "/org-single-view?orgId=" + submission.orgId,
-                            text: "View organisation",
-                            visuallyHiddenText: submission.orgName
-                        }
-                    ]
                 }
             },
             {
