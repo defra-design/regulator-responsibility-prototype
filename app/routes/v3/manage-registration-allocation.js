@@ -14,11 +14,15 @@
 // Exports: registerManageRegistrationAllocationRoutes
 // ============================================
 
-var { loadSubmissions } = require('../../data/data-loader')
 var teamConfig = require('../../data/team-config.json')
 var version = 'v3'
 
-var allSubmissions = loadSubmissions(version)
+// Use the RAW submissions data, not data-loader's loadSubmissions():
+// the loader flattens each compliance scheme into two per-producer-size
+// rows that share one refNumber. Allocation is one case per registration
+// submission, keyed by refNumber, so the raw one-row-per-scheme records
+// are the right shape here.
+var allSubmissions = require('../../data/submissions.json')
 
 var SESSION_KEYS = {
   ALLOCATIONS: 'mr3-allocations',
