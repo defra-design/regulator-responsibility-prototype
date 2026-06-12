@@ -1,14 +1,53 @@
 {#
   Overview — Level 1. Priority tasks now sit as CTAs in the context header
-  (see caseworking-patterns/context-strip.njk). The Overview body carries the
-  reference detail:
-    1. Organisation details — contact details for this producer.
-    2. Activity — static, information-only timeline, with links to each
+  (see caseworking-patterns/context-strip.njk). The Overview body carries:
+    1. Risk and compliance — signals derived from the producer's data, each
+       linking to its evidence.
+    2. Organisation details — contact details for this producer.
+    3. Activity — static, information-only timeline, with links to each
        artefact for audit and reference.
 #}
 
-{# ── Panel 1: Organisation details ───────────────────────────────────── #}
+{# ── Panel 1: Risk and compliance ────────────────────────────────────── #}
 <section class="cw-panel cw-panel--first">
+<h2 class="govuk-heading-l govuk-!-margin-bottom-1">Risk and compliance</h2>
+<p class="govuk-hint govuk-!-margin-bottom-4">Signals flagged automatically from this producer's data. Each links to the evidence behind it.</p>
+
+{% if signals | length > 0 %}
+  {% set signalRows = [] %}
+  {% for s in signals %}
+    {% set levelHtml %}{{ govukTag({ text: s.tag.label, classes: s.tag.tagClass }) }}{% endset %}
+    {% set signalHtml %}
+      <span class="govuk-!-font-weight-bold">{{ s.title }}</span><br>
+      <span class="govuk-hint govuk-!-margin-bottom-0">{{ s.detail }}</span>
+    {% endset %}
+    {% set evidenceHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ s.href }}">{{ s.linkText }}</a>{% endset %}
+    {% set signalRows = (signalRows.push([
+      { html: levelHtml },
+      { html: signalHtml },
+      { html: evidenceHtml }
+    ]), signalRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    caption: "Risk and compliance signals",
+    captionClasses: "govuk-visually-hidden",
+    head: [
+      { text: "Level" },
+      { text: "Signal" },
+      { text: "Evidence" }
+    ],
+    rows: signalRows
+  }) }}
+{% else %}
+  <p class="govuk-body govuk-hint">No signals flagged.</p>
+{% endif %}
+</section>
+
+<hr class="govuk-section-break govuk-section-break--l">
+
+{# ── Panel 2: Organisation details ───────────────────────────────────── #}
+<section class="cw-panel">
 <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Organisation details</h2>
 
 {% set companiesHouseHtml %}<a class="govuk-link govuk-link--no-visited-state" href="https://find-and-update.company-information.service.gov.uk/company/{{ org.companyNumber }}">{{ org.companyNumber }}</a>{% endset %}
@@ -31,7 +70,7 @@
 
 <hr class="govuk-section-break govuk-section-break--l">
 
-{# ── Panel 2: Activity ───────────────────────────────────────────────── #}
+{# ── Panel 3: Activity ───────────────────────────────────────────────── #}
 <section>
 <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Activity</h2>
 
