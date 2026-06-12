@@ -36,7 +36,7 @@ so registration allocation is an EA team-lead/caseworker concern.
 |---|---|
 | Certificate / statement, keyed by `orgId` | Registration submission, keyed by `refNumber` |
 | Tabs: Assigned to me / Not submitted / Pending / Accepted | Tabs: Assigned to me / Queried / Pending / Granted / Refused |
-| Pending = submitted + awaiting review | Pending tab = `registrationStatus` Pending or Updated (both await regulator review — the tab has a Status column so the two read distinctly) |
+| Pending = submitted + awaiting review | Pending tab = `registrationStatus` Pending or Updated (both await regulator review) |
 | Not submitted = chase bucket, bulk-assignable | Queried = waiting on the producer, bulk-assignable (assign a caseworker to chase/monitor) |
 | Accepted — individual assignment only | Granted — individual assignment only |
 | Cancelled = history, outside the tabs | Cancelled = history, outside the tabs (still shows on "Assigned to me" if assigned) |
