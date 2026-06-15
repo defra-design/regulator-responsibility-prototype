@@ -156,4 +156,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-15 — v4.0 Unified casework workflow milestone started via /gsd-new-milestone.*
+*Last updated: 2026-06-15 — Phase 30 complete: risk-flagging pipeline at scheme scale (casework-poc.json dataset + copied signal engine across all four processes + auto-vs-flagged case split, model-only). FLAG-01–04 validated; team-lead dashboard surfacing follows in Phase 31.*
