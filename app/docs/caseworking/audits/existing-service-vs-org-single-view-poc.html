@@ -146,14 +146,14 @@
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Remove and add existing approved people</td>
                   <td class="govuk-table__cell"><span class="status status--good">Covered</span></td>
-                  <td class="govuk-table__cell"><span class="status status--bad">Missing</span></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span></td>
                 </tr>
               </tbody>
             </table>
 
             <div class="callout callout--decision">
               <span class="label">Headline finding</span>
-              <p>The POC is strong on <strong>seeing</strong> — every task's data is visible from the single view, often with richer context than the existing service (year-on-year comparisons, supersession history, PRN monitoring). It is now also strong on <strong>doing</strong> — the registration, packaging and approved person decisions can be completed in context, each with reason capture on reject. Two gaps remain: regulators cannot remove or replace an approved person from this view, and some actions still have no destination.</p>
+              <p>The POC is strong on <strong>seeing</strong> — every task's data is visible from the single view, often with richer context than the existing service (year-on-year comparisons, supersession history, PRN monitoring). It is now also strong on <strong>doing</strong> — the registration, packaging and approved person decisions can be completed in context, and a caseworker can remove or replace an approved person with the consequence warnings shown first. The remaining gap is small: the submitted files cannot yet be opened or downloaded.</p>
             </div>
           </section>
 
@@ -261,11 +261,12 @@
             <h3 class="govuk-heading-m">POC</h3>
             <ul class="govuk-list govuk-list--bullet">
               <li>Approved persons tab shows everyone on the account and a change history — the search step is no longer needed because you are already on the producer</li>
+              <li>Each person on the account has a "Remove" action; a "Nominate approved person" button starts the nomination flow</li>
             </ul>
 
-            <div class="callout callout--bad">
-              <span class="label">Gap</span>
-              <p>The tab is display-only: no remove action, no nomination flow, no warnings about the consequences of removal. This whole journey is missing from the POC.</p>
+            <div class="callout callout--good">
+              <span class="label">Now built</span>
+              <p>Removing a person opens a confirm step carrying the consequence warnings. Nominating runs a short flow — an existing account member or someone new, then check your answers — and the new nominee appears as awaiting verification, ready for the existing review. Built as a separate guided flow (Option A in the <a class="govuk-link" href="/docs/caseworking/design-options/org-single-view-design-options">design options</a>).</p>
             </div>
           </section>
 
@@ -324,13 +325,14 @@
             <ol class="govuk-list govuk-list--number">
               <li><strong>Wire up the 3 missing decisions</strong> — the registration, packaging and approved person decisions all work, each with reason capture on reject. The packaging reject also asks "do you require a resubmission?".</li>
               <li><strong>Decide where decisions happen</strong> — decisions sit on the review and detail pages: the caseworker sees the evidence first, then decides at the bottom of the same page.</li>
-              <li><strong>Resolve the placeholder actions</strong> — the registration file links now open a placeholder page. Each priority task shows one working CTA, so the old "contact producer / record outreach / flag for support" dead links are no longer in the design; they are wired to a placeholder if reintroduced. The packaging file still has no download.</li>
+              <li><strong>Resolve the placeholder actions</strong> — the registration file links now open a placeholder page. Each priority task shows one working CTA, so the old "contact producer / record outreach / flag for support" dead links are no longer in the design; they are wired to a placeholder if reintroduced.</li>
+              <li><strong>Add the remove and replace approved person journey</strong> — built as a separate guided flow: remove with the consequence warnings, and nominate with check answers, surfacing the nominee for verification.</li>
+              <li><strong>Carry over the safety warnings</strong> — all in place, including "cannot submit packaging data without an approved person" on the removal confirm step.</li>
             </ol>
 
             <h3 class="govuk-heading-m">Still open</h3>
-            <ol class="govuk-list govuk-list--number" start="4">
-              <li><strong>Add the remove and replace approved person journey</strong> — the POC reviews an incoming change, but a caseworker cannot remove a person or nominate a new approved person. Decide whether this sits on the tab or as a separate guided flow, then build it. This is the larger remaining piece.</li>
-              <li><strong>Add the missing safety warning</strong> — "cannot submit packaging data without an approved person". The other warnings are in place; this one belongs with the removal journey above.</li>
+            <ol class="govuk-list govuk-list--number" start="6">
+              <li><strong>Let caseworkers open the submitted files</strong> — the registration and packaging files open a placeholder rather than the document. A query action on registration is also still missing.</li>
             </ol>
 
             <div class="callout callout--good">
