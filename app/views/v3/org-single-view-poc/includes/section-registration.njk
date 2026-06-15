@@ -8,7 +8,9 @@
   and the fee. Packaging data comparison lives in the Packaging data tab.
 #}
 
-{% if regSubmission %}
+{% if regQuery %}
+  {% include version ~ "/org-single-view-poc/includes/query-registration.njk" %}
+{% elif regSubmission %}
   {% include version ~ "/org-single-view-poc/includes/registration-submission.njk" %}
 {% else %}
 

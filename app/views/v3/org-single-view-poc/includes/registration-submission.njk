@@ -104,4 +104,11 @@
   {{ govukInsetText({ text: ("Registration " + (regSubmission.status | lower) + " by " + regSubmission.actionedBy + " on " + regSubmission.actioned + ".") }) }}
 {% endif %}
 
+{# ── Query ───────────────────────────────────────────────────────────── #}
+{{ govukButton({
+  text: "Query this submission",
+  href: "?section=registration&submission=" + regSubmission.year + "&query=1",
+  classes: "govuk-button--secondary"
+}) }}
+
 </section>

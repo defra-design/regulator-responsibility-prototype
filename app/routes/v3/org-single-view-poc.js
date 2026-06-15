@@ -837,6 +837,12 @@ function registerOrgSingleViewPocRoutes (router) {
       regSubmission.comments = regSubmission.comments.concat(getNotes(req, 'reg-' + regSubmission.year));
     }
 
+    // Query a registration submission (?query=1) — a secondary action that asks
+    // the organisation something without granting or rejecting.
+    const regQuery = (section === 'registration' && req.query.query && regSubmission)
+      ? { year: regSubmission.year, back: base + '?section=registration&submission=' + regSubmission.year }
+      : null;
+
     // Packaging and approved-persons review pages (?review=).
     const compareRows = buildCompareRows(data.packagingData.compare);
     const pkgReview = (section === 'packaging' && req.query.review)
@@ -884,6 +890,7 @@ function registerOrgSingleViewPocRoutes (router) {
       orgCompareRows: buildOrgCompare(data.registration.history),
       feeCompareRows: buildFeeCompare(data.registration.history),
       regSubmission: regSubmission,
+      regQuery: regQuery,
       packagingHistory: data.packagingData.history,
       compareRows: compareRows,
       compareMeta: { previousYear: data.packagingData.compare.previousYear, currentYear: data.packagingData.compare.currentYear },
@@ -1108,6 +1115,34 @@ function registerOrgSingleViewPocRoutes (router) {
     });
     setFlash(req, { key: 'person-nominated', name: draft.name });
     res.redirect(base + '?section=approved-persons');
+  });
+
+  // Query a registration submission: record the question, notify by email
+  // (prototype), and add it to the submission's comments and the timeline.
+  router.post('/org-single-view-poc/registration-query', function (req, res) {
+    const version = getVersion(req);
+    const base = '/' + version + '/org-single-view-poc';
+    const data = loadPoc();
+    const year = req.body['registration-year'];
+    const text = (req.body['registration-query'] || '').trim();
+    const backTo = base + '?section=registration&submission=' + year;
+
+    if (!text) {
+      setErrors(req, 'reg-query-' + year,
+        [{ text: 'Enter your question', href: '#registration-query' }],
+        { 'registration-query': 'Enter your question' });
+      return res.redirect(base + '?section=registration&submission=' + year + '&query=1');
+    }
+
+    addNote(req, 'reg-' + year, { date: data.demoDateLabel, author: data.signedInUser, text: 'Query sent to the organisation: ' + text });
+    addEvent(req, {
+      date: data.demoDateLabel,
+      event: 'Query sent to the organisation about the ' + year + ' registration by ' + data.signedInUser + '.',
+      section: 'registration',
+      linkText: 'View registration'
+    });
+    setFlash(req, { key: 'registration-queried', year: year });
+    res.redirect(backTo);
   });
 
   // Notes: append-only, kept per context (a submission, a change, the PRN
