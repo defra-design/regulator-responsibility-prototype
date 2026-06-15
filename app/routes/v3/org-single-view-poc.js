@@ -265,9 +265,9 @@ function buildActionLinks (task, deepLinks, base) {
     switch (a) {
       case 'review': return { label: 'Review', href: reviewHref };
       case 'note': return { label: 'Add note', href: reviewHref + '#notes' };
-      case 'contact': return { label: 'Contact producer', href: '#' };
-      case 'outreach': return { label: 'Record outreach', href: '#' };
-      case 'support': return { label: 'Flag for support', href: '#' };
+      case 'contact': return { label: 'Contact producer', href: base + '?action=contact-producer' };
+      case 'outreach': return { label: 'Record outreach', href: base + '?action=record-outreach' };
+      case 'support': return { label: 'Flag for support', href: base + '?action=flag-for-support' };
       default: return { label: a, href: '#' };
     }
   });
@@ -600,12 +600,36 @@ function buildApReview (data, id, notes) {
 
 const SECTIONS = ['overview', 'registration', 'packaging', 'approved-persons', 'certificate'];
 
+// Lightweight placeholder destinations for actions not yet built as journeys.
+// Reached via ?action=; the page copy is bracketed pending content design.
+const ACTION_LABELS = {
+  'contact-producer': 'Contact producer',
+  'record-outreach': 'Record outreach',
+  'flag-for-support': 'Flag for support',
+  'open-file': 'Open file'
+};
+
+// Where a placeholder's back link returns to. File links carry a ?from= so they
+// return to the submission they were opened from; task actions return to the
+// overview.
+function placeholderBack (from, base) {
+  const m = /^registration-(\d{4})$/.exec(from || '');
+  if (m) return base + '?section=registration&submission=' + m[1];
+  return base + '?section=overview';
+}
+
 function registerOrgSingleViewPocRoutes (router) {
   router.get('/org-single-view-poc', function (req, res) {
     const version = getVersion(req);
     const base = '/' + version + '/org-single-view-poc';
     const data = loadPoc();
     const section = SECTIONS.indexOf(req.query.section) !== -1 ? req.query.section : 'overview';
+
+    // Placeholder pages for actions not yet built (?action=). When set, the
+    // template renders the placeholder instead of a section.
+    const actionPlaceholder = ACTION_LABELS[req.query.action]
+      ? { title: ACTION_LABELS[req.query.action], back: placeholderBack(req.query.from, base) }
+      : null;
 
     // Reflect this session's decisions everywhere before building the view.
     const decisions = getDecisions(req);
@@ -658,6 +682,7 @@ function registerOrgSingleViewPocRoutes (router) {
     res.render(version + '/org-single-view-poc/index', {
       version: version,
       activeSection: section,
+      actionPlaceholder: actionPlaceholder,
       org: data.org,
       demoDateLabel: data.demoDateLabel,
       currentComplianceYear: data.currentComplianceYear,

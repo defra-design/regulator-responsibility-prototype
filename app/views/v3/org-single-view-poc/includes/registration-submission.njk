@@ -56,7 +56,7 @@
 {% for f in regSubmission.files %}
   {% set fileItems = (fileItems.push({
     title: { text: f.label },
-    href: "#",
+    href: "?action=open-file&from=registration-" + regSubmission.year,
     status: { tag: { text: f.status, classes: f.statusTag } }
   }), fileItems) %}
 {% endfor %}
