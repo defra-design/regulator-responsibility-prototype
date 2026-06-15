@@ -93,13 +93,49 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| _to be filled by roadmap_ | — | Pending |
+| FLAG-01 | Phase 30 | Pending |
+| FLAG-02 | Phase 30 | Pending |
+| FLAG-03 | Phase 30 | Pending |
+| FLAG-04 | Phase 30 | Pending |
+| AUTO-01 | Phase 34 | Pending |
+| AUTO-02 | Phase 34 | Pending |
+| AUTO-03 | Phase 34 | Pending |
+| AUTO-04 | Phase 34 | Pending |
+| AUTO-05 | Phase 34 | Pending |
+| DASH-01 | Phase 31 | Pending |
+| DASH-02 | Phase 31 | Pending |
+| DASH-03 | Phase 31 | Pending |
+| DASH-04 | Phase 31 | Pending |
+| DASH-05 | Phase 31 | Pending |
+| DASH-06 | Phase 31 | Pending |
+| ALLOC-01 | Phase 32 | Pending |
+| ALLOC-02 | Phase 32 | Pending |
+| ALLOC-03 | Phase 32 | Pending |
+| ALLOC-04 | Phase 32 | Pending |
+| QUEUE-01 | Phase 33 | Pending |
+| QUEUE-02 | Phase 33 | Pending |
+| QUEUE-03 | Phase 33 | Pending |
+| QUEUE-04 | Phase 33 | Pending |
+| QUEUE-05 | Phase 33 | Pending |
+| QUEUE-06 | Phase 33 | Pending |
+| E2E-01 | Phase 35 | Pending |
+| E2E-02 | Phase 35 | Pending |
+| E2E-03 | Phase 29 | Pending |
 
 **Coverage:**
 - v4.0 requirements: 28 total
-- Mapped to phases: 0 ⚠️ (roadmap pending)
-- Unmapped: 28 ⚠️
+- Mapped to phases: 28 ✓
+- Unmapped: 0 ✓
+
+**By phase:**
+- Phase 29 (Scaffold and isolation): E2E-03 — 1
+- Phase 30 (Risk-flagging pipeline at scheme scale): FLAG-01, FLAG-02, FLAG-03, FLAG-04 — 4
+- Phase 31 (Team-lead dashboard): DASH-01 to DASH-06 — 6
+- Phase 32 (Allocation): ALLOC-01 to ALLOC-04 — 4
+- Phase 33 (Cross-process caseworker work queue): QUEUE-01 to QUEUE-06 — 6
+- Phase 34 (Auto-approval and exception review): AUTO-01 to AUTO-05 — 5
+- Phase 35 (End-to-end wiring and isolation verification): E2E-01, E2E-02 — 2
 
 ---
 *Requirements defined: 2026-06-15*
-*Last updated: 2026-06-15 after initial definition*
+*Last updated: 2026-06-15 — roadmap created, all 28 requirements mapped to Phases 29-35*

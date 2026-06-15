@@ -2,11 +2,11 @@
 gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Unified casework workflow
-status: planning
-last_updated: "2026-06-15T12:38:46.416Z"
+status: roadmap-complete
+last_updated: "2026-06-15T14:30:00.000Z"
 last_activity: 2026-06-15
 progress:
-  total_phases: 0
+  total_phases: 7
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -17,17 +17,19 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-03-19)
+See: .planning/PROJECT.md (updated 2026-06-15)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** v4.0 Unified casework workflow — defining requirements
+**Current focus:** v4.0 Unified casework workflow — Phase 29 (Scaffold and isolation), ready to plan
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-06-15 — Milestone v4.0 started
+Phase: 29 of 35 (Scaffold and isolation) — first of 7 v4.0 phases
+Plan: — (not yet planned)
+Status: Ready to plan
+Last activity: 2026-06-15 — Roadmap created, all 28 requirements mapped to Phases 29-35
+
+Progress: [░░░░░░░░░░] 0%
 
 ## Performance Metrics
 
@@ -82,13 +84,18 @@ Last activity: 2026-06-15 — Milestone v4.0 started
 | 21 | 01 | 4min | 2 | 8 |
 | 21 | 02 | 3min | 2 | 5 |
 | 21 | 03 | 2min | 1 | 1 |
-| Phase 23 P02 | 3min | 2 tasks | 2 files |
-| Phase 24 P01 | 4min | 2 tasks | 3 files |
-| Phase 24 P02 | 1min | 1 tasks | 1 files |
-| Phase 26 P02 | 2min | 2 tasks | 3 files |
-| Phase 27 P01 | 2min | 2 tasks | 6 files |
-| Phase 27 P02 | 1min | 1 tasks | 4 files |
-| Phase 28 P03 | 15min | 2 tasks | 3 files |
+
+**v3.0 Execution:**
+
+| Phase | Plan | Duration | Tasks | Files |
+|-------|------|----------|-------|-------|
+| 23 | 02 | 3min | 2 | 2 |
+| 24 | 01 | 4min | 2 | 3 |
+| 24 | 02 | 1min | 1 | 1 |
+| 26 | 02 | 2min | 2 | 3 |
+| 27 | 01 | 2min | 2 | 6 |
+| 27 | 02 | 1min | 1 | 4 |
+| 28 | 03 | 15min | 2 | 3 |
 
 ## Accumulated Context
 
@@ -97,13 +104,11 @@ Last activity: 2026-06-15 — Milestone v4.0 started
 See PROJECT.md Key Decisions table for full log.
 v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 
-- [Phase 23]: Removed h2 from materials include so parent template controls all section headings consistently
-- [Phase 24]: Cancel sets reviewStatus to Pending (not Cancelled) to simulate resubmission per D-09
-- [Phase 24]: Used Nunjucks push pattern for dynamic summary list rows to support conditional resubmission and audit trail rows
-- [Phase 26]: Extracted getCertificatesRenderData helper to share data logic across 3 route handlers
 - [Phase 27]: Duplicated enrichCertificates into m2-notifications.js for self-containment
-- [Phase 27]: Contacted tag uses govuk-tag--blue and placed after resubmission tag for co-display
 - [Phase 28]: Reused MVP accept/cancel action routes for prototype simplicity
+- [v4.0 roadmap]: 7 isolated phases (29-35), dependency-ordered: scaffold → pipeline → dashboard → allocation → queue → auto-approval → wiring
+- [v4.0 roadmap]: Built as a fourth isolated module (`routes/v3/casework.js`, `views/v3/casework/`, `data/casework-poc.json`, `cw-*` session keys); deep-links out, never imports from CoC main/allocation
+- [v4.0 roadmap]: Differentiators IN scope — spot-check sampling (AUTO-03), workload-balance signal (DASH-06), bulk-assign a tranche (ALLOC-04); dashboard built in BOTH variants (DASH-05); "Start next" pull button DEFERRED
 
 ### Roadmap Evolution
 
@@ -111,9 +116,14 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - v1.1: 3 phases (7-9) — shipped 2026-03-01
 - v1.2: 4 phases (11-14) — shipped 2026-03-16
 - v2.0: 7 phases (15-21) — shipped 2026-03-19
+- v3.0: 6 phases (22-24, 26-28) — shipped 2026-05-19 (Phase 25 dropped)
+- v4.0: 7 phases (29-35) — roadmap created 2026-06-15, all 28 requirements mapped
 
-- Phase 27 added: Bulk email notifications for producers
-- Phase 28 added: Case allocation and resource planning
+### Open Design Questions (flagged for planning)
+
+- Phase 31 (dashboard): both visual variants built (DASH-05 decided) — confirm primary for research
+- Phase 34 (auto-approval): spot-check model — system-surfaced sample vs team-lead-triggered vs log-only; confirm appetite before detailing
+- Phase 30 (pipeline): confirm cross-process case-record field availability across submissions.json, certificates.json, org-single-view-poc.json before building views
 
 ### Blockers/Concerns
 
@@ -131,10 +141,10 @@ None
 
 ## Session Continuity
 
-Last session: 2026-04-09T09:58:00Z
-Stopped at: Completed quick task 260409-f0a
+Last session: 2026-06-15T14:30:00Z
+Stopped at: Roadmap created for v4.0 — Phases 29-35 defined, all 28 requirements mapped
 Resume file: None
 
 ## Operator Next Steps
 
-- Start the next milestone with /gsd-new-milestone
+- Review the roadmap, then plan Phase 29 with /gsd:plan-phase 29
