@@ -1,0 +1,36 @@
+{#
+  Submitted file detail — reached via ?file=KEY. Shows the file's metadata and
+  the data it holds. Download is a placeholder: there are no real files in the
+  prototype.
+#}
+<a href="{{ fileDetail.back }}" class="govuk-back-link">Back</a>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if fileDetail.subtitle %}<span class="govuk-caption-l">{{ fileDetail.subtitle }}</span>{% endif %}
+    <h1 class="govuk-heading-l">{{ fileDetail.title }}</h1>
+
+    {{ govukSummaryList({
+      card: { title: { text: "File details", headingLevel: 2 } },
+      rows: fileDetail.meta
+    }) }}
+
+    {% if fileDetail.contentRows %}
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">{{ fileDetail.contentHeading }}</h2>
+      {{ govukSummaryList({ rows: fileDetail.contentRows }) }}
+    {% elif fileDetail.contentNote %}
+      <p class="govuk-body govuk-!-margin-top-4">{{ fileDetail.contentNote }}</p>
+      {% if fileDetail.contentLink %}
+        <p class="govuk-body"><a class="govuk-link" href="{{ fileDetail.contentLink.href }}">{{ fileDetail.contentLink.text }}</a></p>
+      {% endif %}
+    {% endif %}
+
+    {{ govukButton({
+      text: "Download file",
+      href: fileDetail.download,
+      classes: "govuk-button--secondary govuk-!-margin-top-4"
+    }) }}
+
+  </div>
+</div>

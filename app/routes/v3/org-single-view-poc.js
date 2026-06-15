@@ -591,9 +591,9 @@ function buildRegSubmission (history, year) {
     payment: h.payment,
     comments: h.comments || [],
     files: [
-      { label: 'Organisation details', status: h.files.org, statusTag: regTag(h.files.org) },
-      { label: 'Packaging data', status: h.files.packaging, statusTag: regTag(h.files.packaging) },
-      { label: 'Registration fee', status: h.files.payment, statusTag: regTag(h.files.payment) }
+      { label: 'Organisation details', type: 'org', status: h.files.org, statusTag: regTag(h.files.org) },
+      { label: 'Packaging data', type: 'packaging', status: h.files.packaging, statusTag: regTag(h.files.packaging) },
+      { label: 'Registration fee', type: 'payment', status: h.files.payment, statusTag: regTag(h.files.payment) }
     ]
   };
 }
@@ -685,9 +685,104 @@ const ACTION_LABELS = {
 // return to the submission they were opened from; task actions return to the
 // overview.
 function placeholderBack (from, base) {
-  const m = /^registration-(\d{4})$/.exec(from || '');
+  let m = /^registration-(\d{4})$/.exec(from || '');
   if (m) return base + '?section=registration&submission=' + m[1];
+  m = /^packaging-(.+)$/.exec(from || '');
+  if (m) return base + '?section=packaging&review=' + m[1];
   return base + '?section=overview';
+}
+
+// A submitted file's detail page (?file=KEY): metadata plus the data the file
+// holds, rendered inline. Keys: reg-<year>-(org|packaging|payment), pkg-<ref>.
+// Download is a placeholder — there are no real files in the prototype.
+function buildFileDetail (data, key, base) {
+  let m = /^reg-(\d{4})-(org|packaging|payment)$/.exec(key || '');
+  if (m) {
+    const year = m[1];
+    const type = m[2];
+    const h = data.registration.history.find(function (x) { return x.year === year; });
+    if (!h) return null;
+    const back = base + '?section=registration&submission=' + year;
+    const download = base + '?action=open-file&from=registration-' + year;
+    const meta = [
+      { key: { text: 'Uploaded' }, value: { text: h.submitted } },
+      { key: { text: 'Uploaded by' }, value: { text: h.submittedBy } }
+    ];
+    if (type === 'org') {
+      return {
+        title: 'Organisation details', subtitle: year + ' registration', back: back, download: download,
+        meta: meta.concat([
+          { key: { text: 'File type' }, value: { text: 'CSV' } },
+          { key: { text: 'Size' }, value: { text: '14 KB' } },
+          { key: { text: 'Status' }, value: { text: h.files.org } }
+        ]),
+        contentHeading: 'What the file contains',
+        contentRows: [
+          { key: { text: 'Registered address' }, value: { text: h.orgFile.registeredAddress } },
+          { key: { text: 'Approved person' }, value: { text: h.orgFile.approvedPerson } },
+          { key: { text: 'Companies House' }, value: { text: h.orgFile.companyNumber } },
+          { key: { text: 'Business type' }, value: { text: h.orgFile.businessType } }
+        ]
+      };
+    }
+    if (type === 'payment') {
+      return {
+        title: 'Registration fee', subtitle: year + ' registration', back: back, download: download,
+        meta: meta.concat([
+          { key: { text: 'File type' }, value: { text: 'PDF' } },
+          { key: { text: 'Size' }, value: { text: '48 KB' } },
+          { key: { text: 'Status' }, value: { text: h.files.payment } }
+        ]),
+        contentHeading: 'What the file contains',
+        contentRows: [
+          { key: { text: 'Amount' }, value: { text: h.payment.amount } },
+          { key: { text: 'Payment received' }, value: { text: h.payment.received } },
+          { key: { text: 'Method' }, value: { text: h.payment.method } },
+          { key: { text: 'Reference' }, value: { text: h.payment.reference } }
+        ]
+      };
+    }
+    return {
+      title: 'Packaging data', subtitle: year + ' registration', back: back, download: download,
+      meta: meta.concat([
+        { key: { text: 'File type' }, value: { text: 'CSV' } },
+        { key: { text: 'Size' }, value: { text: '32 KB' } },
+        { key: { text: 'Status' }, value: { text: h.files.packaging } }
+      ]),
+      contentNote: 'The packaging figures for ' + year + ' are managed in the packaging data process.',
+      contentLink: { href: base + '?section=packaging', text: 'View packaging data' }
+    };
+  }
+
+  m = /^pkg-(.+)$/.exec(key || '');
+  if (m) {
+    const ref = m[1];
+    const s = data.packagingData.history.find(function (x) { return x.ref === ref; });
+    if (!s) return null;
+    const detail = {
+      title: 'Packaging data file', subtitle: s.period,
+      back: base + '?section=packaging&review=' + ref,
+      download: base + '?action=open-file&from=packaging-' + ref,
+      meta: [
+        { key: { text: 'Uploaded' }, value: { text: s.resubmitted || s.submitted } },
+        { key: { text: 'Uploaded by' }, value: { text: s.submittedBy } },
+        { key: { text: 'File type' }, value: { text: 'CSV' } },
+        { key: { text: 'Size' }, value: { text: '32 KB' } },
+        { key: { text: 'Reference' }, value: { text: ref } },
+        { key: { text: 'Status' }, value: { text: s.status } }
+      ]
+    };
+    if (s.changes && s.changes.length) {
+      detail.contentHeading = 'Reported figures';
+      detail.contentRows = s.changes.map(function (c) { return { key: { text: c.figure }, value: { text: c.resubmitted } }; });
+    } else {
+      detail.contentNote = 'The packaging data tab summarises the figures for this submission.';
+      detail.contentLink = { href: base + '?section=packaging', text: 'View packaging data' };
+    }
+    return detail;
+  }
+
+  return null;
 }
 
 function registerOrgSingleViewPocRoutes (router) {
@@ -709,6 +804,9 @@ function registerOrgSingleViewPocRoutes (router) {
     applyPackagingDecisions(data, decisions, data.signedInUser, data.demoDateLabel);
     applyApDecision(data, decisions, data.signedInUser, data.demoDateLabel);
     applyPeopleChanges(data, getRemovals(req), getNomination(req), data.demoDateLabel);
+
+    // A submitted file's detail page (?file=), reflecting any session decisions.
+    const fileDetail = req.query.file ? buildFileDetail(data, req.query.file, base) : null;
 
     // Tasks: drop anything completed this session, derive a task for any
     // registration still awaiting a decision, and deep-link every action to
@@ -770,6 +868,7 @@ function registerOrgSingleViewPocRoutes (router) {
       version: version,
       activeSection: section,
       actionPlaceholder: actionPlaceholder,
+      fileDetail: fileDetail,
       org: data.org,
       demoDateLabel: data.demoDateLabel,
       currentComplianceYear: data.currentComplianceYear,
