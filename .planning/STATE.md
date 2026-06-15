@@ -2,9 +2,10 @@
 gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Unified casework workflow
-status: roadmap-complete
-last_updated: "2026-06-15T14:30:00.000Z"
-last_activity: 2026-06-15
+status: planning
+stopped_at: Phase 29 context gathered
+last_updated: "2026-06-15T14:22:00.157Z"
+last_activity: 2026-06-15 — Roadmap created, all 28 requirements mapped to Phases 29-35
 progress:
   total_phases: 7
   completed_phases: 0
@@ -141,9 +142,9 @@ None
 
 ## Session Continuity
 
-Last session: 2026-06-15T14:30:00Z
-Stopped at: Roadmap created for v4.0 — Phases 29-35 defined, all 28 requirements mapped
-Resume file: None
+Last session: 2026-06-15T14:22:00.154Z
+Stopped at: Phase 29 context gathered
+Resume file: .planning/phases/29-scaffold-and-isolation/29-CONTEXT.md
 
 ## Operator Next Steps
 
