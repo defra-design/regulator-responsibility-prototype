@@ -107,7 +107,8 @@ Phase 25 (Public Register and Audit) dropped — REG-01 deferred. Full details: 
   2. Switching the `?view=` persona (team-lead / caseworker) renders the matching empty stub
   3. All `cw-*` session-key constants are declared up front and no existing session key (`coc-`, `mvp-coc-`, `m3-`, `mr3-`, `v2-allocations`) is read or written by the new area
   4. CoC main, CoC allocation, and the per-process allocation tools all still load and work unchanged after the new routes are registered
-**Plans**: TBD
+**Plans**: 1 plan
+  - [ ] 29-01-PLAN.md — Casework scaffold: isolated route module + bare persona stubs + cw- session constants + registration + index link
 
 ### Phase 30: Risk-flagging pipeline at scheme scale
 **Goal**: Define the unified cross-process case record and run the copied signal engine across all four processes so every downstream surface reads one consistent source of truth, with each flag carrying a plain-language reason.
@@ -216,7 +217,7 @@ Phases execute in numeric order: 29 → 30 → 31 → 32 → 33 → 34 → 35
 | 26. CoC Dashboard Progress Overview | v3.0 | 2/2 | Complete | 2026-03-31 |
 | 27. Bulk Email Notifications | v3.0 | 2/2 | Complete | 2026-04-01 |
 | 28. Case Allocation | v3.0 | 3/3 | Complete | 2026-04-01 |
-| 29. Scaffold and isolation | v4.0 | 0/TBD | Not started | - |
+| 29. Scaffold and isolation | v4.0 | 0/1 | Not started | - |
 | 30. Risk-flagging pipeline at scheme scale | v4.0 | 0/TBD | Not started | - |
 | 31. Team-lead dashboard | v4.0 | 0/TBD | Not started | - |
 | 32. Allocation | v4.0 | 0/TBD | Not started | - |
