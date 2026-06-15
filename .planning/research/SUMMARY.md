@@ -1,17 +1,17 @@
 # Project Research Summary
 
-**Project:** Regulator Responsibility Prototype — v3.0 CoC MVP
-**Domain:** UK pEPR regulator certificate of compliance review workflow (MVP increment)
-**Researched:** 2026-03-24
+**Project:** pEPR Regulator Case Management Prototype — v4.0 Unified casework workflow
+**Domain:** GOV.UK Prototype Kit — isolated orchestration layer above an existing pEPR regulator casework prototype
+**Researched:** 2026-06-15
 **Confidence:** HIGH
 
 ## Executive Summary
 
-This milestone delivers an MVP certificate of compliance (CoC) review workflow for UK regulators, built as a parallel subsection within the existing v3 GOV.UK Prototype Kit version. The core user need is a regulator-facing tool for reviewing, accepting, and cancelling producer and compliance scheme CoC submissions after the annual 31 January deadline. Research across all four dimensions is grounded in direct codebase inspection, UR findings (DAERA and NRW), product requirements (COC_REQUIREMENTS.md Increment 1), and regulatory analysis — all sources are HIGH confidence. This is a subsequent milestone building on a working v3 exploration prototype, not a greenfield project.
+v4.0 is an integration milestone, not an analysis milestone. The org single view POC already ships a production-quality signal engine (±20% YoY variance with 10-tonne absolute floor, PRN pace tiers, file-check errors, late/missing, resubmission). v4.0 runs that engine at scheme scale across all four processes (packaging data, registration, approved/delegated person, certificate of compliance), routes the output to a team-lead dashboard and a cross-process caseworker work queue, and auto-approves submissions where no signals fire — keeping only what needs human attention in the queue. No new analysis, no new stack, no new design-system components: every surface maps to already-installed GOV.UK, MoJ, and DWP components or existing project patterns.
 
-The recommended approach is a clean MVP subsection at `/v3/mvp/coc/` with its own route module and view folder, reusing all existing shared libraries and the `certificates.json` data source without creating a parallel data file. No new npm dependencies are required. The full MVP consists of 10 routes, 5-6 new templates, minor extensions to `coc-utils.js` (one new function) and `certificates.json` (3 new fields on relevant records), and one new `formatDateTime` filter in `filters.js`. The existing session override pattern, `currentUser` middleware, and all four shared CoC libraries are reused directly.
+The recommended approach is a fourth isolated module — mirroring org-single-view-poc, auto-accept-coc, and the per-process allocation tools — built in strict isolation: own route file (`routes/v3/casework.js`), own views folder (`views/v3/casework/`), own mock data (`data/casework-poc.json`), own `cw-*` session prefix. The one genuinely new abstraction is the unified cross-process case record keyed by `<process>-<orgId>-<period>` (not `orgId` alone, because one org has cases across all four processes), housed in a new pure-function `lib/casework.js`. Signal logic is copied from the POC rather than shared, preserving POC isolation. All case detail is handled by deep-linking out to the existing org single view and per-process review journeys — neither rebuilt nor wrapped.
 
-The primary risk is session state pollution between the existing exploration code (which uses `coc-*` session keys) and the MVP during stakeholder demos. A secondary risk is URL or route registration collision with the 15+ existing exploration pages. Both risks are entirely preventable by establishing the `mvp-coc-` session key namespace and the `views/v3/mvp/coc/` folder structure at the start of Phase 1, before writing any templates or action handlers.
+The dominant risk is not engineering, it is trust. Auto-approval done wrong produces two failure modes: stakeholders conclude the prototype has a working decision engine when it does not (overclaiming), or caseworkers defer to the system and stop scrutinising flagged work (automation bias / rubber-stamping). Mitigations: frame auto-approval as routing, not correctness; show every auto-approval basis in a browsable log; make spot-check sampling first-class, not an afterthought; show the clean/flagged split with a denominator always; never allow bulk-decision on flagged cases. A secondary risk is breaking already-validated CoC main and allocation deliverables through session-key collision or route shadowing — strict namespace discipline (`cw-*` prefix, `/v3/casework/` path prefix) prevents this and must be locked in before any feature work begins.
 
 ---
 
@@ -19,142 +19,177 @@ The primary risk is session state pollution between the existing exploration cod
 
 ### Recommended Stack
 
-The existing stack requires no changes. GOV.UK Prototype Kit v13.18.1, GOV.UK Frontend v5.13.0, MoJ Frontend v8, Express, and Nunjucks cover every MVP feature. The existing shared libraries are reused as-is or with minimal extension.
+The stack is fixed. This was a component-selection study, not a stack study. All components were verified against `node_modules` at their pinned versions: govuk-prototype-kit 13.19.1, govuk-frontend 5.13.0, @ministryofjustice/frontend 8.0.1, @dwp/dwp-frontend 3.4.0. Do not upgrade @dwp/dwp-frontend to 4.x — it requires the GOV.UK rebrand colour API not present in govuk-frontend 5.13.0.
 
-**Core technologies:**
-- GOV.UK Prototype Kit v13.18.1: auto-serves `.njk` files as GET routes; v3 router mounted at `/v3/` — no new config needed
-- `coc-utils.js` (existing): `getObligationStatus()`, `getMaterialBreakdown()`, `isAutoAcceptCandidate()` — pure functions reused directly for obligation computation, plus one new `recordAuditEntry()` function
-- Express session (`req.session.data`): all accept/cancel state stored via the established session override pattern; no database required
-- `certificates.json`: single shared data source; 3 new fields added to relevant records only (`publicRegisterStatus`, `isResubmission`, `previousSubmissionDate`)
-- `filters.js`: one new `formatDateTime` filter (~5 lines) for ISO timestamp display in the audit trail
+**Component selections by surface:**
 
-**What is deliberately not added:** no new npm packages, no parallel data files, no new layout files, no date library, no real email sending.
+- **Cross-process work queue:** `govukTable` + `moj-sortable-table` + `govukTag` + `mojFilter` — a table not a task list. The queue is dense, multi-column, multi-org, and sortable. `govukTaskList` is only appropriate for a short single-entity checklist (the codebase has 439 `govukTag` uses, 99 `govukTable` uses, and 1 `govukTaskList` use — match that pattern).
+- **Team-lead dashboard stat panels:** Existing `v3-progress-card` / `v3-big-stat` custom SCSS — the only genuine Design System gap (no `govukStatCard` macro exists); reuse the existing SCSS, do not invent a second card system.
+- **Dashboard visual variant (if needed):** Existing `progress-dashboard-doughnut.njk` — already built and snapshotted for the CoC dashboard; no new charting dependency.
+- **Dashboard / triage section navigation:** `mojSubNavigation` — never `govukTabs` (cannot hold HTML in labels; drops inactive panels in snapshots; both are CLAUDE.md hard rules).
+- **Exception / triage view:** `mojSubNavigation` tabs over two `govukTable`s — mirrors the auto-accept folder pattern already in the codebase.
+- **Audit log / activity trail:** `mojTimeline` — already wired in v2; do not use `dwpTimeline` unless deliberately mirroring a DWP-researched pattern.
+- **Assignment actions:** `moj-multi-select` + `govukRadios` for assignee selection. Hard rule: `moj-multi-select` and `moj-sortable-table` cannot share one `data-module` attribute — wrap the table in a separate `<div data-module="moj-multi-select">`. Working reference: `allocation/includes/submissions-tabs--allocation.njk`. The broken `allocation/assign.njk` pattern must not be copied.
+- **Bulk action:** `govukButton` if one action; `mojButtonMenu` if more than one.
+- **Flash banners:** `govukNotificationBanner` via the existing `setFlash`/`takeFlash` session pattern from the POC.
+- **Avoid:** `mojTag` (archived in MoJ Frontend 8, macro is empty — use `govukTag`); `govukTabs`; any new npm dependency; `dwpKeyDetailsBar` (retired).
 
 ### Expected Features
 
-Research from product requirements, UR findings (DAERA and NRW), and regulatory analysis identifies 10 table-stakes features for Increment 1, plus 2 low-cost differentiators worth including.
+**Must have (table stakes — the demo spine):**
+- Cross-process work queue — one priority-ordered list, task-typed, my-work / pool split
+- Open case = org single view + deep link to existing per-process review journey (reuse, do not rebuild)
+- Risk-flag pipeline — existing signal engine at scheme scale, plain-language reason per flag
+- Auto-approve / flag triage with visible split — "X clean, auto-approved · Y flagged, needs you" on both surfaces
+- Auto-approved log, openable, with per-item basis — auditability is non-negotiable in a regulatory tool
+- Scheme-wide team-lead dashboard — volume + at-risk by process, nearing-breach list, allocate / reassign / auto-distribute
+- Orchestration audit trail — flag / auto-approve / assign / claim / action events logged
 
-**Must have (table stakes — Increment 1):**
-- Certificate/statement list with submission and obligation status — portfolio triage entry point for the post-deadline spike
-- Met/not-met sorting on list — regulators sort by substantive compliance to prioritise review
-- Certificate detail with per-material obligation breakdown — how regulators verify compliance ("always check at material level", DAERA)
-- Contact details on detail page — regulators chase by phone and email outside the system; these are operational, not metadata
-- Signer (approved person) information — statutory requirement under Reg 41(3)(b)
-- Accept action (met and not-met, including resubmissions) — "acceptance means received and reviewed, not obligations satisfied"
-- Cancel action with reason (pre- and post-acceptance, including resubmissions) — returns certificate to producer for correction
-- Cancellation notification trigger point — shows what would be sent; RPD has no real notification infrastructure
-- Regulator ID, date, timestamp for audit trail — explicit Increment 1 requirement (Req 20)
-- Public register compliance status column — statutory requirement under Schedule 14
+**Should have (differentiators — add once the spine tests well):**
+- Spot-check sampling of auto-approved items — the trust mechanism that makes auto-approval defensible; test appetite first
+- "Start next" pull button alongside pick — prevents cherry-picking; enforces priority order
+- Workload-balance signal — per-caseworker open/flagged count to aid allocation
+- Confidence tiers beyond clean / flagged (normal vs priority review) — only if users want gradations
+- Role-based saved views and richer queue filters
+- Bulk-assign a flagged tranche — near-deadline allocation lever
 
-**Recommended to include (low-cost differentiators):**
-- Prior years' certificate history on detail page — already built in v3 exploration, high contextual value, near-zero effort
-- Filter by type (producer vs scheme) — type data already in `certificates.json`, minimal implementation cost
-
-**Defer to Increment 2:**
-- Auto-accept for fully-met certificates — needs UR validation with EA/SEPA; `isAutoAcceptCandidate()` already exists and is ready
-- Obligation progress monitoring — different data shape, high complexity, already explored in v2
-- Batch/bulk accept — depends on UR-validated list interaction patterns
-- Assignment/allocation — already explored in v3; carry forward when team workflow is in scope
-- Resubmission tracking — needs data model decisions
-- Risk-based triage indicators — unknown what signals EA/SEPA actually use
+**Defer (record, do not build):**
+- Calibration / drift monitoring of the auto-approval rate
+- PRN-market-shortage monitoring as a live flag signal
+- Cross-team / cross-nation orchestration (devolved personas deliberately not mirrored)
+- Appeals / resubmission-chain handling in the queue
 
 **Anti-features (explicitly excluded):**
-- Query action — removed from v3 exploration on 23 Mar 2026; regulators contact outside the system
-- Email composition/sending — RPD has no notification infrastructure; show trigger points only
-- Obligation calculator / PRN purchasing — producer-side functionality
-- 7 filter variants — exploration is complete; MVP picks one simplified approach
-- Full activity log — lightweight audit trail (Req 20) meets the need; full log deferred
-- Real-time Companies House validation — async CH lookup deferred; show signer data from certificate record
+- Auto-reject / auto-decline of any submission
+- Confirm-each-clean-one step (recreates rubber-stamping)
+- "Approve all flagged" / one-click clear-the-queue
+- Opaque single risk score with no reasons
+- Hiding auto-approved cases entirely with no log
+- Manual priority override by team leads
+- Real-time updating dashboard / push notifications
+- Per-caseworker performance scoreboard
 
 ### Architecture Approach
 
-The MVP is a parallel subsection within v3, not a new version. This keeps the exploration prototype and the MVP independently navigable without duplicating layout files, data files, or shared libraries. The governing constraint is namespace isolation: the MVP gets its own route module, view subfolder, and `mvp-coc-` session key prefix, while sharing `coc-utils.js`, `coc-filtering.js`, `certificates.json`, and the v3 layout.
+v4.0 is a fourth isolated "casework" module following the exact pattern already used three times in v3. One new route file registered in `routes/v3/index.js` (one line), one views folder sibling to `org-single-view-poc/`, one isolated JSON mock, one `cw-*` session-key prefix. The only genuinely new code is `lib/casework.js` (pure functions) over `data/casework-poc.json`. Signal logic is copied from the POC — deliberate duplication is the project's established trade-off (correctness/isolation over DRY). The module reads `lib/coc-utils.js` and `data/team-config.json` read-only. All case detail is handled by deep-linking out; nothing writes into `certificates-of-compliance/main`, `/allocation`, or the per-process allocation tools.
 
 **Major components:**
-1. `app/routes/v3/mvp-coc.js` — all 10 MVP route handlers; registered in `index.js` with one `require()` line
-2. `app/views/v3/mvp/coc/` — 5-6 new templates (list, detail, accept, cancel, cancel-notification, public-register) plus MVP-specific includes
-3. `app/lib/coc-utils.js` (extended) — one new `recordAuditEntry()` function; all existing functions reused directly; `getAllCertificates()` and `getAllRegulators()` extracted from the exploration route file into here as shared functions
-4. Session override layer (`mvp-coc-status-overrides`) — stores accept/cancel outcomes keyed by `orgId`; merged onto base data before rendering
-5. `app/data/certificates.json` (minor extension) — 3 new fields on relevant records for public register and resubmission scenarios
+1. `routes/v3/casework.js` — GET/POST handlers, persona application, session plumbing; mirrors `org-single-view-poc.js` structure
+2. `lib/casework.js` — pure normalisation and flagging: four heterogeneous process records → one unified case shape keyed by `<process>-<orgId>-<period>`
+3. `lib/casework-signals.js` (optional) — scheme-scale signal logic copied from the POC's `buildSignals` / `buildCompareRows` / `buildPrnRows`
+4. `data/casework-poc.json` — isolated scheme-wide mock with fixed demo date, four processes, signal-triggering fields
+5. `views/v3/casework/` — team-lead dashboard, caseworker queue, auto-approved log, allocate picker, shared row partial, audit trail, flash banner
+6. Org single view POC — case-detail surface reached by deep link; unchanged
+7. Per-process review pages — decision surfaces reached by deep link; unchanged
 
-**Key integration decision:** The MVP wraps `getCocFilterValues()` with a small `getMvpFilterValues()` function using `mvp-coc-` prefixed keys, rather than modifying the shared library. This is zero-risk to the exploration prototype.
-
-**Data flow:** `certificates.json` → MVP route handler → `coc-utils` enrichment → `mvp-coc-status-overrides` merge → Nunjucks template rendering
+**Session key scheme:**
+```
+cw-assignments   { '<caseId>': '<caseworkerId>' }
+cw-decisions     { '<caseId>': { decision, by, on } }
+cw-audit         { '<caseId>': [ { ts, actor, event } ] }
+cw-auto-seen     caseIds spot-checked by team lead
+cw-flash         one-shot success banner
+cw-errors        one-shot validation errors
+```
 
 ### Critical Pitfalls
 
-1. **Session state pollution between exploration and MVP** — The exploration uses `coc-*` session keys. If the MVP copies these, accepting a certificate in the MVP changes its status in the exploration view. This is the most likely demo-breaking bug. Prevention: define all MVP session keys with the `mvp-coc-` prefix as a constants block at the top of the route file before writing any action handler.
+1. **Overclaiming auto-approval** — the mocked split looks like a working decision engine; stakeholders ask "how accurate is it?" instead of "is this the right model?". Frame auto-approval as routing (kept out of the queue, not certified correct); show per-item basis in the auto-approved log; frame ±20% threshold as provisional in framing copy and code comments.
 
-2. **URL and route collisions** — Prototype Kit v13 auto-serves every `.njk` file as a GET route. The exploration folder already has 15 files. A name clash silently overwrites exploration pages. Prevention: place all MVP pages in `views/v3/mvp/coc/` subfolder to create a hard namespace boundary. Check for collisions before creating any template.
+2. **Auto-approval with no audit trail** — auto-approved items need a logged event (`action, submissionRef, process, basis[], timestamp, system: true`) just as human decisions do; the auto-approved log reads from this event record; include a reversal path so a spot-check finding can pull an item back into the queue.
 
-3. **Express route registration conflicts** — Adding MVP routes to the 1,435-line exploration route file, or omitting the `/mvp/coc/` path prefix, causes silent route shadowing. Prevention: separate `mvp-coc.js` route module; all paths must contain `/mvp/coc/`.
+3. **Automation bias / lost situational awareness** — exception-only views hide the denominator; caseworkers learn to defer to the system and under-scrutinise flagged work. Always show the clean/flagged split with the total; keep spot-check first-class; open cases into the full org single view (not a stripped review form) to restore context.
 
-4. **Missing audit trail fields in action handlers** — The exploration records name strings; the MVP requirement (Req 20) is regulator ID and ISO timestamp. Prevention: define the audit record shape (`{ action, regulatorId, regulatorName, timestamp, reason }`) before writing any POST handler; write the activity log push first in each handler before the redirect.
+4. **Mixing allocation state with review status** — this project already built and removed a team-overview panel that conflated these two. Two separate columns on every list and table (assignee / review status); two separate session structures; "unallocated" count must be derivable without filtering on review stage.
 
-5. **Public register built as a data silo** — If the public register page does not apply `mvp-coc-status-overrides`, accepting a certificate does not update the register during demos. Prevention: derive the public register from the same enriched data pipeline as the list page, built last after accept/cancel flows are proven.
+5. **Isolation failure** — Prototype Kit auto-serves `.njk` files; Express matches the first registered route; a filename clash or missing namespace segment silently overwrites validated deliverables. Every new path carries `/v3/casework/`; all new templates live in their own folder; no `{% include %}` from `main/` or `allocation/`; grep new route files for `coc-`, `mvp-coc-`, `m3-`, `mr3-`, `v2-allocations` — expect zero matches except deep-link URLs.
+
+6. **Session-state leakage** — all five existing namespaces share one `req.session.data` object. Declare `cw-*` constants before writing any handler; never read or write an existing key from the new area.
+
+7. **Risk flags that erode trust** — carry the existing engine's absolute-change floor and severity tiers through to scheme scale; flag reasons must travel with the flag into the dashboard and queue, not only the deep case page; de-duplicate per org so one producer's related signals collapse to one case item.
 
 ---
 
 ## Implications for Roadmap
 
-Research clearly supports a 4-phase build order determined by feature dependencies and risk sequencing. This is a tightly scoped MVP with well-defined patterns — no phase requires speculative research.
+The dependency order is firm: isolation → signal engine at scale → dashboard → assignment → queue → auto-approval / audit → end-to-end wiring. No phase can sensibly start before the one before it is standing. Phases 1 and 2 are prerequisite infrastructure with no UI; they unblock everything. Phases 3–5 build demoable surfaces in audience order (lead first, then caseworker, then the trust mechanisms). Phase 6 wires it together.
 
-### Phase 1: Scaffold and foundation
+### Phase 1: Scaffold and isolation
 
-**Rationale:** The three most dangerous pitfalls (session pollution, URL collision, route conflict) all manifest at setup time. Namespace conventions, folder structure, and data strategy must be locked in before writing any templates or logic. Fixing these after templates exist requires rework across multiple files.
+**Rationale:** Locks the namespace, folder structure, route registration, session-key constants, and persona plumbing before any feature work. Prevents isolation failure and session leakage from being retro-fitted — the most expensive pitfalls to fix mid-build.
+**Delivers:** `routes/v3/casework.js` with `registerCaseworkRoutes` registered in `index.js`; `views/v3/casework/` with `README.md`; `cw-*` session constants; persona handling (team-lead / caseworker); working `?view=` switch rendering empty stubs. Existing tools verified still working after registration.
+**Avoids:** Pitfalls 5 (coupling to main/allocation), 6 (session leakage).
 
-**Delivers:** Route module skeleton registered in `index.js`; `views/v3/mvp/coc/` folder created; `mvp-coc-` session key constants defined; 8-12 org whitelist selected from `certificates.json` (curated distribution: 4 submitted+met, 2 submitted+not-met, 2 not-submitted, 1 late, 1 compliance scheme); `getAllCertificates()` and `getAllRegulators()` extracted to `coc-utils.js`; MVP link added to `regulator-index.njk`.
+### Phase 2: Risk-flagging pipeline at scheme scale
 
-**Addresses:** Foundation for Features 1 and 2 (list and sorting)
+**Rationale:** `lib/casework.js` and `data/casework-poc.json` are pure data + logic with no views — the foundation every downstream surface reads from. Defining the unified case shape and auto/flagged split here means all later phases consume one consistent source of truth.
+**Delivers:** `data/casework-poc.json` (scheme-wide mock, 4 processes, fixed demo date); `lib/casework.js` (`buildCases`, `priority`, `splitAutoVsFlagged`, `buildAuditLog`); `lib/casework-signals.js` (copied signal logic: ±20% + 10t floor, PRN pace, file-check, late/missing, resubmission); auto/flagged split computable on demand.
+**Avoids:** Pitfalls 7 (noisy flags), 8 (threshold presented as policy).
+**Research flag:** Cross-process case shape in `casework-poc.json` is a new abstraction — confirm field availability across `submissions.json`, `certificates.json`, and `org-single-view-poc.json` before building views.
 
-**Avoids:** Pitfalls 1 (session pollution), 2 (URL collision), 3 (route conflicts), 4 (data model divergence), 9 (missing navigation), 12 (data overload)
+### Phase 3: Team-lead dashboard
 
-### Phase 2: List and detail pages
+**Rationale:** The team lead is the first human actor in the flow. Building the dashboard before the queue means allocation actions have a home before the caseworker queue exists. The dashboard also validates the Phase 2 signal-engine output.
+**Delivers:** `team-lead-dashboard.njk` — `v3-progress-card` / `v3-big-stat` headline stats by process; auto-approved vs flagged split with denominator; nearing-breach "do-this-next" list; `govukTable` per-process breakdown with drill-down links; `mojSubNavigation` between dashboard sections.
+**Avoids:** Pitfalls 3 (lost situational awareness), 12 (vanity metrics), 13 (drill-down dead-ends).
+**Open question:** Dashboard visual variant — doughnut/chart (`progress-dashboard-doughnut.njk`) vs numeric cards + per-process table. Confirm before Phase 3 requirements are written.
 
-**Rationale:** The list and detail pages are the entry point for every subsequent action. You cannot demonstrate accept or cancel without a working detail page, and you cannot reach a detail page without a working list. All read-only features (Features 1-5 plus low-cost differentiators D2 and D4) live here and can be shown to stakeholders before actions are built.
+### Phase 4: Allocation (assignment from dashboard)
 
-**Delivers:** Certificate/statement list with met/not-met sorting and type filter; detail page with per-material obligation breakdown, contact details, signer info, and prior year history; MVP-specific includes (`mvp-materials-table.njk`, `mvp-nav.njk`); `_v3-mvp.scss` with `.mvp-coc` scoped styles.
+**Rationale:** Directly after the dashboard so the allocation flow has a real source. Reuses the MoJ multi-select pattern; the main new element is `cw-assignments` keyed by `caseId` not `orgId`.
+**Delivers:** `allocate-picker.njk` — `moj-multi-select` in its own wrapper `<div>`; caseworker picker (`govukRadios`); POST writing `cw-assignments` + appending to `cw-audit`; `govukNotificationBanner` confirmation via `cw-flash`.
+**Avoids:** Architecture Anti-Pattern 1 (keying by `orgId`), Pitfall 4 (allocation vs review status merged), MoJ `data-module` conflict.
 
-**Addresses:** Features 1, 2, 3, 4, 5; Differentiators D2 (prior history) and D4 (type filter)
+### Phase 5: Cross-process caseworker work queue
 
-**Avoids:** Pitfall 5 (write fresh MVP-specific includes, not shared with exploration); Pitfall 10 (SCSS scoped to `.mvp-coc` wrapper)
+**Rationale:** Depends on allocation (Phase 4) to distinguish "mine" from "pool" and on the flagging pipeline (Phase 2) for priority and flag reasons. Building it fifth means it has real data to render and a working allocation system behind it.
+**Delivers:** `caseworker-queue.njk` — one priority-ordered `govukTable` + `moj-sortable-table`; process `govukTag` + task-type tag per row; separate assignee and review-status columns; "Open case" deep-link; "Start next" pull button; `mojFilter` panel; empty / just-actioned states; all panels in the DOM (snapshot rule).
+**Avoids:** Pitfalls 4 (mixed columns), 9 (priority mismatch), 10 (task-type confusion), 11 (cherry-picking), 14 (queue staleness), 15 (context stripping).
+**Open question:** "Start next" as primary CTA vs pick-any-item as default — affects queue design.
 
-### Phase 3: Accept and cancel action flows
+### Phase 6: Auto-approval / exception review with audit log
 
-**Rationale:** Actions depend on the detail page (entry point) and the session override pattern (established in Phase 1). The audit record shape must be defined before coding any handler. Accept is built first (simpler, validates the pattern), then cancel (more state complexity: reason capture, form cleanup, resubmission flag). The full resubmission cycle (accept → cancel → re-enter review queue) must be tested explicitly.
+**Rationale:** The trust layer that makes the whole model defensible. Depends on the dashboard (Phase 3) for a home and the case model (Phase 2) for the logged-event shape.
+**Delivers:** `auto-approved-log.njk` — `govukTable` + `moj-sortable-table` of auto-approved items; per-item basis; `govukTag` inline; spot-check action; `mojTimeline` audit trail per case; reversal path (pull back to queue, logged as a reversal event).
+**Avoids:** Pitfalls 1 (overclaiming), 2 (no audit trail), 3 (automation bias).
+**Open question:** Spot-check model — system-surfaced random sample vs team-lead-triggered "mark for check" vs simply trusting the log. Confirm appetite before Phase 6 is detailed.
 
-**Delivers:** Accept confirmation and POST handler with full audit trail; cancel with reason form and POST handler; cancellation notification confirmation page; `recordAuditEntry()` function in `coc-utils.js`; `formatDateTime` filter in `filters.js`; full resubmission cycle working end to end.
+### Phase 7: End-to-end wiring
 
-**Addresses:** Features 6, 7, 8, 9
+**Rationale:** Final integration. Confirms the full journey walks, flash banners resolve, PRG redirects carry the version prefix, completed work leaves the queue on return from a deep-linked decision, and dashboard drill-downs land on correctly filtered queue views.
+**Delivers:** End-to-end journey verified (risk → flag → team lead → allocate → queue → open case → org single view → review journey → action → return); `README.md`; all drill-down links tested; `audit-trail.njk` populated across the full event sequence.
+**Avoids:** Pitfalls 13 (drill-down dead-ends), 14 (queue staleness), 15 (context stripping).
 
-**Avoids:** Pitfall 1 (session keys namespaced); Pitfall 6 (audit trail fields defined upfront, log written first in every handler); Pitfall 8 (form field cleanup after POST — delete all form keys, use `mvp-cancel-reason` naming); Pitfall 11 (cancel clears existing accept override; full accept → cancel → resubmission cycle tested)
+### Phase Ordering Rationale
 
-### Phase 4: Public register and polish
+- Phase 1 must be first — namespace and isolation locked before any handler written.
+- Phase 2 must precede Phases 3–6 — unified case shape and split are the shared source of truth.
+- Phase 3 (dashboard) before Phase 4 (allocation) — allocation needs a surface to live on; dashboard validates Phase 2 output.
+- Phase 4 (allocation) before Phase 5 (queue) — queue's my-work/pool distinction depends on the assignment bag.
+- Phase 5 (queue) before Phase 6 (auto-log) — reversal path needs the queue as a target.
+- Phase 7 always last — end-to-end verification requires all surfaces.
 
-**Rationale:** The public register is a view of the certificate data with session overrides applied. It must be built after the accept/cancel flows are proven so the data pipeline is validated end to end. The 3 new fields in `certificates.json` and the `formatDateTime` filter are also finalised here. Styling polish closes out the MVP.
+### Research Flags
 
-**Delivers:** Public register page with compliance status column derived from live session state; 3 new fields added to `certificates.json` for relevant records; end-to-end walkthrough validated across all 10 routes.
+Phases needing closer attention during planning:
 
-**Addresses:** Feature 10; `certificates.json` data extensions; responsive and spacing polish
+- **Phase 2 (risk-flagging pipeline):** Cross-process case shape in `casework-poc.json` is a new abstraction — confirm `caseId` keying and field availability across all four process data sources before building views.
+- **Phase 3 (team-lead dashboard):** Visual variant (chart vs numeric) is an open design question; needs a decision before Phase 3 requirements are written.
+- **Phase 6 (auto-approval / exception review):** Spot-check model (system-surfaced sample vs team-lead-triggered vs log-only) is an open question; confirm research appetite before Phase 6 is planned.
 
-**Avoids:** Pitfall 7 (public register reads from the same enriched data pipeline with `mvp-coc-status-overrides` applied, not a separate static snapshot)
+Phases with standard patterns (lower planning overhead):
 
-### Phase ordering rationale
+- **Phase 1 (scaffold):** Directly mirrors three existing isolated modules; pattern is well understood.
+- **Phase 4 (allocation):** Directly reuses the MoJ multi-select pattern; the only new element is `caseId` keying.
+- **Phase 5 (queue):** Table + sortable + filter is the project's most-used listing pattern; main design work is the column model and empty states.
+- **Phase 7 (wiring):** Integration and verification, not new components.
 
-- Namespace before code — session key and folder namespace mistakes after templates exist require touching every file; establish them before writing anything
-- Read before write — list and detail pages before action flows; matches the user journey and allows independent stakeholder review at each layer
-- Actions before outputs — accept/cancel flows before public register; the register must reflect live session state so the state-writing flows must be proven first
-- Polish last — the MVP is a stakeholder demo, not a production product; visual polish has no functional dependencies and should not block earlier phases
+### Open Questions for Requirements
 
-### Research flags
-
-No phase requires a `/gsd:research-phase` call. All patterns are grounded directly in the existing codebase.
-
-**Standard patterns (skip deeper research):**
-- **Phase 1 (Scaffold):** Route module registration pattern is identical to existing v3 modules; folder structure convention is established
-- **Phase 2 (List and detail):** `getMaterialBreakdown()` and `getObligationStatus()` are stable, tested functions; list and detail patterns follow the exploration prototype directly
-- **Phase 3 (Actions):** Session override and banner flag patterns are proven working code in the exploration route file; audit trail shape is fully specified in STACK.md
-- **Phase 4 (Public register):** Derivation logic is straightforward from existing `submissionStatus` + `reviewStatus` + `obligationStatus` fields
+1. **Dashboard visual variant** — doughnut/chart split vs numeric cards + per-process table. Two valid options with different information densities; affects Phase 3 scope.
+2. **At-risk thresholds as a visible / tunable control** — keep ±20% as a code constant or expose it as a labelled provisional value in the UI? The second is more honest about provisionality but adds a UI element.
+3. **Spot-check model** — system-surfaced random sample / team-lead-triggered "mark for check" / simply trust the log. Affects Phase 6 scope significantly.
+4. **Exact shape of the unified case record** — which fields are needed from each of the four processes for the queue row; confirm against `submissions.json`, `certificates.json`, `org-single-view-poc.json` before Phase 3/5 views.
 
 ---
 
@@ -162,18 +197,20 @@ No phase requires a `/gsd:research-phase` call. All patterns are grounded direct
 
 | Area | Confidence | Notes |
 |------|------------|-------|
-| Stack | HIGH | Based on direct codebase inspection of `package.json`, `coc-utils.js`, `certificates.json`, and all v3 route files. No new dependencies; all patterns are live working code. |
-| Features | HIGH | Grounded in product requirements doc (COC_REQUIREMENTS.md Increment 1 markers), synthesised UR findings (DAERA and NRW), regulatory analysis (Schedule 14), and PROJECT.md scope constraints. |
-| Architecture | HIGH | Based on line-by-line analysis of the 1,435-line exploration route file, `routes/v3/index.js` registration patterns, `coc-filtering.js` session key conventions, and Prototype Kit v13 auto-routing behaviour. All integration points are verified against working code. |
-| Pitfalls | HIGH | Derived from actual code patterns in the codebase (session key conventions, file structure, route registration order). Not theoretical — these are the exact failure modes latent in the current exploration code. |
+| Stack / component selection | HIGH | All components verified in `node_modules`; all selections grounded in existing live usage counts in the codebase |
+| Features (table stakes) | HIGH | Directly grounded in validated project decisions and the existing casework research base |
+| Features (differentiators) | MEDIUM | Well-supported by external literature but new to this project; spot-check and confidence tiers need appetite confirmation |
+| Architecture | HIGH (isolation / reuse) / MEDIUM (cross-process case shape) | Isolation pattern mirrors three existing modules verbatim; unified `caseId` shape is new and will firm up during mock authoring |
+| Pitfalls | HIGH | Grounded in this project's own prior lessons (allocation-vs-status panel removed; session-pollution history; route-shadowing experience); corroborated by automation-bias literature |
 
-**Overall confidence:** HIGH
+**Overall confidence:** HIGH for the build approach; MEDIUM for the two open design questions (dashboard variant, spot-check model) which require a requirements decision before their phases are planned in detail.
 
-### Gaps to address
+### Gaps to Address
 
-- **Optimal MVP org whitelist:** Research recommends 8-12 organisations curated from the 25 in `certificates.json`. The specific selection should be confirmed with the product team at the start of Phase 1. The recommended distribution is: 4 submitted+met, 2 submitted+not-met, 2 not-submitted, 1 late, 1 compliance scheme.
-- **Cancel reason free text vs structured list:** UR found no agreed standard set of cancellation reasons. The MVP uses a free-text textarea. If a structured reason list is needed for future UR, this is a low-effort form change.
-- **Auto-accept validation:** `isAutoAcceptCandidate()` already exists in `coc-utils.js`. The feature is architecturally ready but deferred pending UR with EA/SEPA. No work needed now; flag for Increment 2 planning.
+- **Cross-process case shape:** Confirm field availability across `submissions.json`, `certificates.json`, and `org-single-view-poc.json` during Phase 2 before building views in Phase 3.
+- **Dashboard visual variant:** Open design question affecting Phase 3 scope; needs a team decision before Phase 3 requirements are written.
+- **Spot-check model:** Open design question affecting Phase 6 scope; roadmap should flag it as a decision point before Phase 6 is planned.
+- **Content for new pages:** All new surfaces use bracketed placeholder tokens; a content-designer pass is needed before any user-research sessions.
 
 ---
 
@@ -181,25 +218,24 @@ No phase requires a `/gsd:research-phase` call. All patterns are grounded direct
 
 ### Primary (HIGH confidence)
 
-- `app/routes/v3/certificates-of-compliance.js` (1,435 lines) — session override pattern, filter key conventions, action handler logic; direct codebase analysis
-- `app/lib/coc-utils.js` — pure utility functions, data shape expectations
-- `app/lib/coc-filtering.js` — filter library with `coc-` session key prefix convention
-- `app/data/certificates.json` — data model with 25 organisations, per-material objects, history arrays
-- `app/routes/v3/index.js` — route module registration pattern
-- `app/views/v3/VERSION.md` — v3 exploration documentation
-- `.planning/PROJECT.md` — milestone scope, out-of-scope decisions, key decisions
-- `app/docs/coc_context/atos_product_doc.md` — Increment 1 product requirements
-- `CLAUDE.md` — architecture principles, coding conventions, session patterns
+- `app/routes/v3/org-single-view-poc.js` — signal engine (`buildSignals`, `buildCompareRows`, `buildPrnRows`), deep-link builders, session plumbing, task-type mapping; the core reuse target
+- `app/lib/coc-utils.js` — pure functions (`isAutoAcceptCandidate`, `getObligationStatus`, etc.); verified safe to add a fifth consumer
+- `app/routes/v3/allocation.js` — isolated module pattern, persona application, deliberate-duplication precedent
+- `app/data/team-config.json` — confirmed `compliance-schemes` team: 1 team-lead + 10 caseworkers
+- `node_modules/@ministryofjustice/frontend/moj/components/` — all MoJ component dirs confirmed; `mojTag` confirmed archived
+- `node_modules/govuk-frontend/dist/govuk/components/` — all GOV.UK macros confirmed native in 5.13.0
+- `app/docs/caseworking/research/caseworking-patterns-across-govuk-design-systems.html` — GOV.UK/MoJ casework component patterns
+- `app/docs/caseworking/research/caseworking-patterns-industry-best-practice.html` — enterprise patterns; names orchestration gaps v4.0 fills
+- `app/docs/caseworking/research/data-comparison-compliance-evidence-base.html` — ±20% threshold is provisional; audit trail not optional for enforcement evidence
+- `.planning/PROJECT.md` — v4.0 scope, validated decisions, Out of Scope
 
-### Secondary (HIGH confidence — synthesised from domain sources)
+### Secondary (MEDIUM confidence)
 
-- `app/docs/COC_REQUIREMENTS.md` — product requirements with Increment 1 scope markers
-- `app/docs/COC_OVERVIEW.md` — regulatory analysis with legislation references (Reg 41, Schedule 14)
-- `app/docs/COC_RESEARCH_FINDINGS.md` — synthesised UR findings from DAERA and NRW sessions
-- `app/docs/coc_context/atos_ur_doc.md` — raw UR findings from DAERA and NRW
-- `app/docs/COC_MINIMUM_REGULATORY_REQUIREMENTS.md` — minimum regulatory requirements analysis
+- Automation bias / rubber-stamping literature — Wikipedia "Automation bias"; MIT Sloan "AI Explainability: avoid rubber-stamping"; arXiv "Flaws of Policies Requiring Human Oversight of Government Algorithms"
+- STP / confidence-scoring practice — runpulse.com; box.com Extract confidence scores — informs confidence-tiered triage model
+- Team-lead operational dashboard patterns — geckoboard.com ITSM SLA/backlog; cobbai.com — informs nearing-breach list
+- Pull queue / cherry-picking literature — getnave.com; less.works queueing theory — informs "Start next" design
 
 ---
-
-*Research completed: 2026-03-24*
+*Research completed: 2026-06-15*
 *Ready for roadmap: yes*

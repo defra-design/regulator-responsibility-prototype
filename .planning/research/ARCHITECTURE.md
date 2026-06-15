@@ -1,315 +1,334 @@
-# Architecture Patterns
+# Architecture Research
 
-**Domain:** CoC MVP integration within existing v3 GOV.UK Prototype Kit version
-**Researched:** 2026-03-24
-**Overall confidence:** HIGH -- recommendations grounded in existing codebase conventions, file-by-file analysis of v3 routes/views/libs
+**Domain:** Isolated unified-casework orchestration layer (team-lead dashboard + cross-process work queue + risk routing + auto-approval triage) on a GOV.UK Prototype Kit pEPR regulator prototype
+**Researched:** 2026-06-15
+**Confidence:** HIGH (grounded in the existing codebase — the patterns to mirror already ship in v3)
 
-## Recommended Architecture
+## Executive summary
 
-The MVP lives as a **parallel subsection within v3**, not a new version. The existing v3 `certificates-of-compliance/` folder contains 7 filter variant explorations and a feature-rich detail page with email, notes, allocation, and activity log. The MVP strips this back to the Increment 1 requirements: list, detail, accept, cancel, cancellation notification, and public register compliance column.
+The new v4.0 orchestration layer should be a **fourth isolated "casework" module** that follows the exact pattern the prototype already uses three times (org-single-view-poc, the m3/mr3/pd3 allocation tools, auto-accept-coc): one new route file registered in `app/routes/v3/index.js`, one new views folder under `app/views/v3/`, one new isolated JSON mock file under `app/data/`, and one new session-key prefix. It reads the existing `lib/coc-utils.js` functions (pure, safe to import), conceptually mirrors the allocation model **without sharing its session bags**, reuses the **org-single-view-poc as the case-detail surface**, and **deep-links OUT** to the existing per-process review pages and to main CoC — it never writes into `certificates-of-compliance/main`, `certificates-of-compliance/allocation`, or the per-process allocation tools.
 
-The key architectural decision: **the MVP gets its own route module, view subfolder, and (where needed) its own includes, but reuses the same shared libs and data files.** This avoids duplicating logic while keeping the MVP cleanly separable from exploration work.
+The one genuinely new concept is a **scheme-wide cross-process work item**: a normalised "case" record that abstracts a packaging-data submission, a registration submission, an approved/delegated-person change, and a certificate of compliance into a single shape with `process`, `priority`, `riskFlag`, `assignedTo`, and `auditLog`. That normalisation lives in a new `lib/casework.js` (pure functions, mirroring how `coc-utils.js` and `iterations.js` are structured) over a new `app/data/casework-poc.json` mock file. Everything else is rendering and session-state plumbing that copies established prototype idioms.
 
-### Why a subfolder, not a new version
+## Standard Architecture
 
-1. **GOV.UK Prototype Kit v13 auto-serves views as GET routes.** A file at `views/v3/mvp/coc/list.njk` is automatically available at `/v3/mvp/coc/list`. No route registration needed for GET pages.
-2. **The v3 router is already mounted at `/v3`** via `govukPrototypeKit.requests.setupRouter("/v3")`. All MVP routes under `/v3/mvp/` inherit this mount automatically.
-3. **Session data is shared across the v3 mount.** The MVP can read `certificates.json` via the same data loader, apply the same session override pattern, and use the same `currentUser` middleware already in `routes/v3/index.js`.
-4. **Stakeholders get a clean entry point** (`/v3/mvp/coc/`) separate from the exploration variants, without needing a separate version config in `app/config.json`.
-
-### High-level component map
+### System overview
 
 ```
-NEW FILES                                    REUSED (no changes)
------------------------------------------    -----------------------------------------
-app/routes/v3/mvp-coc.js                     app/lib/coc-utils.js
-app/views/v3/mvp/                            app/lib/coc-filtering.js
-  coc/                                       app/data/certificates.json
-    list.njk                                 app/data/team-config.json
-    detail.njk                               app/views/layouts/v3.njk
-    accept.njk
-    cancel.njk                             MODIFIED FILES
-    cancel-notification.njk                -----------------------------------------
-    public-register.njk                    app/routes/v3/index.js (add 1 line)
-  includes/
-    mvp-nav.njk
-    mvp-materials-table.njk
-    mvp-activity-log.njk
-
-app/assets/sass/_v3-mvp.scss
+┌───────────────────────────────────────────────────────────────────────────┐
+│  ROLE / PERSONA LAYER  (applyPersonaForJourney pattern — copied)            │
+│   ┌──────────────────────┐        ┌──────────────────────────────┐         │
+│   │ Team lead (cw-tl-01)  │        │ Caseworker (cw-cw-01)         │         │
+│   │ scheme oversight +    │        │ single cross-process queue +  │         │
+│   │ allocate flagged work │        │ open case + action            │         │
+│   └──────────┬───────────┘        └───────────────┬──────────────┘         │
+├──────────────┼─────────────────────────────────────┼───────────────────────┤
+│  ORCHESTRATION VIEWS  (NEW — app/views/v3/casework/)                        │
+│   ┌──────────────────────┐  ┌────────────────────┐  ┌───────────────────┐  │
+│   │ team-lead dashboard   │  │ caseworker queue   │  │ auto-approved log │  │
+│   │ (scheme-wide stats,   │  │ (one priority list │  │ (spot-check)      │  │
+│   │  flagged vs auto,     │  │  across 4 procs)   │  │                   │  │
+│   │  allocate)            │  │                    │  │                   │  │
+│   └──────────┬───────────┘  └─────────┬──────────┘  └───────────────────┘  │
+├──────────────┼─────────────────────────┼───────────────────────────────────┤
+│  CASE LOGIC  (NEW — app/lib/casework.js, pure functions)                    │
+│   buildCases() ─ normalise 4 processes → unified work items                 │
+│   analyseAndFlag() ─ run signals at scheme scale (reuses signal logic)      │
+│   splitAutoVsFlagged() ─ isAutoAcceptCandidate + clean-submission rules     │
+│   priority() ─ age/SLA-derived ordering   buildAuditLog() ─ per-case trail  │
+├───────────────────────────────────────────────────────────────────────────┤
+│  REUSED LOGIC (READ-ONLY imports — do NOT modify)                          │
+│   lib/coc-utils.js: getObligationStatus, isAutoAcceptCandidate,            │
+│                      getMaterialBreakdown, getObligationPercent,            │
+│                      needsAttention   │  org-single-view-poc signal engine  │
+│   (buildSignals / buildCompareRows / buildPrnRows logic — see note below)   │
+├───────────────────────────────────────────────────────────────────────────┤
+│  DATA + STATE                                                               │
+│   app/data/casework-poc.json (NEW, isolated mock)                          │
+│   session: cw-* keys (NEW prefix — assignments, decisions, audit, flash)    │
+│   org-single-view-poc.json (REUSED as case-detail data, read-only)         │
+├───────────────────────────────────────────────────────────────────────────┤
+│  DEEP-LINKS OUT (navigation only — no writes into these areas)             │
+│   → /v3/org-single-view-poc?section=…        (case detail surface)          │
+│   → /v3/packaging-data/packaging-data-details (review)                      │
+│   → /v3/manage-registration/org-registration-details (review)              │
+│   → /v3/approved-person-applications/approved-person-details (review)       │
+│   → /v3/certificates-of-compliance/main/certificate-details (review)       │
+└───────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Component Boundaries
+### Component responsibilities
 
-| Component | Responsibility | Communicates With |
-|-----------|---------------|-------------------|
-| `mvp-coc.js` (route) | All MVP routes: list with filtering, detail with materials/signer/contact, accept POST, cancel POST, notification page, public register | `certificates.json`, `coc-utils.js`, `coc-filtering.js`, `team-config.json` |
-| `coc-utils.js` (lib, existing) | Pure functions: obligation status, auto-accept candidacy, material breakdown, needs-attention flag | Called by MVP routes, no changes needed |
-| `coc-filtering.js` (lib, existing) | Filter extraction, application, active-check, clear -- uses `coc-` session prefix | Called by MVP routes; MVP uses `mvp-coc-` session prefix to avoid collision with exploration filters |
-| `mvp-nav.njk` (include) | Navigation component to switch between MVP pages and link back to exploration | Rendered in MVP templates |
-| `mvp-materials-table.njk` (include) | Simplified per-material obligation table for detail page | Receives `breakdown` array from route |
-| `mvp-activity-log.njk` (include) | Audit trail display showing regulator actions with ID and timestamp | Receives `activityLog` array from route |
+| Component | Responsibility | New / Reused | Implementation |
+|-----------|----------------|--------------|----------------|
+| `routes/v3/casework.js` | Register all casework GET/POST routes; persona application; session plumbing | **NEW** | Mirrors `org-single-view-poc.js` + `allocation.js` structure; `registerCaseworkRoutes(router)` exported and wired in `index.js` |
+| `lib/casework.js` | Pure functions: normalise 4 processes into unified cases, run flagging at scheme scale, split auto vs flagged, derive priority, build per-case audit log | **NEW** | Pure module like `coc-utils.js` / `iterations.js` — takes data + session, returns computed structures, builds no HTML |
+| `data/casework-poc.json` | Isolated mock: scheme-wide submissions across all 4 processes with the fields flagging needs (dates, prior-year figures, file checks, outcomes) | **NEW** | Self-contained, fixed demo date, `_note` header — copies the `org-single-view-poc.json` discipline |
+| `views/v3/casework/` | Team-lead dashboard, caseworker queue, auto-approved log, allocate picker, plus section includes | **NEW** | `index.njk` + `includes/`; mirrors `org-single-view-poc/index.njk` `?section=`-driven include switch |
+| `lib/coc-utils.js` | Obligation status, auto-accept candidacy, material breakdown, needs-attention | **REUSED (import only)** | Pure — already consumed by 4 routes; safe to add a 5th consumer |
+| org-single-view-poc (route + views + JSON) | The deep **case-detail surface** — overview tasks, process tabs, signals, compare, PRN, deep-links to review pages | **REUSED (deep-link target)** | Casework queue links to `?section=` views; POC is unchanged |
+| Per-process review pages | Where a decision is actually recorded (accept/reject/grant/cancel) | **REUSED (deep-link target)** | Casework "Open / Review" links land here; routes untouched |
+| `data/team-config.json` | Team lead + caseworker rosters | **REUSED (read-only)** | `compliance-schemes` team already has 1 team-lead + 10 caseworkers — exactly the two roles needed |
+| `caseworking-patterns/*` chrome | Defra header, context strip, case-nav, footer | **REUSED (include only)** | Same chrome the POC uses, for visual continuity |
 
-### Data Flow
+> **Signal-engine reuse note:** the producer-level risk logic (`buildSignals`, `buildCompareRows`, `buildPrnRows`) currently lives **inside** `routes/v3/org-single-view-poc.js`, not in a shared lib. There are two honest options. (1) **Recommended for isolation:** lift the signal-generation logic into a new `lib/casework-signals.js` (or fold it into `lib/casework.js`) by **copying** it — the milestone explicitly forbids touching the POC, and the prototype already accepts this kind of deliberate duplication (see `allocation.js` "Duplicated from mvp-coc.js"). The casework layer then runs the same shape of analysis at scheme scale. (2) Refactor the POC to export the logic — **rejected**, because it modifies an isolated POC the milestone says to leave alone and risks regressions. Duplicate-and-diverge is the prototype's established trade-off (correctness/isolation over DRY) and is the right call here.
+
+## Recommended Project Structure
 
 ```
-certificates.json
-       |
-       v
-mvp-coc.js (route handler)
-       |
-       +-- coc-utils.getObligationStatus() --> enriched cert objects
-       +-- coc-utils.getMaterialBreakdown() --> per-material arrays
-       +-- coc-filtering.filterCocCertificates() --> filtered list
-       |
-       +-- session overrides (accept/cancel actions)
-       |       stored in req.session.data['mvp-coc-status-overrides']
-       |
-       +-- activity log entries
-       |       stored in req.session.data['mvp-coc-activity-log']
-       |
-       v
-  Nunjucks templates (views/v3/mvp/coc/*.njk)
+app/
+├── routes/v3/
+│   ├── index.js                      # MODIFIED: one line — register casework routes
+│   └── casework.js                   # NEW: all casework routes (team-lead, caseworker,
+│                                      #      auto-approved log, allocate, open-case redirect)
+├── lib/
+│   ├── coc-utils.js                  # REUSED (import only)
+│   ├── casework.js                   # NEW: buildCases / analyseAndFlag / splitAutoVsFlagged /
+│   │                                 #      priority / buildAuditLog (pure, no HTML)
+│   └── casework-signals.js           # NEW (optional): copied scheme-scale signal logic
+├── data/
+│   ├── casework-poc.json             # NEW: isolated scheme-wide mock (4 processes)
+│   ├── org-single-view-poc.json      # REUSED as case-detail data (read-only)
+│   └── team-config.json              # REUSED (read-only) — team-lead + caseworker rosters
+└── views/v3/casework/
+    ├── index.njk                     # ?view= switch (dashboard | queue | auto-log | allocate)
+    ├── README.md                     # feature-folder context (project convention)
+    └── includes/
+        ├── team-lead-dashboard.njk   # scheme-wide stats, by-process panels, flagged vs auto
+        ├── caseworker-queue.njk      # one cross-process priority list (govukTable, every tab in DOM)
+        ├── auto-approved-log.njk     # spot-check list of auto-approved items
+        ├── allocate-picker.njk       # assign flagged cases to caseworkers (moj-multi-select)
+        ├── case-row.njk              # shared row partial — process tag + priority + risk flag
+        ├── audit-trail.njk           # per-case audit log (analysed → flagged → allocated → actioned)
+        └── flash-banner.njk          # one-shot success banner (check → display → clear)
 ```
+
+### Structure rationale
+
+- **`routes/v3/casework.js` (single file):** matches every other v3 feature module. Registered alongside the others in `index.js` with one `registerCaseworkRoutes(router)` line. Routes own data, logic and redirects only — all HTML lives in the views (CLAUDE.md hard rule).
+- **`lib/casework.js` (pure logic):** the cross-process normalisation and flagging is the genuinely new logic. Keeping it pure (data in, structures out — like `coc-utils.js`) makes it testable, keeps the route thin, and lets the team-lead dashboard and the caseworker queue share one source of truth for what a "case" is.
+- **`data/casework-poc.json` (isolated):** the absolute isolation guarantee. No other route reads it; nothing it does can affect `certificates.json`, `submissions.json`, or the POC's data. Mirrors the `org-single-view-poc.json` `_note` + fixed-demo-date discipline so the timeline, queue ages and auto/flagged split stay coherent.
+- **`views/v3/casework/` (own folder):** sibling to `org-single-view-poc/`, not nested in `certificates-of-compliance/`. This keeps it visibly separate from the CoC area the milestone protects, and gives it its own `README.md` per the feature-folder convention.
+
+## Architectural Patterns
+
+### Pattern 1: Isolated feature module (the prototype's core isolation idiom)
+
+**What:** A self-contained module = own route file + own views folder + own JSON mock + own session-key prefix, registered once in `routes/v3/index.js`. Used by org-single-view-poc, auto-accept-coc, and each allocation tool.
+**When to use:** Any new concept that must not risk existing work. Exactly the v4.0 hard constraint.
+**Trade-offs:** Some deliberate code/data duplication vs guaranteed isolation. The prototype consistently chooses isolation.
+
+**Example (the registration line — the only change to existing files):**
+```javascript
+// app/routes/v3/index.js
+const { registerCaseworkRoutes } = require('./casework');
+// …after the other registrations…
+registerCaseworkRoutes(router);   // <- the single touch-point
+```
+
+### Pattern 2: Unified cross-process case model (the new abstraction)
+
+**What:** A normalisation layer that maps each of the four process records into one shape so the dashboard and queue treat them uniformly. The three existing allocation tools deliberately do NOT do this — each is single-process with its own `*-allocations` bag keyed by `orgId`/`refNumber`. The orchestration layer sits *above* them with its own model and its own bag, so it never couples to m3/mr3/pd3.
+**When to use:** Whenever a list or stat must span more than one process.
+**Trade-offs:** A new model to maintain, but it is the whole point of the milestone and the only way to get one priority-ordered queue.
+
+**Example shape (pure function output from `lib/casework.js`):**
+```javascript
+// One unified case item
+{
+  caseId: 'pkg-100332-H1-2025',     // stable, process-prefixed
+  process: 'packaging-data',         // packaging-data | registration | approved-person | certificate
+  processTag: { label: 'Packaging data', tagClass: 'govuk-tag--blue' },
+  orgId: '100332',
+  orgName: 'Quality Pack Ltd',
+  taskType: 'review',                // review | monitor | verify
+  riskFlag: { severity: 'red', label: 'Investigate', reasons: [ /* signal evidence */ ] },
+  priority: 1,                       // derived from age/SLA — NOT manually set (project rule)
+  receivedDate: '2 October 2025',
+  assignedTo: null,                  // resolved from cw-assignments bag
+  openHref: '/v3/org-single-view-poc?section=packaging&review=P25EP1003320001',
+  reviewHref: '/v3/packaging-data/packaging-data-details?...'  // deep-link to the decision page
+}
+```
+
+### Pattern 3: Risk-led split — auto-approved vs flagged
+
+**What:** `lib/casework.js` runs each submission through clean-vs-flagged logic. Clean items (reuse `isAutoAcceptCandidate` from `coc-utils.js` for CoC; analogous "no signals + on time + passes file checks" rule for the other processes) are marked auto-approved and kept OUT of the caseworker queue; flagged items are routed to the team-lead dashboard for allocation. The dashboard shows the split; the auto-approved log lets the team lead spot-check.
+**When to use:** This is the milestone's central operating model.
+**Trade-offs:** Auto-approval is **mocked** (a design concept, per PROJECT.md), so the rules can be simple and deterministic — no production logic.
+
+**Example:**
+```javascript
+function splitAutoVsFlagged(cases) {
+  const auto = [], flagged = [];
+  cases.forEach(c => (c.riskFlag ? flagged : auto).push(c));
+  return { auto, flagged };
+}
+```
+
+### Pattern 4: Session-state plumbing with a dedicated prefix
+
+**What:** All mutable demo state lives in `req.session.data` under a `cw-*` prefix, exactly mirroring `osv-poc-*`, `m3-*`, `mr3-*`, `pd3-*`. One-shot flash/error banners are read-and-cleared on GET. Decisions, assignments and audit entries persist until "Clear data".
+**When to use:** Every interactive action in the layer.
+**Trade-offs:** None for a prototype — this is the kit-native approach.
+
+**Suggested key scheme:**
+```javascript
+const SK = {
+  ASSIGNMENTS: 'cw-assignments',   // { '<caseId>': '<caseworkerId>' }
+  DECISIONS:   'cw-decisions',     // { '<caseId>': { decision, by, on } } (for queue-side status)
+  AUDIT:       'cw-audit',         // { '<caseId>': [ { ts, actor, event } ] }
+  AUTO_LOG:    'cw-auto-seen',     // caseIds the team lead has spot-checked
+  FLASH:       'cw-flash',         // one-shot success banner
+  ERRORS:      'cw-errors'         // one-shot validation errors
+};
+```
+Remember the Prototype Kit `_unchecked` sentinel on every checkbox group (allocate picker) — filter it out before counting (CLAUDE.md hard rule, already handled in `allocation.js`).
+
+## Data Flow
+
+### End-to-end journey (the milestone's required flow)
+
+```
+Producer submits (mocked in casework-poc.json across 4 processes)
+        ↓
+lib/casework.js buildCases()           ── normalise 4 processes → unified cases
+        ↓
+analyseAndFlag()                       ── run scheme-scale signals (reuse/copy POC logic
+                                          + coc-utils obligation/auto-accept checks)
+        ↓
+splitAutoVsFlagged()
+        ├── auto-approved → kept out of queue → auto-approved log (spot-check)
+        └── flagged ──────────────────────────────┐
+                                                   ↓
+TEAM LEAD DASHBOARD  (?view=dashboard)
+  scheme-wide stats by process · flagged vs auto split · "where the issues are"
+        ↓ allocate (moj-multi-select → caseworker)   [writes cw-assignments + cw-audit]
+        ↓
+CASEWORKER QUEUE  (?view=queue)
+  one priority-ordered list across all 4 processes · process tag · priority · risk flag
+        ↓ open case
+        ↓
+ORG SINGLE VIEW (deep-link, REUSED)  /v3/org-single-view-poc?section=…
+  everything in one place · signals · compare · PRN · process tabs
+        ↓ Review (deep-link, REUSED)
+        ↓
+EXISTING PER-PROCESS REVIEW PAGE  → action (accept/reject/grant/cancel)
+        ↓ (decision recorded in that area's own state — unchanged)
+        ↓
+cw-audit gets "actioned" entry on return → queue item resolves → dashboard counts update
+```
+
+### State management
+
+```
+GET (dashboard / queue / log)
+  loadCasework()                       (fresh read of casework-poc.json each request)
+  apply cw-assignments / cw-decisions  (overlay session state onto mock — POC's applyX pattern)
+  buildCases → analyseAndFlag → split → priority sort
+  render view with computed structures + read-and-clear flash/errors
+
+POST (allocate / record-audit)
+  validate → write cw-* session bag → append cw-audit → set cw-flash → redirect (PRG)
+  redirect path includes version prefix '/' + version + '/casework…' (CLAUDE.md hard rule)
+```
+
+### Key data flows
+
+1. **Normalisation:** four heterogeneous process records → one `case` shape. The only new transform; everything downstream consumes the unified shape.
+2. **Flagging at scheme scale:** the POC computes signals for *one* producer; the casework layer computes them across the mock's whole population, then aggregates into dashboard stats (counts by process, flagged vs auto).
+3. **Allocation overlay:** like the allocation tools, assignment is a session map keyed by `caseId` (not `orgId`, because one org can have multiple cases across processes) — this is the key difference from the per-process tools and the reason it cannot share their bags.
+4. **Audit trail:** every state change (analysed, flagged, allocated, opened, actioned) appends to `cw-audit[caseId]`, rendered by `audit-trail.njk`. This is the new "audit log" requirement, distinct from the POC's per-context notes/activity.
 
 ## Integration Points
 
-### 1. Route Registration (1-line change)
-
-In `app/routes/v3/index.js`, add:
-
-```javascript
-const { registerMvpCocRoutes } = require('./mvp-coc');
-// ... after other registrations
-registerMvpCocRoutes(router);
-```
-
-This follows the exact pattern used by all existing v3 route modules (`registerCocRoutes`, `registerManageRegistrationRoutes`, etc.).
-
-### 2. Session Key Namespacing
-
-The exploration prototype uses session keys prefixed with `coc-` (e.g., `coc-organisation-name`, `coc-submission-status`) and `v3-coc-` (e.g., `v3-coc-allocations`, `coc-status-overrides`). The MVP must use a different prefix to prevent filter/state collision.
-
-| Purpose | Exploration Key | MVP Key |
-|---------|----------------|---------|
-| Filter: org name | `coc-organisation-name` | `mvp-coc-organisation-name` |
-| Filter: submission status | `coc-submission-status` | `mvp-coc-submission-status` |
-| Status overrides | `coc-status-overrides` | `mvp-coc-status-overrides` |
-| Activity log | `v3-coc-activity-log` | `mvp-coc-activity-log` |
-| Allocations | `v3-coc-allocations` | Not needed (MVP has no allocation) |
-| Banner flags | `coc-accept-banner` | `mvp-coc-accept-banner` |
-
-This means the MVP cannot directly reuse `getCocFilterValues()` from `coc-filtering.js` without modification. Two options:
-
-**Option A (recommended): Wrapper function in the route file.** Write a small `getMvpFilterValues(sessionData)` that reads from `mvp-coc-*` keys and returns the same shape object that `filterCocCertificates()` expects. This avoids modifying the shared lib.
-
-**Option B: Add prefix parameter to coc-filtering.js.** Add an optional `prefix` parameter to `getCocFilterValues()`. This is cleaner long-term but modifies shared code that exploration depends on.
-
-Use Option A. It is two lines of code and zero risk to the existing exploration.
-
-### 3. Shared vs MVP-Specific Code
-
-| Code | Reuse? | Why |
-|------|--------|-----|
-| `coc-utils.js` (all 4 functions) | YES, directly | Pure functions, no session state, no side effects |
-| `coc-filtering.filterCocCertificates()` | YES, directly | Takes any array + filter object, no session coupling |
-| `coc-filtering.getCocFilterValues()` | NO, wrap it | Hardcoded `coc-` session key prefix |
-| `coc-filtering.clearCocFilters()` | NO, write MVP version | Hardcoded `coc-` session key prefix |
-| `getAllCertificates()` (in route file) | EXTRACT to lib | Currently a local function in `certificates-of-compliance.js`, needed by MVP too |
-| `buildSeedActivityLog()` | NO, write MVP version | Exploration seeds are too detailed; MVP needs simpler audit trail data |
-| `getAllRegulators()` | EXTRACT to lib | Currently local to route file, useful for MVP audit trail display |
-| `buildListPageContext()` | NO | Too coupled to exploration variants (7 filter paths, scenario mode, tab-specific logic) |
-| Exploration includes (`detail-materials.njk`, etc.) | NO, write simpler versions | Exploration includes have variant-specific logic and styling |
-
-**Extraction recommendation:** Move `getAllCertificates()` and `getAllRegulators()` from `certificates-of-compliance.js` into `coc-utils.js` as shared functions. Both are pure (or near-pure) and useful to both exploration and MVP. This is a safe refactor -- the exploration route file would import them instead of defining them locally.
-
-### 4. Layout and Navigation
-
-The MVP uses the same `v3.njk` layout (which extends `main.html`). No new layout file needed. The `bodyClasses = version` setting means CSS scoped with `.v3 { }` applies to both exploration and MVP pages.
-
-For navigation between exploration and MVP, add a simple `mvp-nav.njk` include that renders a GOV.UK back link or breadcrumb. The index page at `/v3/mvp/coc/` should link to the list. The exploration's regulator index (`/v3/regulator-index`) should gain a link to `/v3/mvp/coc/list` labelled "CoC MVP".
-
-### 5. Data: Same Source, Different Presentation
-
-Both exploration and MVP read from `certificates.json`. The MVP does not need new data fields. The existing data structure already contains everything needed for Increment 1:
-
-- `submissionStatus`, `reviewStatus` -- list page status columns
-- `materials` object -- per-material obligation breakdown
-- `signer` object -- signer name, role, signed date
-- `contact` object -- contact details
-- `history` array -- prior year outcomes
-
-**What the MVP adds that the exploration did not model:**
-
-1. **Audit trail with regulator ID and timestamp.** The exploration's activity log uses name strings (`"Sarah Sheridan"`). The MVP should store the `currentUser.id` alongside the name and capture `new Date().toISOString()` for timestamp precision. The seed activity log function should generate entries with both fields.
-
-2. **Public register compliance column.** This is a new page showing a simplified table of all orgs with a compliance status column. No new data needed -- derived from `submissionStatus` + `reviewStatus` + `obligationStatus`.
-
-3. **Cancellation notification content.** When a cert is cancelled, the MVP needs to display a "notification sent" confirmation page showing the cancellation reason. This is session state only -- store the reason in `mvp-coc-cancel-reason-{orgId}` and display it on the confirmation page.
-
-## Patterns to Follow
-
-### Pattern 1: Route Module Registration
-
-**What:** Each feature area exports a `register*Routes(router)` function that receives the shared v3 router.
-
-**When:** Always. This is the established v3 convention.
-
-**Example:**
-```javascript
-// app/routes/v3/mvp-coc.js
-function registerMvpCocRoutes (router) {
-  const basePath = '/mvp/coc'
-
-  router.get(basePath + '/list', function (req, res) {
-    // ... build context
-    res.render('v3/mvp/coc/list', context)
-  })
-
-  // ... other routes
-}
-
-module.exports = { registerMvpCocRoutes }
-```
-
-### Pattern 2: Session Override for Actions
-
-**What:** Store action outcomes (accept/cancel) as session overrides keyed by `orgId`, rather than modifying `certificates.json`. The list/detail pages merge these overrides onto the base data before rendering.
-
-**When:** For all accept and cancel actions.
-
-**Example:**
-```javascript
-router.post(basePath + '/accept', function (req, res) {
-  var orgId = req.body['orgId']
-  var overrides = req.session.data['mvp-coc-status-overrides'] || {}
-  overrides[orgId] = {
-    reviewStatus: 'Accepted',
-    reviewedBy: req.session.data['currentUser'].name,
-    reviewedById: req.session.data['currentUser'].id,
-    actionDate: todayFormatted(),
-    actionTimestamp: new Date().toISOString()
-  }
-  req.session.data['mvp-coc-status-overrides'] = overrides
-
-  // Add audit trail entry
-  var log = req.session.data['mvp-coc-activity-log'] || {}
-  var entries = log[orgId] || []
-  entries.push({
-    date: todayFormatted(),
-    timestamp: new Date().toISOString(),
-    userId: req.session.data['currentUser'].id,
-    user: req.session.data['currentUser'].name,
-    type: 'Accept',
-    subject: 'Certificate accepted'
-  })
-  log[orgId] = entries
-  req.session.data['mvp-coc-activity-log'] = log
-
-  req.session.data['mvp-coc-accept-banner'] = orgId
-  res.redirect('/' + version + basePath + '/detail?orgId=' + orgId)
-})
-```
-
-### Pattern 3: Temporary Banner Flags
-
-**What:** Set a session flag before redirect, display a success/notification banner on the target page, then clear the flag so it only shows once.
-
-**When:** After accept, cancel, or any state-changing action.
-
-**Example:**
-```javascript
-// In route handler (after action):
-req.session.data['mvp-coc-accept-banner'] = orgId
-
-// In subsequent GET handler:
-var bannerOrgId = req.session.data['mvp-coc-accept-banner']
-if (bannerOrgId) {
-  context.showAcceptBanner = true
-  delete req.session.data['mvp-coc-accept-banner']
-}
-```
-
-### Pattern 4: Resubmission Handling
-
-**What:** When a cancelled cert is resubmitted, reset its override to `Pending` so it re-enters the review queue. The activity log retains the full history (original accept/cancel plus resubmission).
-
-**When:** For the "accept resubmission" and "cancel resubmission" user stories.
-
-**Example:** Use a "resubmit" action route that clears the override for a given orgId and adds a "Resubmitted" entry to the activity log. In the prototype, this is triggered by a link/button on the detail page (available when status is "Cancelled").
-
-## Anti-Patterns to Avoid
-
-### Anti-Pattern 1: Sharing Template Includes Between Exploration and MVP
-
-**What:** Importing exploration includes (e.g., `detail-materials.njk`) into MVP templates.
-
-**Why bad:** Exploration includes contain variant-specific conditional logic, MoJ sub-nav wiring, and styling that does not apply to the MVP. Changes to exploration includes during ongoing design work would break the MVP.
-
-**Instead:** Write simpler MVP-specific includes. They will be shorter (the exploration `detail-materials.njk` has allocation UI, scenario toggles, and 7 filter variant hooks that the MVP does not need).
-
-### Anti-Pattern 2: Modifying the Exploration Route File for MVP
-
-**What:** Adding MVP routes inside `certificates-of-compliance.js`.
-
-**Why bad:** That file is already 1,435 lines. Adding MVP routes would make it unmaintainable and create merge conflicts if exploration work continues in parallel.
-
-**Instead:** Create `mvp-coc.js` as a separate route module. Extract any shared helpers (like `getAllCertificates`) into `coc-utils.js`.
-
-### Anti-Pattern 3: Using the Same Session Keys
-
-**What:** Having the MVP read/write the same `coc-*` session keys as the exploration.
-
-**Why bad:** Filtering a list in the MVP would change filters in the exploration, and vice versa. Accepting a cert in the MVP would change its status in the exploration. Session state would leak between the two, creating confusing behaviour during demos.
-
-**Instead:** Use `mvp-coc-*` prefix for all MVP session keys. The only shared session state should be `currentUser` (set by the v3 middleware).
-
-### Anti-Pattern 4: Building a Separate Data File for MVP
-
-**What:** Creating `mvp-certificates.json` with a subset of data.
-
-**Why bad:** Two data sources drift apart. Updates to certificate records need to happen in two places. The exploration and MVP should show the same organisations.
-
-**Instead:** Both read from `certificates.json`. The MVP just presents fewer columns and simpler interactions.
-
-## MVP Route Structure
-
-```
-GET  /v3/mvp/coc/list                    -- Certificate/statement list
-POST /v3/mvp/coc/list                    -- Apply filters
-GET  /v3/mvp/coc/list-clear              -- Clear filters
-GET  /v3/mvp/coc/detail?orgId=           -- Certificate detail (materials, contact, signer, audit trail)
-GET  /v3/mvp/coc/accept?orgId=           -- Accept confirmation page
-POST /v3/mvp/coc/accept                  -- Process accept action
-GET  /v3/mvp/coc/cancel?orgId=           -- Cancel with reason page
-POST /v3/mvp/coc/cancel                  -- Process cancel action
-GET  /v3/mvp/coc/cancel-notification     -- Cancellation notification confirmation
-GET  /v3/mvp/coc/public-register         -- Public register with compliance column
-```
-
-10 routes total. This is intentionally minimal compared to the exploration's 30+ routes.
-
-## Build Order (Dependency-Aware)
-
-Build in this order because each step depends on the previous:
-
-1. **Scaffold and shared code extraction** -- Create `views/v3/mvp/coc/` folder, create `routes/v3/mvp-coc.js` skeleton, register in `index.js`. Extract `getAllCertificates()` and `getAllRegulators()` to `coc-utils.js`.
-
-2. **List page** -- Build the list with filtering. Depends on: scaffold, `getAllCertificates()`, `filterCocCertificates()`, MVP filter wrapper.
-
-3. **Detail page** -- Build the certificate detail view with materials table, signer info, contact details, and audit trail. Depends on: list page (for navigation), `getMaterialBreakdown()`.
-
-4. **Accept action** -- Accept confirmation page and POST handler. Depends on: detail page (entry point), session override pattern, audit trail.
-
-5. **Cancel action + notification** -- Cancel with reason page, POST handler, and cancellation notification confirmation. Depends on: detail page, session override pattern, audit trail.
-
-6. **Public register** -- Standalone page showing compliance column. Depends on: `getAllCertificates()` (for status derivation).
-
-7. **Styling and polish** -- `_v3-mvp.scss`, banner notifications, responsive adjustments.
+### Internal boundaries (all one-way OUT)
+
+| Boundary | Communication | Notes |
+|----------|---------------|-------|
+| casework → org-single-view-poc | Deep-link (`?section=…&review=…`) | Case-detail surface. POC already builds these exact URLs (`buildDeepLinks`); reuse the same query convention. Read-only. |
+| casework → packaging-data review | Deep-link `/v3/packaging-data/packaging-data-details` | Decision page for packaging cases |
+| casework → manage-registration review | Deep-link `/v3/manage-registration/org-registration-details` (+ grant-reg / refuse-reg) | Decision pages for registration cases |
+| casework → approved-person review | Deep-link `/v3/approved-person-applications/approved-person-details` | Decision page for AP cases |
+| casework → main CoC detail | Deep-link `/v3/certificates-of-compliance/main/certificate-details` | Decision page for CoC cases — **link only, never write into main** |
+| casework → team-config.json | Direct import (read-only) | `compliance-schemes` team = 1 team-lead + 10 caseworkers, the two roles needed |
+| casework → coc-utils.js | Direct import (read-only) | Pure functions; adding a consumer is safe |
+
+### Boundaries it must NOT cross (hard constraints)
+
+| Forbidden coupling | Why | Enforcement |
+|--------------------|-----|-------------|
+| Reading/writing `m3-*`, `mr3-*`, `pd3-*` session bags | Couples to the three per-process allocation models the milestone protects | Use a distinct `cw-*` prefix; key by `caseId` not `orgId` |
+| Editing `certificates-of-compliance/main` or `/allocation` views/routes | Canonical + protected | Deep-link only; never `res.render` a main/allocation template from casework |
+| Writing `certificates.json` / `submissions.json` / `org-single-view-poc.json` | Shared/owned data | Own `casework-poc.json`; treat all others read-only |
+| Refactoring the POC's `buildSignals` into a shared module | Modifies a protected isolated POC | Copy the logic into `lib/casework.js` (prototype-sanctioned duplication) |
+
+## Suggested build order
+
+Ordered by dependency; each step is independently demoable and respects the no-touch rule.
+
+1. **Mock data + pure logic foundation** — `data/casework-poc.json` (scheme-wide, 4 processes, fixed demo date) and `lib/casework.js` (`buildCases`, `priority`, `splitAutoVsFlagged`). No views yet. *Depends on: nothing. Unblocks everything.*
+2. **Route skeleton + wiring** — `routes/v3/casework.js` with `registerCaseworkRoutes`, persona application (team-lead/caseworker), the one-line registration in `index.js`, and a `?view=` switch rendering empty `views/v3/casework/index.njk`. *Depends on: 1.*
+3. **Caseworker queue** — `caseworker-queue.njk`: one priority-ordered cross-process list with process tag + priority + risk flag; "Open case" deep-links to the POC. *Depends on: 1, 2. Demoable: the cross-process queue.*
+4. **Flagging engine** — `analyseAndFlag()` (copy/adapt POC signal logic to scheme scale) + `coc-utils` checks; attach `riskFlag` to cases; queue shows only flagged + assigned work. *Depends on: 1, 3.*
+5. **Team-lead dashboard** — `team-lead-dashboard.njk`: scheme-wide stats by process, flagged-vs-auto split, "where the issues are". *Depends on: 1, 4. Demoable: oversight view.*
+6. **Allocation** — `allocate-picker.njk` (moj-multi-select, single `data-module` per the MoJ rule) + POST writing `cw-assignments`; flagged cases route from dashboard → caseworker queue. *Depends on: 4, 5. Demoable: flag → team lead → allocate → queue.*
+7. **Auto-approved log + audit trail** — `auto-approved-log.njk` (spot-check) and `audit-trail.njk` + `cw-audit` writes on every state change. *Depends on: 4, 6. Demoable: the auto/flagged split with audit.*
+8. **End-to-end wiring + deep-links to review pages** — confirm "Open case → org single view → Review → existing decision page → return" round-trips; flash banners; PRG redirects with version prefix; `README.md`. *Depends on: all. Demoable: full journey.*
+
+## Anti-Patterns (specific to this build)
+
+### Anti-Pattern 1: Keying assignments by orgId (copying the allocation tools too literally)
+**What people do:** Reuse the allocation tools' `{ orgId: caseworkerId }` bag shape.
+**Why it's wrong:** One organisation legitimately has several open cases across the four processes; an `orgId` key collapses them into one assignment and breaks the cross-process queue.
+**Do this instead:** Key the `cw-assignments` bag by the unified `caseId` (`<process>-<orgId>-<period>`).
+
+### Anti-Pattern 2: Building case rows / stats in the route file
+**What people do:** Assemble HTML fragments or `govukTable` rows in `casework.js`.
+**Why it's wrong:** Violates the routes-vs-templates separation hard rule.
+**Do this instead:** Route passes raw case objects + computed stats; the `.njk` includes build all markup (use the `.push()` row pattern — Nunjucks has no array `map`/`filter`).
+
+### Anti-Pattern 3: Refactoring the POC to share its signal engine
+**What people do:** Export `buildSignals` from `org-single-view-poc.js` to avoid duplication.
+**Why it's wrong:** Modifies a protected isolated POC and risks regressing it — exactly what the milestone forbids.
+**Do this instead:** Copy the logic into `lib/casework.js` / `lib/casework-signals.js`. The prototype explicitly accepts this duplication (`allocation.js`: "Duplicated from mvp-coc.js so the allocation pages can render … without coupling").
+
+### Anti-Pattern 4: Manual priority controls
+**What people do:** Add a "set priority" control on the dashboard/queue.
+**Why it's wrong:** PROJECT.md lists "Manual priority assignment by managers" as out of scope — priority is derived from age/SLA.
+**Do this instead:** Compute `priority` in `lib/casework.js` from received date / deadline; render it read-only.
+
+### Anti-Pattern 5: A tabbed queue that renders only the active panel
+**What people do:** Render only the selected tab's rows.
+**Why it's wrong:** Snapshots are static HTML; inactive panels are lost forever (`snapshot-page.js` aborts). CLAUDE.md hard rule.
+**Do this instead:** Render every panel into the DOM with `govuk-tabs__panel--hidden` on inactive ones — or prefer a single sorted list with filters over tabs.
+
+## Confidence Assessment
+
+| Area | Confidence | Reason |
+|------|------------|--------|
+| Isolation strategy | HIGH | Directly copies three existing isolated modules in the same codebase |
+| Reuse of coc-utils | HIGH | Pure functions already imported by 4 routes; verified signatures |
+| Case-detail reuse (POC) | HIGH | POC already builds `?section=`/`?review=` deep-links and a signal engine; read the route in full |
+| Deep-link targets | HIGH | Confirmed every per-process review route path exists |
+| Signal-engine reuse approach | MEDIUM | Copy-vs-export is a judgement call; copy recommended to honour the no-touch rule, but it adds maintenance |
+| Cross-process case model shape | MEDIUM | New abstraction not yet in the codebase; shape proposed from observed data, will firm up against the v4 mock during build step 1 |
 
 ## Sources
 
-- Direct codebase analysis of `app/routes/v3/index.js`, `app/routes/v3/certificates-of-compliance.js`, `app/lib/coc-utils.js`, `app/lib/coc-filtering.js`, `app/data/certificates.json`, `app/views/v3/VERSION.md`
-- GOV.UK Prototype Kit v13 auto-routing convention (views served as GET routes)
-- Project `CLAUDE.md` coding conventions (versioned architecture, session override pattern, route module registration)
-- Product requirements from `app/docs/coc_context/atos_product_doc.md` (Increment 1 scope)
+- `app/routes/v3/org-single-view-poc.js` — isolated POC pattern, signal engine (`buildSignals`), compare/PRN builders, deep-link builder, session plumbing (read in full)
+- `app/routes/v3/allocation.js` — m3 allocation model, personas (`applyPersonaForJourney`), team-config usage, deliberate-duplication precedent (read in full + lines 1141–1740)
+- `app/lib/coc-utils.js` — reusable pure functions: `getObligationStatus`, `isAutoAcceptCandidate`, `getMaterialBreakdown`, `getObligationPercent`, `needsAttention` (read in full)
+- `app/data/org-single-view-poc.json` — isolated-mock discipline and shape to mirror (read in full)
+- `app/routes/v3/index.js` — single-line module registration pattern and default `currentUser`
+- `app/routes/v3/auto-accept-coc.js` — isolated session-key namespacing precedent for auto-approval
+- `app/routes/v3/manage-registration-allocation.js`, `manage-packaging-data-allocation.js` — `mr3-*` / `pd3-*` per-process session-key prefixes (the bags NOT to share)
+- `app/data/team-config.json` — `compliance-schemes` team = 1 team-lead + 10 caseworkers (the two roles)
+- `app/data/certificates.json`, `app/data/submissions.json` — cross-process data shapes
+- `app/views/layouts/v3.njk`, `app/views/v3/org-single-view-poc/index.njk`, `app/views/caseworking-patterns/*` — layout + chrome reuse
+- `.planning/PROJECT.md` — v4.0 milestone goal, roles, isolation constraint, out-of-scope (manual priority)
+- `CLAUDE.md` — routes-vs-templates separation, version-prefix redirects, `_unchecked` sentinel, snapshot panel rule, MoJ single-`data-module` rule, sentence-case content
+
+---
+*Architecture research for: isolated unified-casework orchestration layer*
+*Researched: 2026-06-15*

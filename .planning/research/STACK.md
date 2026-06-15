@@ -1,255 +1,143 @@
-# Technology Stack: v3.0 CoC MVP
+# Stack Research
+
+**Domain:** GOV.UK Prototype Kit — internal regulator casework orchestration UI (v4.0 Unified casework workflow)
+**Researched:** 2026-06-15
+**Confidence:** HIGH (all component availability verified against the actual `node_modules` of this repo, not training data)
+
+> **Stack is fixed — this is a component-selection study, not a stack study.** No new frameworks or dependencies. The job here is to map each NEW v4.0 surface (cross-process work queue, scheme-wide team-lead dashboard, exception/triage view, assignment-from-dashboard) to the right *already-installed* GOV.UK / MoJ / DWP component or established project pattern, in the project's mandated order: GOV.UK first → MoJ → DWP → custom CSS last. Every component below was confirmed present in `node_modules` at the pinned version.
+
+## Verified installed versions
+
+| Package | Pinned | Installed (verified) | Notes |
+|---------|--------|----------------------|-------|
+| `govuk-prototype-kit` | ^13.19.1 | 13.19.1 | Macros auto-global, no `{% from %}` needed |
+| `govuk-frontend` | 5.13.0 | 5.13.0 | Do not assume rebrand colour API |
+| `@ministryofjustice/frontend` | ^8.0.1 | 8.0.1 | Default bias for internal staff tools |
+| `@dwp/dwp-frontend` | ^3.4.0 | 3.4.0 | Pinned to 3.x — 4.x needs the GOV.UK rebrand, do not upgrade |
+| `@govuk-prototype-kit/task-list` | 2.0.0 | 2.0.0 | Legacy plugin; `govukTaskList` is now native in v5.13 — prefer the native macro |
+
+## Recommended components by surface
+
+These are the four NEW surfaces. For each, the column "Source" states GOV.UK / MoJ / DWP / project-pattern, and "Verified" confirms the macro or class exists in the installed package.
+
+### Surface 1 — Cross-process caseworker work queue (prioritised, task-typed, sortable/filterable)
+
+| Need | Component | Source | Verified | Why it fits |
+|------|-----------|--------|----------|-------------|
+| The list itself (priority-ordered rows across 4 processes) | `govukTable` + manual `aria-sort` headers, OR `govukTaskList` | GOV.UK | `govukTable` macro present; `govukTaskList` present (native in 5.13) and already used once at `org-single-view-poc/includes/registration-submission.njk` | This codebase builds **every** existing list with `govukTable` (439 `govukTag` / 99 `govukTable` uses; only 1 `govukTaskList` use). Match that. A work queue is dense, multi-column (org, process, task type, priority/age, assignee, action) — that is a table, not a task list. `govukTaskList` is right only for a short single-entity checklist (as in the POC registration files), **not** a cross-org queue. |
+| Sortable columns (by priority/age/SLA, process, assignee) | `moj-sortable-table` (JS module on the `<table>`) | MoJ | `sortable-table` component dir present; `mojSortableTable` is a CSS+JS pattern applied via `aria-sort` attributes, not a wrapping macro | The project already wires this on real queues. Reference: `allocation/includes/submissions-tabs--allocation.njk` (sets `aria-sort` per `th`, `data-type="date"` on date columns). Do **not** hand-roll JS sorting. |
+| Task-type tagging (Registration / Packaging / Approved person / CoC, plus Review/Support/Contact) | `govukTag` with colour modifiers | GOV.UK | `govukTag` present, used 439× in live templates | Already the project's universal status/category device. The POC `taskTag()` helper (`org-single-view-poc.js`) already maps task types → tag colours (blue=Review, amber=Support/Contact, grey=Action). Reuse that exact mapping at scheme scale — no new component. |
+| Priority / SLA / risk severity indicator | `govukTag` (red "Investigate" / yellow "Check") | GOV.UK | present | Mirrors the POC's existing `buildSignals()` severity tags (`Investigate`=red, `Check`=amber). Keeps the new queue visually consistent with the single-org risk view it deep-links into. Priority is **derived** from age/SLA/severity (per PROJECT.md "Out of Scope: manual priority assignment") — render it, don't let users set it. |
+| Filtering the queue (by process, task type, assignee, severity) | `mojFilter` (filter panel) + `mojFilterToggleButton` | MoJ | `filter`, `filter-toggle-button` dirs present | The established filter pattern for v3 list pages (see `allocation/includes/search-panel.njk`, exploration `--moj-filters.njk`). Gives selected-filter "tags" with remove links — exactly what a multi-process queue needs. |
+| Search within the queue | `mojSearch` | MoJ | `search` dir present | Project rule: "Search — always MoJ — cleaner markup". |
+| Pagination (queue may exceed the 15–25 display cap) | `govukPagination` | GOV.UK | present, used 26× | Project caps lists at 15–25 items via `.slice()`; pagination is the standard overflow. Use `mojPagination` instead only if you need result counts / items-per-page controls. |
+
+### Surface 2 — Scheme-wide team-lead dashboard (stat panels + "where the issues are" breakdown + drill-down)
+
+| Need | Component | Source | Verified | Why it fits |
+|------|-----------|--------|----------|-------------|
+| High-level stat panels (auto-approved vs flagged, counts per process) | **Project pattern** `v3-progress-card` / `v3-big-stat` (custom SCSS) — *no GOV.UK macro exists for stat cards* | Project / custom CSS | Confirmed in `dashboard/includes/progress-dashboard-stats.njk` and `_v3.scss` | This is the one genuine gap in the Design System — there is **no** `govukStatCard`/big-number macro. The project already solved it with `v3-progress-card` + colour header modifiers (`--grey/--blue/--green/--red`) laid out on `govuk-grid-row` halves. **Reuse the existing SCSS classes**; do not invent a second stat-card system. (CLAUDE rule: stat/summary sections are the *only* sanctioned use of cards — lists stay as tables.) |
+| Half-doughnut / progress visual variants | **Project pattern** `progress-dashboard-doughnut.njk` / `--charts.njk` | Project / custom | Confirmed present (`dashboard/includes/progress-dashboard-doughnut.njk`) | Already built and snapshotted for the CoC dashboard. If the team-lead dashboard wants a visual split (auto-approved vs flagged), reuse this rather than adding a charting dependency. |
+| "Where the issues are" breakdown (per-process flagged counts, drill into queue) | `govukTable` (compact, one row per process) with a count + drill-down link cell | GOV.UK | present | A 4-row table (one per process) with flagged count + "View flagged" link is denser and more scannable than cards, and matches the project's "tables for lists, cards for stats" rule. Drill-down link carries a pre-applied queue filter (`?process=packaging&severity=red`). |
+| Section navigation between dashboard views (Overview / By process / Auto-approved log) | `mojSubNavigation` | MoJ | `sub-navigation` dir present | Project rule: tabs that act as real URL navigation → `mojSubNavigation` (used on cert detail, allocation `producer-type-sub-nav.njk`). Avoids `govukTabs` (which loses panels in snapshots and can't hold HTML labels). |
+| Drill-down link styling | `govuk-link` class | GOV.UK | n/a (utility class) | CLAUDE rule: always `govuk-link` on links in custom components. |
+| Notification / "X items need allocating" banner | `govukNotificationBanner` | GOV.UK | present, used 139× | The project's standard alert. Use MoJ `mojBanner`/`mojAlert` only if you need dismissible/auto-closing behaviour (you likely don't here). |
+
+### Surface 3 — Exception / triage view (auto-approved vs flagged split + audit / spot-check log)
+
+| Need | Component | Source | Verified | Why it fits |
+|------|-----------|--------|----------|-------------|
+| Auto-approved vs flagged split (two lists / two tabs) | `mojSubNavigation` tabs over two `govukTable`s | MoJ + GOV.UK | both present | Same split pattern the auto-accept folder already explores (`auto-accept/includes/submissions-tabs.njk`). Two clear lists beat a single mixed list. **Keep allocation state distinct from review status** in these columns (recorded steer — a mixed panel was removed). |
+| Auto-approved log (spot-check list with reason, signal summary, timestamp) | `govukTable` + `moj-sortable-table` | GOV.UK + MoJ | present | An audit log is tabular and benefits from sorting by date/process. Each row links into the org single view for spot-check. |
+| Why an item was flagged vs auto-approved (the evidence) | Reuse the POC `buildSignals()` output rendered as `govukTag` + plain text | Project + GOV.UK | present | The signal engine already produces `{ title, detail, severity, tag, href }`. Surface the same objects in the triage view — no new logic, no scores, evidence-first (consistent with the POC's deliberate "no scores" design). |
+| Chronological audit trail of a decision (auto-approved on / spot-checked by / overturned) | `mojTimeline` (preferred) or `dwpTimeline` | MoJ / DWP | both dirs present; `mojTimeline` already used in `v2/organisation.njk`, `v2/chase/chase-history.njk` | The project already uses `mojTimeline` for activity logs — match it. (`mojTimeline` needs the MoJ Nunjucks filters registered; this is already done in the prototype since v2 uses it.) Choose `dwpTimeline` only if mirroring a specific DWP-researched pattern — MoJ is the project default. |
+| Audit-row inline tags (Auto-approved / Flagged / Spot-checked / Overturned) | `govukTag` | GOV.UK | present | Consistent with everywhere else. |
+
+### Surface 4 — Assignment-from-dashboard actions (team lead allocates flagged work to caseworkers)
+
+| Need | Component | Source | Verified | Why it fits |
+|------|-----------|--------|----------|-------------|
+| Select multiple flagged items to assign | `moj-multi-select` (checkbox column + select-all) | MoJ | `multi-select` dir present | The project's validated allocation primitive (PROJECT.md "Simple allocation with MOJ multi-select pattern — v2.0"). **Hard integration rule (CLAUDE.md):** `moj-multi-select` and `moj-sortable-table` cannot share one `data-module` attribute — wrap the table in a separate `<div data-module="moj-multi-select">`. Working reference: `allocation/includes/submissions-tabs--allocation.njk`. The broken `allocation/assign.njk` pattern must **not** be copied. |
+| Bulk action button(s) — "Assign to caseworker", "Auto-distribute" | `mojButtonMenu` (dropdown of bulk actions) or plain `govukButton` group | MoJ / GOV.UK | `button-menu` dir present (note: the *macro* is `mojButtonGroup`; the JS module is `data-module="moj-button-menu"`) | A button menu collapses several bulk actions (assign, distribute, flag for support) into one control. Use a plain `govukButton` if there is only one bulk action. |
+| Choosing the assignee | `govukRadios` (one caseworker) or `govukSelect` only if the team list is long | GOV.UK | both present | Project anti-pattern rule: prefer radios over select. The existing allocation `distribute-settings.njk` / `assign` flow is the model. |
+| Assignment confirmation | `govukNotificationBanner` (success) via the check→display→clear session pattern | GOV.UK | present | Matches the POC's `setFlash`/`takeFlash` one-shot banner pattern (`org-single-view-poc.js`). Reuse that mechanism for the new namespace's session keys. |
+| Persisting the assignment (prototype) | Session data (JSON), not a DB | Prototype Kit | n/a | Follow the POC's `SK` session-key convention with a **new** namespace prefix (e.g. `cw-*`) so it can't collide with `osv-poc-*`, `mvp-coc-*`, or `mr3-*`. |
+
+## The risk → flag → allocate → queue → action journey (component spine)
+
+| Journey step | Surface | Lead component(s) | Reuse, don't rebuild |
+|--------------|---------|-------------------|----------------------|
+| Risk analysed & flagged | (engine) | — | **Reuse the POC `buildSignals()` engine** (`org-single-view-poc.js`) at scheme scale: ±20% YoY variance, PRN pace, failed file checks, late/overdue, resubmission, cert-not-met. Do not re-derive signals. |
+| Flagged work surfaced to team lead | Dashboard | `v3-progress-card` stats + `govukTable` breakdown + `mojSubNavigation` | Existing dashboard includes |
+| Team lead allocates | Assignment | `moj-multi-select` + `mojButtonMenu`/`govukButton` + `govukRadios` | Existing allocation includes |
+| Caseworker sees queue | Work queue | `govukTable` + `moj-sortable-table` + `govukTag` + `mojFilter` | Existing allocation list pattern |
+| Caseworker opens case | (deep link) | — | **Deep-link into the org single view POC and existing per-process review journeys** (`buildDeepLinks()` / `buildActionLinks()` already produce `?section=…&review=…` URLs). Do not rebuild per-process review. |
+| Caseworker actions | (existing journeys) | existing review pages | Existing accept/reject/grant flows |
+
+## Alternatives Considered
+
+| Recommended | Alternative | When the alternative is better |
+|-------------|-------------|--------------------------------|
+| `govukTable` (+ `moj-sortable-table`) for the work queue | `govukTaskList` | Only for a short single-entity checklist (≤ ~6 items, one owner). A cross-process, multi-org, sortable, filterable queue is a table. |
+| `v3-progress-card` custom stat cards | `ucSectionCard` / `ucActionCard` (DWP) | If the team chooses to mirror a DWP-researched "section card" layout — but this would introduce a *second* card system; not worth the inconsistency for a prototype. |
+| `mojTimeline` for the audit log | `dwpTimeline` | If specifically mirroring a DWP pattern the team has researched. MoJ is already wired and used, so it's the lower-risk default. |
+| `mojSubNavigation` for dashboard/triage sections | `govukTabs` | Never here — `govukTabs` can't hold HTML (e.g. count tags) in labels and loses inactive panels in snapshots (CLAUDE hard rules). |
+| `mojFilter` panel | Top-of-page `govukSelect` filters | A small, fixed filter set could sit inline — but the project's filter pattern is `mojFilter`, and the queue has several facets (process × type × severity × assignee). |
+| `mojPagination` | `govukPagination` | Use MoJ when you need visible result counts or items-per-page; otherwise GOV.UK is fine and already used 26×. |
+
+## What NOT to Use
+
+| Avoid | Why | Use Instead |
+|-------|-----|-------------|
+| Any new npm dependency (charting, table, drag-drop, state libs) | Hard stack constraint — design-concept prototype, no new deps | Already-installed GOV.UK/MoJ/DWP components + custom SCSS as last resort |
+| `mojTag` macro | **Archived** in MoJ Frontend 8 (the component's own README is titled "Badge (Archived)"); the `tag/macro.njk` is empty | `govukTag` (project default) or `mojBadge` for status badges |
+| `govukTabs` for dashboard/triage/queue tabs | Can't hold HTML in labels; static snapshots drop inactive panels (CLAUDE hard rules + snapshot script aborts) | `mojSubNavigation` |
+| Hand-rolled JavaScript table sorting | Reinvents a working component; breaks snapshot consistency | `moj-sortable-table` (`aria-sort` + `data-module`) |
+| Building HTML strings in route files | CLAUDE hard rule — routes handle data, templates handle HTML | Pass raw data objects; render in Nunjucks with the `.push()` row pattern |
+| Nunjucks `merge`/`concat`/`slice`/`filter`/`map` array filters | Do not exist in Nunjucks — cause render errors | The `(arr.push(x), arr)` pattern (CLAUDE-REFERENCE) |
+| `dwpKeyDetailsBar` | Retired component per DWP guidance | `mojIdentityBar` (already used in the POC) if an entity-context bar is needed |
+| A second stat-card / card system | Inconsistency; cards are reserved for stat/summary only | Existing `v3-progress-card` / `v3-big-stat` SCSS |
+| Sharing one `data-module` across `moj-multi-select` + `moj-sortable-table` | `createAll` exact-match means both silently fail to attach (CLAUDE hard rule) | Wrap the table in a separate `<div data-module="moj-multi-select">` |
+| Upgrading `@dwp/dwp-frontend` to 4.x | 4.x assumes the GOV.UK rebrand colour API not in govuk-frontend 5.13.0 | Stay on DWP 3.4.0 |
 
-**Project:** Regulator Responsibility Prototype -- CoC MVP
-**Researched:** 2026-03-24
-**Scope:** Stack additions/changes for MVP features ONLY. Base stack and existing v3 exploration code are validated and unchanged.
+## Component patterns by variant
 
-## Executive Summary
+**If the team-lead dashboard needs a visual auto-approved/flagged split:**
+- Reuse `progress-dashboard-doughnut.njk` / `--charts.njk`
+- Because charting is already custom-built and snapshotted — no new dependency, and it stays visually consistent with the CoC dashboard
 
-The MVP requires **no new npm dependencies**. The existing stack (Prototype Kit 13.18.1, GOV.UK Frontend 5.13.0, MoJ Frontend v8, Express, Nunjucks) and existing shared libraries (`coc-utils.js`, `coc-filtering.js`, `companies-house.js`, `person-validator.js`) cover every MVP feature. The work is:
+**If the dashboard is purely numeric (counts only):**
+- Use `v3-progress-card` / `v3-big-stat` cards for headline numbers + a `govukTable` per-process breakdown
+- Because tables carry the "where the issues are" detail; cards carry the at-a-glance totals
 
-1. A new route file for the MVP subsection
-2. Data model extensions to `certificates.json` (3 new fields)
-3. Session data extensions for audit trail (2 new fields per override)
-4. One new utility function added to `coc-utils.js`
-5. One new Nunjucks filter for timestamp formatting
+**If the work queue stays under ~25 rows after slicing:**
+- Skip pagination, keep `moj-sortable-table` only
+- Because the project caps displayed items at 15–25 via `.slice()`; pagination only earns its place above that
 
----
+**If only one bulk action exists (just "Assign to caseworker"):**
+- Use a single `govukButton`, not `mojButtonMenu`
+- Because a menu for one item is overhead
 
-## No New Dependencies Required
+## Version compatibility
 
-Every MVP feature maps to existing capabilities:
-
-| MVP Feature | Covered By | Changes Needed |
-|---|---|---|
-| Certificate list with met/not met sorting | `coc-utils.js` `getObligationStatus()` + native Array `.sort()` | None |
-| Certificate detail with obligation progress | `coc-utils.js` `getMaterialBreakdown()` + `govukTable` | None |
-| Contact details and signer info | Existing `cert.contact` and `cert.signer` fields + `govukSummaryList` | None |
-| Accept flow (inc. resubmissions) | Existing session override pattern in `coc-status-overrides` | Extend with audit fields |
-| Cancel flow (inc. resubmissions) | Existing cancel route pattern with reason/note | Extend with audit fields |
-| Cancellation notification | `govukPanel` or notification banner (display only, not sent) | Template only |
-| Public register compliance column | `govukTag` in list table | Add field to data |
-| Audit trail (regulator ID, timestamp) | Session overrides + activity log | Add 2 fields |
-
----
-
-## Data Model Extensions
-
-### certificates.json -- 3 New Fields
-
-Add to relevant certificate records (not all -- only those needed for resubmission/public register scenarios):
-
-| New Field | Location | Type | Purpose | Example |
-|---|---|---|---|---|
-| `publicRegisterStatus` | Certificate root | `string \| null` | Compliance column for public register view | `"compliant"`, `"non-compliant"`, `null` |
-| `isResubmission` | Certificate root | `boolean` | Flag for certificates that replace a cancelled one | `true` |
-| `previousSubmissionDate` | Certificate root | `string \| null` | Original submission date before resubmission | `"28 Jan 2027"` |
-
-**Why these fields, not session-only:** The list page needs to display public register status and identify resubmissions from seed data without requiring a prior action in the session. Session overrides handle runtime state changes; JSON handles seed state.
-
-**What stays unchanged:** All existing fields (`orgId`, `orgName`, `type`, `submissionStatus`, `submissionDate`, `reviewStatus`, `reviewDate`, `reviewedBy`, `signer`, `materials`, `history`, `contact`, `companyNumber`, `complianceYear`, `assignedTo`). The existing data shape is stable.
-
-**Confidence:** HIGH -- follows established pattern. Existing records already have 15+ fields; adding 3 more is trivial.
-
-### Session Overrides -- 2 New Audit Fields
-
-Extend the existing `coc-status-overrides[orgId]` object:
-
-| Field | Current | New for MVP |
-|---|---|---|
-| `reviewStatus` | Yes | Unchanged |
-| `actionDate` | Yes (human-readable) | Unchanged |
-| `reviewedBy` | Yes (display name) | Unchanged |
-| `reason` | Yes (cancel reason label) | Unchanged |
-| `cancelNote` | Yes | Unchanged |
-| `resubmissionRequested` | Yes | Unchanged |
-| **`regulatorId`** | -- | **NEW**: Regulator ID string for audit (e.g., `"sarah-sheridan"`) |
-| **`actionTimestamp`** | -- | **NEW**: ISO 8601 timestamp for audit (e.g., `"2027-03-24T14:32:00.000Z"`) |
-
-**Source of `regulatorId`:** `req.session.data['currentUser'].id` -- already available in all routes via `team-config.json` seeding.
-
-**Source of `actionTimestamp`:** `new Date().toISOString()` -- native JavaScript, no library needed.
-
-**Confidence:** HIGH -- the override object is already written and read in the existing accept/cancel POST handlers. Adding two properties is a one-line change per handler.
-
----
-
-## Route Architecture for MVP Subsection
-
-### Decision: New Route File, Separate Views Folder
-
-| Aspect | Choice | Rationale |
-|---|---|---|
-| Route file | `app/routes/v3/mvp-certificates.js` | Keeps MVP routes distinct from the 1,435-line exploration file |
-| View folder | `app/views/v3/mvp/` | Clear separation; stakeholders navigate to `/v3/mvp/` for the deliverable |
-| URL prefix | `/v3/mvp/certificates` | Distinct URL space; no collision with `/v3/certificates-of-compliance/` |
-| Session key prefix | `mvp-coc-` | Prevents session state bleed between exploration and MVP |
-| Registration in index | One `require()` line in `app/routes/v3/index.js` | Follows established pattern |
-
-### Route Map
-
-```
-app/routes/v3/mvp-certificates.js
-
-GET  /mvp/certificates                     -- List page (met/not met sorting)
-POST /mvp/certificates                     -- Filter form submission
-
-GET  /mvp/certificates/details             -- Detail page (?orgId=)
-GET  /mvp/certificates/accept              -- Accept confirmation page
-POST /mvp/certificates/accept              -- Accept action
-GET  /mvp/certificates/cancel              -- Cancel form page
-POST /mvp/certificates/cancel              -- Cancel action + audit
-GET  /mvp/certificates/cancel-notification -- Notification content preview
-```
-
-**Why not extend the existing route file:** The existing `certificates-of-compliance.js` is 1,435 lines containing 7 filter design variants, 3-tab logic, email template flows, and allocation seeding. The MVP is deliberately simpler (single list, no tabs, no email flow). A separate file keeps both prototypes independently navigable and avoids accidentally breaking exploration routes during MVP development.
-
-**Confidence:** HIGH -- `app/routes/v3/index.js` already aggregates multiple route modules. Adding one more follows the exact same pattern.
-
----
-
-## Shared Library Changes
-
-### Extend: `app/lib/coc-utils.js` -- Add `recordAuditEntry`
-
-One new exported function:
-
-```javascript
-/**
- * Record an audit entry for a certificate action.
- * Writes regulatorId and timestamp to status overrides,
- * and appends to the activity log.
- *
- * @param {object} sessionData - req.session.data
- * @param {string} orgId - Certificate org ID
- * @param {string} action - Action type ('Accepted', 'Cancelled')
- * @param {object} details - { reviewedBy, reason, cancelNote, resubmissionRequested }
- * @param {object} currentUser - { id, name } from session
- */
-function recordAuditEntry(sessionData, orgId, action, details, currentUser) { ... }
-```
-
-**Why here, not a new file:** Both exploration and MVP routes perform accept/cancel actions that should record audit data. Centralising in the existing `coc-utils.js` avoids duplication. The function is pure (takes session data as parameter, returns nothing, mutates session) -- consistent with the module's existing style.
-
-**No other library changes needed.** `coc-filtering.js`, `companies-house.js`, `person-validator.js`, `registration-filtering.js` are all consumed as-is.
-
-**Confidence:** HIGH -- follows the module's pattern of pure utility functions.
-
-### No Change: All Other Libraries
-
-| Library | MVP Usage | Changes |
-|---|---|---|
-| `coc-filtering.js` | MVP uses simpler sorting (met/not met), may not use full filter panel | None -- MVP can use a subset or inline sorting |
-| `companies-house.js` | Signer validation on detail page | None |
-| `person-validator.js` | Signer CH match/mismatch display | None |
-| `registration-filtering.js` | `buildPagination` if list exceeds page size | None |
-| `allocation.js` | Not used in MVP (no allocation feature in scope) | None |
-| `prn-obligations.js` | Not directly used in MVP (obligations come from `certificates.json` materials) | None |
-
----
-
-## Nunjucks Filter Addition
-
-### `formatDateTime` in `app/filters.js`
-
-| Filter | Input | Output | Purpose |
-|---|---|---|---|
-| `formatDateTime` | ISO timestamp string | `"14:32 on 24 March 2027"` | Audit trail display |
-
-**Implementation:** ~5 lines using native `Date` methods and `toLocaleDateString('en-GB', ...)`. No date library needed.
-
-**Why a filter:** Timestamps appear in audit trail rows, detail page headers, and activity log entries. A filter keeps templates clean: `{{ entry.actionTimestamp | formatDateTime }}`.
-
-**Confidence:** HIGH -- `filters.js` already has `numComma` following the same pattern.
-
----
-
-## What NOT to Add
-
-| Suggestion | Why Not |
-|---|---|
-| New JSON data file for MVP | Reuse `certificates.json`. MVP and exploration share the same source data -- they differ in presentation and route logic, not data. Adding `publicRegisterStatus`, `isResubmission`, `previousSubmissionDate` to existing records is cleaner than a parallel file. |
-| Separate audit trail JSON file | The activity log already lives in session at `coc-activity-log`. Adding a static JSON seed file would duplicate data. Use the existing `buildSeedActivityLog()` function pattern for MVP-specific seeds. |
-| `notifications-node-client` usage | Already in `package.json` but MVP cancellation notification is display-only (show what would be sent). RPD has no notification infrastructure. The template renders on screen; no email is actually sent. |
-| State management library | Session storage is the Prototype Kit way. The existing `coc-status-overrides` + `coc-activity-log` pattern handles all state transitions. |
-| Database (SQLite, etc.) | Prototype for user research. JSON + session is the convention. No persistence needed beyond the session. |
-| Additional CSS or charting libraries | GOV.UK Frontend utility classes + existing `_v3.scss` handle all layout. Obligation progress is shown as tables and tags, not charts. |
-| `moment.js` / `luxon` / `date-fns` | One ISO timestamp format operation does not justify a dependency. `new Date().toISOString()` and `toLocaleDateString()` cover everything. |
-| New MoJ components | Already using `mojSubNavigation`, `mojFilter`, `mojSortableTable` in exploration. MVP may use fewer components (simpler UI). No new MoJ patterns needed. |
-
----
-
-## Integration Points
-
-### Route Registration
-
-```javascript
-// app/routes/v3/index.js -- add one line:
-require('./mvp-certificates.js')(router)
-```
-
-### Layout Inheritance
-
-MVP views extend the same layout as exploration views:
-```nunjucks
-{% extends "layouts/v3.njk" %}
-```
-No layout changes needed.
-
-### Navigation
-
-Add MVP link to `app/views/v3/regulator-index.njk` (the v3 landing page) so stakeholders can navigate to the MVP section alongside existing exploration prototypes.
-
-### Shared Data Flow
-
-```
-certificates.json (static seed)
-  --> getAllCertificates() enrichment (coc-utils functions)
-    --> Session overrides (coc-status-overrides) with audit fields
-      --> Template rendering
-```
-
-MVP reuses the same data pipeline as exploration. The only difference is the route file that calls it and the templates that display it.
-
----
-
-## File Structure Summary
-
-```
-Changes (new or modified):
-
-app/
-├── routes/v3/
-│   ├── index.js                    # MODIFY: add require for mvp-certificates
-│   └── mvp-certificates.js         # NEW: MVP route handlers
-├── views/v3/
-│   └── mvp/
-│       ├── certificates.njk        # NEW: MVP list page
-│       ├── certificate-details.njk # NEW: MVP detail page
-│       ├── accept-certificate.njk  # NEW: Accept confirmation
-│       ├── cancel-certificate.njk  # NEW: Cancel form
-│       └── cancel-notification.njk # NEW: Notification preview
-├── lib/
-│   └── coc-utils.js                # MODIFY: add recordAuditEntry function
-├── data/
-│   └── certificates.json           # MODIFY: add 3 fields to relevant records
-├── filters.js                      # MODIFY: add formatDateTime filter
-└── assets/sass/
-    └── _v3.scss                    # MODIFY: add MVP-specific styles if needed
-```
-
-**No new files in `app/lib/`, `app/utils/`, or `app/data/` beyond what's listed.**
-
----
+| Package A | Compatible with | Notes |
+|-----------|-----------------|-------|
+| govuk-frontend 5.13.0 | @dwp/dwp-frontend 3.4.0 | Compatible. 3.x is the *required* DWP line for this govuk-frontend; do not bump DWP to 4.x |
+| govuk-frontend 5.13.0 | @ministryofjustice/frontend 8.0.1 | Compatible; MoJ JS components (sortable-table, multi-select, button-menu, filter) need their `data-module` and the MoJ JS bundle — already wired in this prototype |
+| `mojTimeline` | n/a | Requires MoJ Nunjucks filters registered — already done (v2 uses `mojTimeline` in production templates) |
+| `govukTaskList` | govuk-frontend 5.13 | Native macro in 5.13; the `@govuk-prototype-kit/task-list` 2.0.0 plugin is legacy — prefer the native macro to avoid divergence |
 
 ## Sources
 
-- Existing codebase analysis: `app/routes/v3/certificates-of-compliance.js` (1,435 lines), `app/lib/coc-utils.js`, `app/lib/coc-filtering.js`, `app/data/certificates.json` -- HIGH confidence (direct code inspection)
-- `CLAUDE.md` architecture principles and coding conventions -- HIGH confidence (project documentation)
-- `.planning/PROJECT.md` constraints: "no changes to the stack" -- HIGH confidence (project constraint)
-- `package.json` current dependency versions -- HIGH confidence (codebase)
-- Session override pattern analysis from existing accept/cancel POST handlers -- HIGH confidence (working code)
+- `node_modules/@ministryofjustice/frontend/moj/components/` (filesystem) — confirmed every MoJ component dir (sortable-table, filter, filter-toggle-button, multi-select, button-menu, sub-navigation, search, pagination, timeline, badge, identity-bar). HIGH confidence (direct inspection of installed package).
+- `node_modules/@ministryofjustice/frontend/moj/components/tag/README.md` — confirmed `mojTag` is **archived** ("Badge (Archived)") and `macro.njk` is empty. HIGH.
+- `node_modules/@dwp/dwp-frontend/components/` (filesystem) — confirmed timeline, side/horizontal-navigation, key-details-bar, quick-reference, uc cards. HIGH.
+- `node_modules/govuk-frontend/dist/govuk/components/` + `task-list/macro-options.json` — confirmed `govukTaskList`, `govukTable`, `govukTag`, `govukPagination`, `govukNotificationBanner` and their options native in 5.13.0. HIGH.
+- `package.json` + per-package `package.json` version reads — confirmed pinned versions (kit 13.19.1, govuk 5.13.0, moj 8.0.1, dwp 3.4.0). HIGH.
+- Live usage counts via `grep` over `app/views/**/*.njk` — `govukTag` 439×, `govukTable` 99×, `govukTaskList` 1×, `mojTimeline`/`mojIdentityBar`/`mojNotificationBadge` present; established sortable+multi-select reference at `allocation/includes/submissions-tabs--allocation.njk`. HIGH.
+- `app/routes/v3/org-single-view-poc.js` — confirmed the reusable signal engine (`buildSignals`), task-tag mapping (`taskTag`), deep-link builders (`buildDeepLinks`/`buildActionLinks`), and flash/session conventions. HIGH.
+- `CLAUDE.md` / `CLAUDE-REFERENCE.md` — project hard rules (GOV.UK-first ordering, no unbundled macros, table-not-cards, tabs/snapshot rules, multi-select vs sortable `data-module` conflict, Nunjucks array-filter ban). HIGH.
 
 ---
-
-*Stack research for v3.0 CoC MVP milestone: 2026-03-24*
+*Component-selection research for: v4.0 Unified casework workflow (cross-process work queue, scheme-wide dashboard, exception/triage view, assignment actions)*
+*Researched: 2026-06-15*
