@@ -21,6 +21,10 @@ var version = 'v3'
 // Single source of truth for casework session keys. Every value
 // MUST use the cw- prefix — the prefix IS the isolation boundary.
 // Seeded thin for the scaffold; later phases (30+) extend it.
+// Phase 30 added no new keys: the ?debug=cases dump is stateless
+// (it reads computed data from the casework-engine lib and writes
+// no session state), and the provisional thresholds config lives
+// in the lib, not a session key (runtime override was deferred).
 var SESSION_KEYS = {
   PERSONA: 'cw-persona'
 }
@@ -82,9 +86,27 @@ function registerCaseworkRoutes (router) {
   // ?view=caseworker → caseworker stub; anything else (or no
   // param) → team-lead default. Persona is applied per route so
   // ?view= always wins over the v3 default-currentUser fallback.
+  //
+  // ?debug=cases is a dev-only verification dump (D-10): it returns
+  // the computed case list + the auto-vs-flagged split as JSON to
+  // prove the Phase 30 computation (SC3 + FLAG-03 team-lead routing).
+  // The branch sits around the existing render, so when the param is
+  // absent the persona stubs stay bare (unchanged from Phase 29). A
+  // raw res.json of computed data is data, not HTML built in a route.
   router.get('/casework', function (req, res) {
     var view = req.query.view === 'caseworker' ? 'caseworker' : 'team-lead'
     applyPersonaForJourney(req, view)
+    if (req.query.debug === 'cases') {
+      // Local require inside the branch keeps the bare-stub render path
+      // clean. casework-engine is a cw- module (the only new import) —
+      // no CoC main / CoC allocation / per-process allocation imports.
+      var engine = require('../../lib/casework-engine')
+      return res.json({
+        cases: engine.buildAllCases(),
+        split: engine.getSplit(),
+        thresholds: engine.THRESHOLDS
+      })
+    }
     res.render(version + '/casework/' + view, { activeView: view })
   })
 
