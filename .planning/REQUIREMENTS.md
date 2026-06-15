@@ -51,7 +51,7 @@ Requirements for the unified casework workflow — an isolated orchestration lay
 
 - [ ] **E2E-01**: The full journey is demoable: producer submits → system flags risk → team lead → allocate → caseworker queue → open case → action → return
 - [ ] **E2E-02**: Completed work leaves the queue when the caseworker returns from a deep-linked action
-- [ ] **E2E-03**: The new casework area is fully isolated — it does not modify or break CoC main, CoC allocation, or the per-process allocation tools
+- [x] **E2E-03**: The new casework area is fully isolated — it does not modify or break CoC main, CoC allocation, or the per-process allocation tools
 
 ## Future Requirements
 
@@ -120,7 +120,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | QUEUE-06 | Phase 33 | Pending |
 | E2E-01 | Phase 35 | Pending |
 | E2E-02 | Phase 35 | Pending |
-| E2E-03 | Phase 29 | Pending |
+| E2E-03 | Phase 29 | Complete |
 
 **Coverage:**
 - v4.0 requirements: 28 total
