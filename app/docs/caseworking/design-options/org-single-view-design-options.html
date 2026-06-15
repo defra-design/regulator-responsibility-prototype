@@ -1313,6 +1313,48 @@
             <p class="takeaway"><strong>Watch out:</strong> A score hides its reasoning, invites gaming and false confidence, and would need governance sign-off as an automated assessment. Plain-words signals keep the human judgement — and the audit trail — in the caseworker's hands.</p>
           </section>
 
+          <!-- ───────────────────────── Removing and replacing an approved person ───────────────────────── -->
+          <hr class="govuk-section-break govuk-section-break--xl">
+          <div class="section-head">
+            <h2 class="govuk-heading-l">Removing and replacing an approved person</h2>
+            <p>Added 15 June 2026. The POC can review an incoming change of approved person, but a caseworker cannot yet start a removal or nominate a new one. These options explore how the removal and nomination journeys should work. Whichever we choose, the warnings about what removal does must travel with it.</p>
+          </div>
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Option A — A separate guided flow <span class="status status--rec">Chosen — built in the POC</span></h2>
+            <p class="govuk-body">Launched from the approved persons tab. Removing a person opens a confirm step that spells out the consequences first. Nominating opens a short flow — an existing account member or someone new, then check your answers — and the new nominee comes back through the verification review that already exists. This mirrors the existing service, minus the search step, because you've already found the producer.</p>
+            <div class="gds">
+              <p class="gds-mock-label">Mockup — confirm step before removing a person</p>
+              <p class="gds-h2" style="margin-bottom:2px;">Remove Mark Henderson as approved person?</p>
+              <div class="gds-inset" style="border-left-color:#d4351c;">
+                <p style="font-weight:700;">The organisation cannot submit packaging data without an approved person.</p>
+                <p class="gds-quiet" style="margin:0;">Delegated people are downgraded to basic users. Check with other nation regulators first.</p>
+              </div>
+              <a href="#" class="gds-btn">Remove person</a>
+              <a href="#" class="gds-link" style="margin-left:14px;">Cancel</a>
+            </div>
+            <p class="takeaway"><strong>Watch out:</strong> This adds pages compared with deciding in place — but a structural change deserves room for the warning and a check-answers step. The warning wording is carried from the existing service and needs confirming with the regulators.</p>
+            <p class="takeaway"><strong>Best for:</strong> A careful, auditable change. The consequences are shown before the action, and the nominee still passes through verification.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section class="card">
+            <h2 class="govuk-heading-l">Option B — Inline on the tab <span class="status status--proposed">Considered</span></h2>
+            <p class="govuk-body">A "Remove" control on each person's row and a "Nominate approved person" button reveal inline forms on the approved persons tab. Fewer pages, everything stays in one view.</p>
+            <div class="gds">
+              <p class="gds-mock-label">Mockup — remove control in the people table</p>
+              <table style="width:100%;border-collapse:collapse;">
+                <thead><tr><th>Name</th><th style="width:140px;">Type</th><th style="width:120px;">Status</th><th style="width:100px;"></th></tr></thead>
+                <tbody>
+                  <tr><td>Mark Henderson</td><td>Approved</td><td>Accepted</td><td><a class="gds-link" href="#">Remove</a></td></tr>
+                  <tr><td>Priya Shah</td><td>Delegated</td><td>Accepted</td><td><a class="gds-link" href="#">Remove</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="takeaway"><strong>Watch out:</strong> Little room for the consequences-of-removal warning or a check-answers step. A structural change made from a table row is easy to do by accident and leaves less of an audit trail.</p>
+          </section>
+
           <!-- ───────────────────────── Decisions ───────────────────────── -->
           <hr class="govuk-section-break govuk-section-break--xl">
           <section class="card">

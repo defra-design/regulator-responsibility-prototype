@@ -1,0 +1,33 @@
+{# ============================================================
+   Producer-type sub-navigation.
+   Two-link MoJ sub-nav that splits a list page between direct
+   producers (large + small) and compliance schemes. Mirrors the
+   registration allocation pattern.
+
+   Each href preserves the active tab via `&tab=…` so the new page
+   renders the same tab. No fragment is included so the browser
+   doesn't scroll-jump to the panel on load — the post-init JS in
+   submissions-tabs--allocation.njk re-activates the desired tab via
+   a synthetic click.
+
+   Inputs:
+     producerType            'direct-producer' or 'compliance-scheme'
+     directProducerCount     number
+     complianceSchemeCount   number
+     activeTab               'mine' | 'pending' | 'accepted' | 'rejected'
+   ============================================================ #}
+{% set _tabSuffix = "&tab=" + (activeTab or 'pending') %}
+<nav class="moj-sub-navigation govuk-!-margin-bottom-5" aria-label="Filter by producer type">
+  <ul class="moj-sub-navigation__list">
+    <li class="moj-sub-navigation__item">
+      <a class="moj-sub-navigation__link"
+        {% if producerType == 'direct-producer' %}aria-current="page"{% endif %}
+        href="?producer-type=direct-producer{{ _tabSuffix }}">Direct producers</a>
+    </li>
+    <li class="moj-sub-navigation__item">
+      <a class="moj-sub-navigation__link"
+        {% if producerType == 'compliance-scheme' %}aria-current="page"{% endif %}
+        href="?producer-type=compliance-scheme{{ _tabSuffix }}">Compliance schemes</a>
+    </li>
+  </ul>
+</nav>

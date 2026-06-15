@@ -1,0 +1,25 @@
+{# ============================================================
+   EA Caseworker — packaging data submission details
+   Design baseline: v1/packaging-data/packaging-data-details.njk
+   Allocation-specific extras via the shared body include:
+     - Assigned-to row with "Assign to me" action on unassigned cases
+     - Activity timeline + case notes
+   Action buttons (Accept / Reject) only render when isMine.
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ submission.orgName }} – Manage packaging data submissions – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to all submissions",
+    href: "/" + version + "/manage-packaging-data/allocation/caseworker/submissions"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% include "v3/manage-packaging-data/allocation/includes/submission-details-body.njk" %}
+{% endblock %}

@@ -1,0 +1,255 @@
+{# ============================================================
+   Packaging data submission details — shared body for both allocation
+   personas.
+   Design baseline: v1/packaging-data/packaging-data-details.njk
+   Allocation-specific extras:
+     - Assigned-to row in the submission details card
+     - Activity timeline + case notes (replaces the static
+       producer/regulator comment cards)
+     - Accept / Reject actions routed through the allocation journey
+
+   Inputs (from the route):
+     submission     enriched packaging data submission (displayStatus applied)
+     journeyBase    e.g. "/v3/manage-packaging-data/allocation/caseworker"
+     isMine, isUnallocated, isTeamLead
+     assignSuccess, acceptSuccess, rejectSuccess
+     activity, addCommentUrl, commentError
+   ============================================================ #}
+
+{% set submissionStatus = submission.packagingStatus or submission.displayStatus %}
+{% set submissionStatusColour = submission.packagingStatusColour or submission.statusColour or 'blue' %}
+
+{% set submissionStatusHtml %}
+<strong class="govuk-tag {{ submission.displayStatusClass }}">
+  {{ submission.displayStatus }}</strong>{% endset %}
+{% set submissionDateHtml %}
+  {% if submission.time and submission.date %}
+    {{ submission.time }} on {{ submission.date }}
+  {% elif submission.date %}
+    {{ submission.date }}
+  {% else %}
+    Not provided
+  {% endif %}
+{% endset %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {# One-time success banners.
+       assignSuccess — after self-assigning from this page
+       acceptSuccess — after the allocation accept journey
+       rejectSuccess — after the allocation reject journey #}
+    {% if assignSuccess %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {% set assignBannerHtml %}
+            <p class="govuk-body govuk-!-margin-bottom-0">This case is now assigned to you.</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: assignBannerHtml,
+            titleText: "Case assigned",
+            type: "success"
+          }) }}
+        </div>
+      </div>
+    {% endif %}
+    {% if acceptSuccess %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {% set acceptBannerHtml %}
+            <h3 class="govuk-notification-banner__heading">
+              {{ submission.orgName }}'s packaging submission has been accepted
+            </h3>
+            <p class="govuk-body">The organisation has been notified by email.</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: acceptBannerHtml,
+            type: "success",
+            titleText: "Submission has been accepted"
+          }) }}
+        </div>
+      </div>
+    {% elif rejectSuccess %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {% set rejectBannerHtml %}
+            <h3 class="govuk-notification-banner__heading">
+              {{ submission.orgName }}'s packaging data submission has been rejected
+            </h3>
+            <p class="govuk-body">An email has been sent to the organisation with the reason for rejection.</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: rejectBannerHtml,
+            type: "information",
+            titleText: "Submission has been rejected"
+          }) }}
+        </div>
+      </div>
+    {% endif %}
+
+    <span class="govuk-caption-xl">Manage packaging data submissions</span>
+    <h1 class="govuk-heading-xl">{{ submission.orgName }}</h1>
+
+    {# Organisation details — same structure as the registration allocation
+       details page. First row links to the producer single view. #}
+    {{ govukSummaryList({
+        rows: [
+            {
+                key: {
+                    text: "Organisation record"
+                },
+                value: {
+                    html: 'To see the organisation\'s history, people and submissions, <a href="/' + version + '/org-single-view-poc" class="govuk-link govuk-link--no-visited-state">view the organisation</a>.'
+                }
+            },
+            {
+                key: {
+                    text: "Organisation type"
+                },
+                value: {
+                    text: submission.typeLabel or "Not provided"
+                }
+            },
+            {
+                key: {
+                    text: "Organisation ID"
+                },
+                value: {
+                    text: submission.orgId or "Not provided"
+                }
+            },
+            {
+                key: {
+                    text: "Registered address"
+                },
+                value: {
+                    html: submission.registeredAddress if submission.registeredAddress else "Not provided"
+                }
+            },
+            {
+                key: {
+                    text: "Companies House number"
+                },
+                value: {
+                    html: (submission.companiesHouseNumber if submission.companiesHouseNumber else "Not listed") + ('<br><a href="https://find-and-update.company-information.service.gov.uk/company/' + submission.companiesHouseNumber + '" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>' if submission.companiesHouseNumber else '')
+                }
+            }
+        ]
+    }) }}
+
+    {% set baseRows = [
+      {
+        key: {
+          text: "Status"
+        },
+        value: {
+          html: submissionStatusHtml | safe
+        }
+      },
+      {
+        key: {
+          text: "Submitted"
+        },
+        value: {
+          html: submissionDateHtml
+        }
+      },
+      {
+        key: {
+          text: "Submitted by"
+        },
+        value: {
+          html: submission.submittedBy if submission.submittedBy else ("User " + submission.orgId)
+        }
+      },
+      {
+        key: {
+          text: "Account role"
+        },
+        value: {
+          html: submission.accountRole if submission.accountRole else "Approved Person"
+        }
+      },
+      {
+        key: {
+          text: "Telephone"
+        },
+        value: {
+          text: submission.telephone if submission.telephone else "Not provided"
+        }
+      },
+      {
+        key: {
+          text: "Email"
+        },
+        value: {
+          text: submission.email if submission.email else "Not provided"
+        }
+      }
+    ] %}
+
+    {# Packaging data file download row #}
+    {% if submission.packagingDataFile %}
+      {% set _ = baseRows.push({
+        key: {
+          text: "Packaging data"
+        },
+        value: {
+          html: submission.packagingDataFile
+        },
+        actions: {
+          items: [
+            {
+              href: "/" + version + "/manage-registration/file-download",
+              text: "Download",
+              visuallyHiddenText: "packaging data file"
+            }
+          ]
+        }
+      }) %}
+    {% endif %}
+
+    {# Actioned rows — who accepted/rejected the submission and when (session). #}
+    {% if submission.actionedBy %}
+      {% set actionVerb = "Accepted" if submission.displayStatus == "Accepted" else "Rejected" %}
+      {% set _ = baseRows.push({
+        key: { text: actionVerb + " by" },
+        value: { text: submission.actionedBy }
+      }) %}
+      {% set _ = baseRows.push({
+        key: { text: actionVerb + " date" },
+        value: { text: (submission.actionDate | displayDate) + (" at " + submission.actionTime if submission.actionTime else "") }
+      }) %}
+      {% if submission.displayStatus == "Rejected" and submission.rejectReason %}
+        {% set _ = baseRows.push({
+          key: { text: "Reason for rejection" },
+          value: { text: submission.rejectReason }
+        }) %}
+      {% endif %}
+    {% endif %}
+
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    <h2 class="govuk-heading-l">Submission details</h2>
+    {% if submission.SubmissionPeriod %}
+      <h3 class="govuk-heading-m">Submission period - {{ submission.SubmissionPeriod }}</h3>
+    {% endif %}
+    {{ govukSummaryList({ rows: baseRows }) }}
+
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    {# Activity — system events + case notes (allocation extra) #}
+    {% include "v3/manage-packaging-data/allocation/includes/activity.njk" %}
+
+    {# Action buttons (Accept / Reject) — allocation flow.
+       Caseworker: only on their own cases. Team lead: always. #}
+    {% if isTeamLead or isMine %}
+      <hr class="govuk-section-break govuk-section-break--l">
+      {% include "v3/manage-packaging-data/allocation/includes/detail-action-buttons.njk" %}
+    {% endif %}
+
+    <p class="govuk-body">
+      <a href="{{ journeyBase }}/submissions" class="govuk-link">Go back to all submissions</a>
+    </p>
+  </div>
+</div>

@@ -43,7 +43,10 @@ const SK = {
   notes: 'osv-poc-notes',         // { '<contextKey>': [ { date, author, text } ] }
   events: 'osv-poc-events',       // session entries prepended to the activity log
   flash: 'osv-poc-flash',         // one-shot success banner (check → display → clear)
-  errors: 'osv-poc-errors'        // one-shot validation errors for a review page
+  errors: 'osv-poc-errors',       // one-shot validation errors for a review page
+  removals: 'osv-poc-removals',   // [ '<person name>' ] people removed this session
+  nominateDraft: 'osv-poc-nominate-draft', // in-progress nomination before check answers
+  nomination: 'osv-poc-nomination'         // confirmed new nominee awaiting verification
 };
 
 function sessionData (req) {
@@ -74,6 +77,22 @@ function addEvent (req, event) {
   events.unshift(event);
   sessionData(req)[SK.events] = events;
 }
+
+// Approved-person changes made this session (remove and nominate journeys).
+function getRemovals (req) { return sessionData(req)[SK.removals] || []; }
+
+function addRemoval (req, name) {
+  const all = getRemovals(req);
+  if (all.indexOf(name) === -1) all.push(name);
+  sessionData(req)[SK.removals] = all;
+}
+
+function getDraft (req) { return sessionData(req)[SK.nominateDraft] || null; }
+function setDraft (req, draft) { sessionData(req)[SK.nominateDraft] = draft; }
+function clearDraft (req) { delete sessionData(req)[SK.nominateDraft]; }
+
+function getNomination (req) { return sessionData(req)[SK.nomination] || null; }
+function setNomination (req, nomination) { sessionData(req)[SK.nomination] = nomination; }
 
 // Flash and errors are one-shot: the GET reads and clears them. The flash is a
 // data object (key + params) — the markup lives in includes/flash-banner.njk.
@@ -156,6 +175,37 @@ function applyApDecision (data, decisions, user, dateLabel) {
     data.approvedPersons.changes.unshift({
       date: dateLabel,
       change: 'Change rejected — ' + change.replaces + ' remains the approved person.'
+    });
+  }
+}
+
+// Reflect this session's remove and nominate journeys in the people list and
+// the change history, so the approved-persons tab shows what the caseworker did.
+function applyPeopleChanges (data, removals, nomination, dateLabel) {
+  removals.forEach(function (name) {
+    const person = data.approvedPersons.people.find(function (p) { return p.name === name; });
+    if (person && person.status !== 'Removed') {
+      person.status = 'Removed';
+      data.approvedPersons.changes.unshift({
+        date: dateLabel,
+        change: name + ' removed as ' + (person.type || 'approved person').toLowerCase() + '.'
+      });
+    }
+  });
+
+  if (nomination && !data.approvedPersons.people.find(function (p) { return p.name === nomination.name; })) {
+    data.approvedPersons.people.push({
+      name: nomination.name,
+      type: 'Approved person',
+      role: nomination.role,
+      status: 'Awaiting verification',
+      since: '—',
+      email: nomination.email,
+      telephone: nomination.telephone
+    });
+    data.approvedPersons.changes.unshift({
+      date: dateLabel,
+      change: nomination.name + ' nominated as approved person — awaiting verification.'
     });
   }
 }
@@ -265,9 +315,9 @@ function buildActionLinks (task, deepLinks, base) {
     switch (a) {
       case 'review': return { label: 'Review', href: reviewHref };
       case 'note': return { label: 'Add note', href: reviewHref + '#notes' };
-      case 'contact': return { label: 'Contact producer', href: '#' };
-      case 'outreach': return { label: 'Record outreach', href: '#' };
-      case 'support': return { label: 'Flag for support', href: '#' };
+      case 'contact': return { label: 'Contact producer', href: base + '?action=contact-producer' };
+      case 'outreach': return { label: 'Record outreach', href: base + '?action=record-outreach' };
+      case 'support': return { label: 'Flag for support', href: base + '?action=flag-for-support' };
       default: return { label: a, href: '#' };
     }
   });
@@ -541,9 +591,9 @@ function buildRegSubmission (history, year) {
     payment: h.payment,
     comments: h.comments || [],
     files: [
-      { label: 'Organisation details', status: h.files.org, statusTag: regTag(h.files.org) },
-      { label: 'Packaging data', status: h.files.packaging, statusTag: regTag(h.files.packaging) },
-      { label: 'Registration fee', status: h.files.payment, statusTag: regTag(h.files.payment) }
+      { label: 'Organisation details', type: 'org', status: h.files.org, statusTag: regTag(h.files.org) },
+      { label: 'Packaging data', type: 'packaging', status: h.files.packaging, statusTag: regTag(h.files.packaging) },
+      { label: 'Registration fee', type: 'payment', status: h.files.payment, statusTag: regTag(h.files.payment) }
     ]
   };
 }
@@ -598,7 +648,142 @@ function buildApReview (data, id, notes) {
   };
 }
 
+// Shape a person for the remove confirm page. Only people currently on the
+// account (status Accepted) can be removed.
+function buildApRemove (data, index) {
+  const i = parseInt(index, 10);
+  const person = data.approvedPersons.people[i];
+  if (!person || person.status !== 'Accepted') return null;
+  return {
+    index: i,
+    name: person.name,
+    type: person.type,
+    role: person.role,
+    isApprovedPerson: person.type === 'Approved person'
+  };
+}
+
+// Existing account members who could be nominated (currently on the account).
+function buildExistingMembers (data) {
+  return data.approvedPersons.people
+    .filter(function (p) { return p.status === 'Accepted'; })
+    .map(function (p) { return { name: p.name, role: p.role, type: p.type }; });
+}
+
 const SECTIONS = ['overview', 'registration', 'packaging', 'approved-persons', 'certificate'];
+
+// Lightweight placeholder destinations for actions not yet built as journeys.
+// Reached via ?action=; the page copy is bracketed pending content design.
+const ACTION_LABELS = {
+  'contact-producer': 'Contact producer',
+  'record-outreach': 'Record outreach',
+  'flag-for-support': 'Flag for support',
+  'open-file': 'Open file'
+};
+
+// Where a placeholder's back link returns to. File links carry a ?from= so they
+// return to the submission they were opened from; task actions return to the
+// overview.
+function placeholderBack (from, base) {
+  let m = /^registration-(\d{4})$/.exec(from || '');
+  if (m) return base + '?section=registration&submission=' + m[1];
+  m = /^packaging-(.+)$/.exec(from || '');
+  if (m) return base + '?section=packaging&review=' + m[1];
+  return base + '?section=overview';
+}
+
+// A submitted file's detail page (?file=KEY): metadata plus the data the file
+// holds, rendered inline. Keys: reg-<year>-(org|packaging|payment), pkg-<ref>.
+// Download is a placeholder — there are no real files in the prototype.
+function buildFileDetail (data, key, base) {
+  let m = /^reg-(\d{4})-(org|packaging|payment)$/.exec(key || '');
+  if (m) {
+    const year = m[1];
+    const type = m[2];
+    const h = data.registration.history.find(function (x) { return x.year === year; });
+    if (!h) return null;
+    const back = base + '?section=registration&submission=' + year;
+    const download = base + '?action=open-file&from=registration-' + year;
+    const meta = [
+      { key: { text: 'Uploaded' }, value: { text: h.submitted } },
+      { key: { text: 'Uploaded by' }, value: { text: h.submittedBy } }
+    ];
+    if (type === 'org') {
+      return {
+        title: 'Organisation details', subtitle: year + ' registration', back: back, download: download,
+        meta: meta.concat([
+          { key: { text: 'File type' }, value: { text: 'CSV' } },
+          { key: { text: 'Size' }, value: { text: '14 KB' } },
+          { key: { text: 'Status' }, value: { text: h.files.org } }
+        ]),
+        contentHeading: 'What the file contains',
+        contentRows: [
+          { key: { text: 'Registered address' }, value: { text: h.orgFile.registeredAddress } },
+          { key: { text: 'Approved person' }, value: { text: h.orgFile.approvedPerson } },
+          { key: { text: 'Companies House' }, value: { text: h.orgFile.companyNumber } },
+          { key: { text: 'Business type' }, value: { text: h.orgFile.businessType } }
+        ]
+      };
+    }
+    if (type === 'payment') {
+      return {
+        title: 'Registration fee', subtitle: year + ' registration', back: back, download: download,
+        meta: meta.concat([
+          { key: { text: 'File type' }, value: { text: 'PDF' } },
+          { key: { text: 'Size' }, value: { text: '48 KB' } },
+          { key: { text: 'Status' }, value: { text: h.files.payment } }
+        ]),
+        contentHeading: 'What the file contains',
+        contentRows: [
+          { key: { text: 'Amount' }, value: { text: h.payment.amount } },
+          { key: { text: 'Payment received' }, value: { text: h.payment.received } },
+          { key: { text: 'Method' }, value: { text: h.payment.method } },
+          { key: { text: 'Reference' }, value: { text: h.payment.reference } }
+        ]
+      };
+    }
+    return {
+      title: 'Packaging data', subtitle: year + ' registration', back: back, download: download,
+      meta: meta.concat([
+        { key: { text: 'File type' }, value: { text: 'CSV' } },
+        { key: { text: 'Size' }, value: { text: '32 KB' } },
+        { key: { text: 'Status' }, value: { text: h.files.packaging } }
+      ]),
+      contentNote: 'The packaging figures for ' + year + ' are managed in the packaging data process.',
+      contentLink: { href: base + '?section=packaging', text: 'View packaging data' }
+    };
+  }
+
+  m = /^pkg-(.+)$/.exec(key || '');
+  if (m) {
+    const ref = m[1];
+    const s = data.packagingData.history.find(function (x) { return x.ref === ref; });
+    if (!s) return null;
+    const detail = {
+      title: 'Packaging data file', subtitle: s.period,
+      back: base + '?section=packaging&review=' + ref,
+      download: base + '?action=open-file&from=packaging-' + ref,
+      meta: [
+        { key: { text: 'Uploaded' }, value: { text: s.resubmitted || s.submitted } },
+        { key: { text: 'Uploaded by' }, value: { text: s.submittedBy } },
+        { key: { text: 'File type' }, value: { text: 'CSV' } },
+        { key: { text: 'Size' }, value: { text: '32 KB' } },
+        { key: { text: 'Reference' }, value: { text: ref } },
+        { key: { text: 'Status' }, value: { text: s.status } }
+      ]
+    };
+    if (s.changes && s.changes.length) {
+      detail.contentHeading = 'Reported figures';
+      detail.contentRows = s.changes.map(function (c) { return { key: { text: c.figure }, value: { text: c.resubmitted } }; });
+    } else {
+      detail.contentNote = 'The packaging data tab summarises the figures for this submission.';
+      detail.contentLink = { href: base + '?section=packaging', text: 'View packaging data' };
+    }
+    return detail;
+  }
+
+  return null;
+}
 
 function registerOrgSingleViewPocRoutes (router) {
   router.get('/org-single-view-poc', function (req, res) {
@@ -607,11 +792,21 @@ function registerOrgSingleViewPocRoutes (router) {
     const data = loadPoc();
     const section = SECTIONS.indexOf(req.query.section) !== -1 ? req.query.section : 'overview';
 
+    // Placeholder pages for actions not yet built (?action=). When set, the
+    // template renders the placeholder instead of a section.
+    const actionPlaceholder = ACTION_LABELS[req.query.action]
+      ? { title: ACTION_LABELS[req.query.action], back: placeholderBack(req.query.from, base) }
+      : null;
+
     // Reflect this session's decisions everywhere before building the view.
     const decisions = getDecisions(req);
     applyRegDecisions(data, decisions, data.signedInUser, data.demoDateLabel);
     applyPackagingDecisions(data, decisions, data.signedInUser, data.demoDateLabel);
     applyApDecision(data, decisions, data.signedInUser, data.demoDateLabel);
+    applyPeopleChanges(data, getRemovals(req), getNomination(req), data.demoDateLabel);
+
+    // A submitted file's detail page (?file=), reflecting any session decisions.
+    const fileDetail = req.query.file ? buildFileDetail(data, req.query.file, base) : null;
 
     // Tasks: drop anything completed this session, derive a task for any
     // registration still awaiting a decision, and deep-link every action to
@@ -642,6 +837,12 @@ function registerOrgSingleViewPocRoutes (router) {
       regSubmission.comments = regSubmission.comments.concat(getNotes(req, 'reg-' + regSubmission.year));
     }
 
+    // Query a registration submission (?query=1) — a secondary action that asks
+    // the organisation something without granting or rejecting.
+    const regQuery = (section === 'registration' && req.query.query && regSubmission)
+      ? { year: regSubmission.year, back: base + '?section=registration&submission=' + regSubmission.year }
+      : null;
+
     // Packaging and approved-persons review pages (?review=).
     const compareRows = buildCompareRows(data.packagingData.compare);
     const pkgReview = (section === 'packaging' && req.query.review)
@@ -651,6 +852,20 @@ function registerOrgSingleViewPocRoutes (router) {
       ? buildApReview(data, req.query.review, getNotes(req, 'ap-' + req.query.review))
       : null;
 
+    // Remove and nominate journeys on the approved-persons tab.
+    const apRemove = (section === 'approved-persons' && req.query.remove !== undefined)
+      ? buildApRemove(data, req.query.remove)
+      : null;
+    let apNominate = null;
+    if (section === 'approved-persons' && req.query.nominate) {
+      const step = req.query.nominate === 'check' ? 'check' : 'who';
+      apNominate = {
+        step: step,
+        members: buildExistingMembers(data),
+        draft: getDraft(req)
+      };
+    }
+
     // Banners for work waiting in a tab.
     const pkgPendingRec = data.packagingData.history.find(function (s) { return s.status.indexOf('awaiting review') !== -1; });
     const apChange = data.approvedPersons.pendingChange;
@@ -658,6 +873,8 @@ function registerOrgSingleViewPocRoutes (router) {
     res.render(version + '/org-single-view-poc/index', {
       version: version,
       activeSection: section,
+      actionPlaceholder: actionPlaceholder,
+      fileDetail: fileDetail,
       org: data.org,
       demoDateLabel: data.demoDateLabel,
       currentComplianceYear: data.currentComplianceYear,
@@ -673,12 +890,15 @@ function registerOrgSingleViewPocRoutes (router) {
       orgCompareRows: buildOrgCompare(data.registration.history),
       feeCompareRows: buildFeeCompare(data.registration.history),
       regSubmission: regSubmission,
+      regQuery: regQuery,
       packagingHistory: data.packagingData.history,
       compareRows: compareRows,
       compareMeta: { previousYear: data.packagingData.compare.previousYear, currentYear: data.packagingData.compare.currentYear },
       pkgReview: pkgReview,
       pkgPending: pkgPendingRec ? { period: pkgPendingRec.period, href: base + '?section=packaging&review=' + pkgPendingRec.ref } : null,
       apReview: apReview,
+      apRemove: apRemove,
+      apNominate: apNominate,
       apPending: (apChange && !apChange.decided) ? { href: base + '?section=approved-persons&review=' + apChange.id } : null,
       prn: data.prnPurchase,
       prnRows: buildPrnRows(data.prnPurchase),
@@ -809,6 +1029,119 @@ function registerOrgSingleViewPocRoutes (router) {
       linkText: 'View approved persons'
     });
     setFlash(req, { key: decision === 'accept' ? 'ap-accepted' : 'ap-rejected', nominee: change.nominee, replaces: change.replaces });
+    res.redirect(backTo);
+  });
+
+  // Remove an approved or delegated person. The confirm page carries the
+  // consequence warnings; this records the removal and returns to the tab.
+  router.post('/org-single-view-poc/remove-person', function (req, res) {
+    const version = getVersion(req);
+    const base = '/' + version + '/org-single-view-poc';
+    const data = loadPoc();
+    const name = (req.body['remove-person-name'] || '').trim();
+    const backTo = base + '?section=approved-persons';
+    if (!name) return res.redirect(backTo);
+
+    addRemoval(req, name);
+    addEvent(req, {
+      date: data.demoDateLabel,
+      event: name + ' removed as approved person by ' + data.signedInUser + '.',
+      section: 'approved-persons',
+      linkText: 'View approved persons'
+    });
+    setFlash(req, { key: 'person-removed', name: name });
+    res.redirect(backTo);
+  });
+
+  // Nominate step 1: capture who the new approved person is, then go to the
+  // check-answers page. The draft lives in the session until confirmed.
+  router.post('/org-single-view-poc/nominate-details', function (req, res) {
+    const version = getVersion(req);
+    const base = '/' + version + '/org-single-view-poc';
+    const data = loadPoc();
+    const who = req.body['nominate-who'];
+    const backTo = base + '?section=approved-persons&nominate=who';
+    const list = [];
+    const fields = {};
+    let draft = null;
+
+    if (who !== 'existing' && who !== 'new') {
+      list.push({ text: 'Select who the new approved person is', href: '#nominate-who' });
+      fields['nominate-who'] = 'Select who the new approved person is';
+    } else if (who === 'existing') {
+      const memberName = (req.body['nominate-existing-member'] || '').trim();
+      if (!memberName) {
+        list.push({ text: 'Select an existing account member', href: '#nominate-existing-member' });
+        fields['nominate-existing-member'] = 'Select an existing account member';
+      } else {
+        const member = data.approvedPersons.people.find(function (p) { return p.name === memberName; }) || {};
+        draft = { source: 'existing', name: memberName, role: member.role || '', email: member.email || '', telephone: member.telephone || '' };
+      }
+    } else if (who === 'new') {
+      const name = (req.body['nominate-name'] || '').trim();
+      const email = (req.body['nominate-email'] || '').trim();
+      const role = (req.body['nominate-role'] || '').trim();
+      if (!name) { list.push({ text: 'Enter the name of the new approved person', href: '#nominate-name' }); fields['nominate-name'] = 'Enter the name of the new approved person'; }
+      if (!email) { list.push({ text: 'Enter an email address', href: '#nominate-email' }); fields['nominate-email'] = 'Enter an email address'; }
+      if (!role) { list.push({ text: 'Enter their company role', href: '#nominate-role' }); fields['nominate-role'] = 'Enter their company role'; }
+      if (list.length === 0) draft = { source: 'new', name: name, email: email, role: role, telephone: '' };
+    }
+
+    if (list.length > 0) {
+      setErrors(req, 'nominate', list, fields);
+      return res.redirect(backTo);
+    }
+
+    setDraft(req, draft);
+    res.redirect(base + '?section=approved-persons&nominate=check');
+  });
+
+  // Nominate step 2: confirm the draft. This creates the nominee as awaiting
+  // verification, so it comes back through the existing verification review.
+  router.post('/org-single-view-poc/nominate-confirm', function (req, res) {
+    const version = getVersion(req);
+    const base = '/' + version + '/org-single-view-poc';
+    const data = loadPoc();
+    const draft = getDraft(req);
+    if (!draft) return res.redirect(base + '?section=approved-persons&nominate=who');
+
+    setNomination(req, draft);
+    clearDraft(req);
+    addEvent(req, {
+      date: data.demoDateLabel,
+      event: draft.name + ' nominated as approved person by ' + data.signedInUser + ' — awaiting verification.',
+      section: 'approved-persons',
+      linkText: 'View approved persons'
+    });
+    setFlash(req, { key: 'person-nominated', name: draft.name });
+    res.redirect(base + '?section=approved-persons');
+  });
+
+  // Query a registration submission: record the question, notify by email
+  // (prototype), and add it to the submission's comments and the timeline.
+  router.post('/org-single-view-poc/registration-query', function (req, res) {
+    const version = getVersion(req);
+    const base = '/' + version + '/org-single-view-poc';
+    const data = loadPoc();
+    const year = req.body['registration-year'];
+    const text = (req.body['registration-query'] || '').trim();
+    const backTo = base + '?section=registration&submission=' + year;
+
+    if (!text) {
+      setErrors(req, 'reg-query-' + year,
+        [{ text: 'Enter your question', href: '#registration-query' }],
+        { 'registration-query': 'Enter your question' });
+      return res.redirect(base + '?section=registration&submission=' + year + '&query=1');
+    }
+
+    addNote(req, 'reg-' + year, { date: data.demoDateLabel, author: data.signedInUser, text: 'Query sent to the organisation: ' + text });
+    addEvent(req, {
+      date: data.demoDateLabel,
+      event: 'Query sent to the organisation about the ' + year + ' registration by ' + data.signedInUser + '.',
+      section: 'registration',
+      linkText: 'View registration'
+    });
+    setFlash(req, { key: 'registration-queried', year: year });
     res.redirect(backTo);
   });
 

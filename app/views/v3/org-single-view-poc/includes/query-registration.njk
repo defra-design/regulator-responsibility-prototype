@@ -1,0 +1,38 @@
+{#
+  Query a registration submission — a secondary action that asks the
+  organisation something without granting or rejecting. Reached via
+  ?section=registration&submission=YYYY&query=1.
+#}
+{% set queryErrors = pocErrors if (pocErrors and pocErrors.key == ('reg-query-' + regQuery.year)) else null %}
+
+<a href="{{ regQuery.back }}" class="govuk-back-link">Back to the submission</a>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if queryErrors %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: queryErrors.list }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ regQuery.year }} registration</span>
+    <h1 class="govuk-heading-l">Query this submission</h1>
+
+    <form method="post" action="/{{ version }}/org-single-view-poc/registration-query" novalidate>
+      <input type="hidden" name="registration-year" value="{{ regQuery.year }}">
+      {{ govukCharacterCount({
+        name: "registration-query",
+        id: "registration-query",
+        maxlength: 500,
+        rows: 5,
+        label: { text: "What do you want to ask the organisation?", classes: "govuk-label--m" },
+        hint: { text: "The organisation gets your question by email and can reply without resubmitting." },
+        errorMessage: { text: queryErrors.fields["registration-query"] } if (queryErrors and queryErrors.fields["registration-query"]) else null
+      }) }}
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Send query" }) }}
+        <a class="govuk-link" href="{{ regQuery.back }}">Cancel</a>
+      </div>
+    </form>
+
+  </div>
+</div>

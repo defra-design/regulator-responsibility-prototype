@@ -1,0 +1,64 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Review bulk assignment – pEPR case management – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/manage-packaging-data/allocation/distribute-settings"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">Review bulk assignment</h1>
+
+      {% set reviewRows = [] %}
+      {% for item in reviewData %}
+        {% if item.casesToAssign > 0 %}
+          {% set reviewRows = (reviewRows.push([
+            { text: item.name },
+            { text: item.casesToAssign, format: "numeric" },
+            {
+              html: '<a class="govuk-link" href="/' + version + '/manage-packaging-data/allocation/distribute-settings">Change<span class="govuk-visually-hidden"> cases to be assigned to ' + item.name + '</span></a>',
+              classes: "govuk-!-text-align-right"
+            }
+          ]), reviewRows) %}
+        {% endif %}
+      {% endfor %}
+
+      {% if reviewRows.length > 0 %}
+        {{ govukTable({
+          caption: "Proposed bulk assignment",
+          captionClasses: "govuk-table__caption--m",
+          head: [
+            { text: "Team member" },
+            { text: "Cases to be assigned", format: "numeric" },
+            { html: '<span class="govuk-visually-hidden">Actions</span>', classes: "govuk-!-text-align-right" }
+          ],
+          rows: reviewRows
+        }) }}
+
+        {{ govukWarningText({
+          text: "This will assign " + totalToAssign + " cases to team members.",
+          iconFallbackText: "Warning"
+        }) }}
+
+        <form action="/{{ version }}/manage-packaging-data/allocation/distribute-review" method="post">
+          {{ govukButton({ text: "Confirm bulk assignment" }) }}
+        </form>
+      {% else %}
+        <h2 class="govuk-heading-m">Nothing to assign yet</h2>
+        <p class="govuk-body">You haven't set a case count for any caseworker. Go back and choose how many cases each person should review.</p>
+        <p class="govuk-body">
+          <a class="govuk-link" href="/{{ version }}/manage-packaging-data/allocation/distribute-settings">Back to set case counts</a>
+        </p>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

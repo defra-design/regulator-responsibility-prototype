@@ -56,7 +56,7 @@
 {% for f in regSubmission.files %}
   {% set fileItems = (fileItems.push({
     title: { text: f.label },
-    href: "#",
+    href: "?file=reg-" + regSubmission.year + "-" + f.type,
     status: { tag: { text: f.status, classes: f.statusTag } }
   }), fileItems) %}
 {% endfor %}
@@ -103,5 +103,12 @@
 {% else %}
   {{ govukInsetText({ text: ("Registration " + (regSubmission.status | lower) + " by " + regSubmission.actionedBy + " on " + regSubmission.actioned + ".") }) }}
 {% endif %}
+
+{# ── Query ───────────────────────────────────────────────────────────── #}
+{{ govukButton({
+  text: "Query this submission",
+  href: "?section=registration&submission=" + regSubmission.year + "&query=1",
+  classes: "govuk-button--secondary"
+}) }}
 
 </section>

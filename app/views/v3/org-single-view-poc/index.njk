@@ -42,7 +42,13 @@
 
         {% include version ~ "/org-single-view-poc/includes/flash-banner.njk" %}
 
-        {% if activeSection == 'registration' %}
+        {% if fileDetail %}
+          {% include version ~ "/org-single-view-poc/includes/file-detail.njk" %}
+
+        {% elif actionPlaceholder %}
+          {% include version ~ "/org-single-view-poc/includes/action-placeholder.njk" %}
+
+        {% elif activeSection == 'registration' %}
           {% include version ~ "/org-single-view-poc/includes/section-registration.njk" %}
 
         {% elif activeSection == 'packaging' %}

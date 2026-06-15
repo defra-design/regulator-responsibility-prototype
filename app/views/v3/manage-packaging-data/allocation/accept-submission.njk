@@ -1,0 +1,60 @@
+{# ============================================================
+   Accept submission — allocation flow
+   Used by both persona journeys.
+   Inputs:
+     submission   — the packaging data submission
+     ref          — submission.refNumber, also rendered as a hidden field
+     journeyBase  — e.g. "/v3/manage-packaging-data/allocation/caseworker"
+   Sourced from v1/packaging-data/packaging-data-accept.njk but routes
+   accept through the allocation journey so the experience stays inside
+   the allocation feature.
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ "Error: " if errors }}Accept submission - {{ submission.orgName }} - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: journeyBase + "/submission-details?ref=" + ref
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errors %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errors.summary
+        }) }}
+      {% endif %}
+
+      <form method="post" action="accept-submission">
+        <input type="hidden" name="ref" value="{{ ref }}">
+
+        {{ govukRadios({
+          name: "confirm-accept",
+          fieldset: {
+            legend: {
+              text: "Are you sure you want to accept this submission?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          errorMessage: errors.confirmAccept if errors,
+          items: [
+            { value: "yes", text: "Yes" },
+            { value: "no", text: "No" }
+          ]
+        }) }}
+
+        {{ govukButton({ text: "Continue" }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

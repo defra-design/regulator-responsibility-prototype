@@ -1,0 +1,113 @@
+{#
+  Nominate a new approved person — guided flow. Step "who" captures whether the
+  nominee is an existing account member or someone new; step "check" confirms
+  the answers. Reached via ?nominate=who | ?nominate=check.
+#}
+{% set nomErrors = pocErrors if (pocErrors and pocErrors.key == 'nominate') else null %}
+
+{% if apNominate.step == 'check' and apNominate.draft %}
+
+  {# ── Check answers ─────────────────────────────────────────────────── #}
+  <a href="?section=approved-persons&nominate=who" class="govuk-back-link">Back</a>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-l">Check the nomination</h1>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Name" },
+            value: { text: apNominate.draft.name },
+            actions: { items: [ { href: "?section=approved-persons&nominate=who", text: "Change", visuallyHiddenText: "name" } ] }
+          },
+          {
+            key: { text: "Company role" },
+            value: { text: apNominate.draft.role },
+            actions: { items: [ { href: "?section=approved-persons&nominate=who", text: "Change", visuallyHiddenText: "company role" } ] }
+          },
+          {
+            key: { text: "Email" },
+            value: { text: apNominate.draft.email or "Not provided" },
+            actions: { items: [ { href: "?section=approved-persons&nominate=who", text: "Change", visuallyHiddenText: "email" } ] }
+          }
+        ]
+      }) }}
+
+      <form method="post" action="/{{ version }}/org-single-view-poc/nominate-confirm" novalidate>
+        <div class="govuk-button-group">
+          {{ govukButton({ text: "Confirm nomination" }) }}
+          <a class="govuk-link" href="?section=approved-persons">Cancel</a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+{% else %}
+
+  {# ── Step 1: who is the new approved person? ───────────────────────── #}
+  <a href="?section=approved-persons" class="govuk-back-link">Back to approved persons</a>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if nomErrors %}
+        {{ govukErrorSummary({ titleText: "There is a problem", errorList: nomErrors.list }) }}
+      {% endif %}
+
+      <h1 class="govuk-heading-l">Nominate a new approved person</h1>
+
+      <form method="post" action="/{{ version }}/org-single-view-poc/nominate-details" novalidate>
+
+        {# Existing-member sub-options #}
+        {% set memberItems = [] %}
+        {% for m in apNominate.members %}
+          {% set memberItems = (memberItems.push({ value: m.name, text: m.name + " — " + m.role }), memberItems) %}
+        {% endfor %}
+        {% set existingHtml %}
+          {{ govukRadios({
+            name: "nominate-existing-member",
+            fieldset: { legend: { text: "Which account member?", classes: "govuk-fieldset__legend--s" } },
+            items: memberItems,
+            errorMessage: { text: nomErrors.fields["nominate-existing-member"] } if (nomErrors and nomErrors.fields["nominate-existing-member"]) else null
+          }) }}
+        {% endset %}
+
+        {# New-person fields #}
+        {% set newHtml %}
+          {{ govukInput({
+            label: { text: "Full name" },
+            id: "nominate-name", name: "nominate-name", spellcheck: false, autocomplete: "name",
+            errorMessage: { text: nomErrors.fields["nominate-name"] } if (nomErrors and nomErrors.fields["nominate-name"]) else null
+          }) }}
+          {{ govukInput({
+            label: { text: "Email address" },
+            id: "nominate-email", name: "nominate-email", type: "email", spellcheck: false, autocomplete: "email",
+            errorMessage: { text: nomErrors.fields["nominate-email"] } if (nomErrors and nomErrors.fields["nominate-email"]) else null
+          }) }}
+          {{ govukInput({
+            label: { text: "Company role" },
+            id: "nominate-role", name: "nominate-role", spellcheck: false,
+            errorMessage: { text: nomErrors.fields["nominate-role"] } if (nomErrors and nomErrors.fields["nominate-role"]) else null
+          }) }}
+        {% endset %}
+
+        {{ govukRadios({
+          name: "nominate-who",
+          fieldset: { legend: { text: "Who is the new approved person?", classes: "govuk-fieldset__legend--m" } },
+          errorMessage: { text: nomErrors.fields["nominate-who"] } if (nomErrors and nomErrors.fields["nominate-who"]) else null,
+          items: [
+            { value: "existing", text: "An existing account member", conditional: { html: existingHtml } },
+            { value: "new", text: "Someone new", conditional: { html: newHtml } }
+          ]
+        }) }}
+
+        {{ govukButton({ text: "Continue" }) }}
+      </form>
+
+    </div>
+  </div>
+
+{% endif %}
