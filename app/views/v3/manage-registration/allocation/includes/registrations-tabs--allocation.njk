@@ -151,7 +151,7 @@
                   {% endif %}
                 </td>
               {% endif %}
-              <td class="govuk-table__cell">
+              <td class="govuk-table__cell" data-sort-value="{{ reg.orgName | lower }}">
                 <a href="{{ detailBasePath }}?ref={{ reg.refNumber }}" class="govuk-link govuk-link--no-visited-state">{{ reg.orgName }}</a>
               </td>
               <td class="govuk-table__cell">{{ reg.orgId }}</td>

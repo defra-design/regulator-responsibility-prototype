@@ -211,7 +211,7 @@
                       </td>
                     {% endif %}
 
-                    <td class="govuk-table__cell">
+                    <td class="govuk-table__cell" data-sort-value="{{ cert.orgName | lower }}">
                       <a href="/{{ version }}/certificates-of-compliance/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
                       <br>
                       <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ cert.orgId }}</span>
