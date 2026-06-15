@@ -1,17 +1,16 @@
 ---
 gsd_state_version: 1.0
-milestone: v3.0
-milestone_name: CoC MVP
-status: Awaiting next milestone
-stopped_at: Completed quick task 260409-f0a
-last_updated: "2026-05-19T11:24:06.729Z"
-last_activity: 2026-05-19 — Milestone v3.0 completed and archived
+milestone: v4.0
+milestone_name: Unified casework workflow
+status: planning
+last_updated: "2026-06-15T12:38:46.416Z"
+last_activity: 2026-06-15
 progress:
-  total_phases: 5
-  completed_phases: 3
-  total_plans: 7
-  completed_plans: 7
-  percent: 100
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
@@ -21,14 +20,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 27 — bulk-email-notifications-for-producers
+**Current focus:** v4.0 Unified casework workflow — defining requirements
 
 ## Current Position
 
-Phase: Milestone v3.0 complete
+Phase: Not started (defining requirements)
 Plan: —
-Status: Awaiting next milestone
-Last activity: 2026-05-19 — Milestone v3.0 completed and archived
+Status: Defining requirements
+Last activity: 2026-06-15 — Milestone v4.0 started
 
 ## Performance Metrics
 

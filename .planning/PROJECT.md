@@ -8,6 +8,23 @@ A GOV.UK Prototype Kit application exploring regulator workflows for the pEPR (E
 
 Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks — whether working through a queue or focusing on a single organisation.
 
+## Current Milestone: v4.0 Unified casework workflow
+
+**Goal:** Connect the pieces already built into one risk-led casework operating model — the system analyses submissions, compares them to previous years, flags risk, and auto-approves the clean ones, surfacing only what needs human attention to a team lead dashboard and a single caseworker work queue.
+
+**Target features:**
+- Team lead dashboard — scheme-wide stats on what needs actioning across all four processes (packaging data, registration, approved/delegated person, certificate of compliance), showing where the issues are and assigning flagged work to caseworkers
+- Caseworker work queue — one priority-ordered list across all four processes, with task type and priority clear, opening each case with everything in one place
+- Risk-led flagging pipeline — submissions analysed and compared to prior years, risk flagged, flagged work routed to the team lead (reuses the org single view POC signal engine at scheme scale)
+- Auto-approval of clean submissions — clean items kept out of the queue; dashboard shows the auto-approved vs flagged split; team lead can open an auto-approved log to spot-check
+- End-to-end journey wired together — risk → flag → team lead → allocate → caseworker queue → open case (org single view + deep links to existing review journeys) → action
+
+**Key context:**
+- Two roles: team lead (scheme oversight and allocation) and caseworker (does the compliance and submission work)
+- New isolated casework area (own route namespace, views, and mock data/session keys); must not modify or break `certificates-of-compliance/main/`, `certificates-of-compliance/allocation/`, or the other per-process allocation tools
+- Deep case detail reuses the org single view and deep-links to existing review journeys — not rebuilt per process
+- Design concept for user research — system analysis and auto-approval are mocked, not production logic
+
 ## Requirements
 
 ### Validated
@@ -52,9 +69,13 @@ Regulators can see everything they need to do, in priority order, and complete t
 
 ### Active
 
-<!-- Set by /gsd-new-milestone -->
+<!-- v4.0 Unified casework workflow — see REQUIREMENTS.md for REQ-IDs -->
 
-- [ ] _Pending next milestone definition_
+- [ ] Team lead scheme-wide dashboard across all four submission processes
+- [ ] Cross-process caseworker work queue with priority ordering
+- [ ] Risk-led flagging pipeline (analyse, compare to prior years, flag)
+- [ ] Auto-approval of clean submissions with audit log
+- [ ] End-to-end casework journey: risk → flag → allocate → queue → action
 
 ### Deferred
 
@@ -135,4 +156,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-05-19 — v3.0 CoC MVP milestone closed. Awaiting next milestone definition via /gsd-new-milestone.*
+*Last updated: 2026-06-15 — v4.0 Unified casework workflow milestone started via /gsd-new-milestone.*
