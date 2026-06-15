@@ -119,7 +119,11 @@ Phase 25 (Public Register and Audit) dropped — REG-01 deferred. Full details: 
   2. Each flag states in plain language what was noticed and why, with a link to verify it — no opaque risk score
   3. The model produces a computable split of auto-approvable (no signals) versus flagged cases, keyed by `<process>-<orgId>-<period>`, with one producer's related signals collapsed to a single case item
   4. Flagged cases are routed to the team lead, and the ±20% variance threshold is presented as a provisional design choice to be signed off, not settled policy
-**Plans**: TBD
+**Plans**: 3 plans
+- [ ] 30-01-PLAN.md — Create casework-poc.json (~40 producers, ~75/25 clean/flagged, per-process figures + chMatch flag)
+- [ ] 30-02-PLAN.md — Copy signal engine into casework-engine lib; case model, auto-vs-flagged split, team-lead routing, provisional thresholds
+- [ ] 30-03-PLAN.md — Dev-only ?debug=cases JSON dump + cw- SESSION_KEYS
+
 
 ### Phase 31: Team-lead dashboard
 **Goal**: Give the team lead a scheme-wide view of what needs actioning across all four processes — the cleared majority always visible alongside the flagged minority — with drill-downs into filtered lists and per-caseworker workload to aid allocation, built in two visual variants for research comparison.
