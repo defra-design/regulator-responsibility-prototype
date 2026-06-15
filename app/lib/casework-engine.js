@@ -30,6 +30,34 @@
 
 const dataset = require('../data/casework-poc.json');
 
+// ---------------------------------------------------------------------------
+// PROVISIONAL thresholds (D-09 / FLAG-04).
+//
+// EVERY value below is PROVISIONAL — awaiting sign-off. They are gathered into
+// one config object so they are the single source of truth the engine reads
+// (no magic numbers inline) and so a later UI (Phase 31) can show and change
+// them. Do not hard-code these numbers anywhere else in this lib.
+// ---------------------------------------------------------------------------
+const THRESHOLDS = {
+  yoyVariancePercent: 20, // ± year-on-year movement that flags packaging data (provisional)
+  yoyAbsoluteFloorTonnes: 10, // suppress the YoY flag below this absolute change (provisional)
+  yoyRedPercent: 50, // YoY movement at/above this is red, not amber (provisional)
+  // PRN pace: a material is "behind" when the % acquired falls below the pace
+  // expected for the time of year. The expected pace currently lives per-producer
+  // as prnPurchase.expectedPacePercent (~50% at the half-year demo date); this
+  // value documents the scheme-wide default and is the cutoff a UI would expose.
+  prnExpectedPacePercent: 50, // PRN acquired % below the expected pace = behind (provisional)
+  registrationMonthsWaiting: 3 // months a registration decision can be outstanding before flagging (provisional)
+};
+
+// Process tokens used in the case key <process>-<orgId>-<period> (D-06).
+const PROCESS = {
+  PACKAGING: 'packaging',
+  REGISTRATION: 'registration',
+  APPROVED_PERSON: 'approved-person',
+  CERTIFICATE: 'certificate'
+};
+
 // Map a tone keyword to a GOV.UK tag colour class.
 // COPIED VERBATIM from org-single-view-poc.js (note amber -> yellow).
 const TAG_CLASS = {
@@ -78,14 +106,14 @@ function buildCompareRows (compare) {
     const isMoney = r.unit === '£';
     const change = r.previous ? ((r.current - r.previous) / r.previous) * 100 : null;
     const absChange = Math.abs(r.current - r.previous);
-    const floorOk = isMoney ? true : absChange >= 10;
+    const floorOk = isMoney ? true : absChange >= THRESHOLDS.yoyAbsoluteFloorTonnes;
 
     let flag = null;
-    if (change !== null && Math.abs(change) >= 20 && floorOk) {
+    if (change !== null && Math.abs(change) >= THRESHOLDS.yoyVariancePercent && floorOk) {
       const dir = change > 0 ? 'Up ' : 'Down ';
       flag = {
         label: dir + Math.abs(Math.round(change)) + '%',
-        tagClass: Math.abs(change) >= 50 ? TAG_CLASS.red : TAG_CLASS.amber
+        tagClass: Math.abs(change) >= THRESHOLDS.yoyRedPercent ? TAG_CLASS.red : TAG_CLASS.amber
       };
     }
 
@@ -127,6 +155,7 @@ function buildSignals (data, compareRows, base) {
     if (s.status.indexOf('awaiting review') === -1 || !s.fileChecks) return;
     s.fileChecks.filter(function (c) { return c.outcome === 'Failed'; }).forEach(function (c) {
       signals.push({
+        process: PROCESS.PACKAGING,
         severity: 'red',
         title: s.period + ' packaging data failed an automated check',
         detail: c.detail,
@@ -144,6 +173,7 @@ function buildSignals (data, compareRows, base) {
   behind.forEach(function (m) {
     const pct = Math.round((m.acquired / m.obligation) * 100);
     signals.push({
+      process: PROCESS.CERTIFICATE,
       severity: 'red',
       title: 'Behind on ' + m.material.toLowerCase() + ' PRN purchases for ' + prn.complianceYear,
       detail: pct + '% of the obligation acquired with about ' + prn.monthsLeft + ' months left.',
@@ -158,6 +188,7 @@ function buildSignals (data, compareRows, base) {
     const anyRed = flagged.some(function (r) { return r.flag.tagClass === TAG_CLASS.red; });
     const parts = flagged.map(function (r) { return r.figure + ' ' + r.flag.label.toLowerCase(); });
     signals.push({
+      process: PROCESS.PACKAGING,
       severity: anyRed ? 'red' : 'amber',
       title: 'Sharp year-on-year movement in packaging data',
       detail: parts.join('; ') + ' (' + data.packagingData.compare.currentYear + ' compared with ' + data.packagingData.compare.previousYear + ').',
@@ -170,6 +201,7 @@ function buildSignals (data, compareRows, base) {
   data.packagingData.history.forEach(function (s) {
     if (!s.supersedes || s.status.indexOf('awaiting review') === -1) return;
     signals.push({
+      process: PROCESS.PACKAGING,
       severity: 'amber',
       title: s.period + ' packaging data changed after first review',
       detail: 'Resubmitted ' + (s.resubmitted || s.actioned) + ', superseding the upload of ' + s.submitted + '.',
@@ -185,6 +217,7 @@ function buildSignals (data, compareRows, base) {
     const due = parseUkDate(s.due);
     if (sub && due && sub > due) {
       signals.push({
+        process: PROCESS.PACKAGING,
         severity: 'amber',
         title: s.period + ' packaging data submitted late',
         detail: 'Submitted ' + s.submitted + ' — due by ' + s.due + '.',
@@ -198,6 +231,7 @@ function buildSignals (data, compareRows, base) {
   data.certificate.history.forEach(function (c) {
     if (c.outcome !== 'Not met') return;
     signals.push({
+      process: PROCESS.CERTIFICATE,
       severity: 'amber',
       title: 'Recycling obligations not met in ' + c.year,
       detail: 'The ' + c.year + ' certificate of compliance recorded a not met outcome.',
@@ -212,8 +246,9 @@ function buildSignals (data, compareRows, base) {
     const sub = parseUkDate(h.submitted);
     if (!sub) return;
     const months = monthsBetween(sub, demoDate);
-    if (months >= 3) {
+    if (months >= THRESHOLDS.registrationMonthsWaiting) {
       signals.push({
+        process: PROCESS.REGISTRATION,
         severity: 'amber',
         title: h.year + ' registration awaiting a decision',
         detail: 'Submitted ' + h.submitted + ' — waiting ' + months + ' months.',
@@ -231,6 +266,7 @@ function buildSignals (data, compareRows, base) {
   data.approvedPersons.people.forEach(function (person) {
     if (person.chMatch !== false) return;
     signals.push({
+      process: PROCESS.APPROVED_PERSON,
       severity: 'red',
       title: person.name + ' does not match Companies House records',
       detail: 'No matching name found among Companies House officers for the named ' + person.type.toLowerCase() + '.',
@@ -277,11 +313,105 @@ function buildProducerSignals (producer) {
   return buildSignals(slice, compareRows, producerBase(producer));
 }
 
+// ---------------------------------------------------------------------------
+// CASE MODEL (D-06) — the genuinely new Phase 30 logic on top of the copied
+// engine. A case unit is one process's submission for one org in one period,
+// keyed <process>-<orgId>-<period>. All signals for a (process, orgId, period)
+// collapse into a SINGLE case item, so a producer can hold up to four cases.
+//
+// <period> token convention (D-06 — documented here, one per process):
+//   packaging      => the packaging DATA YEAR being compared (compare.currentYear, e.g. "2025")
+//   certificate    => the COMPLIANCE YEAR (dataset.currentComplianceYear / prnPurchase.complianceYear, e.g. "2026")
+//   registration   => the most recent REGISTRATION YEAR on file (history[0].year, e.g. "2026")
+//   approved-person => the APPLICATION PERIOD/YEAR (the current compliance year, e.g. "2026")
+// ---------------------------------------------------------------------------
+function periodFor (process, producer) {
+  switch (process) {
+    case PROCESS.PACKAGING:
+      return (producer.packagingData.compare && producer.packagingData.compare.currentYear) || dataset.currentComplianceYear;
+    case PROCESS.CERTIFICATE:
+      return (producer.prnPurchase && producer.prnPurchase.complianceYear) || dataset.currentComplianceYear;
+    case PROCESS.REGISTRATION:
+      return (producer.registration.history[0] && producer.registration.history[0].year) || dataset.currentComplianceYear;
+    case PROCESS.APPROVED_PERSON:
+      return dataset.currentComplianceYear;
+    default:
+      return dataset.currentComplianceYear;
+  }
+}
+
+// The four process units a producer always has, in a stable order. Each unit is
+// auto-approvable if the engine found no signals for it, flagged otherwise.
+const PROCESS_ORDER = [
+  PROCESS.PACKAGING,
+  PROCESS.REGISTRATION,
+  PROCESS.APPROVED_PERSON,
+  PROCESS.CERTIFICATE
+];
+
+// Build a single case item for one (process, orgId, period) unit.
+function buildCaseItem (producer, process, unitSignals) {
+  const period = periodFor(process, producer);
+  const flagged = unitSignals.length > 0;
+  const topSeverity = unitSignals.some(function (s) { return s.severity === 'red'; }) ? 'red' : (flagged ? 'amber' : null);
+  return {
+    key: process + '-' + producer.org.orgId + '-' + period,
+    process: process,
+    orgId: producer.org.orgId,
+    orgName: producer.org.orgName,
+    period: period,
+    signals: unitSignals,
+    flagged: flagged,
+    severity: topSeverity,
+    // Flagged cases are routed to the team lead (D-08). Data only — Phase 31
+    // surfaces it. Auto-approvable units are not team-lead-bound.
+    teamLeadBound: flagged
+  };
+}
+
+// Build every case unit across the whole scheme: four per producer (one per
+// process), with that process's signals collapsed into a single case item.
+function buildAllCases () {
+  const cases = [];
+  dataset.producers.forEach(function (producer) {
+    const signals = buildProducerSignals(producer);
+    PROCESS_ORDER.forEach(function (process) {
+      const unitSignals = signals.filter(function (s) { return s.process === process; });
+      cases.push(buildCaseItem(producer, process, unitSignals));
+    });
+  });
+  return cases;
+}
+
+// Auto-vs-flagged split (D-06), computed live over the case units: a unit with
+// ZERO signals is auto-approvable; one or more is flagged. Deterministic — the
+// engine runs over the static fixture, nothing is pre-baked.
+function getSplit () {
+  const cases = buildAllCases();
+  const autoApprovable = cases.filter(function (c) { return !c.flagged; });
+  const flagged = cases.filter(function (c) { return c.flagged; });
+  return {
+    autoApprovable: autoApprovable,
+    flagged: flagged,
+    counts: {
+      total: cases.length,
+      autoApprovable: autoApprovable.length,
+      flagged: flagged.length
+    }
+  };
+}
+
 module.exports = {
+  THRESHOLDS: THRESHOLDS,
+  PROCESS: PROCESS,
   TAG_CLASS: TAG_CLASS,
   parseUkDate: parseUkDate,
   monthsBetween: monthsBetween,
   buildCompareRows: buildCompareRows,
   buildSignals: buildSignals,
-  buildProducerSignals: buildProducerSignals
+  buildProducerSignals: buildProducerSignals,
+  periodFor: periodFor,
+  buildCaseItem: buildCaseItem,
+  buildAllCases: buildAllCases,
+  getSplit: getSplit
 };
