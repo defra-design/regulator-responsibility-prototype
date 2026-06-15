@@ -23,6 +23,12 @@
     {% elif pocFlash.key == 'ap-rejected' %}
       <p class="govuk-notification-banner__heading">Change of approved person rejected.</p>
       <p class="govuk-body">An email has been sent to the organisation with the reason. {{ pocFlash.replaces }} remains the approved person.</p>
+    {% elif pocFlash.key == 'person-removed' %}
+      <p class="govuk-notification-banner__heading">{{ pocFlash.name }} has been removed.</p>
+      <p class="govuk-body">The organisation has been notified by email.</p>
+    {% elif pocFlash.key == 'person-nominated' %}
+      <p class="govuk-notification-banner__heading">{{ pocFlash.name }} has been nominated as the approved person.</p>
+      <p class="govuk-body">The nomination is awaiting verification.</p>
     {% endif %}
   {% endset %}
   {{ govukNotificationBanner({ type: "success", html: flashHtml }) }}

@@ -43,7 +43,10 @@ const SK = {
   notes: 'osv-poc-notes',         // { '<contextKey>': [ { date, author, text } ] }
   events: 'osv-poc-events',       // session entries prepended to the activity log
   flash: 'osv-poc-flash',         // one-shot success banner (check → display → clear)
-  errors: 'osv-poc-errors'        // one-shot validation errors for a review page
+  errors: 'osv-poc-errors',       // one-shot validation errors for a review page
+  removals: 'osv-poc-removals',   // [ '<person name>' ] people removed this session
+  nominateDraft: 'osv-poc-nominate-draft', // in-progress nomination before check answers
+  nomination: 'osv-poc-nomination'         // confirmed new nominee awaiting verification
 };
 
 function sessionData (req) {
@@ -74,6 +77,22 @@ function addEvent (req, event) {
   events.unshift(event);
   sessionData(req)[SK.events] = events;
 }
+
+// Approved-person changes made this session (remove and nominate journeys).
+function getRemovals (req) { return sessionData(req)[SK.removals] || []; }
+
+function addRemoval (req, name) {
+  const all = getRemovals(req);
+  if (all.indexOf(name) === -1) all.push(name);
+  sessionData(req)[SK.removals] = all;
+}
+
+function getDraft (req) { return sessionData(req)[SK.nominateDraft] || null; }
+function setDraft (req, draft) { sessionData(req)[SK.nominateDraft] = draft; }
+function clearDraft (req) { delete sessionData(req)[SK.nominateDraft]; }
+
+function getNomination (req) { return sessionData(req)[SK.nomination] || null; }
+function setNomination (req, nomination) { sessionData(req)[SK.nomination] = nomination; }
 
 // Flash and errors are one-shot: the GET reads and clears them. The flash is a
 // data object (key + params) — the markup lives in includes/flash-banner.njk.
@@ -156,6 +175,37 @@ function applyApDecision (data, decisions, user, dateLabel) {
     data.approvedPersons.changes.unshift({
       date: dateLabel,
       change: 'Change rejected — ' + change.replaces + ' remains the approved person.'
+    });
+  }
+}
+
+// Reflect this session's remove and nominate journeys in the people list and
+// the change history, so the approved-persons tab shows what the caseworker did.
+function applyPeopleChanges (data, removals, nomination, dateLabel) {
+  removals.forEach(function (name) {
+    const person = data.approvedPersons.people.find(function (p) { return p.name === name; });
+    if (person && person.status !== 'Removed') {
+      person.status = 'Removed';
+      data.approvedPersons.changes.unshift({
+        date: dateLabel,
+        change: name + ' removed as ' + (person.type || 'approved person').toLowerCase() + '.'
+      });
+    }
+  });
+
+  if (nomination && !data.approvedPersons.people.find(function (p) { return p.name === nomination.name; })) {
+    data.approvedPersons.people.push({
+      name: nomination.name,
+      type: 'Approved person',
+      role: nomination.role,
+      status: 'Awaiting verification',
+      since: '—',
+      email: nomination.email,
+      telephone: nomination.telephone
+    });
+    data.approvedPersons.changes.unshift({
+      date: dateLabel,
+      change: nomination.name + ' nominated as approved person — awaiting verification.'
     });
   }
 }
@@ -598,6 +648,28 @@ function buildApReview (data, id, notes) {
   };
 }
 
+// Shape a person for the remove confirm page. Only people currently on the
+// account (status Accepted) can be removed.
+function buildApRemove (data, index) {
+  const i = parseInt(index, 10);
+  const person = data.approvedPersons.people[i];
+  if (!person || person.status !== 'Accepted') return null;
+  return {
+    index: i,
+    name: person.name,
+    type: person.type,
+    role: person.role,
+    isApprovedPerson: person.type === 'Approved person'
+  };
+}
+
+// Existing account members who could be nominated (currently on the account).
+function buildExistingMembers (data) {
+  return data.approvedPersons.people
+    .filter(function (p) { return p.status === 'Accepted'; })
+    .map(function (p) { return { name: p.name, role: p.role, type: p.type }; });
+}
+
 const SECTIONS = ['overview', 'registration', 'packaging', 'approved-persons', 'certificate'];
 
 // Lightweight placeholder destinations for actions not yet built as journeys.
@@ -636,6 +708,7 @@ function registerOrgSingleViewPocRoutes (router) {
     applyRegDecisions(data, decisions, data.signedInUser, data.demoDateLabel);
     applyPackagingDecisions(data, decisions, data.signedInUser, data.demoDateLabel);
     applyApDecision(data, decisions, data.signedInUser, data.demoDateLabel);
+    applyPeopleChanges(data, getRemovals(req), getNomination(req), data.demoDateLabel);
 
     // Tasks: drop anything completed this session, derive a task for any
     // registration still awaiting a decision, and deep-link every action to
@@ -675,6 +748,20 @@ function registerOrgSingleViewPocRoutes (router) {
       ? buildApReview(data, req.query.review, getNotes(req, 'ap-' + req.query.review))
       : null;
 
+    // Remove and nominate journeys on the approved-persons tab.
+    const apRemove = (section === 'approved-persons' && req.query.remove !== undefined)
+      ? buildApRemove(data, req.query.remove)
+      : null;
+    let apNominate = null;
+    if (section === 'approved-persons' && req.query.nominate) {
+      const step = req.query.nominate === 'check' ? 'check' : 'who';
+      apNominate = {
+        step: step,
+        members: buildExistingMembers(data),
+        draft: getDraft(req)
+      };
+    }
+
     // Banners for work waiting in a tab.
     const pkgPendingRec = data.packagingData.history.find(function (s) { return s.status.indexOf('awaiting review') !== -1; });
     const apChange = data.approvedPersons.pendingChange;
@@ -704,6 +791,8 @@ function registerOrgSingleViewPocRoutes (router) {
       pkgReview: pkgReview,
       pkgPending: pkgPendingRec ? { period: pkgPendingRec.period, href: base + '?section=packaging&review=' + pkgPendingRec.ref } : null,
       apReview: apReview,
+      apRemove: apRemove,
+      apNominate: apNominate,
       apPending: (apChange && !apChange.decided) ? { href: base + '?section=approved-persons&review=' + apChange.id } : null,
       prn: data.prnPurchase,
       prnRows: buildPrnRows(data.prnPurchase),
@@ -835,6 +924,91 @@ function registerOrgSingleViewPocRoutes (router) {
     });
     setFlash(req, { key: decision === 'accept' ? 'ap-accepted' : 'ap-rejected', nominee: change.nominee, replaces: change.replaces });
     res.redirect(backTo);
+  });
+
+  // Remove an approved or delegated person. The confirm page carries the
+  // consequence warnings; this records the removal and returns to the tab.
+  router.post('/org-single-view-poc/remove-person', function (req, res) {
+    const version = getVersion(req);
+    const base = '/' + version + '/org-single-view-poc';
+    const data = loadPoc();
+    const name = (req.body['remove-person-name'] || '').trim();
+    const backTo = base + '?section=approved-persons';
+    if (!name) return res.redirect(backTo);
+
+    addRemoval(req, name);
+    addEvent(req, {
+      date: data.demoDateLabel,
+      event: name + ' removed as approved person by ' + data.signedInUser + '.',
+      section: 'approved-persons',
+      linkText: 'View approved persons'
+    });
+    setFlash(req, { key: 'person-removed', name: name });
+    res.redirect(backTo);
+  });
+
+  // Nominate step 1: capture who the new approved person is, then go to the
+  // check-answers page. The draft lives in the session until confirmed.
+  router.post('/org-single-view-poc/nominate-details', function (req, res) {
+    const version = getVersion(req);
+    const base = '/' + version + '/org-single-view-poc';
+    const data = loadPoc();
+    const who = req.body['nominate-who'];
+    const backTo = base + '?section=approved-persons&nominate=who';
+    const list = [];
+    const fields = {};
+    let draft = null;
+
+    if (who !== 'existing' && who !== 'new') {
+      list.push({ text: 'Select who the new approved person is', href: '#nominate-who' });
+      fields['nominate-who'] = 'Select who the new approved person is';
+    } else if (who === 'existing') {
+      const memberName = (req.body['nominate-existing-member'] || '').trim();
+      if (!memberName) {
+        list.push({ text: 'Select an existing account member', href: '#nominate-existing-member' });
+        fields['nominate-existing-member'] = 'Select an existing account member';
+      } else {
+        const member = data.approvedPersons.people.find(function (p) { return p.name === memberName; }) || {};
+        draft = { source: 'existing', name: memberName, role: member.role || '', email: member.email || '', telephone: member.telephone || '' };
+      }
+    } else if (who === 'new') {
+      const name = (req.body['nominate-name'] || '').trim();
+      const email = (req.body['nominate-email'] || '').trim();
+      const role = (req.body['nominate-role'] || '').trim();
+      if (!name) { list.push({ text: 'Enter the name of the new approved person', href: '#nominate-name' }); fields['nominate-name'] = 'Enter the name of the new approved person'; }
+      if (!email) { list.push({ text: 'Enter an email address', href: '#nominate-email' }); fields['nominate-email'] = 'Enter an email address'; }
+      if (!role) { list.push({ text: 'Enter their company role', href: '#nominate-role' }); fields['nominate-role'] = 'Enter their company role'; }
+      if (list.length === 0) draft = { source: 'new', name: name, email: email, role: role, telephone: '' };
+    }
+
+    if (list.length > 0) {
+      setErrors(req, 'nominate', list, fields);
+      return res.redirect(backTo);
+    }
+
+    setDraft(req, draft);
+    res.redirect(base + '?section=approved-persons&nominate=check');
+  });
+
+  // Nominate step 2: confirm the draft. This creates the nominee as awaiting
+  // verification, so it comes back through the existing verification review.
+  router.post('/org-single-view-poc/nominate-confirm', function (req, res) {
+    const version = getVersion(req);
+    const base = '/' + version + '/org-single-view-poc';
+    const data = loadPoc();
+    const draft = getDraft(req);
+    if (!draft) return res.redirect(base + '?section=approved-persons&nominate=who');
+
+    setNomination(req, draft);
+    clearDraft(req);
+    addEvent(req, {
+      date: data.demoDateLabel,
+      event: draft.name + ' nominated as approved person by ' + data.signedInUser + ' — awaiting verification.',
+      section: 'approved-persons',
+      linkText: 'View approved persons'
+    });
+    setFlash(req, { key: 'person-nominated', name: draft.name });
+    res.redirect(base + '?section=approved-persons');
   });
 
   // Notes: append-only, kept per context (a submission, a change, the PRN
