@@ -143,49 +143,11 @@
                 value: {
                     html: (submission.companiesHouseNumber if submission.companiesHouseNumber else "Not listed") + ('<br><a href="https://find-and-update.company-information.service.gov.uk/company/' + submission.companiesHouseNumber + '" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>' if submission.companiesHouseNumber else '')
                 }
-            },
-            {
-                key: {
-                    text: "Power BI"
-                },
-                value: {
-                    html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.'
-                }
             }
         ]
     }) }}
 
-    {# Assigned-to tag — allocation extra. Caseworkers can claim an
-       unassigned case from here (mirrors the CoC assign-self action). #}
-    {% set assignedToHtml %}
-      {% if submission.allocatedToName %}
-        {{ submission.allocatedToName }}
-      {% else %}
-        <span class="govuk-hint govuk-!-margin-bottom-0">Unassigned</span>
-      {% endif %}
-    {% endset %}
-    {% set assignedRow = {
-      key: { text: "Assigned to" },
-      value: { html: assignedToHtml }
-    } %}
-    {% if not isTeamLead and isUnallocated %}
-      {% set assignedRow = {
-        key: { text: "Assigned to" },
-        value: { html: assignedToHtml },
-        actions: {
-          items: [
-            {
-              href: journeyBase + "/assign-self?ref=" + submission.refNumber,
-              text: "Assign to me",
-              visuallyHiddenText: "this case"
-            }
-          ]
-        }
-      } %}
-    {% endif %}
-
     {% set baseRows = [
-      assignedRow,
       {
         key: {
           text: "Status"
