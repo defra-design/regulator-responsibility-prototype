@@ -1,0 +1,27 @@
+{# ============================================================
+   Allocation flow detail action buttons — Accept / Reject.
+   Routes accept/reject through the allocation journey so back/forward
+   stays inside the allocation experience.
+
+   Only shown on Pending submissions. Once accepted or rejected the
+   buttons are hidden.
+
+   Expects:
+     submission    full packaging data submission (displayStatus applied)
+     journeyBase   persona-specific base, e.g.
+                   "/v3/manage-packaging-data/allocation/caseworker"
+   ============================================================ #}
+<div class="govuk-button-group">
+  {% if submission.displayStatus == "Pending" %}
+    {{ govukButton({
+      text: "Accept",
+      href: journeyBase + "/accept-submission?ref=" + submission.refNumber
+    }) }}
+
+    {{ govukButton({
+      text: "Reject",
+      classes: "govuk-button--warning",
+      href: journeyBase + "/reject-submission?ref=" + submission.refNumber
+    }) }}
+  {% endif %}
+</div>

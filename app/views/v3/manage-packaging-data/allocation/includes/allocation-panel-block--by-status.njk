@@ -1,0 +1,103 @@
+{# ============================================================
+   Allocation panel block — "split allocation by submission status".
+   Mirrors the registration allocation panel but uses packaging data
+   statuses: Pending / Accepted / Rejected.
+
+   Two panels:
+     1. Progress   — Pending / Accepted (status distribution)
+     2. Allocation — a table with one row per status and
+        Assigned to a caseworker / Unassigned columns, so every cell is
+        self-labelling.
+
+   Bulk assign is offered for Pending only (the actionable pool).
+   Accepted and Rejected have no bulk link — they are assigned on an
+   individual basis only.
+
+   Expects: allocationStats {
+     pending, accepted, rejected,
+     pendingAssigned, pendingUnassigned,
+     acceptedAssigned, acceptedUnassigned,
+     rejectedAssigned, rejectedUnassigned
+   }, showDistributeButton, version
+   ============================================================ #}
+
+{# Action column (per-row Bulk assign) is team-lead only. One variable drives
+   the header cell and every body cell so they can never drift out of sync. #}
+{% set hasActionColumn = showDistributeButton %}
+
+{# ── Panel 1: Progress ──────────────────────────────────────── #}
+<div class="v3-allocation-panel govuk-!-margin-bottom-4">
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Submission progress</h2>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-third">
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Pending</p>
+      <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.pending | numComma }}</p>
+    </div>
+    <div class="govuk-grid-column-one-third">
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Accepted</p>
+      <p class="govuk-heading-xl govuk-!-margin-bottom-4">{{ allocationStats.accepted | numComma }}</p>
+    </div>
+    <div class="govuk-grid-column-one-third">
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Rejected</p>
+      <p class="govuk-heading-xl govuk-!-margin-bottom-4">{{ allocationStats.rejected | numComma }}</p>
+    </div>
+  </div>
+</div>
+
+{# ── Panel 2: Allocation — split by submission status ─────────── #}
+<div class="v3-allocation-panel govuk-!-margin-bottom-6">
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Allocation</h2>
+
+  <table class="govuk-table govuk-!-margin-bottom-4">
+    <caption class="govuk-table__caption govuk-visually-hidden">Allocation by submission status</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Submission status</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Assigned to a caseworker</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Unassigned</th>
+        {% if hasActionColumn %}
+          <th scope="col" class="govuk-table__header">Actions</th>
+        {% endif %}
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+
+      {# Pending — happy path, bulk assignable #}
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Pending</th>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.pendingAssigned | numComma }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.pendingUnassigned | numComma }}</td>
+        {% if hasActionColumn %}
+          <td class="govuk-table__cell">
+            <a class="govuk-link" href="/{{ version }}/manage-packaging-data/allocation/distribute-settings">Bulk assign</a>
+          </td>
+        {% endif %}
+      </tr>
+
+      {# Accepted — individual assignment only (no bulk link) #}
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Accepted</th>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.acceptedAssigned | numComma }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.acceptedUnassigned | numComma }}</td>
+        {% if hasActionColumn %}
+          <td class="govuk-table__cell"><span class="govuk-visually-hidden">Accepted submissions are assigned individually only</span></td>
+        {% endif %}
+      </tr>
+
+      {# Rejected — individual assignment only (no bulk link) #}
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Rejected</th>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.rejectedAssigned | numComma }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ allocationStats.rejectedUnassigned | numComma }}</td>
+        {% if hasActionColumn %}
+          <td class="govuk-table__cell"><span class="govuk-visually-hidden">Rejected submissions are assigned individually only</span></td>
+        {% endif %}
+      </tr>
+
+    </tbody>
+  </table>
+
+  {% include "v3/manage-packaging-data/allocation/includes/caseworker-allocation-details.njk" %}
+
+</div>
