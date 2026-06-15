@@ -153,7 +153,7 @@
 
             <div class="callout callout--decision">
               <span class="label">Headline finding</span>
-              <p>The POC is strong on <strong>seeing</strong> — every task's data is visible from the single view, often with richer context than the existing service (year-on-year comparisons, supersession history, PRN monitoring). It is now also strong on <strong>doing</strong> — the registration, packaging and approved person decisions can be completed in context, and a caseworker can remove or replace an approved person with the consequence warnings shown first. The remaining gap is small: the submitted files cannot yet be opened or downloaded.</p>
+              <p>The POC is strong on <strong>seeing</strong> — every task's data is visible from the single view, often with richer context than the existing service (year-on-year comparisons, supersession history, PRN monitoring). It is now also strong on <strong>doing</strong> — the registration, packaging and approved person decisions can be completed in context, and a caseworker can remove or replace an approved person with the consequence warnings shown first. The submitted files now open a detail page showing the file's metadata and the data it holds; only the raw download stays a placeholder, as there are no real files in the prototype.</p>
             </div>
           </section>
 
@@ -208,7 +208,7 @@
 
             <div class="callout callout--good">
               <span class="label">Now built</span>
-              <p>"Save decision" grants or rejects the registration. Rejecting captures a reason. The decision updates the files-by-year matrix, submission status and activity timeline. Two gaps remain: no query action, and the files cannot yet be opened.</p>
+              <p>"Save decision" grants or rejects the registration. Rejecting captures a reason. The decision updates the files-by-year matrix, submission status and activity timeline. The three files open a detail page showing the data they hold. One gap remains: no query action.</p>
             </div>
           </section>
 
@@ -234,7 +234,7 @@
 
             <div class="callout callout--good">
               <span class="label">Now built</span>
-              <p>The review page accepts or rejects a packaging submission. Rejecting captures a reason and asks "do you require a resubmission?", matching the existing service. The resubmitted H1 2025 can now be reviewed when it is marked "awaiting review". The packaging file still cannot be downloaded.</p>
+              <p>The review page accepts or rejects a packaging submission. Rejecting captures a reason and asks "do you require a resubmission?", matching the existing service. The resubmitted H1 2025 can now be reviewed when it is marked "awaiting review", and the submitted file opens a detail page showing the reported figures.</p>
             </div>
           </section>
 
@@ -272,7 +272,7 @@
 
           <section>
             <h2 class="govuk-heading-l">Placeholder actions in the POC</h2>
-            <p class="govuk-body">The decisions and "Add note" now work. The registration file links open a placeholder page rather than a dead link. What remains:</p>
+            <p class="govuk-body">The decisions, "Add note" and the file links all work — files open a detail page showing the data they hold. What remains:</p>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--m">Incomplete actions and placeholders</caption>
               <thead class="govuk-table__head">
@@ -284,14 +284,9 @@
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Open the 3 registration files</td>
-                  <td class="govuk-table__cell">Registration submission detail</td>
-                  <td class="govuk-table__cell">Placeholder page</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Open the packaging file</td>
-                  <td class="govuk-table__cell">Packaging review</td>
-                  <td class="govuk-table__cell">No download (file feature not built)</td>
+                  <td class="govuk-table__cell">Download a file</td>
+                  <td class="govuk-table__cell">File detail page</td>
+                  <td class="govuk-table__cell">Placeholder (no real files in the prototype)</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Contact producer, record outreach, flag for support</td>
@@ -325,14 +320,14 @@
             <ol class="govuk-list govuk-list--number">
               <li><strong>Wire up the 3 missing decisions</strong> — the registration, packaging and approved person decisions all work, each with reason capture on reject. The packaging reject also asks "do you require a resubmission?".</li>
               <li><strong>Decide where decisions happen</strong> — decisions sit on the review and detail pages: the caseworker sees the evidence first, then decides at the bottom of the same page.</li>
-              <li><strong>Resolve the placeholder actions</strong> — the registration file links now open a placeholder page. Each priority task shows one working CTA, so the old "contact producer / record outreach / flag for support" dead links are no longer in the design; they are wired to a placeholder if reintroduced.</li>
+              <li><strong>Resolve the placeholder actions</strong> — the registration and packaging file links now open a file detail page showing the data each file holds. Only the raw download stays a placeholder, as there are no real files in the prototype. Each priority task shows one working CTA, so the old "contact producer / record outreach / flag for support" dead links are no longer in the design; they are wired to a placeholder if reintroduced.</li>
               <li><strong>Add the remove and replace approved person journey</strong> — built as a separate guided flow: remove with the consequence warnings, and nominate with check answers, surfacing the nominee for verification.</li>
               <li><strong>Carry over the safety warnings</strong> — all in place, including "cannot submit packaging data without an approved person" on the removal confirm step.</li>
             </ol>
 
             <h3 class="govuk-heading-m">Still open</h3>
             <ol class="govuk-list govuk-list--number" start="6">
-              <li><strong>Let caseworkers open the submitted files</strong> — the registration and packaging files open a placeholder rather than the document. A query action on registration is also still missing.</li>
+              <li><strong>Add a query action on registration</strong> — the existing service lets a caseworker query a registration submission as a secondary action. The POC has no equivalent yet.</li>
             </ol>
 
             <div class="callout callout--good">
