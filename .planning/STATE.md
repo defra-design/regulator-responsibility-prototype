@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Unified casework workflow
 status: executing
-stopped_at: Phase 30 context gathered
-last_updated: "2026-06-15T18:39:52.850Z"
-last_activity: 2026-06-15 -- Phase 30 planning complete
+stopped_at: Completed 30-01-PLAN.md
+last_updated: "2026-06-15T18:57:01.767Z"
+last_activity: 2026-06-15
 progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 4
-  completed_plans: 1
+  completed_plans: 2
   percent: 14
 ---
 
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-15)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 30 — risk flagging pipeline at scheme scale
+**Current focus:** Phase 30 — risk-flagging-pipeline-at-scheme-scale
 
 ## Current Position
 
-Phase: 30
-Plan: Not started
+Phase: 30 (risk-flagging-pipeline-at-scheme-scale) — EXECUTING
+Plan: 2 of 3
 Status: Ready to execute
-Last activity: 2026-06-15 -- Phase 30 planning complete
+Last activity: 2026-06-15
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█████░░░░░] 50%
 
 ## Performance Metrics
 
@@ -97,6 +97,7 @@ Progress: [░░░░░░░░░░] 0%
 | 27 | 01 | 2min | 2 | 6 |
 | 27 | 02 | 1min | 1 | 4 |
 | 28 | 03 | 15min | 2 | 3 |
+| Phase 30 P01 | 4min | 1 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -110,6 +111,9 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - [v4.0 roadmap]: 7 isolated phases (29-35), dependency-ordered: scaffold → pipeline → dashboard → allocation → queue → auto-approval → wiring
 - [v4.0 roadmap]: Built as a fourth isolated module (`routes/v3/casework.js`, `views/v3/casework/`, `data/casework-poc.json`, `cw-*` session keys); deep-links out, never imports from CoC main/allocation
 - [v4.0 roadmap]: Differentiators IN scope — spot-check sampling (AUTO-03), workload-balance signal (DASH-06), bulk-assign a tranche (ALLOC-04); dashboard built in BOTH variants (DASH-05); "Start next" pull button DEFERRED
+- [Phase 30]: casework-poc.json wrapper resolved to { producers: [...] }; engine iterates the array
+- [Phase 30]: CH mismatch encoded as a synchronous chMatch boolean per person (D-05), not a live async CH call
+- [Phase 30]: casework-poc.json built via committed deterministic generator (scripts/gen-casework-poc.js); exactly 30 clean / 10 flagged (75/25), all 8 signal types fire
 
 ### Roadmap Evolution
 
@@ -142,9 +146,9 @@ None
 
 ## Session Continuity
 
-Last session: 2026-06-15T16:33:53.786Z
-Stopped at: Phase 30 context gathered
-Resume file: .planning/phases/30-risk-flagging-pipeline-at-scheme-scale/30-CONTEXT.md
+Last session: 2026-06-15T18:57:01.764Z
+Stopped at: Completed 30-01-PLAN.md
+Resume file: None
 
 ## Operator Next Steps
 

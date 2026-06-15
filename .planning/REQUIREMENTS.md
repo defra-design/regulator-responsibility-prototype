@@ -9,7 +9,7 @@ Requirements for the unified casework workflow — an isolated orchestration lay
 
 ### FLAG — Risk flagging and routing
 
-- [ ] **FLAG-01**: System analyses each submission and compares it against previous years to identify areas of risk (mocked analysis, across all four processes)
+- [x] **FLAG-01**: System analyses each submission and compares it against previous years to identify areas of risk (mocked analysis, across all four processes)
 - [ ] **FLAG-02**: Each flag states in plain language what was noticed and why, with a link to verify it — no opaque risk score
 - [ ] **FLAG-03**: Flagged work is routed to the team lead for allocation
 - [ ] **FLAG-04**: Risk thresholds (e.g. the ±20% year-on-year variance) are shown as clearly provisional design choices to be signed off, not settled policy
@@ -93,7 +93,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FLAG-01 | Phase 30 | Pending |
+| FLAG-01 | Phase 30 | Complete |
 | FLAG-02 | Phase 30 | Pending |
 | FLAG-03 | Phase 30 | Pending |
 | FLAG-04 | Phase 30 | Pending |
