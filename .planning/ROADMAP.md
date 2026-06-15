@@ -88,7 +88,7 @@ Phase 25 (Public Register and Audit) dropped — REG-01 deferred. Full details: 
 
 **Milestone Goal:** Connect the pieces already built into one risk-led casework operating model. The system analyses submissions, compares them to previous years, flags risk, and auto-approves the clean ones — surfacing only what needs human attention to a team-lead dashboard and a single caseworker work queue. Built as a fourth isolated module (own route namespace, views, mock data, `cw-*` session keys) that deep-links out to the org single view and existing per-process review journeys, never modifying or importing from CoC main, CoC allocation, or the per-process allocation tools.
 
-- [ ] **Phase 29: Scaffold and isolation** - Lock the casework namespace, route registration, `cw-*` session constants, and persona plumbing before any feature work (prerequisite, no UI)
+- [x] **Phase 29: Scaffold and isolation** - Lock the casework namespace, route registration, `cw-*` session constants, and persona plumbing before any feature work (prerequisite, no UI) (completed 2026-06-15)
 - [ ] **Phase 30: Risk-flagging pipeline at scheme scale** - Unified cross-process case record, copied signal engine, auto/flagged split — the shared source of truth (no UI)
 - [ ] **Phase 31: Team-lead dashboard** - Scheme-wide stats across all four processes, auto/flagged split, do-next list, drill-down, caseworker workload, in two visual variants
 - [ ] **Phase 32: Allocation** - Assign, reassign, unassign, and bulk-assign flagged cases, with allocation state kept separate from review status
@@ -108,7 +108,7 @@ Phase 25 (Public Register and Audit) dropped — REG-01 deferred. Full details: 
   3. All `cw-*` session-key constants are declared up front and no existing session key (`coc-`, `mvp-coc-`, `m3-`, `mr3-`, `v2-allocations`) is read or written by the new area
   4. CoC main, CoC allocation, and the per-process allocation tools all still load and work unchanged after the new routes are registered
 **Plans**: 1 plan
-  - [ ] 29-01-PLAN.md — Casework scaffold: isolated route module + bare persona stubs + cw- session constants + registration + index link
+  - [x] 29-01-PLAN.md — Casework scaffold: isolated route module + bare persona stubs + cw- session constants + registration + index link
 
 ### Phase 30: Risk-flagging pipeline at scheme scale
 **Goal**: Define the unified cross-process case record and run the copied signal engine across all four processes so every downstream surface reads one consistent source of truth, with each flag carrying a plain-language reason.
@@ -217,7 +217,7 @@ Phases execute in numeric order: 29 → 30 → 31 → 32 → 33 → 34 → 35
 | 26. CoC Dashboard Progress Overview | v3.0 | 2/2 | Complete | 2026-03-31 |
 | 27. Bulk Email Notifications | v3.0 | 2/2 | Complete | 2026-04-01 |
 | 28. Case Allocation | v3.0 | 3/3 | Complete | 2026-04-01 |
-| 29. Scaffold and isolation | v4.0 | 0/1 | Not started | - |
+| 29. Scaffold and isolation | v4.0 | 1/1 | Complete   | 2026-06-15 |
 | 30. Risk-flagging pipeline at scheme scale | v4.0 | 0/TBD | Not started | - |
 | 31. Team-lead dashboard | v4.0 | 0/TBD | Not started | - |
 | 32. Allocation | v4.0 | 0/TBD | Not started | - |
