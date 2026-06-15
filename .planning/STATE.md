@@ -4,13 +4,13 @@ milestone: v4.0
 milestone_name: Unified casework workflow
 status: executing
 stopped_at: Completed 30-01-PLAN.md
-last_updated: "2026-06-15T18:57:01.767Z"
+last_updated: "2026-06-15T19:07:01.804Z"
 last_activity: 2026-06-15
 progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 4
-  completed_plans: 2
+  completed_plans: 3
   percent: 14
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-06-15)
 ## Current Position
 
 Phase: 30 (risk-flagging-pipeline-at-scheme-scale) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-06-15
 
-Progress: [█████░░░░░] 50%
+Progress: [████████░░] 75%
 
 ## Performance Metrics
 
@@ -98,6 +98,7 @@ Progress: [█████░░░░░] 50%
 | 27 | 02 | 1min | 1 | 4 |
 | 28 | 03 | 15min | 2 | 3 |
 | Phase 30 P01 | 4min | 1 tasks | 2 files |
+| Phase 30 P02 | 5min | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -114,6 +115,9 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - [Phase 30]: casework-poc.json wrapper resolved to { producers: [...] }; engine iterates the array
 - [Phase 30]: CH mismatch encoded as a synchronous chMatch boolean per person (D-05), not a live async CH call
 - [Phase 30]: casework-poc.json built via committed deterministic generator (scripts/gen-casework-poc.js); exactly 30 clean / 10 flagged (75/25), all 8 signal types fire
+- [Phase ?]: [Phase 30-02]: casework-engine.js copies the org-single-view-poc signal engine (not imported) and runs it live over all 40 producers; verdicts never pre-baked
+- [Phase ?]: [Phase 30-02]: case units keyed <process>-<orgId>-<period>, signals collapsed to one item; split 149 auto / 11 flagged; flagged cases marked teamLeadBound
+- [Phase ?]: [Phase 30-02]: all thresholds in one provisional THRESHOLDS config the engine reads from; CH mismatch read synchronously via chMatch===false
 
 ### Roadmap Evolution
 
@@ -146,7 +150,7 @@ None
 
 ## Session Continuity
 
-Last session: 2026-06-15T18:57:01.764Z
+Last session: 2026-06-15T19:06:42.429Z
 Stopped at: Completed 30-01-PLAN.md
 Resume file: None
 

@@ -121,7 +121,7 @@ Phase 25 (Public Register and Audit) dropped — REG-01 deferred. Full details: 
   4. Flagged cases are routed to the team lead, and the ±20% variance threshold is presented as a provisional design choice to be signed off, not settled policy
 **Plans**: 3 plans
 - [x] 30-01-PLAN.md — Create casework-poc.json (~40 producers, ~75/25 clean/flagged, per-process figures + chMatch flag)
-- [ ] 30-02-PLAN.md — Copy signal engine into casework-engine lib; case model, auto-vs-flagged split, team-lead routing, provisional thresholds
+- [x] 30-02-PLAN.md — Copy signal engine into casework-engine lib; case model, auto-vs-flagged split, team-lead routing, provisional thresholds
 - [ ] 30-03-PLAN.md — Dev-only ?debug=cases JSON dump + cw- SESSION_KEYS
 
 
@@ -222,7 +222,7 @@ Phases execute in numeric order: 29 → 30 → 31 → 32 → 33 → 34 → 35
 | 27. Bulk Email Notifications | v3.0 | 2/2 | Complete | 2026-04-01 |
 | 28. Case Allocation | v3.0 | 3/3 | Complete | 2026-04-01 |
 | 29. Scaffold and isolation | v4.0 | 1/1 | Complete    | 2026-06-15 |
-| 30. Risk-flagging pipeline at scheme scale | v4.0 | 1/3 | In Progress|  |
+| 30. Risk-flagging pipeline at scheme scale | v4.0 | 2/3 | In Progress|  |
 | 31. Team-lead dashboard | v4.0 | 0/TBD | Not started | - |
 | 32. Allocation | v4.0 | 0/TBD | Not started | - |
 | 33. Cross-process caseworker work queue | v4.0 | 0/TBD | Not started | - |
