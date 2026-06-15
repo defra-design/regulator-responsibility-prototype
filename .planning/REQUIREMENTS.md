@@ -1,72 +1,91 @@
-# Requirements: CoC MVP
+# Requirements: Unified casework workflow
 
-**Defined:** 2026-03-24
+**Defined:** 2026-06-15
 **Core Value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
 
-## v3.0 Requirements
+## v4.0 Requirements
 
-Requirements for CoC MVP (Increment 1). Each maps to roadmap phases.
+Requirements for the unified casework workflow — an isolated orchestration layer that runs the existing risk-signal engine at scheme scale, auto-approves clean submissions, and routes only flagged work to a team-lead dashboard and a single cross-process caseworker work queue. Each maps to roadmap phases. All analysis and auto-approval is mocked — this is a design concept for user research.
 
-### Certificate list and monitoring
+### FLAG — Risk flagging and routing
 
-- [x] **LIST-01**: Regulator can view a list of all certificates/statements with their submission status
-- [x] **LIST-02**: Regulator can view whether each producer/CS has submitted their certificate/statement
-- [x] **LIST-03**: Regulator can view each producer/CS's progress towards meeting recycling obligations
-- [x] **LIST-04**: Regulator can sort the list by met/not met status
+- [ ] **FLAG-01**: System analyses each submission and compares it against previous years to identify areas of risk (mocked analysis, across all four processes)
+- [ ] **FLAG-02**: Each flag states in plain language what was noticed and why, with a link to verify it — no opaque risk score
+- [ ] **FLAG-03**: Flagged work is routed to the team lead for allocation
+- [ ] **FLAG-04**: Risk thresholds (e.g. the ±20% year-on-year variance) are shown as clearly provisional design choices to be signed off, not settled policy
 
-### Certificate detail
+### AUTO — Auto-approval and exception review
 
-- [x] **DETAIL-01**: Regulator can view a submitted declaration of compliance showing whether obligations have been met or not met
-- [x] **DETAIL-02**: Regulator can view the contact details of the producer/CS on the certificate/statement
-- [x] **DETAIL-03**: Regulator can view the approved person who signed the certificate/statement
-- [x] **DETAIL-04**: Regulator can view per-material obligation progress on the certificate
+- [ ] **AUTO-01**: System auto-approves submissions where no risk signals fire, keeping them out of the caseworker queue
+- [ ] **AUTO-02**: Team lead can open an auto-approved log showing each auto-approved item and the basis for it
+- [ ] **AUTO-03**: System surfaces a sample of auto-approved items for the team lead to spot-check
+- [ ] **AUTO-04**: Team lead can pull an auto-approved item back into the queue for review (reversal path)
+- [ ] **AUTO-05**: Flag, auto-approve, assign, claim, and action events are recorded in an orchestration audit trail
 
-### Accept and cancel actions
+### DASH — Team-lead dashboard
 
-- [x] **ACTION-01**: Regulator can accept a declaration of compliance or non-compliance
-- [x] **ACTION-02**: Regulator can accept a resubmitted declaration of compliance or non-compliance
-- [x] **ACTION-03**: Regulator can cancel a declaration before it has been accepted, with a reason
-- [x] **ACTION-04**: Regulator can cancel a resubmitted declaration before it has been accepted, with a reason
-- [x] **ACTION-05**: Regulator can cancel a certificate/statement after it has previously been accepted, with a reason
-- [x] **ACTION-06**: Regulator is shown a cancellation notification will be sent to the producer/CSO
+- [ ] **DASH-01**: Team lead sees scheme-wide stats on what needs actioning across all four processes (packaging data, registration, approved/delegated person, certificate of compliance)
+- [ ] **DASH-02**: Dashboard shows the auto-approved vs flagged split with the total, so the cleared majority stays visible
+- [ ] **DASH-03**: Dashboard shows a nearing-deadline / highest-risk "do next" list
+- [ ] **DASH-04**: Team lead can drill down from a dashboard figure into the matching filtered queue or list
+- [ ] **DASH-05**: Dashboard headline numbers are built in two variants — numeric cards + per-process table, and a doughnut/chart split — for research comparison
+- [ ] **DASH-06**: Dashboard shows each caseworker's open and flagged workload to aid allocation
 
-### Public register and audit
+### ALLOC — Allocation
 
-- [ ] **REG-01**: Public register includes compliance status showing whether obligations were met and certificate/statement was provided
-- [x] **REG-02**: Regulator ID, date, and timestamp are recorded for each action for auditing purposes
+- [ ] **ALLOC-01**: Team lead can assign a flagged case to a caseworker
+- [ ] **ALLOC-02**: Team lead can reassign or unassign a case
+- [ ] **ALLOC-03**: Allocation state is shown separately from review status, never merged into one indicator
+- [ ] **ALLOC-04**: Team lead can assign a batch of flagged cases at once
+
+### QUEUE — Caseworker work queue
+
+- [ ] **QUEUE-01**: Caseworker sees a single priority-ordered work queue spanning all four processes
+- [ ] **QUEUE-02**: Each queue item shows its process and task type at a glance
+- [ ] **QUEUE-03**: Caseworker can distinguish their assigned work from the unallocated pool
+- [ ] **QUEUE-04**: Caseworker can open a case with everything needed in one place — the org single view plus deep links to the relevant review journey
+- [ ] **QUEUE-05**: Caseworker can filter and sort the queue
+- [ ] **QUEUE-06**: Queue shows clear empty and just-actioned states
+
+### E2E — End-to-end journey
+
+- [ ] **E2E-01**: The full journey is demoable: producer submits → system flags risk → team lead → allocate → caseworker queue → open case → action → return
+- [ ] **E2E-02**: Completed work leaves the queue when the caseworker returns from a deep-linked action
+- [ ] **E2E-03**: The new casework area is fully isolated — it does not modify or break CoC main, CoC allocation, or the per-process allocation tools
 
 ## Future Requirements
 
-Deferred to future increments. Tracked but not in current roadmap.
+Deferred to a future increment. Tracked but not in the v4.0 roadmap.
 
-### Outreach and communication
+### Queue and triage enhancements
 
-- **OUT-01**: Regulator can contact producers individually who are at risk of not meeting their obligation
-- **OUT-02**: Regulator can bulk email those at risk of non-compliance
+- **QUEUE-F1**: "Start next" pull button — caseworker pulls the top-priority case instead of cherry-picking
+- **TRIAGE-F1**: Confidence tiers beyond clean / flagged (e.g. normal vs priority review)
+- **VIEW-F1**: Role-based saved views and richer queue filters
 
-### Reporting
+### Monitoring and reach
 
-- **RPT-01**: Analytics requirements (TBC)
-- **RPT-02**: Additional sort/filter functionality (TBC)
-
-### Downloads
-
-- **DL-01**: Regulator can download a copy of the certificate/statement of compliance
+- **MON-F1**: Calibration / drift monitoring of the auto-approval rate
+- **MON-F2**: PRN-market-shortage monitoring as a live flag signal
+- **ORCH-F1**: Cross-team / cross-nation orchestration (devolved personas)
+- **APP-F1**: Appeals / resubmission-chain handling in the queue
 
 ## Out of Scope
 
+Explicitly excluded. Documented to prevent scope creep.
+
 | Feature | Reason |
 |---------|--------|
-| Producer/CS submission journey | Separate workstream |
-| Enforcement certificates | Not in Increment 1 scope |
-| Companies House validation on signer | Deferred -- MVP shows signer info only |
-| Email notifications | RPD has no notification infrastructure; prototype shows trigger points only |
-| Power BI report | Separate deliverable aligned with data team |
-| Scheme per-member drill-down | Unknown if member-level data will be available |
-| Full activity log | Exploration feature, not needed for MVP stakeholder demo |
-| Notes and templated email | Exploration feature, MVP focuses on core accept/cancel workflow |
-| Allocation / assignment | Exploration feature, not in Increment 1 requirements |
-| Multiple filter variants | MVP uses simple met/not met sort only |
+| Auto-reject / auto-decline of any submission | Regulator always makes the final decision (validated project decision) |
+| "Approve all flagged" / one-click clear-the-queue | Recreates rubber-stamping — the failure mode the whole model guards against |
+| Confirm-each-clean-one step | Recreates rubber-stamping and review fatigue, which lowers error detection |
+| Opaque single risk score with no reasons | Flags must state what was noticed and why (FLAG-02) |
+| Manual priority override by team leads | Priority is derived from risk and deadline (validated project decision) |
+| Real-time updating dashboard / push notifications | No notification infrastructure; prototype shows trigger points only |
+| Per-caseworker performance scoreboard | This is about task completion, not surveillance or oversight metrics |
+| Real analysis / auto-approval logic | Design concept — analysis and auto-approval are mocked for user research |
+| Producer / CS submission journey | Separate workstream |
+| Modifying CoC main, CoC allocation, or per-process allocation tools | Must stay untouched; the casework area deep-links out only (E2E-03) |
 
 ## Traceability
 
@@ -74,28 +93,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| LIST-01 | Phase 23 | Complete |
-| LIST-02 | Phase 23 | Complete |
-| LIST-03 | Phase 23 | Complete |
-| LIST-04 | Phase 23 | Complete |
-| DETAIL-01 | Phase 23 | Complete |
-| DETAIL-02 | Phase 23 | Complete |
-| DETAIL-03 | Phase 23 | Complete |
-| DETAIL-04 | Phase 23 | Complete |
-| ACTION-01 | Phase 24 | Complete |
-| ACTION-02 | Phase 24 | Complete |
-| ACTION-03 | Phase 24 | Complete |
-| ACTION-04 | Phase 24 | Complete |
-| ACTION-05 | Phase 24 | Complete |
-| ACTION-06 | Phase 24 | Complete |
-| REG-01 | Phase 25 | Pending |
-| REG-02 | Phase 24 | Complete |
+| _to be filled by roadmap_ | — | Pending |
 
 **Coverage:**
-- v3.0 requirements: 16 total
-- Mapped to phases: 16
-- Unmapped: 0
+- v4.0 requirements: 28 total
+- Mapped to phases: 0 ⚠️ (roadmap pending)
+- Unmapped: 28 ⚠️
 
 ---
-*Requirements defined: 2026-03-24*
-*Last updated: 2026-03-24 after roadmap creation*
+*Requirements defined: 2026-06-15*
+*Last updated: 2026-06-15 after initial definition*
