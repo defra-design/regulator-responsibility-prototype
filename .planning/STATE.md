@@ -2,9 +2,9 @@
 gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Unified casework workflow
-status: executing
-stopped_at: Completed 30-03-PLAN.md (Phase 30 complete)
-last_updated: "2026-06-15T19:10:38Z"
+status: ready_to_plan
+stopped_at: Phase 30 complete (3/3) — ready to discuss Phase 31
+last_updated: 2026-06-15T19:29:58.598Z
 last_activity: 2026-06-15
 progress:
   total_phases: 7
@@ -21,13 +21,13 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-15)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 30 — risk-flagging-pipeline-at-scheme-scale
+**Current focus:** Phase 31 — team lead dashboard
 
 ## Current Position
 
-Phase: 30 (risk-flagging-pipeline-at-scheme-scale) — COMPLETE
-Plan: 3 of 3 (all complete)
-Status: Phase 30 complete — ready to plan Phase 31 (team-lead dashboard)
+Phase: 31
+Plan: Not started
+Status: Ready to plan
 Last activity: 2026-06-15
 
 Progress: [██████████] 100% (Phase 30)
@@ -36,7 +36,7 @@ Progress: [██████████] 100% (Phase 30)
 
 **Velocity (v1.0):**
 
-- Total plans completed: 14
+- Total plans completed: 17
 - Average duration: 2.7min
 - Total execution time: 0.55 hours
 

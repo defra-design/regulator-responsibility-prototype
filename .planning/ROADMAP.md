@@ -222,7 +222,7 @@ Phases execute in numeric order: 29 → 30 → 31 → 32 → 33 → 34 → 35
 | 27. Bulk Email Notifications | v3.0 | 2/2 | Complete | 2026-04-01 |
 | 28. Case Allocation | v3.0 | 3/3 | Complete | 2026-04-01 |
 | 29. Scaffold and isolation | v4.0 | 1/1 | Complete    | 2026-06-15 |
-| 30. Risk-flagging pipeline at scheme scale | v4.0 | 2/3 | In Progress|  |
+| 30. Risk-flagging pipeline at scheme scale | v4.0 | 3/3 | Complete    | 2026-06-15 |
 | 31. Team-lead dashboard | v4.0 | 0/TBD | Not started | - |
 | 32. Allocation | v4.0 | 0/TBD | Not started | - |
 | 33. Cross-process caseworker work queue | v4.0 | 0/TBD | Not started | - |
