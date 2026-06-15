@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Unified casework workflow
 status: executing
-stopped_at: Completed 30-01-PLAN.md
-last_updated: "2026-06-15T19:07:01.804Z"
+stopped_at: Completed 30-03-PLAN.md (Phase 30 complete)
+last_updated: "2026-06-15T19:10:38Z"
 last_activity: 2026-06-15
 progress:
   total_phases: 7
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 4
-  completed_plans: 3
-  percent: 14
+  completed_plans: 4
+  percent: 29
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-06-15)
 
 ## Current Position
 
-Phase: 30 (risk-flagging-pipeline-at-scheme-scale) — EXECUTING
-Plan: 3 of 3
-Status: Ready to execute
+Phase: 30 (risk-flagging-pipeline-at-scheme-scale) — COMPLETE
+Plan: 3 of 3 (all complete)
+Status: Phase 30 complete — ready to plan Phase 31 (team-lead dashboard)
 Last activity: 2026-06-15
 
-Progress: [████████░░] 75%
+Progress: [██████████] 100% (Phase 30)
 
 ## Performance Metrics
 
@@ -99,6 +99,7 @@ Progress: [████████░░] 75%
 | 28 | 03 | 15min | 2 | 3 |
 | Phase 30 P01 | 4min | 1 tasks | 2 files |
 | Phase 30 P02 | 5min | 2 tasks | 1 files |
+| Phase 30 P03 | 2min | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -118,6 +119,8 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - [Phase ?]: [Phase 30-02]: casework-engine.js copies the org-single-view-poc signal engine (not imported) and runs it live over all 40 producers; verdicts never pre-baked
 - [Phase ?]: [Phase 30-02]: case units keyed <process>-<orgId>-<period>, signals collapsed to one item; split 149 auto / 11 flagged; flagged cases marked teamLeadBound
 - [Phase ?]: [Phase 30-02]: all thresholds in one provisional THRESHOLDS config the engine reads from; CH mismatch read synchronously via chMatch===false
+- [Phase 30-03]: dev-only ?debug=cases branch on GET /casework returns { cases, split, thresholds } as JSON via res.json (data, not HTML); persona stubs stay bare when the param is absent (D-10)
+- [Phase 30-03]: no new cw- SESSION_KEYS added — the debug dump is stateless and thresholds live in the lib (runtime override deferred); cw-persona remains the single key
 
 ### Roadmap Evolution
 
@@ -150,10 +153,10 @@ None
 
 ## Session Continuity
 
-Last session: 2026-06-15T19:06:42.429Z
-Stopped at: Completed 30-01-PLAN.md
+Last session: 2026-06-15T19:10:38Z
+Stopped at: Completed 30-03-PLAN.md (Phase 30 complete)
 Resume file: None
 
 ## Operator Next Steps
 
-- Review the roadmap, then plan Phase 29 with /gsd:plan-phase 29
+- Phase 30 complete (all 3 plans). Plan Phase 31 (team-lead dashboard) with /gsd:plan-phase 31

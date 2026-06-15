@@ -89,7 +89,7 @@ Phase 25 (Public Register and Audit) dropped — REG-01 deferred. Full details: 
 **Milestone Goal:** Connect the pieces already built into one risk-led casework operating model. The system analyses submissions, compares them to previous years, flags risk, and auto-approves the clean ones — surfacing only what needs human attention to a team-lead dashboard and a single caseworker work queue. Built as a fourth isolated module (own route namespace, views, mock data, `cw-*` session keys) that deep-links out to the org single view and existing per-process review journeys, never modifying or importing from CoC main, CoC allocation, or the per-process allocation tools.
 
 - [x] **Phase 29: Scaffold and isolation** - Lock the casework namespace, route registration, `cw-*` session constants, and persona plumbing before any feature work (prerequisite, no UI) (completed 2026-06-15)
-- [ ] **Phase 30: Risk-flagging pipeline at scheme scale** - Unified cross-process case record, copied signal engine, auto/flagged split — the shared source of truth (no UI)
+- [x] **Phase 30: Risk-flagging pipeline at scheme scale** - Unified cross-process case record, copied signal engine, auto/flagged split — the shared source of truth (no UI) (completed 2026-06-15)
 - [ ] **Phase 31: Team-lead dashboard** - Scheme-wide stats across all four processes, auto/flagged split, do-next list, drill-down, caseworker workload, in two visual variants
 - [ ] **Phase 32: Allocation** - Assign, reassign, unassign, and bulk-assign flagged cases, with allocation state kept separate from review status
 - [ ] **Phase 33: Cross-process caseworker work queue** - One priority-ordered queue across all four processes, my-work vs pool, open case via deep link, filter/sort, empty and just-actioned states
@@ -122,7 +122,7 @@ Phase 25 (Public Register and Audit) dropped — REG-01 deferred. Full details: 
 **Plans**: 3 plans
 - [x] 30-01-PLAN.md — Create casework-poc.json (~40 producers, ~75/25 clean/flagged, per-process figures + chMatch flag)
 - [x] 30-02-PLAN.md — Copy signal engine into casework-engine lib; case model, auto-vs-flagged split, team-lead routing, provisional thresholds
-- [ ] 30-03-PLAN.md — Dev-only ?debug=cases JSON dump + cw- SESSION_KEYS
+- [x] 30-03-PLAN.md — Dev-only ?debug=cases JSON dump + cw- SESSION_KEYS
 
 
 ### Phase 31: Team-lead dashboard
