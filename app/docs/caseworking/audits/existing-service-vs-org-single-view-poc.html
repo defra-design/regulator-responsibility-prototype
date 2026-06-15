@@ -93,6 +93,11 @@
 
           <p class="govuk-body-l">Can a regulator do everything they need from the single producer view? This audit compares the 5 tasks in the existing service replica against the <a class="govuk-link" href="/v3/org-single-view-poc">org single view POC</a>.</p>
 
+          <div class="callout callout--good">
+            <span class="label">Re-checked 15 June 2026</span>
+            <p>Three recommendations have been built since this audit was first written. The registration, packaging and approved person decisions now work, each with reason capture on reject. Findings below show what is done and what is still open. Original wording is kept where it still applies.</p>
+          </div>
+
           <section>
             <h2 class="govuk-heading-l">What was audited</h2>
             <p class="govuk-body">The existing service is replicated in the prototype's <a class="govuk-link" href="/?tab=previous">previous iterations</a> (baseline and v1). It splits the regulator's work into separate per-process lists, each searched by organisation:</p>
@@ -121,17 +126,17 @@
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Applications for approved and delegated people</td>
                   <td class="govuk-table__cell"><span class="status status--good">Covered</span></td>
-                  <td class="govuk-table__cell"><span class="status status--bad">Missing</span></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Registration submissions (3-step)</td>
                   <td class="govuk-table__cell"><span class="status status--good">Covered</span></td>
-                  <td class="govuk-table__cell"><span class="status status--warn">Partial</span></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Packaging data (H1/H2 history and submissions)</td>
                   <td class="govuk-table__cell"><span class="status status--good">Covered</span></td>
-                  <td class="govuk-table__cell"><span class="status status--bad">Missing</span></td>
+                  <td class="govuk-table__cell"><span class="status status--good">Covered</span></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Organisation details (legacy)</td>
@@ -148,7 +153,7 @@
 
             <div class="callout callout--decision">
               <span class="label">Headline finding</span>
-              <p>The POC is strong on <strong>seeing</strong> — every task's data is visible from the single view, often with richer context than the existing service (year-on-year comparisons, supersession history, PRN monitoring). It is weak on <strong>doing</strong> — none of the accept, reject, grant or remove decisions can actually be completed yet. The existing service is the opposite: every list ends in a decision, but with no context around it.</p>
+              <p>The POC is strong on <strong>seeing</strong> — every task's data is visible from the single view, often with richer context than the existing service (year-on-year comparisons, supersession history, PRN monitoring). It is now also strong on <strong>doing</strong> — the registration, packaging and approved person decisions can be completed in context, each with reason capture on reject. Two gaps remain: regulators cannot remove or replace an approved person from this view, and some actions still have no destination.</p>
             </div>
           </section>
 
@@ -172,9 +177,9 @@
               <li>The priority task "Verify change of approved person" surfaces the pending application in the header</li>
             </ul>
 
-            <div class="callout callout--bad">
-              <span class="label">Gap</span>
-              <p>The task's "Review" button only navigates to the approved persons tab — there is no accept or reject decision anywhere in the POC, no reason capture, and no equivalent of the "rejecting can delete the organisation" warning. A caseworker can see the pending application but cannot action it.</p>
+            <div class="callout callout--good">
+              <span class="label">Now built</span>
+              <p>The "Review change of approved person" task opens a review page where the caseworker can accept or reject the change. Rejecting captures a reason, and a warning explains that rejecting can delete the organisation. The decision updates the people table, the change history and the activity timeline.</p>
             </div>
           </section>
 
@@ -201,9 +206,9 @@
               <li>A grant-or-reject decision form sits on pending submissions</li>
             </ul>
 
-            <div class="callout callout--warn">
-              <span class="label">Partial</span>
-              <p>The decision form is a placeholder — "Save decision" has no handler, so nothing happens. There is no reason capture on reject, no query action, and the 3 files cannot be opened or downloaded. The viewing side is the strongest of the 5 tasks; the decision side is not wired up.</p>
+            <div class="callout callout--good">
+              <span class="label">Now built</span>
+              <p>"Save decision" grants or rejects the registration. Rejecting captures a reason. The decision updates the files-by-year matrix, submission status and activity timeline. Two gaps remain: no query action, and the files cannot yet be opened.</p>
             </div>
           </section>
 
@@ -227,9 +232,9 @@
               <li>The resubmitted H1 surfaces as a priority task in the header</li>
             </ul>
 
-            <div class="callout callout--bad">
-              <span class="label">Gap</span>
-              <p>There is no accept or reject action on a packaging submission. The resubmitted H1 2025 sits "awaiting review" with no way to complete the review — the task's "Review" button only opens the comparison. No file download either.</p>
+            <div class="callout callout--good">
+              <span class="label">Now built</span>
+              <p>The review page accepts or rejects a packaging submission. Rejecting captures a reason and asks "do you require a resubmission?", matching the existing service. The resubmitted H1 2025 can now be reviewed when it is marked "awaiting review". The packaging file still cannot be downloaded.</p>
             </div>
           </section>
 
@@ -266,7 +271,7 @@
 
           <section>
             <h2 class="govuk-heading-l">Placeholder actions in the POC</h2>
-            <p class="govuk-body">For completeness, every action in the POC that currently leads nowhere:</p>
+            <p class="govuk-body">The decisions and "Add note" now work. The registration file links open a placeholder page rather than a dead link. What remains:</p>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--m">Incomplete actions and placeholders</caption>
               <thead class="govuk-table__head">
@@ -278,24 +283,19 @@
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Save decision (grant or reject registration)</td>
+                  <td class="govuk-table__cell">Open the 3 registration files</td>
                   <td class="govuk-table__cell">Registration submission detail</td>
-                  <td class="govuk-table__cell">Form renders, no handler</td>
+                  <td class="govuk-table__cell">Placeholder page</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Open submitted files (3 registration files)</td>
-                  <td class="govuk-table__cell">Registration submission detail</td>
-                  <td class="govuk-table__cell">Dead link</td>
+                  <td class="govuk-table__cell">Open the packaging file</td>
+                  <td class="govuk-table__cell">Packaging review</td>
+                  <td class="govuk-table__cell">No download (file feature not built)</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Contact producer</td>
-                  <td class="govuk-table__cell">Priority task (PRN support)</td>
-                  <td class="govuk-table__cell">Dead link</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Add note, record outreach, flag for support</td>
-                  <td class="govuk-table__cell">Priority task secondary actions</td>
-                  <td class="govuk-table__cell">Dead links</td>
+                  <td class="govuk-table__cell">Contact producer, record outreach, flag for support</td>
+                  <td class="govuk-table__cell">Priority tasks</td>
+                  <td class="govuk-table__cell">Not in the current design — each task shows one working CTA. Wired to a placeholder if reintroduced.</td>
                 </tr>
               </tbody>
             </table>
@@ -319,17 +319,23 @@
 
           <section>
             <h2 class="govuk-heading-l">Recommendations</h2>
+
+            <h3 class="govuk-heading-m">Done</h3>
             <ol class="govuk-list govuk-list--number">
-              <li><strong>Wire up the 3 missing decisions</strong> — accept/reject an approved person application, accept/reject a packaging submission, and make the registration grant/reject form work. Each needs reason capture on reject, matching the existing service.</li>
-              <li><strong>Decide where decisions happen</strong> — on the tab itself, or in a submission detail view like registration has. Packaging and approved persons currently have no detail level to hold a decision.</li>
-              <li><strong>Add the remove/replace approved person journey</strong> — or decide it stays a separate guided flow launched from the approved persons tab.</li>
-              <li><strong>Carry over the safety warnings</strong> — "rejecting an approved person can delete the organisation", "cannot submit packaging data without an approved person", "cannot resubmit until actioned". These are regulatory guard-rails, not decoration.</li>
-              <li><strong>Resolve the placeholder task actions</strong> — contact producer, add note, record outreach and flag for support need destinations or removal before testing with users.</li>
+              <li><strong>Wire up the 3 missing decisions</strong> — the registration, packaging and approved person decisions all work, each with reason capture on reject. The packaging reject also asks "do you require a resubmission?".</li>
+              <li><strong>Decide where decisions happen</strong> — decisions sit on the review and detail pages: the caseworker sees the evidence first, then decides at the bottom of the same page.</li>
+              <li><strong>Resolve the placeholder actions</strong> — the registration file links now open a placeholder page. Each priority task shows one working CTA, so the old "contact producer / record outreach / flag for support" dead links are no longer in the design; they are wired to a placeholder if reintroduced. The packaging file still has no download.</li>
             </ol>
 
-            <div class="callout callout--warn">
-              <span class="label">Open question</span>
-              <p>Does a resubmission requirement choice ("do you require a resubmission?") belong in the new model, or does supersession history replace it? The existing service asks it on every packaging and organisation details rejection.</p>
+            <h3 class="govuk-heading-m">Still open</h3>
+            <ol class="govuk-list govuk-list--number" start="4">
+              <li><strong>Add the remove and replace approved person journey</strong> — the POC reviews an incoming change, but a caseworker cannot remove a person or nominate a new approved person. Decide whether this sits on the tab or as a separate guided flow, then build it. This is the larger remaining piece.</li>
+              <li><strong>Add the missing safety warning</strong> — "cannot submit packaging data without an approved person". The other warnings are in place; this one belongs with the removal journey above.</li>
+            </ol>
+
+            <div class="callout callout--good">
+              <span class="label">Open question — resolved</span>
+              <p>The packaging reject now asks "do you require a resubmission?", shown alongside the supersession history.</p>
             </div>
           </section>
 
