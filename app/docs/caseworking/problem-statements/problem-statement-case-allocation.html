@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
 
-  <title>Problem statement: a single view of a producer</title>
-  <meta name="description" content="Submission-based workflow is valid at scale, but compliance work is about the producer. The case for a single, aggregated view of a producer regulators can reach from any submission.">
+  <title>Problem statement: allocating casework</title>
+  <meta name="description" content="Casework arrives constantly, but RPD cannot share it across a team or show who is doing what. So regulators allocate and track their cases in spreadsheets, with a separate copy for each team.">
   <meta name="artifact-type" content="report">
-  <meta name="artifact-date" content="2026-06-12">
+  <meta name="artifact-date" content="2026-06-16">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -85,59 +85,59 @@
         <div class="govuk-grid-column-two-thirds">
 
           <span class="govuk-caption-l">Regulators' service · caseworking</span>
-          <h1 class="govuk-heading-xl">Problem statement: a single view of a producer</h1>
+          <h1 class="govuk-heading-xl">Problem statement: allocating casework</h1>
 
-          <p class="govuk-body-l">How regulators work depends on scale: smaller teams follow a producer end to end, larger teams work through submission lists. Both are valid. The problem comes when compliance work begins — it is about the producer, but RPD has no single view of one, so regulators gather the pieces by hand and track them in a spreadsheet.</p>
+          <p class="govuk-body-l">Casework arrives constantly, and someone has to decide who picks it up. How a team does that depends on its size: larger teams share one queue, while in a smaller team each caseworker follows their own producers. RPD supports neither. It cannot share work across a team, assign it, or show who is doing what, so regulators allocate and track their cases in spreadsheets, with a separate copy for each team.</p>
 
-          <p class="govuk-body">This sits under the caseworking area of the wider <a class="govuk-link" href="/docs/caseworking/overview/problem-statement-supporting-regulators">regulators' problem statement</a>.</p>
+          <p class="govuk-body">This sits under the caseworking area of the wider <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">regulators' problem statement</a>.</p>
 
           <section>
             <h2 class="govuk-heading-l">The core problem</h2>
-            <p class="govuk-body">RPD organises workflow around submissions, and at scale that is the right model. Larger teams handle high volumes and pick up submissions from a shared list, rather than follow one producer from end to end. Smaller teams can work producer-by-producer, but a submission queue becomes essential as volume grows. The submission model itself is sound.</p>
-            <p class="govuk-body">The problem starts when a regulator picks up a submission and begins compliance work. Compliance is about the producer behind the submission, not the submission alone. To see where that producer stands, the regulator finds every piece separately — registration, packaging data, resubmissions, checks done, fees paid — across different parts of the service, then compiles them in a spreadsheet. RPD does not bring it together anywhere.</p>
+            <p class="govuk-body">RPD logs new submissions constantly but does not help a team divide them up. It does not show what is waiting to be picked up, who is already working on a case, or how much each person has on. There is no shared queue, and no way to assign work.</p>
+            <p class="govuk-body">How teams allocate depends on scale. Larger teams share one queue and pick work from it, rather than follow a producer end to end. Smaller teams work the other way — each caseworker manages their own producers and needs a list of just their cases. Both are valid, and the service has to support both. RPD supports neither, so every team builds its own spreadsheet to do it — recording who works on each case, marking progress, and setting the same thing up team by team.</p>
 
             <blockquote class="quote">
-              "There is no single view of a producer on RPD. I need this, to be able to work efficiently on checks, compliance and producer support."
-              <cite>Regulator, Grey IT mapping (Feb 2026) — observation 3, a centralised view of a producer</cite>
+              "There is no support for our casework on RPD. We have had to build our own spreadsheets for that."
+              <cite>Regulator, Grey IT mapping (Feb 2026) — observation 2, workflow and case management</cite>
             </blockquote>
           </section>
 
           <section>
             <h2 class="govuk-heading-l">What regulators need to do</h2>
-            <p class="govuk-body">Regulators need to see the whole producer in one place when compliance work begins:</p>
             <ul class="govuk-list govuk-list--bullet">
-              <li>what action has already taken place — submissions, resubmissions, checks and fees</li>
-              <li>what needs to happen next</li>
-              <li>what is missing</li>
-              <li>whether the producer needs support</li>
+              <li>share one queue of work across a team, and assign each case to the right person</li>
+              <li>pick up work themselves, and see a list of only their own cases</li>
+              <li>see who is working on what, and how much each person has on</li>
+              <li>move work between people — reassign a case, or hand it back to the queue</li>
             </ul>
-            <p class="govuk-body">A clear view of progress tells them when to act.</p>
+            <p class="govuk-body">So work reaches the right person, and nothing sits unpicked.</p>
           </section>
 
           <section>
             <h2 class="govuk-heading-l">What stops them</h2>
             <ul class="govuk-list govuk-list--bullet">
-              <li>Regulators cannot see the producer when they open a submission.</li>
-              <li>Producer information is scattered across the service, so regulators collect it manually.</li>
-              <li>With no view of progress, it is hard to see when to act, or what has been missed.</li>
+              <li>RPD cannot share or assign work, so allocation happens in spreadsheets.</li>
+              <li>RPD does not show who is doing what, so team leads cannot see workload or progress.</li>
+              <li>RPD cannot filter to a caseworker's own cases, so caseworkers track their producers by hand.</li>
+              <li>Each team keeps its own spreadsheet, so the same work is repeated and the copies drift apart.</li>
             </ul>
           </section>
 
           <section>
             <h2 class="govuk-heading-l">The impact</h2>
             <ul class="govuk-list govuk-list--bullet">
-              <li>Regulators rebuild the same producer picture by hand, in a spreadsheet, every time.</li>
-              <li>Checks, compliance and producer support take longer and carry more errors than they should.</li>
-              <li>The producer's record lives outside the service, in copies that go out of date.</li>
+              <li>Allocation runs on spreadsheets that a handful of people maintain for the whole team.</li>
+              <li>Team leads cannot see workload or progress without opening someone else's spreadsheet.</li>
+              <li>Work is missed, duplicated or left unassigned, because nothing shows what still needs picking up.</li>
             </ul>
           </section>
 
           <section>
             <h2 class="govuk-heading-l">The opportunity</h2>
             <div class="callout callout--decision">
-              <p>Create a single producer view regulators can reach from any submission. When compliance work begins, they see the whole picture — history, next steps and gaps — without rebuilding it in a spreadsheet.</p>
+              <p>Bring allocation into the service, so a team can share a queue, assign work to the right person, and see who is doing what — in one place, instead of a spreadsheet for each team.</p>
             </div>
-            <p class="govuk-body">A single view also lets regulators compare producer data across years. Year-on-year and resubmission comparisons move from spreadsheets into the service. <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">See the data comparison evidence base.</a></p>
+            <p class="govuk-body">It works the same whether a team lead hands work out or caseworkers pick up their own — see the <a class="govuk-link" href="/docs/shared/reference/_pattern-allocation">allocation pattern</a>.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
@@ -146,9 +146,9 @@
             <h2 class="govuk-heading-m">Where the evidence comes from</h2>
             <p class="govuk-body">The quote is taken from research with regulators at the Environment Agency and the Northern Ireland Environment Agency:</p>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Grey IT mapping</strong> — observation 3, "spreadsheets are used to manually create a centralised view of a producer and their progress through the service", February 2026 (<a class="govuk-link" href="https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BE699BF65-C772-42E0-9B95-6B9FD68D8C8E%7D&file=RPD-EPR-Regulators-Grey%20IT%20mapping%20R1%20Feb26.pptx&action=edit&mobileredirect=true">deck</a>).</li>
+              <li><strong>Grey IT mapping</strong> — observation 2, workflow and case management, February 2026 (<a class="govuk-link" href="https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BE699BF65-C772-42E0-9B95-6B9FD68D8C8E%7D&file=RPD-EPR-Regulators-Grey%20IT%20mapping%20R1%20Feb26.pptx&action=edit&mobileredirect=true">deck</a>).</li>
             </ul>
-            <p class="govuk-body">Related: the <a class="govuk-link" href="/docs/caseworking/overview/problem-statement-supporting-regulators">regulators' problem statement</a>, the <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">grey IT feature gaps</a> (feature F3, organisation overview page), and the <a class="govuk-link" href="/docs/caseworking/requirements/org-single-view-redesign-requirements">organisation single view requirements</a>.</p>
+            <p class="govuk-body">Related: the <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">regulators' problem statement</a>, the <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">grey IT feature gaps</a> (feature F1, workflow and case management), the <a class="govuk-link" href="/docs/shared/reference/_pattern-allocation">allocation pattern</a>, and the sibling <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">single view of a producer</a> problem statement. Quotations are taken from the source deck; minor spelling normalised for readability.</p>
           </section>
 
         </div>
