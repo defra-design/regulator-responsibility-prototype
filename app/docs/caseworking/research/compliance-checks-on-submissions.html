@@ -101,9 +101,8 @@
               <li><a class="govuk-link" href="#lifecycle">The compliance lifecycle</a></li>
               <li><a class="govuk-link" href="#registration-checks">Checks on the registration file</a></li>
               <li><a class="govuk-link" href="#packaging-checks">Checks on the packaging data file</a></li>
+              <li><a class="govuk-link" href="#historical">Checks that need historical data</a></li>
               <li><a class="govuk-link" href="#automation">What to automate, what needs a caseworker</a></li>
-              <li><a class="govuk-link" href="#implications">What this means for the single producer view</a></li>
-              <li><a class="govuk-link" href="#answers">Working answers to the open questions</a></li>
               <li><a class="govuk-link" href="#reference">Reference: what the codes mean</a></li>
               <li><a class="govuk-link" href="#sources">Sources</a></li>
             </ul>
@@ -119,6 +118,8 @@
 
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
+
+          <hr class="govuk-section-break govuk-section-break--l">
 
           <section id="submissions">
             <h2 class="govuk-heading-l">The two submissions</h2>
@@ -140,6 +141,8 @@
             </div>
           </section>
 
+          <hr class="govuk-section-break govuk-section-break--l">
+
           <section id="lifecycle">
             <h2 class="govuk-heading-l">The compliance lifecycle</h2>
             <p class="govuk-body">A submission moves through the same stages whichever file it is. The checks below sit mostly in <strong>validate</strong> and <strong>assess</strong>.</p>
@@ -152,6 +155,8 @@
               <li><strong>Calculate</strong> — once both halves of the year are accepted, work out the recycling obligation, which later drives PRN/PERN purchases and the certificate of compliance.</li>
             </ol>
           </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
 
           <section id="registration-checks">
             <h2 class="govuk-heading-l">Checks on the registration file</h2>
@@ -229,6 +234,8 @@
             </table>
           </section>
 
+          <hr class="govuk-section-break govuk-section-break--l">
+
           <section id="packaging-checks">
             <h2 class="govuk-heading-l">Checks on the packaging data file</h2>
             <p class="govuk-body">These confirm the data is well-formed, follows the classification rules, matches what the producer is registered to do, and is plausible against what they have reported before.</p>
@@ -289,7 +296,7 @@
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Reported totals reconcile with the turnover and tonnage declared at registration (both in tonnes)</td><td class="govuk-table__cell">A large gap suggests under-reporting</td><td class="govuk-table__cell"><span class="status status--warn">Assisted</span></td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">No extreme outliers or obvious unit errors (for example grams entered as tonnes)</td><td class="govuk-table__cell">Common data-entry mistakes</td><td class="govuk-table__cell"><span class="status status--warn">Assisted</span></td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">The household/non-household and material mix is realistic for this kind of producer</td><td class="govuk-table__cell">An implausible split warrants a question</td><td class="govuk-table__cell"><span class="status status--warn">Assisted</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Year-on-year change is within an expected range (the prototype flags moves beyond ±20%)</td><td class="govuk-table__cell">Large swings up or down are worth checking</td><td class="govuk-table__cell"><span class="status status--warn">Assisted</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Year-on-year change is within an expected range (no published threshold — the regulator decides what counts as significant)</td><td class="govuk-table__cell">Large swings up or down are worth checking</td><td class="govuk-table__cell"><span class="status status--warn">Assisted</span></td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Both H1 and H2 are submitted for the year (for large producers)</td><td class="govuk-table__cell">The obligation can't be finalised until both are in</td><td class="govuk-table__cell"><span class="status status--good">Automatable</span></td></tr>
               </tbody>
             </table>
@@ -307,6 +314,37 @@
               </tbody>
             </table>
           </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="historical">
+            <h2 class="govuk-heading-l">Checks that need historical data</h2>
+            <p class="govuk-body">Most checks above run on the file in front of the caseworker, or against the registration. A smaller set cannot: they only work by comparing the producer against data the service already holds — an earlier period, the other half of the year, the registration on file, or the version a resubmission replaced. These are the checks pulled together below.</p>
+            <p class="govuk-body">They are also the checks that move off-system today. The service hides data after six months and overwrites a file when a producer resubmits, so the history they need is not on the service.</p>
+            <table class="govuk-table">
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Check</th>
+                <th scope="col" class="govuk-table__header">What it compares against</th>
+                <th scope="col" class="govuk-table__header">Source</th>
+                <th scope="col" class="govuk-table__header">Automation</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Year-on-year change is within an expected range (tonnage and turnover)</td><td class="govuk-table__cell">The previous period or year</td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base#obs-4">User research (Grey IT, obs 4)</a></td><td class="govuk-table__cell"><span class="status status--warn">Assisted</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The data is plausible against what the producer has reported before (household/non-household and material mix)</td><td class="govuk-table__cell">The producer's earlier submissions</td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base#obs-4">User research (Grey IT, obs 4)</a></td><td class="govuk-table__cell"><span class="status status--warn">Assisted</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Reported totals reconcile with the turnover and tonnage declared at registration</td><td class="govuk-table__cell">The registration on file</td><td class="govuk-table__cell"><a class="govuk-link" href="https://www.gov.uk/government/publications/organisation-details-how-to-create-your-file-for-extended-producer-responsibility-epr-for-packaging/organisation-details-file-specification-for-extended-producer-responsibility">Registration file spec</a></td><td class="govuk-table__cell"><span class="status status--warn">Assisted</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Both H1 and H2 are submitted for the year</td><td class="govuk-table__cell">The other half-year</td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance and the regulations</a></td><td class="govuk-table__cell"><span class="status status--good">Automatable</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Subsidiary IDs are used consistently across submissions</td><td class="govuk-table__cell">All earlier submissions</td><td class="govuk-table__cell"><a class="govuk-link" href="https://www.gov.uk/government/publications/organisation-details-how-to-create-your-file-for-extended-producer-responsibility-epr-for-packaging/organisation-details-file-specification-for-extended-producer-responsibility">Registration file spec</a></td><td class="govuk-table__cell"><span class="status status--good">Automatable</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">What changed when a producer resubmits</td><td class="govuk-table__cell">The version it replaced</td><td class="govuk-table__cell">Inferred <a class="govuk-link" href="#historical-provenance">(see note)</a></td><td class="govuk-table__cell"><span class="status status--warn">Assisted</span></td></tr>
+              </tbody>
+            </table>
+            <p class="govuk-body-s" id="historical-provenance"><strong>Source</strong> is the authority each check rests on. <strong>User research</strong> is the Grey IT mapping with EA and NIEA regulators (Feb 2026). <strong>Registration file spec</strong> and <strong>GOV.UK guidance and the regulations</strong> are the published GOV.UK sources in <a class="govuk-link" href="#sources">Sources</a>. The resubmission check is <strong>inferred</strong>: the file specs confirm a producer resubmits by replacing the file ("replace the previously uploaded file with a new version"), and research found this overwrites the old data with no record of the change (Grey IT, observation 5) — but treating "what changed" as a regulator check is our own inference, and it has no row in the tables above. The year-on-year threshold is regulator judgement, not a statutory figure.</p>
+            <div class="callout callout--warn">
+              <span class="label">Why these are the hard ones</span>
+              <p>Every check here needs more than the current file, so none can be settled at upload. This is the assess layer regulators still do by hand — see the problem statement on <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">comparing data across reporting periods</a>.</p>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
 
           <section id="automation">
             <h2 class="govuk-heading-l">What to automate, what needs a caseworker</h2>
@@ -328,50 +366,7 @@
             </div>
           </section>
 
-          <section id="implications">
-            <h2 class="govuk-heading-l">What this means for the single producer view</h2>
-            <p class="govuk-body">Compliance checking is the core work, so the single producer view should be built around it, not around static records.</p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Lead with what needs action.</strong> Surface the failed and flagged checks for this producer first, as tasks a caseworker can pick up — the rest can sit quietly as "passed".</li>
-              <li><strong>Show check status next to the data.</strong> Each submission carries a validation state (passed, flagged, rejected) so a caseworker sees at a glance where the problems are.</li>
-              <li><strong>Make the registration the backdrop for the data.</strong> Identity, size, activities and group structure are what the packaging data is checked against, so they belong on the same view.</li>
-              <li><strong>Put year-on-year comparison in reach.</strong> Many anomaly checks are "compared to last time", which the single view is well placed to show.</li>
-              <li><strong>Log queries on the timeline.</strong> When a caseworker questions a submission, that becomes an activity event, keeping the off-system back-and-forth on-system.</li>
-            </ul>
-            <p class="govuk-body">In short: turn the off-system checklist into a structured, per-submission set of checks, each with an automation status, and let caseworkers spend their time on the judgement calls.</p>
-
-            <div class="callout callout--good">
-              <span class="label">Open questions — answered</span>
-              <p>The three questions this raised — weight units, the year-on-year threshold, and what the live service already does — are answered in <a class="govuk-link" href="#answers">Working answers</a> below.</p>
-            </div>
-          </section>
-
-          <section id="answers">
-            <h2 class="govuk-heading-l">Working answers to the open questions</h2>
-
-            <h3 class="govuk-heading-m">1. Weights are in tonnes</h3>
-            <p class="govuk-body">The packaging data file reports <code>packaging_material_weight</code> in tonnes, as whole numbers. The registration file reports <code>total_tonnage</code> in tonnes too, so the two line up directly — no conversion is needed when comparing reported packaging against the tonnage declared at registration.</p>
-            <p class="govuk-body">In the sample file, organisation <code>326820</code>'s rows split into packaging placed on the market (supplied under own brand, packed or filled, and imported) and waste it manages itself, broken down by material and, for waste, by nation.</p>
-            <div class="callout callout--decision">
-              <span class="label">Decision</span>
-              <p>Treat both files' weights as tonnes. Compare reported packaging against registration tonnage directly, with no unit conversion.</p>
-            </div>
-
-            <h3 class="govuk-heading-m">2. Flag year-on-year moves beyond ±20%</h3>
-            <p class="govuk-body">There is no published statutory threshold for what counts as a significant change — it is regulator judgement. The prototype already uses <strong>±20%</strong>: the single producer view flags any packaging tonnage or turnover that moves more than 20% against the previous period. Reusing that figure keeps the service consistent.</p>
-            <div class="callout callout--decision">
-              <span class="label">Decision</span>
-              <p>Flag a year-on-year change beyond ±20% on tonnage placed on market and turnover. This is a working assumption, not a legal limit, so keep the threshold easy to change.</p>
-            </div>
-
-            <h3 class="govuk-heading-m">3. The service already does most of the automatable checks</h3>
-            <p class="govuk-body">The Report packaging data service validates the file the moment it is uploaded. It rejects an incomplete file outright — the file "won't be validated and will not be uploaded". It checks required fields, valid material, type and class codes, whole-number weights with no negatives, and the allowed type and class combinations. A new file replaces the old one rather than adding to it.</p>
-            <p class="govuk-body">What the service does not do is the assessment: cross-checking the data against the registration, judging whether totals and the material mix are plausible, comparing against last year, and reviewing the evidence behind non-household classification or a fit-and-proper person. Regulators still do this by hand, mostly off-system, and producers must keep records for 7 years to support it on audit.</p>
-            <div class="callout callout--decision">
-              <span class="label">What this means</span>
-              <p>The automatable tier is largely the validation the service already runs on upload. The opportunity for the single producer view and caseworking is the next layer: the referential cross-checks, the plausibility and year-on-year flags, and the judgement calls still done in spreadsheets.</p>
-            </div>
-          </section>
+          <hr class="govuk-section-break govuk-section-break--l">
 
           <section id="reference">
             <h2 class="govuk-heading-l">Reference: what the codes mean</h2>
@@ -450,12 +445,15 @@
             </table>
           </section>
 
+          <hr class="govuk-section-break govuk-section-break--l">
+
           <section id="sources">
             <h2 class="govuk-heading-l">Sources</h2>
             <ul class="govuk-list govuk-list--bullet">
               <li>GOV.UK — <a class="govuk-link" href="https://www.gov.uk/government/publications/packaging-data-how-to-create-your-file-for-extended-producer-responsibility/file-specification-for-packaging-data-from-2025">File specification for packaging data from 2025</a></li>
               <li>GOV.UK — <a class="govuk-link" href="https://www.gov.uk/government/publications/organisation-details-how-to-create-your-file-for-extended-producer-responsibility-epr-for-packaging/organisation-details-file-specification-for-extended-producer-responsibility">Organisation details file specification</a></li>
               <li>Repo guidance — <a class="govuk-link" href="/docs/shared/guidance/PEPR_REGULATIONS">pEPR regulations</a>, <a class="govuk-link" href="/docs/shared/guidance/PRN_OBLIGATIONS">PRN obligations</a>, <a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a></li>
+              <li>User research — <a class="govuk-link" href="https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BE699BF65-C772-42E0-9B95-6B9FD68D8C8E%7D&file=RPD-EPR-Regulators-Grey%20IT%20mapping%20R1%20Feb26.pptx&action=edit&mobileredirect=true">Grey IT mapping (EA + NIEA, Feb 2026)</a> — observation 4 (data comparison) and observation 5 (resubmission overwrite); collated with quotes in the <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">data comparison evidence base</a></li>
               <li>Related reading — <a class="govuk-link" href="/docs/caseworking/research/regulator-checklist-direct-registrants">Regulator checklist for direct registrant submissions</a>, which decodes the real working checklists task by task</li>
               <li>Sample files — <a class="govuk-link" href="/public/downloads/sample-registration-file.csv" download>registration</a>, <a class="govuk-link" href="/public/downloads/sample-packaging-data-file-2025-H2.csv" download>packaging data</a></li>
               <li>Working checklists — <a class="govuk-link" href="/public/downloads/registration-details-checklist-2026.csv" download>registration details</a>, <a class="govuk-link" href="/public/downloads/packaging-data-pom-checklist-2026.csv" download>packaging data (POM)</a></li>
