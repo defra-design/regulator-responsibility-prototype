@@ -255,7 +255,7 @@ Detail in `CLAUDE-AGENTS.md`. Headline points:
 
 - All docs + artefacts live under `app/docs/<topic>/<type>/` (topics: `certificates-of-compliance`, `caseworking`, `shared`; types: `overview`, `requirements`, `design-options`, `audits`, `research`, `reference`, `guidance`). Markdown is rendered via `marked`; self-contained `.html` artefacts are served raw. See `CLAUDE-AGENTS.md` "Documentation library".
 - Served at `/docs/<topic>/<type>/<file>` (no extension). Inter-doc links should use this full path. Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
-- Always include source links — inline hyperlinks to source material throughout the document.
+- Always include source links — inline hyperlinks to source material throughout the document. **Always add a link to where each insight or claim specifically came from** — the exact file-spec section, research deck and observation number, or guidance page — not just a general "Sources" list. In provenance/source columns, distinguish what is grounded (file spec / GOV.UK guidance / research) from what is inferred, and flag inferences explicitly. Verify primary sources rather than assuming.
 
 ---
 
