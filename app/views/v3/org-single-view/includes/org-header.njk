@@ -8,42 +8,5 @@
   <div class="govuk-grid-column-full">
     <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">{{ org.orgName }}</h1>
     <p class="govuk-caption-l govuk-!-margin-bottom-4">{{ org.typeLabel }} &middot; Organisation ID {{ org.orgId }}</p>
-
-    {% set orgDetailsHtml %}
-      {{ govukSummaryList({
-        classes: "govuk-summary-list--no-border govuk-!-margin-bottom-0",
-        rows: [
-          {
-            key: { text: "Type" },
-            value: { text: org.typeLabel }
-          },
-          {
-            key: { text: "Organisation ID" },
-            value: { text: org.orgId }
-          },
-          {
-            key: { text: "Registered address" },
-            value: { text: org.registeredAddress or 'Not provided' }
-          },
-          {
-            key: { text: "Companies House" },
-            value: { html: '<a href="https://find-and-update.company-information.service.gov.uk/company/' ~ (org.companiesHouseNumber or org.companyNumber) ~ '" class="govuk-link govuk-link--no-visited-state">' ~ (org.companiesHouseNumber or org.companyNumber) ~ '</a>' if (org.companiesHouseNumber or org.companyNumber) else 'Not listed' }
-          },
-          {
-            key: { text: "Primary contact email" },
-            value: { text: org.email or 'Not provided' }
-          },
-          {
-            key: { text: "Primary contact telephone" },
-            value: { text: org.telephone or 'Not provided' }
-          }
-        ]
-      }) }}
-    {% endset %}
-
-    {{ govukDetails({
-      summaryText: "View organisation details",
-      html: orgDetailsHtml
-    }) }}
   </div>
 </div>

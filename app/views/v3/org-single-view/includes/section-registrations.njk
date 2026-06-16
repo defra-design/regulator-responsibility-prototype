@@ -5,6 +5,29 @@
 
 <h2 class="govuk-heading-m">Registration submissions</h2>
 
+{% if currentRegistration %}
+  {% set crStatusHtml %}
+    {{ govukTag({ text: currentRegistration.status, classes: "govuk-tag--" + currentRegistration.statusColour }) }}
+  {% endset %}
+  {{ govukSummaryList({
+    card: {
+      title: { text: "Submission details" }
+    },
+    rows: [
+      { key: { text: "Status" }, value: { html: crStatusHtml } },
+      { key: { text: "Submitted" }, value: { text: currentRegistration.submitted } },
+      { key: { text: "Submitted on time" }, value: { text: currentRegistration.submittedOnTime } },
+      { key: { text: "Submitted by" }, value: { text: currentRegistration.submittedBy } },
+      { key: { text: "Account role" }, value: { text: currentRegistration.accountRole } },
+      { key: { text: "Telephone" }, value: { text: currentRegistration.telephone } },
+      { key: { text: "Email" }, value: { text: currentRegistration.email } },
+      { key: { text: "Declared by" }, value: { text: currentRegistration.declaredBy } }
+    ]
+  }) }}
+
+  <h3 class="govuk-heading-s govuk-!-margin-top-6">Previous submissions</h3>
+{% endif %}
+
 {% if registrationHistory | length > 0 %}
 
   {% set regStatusClasses = {

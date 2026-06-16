@@ -6,6 +6,36 @@
 
 <h2 class="govuk-heading-m">Packaging data submissions</h2>
 
+{% if currentPackaging %}
+  {% set cpCardTitle = "Submission period" %}
+  {% if currentPackaging.period %}
+    {% set cpCardTitle = cpCardTitle + " - " + currentPackaging.period %}
+  {% endif %}
+  {% set cpStatusHtml %}
+    {{ govukTag({ text: currentPackaging.status, classes: "govuk-tag--" + currentPackaging.statusColour }) }}
+  {% endset %}
+  {{ govukSummaryList({
+    card: {
+      title: { text: cpCardTitle }
+    },
+    rows: [
+      { key: { text: "Status" }, value: { html: cpStatusHtml } },
+      { key: { text: "Submitted" }, value: { text: currentPackaging.submitted } },
+      { key: { text: "Submitted by" }, value: { text: currentPackaging.submittedBy } },
+      { key: { text: "Account role" }, value: { text: currentPackaging.accountRole } },
+      { key: { text: "Telephone" }, value: { text: currentPackaging.telephone } },
+      { key: { text: "Email" }, value: { text: currentPackaging.email } },
+      {
+        key: { text: "Packaging data" },
+        value: { text: currentPackaging.packagingDataFile },
+        actions: { items: [ { href: "#", text: "Download", visuallyHiddenText: "packaging data file" } ] }
+      }
+    ]
+  }) }}
+
+  <h3 class="govuk-heading-s govuk-!-margin-top-6">Previous submissions</h3>
+{% endif %}
+
 {% if packagingDataHistory | length > 0 %}
 
   {% set pomStatusClasses = {
