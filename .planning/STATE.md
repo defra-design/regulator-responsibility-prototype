@@ -2,9 +2,9 @@
 gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Unified casework workflow
-status: ready_to_plan
-stopped_at: Phase 30 complete (3/3) — ready to discuss Phase 31
-last_updated: 2026-06-15T19:29:58.598Z
+status: planning
+stopped_at: Phase 31 context gathered
+last_updated: "2026-06-17T08:11:02.652Z"
 last_activity: 2026-06-15
 progress:
   total_phases: 7
@@ -153,9 +153,9 @@ None
 
 ## Session Continuity
 
-Last session: 2026-06-15T19:10:38Z
-Stopped at: Completed 30-03-PLAN.md (Phase 30 complete)
-Resume file: None
+Last session: 2026-06-17T08:11:02.648Z
+Stopped at: Phase 31 context gathered
+Resume file: .planning/phases/31-team-lead-dashboard/31-CONTEXT.md
 
 ## Operator Next Steps
 
