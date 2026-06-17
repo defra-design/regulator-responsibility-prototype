@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Problem statement: checking a submission happens off the service</title>
+  <meta name="description" content="A regulator works through a long checklist of compliance checks before accepting a registration or packaging data file. RPD only takes the file in and records the final decision, so the checking — even basic validation — is done by hand across Power BI, Companies House, spreadsheets and email.">
+  <meta name="artifact-type" content="report">
+  <meta name="artifact-date" content="2026-06-17">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .callout { border-left: 5px solid #1d70b8; background: #f0f6fb; padding: 14px 18px; margin: 16px 0; border-radius: 0 4px 4px 0; font-family: "GDS Transport", arial, sans-serif; font-size: 1rem; line-height: 1.25; color: #0b0c0c; }
+    .callout--decision { border-left-color: #4c2c92; background: #f3effa; }
+    .callout--warn { border-left-color: #b35900; background: #fdf3e8; }
+    .callout--good { border-left-color: #00703c; background: #e9f4ee; }
+    .callout--bad { border-left-color: #d4351c; background: #fbeceb; }
+    .callout p:first-child { margin-top: 0; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout .label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+
+    blockquote.quote { margin: 12px 0; padding: 4px 0 4px 18px; border-left: 4px solid #b1b4b6; color: #383f43; font-style: italic; font-family: "GDS Transport", arial, sans-serif; font-size: 1.125rem; line-height: 1.3; }
+    blockquote.quote cite { display: block; font-style: normal; font-size: 14px; color: #505a5f; margin-top: 6px; }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <g>
+              <circle cx="20" cy="17.6" r="3.7"/>
+              <circle cx="10.2" cy="23.5" r="3.7"/>
+              <circle cx="3.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <circle cx="43.3" cy="17.6" r="3.7"/>
+              <circle cx="53.2" cy="23.5" r="3.7"/>
+              <circle cx="59.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
+            </g>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulators' Service
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text">Caseworking · problem statement</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <span class="govuk-caption-l">Regulators' service · caseworking</span>
+          <h1 class="govuk-heading-xl">Problem statement: checking a submission happens off the service</h1>
+
+          <p class="govuk-body">When a producer submits a registration or packaging data file, a regulator works through a long checklist of compliance checks before accepting it. This is the core compliance work. RPD takes the file in and records the final decision, but does none of the checking in between. So almost all the work is done by hand — the regulator downloads the file and checks it across Power BI reports, Companies House, the company website, shared spreadsheets and email. The checklist that holds it together is itself a spreadsheet.</p>
+
+          <p class="govuk-body">This sits under the caseworking area of the wider <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">regulators' problem statement</a>. It is the work a caseworker does once a case reaches them — see <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">allocating casework</a>. Two sibling statements each cover one part of it: <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">comparing data across reporting periods</a> is the check against history, and <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">knowing what needs attention</a> is knowing which submission to pick up first. This statement is about the checking as a whole.</p>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">The core problem</h2>
+            <p class="govuk-body">A regulator's decision on a submission — accept it, query it, or reject it for resubmission — rests on checks the service does not run. RPD takes the file in, and records the decision once it is made. Everything in between is the work that matters: is the producer who they say they are, is the data classified correctly, does it match what they registered to do, and is it plausible against the business and against last year. The regulator even downloads the file to check it is well-formed. All of that happens off the service.</p>
+
+            <blockquote class="quote">
+              "There is no support for our casework on RPD. We have had to build our own spreadsheets for that."
+              <cite>Regulator, Grey IT mapping (Feb 2026) — observation 2, workflow and case management</cite>
+            </blockquote>
+
+            <p class="govuk-body">The clearest evidence is the checklist itself. The Environment Agency assesses a large direct registrant against two working checklists — registration details first, then the packaging data — both held in spreadsheets. They exist because the service does none of this. The <a class="govuk-link" href="/docs/caseworking/research/regulator-checklist-direct-registrants">regulator checklist for direct registrant submissions</a> decodes them task by task.</p>
+
+            <div class="callout callout--warn">
+              <span class="label">The checking is spread across many systems</span>
+              <p>Almost every task on the checklist is a manual lookup somewhere else — Power BI reports, RPD raw files, Companies House, the company website, an audit tracker and shared spreadsheets. The checklist is the only place these come together, and it lives in a spreadsheet. See <a class="govuk-link" href="/docs/caseworking/research/regulator-checklist-direct-registrants#tools">the tools a regulator uses today</a>.</p>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">What the regulator is checking</h2>
+            <p class="govuk-body">Together, the two checklists cover dozens of tasks across two stages. They are not a formality — a regulator uses them to decide whether to accept a submission. The checks fall into a few groups:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Identity and legitimacy</strong> — the name, number, type and registered office match Companies House, and the approved person still holds a current role with the company.</li>
+              <li><strong>Eligibility and size</strong> — turnover over £2m and tonnage over 50t, classed as large not small, and above the threshold to be obligated.</li>
+              <li><strong>Group and structure</strong> — a holding company lists its subsidiaries, and subsidiary IDs and group codes are used correctly.</li>
+              <li><strong>Classification</strong> — household and non-household, packaging class and material follow the rules, and recyclability ratings are applied to all the packaging or none.</li>
+              <li><strong>Plausibility</strong> — the data fits what the business actually does, with no implausible material mix, outliers or unit errors, and the totals reconcile with the registration.</li>
+              <li><strong>History</strong> — the data is consistent across H1 and H2, and against last year — see <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">comparing data across reporting periods</a>.</li>
+            </ul>
+            <p class="govuk-body">The full set, decoded from the GOV.UK file specifications, is in <a class="govuk-link" href="/docs/caseworking/research/compliance-checks-on-submissions">compliance checks on producer submissions</a>.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">Where the checking happens</h2>
+            <p class="govuk-body">Where a regulator looks for each check shows how much of the work happens outside the service. A single submission is assessed against:</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">What a regulator opens to check one submission</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Source</th>
+                  <th scope="col" class="govuk-table__header">What it gives the regulator</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Power BI reports</td>
+                  <td class="govuk-table__cell">The registered details, the packaging data, enrolment and approved person, recyclability ratings, and declared brands — each in a separate report</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">RPD raw data files</td>
+                  <td class="govuk-table__cell">The underlying submission, free-text material types and the payment record</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Companies House</td>
+                  <td class="govuk-table__cell">Legal name, registered office, number, company type, and whether the approved person is a current director or secretary</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Company website and a search</td>
+                  <td class="govuk-table__cell">A feel for what the business does and what packaging to expect, plus take-back and online marketplace checks</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Audit tracking tool</td>
+                  <td class="govuk-table__cell">Whether the producer has had, or is due, an audit or freerider inspection</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Shared spreadsheets and folders</td>
+                  <td class="govuk-table__cell">The subsid checker, the data comparison tool, standard responses, previous checklists and email, and the tracker</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="govuk-body">The service does not run any of these checks. The regulator downloads the file and brings the evidence together by hand. The full breakdown is in <a class="govuk-link" href="/docs/caseworking/research/regulator-checklist-direct-registrants#tools">the tools a regulator uses today</a>.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">What the service does, and where it stops</h2>
+            <p class="govuk-body">A submission moves through the same stages whichever file it is. The service only takes the file in and records the final decision. Everything in between — even checking the file is well-formed — is done by hand.</p>
+            <ol class="govuk-list govuk-list--number">
+              <li><strong>Receive</strong> — the file is uploaded for a reporting period. <strong>On the service.</strong></li>
+              <li><strong>Validate</strong> — is the file well-formed and using valid codes? <strong>By hand, from a downloaded copy.</strong></li>
+              <li><strong>Assess</strong> — is the data eligible, classified correctly, plausible, and a match for the registration? <strong>By hand.</strong></li>
+              <li><strong>Query</strong> — ask the producer to explain or correct anything that looks wrong. <strong>By hand, in email.</strong></li>
+              <li><strong>Decide</strong> — accept the file, or reject it for resubmission. <strong>On the service.</strong></li>
+            </ol>
+            <p class="govuk-body">The compliance lifecycle is set out in full in <a class="govuk-link" href="/docs/caseworking/research/compliance-checks-on-submissions#lifecycle">compliance checks on producer submissions</a>.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">The checks fall into four kinds of work</h2>
+            <p class="govuk-body">Read across both checklists, the tasks fall into four kinds of work. This is a way to think about bringing the checking on-system — not what happens today. Right now the regulator does all four by hand.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Rule</strong> — a check a system could pass or fail on its own: format and thresholds, referential matches against the registration and Companies House, structure, and the fee gate.</li>
+              <li><strong>Flag</strong> — a check a system could raise as a signal, with the evidence attached, for a caseworker to review: no secondary or tertiary packaging, only one material or function, identical values repeated, year-on-year swings, unlikely recyclability ratings.</li>
+              <li><strong>Judgement</strong> — a check that has to stay with a person: the fit-and-proper read on the approved person, the evidence behind non-household classification, whether an "other" material is genuine, whether a take-back service is real, and the reasons behind group changes.</li>
+              <li><strong>Admin</strong> — a manual step the service could absorb: accept or reject on RPD, the payment check, the registration letter, filing correspondence and updating the tracker.</li>
+            </ul>
+            <p class="govuk-body">Today the regulator works through every one of these by hand — even the rule and admin tasks a system could settle on its own. It is the brief for bringing the checking on-system: see <a class="govuk-link" href="/docs/caseworking/research/regulator-checklist-direct-registrants#flagging">what this means for automated risk flagging</a>.</p>
+
+            <div class="callout callout--good">
+              <span class="label">The aim: the system surfaces the check, the person still decides</span>
+              <p>The research is consistent: judgement stays with the caseworker. A system could enforce the rules and raise the flags with the evidence behind them, but a flag points to a submission — it does not close it. See the tiers in <a class="govuk-link" href="/docs/caseworking/research/compliance-checks-on-submissions#automation">what to automate, what needs a caseworker</a>.</p>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">What stops them</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>RPD only takes the file in and records the final decision, so the checking is off the service — even basic validation means downloading the file and checking it by hand.</li>
+              <li>RPD does not cross-check a submission against the registration, so the referential checks are manual.</li>
+              <li>RPD cannot compare a submission against its history, and hides data after 6 months and overwrites it on resubmission, so the comparative checks are run from spreadsheets.</li>
+              <li>RPD does not record the queries and decisions a caseworker makes, so the back-and-forth lives in email.</li>
+            </ul>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">The impact</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Every submission is assessed by hand, even those with no issues.</li>
+              <li>A regulator pulls evidence together from Power BI, Companies House, the website and several spreadsheets for a single file.</li>
+              <li>The query-and-decision trail lives in email and SharePoint, not against the producer.</li>
+              <li>The checklist — the one place the assessment comes together — is a spreadsheet, maintained off the service.</li>
+              <li>Time goes on wrangling data, not on the producers who are non-compliant.</li>
+            </ul>
+
+            <blockquote class="quote">
+              "A lot of time [is] spent identifying errors in data rather than on producers who are non-compliant. [They] use manual Excel trackers, manually identifying anomalies. RPD data is out of date, based on a downloaded snapshot from the service."
+              <cite>Regulator, Round 1 research (Nov 2025) — Compliance team profile</cite>
+            </blockquote>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">The opportunity</h2>
+            <p class="govuk-body">Bring the assessment into the service. Run the rule checks the moment a file is uploaded, surface the flags with the evidence attached, leave the judgement calls to the caseworker, and absorb the admin — keeping every query and decision on the producer's record. So a regulator works from one place instead of a checklist and a dozen lookups, and spends time on the submissions that need it.</p>
+            <p class="govuk-body">It depends on the service holding history to compare against (see <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">comparing data across reporting periods</a>) and on surfacing which submission needs attention (see <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">knowing what needs attention</a>).</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">What we still need to learn</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>whether the checklists hold for the devolved nations — these are the Environment Agency's, for large direct registrants; small producers and compliance schemes are assessed differently</li>
+              <li>what counts as a significant year-on-year swing, and the thresholds behind each flag — a design choice to confirm with regulators, not a research finding</li>
+              <li>which checks regulators most want the service to take on first</li>
+              <li>the exact steps and the data each check needs — still to be mapped with regulators in workshops</li>
+            </ul>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-m">Where the evidence comes from</h2>
+            <p class="govuk-body">The checks and the way they are done by hand come from two research strands:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>The working checklists</strong> — the Environment Agency's registration details and packaging data (POM) checklists for large direct registrants, decoded task by task in the <a class="govuk-link" href="/docs/caseworking/research/regulator-checklist-direct-registrants">regulator checklist for direct registrant submissions</a> (2026).</li>
+              <li><strong>The file specifications</strong> — the same checks set out from the GOV.UK file specs in <a class="govuk-link" href="/docs/caseworking/research/compliance-checks-on-submissions">compliance checks on producer submissions</a>.</li>
+              <li><strong>That casework has no support on RPD and runs on spreadsheets</strong> — Grey IT mapping, observation 2, February 2026 (<a class="govuk-link" href="https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BE699BF65-C772-42E0-9B95-6B9FD68D8C8E%7D&file=RPD-EPR-Regulators-Grey%20IT%20mapping%20R1%20Feb26.pptx&action=edit&mobileredirect=true">deck</a>), and Round 1 research, the Compliance team profile, November/December 2025 (<a class="govuk-link" href="https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BAAF9D9BE-7F62-484C-BE44-1176DD58AC6F%7D&file=RPD-EPR-Regulators-Research%20Round%201_Nov25.pptx&action=edit&mobileredirect=true">deck</a>).</li>
+            </ul>
+            <p class="govuk-body">The checks, and that they are done off the service, are grounded in this research. The split into four kinds of work — rule, flag, judgement and admin — is the project's reading of the checklists for the risk-flagging concept, not a regulator finding. The checklists are the Environment Agency's, so treating them as how every regulator works is an assumption, flagged above for research. The thresholds behind the flags are a design choice. The wider grounded findings are collated in the <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">grey IT feature gaps</a>. Quotations are taken from the source decks; minor spelling normalised for readability.</p>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41">
+            <path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"/>
+          </svg>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

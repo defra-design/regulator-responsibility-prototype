@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Problem statement: one service, two ways of working</title>
+  <meta name="description" content="The Environment Agency splits work across specialist teams and pulls cases from queues. The devolved nations run small teams where one person handles a producer end to end. One service has to support both.">
+  <meta name="artifact-type" content="report">
+  <meta name="artifact-date" content="2026-06-17">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .callout { border-left: 5px solid #1d70b8; background: #f0f6fb; padding: 14px 18px; margin: 16px 0; border-radius: 0 4px 4px 0; font-family: "GDS Transport", arial, sans-serif; font-size: 1rem; line-height: 1.25; color: #0b0c0c; }
+    .callout--decision { border-left-color: #4c2c92; background: #f3effa; }
+    .callout--warn { border-left-color: #b35900; background: #fdf3e8; }
+    .callout--good { border-left-color: #00703c; background: #e9f4ee; }
+    .callout--bad { border-left-color: #d4351c; background: #fbeceb; }
+    .callout p:first-child { margin-top: 0; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout .label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+
+    blockquote.quote { margin: 12px 0; padding: 4px 0 4px 18px; border-left: 4px solid #b1b4b6; color: #383f43; font-style: italic; font-family: "GDS Transport", arial, sans-serif; font-size: 1.125rem; line-height: 1.3; }
+    blockquote.quote cite { display: block; font-style: normal; font-size: 14px; color: #505a5f; margin-top: 6px; }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <g>
+              <circle cx="20" cy="17.6" r="3.7"/>
+              <circle cx="10.2" cy="23.5" r="3.7"/>
+              <circle cx="3.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <circle cx="43.3" cy="17.6" r="3.7"/>
+              <circle cx="53.2" cy="23.5" r="3.7"/>
+              <circle cx="59.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
+            </g>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulators' Service
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text">Caseworking · problem statement</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <span class="govuk-caption-l">Regulators' service · caseworking</span>
+          <h1 class="govuk-heading-xl">Problem statement: one service, two ways of working</h1>
+
+          <p class="govuk-body">The Environment Agency and the devolved nations regulate the same scheme, but they are organised in opposite ways. The Environment Agency handles far more producers, so it splits work across specialist teams. One team covers direct registrants, another covers compliance schemes, and others handle enrolment, compliance, audit and civil sanctions. A caseworker takes work from their team's queue for one stage of the process; they do not follow a producer from start to finish. A devolved nation runs one small team, where a single caseworker handles every activity for the producers they look after. One service has to support both.</p>
+
+          <p class="govuk-body">This sits under the caseworking area of the wider <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">regulators' problem statement</a>. It shares a starting point with <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">allocating casework</a> and <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">a single view of a producer</a>, which both note that ways of working change with team size. This statement is about that difference itself — why it exists, and what it means for a service that has to fit both.</p>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">The core problem</h2>
+            <p class="govuk-body">RPD gives every regulator the same shape: a list of submissions, with no producer view, no shared queue, and no way to allocate work. But the Environment Agency and the devolved nations do not work the same way, so neither is served — and each builds spreadsheets around its own way of working.</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">How the Environment Agency and the devolved nations are organised</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header"></th>
+                  <th scope="col" class="govuk-table__header">Environment Agency</th>
+                  <th scope="col" class="govuk-table__header">Devolved nations</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">Team</th>
+                  <td class="govuk-table__cell">8 specialist teams, 120+ staff</td>
+                  <td class="govuk-table__cell">A small, multifunctional team — 5 at DAERA, 6 at NRW</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">How the work is split</th>
+                  <td class="govuk-table__cell">By process — separate teams for direct registrants, compliance schemes, enrolment, compliance, audit and civil sanctions</td>
+                  <td class="govuk-table__cell">Not split — one caseworker covers every activity for a producer</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">What a caseworker holds</th>
+                  <td class="govuk-table__cell">Work from their team's queue for one stage of the process</td>
+                  <td class="govuk-table__cell">Their own producers, end to end — often assigned by geographical area</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <th scope="row" class="govuk-table__header">How they track it today</th>
+                  <td class="govuk-table__cell">A raw data dump from RPD, spread across many spreadsheets</td>
+                  <td class="govuk-table__cell">A single master spreadsheet on SharePoint</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="govuk-body">The Environment Agency's specialist teams and staff numbers come from <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">the regulator teams reference</a> (Round 1 research). The two caseworker models — team-level task queues against individual caseworkers owning their producers — and the way each tracks work today come from the <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#differences-between-ea-and-niea">grey IT feature gaps</a> (Grey IT mapping). The small-team sizes and assignment by geographical area come from the <a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">certificate of compliance user research</a> with DAERA and NRW.</p>
+
+            <blockquote class="quote">
+              "Caseworkers manage individual producers and maintain personal spreadsheets. They need a persistent filtered workspace showing only their assigned producers — a personal interface, not just team-level task queues."
+              <cite>Grey IT feature gaps (Feb 2026) — feature F1, workflow and case management</cite>
+            </blockquote>
+
+            <div class="callout callout--warn">
+              <span class="label">Assumption — the devolved nations are grouped together</span>
+              <p>The research covered NIEA, and the certificate of compliance strand covered DAERA and NRW. SEPA (Scotland) has not had the same discovery. Treating all the devolved nations as one way of working is partly an assumption, to confirm in research.</p>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">Why they are organised differently</h2>
+            <p class="govuk-body">Volume drives the difference. The Environment Agency regulates far more producers and runs more than 120 staff across 8 teams; a devolved nation like NRW oversees around 30 producers with a single team. When one team cannot hold the work, it specialises. Each team takes one stage, and a producer's case moves between them. When the numbers are small enough for one person to hold a producer, the producer stays the unit of work — often split by geographical area, so a caseworker builds familiarity with the producers they look after.</p>
+
+            <div class="callout callout--warn">
+              <span class="label">Inference — volume drives the structure</span>
+              <p>The producer numbers and team sizes are from research. Reading them as cause and effect — that volume is what makes the Environment Agency specialise — is a reasonable interpretation, not a stated finding.</p>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">Why this is hard for one service</h2>
+            <p class="govuk-body">A single service must support both ways of working without forcing one onto the other.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Build only the Environment Agency's model — process queues split by team — and a devolved caseworker loses the one thing they rely on: a single place to see all the producers they hold.</li>
+              <li>Build only the devolved model — one producer, one owner — and the Environment Agency cannot divide work across specialist teams, or pull from queues, at the volume it handles.</li>
+              <li>The two models also meet in awkward places. A producer that leaves a compliance scheme becomes a direct registrant, moving from the schemes team to the direct registrants team.</li>
+            </ul>
+
+            <div class="callout callout--decision">
+              <span class="label">The prototype models both</span>
+              <p>The allocation work models a large, managed Environment Agency team alongside a small, self-organising devolved team — see the <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/REQ_allocation#team-size-and-ways-of-working">allocation requirements</a>. That is a design response to this problem, not a research finding.</p>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">What stops them</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>RPD is built around submissions, not producers, so it does not support the devolved single-producer way of working.</li>
+              <li>RPD cannot share or allocate work, so the Environment Agency cannot run specialist queues in it.</li>
+              <li>Because the service supports neither, both rebuild their way of working in spreadsheets — the Environment Agency from a raw data dump spread across many files, the devolved nations from a master spreadsheet — and the copies drift apart.</li>
+            </ul>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">The impact</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Each nation runs its work outside the service, in a shape the service does not hold.</li>
+              <li>At the Environment Agency, each specialist team keeps its own spreadsheet, repeating the same set-up team by team.</li>
+              <li>A devolved caseworker has no single place to see their producers; an Environment Agency caseworker has no queue to pull from.</li>
+              <li>A service built around one nation's way of working would not serve the other.</li>
+            </ul>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">The opportunity</h2>
+            <p class="govuk-body">Build the service so the same live data supports both ways of working — a producer view for the teams that follow a producer end to end, and process-based team queues for the teams that divide work by stage. Make the way of working configurable for each team, not a single shape the service imposes on everyone.</p>
+            <p class="govuk-body">It builds on <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">allocating casework</a> — how work is divided across a team — and <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">a single view of a producer</a> — the producer as the unit of work.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">What we still need to learn</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>whether the devolved nations really share one way of working — SEPA has not had the same discovery as NIEA, NRW and DAERA</li>
+              <li>where the boundary sits for the Environment Agency — whether a caseworker ever follows a producer through, or only ever works a queue for one stage</li>
+              <li>what happens where the two models meet — a producer moving between a compliance scheme and direct registration, and any cross-nation cases</li>
+              <li>the exact stages and the data each one needs — still to be mapped with regulators in workshops</li>
+              <li>whether one configurable service can serve both ways of working without compromising either — a design idea to test</li>
+            </ul>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-m">Where the evidence comes from</h2>
+            <p class="govuk-body">The evidence is drawn from three strands of research with regulators:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Round 1 research</strong> — the Environment Agency's team structure and specialist teams, collated in <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">the regulator teams reference</a>, November/December 2025 (<a class="govuk-link" href="https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BAAF9D9BE-7F62-484C-BE44-1176DD58AC6F%7D&file=RPD-EPR-Regulators-Research%20Round%201_Nov25.pptx&action=edit&mobileredirect=true">deck</a>).</li>
+              <li><strong>Grey IT mapping</strong> — the differences between the Environment Agency and NIEA, including the two caseworker models, in the <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#differences-between-ea-and-niea">grey IT feature gaps</a> (feature F1, workflow and case management), February 2026 (<a class="govuk-link" href="https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BE699BF65-C772-42E0-9B95-6B9FD68D8C8E%7D&file=RPD-EPR-Regulators-Grey%20IT%20mapping%20R1%20Feb26.pptx&action=edit&mobileredirect=true">deck</a>).</li>
+              <li><strong>Certificate of compliance user research</strong> — team composition and ways of working at DAERA and NRW, including assignment by geographical area, in the <a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">certificate of compliance research findings</a>.</li>
+            </ul>
+            <p class="govuk-body">The two ways of working are grounded in this research. The grouping of all the devolved nations as one model, the link from volume to team structure, and the reading that an Environment Agency caseworker never follows a producer through are interpretations, flagged above for research. The prototype's allocation design, which models both, is a design response — see the <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/REQ_allocation#team-size-and-ways-of-working">allocation requirements</a> — not evidence. Related: the sibling <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">knowing what needs attention</a> problem statement. Quotations are taken from the source material; minor wording normalised for readability.</p>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41">
+            <path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"/>
+          </svg>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

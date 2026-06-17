@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
+  <title>pEPR submission timeline and regulator workload</title>
+  <meta name="description" content="A swimlane timeline of every pEPR submission and deadline, showing when regulators have to act and where the workload spikes — for large producers, small producers and compliance schemes.">
+  <meta name="artifact-type" content="guide">
+  <meta name="artifact-date" content="2026-06-17">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .prose { max-width: 38em; }
+
+    /* Custom components inherit no GOV.UK font class, so set GDS Transport
+       explicitly — otherwise they fall back to the browser default serif. */
+    .viewbar__btn, .view-meta, .lane-label,
+    .months span, .band, .heat span, .legend, .pin__flag, .src {
+      font-family: "GDS Transport", arial, sans-serif;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* View toggle */
+    .viewbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+    .viewbar__btn {
+      font-family: "GDS Transport", arial, sans-serif; font-size: 17px; font-weight: 700; cursor: pointer;
+      padding: 8px 16px; border: 2px solid #0b0c0c; background: #fff; color: #0b0c0c; border-radius: 4px;
+    }
+    .viewbar__btn:hover { background: #f3f2f1; }
+    .viewbar__btn[aria-pressed="true"] { background: #1d70b8; border-color: #1d70b8; color: #fff; }
+    .viewbar__btn:focus { outline: 3px solid transparent; box-shadow: 0 0 0 3px #ffdd00; }
+
+    .view-meta { font-size: 16px; color: #505a5f; margin: 0 0 12px; }
+
+    /* Chart shell */
+    .chart-scroll { overflow-x: auto; border: 1px solid #b1b4b6; border-radius: 6px; }
+    .chart { min-width: 920px; }
+    .chart__row { display: grid; grid-template-columns: 232px 1fr; align-items: stretch; }
+    .chart__row + .chart__row { border-top: 1px solid #eceeef; }
+
+    .lane-label { padding: 8px 12px 8px 14px; border-right: 2px solid #b1b4b6; background: #fff; }
+    .lane-label__name { font-weight: 700; font-size: 16px; line-height: 1.2; }
+    .lane-label__task { font-size: 13px; color: #505a5f; line-height: 1.3; margin-top: 2px; }
+    .lane-label__covers { font-size: 12px; color: #6f777b; line-height: 1.3; margin-top: 3px; font-style: italic; }
+
+    /* Month header */
+    .chart__head .lane-label { background: #f3f2f1; border-right-color: #b1b4b6; }
+    .months { display: grid; grid-template-columns: repeat(12, 1fr); background: #f3f2f1; }
+    .months span { text-align: center; font-size: 13px; font-weight: 700; padding: 8px 0; border-left: 1px solid #dcdedf; color: #383f43; }
+    .months span:first-child { border-left: 0; }
+    .months span.q { box-shadow: inset 2px 0 0 #b1b4b6; }
+
+    /* Track */
+    .track {
+      position: relative; min-height: 56px;
+      background-image: repeating-linear-gradient(to right, #eef0f1 0, #eef0f1 1px, transparent 1px, transparent calc(100%/12));
+    }
+    .track::after { /* quarter lines */
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(100%/4 - 1px), #d3d6d8 calc(100%/4 - 1px), #d3d6d8 calc(100%/4));
+    }
+    .band {
+      position: absolute; top: 30px; height: 18px; border-radius: 3px; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: #fff; overflow: hidden; white-space: nowrap;
+    }
+    .band.lvl-1 { background: #fcd9b6; color: #5a3000; }
+    .band.lvl-2 { background: #f6a04d; color: #3d2200; }
+    .band.lvl-3 { background: #ec6a09; }
+    .band.lvl-4 { background: #d4351c; }
+    .monitor {
+      position: absolute; top: 31px; height: 16px; border-radius: 3px; z-index: 1;
+      background-image: repeating-linear-gradient(45deg, #cfe0f1 0, #cfe0f1 5px, #b6d0ea 5px, #b6d0ea 10px);
+      border: 1px solid #a0c0e0;
+    }
+    .pin { position: absolute; top: 4px; height: 100%; z-index: 4; transform: translateX(-50%); }
+    .pin__line { position: absolute; left: 50%; top: 18px; bottom: 4px; width: 2px; background: #0b0c0c; transform: translateX(-50%); }
+    .pin__flag {
+      position: relative; display: inline-block; background: #0b0c0c; color: #fff;
+      font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 3px; white-space: nowrap; transform: translateX(-50%); left: 50%;
+    }
+
+    /* Workload heat strip */
+    .chart__heat { border-top: 2px solid #b1b4b6; }
+    .chart__heat .lane-label { background: #f3f2f1; }
+    .heat { display: grid; grid-template-columns: repeat(12, 1fr); }
+    .heat span {
+      min-height: 38px; display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; border-left: 1px solid #fff; color: #fff;
+    }
+    .heat span.lvl-1 { background: #fcd9b6; color: #5a3000; }
+    .heat span.lvl-2 { background: #f6a04d; color: #3d2200; }
+    .heat span.lvl-3 { background: #ec6a09; }
+    .heat span.lvl-4 { background: #d4351c; }
+
+    /* Legend */
+    .legend { display: flex; flex-wrap: wrap; gap: 16px 22px; margin: 14px 0 4px; font-size: 15px; align-items: center; }
+    .legend__item { display: flex; align-items: center; gap: 7px; }
+    .legend__sw { width: 26px; height: 14px; border-radius: 3px; display: inline-block; }
+    .legend__sw.lvl-1 { background: #fcd9b6; } .legend__sw.lvl-2 { background: #f6a04d; }
+    .legend__sw.lvl-3 { background: #ec6a09; } .legend__sw.lvl-4 { background: #d4351c; }
+    .legend__sw.mon { background-image: repeating-linear-gradient(45deg, #cfe0f1 0, #cfe0f1 4px, #b6d0ea 4px, #b6d0ea 8px); border: 1px solid #a0c0e0; }
+    .legend__pin { display: inline-block; background: #0b0c0c; color: #fff; font-size: 11px; font-weight: 700; padding: 1px 5px; border-radius: 3px; }
+
+    .src { font-size: 14px; }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer, .viewbar { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <g>
+              <circle cx="20" cy="17.6" r="3.7"/><circle cx="10.2" cy="23.5" r="3.7"/><circle cx="3.7" cy="33.2" r="3.7"/><circle cx="31.7" cy="30.6" r="3.7"/><circle cx="43.3" cy="17.6" r="3.7"/><circle cx="53.2" cy="23.5" r="3.7"/><circle cx="59.7" cy="33.2" r="3.7"/><circle cx="31.7" cy="30.6" r="3.7"/>
+              <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
+            </g>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">pEPR: Regulators' Service</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Documentation</strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          <h1 class="govuk-heading-xl">pEPR submission timeline and regulator workload</h1>
+
+          <div class="prose">
+            <p class="govuk-body-l">A year-long view of every pEPR submission a regulator has to review — when it arrives, and where workload peaks.</p>
+
+            <p class="govuk-body">The chart below is a swimlane timeline. Each lane is one process that produces a submission. The marker shows when it is due. The coloured bars show when the regulator does the work, and how heavy it is. The strip at the bottom adds up the load across all lanes, month by month.</p>
+
+            <p class="govuk-body">Switch between the three producer types to compare them. They behave very differently.</p>
+
+            <h2 class="govuk-heading-s">How to read the year</h2>
+            <p class="govuk-body">The dates repeat every year, so the chart shows a single January-to-December cycle. In any one year a regulator is running three overlapping cycles at once: certifying <strong>last year's</strong> compliance, reviewing <strong>this year's</strong> packaging data, and registering producers for <strong>next year</strong>. This overlap creates the workload peaks.</p>
+
+            <h2 class="govuk-heading-s">What is grounded and what is inferred</h2>
+            <p class="govuk-body">The deadlines and the regulator tasks are taken from GOV.UK guidance and the service documentation (linked in <a class="govuk-link" href="#sources">Sources</a>). The workload levels — low, medium, high, peak — are <strong>indicative</strong>. They are based on when deadlines cluster and on the documented review steps, not measured from real workload data.</p>
+          </div>
+
+          <div class="viewbar" role="group" aria-label="Choose producer type">
+            <button type="button" class="viewbar__btn" data-view="large" aria-pressed="true">Large producers</button>
+            <button type="button" class="viewbar__btn" data-view="small" aria-pressed="false">Small producers</button>
+            <button type="button" class="viewbar__btn" data-view="scheme" aria-pressed="false">Compliance schemes</button>
+          </div>
+
+          <p class="view-meta" id="view-meta"></p>
+
+          <div class="chart-scroll">
+            <div class="chart" id="chart" aria-label="Submission and workload timeline"></div>
+          </div>
+
+          <div class="legend" aria-hidden="true">
+            <span class="legend__item"><span class="legend__pin">1 Apr</span> Submission deadline</span>
+            <span class="legend__item"><span class="legend__sw mon"></span> Ongoing, all year</span>
+            <span class="legend__item"><span class="legend__sw lvl-1"></span> Low</span>
+            <span class="legend__item"><span class="legend__sw lvl-2"></span> Medium</span>
+            <span class="legend__item"><span class="legend__sw lvl-3"></span> High</span>
+            <span class="legend__item"><span class="legend__sw lvl-4"></span> Peak</span>
+          </div>
+
+          <div id="summary" class="prose" style="margin-top: 24px;"></div>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">Key dates at a glance</h2>
+            <p class="govuk-body prose">The same dates in full, with the source for each.</p>
+
+            <table class="govuk-table">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">When</th>
+                  <th scope="col" class="govuk-table__header">What is due</th>
+                  <th scope="col" class="govuk-table__header">Applies to</th>
+                  <th scope="col" class="govuk-table__header">What the regulator does</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>31 January</strong></td>
+                  <td class="govuk-table__cell">Certificate of compliance (producers) and statement of compliance (schemes), for the previous compliance year <span class="src">(<a class="govuk-link" href="/docs/certificates-of-compliance/reference/COC_PROCESS_MAP">process map, Reg 41(2)</a>)</span></td>
+                  <td class="govuk-table__cell">Large producers, schemes</td>
+                  <td class="govuk-table__cell">Verify the obligation calculation, check PRN and PERN evidence per material, confirm the signatory is the approved person, then accept, query or cancel. Chase non-submissions <span class="src">(<a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">CoC overview</a>)</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>1 April</strong></td>
+                  <td class="govuk-table__cell">Large second-half packaging data (covers Jul–Dec); small-producer registration — organisation details, annual packaging data and fee in one submission; nation-of-sale and bag data <span class="src">(<a class="govuk-link" href="https://www.gov.uk/guidance/packaging-data-check-reporting-periods-and-submission-deadlines">GOV.UK deadlines</a>, <a class="govuk-link" href="https://www.gov.uk/guidance/register-with-the-environmental-regulator-extended-producer-responsibility-for-packaging">register</a>)</span></td>
+                  <td class="govuk-table__cell">All</td>
+                  <td class="govuk-table__cell">Accept, query or cancel second-half data. Review small-producer registrations — details, data and fee are checked together</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>1 October</strong></td>
+                  <td class="govuk-table__cell">Large-producer registration for the next year — organisation details, first-half packaging data (Jan–Jun) and the fee in one submission <span class="src">(<a class="govuk-link" href="https://www.gov.uk/guidance/packaging-data-check-reporting-periods-and-submission-deadlines">GOV.UK deadlines</a>, <a class="govuk-link" href="https://www.gov.uk/guidance/register-with-the-environmental-regulator-extended-producer-responsibility-for-packaging">register</a>)</span></td>
+                  <td class="govuk-table__cell">Large producers, schemes</td>
+                  <td class="govuk-table__cell">Check the three parts together — the application is not reviewed until data, details and fee are all in</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Around October</strong></td>
+                  <td class="govuk-table__cell">Disposal fee invoices, for household packaging <span class="src">(<a class="govuk-link" href="/docs/shared/guidance/PRN_OBLIGATIONS">PRN obligations</a>)</span></td>
+                  <td class="govuk-table__cell">Large producers</td>
+                  <td class="govuk-table__cell">Validate, invoice and monitor payment. Schemes cannot pay these on a member's behalf</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>All year</strong></td>
+                  <td class="govuk-table__cell">Recycling obligation — buying PRNs and PERNs to meet the year's targets <span class="src">(<a class="govuk-link" href="/docs/shared/guidance/PRN_OBLIGATIONS">PRN obligations</a>)</span></td>
+                  <td class="govuk-table__cell">Large producers, schemes</td>
+                  <td class="govuk-table__cell">Monitor purchases, risk-profile, and contact producers at risk of missing their obligation before 31 January <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong>Ongoing</strong></td>
+                  <td class="govuk-table__cell">Enrolment, including the approved person <span class="src">(<a class="govuk-link" href="https://www.gov.uk/guidance/register-with-the-environmental-regulator-extended-producer-responsibility-for-packaging">register</a>)</span></td>
+                  <td class="govuk-table__cell">All</td>
+                  <td class="govuk-table__cell">Check the approved person against Companies House, then approve or reject enrolment (up to 28 days to accept the approved person)</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 class="govuk-heading-s">Who is large and who is small</h3>
+            <p class="govuk-body prose"><strong>Large producer:</strong> turnover of £2 million or more <em>and</em> more than 50 tonnes of packaging a year. <strong>Small producer:</strong> turnover of £1 million or more <em>and</em> 25 to 50 tonnes a year. Below £1 million turnover or 25 tonnes, an organisation has no obligations. <span class="src">(<a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do">GOV.UK: who is affected</a>)</span></p>
+          </section>
+
+          <section id="sources">
+            <h2 class="govuk-heading-l">Sources</h2>
+            <p class="govuk-body prose">Dates and tasks are drawn from these. Where the service documentation and GOV.UK gave different registration dates, GOV.UK was treated as the source of truth.</p>
+            <h3 class="govuk-heading-s">GOV.UK guidance</h3>
+            <ul class="govuk-list govuk-list--bullet prose">
+              <li><a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do">Extended producer responsibility for packaging: who is affected and what to do</a> — thresholds, obligations, disposal fees, scheme role</li>
+              <li><a class="govuk-link" href="https://www.gov.uk/guidance/packaging-data-check-reporting-periods-and-submission-deadlines">Packaging data: check reporting periods and submission deadlines</a> — 1 April and 1 October reporting and registration deadlines</li>
+              <li><a class="govuk-link" href="https://www.gov.uk/guidance/register-with-the-environmental-regulator-extended-producer-responsibility-for-packaging">Register with the environmental regulator</a> — registration deadlines, approved person, fees</li>
+            </ul>
+            <h3 class="govuk-heading-s">Service documentation</h3>
+            <ul class="govuk-list govuk-list--bullet prose">
+              <li><a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">Certificate of compliance: overview</a></li>
+              <li><a class="govuk-link" href="/docs/certificates-of-compliance/reference/COC_PROCESS_MAP">Certificate of compliance: process map</a></li>
+              <li><a class="govuk-link" href="/docs/shared/guidance/PRN_OBLIGATIONS">PRN and PERN obligations</a></li>
+              <li><a class="govuk-link" href="/docs/shared/guidance/PEPR_GUIDANCE">pEPR guidance</a></li>
+              <li><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams and responsibilities</a></li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="/docs">Documentation</a></li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41">
+            <path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"/>
+          </svg>
+          <span class="govuk-footer__licence-description">All content is available under the <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated</span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    // bands: [from, to, level] — month indexes 0–11, level 1=low … 4=peak
+    // monitor: [from, to] — continuous background work
+    // deadlines: [month, label]
+    var DATA = {
+      large: {
+        meta: 'Turnover £2m or more and over 50 tonnes of packaging a year. The full set of obligations applies.',
+        summary: 'Large producers drive two big peaks, both submission deadlines: second-half packaging data in April, and registration in October — when organisation details, first-half packaging data and the fee arrive as one submission. January is busy chasing recycling evidence before the 31 January deadline, but approving the certificates themselves is light. Recycling-obligation monitoring runs underneath all year.',
+        lanes: [
+          { process:'Enrolment', task:'Check the approved person against Companies House, then approve or reject enrolment', covers:'One-time, as new producers join — ongoing all year', monitor:[[0,11]], bands:[], deadlines:[] },
+          { process:'Registration', task:'Check organisation details, first-half packaging data and the fee, then approve or reject', covers:'One submission, three files — due 1 October', bands:[[8,8,2],[9,9,4],[10,10,3]], deadlines:[[9,'1 Oct']] },
+          { process:'Packaging data — second half', task:'Accept, query or cancel. Nation and bag data also due', covers:'Covers Jul–Dec — due 1 April', bands:[[3,3,4],[4,4,3]], deadlines:[[3,'1 Apr']] },
+          { process:'Recycling obligation', task:'Monitor PRN and PERN purchases, risk-profile, contact at-risk producers', covers:'Across the compliance year', monitor:[[4,11]], bands:[[8,10,2],[11,11,3],[0,0,3]], deadlines:[] },
+          { process:'Certificate of compliance', task:'Verify obligation, check evidence per material, verify signatory, decide', covers:'Due 31 January — light-touch, reviewed in January and February', bands:[[0,0,2],[1,1,2]], deadlines:[[0,'31 Jan']] },
+          { process:'Disposal fees', task:'Validate, invoice and monitor payment', covers:'Invoiced around October', bands:[[9,11,2]], deadlines:[[9,'~Oct']] }
+        ],
+        heat: [3,2,1,4,3,1,1,1,2,4,3,2]
+      },
+      small: {
+        meta: 'Turnover £1m or more and 25 to 50 tonnes a year. No recycling obligation, no certificate, no disposal fee.',
+        summary: 'Small producers create a single peak around 1 April, when their registration — organisation details, packaging data and fee in one submission — falls due. They submit no certificate of compliance, carry no recycling obligation and pay no disposal fee, so the rest of the year is quiet.',
+        lanes: [
+          { process:'Enrolment', task:'Check the approved person against Companies House, then approve or reject enrolment', covers:'One-time, as new producers join — ongoing all year', monitor:[[0,11]], bands:[], deadlines:[] },
+          { process:'Registration', task:'Check organisation details, annual packaging data and the fee, then approve or reject', covers:'One submission, three files — due 1 April', bands:[[2,2,2],[3,3,4],[4,4,3]], deadlines:[[3,'1 Apr']] }
+        ],
+        heat: [1,1,2,4,3,2,1,1,1,1,1,1]
+      },
+      scheme: {
+        meta: 'Registers, reports and buys evidence on behalf of members. One scheme entity files for many producers at once.',
+        summary: 'Compliance schemes peak at the two submission deadlines — member data and registration in April and October — each filed for many producers at once, so the volume is far larger. The January statement of compliance is lighter-touch, even though it aggregates every member.',
+        lanes: [
+          { process:'Enrolment', task:'Check the operator\'s approved person against Companies House, then approve or reject enrolment', covers:'Scheme operators — one-time as they join, ongoing all year', monitor:[[0,11]], bands:[], deadlines:[] },
+          { process:'Member registration', task:'Check registration details, packaging data and fees for each member, then approve or reject', covers:'One submission per member — small 1 April, large 1 October', bands:[[3,4,3],[9,9,4],[10,10,3]], deadlines:[[3,'1 Apr'],[9,'1 Oct']] },
+          { process:'Packaging data — second half', task:'Accept, query or cancel the second-half reports filed for large members', covers:'Large members, Jul–Dec — due 1 April', bands:[[3,3,4],[4,4,3]], deadlines:[[3,'1 Apr']] },
+          { process:'Recycling obligation', task:'Monitor PRN and PERN purchases across the membership', covers:'Across the compliance year', monitor:[[4,11]], bands:[[8,10,2],[11,11,3],[0,0,3]], deadlines:[] },
+          { process:'Statement of compliance', task:'Verify the aggregate obligation and evidence across all members, decide', covers:'Due 31 January — reviewed in January and February', bands:[[0,0,2],[1,1,2]], deadlines:[[0,'31 Jan']] },
+          { process:'Disposal fees', task:'Invoice members and monitor payment. Members pay directly', covers:'Invoiced around October', bands:[[9,11,2]], deadlines:[[9,'~Oct']] }
+        ],
+        heat: [3,2,1,4,3,1,1,1,2,4,3,3]
+      }
+    };
+
+    var LEVEL_WORD = { 1:'Low', 2:'Medium', 3:'High', 4:'Peak' };
+
+    function pct (n) { return (n / 12 * 100); }
+    function esc (s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    function laneRow (lane) {
+      var bands = (lane.bands || []).map(function (b) {
+        var from = b[0], to = b[1], lvl = b[2];
+        var w = to - from + 1;
+        var label = w >= 2 ? LEVEL_WORD[lvl] : '';
+        var title = lane.process + ' — ' + LEVEL_WORD[lvl] + ' workload, ' + MONTHS[from] + (from !== to ? ' to ' + MONTHS[to] : '');
+        return '<div class="band lvl-' + lvl + '" style="left:' + pct(from) + '%;width:' + pct(w) + '%" title="' + esc(title) + '">' + label + '</div>';
+      }).join('');
+
+      var monitors = (lane.monitor || []).map(function (m) {
+        var from = m[0], to = m[1], w = to - from + 1;
+        return '<div class="monitor" style="left:' + pct(from) + '%;width:' + pct(w) + '%" title="' + esc(lane.process + ' — continuous monitoring') + '"></div>';
+      }).join('');
+
+      var pins = (lane.deadlines || []).map(function (d) {
+        var m = d[0], label = d[1];
+        return '<div class="pin" style="left:' + pct(m + 0.5) + '%"><span class="pin__flag">' + esc(label) + '</span><span class="pin__line"></span></div>';
+      }).join('');
+
+      return '<div class="chart__row">' +
+        '<div class="lane-label">' +
+          '<div class="lane-label__name">' + esc(lane.process) + '</div>' +
+          '<div class="lane-label__task">' + esc(lane.task) + '</div>' +
+          '<div class="lane-label__covers">' + esc(lane.covers) + '</div>' +
+        '</div>' +
+        '<div class="track">' + monitors + bands + pins + '</div>' +
+      '</div>';
+    }
+
+    function render (key) {
+      var view = DATA[key];
+      var html = '';
+
+      // Month header
+      html += '<div class="chart__row chart__head">' +
+        '<div class="lane-label"><div class="lane-label__name">Process</div><div class="lane-label__task">Regulator task</div></div>' +
+        '<div class="months">' + MONTHS.map(function (m, i) {
+          return '<span class="' + (i % 3 === 0 ? 'q' : '') + '">' + m + '</span>';
+        }).join('') + '</div>' +
+      '</div>';
+
+      // Lanes
+      html += view.lanes.map(laneRow).join('');
+
+      // Workload heat strip
+      html += '<div class="chart__row chart__heat">' +
+        '<div class="lane-label"><div class="lane-label__name">Regulator workload</div><div class="lane-label__task">All lanes combined (indicative)</div></div>' +
+        '<div class="heat">' + view.heat.map(function (lvl, i) {
+          return '<span class="lvl-' + lvl + '" title="' + esc(MONTHS[i] + ': ' + LEVEL_WORD[lvl] + ' workload') + '">' + LEVEL_WORD[lvl] + '</span>';
+        }).join('') + '</div>' +
+      '</div>';
+
+      document.getElementById('chart').innerHTML = html;
+      document.getElementById('view-meta').textContent = view.meta;
+      document.getElementById('summary').innerHTML = '<h2 class="govuk-heading-s">What drives the workload</h2><p class="govuk-body">' + esc(view.summary) + '</p>';
+
+      var btns = document.querySelectorAll('.viewbar__btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-view') === key ? 'true' : 'false');
+      }
+    }
+
+    document.querySelectorAll('.viewbar__btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { render(btn.getAttribute('data-view')); });
+    });
+
+    render('large');
+  </script>
+</body>
+</html>

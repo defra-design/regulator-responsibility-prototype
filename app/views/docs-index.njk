@@ -27,24 +27,51 @@
         </ul>
       </nav>
 
+      {% macro docTable(caption, docs) %}
+        {% set rows = [] %}
+        {% for doc in docs %}
+          {% set docCell %}<a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a>{% endset %}
+          {% set rows = (rows.push([
+            { html: docCell, classes: "govuk-!-width-one-third" },
+            { text: doc.description, classes: "govuk-body-s" }
+          ]), rows) %}
+        {% endfor %}
+        {{ govukTable({
+          caption: caption,
+          captionClasses: "govuk-table__caption--m",
+          classes: "govuk-!-margin-bottom-9 govuk-body-s",
+          rows: rows
+        }) }}
+      {% endmacro %}
+
       {% for topic in topics %}
         {% if topic.slug == activeTopic %}
         {% for type in topic.types %}
-          {% set rows = [] %}
-          {% for doc in type.docs %}
-            {% set docCell %}<a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a>{% endset %}
-            {% set rows = (rows.push([
-              { html: docCell, classes: "govuk-!-width-one-third" },
-              { text: doc.description, classes: "govuk-body-s" }
-            ]), rows) %}
-          {% endfor %}
 
-          {{ govukTable({
-            caption: type.title,
-            captionClasses: "govuk-table__caption--m",
-            classes: "govuk-!-margin-bottom-9 govuk-body-s",
-            rows: rows
-          }) }}
+          {% if type.slug == 'problem-statements' %}
+            {# Present the high-level statement as the overarching problem, with
+               the rest grouped beneath it as focused area problems. #}
+            {% set overarching = null %}
+            {% set focused = [] %}
+            {% for doc in type.docs %}
+              {% if doc.filename == 'problem-statement-supporting-regulators' %}
+                {% set overarching = doc %}
+              {% else %}
+                {% set focused = (focused.push(doc), focused) %}
+              {% endif %}
+            {% endfor %}
+
+            {% if overarching %}
+              {{ docTable("High-level problem statement", [overarching]) }}
+              {{ docTable("Focused area problems", focused) }}
+            {% else %}
+              {{ docTable(type.title, type.docs) }}
+            {% endif %}
+
+          {% else %}
+            {{ docTable(type.title, type.docs) }}
+          {% endif %}
+
         {% endfor %}
         {% endif %}
       {% endfor %}

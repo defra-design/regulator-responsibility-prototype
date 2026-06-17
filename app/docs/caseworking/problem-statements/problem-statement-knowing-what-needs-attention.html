@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Problem statement: knowing what needs attention</title>
+  <meta name="description" content="Once a case is allocated, RPD does not say which submissions need attention or show how the work is going. So caseworkers check everything by hand, and team leads track the work in spreadsheets and slow, bespoke reports.">
+  <meta name="artifact-type" content="report">
+  <meta name="artifact-date" content="2026-06-17">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .callout { border-left: 5px solid #1d70b8; background: #f0f6fb; padding: 14px 18px; margin: 16px 0; border-radius: 0 4px 4px 0; font-family: "GDS Transport", arial, sans-serif; font-size: 1rem; line-height: 1.25; color: #0b0c0c; }
+    .callout--decision { border-left-color: #4c2c92; background: #f3effa; }
+    .callout--warn { border-left-color: #b35900; background: #fdf3e8; }
+    .callout--good { border-left-color: #00703c; background: #e9f4ee; }
+    .callout--bad { border-left-color: #d4351c; background: #fbeceb; }
+    .callout p:first-child { margin-top: 0; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout .label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+
+    blockquote.quote { margin: 12px 0; padding: 4px 0 4px 18px; border-left: 4px solid #b1b4b6; color: #383f43; font-style: italic; font-family: "GDS Transport", arial, sans-serif; font-size: 1.125rem; line-height: 1.3; }
+    blockquote.quote cite { display: block; font-style: normal; font-size: 14px; color: #505a5f; margin-top: 6px; }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <g>
+              <circle cx="20" cy="17.6" r="3.7"/>
+              <circle cx="10.2" cy="23.5" r="3.7"/>
+              <circle cx="3.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <circle cx="43.3" cy="17.6" r="3.7"/>
+              <circle cx="53.2" cy="23.5" r="3.7"/>
+              <circle cx="59.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
+            </g>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulators' Service
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text">Caseworking · problem statement</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <span class="govuk-caption-l">Regulators' service · caseworking</span>
+          <h1 class="govuk-heading-xl">Problem statement: knowing what needs attention</h1>
+
+          <p class="govuk-body">Once a case is allocated, two questions go unanswered. A caseworker cannot tell which of their cases to pick up next, or why it matters. A team lead cannot see how the work is going across the team. RPD records submissions as they arrive, but does not say which need attention, rank them, or show progress. So caseworkers check everything by hand, and team leads piece the picture together from spreadsheets and slow, bespoke reports.</p>
+
+          <p class="govuk-body">This sits under the caseworking area of the wider <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">regulators' problem statement</a>. It follows on from <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">allocating casework</a> — work has to reach a person before this starts — and draws on <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">comparing data across reporting periods</a>, because the signals that say a case needs attention come from comparing a submission against its history.</p>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">The core problem</h2>
+            <p class="govuk-body">Allocation gets work to a person. It does not tell them what to do first, or show their team lead how the work is going. RPD logs submissions but does not surface what needs actioning. There are two sides to this — the caseworker's view of their own work, and the team lead's view across the team.</p>
+
+            <h3 class="govuk-heading-m">1. A caseworker cannot tell which case needs attention</h3>
+            <p class="govuk-body">RPD lists submissions but does not rank or flag them. Nothing marks a case as urgent, unusual, or close to a deadline. So a caseworker works through them all, and gives the same time to a submission that is fine as to one that is not.</p>
+
+            <blockquote class="quote">
+              "A lot of time [is] spent identifying errors in data rather than on producers who are non-compliant. [They] use manual Excel trackers, manually identifying anomalies. RPD data is out of date, based on a downloaded snapshot from the service."
+              <cite>Regulator, Round 1 research (Nov 2025) — Compliance team profile</cite>
+            </blockquote>
+
+            <p class="govuk-body">The signals that would tell a routine case from a risky one — a figure that has jumped year on year, a total that does not reconcile with the registration — come from comparing the submission against its history, which also happens by hand — see <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">comparing data across reporting periods</a>.</p>
+
+            <h3 class="govuk-heading-m">2. A team lead cannot see how the work is going</h3>
+            <p class="govuk-body">A team lead needs to see what their team is working on, what is progressing, and what is stuck — across every open submission window. RPD does not show this. Team leads plan workload in spreadsheet dashboard tabs, and data teams build their own Power BI reports because RPD's do not meet their needs. The reports that exist are slow and shallow: it can take 10 minutes to run a comparison report, and many are "frozen in time" or show "only totals, not breakdowns".</p>
+
+            <blockquote class="quote">
+              "There are copies of data everywhere. If you ask a question on the data, chances are you will get a different response depending on who you ask."
+              <cite>Regulator, Round 1 research (Nov 2025) — summary findings</cite>
+            </blockquote>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">What a caseworker needs from their work queue</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>see only the cases allocated to them</li>
+              <li>see what each case needs, and why it matters</li>
+              <li>see what is approaching, or past, a deadline</li>
+              <li>spend their time on the cases that are flagged, not on every one</li>
+              <li>find it in one place, without rebuilding it from a spreadsheet</li>
+            </ul>
+            <p class="govuk-body">So the cases that need a person get one, and routine work takes less of their time.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">Where the flags come from</h2>
+            <p class="govuk-body">The signal that a case needs attention is a flag. The research on the checks a regulator runs sorts them into a few kinds of work — see <a class="govuk-link" href="/docs/caseworking/research/compliance-checks-on-submissions">compliance checks on producer submissions</a> and the <a class="govuk-link" href="/docs/caseworking/research/regulator-checklist-direct-registrants">regulator checklist for direct registrant submissions</a>.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Rule</strong> — the system passes or fails it automatically on submission: format, codes, thresholds, and whether the data matches the registration.</li>
+              <li><strong>Flag</strong> — the system raises a signal with the evidence attached, and a caseworker decides whether to query it: a year-on-year swing, a total that does not reconcile, an unusual material mix.</li>
+              <li><strong>Judgement</strong> — the system gathers the evidence, but a person makes the call.</li>
+              <li><strong>Admin</strong> — a manual step the service could absorb.</li>
+            </ul>
+            <p class="govuk-body">The flags are what a work queue can be built around. The checklist research puts it directly: "lead with the flags and failures as actionable tasks". Many of these flags only exist if the service can compare a submission against its history, so this depends on <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">comparing data across reporting periods</a>.</p>
+
+            <div class="callout callout--good">
+              <span class="label">The system surfaces the flag, the person still decides</span>
+              <p>The research is consistent: judgement stays with the caseworker. The system can raise a flag with the evidence behind it, but a flag points to a case — it does not close it. See the three tiers in <a class="govuk-link" href="/docs/caseworking/research/compliance-checks-on-submissions#automation">what to automate, what needs a caseworker</a>.</p>
+            </div>
+
+            <div class="callout callout--warn">
+              <span class="label">Assumption — what counts as a priority is not yet defined</span>
+              <p>Regulators confirmed they flag "deviances" and take a risk-based approach. They did not set the thresholds, or say how to rank one flag against another, or against a deadline. As with the ±20% comparison threshold, these figures are a design choice to confirm with regulators, not a research finding.</p>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">What a team lead needs to oversee the work</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>see how each submission window is progressing — what is in, in progress, queried, or accepted</li>
+              <li>see how work is shared across the team, and how much each person has on</li>
+              <li>see what is stuck, overdue, or still unallocated</li>
+              <li>know where to step in, or move work</li>
+            </ul>
+            <p class="govuk-body">A team lead reads two different views: where each submission is in the process, and who is holding the work. They should stay distinct — one is about the work, the other about the people.</p>
+
+            <div class="callout callout--warn">
+              <span class="label">Assumption — a red/amber/green read on team health</span>
+              <p>A red/amber/green read on team health is not evidenced — spotting a caseworker who is struggling, or seeing where resource needs to move. The red/amber/green scores regulators use today describe a producer's risk, not a team's performance. Whether team leads want this view, and what would drive it, needs research.</p>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">The work changes through the year</h2>
+            <p class="govuk-body">pEPR runs on an annual cycle, and the deadlines fall in different months. So what a team is working on, and what counts as urgent, shifts through the year:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Enrolment and registration</strong> — around the start of the cycle; registration carries a late fee after 1 October.</li>
+              <li><strong>Packaging data, first half (January to June)</strong> — due around October; <strong>second half (July to December)</strong> — due around the following April.</li>
+              <li><strong>Small producers</strong> — report once a year, by 1 April.</li>
+              <li><strong>Recycling obligations and certificates of compliance</strong> — met and certified by 31 January.</li>
+            </ul>
+            <p class="govuk-body">A team lead overseeing registration in the autumn is overseeing certificates of compliance in January. The work queue and the team view need to reflect whichever window is open.</p>
+
+            <div class="callout callout--warn">
+              <span class="label">Assumption — a season-aware dashboard</span>
+              <p>The deadlines and windows are set by the regulations. Whether the dashboard should re-focus itself around the window that is open — rather than the team choosing what to look at — is a design idea to test, not a settled requirement.</p>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">What stops them</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>RPD does not rank or flag submissions, so nothing points to the case that needs attention.</li>
+              <li>RPD does not show live progress across a team, so a team lead cannot see workload or how the work is going.</li>
+              <li>RPD cannot compare a submission against its history, so the flags that would drive a queue are produced by hand.</li>
+              <li>RPD's reporting is slow and shows totals, not breakdowns, so teams build their own in Power BI.</li>
+            </ul>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">The impact</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Caseworkers check every submission by hand, including the ones with no issues.</li>
+              <li>Time goes on finding errors in data, not on the producers who are non-compliant.</li>
+              <li>Team leads cannot see workload or progress without opening someone else's spreadsheet.</li>
+              <li>Reporting is slow and the copies diverge, so different people give different answers from the same data.</li>
+            </ul>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">The opportunity</h2>
+            <p class="govuk-body">Bring the work queue and the team view into the service, working from the same live data. Surface the flags so a caseworker spends time on the cases that need it, and give team leads a live view of how the work is going that moves with the annual cycle — in one place, instead of a spreadsheet and a bespoke report.</p>
+            <p class="govuk-body">It depends on work being allocated first (see <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">allocating casework</a>) and on the service holding history to compare against (see <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">comparing data across reporting periods</a>).</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-l">What we still need to learn</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>what makes one case a higher priority than another — the signals, the thresholds, and how to rank a flag against a deadline</li>
+              <li>whether caseworkers want a priority order set for them, or prefer to choose from their own list</li>
+              <li>whether team leads want a red/amber/green read on team health, and what would drive it</li>
+              <li>whether the dashboard should re-focus around the submission window that is open</li>
+              <li>the exact steps and data each process needs — enrolment, registration, packaging data and allocation are still to be mapped with regulators in workshops</li>
+            </ul>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section>
+            <h2 class="govuk-heading-m">Where the evidence comes from</h2>
+            <p class="govuk-body">The quotes are taken from research with regulators at the Environment Agency and the Northern Ireland Environment Agency:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Round 1 research</strong> — the Compliance team profile (time lost to finding errors in data) and summary findings (divergent copies, slow Power BI reporting), November/December 2025 (<a class="govuk-link" href="https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BAAF9D9BE-7F62-484C-BE44-1176DD58AC6F%7D&file=RPD-EPR-Regulators-Research%20Round%201_Nov25.pptx&action=edit&mobileredirect=true">deck</a>).</li>
+              <li><strong>Grey IT mapping</strong> — observation 2 (workflow and case management), February 2026 (<a class="govuk-link" href="https://defra.sharepoint.com/:p:/r/teams/Team1478/_layouts/15/Doc.aspx?sourcedoc=%7BE699BF65-C772-42E0-9B95-6B9FD68D8C8E%7D&file=RPD-EPR-Regulators-Grey%20IT%20mapping%20R1%20Feb26.pptx&action=edit&mobileredirect=true">deck</a>).</li>
+            </ul>
+            <p class="govuk-body">The grounded findings behind this statement are collated in the <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">grey IT feature gaps</a> — feature F1 (workflow and case management) and feature F2 (dashboard and management reporting) — and the <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">data comparison evidence base</a>. The flags and the tiers of checks come from <a class="govuk-link" href="/docs/caseworking/research/compliance-checks-on-submissions">compliance checks on producer submissions</a> and the <a class="govuk-link" href="/docs/caseworking/research/regulator-checklist-direct-registrants">regulator checklist for direct registrant submissions</a>, both drawn from the GOV.UK file specifications and the EA working checklists. The annual cycle and deadlines are set out in <a class="govuk-link" href="/docs/shared/guidance/PEPR_GUIDANCE">the pEPR guidance reference</a> and <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do">GOV.UK guidance</a>.</p>
+            <p class="govuk-body">The needs are evidenced. The priority thresholds, the red/amber/green read on team health, and the season-aware dashboard are design ideas, flagged as assumptions above for research. Related: the sibling <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">single view of a producer</a> problem statement. Quotations are taken from the source decks; minor spelling normalised for readability.</p>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41">
+            <path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"/>
+          </svg>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
