@@ -135,7 +135,13 @@ Phase 25 (Public Register and Audit) dropped — REG-01 deferred. Full details: 
   3. A nearing-deadline / highest-risk "do this next" list is shown, and each dashboard figure drills down into the matching filtered queue or list
   4. Each caseworker's open and flagged workload is shown to aid allocation, kept distinct from review status
   5. The headline numbers exist in two variants — numeric cards + per-process table, and a doughnut/chart split — both reachable for research comparison
-**Plans**: TBD
+**Plans**: 5 plans
+Plans:
+- [ ] 31-01-PLAN.md — Routes + data builders: SESSION_KEYS extension, MOCK_CASEWORKERS, getDashboardData(), getCasesData(), three GET routes
+- [ ] 31-02-PLAN.md — Shared includes: casework-shell.njk (header/nav), do-next-list.njk, workload-panel.njk
+- [ ] 31-03-PLAN.md — Variant A dashboard: dashboard.njk + dashboard-headline-cards.njk (stat cards + per-process table)
+- [ ] 31-04-PLAN.md — Variant B dashboard + SCSS: dashboard--charts.njk + dashboard-doughnut.njk + _casework.scss
+- [ ] 31-05-PLAN.md — Filtered case list: cases.njk (drill-down target; spine Phase 33 evolves from)
 **UI hint**: yes
 
 ### Phase 32: Allocation
@@ -223,7 +229,7 @@ Phases execute in numeric order: 29 → 30 → 31 → 32 → 33 → 34 → 35
 | 28. Case Allocation | v3.0 | 3/3 | Complete | 2026-04-01 |
 | 29. Scaffold and isolation | v4.0 | 1/1 | Complete    | 2026-06-15 |
 | 30. Risk-flagging pipeline at scheme scale | v4.0 | 3/3 | Complete    | 2026-06-15 |
-| 31. Team-lead dashboard | v4.0 | 0/TBD | Not started | - |
+| 31. Team-lead dashboard | v4.0 | 0/5 | Not started | - |
 | 32. Allocation | v4.0 | 0/TBD | Not started | - |
 | 33. Cross-process caseworker work queue | v4.0 | 0/TBD | Not started | - |
 | 34. Auto-approval and exception review | v4.0 | 0/TBD | Not started | - |
