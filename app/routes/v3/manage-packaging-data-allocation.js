@@ -19,6 +19,10 @@ var version = 'v3'
 
 var allSubmissions = require('../../data/submissions.json')
 
+// Data comparison POC engine — used only to decide whether a "Compare data"
+// button can be shown for this producer (deep-links out, never modifies state).
+var dataComparison = require('../../lib/data-comparison-engine')
+
 // Packaging data is only ever submitted by an organisation classified as a
 // small producer, large producer or compliance scheme. Records carrying a
 // registration-stage org type ("Companies House Company", "Sole Trader")
@@ -747,6 +751,9 @@ function registerManagePackagingDataAllocationRoutes (router) {
     if (acceptSuccess) delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
     if (rejectSuccess) delete req.session.data[SESSION_KEYS.REJECT_SUCCESS]
 
+    var canCompare = dataComparison.hasComparison(sub.orgId)
+    var compareUrl = '/' + version + '/data-comparison/compare?orgId=' + encodeURIComponent(sub.orgId || '') + '&type=packaging'
+
     res.render(VIEW + '/' + personaKey + '/submission-details', {
       submission: sub,
       isMine: isMine,
@@ -755,6 +762,8 @@ function registerManagePackagingDataAllocationRoutes (router) {
       assignSuccess: assignSuccess,
       acceptSuccess: acceptSuccess,
       rejectSuccess: rejectSuccess,
+      canCompare: canCompare,
+      compareUrl: compareUrl,
       journeyBase: BASE + '/' + personaKey,
       comments: getCommentsFor(req, refNumber),
       activity: buildActivityFor(req, refNumber, sub),

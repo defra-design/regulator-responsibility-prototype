@@ -1,0 +1,62 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Select what to compare - GOV.UK
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <span class="govuk-caption-l">{{ producer.orgName }} · {{ submission.periodLabel if type == "packaging" else ("Registration " + submission.year) }}</span>
+      <h1 class="govuk-heading-l">Select what to compare</h1>
+
+      <form method="get" action="{{ resultsUrl }}" novalidate>
+        <input type="hidden" name="orgId" value="{{ producer.orgId }}">
+        <input type="hidden" name="type" value="{{ type }}">
+        <input type="hidden" name="ref" value="{{ submission.ref }}">
+
+        {# Nested "how many years" reveal for the year-on-year option #}
+        {% set yearsReveal %}
+          {% set yearItems = [] %}
+          {% for i in range(1, yearsAvailable + 1) %}
+            {% set yearItems = (yearItems.push({
+              value: i | string,
+              text: ("Previous year" if i == 1 else ("Previous " + i + " years")),
+              checked: (i == 1)
+            }), yearItems) %}
+          {% endfor %}
+          {{ govukRadios({
+            name: "yearsBack",
+            classes: "govuk-radios--small",
+            fieldset: { legend: { text: "How many years to compare", classes: "govuk-fieldset__legend--s" } },
+            items: yearItems
+          }) }}
+        {% endset %}
+
+        {% set modeItems = [] %}
+        {% for o in options %}
+          {% set item = { value: o.value, text: o.label, hint: { text: o.hint }, checked: loop.first } %}
+          {% if o.value == "year-on-year" and yearsAvailable > 1 %}
+            {% set item = { value: o.value, text: o.label, hint: { text: o.hint }, checked: loop.first, conditional: { html: yearsReveal } } %}
+          {% endif %}
+          {% set modeItems = (modeItems.push(item), modeItems) %}
+        {% endfor %}
+
+        {{ govukRadios({
+          name: "mode",
+          fieldset: {
+            legend: {
+              text: "What do you want to compare this submission against?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: modeItems
+        }) }}
+
+        {{ govukButton({ text: "Compare data" }) }}
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

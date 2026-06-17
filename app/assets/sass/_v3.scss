@@ -1459,3 +1459,58 @@ body:has(.v3-sticky-actions) {
   }
 }
 
+
+// ============================================
+// Data comparison POC (caseworking milestone)
+// Summary panel + GitHub-PR-style side-by-side diff.
+// Scoped under .v3; self-contained block.
+// ============================================
+.v3 {
+
+  // ---- "What the system found" summary panel ----
+  .v3-summary {
+    padding: govuk-spacing(3) govuk-spacing(4);
+    margin-bottom: govuk-spacing(6);
+    border-left: 5px solid $govuk-border-colour;
+    background: govuk-colour("light-grey");
+  }
+  .v3-summary--bad  { border-left-color: govuk-colour("red");   background: #fbeceb; }
+  .v3-summary--warn { border-left-color: #b35900;               background: #fdf3e8; }
+  .v3-summary--good { border-left-color: govuk-colour("green"); background: #e9f4ee; }
+
+  .v3-summary__list { margin-bottom: 0; }
+  .v3-summary__item {
+    display: flex;
+    gap: govuk-spacing(2);
+    align-items: baseline;
+    padding: govuk-spacing(2) 0;
+    border-top: 1px solid rgba(11, 12, 12, 0.1);
+  }
+  .v3-summary__item:first-child { border-top: 0; padding-top: 0; }
+  .v3-summary__tag  { flex: 0 0 auto; min-width: 90px; text-align: center; }
+  .v3-summary__text { flex: 1 1 auto; }
+
+  // ---- Side-by-side diff table ----
+  .v3-diff__gutter {
+    width: 30px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+  .v3-diff__row--added   { background: #eef7f1; }
+  .v3-diff__row--added   .v3-diff__gutter { color: govuk-colour("green"); }
+  .v3-diff__row--removed { background: #fdf0ef; }
+  .v3-diff__row--removed .v3-diff__gutter { color: govuk-colour("red"); }
+  .v3-diff__row--changed.v3-diff__row--flagged { background: #fef6e9; }
+  .v3-diff__row--changed .v3-diff__gutter { color: #b35900; }
+
+  .v3-diff__key {
+    display: inline-block;
+    margin-right: govuk-spacing(3);
+    font-weight: bold;
+  }
+  .v3-diff__key--added   { color: govuk-colour("green"); }
+  .v3-diff__key--removed { color: govuk-colour("red"); }
+  .v3-diff__key--changed { color: #b35900; }
+}

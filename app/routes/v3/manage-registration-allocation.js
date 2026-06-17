@@ -24,6 +24,10 @@ var version = 'v3'
 // are the right shape here.
 var allSubmissions = require('../../data/submissions.json')
 
+// Data comparison POC engine — used only to decide whether a "Compare data"
+// button can be shown for this producer (deep-links out, never modifies state).
+var dataComparison = require('../../lib/data-comparison-engine')
+
 var SESSION_KEYS = {
   ALLOCATIONS: 'mr3-allocations',
   PROPOSED: 'mr3-proposed-allocations',
@@ -817,6 +821,9 @@ function registerManageRegistrationAllocationRoutes (router) {
     if (grantSuccess) delete req.session.data[SESSION_KEYS.GRANT_SUCCESS]
     if (refuseSuccess) delete req.session.data[SESSION_KEYS.REFUSE_SUCCESS]
 
+    var canCompare = dataComparison.hasComparison(sub.orgId)
+    var compareUrl = '/' + version + '/data-comparison/compare?orgId=' + encodeURIComponent(sub.orgId || '') + '&type=registration'
+
     res.render(VIEW + '/' + personaKey + '/registration-details', {
       submission: sub,
       isMine: isMine,
@@ -825,6 +832,8 @@ function registerManageRegistrationAllocationRoutes (router) {
       assignSuccess: assignSuccess,
       grantSuccess: grantSuccess,
       refuseSuccess: refuseSuccess,
+      canCompare: canCompare,
+      compareUrl: compareUrl,
       journeyBase: BASE + '/' + personaKey,
       comments: getCommentsFor(req, refNumber),
       activity: buildActivityFor(req, refNumber, sub),

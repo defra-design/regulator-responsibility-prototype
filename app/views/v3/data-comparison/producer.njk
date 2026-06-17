@@ -1,0 +1,132 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ p.orgName }} - GOV.UK
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">Producer</span>
+      <h1 class="govuk-heading-l">{{ p.orgName }}</h1>
+
+      {{ govukSummaryList({
+        rows: [
+          { key: { text: "Organisation type" }, value: { text: p.typeLabel } },
+          { key: { text: "Organisation ID" }, value: { text: p.orgId } },
+          { key: { text: "Company number" }, value: { text: p.companyNumber or "Not listed" } },
+          { key: { text: "Registered address" }, value: { text: p.registeredAddress or "Not provided" } },
+          { key: { text: "Home nation" }, value: { text: p.homeNation } }
+        ]
+      }) }}
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {% set hasPending = false %}
+      {% for s in p.submissions %}{% if s.pending %}{% set hasPending = true %}{% endif %}{% endfor %}
+
+      {% set rows = [] %}
+      {% for s in p.submissions %}
+        {% set statusClass = "govuk-tag--blue" if s.pending else "govuk-tag--green" %}
+        {% set actionCell %}
+          <a class="govuk-link govuk-!-font-weight-bold" href="{{ base }}/compare?orgId={{ p.orgId }}&type={{ s.type }}&ref={{ s.ref }}">Compare data<span class="govuk-visually-hidden"> for {{ s.label }}</span></a>
+        {% endset %}
+        {% set rows = (rows.push([
+          { text: s.process },
+          { text: s.label },
+          { text: s.figure, format: "numeric" },
+          { html: '<span class="govuk-tag ' + statusClass + '">' + s.status + '</span>' },
+          { html: actionCell }
+        ]), rows) %}
+      {% endfor %}
+
+      {# ---- Submissions tab ---- #}
+      {% set submissionsPanel %}
+        {% if hasPending %}
+          <p class="govuk-body">This producer has a pending submission. Compare it with previous periods to check what has changed.</p>
+        {% endif %}
+
+        {{ govukTable({
+          caption: "Submissions for " + p.currentYear,
+          captionClasses: "govuk-visually-hidden",
+          classes: "v3-compact-table govuk-!-width-three-quarters",
+          head: [
+            { text: "Process" },
+            { text: "Submission" },
+            { text: "Reported figure", format: "numeric" },
+            { text: "Status" },
+            { text: "Action" }
+          ],
+          rows: rows
+        }) }}
+      {% endset %}
+
+      {# ---- Compare historical data tab (reuses the /compare selection) ---- #}
+      {% set comparePanel %}
+        <h2 class="govuk-heading-m">Select what to compare</h2>
+        <p class="govuk-hint">{{ compare.submissionLabel }}</p>
+
+        <form method="get" action="{{ resultsUrl }}" novalidate>
+          <input type="hidden" name="orgId" value="{{ compare.orgId }}">
+          <input type="hidden" name="type" value="{{ compare.type }}">
+          <input type="hidden" name="ref" value="{{ compare.ref }}">
+
+          {% set yearsReveal %}
+            {% set yearItems = [] %}
+            {% for i in range(1, compare.yearsAvailable + 1) %}
+              {% set yearItems = (yearItems.push({
+                value: i | string,
+                text: ("Previous year" if i == 1 else ("Previous " + i + " years")),
+                checked: (i == 1)
+              }), yearItems) %}
+            {% endfor %}
+            {{ govukRadios({
+              name: "yearsBack",
+              classes: "govuk-radios--small",
+              fieldset: { legend: { text: "How many years to compare", classes: "govuk-fieldset__legend--s" } },
+              items: yearItems
+            }) }}
+          {% endset %}
+
+          {% set modeItems = [] %}
+          {% for o in compare.options %}
+            {% set item = { value: o.value, text: o.label, hint: { text: o.hint }, checked: loop.first } %}
+            {% if o.value == "year-on-year" and compare.yearsAvailable > 1 %}
+              {% set item = { value: o.value, text: o.label, hint: { text: o.hint }, checked: loop.first, conditional: { html: yearsReveal } } %}
+            {% endif %}
+            {% set modeItems = (modeItems.push(item), modeItems) %}
+          {% endfor %}
+
+          {{ govukRadios({
+            name: "mode",
+            fieldset: {
+              legend: {
+                text: "What do you want to compare this submission against?",
+                classes: "govuk-fieldset__legend--m"
+              }
+            },
+            items: modeItems
+          }) }}
+
+          {{ govukButton({ text: "Compare data" }) }}
+        </form>
+      {% endset %}
+
+      {% if compare %}
+        {{ govukTabs({
+          items: [
+            { id: "submissions", label: "Submissions for " + p.currentYear, panel: { html: submissionsPanel } },
+            { id: "compare-historical-data", label: "Compare historical data", panel: { html: comparePanel } }
+          ]
+        }) }}
+      {% else %}
+        <h2 class="govuk-heading-m">Submissions for {{ p.currentYear }}</h2>
+        {{ submissionsPanel | safe }}
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

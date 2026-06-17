@@ -1,0 +1,73 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Find a producer to compare - GOV.UK
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">Caseworking</span>
+      <h1 class="govuk-heading-l">Find a producer to compare</h1>
+      <p class="govuk-body">
+        Search for a producer to see their submissions, then compare them with previous periods to spot changes that need checking.
+      </p>
+
+      <div class="moj-search v3-search-flush govuk-!-margin-bottom-6">
+        <form method="get" action="{{ findUrl }}">
+          {{ govukInput({
+            label: { text: "Search by organisation name, ID or company number", classes: "moj-search__label govuk-label--s" },
+            id: "q",
+            name: "q",
+            type: "search",
+            value: query,
+            classes: "moj-search__input",
+            attributes: { spellcheck: "false", autocomplete: "off" }
+          }) }}
+          {{ govukButton({ text: "Search", classes: "moj-search__button" }) }}
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% if producers.length == 0 %}
+        <p class="govuk-body">No producers match “{{ query }}”. Check the name or ID and try again.</p>
+      {% else %}
+        <p class="govuk-body-s govuk-!-margin-bottom-2">
+          {% if query %}{{ producers.length }} producer{{ "s" if producers.length != 1 }} found{% else %}Showing pending producers first. Search for any other producer.{% endif %}
+        </p>
+
+        {% set rows = [] %}
+        {% for p in producers %}
+          {% if loop.index <= 25 %}
+            {% set statusClass = "govuk-tag--blue" if p.pending else "govuk-tag--green" %}
+            {% set statusText = "Pending" if p.pending else "Accepted" %}
+            {% set nameCell %}
+              <a class="govuk-link govuk-!-font-weight-bold" href="{{ base }}/producer?orgId={{ p.orgId }}">{{ p.orgName }}</a>
+              <br><span class="govuk-hint govuk-!-margin-bottom-0">{{ p.orgId }}</span>
+            {% endset %}
+            {% set rows = (rows.push([
+              { html: nameCell },
+              { text: p.typeLabel },
+              { html: '<span class="govuk-tag ' + statusClass + '">' + statusText + '</span>' }
+            ]), rows) %}
+          {% endif %}
+        {% endfor %}
+
+        {{ govukTable({
+          caption: "Producers",
+          captionClasses: "govuk-visually-hidden",
+          classes: "v3-compact-table",
+          head: [
+            { text: "Organisation" },
+            { text: "Type" },
+            { text: "Latest packaging submission" }
+          ],
+          rows: rows
+        }) }}
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
