@@ -12,6 +12,7 @@
 ## Phases
 
 **Phase Numbering:**
+
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
@@ -99,97 +100,129 @@ Phase 25 (Public Register and Audit) dropped — REG-01 deferred. Full details: 
 ## Phase Details
 
 ### Phase 29: Scaffold and isolation
+
 **Goal**: Lock the casework module's namespace, folder structure, route registration, session-key constants, and persona plumbing before any feature work, so isolation and session-key discipline are designed in, not retro-fitted.
 **Depends on**: Nothing (first phase of milestone; builds on shipped v3 infrastructure)
 **Requirements**: E2E-03
 **Success Criteria** (what must be TRUE):
+
   1. Navigating to `/v3/casework/` renders a casework area served from its own `views/v3/casework/` folder, registered via one line in `routes/v3/index.js`
   2. Switching the `?view=` persona (team-lead / caseworker) renders the matching empty stub
   3. All `cw-*` session-key constants are declared up front and no existing session key (`coc-`, `mvp-coc-`, `m3-`, `mr3-`, `v2-allocations`) is read or written by the new area
   4. CoC main, CoC allocation, and the per-process allocation tools all still load and work unchanged after the new routes are registered
+
 **Plans**: 1 plan
+
   - [x] 29-01-PLAN.md — Casework scaffold: isolated route module + bare persona stubs + cw- session constants + registration + index link
 
 ### Phase 30: Risk-flagging pipeline at scheme scale
+
 **Goal**: Define the unified cross-process case record and run the copied signal engine across all four processes so every downstream surface reads one consistent source of truth, with each flag carrying a plain-language reason.
 **Depends on**: Phase 29
 **Requirements**: FLAG-01, FLAG-02, FLAG-03, FLAG-04
 **Success Criteria** (what must be TRUE):
+
   1. Every submission across the four processes (packaging data, registration, approved/delegated person, certificate of compliance) is analysed and compared to prior years, producing either no signals or one or more flags (mocked analysis)
   2. Each flag states in plain language what was noticed and why, with a link to verify it — no opaque risk score
   3. The model produces a computable split of auto-approvable (no signals) versus flagged cases, keyed by `<process>-<orgId>-<period>`, with one producer's related signals collapsed to a single case item
   4. Flagged cases are routed to the team lead, and the ±20% variance threshold is presented as a provisional design choice to be signed off, not settled policy
+
 **Plans**: 3 plans
+
 - [x] 30-01-PLAN.md — Create casework-poc.json (~40 producers, ~75/25 clean/flagged, per-process figures + chMatch flag)
 - [x] 30-02-PLAN.md — Copy signal engine into casework-engine lib; case model, auto-vs-flagged split, team-lead routing, provisional thresholds
 - [x] 30-03-PLAN.md — Dev-only ?debug=cases JSON dump + cw- SESSION_KEYS
 
-
 ### Phase 31: Team-lead dashboard
+
 **Goal**: Give the team lead a scheme-wide view of what needs actioning across all four processes — the cleared majority always visible alongside the flagged minority — with drill-downs into filtered lists and per-caseworker workload to aid allocation, built in two visual variants for research comparison.
 **Depends on**: Phase 30
 **Requirements**: DASH-01, DASH-02, DASH-03, DASH-04, DASH-05, DASH-06
 **Success Criteria** (what must be TRUE):
+
   1. Team lead sees scheme-wide stats on what needs actioning broken down by all four processes
   2. The auto-approved vs flagged split is shown with the total denominator, so the cleared majority stays visible alongside the flagged minority
   3. A nearing-deadline / highest-risk "do this next" list is shown, and each dashboard figure drills down into the matching filtered queue or list
   4. Each caseworker's open and flagged workload is shown to aid allocation, kept distinct from review status
   5. The headline numbers exist in two variants — numeric cards + per-process table, and a doughnut/chart split — both reachable for research comparison
+
 **Plans**: 5 plans
 Plans:
+**Wave 1**
+
 - [ ] 31-01-PLAN.md — Routes + data builders: SESSION_KEYS extension, MOCK_CASEWORKERS, getDashboardData(), getCasesData(), three GET routes
 - [ ] 31-02-PLAN.md — Shared includes: casework-shell.njk (header/nav), do-next-list.njk, workload-panel.njk
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
 - [ ] 31-03-PLAN.md — Variant A dashboard: dashboard.njk + dashboard-headline-cards.njk (stat cards + per-process table)
 - [ ] 31-04-PLAN.md — Variant B dashboard + SCSS: dashboard--charts.njk + dashboard-doughnut.njk + _casework.scss
 - [ ] 31-05-PLAN.md — Filtered case list: cases.njk (drill-down target; spine Phase 33 evolves from)
+
+**Cross-cutting constraints:**
+
+- All new copy uses bracketed placeholder tokens
+
 **UI hint**: yes
 
 ### Phase 32: Allocation
+
 **Goal**: Let the team lead route flagged work to caseworkers — singly or as a batch — from the dashboard, keying assignment by case and keeping allocation state visibly separate from review status.
 **Depends on**: Phase 31
 **Requirements**: ALLOC-01, ALLOC-02, ALLOC-03, ALLOC-04
 **Success Criteria** (what must be TRUE):
+
   1. Team lead can assign a flagged case to a caseworker and see a confirmation
   2. Team lead can reassign a case to a different caseworker or unassign it back to the pool
   3. Allocation state (assignee) is shown in its own column, never merged into the review-status indicator
   4. Team lead can select a batch of flagged cases and assign them all at once
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 33: Cross-process caseworker work queue
+
 **Goal**: Give each caseworker one priority-ordered queue spanning all four processes, where every item's process and task type is clear at a glance, assigned work is distinguishable from the pool, and opening a case lands on the full org single view plus a deep link to the relevant review journey.
 **Depends on**: Phase 32
 **Requirements**: QUEUE-01, QUEUE-02, QUEUE-03, QUEUE-04, QUEUE-05, QUEUE-06
 **Success Criteria** (what must be TRUE):
+
   1. Caseworker sees a single priority-ordered work queue spanning all four processes, with separate assignee and review-status columns
   2. Each queue item shows its process and task type at a glance
   3. Caseworker can distinguish their assigned work from the unallocated pool
   4. Caseworker can open a case into the org single view plus a deep link to the relevant per-process review journey (reuse, not rebuild)
   5. Caseworker can filter and sort the queue, and the queue shows clear empty and just-actioned states
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 34: Auto-approval and exception review
+
 **Goal**: Make the auto-approval model defensible — clean submissions kept out of the queue, every auto-approval basis browsable in a log, a sample surfaced for spot-checking, a reversal path back into the queue, and every orchestration event recorded in an audit trail.
 **Depends on**: Phase 33
 **Requirements**: AUTO-01, AUTO-02, AUTO-03, AUTO-04, AUTO-05
 **Success Criteria** (what must be TRUE):
+
   1. Submissions with no risk signals are auto-approved and kept out of the caseworker queue
   2. Team lead can open an auto-approved log showing each auto-approved item and the basis for it
   3. The system surfaces a sample of auto-approved items for the team lead to spot-check
   4. Team lead can pull an auto-approved item back into the queue for review (reversal path)
   5. Flag, auto-approve, assign, claim, and action events are all recorded in an orchestration audit trail
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 35: End-to-end wiring and isolation verification
+
 **Goal**: Confirm the whole model walks as one journey — risk to flag to team lead to allocate to queue to open case to action to return — with completed work leaving the queue, drill-downs landing correctly, and the existing deliverables verified untouched.
 **Depends on**: Phase 34
 **Requirements**: E2E-01, E2E-02
 **Success Criteria** (what must be TRUE):
+
   1. The full journey is demoable end to end: producer submits → system flags risk → team lead → allocate → caseworker queue → open case (org single view + deep link) → action → return
   2. Completed work leaves the queue when the caseworker returns from a deep-linked action, and dashboard drill-downs land on correctly filtered queue views
   3. CoC main, CoC allocation, and the per-process allocation tools are verified still working — no shared route, session key, or include was modified
+
 **Plans**: TBD
 **UI hint**: yes
 
