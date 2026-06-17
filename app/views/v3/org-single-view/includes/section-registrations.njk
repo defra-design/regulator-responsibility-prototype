@@ -28,7 +28,15 @@
   <h3 class="govuk-heading-s govuk-!-margin-top-6">Previous submissions</h3>
 {% endif %}
 
-{% if registrationHistory | length > 0 %}
+{% if canCompare and registrationHistory | length > 0 %}
+
+  {% set compareType = "registration" %}
+  {% set compareRows = registrationHistory %}
+  {% set compareReconcileText = "Compare with packaging data" %}
+  {% set compareCaption = "Registration submission history" %}
+  {% include version ~ "/org-single-view/includes/compare-submissions-table.njk" %}
+
+{% elif registrationHistory | length > 0 %}
 
   {% set regStatusClasses = {
     'Accepted': 'govuk-tag--green',

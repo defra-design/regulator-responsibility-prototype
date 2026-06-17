@@ -222,6 +222,41 @@ window.GOVUKPrototypeKit.documentReady(() => {
   });
 
   // --------------------------------------------
+  // Compare submissions (organisation single view)
+  // The "Compare submissions" button needs at least two ticked rows, or a
+  // single resubmitted row (which compares against the version it replaced).
+  // Disable it until the selection is valid; the cross-process reconcile button
+  // stays enabled. The server route is tolerant, so this is purely a usability
+  // enhancement and degrades gracefully without JS.
+  // --------------------------------------------
+  document.querySelectorAll('form[data-compare-form]').forEach(function (form) {
+    var submit = form.querySelector('[data-compare-submit]');
+    if (!submit) return;
+
+    function rowBoxes () {
+      return Array.from(form.querySelectorAll('tbody input[name="refs"]'));
+    }
+
+    function sync () {
+      var checked = rowBoxes().filter(function (cb) { return cb.checked; });
+      var ok = checked.length >= 2 ||
+        (checked.length === 1 && checked[0].getAttribute('data-resubmission') === 'true');
+      submit.disabled = !ok;
+      submit.setAttribute('aria-disabled', ok ? 'false' : 'true');
+    }
+
+    // Delegated: fires for both row checkboxes and the header "select all".
+    form.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('govuk-checkboxes__input')) {
+        sync();
+      }
+    });
+
+    sync();
+  });
+
+  // --------------------------------------------
   // Paginated Sortable Table
   // Adds visual pagination on top of MoJ's sortable-table component.
   //

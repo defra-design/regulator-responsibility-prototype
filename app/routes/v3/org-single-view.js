@@ -20,6 +20,7 @@ const { getVersion } = require('../../utils/route-utils');
 const certificatesData = require('../../data/certificates.json');
 const previousSubmissions = require('../../data/previous-submissions.json');
 const notesData = require('../../data/notes.json');
+const comparisonEngine = require('../../lib/data-comparison-engine');
 
 /**
  * Load raw (non-flattened) submissions data so we match on top-level orgs
@@ -287,6 +288,17 @@ function registerOrgSingleViewRoutes (router) {
         .sort(function (a, b) { return dateToTime(b.dateSubmitted) - dateToTime(a.dateSubmitted); });
     }
 
+    // Comparison entry point: when the comparison engine holds history for this
+    // org, source the "Previous submissions" tables from it so each row carries
+    // a comparable reference and a resubmission flag. This drives the
+    // multi-select "Compare submissions" journey on the packaging and
+    // registration sections. Orgs the engine doesn't know are unaffected.
+    const canCompare = comparisonEngine.hasComparison(orgId);
+    if (canCompare) {
+      packagingDataHistory = comparisonEngine.getSingleViewHistory(orgId, 'packaging');
+      registrationHistory = comparisonEngine.getSingleViewHistory(orgId, 'registration');
+    }
+
     // Open submissions — live submissions for this org that haven't been
     // actioned yet. Uses the v3 session keys (distinct from v2's keys).
     const actionedRefs = req.session.data['v3-actioned-refs'] || [];
@@ -329,7 +341,9 @@ function registerOrgSingleViewRoutes (router) {
       openSubmissions: openSubmissions,
       persons: persons,
       orgNotes: orgNotes,
-      counts: counts
+      counts: counts,
+      canCompare: canCompare,
+      compareActionUrl: '/' + version + '/data-comparison/from-single-view'
     });
   });
 

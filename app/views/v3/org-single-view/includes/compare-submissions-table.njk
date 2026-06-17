@@ -1,0 +1,87 @@
+{#
+  Multi-select "Compare submissions" table for the organisation single view.
+
+  Rendered in place of the plain "Previous submissions" table when the
+  comparison engine holds history for this org (canCompare). Each row is
+  selectable; the action buttons post the ticked references to the comparison
+  milestone, which decides what to compare and shows the side-by-side result.
+
+  Expects (set by the including section before the include):
+    compareType            'packaging' | 'registration'
+    compareRows            engine history rows (getSingleViewHistory)
+    compareReconcileText   label for the cross-process reconcile button
+    compareCaption         visually-hidden table caption
+  Also uses: version, org, activeSection, compareActionUrl.
+#}
+
+{% set returnUrl = "/" + version + "/org-single-view?orgId=" + org.orgId + "&section=" + activeSection %}
+
+<form method="get" action="{{ compareActionUrl }}" data-compare-form novalidate>
+  <input type="hidden" name="orgId" value="{{ org.orgId }}">
+  <input type="hidden" name="type" value="{{ compareType }}">
+  <input type="hidden" name="return" value="{{ returnUrl }}">
+
+  <div class="govuk-button-group govuk-!-margin-bottom-2">
+    {{ govukButton({
+      text: "Compare submissions",
+      name: "action",
+      value: "compare",
+      attributes: { "data-compare-submit": "true" }
+    }) }}
+    {{ govukButton({
+      text: compareReconcileText,
+      name: "action",
+      value: "reconcile",
+      classes: "govuk-button--secondary"
+    }) }}
+  </div>
+
+  <p class="govuk-hint govuk-!-margin-bottom-3">
+    Select two or more submissions to compare them. Select one resubmission to see what changed.
+  </p>
+
+  <table class="govuk-table v3-compact-table">
+    <caption class="govuk-table__caption govuk-visually-hidden">{{ compareCaption }}</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th class="govuk-table__header" scope="col" style="width: 40px;">
+          <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+            <input type="checkbox" class="govuk-checkboxes__input v3-table-select-all" id="select-all-{{ compareType }}">
+            <label class="govuk-label govuk-checkboxes__label" for="select-all-{{ compareType }}">
+              <span class="govuk-visually-hidden">Select all submissions</span>
+            </label>
+          </div>
+        </th>
+        <th class="govuk-table__header" scope="col">Submission</th>
+        <th class="govuk-table__header" scope="col">Reference</th>
+        <th class="govuk-table__header" scope="col">Submitted</th>
+        <th class="govuk-table__header govuk-table__header--numeric" scope="col">Reported figure</th>
+        <th class="govuk-table__header" scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      {% for s in compareRows %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">
+            <div class="govuk-checkboxes__item govuk-checkboxes--small">
+              <input class="govuk-checkboxes__input" type="checkbox" name="refs" id="select-{{ s.ref }}" value="{{ s.ref }}"{% if s.hasResubmission %} data-resubmission="true"{% endif %}>
+              <label class="govuk-label govuk-checkboxes__label" for="select-{{ s.ref }}">
+                <span class="govuk-visually-hidden">Select {{ s.label }}</span>
+              </label>
+            </div>
+          </td>
+          <td class="govuk-table__cell">{{ s.label }}</td>
+          <td class="govuk-table__cell">
+            {{ s.ref }}
+            {% if s.hasResubmission %}
+              <br>{{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-16" }) }}
+            {% endif %}
+          </td>
+          <td class="govuk-table__cell">{{ s.submitted }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ s.figure }}</td>
+          <td class="govuk-table__cell">{{ govukTag({ text: s.status, classes: "govuk-tag--" + s.statusColour }) }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</form>

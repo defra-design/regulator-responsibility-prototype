@@ -50,7 +50,7 @@
               {% if activeTab == 'caseworking' %}aria-current="page"{% endif %}
               href="/?tab=caseworking">Caseworking</a>
           </li>
-                    <li class="moj-sub-navigation__item">
+          <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
               {% if activeTab == 'closed-loop' %}aria-current="page"{% endif %}
               href="/?tab=closed-loop">Closed loop recycling</a>
@@ -309,6 +309,35 @@
          ========================================================= #}
       {% if activeTab == 'caseworking' %}
 
+        {# ── Compare data across reporting periods ───── #}
+        <div class="index__card--milestone govuk-!-margin-top-4">
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+            Compare data across reporting periods
+          </h3>
+          <p class="govuk-body govuk-!-margin-bottom-4">Compare a producer's submission against previous periods. The system finds what has changed and flags anything that needs attention. Two ways in:</p>
+
+          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+            <li>
+              <a href="/v3/data-comparison" class="govuk-link">From the regulator index</a><br>
+              <span class="govuk-body-s">Open the regulator index and choose Compare historical data</span>
+            </li>
+
+            <li>
+              <a href="/v3/org-single-view?orgId=123456&section=overview" class="govuk-link">From the producer view</a><br>
+              <span class="govuk-body-s">Comapre data directly in the producer view</span>
+            </li>
+
+            <li>
+              <a href="/v3/manage-packaging-data/allocation/caseworker/submissions" class="govuk-link">From a packaging submission</a><br>
+              <span class="govuk-body-s">Compare a packaging submission from the caseworker queue</span>
+            </li>
+            <li>
+              <a href="/v3/manage-registration/allocation/caseworker/registrations" class="govuk-link">From a registration submission</a><br>
+              <span class="govuk-body-s">Compare a registration from the caseworker queue</span>
+            </li>
+          </ul>
+        </div>
+
         {# ── Casework ────────────────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
@@ -317,8 +346,12 @@
           <p class="govuk-body govuk-!-margin-bottom-4">Exploring how we pull together design concepts into 1 place</p>
 
           <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-            <li><a href="/v3/casework?view=team-lead" class="govuk-link">Team lead</a></li>
-            <li><a href="/v3/casework?view=caseworker" class="govuk-link">Caseworker</a></li>
+            <li>
+              <a href="/v3/casework?view=team-lead" class="govuk-link">Team lead</a>
+            </li>
+            <li>
+              <a href="/v3/casework?view=caseworker" class="govuk-link">Caseworker</a>
+            </li>
           </ul>
         </div>
 
@@ -341,27 +374,27 @@
           </ul>
         </div>
 
-                  {# ── Branding / design system exploration ────── #}
-          <div class="index__card--milestone govuk-!-margin-top-4">
-            <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+        {# ── Branding / design system exploration ────── #}
+        <div class="index__card--milestone govuk-!-margin-top-4">
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
               Branding and design system exploration
             </h3>
-            <p class="govuk-body govuk-!-margin-bottom-4">[Description — exploring the new GOV.UK brand and a rebranded header on the regulator index. Experimental, not yet validated.]</p>
+          <p class="govuk-body govuk-!-margin-bottom-4">[Description — exploring the new GOV.UK brand and a rebranded header on the regulator index. Experimental, not yet validated.]</p>
 
-            {{ govukButton({
+          {{ govukButton({
               text: "View GDS version",
               href: "/v3/certificates-of-compliance/branding/regulator-index-gds",
               classes: "govuk-!-margin-bottom-0 govuk-!-margin-right-2",
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
             }) }}
 
-            {{ govukButton({
+          {{ govukButton({
               text: "View Defra version",
               href: "/v3/certificates-of-compliance/branding/regulator-index-defra",
               classes: "govuk-!-margin-bottom-0",
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
             }) }}
-          </div>
+        </div>
 
         {# ── Dashboards ─────────────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
@@ -442,8 +475,7 @@
         <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
         <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Archive</h2>
 
-
-                {# ── View historical compliance years ─────────── #}
+        {# ── View historical compliance years ─────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
             View historical compliance years
@@ -639,10 +671,15 @@
       if (shareBtn) {
         shareBtn.addEventListener('click', function () {
           var text = 'Link: ' + shareBtn.getAttribute('data-link') + '\nPassword: ' + shareBtn.getAttribute('data-password');
-          navigator.clipboard.writeText(text).then(function () {
-            shareLabel.textContent = 'Copied';
-            setTimeout(function () { shareLabel.textContent = 'Share prototype'; }, 2000);
-          });
+          navigator
+            .clipboard
+            .writeText(text)
+            .then(function () {
+              shareLabel.textContent = 'Copied';
+              setTimeout(function () {
+                shareLabel.textContent = 'Share prototype';
+              }, 2000);
+            });
         });
       }
     });
