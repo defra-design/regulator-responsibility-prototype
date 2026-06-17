@@ -15,38 +15,6 @@
   }) }}
 {% endblock %}
 
-{# Compact change tags, rendered inline after a card heading. #}
-{% macro changeTags(d) %}
-  {% if d and d.total > 0 %}
-    {% if d.newPages == 0 and d.changedPages == 0 %}<strong class="govuk-tag govuk-tag--grey govuk-!-margin-left-2">In sync</strong>{% else %}{% if d.newPages > 0 %}<strong class="govuk-tag govuk-tag--green govuk-!-margin-left-2">{{ d.newPages }} new</strong>{% endif %}{% if d.changedPages > 0 %}<strong class="govuk-tag govuk-tag--blue govuk-!-margin-left-1">{{ d.changedPages }} changed</strong>{% endif %}{% endif %}
-  {% endif %}
-{% endmacro %}
-
-{# Progressive-disclosure list of the pages a feature folder adds/changes vs main. #}
-{% macro changeFiles(d) %}
-  {% if d and (d.newPages > 0 or d.changedPages > 0) %}
-    {% set filesHtml %}
-      {% if d.newPages > 0 %}
-        <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">New ({{ d.newPages }})</p>
-        <ul class="govuk-list govuk-list--bullet govuk-body-s {% if d.changedPages > 0 %}govuk-!-margin-bottom-4{% else %}govuk-!-margin-bottom-0{% endif %}">
-          {% for f in d.newPageFiles %}<li>{{ f }}</li>{% endfor %}
-        </ul>
-      {% endif %}
-      {% if d.changedPages > 0 %}
-        <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Changed ({{ d.changedPages }})</p>
-        <ul class="govuk-list govuk-list--bullet govuk-body-s govuk-!-margin-bottom-0">
-          {% for f in d.changedPageFiles %}<li>{{ f }}</li>{% endfor %}
-        </ul>
-      {% endif %}
-    {% endset %}
-    {{ govukDetails({
-      summaryText: "Files added or changed (" + (d.newPages + d.changedPages) + ")",
-      html: filesHtml,
-      classes: "govuk-!-margin-bottom-2"
-    }) }}
-  {% endif %}
-{% endmacro %}
-
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
@@ -199,7 +167,7 @@
           {# ── Iteration 2─────────────────────────────── #}
           <div class="index__card--mvp govuk-!-margin-top-4">
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              Iteration 2 - Case allocation and resource planning{{ changeTags(cocChanges['allocation']) }}
+              Iteration 2 - Case allocation and resource planning
             </h3>
             <p class="govuk-body govuk-!-margin-bottom-4">Exploring how we could introduce allocation different regulator workflows.</p>
 
@@ -232,8 +200,6 @@
                 }
               ]
             }) }}
-
-            {{ changeFiles(cocChanges['allocation']) }}
           </div>
 
           {# ── Design exploration ───────────────────────── #}
@@ -245,7 +211,7 @@
           {# ── Auto-accept proof of concept ─────────────── #}
           <div class="index__card--milestone govuk-!-margin-top-4">
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              Auto-accept certificates of compliance{{ changeTags(cocChanges['auto-accept']) }}
+              Auto-accept certificates of compliance
             </h3>
             <p class="govuk-body govuk-!-margin-bottom-4">Throwaway proof of concept: certificates are automatically accepted on submission. Regulators only intervene to cancel.</p>
 
@@ -255,14 +221,12 @@
               classes: "govuk-!-margin-bottom-4",
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
             }) }}
-
-            {{ changeFiles(cocChanges['auto-accept']) }}
           </div>
 
           {# ── Emails  ─────────────────────────────── #}
           <div class="index__card--milestone govuk-!-margin-top-4">
             <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              Email notifications{{ changeTags(cocChanges['notifications']) }}
+              Email notifications
             </h3>
             <p class="govuk-body govuk-!-margin-bottom-4">Exploring how emails could be triggered in the service</p>
 
@@ -272,8 +236,6 @@
               classes: "govuk-!-margin-bottom-4",
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
             }) }}
-
-            {{ changeFiles(cocChanges['notifications']) }}
 
           </div>
 
@@ -350,9 +312,9 @@
         {# ── Casework ────────────────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            [Casework]
+            End to end caseworking exploration
           </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">[Description]</p>
+          <p class="govuk-body govuk-!-margin-bottom-4">Exploring how we pull together design concepts into 1 place</p>
 
           <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
             <li><a href="/v3/casework?view=team-lead" class="govuk-link">Team lead</a></li>
@@ -404,7 +366,7 @@
         {# ── Dashboards ─────────────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            Dashboards{{ changeTags(cocChanges['dashboard']) }}
+            Dashboards
           </h3>
           <p class="govuk-body govuk-!-margin-bottom-4">Get a high level view of SCoC progress before going into the submission review process</p>
 
@@ -414,8 +376,6 @@
             classes: "govuk-!-margin-bottom-4",
             attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
           }) }}
-
-          {{ changeFiles(cocChanges['dashboard']) }}
 
           {{ govukDetails({
             summaryText: "Dashboard overview variants (4)",
@@ -442,39 +402,10 @@
           }) }}
         </div>
 
-        {# ── View historical compliance years ─────────── #}
-        <div class="index__card--milestone govuk-!-margin-top-4">
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            View historical compliance years{{ changeTags(cocChanges['historical-certificates']) }}
-          </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">Viewing previous SCoC on a single organisation basis.</p>
-
-          {{ govukButton({
-            text: "View prototype",
-            href: "/v3/certificates-of-compliance/historical-certificates/scenario",
-            classes: "govuk-!-margin-bottom-4",
-            attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
-          }) }}
-
-          {{ changeFiles(cocChanges['historical-certificates']) }}
-
-          {{ govukDetails({
-            summaryText: "Design variants (1)",
-            html: '
-            <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-              <li>
-                <a href="/v3/certificates-of-compliance/historical-certificates/organisation-view" class="govuk-link">Search by producer</a><br>
-                <span class="govuk-body-s">Search for an individual producer and view their 7-year compliance history</span>
-              </li>
-            </ul>',
-            classes: "govuk-!-margin-bottom-0"
-          }) }}
-        </div>
-
         {# ── Registration and packaging allocation ──── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            Case allocation
+            Submission allocation
           </h3>
           <p class="govuk-body govuk-!-margin-bottom-4">Exploring how case allocation can be applied in other processes</p>
 
@@ -509,10 +440,40 @@
 
         {# ── Archive: previous caseworking experiment ── #}
         <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-        <h2 class="govuk-heading-m govuk-!-margin-bottom-4">Archive</h2>
+        <h2 class="govuk-heading-l govuk-!-margin-bottom-4">Archive</h2>
+
+
+                {# ── View historical compliance years ─────────── #}
+        <div class="index__card--milestone govuk-!-margin-top-4">
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+            View historical compliance years
+          </h3>
+          <p class="govuk-body govuk-!-margin-bottom-4">Viewing previous SCoC on a single organisation basis.</p>
+
+          {{ govukButton({
+            text: "View prototype",
+            href: "/v3/certificates-of-compliance/historical-certificates/scenario",
+            classes: "govuk-!-margin-bottom-4",
+            attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
+          }) }}
+
+          {{ govukDetails({
+            summaryText: "Design variants (1)",
+            html: '
+            <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+              <li>
+                <a href="/v3/certificates-of-compliance/historical-certificates/organisation-view" class="govuk-link">Search by producer</a><br>
+                <span class="govuk-body-s">Search for an individual producer and view their 7-year compliance history</span>
+              </li>
+            </ul>',
+            classes: "govuk-!-margin-bottom-0"
+          }) }}
+        </div>
+
+        <hr class="govuk-section-break govuk-section-break--l">
 
         {% if caseworkingVersion %}
-          <h2 class="govuk-heading-l govuk-!-margin-top-4">{{ caseworkingVersion.name }}</h2>
+          <h2 class="govuk-heading-m govuk-!-margin-top-4">{{ caseworkingVersion.name }}</h2>
           {% if caseworkingVersion.description %}
             <p class="govuk-body govuk-!-margin-bottom-1">{{ caseworkingVersion.description }}</p>
           {% endif %}
