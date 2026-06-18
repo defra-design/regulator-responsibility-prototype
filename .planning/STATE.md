@@ -2,9 +2,9 @@
 gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Unified casework workflow
-status: verifying
-stopped_at: Completed 31-05-PLAN.md (Phase 31 all 5 plans done)
-last_updated: "2026-06-18T10:19:26.377Z"
+status: ready_to_plan
+stopped_at: Phase 31 complete (5/5) — ready to discuss Phase 32
+last_updated: 2026-06-18T10:49:22.831Z
 last_activity: 2026-06-18
 progress:
   total_phases: 7
@@ -21,13 +21,13 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-15)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 31 — team-lead-dashboard
+**Current focus:** Phase 32 — allocation
 
 ## Current Position
 
-Phase: 31 (team-lead-dashboard) — EXECUTING
-Plan: 5 of 5
-Status: Phase complete — ready for verification
+Phase: 32
+Plan: Not started
+Status: Ready to plan
 Last activity: 2026-06-18
 
 Progress: [██████████] 100%
@@ -36,7 +36,7 @@ Progress: [██████████] 100%
 
 **Velocity (v1.0):**
 
-- Total plans completed: 17
+- Total plans completed: 22
 - Average duration: 2.7min
 - Total execution time: 0.55 hours
 
