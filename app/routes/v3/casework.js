@@ -152,7 +152,11 @@ function getDashboardData (req) {
     perProcess[p.key] = {
       label: p.label,
       flaggedCount: count,
-      drillDownHref: '/' + version + '/caseworking/casework/cases?process=' + p.key
+      // Drill down to the FLAGGED subset for this process (WR-02): the row
+      // shows a flagged count and the link reads "[View flagged]", so the
+      // destination must carry &split=flagged or it lands on all cases for
+      // the process and contradicts the figure the user clicked.
+      drillDownHref: '/' + version + '/caseworking/casework/cases?process=' + p.key + '&split=flagged'
     }
   })
 
