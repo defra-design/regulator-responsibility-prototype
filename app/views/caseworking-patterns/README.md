@@ -54,4 +54,4 @@ from the page's render context.
 
 ## Used by
 
-- `app/views/v3/org-single-view-poc/` — the organisation single view proof of concept.
+- `app/views/v3/caseworking/org-single-view-poc/` — the organisation single view proof of concept.

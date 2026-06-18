@@ -1,0 +1,121 @@
+{# ============================================================
+   Team Lead — pick caseworker for selected packaging data submissions.
+
+   Reached via POST /team-lead/assign-to-caseworker from the
+   submissions-tabs multi-select form on the submissions list.
+   Selected refs are stashed in session by the POST and read by the
+   GET handler so a refresh keeps the picker working.
+
+   Inputs:
+     selectedSubs       enriched submission rows for the selected refs
+     selectedCount      how many cases will be assigned
+     members            radio items { id, name, region?, awaitingReview, totalAllocated }
+     producerType       'direct-producer' | 'compliance-scheme'
+     cancelHref         back link to the list (preserves tab + producer-type)
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ "Error: " if errors }}Assign to caseworker — Team lead — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: cancelHref
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errors %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errors.summary
+        }) }}
+      {% endif %}
+
+      <form method="post" action="/{{ version }}/caseworking/manage-packaging-data/allocation/team-lead/assign-to-caseworker/confirm" novalidate>
+
+      {% if members and members.length > 0 %}
+
+        {% set radioItems = [] %}
+        {% for m in members %}
+          {% set _caseLabel = "case" if m.awaitingReview == 1 else "cases" %}
+          {% set _hintText = m.awaitingReview + " " + _caseLabel + " to review" %}
+          {% if m.region %}{% set _hintText = m.region + "  ·  " + _hintText %}{% endif %}
+          {% set radioItems = (radioItems.push({
+            value: m.id,
+            text: m.name,
+            hint: { text: _hintText }
+          }), radioItems) %}
+        {% endfor %}
+
+        {{ govukRadios({
+          name: "assign-to",
+          fieldset: {
+            legend: {
+              text: "Who should " + (("these " + selectedCount + " submissions") if selectedCount != 1 else "this submission") + " be assigned to?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          errorMessage: errors.assignTo if errors,
+          items: radioItems
+        }) }}
+
+        <details class="govuk-details govuk-!-margin-bottom-6">
+          <summary class="govuk-details__summary">
+            <span class="govuk-details__summary-text">
+              See the {{ selectedCount }} submission{{ "s" if selectedCount != 1 else "" }} you're assigning
+            </span>
+          </summary>
+          <div class="govuk-details__text">
+            <table class="govuk-table v3-compact-table govuk-!-margin-bottom-0">
+              <caption class="govuk-table__caption govuk-visually-hidden">Selected submissions</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th class="govuk-table__header" scope="col">Organisation name</th>
+                  <th class="govuk-table__header" scope="col">Organisation ID</th>
+                  <th class="govuk-table__header" scope="col">Currently assigned to</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                {% for sub in selectedSubs %}
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">{{ sub.orgName }}</td>
+                    <td class="govuk-table__cell">{{ sub.orgId }}</td>
+                    <td class="govuk-table__cell">
+                      {% if sub.allocatedToName %}
+                        {{ sub.allocatedToName }}
+                      {% else %}
+                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <div class="govuk-button-group">
+          {{ govukButton({ text: "Confirm assignment" }) }}
+          <a class="govuk-link" href="{{ cancelHref }}">Cancel</a>
+        </div>
+
+      {% else %}
+
+        <h1 class="govuk-heading-l">Assign to caseworker</h1>
+        <p class="govuk-body">There are no caseworkers available. Add a caseworker or contact your service administrator.</p>
+        <p class="govuk-body"><a class="govuk-link" href="{{ cancelHref }}">Return to submissions</a></p>
+
+      {% endif %}
+      </form>
+
+    </div>
+  </div>
+{% endblock %}

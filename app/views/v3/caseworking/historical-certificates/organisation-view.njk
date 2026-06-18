@@ -1,0 +1,81 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Producer compliance overview – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% if searchTerm %}
+    {{ govukBackLink({
+      text: "Back to search results",
+      href: "/" + version + "/caseworking/historical-certificates/search-results?search=" + (searchTerm | urlencode)
+    }) }}
+  {% else %}
+    {{ govukBackLink({
+      text: "Back",
+      href: "/" + version + "/caseworking/historical-certificates/regulator-index--historical"
+    }) }}
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {# ============================================================ #}
+      {# Organisation details                                          #}
+      {# ============================================================ #}
+      {% if org %}
+        <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ org.orgName }}</h1>
+
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: { text: "Organisation type" },
+              value: { text: org.typeLabel }
+            },
+            {
+              key: { text: "Organisation ID" },
+              value: { text: org.orgId }
+            },
+            {
+              key: { text: "Company number" },
+              value: { text: org.companyNumber or "Not available" }
+            }
+          ]
+        }) }}
+
+        <h3 class="govuk-heading-m govuk-!-margin-top-6">Compliance history</h3>
+
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--s">Last 3 compliance years</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th class="govuk-table__header" scope="col">Compliance year</th>
+              <th class="govuk-table__header" scope="col">Obligation status</th>
+              <th class="govuk-table__header" scope="col">Submission date</th>
+              <th class="govuk-table__header" scope="col"><span class="govuk-visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for entry in complianceHistory %}
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">{{ entry.year }}</td>
+                <td class="govuk-table__cell">
+                  {{ govukTag({ text: entry.status, classes: entry.statusClass }) }}
+                </td>
+                <td class="govuk-table__cell">{{ entry.submissionDate or "–" }}</td>
+                <td class="govuk-table__cell">
+                  {% if entry.linkUrl %}
+                    <a href="{{ entry.linkUrl }}" class="govuk-link govuk-link--no-visited-state">View certificate<span class="govuk-visually-hidden"> for {{ entry.year }}</span></a>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

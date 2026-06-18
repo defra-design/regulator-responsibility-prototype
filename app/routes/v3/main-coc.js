@@ -631,7 +631,7 @@ function registerMainCocRoutes (router) {
     var currentYear = 2026
     var startYear = currentYear - 2
 
-    var detailBase = '/' + version + '/certificates-of-compliance/historical-certificates/certificate-details'
+    var detailBase = '/' + version + '/caseworking/historical-certificates/certificate-details'
 
     for (var year = startYear; year <= currentYear; year++) {
       var entry = { year: year }
@@ -675,7 +675,7 @@ function registerMainCocRoutes (router) {
   // ------------------------------------------
   // GET /main/organisation-view — Producer organisation interstitial
   // ------------------------------------------
-  router.get('/certificates-of-compliance/historical-certificates/organisation-view', function (req, res) {
+  router.get('/caseworking/historical-certificates/organisation-view', function (req, res) {
     var orgId = req.query.orgId
     var searchTerm = req.query.search || null
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
@@ -707,7 +707,7 @@ function registerMainCocRoutes (router) {
       })
     }
 
-    res.render(version + '/certificates-of-compliance/historical-certificates/organisation-view', {
+    res.render(version + '/caseworking/historical-certificates/organisation-view', {
       searchTerm: searchTerm,
       searchResults: searchResults,
       org: org,
@@ -719,9 +719,9 @@ function registerMainCocRoutes (router) {
   // ------------------------------------------
   // POST /main/organisation-view — Producer search handler
   // ------------------------------------------
-  router.post('/certificates-of-compliance/historical-certificates/organisation-view', function (req, res) {
+  router.post('/caseworking/historical-certificates/organisation-view', function (req, res) {
     var searchTerm = (req.body['org-search'] || '').trim()
-    var redirectUrl = '/' + version + '/certificates-of-compliance/historical-certificates/organisation-view'
+    var redirectUrl = '/' + version + '/caseworking/historical-certificates/organisation-view'
     if (searchTerm) {
       redirectUrl += '?search=' + encodeURIComponent(searchTerm)
     }
@@ -731,7 +731,7 @@ function registerMainCocRoutes (router) {
   // ------------------------------------------
   // GET /main/historical-certificates/search-results — Search certificates
   // ------------------------------------------
-  router.get('/certificates-of-compliance/historical-certificates/search-results', function (req, res) {
+  router.get('/caseworking/historical-certificates/search-results', function (req, res) {
     var searchTerm = (req.query.search || '').trim()
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var searchResults = []
@@ -746,7 +746,7 @@ function registerMainCocRoutes (router) {
       })
     }
 
-    res.render(version + '/certificates-of-compliance/historical-certificates/search-results', {
+    res.render(version + '/caseworking/historical-certificates/search-results', {
       searchTerm: searchTerm || null,
       searchResults: searchResults,
       version: version
@@ -854,7 +854,7 @@ function registerMainCocRoutes (router) {
   // ------------------------------------------
   // GET /historical-certificates/certificate-details — Read-only year detail
   // ------------------------------------------
-  router.get('/certificates-of-compliance/historical-certificates/certificate-details', function (req, res) {
+  router.get('/caseworking/historical-certificates/certificate-details', function (req, res) {
     var orgId = req.query.orgId
     var year = parseInt(req.query.year, 10) || 2026
     var searchTerm = req.query.search || null
@@ -862,13 +862,13 @@ function registerMainCocRoutes (router) {
     var cert = allCerts.find(function (c) { return c.orgId === orgId })
 
     if (!cert) {
-      return res.redirect('/' + version + '/certificates-of-compliance/historical-certificates/regulator-index--historical')
+      return res.redirect('/' + version + '/caseworking/historical-certificates/regulator-index--historical')
     }
 
     var complianceHistory = buildComplianceHistory(cert, searchTerm)
     var entry = complianceHistory.find(function (e) { return e.year === year }) || null
 
-    res.render(version + '/certificates-of-compliance/historical-certificates/certificate-details', {
+    res.render(version + '/caseworking/historical-certificates/certificate-details', {
       cert: cert,
       year: year,
       entry: entry,
@@ -962,7 +962,7 @@ function registerMainCocRoutes (router) {
   // ------------------------------------------
   // GET /dashboard/certificates--simplified-tabs — Legacy URL redirect
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--simplified-tabs', function (req, res) {
+  router.get('/caseworking/dashboard/certificates--simplified-tabs', function (req, res) {
     var data = getSimplifiedTabsData(req)
     res.render(version + '/certificates-of-compliance/main/certificates', data)
   })
@@ -1094,8 +1094,8 @@ function registerMainCocRoutes (router) {
   // ------------------------------------------
   // GET /dashboard/certificates--sub-nav — original sub-nav variant URL
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--sub-nav', function (req, res) {
-    res.render(version + '/certificates-of-compliance/dashboard/certificates--sub-nav', getSubNavData(req))
+  router.get('/caseworking/dashboard/certificates--sub-nav', function (req, res) {
+    res.render(version + '/caseworking/dashboard/certificates--sub-nav', getSubNavData(req))
   })
 
   // ------------------------------------------
@@ -1109,9 +1109,9 @@ function registerMainCocRoutes (router) {
   // ------------------------------------------
   // GET /dashboard/certificates--five-tabs — 5-tab variant
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--five-tabs', function (req, res) {
+  router.get('/caseworking/dashboard/certificates--five-tabs', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/dashboard/certificates--five-tabs', data)
+    res.render(version + '/caseworking/dashboard/certificates--five-tabs', data)
   })
 
   // ------------------------------------------
@@ -1125,65 +1125,65 @@ function registerMainCocRoutes (router) {
   // ------------------------------------------
   // GET /dashboard/certificates--charts-overview — Charts sub-nav overview
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--charts-overview', function (req, res) {
+  router.get('/caseworking/dashboard/certificates--charts-overview', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/dashboard/certificates--charts-overview', data)
+    res.render(version + '/caseworking/dashboard/certificates--charts-overview', data)
   })
 
   // ------------------------------------------
   // GET /dashboard/certificates--charts-submissions — Charts sub-nav submissions
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--charts-submissions', function (req, res) {
+  router.get('/caseworking/dashboard/certificates--charts-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/dashboard/certificates--charts-submissions', data)
+    res.render(version + '/caseworking/dashboard/certificates--charts-submissions', data)
   })
 
   // ------------------------------------------
   // GET /dashboard/certificates--stats-overview — Stats sub-nav overview
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--stats-overview', function (req, res) {
+  router.get('/caseworking/dashboard/certificates--stats-overview', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/dashboard/certificates--stats-overview', data)
+    res.render(version + '/caseworking/dashboard/certificates--stats-overview', data)
   })
 
   // ------------------------------------------
   // GET /dashboard/certificates--stats-submissions — Stats sub-nav submissions
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--stats-submissions', function (req, res) {
+  router.get('/caseworking/dashboard/certificates--stats-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/dashboard/certificates--stats-submissions', data)
+    res.render(version + '/caseworking/dashboard/certificates--stats-submissions', data)
   })
 
   // ------------------------------------------
   // GET /dashboard/certificates--doughnut — Doughnut sub-nav overview
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--doughnut', function (req, res) {
+  router.get('/caseworking/dashboard/certificates--doughnut', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/dashboard/certificates--doughnut', data)
+    res.render(version + '/caseworking/dashboard/certificates--doughnut', data)
   })
 
   // ------------------------------------------
   // GET /dashboard/certificates--doughnut-submissions — Doughnut sub-nav submissions
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--doughnut-submissions', function (req, res) {
+  router.get('/caseworking/dashboard/certificates--doughnut-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/dashboard/certificates--doughnut-submissions', data)
+    res.render(version + '/caseworking/dashboard/certificates--doughnut-submissions', data)
   })
 
   // ------------------------------------------
   // GET /dashboard/certificates--cards-overview — Full doughnut cards sub-nav overview
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--cards-overview', function (req, res) {
+  router.get('/caseworking/dashboard/certificates--cards-overview', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/dashboard/certificates--cards-overview', data)
+    res.render(version + '/caseworking/dashboard/certificates--cards-overview', data)
   })
 
   // ------------------------------------------
   // GET /dashboard/certificates--cards-submissions — Full doughnut cards sub-nav submissions
   // ------------------------------------------
-  router.get('/certificates-of-compliance/dashboard/certificates--cards-submissions', function (req, res) {
+  router.get('/caseworking/dashboard/certificates--cards-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/dashboard/certificates--cards-submissions', data)
+    res.render(version + '/caseworking/dashboard/certificates--cards-submissions', data)
   })
 
   // ------------------------------------------
@@ -1708,9 +1708,9 @@ function registerMainCocRoutes (router) {
     var referer = req.get('Referer') || ''
     var returnPath = '/' + version + '/certificates-of-compliance/main/certificates'
     if (referer.includes('certificates--charts')) {
-      returnPath = '/' + version + '/certificates-of-compliance/dashboard/certificates--charts'
+      returnPath = '/' + version + '/caseworking/dashboard/certificates--charts'
     } else if (referer.includes('certificates--stats')) {
-      returnPath = '/' + version + '/certificates-of-compliance/dashboard/certificates--stats'
+      returnPath = '/' + version + '/caseworking/dashboard/certificates--stats'
     }
     res.redirect(returnPath)
   })

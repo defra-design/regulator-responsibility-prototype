@@ -10,7 +10,7 @@
 // - Open submissions (live submissions.json entries not yet actioned)
 //
 // Entry point: regulator-index--single-org.njk (search box below H1)
-// View page: /v3/org-single-view?orgId=...&section=...
+// View page: /v3/caseworking/org-single-view?orgId=...&section=...
 // ============================================
 
 const path = require('path');
@@ -163,13 +163,13 @@ function registerOrgSingleViewRoutes (router) {
   // --------------------------------------------------
   // Search (POST): handle the search box from the regulator-index variant
   // --------------------------------------------------
-  router.post('/org-single-view/search', function (req, res) {
+  router.post('/caseworking/org-single-view/search', function (req, res) {
     const version = getVersion(req);
     const searchTerm = (req.session.data['manage-org-search'] || '').trim();
 
     if (!searchTerm) {
       req.session.data['org-search-error'] = 'empty';
-      return res.redirect('/' + version + '/org-single-view/regulator-index--single-org');
+      return res.redirect('/' + version + '/caseworking/org-single-view/regulator-index--single-org');
     }
 
     const allOrgs = loadAllOrgs();
@@ -177,22 +177,22 @@ function registerOrgSingleViewRoutes (router) {
 
     if (matches.length === 0) {
       req.session.data['org-search-error'] = 'no-match';
-      return res.redirect('/' + version + '/org-single-view/regulator-index--single-org');
+      return res.redirect('/' + version + '/caseworking/org-single-view/regulator-index--single-org');
     }
 
     if (matches.length === 1) {
       delete req.session.data['org-search-error'];
-      return res.redirect('/' + version + '/org-single-view?orgId=' + encodeURIComponent(matches[0].orgId));
+      return res.redirect('/' + version + '/caseworking/org-single-view?orgId=' + encodeURIComponent(matches[0].orgId));
     }
 
     delete req.session.data['org-search-error'];
-    return res.redirect('/' + version + '/org-single-view/search-results');
+    return res.redirect('/' + version + '/caseworking/org-single-view/search-results');
   });
 
   // --------------------------------------------------
   // Regulator index variant (GET): show search box + errors
   // --------------------------------------------------
-  router.get('/org-single-view/regulator-index--single-org', function (req, res) {
+  router.get('/caseworking/org-single-view/regulator-index--single-org', function (req, res) {
     const version = getVersion(req);
     var errors = null;
     var errorSummary = null;
@@ -212,7 +212,7 @@ function registerOrgSingleViewRoutes (router) {
       }
     }
 
-    res.render(version + '/org-single-view/regulator-index--single-org', {
+    res.render(version + '/caseworking/org-single-view/regulator-index--single-org', {
       version: version,
       errors: errors,
       errorSummary: errorSummary
@@ -222,13 +222,13 @@ function registerOrgSingleViewRoutes (router) {
   // --------------------------------------------------
   // Search results (GET): disambiguation list
   // --------------------------------------------------
-  router.get('/org-single-view/search-results', function (req, res) {
+  router.get('/caseworking/org-single-view/search-results', function (req, res) {
     const version = getVersion(req);
     const searchTerm = (req.session.data['manage-org-search'] || '').trim();
     const allOrgs = loadAllOrgs();
     const results = matchOrgs(allOrgs, searchTerm);
 
-    res.render(version + '/org-single-view/search-results', {
+    res.render(version + '/caseworking/org-single-view/search-results', {
       version: version,
       searchTerm: searchTerm,
       results: results
@@ -238,13 +238,13 @@ function registerOrgSingleViewRoutes (router) {
   // --------------------------------------------------
   // Single org view (GET)
   // --------------------------------------------------
-  router.get('/org-single-view', function (req, res) {
+  router.get('/caseworking/org-single-view', function (req, res) {
     const version = getVersion(req);
     const orgId = (req.query.orgId || '').toString();
     const activeSection = (req.query.section || 'overview').toString();
 
     if (!orgId) {
-      return res.redirect('/' + version + '/org-single-view/regulator-index--single-org');
+      return res.redirect('/' + version + '/caseworking/org-single-view/regulator-index--single-org');
     }
 
     const allOrgs = loadAllOrgs();
@@ -252,7 +252,7 @@ function registerOrgSingleViewRoutes (router) {
 
     if (!org) {
       req.session.data['org-search-error'] = 'not-found';
-      return res.redirect('/' + version + '/org-single-view/regulator-index--single-org');
+      return res.redirect('/' + version + '/caseworking/org-single-view/regulator-index--single-org');
     }
 
     // Certificates of compliance — certificates.json is keyed by orgId
@@ -328,7 +328,7 @@ function registerOrgSingleViewRoutes (router) {
       notes: Array.isArray(orgNotes) ? orgNotes.length : 0
     };
 
-    res.render(version + '/org-single-view/org-single-view', {
+    res.render(version + '/caseworking/org-single-view/org-single-view', {
       version: version,
       org: org,
       activeSection: activeSection,
@@ -343,7 +343,7 @@ function registerOrgSingleViewRoutes (router) {
       orgNotes: orgNotes,
       counts: counts,
       canCompare: canCompare,
-      compareActionUrl: '/' + version + '/data-comparison/from-single-view'
+      compareActionUrl: '/' + version + '/caseworking/data-comparison/from-single-view'
     });
   });
 

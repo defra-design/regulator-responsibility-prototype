@@ -1,0 +1,82 @@
+{# Progress dashboard — big-stats variant (Phase 26)
+   Expects: submittedCount, notSubmittedCount, acceptedCount, cancelledCount, totalOrgs, deadlinePassed
+   from the route render call. #}
+
+{% if totalOrgs > 0 %}
+  {% set submittedPct = ((submittedCount / totalOrgs) * 100) | round %}
+  {% set notSubPct = ((notSubmittedCount / totalOrgs) * 100) | round %}
+  {% set acceptedPct = ((acceptedCount / totalOrgs) * 100) | round %}
+  {% set compliantPct = ((compliantCount / totalOrgs) * 100) | round %}
+  {% set nonCompliantPct = ((nonCompliantCount / totalOrgs) * 100) | round %}
+  {% set cancelledPct = ((cancelledCount / totalOrgs) * 100) | round %}
+{% else %}
+  {% set submittedPct = 0 %}
+  {% set notSubPct = 0 %}
+  {% set acceptedPct = 0 %}
+  {% set compliantPct = 0 %}
+  {% set nonCompliantPct = 0 %}
+  {% set cancelledPct = 0 %}
+{% endif %}
+
+<div class="v3-progress-dashboard govuk-!-margin-bottom-6">
+
+  {% include "v3/caseworking/dashboard/includes/progress-dashboard-header.njk" %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-half">
+      <div class="v3-progress-card">
+        <div class="v3-progress-card__header v3-progress-card__header--grey">Pending</div>
+        <div class="v3-big-stat">
+          <div class="v3-big-stat__number">{{ submittedCount }}</div>
+          <div class="v3-big-stat__percent">{{ submittedPct }}%</div>
+        </div>
+      </div>
+    </div>
+    <div class="govuk-grid-column-one-half">
+      <div class="v3-progress-card">
+        <div class="v3-progress-card__header v3-progress-card__header--blue">Not submitted</div>
+        <div class="v3-big-stat">
+          <div class="v3-big-stat__number">{{ notSubmittedCount }}</div>
+          <div class="v3-big-stat__percent">{{ notSubPct }}%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="govuk-grid-row govuk-!-margin-top-4">
+    <div class="govuk-grid-column-one-half">
+      <div class="v3-progress-card">
+        <div class="v3-progress-card__header v3-progress-card__header--green">Accepted - compliant</div>
+        <div class="v3-big-stat">
+          <div class="v3-big-stat__number">{{ compliantCount }}</div>
+          <div class="v3-big-stat__percent">{{ compliantPct }}%</div>
+        </div>
+      </div>
+    </div>
+    <div class="govuk-grid-column-one-half">
+      <div class="v3-progress-card">
+        <div class="v3-progress-card__header v3-progress-card__header--red">Accepted - non-compliant</div>
+        <div class="v3-big-stat">
+          <div class="v3-big-stat__number">{{ nonCompliantCount }}</div>
+          <div class="v3-big-stat__percent">{{ nonCompliantPct }}%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="govuk-grid-row govuk-!-margin-top-4">
+    <div class="govuk-grid-column-one-half">
+      <div class="v3-progress-card">
+        <div class="v3-progress-card__header v3-progress-card__header--dark-grey">Cancelled</div>
+        <div class="v3-big-stat">
+          <div class="v3-big-stat__number">{{ cancelledCount }}</div>
+          <div class="v3-big-stat__percent">{{ cancelledPct }}%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {# Visually hidden data table for screen readers (A1) #}
+  {% include "v3/caseworking/dashboard/includes/progress-dashboard-sr-table.njk" %}
+
+</div>

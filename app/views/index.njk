@@ -318,21 +318,21 @@
 
           <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
             <li>
-              <a href="/v3/data-comparison" class="govuk-link">From the regulator index</a><br>
+              <a href="/v3/caseworking/data-comparison" class="govuk-link">From the regulator index</a><br>
               <span class="govuk-body-s">Open the regulator index and choose Compare historical data</span>
             </li>
 
             <li>
-              <a href="/v3/org-single-view?orgId=123456&section=overview" class="govuk-link">From the producer view</a><br>
+              <a href="/v3/caseworking/org-single-view?orgId=123456&section=overview" class="govuk-link">From the producer view</a><br>
               <span class="govuk-body-s">Comapre data directly in the producer view</span>
             </li>
 
             <li>
-              <a href="/v3/manage-packaging-data/allocation/caseworker/submissions" class="govuk-link">From a packaging submission</a><br>
+              <a href="/v3/caseworking/manage-packaging-data/allocation/caseworker/submissions" class="govuk-link">From a packaging submission</a><br>
               <span class="govuk-body-s">Compare a packaging submission from the caseworker queue</span>
             </li>
             <li>
-              <a href="/v3/manage-registration/allocation/caseworker/registrations" class="govuk-link">From a registration submission</a><br>
+              <a href="/v3/caseworking/manage-registration/allocation/caseworker/registrations" class="govuk-link">From a registration submission</a><br>
               <span class="govuk-body-s">Compare a registration from the caseworker queue</span>
             </li>
           </ul>
@@ -347,10 +347,10 @@
 
           <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
             <li>
-              <a href="/v3/casework?view=team-lead" class="govuk-link">Team lead</a>
+              <a href="/v3/caseworking/casework?view=team-lead" class="govuk-link">Team lead</a>
             </li>
             <li>
-              <a href="/v3/casework?view=caseworker" class="govuk-link">Caseworker</a>
+              <a href="/v3/caseworking/casework?view=caseworker" class="govuk-link">Caseworker</a>
             </li>
           </ul>
         </div>
@@ -364,11 +364,11 @@
 
           <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
             <li>
-              <a href="/v3/org-single-view?orgId=123456" class="govuk-link">Version 1</a><br>
+              <a href="/v3/caseworking/org-single-view?orgId=123456" class="govuk-link">Version 1</a><br>
               <span class="govuk-body-s">Exploration based on current data and ways of working</span>
             </li>
             <li>
-              <a href="/v3/org-single-view-poc" class="govuk-link">Version 2</a><br>
+              <a href="/v3/caseworking/org-single-view-poc" class="govuk-link">Version 2</a><br>
               <span class="govuk-body-s">Exploring how we can improve the experience with new processes and data</span>
             </li>
           </ul>
@@ -383,14 +383,14 @@
 
           {{ govukButton({
               text: "View GDS version",
-              href: "/v3/certificates-of-compliance/branding/regulator-index-gds",
+              href: "/v3/caseworking/branding/regulator-index-gds",
               classes: "govuk-!-margin-bottom-0 govuk-!-margin-right-2",
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
             }) }}
 
           {{ govukButton({
               text: "View Defra version",
-              href: "/v3/certificates-of-compliance/branding/regulator-index-defra",
+              href: "/v3/caseworking/branding/regulator-index-defra",
               classes: "govuk-!-margin-bottom-0",
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
             }) }}
@@ -405,7 +405,7 @@
 
           {{ govukButton({
             text: "View prototype",
-            href: "/v3/certificates-of-compliance/dashboard/scenario",
+            href: "/v3/caseworking/dashboard/scenario",
             classes: "govuk-!-margin-bottom-4",
             attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
           }) }}
@@ -415,19 +415,19 @@
             html: '<p class="govuk-body-s govuk-!-margin-bottom-2">Four approaches to showing submission progress. All variants use MoJ sub-navigation to separate the overview from the full data table.</p>
             <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
               <li>
-                <a href="/v3/certificates-of-compliance/dashboard/certificates--charts-overview" class="govuk-link">A. Half-doughnut charts</a><br>
+                <a href="/v3/caseworking/dashboard/certificates--charts-overview" class="govuk-link">A. Half-doughnut charts</a><br>
                 <span class="govuk-body-s">Semicircular progress arcs in a 2x2 grid</span>
               </li>
               <li>
-                <a href="/v3/certificates-of-compliance/dashboard/certificates--stats-overview" class="govuk-link">B. Big number stats</a><br>
+                <a href="/v3/caseworking/dashboard/certificates--stats-overview" class="govuk-link">B. Big number stats</a><br>
                 <span class="govuk-body-s">Large typographic numbers with coloured header bands</span>
               </li>
               <li>
-                <a href="/v3/certificates-of-compliance/dashboard/certificates--doughnut" class="govuk-link">C. Full doughnut chart</a><br>
+                <a href="/v3/caseworking/dashboard/certificates--doughnut" class="govuk-link">C. Full doughnut chart</a><br>
                 <span class="govuk-body-s">Interactive doughnut chart — select a slice to see count and percentage</span>
               </li>
               <li>
-                <a href="/v3/certificates-of-compliance/dashboard/certificates--cards-overview" class="govuk-link">D. Full doughnut cards</a><br>
+                <a href="/v3/caseworking/dashboard/certificates--cards-overview" class="govuk-link">D. Full doughnut cards</a><br>
                 <span class="govuk-body-s">Full circular doughnuts in a 2x2 card grid</span>
               </li>
             </ul>',
@@ -451,8 +451,8 @@
                 panel: { html:
                   '<p class="govuk-body-s govuk-!-margin-bottom-2">The same allocation model applied to registration submissions</p>
                   <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-                    <li><a href="/v3/manage-registration/allocation/team-lead/scenario" class="govuk-link">Team lead</a></li>
-                    <li><a href="/v3/manage-registration/allocation/caseworker/scenario" class="govuk-link">Caseworker</a></li>
+                    <li><a href="/v3/caseworking/manage-registration/allocation/team-lead/scenario" class="govuk-link">Team lead</a></li>
+                    <li><a href="/v3/caseworking/manage-registration/allocation/caseworker/scenario" class="govuk-link">Caseworker</a></li>
                   </ul>'
                 }
               },
@@ -462,8 +462,8 @@
                 panel: { html:
                   '<p class="govuk-body-s govuk-!-margin-bottom-2">The same allocation model applied to packaging data submissions</p>
                   <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-                    <li><a href="/v3/manage-packaging-data/allocation/team-lead/scenario" class="govuk-link">Team lead</a></li>
-                    <li><a href="/v3/manage-packaging-data/allocation/caseworker/scenario" class="govuk-link">Caseworker</a></li>
+                    <li><a href="/v3/caseworking/manage-packaging-data/allocation/team-lead/scenario" class="govuk-link">Team lead</a></li>
+                    <li><a href="/v3/caseworking/manage-packaging-data/allocation/caseworker/scenario" class="govuk-link">Caseworker</a></li>
                   </ul>'
                 }
               }
@@ -484,7 +484,7 @@
 
           {{ govukButton({
             text: "View prototype",
-            href: "/v3/certificates-of-compliance/historical-certificates/scenario",
+            href: "/v3/caseworking/historical-certificates/scenario",
             classes: "govuk-!-margin-bottom-4",
             attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
           }) }}
@@ -494,7 +494,7 @@
             html: '
             <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
               <li>
-                <a href="/v3/certificates-of-compliance/historical-certificates/organisation-view" class="govuk-link">Search by producer</a><br>
+                <a href="/v3/caseworking/historical-certificates/organisation-view" class="govuk-link">Search by producer</a><br>
                 <span class="govuk-body-s">Search for an individual producer and view their 7-year compliance history</span>
               </li>
             </ul>',

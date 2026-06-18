@@ -35,8 +35,8 @@
 const engine = require('../../lib/data-comparison-engine');
 
 const version = 'v3';
-const BASE = '/' + version + '/data-comparison';
-const VIEW = version + '/data-comparison/';
+const BASE = '/' + version + '/caseworking/data-comparison';
+const VIEW = version + '/caseworking/data-comparison/';
 
 // Build an encoded ?orgId=&type=&ref= query string from a request's query
 // (ref omitted when absent). Keeps URL building consistent and safe (DRY).
@@ -53,7 +53,7 @@ function registerDataComparisonRoutes (router) {
   // Modelled on the canonical regulator-index page; "Compare historical data"
   // is a link at the bottom that opens the producer search.
   // ------------------------------------------
-  router.get('/data-comparison', function (req, res) {
+  router.get('/caseworking/data-comparison', function (req, res) {
     res.render(VIEW + 'index', {
       base: BASE,
       backLinkHref: '/?tab=caseworking',
@@ -64,7 +64,7 @@ function registerDataComparisonRoutes (router) {
   // ------------------------------------------
   // GET /data-comparison/find — find a producer (search).
   // ------------------------------------------
-  router.get('/data-comparison/find', function (req, res) {
+  router.get('/caseworking/data-comparison/find', function (req, res) {
     const q = (req.query.q || '').trim();
     res.render(VIEW + 'find', {
       query: q,
@@ -79,7 +79,7 @@ function registerDataComparisonRoutes (router) {
   // ------------------------------------------
   // GET /data-comparison/producer — single producer view + "Compare" actions.
   // ------------------------------------------
-  router.get('/data-comparison/producer', function (req, res) {
+  router.get('/caseworking/data-comparison/producer', function (req, res) {
     const view = engine.getProducerView(req.query.orgId);
     if (!view) { return res.redirect(BASE); }
     res.render(VIEW + 'producer', {
@@ -96,7 +96,7 @@ function registerDataComparisonRoutes (router) {
   // GET /data-comparison/compare — "select what to compare".
   // Accepts orgId + type (+ optional ref); resolves the current submission.
   // ------------------------------------------
-  router.get('/data-comparison/compare', function (req, res) {
+  router.get('/caseworking/data-comparison/compare', function (req, res) {
     const q = req.query;
     const found = engine.resolve(q.orgId, q.type, q.ref);
     if (!found) { return res.redirect(BASE); }
@@ -120,7 +120,7 @@ function registerDataComparisonRoutes (router) {
   // the canonical /results URL (so the result stays shareable). `return` is the
   // single-view URL to come back to.
   // ------------------------------------------
-  router.get('/data-comparison/from-single-view', function (req, res) {
+  router.get('/caseworking/data-comparison/from-single-view', function (req, res) {
     const q = req.query;
     const orgId = (q.orgId || '').toString();
     const type = (q.type || '').toString();
@@ -160,7 +160,7 @@ function registerDataComparisonRoutes (router) {
   // Driven by query params (orgId, type, ref?, mode, yearsBack). mode=selected
   // takes a list of refs (the single-view multi-select) instead of a single ref.
   // ------------------------------------------
-  router.get('/data-comparison/results', function (req, res) {
+  router.get('/caseworking/data-comparison/results', function (req, res) {
     const q = req.query;
     let comparison;
     if (q.mode === 'selected') {

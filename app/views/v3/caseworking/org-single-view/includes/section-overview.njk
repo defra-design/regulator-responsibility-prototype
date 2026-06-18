@@ -1,0 +1,39 @@
+{#
+  Overview section — landing summary for the single view.
+  Shows headline counts so a caseworker can see at a glance what's
+  on file for this org, then a summary list of core metadata.
+#}
+
+<h2 class="govuk-heading-m">Overview</h2>
+
+<h3 class="govuk-heading-s">Organisation details</h3>
+{{ govukSummaryList({
+  rows: [
+    {
+      key: { text: "Organisation name" },
+      value: { text: org.orgName }
+    },
+    {
+      key: { text: "Type" },
+      value: { text: org.typeLabel }
+    },
+    {
+      key: { text: "Organisation ID" },
+      value: { text: org.orgId }
+    },
+    {
+      key: { text: "Reference number" },
+      value: { text: org.refNumber or 'Not provided' }
+    },
+    {
+      key: { text: "Registered address" },
+      value: { text: org.registeredAddress or 'Not provided' }
+    },
+    {
+      key: { text: "Companies House number" },
+      value: { html: '<a href="https://find-and-update.company-information.service.gov.uk/company/' ~ (org.companiesHouseNumber or org.companyNumber) ~ '" class="govuk-link govuk-link--no-visited-state">' ~ (org.companiesHouseNumber or org.companyNumber) ~ '</a>' if (org.companiesHouseNumber or org.companyNumber) else 'Not listed' }
+    }
+  ]
+}) }}
+
+{% include version ~ "/caseworking/org-single-view/includes/section-open.njk" %}

@@ -14,6 +14,13 @@ const fs = require('fs')
 const path = require('path')
 
 const COC_ROOT = path.join(__dirname, '..', 'app', 'views', 'v3', 'certificates-of-compliance')
+const CASEWORKING_ROOT = path.join(__dirname, '..', 'app', 'views', 'v3', 'caseworking')
+
+// Features that physically live under v3/caseworking/ but still use the
+// scenario system (moved out of certificates-of-compliance/). Only these
+// caseworking folders are scaffolded — the rest of caseworking/ never used
+// scenario docs.
+const CASEWORKING_FEATURES = new Set(['dashboard', 'branding', 'historical-certificates'])
 
 // Folders under the CoC root we don't scaffold scenario docs for.
 const SKIP_FEATURES = new Set(['exploration'])
@@ -55,58 +62,72 @@ function pageKeysOnDisk (featureDir) {
   return keys
 }
 
+// Scaffold a single feature folder. Pushes the feature name to `scaffolded`
+// when the file changed, or an error to `errors` on a broken JSON file.
+function scaffoldFeature (featureDir, featureName, scaffolded, errors) {
+  const jsonPath = path.join(featureDir, 'scenarios.json')
+
+  let doc
+  if (fs.existsSync(jsonPath)) {
+    try {
+      doc = JSON.parse(fs.readFileSync(jsonPath, 'utf8'))
+    } catch (e) {
+      errors.push({ feature: featureName, error: e.message })
+      return // never clobber a broken file
+    }
+  } else {
+    doc = emptyFeatureDoc()
+  }
+
+  doc.pages = doc.pages || {}
+
+  const liveKeys = pageKeysOnDisk(featureDir)
+  let changed = !fs.existsSync(jsonPath) // new file → must write
+
+  // Add missing stubs.
+  for (const key of liveKeys) {
+    if (!(key in doc.pages)) {
+      doc.pages[key] = emptyPageEntry()
+      changed = true
+    } else if (doc.pages[key]._status === 'page-removed') {
+      // File came back — clear the removed flag but keep any content.
+      delete doc.pages[key]._status
+      changed = true
+    }
+  }
+
+  // Flag orphans.
+  for (const key of Object.keys(doc.pages)) {
+    if (!liveKeys.includes(key) && doc.pages[key]._status !== 'page-removed') {
+      doc.pages[key]._status = 'page-removed'
+      changed = true
+    }
+  }
+
+  if (changed) {
+    fs.writeFileSync(jsonPath, JSON.stringify(doc, null, 2) + '\n')
+    scaffolded.push(featureName)
+  }
+}
+
 function scaffold () {
-  if (!fs.existsSync(COC_ROOT)) return { scaffolded: [], errors: [] }
   const scaffolded = []
   const errors = []
 
-  for (const feature of fs.readdirSync(COC_ROOT, { withFileTypes: true })) {
-    if (!feature.isDirectory()) continue
-    if (SKIP_FEATURES.has(feature.name)) continue
-
-    const featureDir = path.join(COC_ROOT, feature.name)
-    const jsonPath = path.join(featureDir, 'scenarios.json')
-
-    let doc
-    if (fs.existsSync(jsonPath)) {
-      try {
-        doc = JSON.parse(fs.readFileSync(jsonPath, 'utf8'))
-      } catch (e) {
-        errors.push({ feature: feature.name, error: e.message })
-        continue // never clobber a broken file
-      }
-    } else {
-      doc = emptyFeatureDoc()
+  // CoC root: every feature folder (minus skips).
+  if (fs.existsSync(COC_ROOT)) {
+    for (const feature of fs.readdirSync(COC_ROOT, { withFileTypes: true })) {
+      if (!feature.isDirectory()) continue
+      if (SKIP_FEATURES.has(feature.name)) continue
+      scaffoldFeature(path.join(COC_ROOT, feature.name), feature.name, scaffolded, errors)
     }
+  }
 
-    doc.pages = doc.pages || {}
-
-    const liveKeys = pageKeysOnDisk(featureDir)
-    let changed = !fs.existsSync(jsonPath) // new file → must write
-
-    // Add missing stubs.
-    for (const key of liveKeys) {
-      if (!(key in doc.pages)) {
-        doc.pages[key] = emptyPageEntry()
-        changed = true
-      } else if (doc.pages[key]._status === 'page-removed') {
-        // File came back — clear the removed flag but keep any content.
-        delete doc.pages[key]._status
-        changed = true
-      }
-    }
-
-    // Flag orphans.
-    for (const key of Object.keys(doc.pages)) {
-      if (!liveKeys.includes(key) && doc.pages[key]._status !== 'page-removed') {
-        doc.pages[key]._status = 'page-removed'
-        changed = true
-      }
-    }
-
-    if (changed) {
-      fs.writeFileSync(jsonPath, JSON.stringify(doc, null, 2) + '\n')
-      scaffolded.push(feature.name)
+  // Caseworking root: only the named features that use scenario docs.
+  for (const feature of CASEWORKING_FEATURES) {
+    const featureDir = path.join(CASEWORKING_ROOT, feature)
+    if (fs.existsSync(featureDir)) {
+      scaffoldFeature(featureDir, feature, scaffolded, errors)
     }
   }
 
@@ -125,4 +146,4 @@ if (require.main === module) {
   if (!scaffolded.length && !errors.length) console.log('[scenarios] no changes')
 }
 
-module.exports = { scaffold }
+module.exports = { scaffold, COC_ROOT, CASEWORKING_ROOT, CASEWORKING_FEATURES }

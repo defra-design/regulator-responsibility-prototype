@@ -93,7 +93,7 @@ function registerCaseworkRoutes (router) {
   // The branch sits around the existing render, so when the param is
   // absent the persona stubs stay bare (unchanged from Phase 29). A
   // raw res.json of computed data is data, not HTML built in a route.
-  router.get('/casework', function (req, res) {
+  router.get('/caseworking/casework', function (req, res) {
     var view = req.query.view === 'caseworker' ? 'caseworker' : 'team-lead'
     applyPersonaForJourney(req, view)
     if (req.query.debug === 'cases') {
@@ -107,7 +107,7 @@ function registerCaseworkRoutes (router) {
         thresholds: engine.THRESHOLDS
       })
     }
-    res.render(version + '/casework/' + view, { activeView: view })
+    res.render(version + '/caseworking/casework/' + view, { activeView: view })
   })
 
 }

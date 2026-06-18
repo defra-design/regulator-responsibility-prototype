@@ -1,0 +1,56 @@
+{#
+  Notes — shared block for review pages and the certificate tab. Lists the
+  notes recorded against one context and offers the add-note form (copy
+  mirrored from the allocation case-notes pattern).
+
+  Set before including:
+    notesHeading  block heading (e.g. "Notes", "Comments")
+    notesEmpty    empty-state line
+    notesList     array of { date, author, text }
+    notesContext  session context key (e.g. "pkg-P25EP1003320001")
+    notesReturn   query string of the page to return to (e.g. "?section=…")
+  Reads `pocErrors` for the one-shot validation error.
+#}
+{% set notesError = pocErrors and pocErrors.key == ('note-' + notesContext) %}
+
+<h3 class="govuk-heading-m govuk-!-margin-top-6" id="notes">{{ notesHeading }}</h3>
+
+{% if notesError %}
+  {{ govukErrorSummary({
+    titleText: "There is a problem",
+    errorList: [{ text: "Enter a note", href: "#note-text" }]
+  }) }}
+{% endif %}
+
+{% if notesList | length > 0 %}
+  {% set noteRows = [] %}
+  {% for n in notesList %}
+    {% set noteHtml %}<span class="govuk-!-font-weight-bold">{{ n.author }}</span><br>{{ n.text }}{% endset %}
+    {% set noteRows = (noteRows.push({
+      key: { text: n.date },
+      value: { html: noteHtml }
+    }), noteRows) %}
+  {% endfor %}
+  {{ govukSummaryList({ rows: noteRows }) }}
+{% else %}
+  <p class="govuk-body govuk-hint">{{ notesEmpty }}</p>
+{% endif %}
+
+<form method="post" action="/{{ version }}/caseworking/org-single-view-poc/note" novalidate>
+  <input type="hidden" name="note-context" value="{{ notesContext }}">
+  <input type="hidden" name="note-return" value="{{ notesReturn }}">
+  {{ govukTextarea({
+    name: "note-text",
+    id: "note-text",
+    label: {
+      text: "Add a note",
+      classes: "govuk-label--s"
+    },
+    rows: 4,
+    errorMessage: { text: "Enter a note" } if notesError else null
+  }) }}
+  {{ govukButton({
+    text: "Add note",
+    classes: "govuk-button--secondary"
+  }) }}
+</form>

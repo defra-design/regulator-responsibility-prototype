@@ -1,0 +1,101 @@
+{#
+  Registration — Level 2.
+
+  When a year is selected (?submission=YYYY) we show that submission's detail
+  page. Otherwise we show the files-by-year matrix: the three files that make up
+  each year's registration submission (organisation details, packaging data,
+  registration fee), with year-on-year comparison for the organisation details
+  and the fee. Packaging data comparison lives in the Packaging data tab.
+#}
+
+{% if regQuery %}
+  {% include version ~ "/caseworking/org-single-view-poc/includes/query-registration.njk" %}
+{% elif regSubmission %}
+  {% include version ~ "/caseworking/org-single-view-poc/includes/registration-submission.njk" %}
+{% else %}
+
+<section class="cw-panel cw-panel--first">
+<h2 class="govuk-heading-l govuk-!-margin-bottom-1">Registration</h2>
+<p class="govuk-hint govuk-!-margin-bottom-4">The three files submitted for each registration year. Select a year to review its submission.</p>
+
+{# ── Needs actioning ─────────────────────────────────────────────────── #}
+{% if regPending %}
+  {% set bannerHtml %}
+    <p class="govuk-notification-banner__heading">{{ regPending.year }} registration needs review</p>
+    <p class="govuk-body"><a class="govuk-link" href="{{ regPending.href }}">Review the {{ regPending.year }} registration submission</a></p>
+  {% endset %}
+  {{ govukNotificationBanner({ titleText: "Important", titleHeadingLevel: 3, html: bannerHtml }) }}
+{% endif %}
+
+{# ── Files-by-year matrix ────────────────────────────────────────────── #}
+{% set headCells = [{ text: "File", classes: "govuk-!-width-one-quarter" }] %}
+{% for y in regMatrix.years %}
+  {% set yearHtml %}
+    <a class="govuk-link govuk-link--no-visited-state" href="{{ y.href }}">{{ y.year }}</a>
+    {{ govukTag({ text: y.status, classes: y.statusTag + " govuk-!-display-block govuk-!-margin-top-1" }) }}
+  {% endset %}
+  {% set headCells = (headCells.push({ html: yearHtml, classes: "cw-col--pending" if y.isPending }), headCells) %}
+{% endfor %}
+
+{% set matrixRows = [] %}
+{% for r in regMatrix.rows %}
+  {% set rowCells = [{ text: r.label }] %}
+  {% for c in r.cells %}
+    {% set y = regMatrix.years[loop.index0] %}
+    {% set cellHtml %}
+      {% if c.fee %}<span class="govuk-!-margin-right-1">{{ c.fee }}</span>{% endif %}{{ govukTag({ text: c.status, classes: c.statusTag }) }}
+    {% endset %}
+    {% set rowCells = (rowCells.push({ html: cellHtml, classes: "cw-col--pending" if y.isPending }), rowCells) %}
+  {% endfor %}
+  {% set matrixRows = (matrixRows.push(rowCells), matrixRows) %}
+{% endfor %}
+
+{{ govukTable({
+  caption: "Files submitted for each registration year",
+  captionClasses: "govuk-visually-hidden",
+  firstCellIsHeader: true,
+  head: headCells,
+  rows: matrixRows
+}) }}
+
+{# ── Compare across years ────────────────────────────────────────────── #}
+<h3 class="govuk-heading-m govuk-!-margin-top-6">Compare across years</h3>
+
+{% set orgCompareHtml %}
+  {% set orgHead = [{ text: "Detail" }] %}
+  {% for y in regMatrix.years %}{% set orgHead = (orgHead.push({ text: y.year }), orgHead) %}{% endfor %}
+  {% set orgRows = [] %}
+  {% for f in orgCompareRows %}
+    {% set cells = [{ text: f.field }] %}
+    {% for v in f.values %}
+      {% set vHtml %}{{ v.value }}{% if v.changed %}<br>{{ govukTag({ text: "Changed", classes: "govuk-tag--yellow" }) }}{% endif %}{% endset %}
+      {% set cells = (cells.push({ html: vHtml }), cells) %}
+    {% endfor %}
+    {% set orgRows = (orgRows.push(cells), orgRows) %}
+  {% endfor %}
+  {{ govukTable({ caption: "Organisation details by year", captionClasses: "govuk-visually-hidden", firstCellIsHeader: true, head: orgHead, rows: orgRows }) }}
+{% endset %}
+
+{{ govukDetails({ summaryText: "Compare organisation details", html: orgCompareHtml }) }}
+
+{% set feeCompareHtml %}
+  {% set feeRows = [] %}
+  {% for r in feeCompareRows %}
+    {% set feeRows = (feeRows.push([{ text: r.year }, { text: r.fee }, { text: r.change }]), feeRows) %}
+  {% endfor %}
+  {{ govukTable({
+    caption: "Registration fee by year",
+    captionClasses: "govuk-visually-hidden",
+    firstCellIsHeader: true,
+    head: [{ text: "Compliance year" }, { text: "Fee" }, { text: "Change" }],
+    rows: feeRows
+  }) }}
+{% endset %}
+
+{{ govukDetails({ summaryText: "Compare registration fee", html: feeCompareHtml }) }}
+
+{% set pkgNote %}Packaging data is reviewed and compared in the <a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/caseworking/org-single-view-poc?section=packaging">Packaging data</a> tab.{% endset %}
+{{ govukInsetText({ html: pkgNote }) }}
+</section>
+
+{% endif %}

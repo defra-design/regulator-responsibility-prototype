@@ -302,7 +302,7 @@ function producerBase (producer) {
   // Deep-link OUT to the org single view POC for this producer. Keeps the
   // existing ?section=... shape the copied signals build. NEVER imports the
   // target route — this is a plain string.
-  return '/v3/org-single-view-poc?org=' + producer.org.orgId;
+  return '/v3/caseworking/org-single-view-poc?org=' + producer.org.orgId;
 }
 
 function buildProducerSignals (producer) {
