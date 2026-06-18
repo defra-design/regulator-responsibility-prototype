@@ -89,7 +89,7 @@ The caseworker list (`caseworker/certificates.njk`) replaces the old "All submis
 
 | Tab | Source data | Default sort | `sortColumn` param | Action button |
 |---|---|---|---|---|
-| **Your tasks** | My active cases — Pending + Not submitted ("{n} cases to action") in the top table, plus a separate **Completed submissions** table beneath holding my Accepted + Cancelled cases as an audit trail | Active table by status: Pending → Not submitted, oldest pending first. Completed table: Accepted then Cancelled, alphabetical (no client re-sort on init). | `status` | None |
+| **Your tasks** | My active submissions — Pending + Not submitted ("{n} submissions to action") in the top table, plus a separate **Completed submissions** table beneath holding my Accepted + Cancelled cases as an audit trail | Active table by status: Pending → Not submitted, oldest pending first. Completed table: Accepted then Cancelled, alphabetical (no client re-sort on init). | `status` | None |
 | **Pending** | Pending review across the whole producer-type pool | Unallocated first (oldest date), then allocated (by assignee name, oldest date) | `assigned-to` | "Assign to me" — only unallocated rows are selectable |
 | **Accepted** | All accepted | Submission date, oldest first | `date` | None |
 | **Not submitted** | Not submitted + Late | Percentage met, low to high | `percentage` | None |

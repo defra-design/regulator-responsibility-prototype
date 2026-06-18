@@ -1668,9 +1668,9 @@ function registerM3AllocationRoutes (router) {
       // drop into a separate audit table, so the tab + its copy emphasise work
       // to do.
       mineTabLabel: 'Your tasks',
-      mineSummaryBase: 'case{n_s} to action',
+      mineSummaryBase: 'submission{n_s} to action',
       mineCaptionText: 'Active submissions',
-      mineEmptyText: 'You have no cases to action. Claim cases from the Pending tab.',
+      mineEmptyText: 'You have no submissions to action. Assign submissions from the Pending tab.',
       version: version
     }))
   })
