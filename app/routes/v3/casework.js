@@ -26,7 +26,10 @@ var version = 'v3'
 // no session state), and the provisional thresholds config lives
 // in the lib, not a session key (runtime override was deferred).
 var SESSION_KEYS = {
-  PERSONA: 'cw-persona'
+  PERSONA: 'cw-persona',
+  // Phase 31 mock-allocation seed (D-01). Phase 32's allocation UI will
+  // reassign through this same key — it is the Phase 32 hand-off key.
+  CASEWORKER_ASSIGNMENTS: 'cw-caseworker-assignments'
 }
 
 // ============================================
@@ -56,6 +59,33 @@ var PERSONAS = {
       roleLabel: 'Caseworker'
     }
   }
+}
+
+// Mock caseworkers — stand in until Phase 32 builds real allocation (D-01).
+// cw- namespace only. cs-cw-01 matches the existing caseworker persona above.
+var MOCK_CASEWORKERS = [
+  { id: 'cs-cw-01', name: 'Sarah Sheridan' },
+  { id: 'cs-cw-02', name: 'James Okafor' },
+  { id: 'cs-cw-03', name: 'Priya Nair' }
+]
+
+// Seed the mock caseworker-assignment map once per session (idempotent).
+// Distributes the 11 flagged cases round-robin across the 3 MOCK_CASEWORKERS by
+// index so no caseworker holds 0 (11 / 3 => two get 4, one gets 3). Stored under
+// SESSION_KEYS.CASEWORKER_ASSIGNMENTS, keyed case.key => { caseworkerId, caseworkerName }.
+// This seed is the data Phase 32's allocation reassigns through the same key.
+function seedCaseworkerAssignments (req) {
+  if (req.session.data[SESSION_KEYS.CASEWORKER_ASSIGNMENTS]) return
+  // Local require — same pattern as the ?debug=cases branch below. casework-engine
+  // is the only cross-module import (a cw- lib); no CoC / allocation imports.
+  var engine = require('../../lib/casework-engine')
+  var flagged = engine.getSplit().flagged
+  var assignments = {}
+  flagged.forEach(function (c, i) {
+    var cw = MOCK_CASEWORKERS[i % MOCK_CASEWORKERS.length]
+    assignments[c.key] = { caseworkerId: cw.id, caseworkerName: cw.name }
+  })
+  req.session.data[SESSION_KEYS.CASEWORKER_ASSIGNMENTS] = assignments
 }
 
 // Set currentUser to a journey's persona if it isn't already set to that persona.
