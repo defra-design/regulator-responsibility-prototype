@@ -104,6 +104,163 @@ function applyPersonaForJourney (req, key) {
 }
 
 // ============================================
+// DASHBOARD / CASE-LIST DATA BUILDERS
+// ============================================
+//
+// Both builders return PLAIN DATA objects — never HTML strings (routes-vs-
+// templates rule, CLAUDE.md). All figures derive from the casework-engine (the
+// only cross-module require); no hard-coded counts. Each case row carries an
+// assigneeName from the seeded cw-caseworker-assignments map, kept SEPARATE from
+// review/risk status (D-02). Deep-links OUT to the org single view are plain
+// strings — that route is linked to, never required.
+
+// The four processes in a stable display order, with a human label for each.
+var PROCESS_META = [
+  { key: 'packaging', label: 'Packaging data' },
+  { key: 'registration', label: 'Registration' },
+  { key: 'approved-person', label: 'Approved person' },
+  { key: 'certificate', label: 'Certificate of compliance' }
+]
+
+// Look up the seeded assignee name for a case, falling back when unassigned.
+function assigneeNameFor (assignments, key) {
+  return (assignments && assignments[key] && assignments[key].caseworkerName) || '[Unassigned]'
+}
+
+// Build the team-lead dashboard data object shared by BOTH variant routes —
+// only the headline-numbers include differs between the two views (D-06).
+function getDashboardData (req) {
+  // Always seed before any render so the workload panel and assignee columns
+  // have data. seedCaseworkerAssignments is idempotent.
+  seedCaseworkerAssignments(req)
+  var engine = require('../../lib/casework-engine')
+  var split = engine.getSplit()
+  var allCases = engine.buildAllCases()
+  var assignments = req.session.data[SESSION_KEYS.CASEWORKER_ASSIGNMENTS]
+
+  var flaggedCount = split.counts.flagged
+  var autoCount = split.counts.autoApprovable
+  var totalCount = split.counts.total
+  var autoPct = Math.round((autoCount / totalCount) * 100)
+  var flaggedPct = Math.round((flaggedCount / totalCount) * 100)
+
+  // Per-process flagged breakdown, each with a drill-down into the filtered
+  // case list (D-10). One entry per process, in stable order.
+  var perProcess = {}
+  PROCESS_META.forEach(function (p) {
+    var count = split.flagged.filter(function (c) { return c.process === p.key }).length
+    perProcess[p.key] = {
+      label: p.label,
+      flaggedCount: count,
+      drillDownHref: '/' + version + '/caseworking/casework/cases?process=' + p.key
+    }
+  })
+
+  // Do-next shortlist (D-07/D-08): all flagged cases are teamLeadBound; sort
+  // red-first then by oldest period (year string ascending), take the top 5,
+  // and enrich each with assigneeName (D-02) and a deep-link out to open it.
+  var doNext = split.flagged.filter(function (c) { return c.teamLeadBound })
+    .slice()
+    .sort(function (a, b) {
+      if (a.severity !== b.severity) return a.severity === 'red' ? -1 : 1
+      return a.period < b.period ? -1 : (a.period > b.period ? 1 : 0)
+    })
+    .slice(0, 5)
+    .map(function (c) {
+      return {
+        key: c.key,
+        orgName: c.orgName,
+        process: c.process,
+        processLabel: processLabelFor(c.process),
+        headlineReason: (c.signals[0] && c.signals[0].title) || '',
+        tag: c.signals[0] && c.signals[0].tag,
+        severity: c.severity,
+        assigneeName: assigneeNameFor(assignments, c.key),
+        openHref: '/' + version + '/caseworking/org-single-view-poc?org=' + c.orgId
+      }
+    })
+
+  // Per-caseworker workload (DASH-06): each mock caseworker's open and flagged
+  // load, counted from allCases cross-referenced with the assignments map.
+  var caseworkers = MOCK_CASEWORKERS.map(function (cw) {
+    var openCount = 0
+    var flaggedLoad = 0
+    allCases.forEach(function (c) {
+      var a = assignments && assignments[c.key]
+      if (!a || a.caseworkerId !== cw.id) return
+      openCount += 1
+      if (c.flagged) flaggedLoad += 1
+    })
+    return { id: cw.id, name: cw.name, openCount: openCount, flaggedCount: flaggedLoad }
+  })
+
+  return {
+    split: split,
+    perProcess: perProcess,
+    flaggedCount: flaggedCount,
+    autoCount: autoCount,
+    totalCount: totalCount,
+    autoPct: autoPct,
+    flaggedPct: flaggedPct,
+    doNext: doNext,
+    caseworkers: caseworkers,
+    activeNav: 'dashboard'
+  }
+}
+
+// Human label for a process token (used by the data builders only — the route
+// passes labels to the template so no label-building happens in Nunjucks).
+function processLabelFor (key) {
+  var found = PROCESS_META.filter(function (p) { return p.key === key })[0]
+  return found ? found.label : key
+}
+
+// Build the filtered case-list data object (D-03). Reads ?process= / ?severity=
+// / ?split= and filters the engine's case list before render. Each case is
+// enriched with assigneeName (D-02) and a deep-link out. Unrecognised filter
+// values simply match nothing (strict equality — no eval, no file access).
+function getCasesData (req) {
+  seedCaseworkerAssignments(req)
+  var engine = require('../../lib/casework-engine')
+  var assignments = req.session.data[SESSION_KEYS.CASEWORKER_ASSIGNMENTS]
+
+  var process = req.query.process
+  var severity = req.query.severity
+  var split = req.query.split
+
+  var cases = engine.buildAllCases().filter(function (c) {
+    if (process && c.process !== process) return false
+    if ((severity === 'red' || severity === 'amber') && c.severity !== severity) return false
+    if (split === 'flagged' && c.flagged !== true) return false
+    if (split === 'auto' && c.flagged !== false) return false
+    return true
+  }).map(function (c) {
+    return {
+      key: c.key,
+      orgName: c.orgName,
+      orgId: c.orgId,
+      process: c.process,
+      processLabel: processLabelFor(c.process),
+      period: c.period,
+      headlineReason: (c.signals[0] && c.signals[0].title) || '',
+      tag: c.signals[0] && c.signals[0].tag,
+      severity: c.severity,
+      flagged: c.flagged,
+      assigneeName: assigneeNameFor(assignments, c.key),
+      openHref: '/' + version + '/caseworking/org-single-view-poc?org=' + c.orgId
+    }
+  })
+
+  return {
+    cases: cases,
+    filterProcess: req.query.process || null,
+    filterSeverity: req.query.severity || null,
+    filterSplit: req.query.split || null,
+    activeNav: 'cases'
+  }
+}
+
+// ============================================
 // ROUTE REGISTRATION
 // ============================================
 
@@ -138,6 +295,32 @@ function registerCaseworkRoutes (router) {
       })
     }
     res.render(version + '/caseworking/casework/' + view, { activeView: view })
+  })
+
+  // ------------------------------------------
+  // GET /casework/dashboard + /casework/dashboard--charts + /casework/cases
+  // ------------------------------------------
+  // Dashboard routes use the identical getDashboardData() — only the
+  // headline-numbers include differs between views (D-06). applyPersonaForJourney
+  // runs first in every handler so a direct link / snapshot lands in team-lead
+  // context (D-09). No HTML strings — the builders return plain data objects.
+
+  // Variant A (default landing — numeric cards + per-process table).
+  router.get('/caseworking/casework/dashboard', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    res.render(version + '/caseworking/casework/dashboard', getDashboardData(req))
+  })
+
+  // Variant B (doughnut / chart split) — SAME data, different headline block (D-06).
+  router.get('/caseworking/casework/dashboard--charts', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    res.render(version + '/caseworking/casework/dashboard--charts', getDashboardData(req))
+  })
+
+  // Filtered case list — pre-filtered by ?process= / ?severity= / ?split= (D-03).
+  router.get('/caseworking/casework/cases', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    res.render(version + '/caseworking/casework/cases', getCasesData(req))
   })
 
 }
