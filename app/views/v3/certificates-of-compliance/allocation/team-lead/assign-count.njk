@@ -33,22 +33,11 @@
       }) }}
     {% endif %}
 
-    <span class="govuk-caption-l">{{ memberName }}</span>
-    <h1 class="govuk-heading-l">Assign submissions</h1>
+    <h1 class="govuk-heading-l">Assign pending submissions to {{ memberName }}</h1>
 
-    {{ govukSummaryList({
-      classes: "govuk-!-margin-bottom-6",
-      rows: [
-        {
-          key: { text: "Pending submissions to assign" },
-          value: { text: poolCount | numComma }
-        },
-        {
-          key: { text: memberName + "'s active caseload" },
-          value: { text: currentCaseload | numComma }
-        }
-      ]
-    }) }}
+    <p class="govuk-body-l govuk-!-margin-bottom-6" aria-live="polite" aria-atomic="true" id="m3-assign-counter">
+      <strong>{{ poolCount }}</strong> of {{ poolCount }} left to assign
+    </p>
 
     <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/team-lead/assign-count" novalidate>
       <input type="hidden" name="member" value="{{ memberId }}">
@@ -56,11 +45,11 @@
 
       {{ govukInput({
         label: {
-          text: "How many submissions do you want to assign?",
+          text: "Submissions to assign",
           classes: "govuk-label--m"
         },
         hint: {
-          text: "You can assign up to " + poolCount
+          text: "You can assign up to " + (poolCount | numComma) + ". " + memberName + " currently has " + (currentCaseload | numComma) + " active submissions."
         },
         id: "assign-count",
         name: "assign-count",
@@ -76,6 +65,21 @@
         <a class="govuk-link" href="{{ cancelHref }}">Cancel</a>
       </div>
     </form>
+
+    <script>
+      (function() {
+        var total = {{ poolCount }};
+        var input = document.getElementById('assign-count');
+        var counter = document.getElementById('m3-assign-counter');
+        if (!input || !counter) return;
+        function update() {
+          var remaining = Math.max(0, total - (parseInt(input.value, 10) || 0));
+          counter.innerHTML = '<strong>' + remaining + '</strong> of ' + total + ' left to assign';
+        }
+        input.addEventListener('input', update);
+        update();
+      })();
+    </script>
 
   </div>
 </div>
