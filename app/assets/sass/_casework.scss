@@ -1,0 +1,79 @@
+// =============================================================================
+// casework
+// -----------------------------------------------------------------------------
+// Scoped styles for the team-lead casework dashboard (Phase 31). Wrapped in
+// `.casework` so nothing here leaks into other pages — mirrors the `.v3 { ... }`
+// wrapper in _v3.scss.
+//
+// Only casework-specific stat-card and panel chrome lives here. The doughnut
+// chart (.v3-full-doughnut*) and chart legend (.v3-chart-legend*) are already
+// defined in _v3.scss under the .v3 wrapper, which casework pages inherit
+// (they extend layouts/v3.njk) — so those are NOT re-defined here.
+//
+// GOV.UK-first: sizing via govuk-spacing(), colours via govuk-colour() /
+// $govuk-* tokens, type via @include govuk-font(). No raw px or hex literals.
+// =============================================================================
+
+.casework {
+
+  // ---------------------------------------------------------------------------
+  // Stat card — bordered container with a coloured header strip and a big stat
+  // ---------------------------------------------------------------------------
+  .casework-stat-card {
+    border: 1px solid $govuk-border-colour;
+    background-color: govuk-colour("white");
+    padding: govuk-spacing(4);
+    margin-bottom: govuk-spacing(4);
+  }
+
+  .casework-stat-card__header {
+    @include govuk-font($size: 16, $weight: bold);
+    padding: govuk-spacing(2) govuk-spacing(3);
+    // Default: grey header strip.
+    background-color: govuk-colour("mid-grey");
+    color: govuk-colour("black");
+
+    &--red {
+      background-color: govuk-colour("red");
+      color: govuk-colour("white");
+    }
+
+    &--green {
+      background-color: govuk-colour("green");
+      color: govuk-colour("white");
+    }
+
+    &--grey {
+      background-color: govuk-colour("mid-grey");
+      color: govuk-colour("black");
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Big stat — the large number plus its "of N" denominator
+  // ---------------------------------------------------------------------------
+  .casework-big-stat {
+    padding: govuk-spacing(3) govuk-spacing(3) 0;
+  }
+
+  .casework-big-stat__number {
+    @include govuk-font($size: 48, $weight: bold);
+    display: block;
+  }
+
+  .casework-big-stat__denominator {
+    @include govuk-font($size: 19);
+    display: block;
+    margin-top: govuk-spacing(1);
+    color: $govuk-secondary-text-colour;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Panel — light container for the do-next list and workload sections
+  // ---------------------------------------------------------------------------
+  .casework-panel {
+    border-top: 2px solid govuk-colour("blue");
+    padding-top: govuk-spacing(4);
+  }
+
+}
