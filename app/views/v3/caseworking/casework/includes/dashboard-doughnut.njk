@@ -1,0 +1,106 @@
+{# Variant B headline block — full doughnut chart (two-slice casework split).
+   Reuses the existing app-full-doughnut vanilla JS contract (application.js)
+   and the .v3-full-doughnut* / .v3-chart-legend* classes defined in _v3.scss —
+   no new chart library, no new JS.
+
+   Pure include (no extends, no blocks, no macro imports). Included below the
+   variant toggle by dashboard--charts.njk only.
+
+   Expects (from getDashboardData(), app/routes/v3/casework.js):
+     - autoCount: integer (149 in fixture)
+     - flaggedCount: integer (11)
+     - totalCount: integer (160)
+
+   Two slices only (auto + flagged), so only --stop1 is needed for the ring:
+   the green slice fills 0..stop1, red fills the rest. Percentages are computed
+   in-template; a 3% visual minimum keeps the small red slice visible while the
+   legend shows the true percentages. All copy is bracketed placeholder tokens. #}
+
+{% if totalCount > 0 %}
+  {% set autoPctCalc = ((autoCount / totalCount) * 100) | round %}
+  {% set flaggedPctCalc = ((flaggedCount / totalCount) * 100) | round %}
+{% else %}
+  {% set autoPctCalc = 0 %}
+  {% set flaggedPctCalc = 0 %}
+{% endif %}
+
+{# ---- Visual percentages with a 3% minimum for non-zero slices ---- #}
+{% set minSlice = 3 %}
+{% set vizAuto = autoPctCalc if autoPctCalc >= minSlice or autoCount == 0 else minSlice %}
+{% set vizFlagged = flaggedPctCalc if flaggedPctCalc >= minSlice or flaggedCount == 0 else minSlice %}
+
+{# Normalise visual percentages so they sum to 100 #}
+{% set vizTotal = vizAuto + vizFlagged %}
+{% if vizTotal > 0 %}
+  {% set vizAuto = (vizAuto / vizTotal * 100) | round(2) %}
+  {% set vizFlagged = (vizFlagged / vizTotal * 100) | round(2) %}
+{% endif %}
+
+{# Single stop position for the two-slice conic-gradient ring #}
+{% set stop1 = vizAuto %}
+
+<div class="v3-progress-dashboard govuk-!-margin-bottom-6">
+
+  {# ---- Doughnut chart ---- #}
+  <div class="v3-full-doughnut" role="img" aria-label="[Casework split: {{ autoCount }} auto-approved, {{ flaggedCount }} flagged, of {{ totalCount }} total]" data-module="app-full-doughnut" data-slices='[{"label":"[Auto-approved]","count":{{ autoCount }},"pct":{{ autoPctCalc }},"colour":"#00703c"},{"label":"[Flagged]","count":{{ flaggedCount }},"pct":{{ flaggedPctCalc }},"colour":"#d4351c"}]' data-total="{{ totalCount }}">
+
+    <div class="v3-full-doughnut__ring" aria-hidden="true" style="--stop1: {{ stop1 }}%;"></div>
+
+    <div class="v3-full-doughnut__cutout" aria-hidden="true"></div>
+    <div class="v3-full-doughnut__tooltip" aria-hidden="true" hidden>
+      <span class="v3-full-doughnut__tooltip-swatch"></span>
+      <span class="v3-full-doughnut__tooltip-text"></span>
+    </div>
+
+    <div class="v3-full-doughnut__centre" aria-hidden="true">
+      <span class="v3-full-doughnut__centre-number">{{ totalCount }}</span>
+      <span class="v3-full-doughnut__centre-label">[case units]</span>
+    </div>
+
+  </div>
+
+  {# ---- Legend with keyboard-accessible buttons. data-slice values MUST match
+         the data-slices label strings above exactly. ---- #}
+  <ul class="v3-chart-legend govuk-!-margin-top-4 govuk-!-margin-bottom-0" aria-label="[Chart legend]">
+    <li class="v3-chart-legend__item">
+      <button class="v3-chart-legend__btn" type="button" data-slice="[Auto-approved]" aria-pressed="false">
+        <span class="v3-chart-legend__swatch v3-chart-legend__swatch--green" aria-hidden="true"></span>
+        <span class="v3-chart-legend__label">[Auto-approved]</span>
+        <span class="v3-chart-legend__value">{{ autoCount | numComma }}</span>
+        <span class="v3-chart-legend__label">({{ autoPctCalc }}%)</span>
+      </button>
+    </li>
+    <li class="v3-chart-legend__item">
+      <button class="v3-chart-legend__btn" type="button" data-slice="[Flagged]" aria-pressed="false">
+        <span class="v3-chart-legend__swatch v3-chart-legend__swatch--red" aria-hidden="true"></span>
+        <span class="v3-chart-legend__label">[Flagged]</span>
+        <span class="v3-chart-legend__value">{{ flaggedCount | numComma }}</span>
+        <span class="v3-chart-legend__label">({{ flaggedPctCalc }}%)</span>
+      </button>
+    </li>
+  </ul>
+
+  {# ---- Visually hidden data table for screen readers ---- #}
+  <div class="govuk-visually-hidden">
+    <table class="govuk-table">
+      <caption class="govuk-table__caption">[Casework split data]</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th class="govuk-table__header" scope="col">[Status]</th>
+          <th class="govuk-table__header" scope="col">[Count]</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">[Auto-approved]</td>
+          <td class="govuk-table__cell">{{ autoCount }}</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">[Flagged]</td>
+          <td class="govuk-table__cell">{{ flaggedCount }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

@@ -1,0 +1,56 @@
+{# Variant: dashboard--charts — doughnut/chart split (Variant B)
+   Rationale: a single full doughnut shows the auto-vs-flagged split as
+   proportional slices in one glanceable view; the numeric cards + per-process
+   table live on /dashboard (Variant A, default landing) — D-05.
+   Trade-offs: more glanceable than the cards, but less precise per-process.
+   Only the headline block differs between variants — the do-next list and
+   workload panel below are shared includes so the two variants cannot drift
+   (D-06). #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  [Casework — team lead dashboard] - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/caseworking/casework"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="casework">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l">[Compliance year 2026]</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">[Casework overview]</h1>
+
+      {# Casework shell nav (Dashboard / Cases) — Dashboard marked active (D-09) #}
+      {% include "v3/caseworking/casework/includes/casework-shell.njk" %}
+
+      {# Variant toggle — Cards view vs Chart view (D-05). This is the chart view
+         page, so [Chart view] is hardcoded aria-current="page". #}
+      <nav class="moj-sub-navigation" aria-label="Dashboard view">
+        <ul class="moj-sub-navigation__list">
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link" href="/{{ version }}/caseworking/casework/dashboard">[Cards view]</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link" aria-current="page" href="/{{ version }}/caseworking/casework/dashboard--charts">[Chart view]</a>
+          </li>
+        </ul>
+      </nav>
+
+      {# Variant B headline block: doughnut chart + legend + SR table #}
+      {% include "v3/caseworking/casework/includes/dashboard-doughnut.njk" %}
+
+      {# Shared below the headline (identical across both variants — D-06) #}
+      {% include "v3/caseworking/casework/includes/do-next-list.njk" %}
+      {% include "v3/caseworking/casework/includes/workload-panel.njk" %}
+
+    </div>
+  </div>
+  </div>
+{% endblock %}
