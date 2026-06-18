@@ -583,6 +583,27 @@ function seedAllocationsIfEmpty (req) {
     allocations[certs[i].orgId] = others[j % others.length].id
   }
 
+  // Completed work for the EA caseworker persona (cs-cw-01): a handful of
+  // already-actioned direct-producer certificates stay assigned to them, so the
+  // "Completed submissions" audit trail holds the reviews they have finished —
+  // both accepted and cancelled. The loop above only seeds in-flight cases, so
+  // seed the completed ones here. A cancelled certificate is history (the
+  // producer's resubmission appears separately in Pending), so it sits in the
+  // completed table, not the active queue.
+  var byName = function (a, b) { return a.orgName.localeCompare(b.orgName) }
+  var acceptedCerts = enrichCertificates({}).filter(function (c) {
+    return c.type === 'direct-producer' && c.reviewStatus === 'Accepted'
+  }).sort(byName)
+  for (var k = 0; k < 6 && k < acceptedCerts.length; k++) {
+    allocations[acceptedCerts[k].orgId] = caseworkers[0].id
+  }
+  var cancelledCerts = enrichCertificates({}).filter(function (c) {
+    return c.type === 'direct-producer' && c.reviewStatus === 'Cancelled'
+  }).sort(byName)
+  for (var c2 = 0; c2 < 3 && c2 < cancelledCerts.length; c2++) {
+    allocations[cancelledCerts[c2].orgId] = caseworkers[0].id
+  }
+
   req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
 }
 
@@ -1614,8 +1635,19 @@ function registerM3AllocationRoutes (router) {
       .sort(function (a, b) {
         return a.displayStatusSortKey.localeCompare(b.displayStatusSortKey)
       })
-    data.mineTab = { data: mineCerts, count: mineCerts.length }
-    data.mineCount = mineCerts.length
+    // Split the pile into active work (top table) and completed reviews
+    // (Accepted + Cancelled) — completed certificates stay assigned to the
+    // caseworker for audit, shown in a "Completed submissions" table beneath
+    // the active list.
+    var mineActive = mineCerts.filter(function (c) {
+      return c.displayStatus !== 'Accepted' && c.displayStatus !== 'Cancelled'
+    })
+    var mineCompleted = mineCerts.filter(function (c) {
+      return c.displayStatus === 'Accepted' || c.displayStatus === 'Cancelled'
+    })
+    data.mineTab = { data: mineActive, count: mineActive.length }
+    data.mineCompletedTab = { data: mineCompleted, count: mineCompleted.length }
+    data.mineCount = mineActive.length
 
     var search = buildSearchVars(req, typeFilteredCerts)
 
@@ -1632,6 +1664,13 @@ function registerM3AllocationRoutes (router) {
       complianceSchemeCount: complianceSchemeCount,
       successBanner: successBanner,
       assignError: assignError,
+      // The caseworker "your tasks" tab is active-focused: completed reviews
+      // drop into a separate audit table, so the tab + its copy emphasise work
+      // to do.
+      mineTabLabel: 'Your tasks',
+      mineSummaryBase: 'case{n_s} to action',
+      mineCaptionText: 'Active submissions',
+      mineEmptyText: 'You have no cases to action. Claim cases from the Pending tab.',
       version: version
     }))
   })
