@@ -66,12 +66,12 @@ Regulators can see everything they need to do, in priority order, and complete t
 - ✓ Case allocation: distribute, assign, team lead overview, caseworker My cases workqueue — v3.0
 - ✓ Historical certificates: producer search, organisation interstitial, 7-year compliance history — v3.0
 - ✓ Design-history snapshot tooling (per-page and folder-wide) with variants modal — v3.0
+- ✓ Team lead scheme-wide dashboard across all four submission processes — v4.0 (Phase 31)
 
 ### Active
 
 <!-- v4.0 Unified casework workflow — see REQUIREMENTS.md for REQ-IDs -->
 
-- [ ] Team lead scheme-wide dashboard across all four submission processes
 - [ ] Cross-process caseworker work queue with priority ordering
 - [ ] Risk-led flagging pipeline (analyse, compare to prior years, flag)
 - [ ] Auto-approval of clean submissions with audit log
@@ -156,4 +156,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-15 — Phase 30 complete: risk-flagging pipeline at scheme scale (casework-poc.json dataset + copied signal engine across all four processes + auto-vs-flagged case split, model-only). FLAG-01–04 validated; team-lead dashboard surfacing follows in Phase 31.*
+*Last updated: 2026-06-18 — Phase 31 complete: team-lead casework dashboard surfacing the Phase 30 risk-flagged split — scheme-wide auto/flagged stats across all four processes, a do-next list, drill-down into a filtered case list, and caseworker workload, in two visual variants (numeric cards + doughnut). DASH-01–06 validated; allocation follows in Phase 32.*
