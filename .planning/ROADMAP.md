@@ -155,7 +155,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 31-03-PLAN.md — Variant A dashboard: dashboard.njk + dashboard-headline-cards.njk (stat cards + per-process table)
+- [x] 31-03-PLAN.md — Variant A dashboard: dashboard.njk + dashboard-headline-cards.njk (stat cards + per-process table)
 - [ ] 31-04-PLAN.md — Variant B dashboard + SCSS: dashboard--charts.njk + dashboard-doughnut.njk + _casework.scss
 - [ ] 31-05-PLAN.md — Filtered case list: cases.njk (drill-down target; spine Phase 33 evolves from)
 
@@ -262,7 +262,7 @@ Phases execute in numeric order: 29 → 30 → 31 → 32 → 33 → 34 → 35
 | 28. Case Allocation | v3.0 | 3/3 | Complete | 2026-04-01 |
 | 29. Scaffold and isolation | v4.0 | 1/1 | Complete    | 2026-06-15 |
 | 30. Risk-flagging pipeline at scheme scale | v4.0 | 3/3 | Complete    | 2026-06-15 |
-| 31. Team-lead dashboard | v4.0 | 2/5 | In Progress|  |
+| 31. Team-lead dashboard | v4.0 | 3/5 | In Progress|  |
 | 32. Allocation | v4.0 | 0/TBD | Not started | - |
 | 33. Cross-process caseworker work queue | v4.0 | 0/TBD | Not started | - |
 | 34. Auto-approval and exception review | v4.0 | 0/TBD | Not started | - |

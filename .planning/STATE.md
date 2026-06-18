@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Unified casework workflow
 status: executing
-stopped_at: Phase 31 Plan 02 complete
-last_updated: "2026-06-18T00:00:00.000Z"
-last_activity: 2026-06-18 -- Phase 31 Plan 02 executed (shared dashboard includes: shell, do-next, workload)
+stopped_at: Phase 31 Plan 03 complete
+last_updated: "2026-06-18T10:06:50.069Z"
+last_activity: 2026-06-18 -- Phase 31 Plan 03 executed (Variant A team-lead dashboard: stat cards + per-process table)
 progress:
   total_phases: 7
   completed_phases: 2
   total_plans: 9
-  completed_plans: 6
-  percent: 38
+  completed_plans: 7
+  percent: 78
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-06-15)
 ## Current Position
 
 Phase: 31 (team-lead-dashboard) — EXECUTING
-Plan: 3 of 5
-Status: Executing Phase 31 (Plan 02 complete)
-Last activity: 2026-06-18 -- Phase 31 Plan 02 executed (shared dashboard includes: shell, do-next, workload)
+Plan: 4 of 5
+Status: Executing Phase 31 (Plan 03 complete)
+Last activity: 2026-06-18 -- Phase 31 Plan 03 executed (Variant A team-lead dashboard: stat cards + per-process table)
 
-Progress: [██████████] 100% (Phase 30)
+Progress: [████████░░] 78%
 
 ## Performance Metrics
 
@@ -102,6 +102,7 @@ Progress: [██████████] 100% (Phase 30)
 | Phase 30 P03 | 2min | 1 tasks | 1 files |
 | Phase 31 P01 | 6min | 2 tasks | 1 files |
 | Phase 31 P02 | 5min | 2 tasks | 3 files |
+| Phase 31 P03 | 4min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -128,6 +129,8 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - [Phase 31-01]: getCasesData() filters buildAllCases() by ?process=/?severity=/?split= with strict equality; assigneeName kept separate from review/risk status (D-02); all figures engine-sourced, no hard-coded counts
 - [Phase 31-02]: three shared dashboard includes (casework-shell, do-next-list, workload-panel) under app/views/v3/caseworking/casework/includes/; standalone so both variants {% include %} them and cannot drift (D-06); pure includes, .push() rows, all-placeholder copy
 - [Phase 31-02]: includes consume the FLATTENED getDashboardData() shape (case.headlineReason / case.tag / case.openHref), not the plan's idealised case.signals[0].* — the Wave 1 builder pre-flattens these; nav/open hrefs use the post-restructure /v3/caseworking/casework path
+- [Phase ?]: Phase 31-03: Variant A dashboard uses the post-restructure /v3/caseworking/casework/... URL path for the variant toggle and drill-downs (matching live Wave 1 routes + casework-shell), not the plan prose's pre-restructure /v3/casework/... path
+- [Phase ?]: Phase 31-03: per-process table labels are bracketed placeholder tokens via a template-side lookup (CLAUDE.md placeholder rule); only flaggedCount/drillDownHref come from the route
 
 ### Roadmap Evolution
 
@@ -160,9 +163,9 @@ None
 
 ## Session Continuity
 
-Last session: 2026-06-18T00:00:00.000Z
+Last session: 2026-06-18T10:06:36.272Z
 Stopped at: Phase 31 Plan 02 complete
-Resume file: .planning/phases/31-team-lead-dashboard/31-03-PLAN.md
+Resume file: None
 
 ## Operator Next Steps
 
