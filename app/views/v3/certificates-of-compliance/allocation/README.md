@@ -3,7 +3,7 @@
 **Status:** Active
 
 **Entry points:** the persona links live in the iteration-2 card on the master prototype index (`/`):
-- `/v3/certificates-of-compliance/allocation/team-lead/certificates` — uses the "split by submission status" panel (status × allocation table with per-row Bulk assign links).
+- `/v3/certificates-of-compliance/allocation/team-lead/certificates` — uses the allocation-first panel (To allocate / In progress, scoped to pending, plus the caseworker active-caseload table with a per-row "Assign" quick-allocate link → `team-lead/assign-count`).
 - `/v3/certificates-of-compliance/allocation/caseworker/certificates`
 - `/v3/certificates-of-compliance/allocation/self-organising/certificates` — devolved-regulator small team, no team lead.
 - `/v3/certificates-of-compliance/allocation/team-lead/certificates-hybrid-panel` — same list with the earlier two-panel hybrid variant, kept viewable for comparison. See [design options](/docs/certificates-of-compliance/design-options/allocation-panel-design-options).
@@ -54,7 +54,8 @@ allocation/
 │   ├── detail-action-buttons.njk      Accept / Cancel buttons (allocation flow)
 │   ├── allocation-panel-block.njk     Panel region (live) — wraps allocation-stats + Distribute button
 │   ├── allocation-panel-block--hybrid.njk     Panel region (variant) — two panels: Progress + Allocation pair
-│   ├── allocation-panel-block--by-status.njk  Panel region (variant, on the assessment page) — Progress + a status × allocation table
+│   ├── allocation-panel-block--by-status.njk  Panel region (variant) — Progress + a status × allocation table
+│   ├── allocation-panel-block--allocation-first.njk  Panel region (live, team-lead certificates) — allocation-first overview: To allocate / In progress + caseworker active caseload
 │   ├── allocation-stats.njk           Stat panel — status distribution row + totals row
 │   ├── compliance-progress-stats.njk  4-column stat panel
 │   ├── view-toggle.njk                All / Mine sub-nav (team-lead only — caseworker uses a first "Assigned to me" tab instead)

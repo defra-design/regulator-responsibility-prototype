@@ -783,6 +783,14 @@ function buildListPageData (allCerts, currentUserId) {
       accepted: acceptedStatCount,
       allocated: allocatedCount,
       toAction: toActionCount,
+      // Allocation-first overview (team-lead) — the two headline figures, both
+      // scoped to pending submissions so they line up with the pending total and
+      // the "Bulk assign pending submissions" action. Not submitted is a
+      // secondary case, assigned individually from the Not submitted tab.
+      //   toAllocate  pending submissions not yet assigned to a caseworker
+      //   inProgress  pending submissions already assigned (awaiting review)
+      toAllocate: pendingUnassignedCount,
+      inProgress: pendingAssignedCount,
       pendingAssigned: pendingAssignedCount,
       pendingUnassigned: pendingUnassignedCount,
       notSubmittedAssigned: notSubmittedAssignedCount,
@@ -1088,17 +1096,21 @@ function registerM3AllocationRoutes (router) {
 
     var data = buildListPageData(typeFilteredCerts, currentUser.id)
 
-    // Caseworker allocation breakdown for the "View current allocation by
-    // caseworker" details component. Scoped to the current producer-type view
-    // so the figures line up with the allocation table above. Sorted heaviest
-    // workload first so anyone carrying the most surfaces at the top — the team
-    // lead studies this before bulk-assigning or reassigning. Capacity is not
-    // shown: what a caseworker can take on is a judgement call, not a system
-    // figure.
+    // Caseworker allocation breakdown for the team-lead allocation overview.
+    // Scoped to the current producer-type view so the figures line up with the
+    // headline figures above. "Active caseload" is pending submissions assigned
+    // (awaiting review) — the same scope as the In progress figure. Sorted
+    // heaviest first, so anyone carrying the most active work surfaces at the
+    // top — the team lead studies this before bulk-assigning or reassigning.
+    // Capacity is not shown: what a caseworker can take on is a judgement call,
+    // not a system figure.
     data.caseworkerAllocations = getWorkloadBreakdown(typeFilteredCerts, allocations, getTeamMembers())
-      .sort(function (a, b) { return b.totalAllocated - a.totalAllocated })
+      .sort(function (a, b) { return b.awaitingReview - a.awaitingReview })
     data.caseworkerAllocatedTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
       return sum + cw.totalAllocated
+    }, 0)
+    data.caseworkerActiveTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
+      return sum + cw.awaitingReview
     }, 0)
 
     // "Assigned to me" tab — mirrors the caseworker pattern so the team lead
@@ -1342,6 +1354,100 @@ function registerM3AllocationRoutes (router) {
     delete req.session.data[PENDING_ASSIGN_KEY]
 
     res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + pending.producerType + '&tab=pending')
+  })
+
+  // ------------------------------------------
+  // Assign-by-count — quick allocate from the caseworker breakdown
+  // ------------------------------------------
+  // From the "Assigned to caseworkers" overview, a team lead picks a caseworker
+  // and says how many pending submissions to assign, without selecting
+  // individual rows in the table below. Cases are drawn from the top of the
+  // unallocated pending pool for the current producer type.
+
+  // Shared locals for the GET page and the POST error re-render. Returns null
+  // if the caseworker id is unknown.
+  function buildAssignCountLocals (req, memberId, producerType) {
+    var members = getTeamMembers()
+    var member = members.find(function (m) { return m.id === memberId })
+    if (!member) return null
+
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, members)
+    var typeFiltered = allCerts.filter(function (c) { return c.type === producerType })
+
+    var poolCount = unallocatedForStatus(typeFiltered, 'pending').length
+    var workload = getWorkloadBreakdown(typeFiltered, allocations, members)
+    var w = workload.find(function (x) { return x.id === memberId }) || { awaitingReview: 0 }
+
+    return {
+      memberId: member.id,
+      memberName: member.name,
+      producerType: producerType,
+      poolCount: poolCount,
+      currentCaseload: w.awaitingReview,
+      cancelHref: '/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending',
+      version: version
+    }
+  }
+
+  router.get('/certificates-of-compliance/allocation/team-lead/assign-count', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    seedAllocationsIfEmpty(req)
+    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var locals = buildAssignCountLocals(req, req.query.member, producerType)
+    if (!locals) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
+    }
+    res.render(version + '/certificates-of-compliance/allocation/team-lead/assign-count', locals)
+  })
+
+  router.post('/certificates-of-compliance/allocation/team-lead/assign-count', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    seedAllocationsIfEmpty(req)
+    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var memberId = req.body['member']
+    var locals = buildAssignCountLocals(req, memberId, producerType)
+    if (!locals) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates')
+    }
+
+    var raw = (req.body['assign-count'] || '').toString().trim()
+    var count = parseInt(raw, 10)
+    var error = null
+    if (raw === '' || isNaN(count)) {
+      error = 'Enter how many submissions to assign'
+    } else if (count < 1) {
+      error = 'Enter a number of 1 or more'
+    } else if (count > locals.poolCount) {
+      error = 'There ' + (locals.poolCount === 1 ? 'is' : 'are') + ' only ' + locals.poolCount + ' pending submission' + (locals.poolCount === 1 ? '' : 's') + ' to allocate'
+    }
+
+    if (error) {
+      locals.errors = { summary: [{ text: error, href: '#assign-count' }], count: { text: error } }
+      locals.countValue = raw
+      return res.render(version + '/certificates-of-compliance/allocation/team-lead/assign-count', locals)
+    }
+
+    // Draw `count` cases from the top of the unallocated pending pool and assign
+    // them to the caseworker.
+    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var enriched = addAllocationData(allCerts, allocations, getTeamMembers())
+    var pool = unallocatedForStatus(enriched.filter(function (c) { return c.type === producerType }), 'pending')
+
+    var assigned = Math.min(count, pool.length)
+    for (var i = 0; i < assigned; i++) {
+      allocations[pool[i].orgId] = memberId
+    }
+    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+
+    req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
+      type: 'assign',
+      count: assigned,
+      memberName: locals.memberName
+    }
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/team-lead/certificates?producer-type=' + producerType + '&tab=pending')
   })
 
   // ------------------------------------------

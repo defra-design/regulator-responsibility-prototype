@@ -21,9 +21,10 @@
   {% set dataSourceId = "team-lead-search-data" %}
   {% set showDistributeButton = true %}
   {% set showProducerTypeSubNav = true %}
-  {# Live panel: the "split allocation by submission status" design with per-row
-     Bulk assign links. Other panel variants are kept as includes and compared
-     in /docs/certificates-of-compliance/design-options/allocation-panel-design-options #}
-  {% set allocationPanelInclude = "v3/certificates-of-compliance/allocation/includes/allocation-panel-block--by-status.njk" %}
+  {# Live panel: the "allocation-first overview" design (Option 6) — to allocate
+     / in progress headline figures plus the caseworker breakdown surfaced
+     inline. Other panel variants are kept as includes and compared in
+     /docs/certificates-of-compliance/design-options/allocation-panel-design-options #}
+  {% set allocationPanelInclude = "v3/certificates-of-compliance/allocation/includes/allocation-panel-block--allocation-first.njk" %}
   {% include "v3/certificates-of-compliance/allocation/includes/team-lead-list-body.njk" %}
 {% endblock %}
