@@ -17,17 +17,14 @@
 
       <form action="/{{ version }}/certificates-of-compliance/allocation/distribute-settings" method="post">
 
-        <fieldset class="govuk-fieldset">
-          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-            {% if statusCaption %}<span class="govuk-caption-l">{{ statusCaption }}</span>{% endif %}
-            <h1 class="govuk-fieldset__heading">How many submissions should each team member review?</h1>
-          </legend>
+        {% if teamMembers and teamMembers.length > 0 and unallocatedCount > 0 %}
 
-          <p class="govuk-body govuk-!-margin-bottom-6">
-            {{ govukTag({ text: "Total unassigned submissions: " + unallocatedCount, classes: "govuk-tag--blue" }) }}
+          <h1 class="govuk-heading-l">Assign pending submissions to your team</h1>
+
+          <p class="govuk-body-l govuk-!-margin-bottom-6" aria-live="polite" aria-atomic="true" id="m3-remaining-counter">
+            <strong>{{ unallocatedCount }}</strong> of {{ unallocatedCount }} left to assign
           </p>
 
-          {% if teamMembers and teamMembers.length > 0 and unallocatedCount > 0 %}
           <table class="govuk-table">
             <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Set submissions per team member</caption>
             <thead class="govuk-table__head">
@@ -43,30 +40,25 @@
                   <td class="govuk-table__cell">{{ member.name }}</td>
                   <td class="govuk-table__cell govuk-table__cell--numeric">{{ member.currentWorkload }}</td>
                   <td class="govuk-table__cell govuk-table__cell--numeric">
-                    <input class="govuk-input govuk-input--width-3" id="count-{{ member.id }}" name="count-{{ member.id }}" type="number" value="0" min="0" data-m3-count-input>
+                    <input class="govuk-input govuk-input--width-3" id="count-{{ member.id }}" name="count-{{ member.id }}" type="number" value="0" min="0" inputmode="numeric" spellcheck="false" aria-label="Submissions to assign to {{ member.name }}" data-m3-count-input>
                   </td>
                 </tr>
               {% endfor %}
             </tbody>
           </table>
 
-          <p class="govuk-body" aria-live="polite" id="m3-remaining-counter">
-            <strong>{{ unallocatedCount }}</strong> of {{ unallocatedCount }} submissions remaining to assign
-          </p>
+          {{ govukButton({ text: "Continue" }) }}
 
-        </fieldset>
-
-        {{ govukButton({ text: "Continue" }) }}
         {% elif teamMembers and teamMembers.length > 0 %}
-        </fieldset>
 
-        <h2 class="govuk-heading-m">All submissions are assigned</h2>
-        <p class="govuk-body">There are no unassigned submissions to distribute.</p>
+          <h1 class="govuk-heading-l">All submissions are assigned</h1>
+          <p class="govuk-body">There are no unassigned submissions to distribute.</p>
+
         {% else %}
-        </fieldset>
 
-        <h2 class="govuk-heading-m">No caseworkers available</h2>
-        <p class="govuk-body">You need at least one caseworker on your team before you can bulk assign submissions. Add a caseworker, or contact your service administrator.</p>
+          <h1 class="govuk-heading-l">No caseworkers available</h1>
+          <p class="govuk-body">You need at least one caseworker on your team before you can bulk assign submissions. Add a caseworker, or contact your service administrator.</p>
+
         {% endif %}
 
       </form>
@@ -80,7 +72,7 @@
             var sum = 0;
             inputs.forEach(function(input) { sum += parseInt(input.value, 10) || 0; });
             var remaining = Math.max(0, total - sum);
-            counter.innerHTML = '<strong>' + remaining + '</strong> of ' + total + ' submissions remaining to assign';
+            counter.innerHTML = '<strong>' + remaining + '</strong> of ' + total + ' left to assign';
           }
           inputs.forEach(function(input) { input.addEventListener('input', update); });
         })();
