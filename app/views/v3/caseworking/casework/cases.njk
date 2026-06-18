@@ -1,0 +1,105 @@
+{# Filtered case list — drills down from dashboard figures; the lightweight spine
+   Phase 33 evolves into the full caseworker queue (D-04). Every dashboard stat card
+   and per-process row links here with a pre-set ?process= / ?severity= / ?split=
+   param; getCasesData() applies the filter and this view renders the subset.
+   Deliberately lighter than the Phase 33 queue: no my-work/pool split, no full
+   filter/sort UI. Deep-links OUT to the org single view per row — never imports it.
+   Severity tag and assignee sit in SEPARATE columns (D-02). #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  [Cases] - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/caseworking/casework/dashboard"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="casework">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {# Caption describes the SUBJECT being viewed (the active filter context),
+         not the persona (CLAUDE.md "Page sub-captions"). All copy bracketed. #}
+      {% if filterSplit == 'flagged' %}
+        <span class="govuk-caption-l">[Flagged cases]</span>
+      {% elif filterSplit == 'auto' %}
+        <span class="govuk-caption-l">[Auto-approved cases]</span>
+      {% elif filterProcess %}
+        <span class="govuk-caption-l">[{{ filterProcess }} cases]</span>
+      {% elif filterSeverity %}
+        <span class="govuk-caption-l">[Cases — {{ filterSeverity }} severity]</span>
+      {% else %}
+        <span class="govuk-caption-l">[All cases]</span>
+      {% endif %}
+
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">[Cases]</h1>
+
+      {# Casework shell nav (Dashboard / Cases) — Cases marked active via the
+         activeNav='cases' flag getCasesData() passes (D-09). #}
+      {% include "v3/caseworking/casework/includes/casework-shell.njk" %}
+
+      {# Active filter summary — makes the pre-filter state visible, with a
+         light clear-filter affordance (D-04). Shown only when a filter is set. #}
+      {% if filterProcess or filterSeverity or filterSplit %}
+        {{ govukInsetText({
+          html: '[Showing cases filtered by: ' + (filterProcess or filterSeverity or filterSplit) + ']. <a class="govuk-link" href="/' + version + '/caseworking/casework/cases">[Clear filter]</a>'
+        }) }}
+      {% endif %}
+
+      {# Cap the displayed list at 25 (prototype UI defaults). With 11 flagged the
+         filtered lists fit; only the unfiltered 160 truncates. #}
+      {% set displayCases = cases.slice(0, 25) %}
+
+      {% if cases | length > 25 %}
+        <p class="govuk-hint">[Showing 25 of {{ cases | length }} cases]</p>
+      {% endif %}
+
+      {% if cases | length > 0 %}
+
+        {% set tableRows = [] %}
+        {% for case in displayCases %}
+          {% set severityHtml %}
+            {% if case.tag %}
+              {{ govukTag({ text: case.tag.label, classes: case.tag.tagClass + ' govuk-!-font-size-16' }) }}
+            {% else %}
+              {{ govukTag({ text: "[Auto-approved]", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+            {% endif %}
+          {% endset %}
+          {% set openHtml %}<a class="govuk-link" href="{{ case.openHref }}">[Open]</a>{% endset %}
+          {% set tableRows = (tableRows.push([
+            { text: case.orgName },
+            { text: case.process },
+            { text: case.headlineReason if case.headlineReason else '[No signal]' },
+            { html: severityHtml },
+            { text: case.assigneeName },
+            { html: openHtml }
+          ]), tableRows) %}
+        {% endfor %}
+
+        {{ govukTable({
+          caption: "[Cases]",
+          captionClasses: "govuk-visually-hidden",
+          head: [
+            { text: "[Producer]" },
+            { text: "[Process]" },
+            { text: "[Reason]" },
+            { text: "[Severity]" },
+            { text: "[Assigned to]" },
+            { text: "[Action]" }
+          ],
+          rows: tableRows
+        }) }}
+
+      {% else %}
+        {{ govukInsetText({ text: "[No cases match the current filter]" }) }}
+      {% endif %}
+
+    </div>
+  </div>
+  </div>
+{% endblock %}
