@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Unified casework workflow
-status: executing
-stopped_at: Phase 31 Plan 02 complete
-last_updated: "2026-06-18T10:14:48.581Z"
+status: verifying
+stopped_at: Completed 31-05-PLAN.md (Phase 31 all 5 plans done)
+last_updated: "2026-06-18T10:19:26.377Z"
 last_activity: 2026-06-18
 progress:
   total_phases: 7
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 9
-  completed_plans: 8
-  percent: 29
+  completed_plans: 9
+  percent: 43
 ---
 
 # Project State
@@ -27,10 +27,10 @@ See: .planning/PROJECT.md (updated 2026-06-15)
 
 Phase: 31 (team-lead-dashboard) — EXECUTING
 Plan: 5 of 5
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-06-18
 
-Progress: [█████████░] 89%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -104,6 +104,7 @@ Progress: [█████████░] 89%
 | Phase 31 P02 | 5min | 2 tasks | 3 files |
 | Phase 31 P03 | 4min | 2 tasks | 2 files |
 | Phase 31 P31-04 | 9 | 2 tasks | 5 files |
+| Phase 31 P31-05 | 4min | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -134,6 +135,8 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - [Phase ?]: Phase 31-03: per-process table labels are bracketed placeholder tokens via a template-side lookup (CLAUDE.md placeholder rule); only flaggedCount/drillDownHref come from the route
 - [Phase ?]: 31-04: Variant B doughnut reuses the existing app-full-doughnut JS contract — no new chart library or JS
 - [Phase ?]: 31-04: _casework.scss scoped under .casework; added a .casework wrapper to both dashboard pages so the scoped stat-card styles apply (v3 layout body class is 'v3')
+- [Phase ?]: Phase 31-05: cases.njk filtered case list — every dashboard figure drills in via ?process=/?severity=/?split=; 6-column govukTable with separate severity/assignee columns (D-02); each row deep-links OUT to org-single-view-poc via case.openHref (D-04); 25-cap + truncation hint + active-filter summary + empty state
+- [Phase ?]: Phase 31-05: consumed the FLATTENED getCasesData() shape (case.headlineReason/case.tag/case.openHref/case.process), not the plan's idealised case.signals[0].* — same Wave 1 reconciliation as 31-02; auto-approvable (tag null) rows render a green [Auto-approved] tag
 
 ### Roadmap Evolution
 
@@ -166,8 +169,8 @@ None
 
 ## Session Continuity
 
-Last session: 2026-06-18T10:14:18.416Z
-Stopped at: Phase 31 Plan 02 complete
+Last session: 2026-06-18T10:19:26.374Z
+Stopped at: Completed 31-05-PLAN.md (Phase 31 all 5 plans done)
 Resume file: None
 
 ## Operator Next Steps

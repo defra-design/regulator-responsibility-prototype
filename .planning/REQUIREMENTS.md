@@ -27,7 +27,7 @@ Requirements for the unified casework workflow — an isolated orchestration lay
 - [x] **DASH-01**: Team lead sees scheme-wide stats on what needs actioning across all four processes (packaging data, registration, approved/delegated person, certificate of compliance)
 - [x] **DASH-02**: Dashboard shows the auto-approved vs flagged split with the total, so the cleared majority stays visible
 - [x] **DASH-03**: Dashboard shows a nearing-deadline / highest-risk "do next" list
-- [ ] **DASH-04**: Team lead can drill down from a dashboard figure into the matching filtered queue or list
+- [x] **DASH-04**: Team lead can drill down from a dashboard figure into the matching filtered queue or list
 - [x] **DASH-05**: Dashboard headline numbers are built in two variants — numeric cards + per-process table, and a doughnut/chart split — for research comparison
 - [x] **DASH-06**: Dashboard shows each caseworker's open and flagged workload to aid allocation
 
@@ -105,7 +105,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DASH-01 | Phase 31 | Complete |
 | DASH-02 | Phase 31 | Complete |
 | DASH-03 | Phase 31 | Complete |
-| DASH-04 | Phase 31 | Pending |
+| DASH-04 | Phase 31 | Complete |
 | DASH-05 | Phase 31 | Complete |
 | DASH-06 | Phase 31 | Complete |
 | ALLOC-01 | Phase 32 | Pending |
