@@ -44,7 +44,14 @@
   {# ---- Doughnut chart ---- #}
   <div class="v3-full-doughnut" role="img" aria-label="[Casework split: {{ autoCount }} auto-approved, {{ flaggedCount }} flagged, of {{ totalCount }} total]" data-module="app-full-doughnut" data-slices='[{"label":"[Auto-approved]","count":{{ autoCount }},"pct":{{ autoPctCalc }},"colour":"#00703c"},{"label":"[Flagged]","count":{{ flaggedCount }},"pct":{{ flaggedPctCalc }},"colour":"#d4351c"}]' data-total="{{ totalCount }}">
 
-    <div class="v3-full-doughnut__ring" aria-hidden="true" style="--stop1: {{ stop1 }}%;"></div>
+    {# Two-slice chart, but the shared app-full-doughnut JS reads --stop1/--stop2/
+       --stop3 and its getSliceAtAngle() falls through to slices[2]/slices[3] for any
+       pct above the last DEFINED stop. With only --stop1 set, --stop2/--stop3 parse to
+       NaN, every `pct < NaN` is false, and hovering the red (flagged) arc returns
+       slices[3] (undefined) → TypeError in showTooltip. Setting --stop2 and --stop3 to
+       100% makes `pct < stop2` true for the whole red region, so it resolves to
+       slices[1] (the flagged slice) and never indexes an undefined slice (WR-01). #}
+    <div class="v3-full-doughnut__ring" aria-hidden="true" style="--stop1: {{ stop1 }}%; --stop2: 100%; --stop3: 100%;"></div>
 
     <div class="v3-full-doughnut__cutout" aria-hidden="true"></div>
     <div class="v3-full-doughnut__tooltip" aria-hidden="true" hidden>
