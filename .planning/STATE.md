@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Unified casework workflow
 status: executing
-stopped_at: Phase 31 Plan 01 complete
+stopped_at: Phase 31 Plan 02 complete
 last_updated: "2026-06-18T00:00:00.000Z"
-last_activity: 2026-06-18 -- Phase 31 Plan 01 executed (dashboard route/data foundation)
+last_activity: 2026-06-18 -- Phase 31 Plan 02 executed (shared dashboard includes: shell, do-next, workload)
 progress:
   total_phases: 7
   completed_phases: 2
   total_plans: 9
-  completed_plans: 5
-  percent: 32
+  completed_plans: 6
+  percent: 38
 ---
 
 # Project State
@@ -26,9 +26,9 @@ See: .planning/PROJECT.md (updated 2026-06-15)
 ## Current Position
 
 Phase: 31 (team-lead-dashboard) — EXECUTING
-Plan: 2 of 5
-Status: Executing Phase 31 (Plan 01 complete)
-Last activity: 2026-06-18 -- Phase 31 Plan 01 executed (dashboard route/data foundation)
+Plan: 3 of 5
+Status: Executing Phase 31 (Plan 02 complete)
+Last activity: 2026-06-18 -- Phase 31 Plan 02 executed (shared dashboard includes: shell, do-next, workload)
 
 Progress: [██████████] 100% (Phase 30)
 
@@ -101,6 +101,7 @@ Progress: [██████████] 100% (Phase 30)
 | Phase 30 P02 | 5min | 2 tasks | 1 files |
 | Phase 30 P03 | 2min | 1 tasks | 1 files |
 | Phase 31 P01 | 6min | 2 tasks | 1 files |
+| Phase 31 P02 | 5min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -125,6 +126,8 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - [Phase 31-01]: added SESSION_KEYS.CASEWORKER_ASSIGNMENTS ('cw-caseworker-assignments') as the Phase 32 allocation hand-off key; MOCK_CASEWORKERS roster (Sarah Sheridan/James Okafor/Priya Nair) seeded round-robin 4/4/3 across the 11 flagged cases
 - [Phase 31-01]: two dashboard variants share one getDashboardData() builder (only the headline include differs, D-06); default landing = numeric cards + per-process table (/dashboard), doughnut/chart on /dashboard--charts (D-05)
 - [Phase 31-01]: getCasesData() filters buildAllCases() by ?process=/?severity=/?split= with strict equality; assigneeName kept separate from review/risk status (D-02); all figures engine-sourced, no hard-coded counts
+- [Phase 31-02]: three shared dashboard includes (casework-shell, do-next-list, workload-panel) under app/views/v3/caseworking/casework/includes/; standalone so both variants {% include %} them and cannot drift (D-06); pure includes, .push() rows, all-placeholder copy
+- [Phase 31-02]: includes consume the FLATTENED getDashboardData() shape (case.headlineReason / case.tag / case.openHref), not the plan's idealised case.signals[0].* — the Wave 1 builder pre-flattens these; nav/open hrefs use the post-restructure /v3/caseworking/casework path
 
 ### Roadmap Evolution
 
@@ -158,9 +161,9 @@ None
 ## Session Continuity
 
 Last session: 2026-06-18T00:00:00.000Z
-Stopped at: Phase 31 Plan 01 complete
-Resume file: .planning/phases/31-team-lead-dashboard/31-02-PLAN.md
+Stopped at: Phase 31 Plan 02 complete
+Resume file: .planning/phases/31-team-lead-dashboard/31-03-PLAN.md
 
 ## Operator Next Steps
 
-- Phase 31 Plan 01 complete (route/data foundation). Execute Wave 2 plans 31-02..31-05 (dashboard variant views, casework shell, filtered case list view) — they depend on the three routes + data builders this plan added.
+- Phase 31 Plans 01–02 complete (route/data foundation + the three shared dashboard includes). Execute remaining Wave 2 plans 31-03..31-05 (dashboard Variant A cards, Variant B doughnut, filtered case list view) — each {% include %}s the shell/do-next/workload includes this plan added below its headline block.
