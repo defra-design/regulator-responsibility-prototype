@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Unified casework workflow
 status: executing
-stopped_at: Phase 31 context gathered
-last_updated: "2026-06-17T13:07:50.674Z"
-last_activity: 2026-06-17 -- Phase 31 planning complete
+stopped_at: Phase 31 Plan 01 complete
+last_updated: "2026-06-18T00:00:00.000Z"
+last_activity: 2026-06-18 -- Phase 31 Plan 01 executed (dashboard route/data foundation)
 progress:
   total_phases: 7
   completed_phases: 2
   total_plans: 9
-  completed_plans: 4
-  percent: 29
+  completed_plans: 5
+  percent: 32
 ---
 
 # Project State
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-15)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 31 — team lead dashboard
+**Current focus:** Phase 31 — team-lead-dashboard
 
 ## Current Position
 
-Phase: 31
-Plan: Not started
-Status: Ready to execute
-Last activity: 2026-06-17 -- Phase 31 planning complete
+Phase: 31 (team-lead-dashboard) — EXECUTING
+Plan: 2 of 5
+Status: Executing Phase 31 (Plan 01 complete)
+Last activity: 2026-06-18 -- Phase 31 Plan 01 executed (dashboard route/data foundation)
 
 Progress: [██████████] 100% (Phase 30)
 
@@ -100,6 +100,7 @@ Progress: [██████████] 100% (Phase 30)
 | Phase 30 P01 | 4min | 1 tasks | 2 files |
 | Phase 30 P02 | 5min | 2 tasks | 1 files |
 | Phase 30 P03 | 2min | 1 tasks | 1 files |
+| Phase 31 P01 | 6min | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -121,6 +122,9 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - [Phase ?]: [Phase 30-02]: all thresholds in one provisional THRESHOLDS config the engine reads from; CH mismatch read synchronously via chMatch===false
 - [Phase 30-03]: dev-only ?debug=cases branch on GET /casework returns { cases, split, thresholds } as JSON via res.json (data, not HTML); persona stubs stay bare when the param is absent (D-10)
 - [Phase 30-03]: no new cw- SESSION_KEYS added — the debug dump is stateless and thresholds live in the lib (runtime override deferred); cw-persona remains the single key
+- [Phase 31-01]: added SESSION_KEYS.CASEWORKER_ASSIGNMENTS ('cw-caseworker-assignments') as the Phase 32 allocation hand-off key; MOCK_CASEWORKERS roster (Sarah Sheridan/James Okafor/Priya Nair) seeded round-robin 4/4/3 across the 11 flagged cases
+- [Phase 31-01]: two dashboard variants share one getDashboardData() builder (only the headline include differs, D-06); default landing = numeric cards + per-process table (/dashboard), doughnut/chart on /dashboard--charts (D-05)
+- [Phase 31-01]: getCasesData() filters buildAllCases() by ?process=/?severity=/?split= with strict equality; assigneeName kept separate from review/risk status (D-02); all figures engine-sourced, no hard-coded counts
 
 ### Roadmap Evolution
 
@@ -153,10 +157,10 @@ None
 
 ## Session Continuity
 
-Last session: 2026-06-17T08:11:02.648Z
-Stopped at: Phase 31 context gathered
-Resume file: .planning/phases/31-team-lead-dashboard/31-CONTEXT.md
+Last session: 2026-06-18T00:00:00.000Z
+Stopped at: Phase 31 Plan 01 complete
+Resume file: .planning/phases/31-team-lead-dashboard/31-02-PLAN.md
 
 ## Operator Next Steps
 
-- Phase 30 complete (all 3 plans). Plan Phase 31 (team-lead dashboard) with /gsd:plan-phase 31
+- Phase 31 Plan 01 complete (route/data foundation). Execute Wave 2 plans 31-02..31-05 (dashboard variant views, casework shell, filtered case list view) — they depend on the three routes + data builders this plan added.
