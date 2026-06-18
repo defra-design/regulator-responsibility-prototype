@@ -69,19 +69,41 @@ var MOCK_CASEWORKERS = [
   { id: 'cs-cw-03', name: 'Priya Nair' }
 ]
 
+// Number of NON-flagged (auto-approvable) open cases seeded per caseworker, on
+// top of their flagged load (WR-03). Keeps "Open cases" genuinely larger than
+// "Flagged" in the workload panel so the two columns measure different things.
+var NON_FLAGGED_PER_CASEWORKER = 3
+
 // Seed the mock caseworker-assignment map once per session (idempotent).
-// Distributes the 11 flagged cases round-robin across the 3 MOCK_CASEWORKERS by
-// index so no caseworker holds 0 (11 / 3 => two get 4, one gets 3). Stored under
-// SESSION_KEYS.CASEWORKER_ASSIGNMENTS, keyed case.key => { caseworkerId, caseworkerName }.
-// This seed is the data Phase 32's allocation reassigns through the same key.
+// The map now holds the 11 flagged cases PLUS a few non-flagged open cases per
+// caseworker (WR-03) — keyed case.key => { caseworkerId, caseworkerName }:
+//   - Flagged: the 11 flagged cases round-robin across the 3 MOCK_CASEWORKERS by
+//     index so no caseworker holds 0 and the per-caseworker flagged split stays
+//     4/4/3 (total flagged across the panel stays 11).
+//   - Non-flagged: NON_FLAGGED_PER_CASEWORKER auto-approvable cases per caseworker
+//     (9 total) so each caseworker's open count exceeds their flagged count and
+//     the workload builder's `if (c.flagged)` branch is genuinely live.
+// The cases-list split=flagged filter reads the engine's c.flagged property, NOT
+// this map, so seeding non-flagged cases here does not change which cases the
+// flagged drill-down shows. This map is Phase 32's allocation hand-off key.
 function seedCaseworkerAssignments (req) {
   if (req.session.data[SESSION_KEYS.CASEWORKER_ASSIGNMENTS]) return
   // Local require — same pattern as the ?debug=cases branch below. casework-engine
   // is the only cross-module import (a cw- lib); no CoC / allocation imports.
   var engine = require('../../lib/casework-engine')
-  var flagged = engine.getSplit().flagged
+  var split = engine.getSplit()
+  var flagged = split.flagged
   var assignments = {}
+  // Flagged cases: round-robin by index → preserves the 4/4/3 flagged split.
   flagged.forEach(function (c, i) {
+    var cw = MOCK_CASEWORKERS[i % MOCK_CASEWORKERS.length]
+    assignments[c.key] = { caseworkerId: cw.id, caseworkerName: cw.name }
+  })
+  // Non-flagged (auto-approvable) cases: deterministic slice off the top of the
+  // auto-approvable list, round-robin so each caseworker gains a few open-only
+  // cases. Distinct keys from the flagged set, so no flagged assignment is lost.
+  var autoCount = NON_FLAGGED_PER_CASEWORKER * MOCK_CASEWORKERS.length
+  split.autoApprovable.slice(0, autoCount).forEach(function (c, i) {
     var cw = MOCK_CASEWORKERS[i % MOCK_CASEWORKERS.length]
     assignments[c.key] = { caseworkerId: cw.id, caseworkerName: cw.name }
   })
@@ -186,6 +208,9 @@ function getDashboardData (req) {
 
   // Per-caseworker workload (DASH-06): each mock caseworker's open and flagged
   // load, counted from allCases cross-referenced with the assignments map.
+  // openCount = every case assigned to the caseworker (flagged + non-flagged);
+  // flaggedLoad = the flagged subset of those. The seed now assigns non-flagged
+  // open cases too (WR-03), so the two figures are genuinely distinct measures.
   var caseworkers = MOCK_CASEWORKERS.map(function (cw) {
     var openCount = 0
     var flaggedLoad = 0
