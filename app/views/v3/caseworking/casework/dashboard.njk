@@ -1,0 +1,52 @@
+{# Variant: dashboard — cards + per-process table (Variant A, default landing)
+   Rationale: numeric stat cards + a per-process breakdown table suit a power-user
+   internal tool; the doughnut/chart split lives on dashboard--charts (D-05).
+   Trade-offs: information-dense, less glanceable than a chart, but precise.
+   Only the headline block differs between variants — the do-next list and workload
+   panel below are shared includes so the two variants cannot drift (D-06). #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  [Casework — team lead dashboard] - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/caseworking/casework"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l">[Compliance year 2026]</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">[Casework overview]</h1>
+
+      {# Casework shell nav (Dashboard / Cases) — Dashboard marked active (D-09) #}
+      {% include "v3/caseworking/casework/includes/casework-shell.njk" %}
+
+      {# Variant toggle — Cards view vs Chart view (D-05). This is the cards view
+         page, so [Cards view] is hardcoded aria-current="page". #}
+      <nav class="moj-sub-navigation" aria-label="Dashboard view">
+        <ul class="moj-sub-navigation__list">
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link" aria-current="page" href="/{{ version }}/caseworking/casework/dashboard">[Cards view]</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link" href="/{{ version }}/caseworking/casework/dashboard--charts">[Chart view]</a>
+          </li>
+        </ul>
+      </nav>
+
+      {# Variant A headline block: stat cards + per-process table #}
+      {% include "v3/caseworking/casework/includes/dashboard-headline-cards.njk" %}
+
+      {# Shared below the headline (identical across both variants — D-06) #}
+      {% include "v3/caseworking/casework/includes/do-next-list.njk" %}
+      {% include "v3/caseworking/casework/includes/workload-panel.njk" %}
+
+    </div>
+  </div>
+{% endblock %}
