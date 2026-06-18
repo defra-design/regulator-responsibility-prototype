@@ -1,0 +1,76 @@
+{#
+  Dashboard headline cards — Variant A body (cards + per-process table).
+  Pure include (no extends, no blocks, no macro imports). Included below the
+  variant toggle by dashboard.njk only.
+
+  Expects (from getDashboardData(), app/routes/v3/casework.js):
+    - flaggedCount: integer (11 in fixture)
+    - autoCount: integer (149)
+    - totalCount: integer (160)
+    - perProcess: { <token>: { label, flaggedCount, drillDownHref } } for
+        token in 'packaging' | 'registration' | 'approved-person' | 'certificate'
+
+  Leads with what needs actioning while keeping the cleared majority visible
+  against the total denominator (D-10). Numbers come straight from the engine —
+  no figures hard-coded here. Rows built with the .push() pattern (Nunjucks has
+  no array map/filter).
+#}
+
+{# Section 1 — auto-vs-flagged split, total always visible (D-10) #}
+<div class="govuk-grid-row govuk-!-margin-bottom-6">
+  <div class="govuk-grid-column-one-half">
+    <div class="casework-stat-card">
+      <div class="casework-stat-card__header">[Needs actioning]</div>
+      <div class="casework-big-stat">
+        <div class="casework-big-stat__number">{{ flaggedCount | numComma }}</div>
+        <div class="casework-big-stat__denominator">of {{ totalCount | numComma }}</div>
+      </div>
+      {{ govukTag({ text: "[Flagged]", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">
+        <a class="govuk-link" href="/{{ version }}/caseworking/casework/cases?split=flagged">[View all flagged cases]</a>
+      </p>
+    </div>
+  </div>
+  <div class="govuk-grid-column-one-half">
+    <div class="casework-stat-card">
+      <div class="casework-stat-card__header">[Auto-approved]</div>
+      <div class="casework-big-stat">
+        <div class="casework-big-stat__number">{{ autoCount | numComma }}</div>
+        <div class="casework-big-stat__denominator">of {{ totalCount | numComma }}</div>
+      </div>
+      {{ govukTag({ text: "[Auto-approved]", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+    </div>
+  </div>
+</div>
+
+{# Section 2 — per-process breakdown table (DASH-01), drill-down per row #}
+<h2 class="govuk-heading-m">[By process]</h2>
+
+{% set processOrder = ['packaging', 'registration', 'approved-person', 'certificate'] %}
+{% set processLabels = {
+  'packaging': '[Packaging data]',
+  'registration': '[Registration]',
+  'approved-person': '[Approved/delegated person]',
+  'certificate': '[Certificate of compliance]'
+} %}
+
+{% set processRows = [] %}
+{% for process in processOrder %}
+  {% set drillHtml %}<a class="govuk-link" href="{{ perProcess[process].drillDownHref }}">[View flagged]</a>{% endset %}
+  {% set processRows = (processRows.push([
+    { text: processLabels[process] },
+    { text: perProcess[process].flaggedCount | numComma },
+    { html: drillHtml }
+  ]), processRows) %}
+{% endfor %}
+
+{{ govukTable({
+  caption: "[Flagged cases by process]",
+  captionClasses: "govuk-visually-hidden",
+  head: [
+    { text: "[Process]" },
+    { text: "[Flagged cases]" },
+    { text: "[Action]" }
+  ],
+  rows: processRows
+}) }}
