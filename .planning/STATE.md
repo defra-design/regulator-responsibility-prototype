@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Unified casework workflow
 status: executing
-stopped_at: Phase 31 Plan 03 complete
-last_updated: "2026-06-18T10:06:50.069Z"
-last_activity: 2026-06-18 -- Phase 31 Plan 03 executed (Variant A team-lead dashboard: stat cards + per-process table)
+stopped_at: Phase 31 Plan 02 complete
+last_updated: "2026-06-18T10:14:48.581Z"
+last_activity: 2026-06-18
 progress:
   total_phases: 7
   completed_phases: 2
   total_plans: 9
-  completed_plans: 7
-  percent: 78
+  completed_plans: 8
+  percent: 29
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-06-15)
 ## Current Position
 
 Phase: 31 (team-lead-dashboard) — EXECUTING
-Plan: 4 of 5
-Status: Executing Phase 31 (Plan 03 complete)
-Last activity: 2026-06-18 -- Phase 31 Plan 03 executed (Variant A team-lead dashboard: stat cards + per-process table)
+Plan: 5 of 5
+Status: Ready to execute
+Last activity: 2026-06-18
 
-Progress: [████████░░] 78%
+Progress: [█████████░] 89%
 
 ## Performance Metrics
 
@@ -103,6 +103,7 @@ Progress: [████████░░] 78%
 | Phase 31 P01 | 6min | 2 tasks | 1 files |
 | Phase 31 P02 | 5min | 2 tasks | 3 files |
 | Phase 31 P03 | 4min | 2 tasks | 2 files |
+| Phase 31 P31-04 | 9 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -131,6 +132,8 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - [Phase 31-02]: includes consume the FLATTENED getDashboardData() shape (case.headlineReason / case.tag / case.openHref), not the plan's idealised case.signals[0].* — the Wave 1 builder pre-flattens these; nav/open hrefs use the post-restructure /v3/caseworking/casework path
 - [Phase ?]: Phase 31-03: Variant A dashboard uses the post-restructure /v3/caseworking/casework/... URL path for the variant toggle and drill-downs (matching live Wave 1 routes + casework-shell), not the plan prose's pre-restructure /v3/casework/... path
 - [Phase ?]: Phase 31-03: per-process table labels are bracketed placeholder tokens via a template-side lookup (CLAUDE.md placeholder rule); only flaggedCount/drillDownHref come from the route
+- [Phase ?]: 31-04: Variant B doughnut reuses the existing app-full-doughnut JS contract — no new chart library or JS
+- [Phase ?]: 31-04: _casework.scss scoped under .casework; added a .casework wrapper to both dashboard pages so the scoped stat-card styles apply (v3 layout body class is 'v3')
 
 ### Roadmap Evolution
 
@@ -163,7 +166,7 @@ None
 
 ## Session Continuity
 
-Last session: 2026-06-18T10:06:36.272Z
+Last session: 2026-06-18T10:14:18.416Z
 Stopped at: Phase 31 Plan 02 complete
 Resume file: None
 
