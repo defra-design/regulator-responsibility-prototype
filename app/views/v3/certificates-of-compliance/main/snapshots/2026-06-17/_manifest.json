@@ -1,0 +1,160 @@
+{
+  "name": "v3-main-coc",
+  "description": "Folder snapshot manifest for the v3 Certificates of Compliance MVP. Read by scripts/snapshot-folder.js. Each run writes a dated subfolder under snapshots/ that doubles as a stakeholder demo and design-history evidence.",
+  "pages": [
+    {
+      "url": "/v3/certificates-of-compliance/main/regulator-index",
+      "saveAs": "regulator-index.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/certificates",
+      "saveAs": "certificates.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100061",
+      "saveAs": "certificate-details-pending.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100455",
+      "saveAs": "certificate-details-accepted.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100245",
+      "saveAs": "certificate-details-cancelled.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100049",
+      "saveAs": "certificate-details-not-submitted.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=900006",
+      "saveAs": "certificate-details-compliance-scheme.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/cancel-certificate?orgId=100061",
+      "saveAs": "cancel-certificate.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=100061",
+      "saveAs": "cancel-certificate-check.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/cancel-certificate-email-preview?orgId=100196&reason=incorrect-signer",
+      "saveAs": "cancel-certificate-email-preview-incorrect-signer.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/cancel-certificate-email-preview?orgId=100196&reason=obligations-changed",
+      "saveAs": "cancel-certificate-email-preview-obligations-changed.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/cancel-certificate-email-preview?orgId=100196&reason=submitted-early",
+      "saveAs": "cancel-certificate-email-preview-submitted-early.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/cancel-certificate-email-preview?orgId=100196&reason=producer-request",
+      "saveAs": "cancel-certificate-email-preview-producer-request.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/accept-certificate?orgId=100061",
+      "saveAs": "accept-certificate.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100245",
+      "saveAs": "cancelled-submission.html"
+    },
+    {
+      "url": "/v3/certificates-of-compliance/main/email-cancelled?orgId=100245",
+      "saveAs": "email-cancelled.html"
+    }
+  ],
+  "tabFallbacks": [
+    {
+      "matchPath": "/v3/certificates-of-compliance/main/certificate-details",
+      "perPanel": {
+        "pending": "certificate-details-pending.html",
+        "accepted": "certificate-details-accepted.html",
+        "not-submitted": "certificate-details-not-submitted.html"
+      }
+    },
+    {
+      "matchPath": "/v3/certificates-of-compliance/main/cancelled-submission",
+      "perPanel": {
+        "cancelled": "cancelled-submission.html"
+      }
+    }
+  ],
+  "pathFallbacks": [
+    {
+      "matchPath": "/v3/certificates-of-compliance/main/certificate-details",
+      "saveAs": "certificate-details-pending.html"
+    },
+    {
+      "matchPath": "/v3/certificates-of-compliance/main/cancel-certificate-email-preview",
+      "saveAs": "cancel-certificate-email-preview-incorrect-signer.html"
+    }
+  ],
+  "formTransitions": [
+    {
+      "match": "<form method=\"post\" action=\"accept-certificate\">",
+      "rewrite": "<form method=\"get\" action=\"certificate-details-accepted\">"
+    },
+    {
+      "match": "<form method=\"post\" action=\"cancel-certificate\">",
+      "rewrite": "<form method=\"get\" action=\"cancel-certificate-check\">"
+    },
+    {
+      "match": "<form method=\"post\" action=\"cancel-certificate-confirm\">",
+      "rewrite": "<form method=\"get\" action=\"certificate-details-cancelled\">"
+    }
+  ],
+  "deadHrefs": [
+    "/v3/certificates-of-compliance/main/export-list",
+    "/v3/certificates-of-compliance/main/advance-deadline"
+  ],
+  "entryPages": [
+    {
+      "saveAs": "regulator-index.html",
+      "label": "Regulator home"
+    },
+    {
+      "saveAs": "certificates.html",
+      "label": "Certificates and statements list"
+    },
+    {
+      "saveAs": "certificate-details-pending.html",
+      "label": "Pending certificate (ZEINA FOODS)"
+    },
+    {
+      "saveAs": "certificate-details-accepted.html",
+      "label": "Accepted certificate (Ornua Foods)"
+    },
+    {
+      "saveAs": "certificate-details-cancelled.html",
+      "label": "Cancelled certificate (O-I Glass)"
+    },
+    {
+      "saveAs": "certificate-details-not-submitted.html",
+      "label": "Not submitted (Raynor Foods)"
+    },
+    {
+      "saveAs": "certificate-details-compliance-scheme.html",
+      "label": "Compliance scheme (Veolia)"
+    },
+    {
+      "saveAs": "cancel-certificate-email-preview-incorrect-signer.html",
+      "label": "Cancellation email — not signed by correct person"
+    },
+    {
+      "saveAs": "cancel-certificate-email-preview-obligations-changed.html",
+      "label": "Cancellation email — recycling obligations changed"
+    },
+    {
+      "saveAs": "cancel-certificate-email-preview-submitted-early.html",
+      "label": "Cancellation email — producer can meet recycling obligations"
+    },
+    {
+      "saveAs": "cancel-certificate-email-preview-producer-request.html",
+      "label": "Cancellation email — producer requested to cancel"
+    }
+  ]
+}

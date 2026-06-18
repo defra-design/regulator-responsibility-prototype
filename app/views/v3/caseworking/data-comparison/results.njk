@@ -1,0 +1,109 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Comparison results - GOV.UK
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l">{{ c.orgName }} · {{ c.submissionLabel }}</span>
+      <h1 class="govuk-heading-l">Comparison results</h1>
+      <p class="govuk-body govuk-!-margin-bottom-2">
+        Comparing <strong>{{ c.currentLabel }}</strong> against <strong>{{ c.baseLabel }}</strong>.
+      </p>
+      {% if c.downloads %}
+        <p class="govuk-body-s govuk-!-margin-bottom-6">
+          Download the full data:
+          <a class="govuk-link" href="{{ c.downloads.current.href }}" download>{{ c.downloads.current.label }} (CSV)</a>
+          and
+          <a class="govuk-link" href="{{ c.downloads.base.href }}" download>{{ c.downloads.base.label }} (CSV)</a>
+        </p>
+      {% endif %}
+
+      {# ============================================================
+         SUMMARY — what the system found
+         ============================================================ #}
+      {% if c.counts.issues == 0 %}
+        <div class="v3-summary v3-summary--good">
+          <h2 class="govuk-heading-m govuk-!-margin-bottom-1">No issues found</h2>
+          <p class="govuk-body govuk-!-margin-bottom-0">Every figure is within the expected range for this comparison. Nothing needs a closer look.</p>
+        </div>
+      {% else %}
+        {% set hasRed = c.counts.red > 0 %}
+        <div class="v3-summary {{ 'v3-summary--bad' if hasRed else 'v3-summary--warn' }}">
+          <h2 class="govuk-heading-m govuk-!-margin-bottom-1">
+            We found {{ c.counts.issues }} thing{{ "s" if c.counts.issues != 1 }} to look at
+          </h2>
+          <p class="govuk-body govuk-!-margin-bottom-3">
+            {% if c.counts.red %}{{ c.counts.red }} to investigate{% endif %}{% if c.counts.red and c.counts.amber %}, {% endif %}{% if c.counts.amber %}{{ c.counts.amber }} to check{% endif %}.
+          </p>
+          <ul class="govuk-list v3-summary__list">
+            {% for i in c.issues %}
+              <li class="v3-summary__item">
+                {{ govukTag({ text: i.tag.label, classes: i.tag.tagClass + " v3-summary__tag" }) }}
+                <span class="v3-summary__text"><strong>{{ i.title }}</strong> — {{ i.detail }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {# ============================================================
+         RECONCILIATION panel (reconcile mode only)
+         ============================================================ #}
+      {% if c.reconcile %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-8">Reconciliation</h2>
+        {{ govukSummaryList({
+          classes: "govuk-!-width-two-thirds",
+          rows: [
+            { key: { text: "Tonnage declared at registration" }, value: { text: c.reconcile.rows[0].current } },
+            { key: { text: "Tonnage reported in packaging data" }, value: { text: c.reconcile.rows[1].current } }
+          ]
+        }) }}
+      {% endif %}
+
+      {# ============================================================
+         TREND (year-on-year mode)
+         ============================================================ #}
+      {% if c.trend and c.trend.points.length > 2 and not c.yearColumns %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-8">{{ c.trend.label }} over time</h2>
+        {% set trendHead = [] %}
+        {% set trendRow = [] %}
+        {% for p in c.trend.points | reverse %}
+          {% set trendHead = (trendHead.push({ text: (p.year + " " + p.period) if p.period else p.year, format: "numeric" }), trendHead) %}
+          {% set trendRow = (trendRow.push({ text: p.total, format: "numeric" }), trendRow) %}
+        {% endfor %}
+        {{ govukTable({
+          caption: c.trend.label,
+          captionClasses: "govuk-visually-hidden",
+          classes: "v3-compact-table govuk-!-width-two-thirds",
+          head: trendHead,
+          rows: [ trendRow ]
+        }) }}
+      {% endif %}
+
+      {# ============================================================
+         SIDE-BY-SIDE DIFF
+         ============================================================ #}
+      {% if c.diffRows.length %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-8">Side-by-side comparison</h2>
+        <p class="govuk-body-s govuk-!-margin-bottom-2">
+          {{ c.counts.changed }} changed · {{ c.counts.added }} added · {{ c.counts.removed }} removed · {{ c.counts.unchanged }} unchanged
+        </p>
+        {% include version + "/caseworking/data-comparison/includes/diff-table.njk" %}
+      {% endif %}
+
+      <div class="govuk-button-group govuk-!-margin-top-6">
+        {% if returnUrl %}
+          {{ govukButton({ text: "Back to the organisation", href: returnUrl, classes: "govuk-button--secondary" }) }}
+        {% else %}
+          {{ govukButton({ text: "Compare something else", href: compareAgainUrl, classes: "govuk-button--secondary" }) }}
+          {{ govukButton({ text: "Back to submissions", href: base, classes: "govuk-button--secondary" }) }}
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+{% endblock %}

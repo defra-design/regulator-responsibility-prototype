@@ -46,8 +46,8 @@ var SESSION_KEYS = {
   PENDING_ASSIGN: 'pd3-team-lead-pending-assignment'
 }
 
-var BASE = '/' + version + '/manage-packaging-data/allocation'
-var VIEW = version + '/manage-packaging-data/allocation'
+var BASE = '/' + version + '/caseworking/manage-packaging-data/allocation'
+var VIEW = version + '/caseworking/manage-packaging-data/allocation'
 
 // ============================================
 // HELPERS: Packaging data submission pool
@@ -752,7 +752,7 @@ function registerManagePackagingDataAllocationRoutes (router) {
     if (rejectSuccess) delete req.session.data[SESSION_KEYS.REJECT_SUCCESS]
 
     var canCompare = dataComparison.hasComparison(sub.orgId)
-    var compareUrl = '/' + version + '/data-comparison/compare?orgId=' + encodeURIComponent(sub.orgId || '') + '&type=packaging'
+    var compareUrl = '/' + version + '/caseworking/data-comparison/compare?orgId=' + encodeURIComponent(sub.orgId || '') + '&type=packaging'
 
     res.render(VIEW + '/' + personaKey + '/submission-details', {
       submission: sub,
@@ -784,7 +784,7 @@ function registerManagePackagingDataAllocationRoutes (router) {
 
   function registerActionRoutes (personaKey) {
     var journeyBase = BASE + '/' + personaKey
-    var routeBase = '/manage-packaging-data/allocation/' + personaKey
+    var routeBase = '/caseworking/manage-packaging-data/allocation/' + personaKey
 
     router.get(routeBase + '/accept-submission', function (req, res) {
       applyPersonaForJourney(req, personaKey)
@@ -878,16 +878,16 @@ function registerManagePackagingDataAllocationRoutes (router) {
   // EA TEAM LEAD JOURNEY
   // ============================================
 
-  router.get('/manage-packaging-data/allocation/team-lead/scenario', function (req, res) {
+  router.get('/caseworking/manage-packaging-data/allocation/team-lead/scenario', function (req, res) {
     applyPersonaForJourney(req, 'team-lead')
     res.render(VIEW + '/team-lead/scenario', { version: version })
   })
 
-  router.get('/manage-packaging-data/allocation/team-lead/submissions', function (req, res) {
+  router.get('/caseworking/manage-packaging-data/allocation/team-lead/submissions', function (req, res) {
     renderListPage(req, res, 'team-lead')
   })
 
-  router.get('/manage-packaging-data/allocation/team-lead/submission-details', function (req, res) {
+  router.get('/caseworking/manage-packaging-data/allocation/team-lead/submission-details', function (req, res) {
     renderDetailsPage(req, res, 'team-lead')
   })
 
@@ -898,7 +898,7 @@ function registerManagePackagingDataAllocationRoutes (router) {
   //   POST /assign-to-caseworker/confirm  — apply allocations, banner, redirect
   // ------------------------------------------
 
-  router.post('/manage-packaging-data/allocation/team-lead/assign-to-caseworker', function (req, res) {
+  router.post('/caseworking/manage-packaging-data/allocation/team-lead/assign-to-caseworker', function (req, res) {
     var selected = cleanSelection(req.body['selected-refs'])
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var listUrl = BASE + '/team-lead/submissions?producer-type=' + producerType + '&tab=pending'
@@ -959,7 +959,7 @@ function registerManagePackagingDataAllocationRoutes (router) {
     }
   }
 
-  router.get('/manage-packaging-data/allocation/team-lead/assign-to-caseworker', function (req, res) {
+  router.get('/caseworking/manage-packaging-data/allocation/team-lead/assign-to-caseworker', function (req, res) {
     applyPersonaForJourney(req, 'team-lead')
     var locals = buildAssignPickerLocals(req)
     if (!locals) {
@@ -968,7 +968,7 @@ function registerManagePackagingDataAllocationRoutes (router) {
     res.render(VIEW + '/team-lead/assign-to-caseworker', locals)
   })
 
-  router.post('/manage-packaging-data/allocation/team-lead/assign-to-caseworker/confirm', function (req, res) {
+  router.post('/caseworking/manage-packaging-data/allocation/team-lead/assign-to-caseworker/confirm', function (req, res) {
     var pending = req.session.data[SESSION_KEYS.PENDING_ASSIGN]
     var memberId = req.body['assign-to']
     if (!pending || !pending.refs || pending.refs.length === 0) {
@@ -1011,7 +1011,7 @@ function registerManagePackagingDataAllocationRoutes (router) {
   // ------------------------------------------
   // POST /team-lead/unassign — bulk unassign back to the pool.
   // ------------------------------------------
-  router.post('/manage-packaging-data/allocation/team-lead/unassign', function (req, res) {
+  router.post('/caseworking/manage-packaging-data/allocation/team-lead/unassign', function (req, res) {
     var selected = cleanSelection(req.body['selected-refs'])
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var listUrl = BASE + '/team-lead/submissions?producer-type=' + producerType + '&tab=pending'
@@ -1046,7 +1046,7 @@ function registerManagePackagingDataAllocationRoutes (router) {
   // ------------------------------------------
   // POST /team-lead/assign-to-me — team leads can pick up unassigned work.
   // ------------------------------------------
-  router.post('/manage-packaging-data/allocation/team-lead/assign-to-me', function (req, res) {
+  router.post('/caseworking/manage-packaging-data/allocation/team-lead/assign-to-me', function (req, res) {
     handleAssignToMe(req, res, 'team-lead')
   })
 
@@ -1054,23 +1054,23 @@ function registerManagePackagingDataAllocationRoutes (router) {
   // EA CASEWORKER JOURNEY
   // ============================================
 
-  router.get('/manage-packaging-data/allocation/caseworker/scenario', function (req, res) {
+  router.get('/caseworking/manage-packaging-data/allocation/caseworker/scenario', function (req, res) {
     applyPersonaForJourney(req, 'caseworker')
     res.render(VIEW + '/caseworker/scenario', { version: version })
   })
 
-  router.get('/manage-packaging-data/allocation/caseworker/submissions', function (req, res) {
+  router.get('/caseworking/manage-packaging-data/allocation/caseworker/submissions', function (req, res) {
     renderListPage(req, res, 'caseworker')
   })
 
-  router.get('/manage-packaging-data/allocation/caseworker/submission-details', function (req, res) {
+  router.get('/caseworking/manage-packaging-data/allocation/caseworker/submission-details', function (req, res) {
     renderDetailsPage(req, res, 'caseworker')
   })
 
   // ------------------------------------------
   // POST /caseworker/assign-to-me — multi-select self-assign.
   // ------------------------------------------
-  router.post('/manage-packaging-data/allocation/caseworker/assign-to-me', function (req, res) {
+  router.post('/caseworking/manage-packaging-data/allocation/caseworker/assign-to-me', function (req, res) {
     handleAssignToMe(req, res, 'caseworker')
   })
 
@@ -1126,7 +1126,7 @@ function registerManagePackagingDataAllocationRoutes (router) {
   // submission-details page. Same effect as the POST handler but accepts
   // a single ref in the query string.
   // ------------------------------------------
-  router.get('/manage-packaging-data/allocation/caseworker/assign-self', function (req, res) {
+  router.get('/caseworking/manage-packaging-data/allocation/caseworker/assign-self', function (req, res) {
     applyPersonaForJourney(req, 'caseworker')
     var currentUser = req.session.data['currentUser'] || {}
     var refNumber = req.query.ref
@@ -1154,7 +1154,7 @@ function registerManagePackagingDataAllocationRoutes (router) {
   // TEAM-LEAD BULK DISTRIBUTE
   // ============================================
 
-  router.get('/manage-packaging-data/allocation/distribute-settings', function (req, res) {
+  router.get('/caseworking/manage-packaging-data/allocation/distribute-settings', function (req, res) {
     var allSubs = loadSubs(req)
 
     // Packaging data bulk distribute is Pending only (no queried concept).
@@ -1181,7 +1181,7 @@ function registerManagePackagingDataAllocationRoutes (router) {
     })
   })
 
-  router.post('/manage-packaging-data/allocation/distribute-settings', function (req, res) {
+  router.post('/caseworking/manage-packaging-data/allocation/distribute-settings', function (req, res) {
     var members = getTeamMembers()
     var customCounts = {}
     for (var i = 0; i < members.length; i++) {
@@ -1199,7 +1199,7 @@ function registerManagePackagingDataAllocationRoutes (router) {
     res.redirect(BASE + '/distribute-review')
   })
 
-  router.get('/manage-packaging-data/allocation/distribute-review', function (req, res) {
+  router.get('/caseworking/manage-packaging-data/allocation/distribute-review', function (req, res) {
     var customCounts = req.session.data[SESSION_KEYS.CUSTOM_COUNTS] || {}
     var members = getTeamMembers()
 
@@ -1222,7 +1222,7 @@ function registerManagePackagingDataAllocationRoutes (router) {
     })
   })
 
-  router.post('/manage-packaging-data/allocation/distribute-review', function (req, res) {
+  router.post('/caseworking/manage-packaging-data/allocation/distribute-review', function (req, res) {
     var proposed = req.session.data[SESSION_KEYS.PROPOSED] || {}
     var existing = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     Object.assign(existing, proposed)

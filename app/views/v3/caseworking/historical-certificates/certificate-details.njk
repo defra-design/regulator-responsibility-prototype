@@ -1,0 +1,79 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ cert.orgName }} – {{ "Certificate" if cert.type != "compliance-scheme" else "Statement" }} of compliance {{ year }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to compliance history",
+    href: "/" + version + "/caseworking/historical-certificates/organisation-view?orgId=" + cert.orgId + ("&search=" + (searchTerm | urlencode) if searchTerm else "")
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ docType }} of compliance {{ year }}</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ cert.orgName }}</h1>
+
+      {# ============================================================ #}
+      {# Status summary                                                #}
+      {# ============================================================ #}
+      {% set statusTagHtml %}
+        {{ govukTag({ text: entry.status, classes: entry.statusClass }) }}
+      {% endset %}
+
+      {% set chLinkHtml %}
+        {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">View on Companies House<span class="govuk-visually-hidden"> (opens in new tab)</span></a>
+      {% endset %}
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ govukSummaryList({
+            rows: [
+              { key: { text: "Compliance year" }, value: { text: year } },
+              { key: { text: "Obligation status" }, value: { html: statusTagHtml } },
+              { key: { text: "Certificate reference" }, value: { text: entry.reference } },
+              { key: { text: "Submission date" }, value: { text: entry.submissionDate or "Not submitted" } }
+            ]
+          }) }}
+        </div>
+      </div>
+
+      {# ============================================================ #}
+      {# Organisation details                                          #}
+      {# ============================================================ #}
+      <h2 class="govuk-heading-m">Organisation details</h2>
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ govukSummaryList({
+            rows: [
+              { key: { text: "Organisation name" }, value: { text: cert.orgName } },
+              { key: { text: "Organisation type" }, value: { text: cert.typeLabel } },
+              { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
+              { key: { text: "Company number" }, value: { html: chLinkHtml } }
+            ]
+          }) }}
+        </div>
+      </div>
+
+      {# ============================================================ #}
+      {# Material obligations (current year only — historical years    #}
+      {# do not have material breakdown data in this prototype)        #}
+      {# ============================================================ #}
+      {% if year == 2026 %}
+        <h2 class="govuk-heading-m">Material obligations</h2>
+        {% include version + "/certificates-of-compliance/main/includes/detail-materials.njk" %}
+      {% else %}
+        <h2 class="govuk-heading-m">Material obligations</h2>
+        <p class="govuk-body govuk-hint">Material breakdown data is not available for this compliance year in this prototype.</p>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}
