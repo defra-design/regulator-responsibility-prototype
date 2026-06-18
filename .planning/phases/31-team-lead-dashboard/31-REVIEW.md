@@ -21,6 +21,11 @@ findings:
   info: 4
   total: 8
 status: issues_found
+warnings_resolved:
+  - WR-01
+  - WR-02
+  - WR-03
+  - WR-04
 ---
 
 # Phase 31: Code Review Report
@@ -59,6 +64,8 @@ equality with no eval/file access, and there are no hardcoded secrets).
 ## Warnings
 
 ### WR-01: Doughnut hover over the flagged (red) slice dereferences `undefined`
+
+**Status:** Resolved — the two-slice ring now sets `--stop2: 100%` and `--stop3: 100%` alongside `--stop1`, so the shared `getSliceAtAngle()` resolves the red region to `slices[1]` instead of falling through to the undefined `slices[3]`. The shared JS was not modified.
 
 **File:** `app/views/v3/caseworking/casework/includes/dashboard-doughnut.njk:47`
 **Issue:** This include is the **only** consumer of the shared `app-full-doughnut`
@@ -99,6 +106,8 @@ introduced, i.e. this include.)
 
 ### WR-02: "View flagged" per-process drill-down shows ALL cases, not just flagged
 
+**Status:** Resolved — each per-process `drillDownHref` now appends `&split=flagged`, so e.g. `cases?process=packaging&split=flagged` lands on the 6 flagged packaging cases, not all 40. The two headline stat-card links were checked: "[View all flagged cases]" already carried `split=flagged` and the auto card has no drill-down, so no change was needed there.
+
 **File:** `app/routes/v3/casework.js:155` (and `dashboard-headline-cards.njk:59`)
 **Issue:** The per-process breakdown table header is `[Flagged cases]`, each row
 shows that process's *flagged* count (e.g. packaging = 6), and the drill-down
@@ -115,6 +124,8 @@ drillDownHref: '/' + version + '/caseworking/casework/cases?process=' + p.key + 
 ```
 
 ### WR-03: Workload panel's "Open cases" and "Flagged" columns are always identical
+
+**Status:** Resolved (approach = expanded seed). `seedCaseworkerAssignments()` now assigns each caseworker the 11 flagged cases (round-robin, preserving the 4/4/3 flagged split and the panel total of 11) PLUS three non-flagged auto-approvable cases each (9 total), so per caseworker `openCount > flaggedCount` (rendered: Open 7/7/6 vs Flagged 4/4/3) and the `if (c.flagged)` branch is genuinely live. The engine split stays 149/11/160, the per-process flagged counts stay 6/2/2/1, and the `split=flagged` case-list filter still reads the engine's `c.flagged` property, not the assignment map. The `cw-caseworker-assignments` hand-off key keeps its `caseworker → { caseworkerId, caseworkerName }` shape; a comment records that it now holds flagged plus some non-flagged open cases.
 
 **File:** `app/routes/v3/casework.js:185-195`
 **Issue:** `seedCaseworkerAssignments()` only ever writes assignment entries for
@@ -143,6 +154,8 @@ columns aren't presented as independent measures. Document the chosen model in
 the builder comment.
 
 ### WR-04: Case list and do-next table render the raw process token, not the label
+
+**Status:** Resolved — `cases.njk` and `do-next-list.njk` now render the existing `case.processLabel` (populated by `processLabelFor()` from the route's single `PROCESS_META` source) instead of the raw `case.process` token. The `cases.njk` caption renders a new `filterProcessLabel` built from the same source, so e.g. a process-only filter now reads `[Approved person cases]` and the process column shows "Approved person". No user-facing copy was invented — the label reuses the existing `PROCESS_META` strings.
 
 **File:** `app/views/v3/caseworking/casework/cases.njk:76`,
 `app/views/v3/caseworking/casework/includes/do-next-list.njk:32`
