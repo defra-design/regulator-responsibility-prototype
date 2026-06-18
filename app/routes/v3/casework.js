@@ -254,6 +254,10 @@ function getCasesData (req) {
   return {
     cases: cases,
     filterProcess: req.query.process || null,
+    // Human label for the active process filter (caption display). Built from
+    // the same PROCESS_META source the case rows' processLabel uses, so the
+    // caption and the table column never drift (WR-04).
+    filterProcessLabel: req.query.process ? processLabelFor(req.query.process) : null,
     filterSeverity: req.query.severity || null,
     filterSplit: req.query.split || null,
     activeNav: 'cases'

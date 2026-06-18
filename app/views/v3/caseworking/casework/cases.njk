@@ -30,7 +30,7 @@
       {% elif filterSplit == 'auto' %}
         <span class="govuk-caption-l">[Auto-approved cases]</span>
       {% elif filterProcess %}
-        <span class="govuk-caption-l">[{{ filterProcess }} cases]</span>
+        <span class="govuk-caption-l">[{{ filterProcessLabel }} cases]</span>
       {% elif filterSeverity %}
         <span class="govuk-caption-l">[Cases — {{ filterSeverity }} severity]</span>
       {% else %}
@@ -73,7 +73,7 @@
           {% set openHtml %}<a class="govuk-link" href="{{ case.openHref }}">[Open]</a>{% endset %}
           {% set tableRows = (tableRows.push([
             { text: case.orgName },
-            { text: case.process },
+            { text: case.processLabel },
             { text: case.headlineReason if case.headlineReason else '[No signal]' },
             { html: severityHtml },
             { text: case.assigneeName },

@@ -29,7 +29,7 @@
       {% set openHtml %}<a class="govuk-link" href="{{ case.openHref }}">[Open]</a>{% endset %}
       {% set doNextRows = (doNextRows.push([
         { text: case.orgName },
-        { text: case.process },
+        { text: case.processLabel },
         { text: case.headlineReason if case.headlineReason else '[No reason]' },
         { html: severityHtml },
         { text: case.assigneeName },
