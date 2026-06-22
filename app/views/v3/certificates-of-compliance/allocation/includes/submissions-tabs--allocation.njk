@@ -36,12 +36,20 @@
 #}
 {% macro renderRowsTable (rows, id, captionText, includeDateColumn, includeStatusColumn,
                           sortCol, multiSelect, showSelectAll, selectable, detailBasePath,
-                          currentUserId, producerType) %}
+                          currentUserId, producerType, sortDir) %}
   {% set _sortCol = sortCol or 'assigned-to' %}
+  {# Initial sort direction for the active column. moj-sortable-table honours
+     aria-sort="ascending"|"descending" on init, so the server-rendered order
+     must match this direction. Defaults to ascending. #}
+  {% set _sortDir = sortDir or 'ascending' %}
   {% set isCs = (producerType == 'compliance-scheme') %}
   {# Only render the checkbox column when this panel actually allows selection —
      avoids an empty column (e.g. the caseworker "Assigned to me" tab). #}
   {% set _showSelectCol = multiSelect and selectable != 'none' %}
+  {# "Own work" panels show only the current user's cases, so the "Assigned to"
+     column is redundant and hidden: the legacy 'mine' tab plus the caseworker's
+     'to-action' / 'completed' tabs. #}
+  {% set _ownWork = (id == 'mine' or id == 'to-action' or id == 'completed') %}
   {# moj-multi-select and moj-sortable-table can't share a single
      data-module attribute (govuk-frontend's createAll uses an exact-
      match selector). Wrap the table in a multi-select root when
@@ -80,23 +88,23 @@
           </th>
         {% endif %}
         <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
-        <th class="govuk-table__header" scope="col">Organisation ID</th>
+        <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
         {% if not isCs %}
           <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
-          <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'percentage' else 'none' }}">Percentage met</th>
+          <th class="govuk-table__header" scope="col" aria-sort="{{ _sortDir if _sortCol == 'percentage' else 'none' }}">Percentage met</th>
         {% elif id != 'not-submitted' %}
           <th class="govuk-table__header" scope="col" aria-sort="none">Regulation 43</th>
           <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
         {% endif %}
         {% if includeDateColumn %}
-          <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'date' else 'none' }}" data-type="date">Date submitted</th>
+          <th class="govuk-table__header" scope="col" aria-sort="{{ _sortDir if _sortCol == 'date' else 'none' }}" data-type="date">Date submitted</th>
         {% endif %}
         {% if includeStatusColumn %}
-          <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'status' else 'none' }}">Status</th>
+          <th class="govuk-table__header" scope="col" aria-sort="{{ _sortDir if _sortCol == 'status' else 'none' }}">Status</th>
         {% endif %}
-        {# "Assigned to" is hidden on the "Assigned to me" tab — every row there is the current user's. #}
-        {% if id != 'mine' %}
-          <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if _sortCol == 'assigned-to' else 'none' }}">Assigned to</th>
+        {# "Assigned to" is hidden on own-work panels — every row there is the current user's. #}
+        {% if not _ownWork %}
+          <th class="govuk-table__header" scope="col" aria-sort="{{ _sortDir if _sortCol == 'assigned-to' else 'none' }}">Assigned to</th>
         {% endif %}
       </tr>
     </thead>
@@ -155,7 +163,7 @@
             </td>
           {% endif %}
           {% if includeDateColumn %}
-            <td class="govuk-table__cell" data-sort-value="{{ cert.acceptedSortKey if _sortCol == 'date' and cert.acceptedSortKey else (cert.submissionDate | isoDate) }}">
+            <td class="govuk-table__cell" data-sort-value="{{ cert.dateSortKey or (cert.acceptedSortKey if _sortCol == 'date' and cert.acceptedSortKey else (cert.submissionDate | isoDate)) }}">
               {{ cert.submissionDate | displayDate or '—' }}
             </td>
           {% endif %}
@@ -164,7 +172,7 @@
               {{ govukTag({ text: cert.displayStatus, classes: cert.displayStatusClass + ' govuk-!-font-size-16' }) }}
             </td>
           {% endif %}
-          {% if id != 'mine' %}
+          {% if not _ownWork %}
             <td class="govuk-table__cell" data-sort-value="{{ cert.pendingSortKey if _sortCol == 'assigned-to' and cert.pendingSortKey else (cert.allocatedToName or '!') }}">
               {% if _isMine %}
                 {{ cert.allocatedToName }}
@@ -196,7 +204,7 @@
                          version, multiSelect, detailBasePath, currentUserId, selectable, activeTab,
                          actionButtonText, panelFormAction, includeStatusColumn, sortColumn,
                          actionButtonSecondary, producerType, secondaryButtonText, secondaryButtonFormAction,
-                         showSelectAll, tertiaryButtonText, tertiaryButtonFormAction, completedTab) %}
+                         showSelectAll, tertiaryButtonText, tertiaryButtonFormAction, completedTab, sortDir) %}
   <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
     <p class="govuk-body-l govuk-!-margin-bottom-4">
       <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
@@ -241,7 +249,7 @@
         {% endif %}
       {% endif %}
       {{ renderRowsTable(tab.data, id, captionText, includeDateColumn, includeStatusColumn,
-           sortColumn, multiSelect, showSelectAll, selectable, detailBasePath, currentUserId, producerType) }}
+           sortColumn, multiSelect, showSelectAll, selectable, detailBasePath, currentUserId, producerType, sortDir) }}
     {% else %}
       <p class="govuk-body">{{ emptyText }}</p>
     {% endif %}
@@ -262,6 +270,58 @@
     {% endif %}
   </div>
 {% endmacro %}
+
+{% if mineOnly %}
+  {# Caseworker "Your tasks" view — no self-allocation controls (allocation is
+     managed by the team lead). The caseworker's own pile is split across two
+     tabs: "Submissions to action" (active Pending + Not submitted) and
+     "Completed submissions" (Accepted + Cancelled, kept for audit).
+     First tab selected by default, so govuk-tabs needs no synthetic-click
+     script here. Both panels are rendered into the DOM (inactive one carries
+     govuk-tabs__panel--hidden) so snapshots keep both. #}
+  <div class="govuk-tabs" data-module="govuk-tabs">
+
+    <h2 class="govuk-tabs__title">Contents</h2>
+
+    <ul class="govuk-tabs__list">
+      <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+        <a class="govuk-tabs__tab" href="#to-action" id="tab-to-action">
+          Submissions to action ({{ mineTab.count | numComma }})
+        </a>
+      </li>
+      <li class="govuk-tabs__list-item">
+        <a class="govuk-tabs__tab" href="#completed" id="tab-completed">
+          Completed submissions ({{ mineCompletedTab.count | numComma }})
+        </a>
+      </li>
+    </ul>
+
+    {# "Submissions to action": sort by Date submitted, OLDEST first — the work
+       is now about clearing the oldest submissions, not grouping by status. #}
+    {{ renderTabPanel('to-action', mineTab,
+         (mineSummaryBase or 'case{n_s} assigned to you') | replace("{n_s}", "s" if mineTab.count != 1 else ""),
+         (mineCaptionText or 'Cases assigned to you'),
+         (mineEmptyText or 'You have no cases assigned to you.'),
+         true, version, false, detailBasePath, currentUserId,
+         'none', 'to-action',
+         null, null, true, 'date', actionButtonSecondary, producerType,
+         null, null, false,
+         null, null, null, 'ascending') }}
+
+    {# "Completed submissions": a record of work done — sort by Date submitted,
+       MOST RECENT first. #}
+    {{ renderTabPanel('completed', mineCompletedTab,
+         'completed submission{n_s}' | replace("{n_s}", "s" if mineCompletedTab.count != 1 else ""),
+         'Completed submissions',
+         'No completed submissions.',
+         true, version, false, detailBasePath, currentUserId,
+         'none', 'to-action',
+         null, null, true, 'date', actionButtonSecondary, producerType,
+         null, null, false,
+         null, null, null, 'descending') }}
+
+  </div>
+{% else %}
 
 {# govuk-frontend's tabs JS reads window.location.hash on init and falls
    back to the FIRST tab if it's empty — so a page rendered with
@@ -365,3 +425,4 @@
        tertiaryButtonText, tertiaryButtonFormAction) }}
 
 </div>
+{% endif %}
