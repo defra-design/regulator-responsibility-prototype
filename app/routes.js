@@ -592,6 +592,7 @@ const DOCS_TOPICS = [
 // Type sub-folders in display order. Unknown types fall to the end.
 const DOCS_TYPE_LABELS = {
   overview: 'Overview',
+  product: 'Product',
   'problem-statements': 'Problem statements',
   requirements: 'Requirements',
   'design-options': 'Design options',
