@@ -1600,14 +1600,13 @@ function registerM3AllocationRoutes (router) {
 
     var data = buildListPageData(typeFilteredCerts, currentUser.id)
 
-    // "Assigned to me" tab — caseworker's full pile across all statuses.
-    // Each row is enriched with displayStatus so the panel can render a
-    // status tag column (the panel mixes pending / accepted / not-submitted).
-    // Default sort puts Pending first (action needed), then Not submitted
-    // (chase), Accepted, Cancelled. Within Pending, oldest submission date
-    // first so the most-overdue review surfaces at the top.
-    // displayStatusSortKey is used by the sortable-table data-sort-value so
-    // client-side re-sort matches the server-rendered order.
+    // Caseworker's own pile, split across two tabs. Each row is enriched with
+    // displayStatus so the panel can render a status tag column.
+    // - dateSortKey drives the "Date submitted" column data-sort-value, so the
+    //   client-side re-sort matches the server order. No submission date (Not
+    //   submitted) → '9999-99-99' so it sorts last when oldest-first.
+    // - displayStatusSortKey still drives the Status column data-sort-value
+    //   (so clicking Status re-sorts by status).
     var STATUS_SORT_ORDER = { 'Pending': 1, 'Not submitted': 2, 'Accepted': 3, 'Cancelled': 4 }
     var toIsoDate = function (value) {
       if (!value) return ''
@@ -1621,56 +1620,44 @@ function registerM3AllocationRoutes (router) {
     var mineCerts = filterToMine(typeFilteredCerts, currentUser.id)
       .map(function (cert) {
         var d = deriveDisplayStatus(cert)
-        var rank = STATUS_SORT_ORDER[d.displayStatus] || 9
-        // For Pending rows, include the submission date as the secondary key
-        // so oldest-first sort surfaces the most overdue review at the top.
-        // No date present → 'zzzz' pushes it after dated rows in the same group.
-        var secondary = d.displayStatus === 'Pending'
-          ? (toIsoDate(cert.submissionDate) || 'zzzz')
-          : 'zzzz'
+        var iso = toIsoDate(cert.submissionDate)
         return Object.assign({}, cert, d, {
-          displayStatusSortKey: rank + '-' + secondary + '-' + cert.orgName
+          displayStatusSortKey: (STATUS_SORT_ORDER[d.displayStatus] || 9) + '-' + (iso || 'zzzz') + '-' + cert.orgName,
+          dateSortKey: (iso || '9999-99-99') + '-' + cert.orgName
         })
       })
-      .sort(function (a, b) {
-        return a.displayStatusSortKey.localeCompare(b.displayStatusSortKey)
-      })
-    // Split the pile into active work (top table) and completed reviews
-    // (Accepted + Cancelled) — completed certificates stay assigned to the
-    // caseworker for audit, shown in a "Completed submissions" table beneath
-    // the active list.
-    var mineActive = mineCerts.filter(function (c) {
-      return c.displayStatus !== 'Accepted' && c.displayStatus !== 'Cancelled'
-    })
-    var mineCompleted = mineCerts.filter(function (c) {
-      return c.displayStatus === 'Accepted' || c.displayStatus === 'Cancelled'
-    })
+    // Split the pile into active work and completed reviews (Accepted +
+    // Cancelled) — completed certificates stay assigned to the caseworker for
+    // audit, shown on the "Completed submissions" tab.
+    // - Active: oldest submission first (clear the most overdue work first).
+    // - Completed: most recent first (a record of what's been done).
+    var mineActive = mineCerts
+      .filter(function (c) { return c.displayStatus !== 'Accepted' && c.displayStatus !== 'Cancelled' })
+      .sort(function (a, b) { return a.dateSortKey.localeCompare(b.dateSortKey) })
+    var mineCompleted = mineCerts
+      .filter(function (c) { return c.displayStatus === 'Accepted' || c.displayStatus === 'Cancelled' })
+      .sort(function (a, b) { return b.dateSortKey.localeCompare(a.dateSortKey) })
     data.mineTab = { data: mineActive, count: mineActive.length }
     data.mineCompletedTab = { data: mineCompleted, count: mineCompleted.length }
     data.mineCount = mineActive.length
 
     var search = buildSearchVars(req, typeFilteredCerts)
 
-    var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-    delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-    var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
-    delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
-
     res.render(version + '/certificates-of-compliance/allocation/caseworker/certificates', Object.assign(data, search, {
-      activeTab: req.query.tab || 'mine',
+      // Caseworkers no longer allocate their own work — the team lead manages
+      // allocation — so the page shows a single "Your tasks" list, not the
+      // pending/accepted pool tabs.
+      activeTab: 'mine',
       currentUserId: currentUser.id,
       producerType: producerType,
       directProducerCount: directProducerCount,
       complianceSchemeCount: complianceSchemeCount,
-      successBanner: successBanner,
-      assignError: assignError,
-      // The caseworker "your tasks" tab is active-focused: completed reviews
-      // drop into a separate audit table, so the tab + its copy emphasise work
-      // to do.
+      // The caseworker "your tasks" list is active-focused: completed reviews
+      // drop into a separate audit table, so the copy emphasises work to do.
       mineTabLabel: 'Your tasks',
       mineSummaryBase: 'submission{n_s} to action',
       mineCaptionText: 'Active submissions',
-      mineEmptyText: 'You have no submissions to action. Assign submissions from the Pending tab.',
+      mineEmptyText: 'You have no submissions to action.',
       version: version
     }))
   })
@@ -1695,13 +1682,6 @@ function registerM3AllocationRoutes (router) {
     var isMine = cert.allocatedTo === currentUser.id
     var isUnallocated = !cert.allocatedTo
 
-    // One-time "Case assigned to you" banner after a self-assign POST.
-    var banner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-    var assignSuccess = !!(banner && banner.type === 'self-assign' && banner.orgId === orgId)
-    if (assignSuccess) {
-      delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-    }
-
     // One-time accept / cancel banners after the allocation accept/cancel flow.
     var acceptSuccess = req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] === orgId
     var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS] === orgId
@@ -1715,7 +1695,6 @@ function registerM3AllocationRoutes (router) {
       isMonitoring: isMonitoring,
       isMine: isMine,
       isUnallocated: isUnallocated,
-      assignSuccess: assignSuccess,
       acceptSuccess: acceptSuccess,
       cancelSuccess: cancelSuccess,
       journeyBase: '/' + version + '/certificates-of-compliance/allocation/caseworker',
@@ -1876,107 +1855,9 @@ function registerM3AllocationRoutes (router) {
   })
 
   // ------------------------------------------
-  // POST /allocation/caseworker/assign-to-me
-  // ------------------------------------------
-  router.post('/certificates-of-compliance/allocation/caseworker/assign-to-me', function (req, res) {
-    var currentUser = req.session.data['currentUser'] || {}
-    if (!currentUser.id) {
-      return res.redirect('/')
-    }
-
-    var selected = req.body['selected-orgs']
-    if (!selected) selected = []
-    if (!Array.isArray(selected)) selected = [selected]
-    // Prototype Kit's auto-store-data.js appends a hidden '_unchecked' value
-    // for every checkbox name on submit — strip it so it isn't counted as a row.
-    selected = selected.filter(function (v) { return v && v !== '_unchecked' })
-
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    var producerTypeCw = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var listUrlCw = '/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?producer-type=' + producerTypeCw + '&tab=pending'
-    var backToDetailCw = req.body['return-to'] === 'detail' && selected[0]
-
-    // Nothing selected.
-    if (selected.length === 0) {
-      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-me', problem: 'empty' }
-      return res.redirect(listUrlCw)
-    }
-
-    // Block if any selected case is already assigned. Distinguish cases already
-    // assigned to the caseworker themselves (just tell them) from cases assigned
-    // to someone else (they must unassign it first). Mirrors the team-lead
-    // assign-to-me validation.
-    var assignedToOther = selected.filter(function (orgId) { return allocations[orgId] && allocations[orgId] !== currentUser.id })
-    var assignedToSelf = selected.filter(function (orgId) { return allocations[orgId] === currentUser.id })
-    if (assignedToOther.length > 0 || assignedToSelf.length > 0) {
-      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = {
-        action: 'assign-me',
-        problem: 'already-assigned',
-        count: assignedToOther.length + assignedToSelf.length,
-        reason: assignedToOther.length > 0 ? 'other' : 'self'
-      }
-      if (backToDetailCw) {
-        return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(selected[0]))
-      }
-      return res.redirect(listUrlCw)
-    }
-
-    var assigned = 0
-    selected.forEach(function (orgId) {
-      allocations[orgId] = currentUser.id
-      assigned++
-    })
-    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
-
-    if (assigned > 0) {
-      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
-        type: 'self-assign',
-        count: assigned,
-        orgId: selected[0]
-      }
-    }
-
-    // When triggered from the certificate-details page, return there so the
-    // user sees the in-context confirmation rather than being bounced to the list.
-    if (req.body['return-to'] === 'detail' && selected[0]) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(selected[0]))
-    }
-    // Stay on the Pending tab so the caseworker can keep claiming work;
-    // the banner offers a link to switch to the Assigned-to-me tab. The
-    // submissions-tabs include re-activates the desired tab after init
-    // via a synthetic click, so we don't need a #pending hash here
-    // (and omitting it stops Chromium scrolling to the panel on load).
-    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates?producer-type=' + producerType + '&tab=pending')
-  })
-
-  // ------------------------------------------
-  // GET /allocation/caseworker/assign-self?orgId=X
-  // Link-style self-assign — used by the "Assign to me" action in the
-  // certificate-details summary list. Performs the same effect as the
-  // POST /assign-to-me handler but accepts a single orgId in the query
-  // string so it can sit inside a govukSummaryList actions item.
-  // ------------------------------------------
-  router.get('/certificates-of-compliance/allocation/caseworker/assign-self', function (req, res) {
-    applyPersonaForJourney(req, 'caseworker')
-    var currentUser = req.session.data['currentUser'] || {}
-    var orgId = req.query.orgId
-    if (!currentUser.id || !orgId) {
-      return res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificates')
-    }
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    if (!allocations[orgId]) {
-      allocations[orgId] = currentUser.id
-      req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
-      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
-        type: 'self-assign',
-        count: 1,
-        orgId: orgId
-      }
-    }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/caseworker/certificate-details?orgId=' + encodeURIComponent(orgId))
-  })
-
+  // Caseworker self-allocation removed — allocation is now managed by the team
+  // lead. The former POST /caseworker/assign-to-me and GET /caseworker/assign-self
+  // handlers (and the list's "Assign to me" controls) have been retired.
   // ------------------------------------------
   // ACCEPT / CANCEL JOURNEY (EA caseworker)
   // ------------------------------------------

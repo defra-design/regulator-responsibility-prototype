@@ -12,12 +12,12 @@
 
 ## What this folder explores
 
-How allocation works between a team lead (oversight, distributes work) and a caseworker (self-service, picks up cases, reviews them). Both personas operate against the same dataset and use the same allocation state — the difference is what they can do.
+How allocation works between a team lead (oversight, distributes work) and a caseworker (works the cases assigned to them, reviews them). Both personas operate against the same dataset and use the same allocation state — the difference is what they can do.
 
 | Persona | Sub-folder | Model |
 |---------|------------|-------|
 | **Team lead** | `team-lead/` | Oversees the queue. Bulk distribute work to caseworkers and bulk-unassign cases back into the pot. Top of list shows allocation + compliance progress. |
-| **Caseworker** | `caseworker/` | Picks up cases. Multi-select unallocated cases to assign to yourself (single or multiple, never a bulk distribute). Can hand their own cases back to the pool (self-unassign), but only a team lead can unassign another caseworker's cases. Accept/cancel certificates. |
+| **Caseworker** | `caseworker/` | Works the cases assigned to them by the team lead. No self-allocation — the page is a single "Your tasks" list of their own work, with no pending/accepted pool tabs. Accept/cancel certificates. Only a team lead allocates and unassigns cases. |
 | **Self organising** | `self-organising/` | Small devolved-regulator team (no team lead, ~40 cases). One combined list — members self-assign unallocated cases and can unassign their own (an edge case). Same review (accept/cancel) flow. The team coordinates by talking to each other, so there is no oversight role or dashboard. |
 | **Allocate by preassigned list** | `preassigned/` | One regulator's small team (no team lead), self-service allocation. Each member opens the page and claims their own producers from the team's shared pool at the start of the year — no central allocator, and no sharing across nations (the pool is this one regulator's producers). A claimed producer leaves the pool for the rest of the team; unassigning one returns it. Each member then works their own tab-less queue ordered Pending (oldest first) → Not submitted → Accepted. Accepted work stays on the queue; cancelled work drops off (it's history, shown on the certificate details page) and spawns a fresh "Not submitted" resubmission the producer still owes. Same review (accept/cancel) flow. **Future concept:** setting allocation once at the start of the year across *all* processes, so every producer's work is pre-allocated — not built here. |
 
@@ -39,7 +39,7 @@ Each journey route auto-applies its persona on entry — the first GET in any jo
 ```
 allocation/
 ├── team-lead/                       List + details (uses shared body include)
-├── caseworker/                      List + details + assign-to-me action
+├── caseworker/                      "Your tasks" list + details (no self-allocation)
 ├── self-organising/                 List + details — devolved small team (self-assign + self-unassign)
 ├── accept-certificate.njk           Accept journey (page 1, used by caseworker)
 ├── cancel-certificate.njk           Cancel journey (pick reason)
@@ -81,36 +81,35 @@ allocation/
 
 The allocation pages have their own accept/cancel routes (under `/allocation/caseworker/...`) so the journey stays inside the allocation experience. These write into the same `mvp-coc-status-overrides` bag the main routes use, so the underlying state stays consistent — actions taken from either folder are reflected in the other.
 
-## Caseworker list page — tab structure and default sorts
+## Caseworker list page — "Your tasks" tabs and default sorts
 
-The caseworker list (`caseworker/certificates.njk`) replaces the old "All submissions / Assigned to me" toggle switch with a first tab inside the existing tab strip. The role="switch" pattern was the wrong affordance (a switch represents on/off per ARIA spec, not view selection); this folds the scope choice into the same level as the status tabs.
+The caseworker no longer allocates their own work — the team lead manages allocation — so `caseworker/certificates.njk` shows **only their own caseload**, with no pending/accepted pool tabs. It passes `mineOnly = true` to `submissions-tabs--allocation.njk`, which renders a focused **two-tab** strip (no pool tabs, no self-allocation controls). The producer-type sub-nav (Direct producers / Compliance schemes) and the search box stay.
 
 **Tabs (left to right):**
 
-| Tab | Source data | Default sort | `sortColumn` param | Action button |
+| Tab | Source data | Default sort | `sortColumn` / direction | Action button |
 |---|---|---|---|---|
-| **Your tasks** | My active submissions — Pending + Not submitted ("{n} submissions to action") in the top table, plus a separate **Completed submissions** table beneath holding my Accepted + Cancelled cases as an audit trail | Active table by status: Pending → Not submitted, oldest pending first. Completed table: Accepted then Cancelled, alphabetical (no client re-sort on init). | `status` | None |
-| **Pending** | Pending review across the whole producer-type pool | Unallocated first (oldest date), then allocated (by assignee name, oldest date) | `assigned-to` | "Assign to me" — only unallocated rows are selectable |
-| **Accepted** | All accepted | Submission date, oldest first | `date` | None |
-| **Not submitted** | Not submitted + Late | Percentage met, low to high | `percentage` | None |
+| **Submissions to action** (default) | My Pending + Not submitted ("{n} submissions to action") | Date submitted, **oldest first** (clear the most overdue work first). Not-submitted rows (no date) sort last. | `date` ascending | None |
+| **Completed submissions** | My Accepted + Cancelled cases, kept as an audit trail | Date submitted, **most recent first** (a record of what's been done). | `date` descending | None |
 
 **Why this structure:**
 
-- One tab strip rather than two stacked sub-navs. Caseworker lands on "Your tasks" by default (their daily work) and can flip to Pending to scout the unallocated pool for self-assignment.
-- "Your tasks" is active-focused: the top table is the work to action (Pending + Not submitted). Accepted and Cancelled cases stay assigned for audit but drop into a secondary "Completed submissions" table beneath, so finished reviews are a paper trail, not noise in the active list. Once cancelled a certificate is history; any resubmission from the same producer surfaces separately in the Pending pool. The status column tag is the primary visual cue.
-- Each tab independently picks the most useful sort default. Caseworkers can still click any column header to re-sort.
+- Allocation is a team-lead responsibility, so the caseworker view is purely their own caseload — no scouting or claiming an unallocated pool.
+- "Submissions to action" is the daily work (Pending + Not submitted) and is the default tab. The job is now just to clear the oldest submissions, so it sorts by date oldest-first rather than grouping by status. Accepted and Cancelled cases move to the "Completed submissions" tab — a paper trail ordered most-recent-first — so finished reviews aren't noise in the active list. Once cancelled a certificate is history; any resubmission from the same producer is the team lead's to re-allocate.
+- Both panels render into the DOM (the inactive one carries `govuk-tabs__panel--hidden`) so snapshots keep both. The first tab is selected by default, so this `mineOnly` block needs no synthetic-click script (unlike the full tabbed view, which defaults to a non-first tab).
+
+**Sorting (MoJ sortable-table):** every column header carries an `aria-sort` attribute (`none`, or `ascending`/`descending` on the initial column), so the MoJ module injects a sort button + SVG arrow on each — consistent icons across all columns, including Organisation ID. The server pre-sorts rows by `cert.dateSortKey` (iso date + org name; no date → `9999-99-99`) and the "Date submitted" cell uses the same key as its `data-sort-value`, so the initial server order matches the MoJ client re-sort exactly (ascending on "Submissions to action", descending on "Completed submissions"). Direction is passed to `renderTabPanel` / `renderRowsTable` via the `sortDir` argument.
 
 **Where the logic lives:**
 
-- **Sort keys** are computed server-side in `buildListPageData` (`app/routes/v3/allocation.js`). Each tab attaches a per-tab key to every row:
-  - `cert.pendingSortKey` — `0-<iso-date>-<orgName>` for unallocated, `1-<assignee>-<iso-date>-<orgName>` for allocated. Used by the Pending tab's "Assigned to" column data-sort-value.
-  - `cert.acceptedSortKey` — `<iso-date>-<orgName>`. Used by the Accepted tab's "Date submitted" column.
-  - `cert.notSubmittedSortKey` — `<4-digit-percent>-<orgName>`. Used by the Not submitted tab's "Percentage met" column.
-  - `cert.displayStatusSortKey` — `<status-rank>-<iso-date>-<orgName>`. Used by the "Your tasks" tab's "Status" column. Built in the caseworker GET (not in `buildListPageData`) because the mine tab is caseworker-only.
+- **Sort keys** are computed server-side in `app/routes/v3/allocation.js`:
+  - `cert.displayStatusSortKey` — `<status-rank>-<iso-date>-<orgName>`. Used by the "Your tasks" "Status" column. Built in the caseworker GET (not in `buildListPageData`) because the mine list is caseworker-only.
 - **Initial sort indicator** comes from the `sortColumn` param passed to `renderTabPanel` in `submissions-tabs--allocation.njk`. The macro switches `aria-sort="ascending"` onto the matching `<th>`, which moj-sortable-table reads on init.
 - **Server pre-sort + client re-sort are aligned** — the route sorts the rows in the same order the client would produce by reading the data-sort-values. So the snapshot HTML and the JS-enhanced page render identically, and clicking a header to re-sort always works from a known starting state.
 
-**Persona scope:** the per-tab sort logic affects both caseworker and team-lead (they share `buildListPageData`). The "Your tasks" tab is caseworker-only — team-lead doesn't pass `mineTab` to the include, so the tab doesn't appear there. The tab label and active-table copy are caseworker-only too (passed as `mineTabLabel` / `mineSummaryBase` / `mineCaptionText` / `mineEmptyText`); team-lead and self-organising keep the default "Assigned to me" wording.
+> The pool tabs (Pending / Accepted / Not submitted) and the `pendingSortKey` / `acceptedSortKey` / `notSubmittedSortKey` keys still drive the **team-lead** and **self-organising** lists, which use the full tabbed `submissions-tabs--allocation.njk` (no `mineOnly`).
+
+**Persona scope:** the "Your tasks" list is caseworker-only — team-lead and self-organising don't pass `mineOnly`, so they render the full tab strip. The mine label and active-table copy are caseworker-only too (passed as `mineTabLabel` / `mineSummaryBase` / `mineCaptionText` / `mineEmptyText`).
 
 ## Snapshots
 

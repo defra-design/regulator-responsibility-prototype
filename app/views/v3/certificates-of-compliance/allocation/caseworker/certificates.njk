@@ -18,37 +18,6 @@
     <span class="govuk-caption-l">2026 relevant year</span>
     <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Certificates and statements of compliance</h1>
 
-    {# ── Success banner ───────────────────────────── #}
-    {% if successBanner %}
-      {% if successBanner.type == 'self-assign' %}
-        {% set _mineHref = "?tab=mine&producer-type=" + producerType %}
-        {{ govukNotificationBanner({
-          type: "success",
-          html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' case' + ('s' if successBanner.count != 1 else '') + ' assigned to you.</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View submissions assigned to you</a></p>'
-        }) }}
-      {% endif %}
-    {% endif %}
-
-    {# ── Action error — nothing selected, or a case in the wrong state.
-       Mirrors the team-lead validation messages (team-lead-list-body.njk). ── #}
-    {% if assignError %}
-      {% if assignError.problem == 'empty' %}
-        {% set assignErrorText = "Select a submission to assign to you" %}
-      {% elif assignError.problem == 'already-assigned' %}
-        {% if assignError.reason == 'self' %}
-          {% set assignErrorText = "This case is already assigned to you." if assignError.count == 1 else "These cases are already assigned to you." %}
-        {% else %}
-          {% set assignErrorText = "This case is already assigned to someone else." if assignError.count == 1 else "These cases are already assigned to someone else." %}
-        {% endif %}
-      {% endif %}
-      {{ govukErrorSummary({
-        titleText: "There is a problem",
-        errorList: [
-          { text: assignErrorText }
-        ]
-      }) }}
-    {% endif %}
-
     {# ── Search ───────────────────────────────────── #}
     {% set pagePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificates" %}
     {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificate-details" %}
@@ -58,22 +27,13 @@
     {# ── Producer-type sub-navigation ───────────────── #}
     {% include "v3/certificates-of-compliance/allocation/includes/producer-type-sub-nav.njk" %}
 
-    {# ── Action form wraps the tabs so checkbox selections submit together.
-       Pending tab: "Assign to me" → assign-to-me. Every row is selectable —
-       including already-assigned cases — and the assign-to-me handler validates
-       the selection, rather than hiding the checkbox on assigned rows. Matches
-       the team-lead selection model.
-       Assigned-to-me tab: view only — caseworkers cannot unassign their own
-       cases. Only a team lead can take work off a caseworker. ── #}
-    <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/caseworker/assign-to-me" novalidate>
-      <input type="hidden" name="producer-type" value="{{ producerType }}">
-      {% set detailBasePath = "/" + version + "/certificates-of-compliance/allocation/caseworker/certificate-details" %}
-      {% set multiSelect = true %}
-      {% set actionButtonText = "Assign to me" %}
-      {% set selectableWhen = 'all' %}
-      {% set showSelectAll = true %}
-      {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
-    </form>
+    {# ── Your tasks ─────────────────────────────────
+       Caseworkers no longer allocate their own work — the team lead manages
+       allocation — so the page shows only the submissions assigned to them.
+       No checkboxes, no "Assign to me" action, and no pool tabs. ── #}
+    {% set multiSelect = false %}
+    {% set mineOnly = true %}
+    {% include "v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk" %}
 
   </div>
 </div>
