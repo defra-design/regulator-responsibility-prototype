@@ -309,6 +309,29 @@
          ========================================================= #}
       {% if activeTab == 'caseworking' %}
 
+        {# ── Compliance checking flow ────────────────── #}
+        <div class="index__card--milestone govuk-!-margin-top-4">
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+            Compliance checking flow
+          </h3>
+          <p class="govuk-body govuk-!-margin-bottom-4">Work through the compliance checks on a producer's submission, mark each one done, and track progress before accepting it. Companies House checks are verified automatically.</p>
+
+          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+            <li>
+              <a href="/v3/caseworking/compliance-checking?type=registration" class="govuk-link">Registration submission</a><br>
+              <span class="govuk-body-s">Check a direct registrant's registration submission</span>
+            </li>
+            <li>
+              <a href="/v3/caseworking/compliance-checking?type=packaging" class="govuk-link">Packaging data submission</a><br>
+              <span class="govuk-body-s">Check a direct registrant's packaging data submission</span>
+            </li>
+            <li>
+              <a href="/v3/caseworking/compliance-checking?view=team-lead" class="govuk-link">Team lead overview</a><br>
+              <span class="govuk-body-s">See progress and a RAG status across cases</span>
+            </li>
+          </ul>
+        </div>
+
         {# ── Compare data across reporting periods ───── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
