@@ -23,7 +23,7 @@
    ============================================================ #}
 
 {# ----- Macro: render one tab panel ----- #}
-{% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, includeDateColumn, version, searchTerm, producerType) %}
+{% macro renderTabPanel (id, tab, summaryText, captionText, includeDateColumn, version, searchTerm, producerType) %}
   {% set isCs = (producerType == 'compliance-scheme') %}
   <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
     <p class="govuk-body-l govuk-!-margin-bottom-4">
@@ -100,7 +100,7 @@
               {% endif %}
               {% if includeDateColumn %}
                 <td class="govuk-table__cell" data-sort-value="{{ cert.submissionDate | isoDate }}">
-                  {{ cert.submissionDate | displayDate or '—' }}
+                  {{ cert.submissionDate | displayDate or 'No data' }}
                 </td>
               {% endif %}
               {% if id == 'cancelled' %}
@@ -133,8 +133,6 @@
          attribute on the table above. JS appends a govuk-pagination nav
          after the table and toggles row visibility per page. #}
 
-    {% else %}
-      <p class="govuk-body">{{ emptyText }}</p>
     {% endif %}
   </div>
 {% endmacro %}
@@ -170,13 +168,11 @@
   {{ renderTabPanel('pending', pendingTab,
        'pending submission{n_s}' | replace("{n_s}", "s" if pendingTab.count != 1 else ""),
        'Pending submissions',
-       'No submissions waiting for review. New submissions will appear here as they arrive.',
        true, version, searchTerm, producerType) }}
 
   {{ renderTabPanel('accepted', acceptedTab,
        'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
        'Accepted submissions',
-       'No accepted submissions yet. Submissions you accept will be listed here.',
        true, version, searchTerm, producerType) }}
 
 
@@ -184,13 +180,11 @@
   {# {{ renderTabPanel('cancelled', cancelledTab,
        'cancelled submission{n_s}' | replace("{n_s}", "s" if cancelledTab.count != 1 else ""),
        'Cancelled submissions',
-       'No cancelled submissions.',
        true, version, searchTerm, producerType) }} #}
 
   {{ renderTabPanel('not-submitted', notSubmittedTab,
        'not submitted' | replace("{n_s}", "s" if notSubmittedTab.count != 1 else ""),
        'Not submitted',
-       'All producers have submitted. There is nothing outstanding.',
        false, version, searchTerm, producerType) }}
 
 </div>

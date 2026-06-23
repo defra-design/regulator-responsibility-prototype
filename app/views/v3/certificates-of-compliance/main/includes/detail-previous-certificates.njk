@@ -13,7 +13,7 @@
        wrapping {{ entry.year }} in an anchor again. #}
     {% set row = [
       { text: entry.year },
-      { text: entry.submissionDate or "–" },
+      { text: entry.submissionDate or "Not applicable" },
       { html: submissionTagHtml },
       { html: obligationTagHtml }
     ] %}
@@ -24,7 +24,7 @@
         {% set reg43TagHtml %}{{ govukTag({ text: entry.reg43Status, classes: entry.reg43StatusClass }) }}{% endset %}
         {% set row = (row.push({ html: reg43TagHtml }), row) %}
       {% else %}
-        {% set row = (row.push({ text: "–" }), row) %}
+        {% set row = (row.push({ text: "Not applicable" }), row) %}
       {% endif %}
     {% endif %}
 
