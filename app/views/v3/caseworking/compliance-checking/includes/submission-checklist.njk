@@ -1,0 +1,98 @@
+{#
+  Submission checklist — the grouped, tiered list of compliance checks for one
+  submission, with progress + RAG and a gated decision panel.
+  submission is decorated by the route: stages[].checks[].done, stage.doneCount,
+  stage.total, submission.progress, submission.rag. decision = recorded decision or null.
+#}
+
+{% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
+{% set tierLabel = { rule: 'Rule', flag: 'Flag', judgement: 'Judgement', admin: 'Admin' } %}
+{% set tierClass = { rule: 'govuk-tag--blue', flag: 'govuk-tag--yellow', judgement: 'govuk-tag--purple', admin: 'govuk-tag--grey' } %}
+
+{% include version ~ "/caseworking/org-single-view/includes/org-header.njk" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h2 class="govuk-heading-l govuk-!-margin-bottom-1">{{ submission.typeLabel }}</h2>
+    <p class="govuk-caption-m govuk-!-margin-bottom-4">{{ submission.period }}</p>
+
+    {# ── Progress + RAG ─────────────────────────────────────────────── #}
+    <p class="govuk-body govuk-!-margin-bottom-6">
+      <span class="govuk-!-font-weight-bold govuk-!-font-size-24">{{ submission.progress.done }} of {{ submission.progress.total }} checks done</span>
+      &nbsp;{{ govukTag({ text: submission.rag.label, classes: ragClass[submission.rag.tone] }) }}
+    </p>
+
+    {# ── Submission details ─────────────────────────────────────────── #}
+    {% set statusHtml %}{{ govukTag({ text: submission.status, classes: "govuk-tag--blue" }) }}{% endset %}
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: "Submitted" }, value: { text: submission.submitted } },
+        { key: { text: "Submitted by" }, value: { text: submission.submittedBy } },
+        { key: { text: "Submission status" }, value: { html: statusHtml } },
+        { key: { text: "Complete checks by" }, value: { text: submission.deadlineLabel } }
+      ]
+    }) }}
+
+    {# ── Checks, grouped by stage ───────────────────────────────────── #}
+    <h3 class="govuk-heading-m govuk-!-margin-top-8">Compliance checks</h3>
+    <p class="govuk-hint">Select each check to see what to verify, then mark it done.</p>
+
+    {% for stage in submission.stages %}
+      <h4 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">
+        {{ stage.title }}
+        <span class="govuk-!-font-weight-regular govuk-body-s">({{ stage.doneCount }} of {{ stage.total }} done)</span>
+      </h4>
+
+      {% set items = [] %}
+      {% for check in stage.checks %}
+        {% set tierTag %}{{ govukTag({ text: tierLabel[check.tier], classes: tierClass[check.tier] }) }}{% endset %}
+        {% set statusObj = { text: "Done" } if check.done else { tag: { text: "To do", classes: "govuk-tag--blue" } } %}
+        {% set items = (items.push({
+          title: { text: check.title },
+          hint: { html: tierTag },
+          href: base ~ "?type=" ~ submission.type ~ "&check=" ~ check.id,
+          status: statusObj
+        }), items) %}
+      {% endfor %}
+
+      {{ govukTaskList({ items: items, idPrefix: "stage-" + loop.index }) }}
+    {% endfor %}
+
+    {# ── Decision (gated) ───────────────────────────────────────────── #}
+    <h3 class="govuk-heading-m govuk-!-margin-top-8">Decision</h3>
+
+    {% if decision %}
+      {{ govukInsetText({
+        text: submission.typeLabel + " " + ("accepted" if decision.decision == "accept" else "rejected") + " by " + decision.actionedBy + " on " + decision.actioned + "."
+      }) }}
+    {% elif submission.progress.allDone %}
+      {% set rejectReveal %}
+        {{ govukCharacterCount({
+          name: "decision-reason",
+          id: "decision-reason",
+          maxlength: 500,
+          rows: 3,
+          label: { text: "Why are you rejecting this submission?", classes: "govuk-label--s" }
+        }) }}
+      {% endset %}
+      <form method="post" action="{{ base }}/submit-decision" novalidate>
+        <input type="hidden" name="submission-type" value="{{ submission.type }}">
+        {{ govukRadios({
+          name: "decision",
+          fieldset: { legend: { text: "Accept or reject this submission?", classes: "govuk-fieldset__legend--m" } },
+          items: [
+            { value: "accept", text: "Accept submission" },
+            { value: "reject", text: "Reject submission", conditional: { html: rejectReveal } }
+          ]
+        }) }}
+        {{ govukButton({ text: "Record decision" }) }}
+      </form>
+    {% else %}
+      {{ govukInsetText({
+        text: "Complete all " + submission.progress.total + " checks to record a decision. " + submission.progress.remaining + " still to do."
+      }) }}
+    {% endif %}
+
+  </div>
+</div>

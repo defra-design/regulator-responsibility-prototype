@@ -1,0 +1,42 @@
+{#
+  Team-lead overview — cases needing compliance checks, with progress + RAG.
+  cases = [{ type, typeLabel, period, deadlineLabel, progress, rag }]
+#}
+
+{% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
+
+<h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Compliance checking</h1>
+<p class="govuk-caption-l govuk-!-margin-bottom-6">Submissions to check &middot; {{ demoDateLabel }}</p>
+
+<p class="govuk-body">See the progress and status of submissions that need compliance checks.</p>
+
+<h2 class="govuk-heading-m govuk-!-margin-top-6">{{ org.orgName }}</h2>
+<p class="govuk-hint govuk-!-margin-bottom-4">{{ org.typeLabel }} &middot; Organisation ID {{ org.orgId }}</p>
+
+{% set rows = [] %}
+{% for c in cases %}
+  {% set ragHtml %}{{ govukTag({ text: c.rag.label, classes: ragClass[c.rag.tone] }) }}{% endset %}
+  {% set linkHtml %}<a class="govuk-link" href="{{ base }}?type={{ c.type }}">View checklist<span class="govuk-visually-hidden"> for the {{ c.typeLabel | lower }}</span></a>{% endset %}
+  {% set rows = (rows.push([
+    { text: c.typeLabel },
+    { text: c.period },
+    { text: c.deadlineLabel },
+    { text: c.progress.done + " of " + c.progress.total },
+    { html: ragHtml },
+    { html: linkHtml }
+  ]), rows) %}
+{% endfor %}
+
+{{ govukTable({
+  caption: "Submissions to check",
+  captionClasses: "govuk-table__caption--m govuk-visually-hidden",
+  head: [
+    { text: "Submission" },
+    { text: "Period" },
+    { text: "Due by" },
+    { text: "Checks done" },
+    { text: "Status" },
+    { text: "Action" }
+  ],
+  rows: rows
+}) }}

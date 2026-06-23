@@ -1,0 +1,9 @@
+{#
+  One-shot confirmation / warning banner. flash = { text, type }.
+  type 'success' -> green success banner; anything else -> default banner.
+#}
+{% if flash.type == 'success' %}
+  {{ govukNotificationBanner({ text: flash.text, type: "success" }) }}
+{% else %}
+  {{ govukNotificationBanner({ titleText: "Important", text: flash.text }) }}
+{% endif %}

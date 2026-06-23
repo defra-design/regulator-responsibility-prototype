@@ -1,0 +1,65 @@
+{#
+  Single check detail — guidance + (for Companies House checks) an automated
+  verification panel, and the mark-as-done toggle.
+  check = { id, title, tier, whatToVerify, howDone, dataTool, declared?, ch? }
+  verification = result from verifyCompaniesHouse() or null. checkDone = boolean.
+#}
+
+{% set tierLabel = { rule: 'Rule', flag: 'Flag', judgement: 'Judgement', admin: 'Admin' } %}
+{% set tierClass = { rule: 'govuk-tag--blue', flag: 'govuk-tag--yellow', judgement: 'govuk-tag--purple', admin: 'govuk-tag--grey' } %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">{{ org.orgName }} &middot; {{ submission.typeLabel }}</span>
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-3">{{ check.title }}</h1>
+
+    <p class="govuk-!-margin-bottom-6">{{ govukTag({ text: tierLabel[check.tier], classes: tierClass[check.tier] }) }}</p>
+
+    {# ── Guidance ──────────────────────────────────────────────────── #}
+    {% set guidanceRows = [
+      { key: { text: "What to check" }, value: { text: check.whatToVerify } },
+      { key: { text: "How it's done" }, value: { text: check.howDone } },
+      { key: { text: "Data or tool" }, value: { text: check.dataTool } }
+    ] %}
+    {% if check.declared %}
+      {% set guidanceRows = (guidanceRows.push({ key: { text: "Submitted" }, value: { text: check.declared } }), guidanceRows) %}
+    {% endif %}
+    {{ govukSummaryList({ rows: guidanceRows }) }}
+
+    {# ── Companies House verification ──────────────────────────────── #}
+    {% if verification %}
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">Companies House check</h2>
+
+      {% if verification.available %}
+        {% set resultHtml %}{{ govukTag({ text: verification.tag.text, classes: verification.tag.classes }) }}{% endset %}
+        {{ govukSummaryList({
+          rows: [
+            { key: { text: "Submitted" }, value: { text: verification.declared } },
+            { key: { text: "Companies House" }, value: { text: verification.chValue } },
+            { key: { text: "Result" }, value: { html: resultHtml } }
+          ]
+        }) }}
+        <p class="govuk-body">{{ verification.reason }}</p>
+        <p class="govuk-hint">Checked automatically against Companies House — you do not need to look it up separately.{% if verification.source == 'mock' %} Uses sample data in this prototype.{% endif %}</p>
+      {% else %}
+        {{ govukWarningText({ text: "Could not verify automatically: " + verification.reason, iconFallbackText: "Warning" }) }}
+        <p class="govuk-body">Check this manually on Companies House.</p>
+      {% endif %}
+    {% endif %}
+
+    {# ── Mark as done ─────────────────────────────────────────────── #}
+    <form method="post" action="{{ base }}/toggle-check" class="govuk-!-margin-top-6">
+      <input type="hidden" name="submission-type" value="{{ submission.type }}">
+      <input type="hidden" name="check-id" value="{{ check.id }}">
+      {% if checkDone %}
+        {{ govukTag({ text: "Done", classes: "govuk-tag--green govuk-!-margin-bottom-4" }) }}
+        <p class="govuk-body">You have marked this check as done.</p>
+        {{ govukButton({ text: "Mark as to do", classes: "govuk-button--secondary" }) }}
+      {% else %}
+        {{ govukButton({ text: "Mark as done" }) }}
+      {% endif %}
+    </form>
+
+  </div>
+</div>

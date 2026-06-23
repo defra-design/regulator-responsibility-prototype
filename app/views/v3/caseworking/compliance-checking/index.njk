@@ -1,0 +1,43 @@
+{#
+  Compliance checking flow — proof of concept
+  ===========================================
+  One template, three modes driven by the route (mode = team-lead | submission | check):
+    - team-lead   : overview of cases with progress + RAG (default landing)
+    - submission  : the grouped, tiered checklist for one submission
+    - check       : a single check's guidance + Companies House verification + mark-as-done
+
+  All data is computed in app/routes/v3/compliance-checking.js. This template only
+  presents it. Reuses the presentational org-header from the org single view.
+#}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {% if mode == 'check' %}{{ check.title }}{% elif mode == 'submission' %}{{ submission.typeLabel }}{% else %}Compliance checking{% endif %} – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% if mode == 'check' %}
+    {{ govukBackLink({ text: "Back to checklist", href: base ~ "?type=" ~ submission.type }) }}
+  {% elif mode == 'submission' %}
+    {{ govukBackLink({ text: "Back to overview", href: base }) }}
+  {% else %}
+    {{ govukBackLink({ text: "Back to caseworking", href: "/?tab=caseworking" }) }}
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+
+  {% if flash %}
+    {% include version ~ "/caseworking/compliance-checking/includes/flash-banner.njk" %}
+  {% endif %}
+
+  {% if mode == 'team-lead' %}
+    {% include version ~ "/caseworking/compliance-checking/includes/team-lead.njk" %}
+  {% elif mode == 'submission' %}
+    {% include version ~ "/caseworking/compliance-checking/includes/submission-checklist.njk" %}
+  {% elif mode == 'check' %}
+    {% include version ~ "/caseworking/compliance-checking/includes/check-detail.njk" %}
+  {% endif %}
+
+{% endblock %}
