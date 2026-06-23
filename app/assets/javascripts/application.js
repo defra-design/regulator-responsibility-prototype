@@ -736,4 +736,53 @@ window.GOVUKPrototypeKit.documentReady(() => {
     }
   })()
 
+  // --------------------------------------------
+  // Case-note "Show more" truncation (allocation activity timeline)
+  //
+  // Long case notes are collapsed to a few lines with a "Show more" /
+  // "Show less" toggle. Progressive enhancement: without JS the full note
+  // shows and no button appears. The toggle is only injected for notes that
+  // actually overflow the collapsed height, so short notes are left untouched.
+  // Opt-in via data-module="v3-note-truncate" on the note text element.
+  // --------------------------------------------
+  var NOTE_MAX_LINES = 4
+  document.querySelectorAll('[data-module="v3-note-truncate"]').forEach(function (note, i) {
+    var lineHeight = parseFloat(window.getComputedStyle(note).lineHeight)
+    if (!lineHeight || isNaN(lineHeight)) lineHeight = 24
+    var collapsedHeight = lineHeight * NOTE_MAX_LINES
+
+    // Only enhance notes that overflow the collapsed height. The small slack
+    // stops a note that's a hair over the limit getting a pointless toggle.
+    if (note.scrollHeight <= collapsedHeight + 4) return
+
+    if (!note.id) note.id = 'v3-note-text-' + i
+
+    var collapsed = true
+
+    function applyState () {
+      note.style.overflow = collapsed ? 'hidden' : ''
+      note.style.maxHeight = collapsed ? collapsedHeight + 'px' : ''
+    }
+
+    var toggle = document.createElement('button')
+    toggle.type = 'button'
+    toggle.className = 'v3-note-toggle'
+    toggle.setAttribute('aria-controls', note.id)
+
+    function syncToggle () {
+      toggle.textContent = collapsed ? 'Show more' : 'Show less'
+      toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true')
+    }
+
+    toggle.addEventListener('click', function () {
+      collapsed = !collapsed
+      applyState()
+      syncToggle()
+    })
+
+    applyState()
+    syncToggle()
+    note.insertAdjacentElement('afterend', toggle)
+  })
+
 })

@@ -1513,4 +1513,33 @@ body:has(.v3-sticky-actions) {
   .v3-diff__key--added   { color: govuk-colour("green"); }
   .v3-diff__key--removed { color: govuk-colour("red"); }
   .v3-diff__key--changed { color: #b35900; }
+
+  // Case-note "Show more" truncation (allocation activity timeline).
+  // Collapsed long notes; JS sets the max-height and injects the toggle only
+  // when a note overflows ~4 lines. No-JS: the full note shows, no toggle.
+  .v3-note-text {
+    display: block;
+  }
+
+  // Link-styled toggle button. A button (not a link) because it shows/hides
+  // content on the page rather than navigating.
+  .v3-note-toggle {
+    @include govuk-font(16);
+    display: inline-block;
+    margin-top: govuk-spacing(1);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $govuk-link-colour;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover {
+      color: $govuk-link-hover-colour;
+    }
+
+    &:focus {
+      @include govuk-focused-text;
+    }
+  }
 }

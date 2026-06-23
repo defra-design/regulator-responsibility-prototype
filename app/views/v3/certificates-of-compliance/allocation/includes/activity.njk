@@ -65,7 +65,7 @@
       {% set noteDate = item.dateText if item.dateText else (item.timestamp | displayDate) %}
       {% set descHtml %}
         <span class="govuk-!-font-weight-bold">Case note added</span> by {{ item.author }}
-        <br><span style="white-space: pre-wrap;">{{ item.text }}</span>
+        <br><span class="v3-note-text" data-module="v3-note-truncate" style="white-space: pre-wrap;">{{ item.text }}</span>
       {% endset %}
       {% set dateHtml %}{{ noteDate }}{% if item.timeText %}<br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">at {{ item.timeText }}</span>{% endif %}{% endset %}
     {% endif %}
