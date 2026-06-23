@@ -9,7 +9,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Certificates and statements of compliance — Team lead — pEPR – GOV.UK
+  Certificates and statements of compliance — Admin user — pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -17,12 +17,12 @@
 {% endblock %}
 
 {% block content %}
-  {% set journeyBase = "/" + version + "/certificates-of-compliance/allocation/team-lead" %}
+  {% set journeyBase = "/" + version + "/certificates-of-compliance/allocation/admin-user" %}
   {% set dataSourceId = "team-lead-search-data" %}
   {% set showDistributeButton = true %}
   {% set showProducerTypeSubNav = true %}
   {# Live panel: the "allocation-first overview" design (Option 6) — to allocate
-     / in progress headline figures plus the caseworker breakdown surfaced
+     / in progress headline figures plus the basic user breakdown surfaced
      inline. Other panel variants are kept as includes and compared in
      /docs/certificates-of-compliance/design-options/allocation-panel-design-options #}
   {% set allocationPanelInclude = "v3/certificates-of-compliance/allocation/includes/allocation-panel-block--allocation-first.njk" %}

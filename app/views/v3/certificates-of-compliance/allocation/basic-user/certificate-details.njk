@@ -1,9 +1,9 @@
 {# ============================================================
-   EA Team lead — certificate details
+   EA Basic user — certificate details
    Design baseline: main/certificate-details.njk
    Allocation-specific extras:
-     - Case notes section before the action-pointer inset
-   Team lead doesn't accept/cancel — links to caseworker view to act.
+     - Case notes section before the action buttons
+   Action buttons (Accept / Cancel) only render when isMine.
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
@@ -15,7 +15,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back to all submissions",
-    href: "/" + version + "/certificates-of-compliance/allocation/team-lead/certificates"
+    href: "/" + version + "/certificates-of-compliance/allocation/basic-user/certificates"
   }) }}
 {% endblock %}
 
@@ -27,6 +27,38 @@
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
+
+      {# One-time success banners.
+         acceptSuccess — after the allocation accept journey
+         cancelSuccess — after the allocation cancel journey #}
+      {% if acceptSuccess %}
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+            {% set acceptBannerHtml %}
+              <p class="govuk-body govuk-!-margin-bottom-0">{{ docType }} has been accepted.</p>
+            {% endset %}
+            {{ govukNotificationBanner({
+              html: acceptBannerHtml,
+              titleText: docType + " accepted",
+              titleHeadingLevel: 3,
+              type: "success"
+            }) }}
+          </div>
+        </div>
+      {% elif cancelSuccess %}
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+            {% set cancelBannerHtml %}
+              <p class="govuk-body">{{ docType }} has been cancelled and an email sent to the {{ producerType }}.</p>
+            {% endset %}
+            {{ govukNotificationBanner({
+              html: cancelBannerHtml,
+              titleText: docType + " cancelled",
+              classes: "v3-notification-banner--grey"
+            }) }}
+          </div>
+        </div>
+      {% endif %}
 
       {# Page heading with caption #}
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ cert.complianceYear }} {{ docTypeLower }} of compliance</span>
@@ -88,10 +120,10 @@
       {# Status summary list — mirrors main #}
       {% set statusRows = [] %}
       {% if cert.type == 'compliance-scheme' %}
-        {% set statusRows = (statusRows.push({ key: { text: "Regulation 43 requirements" }, value: { html: reg43TagHtml } }), statusRows) %}
+        {% set statusRows = (statusRows.push({ key: { text: "Regulation 43" }, value: { html: reg43TagHtml } }), statusRows) %}
         {% set statusRows = (statusRows.push({ key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } }), statusRows) %}
       {% else %}
-        {% set statusRows = (statusRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), statusRows) %}
+        {% set statusRows = (statusRows.push({ key: { text: "Recycling obligation" }, value: { html: obligationTagHtml } }), statusRows) %}
       {% endif %}
       {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
         {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: reviewStatusTagHtml } }), statusRows) %}
@@ -188,9 +220,11 @@
       {# Activity — system events + case notes (allocation extra) #}
       {% include "v3/certificates-of-compliance/allocation/includes/activity.njk" %}
 
-      {# Action buttons (Accept / Cancel) — mirrors main #}
+      {# Action buttons (Accept / Cancel) — allocation flow.
+         journeyBase is set by the route; routes through the allocation
+         accept/cancel journey instead of the main one. #}
       <hr class="govuk-section-break govuk-section-break--l">
-      {% include version + "/certificates-of-compliance/main/includes/detail-action-buttons.njk" %}
+      {% include "v3/certificates-of-compliance/allocation/includes/detail-action-buttons.njk" %}
 
     </div>
   </div>

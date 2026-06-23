@@ -5,7 +5,7 @@
    Splits the panel into two labelled sections so the two team-lead
    questions never blur:
      1. Progress   — Not submitted / Pending / Accepted (status distribution)
-     2. Allocation — Unassigned / Assigned to a caseworker (the pair)
+     2. Allocation — Unassigned / Assigned to a basic user (the pair)
 
    The allocation pair is scoped to Pending work — the only allocatable
    certs — so pendingUnassigned + pendingAssigned = pending, and the
@@ -46,7 +46,7 @@
       <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.pendingUnassigned | numComma }}</p>
     </div>
     <div class="govuk-grid-column-one-half">
-      <p class="govuk-body-s govuk-!-margin-bottom-1">Assigned to a caseworker</p>
+      <p class="govuk-body-s govuk-!-margin-bottom-1">Assigned to a basic user</p>
       <p class="govuk-heading-xl govuk-!-margin-bottom-0">{{ allocationStats.pendingAssigned | numComma }}</p>
     </div>
   </div>

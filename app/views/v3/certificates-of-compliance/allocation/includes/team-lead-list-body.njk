@@ -3,7 +3,7 @@
    Used by team-lead/certificates.njk.
 
    Inputs (set in the calling template before {% include %}):
-     journeyBase           e.g. "/v3/certificates-of-compliance/allocation/team-lead"
+     journeyBase           e.g. "/v3/certificates-of-compliance/allocation/admin-user"
                            — used to build pagePath / detailBasePath / basePath / button hrefs
      dataSourceId          unique scope for the search index
      showDistributeButton  true to render the "Distribute submissions" button
@@ -25,7 +25,7 @@
       {% if successBanner.type == 'distribute' %}
         {{ govukNotificationBanner({
           type: "success",
-          text: successBanner.count + " submissions bulk assigned to caseworkers."
+          text: successBanner.count + " submissions bulk assigned to basic users."
         }) }}
       {% elif successBanner.type == 'assign' %}
         {{ govukNotificationBanner({
@@ -50,7 +50,7 @@
     {% if assignError %}
       {% if assignError.problem == 'empty' %}
         {% if assignError.action == 'assign-caseworker' %}
-          {% set assignErrorText = "Select a submission to assign to a caseworker" %}
+          {% set assignErrorText = "Select a submission to assign to a basic user" %}
         {% elif assignError.action == 'unassign' %}
           {% set assignErrorText = "Select a submission to unassign" %}
         {% else %}
@@ -95,14 +95,14 @@
     <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
     <h2 class="govuk-heading-m govuk-!-margin-bottom-4">All submissions</h2>
 
-    {# ── Submissions tabs — multi-select assigns to caseworker.
-         "Assign to caseworker" is the primary (green) action; "Unassign cases"
+    {# ── Submissions tabs — multi-select assigns to basic user.
+         "Assign to basic user" is the primary (green) action; "Unassign cases"
          and "Assign to me" sit beside it as secondary buttons. ── #}
     {% set detailBasePath = journeyBase + "/certificate-details" %}
-    <form method="post" action="{{ journeyBase }}/assign-to-caseworker" novalidate>
+    <form method="post" action="{{ journeyBase }}/assign-to-basic-user" novalidate>
       <input type="hidden" name="producer-type" value="{{ producerType }}">
       {% set multiSelect = true %}
-      {% set actionButtonText = "Assign to caseworker" %}
+      {% set actionButtonText = "Assign to basic user" %}
       {% set actionButtonSecondary = false %}
       {% set secondaryButtonText = "Unassign cases" %}
       {% set secondaryButtonFormAction = journeyBase + "/unassign" %}

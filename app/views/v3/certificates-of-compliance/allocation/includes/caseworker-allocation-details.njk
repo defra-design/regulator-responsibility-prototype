@@ -1,29 +1,29 @@
 {# ============================================================
-   Caseworker allocation breakdown — details component.
+   Basic user allocation breakdown — details component.
    See: /docs/certificates-of-compliance/design-options/allocation-panel-design-options
         (Option 4)
 
    Collapsed by default — the full breakdown is information overload most of
-   the time. Opened, it shows every caseworker and how many cases they
+   the time. Opened, it shows every basic user and how many cases they
    currently hold, sorted heaviest-first. Team leads use it to study how work
    is spread before bulk-assigning or reassigning.
 
-   Capacity is deliberately not shown: what a caseworker can take on is a
+   Capacity is deliberately not shown: what a basic user can take on is a
    judgement call for the team lead, not a system figure.
 
    Expects:
      caseworkerAllocations    [ { name, totalAllocated } ], sorted heaviest-first
-     caseworkerAllocatedTotal  total cases assigned across caseworkers (the
+     caseworkerAllocatedTotal  total cases assigned across basic users (the
                                per-loop {% set %} total does not survive a
                                Nunjucks for-loop, so the route pre-computes it)
    ============================================================ #}
 
 {% set caseworkerTableHtml %}
   <table class="govuk-table govuk-!-margin-bottom-0">
-    <caption class="govuk-table__caption govuk-visually-hidden">Allocation by caseworker</caption>
+    <caption class="govuk-table__caption govuk-visually-hidden">Allocation by basic user</caption>
     <thead class="govuk-table__head">
       <tr class="govuk-table__row">
-        <th scope="col" class="govuk-table__header">Caseworker</th>
+        <th scope="col" class="govuk-table__header">Basic user</th>
         <th scope="col" class="govuk-table__header govuk-table__header--numeric">Cases assigned</th>
       </tr>
     </thead>
@@ -43,6 +43,6 @@
 {% endset %}
 
 {{ govukDetails({
-  summaryText: "View current allocation by caseworker",
+  summaryText: "View current allocation by basic user",
   html: caseworkerTableHtml
 }) }}

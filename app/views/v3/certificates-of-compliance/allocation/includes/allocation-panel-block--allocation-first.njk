@@ -6,9 +6,9 @@
    Replaces the submission-progress panel. The overview is scoped to pending
    submissions — the everyday allocation work — and leads with the three things
    a team lead acts on, in order:
-     1. To allocate   — pending submissions not yet assigned to a caseworker
+     1. To allocate   — pending submissions not yet assigned to a basic user
      2. In progress   — pending submissions already assigned, awaiting review
-     3. Assigned to caseworkers — who is carrying the work, surfaced inline
+     3. Assigned to basic users — who is carrying the work, surfaced inline
         rather than hidden behind a "View current allocation" details
 
    Not submitted is a secondary case (assigned individually from the Not
@@ -32,12 +32,12 @@
     <div class="govuk-grid-column-one-half">
       <p class="govuk-body-s govuk-!-margin-bottom-1">To assign</p>
       <p class="govuk-heading-xl govuk-!-margin-bottom-1">{{ allocationStats.toAllocate | numComma }}</p>
-      <p class="govuk-body-s govuk-!-margin-bottom-0">Not yet assigned to a caseworker</p>
+      <p class="govuk-body-s govuk-!-margin-bottom-0">Not yet assigned to a basic user</p>
     </div>
     <div class="govuk-grid-column-one-half">
       <p class="govuk-body-s govuk-!-margin-bottom-1">In progress</p>
       <p class="govuk-heading-xl govuk-!-margin-bottom-1">{{ allocationStats.inProgress | numComma }}</p>
-      <p class="govuk-body-s govuk-!-margin-bottom-0">Assigned to a caseworker</p>
+      <p class="govuk-body-s govuk-!-margin-bottom-0">Assigned to a basic user</p>
     </div>
   </div>
 
@@ -51,17 +51,17 @@
   {% endif %}
 </div>
 
-{# ── Who is carrying the work — active caseload per caseworker ──────
+{# ── Who is carrying the work — active caseload per basic user ──────
      Surfaced inline (no longer behind a details). Sorted heaviest-first by
      the route. The Total row reconciles with the In progress figure above. ── #}
 <div class="v3-allocation-panel govuk-!-margin-bottom-6">
-  <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Assigned to caseworkers</h2>
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Assigned to basic users</h2>
 
   <table class="govuk-table govuk-!-margin-bottom-0">
-    <caption class="govuk-table__caption govuk-visually-hidden">Active caseload by caseworker</caption>
+    <caption class="govuk-table__caption govuk-visually-hidden">Active caseload by basic user</caption>
     <thead class="govuk-table__head">
       <tr class="govuk-table__row">
-        <th scope="col" class="govuk-table__header">Caseworker</th>
+        <th scope="col" class="govuk-table__header">Basic user</th>
         <th scope="col" class="govuk-table__header govuk-table__header--numeric">Active caseload</th>
         <th scope="col" class="govuk-table__header">Action</th>
       </tr>
@@ -72,7 +72,7 @@
           <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">{{ cw.name }}</th>
           <td class="govuk-table__cell govuk-table__cell--numeric">{{ cw.awaitingReview | numComma }}</td>
           <td class="govuk-table__cell">
-            <a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/certificates-of-compliance/allocation/team-lead/assign-count?member={{ cw.id }}&producer-type={{ producerType }}">Assign<span class="govuk-visually-hidden"> to {{ cw.name }}</span></a>
+            <a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/certificates-of-compliance/allocation/admin-user/assign-count?member={{ cw.id }}&producer-type={{ producerType }}">Assign<span class="govuk-visually-hidden"> to {{ cw.name }}</span></a>
           </td>
         </tr>
       {% endfor %}

@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/allocation/team-lead/certificates"
+    href: "/" + version + "/certificates-of-compliance/allocation/admin-user/certificates"
   }) }}
 {% endblock %}
 
@@ -56,8 +56,8 @@
 
         {% else %}
 
-          <h1 class="govuk-heading-l">No caseworkers available</h1>
-          <p class="govuk-body">You need at least one caseworker on your team before you can bulk assign submissions. Add a caseworker, or contact your service administrator.</p>
+          <h1 class="govuk-heading-l">No basic users available</h1>
+          <p class="govuk-body">You need at least one basic user on your team before you can bulk assign submissions. Add a basic user, or contact your service administrator.</p>
 
         {% endif %}
 

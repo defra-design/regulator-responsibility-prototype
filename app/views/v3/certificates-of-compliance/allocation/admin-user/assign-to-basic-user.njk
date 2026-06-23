@@ -1,7 +1,7 @@
 {# ============================================================
-   Team Lead — pick caseworker for selected cases.
+   Team Lead — pick basic user for selected cases.
 
-   Reached via POST /team-lead/assign-to-caseworker from the
+   Reached via POST /team-lead/assign-to-basic-user from the
    submissions-tabs multi-select form on the certificates list.
    Selected orgs are stashed in session by the POST and read by the
    GET handler so a refresh keeps the picker working.
@@ -17,7 +17,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}Assign to caseworker — Team lead — pEPR – GOV.UK
+  {{ "Error: " if errors }}Assign to basic user — Admin user — pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -38,7 +38,7 @@
         }) }}
       {% endif %}
 
-      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/team-lead/assign-to-caseworker/confirm" novalidate>
+      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/admin-user/assign-to-basic-user/confirm" novalidate>
 
       {% if members and members.length > 0 %}
 
@@ -101,8 +101,8 @@
 
       {% else %}
 
-        <h1 class="govuk-heading-l">Assign to caseworker</h1>
-        <p class="govuk-body">There are no caseworkers available. Add a caseworker or contact your service administrator.</p>
+        <h1 class="govuk-heading-l">Assign to basic user</h1>
+        <p class="govuk-body">There are no basic users available. Add a basic user or contact your service administrator.</p>
         <p class="govuk-body"><a class="govuk-link" href="{{ cancelHref }}">Return to submissions</a></p>
 
       {% endif %}
