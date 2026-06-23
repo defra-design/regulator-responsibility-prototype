@@ -1,0 +1,56 @@
+{#
+  Producer view — entry point into the compliance checks.
+  Templated from the org single view (org-single-view/includes/section-pom.njk +
+  section-registrations.njk + sub-nav.njk), copied into this isolated folder and
+  repointed at the POC. A "Start compliance checks" CTA opens the checklist for
+  the section's submission.
+  section = 'packaging' | 'registrations'. producer = mock producer record.
+  checkProgress / checkRag / subType describe the section's compliance checks.
+#}
+
+{% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
+
+{% include version ~ "/caseworking/org-single-view/includes/org-header.njk" %}
+
+{# ── Sub-navigation (copied from sub-nav.njk, repointed to this POC) ──── #}
+<nav class="moj-sub-navigation govuk-!-margin-top-0 govuk-!-margin-bottom-6" aria-label="Producer sections">
+  <ul class="moj-sub-navigation__list">
+    <li class="moj-sub-navigation__item">
+      <a class="moj-sub-navigation__link govuk-link govuk-link--no-visited-state"
+        {% if section == 'packaging' %}aria-current="page"{% endif %}
+        href="{{ base }}?view=producer&section=packaging">Packaging data</a>
+    </li>
+    <li class="moj-sub-navigation__item">
+      <a class="moj-sub-navigation__link govuk-link govuk-link--no-visited-state"
+        {% if section == 'registrations' %}aria-current="page"{% endif %}
+        href="{{ base }}?view=producer&section=registrations">Registrations</a>
+    </li>
+  </ul>
+</nav>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {# ── Start compliance checks CTA ─────────────────────────────────── #}
+    <p class="govuk-body govuk-!-margin-bottom-2">
+      Compliance checks: <strong>{{ checkProgress.done }} of {{ checkProgress.total }} done</strong>
+      &nbsp;{{ govukTag({ text: checkRag.label, classes: ragClass[checkRag.tone] }) }}
+    </p>
+    {{ govukButton({
+      text: ("Continue compliance checks" if checkProgress.done > 0 else "Start compliance checks"),
+      href: base ~ "?type=" ~ subType
+    }) }}
+
+    {# ── Section content (copied from the org single view) ───────────── #}
+    {% if section == 'registrations' %}
+      {% set currentRegistration = producer.currentRegistration %}
+      {% set registrationHistory = producer.registrationHistory %}
+      {% include version ~ "/caseworking/compliance-checking/includes/producer-section-registrations.njk" %}
+    {% else %}
+      {% set currentPackaging = producer.currentPackaging %}
+      {% set packagingDataHistory = producer.packagingDataHistory %}
+      {% include version ~ "/caseworking/compliance-checking/includes/producer-section-packaging.njk" %}
+    {% endif %}
+
+  </div>
+</div>

@@ -13,7 +13,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  {% if mode == 'check' %}{{ check.title }}{% elif mode == 'submission' %}{{ submission.typeLabel }}{% else %}Compliance checking{% endif %} – pEPR: Regulators' Service – GOV.UK
+  {% if mode == 'check' %}{{ check.title }}{% elif mode == 'submission' %}{{ submission.typeLabel }}{% elif mode == 'producer' %}{{ org.orgName }}{% else %}Compliance checking{% endif %} – pEPR: Regulators' Service – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -34,6 +34,8 @@
 
   {% if mode == 'team-lead' %}
     {% include version ~ "/caseworking/compliance-checking/includes/team-lead.njk" %}
+  {% elif mode == 'producer' %}
+    {% include version ~ "/caseworking/compliance-checking/includes/producer-view.njk" %}
   {% elif mode == 'submission' %}
     {% include version ~ "/caseworking/compliance-checking/includes/submission-checklist.njk" %}
   {% elif mode == 'check' %}

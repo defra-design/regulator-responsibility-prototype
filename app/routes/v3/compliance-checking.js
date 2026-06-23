@@ -316,7 +316,28 @@ function registerComplianceCheckingRoutes (router) {
       });
     }
 
-    // 3. Team-lead overview (default landing)
+    // 3. Producer view — entry point into the checks (templated from the org single view)
+    if (req.query.view === 'producer') {
+      var pSection = req.query.section === 'registrations' ? 'registrations' : 'packaging';
+      var pSubType = pSection === 'registrations' ? 'registration' : 'packaging';
+      var pSub = findSubmission(data, pSubType);
+      var pProgress = pSub ? computeProgress(pSub, doneMap) : { done: 0, total: 0 };
+      var pRag = pSub ? computeRag(pProgress, pSub.deadline, data.demoDate) : { tone: 'red', label: 'Not started' };
+      return res.render(version + '/' + VIEW, {
+        version: version,
+        base: base,
+        mode: 'producer',
+        org: data.org,
+        producer: data.producer,
+        section: pSection,
+        subType: pSubType,
+        checkProgress: pProgress,
+        checkRag: pRag,
+        flash: flash
+      });
+    }
+
+    // 4. Team-lead overview (default landing)
     var cases = (data.submissions || []).map(function (s) {
       return summariseCase(s, doneMap, data.demoDate);
     });

@@ -1,0 +1,80 @@
+{#
+  Packaging data (POM) submission history.
+  Copied from org-single-view/includes/section-pom.njk into this isolated folder;
+  the compare-table branch is dropped for the POC. Copy carried verbatim.
+#}
+
+<h2 class="govuk-heading-m">Packaging data submissions</h2>
+
+{% if currentPackaging %}
+  {% set cpCardTitle = "Submission period" %}
+  {% if currentPackaging.period %}
+    {% set cpCardTitle = cpCardTitle + " - " + currentPackaging.period %}
+  {% endif %}
+  {% set cpStatusHtml %}
+    {{ govukTag({ text: currentPackaging.status, classes: "govuk-tag--" + currentPackaging.statusColour }) }}
+  {% endset %}
+  {{ govukSummaryList({
+    card: {
+      title: { text: cpCardTitle }
+    },
+    rows: [
+      { key: { text: "Status" }, value: { html: cpStatusHtml } },
+      { key: { text: "Submitted" }, value: { text: currentPackaging.submitted } },
+      { key: { text: "Submitted by" }, value: { text: currentPackaging.submittedBy } },
+      { key: { text: "Account role" }, value: { text: currentPackaging.accountRole } },
+      { key: { text: "Telephone" }, value: { text: currentPackaging.telephone } },
+      { key: { text: "Email" }, value: { text: currentPackaging.email } },
+      {
+        key: { text: "Packaging data" },
+        value: { text: currentPackaging.packagingDataFile },
+        actions: { items: [ { href: "#", text: "Download", visuallyHiddenText: "packaging data file" } ] }
+      }
+    ]
+  }) }}
+
+  <h3 class="govuk-heading-s govuk-!-margin-top-6">Previous submissions</h3>
+{% endif %}
+
+{% if packagingDataHistory | length > 0 %}
+
+  {% set pomStatusClasses = {
+    'Accepted': 'govuk-tag--green',
+    'Rejected': 'govuk-tag--red',
+    'Cancelled': 'govuk-tag--grey',
+    'Queried': 'govuk-tag--yellow',
+    'Pending': 'govuk-tag--blue'
+  } %}
+
+  {% set pomRows = [] %}
+  {% for sub in packagingDataHistory %}
+    {% set statusHtml %}
+      {{ govukTag({ text: sub.status, classes: pomStatusClasses[sub.status] or 'govuk-tag--grey' }) }}
+    {% endset %}
+    {% set pomRows = (pomRows.push([
+      { text: sub.submissionPeriod or '—' },
+      { text: sub.refNumber or '—' },
+      { text: sub.dateSubmitted or '—' },
+      { text: sub.submittedBy or '—' },
+      { html: statusHtml }
+    ]), pomRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    caption: "Packaging data submission history",
+    captionClasses: "govuk-table__caption--s govuk-visually-hidden",
+    head: [
+      { text: "Period" },
+      { text: "Reference" },
+      { text: "Submitted" },
+      { text: "Submitted by" },
+      { text: "Status" }
+    ],
+    rows: pomRows
+  }) }}
+
+{% else %}
+  {{ govukInsetText({
+    text: "No packaging data submissions for this organisation."
+  }) }}
+{% endif %}
