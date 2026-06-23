@@ -5,16 +5,11 @@
   verification = result from verifyCompaniesHouse() or null. checkDone = boolean.
 #}
 
-{% set tierLabel = { rule: 'Rule', flag: 'Flag', judgement: 'Judgement', admin: 'Admin' } %}
-{% set tierClass = { rule: 'govuk-tag--blue', flag: 'govuk-tag--yellow', judgement: 'govuk-tag--purple', admin: 'govuk-tag--grey' } %}
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
     <span class="govuk-caption-l">{{ org.orgName }} &middot; {{ submission.typeLabel }}</span>
-    <h1 class="govuk-heading-l govuk-!-margin-bottom-3">{{ check.title }}</h1>
-
-    <p class="govuk-!-margin-bottom-6">{{ govukTag({ text: tierLabel[check.tier], classes: tierClass[check.tier] }) }}</p>
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-6">{{ check.title }}</h1>
 
     {# ── Guidance ──────────────────────────────────────────────────── #}
     {% set guidanceRows = [

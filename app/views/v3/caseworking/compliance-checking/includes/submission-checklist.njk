@@ -6,8 +6,6 @@
 #}
 
 {% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
-{% set tierLabel = { rule: 'Rule', flag: 'Flag', judgement: 'Judgement', admin: 'Admin' } %}
-{% set tierClass = { rule: 'govuk-tag--blue', flag: 'govuk-tag--yellow', judgement: 'govuk-tag--purple', admin: 'govuk-tag--grey' } %}
 
 {% include version ~ "/caseworking/org-single-view/includes/org-header.njk" %}
 
@@ -46,11 +44,9 @@
 
       {% set items = [] %}
       {% for check in stage.checks %}
-        {% set tierTag %}{{ govukTag({ text: tierLabel[check.tier], classes: tierClass[check.tier] }) }}{% endset %}
         {% set statusObj = { text: "Done" } if check.done else { tag: { text: "To do", classes: "govuk-tag--blue" } } %}
         {% set items = (items.push({
           title: { text: check.title },
-          hint: { html: tierTag },
           href: base ~ "?type=" ~ submission.type ~ "&check=" ~ check.id,
           status: statusObj
         }), items) %}
