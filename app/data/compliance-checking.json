@@ -1,0 +1,191 @@
+{
+  "_note": "Isolated mock data for the 'compliance checking flow' proof of concept. Self-contained: not read or written by any other route. The compliance checks are grounded in the real EA 'Large Direct Registrants' registration and POM application checklists (see /docs/caseworking/research/regulator-checklist-direct-registrants and app/assets/downloads). Checks are tiered Rule / Flag / Judgement / Admin. Checks with a 'ch' field are verified live against the Companies House API client (app/lib/companies-house.js, mock fallback). The demo org's companyNumber 13112463 exists in app/data/mock/companies-house-mock.js so verification returns data with no API key. Dates are arranged around a fixed demoDate so progress and RAG stay reproducible.",
+  "demoDate": "2026-06-23",
+  "demoDateLabel": "23 June 2026",
+
+  "org": {
+    "orgName": "Premier Packaging Manufacturers Ltd",
+    "orgId": "552103",
+    "typeLabel": "Direct producer",
+    "companyNumber": "13112463",
+    "nation": "England",
+    "organisationType": "Limited company (Ltd)",
+    "registeredAddress": "Unit 5, Riverside Industrial Park, Dagenham, RM9 6XX",
+    "approvedPerson": { "name": "Mohammed Yusuf Rab", "role": "Director" }
+  },
+
+  "submissions": [
+    {
+      "type": "registration",
+      "typeLabel": "Registration submission",
+      "period": "Compliance year 2026",
+      "submitted": "1 October 2025",
+      "submittedBy": "Mohammed Yusuf Rab",
+      "status": "Awaiting review",
+      "deadline": "2026-07-31",
+      "deadlineLabel": "31 July 2026",
+      "stages": [
+        {
+          "title": "Background",
+          "checks": [
+            { "id": "reg-01", "title": "Audit history and freerider check", "tier": "judgement", "whatToVerify": "Whether the producer has had an audit in the last year or has one scheduled, including freerider inspections, so the case can be reallocated or any outstanding findings taken into account before assessing.", "howDone": "Look on the audit tracking tool — check the onsite/remote audits tab and the freerider inspections tab. If there is or is due an audit, speak to the auditing officer about reallocating, or factor in any outstanding findings.", "dataTool": "Audit tracking tool" },
+            { "id": "reg-02", "title": "Get a feel for the company", "tier": "judgement", "whatToVerify": "Build a picture of the business — what they sell, whether they are a brand owner, whether their packaging ends up in a household bin — to sense-check that declared activities and data are as expected.", "howDone": "Do a web search and look at the company website to form general questions to hold in mind through the rest of the checklist.", "dataTool": "Company website and web search" }
+          ]
+        },
+        {
+          "title": "Thresholds",
+          "checks": [
+            { "id": "reg-03", "title": "Declared large, not small producer", "tier": "rule", "whatToVerify": "The producer declared as a large producer. Small producers are out of scope for this checklist and go to a process driver.", "howDone": "Check the stated producer size. If small, hand off to a process driver.", "dataTool": "organisation_size field / Power BI Registration report", "declared": "Large producer" },
+            { "id": "reg-04", "title": "Turnover over £2 million, correct format", "tier": "rule", "whatToVerify": "Turnover meets the large-producer threshold and is in the required numeric format to two decimal places (e.g. 2000000.00).", "howDone": "On the Power BI Registration report, filter by Org ID and check the last turnover is over £2m and to two decimal places.", "dataTool": "turnover field / Power BI Registration report", "declared": "4,250,000.00" },
+            { "id": "reg-05", "title": "Total tonnage over 50 tonnes", "tier": "rule", "whatToVerify": "Total packaging tonnage meets the 50-tonne large-producer threshold. If below, check whether seller data has been included and the seller function selected.", "howDone": "On the Power BI Registration report, filter by Org ID and check the total tonnage is over 50t.", "dataTool": "total_tonnage field / Power BI Registration report", "declared": "320.00 tonnes" },
+            { "id": "reg-06", "title": "Above both thresholds, or below only because part of a group", "tier": "flag", "whatToVerify": "A large producer is above both turnover and tonnage thresholds, or is legitimately below them only because it is part of a group registering separately (org sub-type HCY or SUB).", "howDone": "Add up total turnover across the group. If below threshold and not asked before, ask whether they are part of a group and check the org sub-type is completed.", "dataTool": "turnover, total_tonnage, organisation_sub_type_code / Power BI" }
+          ]
+        },
+        {
+          "title": "Organisation ID and enrolment",
+          "checks": [
+            { "id": "reg-07", "title": "Org ID matches the one assigned at enrolment", "tier": "flag", "whatToVerify": "The org ID used in the submission matches the one assigned at enrolment — not just that it exists. Automated validation only checks existence, not correctness.", "howDone": "On the Power BI Enrolment report, filter by Org Name and check the Org ID matches the submission.", "dataTool": "organisation_id field / Power BI Enrolment report" },
+            { "id": "reg-08", "title": "Enrolment is 'Approved', not rejected or mismatched", "tier": "rule", "whatToVerify": "The enrolment status is 'Approved' and is not rejected or linked to another producer. A rejected or mismatched enrolment means rejecting the submission.", "howDone": "On the Power BI Enrolment report, confirm the status says 'Approved'; reject if linked to a rejected enrolment or another producer.", "dataTool": "Power BI Enrolment report" },
+            { "id": "reg-09", "title": "Submitter is an approved or delegated person, names match", "tier": "flag", "whatToVerify": "The person submitting is an approved (AP) or delegated (DP) person and the AP/DP names in the org details match what is listed on RPD.", "howDone": "On the Power BI Enrolment report, find the AP and DP names and that they are approved. Accept but warn if incorrect details were provided.", "dataTool": "approved_person_* / delegated_person_* fields / Power BI Enrolment report" }
+          ]
+        },
+        {
+          "title": "Approved person",
+          "checks": [
+            { "id": "reg-10", "title": "Approved person is a current director or company secretary", "tier": "judgement", "ch": "approvedPerson", "whatToVerify": "The approved person on the account is still listed on Companies House as a current director or company secretary (a fit-and-proper read).", "howDone": "Verified against Companies House officers below. Resigned officers are excluded automatically.", "dataTool": "Companies House officers (live)" }
+          ]
+        },
+        {
+          "title": "Identity and addresses",
+          "checks": [
+            { "id": "reg-11", "title": "Company name matches Companies House", "tier": "rule", "ch": "companyName", "whatToVerify": "The company name in the submission matches what is listed on Companies House. Not applicable to sole traders or partnerships.", "howDone": "Verified against the Companies House company profile below.", "dataTool": "Companies House company profile (live)" },
+            { "id": "reg-12", "title": "Registered office address matches Companies House", "tier": "flag", "ch": "registeredAddress", "whatToVerify": "The registered office address matches Companies House. Applicable to Plcs and Ltds.", "howDone": "Verified against the Companies House company profile below.", "dataTool": "Companies House company profile (live)" },
+            { "id": "reg-13", "title": "Registered office or principal place of business is English", "tier": "flag", "whatToVerify": "The registered office or principal place of business is an English address (the EA's jurisdiction). A non-English address may need transferring to the relevant devolved agency.", "howDone": "On Power BI, filter by Org ID and check the registered country is England. If overseas, check the 'established in the UK' criteria are met.", "dataTool": "registered_addr_country, home_nation_code / Power BI" },
+            { "id": "reg-14", "title": "Companies House number present and matches exactly", "tier": "rule", "ch": "companyNumber", "whatToVerify": "A Companies House number has been reported and matches Companies House exactly, including the leading zero. Applicable to Plcs and Ltds.", "howDone": "Verified against the Companies House company profile below.", "dataTool": "Companies House company profile (live)" },
+            { "id": "reg-15", "title": "SIC code provided, right format, matches Companies House", "tier": "flag", "whatToVerify": "A SIC code is provided in the correct five-digit format, matches the SIC code on Companies House, and relates to the primary packaging activity.", "howDone": "Check the SIC code format is XXXXX and matches Companies House and the primary packaging activity.", "dataTool": "main_activity_sic field / Companies House, GOV.UK SIC list", "declared": "22220 (Manufacture of plastic packing goods)" },
+            { "id": "reg-16", "title": "Organisation type matches Companies House", "tier": "rule", "ch": "companyType", "whatToVerify": "The organisation type (Ltd, plc or LLP) matches Companies House. Not applicable to partnerships or sole traders.", "howDone": "Verified against the Companies House company profile below.", "dataTool": "Companies House company profile (live)" },
+            { "id": "reg-17", "title": "Service of notice address is a UK address", "tier": "rule", "whatToVerify": "The service of notice address, if provided, is a UK address. If it is the same as the registered office or principal place of business it should be left blank.", "howDone": "Check the service of notice address country field. If it duplicates another address it should be blank.", "dataTool": "service_of_notice_addr_country field / Power BI" },
+            { "id": "reg-18", "title": "UK audit address provided", "tier": "rule", "whatToVerify": "A UK audit address has been provided — where the paperwork is kept and where an audit would take place.", "howDone": "Check the audit address country field is a UK address; confirm with the producer it is where they wish to be audited.", "dataTool": "audit_addr_* fields / Power BI" }
+          ]
+        },
+        {
+          "title": "Group and subsidiary structure",
+          "checks": [
+            { "id": "reg-19", "title": "Holding company lists its subsidiaries", "tier": "rule", "whatToVerify": "If reporting as a holding company, subsidiaries are listed in the general information — one HCY and at least one SUB per group registration.", "howDone": "Filter the Registration report by Org ID and check the org sub-type for one HCY and one or more SUBs; for large groups use the subsid checker.", "dataTool": "organisation_sub_type_code, subsidiary_id / Power BI" },
+            { "id": "reg-20", "title": "Subsidiary IDs generated via subsidiary management", "tier": "rule", "whatToVerify": "A group has used the subsidiary management functionality to generate sub IDs for all its subsidiaries.", "howDone": "Check every subsidiary has a sub ID; if not, send the producer the 'how to' wording on generating sub IDs.", "dataTool": "subsidiary_id field / Power BI" },
+            { "id": "reg-21", "title": "Group codes correct (HCY blank sub ID, GR registration type)", "tier": "rule", "whatToVerify": "A holding company entry is coded HCY with a blank subsidiary ID, and group registrations carry GR in the registration type column.", "howDone": "On Power BI, check the org sub-type has HCY with a blank sub ID, and the registration type column has GR for each group entry.", "dataTool": "organisation_sub_type_code, registration_type_code / Power BI" },
+            { "id": "reg-22", "title": "Joiner and leaver codes valid and reason followed up", "tier": "judgement", "whatToVerify": "Any joiner/leaver codes are valid and the reason is followed up. A leaving sub must be removed from the data file or it still gets an obligation.", "howDone": "On Power BI, check joiner/leaver dates and codes. Check the producer's emails, speak to an STO and possibly inform the freerider team.", "dataTool": "leaver_code, joiner_date fields / Power BI, producer emails" }
+          ]
+        },
+        {
+          "title": "Activities and supporting files",
+          "checks": [
+            { "id": "reg-23", "title": "Declared packaging functions recorded", "tier": "rule", "whatToVerify": "Record the declared packaging functions — brand owner, packer/filler, importer, distributor, service provider, online marketplace, seller — to carry forward as the activities the packaging data is checked against.", "howDone": "Read the relevant function columns in the Registration report and note each declared function.", "dataTool": "packaging_activity_* fields / Power BI", "declared": "Brand owner, Packer/filler, Importer" },
+            { "id": "reg-24", "title": "Website reflects main packaging function", "tier": "judgement", "whatToVerify": "A sense check that the company website reflects its main packaging function.", "howDone": "Compare the declared main function with the company website; if unclear, speak to the process driver.", "dataTool": "Company website" },
+            { "id": "reg-25", "title": "Disposal-cost flag ticked where household data reported", "tier": "rule", "whatToVerify": "If any household data is reported, the 'liable for disposal cost' flag is ticked, because household packaging carries disposal-cost liability.", "howDone": "Check the liable-for-disposal-cost columns where household data is present.", "dataTool": "liable_for_disposal_costs_flag field / Power BI" },
+            { "id": "reg-26", "title": "Online marketplace activity is genuine", "tier": "judgement", "whatToVerify": "If online marketplace is selected, confirm it is genuine — many producers misunderstand the definition.", "howDone": "Check whether primary or secondary is selected, search whether they run a marketplace, and contact the producer to confirm against the OMP methodologies.", "dataTool": "packaging_activity_om field / Power BI, OMP methodologies" },
+            { "id": "reg-27", "title": "Required supporting CSV present", "tier": "rule", "whatToVerify": "The required supporting file is present — a partnership CSV if a partnership, and a brand owner CSV if a brand owner.", "howDone": "Check the raw data files or RPD for the partnership CSV and/or brand owner CSV as applicable.", "dataTool": "RPD raw data files" },
+            { "id": "reg-28", "title": "Previous checklist and correspondence reviewed", "tier": "judgement", "whatToVerify": "Last period's checklist and email correspondence have been reviewed and all previous issues addressed, so nothing outstanding carries over.", "howDone": "Check the previous checklist and email correspondence in the producer folders and confirm previous issues are resolved.", "dataTool": "Producer folders" }
+          ]
+        },
+        {
+          "title": "Decision and admin",
+          "checks": [
+            { "id": "reg-29", "title": "Confirm payment and correct registration fee", "tier": "rule", "whatToVerify": "Payment has been received and the registration fee is calculated correctly (registration only — data submissions are free, except resubmissions).", "howDone": "Locate payment on RPD. Check the fee: £2,620 for an individual producer, plus per-subsidiary and online-marketplace amounts, plus a £332 late fee if received after 1 October.", "dataTool": "RPD payment record / BACS log" },
+            { "id": "reg-30", "title": "No acceptance before payment received", "tier": "rule", "whatToVerify": "The application must not be accepted on RPD until payment has been received.", "howDone": "Confirm payment has cleared on RPD before any acceptance action.", "dataTool": "RPD payment record" },
+            { "id": "reg-31", "title": "Accept or reject the registration file on RPD", "tier": "admin", "whatToVerify": "The decision step: accept or reject the registration file on RPD. The application may be queried or returned first if responses need amending.", "howDone": "Accept or reject on RPD; if responses need amending, query or return the application and record details.", "dataTool": "RPD" },
+            { "id": "reg-32", "title": "Holding company — separate checklist per subsidiary", "tier": "admin", "whatToVerify": "If the registrant is a holding company, the registration checklist must be completed separately for each subsidiary.", "howDone": "After the main registration section, complete a separate copy of the subsidiaries general info checklist for each subsidiary.", "dataTool": "Registration checklist" },
+            { "id": "reg-33", "title": "Final admin steps (report, OAT, letter, tracker, filing)", "tier": "admin", "whatToVerify": "The closing admin: producing a report and OAT, emailing the producer, saving correspondence, updating the tracker and sending a registration letter.", "howDone": "Produce a report and OAT and email from the producers inbox; save correspondence to SharePoint; update the tracker; send the registration letter from the template.", "dataTool": "RPD, email, SharePoint, tracker, templates" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "packaging",
+      "typeLabel": "Packaging data submission",
+      "period": "July to December 2025 (H2)",
+      "submitted": "1 April 2026",
+      "submittedBy": "Mohammed Yusuf Rab",
+      "status": "Awaiting review",
+      "deadline": "2026-06-20",
+      "deadlineLabel": "20 June 2026",
+      "stages": [
+        {
+          "title": "File received",
+          "checks": [
+            { "id": "pom-01", "title": "File received on time", "tier": "rule", "whatToVerify": "The packaging data file was received within the reporting deadline for the period.", "howDone": "Check the received date and time against the reporting deadline for the submission period and record whether it was on time.", "dataTool": "submission_period field / RPD receipt metadata" }
+          ]
+        },
+        {
+          "title": "Activities reported",
+          "checks": [
+            { "id": "pom-02", "title": "Tonnages against all registered activities, matching the business", "tier": "flag", "whatToVerify": "Tonnages are entered against all the activities declared at registration and match what the website, brand file and company records suggest.", "howDone": "Note the registered activities, then on the Power BI Audit data form check the dropdowns for each producer function. For a brand owner, check branded products against the data.", "dataTool": "packaging_activity field / Power BI Audit data form" },
+            { "id": "pom-03", "title": "Highest weight under the main activity", "tier": "flag", "whatToVerify": "The highest total weight in the packaging activity tables corresponds to the main (primary) activity noted at registration.", "howDone": "Note the highest total weight in the packaging activity tables and compare to the primary activity on the registration report.", "dataTool": "packaging_activity, packaging_material_weight / Power BI" },
+            { "id": "pom-04", "title": "Service provider figures balance", "tier": "rule", "whatToVerify": "If data is reported under service provider, the tonnages reconcile across household, non-household and reusable sections.", "howDone": "On the Audit data form, select the service provider function and check figures reciprocate between HH, NHH and reusable primary/other.", "dataTool": "packaging_type fields / Power BI Audit data form" },
+            { "id": "pom-05", "title": "Some secondary or tertiary packaging reported", "tier": "flag", "whatToVerify": "Flags where no secondary or tertiary packaging has been reported — it is unusual for a company to handle none.", "howDone": "Go through each function on the audit report form and check whether any secondary or tertiary packaging has been reported.", "dataTool": "packaging_type field / Power BI Audit data form" },
+            { "id": "pom-06", "title": "More than one packaging function performed", "tier": "flag", "whatToVerify": "Flags where the company performs only one packaging function — it is unusual for a company to perform only one.", "howDone": "On the audit report form, check whether multiple functions have been reported.", "dataTool": "packaging_activity field / Power BI Audit data form" }
+          ]
+        },
+        {
+          "title": "Packaging data quality",
+          "checks": [
+            { "id": "pom-07", "title": "Reusable packaging reported correctly under RU", "tier": "judgement", "whatToVerify": "Reusable packaging is reported under RU only if it meets the definition of reusable packaging and the producer has a system of reuse (Schedule 4, paragraph 9).", "howDone": "On the audit report form, check under each function for reusable packaging and confirm the system-of-reuse test is met before it sits under RU.", "dataTool": "packaging_type=RU / Power BI Audit data form" },
+            { "id": "pom-08", "title": "Shipment packaging reported for direct-to-consumer sales", "tier": "flag", "whatToVerify": "If the company sells items with tertiary packaging directly to end users, shipment packaging has been reported.", "howDone": "Check the website for direct online sales to consumers; on the audit report form check whether shipment packaging has been reported.", "dataTool": "packaging_type field / company website + Audit data form" },
+            { "id": "pom-09", "title": "RAM applied to all household packaging or none", "tier": "rule", "whatToVerify": "For household, public-binned and glass household drinks-container packaging, a recyclability assessment is recorded for all of it or none of it — a producer cannot part-apply the RAM.", "howDone": "On the RAM reports, check each material type has a RAM rating reported on the whole tonnage or none at all.", "dataTool": "ram_rag_rating field / Power BI RAM reports" },
+            { "id": "pom-10", "title": "Query unlikely RAM ratings", "tier": "flag", "whatToVerify": "Flags unlikely RAM RAG ratings (e.g. green/amber for flexible plastic, wood or 'other') so they can be queried.", "howDone": "Compare reported RAM ratings against the unlikely-rating list and query, referencing the recyclability assessment methodology guidance.", "dataTool": "ram_rag_rating, packaging_material / RAM reports" },
+            { "id": "pom-11", "title": "Non-household primary or shipment backed by evidence", "tier": "judgement", "whatToVerify": "Any non-household primary or shipment packaging is justified — most shipment packaging going to consumers should be household.", "howDone": "On the audit report form, view each function for NHH primary/shipment and ask the producer for evidence it went to a business end user.", "dataTool": "packaging_type=NH, packaging_class / Audit data form" },
+            { "id": "pom-12", "title": "'Other' free-text material is genuinely 'other'", "tier": "judgement", "whatToVerify": "Materials reported via the 'other' free-text subtype are genuine other materials and not a recognised category or 'unknown'.", "howDone": "Download the raw data file from RPD to see the 'other' material text; check each is an acceptable other type and not something like HDPE or 'unknown'.", "dataTool": "packaging_material=OT / RPD raw data file" }
+          ]
+        },
+        {
+          "title": "General data checks",
+          "checks": [
+            { "id": "pom-13", "title": "Compare H1 vs H2 and year on year", "tier": "flag", "whatToVerify": "Flags where the two halves of the year are identical, or where this year's data differs significantly from last year's, to catch copy errors and unexplained swings.", "howDone": "On the audit data form, change the submission period to compare the two halves and compare to last year; for many lines, use the data comparison tool.", "dataTool": "submission_period field / Audit data form, data comparison tool" },
+            { "id": "pom-14", "title": "Drinks containers report both units and weight", "tier": "rule", "whatToVerify": "Household and non-household drinks containers have both number of units and weights populated, with units reported against the predominant material only.", "howDone": "On the audit report form, check the drinks container boxes confirm both kg and units are populated and units sit with the predominant material.", "dataTool": "packaging_material_weight, packaging_material_units / Audit data form" },
+            { "id": "pom-15", "title": "Average weight per drinks container is plausible", "tier": "flag", "whatToVerify": "Flags where the average weight per drinks container is not representative of the containers the producer supplies.", "howDone": "For each material with drinks containers, divide the weight by the units to get the average weight and judge whether it is believable.", "dataTool": "packaging_material_weight, packaging_material_units / Power BI" },
+            { "id": "pom-16", "title": "Check decimal place and rounding errors", "tier": "flag", "whatToVerify": "Flags all-round figures (suggesting the approved method is not used) and year-on-year doublings (more likely a kg entry error).", "howDone": "On the audit report form, review previously submitted data, check it has not drastically changed, and check for all-round figures.", "dataTool": "packaging_material_weight field / Audit data form" },
+            { "id": "pom-17", "title": "No identical values across material or packaging types", "tier": "flag", "whatToVerify": "Flags identical totals across material types, packaging types, or household and non-household — possibly a copy-paste error.", "howDone": "On the audit report form, go through each function and compare total HH and total NHH fields to see if they hold the same numbers.", "dataTool": "packaging_material_weight, packaging_type / Audit data form" },
+            { "id": "pom-18", "title": "No identical values repeated across packaging functions", "tier": "flag", "whatToVerify": "Flags the same values repeated across packaging functions (e.g. brand owner, importer), as a likely copy-paste error.", "howDone": "Compare values across the functions on the audit report form.", "dataTool": "packaging_activity, packaging_material_weight / Audit data form" },
+            { "id": "pom-19", "title": "Not just one material or activity type when more expected", "tier": "flag", "whatToVerify": "Flags where the producer reported only one material or activity type and that does not make sense for the business.", "howDone": "Search the company to understand what they do, imagine the packaging activities they would conduct, and check these appear in the data.", "dataTool": "packaging_material, packaging_activity / Audit data form" }
+          ]
+        },
+        {
+          "title": "Self-managed waste",
+          "checks": [
+            { "id": "pom-20", "title": "Self-managed consumer waste backed by a take-back service", "tier": "judgement", "whatToVerify": "If self-managed consumer waste is declared, the website advertises a consumer take-back service for non-commonly-collected packaging.", "howDone": "On the audit report form, select self-managed consumer waste and compare the materials reported to the company website.", "dataTool": "packaging_type=CW / Audit data form, company website" },
+            { "id": "pom-21", "title": "Evidence self-managed waste was collected and recycled", "tier": "judgement", "whatToVerify": "If self-managed consumer waste is declared, evidence has been provided that it is self-managed and that it has been recycled.", "howDone": "Ask for and review weighbridge ticket reports, waste transfer notes or recycler contracts; consider random sampling.", "dataTool": "Producer evidence (weighbridge tickets, WTNs, contracts)" },
+            { "id": "pom-22", "title": "Commonly-collected materials not mis-reported as self-managed", "tier": "flag", "whatToVerify": "Flags where paper/card, glass, aluminium or steel has been reported as self-managed — these are commonly collected by local authorities and likely mis-reported.", "howDone": "Check whether these materials appear under self-managed consumer waste; if so, check with the producer.", "dataTool": "packaging_material, packaging_type=CW / Audit data form" }
+          ]
+        },
+        {
+          "title": "Subsidiaries",
+          "checks": [
+            { "id": "pom-23", "title": "All listed subsidiaries, franchises and licensees submitted data", "tier": "rule", "whatToVerify": "If a holding company or head organisation, all subsidiaries, franchises and licensees listed at registration have submitted data.", "howDone": "Filter the registration report by Org ID to note the subsids, then match the Subsid ID dropdown on the audit data form against the registration report.", "dataTool": "subsidiary_id field / registration + Audit data form reports" }
+          ]
+        },
+        {
+          "title": "Risk-based checks",
+          "checks": [
+            { "id": "pom-24", "title": "Binned packaging reported where expected", "tier": "judgement", "whatToVerify": "Binned packaging is reported where the business would be expected to produce it, based on the website and the commonly-binned-items list.", "howDone": "Search the company and check against the commonly binned items list; binned packaging is visible on the audit data form under each function.", "dataTool": "packaging_class field / Audit data form, commonly binned items list" }
+          ]
+        },
+        {
+          "title": "Obligation review",
+          "checks": [
+            { "id": "pom-25", "title": "Ask how weights were worked out, raise anything else", "tier": "judgement", "whatToVerify": "Flag anything else that stands out and, when querying the producer, ask how they worked out their reported weights, ideally with a written methodology.", "howDone": "Raise any other issues and ask whether weights came from supplier data, sample weighing or sales records and whether a written methodology is held.", "dataTool": "Producer correspondence" },
+            { "id": "pom-26", "title": "Decide whether the producer needs to resubmit", "tier": "judgement", "whatToVerify": "A judgement on whether the data quality issues found require the producer to resubmit the packaging data.", "howDone": "Use the POM standard responses for resubmission decisions.", "dataTool": "POM standard responses" },
+            { "id": "pom-27", "title": "Previous checklist and correspondence reviewed", "tier": "judgement", "whatToVerify": "Last year's checklist and email correspondence have been reviewed and all issues addressed, so nothing outstanding carries over.", "howDone": "Check last year's checklist and email correspondence and confirm all issues are resolved.", "dataTool": "Producer folders" }
+          ]
+        },
+        {
+          "title": "Decision and admin",
+          "checks": [
+            { "id": "pom-28", "title": "Confirm payment status (resubmission fee only)", "tier": "rule", "whatToVerify": "Confirm payment where applicable — fees are associated with registration, not data submissions, except data resubmissions which carry a fee.", "howDone": "Locate any payment on RPD; note that only data resubmissions have a fee payable.", "dataTool": "RPD payment record" },
+            { "id": "pom-29", "title": "Accept or reject the packaging data file on RPD", "tier": "admin", "whatToVerify": "The decision step for the packaging data file: accept or reject on RPD, querying or returning first if responses need amending.", "howDone": "Accept or reject the packaging data file on RPD; query or return to the contact if amendments are needed and record details.", "dataTool": "RPD" },
+            { "id": "pom-30", "title": "Final admin steps (report, OAT, letter, tracker, filing)", "tier": "admin", "whatToVerify": "The closing admin: report and OAT, email the producer, save correspondence, update the tracker and send a letter from the template.", "howDone": "Produce a report and OAT and email from the producers inbox; save correspondence to SharePoint; update the tracker; send the letter from the template.", "dataTool": "RPD, email, SharePoint, tracker, templates" }
+          ]
+        }
+      ]
+    }
+  ]
+}
