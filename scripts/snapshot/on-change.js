@@ -229,7 +229,7 @@ async function processBatch (registry, changedFiles) {
   if (registry.config.captureCss && capturedFolders.length) {
     if (!cssBody) cssBody = await capture.fetchCss(serverUrl)
     if (cssBody) {
-      const frozen = capture.writeFrozenCss(cssBody)
+      const frozen = capture.writeFrozenCss(cssBody, date)
       let relinked = 0
       for (const folderDir of capturedFolders) {
         relinked += capture.relinkBundleCss(path.join(folderDir, 'snapshots', date), frozen.href)

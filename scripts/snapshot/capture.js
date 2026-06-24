@@ -123,17 +123,16 @@ function fetchCss (serverUrl) {
   })
 }
 
-// Write the compiled CSS to app/assets/snapshot-css/app-<hash>.css (only if a
-// copy of that exact CSS isn't already there), and return its /public href.
-// Content-addressing means identical CSS across dates/folders is stored once.
-function writeFrozenCss (cssBody) {
+// Write the compiled CSS to app/assets/snapshot-css/app-<date>.css and return
+// its /public href. One file per day, overwritten on later edits that day, so
+// a day of styling tweaks leaves a single frozen stylesheet rather than one per
+// distinct hash. (Falls back to a content-addressed name if no date is given.)
+function writeFrozenCss (cssBody, date) {
   const fullHash = crypto.createHash('md5').update(cssBody).digest('hex')
-  const fileName = 'app-' + fullHash.slice(0, 8) + '.css'
+  const fileName = date ? ('app-' + date + '.css') : ('app-' + fullHash.slice(0, 8) + '.css')
   const dest = path.join(FROZEN_CSS_DIR, fileName)
-  if (!fs.existsSync(dest)) {
-    fs.mkdirSync(FROZEN_CSS_DIR, { recursive: true })
-    fs.writeFileSync(dest, cssBody)
-  }
+  fs.mkdirSync(FROZEN_CSS_DIR, { recursive: true })
+  fs.writeFileSync(dest, cssBody)
   return { href: '/public/snapshot-css/' + fileName, hash: fullHash }
 }
 
