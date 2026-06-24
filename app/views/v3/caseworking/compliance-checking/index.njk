@@ -1,13 +1,16 @@
 {#
   Compliance checking flow — proof of concept
   ===========================================
-  One template, three modes driven by the route (mode = team-lead | submission | check):
-    - team-lead   : overview of cases with progress + RAG (default landing)
+  One template, modes driven by the route (mode = team-lead | producer | submission | check):
+    - team-lead   : overview of cases with progress + RAG
+    - producer    : the producer record (full org single view), entry point to the checks
     - submission  : the grouped, tiered checklist for one submission
     - check       : a single check's guidance + Companies House verification + mark-as-done
 
-  All data is computed in app/routes/v3/compliance-checking.js. This template only
-  presents it. Reuses the presentational org-header from the org single view.
+  This template overrides `block main` so the POC can:
+    - drop the prototype phase banner (it gets in the way of the demo), and
+    - render the producer identity strip full-bleed, with the back link inside it.
+  All data is computed in app/routes/v3/compliance-checking.js.
 #}
 
 {% extends "layouts/" + version + ".njk" %}
@@ -16,30 +19,59 @@
   {% if mode == 'check' %}{{ check.title }}{% elif mode == 'submission' %}{{ submission.typeLabel }}{% elif mode == 'producer' %}{{ org.orgName }}{% else %}Compliance checking{% endif %} – pEPR: Regulators' Service – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-  {% if mode == 'check' %}
-    {{ govukBackLink({ text: "Back to checklist", href: base ~ "?type=" ~ submission.type }) }}
-  {% elif mode == 'submission' %}
-    {{ govukBackLink({ text: "Back to overview", href: base ~ "?view=producer&section=overview" }) }}
+{% block main %}
+  {% if mode == 'producer' %}
+
+    {# Full-bleed identity strip (light blue) with the back link inside it, then the
+       page content. No phase banner. The strip is full-width; its inner
+       width-container keeps the content aligned with the rest of the page. #}
+    <main class="govuk-main-wrapper govuk-!-padding-top-0" id="main-content">
+      <div class="cc-producer-header">
+        <div class="govuk-width-container">
+          {{ govukBackLink({ text: "Back to caseworking", href: "/?tab=caseworking" }) }}
+          <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">{{ org.orgName }}</h1>
+          <p class="govuk-caption-l govuk-!-margin-bottom-3">{{ org.typeLabel }} &middot; Organisation ID {{ org.orgId }}</p>
+          <p class="govuk-body-s govuk-!-margin-bottom-0">
+            Reference number {{ org.refNumber }}
+            &middot; Companies House <a href="https://find-and-update.company-information.service.gov.uk/company/{{ org.companyNumber }}" class="govuk-link govuk-link--no-visited-state">{{ org.companyNumber }}</a>
+            &middot; {{ org.registeredAddress }}
+          </p>
+        </div>
+      </div>
+
+      <div class="govuk-width-container govuk-!-padding-top-6">
+        {% if flash %}
+          {% include version ~ "/caseworking/compliance-checking/includes/flash-banner.njk" %}
+        {% endif %}
+        {% include version ~ "/caseworking/compliance-checking/includes/producer-view.njk" %}
+      </div>
+    </main>
+
   {% else %}
-    {{ govukBackLink({ text: "Back to caseworking", href: "/?tab=caseworking" }) }}
+
+    <div class="govuk-width-container">
+      {% if mode == 'check' %}
+        {{ govukBackLink({ text: "Back to checklist", href: base ~ "?type=" ~ submission.type }) }}
+      {% elif mode == 'submission' %}
+        {{ govukBackLink({ text: "Back to overview", href: base ~ "?view=producer&section=overview" }) }}
+      {% else %}
+        {{ govukBackLink({ text: "Back to caseworking", href: "/?tab=caseworking" }) }}
+      {% endif %}
+
+      <main class="govuk-main-wrapper" id="main-content">
+        {% if flash %}
+          {% include version ~ "/caseworking/compliance-checking/includes/flash-banner.njk" %}
+        {% endif %}
+
+        {% if mode == 'team-lead' %}
+          {% include version ~ "/caseworking/compliance-checking/includes/team-lead.njk" %}
+        {% elif mode == 'submission' %}
+          {% include version ~ "/caseworking/compliance-checking/includes/submission-checklist.njk" %}
+        {% elif mode == 'check' %}
+          {% include version ~ "/caseworking/compliance-checking/includes/check-detail.njk" %}
+        {% endif %}
+      </main>
+    </div>
+
   {% endif %}
-{% endblock %}
-
-{% block content %}
-
-  {% if flash %}
-    {% include version ~ "/caseworking/compliance-checking/includes/flash-banner.njk" %}
-  {% endif %}
-
-  {% if mode == 'team-lead' %}
-    {% include version ~ "/caseworking/compliance-checking/includes/team-lead.njk" %}
-  {% elif mode == 'producer' %}
-    {% include version ~ "/caseworking/compliance-checking/includes/producer-view.njk" %}
-  {% elif mode == 'submission' %}
-    {% include version ~ "/caseworking/compliance-checking/includes/submission-checklist.njk" %}
-  {% elif mode == 'check' %}
-    {% include version ~ "/caseworking/compliance-checking/includes/check-detail.njk" %}
-  {% endif %}
-
 {% endblock %}
