@@ -10,14 +10,16 @@
   (packaging / registrations only).
 #}
 
-{% include version ~ "/caseworking/org-single-view/includes/org-header.njk" %}
-
-{# ── Compact organisation details, above the sub-navigation ──────────── #}
-<p class="govuk-body-s govuk-!-margin-bottom-6">
-  Reference number {{ org.refNumber }}
-  &middot; Companies House <a href="https://find-and-update.company-information.service.gov.uk/company/{{ org.companyNumber }}" class="govuk-link govuk-link--no-visited-state">{{ org.companyNumber }}</a>
-  &middot; {{ org.registeredAddress }}
-</p>
+{# ── Identity strip (light blue) — sits above the sub-navigation ──────── #}
+<div class="cc-producer-header govuk-!-margin-bottom-6">
+  <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">{{ org.orgName }}</h1>
+  <p class="govuk-caption-l govuk-!-margin-bottom-3">{{ org.typeLabel }} &middot; Organisation ID {{ org.orgId }}</p>
+  <p class="govuk-body-s govuk-!-margin-bottom-0">
+    Reference number {{ org.refNumber }}
+    &middot; Companies House <a href="https://find-and-update.company-information.service.gov.uk/company/{{ org.companyNumber }}" class="govuk-link govuk-link--no-visited-state">{{ org.companyNumber }}</a>
+    &middot; {{ org.registeredAddress }}
+  </p>
+</div>
 
 {# ── Sub-navigation (copied from sub-nav.njk, repointed to this POC) ──── #}
 {% set navSections = [
