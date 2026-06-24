@@ -23,7 +23,7 @@
       {{ govukTag({ text: sub.status or 'Pending', classes: openStatusClasses[sub.status] or 'govuk-tag--blue' }) }}
     {% endset %}
     {% set actionHtml %}
-      <a href="{{ base }}?type={{ sub.type }}" class="govuk-link govuk-link--no-visited-state">Do compliance checks<span class="govuk-visually-hidden"> for the {{ sub.typeLabel | lower }} submission</span></a>
+      <a href="{{ base }}?type={{ sub.type }}" class="govuk-link govuk-link--no-visited-state">Start checks<span class="govuk-visually-hidden"> for the {{ sub.typeLabel | lower }} submission</span></a>
     {% endset %}
     {% set openRows = (openRows.push([
       { text: sub.typeLabel or '—' },

@@ -17,7 +17,7 @@
      heading. The first list leads with the compliance-checks action so it stays
      the most prominent thing, ahead of files and payment. #}
   <div class="cc-submission-panel">
-    <h2 class="govuk-heading-l">Submission to review</h2>
+    <h2 class="govuk-heading-m">Submission to review</h2>
 
     {# 1. Submission overview #}
     {% set crRows = [
@@ -28,7 +28,7 @@
       {
         key: { text: "Compliance checks" },
         value: { html: ccValueHtml },
-        actions: { items: [ { href: base ~ "?type=" ~ subType, text: ("Continue compliance checks" if checkProgress.done > 0 else "Do compliance checks"), visuallyHiddenText: "for this submission" } ] }
+        actions: { items: [ { href: base ~ "?type=" ~ subType, text: ("Continue compliance checks" if checkProgress.done > 0 else "Start checks"), visuallyHiddenText: "for this submission" } ] }
       }
     ] %}
     {{ govukSummaryList({ rows: crRows }) }}

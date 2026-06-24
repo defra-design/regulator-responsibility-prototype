@@ -9,29 +9,43 @@
 {% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
 
 {% if currentPackaging %}
-  <h3 class="govuk-heading-m">Submission to review</h3>
 
   {% set cpStatusHtml %}{{ govukTag({ text: currentPackaging.status, classes: "govuk-tag--" + currentPackaging.statusColour }) }}{% endset %}
   {% set ccValueHtml %}{{ checkProgress.done }} of {{ checkProgress.total }} done{% endset %}
 
-  {{ govukSummaryList({
-    rows: [
-      { key: { text: "Submission period" }, value: { text: currentPackaging.period } },
-      { key: { text: "Status" }, value: { html: cpStatusHtml } },
-      { key: { text: "Submitted" }, value: { text: currentPackaging.submitted } },
-      { key: { text: "Submitted by" }, value: { text: currentPackaging.submittedBy } },
-      {
-        key: { text: "Packaging data" },
-        value: { text: currentPackaging.packagingDataFile },
-        actions: { items: [ { href: "#", text: "Download", visuallyHiddenText: "packaging data file" } ] }
-      },
-      {
-        key: { text: "Compliance checks" },
-        value: { html: ccValueHtml },
-        actions: { items: [ { href: base ~ "?type=" ~ subType, text: ("Continue compliance checks" if checkProgress.done > 0 else "Do compliance checks"), visuallyHiddenText: "for this submission" } ] }
-      }
-    ]
-  }) }}
+  {# Both summary lists sit in one bordered panel under a single large heading.
+     The first list leads with the compliance-checks action so it stays the most
+     prominent thing, ahead of the file. #}
+  <div class="cc-submission-panel">
+    <h2 class="govuk-heading-m">Submission to review</h2>
+
+    {# 1. Submission overview #}
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: "Submission period" }, value: { text: currentPackaging.period } },
+        { key: { text: "Status" }, value: { html: cpStatusHtml } },
+        { key: { text: "Submitted" }, value: { text: currentPackaging.submitted } },
+        { key: { text: "Submitted by" }, value: { text: currentPackaging.submittedBy } },
+                  {
+            key: { text: "Packaging data" },
+            value: { text: currentPackaging.packagingDataFile },
+            actions: { items: [ { href: "#", text: "Download", visuallyHiddenText: "packaging data file" } ] }
+          },
+                  {
+          key: { text: "Compliance checks" },
+          value: { html: ccValueHtml },
+          actions: { items: [ { href: base ~ "?type=" ~ subType, text: ("Continue compliance checks" if checkProgress.done > 0 else "Start checks"), visuallyHiddenText: "for this submission" } ] }
+        }
+      ]
+    }) }}
+
+    {# Decision actions (placeholder links — accept/reject routes are out of
+       scope for this POC). #}
+    <div class="govuk-button-group govuk-!-margin-top-8">
+      {{ govukButton({ text: "Accept submission", href: "#" }) }}
+      {{ govukButton({ text: "Reject submission", href: "#", classes: "govuk-button--warning" }) }}
+    </div>
+  </div>
 
   <h3 class="govuk-heading-m govuk-!-margin-top-8">All submissions</h3>
 {% endif %}
