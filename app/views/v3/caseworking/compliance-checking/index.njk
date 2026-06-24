@@ -29,13 +29,22 @@
       <div class="cc-producer-header">
         <div class="govuk-width-container">
           {{ govukBackLink({ text: "Back to caseworking", href: "/?tab=caseworking" }) }}
-          <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">{{ org.orgName }}</h1>
-          <p class="govuk-caption-l govuk-!-margin-bottom-3">{{ org.typeLabel }} &middot; Organisation ID {{ org.orgId }}</p>
-          <p class="govuk-body-s govuk-!-margin-bottom-0">
-            Reference number {{ org.refNumber }}
-            &middot; Companies House <a href="https://find-and-update.company-information.service.gov.uk/company/{{ org.companyNumber }}" class="govuk-link govuk-link--no-visited-state">{{ org.companyNumber }}</a>
-            &middot; {{ org.registeredAddress }}
-          </p>
+          <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ org.orgName }}</h1>
+
+          {# Labelled organisation details (accessible definition list). Values are
+             plain text — the GOV.UK link blue fails contrast on this band. #}
+          <dl class="cw-facts govuk-!-margin-bottom-0">
+            <div class="cw-facts__group"><dt>Type</dt><dd>{{ org.typeLabel }}</dd></div>
+            <div class="cw-facts__group"><dt>Organisation type</dt><dd>{{ org.organisationType }}</dd></div>
+            <div class="cw-facts__group"><dt>Nation</dt><dd>{{ org.nation }}</dd></div>
+            <div class="cw-facts__group"><dt>Organisation ID</dt><dd>{{ org.orgId }}</dd></div>
+            <div class="cw-facts__group"><dt>Reference number</dt><dd>{{ org.refNumber }}</dd></div>
+            <div class="cw-facts__group"><dt>Companies House number</dt><dd>{{ org.companyNumber }}</dd></div>
+            <div class="cw-facts__group"><dt>Approved person</dt><dd>{{ org.approvedPerson.name }}</dd></div>
+            <div class="cw-facts__group"><dt>Telephone</dt><dd>{{ org.telephone }}</dd></div>
+            <div class="cw-facts__group"><dt>Email</dt><dd>{{ org.email }}</dd></div>
+            <div class="cw-facts__group cw-facts__group--wide"><dt>Registered address</dt><dd>{{ org.registeredAddress }}</dd></div>
+          </dl>
         </div>
       </div>
 
