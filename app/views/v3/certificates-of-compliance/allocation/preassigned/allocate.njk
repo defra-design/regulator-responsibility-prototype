@@ -24,7 +24,7 @@
 
     {% set cwItems = [] %}
     {% for cw in caseworkers %}
-      {% set _ = cwItems.push({ value: cw.id, text: cw.name, hint: { text: cw.region }, checked: cw.id == assignTo }) %}
+      {% set _ = cwItems.push({ value: cw.id, text: cw.name, checked: cw.id == assignTo }) %}
     {% endfor %}
 
     <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/preassigned/allocate" novalidate>
@@ -34,7 +34,7 @@
         idPrefix: "assign-to",
         fieldset: {
           legend: {
-            html: '<span class="govuk-caption-l">2026 relevant year</span>Who are you assigning producers to?',
+            html: 'Who are you assigning producers to?',
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
