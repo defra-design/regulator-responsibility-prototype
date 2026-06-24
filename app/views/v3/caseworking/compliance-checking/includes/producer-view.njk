@@ -12,9 +12,16 @@
 
 {% include version ~ "/caseworking/org-single-view/includes/org-header.njk" %}
 
+{# ── Compact organisation details, above the sub-navigation ──────────── #}
+<p class="govuk-body-s govuk-!-margin-bottom-6">
+  Reference number {{ org.refNumber }}
+  &middot; Companies House <a href="https://find-and-update.company-information.service.gov.uk/company/{{ org.companyNumber }}" class="govuk-link govuk-link--no-visited-state">{{ org.companyNumber }}</a>
+  &middot; {{ org.registeredAddress }}
+</p>
+
 {# ── Sub-navigation (copied from sub-nav.njk, repointed to this POC) ──── #}
 {% set navSections = [
-  { key: 'overview',      label: 'Overview' },
+  { key: 'overview',      label: 'Open submissions' },
   { key: 'coc',           label: 'Certificates of compliance' },
   { key: 'packaging',     label: 'Packaging data' },
   { key: 'registrations', label: 'Registrations' },
