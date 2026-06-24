@@ -20,7 +20,7 @@
   {% if mode == 'check' %}
     {{ govukBackLink({ text: "Back to checklist", href: base ~ "?type=" ~ submission.type }) }}
   {% elif mode == 'submission' %}
-    {{ govukBackLink({ text: "Back to overview", href: base }) }}
+    {{ govukBackLink({ text: "Back to overview", href: base ~ "?view=producer&section=overview" }) }}
   {% else %}
     {{ govukBackLink({ text: "Back to caseworking", href: "/?tab=caseworking" }) }}
   {% endif %}
