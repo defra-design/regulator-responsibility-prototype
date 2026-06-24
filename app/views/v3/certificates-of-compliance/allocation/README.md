@@ -21,7 +21,7 @@ How allocation works between an admin user (oversight, distributes work) and a b
 | **Admin user** | `admin-user/` | Oversees the queue. Bulk distribute work to basic users and bulk-unassign cases back into the pot. Top of list shows allocation + compliance progress. |
 | **Basic user** | `basic-user/` | Works the cases assigned to them by the admin user. No self-allocation — the page is a single "Your tasks" list of their own work, with no pending/accepted pool tabs. Accept/cancel certificates. Only an admin user allocates and unassigns cases. |
 | **Self organising** | `self-organising/` | Small devolved-regulator team (no admin user, ~40 cases). One combined list — members self-assign unallocated cases and can unassign their own (an edge case). Same review (accept/cancel) flow. The team coordinates by talking to each other, so there is no oversight role or dashboard. |
-| **Allocate by preassigned list** | `preassigned/` | One regulator's small team (no admin user), self-service allocation. Each member opens the page and claims their own producers from the team's shared pool at the start of the year — no central allocator, and no sharing across nations (the pool is this one regulator's producers). A claimed producer leaves the pool for the rest of the team; unassigning one returns it. Each member then works their own tab-less queue ordered Pending (oldest first) → Not submitted → Accepted. Accepted work stays on the queue; cancelled work drops off (it's history, shown on the certificate details page) and spawns a fresh "Not submitted" resubmission the producer still owes. Same review (accept/cancel) flow. **Future concept:** setting allocation once at the start of the year across *all* processes, so every producer's work is pre-allocated — not built here. |
+| **Allocate by preassigned list** | `preassigned/` | One regulator's small devolved team (no admin user). **Year-wide, cross-process allocation:** a coordinator assigns each producer to a caseworker once for the scheme year (`allocate`), and that allocation sticks across every process — registration, approved persons, packaging data, certificates of compliance — until the coordinator reassigns it. Each caseworker's home (`certificates`) is a **work queue** of their producers, grouped into **Needs action now** and **Nothing due**. Demonstrated at the January certification moment, when certificates of compliance is the only live process — so the queue surfaces CoC reviews and the other processes are dormant. Same review (accept/cancel) flow on the certificate details page. (The pool is this one regulator's producers — no sharing across nations.) |
 
 The admin user and basic user pages share a **producer-type sub-navigation** (Direct producers / Compliance schemes) so they can focus on one stream at a time. The self-organising list drops the sub-nav — it is one combined list scoped to a single producer type.
 
@@ -34,7 +34,8 @@ Each journey route auto-applies its persona on entry — the first GET in any jo
 | `team-lead`  | Admin user | `cs-tl-01` | Rachel Adams |
 | `caseworker` | Basic user | `cs-cw-01` | Sarah Sheridan |
 | `self-organising` | — | `dn-cw-01` | Bethan Williams (Devolved nations regulator, Wales) |
-| `allocate-by-preassigned-list` | — | `dn-cw-01` | Bethan Williams (Devolved nations regulator, Wales) — same person, different operating model |
+| `allocate-by-preassigned-list` | — | `dn-cw-01` | Bethan Williams (Devolved nations regulator, Wales) — caseworker working their assigned queue |
+| `preassigned-coordinator` | — | `dn-co-01` | Owen Davies (Devolved nations regulator) — coordinator who assigns producers to caseworkers for the year |
 
 ## Folder structure
 
@@ -72,7 +73,7 @@ allocation/
 |-----|-------|-------|
 | `m3-allocations`              | this folder | `{ orgId: memberId }` allocation map (admin user + basic user) |
 | `m3-dn-allocations`           | this folder | `{ orgId: memberId }` allocation map for the self-organising devolved team — kept separate from `m3-allocations` so the two journeys don't cross-contaminate |
-| `m3-pa-allocations`           | this folder | `{ orgId: memberId }` allocation map for the allocate-by-preassigned-list journey — its own bag. Seeded once per session with the other two basic users' claims; members claim/unassign their own producers into it |
+| `m3-pa-allocations`           | this folder | `{ orgId: memberId }` allocation map for the allocate-by-preassigned-list journey — its own bag. Keyed by producer, so one allocation applies across every process for the scheme year. Seeded once per session: the coordinator has already placed most producers (the signed-in caseworker gets a mixed queue), leaving some unassigned to place on the central-assignment page |
 | `m3-allocation-success`       | this folder | One-time banner ({ type, count, orgId, memberName }) |
 | `m3-proposed-allocations`     | this folder | Bulk-distribute staging |
 | `m3-case-comments`            | this folder | `{ orgId: [comment, …] }` append-only log |
