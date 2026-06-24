@@ -123,6 +123,10 @@ $cw-context-strip: #e7f4eb;
 
 // Grouped reference facts — readable label/value tiles that wrap.
 .cw-facts {
+  // The dt/dd below are raw elements that set only font-size, so without this
+  // they fall back to the browser default serif (GOV.UK Frontend applies its
+  // font per component, not on body). Set GDS Transport once so it cascades.
+  font-family: $govuk-font-family;
   display: flex;
   flex-wrap: wrap;
   gap: govuk-spacing(4) govuk-spacing(9);
