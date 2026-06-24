@@ -925,22 +925,40 @@ function getPreassignedScopedCerts (overrides) {
     .slice(0, 60)
 }
 
-// Seed a realistic starting state: the other two caseworkers have already
-// claimed some producers, so the signed-in user (dn-cw-01) opens the page to a
-// pool that is already partly taken — demonstrating that a claimed producer is
-// removed from the list for everyone else. The signed-in user starts with an
-// empty queue and claims their own. Runs once per session into the PA bag only.
+// Seed a realistic starting state for the year-wide model. The coordinator has
+// already placed most of the caseload, so the signed-in caseworker (dn-cw-01,
+// Bethan) opens their queue to a mixed pile — some certificates awaiting review
+// (needs action now) and some accepted / not yet submitted (nothing due) — while
+// a chunk of producers stay unassigned for the coordinator to place on the
+// assign page. Grouped by status so both queue sections are populated. Runs once
+// per session into the PA bag only.
 function seedPreassignedAllocationsIfEmpty (req) {
   if (req.session.data[SESSION_KEYS.PA_ALLOCATIONS]) return
   var certs = getPreassignedScopedCerts({})
-  var allocations = {}
-  var others = ['dn-cw-02', 'dn-cw-03']
-  var idx = 0
-  others.forEach(function (memberId) {
-    for (var k = 0; k < 12 && idx < certs.length; k++, idx++) {
-      allocations[certs[idx].orgId] = memberId
-    }
+  var pending = []
+  var accepted = []
+  var notSubmitted = []
+  certs.forEach(function (c) {
+    var status = deriveDisplayStatus(c).displayStatus
+    if (status === 'Accepted') accepted.push(c)
+    else if (status === 'Not submitted') notSubmitted.push(c)
+    else if (status === 'Pending') pending.push(c)
+    // Cancelled producers are left unassigned.
   })
+  var allocations = {}
+  function take (list, n, memberId) {
+    for (var i = 0; i < n && list.length > 0; i++) {
+      allocations[list.shift().orgId] = memberId
+    }
+  }
+  // Bethan — a worked, mixed caseload across both queue groups.
+  take(pending, 8, 'dn-cw-01')
+  take(accepted, 2, 'dn-cw-01')
+  take(notSubmitted, 2, 'dn-cw-01')
+  // The other two caseworkers — some pending work each.
+  take(pending, 10, 'dn-cw-02')
+  take(pending, 10, 'dn-cw-03')
+  // Everything still in the lists stays unassigned for the coordinator.
   req.session.data[SESSION_KEYS.PA_ALLOCATIONS] = allocations
 }
 
@@ -1066,6 +1084,22 @@ var PERSONAS = {
       teamLabel: 'Devolved nations regulator',
       roleLabel: 'Caseworker',
       region: 'Wales'
+    }
+  },
+  // The same small devolved team, viewed from the coordinator who allocates the
+  // year's work. The coordinator assigns each producer to a caseworker once, for
+  // the whole scheme year and across every process (registration, approved
+  // persons, packaging data, certificates of compliance) — the producer then
+  // stays with that caseworker until reassigned. Drives the central-assignment
+  // page; the caseworkers themselves use the allocate-by-preassigned-list view.
+  'preassigned-coordinator': {
+    currentUser: {
+      id: 'dn-co-01',
+      name: 'Owen Davies',
+      role: 'preassigned-coordinator',
+      team: 'devolved-nations',
+      teamLabel: 'Devolved nations regulator',
+      roleLabel: 'Coordinator'
     }
   }
 }
@@ -2348,84 +2382,95 @@ function registerM3AllocationRoutes (router) {
       })
     }
 
-    var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-    delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-    var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
-    delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
+    // Split the queue into what the caseworker must action now versus what they
+    // are only monitoring. In January, certificates of compliance is the only
+    // live process, so "needs action now" is a certificate awaiting review
+    // (Pending). Accepted and not-yet-submitted producers are nothing to do
+    // right now — the work is done, or the regulator is waiting on the producer.
+    var needsAction = queue.filter(function (row) { return row.displayStatus === 'Pending' })
+    var nothingDue = queue.filter(function (row) { return row.displayStatus !== 'Pending' })
 
     res.render(PA_VIEW + '/certificates', {
-      queue: queue,
+      needsAction: needsAction,
+      nothingDue: nothingDue,
+      queueCount: queue.length,
       currentUser: currentUser,
-      successBanner: successBanner,
-      assignError: assignError,
       version: version
     })
   })
 
   // ------------------------------------------
   // GET /allocation/preassigned/allocate
-  // The claim page: the pool of producers nobody has claimed yet. The member
-  // multi-selects the ones they want, then saves to add them to their queue.
+  // The coordinator's central-assignment page. Lists every producer in the
+  // team's caseload with its current caseworker (or "Unassigned"). The
+  // coordinator multi-selects producers and picks a caseworker to assign them
+  // to, for the whole scheme year and across every process.
   // ------------------------------------------
   router.get('/certificates-of-compliance/allocation/preassigned/allocate', function (req, res) {
-    applyPersonaForJourney(req, 'allocate-by-preassigned-list')
+    applyPersonaForJourney(req, 'preassigned-coordinator')
     seedPreassignedAllocationsIfEmpty(req)
     var currentUser = req.session.data['currentUser'] || {}
     var allCerts = getPreassignedScopedCerts(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.PA_ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getDevolvedMembers())
 
-    // Only producers nobody holds are available to claim. Allocation is a
-    // start-of-year activity that happens before any certificates are submitted,
-    // so every producer in the pool reads as Not submitted. Accepted producers
-    // are deliberately kept in the pool (not filtered out) so a future version
-    // can show them as complete / not needing allocation — here they simply
-    // present as Not submitted for this pre-submission demo.
-    var pool = allCerts.filter(function (c) { return !c.allocatedTo }).map(function (c) {
-      return Object.assign({}, c, { displayStatus: 'Not submitted', displayStatusClass: 'govuk-tag--grey' })
+    // Show every producer, sorted A→Z, with its current caseworker. Allocation
+    // is a start-of-year activity that spans all processes, so submission status
+    // isn't shown here — only who the producer is assigned to.
+    var producers = allCerts.slice().sort(function (a, b) {
+      return a.orgName.localeCompare(b.orgName)
     })
+    var unassignedCount = producers.filter(function (c) { return !c.allocatedTo }).length
 
+    var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
+    delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
     res.render(PA_VIEW + '/allocate', {
-      pool: pool,
-      currentUser: currentUser,
+      producers: producers,
+      caseworkers: getDevolvedMembers(),
+      unassignedCount: unassignedCount,
+      successBanner: successBanner,
       assignError: assignError,
+      currentUser: currentUser,
       version: version
     })
   })
 
   // ------------------------------------------
   // POST /allocation/preassigned/allocate
-  // Claim the selected producers for the signed-in member. Skips any that have
-  // been claimed by someone else in the meantime.
+  // Assign the selected producers to the chosen caseworker. Reassigning a
+  // producer that already has a caseworker simply overwrites it (sticky until
+  // the coordinator changes it).
   // ------------------------------------------
   router.post('/certificates-of-compliance/allocation/preassigned/allocate', function (req, res) {
-    var currentUser = req.session.data['currentUser'] || {}
-    if (!currentUser.id) return res.redirect('/')
+    var listUrl = PA_BASE + '/allocate'
 
     var selected = req.body['selected-orgs']
     if (!selected) selected = []
     if (!Array.isArray(selected)) selected = [selected]
     selected = selected.filter(function (v) { return v && v !== '_unchecked' })
 
-    var listUrl = PA_BASE + '/allocate'
+    var caseworkerId = req.body['assign-to']
+    if (caseworkerId === '_unchecked') caseworkerId = null
+
     if (selected.length === 0) {
-      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-me', problem: 'empty' }
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign', problem: 'empty' }
+      return res.redirect(listUrl)
+    }
+    var caseworker = getDevolvedMembers().find(function (m) { return m.id === caseworkerId })
+    if (!caseworker) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign', problem: 'no-caseworker' }
       return res.redirect(listUrl)
     }
 
     var allocations = req.session.data[SESSION_KEYS.PA_ALLOCATIONS] || {}
-    // Only claim producers still free — guard against one taken by someone else.
-    var claimable = selected.filter(function (orgId) { return !allocations[orgId] })
-    claimable.forEach(function (orgId) { allocations[orgId] = currentUser.id })
+    selected.forEach(function (orgId) { allocations[orgId] = caseworkerId })
     req.session.data[SESSION_KEYS.PA_ALLOCATIONS] = allocations
 
-    if (claimable.length > 0) {
-      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'self-assign', count: claimable.length }
-    }
-    res.redirect(PA_BASE + '/certificates')
+    req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'assign', count: selected.length, memberName: caseworker.name }
+    res.redirect(listUrl)
   })
 
   // ------------------------------------------
