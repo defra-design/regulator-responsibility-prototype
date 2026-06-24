@@ -1,0 +1,51 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Check your answers — Allocate by preassigned list — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/" + version + "/certificates-of-compliance/allocation/preassigned/allocate/producers"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">2026 relevant year</span>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Check your answers</h1>
+
+    {% set producersHtml %}
+      <p class="govuk-body govuk-!-margin-bottom-2">{{ selectedProducers.length }} producer{{ "s" if selectedProducers.length != 1 else "" }}</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+        {% for producer in selectedProducers %}
+          <li>{{ producer.orgName }}</li>
+        {% endfor %}
+      </ul>
+    {% endset %}
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Caseworker" },
+          value: { text: caseworker.name },
+          actions: { items: [ { href: "/" + version + "/certificates-of-compliance/allocation/preassigned/allocate", text: "Change", visuallyHiddenText: "caseworker" } ] }
+        },
+        {
+          key: { text: "Producers" },
+          value: { html: producersHtml },
+          actions: { items: [ { href: "/" + version + "/certificates-of-compliance/allocation/preassigned/allocate/producers", text: "Change", visuallyHiddenText: "producers" } ] }
+        }
+      ]
+    }) }}
+
+    <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/preassigned/allocate/check" novalidate>
+      {{ govukButton({ text: "Confirm assignment" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

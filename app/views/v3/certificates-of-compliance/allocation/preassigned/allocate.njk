@@ -1,7 +1,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Assign producers to caseworkers — Allocate by preassigned list — pEPR – GOV.UK
+  Who are you assigning producers to? — Allocate by preassigned list — pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -13,114 +13,39 @@
 
 {% block content %}
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
+  <div class="govuk-grid-column-two-thirds">
 
-    <span class="govuk-caption-l">2026 relevant year</span>
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Assign producers to caseworkers</h1>
-
-    {# ── Success banner ───────────────────────────── #}
-    {% if successBanner and successBanner.type == 'assign' %}
-      {{ govukNotificationBanner({
-        type: "success",
-        html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' producer' + ('s' if successBanner.count != 1 else '') + ' assigned to ' + successBanner.memberName + '.</p>'
+    {% if assignError and assignError.problem == 'no-caseworker' %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [ { text: "Select a caseworker to assign producers to", href: "#assign-to" } ]
       }) }}
     {% endif %}
 
-    {# ── Error summary ───────────────────────────── #}
-    {% if assignError and assignError.action == 'assign' %}
-      {% if assignError.problem == 'empty' %}
-        {{ govukErrorSummary({
-          titleText: "There is a problem",
-          errorList: [ { text: "Select at least one producer to assign", href: "#select-all-pool" } ]
-        }) }}
-      {% elif assignError.problem == 'no-caseworker' %}
-        {{ govukErrorSummary({
-          titleText: "There is a problem",
-          errorList: [ { text: "Select a caseworker to assign the producers to", href: "#assign-to" } ]
-        }) }}
-      {% endif %}
-    {% endif %}
+    {% set cwItems = [] %}
+    {% for cw in caseworkers %}
+      {% set _ = cwItems.push({ value: cw.id, text: cw.name, hint: { text: cw.region }, checked: cw.id == assignTo }) %}
+    {% endfor %}
 
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-two-thirds">
-        <p class="govuk-body">Assign each producer to one caseworker for the year, across every process — registration, approved persons, packaging data and certificates of compliance.</p>
-      </div>
-    </div>
+    <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/preassigned/allocate" novalidate>
 
-    {% if producers and producers.length > 0 %}
-      <form method="post" action="/{{ version }}/certificates-of-compliance/allocation/preassigned/allocate" novalidate>
+      {{ govukRadios({
+        name: "assign-to",
+        idPrefix: "assign-to",
+        fieldset: {
+          legend: {
+            html: '<span class="govuk-caption-l">2026 relevant year</span>Who are you assigning producers to?',
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        errorMessage: { text: "Select a caseworker to assign producers to" } if assignError and assignError.problem == 'no-caseworker' else undefined,
+        items: cwItems
+      }) }}
 
-        <p class="govuk-body-l govuk-!-margin-bottom-4">
-          <strong>{{ unassignedCount }}</strong> of {{ producers.length }} producer{{ "s" if producers.length != 1 else "" }} not yet assigned
-        </p>
+      {{ govukButton({ text: "Continue" }) }}
 
-        <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
-          <caption class="govuk-table__caption govuk-visually-hidden">Producers in the team caseload</caption>
-          <thead class="govuk-table__head">
-            <tr class="govuk-table__row">
-              <th class="govuk-table__header govuk-!-font-size-16" scope="col" style="width: 40px;">
-                <div class="govuk-checkboxes__item govuk-checkboxes--small">
-                  <input type="checkbox" class="govuk-checkboxes__input v3-table-select-all" id="select-all-pool">
-                  <label class="govuk-label govuk-checkboxes__label" for="select-all-pool">
-                    <span class="govuk-visually-hidden">Select all</span>
-                  </label>
-                </div>
-              </th>
-              <th class="govuk-table__header govuk-!-width-one-quarter govuk-!-font-size-16" scope="col" aria-sort="ascending">Organisation name</th>
-              <th class="govuk-table__header govuk-!-font-size-16" scope="col">Organisation ID</th>
-              <th class="govuk-table__header govuk-!-font-size-16" scope="col" aria-sort="none">Assigned to</th>
-            </tr>
-          </thead>
-          <tbody class="govuk-table__body">
-            {% for producer in producers %}
-              <tr class="govuk-table__row">
-                <td class="govuk-table__cell">
-                  <div class="govuk-checkboxes__item govuk-checkboxes--small">
-                    <input class="govuk-checkboxes__input" type="checkbox" name="selected-orgs" id="select-{{ producer.orgId }}" value="{{ producer.orgId }}">
-                    <label class="govuk-label govuk-checkboxes__label" for="select-{{ producer.orgId }}">
-                      <span class="govuk-visually-hidden">Select {{ producer.orgName }}</span>
-                    </label>
-                  </div>
-                </td>
-                <td class="govuk-table__cell govuk-!-font-size-16" data-sort-value="{{ producer.orgName | lower }}">{{ producer.orgName }}</td>
-                <td class="govuk-table__cell govuk-!-font-size-16">{{ producer.orgId }}</td>
-                <td class="govuk-table__cell govuk-!-font-size-16" data-sort-value="{{ producer.allocatedToName | lower if producer.allocatedToName else 'zzzz' }}">
-                  {% if producer.allocatedToName %}
-                    {{ producer.allocatedToName }}
-                  {% else %}
-                    {{ govukTag({ text: "Unassigned", classes: "govuk-tag--grey govuk-!-font-size-16" }) }}
-                  {% endif %}
-                </td>
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-
-        {% set cwItems = [] %}
-        {% for cw in caseworkers %}
-          {% set _ = cwItems.push({ value: cw.id, text: cw.name, hint: { text: cw.region } }) %}
-        {% endfor %}
-
-        {{ govukRadios({
-          idPrefix: "assign-to",
-          name: "assign-to",
-          classes: "govuk-radios--small",
-          fieldset: {
-            legend: {
-              text: "Assign to",
-              classes: "govuk-fieldset__legend--m"
-            }
-          },
-          errorMessage: { text: "Select a caseworker to assign the producers to" } if assignError and assignError.problem == 'no-caseworker' else undefined,
-          items: cwItems
-        }) }}
-
-        {{ govukButton({ text: "Assign to caseworker" }) }}
-
-      </form>
-    {% else %}
-      <p class="govuk-body">There are no producers in this caseload.</p>
-    {% endif %}
+    </form>
 
   </div>
 </div>

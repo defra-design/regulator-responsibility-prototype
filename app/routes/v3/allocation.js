@@ -23,6 +23,9 @@ var SESSION_KEYS = {
   ALLOCATIONS: 'm3-allocations',
   DN_ALLOCATIONS: 'm3-dn-allocations',
   PA_ALLOCATIONS: 'm3-pa-allocations',
+  PA_ASSIGN_TO: 'm3-pa-assign-to',
+  PA_ASSIGN_SELECTION: 'm3-pa-assign-selection',
+  PA_ASSIGN_CONFIRMATION: 'm3-pa-assign-confirmation',
   PROPOSED: 'm3-proposed-allocations',
   SUCCESS_BANNER: 'm3-allocation-success',
   ASSIGN_ERROR: 'm3-assign-error',
@@ -925,6 +928,24 @@ function getPreassignedScopedCerts (overrides) {
     .slice(0, 60)
 }
 
+// The Wales regulator's caseworkers — the only people a Welsh producer can be
+// assigned to. Regulators allocate within their own nation only, so this list is
+// Wales-only (NOT getDevolvedMembers(), which spans all three nations and is
+// still correct for the self-organising journey). dn-cw-01 (Bethan) is the
+// signed-in caseworker whose work queue the demo shows.
+function getPreassignedCaseworkers () {
+  return [
+    { name: 'Bethan Williams', id: 'dn-cw-01', region: 'Wales' },
+    { name: 'Rhys Davies', id: 'wa-cw-02', region: 'Wales' },
+    { name: 'Carys Evans', id: 'wa-cw-03', region: 'Wales' },
+    { name: 'Dylan Hughes', id: 'wa-cw-04', region: 'Wales' }
+  ]
+}
+
+function getPreassignedCaseworkerById (id) {
+  return getPreassignedCaseworkers().find(function (m) { return m.id === id }) || null
+}
+
 // Seed a realistic starting state for the year-wide model. The coordinator has
 // already placed most of the caseload, so the signed-in caseworker (dn-cw-01,
 // Bethan) opens their queue to a mixed pile — some certificates awaiting review
@@ -955,9 +976,9 @@ function seedPreassignedAllocationsIfEmpty (req) {
   take(pending, 8, 'dn-cw-01')
   take(accepted, 2, 'dn-cw-01')
   take(notSubmitted, 2, 'dn-cw-01')
-  // The other two caseworkers — some pending work each.
-  take(pending, 10, 'dn-cw-02')
-  take(pending, 10, 'dn-cw-03')
+  // Two Wales colleagues — some pending work each.
+  take(pending, 10, 'wa-cw-02')
+  take(pending, 10, 'wa-cw-03')
   // Everything still in the lists stays unassigned for the coordinator.
   req.session.data[SESSION_KEYS.PA_ALLOCATIONS] = allocations
 }
@@ -1099,7 +1120,8 @@ var PERSONAS = {
       role: 'preassigned-coordinator',
       team: 'devolved-nations',
       teamLabel: 'Devolved nations regulator',
-      roleLabel: 'Coordinator'
+      roleLabel: 'Coordinator',
+      region: 'Wales'
     }
   }
 }
@@ -2359,7 +2381,7 @@ function registerM3AllocationRoutes (router) {
     var currentUser = req.session.data['currentUser'] || {}
     var allCerts = getPreassignedScopedCerts(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.PA_ALLOCATIONS] || {}
-    allCerts = addAllocationData(allCerts, allocations, getDevolvedMembers())
+    allCerts = addAllocationData(allCerts, allocations, getPreassignedCaseworkers())
 
     // The signed-in member's own queue, sorted Pending (oldest) → Not
     // submitted → Accepted → Cancelled — the order they should work it in.
@@ -2400,77 +2422,147 @@ function registerM3AllocationRoutes (router) {
   })
 
   // ------------------------------------------
-  // GET /allocation/preassigned/allocate
-  // The coordinator's central-assignment page. Lists every producer in the
-  // team's caseload with its current caseworker (or "Unassigned"). The
-  // coordinator multi-selects producers and picks a caseworker to assign them
-  // to, for the whole scheme year and across every process.
+  // CENTRAL ASSIGNMENT — coordinator journey (Wales regulator)
+  //   1. /allocate               choose a caseworker
+  //   2. /allocate/producers     choose the producers to assign to them
+  //   3. /allocate/check         check your answers
+  //   4. /allocate/confirmation  confirmation + assign more to another person
+  // Regulators allocate within their own nation, so the caseworker options are
+  // Wales-only (getPreassignedCaseworkers). One sticky allocation per producer,
+  // for the whole scheme year and across every process.
   // ------------------------------------------
+
+  // STEP 1 — GET /allocate: choose the caseworker to assign producers to.
   router.get('/certificates-of-compliance/allocation/preassigned/allocate', function (req, res) {
     applyPersonaForJourney(req, 'preassigned-coordinator')
     seedPreassignedAllocationsIfEmpty(req)
-    var currentUser = req.session.data['currentUser'] || {}
-    var allCerts = getPreassignedScopedCerts(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var allocations = req.session.data[SESSION_KEYS.PA_ALLOCATIONS] || {}
-    allCerts = addAllocationData(allCerts, allocations, getDevolvedMembers())
-
-    // Show every producer, sorted A→Z, with its current caseworker. Allocation
-    // is a start-of-year activity that spans all processes, so submission status
-    // isn't shown here — only who the producer is assigned to.
-    var producers = allCerts.slice().sort(function (a, b) {
-      return a.orgName.localeCompare(b.orgName)
-    })
-    var unassignedCount = producers.filter(function (c) { return !c.allocatedTo }).length
-
-    var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-    delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
     res.render(PA_VIEW + '/allocate', {
-      producers: producers,
-      caseworkers: getDevolvedMembers(),
-      unassignedCount: unassignedCount,
-      successBanner: successBanner,
+      caseworkers: getPreassignedCaseworkers(),
+      assignTo: req.session.data[SESSION_KEYS.PA_ASSIGN_TO] || null,
+      currentUser: req.session.data['currentUser'] || {},
       assignError: assignError,
-      currentUser: currentUser,
       version: version
     })
   })
 
-  // ------------------------------------------
-  // POST /allocation/preassigned/allocate
-  // Assign the selected producers to the chosen caseworker. Reassigning a
-  // producer that already has a caseworker simply overwrites it (sticky until
-  // the coordinator changes it).
-  // ------------------------------------------
+  // STEP 1 — POST /allocate: store the chosen caseworker, go to the producer list.
   router.post('/certificates-of-compliance/allocation/preassigned/allocate', function (req, res) {
-    var listUrl = PA_BASE + '/allocate'
+    var caseworkerId = req.body['assign-to']
+    if (caseworkerId === '_unchecked') caseworkerId = null
+    var caseworker = getPreassignedCaseworkerById(caseworkerId)
+    if (!caseworker) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign', problem: 'no-caseworker' }
+      return res.redirect(PA_BASE + '/allocate')
+    }
+    req.session.data[SESSION_KEYS.PA_ASSIGN_TO] = caseworkerId
+    // Fresh person → fresh producer selection.
+    delete req.session.data[SESSION_KEYS.PA_ASSIGN_SELECTION]
+    res.redirect(PA_BASE + '/allocate/producers')
+  })
 
+  // STEP 2 — GET /allocate/producers: choose the producers to assign to them.
+  router.get('/certificates-of-compliance/allocation/preassigned/allocate/producers', function (req, res) {
+    applyPersonaForJourney(req, 'preassigned-coordinator')
+    seedPreassignedAllocationsIfEmpty(req)
+    var caseworker = getPreassignedCaseworkerById(req.session.data[SESSION_KEYS.PA_ASSIGN_TO])
+    if (!caseworker) return res.redirect(PA_BASE + '/allocate')
+
+    var allCerts = getPreassignedScopedCerts(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+    var allocations = req.session.data[SESSION_KEYS.PA_ALLOCATIONS] || {}
+    allCerts = addAllocationData(allCerts, allocations, getPreassignedCaseworkers())
+
+    // Every producer, sorted A→Z, with its current caseworker. Allocation spans
+    // all processes, so submission status isn't shown — only who holds it.
+    var producers = allCerts.slice().sort(function (a, b) {
+      return a.orgName.localeCompare(b.orgName)
+    })
+
+    var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
+    delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
+
+    res.render(PA_VIEW + '/allocate-producers', {
+      producers: producers,
+      caseworker: caseworker,
+      selection: req.session.data[SESSION_KEYS.PA_ASSIGN_SELECTION] || [],
+      unassignedCount: producers.filter(function (c) { return !c.allocatedTo }).length,
+      currentUser: req.session.data['currentUser'] || {},
+      assignError: assignError,
+      version: version
+    })
+  })
+
+  // STEP 2 — POST /allocate/producers: store the selection, go to check answers.
+  router.post('/certificates-of-compliance/allocation/preassigned/allocate/producers', function (req, res) {
+    if (!getPreassignedCaseworkerById(req.session.data[SESSION_KEYS.PA_ASSIGN_TO])) {
+      return res.redirect(PA_BASE + '/allocate')
+    }
     var selected = req.body['selected-orgs']
     if (!selected) selected = []
     if (!Array.isArray(selected)) selected = [selected]
     selected = selected.filter(function (v) { return v && v !== '_unchecked' })
 
-    var caseworkerId = req.body['assign-to']
-    if (caseworkerId === '_unchecked') caseworkerId = null
-
     if (selected.length === 0) {
       req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign', problem: 'empty' }
-      return res.redirect(listUrl)
+      return res.redirect(PA_BASE + '/allocate/producers')
     }
-    var caseworker = getDevolvedMembers().find(function (m) { return m.id === caseworkerId })
-    if (!caseworker) {
-      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign', problem: 'no-caseworker' }
-      return res.redirect(listUrl)
-    }
+    req.session.data[SESSION_KEYS.PA_ASSIGN_SELECTION] = selected
+    res.redirect(PA_BASE + '/allocate/check')
+  })
+
+  // STEP 3 — GET /allocate/check: check your answers before assigning.
+  router.get('/certificates-of-compliance/allocation/preassigned/allocate/check', function (req, res) {
+    applyPersonaForJourney(req, 'preassigned-coordinator')
+    var caseworker = getPreassignedCaseworkerById(req.session.data[SESSION_KEYS.PA_ASSIGN_TO])
+    var selection = req.session.data[SESSION_KEYS.PA_ASSIGN_SELECTION] || []
+    if (!caseworker) return res.redirect(PA_BASE + '/allocate')
+    if (selection.length === 0) return res.redirect(PA_BASE + '/allocate/producers')
+
+    var certById = {}
+    getPreassignedScopedCerts(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+      .forEach(function (c) { certById[c.orgId] = c })
+    var selectedProducers = selection.map(function (orgId) {
+      return { orgId: orgId, orgName: certById[orgId] ? certById[orgId].orgName : orgId }
+    }).sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+
+    res.render(PA_VIEW + '/allocate-check', {
+      caseworker: caseworker,
+      selectedProducers: selectedProducers,
+      currentUser: req.session.data['currentUser'] || {},
+      version: version
+    })
+  })
+
+  // STEP 3 — POST /allocate/check: write the allocations, go to confirmation.
+  router.post('/certificates-of-compliance/allocation/preassigned/allocate/check', function (req, res) {
+    var caseworker = getPreassignedCaseworkerById(req.session.data[SESSION_KEYS.PA_ASSIGN_TO])
+    var selection = req.session.data[SESSION_KEYS.PA_ASSIGN_SELECTION] || []
+    if (!caseworker || selection.length === 0) return res.redirect(PA_BASE + '/allocate')
 
     var allocations = req.session.data[SESSION_KEYS.PA_ALLOCATIONS] || {}
-    selected.forEach(function (orgId) { allocations[orgId] = caseworkerId })
+    selection.forEach(function (orgId) { allocations[orgId] = caseworker.id })
     req.session.data[SESSION_KEYS.PA_ALLOCATIONS] = allocations
 
-    req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'assign', count: selected.length, memberName: caseworker.name }
-    res.redirect(listUrl)
+    req.session.data[SESSION_KEYS.PA_ASSIGN_CONFIRMATION] = { count: selection.length, memberName: caseworker.name }
+    delete req.session.data[SESSION_KEYS.PA_ASSIGN_TO]
+    delete req.session.data[SESSION_KEYS.PA_ASSIGN_SELECTION]
+    res.redirect(PA_BASE + '/allocate/confirmation')
+  })
+
+  // STEP 4 — GET /allocate/confirmation: confirmation + assign more.
+  router.get('/certificates-of-compliance/allocation/preassigned/allocate/confirmation', function (req, res) {
+    applyPersonaForJourney(req, 'preassigned-coordinator')
+    var confirmation = req.session.data[SESSION_KEYS.PA_ASSIGN_CONFIRMATION]
+    delete req.session.data[SESSION_KEYS.PA_ASSIGN_CONFIRMATION]
+    if (!confirmation) return res.redirect(PA_BASE + '/allocate')
+
+    res.render(PA_VIEW + '/allocate-confirmation', {
+      confirmation: confirmation,
+      currentUser: req.session.data['currentUser'] || {},
+      version: version
+    })
   })
 
   // ------------------------------------------
@@ -2530,7 +2622,7 @@ function registerM3AllocationRoutes (router) {
     var currentUser = req.session.data['currentUser'] || {}
     var allCerts = getPreassignedScopedCerts(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.PA_ALLOCATIONS] || {}
-    allCerts = addAllocationData(allCerts, allocations, getDevolvedMembers())
+    allCerts = addAllocationData(allCerts, allocations, getPreassignedCaseworkers())
 
     var cert = allCerts.find(function (c) { return c.orgId === orgId })
     if (!cert) {

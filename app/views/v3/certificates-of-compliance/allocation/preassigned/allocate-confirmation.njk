@@ -1,0 +1,24 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Producers assigned — Allocate by preassigned list — pEPR – GOV.UK
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "Producers assigned",
+      html: confirmation.count + " producer" + ("s" if confirmation.count != 1 else "") + " assigned to " + confirmation.memberName
+    }) }}
+
+    <p class="govuk-body">{{ confirmation.memberName }} now manages these producers for the year, across every process.</p>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/allocation/preassigned/allocate">Assign producers to another caseworker</a>
+    </p>
+
+  </div>
+</div>
+{% endblock %}
