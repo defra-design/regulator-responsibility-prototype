@@ -1,39 +1,41 @@
 {#
-  Packaging data (POM) submission history.
-  Copied from org-single-view/includes/section-pom.njk into this isolated folder;
-  the compare-table branch is dropped for the POC. Copy carried verbatim.
+  Packaging data section. Two parts: the current submission (a summary list with
+  the compliance-checks action as a row), then previous submissions (history
+  table). Adapted from org-single-view/includes/section-pom.njk; the summary
+  card is replaced with a Current/Previous split and the checks action.
+  checkProgress / checkRag / subType describe this submission's compliance checks.
 #}
 
-<h2 class="govuk-heading-m">Packaging data submissions</h2>
+{% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
+
+<h2 class="govuk-heading-m">Packaging data</h2>
 
 {% if currentPackaging %}
-  {% set cpCardTitle = "Submission period" %}
-  {% if currentPackaging.period %}
-    {% set cpCardTitle = cpCardTitle + " - " + currentPackaging.period %}
-  {% endif %}
-  {% set cpStatusHtml %}
-    {{ govukTag({ text: currentPackaging.status, classes: "govuk-tag--" + currentPackaging.statusColour }) }}
-  {% endset %}
+  <h3 class="govuk-heading-s">Current submission</h3>
+
+  {% set cpStatusHtml %}{{ govukTag({ text: currentPackaging.status, classes: "govuk-tag--" + currentPackaging.statusColour }) }}{% endset %}
+  {% set ccValueHtml %}{{ checkProgress.done }} of {{ checkProgress.total }} done &nbsp;{{ govukTag({ text: checkRag.label, classes: ragClass[checkRag.tone] }) }}{% endset %}
+
   {{ govukSummaryList({
-    card: {
-      title: { text: cpCardTitle }
-    },
     rows: [
+      { key: { text: "Submission period" }, value: { text: currentPackaging.period } },
       { key: { text: "Status" }, value: { html: cpStatusHtml } },
       { key: { text: "Submitted" }, value: { text: currentPackaging.submitted } },
       { key: { text: "Submitted by" }, value: { text: currentPackaging.submittedBy } },
-      { key: { text: "Account role" }, value: { text: currentPackaging.accountRole } },
-      { key: { text: "Telephone" }, value: { text: currentPackaging.telephone } },
-      { key: { text: "Email" }, value: { text: currentPackaging.email } },
       {
         key: { text: "Packaging data" },
         value: { text: currentPackaging.packagingDataFile },
         actions: { items: [ { href: "#", text: "Download", visuallyHiddenText: "packaging data file" } ] }
+      },
+      {
+        key: { text: "Compliance checks" },
+        value: { html: ccValueHtml },
+        actions: { items: [ { href: base ~ "?type=" ~ subType, text: ("Continue compliance checks" if checkProgress.done > 0 else "Do compliance checks"), visuallyHiddenText: "for this submission" } ] }
       }
     ]
   }) }}
 
-  <h3 class="govuk-heading-s govuk-!-margin-top-6">Previous submissions</h3>
+  <h3 class="govuk-heading-s govuk-!-margin-top-8">Previous submissions</h3>
 {% endif %}
 
 {% if packagingDataHistory | length > 0 %}
@@ -75,6 +77,6 @@
 
 {% else %}
   {{ govukInsetText({
-    text: "No packaging data submissions for this organisation."
+    text: "No previous packaging data submissions for this organisation."
   }) }}
 {% endif %}

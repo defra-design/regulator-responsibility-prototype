@@ -1,0 +1,169 @@
+{#
+  People on the account. Copied verbatim from
+  org-single-view/includes/section-people.njk into this isolated folder.
+  Splits persons[] into Approved, Delegated, Admin, Other tables with GDS tabs.
+#}
+
+<h2 class="govuk-heading-m">People on the account</h2>
+
+{% if persons | length == 0 %}
+  {{ govukInsetText({
+    text: "No people on file for this organisation."
+  }) }}
+{% else %}
+
+  {% set approvedPersons = [] %}
+  {% set delegatedPersons = [] %}
+  {% set adminUsers = [] %}
+  {% set basicUsers = [] %}
+  {% for person in persons %}
+    {% if person.type == 'Approved person' %}
+      {% set approvedPersons = (approvedPersons.push(person), approvedPersons) %}
+    {% elif person.type == 'Delegated person' %}
+      {% set delegatedPersons = (delegatedPersons.push(person), delegatedPersons) %}
+    {% elif person.type == 'Admin user' %}
+      {% set adminUsers = (adminUsers.push(person), adminUsers) %}
+    {% else %}
+      {% set basicUsers = (basicUsers.push(person), basicUsers) %}
+    {% endif %}
+  {% endfor %}
+
+  <div class="govuk-tabs" data-module="govuk-tabs">
+    <h3 class="govuk-tabs__title">Contents</h3>
+    <ul class="govuk-tabs__list">
+      <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+        <a class="govuk-tabs__tab" href="#people-approved">Approved ({{ approvedPersons | length }})</a>
+      </li>
+      <li class="govuk-tabs__list-item">
+        <a class="govuk-tabs__tab" href="#people-delegated">Delegated ({{ delegatedPersons | length }})</a>
+      </li>
+      <li class="govuk-tabs__list-item">
+        <a class="govuk-tabs__tab" href="#people-admin">Admin users ({{ adminUsers | length }})</a>
+      </li>
+      <li class="govuk-tabs__list-item">
+        <a class="govuk-tabs__tab" href="#people-other">Other users ({{ basicUsers | length }})</a>
+      </li>
+    </ul>
+
+    {% set peopleStatusClasses = {
+      'Accepted': 'govuk-tag--green',
+      'Rejected': 'govuk-tag--red',
+      'Pending': 'govuk-tag--blue'
+    } %}
+
+    {% set peopleHead = [
+      { text: "Name" },
+      { text: "Company role" },
+      { text: "Telephone" },
+      { text: "Email" },
+      { text: "Status" }
+    ] %}
+
+    <div class="govuk-tabs__panel" id="people-approved">
+      <h3 class="govuk-heading-s">Approved persons</h3>
+      {% if approvedPersons | length > 0 %}
+        {% set apRows = [] %}
+        {% for person in approvedPersons %}
+          {% set apStatusHtml %}{% if person.applicationStatus %}{{ govukTag({ text: person.applicationStatus, classes: peopleStatusClasses[person.applicationStatus] or "govuk-tag--grey" }) }}{% else %}—{% endif %}{% endset %}
+          {% set apRows = (apRows.push([
+            { text: person.name },
+            { text: person.role or 'Not provided' },
+            { text: person.telephone or 'Not provided' },
+            { text: person.email or 'Not provided' },
+            { html: apStatusHtml }
+          ]), apRows) %}
+        {% endfor %}
+        {{ govukTable({
+          caption: "Approved persons",
+          captionClasses: "govuk-visually-hidden",
+          head: peopleHead,
+          rows: apRows
+        }) }}
+      {% else %}
+        <p class="govuk-body">No approved persons.</p>
+      {% endif %}
+    </div>
+
+    <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="people-delegated">
+      <h3 class="govuk-heading-s">Delegated persons</h3>
+      {% if delegatedPersons | length > 0 %}
+        {% set dpRows = [] %}
+        {% for person in delegatedPersons %}
+          {% set dpStatusHtml %}{% if person.applicationStatus %}{{ govukTag({ text: person.applicationStatus, classes: peopleStatusClasses[person.applicationStatus] or "govuk-tag--grey" }) }}{% else %}—{% endif %}{% endset %}
+          {% set dpRows = (dpRows.push([
+            { text: person.name },
+            { text: person.role or 'Not provided' },
+            { text: person.telephone or 'Not provided' },
+            { text: person.email or 'Not provided' },
+            { html: dpStatusHtml }
+          ]), dpRows) %}
+        {% endfor %}
+        {{ govukTable({
+          caption: "Delegated persons",
+          captionClasses: "govuk-visually-hidden",
+          head: peopleHead,
+          rows: dpRows
+        }) }}
+      {% else %}
+        <p class="govuk-body">No delegated persons.</p>
+      {% endif %}
+    </div>
+
+    <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="people-admin">
+      <h3 class="govuk-heading-s">Admin users</h3>
+      {% if adminUsers | length > 0 %}
+        {% set auRows = [] %}
+        {% for person in adminUsers %}
+          {% set auStatusHtml %}{% if person.applicationStatus %}{{ govukTag({ text: person.applicationStatus, classes: peopleStatusClasses[person.applicationStatus] or "govuk-tag--grey" }) }}{% else %}—{% endif %}{% endset %}
+          {% set auRows = (auRows.push([
+            { text: person.name },
+            { text: person.role or 'Not provided' },
+            { text: person.telephone or 'Not provided' },
+            { text: person.email or 'Not provided' },
+            { html: auStatusHtml }
+          ]), auRows) %}
+        {% endfor %}
+        {{ govukTable({
+          caption: "Admin users",
+          captionClasses: "govuk-visually-hidden",
+          head: peopleHead,
+          rows: auRows
+        }) }}
+      {% else %}
+        <p class="govuk-body">No admin users.</p>
+      {% endif %}
+    </div>
+
+    <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="people-other">
+      <h3 class="govuk-heading-s">Other users</h3>
+      {% if basicUsers | length > 0 %}
+        {% set buRows = [] %}
+        {% for person in basicUsers %}
+          {% set buStatusHtml %}{% if person.applicationStatus %}{{ govukTag({ text: person.applicationStatus, classes: peopleStatusClasses[person.applicationStatus] or "govuk-tag--grey" }) }}{% else %}—{% endif %}{% endset %}
+          {% set buRows = (buRows.push([
+            { text: person.name },
+            { text: person.type or 'Not provided' },
+            { text: person.telephone or 'Not provided' },
+            { text: person.email or 'Not provided' },
+            { html: buStatusHtml }
+          ]), buRows) %}
+        {% endfor %}
+        {{ govukTable({
+          caption: "Other users",
+          captionClasses: "govuk-visually-hidden",
+          head: [
+            { text: "Name" },
+            { text: "User type" },
+            { text: "Telephone" },
+            { text: "Email" },
+            { text: "Status" }
+          ],
+          rows: buRows
+        }) }}
+      {% else %}
+        <p class="govuk-body">No other users.</p>
+      {% endif %}
+    </div>
+  </div>
+
+{% endif %}

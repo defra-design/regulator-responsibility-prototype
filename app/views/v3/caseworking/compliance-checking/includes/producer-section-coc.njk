@@ -1,0 +1,78 @@
+{#
+  Certificates of compliance section. Copied from
+  org-single-view/includes/section-coc.njk into this isolated folder. The
+  external "View certificate" link is dropped — certificate detail is outside
+  this POC. Copy otherwise carried verbatim.
+#}
+
+<h2 class="govuk-heading-m">Certificates of compliance</h2>
+
+{% if certificateHistory | length > 0 %}
+
+  {% set cocStatusClasses = {
+    'Accepted': 'govuk-tag--green',
+    'Rejected': 'govuk-tag--red',
+    'Cancelled': 'govuk-tag--grey',
+    'Queried': 'govuk-tag--yellow',
+    'Submitted': 'govuk-tag--blue',
+    'Pending': 'govuk-tag--blue',
+    'Not submitted': 'govuk-tag--grey'
+  } %}
+
+  {% set cocRows = [] %}
+  {% for cert in certificateHistory %}
+    {% set submissionTagHtml %}
+      {{ govukTag({ text: cert.submissionStatus or 'Not submitted', classes: cocStatusClasses[cert.submissionStatus] or 'govuk-tag--grey' }) }}
+    {% endset %}
+    {% set reviewTagHtml %}
+      {{ govukTag({ text: cert.reviewStatus or 'Not submitted', classes: cocStatusClasses[cert.reviewStatus] or 'govuk-tag--grey' }) }}
+    {% endset %}
+    {% set cocRows = (cocRows.push([
+      { text: cert.complianceYear or '—' },
+      { text: cert.submissionDate or 'Not submitted' },
+      { html: submissionTagHtml },
+      { html: reviewTagHtml },
+      { text: cert.reviewedBy or cert.assignedTo or '—' }
+    ]), cocRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    caption: "Certificates on file",
+    captionClasses: "govuk-table__caption--s govuk-visually-hidden",
+    head: [
+      { text: "Compliance year" },
+      { text: "Submitted" },
+      { text: "Submission status" },
+      { text: "Review status" },
+      { text: "Reviewer" }
+    ],
+    rows: cocRows
+  }) }}
+
+  {% if certificate and certificate.materials %}
+    <h3 class="govuk-heading-s govuk-!-margin-top-6">Materials for {{ certificate.complianceYear }}</h3>
+    {% set materialRows = [] %}
+    {% for key, m in certificate.materials %}
+      {% set materialRows = (materialRows.push([
+        { text: m.material },
+        { text: m.obligationTonnes + ' tonnes', format: "numeric" },
+        { text: m.acquiredTonnes + ' tonnes', format: "numeric" }
+      ]), materialRows) %}
+    {% endfor %}
+    {{ govukTable({
+      caption: "Obligation by material",
+      captionClasses: "govuk-table__caption--s govuk-visually-hidden",
+      head: [
+        { text: "Material" },
+        { text: "Obligation", format: "numeric" },
+        { text: "Acquired", format: "numeric" }
+      ],
+      rows: materialRows
+    }) }}
+  {% endif %}
+
+{% else %}
+  {{ govukInsetText({
+    text: "No certificates of compliance on file for this organisation."
+  }) }}
+{% endif %}

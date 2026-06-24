@@ -1,32 +1,45 @@
 {#
-  Registration submission history.
-  Copied from org-single-view/includes/section-registrations.njk into this isolated
-  folder; the compare-table branch is dropped for the POC. Copy carried verbatim.
+  Registrations section. Two parts: the current submission (a summary list with
+  the three registration files to download and the compliance-checks action as a
+  row), then previous submissions (history table). Adapted from
+  org-single-view/includes/section-registrations.njk.
+  checkProgress / checkRag / subType describe this submission's compliance checks.
 #}
 
-<h2 class="govuk-heading-m">Registration submissions</h2>
+{% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
+
+<h2 class="govuk-heading-m">Registrations</h2>
 
 {% if currentRegistration %}
-  {% set crStatusHtml %}
-    {{ govukTag({ text: currentRegistration.status, classes: "govuk-tag--" + currentRegistration.statusColour }) }}
-  {% endset %}
-  {{ govukSummaryList({
-    card: {
-      title: { text: "Submission details" }
-    },
-    rows: [
-      { key: { text: "Status" }, value: { html: crStatusHtml } },
-      { key: { text: "Submitted" }, value: { text: currentRegistration.submitted } },
-      { key: { text: "Submitted on time" }, value: { text: currentRegistration.submittedOnTime } },
-      { key: { text: "Submitted by" }, value: { text: currentRegistration.submittedBy } },
-      { key: { text: "Account role" }, value: { text: currentRegistration.accountRole } },
-      { key: { text: "Telephone" }, value: { text: currentRegistration.telephone } },
-      { key: { text: "Email" }, value: { text: currentRegistration.email } },
-      { key: { text: "Declared by" }, value: { text: currentRegistration.declaredBy } }
-    ]
-  }) }}
+  <h3 class="govuk-heading-s">Current submission</h3>
 
-  <h3 class="govuk-heading-s govuk-!-margin-top-6">Previous submissions</h3>
+  {% set crStatusHtml %}{{ govukTag({ text: currentRegistration.status, classes: "govuk-tag--" + currentRegistration.statusColour }) }}{% endset %}
+  {% set ccValueHtml %}{{ checkProgress.done }} of {{ checkProgress.total }} done &nbsp;{{ govukTag({ text: checkRag.label, classes: ragClass[checkRag.tone] }) }}{% endset %}
+
+  {% set crRows = [
+    { key: { text: "Status" }, value: { html: crStatusHtml } },
+    { key: { text: "Submitted" }, value: { text: currentRegistration.submitted } },
+    { key: { text: "Submitted on time" }, value: { text: currentRegistration.submittedOnTime } },
+    { key: { text: "Submitted by" }, value: { text: currentRegistration.submittedBy } }
+  ] %}
+
+  {% for f in currentRegistration.files %}
+    {% set crRows = (crRows.push({
+      key: { text: f.label },
+      value: { text: f.filename },
+      actions: { items: [ { href: "#", text: "Download", visuallyHiddenText: f.label } ] }
+    }), crRows) %}
+  {% endfor %}
+
+  {% set crRows = (crRows.push({
+    key: { text: "Compliance checks" },
+    value: { html: ccValueHtml },
+    actions: { items: [ { href: base ~ "?type=" ~ subType, text: ("Continue compliance checks" if checkProgress.done > 0 else "Do compliance checks"), visuallyHiddenText: "for this submission" } ] }
+  }), crRows) %}
+
+  {{ govukSummaryList({ rows: crRows }) }}
+
+  <h3 class="govuk-heading-s govuk-!-margin-top-8">Previous submissions</h3>
 {% endif %}
 
 {% if registrationHistory | length > 0 %}
@@ -68,6 +81,6 @@
 
 {% else %}
   {{ govukInsetText({
-    text: "No registration submissions for this organisation."
+    text: "No previous registration submissions for this organisation."
   }) }}
 {% endif %}

@@ -316,13 +316,23 @@ function registerComplianceCheckingRoutes (router) {
       });
     }
 
-    // 3. Producer view — entry point into the checks (templated from the org single view)
+    // 3. Producer view — the org single view, copied into this folder, as the entry
+    //    point into the checks. Full section set so it looks like the real producer page.
     if (req.query.view === 'producer') {
-      var pSection = req.query.section === 'registrations' ? 'registrations' : 'packaging';
-      var pSubType = pSection === 'registrations' ? 'registration' : 'packaging';
-      var pSub = findSubmission(data, pSubType);
-      var pProgress = pSub ? computeProgress(pSub, doneMap) : { done: 0, total: 0 };
-      var pRag = pSub ? computeRag(pProgress, pSub.deadline, data.demoDate) : { tone: 'red', label: 'Not started' };
+      var allowed = ['overview', 'coc', 'packaging', 'registrations', 'people'];
+      var pSection = allowed.indexOf(req.query.section) !== -1 ? req.query.section : 'overview';
+
+      // Compliance-check progress only applies to a current submission (packaging/registration).
+      var pSubType = null;
+      var pProgress = null;
+      var pRag = null;
+      if (pSection === 'packaging' || pSection === 'registrations') {
+        pSubType = pSection === 'registrations' ? 'registration' : 'packaging';
+        var pSub = findSubmission(data, pSubType);
+        pProgress = pSub ? computeProgress(pSub, doneMap) : { done: 0, total: 0 };
+        pRag = pSub ? computeRag(pProgress, pSub.deadline, data.demoDate) : { tone: 'red', label: 'Not started' };
+      }
+
       return res.render(version + '/' + VIEW, {
         version: version,
         base: base,

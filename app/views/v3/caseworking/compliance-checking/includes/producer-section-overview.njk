@@ -1,0 +1,72 @@
+{#
+  Overview section. Copied from org-single-view/includes/section-overview.njk +
+  section-open.njk into this isolated folder. The open-submissions table names
+  the submission type and links straight into the compliance checks.
+#}
+
+<h2 class="govuk-heading-m">Overview</h2>
+
+<h3 class="govuk-heading-s">Organisation details</h3>
+{{ govukSummaryList({
+  rows: [
+    { key: { text: "Organisation name" }, value: { text: org.orgName } },
+    { key: { text: "Type" }, value: { text: org.typeLabel } },
+    { key: { text: "Organisation ID" }, value: { text: org.orgId } },
+    { key: { text: "Reference number" }, value: { text: org.refNumber or 'Not provided' } },
+    { key: { text: "Registered address" }, value: { text: org.registeredAddress or 'Not provided' } },
+    {
+      key: { text: "Companies House number" },
+      value: { html: '<a href="https://find-and-update.company-information.service.gov.uk/company/' ~ org.companyNumber ~ '" class="govuk-link govuk-link--no-visited-state">' ~ org.companyNumber ~ '</a>' if org.companyNumber else 'Not listed' }
+    }
+  ]
+}) }}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Open submissions</h2>
+
+{% if openSubmissions | length > 0 %}
+
+  {% set openStatusClasses = {
+    'Accepted': 'govuk-tag--green',
+    'Rejected': 'govuk-tag--red',
+    'Cancelled': 'govuk-tag--grey',
+    'Queried': 'govuk-tag--yellow',
+    'Pending': 'govuk-tag--blue'
+  } %}
+
+  {% set openRows = [] %}
+  {% for sub in openSubmissions %}
+    {% set statusHtml %}
+      {{ govukTag({ text: sub.status or 'Pending', classes: openStatusClasses[sub.status] or 'govuk-tag--blue' }) }}
+    {% endset %}
+    {% set actionHtml %}
+      <a href="{{ base }}?type={{ sub.type }}" class="govuk-link govuk-link--no-visited-state">Do compliance checks<span class="govuk-visually-hidden"> for the {{ sub.typeLabel | lower }} submission</span></a>
+    {% endset %}
+    {% set openRows = (openRows.push([
+      { text: sub.typeLabel or '—' },
+      { text: sub.refNumber or '—' },
+      { text: sub.date or '—' },
+      { text: sub.submittedBy or '—' },
+      { html: statusHtml },
+      { html: actionHtml }
+    ]), openRows) %}
+  {% endfor %}
+
+  {{ govukTable({
+    caption: "Open submissions awaiting action",
+    captionClasses: "govuk-table__caption--s govuk-visually-hidden",
+    head: [
+      { text: "Submission type" },
+      { text: "Reference" },
+      { text: "Received" },
+      { text: "Submitted by" },
+      { text: "Status" },
+      { text: "Action" }
+    ],
+    rows: openRows
+  }) }}
+
+{% else %}
+  {{ govukInsetText({
+    text: "No open submissions awaiting action for this organisation."
+  }) }}
+{% endif %}
