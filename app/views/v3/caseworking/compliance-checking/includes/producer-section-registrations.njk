@@ -9,33 +9,58 @@
 {% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
 
 {% if currentRegistration %}
-  <h3 class="govuk-heading-m">Submission to review</h3>
 
   {% set crStatusHtml %}{{ govukTag({ text: currentRegistration.status, classes: "govuk-tag--" + currentRegistration.statusColour }) }}{% endset %}
   {% set ccValueHtml %}{{ checkProgress.done }} of {{ checkProgress.total }} done{% endset %}
 
-  {% set crRows = [
-    { key: { text: "Status" }, value: { html: crStatusHtml } },
-    { key: { text: "Submitted" }, value: { text: currentRegistration.submitted } },
-    { key: { text: "Submitted on time" }, value: { text: currentRegistration.submittedOnTime } },
-    { key: { text: "Submitted by" }, value: { text: currentRegistration.submittedBy } }
-  ] %}
+  {# All three summary lists sit in one bordered panel under a single large
+     heading. The first list leads with the compliance-checks action so it stays
+     the most prominent thing, ahead of files and payment. #}
+  <div class="cc-submission-panel">
+    <h2 class="govuk-heading-l">Submission to review</h2>
 
-  {% for f in currentRegistration.files %}
-    {% set crRows = (crRows.push({
-      key: { text: f.label },
-      value: { text: f.filename },
-      actions: { items: [ { href: "#", text: "Download", visuallyHiddenText: f.label } ] }
-    }), crRows) %}
-  {% endfor %}
+    {# 1. Submission overview #}
+    {% set crRows = [
+      { key: { text: "Status" }, value: { html: crStatusHtml } },
+      { key: { text: "Submitted" }, value: { text: currentRegistration.submitted } },
+      { key: { text: "Submitted on time" }, value: { text: currentRegistration.submittedOnTime } },
+      { key: { text: "Submitted by" }, value: { text: currentRegistration.submittedBy } },
+      {
+        key: { text: "Compliance checks" },
+        value: { html: ccValueHtml },
+        actions: { items: [ { href: base ~ "?type=" ~ subType, text: ("Continue compliance checks" if checkProgress.done > 0 else "Do compliance checks"), visuallyHiddenText: "for this submission" } ] }
+      }
+    ] %}
+    {{ govukSummaryList({ rows: crRows }) }}
 
-  {% set crRows = (crRows.push({
-    key: { text: "Compliance checks" },
-    value: { html: ccValueHtml },
-    actions: { items: [ { href: base ~ "?type=" ~ subType, text: ("Continue compliance checks" if checkProgress.done > 0 else "Do compliance checks"), visuallyHiddenText: "for this submission" } ] }
-  }), crRows) %}
+    {# 2. Files #}
+    {% if currentRegistration.files | length > 0 %}
+      <h3 class="govuk-heading-s govuk-!-margin-top-8">Files</h3>
+      {% set fileRows = [] %}
+      {% for f in currentRegistration.files %}
+        {% set fileRows = (fileRows.push({
+          key: { text: f.label },
+          value: { text: f.filename },
+          actions: { items: [ { href: "#", text: "Download", visuallyHiddenText: f.label } ] }
+        }), fileRows) %}
+      {% endfor %}
+      {{ govukSummaryList({ rows: fileRows }) }}
+    {% endif %}
 
-  {{ govukSummaryList({ rows: crRows }) }}
+    {# 3. Payment details (replaces the old proof-of-payment file). #}
+    {% if currentRegistration.registrationFees %}
+      <h3 class="govuk-heading-s govuk-!-margin-top-8">Payment details</h3>
+      {% include version ~ "/caseworking/compliance-checking/includes/payment-details.njk" %}
+    {% endif %}
+
+    {# Decision actions (placeholder links — grant/query/refuse routes are out of
+       scope for this POC). #}
+    <div class="govuk-button-group govuk-!-margin-top-8">
+      {{ govukButton({ text: "Grant registration", href: "#" }) }}
+      {{ govukButton({ text: "Query registration", href: "#", classes: "govuk-button--secondary" }) }}
+      {{ govukButton({ text: "Refuse registration", href: "#", classes: "govuk-button--warning" }) }}
+    </div>
+  </div>
 
   <h3 class="govuk-heading-m govuk-!-margin-top-8">All submissions</h3>
 {% endif %}

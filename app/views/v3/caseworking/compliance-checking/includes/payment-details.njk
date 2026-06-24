@@ -1,0 +1,111 @@
+{#
+  Payment details — registration fees and offline payment, copied from the
+  manage-registration design (v1/v3 includes/manage-registration/payment-details.njk)
+  into this isolated POC and repointed at currentRegistration.registrationFees.
+  Rendered as a plain summary list (the "Payment details" heading is set by the
+  caller). Copy carried verbatim. Reads currentRegistration.registrationFees.
+#}
+{% set fees = currentRegistration.registrationFees %}
+
+    <dl class="govuk-summary-list">
+
+      {# Header row #}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Items</dt>
+        <dd class="govuk-summary-list__value"><strong>Description</strong></dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link summary-list__heading--reset" href="">Amount <span class="govuk-visually-hidden"> (Payment details)</span></a>
+        </dd>
+      </div>
+
+      {# Application fee row #}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Application fee</dt>
+        <dd class="govuk-summary-list__value">
+          {% if fees.applicationFee.breakdown and fees.applicationFee.breakdown.length > 0 %}
+            {% for item in fees.applicationFee.breakdown %}
+              {{ item.label }}{% if not loop.last %}<br>{% endif %}
+            {% endfor %}
+          {% else %}
+            {{ fees.applicationFee.description }}
+          {% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link summary-list__text--reset" href="">
+            {% if fees.applicationFee.breakdown and fees.applicationFee.breakdown.length > 0 %}
+              {% for item in fees.applicationFee.breakdown %}
+                £{{ item.formattedAmount or item.amount }}{% if not loop.last %}<br>{% endif %}
+              {% endfor %}
+            {% else %}
+              £{{ fees.applicationFee.formattedTotal or fees.applicationFee.total }}
+            {% endif %}
+            <span class="govuk-visually-hidden"> (Payment details)</span>
+          </a>
+        </dd>
+      </div>
+
+      {# Late fees row (only show if there are late fees) #}
+      {% if fees.lateFees.count > 0 %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key"></dt>
+          <dd class="govuk-summary-list__value">
+            {{ fees.lateFees.count }} late producer {{ 'fee' if fees.lateFees.count == 1 else 'fees' }}
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link summary-list__text--reset" href="">
+              £{{ fees.lateFees.formattedTotal or fees.lateFees.total }}
+              <span class="govuk-visually-hidden"> (Payment details)</span>
+            </a>
+          </dd>
+        </div>
+      {% endif %}
+
+      {# Sub-total row #}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Sub-total</dt>
+        <dd class="govuk-summary-list__value"></dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link summary-list__text--reset" href="">
+            <strong>£{{ fees.formattedSubTotal or fees.subTotal }}</strong>
+            <span class="govuk-visually-hidden"> (Payment details)</span>
+          </a>
+        </dd>
+      </div>
+
+      {# Total outstanding row #}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Total outstanding</dt>
+        <dd class="govuk-summary-list__value"></dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link summary-list__text--reset" href="">
+            <strong>£{{ fees.formattedTotalOutstanding or fees.totalOutstanding }}</strong>
+            <span class="govuk-visually-hidden"> (Payment details)</span>
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="govuk-!-margin-top-7">
+      {{ govukInput({
+        id: "offline-payment",
+        name: "offline-payment",
+        classes: "govuk-input--width-20",
+        label: {
+          text: "Offline payment details",
+          isPageHeading: true,
+          classes: "govuk-label--s"
+        },
+        hint: {
+          text: "Include details of any offline payments. For example, £600.00 or £193.54. Adjustments can also be added, including negative amounts."
+        },
+        prefix: {
+          text: "£"
+        },
+        value: "",
+        spellcheck: false
+      }) }}
+      {{ govukButton({
+        text: "Submit offline payment",
+        classes: "govuk-button--secondary"
+      }) }}
+    </div>

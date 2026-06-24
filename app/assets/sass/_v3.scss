@@ -1553,4 +1553,18 @@ body:has(.v3-sticky-actions) {
     padding-top: govuk-spacing(2);
     padding-bottom: govuk-spacing(4);
   }
+
+  // Compliance checking POC — the registration "Submission to review" panel.
+  // Wraps the three summary lists (overview, files, payment) in one bordered
+  // container under a single heading.
+  .cc-submission-panel {
+    border: 1px solid $govuk-border-colour;
+    padding: govuk-spacing(4);
+
+    // The last summary list/heading inside the panel keeps the bottom padding
+    // tidy by dropping its own trailing margin.
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
 }
