@@ -946,6 +946,29 @@ function getPreassignedCaseworkerById (id) {
   return getPreassignedCaseworkers().find(function (m) { return m.id === id }) || null
 }
 
+// Build the producer's outstanding submissions — the work a caseworker must
+// action across every process. The certificate-of-compliance item is REAL (a
+// submitted certificate awaiting review, so it stays consistent with the detail
+// page). The other three processes have no data for these CoC producers (the
+// datasets are disjoint), so they are pre-seeded DETERMINISTICALLY per orgId —
+// same approach as buildPreviousCertificates / buildActivityFor — giving the
+// caseload a realistic cross-process spread without any shared data file. A
+// producer can carry 0..2 outstanding submissions; producers with none fall
+// into the "no action needed" list.
+function buildOutstandingSubmissionsForOrg (cert) {
+  var out = []
+  // Certificate of compliance — real: submitted and awaiting the regulator.
+  if (cert.displayStatus === 'Pending') {
+    out.push({ type: 'Certificate of compliance', period: String(cert.complianceYear || '2026') })
+  }
+  // One pre-seeded cross-process submission for roughly half the producers.
+  var pick = Math.abs(_orgHash(cert.orgId + '-xproc')) % 6
+  if (pick === 0) out.push({ type: 'Registration', period: '2026' })
+  else if (pick === 1) out.push({ type: 'Packaging data', period: 'H2 2025' })
+  else if (pick === 2) out.push({ type: 'Approved person', period: '2026' })
+  return out
+}
+
 // Seed a realistic starting state for the year-wide model. The coordinator has
 // already placed most of the caseload, so the signed-in caseworker (dn-cw-01,
 // Bethan) opens their queue to a mixed pile — some certificates awaiting review
@@ -972,10 +995,11 @@ function seedPreassignedAllocationsIfEmpty (req) {
       allocations[list.shift().orgId] = memberId
     }
   }
-  // Bethan — a worked, mixed caseload across both queue groups.
-  take(pending, 8, 'dn-cw-01')
-  take(accepted, 2, 'dn-cw-01')
-  take(notSubmitted, 2, 'dn-cw-01')
+  // Bethan — a worked, mixed caseload so both the needs-attention and
+  // no-action lists are populated (and the cross-process synth adds variety).
+  take(pending, 5, 'dn-cw-01')
+  take(accepted, 4, 'dn-cw-01')
+  take(notSubmitted, 3, 'dn-cw-01')
   // Two Wales colleagues — some pending work each.
   take(pending, 10, 'wa-cw-02')
   take(pending, 10, 'wa-cw-03')
@@ -2383,39 +2407,56 @@ function registerM3AllocationRoutes (router) {
     var allocations = req.session.data[SESSION_KEYS.PA_ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getPreassignedCaseworkers())
 
-    // The signed-in member's own queue, sorted Pending (oldest) → Not
-    // submitted → Accepted → Cancelled — the order they should work it in.
-    var queue = buildMineTab(allCerts, currentUser.id)
+    // The signed-in caseworker's own producers, across all statuses.
+    var mine = buildMineTab(allCerts, currentUser.id)
 
-    // Cancelling a certificate ends that submission, but the producer still owes
-    // a compliant one — so a fresh "Not submitted" submission is spawned for
-    // each cancelled case. The cancelled submission itself drops off the queue:
-    // it's history now and is shown on the certificate details page. Only the
-    // spawned, still-outstanding work stays on the top-level list. Re-sort so the
-    // spawned rows sit with the other not-submitted work.
+    // A cancelled certificate becomes history and the producer owes a fresh one —
+    // swap it for a spawned "Not submitted" record so the producer still shows as
+    // owing a certificate. The regulator waits on the producer, so it is no action.
     var spawned = []
-    queue.forEach(function (row) {
+    mine.forEach(function (row) {
       if (row.displayStatus === 'Cancelled') spawned.push(spawnNotSubmittedFor(row))
     })
-    queue = queue.filter(function (row) { return row.displayStatus !== 'Cancelled' })
-    if (spawned.length > 0) {
-      queue = queue.concat(spawned).sort(function (a, b) {
-        return a.displayStatusSortKey.localeCompare(b.displayStatusSortKey)
-      })
-    }
+    mine = mine.filter(function (row) { return row.displayStatus !== 'Cancelled' })
+    if (spawned.length > 0) mine = mine.concat(spawned)
 
-    // Split the queue into what the caseworker must action now versus what they
-    // are only monitoring. In January, certificates of compliance is the only
-    // live process, so "needs action now" is a certificate awaiting review
-    // (Pending). Accepted and not-yet-submitted producers are nothing to do
-    // right now — the work is done, or the regulator is waiting on the producer.
-    var needsAction = queue.filter(function (row) { return row.displayStatus === 'Pending' })
-    var nothingDue = queue.filter(function (row) { return row.displayStatus !== 'Pending' })
+    // Split the caseload by whether the producer has a submission to action.
+    // "Needs attention" is one row per outstanding submission, across all four
+    // processes (so a producer with two outstanding submissions appears twice).
+    // Producers with nothing outstanding fall into "No action needed".
+    var needsAttention = []
+    var noAction = []
+    mine.forEach(function (cert) {
+      var outstanding = buildOutstandingSubmissionsForOrg(cert)
+      if (outstanding.length > 0) {
+        outstanding.forEach(function (sub) {
+          needsAttention.push({ orgId: cert.orgId, orgName: cert.orgName, type: sub.type, period: sub.period })
+        })
+      } else {
+        noAction.push({
+          orgId: cert.orgId,
+          orgName: cert.orgName,
+          displayStatus: cert.displayStatus,
+          displayStatusClass: cert.displayStatusClass,
+          isNewObligation: cert.isNewObligation
+        })
+      }
+    })
+
+    // Keep a producer's rows together (A→Z), then group by submission type.
+    needsAttention.sort(function (a, b) {
+      return a.orgName.localeCompare(b.orgName) || a.type.localeCompare(b.type)
+    })
+    noAction.sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+
+    var needsAttentionProducers = {}
+    needsAttention.forEach(function (r) { needsAttentionProducers[r.orgId] = true })
 
     res.render(PA_VIEW + '/certificates', {
-      needsAction: needsAction,
-      nothingDue: nothingDue,
-      queueCount: queue.length,
+      needsAttention: needsAttention,
+      needsAttentionProducerCount: Object.keys(needsAttentionProducers).length,
+      noAction: noAction,
+      producerCount: mine.length,
       currentUser: currentUser,
       version: version
     })

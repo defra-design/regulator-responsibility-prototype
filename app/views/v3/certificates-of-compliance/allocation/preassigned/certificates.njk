@@ -20,88 +20,76 @@
 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
-        {% if queueCount and queueCount > 0 %}
-          <p class="govuk-body">You manage these producers for the year, across every process — registration, approved persons, packaging data and certificates of compliance. The queue shows what needs action now. In January, that is certificates of compliance.</p>
+        {% if producerCount and producerCount > 0 %}
+          <p class="govuk-body">You manage these producers for the year, across registration, approved persons, packaging data and certificates of compliance.</p>
         {% else %}
           <p class="govuk-body">You have no producers assigned yet.</p>
         {% endif %}
       </div>
     </div>
 
-    {# ═══ Needs action now ═══════════════════════════ #}
-    <h2 class="govuk-heading-l govuk-!-margin-top-6 govuk-!-margin-bottom-2">Needs action now</h2>
+    {# ═══ Needs attention ═══════════════════════════ #}
+    <h2 class="govuk-heading-l govuk-!-margin-top-6 govuk-!-margin-bottom-2">Needs attention</h2>
 
-    {% if needsAction and needsAction.length > 0 %}
+    {% if needsAttention and needsAttention.length > 0 %}
       <p class="govuk-body-l govuk-!-margin-bottom-4">
-        <strong>{{ needsAction.length }}</strong> producer{{ "s" if needsAction.length != 1 else "" }} need{{ "s" if needsAction.length == 1 else "" }} action
+        <strong>{{ needsAttentionProducerCount }}</strong> producer{{ "s" if needsAttentionProducerCount != 1 else "" }} with a submission to action
       </p>
 
       <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
-        <caption class="govuk-table__caption govuk-visually-hidden">Producers that need action now</caption>
+        <caption class="govuk-table__caption govuk-visually-hidden">Producers with a submission that needs attention</caption>
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
-            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
+            <th class="govuk-table__header govuk-!-width-one-third" scope="col" aria-sort="ascending">Organisation name</th>
             <th class="govuk-table__header" scope="col">Organisation ID</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Process</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
-            <th class="govuk-table__header" scope="col" aria-sort="ascending" data-type="date">Date submitted</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Submission type</th>
           </tr>
         </thead>
         <tbody class="govuk-table__body">
-          {% for cert in needsAction %}
+          {% for item in needsAttention %}
             <tr class="govuk-table__row">
-              <td class="govuk-table__cell" data-sort-value="{{ cert.orgName | lower }}">
-                <a href="/{{ version }}/certificates-of-compliance/allocation/preassigned/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+              <td class="govuk-table__cell" data-sort-value="{{ item.orgName | lower }}">
+                <a href="/{{ version }}/certificates-of-compliance/allocation/preassigned/certificate-details?orgId={{ item.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ item.orgName }}</a>
               </td>
-              <td class="govuk-table__cell">{{ cert.orgId }}</td>
-              <td class="govuk-table__cell">Certificate of compliance</td>
-              <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
-                {% if cert.obligationStatus == 'met' %}
-                  {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                {% else %}
-                  {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                {% endif %}
-              </td>
-              <td class="govuk-table__cell" data-sort-value="{{ cert.submissionDate | isoDate }}">{{ cert.submissionDate | displayDate or '—' }}</td>
+              <td class="govuk-table__cell">{{ item.orgId }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ item.type }}">{{ item.type }}</td>
             </tr>
           {% endfor %}
         </tbody>
       </table>
     {% else %}
-      <p class="govuk-body">Nothing needs action right now.</p>
+      <p class="govuk-body">No producers need attention right now.</p>
     {% endif %}
 
-    {# ═══ Nothing due ════════════════════════════════ #}
-    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2">Nothing due</h2>
+    {# ═══ No action needed ════════════════════════════ #}
+    <h2 class="govuk-heading-l govuk-!-margin-top-8 govuk-!-margin-bottom-2">No action needed</h2>
 
-    {% if nothingDue and nothingDue.length > 0 %}
+    {% if noAction and noAction.length > 0 %}
       <p class="govuk-body-l govuk-!-margin-bottom-4">
-        <strong>{{ nothingDue.length }}</strong> producer{{ "s" if nothingDue.length != 1 else "" }}
+        <strong>{{ noAction.length }}</strong> producer{{ "s" if noAction.length != 1 else "" }}
       </p>
 
       <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
-        <caption class="govuk-table__caption govuk-visually-hidden">Producers with nothing due</caption>
+        <caption class="govuk-table__caption govuk-visually-hidden">Producers with no action needed</caption>
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
-            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="ascending">Organisation name</th>
+            <th class="govuk-table__header govuk-!-width-one-third" scope="col" aria-sort="ascending">Organisation name</th>
             <th class="govuk-table__header" scope="col">Organisation ID</th>
-            <th class="govuk-table__header" scope="col" aria-sort="none">Process</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
           </tr>
         </thead>
         <tbody class="govuk-table__body">
-          {% for cert in nothingDue %}
+          {% for item in noAction %}
             <tr class="govuk-table__row">
-              <td class="govuk-table__cell" data-sort-value="{{ cert.orgName | lower }}">
-                <a href="/{{ version }}/certificates-of-compliance/allocation/preassigned/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
-                {% if cert.isNewObligation %}
+              <td class="govuk-table__cell" data-sort-value="{{ item.orgName | lower }}">
+                <a href="/{{ version }}/certificates-of-compliance/allocation/preassigned/certificate-details?orgId={{ item.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ item.orgName }}</a>
+                {% if item.isNewObligation %}
                   <span class="govuk-hint govuk-!-font-size-14 govuk-!-margin-bottom-0">New certificate needed after cancellation</span>
                 {% endif %}
               </td>
-              <td class="govuk-table__cell">{{ cert.orgId }}</td>
-              <td class="govuk-table__cell">Certificate of compliance</td>
-              <td class="govuk-table__cell" data-sort-value="{{ cert.displayStatus }}">
-                {{ govukTag({ text: cert.displayStatus, classes: cert.displayStatusClass + ' govuk-!-font-size-16' }) }}
+              <td class="govuk-table__cell">{{ item.orgId }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ item.displayStatus }}">
+                {{ govukTag({ text: item.displayStatus, classes: item.displayStatusClass + ' govuk-!-font-size-16' }) }}
               </td>
             </tr>
           {% endfor %}
