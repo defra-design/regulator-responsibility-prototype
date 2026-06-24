@@ -1,0 +1,83 @@
+{#
+  Compliance-checking POC — "Previous submissions" comparison table (visual only).
+
+  Adopts the look and interaction of the organisation single view's comparison
+  table (selectable rows, select-all header, Compare buttons, hint). NOT wired to
+  the data-comparison journey yet: the buttons are inert placeholders
+  (type="button") so the POC stays isolated — they'll be connected once that
+  feature is finished. The shared application.js still enhances the table:
+  select-all toggles the rows and the Compare button greys out until two rows
+  are ticked.
+
+  Expects (set before the include):
+    compareType            'packaging' | 'registration'  — unique checkbox ids
+    compareRows            POC history rows (submissionPeriod, refNumber, dateSubmitted, status)
+    compareReconcileText   label for the cross-process reconcile button
+    compareCaption         visually-hidden table caption
+#}
+
+{% set ccStatusClasses = {
+  'Accepted': 'govuk-tag--green',
+  'Rejected': 'govuk-tag--red',
+  'Cancelled': 'govuk-tag--grey',
+  'Queried': 'govuk-tag--yellow',
+  'Pending': 'govuk-tag--blue'
+} %}
+
+<form data-compare-form novalidate>
+  <div class="govuk-button-group govuk-!-margin-bottom-2">
+    {{ govukButton({
+      text: "Compare submissions",
+      type: "button",
+      attributes: { "data-compare-submit": "true" }
+    }) }}
+    {{ govukButton({
+      text: compareReconcileText,
+      type: "button",
+      classes: "govuk-button--secondary"
+    }) }}
+  </div>
+
+  <p class="govuk-hint govuk-!-margin-bottom-3">
+    Select two or more submissions to compare them. Select one resubmission to see what changed.
+  </p>
+
+  <table class="govuk-table v3-compact-table">
+    <caption class="govuk-table__caption govuk-visually-hidden">{{ compareCaption }}</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th class="govuk-table__header" scope="col" style="width: 40px;">
+          <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
+            <input type="checkbox" class="govuk-checkboxes__input v3-table-select-all" id="select-all-{{ compareType }}">
+            <label class="govuk-label govuk-checkboxes__label" for="select-all-{{ compareType }}">
+              <span class="govuk-visually-hidden">Select all submissions</span>
+            </label>
+          </div>
+        </th>
+        <th class="govuk-table__header" scope="col">Submission</th>
+        <th class="govuk-table__header" scope="col">Reference</th>
+        <th class="govuk-table__header" scope="col">Submitted</th>
+        <th class="govuk-table__header" scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      {% for s in compareRows %}
+        {% set rowRef = s.refNumber or loop.index %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">
+            <div class="govuk-checkboxes__item govuk-checkboxes--small">
+              <input class="govuk-checkboxes__input" type="checkbox" name="refs" id="select-{{ compareType }}-{{ rowRef }}" value="{{ rowRef }}">
+              <label class="govuk-label govuk-checkboxes__label" for="select-{{ compareType }}-{{ rowRef }}">
+                <span class="govuk-visually-hidden">Select {{ s.submissionPeriod or s.year or rowRef }}</span>
+              </label>
+            </div>
+          </td>
+          <td class="govuk-table__cell">{{ s.submissionPeriod or s.year or '—' }}</td>
+          <td class="govuk-table__cell">{{ s.refNumber or '—' }}</td>
+          <td class="govuk-table__cell">{{ s.dateSubmitted or '—' }}</td>
+          <td class="govuk-table__cell">{{ govukTag({ text: s.status, classes: ccStatusClasses[s.status] or 'govuk-tag--grey' }) }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</form>
