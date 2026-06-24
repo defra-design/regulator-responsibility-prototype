@@ -936,9 +936,9 @@ function getPreassignedScopedCerts (overrides) {
 function getPreassignedCaseworkers () {
   return [
     { name: 'Bethan Williams', id: 'dn-cw-01', region: 'Wales' },
-    { name: 'Rhys Davies', id: 'wa-cw-02', region: 'Wales' },
-    { name: 'Carys Evans', id: 'wa-cw-03', region: 'Wales' },
-    { name: 'Dylan Hughes', id: 'wa-cw-04', region: 'Wales' }
+    { name: 'James Bennett', id: 'wa-cw-02', region: 'Wales' },
+    { name: 'Priya Shah', id: 'wa-cw-03', region: 'Wales' },
+    { name: 'Daniel Okafor', id: 'wa-cw-04', region: 'Wales' }
   ]
 }
 
@@ -1116,7 +1116,7 @@ var PERSONAS = {
   'preassigned-coordinator': {
     currentUser: {
       id: 'dn-co-01',
-      name: 'Owen Davies',
+      name: 'Mark Reynolds',
       role: 'preassigned-coordinator',
       team: 'devolved-nations',
       teamLabel: 'Devolved nations regulator',
