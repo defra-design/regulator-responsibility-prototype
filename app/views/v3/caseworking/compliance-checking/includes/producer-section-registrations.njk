@@ -8,13 +8,11 @@
 
 {% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
 
-<h2 class="govuk-heading-m">Registrations</h2>
-
 {% if currentRegistration %}
-  <h3 class="govuk-heading-s">Current submission</h3>
+  <h3 class="govuk-heading-m">Submission to review</h3>
 
   {% set crStatusHtml %}{{ govukTag({ text: currentRegistration.status, classes: "govuk-tag--" + currentRegistration.statusColour }) }}{% endset %}
-  {% set ccValueHtml %}{{ checkProgress.done }} of {{ checkProgress.total }} done &nbsp;{{ govukTag({ text: checkRag.label, classes: ragClass[checkRag.tone] }) }}{% endset %}
+  {% set ccValueHtml %}{{ checkProgress.done }} of {{ checkProgress.total }} done{% endset %}
 
   {% set crRows = [
     { key: { text: "Status" }, value: { html: crStatusHtml } },
@@ -39,15 +37,32 @@
 
   {{ govukSummaryList({ rows: crRows }) }}
 
-  <h3 class="govuk-heading-s govuk-!-margin-top-8">Previous submissions</h3>
+  <h3 class="govuk-heading-m govuk-!-margin-top-8">All submissions</h3>
 {% endif %}
 
-{% if registrationHistory | length > 0 %}
+{# The current submission sits at the top of the table so it can be compared
+   against earlier periods. Its link goes to the compliance checks; history rows
+   fall back to '#' (no per-submission detail page in this POC). #}
+{% set compareRows = [] %}
+{% if currentRegistration %}
+  {% set compareRows = (compareRows.push({
+    submissionPeriod: currentRegistration.period or currentRegistration.year,
+    refNumber: currentRegistration.refNumber,
+    dateSubmitted: currentRegistration.submitted,
+    status: currentRegistration.status,
+    linkHref: base ~ "?type=" ~ subType
+  }), compareRows) %}
+{% endif %}
+{% for s in registrationHistory %}
+  {% set compareRows = (compareRows.push(s), compareRows) %}
+{% endfor %}
+
+{% if compareRows | length > 0 %}
 
   {% set compareType = "registration" %}
-  {% set compareRows = registrationHistory %}
+  {% set compareShowReference = true %}
   {% set compareReconcileText = "Compare with packaging data" %}
-  {% set compareCaption = "Registration submission history" %}
+  {% set compareCaption = "Registration submissions" %}
   {% include version ~ "/caseworking/compliance-checking/includes/compare-submissions-table.njk" %}
 
 {% else %}

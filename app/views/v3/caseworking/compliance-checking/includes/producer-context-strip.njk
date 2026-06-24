@@ -1,0 +1,41 @@
+{#
+  Producer context strip — the full-bleed identity band shown at the top of the
+  producer record AND the compliance-checks checklist, so the caseworker can see
+  who they're checking at a glance.
+
+  Expects (set before the include):
+    org                 the producer record
+    contextBackText     back-link label (varies by page)
+    contextBackHref     back-link target
+#}
+<div class="cc-producer-header">
+  <div class="govuk-width-container">
+    {{ govukBackLink({ text: contextBackText, href: contextBackHref }) }}
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ org.orgName }}</h1>
+
+    {# Labelled organisation details (accessible definition lists), split into
+       two coherent columns: organisation identity on the left, contact and
+       address on the right. Values are plain text — the GOV.UK link blue
+       fails contrast on this band. #}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-one-half">
+        <dl class="cw-facts cw-facts--single govuk-!-margin-bottom-0">
+          <div class="cw-facts__group"><dt>Type</dt><dd>{{ org.typeLabel }}</dd></div>
+          <div class="cw-facts__group"><dt>Organisation type</dt><dd>{{ org.organisationType }}</dd></div>
+          <div class="cw-facts__group"><dt>Nation</dt><dd>{{ org.nation }}</dd></div>
+          <div class="cw-facts__group"><dt>Organisation ID</dt><dd>{{ org.orgId }}</dd></div>
+          <div class="cw-facts__group"><dt>Reference number</dt><dd>{{ org.refNumber }}</dd></div>
+          <div class="cw-facts__group"><dt>Companies House number</dt><dd>{{ org.companyNumber }}</dd></div>
+        </dl>
+      </div>
+      <div class="govuk-grid-column-one-half">
+        <dl class="cw-facts cw-facts--single govuk-!-margin-bottom-0">
+          <div class="cw-facts__group"><dt>Approved person</dt><dd>{{ org.approvedPerson.name }}</dd></div>
+          <div class="cw-facts__group"><dt>Telephone</dt><dd>{{ org.telephone }}</dd></div>
+          <div class="cw-facts__group"><dt>Email</dt><dd>{{ org.email }}</dd></div>
+          <div class="cw-facts__group"><dt>Registered address</dt><dd>{{ org.registeredAddress }}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>

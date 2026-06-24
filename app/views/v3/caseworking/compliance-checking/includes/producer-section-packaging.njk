@@ -8,13 +8,11 @@
 
 {% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
 
-<h2 class="govuk-heading-m">Packaging data</h2>
-
 {% if currentPackaging %}
-  <h3 class="govuk-heading-s">Current submission</h3>
+  <h3 class="govuk-heading-m">Submission to review</h3>
 
   {% set cpStatusHtml %}{{ govukTag({ text: currentPackaging.status, classes: "govuk-tag--" + currentPackaging.statusColour }) }}{% endset %}
-  {% set ccValueHtml %}{{ checkProgress.done }} of {{ checkProgress.total }} done &nbsp;{{ govukTag({ text: checkRag.label, classes: ragClass[checkRag.tone] }) }}{% endset %}
+  {% set ccValueHtml %}{{ checkProgress.done }} of {{ checkProgress.total }} done{% endset %}
 
   {{ govukSummaryList({
     rows: [
@@ -35,15 +33,32 @@
     ]
   }) }}
 
-  <h3 class="govuk-heading-s govuk-!-margin-top-8">Previous submissions</h3>
+  <h3 class="govuk-heading-m govuk-!-margin-top-8">All submissions</h3>
 {% endif %}
 
-{% if packagingDataHistory | length > 0 %}
+{# The current submission sits at the top of the table so it can be compared
+   against earlier periods. Its link goes to the compliance checks; history rows
+   fall back to '#' (no per-submission detail page in this POC). #}
+{% set compareRows = [] %}
+{% if currentPackaging %}
+  {% set compareRows = (compareRows.push({
+    submissionPeriod: currentPackaging.period,
+    refNumber: currentPackaging.refNumber,
+    dateSubmitted: currentPackaging.submitted,
+    status: currentPackaging.status,
+    linkHref: base ~ "?type=" ~ subType
+  }), compareRows) %}
+{% endif %}
+{% for s in packagingDataHistory %}
+  {% set compareRows = (compareRows.push(s), compareRows) %}
+{% endfor %}
+
+{% if compareRows | length > 0 %}
 
   {% set compareType = "packaging" %}
-  {% set compareRows = packagingDataHistory %}
+  {% set compareShowReference = false %}
   {% set compareReconcileText = "Compare with registration data" %}
-  {% set compareCaption = "Packaging data submission history" %}
+  {% set compareCaption = "Packaging data submissions" %}
   {% include version ~ "/caseworking/compliance-checking/includes/compare-submissions-table.njk" %}
 
 {% else %}

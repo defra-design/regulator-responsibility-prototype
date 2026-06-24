@@ -11,9 +11,12 @@
 
   Expects (set before the include):
     compareType            'packaging' | 'registration'  — unique checkbox ids
-    compareRows            POC history rows (submissionPeriod, refNumber, dateSubmitted, status)
+    compareRows            submission rows (submissionPeriod, refNumber, dateSubmitted,
+                           status, optional linkHref — falls back to '#')
     compareReconcileText   label for the cross-process reconcile button
     compareCaption         visually-hidden table caption
+    compareShowReference   show the Reference column (registration has one,
+                           packaging does not)
 #}
 
 {% set ccStatusClasses = {
@@ -55,7 +58,7 @@
           </div>
         </th>
         <th class="govuk-table__header" scope="col">Submission</th>
-        <th class="govuk-table__header" scope="col">Reference</th>
+        {% if compareShowReference %}<th class="govuk-table__header" scope="col">Reference</th>{% endif %}
         <th class="govuk-table__header" scope="col">Submitted</th>
         <th class="govuk-table__header" scope="col">Status</th>
       </tr>
@@ -72,8 +75,8 @@
               </label>
             </div>
           </td>
-          <td class="govuk-table__cell">{{ s.submissionPeriod or s.year or '—' }}</td>
-          <td class="govuk-table__cell">{{ s.refNumber or '—' }}</td>
+          <td class="govuk-table__cell"><a class="govuk-link" href="{{ s.linkHref or '#' }}">{{ s.submissionPeriod or s.year or '—' }}</a></td>
+          {% if compareShowReference %}<td class="govuk-table__cell">{{ s.refNumber or '—' }}</td>{% endif %}
           <td class="govuk-table__cell">{{ s.dateSubmitted or '—' }}</td>
           <td class="govuk-table__cell">{{ govukTag({ text: s.status, classes: ccStatusClasses[s.status] or 'govuk-tag--grey' }) }}</td>
         </tr>

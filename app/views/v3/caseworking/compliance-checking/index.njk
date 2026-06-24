@@ -27,39 +27,33 @@
 
 {% block main %}
   <div class="internal-defra">
-  {% if mode == 'producer' %}
+  {% if mode == 'producer' or mode == 'submission' %}
 
-    {# Full-bleed identity strip (light blue) with the back link inside it, then the
+    {# Full-bleed identity strip (light green) with the back link inside it, then the
        page content. No phase banner. The strip is full-width; its inner
-       width-container keeps the content aligned with the rest of the page. #}
-    <main class="govuk-main-wrapper govuk-!-padding-top-0" id="main-content">
-      <div class="cc-producer-header">
-        <div class="govuk-width-container">
-          {{ govukBackLink({ text: "Back to caseworking", href: "/?tab=caseworking" }) }}
-          <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ org.orgName }}</h1>
+       width-container keeps the content aligned with the rest of the page. The
+       producer record and the compliance-checks checklist both lead with it so the
+       caseworker can see who they're checking at a glance. #}
+    {% if mode == 'submission' %}
+      {% set contextBackText = "Back to overview" %}
+      {% set contextBackHref = base ~ "?view=producer&section=overview" %}
+    {% else %}
+      {% set contextBackText = "Back to caseworking" %}
+      {% set contextBackHref = "/?tab=caseworking" %}
+    {% endif %}
 
-          {# Labelled organisation details (accessible definition list). Values are
-             plain text — the GOV.UK link blue fails contrast on this band. #}
-          <dl class="cw-facts govuk-!-margin-bottom-0">
-            <div class="cw-facts__group"><dt>Type</dt><dd>{{ org.typeLabel }}</dd></div>
-            <div class="cw-facts__group"><dt>Organisation type</dt><dd>{{ org.organisationType }}</dd></div>
-            <div class="cw-facts__group"><dt>Nation</dt><dd>{{ org.nation }}</dd></div>
-            <div class="cw-facts__group"><dt>Organisation ID</dt><dd>{{ org.orgId }}</dd></div>
-            <div class="cw-facts__group"><dt>Reference number</dt><dd>{{ org.refNumber }}</dd></div>
-            <div class="cw-facts__group"><dt>Companies House number</dt><dd>{{ org.companyNumber }}</dd></div>
-            <div class="cw-facts__group"><dt>Approved person</dt><dd>{{ org.approvedPerson.name }}</dd></div>
-            <div class="cw-facts__group"><dt>Telephone</dt><dd>{{ org.telephone }}</dd></div>
-            <div class="cw-facts__group"><dt>Email</dt><dd>{{ org.email }}</dd></div>
-            <div class="cw-facts__group cw-facts__group--wide"><dt>Registered address</dt><dd>{{ org.registeredAddress }}</dd></div>
-          </dl>
-        </div>
-      </div>
+    <main class="govuk-main-wrapper govuk-!-padding-top-0" id="main-content">
+      {% include version ~ "/caseworking/compliance-checking/includes/producer-context-strip.njk" %}
 
       <div class="govuk-width-container govuk-!-padding-top-6">
         {% if flash %}
           {% include version ~ "/caseworking/compliance-checking/includes/flash-banner.njk" %}
         {% endif %}
-        {% include version ~ "/caseworking/compliance-checking/includes/producer-view.njk" %}
+        {% if mode == 'submission' %}
+          {% include version ~ "/caseworking/compliance-checking/includes/submission-checklist.njk" %}
+        {% else %}
+          {% include version ~ "/caseworking/compliance-checking/includes/producer-view.njk" %}
+        {% endif %}
       </div>
     </main>
 
@@ -68,8 +62,6 @@
     <div class="govuk-width-container">
       {% if mode == 'check' %}
         {{ govukBackLink({ text: "Back to checklist", href: base ~ "?type=" ~ submission.type }) }}
-      {% elif mode == 'submission' %}
-        {{ govukBackLink({ text: "Back to overview", href: base ~ "?view=producer&section=overview" }) }}
       {% else %}
         {{ govukBackLink({ text: "Back to caseworking", href: "/?tab=caseworking" }) }}
       {% endif %}
@@ -81,8 +73,6 @@
 
         {% if mode == 'team-lead' %}
           {% include version ~ "/caseworking/compliance-checking/includes/team-lead.njk" %}
-        {% elif mode == 'submission' %}
-          {% include version ~ "/caseworking/compliance-checking/includes/submission-checklist.njk" %}
         {% elif mode == 'check' %}
           {% include version ~ "/caseworking/compliance-checking/includes/check-detail.njk" %}
         {% endif %}

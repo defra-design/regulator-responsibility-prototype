@@ -27,8 +27,9 @@
     {% set reviewTagHtml %}
       {{ govukTag({ text: cert.reviewStatus or 'Not submitted', classes: cocStatusClasses[cert.reviewStatus] or 'govuk-tag--grey' }) }}
     {% endset %}
+    {% set yearHtml %}<a class="govuk-link" href="#">{{ cert.complianceYear or '—' }}</a>{% endset %}
     {% set cocRows = (cocRows.push([
-      { text: cert.complianceYear or '—' },
+      { html: yearHtml },
       { text: cert.submissionDate or 'Not submitted' },
       { html: submissionTagHtml },
       { html: reviewTagHtml },

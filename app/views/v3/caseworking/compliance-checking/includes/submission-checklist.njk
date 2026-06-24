@@ -7,18 +7,14 @@
 
 {% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
 
-{% include version ~ "/caseworking/org-single-view/includes/org-header.njk" %}
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-
-    <h2 class="govuk-heading-l govuk-!-margin-bottom-1">{{ submission.typeLabel }}</h2>
-    <p class="govuk-caption-m govuk-!-margin-bottom-4">{{ submission.period }}</p>
+    <h2 class="govuk-heading-l govuk-!-margin-bottom-7 ">{{ submission.typeLabel }} - Compliance checks</h2>
 
     {# ── Progress + RAG ─────────────────────────────────────────────── #}
-    <p class="govuk-body govuk-!-margin-bottom-6">
+    <p class="govuk-body govuk-!-margin-bottom-4">
       <span class="govuk-!-font-weight-bold govuk-!-font-size-24">{{ submission.progress.done }} of {{ submission.progress.total }} checks done</span>
-      &nbsp;{{ govukTag({ text: submission.rag.label, classes: ragClass[submission.rag.tone] }) }}
+      &nbsp;
     </p>
 
     {# ── Submission details ─────────────────────────────────────────── #}
@@ -32,12 +28,8 @@
       ]
     }) }}
 
-    {# ── Checks, grouped by stage ───────────────────────────────────── #}
-    <h3 class="govuk-heading-m govuk-!-margin-top-8">Compliance checks</h3>
-    <p class="govuk-hint">Select each check to see what to verify, then mark it done.</p>
-
     {% for stage in submission.stages %}
-      <h4 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-2">
+      <h4 class="govuk-heading-s govuk-!-margin-top-8 govuk-!-margin-bottom-2">
         {{ stage.title }}
         <span class="govuk-!-font-weight-regular govuk-body-s">({{ stage.doneCount }} of {{ stage.total }} done)</span>
       </h4>

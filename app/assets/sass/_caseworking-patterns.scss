@@ -121,36 +121,53 @@ $cw-context-strip: #e7f4eb;
   }
 }
 
-// Grouped reference facts — readable label/value tiles that wrap.
+// Grouped reference facts — readable label/value tiles in two columns.
 .cw-facts {
   // The dt/dd below are raw elements that set only font-size, so without this
   // they fall back to the browser default serif (GOV.UK Frontend applies its
   // font per component, not on body). Set GDS Transport once so it cascades.
   font-family: $govuk-font-family;
-  display: flex;
-  flex-wrap: wrap;
-  gap: govuk-spacing(4) govuk-spacing(9);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: govuk-spacing(2) govuk-spacing(9);
   margin: 0 0 govuk-spacing(2);
 
+  // Single column on narrow viewports so values don't get squeezed.
+  @include govuk-media-query($until: tablet) {
+    grid-template-columns: 1fr;
+  }
+
+  // One fact per row — used when the facts are already split into
+  // grouped columns by a surrounding grid (e.g. the producer context strip).
+  &--single {
+    grid-template-columns: 1fr;
+  }
+
   &__group {
+    // Label and value sit side by side on one line.
+    display: flex;
+    gap: govuk-spacing(2);
     margin: 0;
 
     dt {
       margin: 0;
-      font-size: 14px;
+      flex: 0 0 auto;
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
       color: $govuk-secondary-text-colour;
+
+      &::after {
+        content: ":";
+      }
     }
 
     dd {
-      margin: 2px 0 0;
+      margin: 0;
       font-size: 16px;
     }
 
     &--wide {
-      flex-basis: 100%;
+      grid-column: 1 / -1;
     }
   }
 }
