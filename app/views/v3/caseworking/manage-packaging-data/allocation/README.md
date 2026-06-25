@@ -4,19 +4,19 @@
 
 **Entry points:**
 - `/v3/caseworking/manage-packaging-data/allocation/team-lead/submissions` — team-lead list with the "split by submission status" panel (status × allocation table with per-row Bulk assign links).
-- `/v3/caseworking/manage-packaging-data/allocation/caseworker/submissions` — caseworker list ("Assigned to me" first tab, self-assign from the Pending tab).
+- `/v3/caseworking/manage-packaging-data/allocation/caseworker/submissions` — caseworker "Your tasks" list (own caseload split into Submissions to action / Completed submissions; allocation is managed by the team lead).
 - `/v3/caseworking/manage-packaging-data/allocation/team-lead/scenario` and `/v3/caseworking/manage-packaging-data/allocation/caseworker/scenario` — "About this scenario" interstitials.
 
 **Route file:** `app/routes/v3/manage-packaging-data-allocation.js`
 
 ## What this folder explores
 
-Applies the CoC allocation working model (iteration 2) to the **packaging data** process. Mirrors the registration allocation feature (see `app/views/v3/manage-registration/allocation/README.md`) with the submission type changed to packaging data submissions. How allocation works between a team lead (oversight, distributes work) and a caseworker (self-service, picks up cases, reviews them) when the work items are packaging data submissions.
+Applies the CoC allocation working model (iteration 2) to the **packaging data** process. Mirrors the registration allocation feature (see `app/views/v3/manage-registration/allocation/README.md`) with the submission type changed to packaging data submissions. How allocation works between a team lead (oversight, distributes work) and a caseworker (reviews the cases assigned to them) when the work items are packaging data submissions.
 
 | Persona | Sub-folder | Model |
 |---------|------------|-------|
 | **Team lead** | `team-lead/` | Oversees the queue. Bulk distribute work to caseworkers and bulk-unassign cases back into the pot. Top of list shows submission progress + allocation split by status. |
-| **Caseworker** | `caseworker/` | Picks up cases. Multi-select unallocated cases to assign to yourself. Cannot unassign their own cases — only a team lead can take work off a caseworker. Accept/reject submissions. |
+| **Caseworker** | `caseworker/` | Reviews the cases assigned to them, split into Submissions to action and Completed submissions. No self-allocation — the team lead manages allocation. Accept/reject submissions. |
 
 ## Registration allocation → packaging data allocation mapping
 
