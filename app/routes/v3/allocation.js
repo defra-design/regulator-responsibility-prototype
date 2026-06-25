@@ -2865,16 +2865,23 @@ function registerM3AllocationRoutes (router) {
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
 
+    // Which producer-type team are we bulk assigning within? Each producer type
+    // has its own caseworkers and its own pool. Remember it for the POST (which
+    // has no query string) and the review step.
+    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    req.session.data['m3-bulk-assign-producer-type'] = producerType
+    var typeCerts = allCerts.filter(function (c) { return c.type === producerType })
+
     // Which submission-status pool are we bulk assigning? Remember it for the
     // POST (which has no query string) and for the review step.
     var status = normaliseBulkAssignStatus(req.query.status)
     req.session.data['m3-bulk-assign-status'] = status
     var statusCaption = status === 'not-submitted' ? 'Submissions not yet submitted' : 'Pending submissions'
 
-    var unallocated = unallocatedForStatus(allCerts, status)
+    var unallocated = unallocatedForStatus(typeCerts, status)
 
-    var members = getTeamMembers()
-    var workload = getWorkloadBreakdown(allCerts, allocations, members)
+    var members = getTeamMembers(producerType)
+    var workload = getWorkloadBreakdown(typeCerts, allocations, members)
 
     var teamMembers = members.map(function (m, i) {
       return {
@@ -2884,11 +2891,17 @@ function registerM3AllocationRoutes (router) {
       }
     })
 
+    // One-shot error flag set by the POST when nothing was assigned.
+    var distributeError = req.session.data['m3-distribute-error'] || false
+    delete req.session.data['m3-distribute-error']
+
     res.render(version + '/certificates-of-compliance/allocation/distribute-settings', {
       teamMembers: teamMembers,
       unallocatedCount: unallocated.length,
       unallocatedCerts: unallocated,
       statusCaption: statusCaption,
+      distributeError: distributeError,
+      producerType: producerType,
       version: version
     })
   })
@@ -2897,7 +2910,8 @@ function registerM3AllocationRoutes (router) {
   // POST /m3/distribute-settings
   // ------------------------------------------
   router.post('/certificates-of-compliance/allocation/distribute-settings', function (req, res) {
-    var members = getTeamMembers()
+    var producerType = req.session.data['m3-bulk-assign-producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var members = getTeamMembers(producerType)
     var customCounts = {}
     for (var i = 0; i < members.length; i++) {
       customCounts[members[i].id] = parseInt(req.body['count-' + members[i].id], 10) || 0
@@ -2908,8 +2922,25 @@ function registerM3AllocationRoutes (router) {
     allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
 
     var status = normaliseBulkAssignStatus(req.session.data['m3-bulk-assign-status'])
-    var unallocatedOrgIds = unallocatedForStatus(allCerts, status)
+    var settingsUrl = '/' + version + '/certificates-of-compliance/allocation/distribute-settings?status=' + status + '&producer-type=' + producerType
+
+    var unallocatedOrgIds = unallocatedForStatus(allCerts.filter(function (c) { return c.type === producerType }), status)
       .map(function (c) { return c.orgId })
+    var available = unallocatedOrgIds.length
+
+    // Validate the entered counts before going to the review page:
+    //  - nothing assigned (all 0): there's nothing to review
+    //  - more than what's available: can't assign submissions that don't exist
+    var totalToAssign = 0
+    for (var id in customCounts) { totalToAssign += customCounts[id] }
+    if (totalToAssign < 1) {
+      req.session.data['m3-distribute-error'] = 'empty'
+      return res.redirect(settingsUrl)
+    }
+    if (totalToAssign > available) {
+      req.session.data['m3-distribute-error'] = 'too-many'
+      return res.redirect(settingsUrl)
+    }
 
     var proposed = distributeByCustomCounts(unallocatedOrgIds, members, customCounts)
     req.session.data[SESSION_KEYS.PROPOSED] = proposed
@@ -2924,7 +2955,8 @@ function registerM3AllocationRoutes (router) {
   router.get('/certificates-of-compliance/allocation/distribute-review', function (req, res) {
     var proposed = req.session.data[SESSION_KEYS.PROPOSED] || {}
     var customCounts = req.session.data['m3-custom-counts'] || {}
-    var members = getTeamMembers()
+    var producerType = req.session.data['m3-bulk-assign-producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var members = getTeamMembers(producerType)
 
     var reviewData = members.map(function (m) {
       return {
@@ -2941,6 +2973,7 @@ function registerM3AllocationRoutes (router) {
     res.render(version + '/certificates-of-compliance/allocation/distribute-review', {
       reviewData: reviewData,
       totalToAssign: totalToAssign,
+      producerType: producerType,
       version: version
     })
   })
@@ -2954,13 +2987,15 @@ function registerM3AllocationRoutes (router) {
     Object.assign(existing, proposed)
     req.session.data[SESSION_KEYS.ALLOCATIONS] = existing
 
+    var producerType = req.session.data['m3-bulk-assign-producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var count = Object.keys(proposed).length
     delete req.session.data[SESSION_KEYS.PROPOSED]
     delete req.session.data['m3-custom-counts']
     delete req.session.data['m3-bulk-assign-status']
+    delete req.session.data['m3-bulk-assign-producer-type']
 
     req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'distribute', count: count }
-    res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificates')
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificates?producer-type=' + producerType + '&tab=pending')
   })
 
 }

@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/allocation/admin-user/certificates"
+    href: "/" + version + "/certificates-of-compliance/allocation/admin-user/certificates?producer-type=" + producerType + "&tab=pending"
   }) }}
 {% endblock %}
 
@@ -18,6 +18,20 @@
       <form action="/{{ version }}/certificates-of-compliance/allocation/distribute-settings" method="post">
 
         {% if teamMembers and teamMembers.length > 0 and unallocatedCount > 0 %}
+
+          {% if distributeError %}
+            {% if distributeError == 'too-many' %}
+              {% set distributeErrorText = "You can only assign " + unallocatedCount + " submission" + ("" if unallocatedCount == 1 else "s") + " total" %}
+            {% else %}
+              {% set distributeErrorText = "Assign at least one submission to a caseworker" %}
+            {% endif %}
+            {{ govukErrorSummary({
+              titleText: "There is a problem",
+              errorList: [
+                { text: distributeErrorText, href: "#count-" + teamMembers[0].id }
+              ]
+            }) }}
+          {% endif %}
 
           <h1 class="govuk-heading-l">Assign pending submissions to your team</h1>
 

@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/allocation/distribute-settings"
+    href: "/" + version + "/certificates-of-compliance/allocation/distribute-settings?producer-type=" + producerType
   }) }}
 {% endblock %}
 
@@ -24,7 +24,7 @@
             { text: item.name },
             { text: item.casesToAssign, format: "numeric" },
             {
-              html: '<a class="govuk-link" href="/' + version + '/certificates-of-compliance/allocation/distribute-settings">Change<span class="govuk-visually-hidden"> cases to be assigned to ' + item.name + '</span></a>',
+              html: '<a class="govuk-link" href="/' + version + '/certificates-of-compliance/allocation/distribute-settings?producer-type=' + producerType + '">Change<span class="govuk-visually-hidden"> cases to be assigned to ' + item.name + '</span></a>',
               classes: "govuk-!-text-align-right"
             }
           ]), reviewRows) %}
@@ -33,7 +33,6 @@
 
       {% if reviewRows.length > 0 %}
         {{ govukTable({
-          caption: "Proposed bulk assignment",
           captionClasses: "govuk-table__caption--m",
           head: [
             { text: "Team member" },
@@ -43,20 +42,10 @@
           rows: reviewRows
         }) }}
 
-        {{ govukWarningText({
-          text: "This will assign " + totalToAssign + " cases to team members.",
-          iconFallbackText: "Warning"
-        }) }}
-
         <form action="/{{ version }}/certificates-of-compliance/allocation/distribute-review" method="post">
-          {{ govukButton({ text: "Confirm bulk assignment" }) }}
+          {{ govukButton({ text: "Confirm" }) }}
         </form>
-      {% else %}
-        <h2 class="govuk-heading-m">Nothing to assign yet</h2>
-        <p class="govuk-body">You haven't set a case count for any basic user. Go back and choose how many cases each person should review.</p>
-        <p class="govuk-body">
-          <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/allocation/distribute-settings">Back to set case counts</a>
-        </p>
+
       {% endif %}
 
     </div>
