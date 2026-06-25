@@ -32,12 +32,12 @@
     <div class="govuk-grid-column-one-half">
       <p class="govuk-body-s govuk-!-margin-bottom-1">To assign</p>
       <p class="govuk-heading-xl govuk-!-margin-bottom-1">{{ allocationStats.toAllocate | numComma }}</p>
-      <p class="govuk-body-s govuk-!-margin-bottom-0">Not yet assigned to a basic user</p>
+      <p class="govuk-body-s govuk-!-margin-bottom-0">Not yet assigned to a caseworker</p>
     </div>
     <div class="govuk-grid-column-one-half">
       <p class="govuk-body-s govuk-!-margin-bottom-1">In progress</p>
       <p class="govuk-heading-xl govuk-!-margin-bottom-1">{{ allocationStats.inProgress | numComma }}</p>
-      <p class="govuk-body-s govuk-!-margin-bottom-0">Assigned to a basic user</p>
+      <p class="govuk-body-s govuk-!-margin-bottom-0">Assigned to a caseworker</p>
     </div>
   </div>
 
@@ -55,13 +55,13 @@
      Surfaced inline (no longer behind a details). Sorted heaviest-first by
      the route. The Total row reconciles with the In progress figure above. ── #}
 <div class="v3-allocation-panel govuk-!-margin-bottom-6">
-  <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Assigned to basic users</h2>
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Assigned to caseworkers</h2>
 
   <table class="govuk-table govuk-!-margin-bottom-0">
-    <caption class="govuk-table__caption govuk-visually-hidden">Active caseload by basic user</caption>
+    <caption class="govuk-table__caption govuk-visually-hidden">Active caseload by caseworker</caption>
     <thead class="govuk-table__head">
       <tr class="govuk-table__row">
-        <th scope="col" class="govuk-table__header">Basic user</th>
+        <th scope="col" class="govuk-table__header">Caseworker</th>
         <th scope="col" class="govuk-table__header govuk-table__header--numeric">Active caseload</th>
         <th scope="col" class="govuk-table__header">Action</th>
       </tr>

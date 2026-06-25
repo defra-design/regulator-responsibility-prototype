@@ -25,7 +25,7 @@
       {% if successBanner.type == 'distribute' %}
         {{ govukNotificationBanner({
           type: "success",
-          text: successBanner.count + " submissions bulk assigned to basic users."
+          text: successBanner.count + " submissions bulk assigned to caseworkers."
         }) }}
       {% elif successBanner.type == 'assign' %}
         {{ govukNotificationBanner({
@@ -50,7 +50,7 @@
     {% if assignError %}
       {% if assignError.problem == 'empty' %}
         {% if assignError.action == 'assign-caseworker' %}
-          {% set assignErrorText = "Select a submission to assign to a basic user" %}
+          {% set assignErrorText = "Select a submission to assign to a caseworker" %}
         {% elif assignError.action == 'unassign' %}
           {% set assignErrorText = "Select a submission to unassign" %}
         {% else %}
@@ -102,7 +102,7 @@
     <form method="post" action="{{ journeyBase }}/assign-to-basic-user" novalidate>
       <input type="hidden" name="producer-type" value="{{ producerType }}">
       {% set multiSelect = true %}
-      {% set actionButtonText = "Assign to basic user" %}
+      {% set actionButtonText = "Assign to caseworker" %}
       {% set actionButtonSecondary = false %}
       {% set secondaryButtonText = "Unassign cases" %}
       {% set secondaryButtonFormAction = journeyBase + "/unassign" %}
