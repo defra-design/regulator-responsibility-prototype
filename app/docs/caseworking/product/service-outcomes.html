@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
 
-  <title>Service outcomes</title>
-  <meta name="description" content="A high-level view of what success looks like for the regulator's compliance-assurance work — outcomes for regulators and for the organisation, each with a headline indicator. A starting point for discussion.">
+  <title>Capability outcomes</title>
+  <meta name="description" content="A high-level view of the end-states we want the regulator capability to deliver — three for regulators, three for the organisations they regulate, and a proposed set on the experience of dealing with the regulator. A starting point for discussion to help prioritise work.">
   <meta name="artifact-type" content="report">
-  <meta name="artifact-date" content="2026-06-22">
+  <meta name="artifact-date" content="2026-06-25">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -21,20 +21,32 @@
     .doc-prose { max-width: 42em; }
 
     /* Prominent statement block for the key "what good looks like" line */
-    .key-statement { border-left: 8px solid #00703c; background: #f3f9f5; padding: 18px 24px; margin: 12px 0 8px; border-radius: 0 6px 6px 0; max-width: 42em; }
+    .key-statement { border-left: 8px solid #00703c; background: #f3f9f5; padding: 18px 24px; margin: 12px 0 8px; border-radius: 0 6px 6px 0; max-width: 44em; }
     .key-statement p { margin: 0; font-family: "GDS Transport", arial, sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1.3; color: #0b0c0c; }
 
     /* One-line value chain — no filled boxes, just accented steps with arrows */
-    .chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin: 10px 0 4px; max-width: 60em; }
+    .chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin: 10px 0 4px; max-width: 62em; }
     .chain__step { flex: 1 1 180px; border-bottom: 4px solid #1d70b8; padding: 6px 2px 8px; }
     .chain__step .chain__label { display: block; font-size: 13px; font-weight: 700; color: #505a5f; }
     .chain__step .chain__text { font-weight: 700; }
     .chain__arrow { align-self: center; color: #b1b4b6; font-size: 22px; }
     @media (max-width: 40em) { .chain__arrow { display: none; } }
 
-    table.outcomes { font-size: 16px; }
-    table.outcomes th, table.outcomes td { vertical-align: top; }
-    .evidence-line a { color: #1d70b8; }
+    /* Outcome blocks — accented left bar, no tinted callout box */
+    .outcome { border-left: 4px solid #1d70b8; padding: 2px 0 2px 20px; margin: 0 0 32px; max-width: 44em; }
+    .outcome--proposed { border-left-style: dashed; border-left-color: #b1b4b6; }
+    .outcome__kicker { display: block; font-size: 14px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #505a5f; margin-bottom: 4px; }
+    .outcome__title { margin-bottom: 8px; }
+    .outcome__meta { margin: 12px 0 10px; }
+    .outcome__meta-row { display: flex; gap: 14px; margin-bottom: 6px; }
+    .outcome__meta dt { flex: 0 0 8em; font-weight: 700; font-size: 16px; color: #0b0c0c; }
+    .outcome__meta dd { margin: 0; font-size: 16px; }
+    @media (max-width: 30em) { .outcome__meta-row { display: block; } .outcome__meta dt { margin-bottom: 2px; } }
+    .outcome__evidence { font-size: 16px; color: #505a5f; margin: 8px 0 0; }
+
+    /* Where we would start — measure plus a muted "when" */
+    .start-list { max-width: 44em; }
+    .start-list .start__when { display: block; font-size: 16px; color: #505a5f; }
 
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
@@ -80,7 +92,7 @@
         <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
           Documentation
         </strong>
-        <span class="govuk-phase-banner__text">Caseworking · service outcomes</span>
+        <span class="govuk-phase-banner__text">Caseworking · capability outcomes</span>
       </p>
     </div>
 
@@ -91,11 +103,11 @@
         <div class="govuk-grid-column-full">
 
           <span class="govuk-caption-l">Regulator capability</span>
-          <h1 class="govuk-heading-xl">Service outcomes</h1>
+          <h1 class="govuk-heading-xl">Capability outcomes</h1>
 
           <div class="doc-prose">
-            <p class="govuk-body-l">A short, high-level view of what success looks like for the regulator's work — managing cases and finding non-compliance, so that producers stay on track.</p>
-            <p class="govuk-body">It is a starting point for discussion, not a final scorecard.</p>
+            <p class="govuk-body-l">A high-level view of the end-states we want the regulator capability to deliver — three for regulators, three for the organisations they regulate, and (proposed) three for the experience of dealing with the regulator.</p>
+            <p class="govuk-body">Six end-states, written as durable needs met rather than features — three for regulators and three for the organisations they regulate — plus a proposed set on the experience of dealing with the regulator. Each carries one strong measure and a watch-out where it could be gamed. Use it to help prioritise work. It is a starting point for discussion, not a scorecard.</p>
           </div>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
@@ -104,24 +116,7 @@
           <section id="what-good-looks-like">
             <h2 class="govuk-heading-l">What good looks like</h2>
             <div class="key-statement">
-              <p>Regulator staff can manage cases and find non-compliance in one place, working from the same live data — so that producers register, report accurate and complete data on time, and meet their recycling obligations.</p>
-            </div>
-          </section>
-
-          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-          <!-- WHY NOW -->
-          <section id="why-now">
-            <h2 class="govuk-heading-l">Why now</h2>
-            <div class="doc-prose">
-              <p class="govuk-body">Regulators currently run their core compliance work on spreadsheets that a handful of staff maintain for the whole scheme. That makes the work slow, hard to oversee, and dependent on a few people.</p>
-              <p class="govuk-body">The same problems came up consistently in our discovery research with regulators:</p>
-              <ul class="govuk-list govuk-list--bullet">
-                <li>There is no single view of a producer, so a caseworker rebuilds the picture across many systems each time. <span class="govuk-!-font-size-16">(<a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">Single view of a producer</a>)</span></li>
-                <li>Data is only visible for about six months and resubmissions overwrite silently, so it is hard to compare over time or evidence a decision. <span class="govuk-!-font-size-16">(<a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">Comparing data over time</a>)</span></li>
-                <li>The service cannot share or rank work, so teams cannot easily see what needs attention or who is doing what. <span class="govuk-!-font-size-16">(<a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">Knowing what needs attention</a>)</span></li>
-                <li>Copies of data sit in different places, so different teams can give different answers. <span class="govuk-!-font-size-16">(<a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">Supporting regulators</a>)</span></li>
-              </ul>
+              <p>Regulators spend their time on the organisations that are not complying — because the system does the routine checks and clears the compliant ones, so non-compliance is found and acted on for the least effort.</p>
             </div>
           </section>
 
@@ -131,126 +126,146 @@
           <section id="the-chain">
             <h2 class="govuk-heading-l">How the outcomes join up</h2>
             <div class="doc-prose">
-              <p class="govuk-body">Better tools for regulators lead to better compliance, which supports the pEPR policy goals. We control and measure the first two steps; the rest depends on producers, so we track those as context.</p>
+              <p class="govuk-body">What we build works through regulators and the organisations they regulate to support the policy aims. We control and measure the first two steps; the rest depends on producers, so we treat it as context.</p>
             </div>
             <div class="chain">
-              <div class="chain__step"><span class="chain__label">We build</span><span class="chain__text">Better tools to manage cases and find non-compliance</span></div>
+              <div class="chain__step"><span class="chain__label">We build</span><span class="chain__text">A system that does the routine, repeatable checks by default and brings the work into one place</span></div>
               <div class="chain__arrow" aria-hidden="true">&rarr;</div>
-              <div class="chain__step"><span class="chain__label">For regulators</span><span class="chain__text">Staff work in one place and act on the producers that matter</span></div>
+              <div class="chain__step"><span class="chain__label">For regulators</span><span class="chain__text">It costs less to regulate each organisation, staff trust the system, and effort concentrates on non-compliance</span></div>
               <div class="chain__arrow" aria-hidden="true">&rarr;</div>
-              <div class="chain__step"><span class="chain__label">For compliance</span><span class="chain__text">Producers report accurate data and meet their obligations</span></div>
+              <div class="chain__step"><span class="chain__label">For organisations</span><span class="chain__text">Complying is cheaper and easier, fair to those who comply, and provable rather than just declared</span></div>
               <div class="chain__arrow" aria-hidden="true">&rarr;</div>
-              <div class="chain__step"><span class="chain__label">Policy impact</span><span class="chain__text">Fair fees and progress to the 2030 recycling targets</span></div>
+              <div class="chain__step"><span class="chain__label">Policy impact</span><span class="chain__text">Higher recycling and a working polluter-pays system — lagging aims delivered with producers. Context, not our own target</span></div>
             </div>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-          <!-- USER OUTCOMES -->
-          <section id="user-outcomes">
+          <!-- REGULATOR OUTCOMES -->
+          <section id="regulator-outcomes">
             <h2 class="govuk-heading-l">Outcomes for regulators</h2>
             <div class="doc-prose">
-              <p class="govuk-body">What changes for the staff who use the service — the outcomes it most directly controls.</p>
+              <p class="govuk-body">Three separate outcomes, each with its own measure, so they can be prioritised against each other. The first two — lower cost and staff confidence — are what unlock the third: more time on non-compliance, which is what the capability exists for.</p>
             </div>
-            <table class="govuk-table outcomes">
-              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Outcomes for regulators</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header" style="width:40%;">Outcome</th>
-                  <th scope="col" class="govuk-table__header" style="width:38%;">How we will know it is working</th>
-                  <th scope="col" class="govuk-table__header">Evidence</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">A caseworker works from one in-service view of a producer, not many disconnected systems</td>
-                  <td class="govuk-table__cell">A routine assessment is done from a single in-service view — not six or more tools and a spreadsheet</td>
-                  <td class="govuk-table__cell evidence-line"><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">Single view</a>, <a class="govuk-link" href="/docs/caseworking/research/regulator-checklist-direct-registrants">Tools used today</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">A caseworker decides with confidence, because the system surfaces the check and the evidence — the person still decides</td>
-                  <td class="govuk-table__cell">Caseworkers report higher confidence in decisions, and those decisions hold up on review</td>
-                  <td class="govuk-table__cell evidence-line"><a class="govuk-link" href="/docs/caseworking/research/compliance-checks-on-submissions">Compliance checks</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">The system ranks cases by risk, so caseworkers spend time on the producers that matter</td>
-                  <td class="govuk-table__cell">More caseworker time goes on high-risk producers, and less on cleaning and reconciling data</td>
-                  <td class="govuk-table__cell evidence-line"><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">What needs attention</a>, <a class="govuk-link" href="/docs/caseworking/product/value-proposition">Value proposition</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">An enrolment caseworker confirms identity, approved person and group structure in-service</td>
-                  <td class="govuk-table__cell">Enrolment is confirmed in one place, including for holding companies and their subsidiaries</td>
-                  <td class="govuk-table__cell evidence-line"><a class="govuk-link" href="/docs/caseworking/research/regulator-checklist-direct-registrants">Regulator checklist</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">A team lead sees live workload without a spreadsheet; a single-owner caseworker sees their own producers end to end</td>
-                  <td class="govuk-table__cell">Oversight is answerable in-service for both ways of working, and no case sits unpicked</td>
-                  <td class="govuk-table__cell evidence-line"><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-team-size-ways-of-working">Two ways of working</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">Case allocation</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">An analyst compares a producer's data over time in-service, with a defensible audit trail</td>
-                  <td class="govuk-table__cell">Comparisons are done in-service against full history, and every query and decision is captured</td>
-                  <td class="govuk-table__cell evidence-line"><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">Comparing data</a>, <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">Evidence base</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Everyone on a team works from the same live data</td>
-                  <td class="govuk-table__cell">The team gives the same answer to the same question</td>
-                  <td class="govuk-table__cell evidence-line"><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">Supporting regulators</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey-IT gaps</a></td>
-                </tr>
-              </tbody>
-            </table>
+
+            <div class="outcome">
+              <span class="outcome__kicker">Cost to regulate</span>
+              <h3 class="govuk-heading-m outcome__title">It costs less to regulate each organisation</h3>
+              <p class="govuk-body">The same team covers more of the regulated population without growing. The routine, repeatable checks done by hand today are done by the system instead.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we&rsquo;ll know</dt><dd>Caseworker effort, or unit cost, to assess one organisation falls — while the share of the population covered rises.</dd></div>
+                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Track rework and overturned decisions, so cheaper does not mean weaker.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-checking-submissions-off-the-service">Checking off the service</a>, <a class="govuk-link" href="/docs/caseworking/research/compliance-checks-on-submissions">Compliance checks on submissions</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-cost-per-transaction">Measuring cost per transaction</a></p>
+            </div>
+
+            <div class="outcome">
+              <span class="outcome__kicker">User satisfaction</span>
+              <h3 class="govuk-heading-m outcome__title">Regulator staff trust the system and it is a good place to do the work</h3>
+              <p class="govuk-body">Staff work from the same trusted data and can stand behind a decision, with less reliance on a few key people holding the work together by hand.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we&rsquo;ll know</dt><dd>A regular staff survey shows rising confidence in the data and in evidencing a decision, alongside fewer checks only one person can do.</dd></div>
+                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Confidence can rise while quality falls — read it with the overturn rate, and never tie the score to an individual.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">Knowing what needs attention</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">Supporting regulators</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction">Measuring user satisfaction</a></p>
+            </div>
+
+            <div class="outcome">
+              <span class="outcome__kicker">More time on non-compliance &middot; the ultimate goal</span>
+              <h3 class="govuk-heading-m outcome__title">Regulators spend their time on the organisations that aren&rsquo;t complying</h3>
+              <p class="govuk-body">This is what the capability exists for. Today caseworkers check every organisation by hand, including compliant ones; the system clears those, so effort concentrates on non-compliance.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we&rsquo;ll know</dt><dd>The share of compliant organisations cleared without manual casework rises, so human effort concentrates on the rest. Time on non-compliance is hard to measure directly — the verdict is only known after the work — so the auto-clear rate is the usable proxy.</dd></div>
+                <div class="outcome__meta-row"><dt>Watch out</dt><dd>More flags is not the goal — track how many lead to a real correction, and never set a quota for non-compliance found.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">Comparing data over time</a>, <a class="govuk-link" href="/docs/caseworking/product/value-proposition">Value proposition</a></p>
+            </div>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-          <!-- BUSINESS OUTCOMES -->
-          <section id="business-outcomes">
-            <h2 class="govuk-heading-l">Outcomes for the organisation</h2>
+          <!-- ORGANISATION OUTCOMES -->
+          <section id="organisation-outcomes">
+            <h2 class="govuk-heading-l">Outcomes for the organisations we regulate</h2>
             <div class="doc-prose">
-              <p class="govuk-body">What this work delivers for the regulator and for the scheme. These take longer, are delivered with producers, and ladder up to the pEPR policy goals.</p>
+              <p class="govuk-body">Three end-states for the organisations regulators oversee. Cost and ease of complying sit here; how organisations are dealt with — support and responsiveness — sits in the proposed section below.</p>
             </div>
-            <table class="govuk-table outcomes">
-              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Outcomes for the organisation</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header" style="width:40%;">Outcome</th>
-                  <th scope="col" class="govuk-table__header" style="width:38%;">How we will know it is working</th>
-                  <th scope="col" class="govuk-table__header">Evidence</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Producers report accurate, complete and on-time data the regulator can trust</td>
-                  <td class="govuk-table__cell">More data passes quality checks first time, and fewer resubmissions are needed</td>
-                  <td class="govuk-table__cell evidence-line"><a class="govuk-link" href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework">Data Quality Framework</a>, <a class="govuk-link" href="https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-plan-2025/compliance-monitoring-and-enforcement-activity-2025">EA monitoring 2025</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Producers meet their recycling obligations and certify compliance (direct producers under Reg 41, schemes under Reg 56)</td>
-                  <td class="govuk-table__cell">Per-material obligations are met and certified, with PRN and PERN purchase tracked through the year</td>
-                  <td class="govuk-table__cell evidence-line"><a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">CoC overview</a>, <a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41">Reg 41</a>, <a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56">Reg 56</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Free riders and drop-offs are found and brought into compliance</td>
-                  <td class="govuk-table__cell">More are identified and brought in, widening polluter-pays cost recovery — without over-burdening compliant producers</td>
-                  <td class="govuk-table__cell evidence-line"><a class="govuk-link" href="https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-plan-2025/packaging-producer-responsibility-monitoring-plan-2025">EA monitoring plan</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey-IT gaps</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Non-compliance is detected with evidence, and producers correct it without formal enforcement</td>
-                  <td class="govuk-table__cell">Errors are caught and corrected, and producers re-comply after a query rather than escalation</td>
-                  <td class="govuk-table__cell evidence-line"><a class="govuk-link" href="https://www.gov.uk/government/publications/hmrc-annual-report-and-accounts-2023-to-2024-technical-notes/hmrc-compliance-yield-technical-note">HMRC compliance yield</a>, <a class="govuk-link" href="https://www.regulation.org.uk/library/2006_macrory_report.pdf">Macrory</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Decisions are consistent across caseworkers and nations, and defensible in enforcement</td>
-                  <td class="govuk-table__cell">Fewer decisions are overturned, and decisions are consistent across caseworkers and the four nations</td>
-                  <td class="govuk-table__cell evidence-line"><a class="govuk-link" href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/538837/executive-summary-decision-making-and-mandatory-reconsideration-ssac-op18.pdf">DWP overturn data</a>, <a class="govuk-link" href="https://assets.publishing.service.gov.uk/media/5f4e14e2e90e071c745ff2df/14-705-regulators-code.pdf">Regulators' Code</a></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Critical work moves on-system; capacity is freed and key-person risk falls</td>
-                  <td class="govuk-table__cell">Critical processes run on-system with no fallback spreadsheet a single person maintains</td>
-                  <td class="govuk-table__cell evidence-line"><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">Supporting regulators</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits">GDS service benefits</a></td>
-                </tr>
-              </tbody>
-            </table>
+
+            <div class="outcome">
+              <span class="outcome__kicker">Easier to comply</span>
+              <h3 class="govuk-heading-m outcome__title">It is cheaper and easier to comply</h3>
+              <p class="govuk-body">The burden on organisations is as low as it can be while still proving compliance. When the regulator&rsquo;s own work is smoother, organisations face less chasing and fewer resubmissions.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we&rsquo;ll know</dt><dd>Fewer steps and less effort for an organisation to submit and reach a settled position.</dd></div>
+                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Lower burden must not mean weaker assurance — pair with the rate of issues missed and later corrected.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">Single view of a producer</a>, <a class="govuk-link" href="/docs/caseworking/product/value-proposition">Value proposition</a></p>
+            </div>
+
+            <div class="outcome">
+              <span class="outcome__kicker">Fair</span>
+              <h3 class="govuk-heading-m outcome__title">Compliance is fair</h3>
+              <p class="govuk-body">Free riders and drop-offs are found, so compliant organisations are not over-burdened — the polluter-pays principle holds. Today this comparison work is done by hand, or not at all. The capability surfaces the gaps; bringing organisations in needs regulator action, so that part is a contribution, not a delivery.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we&rsquo;ll know</dt><dd>More population gaps and candidate free riders are surfaced for the regulator to act on. Whether they are then brought in is the lagging outcome the capability contributes to.</dd></div>
+                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Volume is not the point — check flagged gaps are genuinely liable, that effort isn&rsquo;t skewed to the easy-to-find, and never set a quota for free riders found.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey-IT feature gaps</a>, <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">Data comparison evidence base</a></p>
+            </div>
+
+            <div class="outcome">
+              <span class="outcome__kicker">Provable</span>
+              <h3 class="govuk-heading-m outcome__title">Compliance is provable, not just declared</h3>
+              <p class="govuk-body">A certified position can be checked against its history and source data. Today resubmissions can overwrite silently, and that history — which enforcement needs — is lost. The aim is to guard against faked evidence, like PRN and PERN notes or misdescribed waste.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we&rsquo;ll know</dt><dd>More certified positions are checked against their history and source evidence, with the trail recorded behind each.</dd></div>
+                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Watch that checks are substantive, not a tick-box — sample whether flagged evidence problems are real.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">CoC overview</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">Comparing data over time</a></p>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <!-- EXPERIENCE OUTCOMES (PROPOSED) -->
+          <section id="experience-outcomes">
+            <h2 class="govuk-heading-l">Outcomes for the end user <strong class="govuk-tag govuk-tag--grey">Proposed</strong></h2>
+            <div class="doc-prose">
+              <p class="govuk-body">Proposed — for discussion. Outcomes about how organisations are dealt with: support, response time, and consistent answers. This is about responsiveness, not the cost of complying. We cannot measure these until there is a tracked query and support channel — today it happens in email.</p>
+            </div>
+
+            <div class="outcome outcome--proposed">
+              <span class="outcome__kicker">Support</span>
+              <h3 class="govuk-heading-m outcome__title">Organisations get the support they need to comply</h3>
+              <p class="govuk-body">Today support is hands-on but ad hoc — delivered by email and phone, and varying between regulators. It works, but it is uneven and takes a lot of effort.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we&rsquo;ll know</dt><dd>Organisations report they got useful support in time to act on it. Needs a support channel to collect this.</dd></div>
+                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Support should resolve issues, not just reassure — track whether it leads to the organisation correcting course.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">CoC user research</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">Single view of a producer</a></p>
+            </div>
+
+            <div class="outcome outcome--proposed">
+              <span class="outcome__kicker">Response time</span>
+              <h3 class="govuk-heading-m outcome__title">A query gets a clear, timely answer</h3>
+              <p class="govuk-body">Submissions are decided by email, with no tracked channel — so how quickly and clearly an organisation gets an answer depends on who picks it up.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we&rsquo;ll know</dt><dd>Time from an organisation&rsquo;s query to a clear answer falls and becomes more predictable. Needs a tracked query channel to measure.</dd></div>
+                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Faster is not better if answers are wrong — track answers later reopened or revised.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">CoC user research</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-checking-submissions-off-the-service">Checking off the service</a></p>
+            </div>
+
+            <div class="outcome outcome--proposed">
+              <span class="outcome__kicker">Consistent answers across the four nations</span>
+              <h3 class="govuk-heading-m outcome__title">Organisations get the same answer wherever in the UK they ask</h3>
+              <p class="govuk-body">Organisations get different answers depending on who they reach within a regulator. Whether answers also differ across the four nations is not yet evidenced — research to date is the Environment Agency and Northern Ireland.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we&rsquo;ll know</dt><dd>Variance in answers on like-for-like cases — sampled across caseworkers, and where evidenced across nations — trends down.</dd></div>
+                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Consistency must not flatten genuine local difference — check it does not force a wrong single answer.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">Supporting regulators</a>, <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">Data comparison evidence base</a></p>
+            </div>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
@@ -259,14 +274,14 @@
           <section id="where-we-start">
             <h2 class="govuk-heading-l">Where we would start</h2>
             <div class="doc-prose">
-              <p class="govuk-body">We do not need to measure all thirteen outcomes at once. Start with a few headline measures, then build out.</p>
-              <ul class="govuk-list govuk-list--bullet">
-                <li><strong>Regulators can do a routine assessment from one in-service view</strong> — measurable now, by watching caseworkers do a real task.</li>
-                <li><strong>Caseworkers report higher confidence in their decisions</strong> — measurable now, with the people who use the service.</li>
-                <li><strong>More data passes quality checks first time, with fewer resubmissions</strong> — once checking is on the service.</li>
-                <li><strong>Critical work runs on the service with no fallback spreadsheet</strong> — tracked as the workaround spreadsheets retire.</li>
+              <p class="govuk-body">We do not need to measure everything at once. These four are the strongest to start with — one per outcome the capability can most directly influence.</p>
+              <ul class="govuk-list govuk-list--bullet start-list">
+                <li>Effort, or unit cost, to assess one organisation — read against the share of the population covered. <span class="start__when">As routine checks come on-system.</span></li>
+                <li>Share of compliant organisations cleared without manual casework — the auto-clear rate. <span class="start__when">Once automated checks clear straightforward cases.</span></li>
+                <li>Staff-satisfaction survey on confidence in the data and decisions, plus a count of checks only one person can do. <span class="start__when">From an early baseline, repeated each cycle.</span></li>
+                <li>Population gaps and candidate free riders surfaced for the regulator to act on. <span class="start__when">Once cross-period comparison is in place.</span></li>
               </ul>
-              <p class="govuk-body">Two of these we can measure today. The others come as the service is built.</p>
+              <p class="govuk-body">Each measures what the capability controls and can count from its own data — not behaviour downstream that depends on enforcement or producer choice.</p>
             </div>
           </section>
 
@@ -278,11 +293,12 @@
             <div class="doc-prose">
               <p class="govuk-body">The open questions we would like to talk through.</p>
               <ul class="govuk-list govuk-list--bullet">
-                <li><strong>The headline measures.</strong> Which 3 to 4 measures we track as the headline — and confirming with our GDS assessor whether a service used only by regulator staff (not the public) should report the four standard GDS measures (cost per transaction, user satisfaction, completion rate, digital take-up), or different ones that fit better.</li>
-                <li><strong>The thresholds.</strong> Signing off the risk thresholds with regulators. Today they are design choices, not agreed figures.</li>
-                <li><strong>Evidence from all four nations.</strong> Most casework research so far is with the Environment Agency and Northern Ireland. Scotland and Wales need discovery before we can measure per nation.</li>
-                <li><strong>Timing.</strong> Some outcomes can only be measured once parts of the service are built, and as the first full pEPR cycle completes (first certificates were due 31 January 2026).</li>
-                <li><strong>What we can fairly claim.</strong> Outcomes are delivered with producers and take time. We will judge the service mainly on what it controls, and treat recycling rates and cost recovery as context.</li>
+                <li><strong>Which headline measures to commit to.</strong> These four are a starting point. We need to choose which few to hold ourselves to, before they harden into a scorecard.</li>
+                <li><strong>Whether an internal capability reports the four standard KPIs.</strong> Service Standard point 10 expects the four standard public-service measures (cost per transaction, user satisfaction, completion, digital take-up). An internal regulator capability is not a public transactional service, so it is an open question which of the four apply and how, and what we report instead.</li>
+                <li><strong>Signing off the risk thresholds as design choices.</strong> Any thresholds we set — what counts as a flag, what clears automatically — are design choices, not facts. They need signing off as such, and revisiting as evidence grows.</li>
+                <li><strong>Evidence from all four nations.</strong> Most research to date is the Environment Agency and Northern Ireland. Scotland and Wales need discovery before we can treat cross-nation claims — like consistent answers — as findings rather than inferences.</li>
+                <li><strong>Timing as parts are built and the first cycle completes.</strong> Some measures can only be read once the relevant parts are built and the first full pEPR cycle completes. We need to be clear which measures are available when.</li>
+                <li><strong>Honest attribution of lagging outcomes.</strong> Higher recycling and a working polluter-pays system lag and are delivered with producers and through enforcement. We judge the capability on the rungs it controls and treat the rest as context — and need to keep that line clear as we report.</li>
               </ul>
             </div>
           </section>
@@ -295,31 +311,29 @@
             <div class="doc-prose">
               <p class="govuk-body">Every outcome is grounded in a source.</p>
 
-              <h3 class="govuk-heading-m">GDS Service Standard and measuring success</h3>
+              <h3 class="govuk-heading-m">Writing and measuring outcomes</h3>
               <ul class="govuk-list govuk-list--bullet">
+                <li><a class="govuk-link" href="https://hodigital.blog.gov.uk/2017/08/04/what-we-mean-by-service-outcomes-and-measurement/">Home Office Digital — what we mean by service outcomes and measurement</a> (an outcome is the end result you want; it stays constant while the approach changes)</li>
                 <li><a class="govuk-link" href="https://www.gov.uk/service-manual/service-standard/point-10-define-success-publish-performance-data">Service Standard point 10</a> — define success and publish performance data</li>
-                <li><a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-the-success-of-your-service">Measuring the success of your service</a>, and <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/using-data-to-improve-your-service-an-introduction">using data to improve an internal service</a></li>
-                <li><a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service">How to set performance metrics</a> and <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits">measuring service benefits</a></li>
-                <li>The four mandatory KPIs: <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-completion-rate">completion rate</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-cost-per-transaction">cost per transaction</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-digital-take-up">digital take-up</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction">user satisfaction</a>, and <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/data-you-must-publish">data you must publish</a></li>
-                <li><a class="govuk-link" href="https://hodigital.blog.gov.uk/2017/08/04/what-we-mean-by-service-outcomes-and-measurement/">Home Office Digital — outcomes vs outputs vs impact</a>, and <a class="govuk-link" href="https://services.blog.gov.uk/2021/04/22/how-service-specific-performance-indicators-can-improve-a-service/">service-specific indicators</a></li>
+                <li><a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-the-success-of-your-service">Measuring the success of your service</a>, and the four standard measures: <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-cost-per-transaction">cost per transaction</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction">user satisfaction</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-completion-rate">completion rate</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-digital-take-up">digital take-up</a></li>
+                <li><a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits">Measuring service benefits</a></li>
               </ul>
 
               <h3 class="govuk-heading-m">Regulation, policy and benchmarks</h3>
               <ul class="govuk-list govuk-list--bullet">
-                <li><a class="govuk-link" href="https://www.gov.uk/government/publications/regulators-code">Regulators' Code 2014</a> (<a class="govuk-link" href="https://assets.publishing.service.gov.uk/media/5f4e14e2e90e071c745ff2df/14-705-regulators-code.pdf">full text</a>) — risk-based, supports-compliance, publish performance</li>
-                <li><a class="govuk-link" href="https://www.nao.org.uk/wp-content/uploads/2021/05/Principles-of-effective-regulation-SOff-interactive-accessible.pdf">NAO — principles of effective regulation</a> and <a class="govuk-link" href="https://www.nao.org.uk/insights/performance-measurement-by-regulators/">performance measurement by regulators</a>; <a class="govuk-link" href="https://www.oecd.org/en/topics/sub-issues/measuring-regulatory-performance.html">OECD — measuring regulatory performance</a></li>
-                <li><a class="govuk-link" href="https://www.regulation.org.uk/library/2006_macrory_report.pdf">Macrory — enforcement success is behaviour change</a>; <a class="govuk-link" href="https://kpitree.co/guides/frameworks/goodharts-law">Goodhart's Law and counter-metrics</a></li>
-                <li><a class="govuk-link" href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework">Government Data Quality Framework</a> (<a class="govuk-link" href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance">guidance</a>) — the six data-quality dimensions</li>
-                <li>pEPR policy: <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/contents/made">pEPR Regulations 2024</a> (<a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41">Reg 41</a>, <a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56">Reg 56</a>, <a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/43">Reg 43</a>); <a class="govuk-link" href="https://assets.publishing.service.gov.uk/media/68a599d29dc94e840696a3a6/Packaging_Extended_Producer_Responsibility__pEPR__Producer_Disposal_Fees_Modulation_Statement.pdf">PackUK fee modulation</a>; <a class="govuk-link" href="https://commonslibrary.parliament.uk/research-briefings/cbp-10352/">Commons Library briefing</a>; <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees">EPR recycling obligations</a></li>
-                <li>Benchmarks (context, not targets): <a class="govuk-link" href="https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-plan-2025/compliance-monitoring-and-enforcement-activity-2025">EA pEPR monitoring 2025</a>, <a class="govuk-link" href="https://www.gov.uk/government/publications/hmrc-annual-report-and-accounts-2023-to-2024-technical-notes/hmrc-compliance-yield-technical-note">HMRC compliance yield</a>, <a class="govuk-link" href="https://www.taxadvisermagazine.com/article/tax-gap-small-company-compliance">HMRC error rate</a>, <a class="govuk-link" href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/538837/executive-summary-decision-making-and-mandatory-reconsideration-ssac-op18.pdf">DWP overturn data</a></li>
+                <li><a class="govuk-link" href="https://www.gov.uk/government/publications/regulators-code">Regulators&rsquo; Code 2014</a> — base activities on risk, target resources, keep the burden low on the compliant</li>
+                <li><a class="govuk-link" href="https://www.nao.org.uk/insights/performance-measurement-by-regulators/">NAO — performance measurement by regulators</a> and <a class="govuk-link" href="https://www.nao.org.uk/wp-content/uploads/2021/05/Principles-of-effective-regulation-SOff-interactive-accessible.pdf">principles of effective regulation</a>; <a class="govuk-link" href="https://www.oecd.org/en/topics/sub-issues/measuring-regulatory-performance.html">OECD — measuring regulatory performance</a></li>
+                <li><a class="govuk-link" href="https://www.regulation.org.uk/library/2006_macrory_report.pdf">Macrory — enforcement success is behaviour change</a></li>
+                <li><a class="govuk-link" href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework">Government Data Quality Framework</a> — the six data-quality dimensions</li>
+                <li>pEPR policy: <a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41">Reg 41</a> and <a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56">Reg 56</a></li>
+                <li>Benchmarks (context, not targets): <a class="govuk-link" href="https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-plan-2025/compliance-monitoring-and-enforcement-activity-2025">EA pEPR monitoring 2025</a>, <a class="govuk-link" href="https://www.gov.uk/government/publications/hmrc-annual-report-and-accounts-2023-to-2024-technical-notes/hmrc-compliance-yield-technical-note">HMRC compliance yield</a></li>
               </ul>
 
               <h3 class="govuk-heading-m">Our research, problem statements and data</h3>
               <ul class="govuk-list govuk-list--bullet">
                 <li>Problem statements: <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">supporting regulators</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">single view of a producer</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">knowing what needs attention</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">case allocation</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-team-size-ways-of-working">two ways of working</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">comparing data over time</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-checking-submissions-off-the-service">checking off the service</a></li>
                 <li>Research: <a class="govuk-link" href="/docs/caseworking/research/compliance-checks-on-submissions">compliance checks on submissions</a>, <a class="govuk-link" href="/docs/caseworking/research/regulator-checklist-direct-registrants">regulator checklist</a>, <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">data comparison evidence base</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">grey-IT feature gaps</a></li>
-                <li>Strategy and certificates: <a class="govuk-link" href="/docs/caseworking/product/value-proposition">value proposition</a>, <a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">CoC overview</a>, <a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">CoC user research</a></li>
-                <li>Prototype data: <code>app/data/team-config.json</code>, <code>app/data/sla-config.json</code> (provisional thresholds)</li>
+                <li>Strategy and certificates: <a class="govuk-link" href="/docs/caseworking/product/product-vision">product vision</a>, <a class="govuk-link" href="/docs/caseworking/product/value-proposition">value proposition</a>, <a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">CoC overview</a>, <a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">CoC user research</a></li>
               </ul>
             </div>
           </section>
@@ -331,9 +345,9 @@
             <div class="doc-prose">
               <p class="govuk-body">Use this to start the conversation. We would like your view on three things:</p>
               <ul class="govuk-list govuk-list--bullet">
-                <li>Do these outcomes reflect what success means to you?</li>
-                <li>Are the headline measures we suggest the right place to start?</li>
-                <li>Can you help with what we still need — agreeing the risk thresholds, a baseline of today's data quality, and discovery with Scotland and Wales?</li>
+                <li>Have we drawn the line between the three regulator outcomes in the right place — are they genuinely separate things a leader could prioritise between?</li>
+                <li>Is the proposed experience section worth keeping, given its measures need a query and support channel built first?</li>
+                <li>Where have we stated an inference as fact, or claimed an outcome the capability does not control on its own?</li>
               </ul>
               <p class="govuk-body">Mark up anything that does not ring true, and we will shape it from there.</p>
             </div>
