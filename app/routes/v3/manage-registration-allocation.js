@@ -747,6 +747,32 @@ function registerManageRegistrationAllocationRoutes (router) {
     data.mineTab = { data: mineRegs, count: mineRegs.length }
     data.mineCount = mineRegs.length
 
+    // Caseworkers no longer allocate their own work — the team lead manages
+    // allocation — so the caseworker page is a "Your tasks" view: their own pile
+    // split across "Submissions to action" (active statuses) and "Completed
+    // submissions" (Granted + Refused, kept for audit).
+    //   - Active: oldest submission first (clear the most overdue work first).
+    //   - Completed: most recent first (a record of what's been done).
+    // dateSortKey drives the Date submitted column data-sort-value so the
+    // client-side re-sort matches the server order; no date → '9999-99-99' so it
+    // sorts last when oldest-first.
+    if (personaKey === 'caseworker') {
+      var ACTIVE_STATUSES = { 'Pending': true, 'Updated': true, 'Queried': true }
+      var mineWithDateKey = mineRegs.map(function (reg) {
+        var iso = reg.submissionDateIso || '9999-99-99'
+        return Object.assign({}, reg, { dateSortKey: iso + '-' + reg.orgName })
+      })
+      var mineActive = mineWithDateKey
+        .filter(function (r) { return ACTIVE_STATUSES[r.registrationStatus] })
+        .sort(function (a, b) { return a.dateSortKey.localeCompare(b.dateSortKey) })
+      var mineCompleted = mineWithDateKey
+        .filter(function (r) { return !ACTIVE_STATUSES[r.registrationStatus] })
+        .sort(function (a, b) { return b.dateSortKey.localeCompare(a.dateSortKey) })
+      data.mineTab = { data: mineActive, count: mineActive.length }
+      data.mineCompletedTab = { data: mineCompleted, count: mineCompleted.length }
+      data.mineCount = mineActive.length
+    }
+
     if (personaKey === 'team-lead') {
       // Caseworker allocation breakdown for the "View current allocation by
       // caseworker" details component. Scoped to the current producer-type
@@ -766,7 +792,16 @@ function registerManageRegistrationAllocationRoutes (router) {
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
-    res.render(VIEW + '/' + personaKey + '/registrations', Object.assign(data, search, {
+    // The caseworker "Your tasks" list is active-focused: completed reviews drop
+    // into a separate audit tab, so the copy emphasises work to do.
+    var caseworkerLabels = personaKey === 'caseworker' ? {
+      mineTabLabel: 'Your tasks',
+      mineSummaryBase: 'submission{n_s} to action',
+      mineCaptionText: 'Active submissions',
+      mineEmptyText: 'You have no submissions to action.'
+    } : {}
+
+    res.render(VIEW + '/' + personaKey + '/registrations', Object.assign(data, search, caseworkerLabels, {
       activeTab: req.query.tab || (personaKey === 'team-lead' ? 'pending' : 'mine'),
       currentUserId: currentUser.id,
       producerType: producerType,
@@ -810,12 +845,7 @@ function registerManageRegistrationAllocationRoutes (router) {
     var isMine = sub.allocatedTo === currentUser.id
     var isUnallocated = !sub.allocatedTo
 
-    // One-time banners after the assign / grant / refuse actions.
-    var banner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-    var assignSuccess = !!(banner && banner.type === 'self-assign' && banner.ref === refNumber)
-    if (assignSuccess) {
-      delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
-    }
+    // One-time banners after the grant / refuse actions.
     var grantSuccess = req.session.data[SESSION_KEYS.GRANT_SUCCESS] === refNumber
     var refuseSuccess = req.session.data[SESSION_KEYS.REFUSE_SUCCESS] === refNumber
     if (grantSuccess) delete req.session.data[SESSION_KEYS.GRANT_SUCCESS]
@@ -829,7 +859,6 @@ function registerManageRegistrationAllocationRoutes (router) {
       isMine: isMine,
       isUnallocated: isUnallocated,
       isTeamLead: personaKey === 'team-lead',
-      assignSuccess: assignSuccess,
       grantSuccess: grantSuccess,
       refuseSuccess: refuseSuccess,
       canCompare: canCompare,
@@ -1136,12 +1165,9 @@ function registerManageRegistrationAllocationRoutes (router) {
     renderDetailsPage(req, res, 'caseworker')
   })
 
-  // ------------------------------------------
-  // POST /caseworker/assign-to-me — multi-select self-assign.
-  // ------------------------------------------
-  router.post('/caseworking/manage-registration/allocation/caseworker/assign-to-me', function (req, res) {
-    handleAssignToMe(req, res, 'caseworker')
-  })
+  // Caseworker self-allocation removed — allocation is now managed by the team
+  // lead. The former POST /caseworker/assign-to-me and GET /caseworker/assign-self
+  // handlers (and the list's "Assign to me" controls) have been retired.
 
   // Shared assign-to-me handler — only unassigned cases can be claimed.
   // Distinguishes cases already assigned to the user themselves from cases
@@ -1189,31 +1215,6 @@ function registerManageRegistrationAllocationRoutes (router) {
     }
     res.redirect(listUrl)
   }
-
-  // ------------------------------------------
-  // GET /caseworker/assign-self?ref=X — link-style self-assign from the
-  // registration-details page. Same effect as the POST handler but accepts
-  // a single ref in the query string.
-  // ------------------------------------------
-  router.get('/caseworking/manage-registration/allocation/caseworker/assign-self', function (req, res) {
-    applyPersonaForJourney(req, 'caseworker')
-    var currentUser = req.session.data['currentUser'] || {}
-    var refNumber = req.query.ref
-    if (!currentUser.id || !refNumber) {
-      return res.redirect(BASE + '/caseworker/registrations')
-    }
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    if (!allocations[refNumber]) {
-      allocations[refNumber] = currentUser.id
-      req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
-      req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
-        type: 'self-assign',
-        count: 1,
-        ref: refNumber
-      }
-    }
-    res.redirect(BASE + '/caseworker/registration-details?ref=' + encodeURIComponent(refNumber))
-  })
 
   // Grant / refuse / add-note routes for both personas.
   registerActionRoutes('team-lead')

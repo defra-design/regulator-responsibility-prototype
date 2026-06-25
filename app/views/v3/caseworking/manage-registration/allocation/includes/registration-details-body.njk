@@ -11,7 +11,7 @@
      submission     enriched registration submission (displayStatus applied)
      journeyBase    e.g. "/v3/caseworking/manage-registration/allocation/caseworker"
      isMine, isUnallocated, isTeamLead
-     assignSuccess, grantSuccess, refuseSuccess
+     grantSuccess, refuseSuccess
      activity, addCommentUrl, commentError
    ============================================================ #}
 
@@ -35,23 +35,8 @@
   <div class="govuk-grid-column-full">
 
     {# One-time success banners.
-       assignSuccess — after self-assigning from this page
        grantSuccess  — after the allocation grant journey
        refuseSuccess — after the allocation refuse journey #}
-    {% if assignSuccess %}
-      <div class="govuk-grid-row">
-        <div class="govuk-grid-column-two-thirds">
-          {% set assignBannerHtml %}
-            <p class="govuk-body govuk-!-margin-bottom-0">This case is now assigned to you.</p>
-          {% endset %}
-          {{ govukNotificationBanner({
-            html: assignBannerHtml,
-            titleText: "Case assigned",
-            type: "success"
-          }) }}
-        </div>
-      </div>
-    {% endif %}
     {% if grantSuccess %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">

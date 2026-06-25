@@ -4,7 +4,7 @@
 
 **Entry points:**
 - `/v3/caseworking/manage-registration/allocation/team-lead/registrations` — team-lead list with the "split by submission status" panel (status × allocation table with per-row Bulk assign links).
-- `/v3/caseworking/manage-registration/allocation/caseworker/registrations` — caseworker list ("Assigned to me" first tab, self-assign from the Pending tab).
+- `/v3/caseworking/manage-registration/allocation/caseworker/registrations` — caseworker "Your tasks" list (own caseload split into Submissions to action / Completed submissions; allocation is managed by the team lead).
 - `/v3/caseworking/manage-registration/allocation/team-lead/scenario` and `/v3/caseworking/manage-registration/allocation/caseworker/scenario` — "About this scenario" interstitials.
 
 **Route file:** `app/routes/v3/manage-registration-allocation.js`
@@ -14,8 +14,8 @@
 Applies the CoC allocation working model (iteration 2 — see
 `app/views/v3/certificates-of-compliance/allocation/README.md`) to the
 **registration** process. How allocation works between a team lead
-(oversight, distributes work) and a caseworker (self-service, picks up
-cases, reviews them) when the work items are registration submissions
+(oversight, distributes work) and a caseworker (reviews the cases
+assigned to them) when the work items are registration submissions
 rather than certificates of compliance. Both personas operate against the
 same dataset and the same allocation state — the difference is what they
 can do.
@@ -23,7 +23,7 @@ can do.
 | Persona | Sub-folder | Model |
 |---------|------------|-------|
 | **Team lead** | `team-lead/` | Oversees the queue. Bulk distribute work to caseworkers and bulk-unassign cases back into the pot. Top of list shows submission progress + allocation split by status. |
-| **Caseworker** | `caseworker/` | Picks up cases. Multi-select unallocated cases to assign to yourself. Cannot unassign their own cases — only a team lead can take work off a caseworker. Grant/refuse registrations. |
+| **Caseworker** | `caseworker/` | Reviews the cases assigned to them, split into Submissions to action and Completed submissions. No self-allocation — the team lead manages allocation. Grant/refuse registrations. |
 
 The devolved-nations **self-organising** and **allocate-by-preassigned-list**
 journeys from the CoC allocation folder are NOT mirrored here — the
