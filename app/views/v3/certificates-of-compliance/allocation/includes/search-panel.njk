@@ -15,6 +15,7 @@
      searchData        trimmed dataset for the client-side filter
      activeTab         'pending' | 'accepted' | 'not-submitted'
      activeView        'all' | 'mine'
+     searchError       true when Search was submitted with an empty box
      version
    Optional:
      producerType      'direct-producer' | 'compliance-scheme'
@@ -23,6 +24,15 @@
 {% set _clearHref = pagePath + "?tab=" + activeTab + "&view=" + activeView %}
 {% if producerType %}
   {% set _clearHref = _clearHref + "&producer-type=" + producerType %}
+{% endif %}
+
+{% if searchError %}
+  {{ govukErrorSummary({
+    titleText: "There is a problem",
+    errorList: [
+      { text: "Enter an organisation name or ID", href: "#" + dataSourceId + "-input" }
+    ]
+  }) }}
 {% endif %}
 
 <div class="v3-search-panel govuk-!-margin-bottom-4">
@@ -46,6 +56,7 @@
           text: "Search by organisation name or ID",
           classes: "moj-search__label govuk-!-font-weight-bold"
         },
+        errorMessage: { text: "Enter an organisation name or ID" } if searchError else undefined,
         attributes: {
           spellcheck: "false",
           autocomplete: "off"

@@ -1055,7 +1055,11 @@ function deriveDisplayStatus (cert) {
 // JSON dataset the client-side v3-search module uses for live results.
 
 function buildSearchVars (req, scopedCerts) {
-  var searchTerm = String(req.query['mvp-coc-search'] || '').trim()
+  // The form is submitted via GET, so the param is present (but empty) when
+  // the user clicks Search without typing anything — that's the error case.
+  var rawSearch = req.query['mvp-coc-search']
+  var searchTerm = String(rawSearch || '').trim()
+  var searchError = typeof rawSearch !== 'undefined' && !searchTerm
   var searchResults = []
   if (searchTerm) {
     searchResults = filterBySearch(scopedCerts, searchTerm).map(function (cert) {
@@ -1074,7 +1078,7 @@ function buildSearchVars (req, scopedCerts) {
       type: cert.type
     }
   })
-  return { searchTerm: searchTerm, searchResults: searchResults, searchData: searchData }
+  return { searchTerm: searchTerm, searchError: searchError, searchResults: searchResults, searchData: searchData }
 }
 
 // ============================================
@@ -2474,6 +2478,16 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
 
   // STEP 1 — GET /allocate: choose the caseworker to assign producers to.
+  // START — GET /allocation/preassigned: regulator index landing for this
+  // journey. Re-uses the regulator index and links into the assign flow.
+  router.get('/certificates-of-compliance/allocation/preassigned', function (req, res) {
+    applyPersonaForJourney(req, 'preassigned-coordinator')
+    res.render(PA_VIEW + '/index', {
+      currentUser: req.session.data['currentUser'] || {},
+      version: version
+    })
+  })
+
   router.get('/certificates-of-compliance/allocation/preassigned/allocate', function (req, res) {
     applyPersonaForJourney(req, 'preassigned-coordinator')
     seedPreassignedAllocationsIfEmpty(req)
