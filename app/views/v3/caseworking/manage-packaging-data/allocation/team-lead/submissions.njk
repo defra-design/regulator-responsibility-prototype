@@ -21,6 +21,9 @@
   {% set journeyBase = "/" + version + "/caseworking/manage-packaging-data/allocation/team-lead" %}
   {% set dataSourceId = "pd-team-lead-search" %}
   {% set showDistributeButton = true %}
-  {% set allocationPanelInclude = "v3/caseworking/manage-packaging-data/allocation/includes/allocation-panel-block--by-status.njk" %}
+  {# Live panel: the allocation-first overview (to assign / in progress headline
+     figures plus the caseworker active-caseload breakdown surfaced inline).
+     The "split by submission status" block remains as an alternative include. #}
+  {% set allocationPanelInclude = "v3/caseworking/manage-packaging-data/allocation/includes/allocation-panel-block--allocation-first.njk" %}
   {% include "v3/caseworking/manage-packaging-data/allocation/includes/team-lead-list-body.njk" %}
 {% endblock %}

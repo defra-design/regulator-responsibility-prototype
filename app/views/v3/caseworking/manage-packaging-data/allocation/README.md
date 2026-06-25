@@ -3,7 +3,7 @@
 **Status:** Active
 
 **Entry points:**
-- `/v3/caseworking/manage-packaging-data/allocation/team-lead/submissions` — team-lead list with the "split by submission status" panel (status × allocation table with per-row Bulk assign links).
+- `/v3/caseworking/manage-packaging-data/allocation/team-lead/submissions` — team-lead list with the allocation-first overview panel (to assign / in progress headline figures + caseworker active-caseload breakdown, with per-caseworker Assign and a Bulk assign button).
 - `/v3/caseworking/manage-packaging-data/allocation/caseworker/submissions` — caseworker "Your tasks" list (own caseload split into Submissions to action / Completed submissions; allocation is managed by the team lead).
 - `/v3/caseworking/manage-packaging-data/allocation/team-lead/scenario` and `/v3/caseworking/manage-packaging-data/allocation/caseworker/scenario` — "About this scenario" interstitials.
 
