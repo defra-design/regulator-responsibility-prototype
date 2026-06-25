@@ -535,19 +535,35 @@ function addAllocationData (certs, allocations, teamMembers) {
 }
 
 // ============================================
-// HELPER: Get compliance-schemes caseworkers
+// HELPER: Get caseworkers for a producer type
 // ============================================
+//
+// CoC allocation runs two separate caseworker teams, split by producer type.
+// Direct producers keep the established roster (the same people who appear
+// across the admin/basic-user personas and the other process views).
+// Compliance schemes are worked by a separate, smaller team of four — distinct
+// people, so allocating on the compliance-schemes view surfaces different names.
+var COMPLIANCE_SCHEME_CASEWORKERS = [
+  { name: 'Aisha Rahman', id: 'cocs-cw-01' },
+  { name: 'George Bennett', id: 'cocs-cw-02' },
+  { name: 'Chloe Morgan', id: 'cocs-cw-03' },
+  { name: 'Nathan Reed', id: 'cocs-cw-04' }
+]
 
-function getTeamMembers () {
+function getTeamMembers (producerType) {
+  if (producerType === 'compliance-scheme') return COMPLIANCE_SCHEME_CASEWORKERS
   return teamConfig.teams['compliance-schemes'].members.caseworker
 }
 
-// Full roster — caseworkers plus team lead(s). Used for resolving the
-// "Assigned to" name (a team lead can hold cases too); the caseworker-only
-// getTeamMembers() stays the source for distribute/assign pickers.
+// Full roster — both producer-type teams plus team lead(s). Used for resolving
+// the "Assigned to" name (a team lead can hold cases too, and a case can belong
+// to either team); the producer-type-scoped getTeamMembers() stays the source
+// for distribute/assign pickers.
 function getAllTeamMembers () {
   var members = teamConfig.teams['compliance-schemes'].members
-  return (members.caseworker || []).concat(members['team-lead'] || [])
+  return (members.caseworker || [])
+    .concat(members['team-lead'] || [])
+    .concat(COMPLIANCE_SCHEME_CASEWORKERS)
 }
 
 // ============================================
@@ -560,51 +576,62 @@ function getAllTeamMembers () {
 // overwrite once the user has clicked Distribute or Assign.
 function seedAllocationsIfEmpty (req) {
   if (req.session.data[SESSION_KEYS.ALLOCATIONS]) return
-  var caseworkers = getTeamMembers()
-  if (!caseworkers || caseworkers.length === 0) return
+  var dpTeam = getTeamMembers('direct-producer')
+  var csTeam = getTeamMembers('compliance-scheme')
+  if ((!dpTeam || dpTeam.length === 0) && (!csTeam || csTeam.length === 0)) return
 
   // Use only certs that are still in flight (Pending review, submitted) —
   // seeding allocations onto Accepted/Cancelled cases is meaningless.
-  var certs = enrichCertificates({}).filter(function (c) {
+  var byName = function (a, b) { return a.orgName.localeCompare(b.orgName) }
+  var inFlight = enrichCertificates({}).filter(function (c) {
     return c.reviewStatus === 'Pending' &&
       c.submissionStatus !== 'Not submitted' &&
       c.submissionStatus !== 'Late'
-  })
-
-  // Stable order: alphabetical by orgName so the seed is deterministic.
-  certs.sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+  }).sort(byName)
 
   var allocations = {}
-  var i = 0
-  // 10 to the current EA caseworker persona (cs-cw-01).
-  for (; i < 10 && i < certs.length; i++) {
-    allocations[certs[i].orgId] = caseworkers[0].id
+
+  // Direct producers — worked by the established roster. Give the basic-user
+  // persona (cs-cw-01) a realistic starting caseload of 10, then round-robin
+  // the next 50 across the rest of the team.
+  var dpCerts = inFlight.filter(function (c) { return c.type === 'direct-producer' })
+  var di = 0
+  for (; di < 10 && di < dpCerts.length; di++) {
+    allocations[dpCerts[di].orgId] = dpTeam[0].id
   }
-  // 50 round-robined across the other 9 caseworkers.
-  var others = caseworkers.slice(1)
-  for (var j = 0; j < 50 && i < certs.length && others.length > 0; j++, i++) {
-    allocations[certs[i].orgId] = others[j % others.length].id
+  var dpOthers = dpTeam.slice(1)
+  for (var dj = 0; dj < 50 && di < dpCerts.length && dpOthers.length > 0; dj++, di++) {
+    allocations[dpCerts[di].orgId] = dpOthers[dj % dpOthers.length].id
   }
 
-  // Completed work for the EA caseworker persona (cs-cw-01): a handful of
+  // Compliance schemes — worked by the separate four-person team. The pending
+  // pool is small, so seed only about half across the four caseworkers: each
+  // carries some active work while a realistic pool stays unallocated to
+  // bulk-assign.
+  var csCerts = inFlight.filter(function (c) { return c.type === 'compliance-scheme' })
+  var csSeedCount = Math.floor(csCerts.length / 2)
+  for (var ci = 0; ci < csSeedCount && csTeam.length > 0; ci++) {
+    allocations[csCerts[ci].orgId] = csTeam[ci % csTeam.length].id
+  }
+
+  // Completed work for the basic-user persona (cs-cw-01): a handful of
   // already-actioned direct-producer certificates stay assigned to them, so the
   // "Completed submissions" audit trail holds the reviews they have finished —
-  // both accepted and cancelled. The loop above only seeds in-flight cases, so
+  // both accepted and cancelled. The loops above only seed in-flight cases, so
   // seed the completed ones here. A cancelled certificate is history (the
   // producer's resubmission appears separately in Pending), so it sits in the
   // completed table, not the active queue.
-  var byName = function (a, b) { return a.orgName.localeCompare(b.orgName) }
   var acceptedCerts = enrichCertificates({}).filter(function (c) {
     return c.type === 'direct-producer' && c.reviewStatus === 'Accepted'
   }).sort(byName)
   for (var k = 0; k < 6 && k < acceptedCerts.length; k++) {
-    allocations[acceptedCerts[k].orgId] = caseworkers[0].id
+    allocations[acceptedCerts[k].orgId] = dpTeam[0].id
   }
   var cancelledCerts = enrichCertificates({}).filter(function (c) {
     return c.type === 'direct-producer' && c.reviewStatus === 'Cancelled'
   }).sort(byName)
   for (var c2 = 0; c2 < 3 && c2 < cancelledCerts.length; c2++) {
-    allocations[cancelledCerts[c2].orgId] = caseworkers[0].id
+    allocations[cancelledCerts[c2].orgId] = dpTeam[0].id
   }
 
   req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
@@ -1209,7 +1236,7 @@ function registerM3AllocationRoutes (router) {
     // top — the team lead studies this before bulk-assigning or reassigning.
     // Capacity is not shown: what a caseworker can take on is a judgement call,
     // not a system figure.
-    data.caseworkerAllocations = getWorkloadBreakdown(typeFilteredCerts, allocations, getTeamMembers())
+    data.caseworkerAllocations = getWorkloadBreakdown(typeFilteredCerts, allocations, getTeamMembers(producerType))
       .sort(function (a, b) { return b.awaitingReview - a.awaitingReview })
     data.caseworkerAllocatedTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
       return sum + cw.totalAllocated
@@ -1377,7 +1404,7 @@ function registerM3AllocationRoutes (router) {
     var pending = req.session.data[PENDING_ASSIGN_KEY]
     if (!pending || !pending.orgIds || pending.orgIds.length === 0) return null
 
-    var members = getTeamMembers()
+    var members = getTeamMembers(pending.producerType)
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     var enrichedCerts = addAllocationData(allCerts, allocations, members)
@@ -1426,7 +1453,7 @@ function registerM3AllocationRoutes (router) {
       return res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/assign-to-basic-user')
     }
 
-    var members = getTeamMembers()
+    var members = getTeamMembers(pending.producerType)
     var validMember = !!memberId && members.some(function (m) { return m.id === memberId })
 
     // Missing or invalid caseworker — re-render the picker with an inline
@@ -1472,7 +1499,7 @@ function registerM3AllocationRoutes (router) {
   // Shared locals for the GET page and the POST error re-render. Returns null
   // if the caseworker id is unknown.
   function buildAssignCountLocals (req, memberId, producerType) {
-    var members = getTeamMembers()
+    var members = getTeamMembers(producerType)
     var member = members.find(function (m) { return m.id === memberId })
     if (!member) return null
 
@@ -1864,7 +1891,7 @@ function registerM3AllocationRoutes (router) {
 
     // Caseworker allocation breakdown for the "View current allocation by
     // caseworker" details — same logic as the live team-lead route.
-    var caseworkerAllocations = getWorkloadBreakdown(typeFilteredCerts, allocations, getTeamMembers())
+    var caseworkerAllocations = getWorkloadBreakdown(typeFilteredCerts, allocations, getTeamMembers('direct-producer'))
       .sort(function (a, b) { return b.totalAllocated - a.totalAllocated })
     var caseworkerAllocatedTotal = caseworkerAllocations.reduce(function (sum, cw) {
       return sum + cw.totalAllocated
