@@ -208,21 +208,15 @@
               ],
               rows: apRows
             }) }}
-            <div class="govuk-button-group">
-              {% if approvedPersons | length <= 1 %}
-                {{ govukButton({
-                  text: "Remove approved person",
-                  classes: "govuk-button--warning",
-                  disabled: true
-                }) }}
-              {% else %}
+            {% if approvedPersons | length > 1 %}
+              <div class="govuk-button-group">
                 {{ govukButton({
                   text: "Remove approved person",
                   classes: "govuk-button--warning",
                   href: "/v2/approved-persons/remove?orgId=" ~ org.orgId
                 }) }}
-              {% endif %}
-            </div>
+              </div>
+            {% endif %}
           {% else %}
             <p class="govuk-body">No approved persons.</p>
           {% endif %}

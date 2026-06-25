@@ -961,21 +961,13 @@
               {% endif %}
             {% endfor %}
 
-            {% if group.key == 'approved-persons' %}
+            {% if group.key == 'approved-persons' and group.persons | length > 1 %}
               <div class="govuk-button-group govuk-!-margin-top-4">
-                {% if group.persons | length <= 1 %}
-                  {{ govukButton({
-                    text: "Remove approved person",
-                    classes: "govuk-button--warning",
-                    disabled: true
-                  }) }}
-                {% else %}
-                  {{ govukButton({
-                    text: "Remove approved person",
-                    classes: "govuk-button--warning",
-                    href: "/v2/" ~ group.key ~ "/remove?orgId=" ~ org.orgId
-                  }) }}
-                {% endif %}
+                {{ govukButton({
+                  text: "Remove approved person",
+                  classes: "govuk-button--warning",
+                  href: "/v2/" ~ group.key ~ "/remove?orgId=" ~ org.orgId
+                }) }}
               </div>
             {% endif %}
           {% else %}
