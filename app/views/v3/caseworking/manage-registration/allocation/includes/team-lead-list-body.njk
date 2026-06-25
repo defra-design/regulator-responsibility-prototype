@@ -83,9 +83,14 @@
     {# ── Producer-type sub-navigation ───────────────── #}
     {% include "v3/caseworking/manage-registration/allocation/includes/producer-type-sub-nav.njk" %}
 
-    {# ── Allocation progress + Bulk assign action ───── #}
+    {# ── Allocation progress + Bulk assign action ─────
+         The panel region is swappable: the calling page can set
+         `allocationPanelInclude` to render an alternative panel design. ── #}
     {% set allocationPanelInclude = allocationPanelInclude or "v3/caseworking/manage-registration/allocation/includes/allocation-panel-block--by-status.njk" %}
     {% include allocationPanelInclude %}
+
+    <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+    <h2 class="govuk-heading-m govuk-!-margin-bottom-4">All submissions</h2>
 
     {# ── Submissions tabs — multi-select assigns to caseworker.
          "Assign to caseworker" is the primary (green) action; "Unassign cases"

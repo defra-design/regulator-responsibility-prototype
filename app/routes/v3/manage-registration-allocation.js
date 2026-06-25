@@ -774,15 +774,22 @@ function registerManageRegistrationAllocationRoutes (router) {
     }
 
     if (personaKey === 'team-lead') {
-      // Caseworker allocation breakdown for the "View current allocation by
-      // caseworker" details component. Scoped to the current producer-type
-      // view, sorted heaviest workload first.
+      // Caseworker allocation breakdown for the team-lead allocation-first
+      // overview. Scoped to the current producer-type view, sorted heaviest
+      // active caseload first so whoever is carrying the most pending work
+      // surfaces at the top.
       var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
       data.caseworkerAllocations = getWorkloadBreakdown(typeFilteredRegs, allocations, getTeamMembers())
-        .sort(function (a, b) { return b.totalAllocated - a.totalAllocated })
+        .sort(function (a, b) { return b.awaitingReview - a.awaitingReview })
       data.caseworkerAllocatedTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
         return sum + cw.totalAllocated
       }, 0)
+      data.caseworkerActiveTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
+        return sum + cw.awaitingReview
+      }, 0)
+      // Allocation-first headline figures: pending split by allocation state.
+      data.allocationStats.toAllocate = data.allocationStats.pendingUnassigned
+      data.allocationStats.inProgress = data.allocationStats.pendingAssigned
     }
 
     var search = buildSearchVars(req, typeFilteredRegs)
@@ -1146,6 +1153,87 @@ function registerManageRegistrationAllocationRoutes (router) {
   // ------------------------------------------
   router.post('/caseworking/manage-registration/allocation/team-lead/assign-to-me', function (req, res) {
     handleAssignToMe(req, res, 'team-lead')
+  })
+
+  // ------------------------------------------
+  // Assign-by-count — quick allocate N pending submissions to one caseworker.
+  // Reached from the "Assigned to caseworkers" overview on the team-lead list.
+  // Draws `count` cases from the top of the unallocated pending pool.
+  // ------------------------------------------
+  function buildAssignCountLocals (req, memberId, producerType) {
+    var members = getTeamMembers()
+    var member = members.find(function (m) { return m.id === memberId })
+    if (!member) return null
+
+    var typeFiltered = loadRegs(req).filter(function (r) { return r.producerType === producerType })
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var poolCount = unallocatedForStatus(typeFiltered, 'pending').length
+    var w = getWorkloadBreakdown(typeFiltered, allocations, members)
+      .find(function (x) { return x.id === memberId }) || { awaitingReview: 0 }
+
+    return {
+      memberId: member.id,
+      memberName: member.name,
+      producerType: producerType,
+      poolCount: poolCount,
+      currentCaseload: w.awaitingReview,
+      cancelHref: BASE + '/team-lead/registrations?producer-type=' + producerType + '&tab=pending',
+      version: version
+    }
+  }
+
+  router.get('/caseworking/manage-registration/allocation/team-lead/assign-count', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    seedAllocationsIfEmpty(req)
+    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var locals = buildAssignCountLocals(req, req.query.member, producerType)
+    if (!locals) {
+      return res.redirect(BASE + '/team-lead/registrations')
+    }
+    res.render(VIEW + '/team-lead/assign-count', locals)
+  })
+
+  router.post('/caseworking/manage-registration/allocation/team-lead/assign-count', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    seedAllocationsIfEmpty(req)
+    var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var memberId = req.body['member']
+    var locals = buildAssignCountLocals(req, memberId, producerType)
+    if (!locals) {
+      return res.redirect(BASE + '/team-lead/registrations')
+    }
+
+    var raw = (req.body['assign-count'] || '').toString().trim()
+    var count = parseInt(raw, 10)
+    var error = null
+    if (raw === '' || isNaN(count)) {
+      error = 'Enter how many submissions to assign'
+    } else if (count < 1) {
+      error = 'Enter a number of 1 or more'
+    } else if (count > locals.poolCount) {
+      error = 'There ' + (locals.poolCount === 1 ? 'is' : 'are') + ' only ' + locals.poolCount + ' pending submission' + (locals.poolCount === 1 ? '' : 's') + ' to allocate'
+    }
+
+    if (error) {
+      locals.errors = { summary: [{ text: error, href: '#assign-count' }], count: { text: error } }
+      locals.countValue = raw
+      return res.render(VIEW + '/team-lead/assign-count', locals)
+    }
+
+    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var pool = unallocatedForStatus(loadRegs(req).filter(function (r) { return r.producerType === producerType }), 'pending')
+    var assigned = Math.min(count, pool.length)
+    for (var i = 0; i < assigned; i++) {
+      allocations[pool[i].refNumber] = memberId
+    }
+    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
+
+    req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
+      type: 'assign',
+      count: assigned,
+      memberName: locals.memberName
+    }
+    res.redirect(BASE + '/team-lead/registrations?producer-type=' + producerType + '&tab=pending')
   })
 
   // ============================================
