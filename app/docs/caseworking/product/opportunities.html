@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Opportunities</title>
+  <meta name="description" content="The value behind the capability outcomes, grouped by GDS benefit type — for each outcome, how we would size the opportunity and what we would need. The start of a benefits case, not committed numbers.">
+  <meta name="artifact-type" content="report">
+  <meta name="artifact-date" content="2026-06-26">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    /* GOV.UK Frontend sets GDS Transport per-class, not on <body>. In a self-contained
+       doc, bare elements (span/dt/dd) would otherwise fall back to Times — set it here. */
+    body { font-family: "GDS Transport", arial, sans-serif; }
+
+    .doc-prose { max-width: 42em; }
+
+    /* Prominent statement block for the key "where the value is" line */
+    .key-statement { border-left: 8px solid #00703c; background: #f3f9f5; padding: 18px 24px; margin: 12px 0 8px; border-radius: 0 6px 6px 0; max-width: 44em; }
+    .key-statement p { margin: 0; font-family: "GDS Transport", arial, sans-serif; font-weight: 700; font-size: 1.375rem; line-height: 1.35; color: #0b0c0c; }
+
+    /* Benefits map — accented steps with arrows */
+    .chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin: 10px 0 4px; max-width: 64em; }
+    .chain__step { flex: 1 1 190px; border-bottom: 4px solid #1d70b8; padding: 6px 2px 8px; }
+    .chain__step .chain__label { display: block; font-size: 13px; font-weight: 700; color: #505a5f; }
+    .chain__step .chain__text { font-weight: 700; }
+    .chain__arrow { align-self: center; color: #b1b4b6; font-size: 22px; }
+    @media (max-width: 40em) { .chain__arrow { display: none; } }
+
+    /* Benefit-type group blurb */
+    .group-blurb { max-width: 44em; }
+
+    /* Opportunity blocks — accented left bar, no tinted callout box */
+    .outcome { border-left: 4px solid #1d70b8; padding: 2px 0 2px 20px; margin: 0 0 32px; max-width: 44em; }
+    .outcome__title { margin-bottom: 8px; }
+    .outcome__meta { margin: 12px 0 10px; }
+    .outcome__meta-row { display: flex; gap: 14px; margin-bottom: 6px; }
+    .outcome__meta dt { flex: 0 0 9.5em; font-weight: 700; font-size: 16px; color: #0b0c0c; }
+    .outcome__meta dd { margin: 0; font-size: 16px; }
+    @media (max-width: 32em) { .outcome__meta-row { display: block; } .outcome__meta dt { margin-bottom: 2px; } }
+    .outcome__evidence { font-size: 16px; color: #505a5f; margin: 8px 0 0; }
+
+    /* Where we'd start — item plus a muted note */
+    .start-list { max-width: 44em; }
+    .start-list .start__when { display: block; font-size: 16px; color: #505a5f; }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <g>
+              <circle cx="20" cy="17.6" r="3.7"/>
+              <circle cx="10.2" cy="23.5" r="3.7"/>
+              <circle cx="3.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <circle cx="43.3" cy="17.6" r="3.7"/>
+              <circle cx="53.2" cy="23.5" r="3.7"/>
+              <circle cx="59.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
+            </g>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulator capability
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text">Caseworking · opportunities</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          <span class="govuk-caption-l">Regulator capability</span>
+          <h1 class="govuk-heading-xl">Opportunities</h1>
+
+          <div class="doc-prose">
+            <p class="govuk-body-l">This is the start of a benefits case, not a finished one. The companion <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">Capability outcomes</a> doc says what good looks like and tags each of the nine outcomes with a GDS benefit type. This view sizes the opportunity behind those tags: for each outcome, how we would measure the value and what we would need.</p>
+            <p class="govuk-body">It carries no figures on purpose — most benefits need a baseline that isn't captured today, so the honest first move is to set those baselines before claiming a number. Nothing here is a saving the capability is promising to bank.</p>
+          </div>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <!-- WHERE THE VALUE IS -->
+          <section id="where-value-is">
+            <h2 class="govuk-heading-l">Where the value is</h2>
+            <div class="key-statement">
+              <p>The clearest, nearest-term value is likely cashable: auto-clearing compliant producers frees caseworker time, so the same team regulates more for less — if the auto-clear rate holds and we don't over-automate judgement work. The rest either avoids a future cost or is delivered with producers over time.</p>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <!-- HOW WE SIZE AN OPPORTUNITY -->
+          <section id="how-we-size">
+            <h2 class="govuk-heading-l">How we size an opportunity</h2>
+            <div class="doc-prose">
+              <p class="govuk-body">We size an opportunity the GDS way: name the benefit type, then say how we would measure it and what baseline we would need first. We don't put a figure on anything yet — early on, that would be a guess.</p>
+              <ul class="govuk-list govuk-list--bullet">
+                <li>Three <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits">GDS benefit types</a> frame the value: cashable (money or capacity saved), non-cashable (a future cost or risk avoided), and wider economic (better for producers and beyond). Qualitative benefits are legitimate — we don't force a financial figure where one isn't honest, provability and resilience especially.</li>
+                <li>Baseline-first: you can only show improvement if you know where you started. Most of these measures aren't captured today, so we'd set the baseline before sizing — and we say so plainly rather than reaching for a number.</li>
+                <li>We separate near-term, capability-owned opportunities — time and effort freed, auto-clear — from lagging ones. Lagging benefits (cost recovery, polluter-pays) are delivered with producers and regulator action over time: the capability contributes, it doesn't bank them.</li>
+                <li>We watch for optimism bias — people tend to overestimate. So each opportunity flags its riskiest assumption to test, and we'd run sensitivity analysis on the riskiest before any business case (<a class="govuk-link" href="https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government">HMT Green Book</a>).</li>
+                <li>We don't double-count. B2 (gaps surfaced) and C2 (fairness for the compliant) are the same gap seen from two sides — sized once under B2, described qualitatively under C2. The time freed in A2 overlaps B1 — counted once, viewed two ways. C1 and C3 both size producer time and can overlap on the same avoided resubmission.</li>
+              </ul>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <!-- BENEFITS MAP -->
+          <section id="benefits-map">
+            <h2 class="govuk-heading-l">How the benefits join up</h2>
+            <div class="doc-prose">
+              <p class="govuk-body">A benefits map traces the line from the problem to a strategic objective, so each benefit can be followed back to a driver and forward to what it serves. This is the shape a full Green Book business case would build out.</p>
+            </div>
+            <div class="chain">
+              <div class="chain__step"><span class="chain__label">Drivers / problem</span><span class="chain__text">Routine checks are done by hand and off-system; work is scattered across spreadsheets and inboxes; non-compliance and scheme-avoiders are hard to find; producers face chasing and resubmissions</span></div>
+              <div class="chain__arrow" aria-hidden="true">&rarr;</div>
+              <div class="chain__step"><span class="chain__label">Capability outcomes</span><span class="chain__text">The nine outcomes in the Capability outcomes doc — what good looks like for caseworkers (A1–A3), for the regulator (B1–B3), and for producers (C1–C3)</span></div>
+              <div class="chain__arrow" aria-hidden="true">&rarr;</div>
+              <div class="chain__step"><span class="chain__label">Benefit type</span><span class="chain__text">Each outcome carries a GDS benefit type: cashable (capacity freed), non-cashable (rework, key-person risk and fraud avoided), or wider economic (a fairer funding base, less burden on producers)</span></div>
+              <div class="chain__arrow" aria-hidden="true">&rarr;</div>
+              <div class="chain__step"><span class="chain__label">Strategic objective</span><span class="chain__text">Everyone is compliant and regulators can prove it, for the least effort across Circular Economy and Waste — the value a full Green Book business case would appraise</span></div>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <!-- CASHABLE -->
+          <section id="cashable">
+            <h2 class="govuk-heading-l">Cashable</h2>
+            <div class="doc-prose group-blurb">
+              <p class="govuk-body">Money or capacity saved — the same team regulates more for less, or the unit cost to assess a producer falls.</p>
+            </div>
+
+            <div class="outcome">
+              <h3 class="govuk-heading-m outcome__title">Cost to regulate (B1)</h3>
+              <p class="govuk-body">The same team covers more of the regulated population without growing. Routine, repeatable checks done by hand today are done by the system, so the effort — or unit cost — to assess one producer falls and capacity is freed to cover more producers.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we'd size it</dt><dd>Caseworker hours per producer, multiplied across the population. Then the growth avoided: how many more producers the same headcount covers once routine checks run on-system. Use the GDS cost-per-transaction method as the unit-cost frame. The hours freed in A2 feed here — size them once and view two ways, don't add them.</dd></div>
+                <div class="outcome__meta-row"><dt>What we'd need</dt><dd>A baseline of current hours per assessment (not captured today — would need a time study of real casework). The mechanism is capability-owned, but the saving only reads once a meaningful share of routine checks run on-system and a full reporting cycle has passed — so capability-owned but not immediate. Riskiest assumption: that hand-checks map cleanly onto automated checks — some judgement work won't.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">Cost to regulate (B1)</a>, <a class="govuk-link" href="/docs/caseworking/research/compliance-checks-on-submissions">Compliance checks on submissions</a>, <a class="govuk-link" href="/docs/caseworking/research/regulator-checklist-direct-registrants">Regulator checklist</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-cost-per-transaction">Measuring cost per transaction</a></p>
+            </div>
+
+            <div class="outcome">
+              <h3 class="govuk-heading-m outcome__title">Meaningful, targeted work (A2)</h3>
+              <p class="govuk-body">Today caseworkers hand-check every producer, including the compliant ones. The system clears the straightforward ones, so the hours spent hand-checking compliant producers are freed and redirected to producers where there is a real problem to find.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we'd size it</dt><dd>Multiply the share of compliant producers the system can auto-clear by the time per manual check — that's the caseworker hours freed. The auto-clear rate is the usable proxy; time spent on non-compliance can't be measured directly.</dd></div>
+                <div class="outcome__meta-row"><dt>What we'd need</dt><dd>Current manual-check time per producer and the share of producers that are compliant (neither captured today). Near-term and capability-owned — measurable as a clear rate once the first checks are on-system. Riskiest assumption: that auto-cleared producers are genuinely low-risk — over-clearing would hide non-compliance, so pair with the rate of cleared producers later found to have issues. This freed time overlaps B1 — size it once, don't add the two together.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">Meaningful, targeted work (A2)</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">Comparing data over time</a>, <a class="govuk-link" href="/docs/caseworking/product/value-proposition">Value proposition</a></p>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <!-- NON-CASHABLE -->
+          <section id="non-cashable">
+            <h2 class="govuk-heading-l">Non-cashable</h2>
+            <div class="doc-prose group-blurb">
+              <p class="govuk-body">No immediate cash, but a future or eventual cost or risk is avoided — rework, failed enforcement, fraud slipping through, key-person risk.</p>
+            </div>
+
+            <div class="outcome">
+              <h3 class="govuk-heading-m outcome__title">Confidence in decisions (A1)</h3>
+              <p class="govuk-body">Caseworkers work from the same trusted data and can show the evidence behind a call. Sounder decisions mean fewer are later overturned or challenged, avoiding the rework and challenge cost that an overturned decision creates.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we'd size it</dt><dd>The rate of decisions later overturned or appealed, multiplied by the cost of reworking or defending one decision. A fall in the overturn rate is the avoided cost. Read alongside a staff survey on confidence in the data, so a confidence rise can't quietly hide a quality fall.</dd></div>
+                <div class="outcome__meta-row"><dt>What we'd need</dt><dd>Neither the overturn or appeal rate nor the per-challenge cost is captured today — both baselines would need setting up first. Lagging and contributed-to: overturns surface over a full certification cycle, and confidence is qualitative. Riskiest assumption: that confidence reflects quality — it can rise while quality falls, so never read it alone.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">Confidence in decisions (A1)</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">Knowing what needs attention</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits">Measuring service benefits</a></p>
+            </div>
+
+            <div class="outcome">
+              <h3 class="govuk-heading-m outcome__title">A good place to work (A3)</h3>
+              <p class="govuk-body">The work sits in one place rather than scattered across spreadsheets and inboxes. The time and steps to assemble a producer's full position fall, and fewer checks rely on one person who knows where things are — reducing key-person risk.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we'd size it</dt><dd>Time and steps to assemble a producer's full position, before versus after the system; the difference per assessment, across all assessments, is the effort avoided. Alongside it, count the checks only one person can currently do, as a measure of key-person risk reduced.</dd></div>
+                <div class="outcome__meta-row"><dt>What we'd need</dt><dd>A baseline of current assembly time and steps, and a map of single-person checks (neither captured today — would need observation of real casework). Near-term and capability-owned once work is on-system. Riskiest assumption: that a tidier tool doesn't quietly skip steps people did off-system — check that coverage isn't lost, not just that the work is faster.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">A good place to work (A3)</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">Supporting regulators</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-checking-submissions-off-the-service">Checking off the service</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">Single view of a producer</a></p>
+            </div>
+
+            <div class="outcome">
+              <h3 class="govuk-heading-m outcome__title">Assurance and resilience (B3)</h3>
+              <p class="govuk-body">A certified position can be checked against its history and source data rather than taken on trust — guarding against faked evidence like PRN and PERN notes. This avoids the cost and reputational risk of a failed enforcement or of fraud slipping through, and reduces reliance on individuals.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we'd size it</dt><dd>Mostly qualitative — describe the risk avoided rather than price it; we don't force a financial figure on it. Supporting proxies that the control is operating, not measures of fraud avoided: the share of certified positions checked against history and source evidence with a trail recorded, and the count of checks only one person can do. The value of a prevented enforcement failure or fraud case can't be reliably monetised, so the benefit stays qualitative — a stated risk reduced.</dd></div>
+                <div class="outcome__meta-row"><dt>What we'd need</dt><dd>No reliable baseline for fraud or enforcement-failure cost, and these events are rare and hard to attribute — say so plainly. Lagging and contributed-to: provability only shows over a full certification cycle, and avoided fraud is, by nature, the thing that didn't happen. Riskiest assumption: that checks are substantive, not tick-box — a recorded trail isn't the same as a real check.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">Assurance and resilience (B3)</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">Comparing data over time</a>, <a class="govuk-link" href="https://www.nao.org.uk/insights/performance-measurement-by-regulators/">NAO — performance measurement</a></p>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <!-- WIDER ECONOMIC -->
+          <section id="wider-economic">
+            <h2 class="govuk-heading-l">Wider economic</h2>
+            <div class="doc-prose group-blurb">
+              <p class="govuk-body">Better for producers and beyond — less burden on those who comply, and a fairer, wider funding base. The capability contributes to these alongside producers and regulator action; it does not deliver them alone.</p>
+            </div>
+
+            <div class="outcome">
+              <h3 class="govuk-heading-m outcome__title">Effective regulation (B2)</h3>
+              <p class="govuk-body">The system surfaces non-compliance and gaps in the population — candidate free riders and producers who avoid the scheme. If they are then brought in, cost recovery widens the funding base, so the cost of the scheme is shared more fairly across the producers who should be paying.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we'd size it</dt><dd>Count the credible candidate gaps the system surfaces for the regulator to act on — that's the capability-owned unit. Cost recovery (the funding base widened as those brought in start paying) is downstream and regulator-delivered: the capability contributes to it but never books it as its own saving.</dd></div>
+                <div class="outcome__meta-row"><dt>What we'd need</dt><dd>A baseline of the current population gap and what a brought-in producer contributes (not held today). Lagging and contributed-to: the capability surfaces gaps near-term, but cost recovery is delivered with regulator enforcement over time. Riskiest assumption: that surfaced gaps are genuinely liable — volume isn't the point, so check flagged gaps are real before counting any recovery, and don't skew effort to the easy-to-find.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">Effective regulation (B2)</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey-IT feature gaps</a>, <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">Data comparison evidence base</a></p>
+            </div>
+
+            <div class="outcome">
+              <h3 class="govuk-heading-m outcome__title">Easier to comply (C1)</h3>
+              <p class="govuk-body">The burden on producers is as low as it can be while still proving compliance. When the regulator's own work is smoother, producers face less chasing and fewer resubmissions — saving producers' time.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we'd size it</dt><dd>Producer time and effort saved per submission — fewer steps, fewer resubmissions, less chasing — multiplied by the number of producers and submissions. This is the wider-economic time-saved-for-users measure. C1 and C3 can overlap where a resubmission is caused by a slow or wrong answer — avoid counting the same avoided resubmission in both.</dd></div>
+                <div class="outcome__meta-row"><dt>What we'd need</dt><dd>A baseline of current producer effort and resubmission rates (not captured today — needs producer-side research and submission data). Readable only once producers submit through the system and those baselines exist. The saving sits with the wider producer-facing service — the capability contributes, it doesn't own or bank it. Riskiest assumption: that lower burden doesn't mean weaker assurance — pair with the rate of issues missed and later corrected.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">Easier to comply (C1)</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">Single view of a producer</a>, <a class="govuk-link" href="/docs/caseworking/product/value-proposition">Value proposition</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits">Measuring service benefits</a></p>
+            </div>
+
+            <div class="outcome">
+              <h3 class="govuk-heading-m outcome__title">Fairness (C2)</h3>
+              <p class="govuk-body">Producers who comply are not left carrying the cost of those who don't. As free riders and drop-offs are brought in, the obligation sits where it belongs and honest producers' compliance counts for something — polluter-pays holding. This is the producer-facing side of B2, not a separate gain: it's the same gap viewed from the compliant producer's side.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we'd size it</dt><dd>Qualitatively, read with producer research: whether the share of the obligation carried by compliant producers stops rising to cover those who avoid the scheme. There is no near-term measure the capability owns, and the underlying gap is already sized under B2 — so the unit here is the description of fairness restored, not a second figure.</dd></div>
+                <div class="outcome__meta-row"><dt>What we'd need</dt><dd>No near-term, capability-owned data — burden-distribution data doesn't exist today, so read it qualitatively until it does. Lagging and contributed-to: fairness lands only as gaps are closed, with producers and regulator action. Riskiest assumption: that fairness is what compliant producers experience, not the count of gaps found — and that we don't double-count it against B2.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">Fairness (C2)</a>, <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">Data comparison evidence base</a>, <a class="govuk-link" href="/docs/caseworking/product/value-proposition">Value proposition</a></p>
+            </div>
+
+            <div class="outcome">
+              <h3 class="govuk-heading-m outcome__title">Well supported (C3)</h3>
+              <p class="govuk-body">Support today is scattered across email and phone, with no shared record of the back-and-forth that settles a submission. Producers should get a clear answer in time to act on it, and the same answer wherever they ask — saving the time they lose waiting, and avoiding the failed or resubmitted submissions that a late or wrong answer causes.</p>
+              <dl class="outcome__meta">
+                <div class="outcome__meta-row"><dt>How we'd size it</dt><dd>Producer time waiting for an answer — from query to a clear answer, across all queries — plus the resubmissions prevented by answering in time. C1 and C3 can overlap where a resubmission follows a slow or wrong answer — don't count the same avoided resubmission in both.</dd></div>
+                <div class="outcome__meta-row"><dt>What we'd need</dt><dd>There's no tracked support channel today and no shared record, so there's no baseline yet — one has to exist before this can be measured. Near-term once a channel is in place, but contributed-to, as the answer's real-world effect sits with the producer. Riskiest assumption: that faster is better — a quick wrong answer is worse, so track answers later reopened or revised.</dd></div>
+              </dl>
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">Well supported (C3)</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">Single view of a producer</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">Knowing what needs attention</a></p>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <!-- WHERE WE WOULD START SIZING -->
+          <section id="where-we-start-sizing">
+            <h2 class="govuk-heading-l">Where we'd start sizing</h2>
+            <div class="doc-prose">
+              <p class="govuk-body">Some opportunities can be sized soon after the first checks run on-system. Others need a baseline or a channel that doesn't exist today, so the honest first step is to set those up before sizing anything.</p>
+              <ul class="govuk-list govuk-list--bullet start-list">
+                <li><strong>A2 — caseworker hours freed by auto-clearing compliant producers.</strong> <span class="start__when">Easiest to size now: readable as an auto-clear rate against time per manual check once the first checks are on-system. Capability-owned.</span></li>
+                <li><strong>B1 — unit cost to assess one producer, and growth avoided.</strong> <span class="start__when">Same data as A2, viewed as cost-per-producer. Capability-owned, but only reads against a full reporting cycle — not immediate. Size the freed hours once.</span></li>
+                <li><strong>A3 — time and steps to assemble a producer's full position.</strong> <span class="start__when">Sizeable once work is on-system, but needs a before baseline from observing real casework first.</span></li>
+                <li><strong>B2 — credible candidate gaps surfaced.</strong> <span class="start__when">Near-term to count, but cost recovery is regulator-delivered and lagging — contributed to, never banked by the capability.</span></li>
+                <li><strong>A1 — decisions later overturned or appealed.</strong> <span class="start__when">Needs a baseline first: neither the overturn rate nor the per-challenge cost is captured today.</span></li>
+                <li><strong>C1, C3 — producer time saved.</strong> <span class="start__when">Needs producer-side research and a tracked support channel that don't exist yet. Lagging and contributed-to.</span></li>
+                <li><strong>B3 — provability and resilience.</strong> <span class="start__when">Stays qualitative — describe the risk avoided. Don't force a figure.</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <!-- WHAT WE ARE STILL WORKING OUT -->
+          <section id="to-discuss">
+            <h2 class="govuk-heading-l">What we are still working out</h2>
+            <div class="doc-prose">
+              <ul class="govuk-list govuk-list--bullet">
+                <li><strong>Baselines we don't capture today.</strong> Most measures have no starting point. We don't capture hours per assessment, the share of producers compliant, overturn and appeal rates, assembly time, producer effort, resubmission rates, or support-query times. We'd set these baselines before sizing — say so plainly rather than reach for a number.</li>
+                <li><strong>Optimism bias and sensitivity.</strong> People tend to overestimate. Each opportunity flags its riskiest assumption to test, and we'd run sensitivity analysis on the riskiest before any business case (HMT Green Book).</li>
+                <li><strong>Honest attribution — lagging and contributed-to benefits.</strong> Cost recovery, polluter-pays fairness and producer time saved are delivered with producers and regulator action over time. The capability contributes to them; it doesn't bank them. We keep these separate from the near-term, capability-owned benefits so the case doesn't lean on the outcomes easiest to overstate.</li>
+                <li><strong>An analyst and a Green Book appraisal.</strong> This is a conversation starter, not a costed case. Turning it into one needs an analyst to quantify against baselines and a full HMT Green Book appraisal — including the double-count checks (B1/A2, B2/C2, C1/C3) made here.</li>
+              </ul>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <!-- EVIDENCE -->
+          <section id="evidence">
+            <h2 class="govuk-heading-l">Where the evidence comes from</h2>
+            <div class="doc-prose">
+              <p class="govuk-body">Every opportunity is grounded in a source.</p>
+
+              <h3 class="govuk-heading-m">Method</h3>
+              <ul class="govuk-list govuk-list--bullet">
+                <li><a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits">GDS — Measuring service benefits</a> (the cashable / non-cashable / wider-economic types; baseline-first; optimism bias)</li>
+                <li><a class="govuk-link" href="https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government">HMT Green Book</a> — appraisal and evaluation; <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-cost-per-transaction">GDS — Measuring cost per transaction</a>; <a class="govuk-link" href="https://www.nao.org.uk/insights/performance-measurement-by-regulators/">NAO — performance measurement by regulators</a></li>
+              </ul>
+
+              <h3 class="govuk-heading-m">Our outcomes, problem statements and research</h3>
+              <ul class="govuk-list govuk-list--bullet">
+                <li>Product: <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">Capability outcomes</a>, <a class="govuk-link" href="/docs/caseworking/product/value-proposition">value proposition</a>, <a class="govuk-link" href="/docs/caseworking/product/product-vision">product vision</a></li>
+                <li>Problem statements: <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-checking-submissions-off-the-service">checking off the service</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">single view of a producer</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">knowing what needs attention</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">supporting regulators</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">case allocation</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">comparing data over time</a></li>
+                <li>Research: <a class="govuk-link" href="/docs/caseworking/research/compliance-checks-on-submissions">compliance checks on submissions</a>, <a class="govuk-link" href="/docs/caseworking/research/regulator-checklist-direct-registrants">regulator checklist</a>, <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">data comparison evidence base</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">grey-IT feature gaps</a></li>
+              </ul>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <section id="next">
+            <h2 class="govuk-heading-m">Let's size this together</h2>
+            <div class="doc-prose">
+              <p class="govuk-body">Use this to start the conversation. We would like your view on three things:</p>
+              <ul class="govuk-list govuk-list--bullet">
+                <li>Are these the right nine outcomes to build a benefits case on, and have we tagged each to the right GDS benefit type?</li>
+                <li>Which baselines should we set up first — and who owns capturing the casework time, overturn rates and producer effort we don't measure today?</li>
+                <li>Is the line we've drawn between capability-owned and contributed-to benefits one stakeholders would accept in a Green Book case?</li>
+              </ul>
+              <p class="govuk-body">Mark up anything that does not ring true, and we will shape it from there.</p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41">
+            <path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"/>
+          </svg>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
