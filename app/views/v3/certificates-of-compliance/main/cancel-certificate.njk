@@ -16,6 +16,7 @@
   {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
   {% set producerType = "Producer" if cert.type != "compliance-scheme" else "Compliance scheme" %}
   {% set producerTypeLower = "producer" if cert.type != "compliance-scheme" else "compliance scheme" %}
+  {% set notMet = "as not met" if cert.type != "compliance-scheme" else "" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
@@ -62,7 +63,7 @@
               value: "submitted-early",
               text: "" + producerType + " can meet recycling obligations",
               hint: {
-                text: "" + docType + " submitted as not met with time to buy PRNs"
+                text: "" + docType + " submitted " + notMet + " with time to acquire PRNs or PERNs"
                     }
             },
             {
