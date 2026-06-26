@@ -18,6 +18,10 @@
   <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
 
   <style>
+    /* GOV.UK Frontend sets GDS Transport per-class, not on <body>. In a self-contained
+       doc, bare elements (span/dt/dd) would otherwise fall back to Times — set it here. */
+    body { font-family: "GDS Transport", arial, sans-serif; }
+
     .doc-prose { max-width: 42em; }
 
     /* Prominent statement block for the key "what good looks like" line */
