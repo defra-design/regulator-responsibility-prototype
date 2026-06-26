@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Allocation roles by regulator team type</title>
+  <meta name="description" content="High-level requirements for the two allocation roles and how each regulator team type uses them.">
+  <meta name="artifact-type" content="guide">
+  <meta name="artifact-date" content="2026-06-26">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    body { font-family: "GDS Transport", arial, sans-serif; }
+
+    .value-prop {
+      border-left: 8px solid #1d70b8;
+      padding: 10px 0 10px 22px;
+      margin: 24px 0 32px;
+    }
+    .value-prop p { font-size: 1.4rem; line-height: 1.4; font-weight: 700; margin: 0; }
+
+    figure.shot { margin: 0 0 8px; }
+    figure.shot img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #b1b4b6;
+      display: block;
+    }
+    figure.shot figcaption {
+      font-size: 1rem;
+      color: #505a5f;
+      margin-top: 6px;
+    }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulator capability
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text">Requirements</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <span class="govuk-caption-xl">Certificates of compliance &middot; Allocation</span>
+          <h1 class="govuk-heading-xl">Allocation roles by regulator team type</h1>
+
+          <p class="govuk-body-l">There are two allocation roles. How a team uses them depends on its size and how it wants to share work.</p>
+
+          <div class="value-prop">
+            <p>The roles stay the same. The team type decides who allocates, and whether work is shared one process at a time or for the whole year.</p>
+          </div>
+
+          <p class="govuk-body">There are four regulators: the Environment Agency (England), Natural Resources Wales, the Scottish Environment Protection Agency, and the Northern Ireland Environment Agency. A regulator only allocates producers to caseworkers in its own nation.</p>
+
+          <h2 class="govuk-heading-l" id="contents">Contents</h2>
+          <ul class="govuk-list">
+            <li><a class="govuk-link" href="#roles">The two roles</a></li>
+            <li><a class="govuk-link" href="#ea">Environment Agency &mdash; large team</a></li>
+            <li><a class="govuk-link" href="#devolved-now">Devolved nations &mdash; short term</a></li>
+            <li><a class="govuk-link" href="#devolved-later">Devolved nations &mdash; longer term</a></li>
+            <li><a class="govuk-link" href="#compare">How the team types compare</a></li>
+            <li><a class="govuk-link" href="#prototype">See it in the prototype</a></li>
+          </ul>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <h2 class="govuk-heading-l" id="roles">The two roles</h2>
+
+          <h3 class="govuk-heading-m">Admin user</h3>
+          <p class="govuk-body">Oversees the queue and shares work out. An admin user can:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>view a summary of submissions</li>
+            <li>view the current task allocations by individual</li>
+            <li>view cases assigned to them</li>
+            <li>assign an unallocated case to an individual basic user</li>
+            <li>assign a case to themselves</li>
+            <li>unassign a case</li>
+            <li>bulk assign cases to individual basic user</li>
+            <li>add a case note to a case</li>
+            <li>view submission history</li>
+          </ul>
+
+          <figure class="shot">
+            <img src="/public/images/allocation-role-requirements/admin-user-certificates.png" alt="Admin user certificates page showing pending submissions to assign, work in progress, and each caseworker's active caseload.">
+            <figcaption>Admin user &mdash; the queue overview, with work to assign and each caseworker's caseload.</figcaption>
+          </figure>
+
+          <h3 class="govuk-heading-m">Basic user</h3>
+          <p class="govuk-body">Works the cases assigned to them. A basic user does not allocate. A basic user can:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>review a submission assigned to them</li>
+            <li>accept or cancel a certificate</li>
+            <li>add a case note to a case</li>
+            <li>view submission history</li>
+          </ul>
+
+          <figure class="shot">
+            <img src="/public/images/allocation-role-requirements/basic-user-certificates.png" alt="Basic user certificates page showing their own caseload split into submissions to action and completed submissions.">
+            <figcaption>Basic user &mdash; their own caseload only, split into work to action and completed work.</figcaption>
+          </figure>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <h2 class="govuk-heading-l" id="ea">Environment Agency &mdash; large team</h2>
+          <p class="govuk-body">The Environment Agency is a large team, so it splits the two roles between different people.</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>An <strong>admin user</strong> oversees the queue and shares work out, by single case or in bulk.</li>
+            <li>A <strong>basic user</strong> works the cases assigned to them and reviews each one.</li>
+          </ul>
+          <p class="govuk-body">Allocation is the admin user's job. The basic user never sees an unassigned pool &mdash; only their own work.</p>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <h2 class="govuk-heading-l" id="devolved-now">Devolved nations &mdash; short term</h2>
+          <p class="govuk-body">A devolved nation team is small. In the short term, one person uses the <strong>admin user</strong> role to manage their own work for certificates of compliance.</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>They use the admin user view to see what is in the queue.</li>
+            <li>They assign cases to themselves and work through them.</li>
+            <li>There is no separate basic user &mdash; the same person allocates and reviews.</li>
+          </ul>
+          <p class="govuk-body">This reuses the admin user role without changes. No new features are needed for a small team to start working certificates.</p>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <h2 class="govuk-heading-l" id="devolved-later">Devolved nations &mdash; longer term</h2>
+          <p class="govuk-body">In the longer term, a devolved team allocates by producer for the whole year, rather than one process at a time.</p>
+          <p class="govuk-body">A coordinator assigns each producer to a caseworker once for the scheme year. That allocation then holds across every process &mdash; registration, approved persons, packaging data, and certificates of compliance &mdash; until the coordinator reassigns it.</p>
+
+          <figure class="shot">
+            <img src="/public/images/allocation-role-requirements/preassigned-allocate.png" alt="Page asking who the coordinator is assigning producers to, with a caseworker chosen from a list.">
+            <figcaption>The coordinator assigns producers to a caseworker for the year.</figcaption>
+          </figure>
+
+          <p class="govuk-body">Each caseworker then has one work queue of their producers, grouped by what needs attention. At the January certification point, certificates of compliance is the live process. The queue surfaces those reviews. Other processes stay quiet until they are due.</p>
+
+          <figure class="shot">
+            <img src="/public/images/allocation-role-requirements/preassigned-certificates.png" alt="Caseworker work queue titled Your producers, grouped into producers that need attention now, listing submissions to action across processes.">
+            <figcaption>The caseworker's year-wide queue &mdash; their producers, with what needs attention now.</figcaption>
+          </figure>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <h2 class="govuk-heading-l" id="compare">How the team types compare</h2>
+          <table class="govuk-table">
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Team type</th>
+                <th scope="col" class="govuk-table__header">Roles used</th>
+                <th scope="col" class="govuk-table__header">Who allocates</th>
+                <th scope="col" class="govuk-table__header">How work is shared</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Environment Agency (large team)</th>
+                <td class="govuk-table__cell">Admin user and basic user</td>
+                <td class="govuk-table__cell">Admin user</td>
+                <td class="govuk-table__cell">By case, one process at a time</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Devolved nation, short term</th>
+                <td class="govuk-table__cell">Admin user only</td>
+                <td class="govuk-table__cell">The person doing the work, to themselves</td>
+                <td class="govuk-table__cell">By case, one process at a time</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Devolved nation, longer term</th>
+                <td class="govuk-table__cell">Coordinator and caseworker</td>
+                <td class="govuk-table__cell">Coordinator</td>
+                <td class="govuk-table__cell">By producer, for the whole year across all processes</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <h2 class="govuk-heading-l" id="prototype">See it in the prototype</h2>
+          <ul class="govuk-list">
+            <li><a class="govuk-link" href="/v3/certificates-of-compliance/allocation/admin-user/scenario">Admin user</a></li>
+            <li><a class="govuk-link" href="/v3/certificates-of-compliance/allocation/basic-user/scenario">Basic user</a></li>
+            <li><a class="govuk-link" href="/v3/certificates-of-compliance/allocation/preassigned/allocate">Assign producers for the year (coordinator)</a></li>
+            <li><a class="govuk-link" href="/v3/certificates-of-compliance/allocation/preassigned/certificates">Caseworker's year-wide queue</a></li>
+          </ul>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
