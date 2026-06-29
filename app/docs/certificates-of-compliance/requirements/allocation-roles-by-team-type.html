@@ -8,7 +8,7 @@
     <title>Allocation roles by regulator team type</title>
     <meta name="description" content="High-level requirements for the two allocation roles and how each regulator team type uses them.">
     <meta name="artifact-type" content="guide">
-    <meta name="artifact-date" content="2026-06-26">
+    <meta name="artifact-date" content="2026-06-29">
 
     <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
     <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -109,7 +109,7 @@
             <p class="govuk-body-l">There are two allocation roles. How a team uses them depends on its size and how it wants to share work.</p>
 
             <div class="value-prop">
-              <p>The roles stay the same. The team type decides who allocates, and whether work is shared one process at a time or for the whole year.</p>
+              <p>The roles stay the same. The team type decides who allocates and how work is shared out.</p>
             </div>
 
             <p class="govuk-body">There are four regulators: the Environment Agency (England), Natural Resources Wales, the Scottish Environment Protection Agency, and the Northern Ireland Environment Agency. A regulator only allocates producers to caseworkers in its own nation.</p>
@@ -120,13 +120,26 @@
                 <a class="govuk-link" href="#roles">The two roles</a>
               </li>
               <li>
-                <a class="govuk-link" href="#ea">Environment Agency &mdash; large team</a>
+                <a class="govuk-link" href="#current">Current state &mdash; what we are building</a>
+                <ul class="govuk-list">
+                  <li>
+                    <a class="govuk-link" href="#ea-now">Environment Agency &mdash; large team</a>
+                  </li>
+                  <li>
+                    <a class="govuk-link" href="#devolved-now">Devolved nations &mdash; small team</a>
+                  </li>
+                </ul>
               </li>
               <li>
-                <a class="govuk-link" href="#devolved-now">Devolved nations &mdash; short term</a>
-              </li>
-              <li>
-                <a class="govuk-link" href="#devolved-later">Devolved nations &mdash; longer term</a>
+                <a class="govuk-link" href="#future">Future state &mdash; exploration</a>
+                <ul class="govuk-list">
+                  <li>
+                    <a class="govuk-link" href="#ea-later">Environment Agency &mdash; large team</a>
+                  </li>
+                  <li>
+                    <a class="govuk-link" href="#devolved-later">Devolved nations &mdash; large team</a>
+                  </li>
+                </ul>
               </li>
               <li>
                 <a class="govuk-link" href="#compare">How the team types compare</a>
@@ -176,7 +189,12 @@
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-            <h2 class="govuk-heading-l" id="ea">Environment Agency &mdash; large team</h2>
+            <h2 class="govuk-heading-l" id="current">Current state &mdash; what we are building</h2>
+            <p class="govuk-body">We are building this allocation model now. It uses only the two roles above. The Environment Agency operates as a large team, and the devolved nations as small teams.</p>
+
+            <hr class="govuk-section-break govuk-section-break--m">
+
+            <h3 class="govuk-heading-m" id="ea-now">Environment Agency &mdash; large team <strong class="govuk-tag govuk-tag--green">Being built</strong></h3>
             <p class="govuk-body">The Environment Agency is a large team, so it splits the two roles between different people.</p>
             <ul class="govuk-list govuk-list--bullet">
               <li>An <strong>admin user</strong> oversees the queue and assigns cases to caseworkers &mdash; one case, several at once, or in bulk &mdash; and can unassign cases too.</li>
@@ -184,10 +202,10 @@
             </ul>
             <p class="govuk-body">Allocation is the admin user's job. The basic user never sees an unassigned pool &mdash; only their own work.</p>
 
-            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            <hr class="govuk-section-break govuk-section-break--m">
 
-            <h2 class="govuk-heading-l" id="devolved-now">Devolved nations &mdash; short term</h2>
-            <p class="govuk-body">A devolved nation team is small. In the short term, the team uses the <strong>admin user</strong> role and allocates however works best for them.</p>
+            <h3 class="govuk-heading-m" id="devolved-now">Devolved nations &mdash; small team <strong class="govuk-tag govuk-tag--green">Being built</strong></h3>
+            <p class="govuk-body">A devolved nation team is small and uses the <strong>admin user</strong> role. They allocate work as suits the team best.</p>
             <ul class="govuk-list govuk-list--bullet">
               <li>They use the admin user view to see what is in the queue.</li>
               <li>They might assign cases to themselves or each other &mdash; or not allocate at all, and just find their producers and action the submission.</li>
@@ -197,15 +215,33 @@
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-            <h2 class="govuk-heading-l" id="devolved-later">Devolved nations &mdash; longer term</h2>
+            <h2 class="govuk-heading-l" id="future">Future state &mdash; exploration</h2>
 
             <div class="value-prop">
-              <p>This is exploratory. The role and allocation model are not confirmed or defined yet.</p>
+              <p>This is exploratory. The roles and allocation models below are not confirmed or defined yet.</p>
             </div>
+
+            <p class="govuk-body">As teams grow and ways of working settle, we may need to add more allocation features. These are early ideas, not commitments. Both regulators run as large teams, but allocate work in different ways.</p>
+
+            <hr class="govuk-section-break govuk-section-break--m">
+
+            <h3 class="govuk-heading-m" id="ea-later">Environment Agency &mdash; large team <strong class="govuk-tag govuk-tag--grey">Exploration</strong></h3>
+            <p class="govuk-body">As the caseload grows, the Environment Agency could allocate work by geographical area instead of case by case. Each caseworker covers one area.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Each producer belongs to a geographical area.</li>
+              <li>A producer is assigned to the caseworker who covers that area.</li>
+              <li>An admin user can still reassign work &mdash; for example, to balance caseloads or cover absence.</li>
+            </ul>
+            <p class="govuk-body">This would build on the admin user and basic user roles, adding geographical area as a way to allocate.</p>
+            <p class="govuk-body">This is a hypothesis to test. Unlike the devolved model below, it is not yet backed by user research. How areas are defined, and how a producer is assigned to one, are not decided yet.</p>
+
+            <hr class="govuk-section-break govuk-section-break--m">
+
+            <h3 class="govuk-heading-m" id="devolved-later">Devolved nations &mdash; large team <strong class="govuk-tag govuk-tag--grey">Exploration</strong></h3>
 
             <p class="govuk-body">User research tells us that devolved teams currently assign caseworkers to producers and work the whole year with that producer's submissions. So we should design the role and the allocation model around how they already work.</p>
 
-            <p class="govuk-body">In the longer term, a devolved team allocates by producer for the whole year, rather than one process at a time.</p>
+            <p class="govuk-body">As a devolved team grows, it could allocate by producer for the whole year, rather than one process at a time.</p>
             <p class="govuk-body">A coordinator assigns each producer to a caseworker once for the scheme year. That allocation then holds across every process &mdash; registration, approved persons, packaging data, and certificates of compliance &mdash; until the coordinator reassigns it.</p>
 
             <figure class="shot">
@@ -226,6 +262,7 @@
             <table class="govuk-table">
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Team type</th>
                   <th scope="col" class="govuk-table__header">Roles used</th>
                   <th scope="col" class="govuk-table__header">Who allocates</th>
@@ -234,19 +271,29 @@
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Environment Agency (large team)</th>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Being built</strong></td>
+                  <th scope="row" class="govuk-table__header">Environment Agency, large team</th>
                   <td class="govuk-table__cell">Admin user and basic user</td>
                   <td class="govuk-table__cell">Admin user</td>
                   <td class="govuk-table__cell">Admin user assigns one or more cases to a caseworker, and can bulk assign or unassign</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Devolved nation, short term</th>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Being built</strong></td>
+                  <th scope="row" class="govuk-table__header">Devolved nation, small team</th>
                   <td class="govuk-table__cell">Admin user only</td>
                   <td class="govuk-table__cell">Up to the team</td>
                   <td class="govuk-table__cell">However works best for them &mdash; they may not allocate at all, just find their producers and action the submission</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <th scope="row" class="govuk-table__header">Devolved nation, longer term</th>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Exploration</strong></td>
+                  <th scope="row" class="govuk-table__header">Environment Agency, large team</th>
+                  <td class="govuk-table__cell">Admin user and basic user</td>
+                  <td class="govuk-table__cell">Admin user</td>
+                  <td class="govuk-table__cell">By geographical area &mdash; producers go to the caseworker covering their area</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Exploration</strong></td>
+                  <th scope="row" class="govuk-table__header">Devolved nation, large team</th>
                   <td class="govuk-table__cell">Coordinator and caseworker</td>
                   <td class="govuk-table__cell">Coordinator</td>
                   <td class="govuk-table__cell">By producer, for the whole year across all processes</td>
@@ -257,6 +304,8 @@
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
             <h2 class="govuk-heading-l" id="prototype">See it in the prototype</h2>
+
+            <h3 class="govuk-heading-m">Current state <strong class="govuk-tag govuk-tag--green">Being built</strong></h3>
             <ul class="govuk-list">
               <li>
                 <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/admin-user/scenario">Admin user</a>
@@ -264,6 +313,10 @@
               <li>
                 <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/basic-user/scenario">Basic user</a>
               </li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Future state <strong class="govuk-tag govuk-tag--grey">Exploration</strong></h3>
+            <ul class="govuk-list">
               <li>
                 <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/preassigned/allocate">Assign producers for the year (coordinator)</a>
               </li>
