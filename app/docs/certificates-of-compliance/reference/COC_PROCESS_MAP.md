@@ -1,4 +1,4 @@
-# CoC - User journeys
+# Certificate of compliance — user journeys
 
 End-to-end service design view of the certificate of compliance (CoC) process, covering both the producer journey and the regulator journey side by side.
 

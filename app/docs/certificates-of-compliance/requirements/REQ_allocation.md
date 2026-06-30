@@ -1,4 +1,4 @@
-# Allocation — CSOC requirements
+# Allocation — requirements
 
 > Status: Updated · Prototype version: v3 · Originally captured: 2026-06-03 · Last updated: 2026-06-10
 > Purpose: Hand the allocation prototype design over to business analysts and engineers to scope and build.

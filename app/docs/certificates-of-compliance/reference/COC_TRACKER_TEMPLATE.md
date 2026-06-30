@@ -1,4 +1,4 @@
-# CoC Tracker — allocation tracking template
+# Allocation tracking template
 
 Source file: `CoC Tracker.xlsx` (snapshot 7 May 2026, supplied by stakeholder).
 

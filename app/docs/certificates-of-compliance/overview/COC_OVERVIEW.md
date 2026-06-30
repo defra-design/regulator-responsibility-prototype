@@ -1,4 +1,4 @@
-# CoC - Overview
+# Certificate of compliance: overview
 
 Guidance and regulations for certificates of compliance (CoC) and statements of compliance under the Extended Producer Responsibility for packaging (pEPR).
 
