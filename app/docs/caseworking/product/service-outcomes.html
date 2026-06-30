@@ -47,6 +47,23 @@
     @media (max-width: 30em) { .outcome__meta-row { display: block; } .outcome__meta dt { margin-bottom: 4px; } }
     .outcome__evidence { font-size: 16px; color: #505a5f; margin: 16px 0 0; }
 
+    /* Outcome benefit diagram — a simple "today → with the capability" contrast */
+    .viz { display: flex; align-items: stretch; margin: 32px 0 36px; max-width: 44em; border: 1px solid #b1b4b6; border-radius: 8px; overflow: hidden; }
+    .viz__side { flex: 1 1 0; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .viz__side--today { background: #f3f2f1; }
+    .viz__side--benefit { background: #f3f9f5; }
+    .viz__tag { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: #505a5f; }
+    .viz__side--benefit .viz__tag { color: #00703c; }
+    .viz__glyph { height: 44px; width: auto; display: block; }
+    .viz__label { font-weight: 700; font-size: 16px; color: #0b0c0c; line-height: 1.25; }
+    .viz__arrow { display: flex; align-items: center; justify-content: center; padding: 0 6px; background: #fff; border-left: 1px solid #b1b4b6; border-right: 1px solid #b1b4b6; }
+    .viz__arrow svg { display: block; }
+    @media (max-width: 34em) {
+      .viz { flex-direction: column; }
+      .viz__arrow { border: 0; border-top: 1px solid #b1b4b6; border-bottom: 1px solid #b1b4b6; padding: 6px 0; }
+      .viz__arrow svg { transform: rotate(90deg); }
+    }
+
     /* Where we would start — measure plus a muted "when" */
     .start-list { max-width: 44em; }
     .start-list .start__when { display: block; font-size: 16px; color: #505a5f; }
@@ -156,6 +173,28 @@
               <span class="outcome__kicker">Confidence in decisions</span>
               <h3 class="govuk-heading-m outcome__title">I trust the data in the system, so I have confidence in the decisions I make</h3>
               <p class="govuk-body">I work from the same trusted data and can show the evidence behind a call. Confidence comes from knowing the position is sound, not from hoping it is.</p>
+              <div class="viz">
+                <div class="viz__side viz__side--today">
+                  <span class="viz__tag">Today</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <rect x="9" y="11" width="22" height="28" rx="2" fill="#fff" stroke="#b1b4b6" stroke-width="2"/>
+                    <rect x="15" y="7" width="22" height="28" rx="2" fill="#fff" stroke="#b1b4b6" stroke-width="2"/>
+                    <rect x="21" y="3" width="22" height="28" rx="2" fill="#fff" stroke="#505a5f" stroke-width="2"/>
+                    <path d="M29 12a3.5 3.5 0 1 1 4 3.5c0 1.5-1 1.8-1 3.2" fill="none" stroke="#505a5f" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="32" cy="23" r="1.4" fill="#505a5f"/>
+                  </svg>
+                  <span class="viz__label">Different versions of the data</span>
+                </div>
+                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="viz__side viz__side--benefit">
+                  <span class="viz__tag">With the capability</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <rect x="17" y="6" width="24" height="30" rx="2" fill="#fff" stroke="#00703c" stroke-width="2"/>
+                    <path d="M23 21l4 4 8-10" fill="none" stroke="#00703c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="viz__label">One trusted source, evidence to hand</span>
+                </div>
+              </div>
               <dl class="outcome__meta">
                 <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Non-cashable — cost or risk avoided</dd></div>
                 <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>A regular staff survey shows rising confidence in the data and in evidencing a decision, read alongside the rate of decisions later overturned.</dd></div>
@@ -168,6 +207,29 @@
               <span class="outcome__kicker">Meaningful, targeted work</span>
               <h3 class="govuk-heading-m outcome__title">My time goes on the producers that aren&rsquo;t complying, not on hand-checking the ones that are</h3>
               <p class="govuk-body">Today I hand-check every producer, including compliant ones. The system clears the straightforward ones so I focus where there is a real problem — which means less non-compliance slips through.</p>
+              <div class="viz">
+                <div class="viz__side viz__side--today">
+                  <span class="viz__tag">Today</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <circle cx="9" cy="22" r="5" fill="#fff" stroke="#505a5f" stroke-width="2"/>
+                    <circle cx="22" cy="22" r="5" fill="#fff" stroke="#505a5f" stroke-width="2"/>
+                    <circle cx="35" cy="22" r="5" fill="#fff" stroke="#505a5f" stroke-width="2"/>
+                    <circle cx="48" cy="22" r="5" fill="#fff" stroke="#505a5f" stroke-width="2"/>
+                  </svg>
+                  <span class="viz__label">Hand-check every producer</span>
+                </div>
+                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="viz__side viz__side--benefit">
+                  <span class="viz__tag">With the capability</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <circle cx="9" cy="22" r="5" fill="#dee0e2" stroke="#b1b4b6" stroke-width="2"/>
+                    <circle cx="22" cy="22" r="5" fill="#dee0e2" stroke="#b1b4b6" stroke-width="2"/>
+                    <circle cx="35" cy="22" r="6.5" fill="#fff" stroke="#d4351c" stroke-width="2.5"/>
+                    <circle cx="48" cy="22" r="5" fill="#dee0e2" stroke="#b1b4b6" stroke-width="2"/>
+                  </svg>
+                  <span class="viz__label">Focus on the few not complying</span>
+                </div>
+              </div>
               <dl class="outcome__meta">
                 <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Cashable and non-cashable — capacity freed, and risk reduced</dd></div>
                 <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>The share of compliant producers cleared without manual casework rises, so effort concentrates on the rest. The auto-clear rate is the usable proxy — time on non-compliance can&rsquo;t be measured directly.</dd></div>
@@ -180,6 +242,30 @@
               <span class="outcome__kicker">A good place to work</span>
               <h3 class="govuk-heading-m outcome__title">I can do the work in one place, and the system tells me what to work on</h3>
               <p class="govuk-body">The work sits in one place rather than scattered across spreadsheets and inboxes, and the system points me to what needs attention — so I&rsquo;m not hunting for what to do next, I can get on with the job.</p>
+              <div class="viz">
+                <div class="viz__side viz__side--today">
+                  <span class="viz__tag">Today</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <rect x="4" y="6" width="18" height="13" rx="2" fill="#fff" stroke="#b1b4b6" stroke-width="2" transform="rotate(-8 13 12)"/>
+                    <rect x="33" y="5" width="18" height="13" rx="2" fill="#fff" stroke="#b1b4b6" stroke-width="2" transform="rotate(7 42 11)"/>
+                    <rect x="7" y="25" width="18" height="13" rx="2" fill="#fff" stroke="#b1b4b6" stroke-width="2" transform="rotate(6 16 31)"/>
+                    <rect x="32" y="26" width="18" height="13" rx="2" fill="#fff" stroke="#b1b4b6" stroke-width="2" transform="rotate(-7 41 32)"/>
+                  </svg>
+                  <span class="viz__label">Spread across spreadsheets and inboxes</span>
+                </div>
+                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="viz__side viz__side--benefit">
+                  <span class="viz__tag">With the capability</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <rect x="13" y="5" width="30" height="34" rx="2" fill="#fff" stroke="#00703c" stroke-width="2"/>
+                    <rect x="13" y="5" width="30" height="8" fill="#00703c"/>
+                    <rect x="18" y="19" width="20" height="3" rx="1.5" fill="#b1b4b6"/>
+                    <rect x="18" y="26" width="20" height="3" rx="1.5" fill="#1d70b8"/>
+                    <rect x="18" y="33" width="20" height="3" rx="1.5" fill="#b1b4b6"/>
+                  </svg>
+                  <span class="viz__label">One place that shows what needs attention</span>
+                </div>
+              </div>
               <dl class="outcome__meta">
                 <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Non-cashable — cost or risk avoided</dd></div>
                 <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>The time and steps to assemble a producer&rsquo;s full position fall, read alongside staff reporting whether the tool helps or hinders.</dd></div>
@@ -202,6 +288,38 @@
               <span class="outcome__kicker">Cost to regulate</span>
               <h3 class="govuk-heading-m outcome__title">It costs less to regulate each producer</h3>
               <p class="govuk-body">The same team covers more of the regulated population without growing. Routine, repeatable checks done by hand today are done by the system instead.</p>
+              <div class="viz">
+                <div class="viz__side viz__side--today">
+                  <span class="viz__tag">Today</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <g fill="#505a5f">
+                      <circle cx="8" cy="11" r="3.6"/><path d="M3 23c0-3.2 2.2-5.5 5-5.5s5 2.3 5 5.5z"/>
+                      <circle cx="18" cy="11" r="3.6"/><path d="M13 23c0-3.2 2.2-5.5 5-5.5s5 2.3 5 5.5z"/>
+                    </g>
+                    <g fill="#b1b4b6">
+                      <circle cx="35" cy="15" r="2.4"/><circle cx="44" cy="15" r="2.4"/>
+                      <circle cx="35" cy="25" r="2.4"/><circle cx="44" cy="25" r="2.4"/>
+                    </g>
+                  </svg>
+                  <span class="viz__label">The same team covers fewer producers</span>
+                </div>
+                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="viz__side viz__side--benefit">
+                  <span class="viz__tag">With the capability</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <g fill="#505a5f">
+                      <circle cx="8" cy="11" r="3.6"/><path d="M3 23c0-3.2 2.2-5.5 5-5.5s5 2.3 5 5.5z"/>
+                      <circle cx="18" cy="11" r="3.6"/><path d="M13 23c0-3.2 2.2-5.5 5-5.5s5 2.3 5 5.5z"/>
+                    </g>
+                    <g fill="#00703c">
+                      <circle cx="31" cy="8" r="2.4"/><circle cx="40" cy="8" r="2.4"/><circle cx="49" cy="8" r="2.4"/>
+                      <circle cx="31" cy="18" r="2.4"/><circle cx="40" cy="18" r="2.4"/><circle cx="49" cy="18" r="2.4"/>
+                      <circle cx="31" cy="28" r="2.4"/><circle cx="40" cy="28" r="2.4"/><circle cx="49" cy="28" r="2.4"/>
+                    </g>
+                  </svg>
+                  <span class="viz__label">The same team covers more</span>
+                </div>
+              </div>
               <dl class="outcome__meta">
                 <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Cashable — money or capacity saved</dd></div>
                 <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>Caseworker effort, or unit cost, to assess one producer falls — while the share of the population covered rises.</dd></div>
@@ -214,6 +332,25 @@
               <span class="outcome__kicker">Effective regulation</span>
               <h3 class="govuk-heading-m outcome__title">Producers at risk are spotted early and supported to comply</h3>
               <p class="govuk-body">Regulators get efficient tools to spot producers at risk early, before a small problem becomes non-compliance. They can step in at the right time with support, so producers can be helped back on track. As more producers comply, the cost falls where it should — on those who under-report or avoid the scheme, not on the producers who comply. The principle is always to help producers comply; fees and sanctions are a last resort.</p>
+              <div class="viz">
+                <div class="viz__side viz__side--today">
+                  <span class="viz__tag">Today</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <path d="M6 35 L20 31 L34 22 L47 8" fill="none" stroke="#d4351c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="47" cy="8" r="4" fill="#d4351c"/>
+                  </svg>
+                  <span class="viz__label">Problems found late</span>
+                </div>
+                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="viz__side viz__side--benefit">
+                  <span class="viz__tag">With the capability</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <path d="M6 31 L17 21 L25 23 L35 29 L48 31" fill="none" stroke="#00703c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="17" cy="21" r="4" fill="#1d70b8"/>
+                  </svg>
+                  <span class="viz__label">Spotted early, supported back on track</span>
+                </div>
+              </div>
               <dl class="outcome__meta">
                 <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Wider economic and non-cashable — fairer shares and more accurate recovery, and better for producers and beyond</dd></div>
                 <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>More at-risk producers are caught and supported back to compliance early, before enforcement is needed. Overall compliance rising, with fewer cases reaching sanctions, is the lagging outcome the capability contributes to.</dd></div>
@@ -226,6 +363,25 @@
               <span class="outcome__kicker">More recycling</span>
               <h3 class="govuk-heading-m outcome__title">More of the packaging put on the market actually gets recycled</h3>
               <p class="govuk-body">This is what the scheme exists to do. Producers must fund recycling for a set share of the packaging they report, so accurate data makes that obligation apply to the true amount. Today, under-reporting and producers who avoid the scheme hold the obligation below the true level. Good compliance work closes that gap, so more packaging is funded for recycling. Whether that becomes more recycling or just a higher price depends on whether recycling capacity can grow.</p>
+              <div class="viz">
+                <div class="viz__side viz__side--today">
+                  <span class="viz__tag">Today</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <rect x="19" y="5" width="18" height="34" rx="1.5" fill="none" stroke="#b1b4b6" stroke-width="2" stroke-dasharray="3 3"/>
+                    <rect x="19" y="27" width="18" height="12" rx="1.5" fill="#00703c"/>
+                  </svg>
+                  <span class="viz__label">Under-reporting holds the obligation low</span>
+                </div>
+                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="viz__side viz__side--benefit">
+                  <span class="viz__tag">With the capability</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <rect x="19" y="5" width="18" height="34" rx="1.5" fill="none" stroke="#b1b4b6" stroke-width="2" stroke-dasharray="3 3"/>
+                    <rect x="19" y="8" width="18" height="31" rx="1.5" fill="#00703c"/>
+                  </svg>
+                  <span class="viz__label">The obligation matches the true amount</span>
+                </div>
+              </div>
               <dl class="outcome__meta">
                 <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Wider economic — better for the environment and the circular economy</dd></div>
                 <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>The recycling obligation is met against true reported tonnage, and recycled packaging rises over time. This is a lagging outcome the capability contributes to — accurate data is one input among many.</dd></div>
@@ -238,6 +394,33 @@
               <span class="outcome__kicker">Assurance</span>
               <h3 class="govuk-heading-m outcome__title">Decisions are provable and defensible</h3>
               <p class="govuk-body">A certified position can be checked against its history and source data rather than taken on trust — guarding against faked evidence like PRN and PERN notes. Decisions hold up because the evidence and the trail behind them are kept, and they stay consistent across caseworkers and, where evidenced, the four nations.</p>
+              <div class="viz">
+                <div class="viz__side viz__side--today">
+                  <span class="viz__tag">Today</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <rect x="15" y="5" width="24" height="32" rx="2" fill="#fff" stroke="#b1b4b6" stroke-width="2"/>
+                    <line x1="20" y1="13" x2="34" y2="13" stroke="#b1b4b6" stroke-width="2"/>
+                    <line x1="20" y1="19" x2="34" y2="19" stroke="#b1b4b6" stroke-width="2"/>
+                    <circle cx="34" cy="29" r="6" fill="#fff" stroke="#505a5f" stroke-width="2"/>
+                    <path d="M32 27.5a2 2 0 1 1 2.3 2c0 .9-.6 1-.6 1.9" fill="none" stroke="#505a5f" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="33.7" cy="32.4" r="0.9" fill="#505a5f"/>
+                  </svg>
+                  <span class="viz__label">A position taken on trust</span>
+                </div>
+                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="viz__side viz__side--benefit">
+                  <span class="viz__tag">With the capability</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <rect x="13" y="5" width="24" height="32" rx="2" fill="#fff" stroke="#00703c" stroke-width="2"/>
+                    <line x1="18" y1="13" x2="32" y2="13" stroke="#b1b4b6" stroke-width="2"/>
+                    <line x1="18" y1="19" x2="32" y2="19" stroke="#b1b4b6" stroke-width="2"/>
+                    <circle cx="36" cy="29" r="6.5" fill="#fff" stroke="#00703c" stroke-width="2"/>
+                    <path d="M33 27l2 2 4-4.5" fill="none" stroke="#00703c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="40.5" y1="33.5" x2="46" y2="39" stroke="#00703c" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="viz__label">Checked against history and source</span>
+                </div>
+              </div>
               <dl class="outcome__meta">
                 <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Non-cashable — cost or risk avoided</dd></div>
                 <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>More certified positions are checked against history and source evidence with the trail recorded, and lower variance in like-for-like decisions across caseworkers and, where evidenced, nations.</dd></div>
@@ -250,6 +433,35 @@
               <span class="outcome__kicker">Resilience</span>
               <h3 class="govuk-heading-m outcome__title">The capability runs on a resilient system, not on grey IT and a few key people</h3>
               <p class="govuk-body">Today the compliance work lives in spreadsheets and routines that a handful of people built and maintain — grey IT, off the service. Bringing it on-system makes the capability resilient: it no longer depends on those individuals, so there is far less risk when they leave or are off sick. And a system built for the work gives the team good ways of working that hold up as the regulated population grows.</p>
+              <div class="viz">
+                <div class="viz__side viz__side--today">
+                  <span class="viz__tag">Today</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <rect x="23" y="7" width="28" height="28" rx="1.5" fill="#fff" stroke="#b1b4b6" stroke-width="2"/>
+                    <line x1="23" y1="17" x2="51" y2="17" stroke="#b1b4b6" stroke-width="1.5"/>
+                    <line x1="23" y1="26" x2="51" y2="26" stroke="#b1b4b6" stroke-width="1.5"/>
+                    <line x1="32" y1="7" x2="32" y2="35" stroke="#b1b4b6" stroke-width="1.5"/>
+                    <line x1="42" y1="7" x2="42" y2="35" stroke="#b1b4b6" stroke-width="1.5"/>
+                    <g fill="#d4351c"><circle cx="9" cy="15" r="4.2"/><path d="M3 30c0-3.8 2.7-6.5 6-6.5s6 2.7 6 6.5z"/></g>
+                  </svg>
+                  <span class="viz__label">Grey IT and a few key people</span>
+                </div>
+                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="viz__side viz__side--benefit">
+                  <span class="viz__tag">With the capability</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <rect x="22" y="6" width="30" height="13" rx="2" fill="#fff" stroke="#00703c" stroke-width="2"/>
+                    <circle cx="27" cy="12.5" r="1.8" fill="#00703c"/>
+                    <rect x="22" y="23" width="30" height="13" rx="2" fill="#fff" stroke="#00703c" stroke-width="2"/>
+                    <circle cx="27" cy="29.5" r="1.8" fill="#00703c"/>
+                    <g fill="#505a5f">
+                      <circle cx="8" cy="13" r="3.4"/><path d="M3 25c0-2.8 2.2-5 5-5s5 2.2 5 5z"/>
+                      <circle cx="8" cy="27" r="3.4"/><path d="M3 39c0-2.8 2.2-5 5-5s5 2.2 5 5z"/>
+                    </g>
+                  </svg>
+                  <span class="viz__label">One system the team shares</span>
+                </div>
+              </div>
               <dl class="outcome__meta">
                 <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Non-cashable — cost or risk avoided</dd></div>
                 <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>Critical processes run in the system, with fewer checks only one person can do and no fallback spreadsheet a single person maintains.</dd></div>
@@ -272,6 +484,29 @@
               <span class="outcome__kicker">Easier to comply</span>
               <h3 class="govuk-heading-m outcome__title">Complying costs producers less and takes less effort</h3>
               <p class="govuk-body">The burden on producers is as low as it can be while still proving compliance. When the regulator&rsquo;s own work is smoother, producers face less chasing and fewer resubmissions.</p>
+              <div class="viz">
+                <div class="viz__side viz__side--today">
+                  <span class="viz__tag">Today</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <line x1="8" y1="22" x2="48" y2="22" stroke="#b1b4b6" stroke-width="2"/>
+                    <circle cx="8" cy="22" r="4.5" fill="#505a5f"/>
+                    <circle cx="21" cy="22" r="4.5" fill="#505a5f"/>
+                    <circle cx="35" cy="22" r="4.5" fill="#505a5f"/>
+                    <circle cx="48" cy="22" r="4.5" fill="#505a5f"/>
+                  </svg>
+                  <span class="viz__label">Chasing and resubmissions</span>
+                </div>
+                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="viz__side viz__side--benefit">
+                  <span class="viz__tag">With the capability</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <line x1="17" y1="22" x2="39" y2="22" stroke="#00703c" stroke-width="2"/>
+                    <circle cx="17" cy="22" r="5" fill="#00703c"/>
+                    <circle cx="39" cy="22" r="5" fill="#00703c"/>
+                  </svg>
+                  <span class="viz__label">Fewer steps to a settled position</span>
+                </div>
+              </div>
               <dl class="outcome__meta">
                 <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Wider economic — better for producers and beyond</dd></div>
                 <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>Fewer steps and less effort for a producer to submit and reach a settled position.</dd></div>
@@ -284,6 +519,27 @@
               <span class="outcome__kicker">Fairness</span>
               <h3 class="govuk-heading-m outcome__title">Producers who comply are not carrying those who don&rsquo;t</h3>
               <p class="govuk-body">Producers who do the right thing are not left carrying the cost of those who don&rsquo;t. As producers who avoid or leave the scheme are brought in, the obligation sits where it belongs and honest producers&rsquo; compliance counts for something. Polluter-pays holds — a lagging outcome the capability contributes to.</p>
+              <div class="viz">
+                <div class="viz__side viz__side--today">
+                  <span class="viz__tag">Today</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <rect x="3" y="2" width="20" height="9" rx="1.5" fill="#d4351c"/>
+                    <g fill="#505a5f"><circle cx="13" cy="20" r="4.2"/><path d="M6 36c0-4.5 3.1-7.5 7-7.5s7 3 7 7.5z"/></g>
+                    <g fill="#b1b4b6"><circle cx="42" cy="20" r="4.2"/><path d="M35 36c0-4.5 3.1-7.5 7-7.5s7 3 7 7.5z"/></g>
+                  </svg>
+                  <span class="viz__label">The compliant carry the cost</span>
+                </div>
+                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="viz__side viz__side--benefit">
+                  <span class="viz__tag">With the capability</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <g fill="#505a5f"><circle cx="13" cy="20" r="4.2"/><path d="M6 36c0-4.5 3.1-7.5 7-7.5s7 3 7 7.5z"/></g>
+                    <rect x="32" y="2" width="20" height="9" rx="1.5" fill="#00703c"/>
+                    <g fill="#505a5f"><circle cx="42" cy="20" r="4.2"/><path d="M35 36c0-4.5 3.1-7.5 7-7.5s7 3 7 7.5z"/></g>
+                  </svg>
+                  <span class="viz__label">The cost sits with those who avoid</span>
+                </div>
+              </div>
               <dl class="outcome__meta">
                 <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Wider economic — better for producers and beyond</dd></div>
                 <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>As gaps close, compliant producers stop carrying a growing share of the cost for those who avoid the scheme. This is a lagging outcome the capability contributes to. Until burden-distribution data exists, track it qualitatively through producer research.</dd></div>
@@ -296,6 +552,25 @@
               <span class="outcome__kicker">Well supported</span>
               <h3 class="govuk-heading-m outcome__title">Producers get clear, timely and consistent answers</h3>
               <p class="govuk-body">Support today is scattered — by email and phone, with no shared record of the back-and-forth that settles a submission. Producers should get a clear answer in time to act on it, and the same answer wherever they ask.</p>
+              <div class="viz">
+                <div class="viz__side viz__side--today">
+                  <span class="viz__tag">Today</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <path d="M4 6h20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-9l-5 5v-5h-6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#fff" stroke="#b1b4b6" stroke-width="2"/>
+                    <path d="M32 22h20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6v5l-5-5h-9a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" fill="#fff" stroke="#b1b4b6" stroke-width="2"/>
+                  </svg>
+                  <span class="viz__label">Scattered, slow answers</span>
+                </div>
+                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="viz__side viz__side--benefit">
+                  <span class="viz__tag">With the capability</span>
+                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <path d="M14 6h28a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H27l-6 6v-6h-7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#fff" stroke="#00703c" stroke-width="2"/>
+                    <path d="M22 14.5l4 4 8-9" fill="none" stroke="#00703c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="viz__label">A clear answer, in time to act</span>
+                </div>
+              </div>
               <dl class="outcome__meta">
                 <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Wider economic — better for producers and beyond</dd></div>
                 <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>Time from a producer&rsquo;s query to a clear answer falls and becomes more predictable. Needs a tracked query and support channel before this can be measured.</dd></div>
