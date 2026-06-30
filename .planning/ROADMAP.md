@@ -177,7 +177,11 @@ Plans:
   3. Allocation state (assignee) is shown in its own column, never merged into the review-status indicator
   4. Team lead can select a batch of flagged cases and assign them all at once
 
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 32-01-PLAN.md — Allocation logic: pure assign/unassign/batch lib + Jest tests + casework.js routes & session keys
+- [ ] 32-02-PLAN.md — Allocation UI: caseworker picker page + cases.njk checkbox column, Assign/Change link, banner, toolbar
 **UI hint**: yes
 
 ### Phase 33: Cross-process caseworker work queue
