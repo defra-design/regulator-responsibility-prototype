@@ -1,0 +1,32 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Page not found – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">Page not found</h1>
+
+      <p class="govuk-body">If you typed the web address, check it is correct.</p>
+      <p class="govuk-body">If you pasted the web address, check you copied the entire address.</p>
+      <p class="govuk-body">
+        If the web address is correct or you selected a link or a button, email <a class="govuk-link" href="#">[help desk email]</a>.
+      </p>
+
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Sorry, the service is unavailable – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">Sorry, the service is unavailable</h1>
+
+      <p class="govuk-body">You will be able to use the service from [time and date].</p>
+      <p class="govuk-body">
+        Email <a class="govuk-link" href="#">[help desk email]</a> if you need help.
+      </p>
+
+    </div>
+  </div>
+{% endblock %}

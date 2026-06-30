@@ -60,6 +60,11 @@
               {% if activeTab == 'previous' %}aria-current="page"{% endif %}
               href="/?tab=previous">Previous versions</a>
           </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if activeTab == 'error-pages' %}aria-current="page"{% endif %}
+              href="/?tab=error-pages">Error pages</a>
+          </li>
         </ul>
       </nav>
 
@@ -636,6 +641,39 @@
         {% else %}
           <p class="govuk-body govuk-!-margin-top-4">No previous versions yet.</p>
         {% endif %}
+
+      {% endif %}
+
+      {# =========================================================
+         TAB: ERROR PAGES
+         ========================================================= #}
+      {% if activeTab == 'error-pages' %}
+
+        <div class="index__card--milestone govuk-!-margin-top-4">
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+            Error pages
+          </h3>
+          <p class="govuk-body govuk-!-margin-bottom-4">Standard error pages for the service, following GDS patterns. Email addresses and dates are placeholders to be confirmed.</p>
+
+          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+            <li>
+              <a href="/v3/error-pages/access-denied" class="govuk-link">Access denied</a><br>
+              <span class="govuk-body-s">When a user does not have permission to access a page or type of functionality</span>
+            </li>
+            <li>
+              <a href="/v3/error-pages/page-not-found" class="govuk-link">Page not found</a><br>
+              <span class="govuk-body-s">When the URL does not match a page in the service (404)</span>
+            </li>
+            <li>
+              <a href="/v3/error-pages/service-problem" class="govuk-link">There is a problem with the service</a><br>
+              <span class="govuk-body-s">When the service fails unexpectedly (500)</span>
+            </li>
+            <li>
+              <a href="/v3/error-pages/service-unavailable" class="govuk-link">Service unavailable</a><br>
+              <span class="govuk-body-s">When the service is taken offline deliberately, for example for planned maintenance</span>
+            </li>
+          </ul>
+        </div>
 
       {% endif %}
 

@@ -1,0 +1,31 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Sorry, there is a problem with the service – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h1 class="govuk-heading-xl">Sorry, there is a problem with the service</h1>
+
+      <p class="govuk-body">Try again later.</p>
+      <p class="govuk-body">
+        Email <a class="govuk-link" href="#">[help desk email]</a> if you need help.
+      </p>
+
+    </div>
+  </div>
+{% endblock %}
