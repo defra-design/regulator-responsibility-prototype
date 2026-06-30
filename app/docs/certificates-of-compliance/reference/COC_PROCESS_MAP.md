@@ -16,7 +16,7 @@ For full regulatory detail, see the [certificates of compliance reference](/docs
   - [Stage 1: Report packaging data and acquire PRNs](#stage-1-report-packaging-data-and-acquire-prns)
   - [Stage 2: Prepare and submit certificate by 31 January](#stage-2-prepare-and-submit-certificate-by-31-january-y1)
   - [Stage 3: Review certificate and verify compliance](#stage-3-review-certificate-and-verify-compliance-post-31-january-y1)
-  - [Stage 4: Request and receive additional evidence](#stage-4-request-and-receive-additional-evidence)
+  - [Stage 4: Receive a resubmission after cancellation](#stage-4-receive-a-resubmission-after-cancellation)
   - [Stage 5: Determine enforcement action](#stage-5-determine-enforcement-action)
   - [Stage 6: Respond to non-submission](#stage-6-respond-to-non-submission)
 - [Scheme-specific differences](#scheme-specific-differences)
@@ -72,7 +72,7 @@ High-level summary of the backstage work regulators must do to comply with pEPR 
 | 1 | Monitor obligation progress | Track PRN/PERN progress across all producers, identify those at risk of non-compliance using dashboards and risk data |
 | 2 | Engage with at-risk producers | Contact producers at risk before 31 January, manage correspondence, and record commitments |
 | 3 | Review and verify certificates | Receive certificates/statements, verify obligation calculations, check PRN/PERN evidence per material, confirm approved person status, and review compliance history |
-| 4 | Manage queries and resubmissions | Request additional evidence or corrected data, chase responses, re-check against requirements, and escalate if insufficient |
+| 4 | Manage resubmissions | Receive resubmitted certificates with additional evidence or corrected data, re-check against requirements, and escalate if a resubmission is insufficient or not received |
 | 5 | Respond to missing submissions | Identify producers with no submission by 31 January, contact them, process late submissions or escalate to enforcement |
 | 6 | Choose and apply enforcement action | Select enforcement route (compliance notice, monetary penalty, enforcement undertaking, or prosecution) and record the decision with a full audit trail |
 | 7 | Record and report *(cross-cutting)* | Keep an audit trail linking each decision to supporting data, update organisation compliance status, and share review progress with the team |
@@ -85,8 +85,8 @@ High-level summary of the backstage work regulators must do to comply with pEPR 
 |---|-------|----------------|--------------|
 | 1 | [Report packaging data and acquire PRNs](#stage-1-report-packaging-data-and-acquire-prns) | Data year (Y-1) into compliance year (Y) | Producers report Y-1 packaging data. Obligations for year Y are calculated from that data. Producers acquire PRNs/PERNs during Y to meet obligations. Regulators review submissions and monitor PRN progress. |
 | 2 | [Prepare and submit certificate by 31 January](#stage-2-prepare-and-submit-certificate-by-31-january-y1) | January (Y+1), ahead of 31 January deadline | Producers compile Y-1 packaging data, calculate obligations per material, verify PRN/PERN evidence acquired during Y, and have approved person sign certificate. Certificate submitted to regulator. |
-| 3 | [Review certificate and verify compliance](#stage-3-review-certificate-and-verify-compliance-post-31-january-y1) | Certificate or statement received in RPD | Caseworker checks PRNs match obligation per material and verifies the approved person. Decision: accept, query, or cancel and return to producer. |
-| 4 | [Request and receive additional evidence](#stage-4-request-and-receive-additional-evidence) | Regulator sends query to producer | Producer responds with additional evidence or corrected data. If response insufficient, case escalates to enforcement. |
+| 3 | [Review certificate and verify compliance](#stage-3-review-certificate-and-verify-compliance-post-31-january-y1) | Certificate or statement received in RPD | Caseworker checks PRNs match obligation per material and verifies the approved person. Decision: accept, or cancel and return to producer. |
+| 4 | [Receive a resubmission after cancellation](#stage-4-receive-a-resubmission-after-cancellation) | Certificate cancelled and returned to producer | Producer resubmits with additional evidence or corrected data, re-entering review. If no resubmission before the deadline, case escalates to enforcement. |
 | 5 | [Determine enforcement action](#stage-5-determine-enforcement-action) | Obligation not met after review | Regulator determines enforcement route: compliance notice, fixed or variable penalty, enforcement undertaking, or criminal prosecution. |
 | 6 | [Respond to non-submission](#stage-6-respond-to-non-submission) | 31 January deadline passes with no submission | Regulator identifies non-submission and contacts producer. If late submission received, it enters review (stage 3). If no submission, case escalates to enforcement. |
 
@@ -130,10 +130,10 @@ Compliance year (Y):
 ```
 Data year (Y-1):
 1.7  Review H1 packaging data submissions
-     → Accept / query / cancel
+     → Accept / cancel
      ↓
 1.8  Review H2 packaging data submissions
-     → Accept / query / cancel
+     → Accept / cancel
 
 Compliance year (Y):
 1.9  Monitor PRN/PERN acquisition across all producers
@@ -198,9 +198,17 @@ Compliance year (Y):
 
 ```
 3.1  Certificate/statement arrives in RPD
-     → Enters submission list for the team
+     → Enters the single shared submission list for the team
+     → Split by producer type (direct producers / compliance schemes)
+       and filtered by review status using tabs
      ↓
-3.2  Caseworker picks up task
+3.2  Case is allocated to a caseworker
+     │
+     ├── Managed team — the team lead distributes the unallocated
+     │   pool across caseworkers, and can unassign to rebalance
+     │
+     └── Self-organising team — a caseworker self-assigns from the
+         pending pool, and can self-unassign it back
      ↓
 3.3  Check PRNs/PERNs acquired match the obligation per material
      ↓
@@ -209,52 +217,48 @@ Compliance year (Y):
      ├── Is the signatory the approved person for this organisation?
      └── Companies House check — person holds active directorship?
      ↓
-3.5  Decision
+3.5  Decision (team lead or caseworker)
      │
      ├─→ Accept
      │   Certificate accepted (whether obligations met or not).
      │   → Update organisation compliance status
      │   → Close task
      │
-     ├─→ Query
-     │   Request more information from producer/scheme.
-     │   → Specify which material(s) have shortfall or what is unclear
-     │   → Record query
-     │   → Task remains open, awaiting response
-     │   → [Go to 3.7]
-     │
      └─→ Cancel
          Return certificate to producer with reason
-         (e.g., packaging data changed, time to purchase remaining PRNs).
+         (e.g., packaging data changed, time to purchase remaining PRNs,
+         or further information needed).
          → Record reason for cancellation
          → Reopens submission for producer to resubmit
-         → [Go to 3.8 if no resubmission received]
+         → [Go to 3.7 if resubmitted, or 3.8 if no resubmission received]
 ```
+
+The team lead and caseworkers work from the same shared list and allocation state in real time. Both roles can accept or cancel a submission and add case notes to a case so context is not lost on handover. Only the team lead can bulk-distribute work and unassign another caseworker's cases; a caseworker can self-assign and unassign their own cases.
 
 Note: PRN validity (whether individual notes are genuine and correctly issued) is not checked at the CoC stage. That is controlled upstream by the reprocessor and exporter accreditation regime ([Regulations 92–100](https://www.legislation.gov.uk/uksi/2024/1332/regulation/92/made)). The regulator's job here is a numerical comparison — do the PRNs acquired match the obligation per material?
 
 **References:**
-- 3.2: In the current service, task pickup is tracked via team spreadsheets — [Grey IT feature gaps](/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS) F1: Workflow and case management
+- 3.2: Cases are allocated through a single shared team list — a team lead distributes the unallocated pool across caseworkers, or caseworkers self-assign and self-unassign. See [Allocation requirements](/docs/certificates-of-compliance/requirements/REQ_allocation). In the current service this is tracked via team spreadsheets — [Grey IT feature gaps](/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS) F1: Workflow and case management
 - 3.3: [Regulation 40(2)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made): *"A large producer may only demonstrate compliance with its recycling obligations through the acquisition of PRNs or PERNs or both."* Recycling targets per material — [Schedule 5](https://www.legislation.gov.uk/uksi/2024/1332/schedule/5/made)
 - 3.4: [Regulation 41(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made): *"A certificate of compliance must... be signed by an approved person of the producer to verify that statement."* / [Regulation 56(3)(b)](https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made): *"The statement must... be signed by an approved person of the scheme operator to verify that statement."* In the current service, Companies House is checked manually via the website
 - 3.5: Review approach is "intelligence-led and risk-based" — [EA monitoring plan (2024)](https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024)
 
-### Stage 4: Request and receive additional evidence
+### Stage 4: Receive a resubmission after cancellation
 
-Steps continue from stage 3's review numbering, as query resolution is a branch from step 3.5's "Query" decision.
+Steps continue from stage 3's review numbering, as resubmission follows from step 3.5's "Cancel" decision.
 
 ```
-3.7   Query sent to producer/scheme
+3.7   Certificate cancelled and returned to producer/scheme with reason
       ↓
 3.7a  Producer/scheme responds
       │
-      ├─→ Provides additional PRN/PERN evidence
-      │   → Return to step 3.3
+      ├─→ Resubmits with additional PRN/PERN evidence
+      │   → Return to step 3.1 (re-review)
       │
-      ├─→ Provides corrected packaging data
-      │   → Return to step 3.3
+      ├─→ Resubmits with corrected packaging data
+      │   → Return to step 3.1 (re-review)
       │
-      └─→ No response / insufficient response
+      └─→ No resubmission before the deadline
           → [Go to 3.8]
 ```
 
@@ -336,7 +340,7 @@ Steps continue from stage 3's review numbering, as query resolution is a branch 
 | 3.1 Task queue entry | Submission metadata, org identity | Tasks |
 | 3.3 PRN/PERN evidence check | PRNs/PERNs per material vs obligation | PRN/PERN obligations |
 | 3.4 Approved person check | Person details, Companies House status | People |
-| 3.5 Decision recording | Decision (accept/query/cancel), grounds, correspondence | Case activity and decisions |
+| 3.5 Decision recording | Decision (accept/cancel), grounds, correspondence | Case activity and decisions |
 | 3.10 Enforcement | Sanction type, penalty, outcome | Enforcement escalations |
 
 ## Known pain points in the current service
