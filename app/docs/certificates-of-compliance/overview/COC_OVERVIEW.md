@@ -101,17 +101,17 @@ The regulations set the producer's obligation to certify but leave the review me
 
 ### Step 1: Receipt and queue entry
 
-The certificate arrives as a submission and enters the caseworker task queue. All certificates for a compliance year arrive around the same time (31 January deadline), creating a concentrated spike of review work.
+The certificate arrives as a submission and enters the caseworker task queue. All certificates for a compliance year arrive around the same time (31 January deadline), creating a concentrated spike of review work. Work is shared out through the team's allocation model — see [Allocation requirements](/docs/certificates-of-compliance/requirements/allocation-roles-by-team-type).
 
 ### Step 2: Obligation calculation verification
 
-The caseworker confirms the obligation based on the organisation's submitted packaging data:
+The obligation is calculated by the system from the producer's accepted full-year packaging data (see timeline). The caseworker verifies that calculation against the data:
 
-- Locate packaging data submissions for the relevant year (H1 and H2 for large producers)
-- Apply [Schedule 5](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/schedule/5) recycling targets per material to the reported weights
-- Calculate the resulting PRN/PERN obligation in tonnes per material
+- Confirm the packaging data submissions for the relevant year are accepted (H1 and H2 for large producers)
+- Check the [Schedule 5](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/schedule/5) recycling targets per material have been applied to the reported weights
+- Confirm the resulting PRN/PERN obligation in tonnes per material
 
-For compliance schemes, this requires aggregating across all member producers.
+For compliance schemes, the obligation aggregates across all member producers.
 
 ### Step 3: PRN/PERN evidence check
 
@@ -122,11 +122,12 @@ The caseworker checks whether the PRNs and PERNs presented match the calculated 
 
 ### Step 4: Decision
 
-- **Accept** — certificate received and reviewed (whether obligations met or not)
-- **Query** — request more information, specify material shortfall, without cancelling
-- **Cancel** — return to producer with reason (e.g., packaging data changed, time to purchase remaining PRNs). Reopens submission for resubmission
+The service models two decisions. "Cancel" and "reject" are the same action.
 
-The calculation must be transparent and auditable because it can form the basis of enforcement action, fines, and "pay what you owe" decisions.
+- **Accept** — certificate received and reviewed, whether obligations are met or not met
+- **Cancel (reject)** — return to the producer with a reason (for example, packaging data changed, or time to purchase the remaining PRNs). This reopens the submission for resubmission before the deadline
+
+The decision must be transparent and auditable because it can form the basis of enforcement action, fines, and "pay what you owe" decisions.
 
 ### Step 5: Recording and audit trail
 
@@ -138,9 +139,18 @@ The Environment Agency describes an "intelligence-led and risk-based approach" f
 
 Regulators also **monitor throughout the year**, proactively contacting producers who appear at risk of non-compliance before the 31 January deadline.
 
+### Related design and requirements
+
+The prototype designs and requirements for this review are documented separately:
+
+- [Certificate of compliance — task model](/docs/certificates-of-compliance/reference/coc-task-model) — the regulator's tasks from receipt to decision
+- [Certificate of compliance — product requirements](/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS) — what the service must do
+- [Allocation requirements](/docs/certificates-of-compliance/requirements/allocation-roles-by-team-type) — how review work is allocated across admin user and basic user roles
+- [Compliance checks on producer submissions](/docs/caseworking/research/compliance-checks-on-submissions) — the checks behind obligation and evidence verification
+
 ## What data does the regulator need?
 
-Mapped to the data groups defined in [DATA_SETS.md](/docs/caseworking/reference/CW_DATA_SETS):
+Mapped to the data groups defined in [Regulators' information needs](/docs/caseworking/reference/CW_DATA_SETS):
 
 | Data group | Why it is needed for certificate review |
 |---|---|
@@ -152,7 +162,6 @@ Mapped to the data groups defined in [DATA_SETS.md](/docs/caseworking/reference/
 | **Organisation details** | Producer identity, type, registration status |
 | **People** | Approved person who signed the certificate — must be validly appointed |
 | **Payments and fees** | Outstanding fees may affect compliance picture — fee shortfall alongside obligation shortfall |
-
 | **PRN/PERN obligation progress (aggregate)** | Team-level view of how many certificates have been reviewed, how many are outstanding |
 
 ## Consequences of not complying
