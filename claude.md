@@ -52,6 +52,8 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 
 **Developer:** Interaction Designer in a UK government digital delivery team with coding experience, seeking help with complex coding concepts and creating interactive, data-driven prototypes.
 
+**User needs (validate features against these):** `/docs/caseworking/research/regulator-user-needs` — the regulator capability's user needs, each with a stable ID (whole-service: `CC`/`SPV`/`TD`/`CWA`/`PAY`/`SAN`; allocation: `ALLOC-01`…`ALLOC-22`). Cite the ID when stating what a page/feature is meeting.
+
 **Domain references:** See `CLAUDE-REFERENCE.md` for the full index. Key locations:
 - Guidance and regulations: `app/docs/shared/guidance/`
 - Certificates of compliance: `app/docs/certificates-of-compliance/`

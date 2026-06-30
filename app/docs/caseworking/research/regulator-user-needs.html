@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Regulator user needs</title>
+  <meta name="description" content="The user needs for the regulator capability — whole-service needs and the detailed case work allocation needs — each with a stable ID to reference and validate against.">
+  <meta name="artifact-type" content="research">
+  <meta name="artifact-date" content="2026-06-30">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    /* GOV.UK Frontend sets GDS Transport per-class, not on <body>. Set it here so
+       bare elements (span/dt/dd/td) don't fall back to Times. */
+    body { font-family: "GDS Transport", arial, sans-serif; }
+
+    /* Prominent statement block — no tinted callout box */
+    .key-statement { border-left: 8px solid #1d70b8; background: #f2f7fb; padding: 18px 24px; margin: 12px 0 24px; border-radius: 0 6px 6px 0; }
+    .key-statement p { margin: 0; font-weight: 700; font-size: 1.375rem; line-height: 1.35; color: #0b0c0c; }
+
+    /* Contents nav */
+    .contents-nav { background: #f3f2f1; padding: 16px 22px; margin: 0 0 32px; border-radius: 4px; }
+    .contents-nav h2 { margin-top: 0; }
+    .contents-nav ol { margin-bottom: 0; }
+
+    /* Needs tables */
+    table.needs { font-size: 16px; table-layout: fixed; width: 100%; }
+    table.needs th, table.needs td { vertical-align: top; }
+    table.needs col.col-id { width: 11%; }
+    table.needs col.col-role { width: 16%; }
+    table.needs col.col-need { width: 41%; }
+    table.needs col.col-pain { width: 32%; }
+    table.needs .uid { font-weight: 700; white-space: nowrap; }
+    table.needs .sothat { display: block; margin-top: 6px; color: #505a5f; }
+    table.needs .pain { color: #383f43; }
+    table.needs .pain.empty { color: #6f777b; }
+    .theme-count { color: #505a5f; font-size: 16px; font-weight: 400; }
+
+    /* Section separators between theme tables */
+    section.theme { margin-bottom: 40px; }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <g>
+              <circle cx="20" cy="17.6" r="3.7"/>
+              <circle cx="10.2" cy="23.5" r="3.7"/>
+              <circle cx="3.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <circle cx="43.3" cy="17.6" r="3.7"/>
+              <circle cx="53.2" cy="23.5" r="3.7"/>
+              <circle cx="59.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
+            </g>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulator capability
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text">Research &middot; User needs</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All docs</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          <h1 class="govuk-heading-xl">Regulator user needs</h1>
+
+          <div class="govuk-grid-row">
+            <div class="govuk-grid-column-two-thirds">
+
+              <div class="key-statement">
+                <p>These are the user needs the regulator capability exists to meet. Everything we design and build should trace back to one of them.</p>
+              </div>
+
+              <p class="govuk-body">
+                Two sets of needs are included here. The <strong>whole-service needs</strong> cover what regulators need across the
+                RPD service &mdash; compliance checks, a single producer view, trusted data, payments, and notifications.
+                The <strong>case work allocation needs</strong> are the detailed breakdown for the allocation work, split by
+                the two people who do it: the casework admin and the caseworker.
+              </p>
+
+              <p class="govuk-body">
+                Source: the Regulators&rsquo; user needs log, gathered by Fia.
+                Downloads:
+                <a class="govuk-link" href="/public/downloads/regulator-user-needs-epic.csv">whole-service needs (CSV)</a>
+                and
+                <a class="govuk-link" href="/public/downloads/regulator-user-needs-allocation.csv">case work allocation needs (CSV)</a>.
+                Needs are shown as originally written.
+              </p>
+
+              <h2 class="govuk-heading-m" id="how-to-use">How to use these</h2>
+              <p class="govuk-body">
+                Every need has a stable ID &mdash; for example <strong>SPV3</strong> or <strong>ALLOC-09</strong>.
+                Use the ID as a shorthand to:
+              </p>
+              <ul class="govuk-list govuk-list--bullet">
+                <li>state which need a page, feature or design option addresses (&ldquo;this view covers SPV1&ndash;SPV4&rdquo;)</li>
+                <li>check a design meets the need before a stakeholder review</li>
+                <li>spot needs the prototype hasn&rsquo;t addressed yet</li>
+              </ul>
+              <p class="govuk-body">
+                IDs are a reference handle for this prototype, not official requirement numbers. They stay fixed so links and
+                citations do not break.
+              </p>
+
+            </div>
+          </div>
+
+          <nav class="contents-nav" aria-label="Contents">
+            <h2 class="govuk-heading-s">On this page</h2>
+            <ol class="govuk-list govuk-list--number">
+              <li><a class="govuk-link" href="#whole-service">Whole-service needs</a>
+                <ul class="govuk-list">
+                  <li><a class="govuk-link" href="#compliance-checks">Compliance checks (CC)</a></li>
+                  <li><a class="govuk-link" href="#single-producer-view">Single producer view (SPV)</a></li>
+                  <li><a class="govuk-link" href="#trusted-data">Trusted data (TD)</a></li>
+                  <li><a class="govuk-link" href="#case-work-allocation-epic">Case work allocation (CWA)</a></li>
+                  <li><a class="govuk-link" href="#payment-checks">Payment checks (PAY)</a></li>
+                  <li><a class="govuk-link" href="#service-alerts">Service alerts and notifications (SAN)</a></li>
+                </ul>
+              </li>
+              <li><a class="govuk-link" href="#allocation">Case work allocation needs (ALLOC)</a>
+                <ul class="govuk-list">
+                  <li><a class="govuk-link" href="#alloc-admin">Casework admin</a></li>
+                  <li><a class="govuk-link" href="#alloc-caseworker">Caseworker</a></li>
+                </ul>
+              </li>
+            </ol>
+          </nav>
+
+          <h2 class="govuk-heading-l" id="whole-service">Whole-service needs</h2>
+          <p class="govuk-body">What regulators need across the whole RPD service, grouped by theme.</p>
+
+          <!-- Compliance checks -->
+          <section class="theme">
+            <h3 class="govuk-heading-m" id="compliance-checks">Compliance checks <span class="theme-count">(CC) &middot; 5 needs</span></h3>
+            <table class="govuk-table needs">
+              <colgroup><col class="col-id"><col class="col-role"><col class="col-need"><col class="col-pain"></colgroup>
+              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Compliance checks user needs</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">As a&hellip;</th>
+                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
+                  <th scope="col" class="govuk-table__header">Pain point</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CC1</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">the service to perform automatic compliance checks, by comparing data and submissions during the compliance year<span class="sothat">So that I can focus my effort on investigate divergences</span></td>
+                  <td class="govuk-table__cell"><span class="pain">All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CC2</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">the service to actively flag compliance issues, based on pre-defined compliance criteria<span class="sothat">So that I can spend my time on compliance work where it&rsquo;s needed the most</span></td>
+                  <td class="govuk-table__cell"><span class="pain">All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CC3</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">to be able to work strategically by monitoring compliance on a wider service level and on a full co-hort of producers<span class="sothat">So that I can identify risks, trends and potential non-compliance</span></td>
+                  <td class="govuk-table__cell"><span class="pain">There is no efficient tool supporting the Compliance team with managing risks, identifying risk patterns and fraud across the service.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CC4</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">automatic and regular organisation data checks against Companies house<span class="sothat">So that I can focus my work on investigating deviances rather than running manual checks</span></td>
+                  <td class="govuk-table__cell"><span class="pain">Checks agains Companies house are frequent and ongoing to ensure compliance. These checks are currently done manually - either directly on the Companies house website, or via 3rd party sofware (FAME)</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CC5</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">to be able to manage and adjust compliance check criteria in an admin tool<span class="sothat">So that the tools have the flexibility to adjust to changes in how we check and monitor compliance.</span></td>
+                  <td class="govuk-table__cell"><span class="pain">How we run checks change and evolve over time. RPD and the PowerBI reports we use are mostly &lsquo;frozen in time&rsquo; and its hard to get any changes done. This is one reason why we use Grey IT, so we can control how checks are run and make changes ourselves.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Single producer view -->
+          <section class="theme">
+            <h3 class="govuk-heading-m" id="single-producer-view">Single producer view <span class="theme-count">(SPV) &middot; 6 needs</span></h3>
+            <table class="govuk-table needs">
+              <colgroup><col class="col-id"><col class="col-role"><col class="col-need"><col class="col-pain"></colgroup>
+              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Single producer view user needs</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">As a&hellip;</th>
+                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
+                  <th scope="col" class="govuk-table__header">Pain point</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">SPV1</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">the service to provide me with a single view of a producer<span class="sothat">So that I can find all supporting evidence from the RPD data in one place when I do my checks on a producer.</span></td>
+                  <td class="govuk-table__cell"><span class="pain">Producer data needed for compliance checks are scattered across the RPD servcie, Power BI reports and the submitted data files. Grey IT had to be evolved to bring it together in a way that makes producer data accessible</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">SPV2</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">to be able to easily see where a producer is in the process - what they&rsquo;ve complied with and what is left for them to do<span class="sothat">So that I can get an overview of progress and identify if and when I need to step in to provide support</span></td>
+                  <td class="govuk-table__cell"><span class="pain">Unable to easily see if a producer have complied and where they are in the process. RPD and Power BI reports provide a scattered landscape of data, making it impossible to track where producers are in the process and where they are/aren&rsquo;t compliant</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">SPV3</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">easy access to a producer&rsquo;s historical submissions - current as well as previous years&rsquo;<span class="sothat">so that I can view and compare across submissions and submission years</span></td>
+                  <td class="govuk-table__cell"><span class="pain">The RPD service only shows data that&rsquo;s more recent than 6 months. Furthermore, re-submissions over-writes the previous submission so the audit trail is lost. Grey IT is the only way for Regulators to be able to conduct their compliancework.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">SPV4</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">the RPD service to actively flag anomalies and new events in producer data and submissions<span class="sothat">so that I can direct my efforts where they are needed the most</span></td>
+                  <td class="govuk-table__cell"><span class="pain">The RPD service only presents the data, and regulators must constently go in to check for new events, what&rsquo;s new etc. There are no alerts or workflow flags to help regulators prioritise their work and their checks</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">SPV5</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">to have easy access to previous casenotes related to a producer<span class="sothat">so that I can refer back to historical events and communication for investigations and audit purposes</span></td>
+                  <td class="govuk-table__cell"><span class="pain">All case notes and email communication with producers must be stored for audit purposes. Currently, producer case information is stored in multiple repositories - folders on Sharepoint and in various Grey IT spreadsheets. This makes it hard to build a picture of a single producer and to conduct investigations and audits</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">SPV6</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">easy access to up to date contact details for the producer<span class="sothat">so that it&rsquo;s easy for me to find a way to contact them when I need to</span></td>
+                  <td class="govuk-table__cell"><span class="pain">Regulators can&rsquo;t rely on the RPD service to show up-to-date contact details, which means they must go in to the most recent CSV submission to confirm no changes have been made to email addresses. RPD doesn&rsquo;t pick email changes, but retain the original one regardless</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Trusted data -->
+          <section class="theme">
+            <h3 class="govuk-heading-m" id="trusted-data">Trusted data <span class="theme-count">(TD) &middot; 3 needs</span></h3>
+            <table class="govuk-table needs">
+              <colgroup><col class="col-id"><col class="col-role"><col class="col-need"><col class="col-pain"></colgroup>
+              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Trusted data user needs</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">As a&hellip;</th>
+                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
+                  <th scope="col" class="govuk-table__header">Pain point</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">TD1</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">the data I view to be up-to-date and as close to live as possible<span class="sothat">So that I can trust that what I see is actually what is happening now</span></td>
+                  <td class="govuk-table__cell"><span class="pain">Regulators work on copies of data in Grey iT which is usually 2-3 days old. PowerBI reports have 24h delay in showing data. This means the regulators don&rsquo;t have a real view of what is happening on the service - for instance, what producers to chase for fees</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">TD2</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">to know that the data I work with comes from a single source of truth<span class="sothat">So that I can trust that we all share the same view of the RPD service and what works need to be done</span></td>
+                  <td class="govuk-table__cell"><span class="pain">Regulators work on different snapshots of data - within the EA and across the nations. There&rsquo;s no shared view of the service and you will give different answers depending on who you ask. Regulators don&rsquo;t trust the data they see.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">TD3</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">to understand how to access/ extract the data I need to complete a task<span class="sothat">So that I can feel confident that the data I&rsquo;m viewing is giving me the information I need for a specific task</span></td>
+                  <td class="govuk-table__cell"><span class="pain">When using PowerBI reports, complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Case work allocation (epic level) -->
+          <section class="theme">
+            <h3 class="govuk-heading-m" id="case-work-allocation-epic">Case work allocation <span class="theme-count">(CWA) &middot; 4 needs</span></h3>
+            <p class="govuk-body">The service-level allocation needs. The detailed breakdown is in <a class="govuk-link" href="#allocation">Case work allocation needs</a> below.</p>
+            <table class="govuk-table needs">
+              <colgroup><col class="col-id"><col class="col-role"><col class="col-need"><col class="col-pain"></colgroup>
+              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Case work allocation service-level user needs</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">As a&hellip;</th>
+                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
+                  <th scope="col" class="govuk-table__header">Pain point</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CWA1</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">a service to help me manage my daily tasks and work load<span class="sothat">So that I can work efficiently with day-to-day casework on the RPD service, moving away from Grey IT solutions</span></td>
+                  <td class="govuk-table__cell"><span class="pain">The RPD service provide no casework support. Regulators have to rely on spreadsheets to help them manage their day-to-day workload. This includes everything from case alloation to case notes.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CWA2</span></td>
+                  <td class="govuk-table__cell">Casework admin</td>
+                  <td class="govuk-table__cell">to be notified of new work coming in which need to be dealt with by a caseworker<span class="sothat">so that I can pick up and delegate cases, ensuring work is managed efficiently</span></td>
+                  <td class="govuk-table__cell"><span class="pain">Team leaders must manually check different areas on RPD to find out what &rsquo;s new and what needs to be allocated. This adds to their workload and there&rsquo;s a risk important tasks may be missed out</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CWA3</span></td>
+                  <td class="govuk-table__cell">Casework admin</td>
+                  <td class="govuk-table__cell">to be able to allocate cases to specific areas or caseworkers<span class="sothat">So that each caseworker knows what they should be working on</span></td>
+                  <td class="govuk-table__cell"><span class="pain">No support in RPD - managed in Grey IT.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">CWA4</span></td>
+                  <td class="govuk-table__cell">Caseworker</td>
+                  <td class="govuk-table__cell">to be able to view, manage and prioritise my casework<span class="sothat">so that I have control of my workload and can work efficiently with progressing cases</span></td>
+                  <td class="govuk-table__cell"><span class="pain">No support on RPD - managed in Grey IT. Caseworkers must refer to multiple spreadsheets to manage their workload.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Payment checks -->
+          <section class="theme">
+            <h3 class="govuk-heading-m" id="payment-checks">Payment checks <span class="theme-count">(PAY) &middot; 3 needs</span></h3>
+            <table class="govuk-table needs">
+              <colgroup><col class="col-id"><col class="col-role"><col class="col-need"><col class="col-pain"></colgroup>
+              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Payment checks user needs</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">As a&hellip;</th>
+                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
+                  <th scope="col" class="govuk-table__header">Pain point</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">PAY1</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">to be able to eaily ssee when a payment has been made and if it&rsquo;s paid in full<span class="sothat">So that I know when a producer has paid their dues</span></td>
+                  <td class="govuk-table__cell"><span class="pain">Due to manual work and no integration with the FSS service, BACS payment are difficult to trace and machw ith a producer. Regulators must trawl through spreadsheets to try to match payment details to producers. This causes delays in chasing outstanding payments.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">PAY2</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">a service overview of what producers have paid their fees<span class="sothat">So that I can see which producers are compliant at each stage</span></td>
+                  <td class="govuk-table__cell"><span class="pain">There is no cross-service overview or tracking of producer payments. This casuses delalys in chasing outstanding payments.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">PAY3</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">the service to actively flag to me if a payment is overdue<span class="sothat">So that I can promptly chase payments where needed, and ensure a more efficient cashflow in to the scheme</span></td>
+                  <td class="govuk-table__cell"><span class="pain">There is no list or flags telling me what payments are overdue. This casuses delalys in chasing outstanding payments.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Service alerts and notifications -->
+          <section class="theme">
+            <h3 class="govuk-heading-m" id="service-alerts">Service alerts and notifications <span class="theme-count">(SAN) &middot; 2 needs</span></h3>
+            <table class="govuk-table needs">
+              <colgroup><col class="col-id"><col class="col-role"><col class="col-need"><col class="col-pain"></colgroup>
+              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Service alerts and notifications user needs</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">As a&hellip;</th>
+                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
+                  <th scope="col" class="govuk-table__header">Pain point</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">SAN1</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">the service to automatically send notifications and reminders to Producers and Schemes<span class="sothat">So that they are immediately made aware if any actions are over due or notified of future tasks they need to complete</span></td>
+                  <td class="govuk-table__cell"><span class="pain">Regulators have a large overhead of work with manuallty chasing, notifying and &lsquo;nudging&rsquo; producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">SAN2</span></td>
+                  <td class="govuk-table__cell">Regulator</td>
+                  <td class="govuk-table__cell">the service to notify me when a new/prioritised event is happening which may require regulator attention<span class="sothat">So that I can focus my effort on relevant and prioritised tasks and reduce time spent on finding out what I should work on next</span></td>
+                  <td class="govuk-table__cell"><span class="pain">The RPD service doesn&rsquo;t notify regulators on new events and updates. They have to manually go in to look at diferent reports on both RPD and PowerBI to identify new events, i.e. if a re-submission have been made.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <h2 class="govuk-heading-l" id="allocation">Case work allocation needs</h2>
+          <div class="govuk-grid-row">
+            <div class="govuk-grid-column-two-thirds">
+              <p class="govuk-body">
+                The detailed needs for the allocation work, split by the two people who do it. These expand the
+                service-level <a class="govuk-link" href="#case-work-allocation-epic">CWA needs</a> above.
+              </p>
+            </div>
+          </div>
+
+          <!-- Allocation: Casework admin -->
+          <section class="theme">
+            <h3 class="govuk-heading-m" id="alloc-admin">Casework admin <span class="theme-count">15 needs</span></h3>
+            <table class="govuk-table needs">
+              <colgroup><col class="col-id"><col class="col-role"><col class="col-need"><col class="col-pain"></colgroup>
+              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Case work allocation needs for the casework admin</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Topic</th>
+                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
+                  <th scope="col" class="govuk-table__header">Pain point</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-01</span></td>
+                  <td class="govuk-table__cell">Notification</td>
+                  <td class="govuk-table__cell">to be notified of new work coming in which need to be dealt with by a caseworker<span class="sothat">so that I can pick up and delegate cases, ensuring work is managed efficiently</span></td>
+                  <td class="govuk-table__cell"><span class="pain">Team leaders must manually check different areas on RPD to find out what &rsquo;s new and what needs to be allocated. This adds to their workload and there&rsquo;s a risk important tasks may be missed out</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-02</span></td>
+                  <td class="govuk-table__cell">Case lists details</td>
+                  <td class="govuk-table__cell">a detailed list of cases which are assigned/ unassigned<span class="sothat">So that I can see what cases are allocated and which are not</span></td>
+                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-03</span></td>
+                  <td class="govuk-table__cell">Case lists details</td>
+                  <td class="govuk-table__cell">cases to display in a list which I can sort by: Org name| Org ID|Date submitted|Unassigned/Assigned to<span class="sothat">So that I can efficiently overview the workflow details</span></td>
+                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-04</span></td>
+                  <td class="govuk-table__cell">Assess cases</td>
+                  <td class="govuk-table__cell">to be able to view case details<span class="sothat">So that I can asses urgency, complexity and how to prioritise incoming cases</span></td>
+                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-05</span></td>
+                  <td class="govuk-table__cell">Apply priority level</td>
+                  <td class="govuk-table__cell">to be able to set priority level on cases I assign<span class="sothat">So that the case worker can see what cases need to be picked up first</span></td>
+                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-06</span></td>
+                  <td class="govuk-table__cell">Overview</td>
+                  <td class="govuk-table__cell">to be able to get an overview of the current case workload across areas and caseworkers<span class="sothat">So that I can ensure an even workload, work efficiency and prompt handling of cases</span></td>
+                  <td class="govuk-table__cell"><span class="pain">No support on RPD - managed in Grey IT. Caseworkers must manually change statuses, which they don&rsquo;t always remember to do. Team leaders must chase caseworkers to manually change statuses so they have a correct view of the workload.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-07</span></td>
+                  <td class="govuk-table__cell">Search</td>
+                  <td class="govuk-table__cell">to be able to search by producer name or producer ID to see where they are in the workflow<span class="sothat">So that I can assign or re-assign a case related to a specific producer</span></td>
+                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-08</span></td>
+                  <td class="govuk-table__cell">Allocation to: Area</td>
+                  <td class="govuk-table__cell">to be able to allocate cases to a specific area<span class="sothat">So that team leaders for each area can allocate tasks within their remit</span></td>
+                  <td class="govuk-table__cell"><span class="pain">No support in RPD - managed in Grey IT.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-09</span></td>
+                  <td class="govuk-table__cell">Allocation to: Caseworker</td>
+                  <td class="govuk-table__cell">to be able to allocate cases to a specific caseworker<span class="sothat">So that I can direct work to the right person, based on workload and previous experience</span></td>
+                  <td class="govuk-table__cell"><span class="pain">No support in RPD - managed in Grey IT.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-10</span></td>
+                  <td class="govuk-table__cell">View caseworker workload</td>
+                  <td class="govuk-table__cell">to be able to view the current workload of caseworkers<span class="sothat">So that I can manage caseworkers&rsquo; workload and ensure cases are dealt with as swiftly as possible</span></td>
+                  <td class="govuk-table__cell"><span class="pain">Not suported in Grey IT</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-11</span></td>
+                  <td class="govuk-table__cell">Bulk case allocation</td>
+                  <td class="govuk-table__cell">to be able to allocate cases in bulk to multiple caseworkers<span class="sothat">So that I can efficiently allocate a larger number of cases from the backlog</span></td>
+                  <td class="govuk-table__cell"><span class="pain">No support in Grey IT</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-12</span></td>
+                  <td class="govuk-table__cell">Individual case allocation</td>
+                  <td class="govuk-table__cell">to be able to allocate an individual case to a specific caseworker<span class="sothat">So that I can direct work to the right person, based on workload and previous experience</span></td>
+                  <td class="govuk-table__cell"><span class="pain">No support in RPD - managed in Grey IT.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-13</span></td>
+                  <td class="govuk-table__cell">Suggested caseworker</td>
+                  <td class="govuk-table__cell">to be able to see what caseworker(s) who most recently worked on a producer<span class="sothat">So that I can assign a case to a person with previous knowledge about the specific producer</span></td>
+                  <td class="govuk-table__cell"><span class="pain">No support in Grey IT</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-14</span></td>
+                  <td class="govuk-table__cell">Self-assign case</td>
+                  <td class="govuk-table__cell">to be able to assign a case to myself<span class="sothat">So that I can step in to support the team if needed</span></td>
+                  <td class="govuk-table__cell"><span class="pain">No support in RPD - managed in Grey IT.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-15</span></td>
+                  <td class="govuk-table__cell">Un-assign</td>
+                  <td class="govuk-table__cell">to be able to un-assign a case from a caseworker<span class="sothat">So that I can manage workload across the teams</span></td>
+                  <td class="govuk-table__cell"><span class="pain">No support in RPD - managed in Grey IT.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Allocation: Caseworker -->
+          <section class="theme">
+            <h3 class="govuk-heading-m" id="alloc-caseworker">Caseworker <span class="theme-count">7 needs</span></h3>
+            <table class="govuk-table needs">
+              <colgroup><col class="col-id"><col class="col-role"><col class="col-need"><col class="col-pain"></colgroup>
+              <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Case work allocation needs for the caseworker</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Topic</th>
+                  <th scope="col" class="govuk-table__header">I need&hellip;</th>
+                  <th scope="col" class="govuk-table__header">Pain point</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-16</span></td>
+                  <td class="govuk-table__cell">View my caseload</td>
+                  <td class="govuk-table__cell">to be able to view my current caseload<span class="sothat">so that I have an overview of what cases I need to work on</span></td>
+                  <td class="govuk-table__cell"><span class="pain">No support in RPD - managed in Grey IT.</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-17</span></td>
+                  <td class="govuk-table__cell">Prioritisation</td>
+                  <td class="govuk-table__cell">to be able to view my active cases in chronological order<span class="sothat">So that I can prioritise cases who have waited the longest</span></td>
+                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-18</span></td>
+                  <td class="govuk-table__cell">Prioritisation</td>
+                  <td class="govuk-table__cell">to be able to see what cases have been flagged as a priority by the casework admin<span class="sothat">So that I can prioritise cases who have waited the longest</span></td>
+                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-19</span></td>
+                  <td class="govuk-table__cell">Completed cases</td>
+                  <td class="govuk-table__cell">to be able to view completed cases, separately from my active workload<span class="sothat">So that I can refer back to historical cases if needed</span></td>
+                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-20</span></td>
+                  <td class="govuk-table__cell">Case history</td>
+                  <td class="govuk-table__cell">the case history with logs of notes and activities to capture details of caseworker and time of action<span class="sothat">So that I can see who did what and when for audit purposes</span></td>
+                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-21</span></td>
+                  <td class="govuk-table__cell">Case notes</td>
+                  <td class="govuk-table__cell">to be able to add case notes to the case I am working on<span class="sothat">So there is an audit trail of decisions made and other relevant details</span></td>
+                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="uid">ALLOC-22</span></td>
+                  <td class="govuk-table__cell">Case activities</td>
+                  <td class="govuk-table__cell">any actions completed on a case on the service to automatically logged in the case history<span class="sothat">So that there is an audit trail of a case activity</span></td>
+                  <td class="govuk-table__cell"><span class="pain empty">&mdash;</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <div class="govuk-grid-row">
+            <div class="govuk-grid-column-two-thirds">
+              <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--l">
+              <p class="govuk-body-s govuk-!-margin-bottom-1"><strong>Source:</strong> Regulators&rsquo; user needs log (added by Fia).</p>
+              <p class="govuk-body-s govuk-!-margin-bottom-1">Whole-service needs: <a class="govuk-link" href="/public/downloads/regulator-user-needs-epic.csv">regulator-user-needs-epic.csv</a></p>
+              <p class="govuk-body-s">Case work allocation needs: <a class="govuk-link" href="/public/downloads/regulator-user-needs-allocation.csv">regulator-user-needs-allocation.csv</a></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <span class="govuk-footer__licence-description">Prototype documentation &mdash; regulator capability</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
