@@ -101,17 +101,15 @@ The regulations set the producer's obligation to certify but leave the review me
 
 ### Step 1: Receipt and queue entry
 
-The certificate arrives as a submission and enters the caseworker task queue. All certificates for a compliance year arrive around the same time (31 January deadline), creating a concentrated spike of review work. Work is shared out through the team's allocation model — see [Allocation requirements](/docs/certificates-of-compliance/requirements/allocation-roles-by-team-type).
+The certificate arrives as a submission and enters the caseworker task queue. All certificates for a compliance year arrive around the same time (31 January deadline), creating a concentrated spike of review work. The team shares this work out through its allocation model — see [Allocation requirements](/docs/certificates-of-compliance/requirements/allocation-roles-by-team-type).
 
 ### Step 2: Obligation calculation verification
 
-The obligation is calculated by the system from the producer's accepted full-year packaging data (see timeline). The caseworker verifies that calculation against the data:
+The system calculates the obligation from the producer's accepted full-year packaging data — or, for compliance schemes, from all members' data combined (see timeline). The caseworker verifies that calculation against the data:
 
-- Confirm the packaging data submissions for the relevant year are accepted (H1 and H2 for large producers)
+- Confirm that packaging data submissions for the relevant year are accepted (H1 and H2 for large producers)
 - Check the [Schedule 5](https://www.legislation.gov.uk/ukdsi/2024/9780348264654/schedule/5) recycling targets per material have been applied to the reported weights
 - Confirm the resulting PRN/PERN obligation in tonnes per material
-
-For compliance schemes, the obligation aggregates across all member producers.
 
 ### Step 3: PRN/PERN evidence check
 
@@ -122,12 +120,12 @@ The caseworker checks whether the PRNs and PERNs presented match the calculated 
 
 ### Step 4: Decision
 
-The service models two decisions. "Cancel" and "reject" are the same action.
+The service has two decisions — accept or cancel. Cancel and reject mean the same thing.
 
-- **Accept** — certificate received and reviewed, whether obligations are met or not met
-- **Cancel (reject)** — return to the producer with a reason (for example, packaging data changed, or time to purchase the remaining PRNs). This reopens the submission for resubmission before the deadline
+- **Accept** — the certificate is received and reviewed, whether obligations are met or not met
+- **Cancel** — return to the producer with a reason (for example, packaging data changed, or time to purchase the remaining PRNs). This reopens the submission so the producer can resubmit before the deadline
 
-The decision must be transparent and auditable because it can form the basis of enforcement action, fines, and "pay what you owe" decisions.
+Each decision must be transparent and auditable, because it can inform enforcement action, fines, or "pay what you owe" decisions.
 
 ### Step 5: Recording and audit trail
 
