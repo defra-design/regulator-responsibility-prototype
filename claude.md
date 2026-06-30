@@ -20,23 +20,7 @@ Make minimal, targeted changes. Do not refactor, split tables, rename files, or 
 
 If you believe content needs to change to complete a task, STOP and ask first. Only change content when the user requests that change. When in doubt, leave the wording untouched and flag it.
 
-**Placeholder copy for new pages.** When creating a new page or component without being given final copy, use bracketed placeholder tokens — never invent copy:
-
-```nunjucks
-<h1 class="govuk-heading-l">[Heading]</h1>
-<p class="govuk-hint">[Hint]</p>
-<p class="govuk-body">[Body]</p>
-
-{{ govukButton({ text: "[Button label]" }) }}
-
-{{ govukTable({
-  caption: "[Table caption]",
-  head: [ { text: "[Column 1]" }, { text: "[Column 2]" } ],
-  rows: rows
-}) }}
-```
-
-This makes content-design gaps obvious in the prototype and easy to grep. The content designer fills them in later when prompted. Copying an existing finalised page (e.g. when mirroring from main) is fine — the rule only applies to fresh work that has no source of truth yet.
+**Placeholder copy for new pages.** When creating a new page or component without final copy, use bracketed placeholder tokens — `[Heading]`, `[Hint]`, `[Body]`, `[Button label]`, `[Table caption]`, `[Column 1]` — never invent copy. This makes content-design gaps obvious and easy to grep; the content designer fills them in later. Copying an existing finalised page (e.g. mirroring from main) is fine — the rule only applies to fresh work with no source of truth yet.
 
 **Ask follow-up questions when requirements are unclear.** Before building, if any of these are unclear — what the feature does, what data drives it, which user/persona triggers it, where it sits in the journey, or which version/folder to apply it to — stop and ask. Use 1–3 short, targeted questions; pick the questions where the answer materially changes the build. Don't ask trivia. Then proceed.
 
@@ -129,19 +113,7 @@ When building or updating a dated demo folder (e.g. `main/demo-YYYY-MM-DD/`), th
 4. When updating an existing demo file, diff against the dated snapshot — not the live file — to confirm the change belongs in that frozen design.
 
 ### File organization
-```
-app/
-├── config.json              # Version configuration
-├── routes.js                # Main routing
-├── routes/{version}/        # Version-specific route handlers
-├── views/{version}/         # Version-specific templates
-├── views/layouts/           # Layout templates per version
-├── lib/                     # Shared logic
-├── data/                    # JSON data & loaders
-├── utils/                   # Helpers
-├── assets/sass/             # SCSS per version
-└── docs/                    # Markdown docs
-```
+`app/`: `config.json` (version config), `routes.js` (main routing), `routes/{version}/`, `views/{version}/`, `views/layouts/`, `lib/` (shared logic), `data/` (JSON + loaders), `utils/`, `assets/sass/`, `docs/`.
 
 Pages in `app/views/` are auto-served as GET — `routes.js` is only needed for POST handlers and branching. Run with `npm run dev`.
 
@@ -240,16 +212,16 @@ When the user gives design feedback (spacing, font size, margins, tag colours), 
 
 ## Workflow and agents
 
-Detail in `CLAUDE-AGENTS.md`. Headline points:
+Full detail in `CLAUDE-AGENTS.md` — read it before spawning an agent, starting a version, snapshotting, or opening a PR. Headlines:
 
-- **Human-facing deliverables go in the docs library as self-contained HTML** — plans, flow maps, design-option comparisons, audits, QA/test reports, research summaries. Copy `app/docs/_template.html` into the matching `app/docs/<topic>/<type>/` folder (e.g. `certificates-of-compliance/design-options/`), fill the head meta tags, use the decision/warning callouts to make intentions explicit, and tell the user the URL (`localhost:3000/docs/<topic>/<type>/<file>`). Short answers and quick edits stay as chat. CLAUDE.md and `.planning/` stay Markdown. Full convention in `CLAUDE-AGENTS.md` "Documentation library".
-- **Exploring a design challenge → create a design options doc by default.** Whenever there's more than one way to approach a design decision (header layout, component placement, journey, page structure, etc.), build a self-contained HTML "design options" artefact in `app/docs/<topic>/design-options/`, and keep adding to the same doc as new options emerge so it stays the running record. **These docs are visual/UX/UI only** — lightweight and skimmable: one card per option (a mockup — inline GOV.UK-style HTML or a screenshot — plus a one-line description, a short "watch out" line, and a status tag), with the live/chosen option tagged. **No code, file paths, route/field names or technical rationale, and don't over-rationalise.** Write in GOV.UK content style and run `content-designer` over the prose. Tell the user the URL. Full house style in `CLAUDE-AGENTS.md` → "Design options docs".
-- **Quality agents auto-spawn** on file-change triggers (e.g. `design-reviewer` after editing a `.njk`, `route-checker` after editing a route, `cross-folder-consistency-checker` after editing main). Run in background. Don't ask permission — `CLAUDE-AGENTS.md` lists every trigger.
-- **Always run the `content-designer` agent on any content you write or are asked to change, and whenever building design concepts** — new pages, design concepts/options, journeys and flows, new or reworded `.njk` copy (headings, labels, hint text, buttons, errors, body copy), and any docs, requirements or artefacts under `app/docs/`. Treat the agent as the content authority: it focuses on **GDS-style content, less is more, human-centred plain English, and clear guidance** — short sentences, everyday words, active voice, no jargon, cut anything that doesn't earn its place. After drafting, run the agent to review, then apply its suggestions. This does **not** override "never change existing prototype copy without permission" above — it applies only to content you are creating or have explicit permission to change.
+- **Human-facing deliverables → self-contained HTML in the docs library.** Plans, flow maps, design-option comparisons, audits, QA/research reports. Copy `app/docs/_template.html` into `app/docs/<topic>/<type>/` and tell the user the URL. Short answers and quick edits stay as chat; CLAUDE.md and `.planning/` stay Markdown. See "Documentation library".
+- **Exploring a design challenge → a design options doc by default** — one running record per design area, visual/UX/UI only (no code or technical detail). See "Design options docs".
+- **Quality agents auto-spawn** on file-change triggers (`.njk` → `design-reviewer` + `content-designer`, route → `route-checker`, main → `cross-folder-consistency-checker`). Run in background, don't ask permission. Full trigger table in `CLAUDE-AGENTS.md`.
+- **Always run `content-designer`** on any copy you write or have explicit permission to change, and when building design concepts. This does **not** override "never change existing prototype copy without permission".
 - **Before working in a version**, read `app/views/{version}/VERSION.md`.
-- **Before replacing a design**, snapshot it. Per-page: `node scripts/snapshot-page.js <url> [date]`. Folder/journey: `npm run snapshot:folder <target-folder>`.
-- **Sharing changes**: `feat/<short-name>` branch → `npm run screenshot-page <url>` → PR with screenshot in the template.
-- **Analysing screenshots to build flows**: 4-step process (identify → sequence → routes → flow plan). Detail in `CLAUDE-REFERENCE.md`. Confirm the flow plan with the user before coding.
+- **Before replacing a design**, snapshot it: `node scripts/snapshot-page.js <url> [date]` (page) or `npm run snapshot:folder <target-folder>` (journey).
+- **Commit directly to main** in small, feature-scoped increments — do **not** create feature branches (parallel sessions share one working tree). To share a change, `npm run screenshot-page <url>` and attach the screenshot.
+- **Analysing screenshots to build flows**: identify → sequence → routes → flow plan; confirm with the user before coding. Detail in `CLAUDE-REFERENCE.md`.
 
 ---
 
@@ -257,7 +229,7 @@ Detail in `CLAUDE-AGENTS.md`. Headline points:
 
 - All docs + artefacts live under `app/docs/<topic>/<type>/` (topics: `certificates-of-compliance`, `caseworking`, `shared`; types: `overview`, `requirements`, `design-options`, `audits`, `research`, `reference`, `guidance`). Markdown is rendered via `marked`; self-contained `.html` artefacts are served raw. See `CLAUDE-AGENTS.md` "Documentation library".
 - Served at `/docs/<topic>/<type>/<file>` (no extension). Inter-doc links should use this full path. Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
-- Always include source links — inline hyperlinks to source material throughout the document. **Always add a link to where each insight or claim specifically came from** — the exact file-spec section, research deck and observation number, or guidance page — not just a general "Sources" list. In provenance/source columns, distinguish what is grounded (file spec / GOV.UK guidance / research) from what is inferred, and flag inferences explicitly. Verify primary sources rather than assuming.
+- **Always include inline source links** — link each insight or claim to where it specifically came from (exact file-spec section, research deck + observation number, or guidance page), not just a general "Sources" list. In provenance columns, distinguish grounded (file spec / GOV.UK guidance / research) from inferred, and flag inferences explicitly. Verify primary sources rather than assuming.
 
 ---
 
