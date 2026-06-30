@@ -180,8 +180,14 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
+**Wave 1**
+
 - [ ] 32-01-PLAN.md — Allocation logic: pure assign/unassign/batch lib + Jest tests + casework.js routes & session keys
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
 - [ ] 32-02-PLAN.md — Allocation UI: caseworker picker page + cases.njk checkbox column, Assign/Change link, banner, toolbar
+
 **UI hint**: yes
 
 ### Phase 33: Cross-process caseworker work queue

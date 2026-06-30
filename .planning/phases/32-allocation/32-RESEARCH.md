@@ -374,17 +374,17 @@ The four patterns above (stash-then-pick, assign/unassign commit, flash banner, 
 | A4 | Pre-selection + 'Unassign' option only apply to single-case reassign; batches render unchecked with no unassign | Pitfall 6 | Low — derived from D-06's single-reassign wording; confirm with designer if batch-unassign is wanted (CoC supports bulk unassign, so it is feasible if requested) |
 | A5 | Banner/link/error wording left as bracketed placeholders for the content designer | throughout | None — explicitly CONTEXT discretion + CLAUDE.md placeholder rule |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Batch unassign — in or out?**
    - What we know: CONTEXT scopes 'Unassign' via the picker's radio option (single-case reassign path, D-06). The CoC precedent also supports a separate bulk 'Unassign cases' button.
    - What's unclear: whether the team lead should be able to multi-select and unassign a batch in one go.
-   - Recommendation: build single + bulk **assign** (ALLOC-04) and single **unassign** (ALLOC-02) as specified; treat bulk-unassign as a fast follow only if the designer asks — the handler already supports an array, so it is a small toolbar-button addition.
+   - RESOLVED: build single + bulk **assign** (ALLOC-04) and single **unassign** (ALLOC-02) as specified; treat bulk-unassign as a fast follow only if the designer asks — the handler already supports an array, so it is a small toolbar-button addition.
 
 2. **'Assign selected' toolbar — always visible or JS show-on-select?**
    - What we know: D-04 says the toolbar "appears when items are checked"; the CoC precedent renders the action button **always visible** above the table.
    - What's unclear: whether show/hide-on-selection is required or a nice-to-have.
-   - Recommendation: render the button always-visible (matches the working precedent, no extra JS); add show/hide later if the designer wants it. Flag to discuss-phase if D-04 is read strictly.
+   - RESOLVED: render the button always-visible (matches the working precedent, no extra JS); add show/hide later if the designer wants it. Flag to discuss-phase if D-04 is read strictly.
 
 ## Environment Availability
 
