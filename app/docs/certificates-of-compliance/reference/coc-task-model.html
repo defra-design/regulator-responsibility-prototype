@@ -165,13 +165,13 @@
           </div>
 
           <div class="scope">
-            <p><strong>Grounded in:</strong> <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS">CoC product requirements</a> and <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/REQ_allocation">allocation requirements</a>. Node references (e.g. <span class="req">Req 16</span>, <span class="req">TL-2</span>) point to those documents.</p>
+            <p><strong>Grounded in:</strong> <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS">CoC product requirements</a> and <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-by-team-type">allocation requirements</a>. Node references (e.g. <span class="req">Req 16</span>, <span class="req">AU-4</span>) point to those documents.</p>
             <p><strong>Scope:</strong> regulator capability only. The producer / compliance scheme journey and enforcement are out of scope for the prototype (per the product requirements), so the producer appears here only as the submission and notification hand-off counterpart.</p>
           </div>
 
           <ul class="legend">
-            <li><span class="swatch swatch--tl"></span> Team lead</li>
-            <li><span class="swatch swatch--cw"></span> Caseworker</li>
+            <li><span class="swatch swatch--tl"></span> Admin user</li>
+            <li><span class="swatch swatch--cw"></span> Basic user</li>
             <li><span class="swatch swatch--reg"></span> Either regulator role</li>
             <li><span class="swatch swatch--ext"></span> Producer / scheme (external)</li>
             <li><span class="swatch swatch--decision"></span> Decision point</li>
@@ -227,28 +227,27 @@
           <section class="phase">
             <div class="phase-head">
               <span class="pnum">3</span>
-              <h3 class="govuk-heading-s" style="margin:0;">Allocate the work <span class="actor actor--tl">Team lead</span> <span class="actor actor--cw">Caseworker</span></h3>
+              <h3 class="govuk-heading-s" style="margin:0;">Allocate the work <span class="actor actor--tl">Admin user</span> <span class="actor actor--cw">Basic user</span></h3>
               <span class="when">Ongoing as the pending pool grows</span>
             </div>
             <div class="phase-body">
-              <p class="phase-plan"><strong>Plan 3:</strong> A large, high-volume team is managed — the team lead distributes the pool. A small team self-organises — caseworkers claim cases and hand them back, with no team lead.</p>
+              <p class="phase-plan"><strong>Plan 3:</strong> A large, high-volume team is managed — the admin user distributes the pool to basic users. A small team uses the admin user role to self-organise, assigning cases as suits them, with no separate basic user.</p>
               <div class="decision"><span class="tnum">3.0</span>How is work allocated for this team?</div>
               <ul class="branches">
                 <li class="branch branch--neutral">
                   <span class="outcome">Large team — managed</span>
-                  <p>The team lead shares out the unallocated pool, tracks progress and rebalances.</p>
+                  <p>The admin user shares out the unallocated pool, tracks progress and rebalances.</p>
                 </li>
                 <li class="branch branch--neutral">
                   <span class="outcome">Small team — self-organising</span>
-                  <p>Caseworkers self-assign from the shared pool and self-unassign, coordinating between themselves. No team lead role.</p>
+                  <p>The team uses the admin user role to self-organise — assigning cases to themselves or each other, or not allocating at all. No separate basic user.</p>
                 </li>
               </ul>
               <ul class="tasks">
-                <li class="task task--tl"><span class="tnum">3.1</span>See allocation and review progress<span class="tbody">Counts by status, submissions to action, total allocated</span><span class="req">TL-1</span></li>
-                <li class="task task--tl"><span class="tnum">3.2</span>Bulk assign the unallocated pending pool across caseworkers<span class="tbody">Distribute, then review and confirm</span><span class="req">TL-2</span></li>
-                <li class="task task--reg"><span class="tnum">3.3</span>Self-assign cases from the Pending tab<span class="tbody">Either role claims one or more unallocated cases</span><span class="req">TL-9</span><span class="req">CW-4</span></li>
-                <li class="task task--tl"><span class="tnum">3.4</span>Team lead unassigns selected cases from a caseworker<span class="tbody">Returns cases to the unallocated pool; no reason captured</span><span class="req">TL-4</span></li>
-                <li class="task task--cw"><span class="tnum">3.5</span>Caseworker unassigns their own cases<span class="tbody">From "Assigned to me"; cannot unassign another caseworker's cases</span><span class="req">CW-5</span></li>
+                <li class="task task--tl"><span class="tnum">3.1</span>See allocation and review progress<span class="tbody">Counts by status, submissions to action, total allocated</span><span class="req">AU-1</span></li>
+                <li class="task task--tl"><span class="tnum">3.2</span>Bulk assign the unallocated pending pool across basic users<span class="tbody">Distribute, then review and confirm</span><span class="req">AU-4</span></li>
+                <li class="task task--tl"><span class="tnum">3.3</span>Admin user self-assigns cases from the Pending tab<span class="tbody">Claims one or more unallocated cases</span><span class="req">AU-6</span></li>
+                <li class="task task--tl"><span class="tnum">3.4</span>Admin user unassigns selected cases from a basic user<span class="tbody">Returns cases to the unallocated pool; no reason captured</span><span class="req">AU-5</span></li>
               </ul>
             </div>
           </section>
@@ -265,7 +264,7 @@
               <ul class="tasks">
                 <li class="task task--reg"><span class="tnum">4.1</span>View the individual declaration of compliance<span class="tbody">States whether compliance has been met or not met</span><span class="req">Req 14</span></li>
                 <li class="task task--reg"><span class="tnum">4.2</span>View the required certificate / statement details<span class="tbody">Producer / scheme name, approved person who verified it, date issued</span><span class="req">Req 15</span><span class="req">Rules 3&ndash;5</span></li>
-                <li class="task task--reg"><span class="tnum">4.3</span>Add a case note visible to the whole team<span class="tbody">So context isn't lost on handover</span><span class="req">TL-8</span><span class="req">CW-3</span></li>
+                <li class="task task--reg"><span class="tnum">4.3</span>Add a case note visible to the whole team<span class="tbody">So context isn't lost on handover</span><span class="req">AU-9</span><span class="req">BU-4</span></li>
               </ul>
             </div>
           </section>
@@ -284,12 +283,12 @@
                 <li class="branch branch--accept">
                   <span class="outcome">Accept</span>
                   <p>Confirm the submission is accepted (met or not met) and record the outcome on the case. Applies to first and resubmitted declarations.</p>
-                  <p class="ref">Req 16&ndash;17 &middot; TL-6 / CW-1</p>
+                  <p class="ref">Req 16&ndash;17 &middot; AU-7 / BU-2</p>
                 </li>
                 <li class="branch branch--cancel">
                   <span class="outcome">Cancel / reject</span>
                   <p>Select a reason, review the check page, preview the email, then confirm. A reason is required. Can cancel before acceptance, a resubmission, or after a previous acceptance. <span class="goto">&rarr; Hand-off to producer</span></p>
-                  <p class="ref">Req 18&ndash;24 &middot; Rules 6&ndash;7 &middot; TL-7 / CW-2</p>
+                  <p class="ref">Req 18&ndash;24 &middot; Rules 6&ndash;7 &middot; AU-8 / BU-3</p>
                 </li>
               </ul>
             </div>
@@ -347,11 +346,11 @@
             <h2 class="govuk-heading-l">Open questions</h2>
             <p class="govuk-body">Drawn from the requirements — unresolved points that affect the decision tasks.</p>
             <div class="oq"><p>Can a certificate / statement be cancelled after 31 January? Regulators say this doesn't happen. If not possible, the cancel button should be hidden after 31 January; if possible, it stays visible <span class="ref">(Rule 10)</span>.</p></div>
-            <div class="oq"><p>There is no dedicated Cancelled tab — cancelled submissions fall out of the status tabs and are reachable only via search or "Assigned to me" <span class="ref">(REQ_allocation, out of scope)</span>.</p></div>
-            <div class="oq"><p>"Cancel" and "reject" are treated as the same action; the terminology is still to be confirmed with stakeholders <span class="ref">(REQ_allocation, design decisions)</span>.</p></div>
+            <div class="oq"><p>There is no dedicated Cancelled tab — cancelled submissions fall out of the status tabs and are reachable only via search or "Assigned to me" <span class="ref">(Allocation requirements, out of scope)</span>.</p></div>
+            <div class="oq"><p>"Cancel" and "reject" are treated as the same action; the terminology is still to be confirmed with stakeholders <span class="ref">(Allocation requirements, design decisions)</span>.</p></div>
           </section>
 
-          <p class="govuk-body" style="margin-top:24px;"><a class="govuk-link" href="/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS">CoC product requirements</a> &middot; <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/REQ_allocation">Allocation requirements</a> &middot; <a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">Certificates of compliance reference</a></p>
+          <p class="govuk-body" style="margin-top:24px;"><a class="govuk-link" href="/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS">CoC product requirements</a> &middot; <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-by-team-type">Allocation requirements</a> &middot; <a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">Certificates of compliance reference</a></p>
 
         </div>
       </div>
