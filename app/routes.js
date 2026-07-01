@@ -598,6 +598,7 @@ const DOCS_TYPE_LABELS = {
   'design-options': 'Design options',
   audits: 'Audits',
   research: 'Research',
+  'compliance-checks': 'Compliance checks',
   reference: 'Reference',
   guidance: 'Guidance'
 };
