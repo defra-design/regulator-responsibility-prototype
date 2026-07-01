@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#0b0c0c">
 
-    <title>Allocation roles by team type — requirements</title>
+    <title>Allocation — Roles and requirements</title>
     <meta name="description" content="High-level requirements for the two allocation roles and how each regulator team type uses them.">
     <meta name="artifact-type" content="guide">
     <meta name="artifact-date" content="2026-06-29">
@@ -104,7 +104,7 @@
           <div class="govuk-grid-column-two-thirds">
 
             <span class="govuk-caption-xl">Certificates of compliance &middot; Allocation</span>
-            <h1 class="govuk-heading-xl">Allocation roles by team type — requirements</h1>
+            <h1 class="govuk-heading-xl">Allocation — Roles and requirements</h1>
 
             <p class="govuk-body-l">There are two allocation roles. How a team uses them depends on its size and how it wants to share work.</p>
 
@@ -304,7 +304,7 @@
               </tbody>
             </table>
 
-            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+            <hr class="govuk-section-break govuk-section-break--l">
 
             <h2 class="govuk-heading-l" id="requirements">Functional requirements</h2>
             <p class="govuk-body">High-level requirements grouped by role. IDs are stable so they can be referenced from the task model and elsewhere.</p>
@@ -348,132 +348,6 @@
               </tbody>
             </table>
             <p class="govuk-body">A basic user does not allocate &mdash; they cannot assign, self-assign or unassign cases. All allocation is done by an admin user.</p>
-
-            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-            <h2 class="govuk-heading-l" id="user-needs">User needs</h2>
-            <p class="govuk-body">The functional requirements restated as user needs in GDS form. Each need identifies the real goal and outcome, not the UI mechanism.</p>
-
-            <h3 class="govuk-heading-m">Admin user needs</h3>
-            <table class="govuk-table">
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">I need to</th>
-                  <th scope="col" class="govuk-table__header">so that</th>
-                  <th scope="col" class="govuk-table__header">Done when</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">see the current status and allocation of submissions</td><td class="govuk-table__cell">I can spot cases at risk of missing the 31 January deadline and identify resource gaps early</td><td class="govuk-table__cell">Nothing is slipping toward the deadline without me knowing, and I can see where the team is overloaded.</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">share out the unassigned cases across my team fairly</td><td class="govuk-table__cell">I can balance the team without assigning cases one by one</td><td class="govuk-table__cell">The unallocated workload is split fairly across the team and every case has an owner.</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">unassign cases when a basic user becomes unavailable</td><td class="govuk-table__cell">work does not stall</td><td class="govuk-table__cell">Cases that can't be handled are back in the unallocated pool and ready for someone else.</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">accept a submitted certificate or statement</td><td class="govuk-table__cell">the producer's submission is formally closed for this review period</td><td class="govuk-table__cell">The case is closed for this year and the decision is on record for anyone who looks later.</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">reject a submission that isn't right and tell the producer why</td><td class="govuk-table__cell">the producer understands what went wrong and knows how to resubmit before the 31 January deadline</td><td class="govuk-table__cell">The producer knows exactly what was wrong and what to do, with enough time to resubmit before the deadline.</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">add a note to a case visible to everyone reviewing it</td><td class="govuk-table__cell">the team has the context they need when they inherit a case and important decisions are not lost on handover</td><td class="govuk-table__cell">The next person to pick up the case has the context they need, and the reasoning behind decisions isn't lost.</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">take on unassigned cases when I have capacity</td><td class="govuk-table__cell">I can share the workload fairly</td><td class="govuk-table__cell">I'm working on cases that suit my capacity, and none are sitting idle waiting for an owner.</td></tr>
-              </tbody>
-            </table>
-
-            <h3 class="govuk-heading-m">Basic user needs</h3>
-            <table class="govuk-table">
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">I need to</th>
-                  <th scope="col" class="govuk-table__header">so that</th>
-                  <th scope="col" class="govuk-table__header">Done when</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">accept a submitted certificate or statement</td><td class="govuk-table__cell">the producer's submission is formally recorded as complete and I can move to my next case</td><td class="govuk-table__cell">The case is closed for this year and I can move to my next submission.</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">reject a submission that isn't right and tell the producer why</td><td class="govuk-table__cell">the producer understands the issue and knows they must resubmit before the deadline</td><td class="govuk-table__cell">The producer knows exactly what was wrong and what to do, with enough time to resubmit before the deadline.</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">add notes to cases visible to the whole team</td><td class="govuk-table__cell">if a case is passed to someone else my findings are not lost and others have the context they need</td><td class="govuk-table__cell">The next person to review this case has the context they need, and my work isn't lost if the case moves to someone else.</td></tr>
-              </tbody>
-            </table>
-
-            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-            <h2 class="govuk-heading-l" id="scope">Scope and decisions</h2>
-
-            <h3 class="govuk-heading-m">Out of scope</h3>
-            <table class="govuk-table">
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Area</th>
-                  <th scope="col" class="govuk-table__header">Decision</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Role-based access control (RBAC)</th><td class="govuk-table__cell">Not built. The role is set by a session flag on first visit to each journey URL. There are no server-side permission checks on direct URL access.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Auto-email triggers</th><td class="govuk-table__cell">The cancellation email preview is shown as a design artefact. The prototype does not actually send emails.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Cancelled tab</th><td class="govuk-table__cell">Cancelled certificates fall out of all status tabs by filter logic. They are only reachable via search or the "Assigned to me" tab. No dedicated Cancelled tab exists.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Capacity limits</th><td class="govuk-table__cell">No cap on cases per basic user. The admin user uses workload counts as a judgement guide, not a system-enforced limit.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Multi-team / multi-regulator</th><td class="govuk-table__cell">The prototype models one Environment Agency team as the large team and one devolved nation as the small team. Regulators operate separately and do not share cases across nations; the prototype shows a single small team as an example, with no cross-regulator separation of data or permissions.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">The <code>assign.njk</code> page</th><td class="govuk-table__cell">An earlier bulk-assign page at <code>/allocation/assign</code>. Kept for reference, but the pattern is broken &mdash; do not copy it.</td></tr>
-              </tbody>
-            </table>
-
-            <h3 class="govuk-heading-m">Design decisions</h3>
-            <table class="govuk-table">
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Decision</th>
-                  <th scope="col" class="govuk-table__header">Notes</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Small teams reuse the admin role</th><td class="govuk-table__cell">A small devolved team uses the admin user role to self-organise, rather than a separate self-organising journey. No new features are needed for a small team to start working certificates.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Unassigning does not capture a reason</th><td class="govuk-table__cell">An admin user returns a case to the unallocated pool in one action. No reason is asked for or recorded.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">"Cancel" and "reject"</th><td class="govuk-table__cell">These are the same action in the prototype. Terminology is still to be confirmed with stakeholders.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Producer-type sub-navigation</th><td class="govuk-table__cell">Direct producers and compliance schemes are shown in separate streams, selected by a sub-nav above the tabs. Counts in each tab reflect the current producer-type view only.</td></tr>
-              </tbody>
-            </table>
-
-            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-            <h2 class="govuk-heading-l" id="gaps">Gaps and deferred needs</h2>
-            <p class="govuk-body">Identified as important to the service but not yet in functional requirements. These represent design debt or future scope.</p>
-            <table class="govuk-table">
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">As a</th>
-                  <th scope="col" class="govuk-table__header">I need to</th>
-                  <th scope="col" class="govuk-table__header">so that</th>
-                  <th scope="col" class="govuk-table__header">Rationale</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">basic user</td><td class="govuk-table__cell">understand what action to take when I open a case after 31 January</td><td class="govuk-table__cell">I do not make a decision in uncertainty about whether the producer can still resubmit</td><td class="govuk-table__cell">A case may still show as pending even if the deadline is past; there is no in-service guidance about what this means or what to do.</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">basic user</td><td class="govuk-table__cell">see why my case was unassigned</td><td class="govuk-table__cell">I understand the decision and do not feel it was arbitrary</td><td class="govuk-table__cell">No reason is captured when a case is unassigned, so a basic user has no way to find out why their case was handed back.</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">admin user or basic user</td><td class="govuk-table__cell">find a case quickly by producer name, reference, or other detail</td><td class="govuk-table__cell">I can locate a case without scrolling through tabs and lists</td><td class="govuk-table__cell">There is no search feature yet; cases can only be found by navigating tabs and sorting.</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">product owner across nations</td><td class="govuk-table__cell">turn allocation permissions on or off per regulator</td><td class="govuk-table__cell">each nation can run the model that suits its team size and ways of working</td><td class="govuk-table__cell">How a team uses the roles is a policy choice that differs by nation (EA, NRW, SEPA, NIEA). Role-based access control to configure these permissions per regulator is out of scope for the prototype.</td></tr>
-              </tbody>
-            </table>
-
-            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-            <h2 class="govuk-heading-l" id="accessibility">Accessibility notes</h2>
-            <p class="govuk-body">Annotations on known dynamic behaviour, not a full audit.</p>
-            <table class="govuk-table">
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Element</th>
-                  <th scope="col" class="govuk-table__header">Behaviour</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Error summary</th><td class="govuk-table__cell">Receives focus on page load when errors are present (GOV.UK Frontend default). Both the error summary and the inline field message are shown &mdash; never one without the other.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Distribute-settings remaining counter</th><td class="govuk-table__cell"><code>aria-live="polite"</code> on the counter paragraph. Updates as the number inputs change.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Checkbox labels on multi-select rows</th><td class="govuk-table__cell">Visually hidden label text: "Select [org name]". One checkbox per row, not grouped.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Status tags</th><td class="govuk-table__cell">Tags carry text ("Met"/"Not met", "Compliant"/"Not compliant", "Accepted"/"Cancelled") &mdash; colour is not the only signal.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Cancel email preview</th><td class="govuk-table__cell">Opens in a new tab (<code>target="_blank"</code>). Link text: "View the cancellation email (opens in new tab)".</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Tab init script</th><td class="govuk-table__cell">A <code>DOMContentLoaded</code> script synthesises a click on the desired tab after GOV.UK tabs initialises, to set the active tab without triggering browser scroll-to-anchor.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Sortable tables</th><td class="govuk-table__cell"><code>aria-sort="ascending"</code> is set server-side on the column matching the default sort for each tab, so the initial sort state is announced correctly.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">"Assigned to" column on the "Assigned to me" tab</th><td class="govuk-table__cell">The column is hidden &mdash; every row there already belongs to the current user, so the column is redundant.</td></tr>
-              </tbody>
-            </table>
-            <p class="govuk-body"><strong>Responsive / device:</strong> This tool is designed for desktop. No minimum viewport is defined. Wide allocation tables (7 or more columns) may need horizontal scrolling at smaller viewports. It has not been designed for mobile.</p>
-            <p class="govuk-body"><strong>Exports / print:</strong> Not applicable &mdash; no export or print view exists in the allocation feature.</p>
-            <p class="govuk-body"><strong>Help and onboarding:</strong> No dedicated in-service help. The "View current allocation" breakdown on the admin user list is the only contextual aid.</p>
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
