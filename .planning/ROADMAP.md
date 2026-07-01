@@ -182,7 +182,7 @@ Plans:
 Plans:
 **Wave 1**
 
-- [ ] 32-01-PLAN.md — Allocation logic: pure assign/unassign/batch lib + Jest tests + casework.js routes & session keys
+- [x] 32-01-PLAN.md — Allocation logic: pure assign/unassign/batch lib + Jest tests + casework.js routes & session keys
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -273,7 +273,7 @@ Phases execute in numeric order: 29 → 30 → 31 → 32 → 33 → 34 → 35
 | 29. Scaffold and isolation | v4.0 | 1/1 | Complete    | 2026-06-15 |
 | 30. Risk-flagging pipeline at scheme scale | v4.0 | 3/3 | Complete    | 2026-06-15 |
 | 31. Team-lead dashboard | v4.0 | 5/5 | Complete    | 2026-06-18 |
-| 32. Allocation | v4.0 | 0/TBD | Not started | - |
+| 32. Allocation | v4.0 | 1/2 | In Progress|  |
 | 33. Cross-process caseworker work queue | v4.0 | 0/TBD | Not started | - |
 | 34. Auto-approval and exception review | v4.0 | 0/TBD | Not started | - |
 | 35. End-to-end wiring and isolation verification | v4.0 | 0/TBD | Not started | - |

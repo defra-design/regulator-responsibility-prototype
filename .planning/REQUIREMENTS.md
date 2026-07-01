@@ -33,10 +33,10 @@ Requirements for the unified casework workflow — an isolated orchestration lay
 
 ### ALLOC — Allocation
 
-- [ ] **ALLOC-01**: Team lead can assign a flagged case to a caseworker
-- [ ] **ALLOC-02**: Team lead can reassign or unassign a case
-- [ ] **ALLOC-03**: Allocation state is shown separately from review status, never merged into one indicator
-- [ ] **ALLOC-04**: Team lead can assign a batch of flagged cases at once
+- [x] **ALLOC-01**: Team lead can assign a flagged case to a caseworker
+- [x] **ALLOC-02**: Team lead can reassign or unassign a case
+- [x] **ALLOC-03**: Allocation state is shown separately from review status, never merged into one indicator
+- [x] **ALLOC-04**: Team lead can assign a batch of flagged cases at once
 
 ### QUEUE — Caseworker work queue
 
@@ -108,10 +108,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DASH-04 | Phase 31 | Complete |
 | DASH-05 | Phase 31 | Complete |
 | DASH-06 | Phase 31 | Complete |
-| ALLOC-01 | Phase 32 | Pending |
-| ALLOC-02 | Phase 32 | Pending |
-| ALLOC-03 | Phase 32 | Pending |
-| ALLOC-04 | Phase 32 | Pending |
+| ALLOC-01 | Phase 32 | Complete |
+| ALLOC-02 | Phase 32 | Complete |
+| ALLOC-03 | Phase 32 | Complete |
+| ALLOC-04 | Phase 32 | Complete |
 | QUEUE-01 | Phase 33 | Pending |
 | QUEUE-02 | Phase 33 | Pending |
 | QUEUE-03 | Phase 33 | Pending |

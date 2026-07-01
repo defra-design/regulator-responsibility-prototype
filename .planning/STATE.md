@@ -4,13 +4,13 @@ milestone: v4.0
 milestone_name: Unified casework workflow
 status: executing
 stopped_at: Phase 32 context gathered
-last_updated: "2026-06-30T15:59:52.322Z"
+last_updated: "2026-07-01T11:36:32.025Z"
 last_activity: 2026-06-30 -- Phase 32 planning complete
 progress:
   total_phases: 7
   completed_phases: 3
   total_plans: 11
-  completed_plans: 9
+  completed_plans: 10
   percent: 43
 ---
 
@@ -30,7 +30,7 @@ Plan: Not started
 Status: Ready to execute
 Last activity: 2026-06-30 -- Phase 32 planning complete
 
-Progress: [██████████] 100%
+Progress: [█████████░] 91%
 
 ## Performance Metrics
 
@@ -105,6 +105,7 @@ Progress: [██████████] 100%
 | Phase 31 P03 | 4min | 2 tasks | 2 files |
 | Phase 31 P31-04 | 9 | 2 tasks | 5 files |
 | Phase 31 P31-05 | 4min | 1 tasks | 1 files |
+| Phase 32-allocation P01 | 10min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -137,6 +138,7 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - [Phase ?]: 31-04: _casework.scss scoped under .casework; added a .casework wrapper to both dashboard pages so the scoped stat-card styles apply (v3 layout body class is 'v3')
 - [Phase ?]: Phase 31-05: cases.njk filtered case list — every dashboard figure drills in via ?process=/?severity=/?split=; 6-column govukTable with separate severity/assignee columns (D-02); each row deep-links OUT to org-single-view-poc via case.openHref (D-04); 25-cap + truncation hint + active-filter summary + empty state
 - [Phase ?]: Phase 31-05: consumed the FLATTENED getCasesData() shape (case.headlineReason/case.tag/case.openHref/case.process), not the plan's idealised case.signals[0].* — same Wave 1 reconciliation as 31-02; auto-approvable (tag null) rows render a green [Auto-approved] tag
+- [Phase ?]: Phase 32-01
 
 ### Roadmap Evolution
 
@@ -169,9 +171,9 @@ None
 
 ## Session Continuity
 
-Last session: 2026-06-30T15:18:52.207Z
+Last session: 2026-07-01T11:36:32.022Z
 Stopped at: Phase 32 context gathered
-Resume file: .planning/phases/32-allocation/32-CONTEXT.md
+Resume file: None
 
 ## Operator Next Steps
 
