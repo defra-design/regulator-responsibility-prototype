@@ -29,7 +29,16 @@ var SESSION_KEYS = {
   PERSONA: 'cw-persona',
   // Phase 31 mock-allocation seed (D-01). Phase 32's allocation UI will
   // reassign through this same key — it is the Phase 32 hand-off key.
-  CASEWORKER_ASSIGNMENTS: 'cw-caseworker-assignments'
+  CASEWORKER_ASSIGNMENTS: 'cw-caseworker-assignments',
+  // Phase 32 allocation keys — all cw- prefixed (E2E-03 isolation boundary).
+  // ASSIGN_PENDING: the case key(s) in-flight through the picker flow
+  //   (set on batch POST or single-assign GET; cleared on commit POST).
+  // ASSIGN_FLASH: one-shot success banner passed to getCasesData
+  //   (read-then-delete on the next cases render).
+  // ASSIGN_ERROR: one-shot error flag (e.g. empty selection on batch submit).
+  ASSIGN_PENDING: 'cw-assign-pending',
+  ASSIGN_FLASH: 'cw-assign-flash',
+  ASSIGN_ERROR: 'cw-assign-error'
 }
 
 // ============================================
@@ -248,6 +257,10 @@ function processLabelFor (key) {
 // / ?split= and filters the engine's case list before render. Each case is
 // enriched with assigneeName (D-02) and a deep-link out. Unrecognised filter
 // values simply match nothing (strict equality — no eval, no file access).
+//
+// Phase 32: also reads-then-deletes the one-shot flash and error keys so the
+// cases page can render a success notification banner (ASSIGN_FLASH) or an
+// error summary (ASSIGN_ERROR) after an assign/unassign POST (D-08).
 function getCasesData (req) {
   seedCaseworkerAssignments(req)
   var engine = require('../../lib/casework-engine')
@@ -280,6 +293,13 @@ function getCasesData (req) {
     }
   })
 
+  // Read-then-delete one-shot flash keys (Pattern 3 from RESEARCH.md).
+  // Both keys are cleared here so they do not persist across navigations.
+  var successBanner = req.session.data[SESSION_KEYS.ASSIGN_FLASH]
+  delete req.session.data[SESSION_KEYS.ASSIGN_FLASH]
+  var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
+  delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
+
   return {
     cases: cases,
     filterProcess: req.query.process || null,
@@ -289,6 +309,8 @@ function getCasesData (req) {
     filterProcessLabel: req.query.process ? processLabelFor(req.query.process) : null,
     filterSeverity: req.query.severity || null,
     filterSplit: req.query.split || null,
+    successBanner: successBanner,
+    assignError: assignError,
     activeNav: 'cases'
   }
 }
@@ -354,6 +376,143 @@ function registerCaseworkRoutes (router) {
   router.get('/caseworking/casework/cases', function (req, res) {
     applyPersonaForJourney(req, 'team-lead')
     res.render(version + '/caseworking/casework/cases', getCasesData(req))
+  })
+
+  // ------------------------------------------
+  // PHASE 32 — ALLOCATION ROUTES
+  //
+  // Three handlers implement the assign / unassign / batch-assign
+  // feature keyed on the cw-caseworker-assignments session map.
+  //
+  // Pattern: two-step stash-then-pick (RESEARCH.md Pattern 1)
+  //   POST /assign-selected → stash keys → redirect to GET /assign
+  //   GET  /assign          → render picker page from stash
+  //   POST /assign          → commit assign or unassign → redirect to cases
+  //
+  // Pure functions from casework-allocation.js do all the logic;
+  // these handlers only do I/O (session read/write + redirect/render).
+  // No HTML built here — CLAUDE.md hard rule.
+  // No CoC/allocation imports — E2E-03 isolation.
+  // ------------------------------------------
+
+  // POST /caseworking/casework/assign-selected
+  // Batch entry: normalise and validate the selected case keys, stash them
+  // in ASSIGN_PENDING, and redirect to the picker page.
+  router.post('/caseworking/casework/assign-selected', function (req, res) {
+    var alloc = require('../../lib/casework-allocation')
+    var engine = require('../../lib/casework-engine')
+    var listUrl = '/' + version + '/caseworking/casework/cases'
+
+    var raw = req.body['selected-cases']
+    var selected = alloc.stripUnchecked(raw)
+
+    // Reject empty selection before touching the whitelist.
+    if (selected.length === 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { problem: 'empty' }
+      return res.redirect(listUrl)
+    }
+
+    // Whitelist incoming case keys against the engine (T-32-02).
+    var knownKeys = engine.buildAllCases().map(function (c) { return c.key })
+    var safeKeys = alloc.filterKnownKeys(selected, knownKeys)
+
+    if (safeKeys.length === 0) {
+      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { problem: 'empty' }
+      return res.redirect(listUrl)
+    }
+
+    req.session.data[SESSION_KEYS.ASSIGN_PENDING] = safeKeys
+    res.redirect('/' + version + '/caseworking/casework/assign')
+  })
+
+  // GET /caseworking/casework/assign
+  // Picker page: read the pending keys from the session (or a single ?case=
+  // query param for the row-level 'Assign'/'Change' link), build locals, render.
+  router.get('/caseworking/casework/assign', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    seedCaseworkerAssignments(req)
+    var alloc = require('../../lib/casework-allocation')
+    var engine = require('../../lib/casework-engine')
+    var listUrl = '/' + version + '/caseworking/casework/cases'
+
+    // Single-assign path: ?case=<key> sets the pending array then falls through
+    // to the same render as the batch path (RESEARCH.md Pattern 1).
+    if (req.query.case) {
+      var knownKeys = engine.buildAllCases().map(function (c) { return c.key })
+      var safeCase = alloc.filterKnownKeys([req.query.case], knownKeys)
+      req.session.data[SESSION_KEYS.ASSIGN_PENDING] = safeCase
+    }
+
+    var pending = req.session.data[SESSION_KEYS.ASSIGN_PENDING] || []
+    if (pending.length === 0) {
+      return res.redirect(listUrl)
+    }
+
+    var assignments = req.session.data[SESSION_KEYS.CASEWORKER_ASSIGNMENTS] || {}
+    var pickerBase = alloc.pickerLocalsFor(assignments, pending)
+    var locals = Object.assign({}, pickerBase, {
+      caseworkers: MOCK_CASEWORKERS,
+      cancelHref: listUrl,
+      version: version,
+      activeNav: 'cases'
+    })
+
+    res.render(version + '/caseworking/casework/assign', locals)
+  })
+
+  // POST /caseworking/casework/assign
+  // Commit handler: assign all pending keys to the chosen caseworker, OR
+  // unassign them if the 'unassign' radio was selected (D-06).
+  // On missing/invalid caseworker: re-render the picker with inline error.
+  router.post('/caseworking/casework/assign', function (req, res) {
+    var alloc = require('../../lib/casework-allocation')
+    var listUrl = '/' + version + '/caseworking/casework/cases'
+
+    var pending = req.session.data[SESSION_KEYS.ASSIGN_PENDING] || []
+    if (pending.length === 0) {
+      return res.redirect(listUrl)
+    }
+
+    var assignments = req.session.data[SESSION_KEYS.CASEWORKER_ASSIGNMENTS] || {}
+    var choice = req.body['assign-to']
+
+    if (choice === 'unassign') {
+      // Unassign all pending keys (applyUnassign returns a new map, no mutation).
+      assignments = alloc.applyUnassign(assignments, pending)
+      req.session.data[SESSION_KEYS.ASSIGN_FLASH] = { type: 'unassign', count: pending.length }
+    } else {
+      // Whitelist the caseworker id against the known roster (T-32-01).
+      var caseworker = alloc.validCaseworker(choice, MOCK_CASEWORKERS)
+
+      if (!caseworker) {
+        // Invalid or missing selection — re-render the picker with an inline error.
+        var pickerBase = alloc.pickerLocalsFor(assignments, pending)
+        var locals = Object.assign({}, pickerBase, {
+          caseworkers: MOCK_CASEWORKERS,
+          cancelHref: listUrl,
+          version: version,
+          activeNav: 'cases',
+          errors: {
+            summary: [{ text: 'Select a caseworker', href: '#assign-to' }],
+            assignTo: { text: 'Select a caseworker' }
+          }
+        })
+        return res.render(version + '/caseworking/casework/assign', locals)
+      }
+
+      // Apply assignment to all pending keys (applyAssignment returns a new map).
+      assignments = alloc.applyAssignment(assignments, pending, caseworker)
+      req.session.data[SESSION_KEYS.ASSIGN_FLASH] = {
+        type: 'assign',
+        count: pending.length,
+        caseworkerName: caseworker.name
+      }
+    }
+
+    // Persist the updated map, clear the in-flight pending key, redirect.
+    req.session.data[SESSION_KEYS.CASEWORKER_ASSIGNMENTS] = assignments
+    delete req.session.data[SESSION_KEYS.ASSIGN_PENDING]
+    res.redirect(listUrl)
   })
 
 }
