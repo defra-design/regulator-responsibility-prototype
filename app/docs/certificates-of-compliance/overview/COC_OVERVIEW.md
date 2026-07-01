@@ -142,7 +142,7 @@ Regulators also **monitor throughout the year**, proactively contacting producer
 The prototype designs and requirements for this review are documented separately:
 
 - [Certificate of compliance — task model](/docs/certificates-of-compliance/reference/coc-task-model) — the regulator's tasks from receipt to decision
-- [Certificate of compliance — product requirements](/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS) — what the service must do
+- [Certificate of compliance — product requirements](/docs/certificates-of-compliance/requirements/ITERATION_1_REQUIREMENTS) — what the service must do
 - [Allocation requirements](/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements) — how review work is allocated across admin user and basic user roles
 - [Compliance checks on producer submissions](/docs/caseworking/research/compliance-checks-on-submissions) — the checks behind obligation and evidence verification
 
