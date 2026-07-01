@@ -101,7 +101,7 @@ The regulations set the producer's obligation to certify but leave the review me
 
 ### Step 1: Receipt and queue entry
 
-The certificate arrives as a submission and enters the caseworker task queue. All certificates for a compliance year arrive around the same time (31 January deadline), creating a concentrated spike of review work. The team shares this work out through its allocation model — see [Allocation requirements](/docs/certificates-of-compliance/requirements/allocation-roles-by-team-type).
+The certificate arrives as a submission and enters the caseworker task queue. All certificates for a compliance year arrive around the same time (31 January deadline), creating a concentrated spike of review work. The team shares this work out through its allocation model — see [Allocation requirements](/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements).
 
 ### Step 2: Obligation calculation verification
 
@@ -143,7 +143,7 @@ The prototype designs and requirements for this review are documented separately
 
 - [Certificate of compliance — task model](/docs/certificates-of-compliance/reference/coc-task-model) — the regulator's tasks from receipt to decision
 - [Certificate of compliance — product requirements](/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS) — what the service must do
-- [Allocation requirements](/docs/certificates-of-compliance/requirements/allocation-roles-by-team-type) — how review work is allocated across admin user and basic user roles
+- [Allocation requirements](/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements) — how review work is allocated across admin user and basic user roles
 - [Compliance checks on producer submissions](/docs/caseworking/research/compliance-checks-on-submissions) — the checks behind obligation and evidence verification
 
 ## What data does the regulator need?
