@@ -92,7 +92,7 @@ Phase 25 (Public Register and Audit) dropped — REG-01 deferred. Full details: 
 - [x] **Phase 29: Scaffold and isolation** - Lock the casework namespace, route registration, `cw-*` session constants, and persona plumbing before any feature work (prerequisite, no UI) (completed 2026-06-15)
 - [x] **Phase 30: Risk-flagging pipeline at scheme scale** - Unified cross-process case record, copied signal engine, auto/flagged split — the shared source of truth (no UI) (completed 2026-06-15)
 - [x] **Phase 31: Team-lead dashboard** - Scheme-wide stats across all four processes, auto/flagged split, do-next list, drill-down, caseworker workload, in two visual variants (completed 2026-06-18)
-- [ ] **Phase 32: Allocation** - Assign, reassign, unassign, and bulk-assign flagged cases, with allocation state kept separate from review status
+- [x] **Phase 32: Allocation** - Assign, reassign, unassign, and bulk-assign flagged cases, with allocation state kept separate from review status (completed 2026-07-01)
 - [ ] **Phase 33: Cross-process caseworker work queue** - One priority-ordered queue across all four processes, my-work vs pool, open case via deep link, filter/sort, empty and just-actioned states
 - [ ] **Phase 34: Auto-approval and exception review** - Auto-approve clean submissions, openable log with per-item basis, spot-check sample, reversal path, orchestration audit trail
 - [ ] **Phase 35: End-to-end wiring and isolation verification** - Full journey demoable, queue re-derives after deep-linked actions, existing tools verified untouched
@@ -186,7 +186,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 32-02-PLAN.md — Allocation UI: caseworker picker page + cases.njk checkbox column, Assign/Change link, banner, toolbar
+- [x] 32-02-PLAN.md — Allocation UI: caseworker picker page + cases.njk checkbox column, Assign/Change link, banner, toolbar
 
 **UI hint**: yes
 
@@ -273,7 +273,7 @@ Phases execute in numeric order: 29 → 30 → 31 → 32 → 33 → 34 → 35
 | 29. Scaffold and isolation | v4.0 | 1/1 | Complete    | 2026-06-15 |
 | 30. Risk-flagging pipeline at scheme scale | v4.0 | 3/3 | Complete    | 2026-06-15 |
 | 31. Team-lead dashboard | v4.0 | 5/5 | Complete    | 2026-06-18 |
-| 32. Allocation | v4.0 | 1/2 | In Progress|  |
+| 32. Allocation | v4.0 | 2/2 | Complete   | 2026-07-01 |
 | 33. Cross-process caseworker work queue | v4.0 | 0/TBD | Not started | - |
 | 34. Auto-approval and exception review | v4.0 | 0/TBD | Not started | - |
 | 35. End-to-end wiring and isolation verification | v4.0 | 0/TBD | Not started | - |
