@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Iteration 1 - CSOC - Product scope</title>
+  <meta name="description" content="">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    body { font-family: "GDS Transport", arial, sans-serif; }
+    .docs-content table { font-size: 16px; }
+    .docs-content th, .docs-content td { vertical-align: top; }
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+      <div class="govuk-header__container govuk-width-container">
+        <div class="govuk-header__logo">
+          <a href="/" class="govuk-header__link govuk-header__link--homepage">
+            <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK">
+              <title>GOV.UK</title>
+              <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+            </svg>
+          </a>
+        </div>
+        <div class="govuk-header__content">
+          <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulator capability
+        </a>
+        </div>
+      </div>
+    </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text">Requirements</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <div class="docs-content">
+<h1 id="iteration-1-csoc-product-scope" class="govuk-heading-xl">Iteration 1 - CSOC - Product scope</h1><h2 id="problem-statement" class="govuk-heading-l">Problem statement</h2><p class="govuk-body">A &#39;Certificate of Compliance&#39; for producers — or &#39;Statement of Compliance&#39; for compliance schemes — is a formal document submitted to the environment agency every year to serve as evidence of whether a producer/CS has met its recycling obligations for the relevant year. Producers and compliance schemes have to certify their compliance yearly and the certificate must be signed and verified by an approved person. A certificate/statement of compliance must be submitted, regardless of whether the obligation has been met/not met. Failure to do so could lead to enforcement action.</p>
+<p class="govuk-body">Regulators need to be able to monitor progress towards fulfilling recycling obligations (through the purchase of PRNs/PERNs), and also be able to receive, view and manage certificates/statements of compliance. Currently, some of these activities are handled through the legacy system, the National Packaging Waste Database (NPWD). There is currently no way for regulators to manage certificates of compliance on RPD, and new producer/CS and regulator journeys are required.</p>
+<h2 id="success-outcomes" class="govuk-heading-l">Success outcomes</h2><p class="govuk-body">Regulators are able to:</p>
+<ul class="govuk-list govuk-list--bullet">
+<li>Monitor producers who are at risk of failing to comply to make sure they meet recycling obligations</li>
+<li>See the current submission status for each obligated organisation</li>
+<li>Determine whether a compliance declaration has been submitted</li>
+<li>Accept or cancel submitted compliance declarations where required</li>
+<li>Producer public register is updated to reflect the compliance status</li>
+<li>Compliance schemes public register TBC</li>
+</ul>
+<h2 id="scope-definition" class="govuk-heading-l">Scope definition</h2><h3 id="minimum-viable-product-mvp" class="govuk-heading-m">Minimum viable product (MVP)</h3><p class="govuk-body"><strong>Work in progress — assumptions only</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li>Regulator can see producer&#39;s/CSO&#39;s progress towards meeting their obligations</li>
+<li>Regulator can see whether producer/CSO has submitted their certificate/statement</li>
+<li>Regulator can see a producer/CS&#39;s submitted declaration of compliance, populated with the correct information</li>
+<li>Regulator can accept a submission</li>
+<li>Regulator can reject a submission</li>
+<li>Regulator can add a reason to a rejected submission</li>
+<li>Regulator can cancel a submission</li>
+<li>Regulator can add a reason to a cancelled submission</li>
+<li>Regulator service will send a notification to a producer/CSO if their submission is cancelled</li>
+<li>Regulator can export the list of submissions</li>
+<li>Regulator can view an aggregated list/report of all submissions, with their status</li>
+<li>The public register will be updated with the required information regarding certificates/statements of compliance (Schedule 14 para 3d and 4b (ii))</li>
+<li>The regulator service will capture regulator ID information for auditing purposes</li>
+</ul>
+<h3 id="out-of-scope" class="govuk-heading-m">Out of scope</h3><ul class="govuk-list govuk-list--bullet">
+<li>Producer/CS journey</li>
+<li>Enforcement certificates</li>
+</ul>
+<h2 id="business-requirements" class="govuk-heading-l">Business requirements</h2><p class="govuk-body"><strong>Status: DRAFT</strong></p>
+<div class="docs-increment-1">
+
+<h3 id="increment-1-mvp" class="govuk-heading-m">Increment 1 (MVP)</h3><h4 id="pre-submission-activities" class="govuk-heading-s">Pre-submission activities</h4><table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">No.</th>
+<th class="govuk-table__header" scope="col">Requirement</th>
+<th class="govuk-table__header" scope="col">Prototype</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body"><tr class="govuk-table__row">
+<td class="govuk-table__cell">1</td>
+<td class="govuk-table__cell">As a regulator, I want an email/a series of emails to be sent automatically to a producer/CSO to advise them that the CSOC deadline is approaching if they are at risk of not meeting their obligation. Potentially more than 1</td>
+<td class="govuk-table__cell">N/A — email templates created as design artefacts, no trigger logic needed in prototype</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">2</td>
+<td class="govuk-table__cell">As a regulator, I can view a producer/CS&#39;s progress towards meeting their recycling obligations</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">3</td>
+<td class="govuk-table__cell">As a regulator, I can view whether a producer/CS has submitted their certificate/statement at any time throughout the year</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+</tbody></table>
+<h4 id="manage-submissions-list" class="govuk-heading-s">Manage submissions list</h4><table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">No.</th>
+<th class="govuk-table__header" scope="col">Requirement</th>
+<th class="govuk-table__header" scope="col">Prototype</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body"><tr class="govuk-table__row">
+<td class="govuk-table__cell">4</td>
+<td class="govuk-table__cell">As a regulator, I can see a list of all pending submissions organised by: organisation, type, obligation (met/not met and %), submitted (date), status (pending, not submitted, accepted, cancelled)</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">6</td>
+<td class="govuk-table__cell">As a regulator, I can view each organisation&#39;s progress in % towards their certificate/statement</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+</tbody></table>
+<h4 id="manage-individual-submissions" class="govuk-heading-s">Manage individual submissions</h4><table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">No.</th>
+<th class="govuk-table__header" scope="col">Requirement</th>
+<th class="govuk-table__header" scope="col">Prototype</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body"><tr class="govuk-table__row">
+<td class="govuk-table__cell">14</td>
+<td class="govuk-table__cell">As a regulator, I can view a producer/CS&#39;s individual declaration of compliance, which states whether compliance has been met or not</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">15</td>
+<td class="govuk-table__cell">As a regulator, I can view the required details of the producer/CS on the certificate or statement</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">16</td>
+<td class="govuk-table__cell">As a regulator, I can accept a confirmation of compliance or non-compliance</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">17</td>
+<td class="govuk-table__cell">As a regulator, I can accept a resubmitted confirmation of compliance or non-compliance</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">18</td>
+<td class="govuk-table__cell">As a regulator, I can reject a confirmation of compliance or non-compliance</td>
+<td class="govuk-table__cell">Yes — covered by cancel flow</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">19</td>
+<td class="govuk-table__cell">As a regulator, I can reject a resubmitted confirmation of compliance or non-compliance</td>
+<td class="govuk-table__cell">Yes — covered by cancel flow</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">20</td>
+<td class="govuk-table__cell">As a regulator, I can notify a producer/CSO of the rejection of their submission and the notification should include the reason</td>
+<td class="govuk-table__cell">Yes — covered by cancellation email</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">21</td>
+<td class="govuk-table__cell">As a regulator, I can cancel a confirmation of compliance or non-compliance before it has been accepted, and add a reason</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">22</td>
+<td class="govuk-table__cell">As a regulator, I can cancel a resubmitted confirmation of compliance or non-compliance before it has been accepted, and add a reason</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">23</td>
+<td class="govuk-table__cell">As a regulator, I can notify a producer/CSO of the cancellation of their submission and the notification should include the reason</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">24</td>
+<td class="govuk-table__cell">As a regulator, I can cancel a certificate/statement after it has previously been accepted, and add a reason</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+</tbody></table>
+<h4 id="public-register" class="govuk-heading-s">Public register</h4><table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">No.</th>
+<th class="govuk-table__header" scope="col">Requirement</th>
+<th class="govuk-table__header" scope="col">Prototype</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body"><tr class="govuk-table__row">
+<td class="govuk-table__cell">27</td>
+<td class="govuk-table__cell">As a regulator, I want the public register to include: for producers, a statement as to whether a satisfactory certificate of compliance has been provided; for CSOs, a statement as to whether the scheme operator has provided a statement of compliance</td>
+<td class="govuk-table__cell">N/A — not in scope for prototype</td>
+</tr>
+</tbody></table>
+<h4 id="auditing" class="govuk-heading-s">Auditing</h4><table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">No.</th>
+<th class="govuk-table__header" scope="col">Requirement</th>
+<th class="govuk-table__header" scope="col">Prototype</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body"><tr class="govuk-table__row">
+<td class="govuk-table__cell">28</td>
+<td class="govuk-table__cell">As Defra, I want the regulator ID, date and timestamp to be recorded in the database for auditing purposes</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+</tbody></table>
+</div>
+
+<div class="docs-follow-on">
+
+<h3 id="follow-on-requirements" class="govuk-heading-m">Follow-on requirements</h3><h4 id="pre-submission-activities" class="govuk-heading-s">Pre-submission activities</h4><table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">No.</th>
+<th class="govuk-table__header" scope="col">Requirement</th>
+<th class="govuk-table__header" scope="col">Prototype</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body"><tr class="govuk-table__row">
+<td class="govuk-table__cell">—</td>
+<td class="govuk-table__cell">As a regulator, I can bulk email those at risk of non-compliance</td>
+<td class="govuk-table__cell">No</td>
+</tr>
+</tbody></table>
+<h4 id="manage-submissions-list" class="govuk-heading-s">Manage submissions list</h4><table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">No.</th>
+<th class="govuk-table__header" scope="col">Requirement</th>
+<th class="govuk-table__header" scope="col">Prototype</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body"><tr class="govuk-table__row">
+<td class="govuk-table__cell">5</td>
+<td class="govuk-table__cell">As a regulator, I can see all submissions by submitted, not submitted, accepted and cancelled status</td>
+<td class="govuk-table__cell">Yes — tab-based filtering</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">7</td>
+<td class="govuk-table__cell">As a regulator, I can search submissions by organisation name or ID</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">8</td>
+<td class="govuk-table__cell">As a regulator, I can sort the organisation column by XXX</td>
+<td class="govuk-table__cell">Yes — sortable table headers</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">9</td>
+<td class="govuk-table__cell">As a regulator, I can sort the &#39;Type&#39; column by direct producer or compliance scheme</td>
+<td class="govuk-table__cell">Yes — sortable table headers</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">10</td>
+<td class="govuk-table__cell">As a regulator, I can sort the list of certificates by obligation status &#39;Met&#39; or &#39;Not met&#39;, and the order should be: XXX</td>
+<td class="govuk-table__cell">Yes — sortable table headers</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">11</td>
+<td class="govuk-table__cell">As a regulator, I can sort the &#39;Submitted&#39; column by date, oldest first</td>
+<td class="govuk-table__cell">Yes — sortable table headers</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">12</td>
+<td class="govuk-table__cell">As a regulator, I can sort the &#39;Status&#39; column by XXX, in this order: XXX</td>
+<td class="govuk-table__cell">Yes — sortable table headers</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">13</td>
+<td class="govuk-table__cell">As a regulator, I can export a list of all submissions to a CSV, including: organisation name, organisation ID, type, obligation, submission date</td>
+<td class="govuk-table__cell">Yes</td>
+</tr>
+</tbody></table>
+<h4 id="reporting-and-analytics" class="govuk-heading-s">Reporting and analytics</h4><table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">No.</th>
+<th class="govuk-table__header" scope="col">Requirement</th>
+<th class="govuk-table__header" scope="col">Prototype</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body"><tr class="govuk-table__row">
+<td class="govuk-table__cell">25</td>
+<td class="govuk-table__cell">Regulators can view the combined list and statuses of the submitted confirmations. Sub-questions: what info is needed? Where to access it (Power BI? In-service?)? What data is required (org name/CS name, has/hasn&#39;t submitted, submission date, status)?</td>
+<td class="govuk-table__cell">No</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">26</td>
+<td class="govuk-table__cell">Analytics requirements</td>
+<td class="govuk-table__cell">No</td>
+</tr>
+</tbody></table>
+</div>
+
+<h2 id="business-rules" class="govuk-heading-l">Business rules</h2><table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">No.</th>
+<th class="govuk-table__header" scope="col">Business rule</th>
+<th class="govuk-table__header" scope="col">Approved by and date</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body"><tr class="govuk-table__row">
+<td class="govuk-table__cell">1</td>
+<td class="govuk-table__cell">A certificate/statement must be submitted by 31 January every year, for the preceding year&#39;s obligation</td>
+<td class="govuk-table__cell"></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">2</td>
+<td class="govuk-table__cell">A certificate/statement must be submitted by an approved person</td>
+<td class="govuk-table__cell"></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">3</td>
+<td class="govuk-table__cell">The certificate/statement displayed to the regulators must include the name of the producer/CS to which the certificate relates</td>
+<td class="govuk-table__cell"></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">4</td>
+<td class="govuk-table__cell">The certificate displayed to the regulators must include the name of the approved person who verified the document</td>
+<td class="govuk-table__cell"></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">5</td>
+<td class="govuk-table__cell">The certificate displayed to the regulators must include the date on which the certificate was issued</td>
+<td class="govuk-table__cell"></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">6</td>
+<td class="govuk-table__cell">If a certificate/statement is cancelled a reason should be added</td>
+<td class="govuk-table__cell"></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">7</td>
+<td class="govuk-table__cell">If a certificate/statement of compliance is cancelled, it can be resubmitted before the deadline</td>
+<td class="govuk-table__cell"></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">8</td>
+<td class="govuk-table__cell">If a certificate/statement of compliance is cancelled, and the deadline then passes...</td>
+<td class="govuk-table__cell"></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">9</td>
+<td class="govuk-table__cell">The status of a submitted certificate/statement of compliance can be met or unmet</td>
+<td class="govuk-table__cell"></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">10</td>
+<td class="govuk-table__cell">Can a certificate or statement of compliance be cancelled after 31 January? Should it be possible/not possible (regulators said this doesn&#39;t happen). If it is possible, cancel button should be visible after 31 January; if not possible, no cancel button should be shown</td>
+<td class="govuk-table__cell"></td>
+</tr>
+</tbody></table>
+
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+      <div class="govuk-width-container">
+        <div class="govuk-footer__meta">
+          <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+            <h2 class="govuk-visually-hidden">Footer links</h2>
+            <ul class="govuk-footer__inline-list">
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" href="/docs">Documentation</a>
+              </li>
+            </ul>
+            <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+          </div>
+          <div class="govuk-footer__meta-item">
+            <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+</body>
+</html>

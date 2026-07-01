@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Certificate of compliance — user journeys</title>
+  <meta name="description" content="End-to-end service design view of the certificate of compliance (CoC) process, covering both the producer journey and the regulator journey side by side.">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    body { font-family: "GDS Transport", arial, sans-serif; }
+    .docs-content table { font-size: 16px; }
+    .docs-content th, .docs-content td { vertical-align: top; }
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+      <div class="govuk-header__container govuk-width-container">
+        <div class="govuk-header__logo">
+          <a href="/" class="govuk-header__link govuk-header__link--homepage">
+            <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK">
+              <title>GOV.UK</title>
+              <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+            </svg>
+          </a>
+        </div>
+        <div class="govuk-header__content">
+          <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulator capability
+        </a>
+        </div>
+      </div>
+    </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text">Reference</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <div class="docs-content">
+<h1 id="certificate-of-compliance-user-journeys" class="govuk-heading-xl">Certificate of compliance — user journeys</h1><p class="govuk-body">End-to-end service design view of the certificate of compliance (CoC) process, covering both the producer journey and the regulator journey side by side.</p>
+<p class="govuk-body"><strong>These journeys document the existing process</strong> as it operates today, based on the current regulations, the live RPD service, and research with regulator teams. They are not proposed or aspirational workflows. Where current tooling falls short, this is captured in <a class="govuk-link" href="#known-pain-points-in-the-current-service">known pain points</a> rather than embedded as assumed improvements in the journey steps.</p>
+<p class="govuk-body">This document covers two parallel tracks: <strong>large direct producers</strong> submitting certificates under <a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41">Regulation 41</a>, and <strong>compliance scheme operators</strong> submitting statements of compliance under <a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56">Regulation 56</a>.</p>
+<p class="govuk-body">For full regulatory detail, see the <a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">certificates of compliance reference</a>.</p>
+<h2 id="contents" class="govuk-heading-l">Contents</h2><ul class="govuk-list govuk-list--bullet">
+<li><a class="govuk-link" href="#annual-timeline">Annual timeline</a></li>
+<li><a class="govuk-link" href="#regulator-work-areas">Regulator work areas</a></li>
+<li><a class="govuk-link" href="#user-journeys">User journeys</a><ul class="govuk-list govuk-list--bullet">
+<li><a class="govuk-link" href="#stage-1-report-packaging-data-and-acquire-prns">Stage 1: Report packaging data and acquire PRNs</a></li>
+<li><a class="govuk-link" href="#stage-2-prepare-and-submit-certificate-by-31-january-y1">Stage 2: Prepare and submit certificate by 31 January</a></li>
+<li><a class="govuk-link" href="#stage-3-review-certificate-and-verify-compliance-post-31-january-y1">Stage 3: Review certificate and verify compliance</a></li>
+<li><a class="govuk-link" href="#stage-4-receive-a-resubmission-after-cancellation">Stage 4: Receive a resubmission after cancellation</a></li>
+<li><a class="govuk-link" href="#stage-5-determine-enforcement-action">Stage 5: Determine enforcement action</a></li>
+<li><a class="govuk-link" href="#stage-6-respond-to-non-submission">Stage 6: Respond to non-submission</a></li>
+</ul>
+</li>
+<li><a class="govuk-link" href="#scheme-specific-differences">Scheme-specific differences</a></li>
+<li><a class="govuk-link" href="#what-the-regulator-sees-at-each-stage">What the regulator sees at each stage</a></li>
+<li><a class="govuk-link" href="#known-pain-points-in-the-current-service">Known pain points in the current service</a></li>
+</ul>
+<h2 id="annual-timeline" class="govuk-heading-l">Annual timeline</h2><p class="govuk-body">Recycling obligations for a given year are based on packaging data from the <strong>preceding</strong> year. The CoC then certifies those obligations in the <strong>following</strong> year. This creates a three-year cycle (<a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41">Regulation 41(2)</a>).</p>
+<p class="govuk-body"><strong>Example: 2026 recycling obligations (based on 2025 packaging data)</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><strong>2025 (data year):</strong> Producer collects and reports packaging data (H1 and H2)</li>
+<li><strong>~May 2026:</strong> Obligations calculated and published once both H1 and H2 data have been submitted and accepted. Until then, the system shows &quot;no data&quot;</li>
+<li><strong>2026 (compliance year):</strong> Producer acquires PRNs/PERNs to meet obligations calculated from full-year 2025 data</li>
+<li><strong>31 January 2027:</strong> Producer submits CoC certifying whether 2026 obligations were met</li>
+</ul>
+<pre><code class="language-mermaid">gantt
+    title Certificate of compliance — annual cycle (example: 2026 obligations, based on 2025 data)
+    dateFormat YYYY-MM-DD
+    axisFormat %b %Y
+
+    section Data year (2025)
+    H1 packaging period (Jan–Jun)          :h1, 2025-01-01, 2025-06-30
+    H2 packaging period (Jul–Dec)          :h2, 2025-07-01, 2025-12-31
+    H1 data submission (1 Oct 2025)        :milestone, 2025-10-01, 0d
+    H2 data submission (~1 Apr 2026)       :milestone, 2026-04-01, 0d
+
+    section Obligation calculation
+    No data — awaiting full year submission :done, nodata, 2025-10-01, 2026-04-30
+    Obligations calculated (full year 2025) :milestone, 2026-05-01, 0d
+
+    section Compliance year (2026)
+    Acquire PRNs/PERNs (full year 2025 obligation) :prn, 2026-05-01, 2026-12-31
+
+    section Certification (2027)
+    CoC deadline (31 Jan 2027)             :milestone, crit, 2027-01-31, 0d
+
+    section Regulator activity
+    Review packaging data and calculate obligations :active, review, 2026-04-01, 2026-05-01
+    Monitor PRN progress and outreach      :active, monitor, 2026-05-01, 2027-01-31
+    Review certificates                    :review-coc, 2027-02-01, 2027-04-30
+</code></pre>
+<p class="govuk-body"><strong>December PRN/PERN flexibility:</strong> <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made">Regulation 40(4)</a>: <em>&quot;A PRN that is issued in respect of packaging waste received for recycling at a reprocessing site... in the December of a year may be relied on by a large producer to demonstrate compliance with its recycling obligations either in that year or in the following year.&quot;</em></p>
+<h2 id="regulator-work-areas" class="govuk-heading-l">Regulator work areas</h2><p class="govuk-body">High-level summary of the backstage work regulators must do to comply with pEPR regulations across the certificate of compliance cycle. These follow the annual timeline: monitoring throughout the year, a review spike after 31 January, then enforcement as needed.</p>
+<table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">#</th>
+<th class="govuk-table__header" scope="col">Work area</th>
+<th class="govuk-table__header" scope="col">What it involves</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body"><tr class="govuk-table__row">
+<td class="govuk-table__cell">1</td>
+<td class="govuk-table__cell">Monitor obligation progress</td>
+<td class="govuk-table__cell">Track PRN/PERN progress across all producers, identify those at risk of non-compliance using dashboards and risk data</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">2</td>
+<td class="govuk-table__cell">Engage with at-risk producers</td>
+<td class="govuk-table__cell">Contact producers at risk before 31 January, manage correspondence, and record commitments</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">3</td>
+<td class="govuk-table__cell">Review and verify certificates</td>
+<td class="govuk-table__cell">Receive certificates/statements, verify obligation calculations, check PRN/PERN evidence per material, confirm approved person status, and review compliance history</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">4</td>
+<td class="govuk-table__cell">Manage resubmissions</td>
+<td class="govuk-table__cell">Receive resubmitted certificates with additional evidence or corrected data, re-check against requirements, and escalate if a resubmission is insufficient or not received</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">5</td>
+<td class="govuk-table__cell">Respond to missing submissions</td>
+<td class="govuk-table__cell">Identify producers with no submission by 31 January, contact them, process late submissions or escalate to enforcement</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">6</td>
+<td class="govuk-table__cell">Choose and apply enforcement action</td>
+<td class="govuk-table__cell">Select enforcement route (compliance notice, monetary penalty, enforcement undertaking, or prosecution) and record the decision with a full audit trail</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">7</td>
+<td class="govuk-table__cell">Record and report <em>(cross-cutting)</em></td>
+<td class="govuk-table__cell">Keep an audit trail linking each decision to supporting data, update organisation compliance status, and share review progress with the team</td>
+</tr>
+</tbody></table>
+<h2 id="user-journeys" class="govuk-heading-l">User journeys</h2><h3 id="stage-summary" class="govuk-heading-m">Stage summary</h3><table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">#</th>
+<th class="govuk-table__header" scope="col">Stage</th>
+<th class="govuk-table__header" scope="col">When it starts</th>
+<th class="govuk-table__header" scope="col">What happens</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body"><tr class="govuk-table__row">
+<td class="govuk-table__cell">1</td>
+<td class="govuk-table__cell"><a class="govuk-link" href="#stage-1-report-packaging-data-and-acquire-prns">Report packaging data and acquire PRNs</a></td>
+<td class="govuk-table__cell">Data year (Y-1) into compliance year (Y)</td>
+<td class="govuk-table__cell">Producers report Y-1 packaging data. Obligations for year Y are calculated from that data. Producers acquire PRNs/PERNs during Y to meet obligations. Regulators review submissions and monitor PRN progress.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">2</td>
+<td class="govuk-table__cell"><a class="govuk-link" href="#stage-2-prepare-and-submit-certificate-by-31-january-y1">Prepare and submit certificate by 31 January</a></td>
+<td class="govuk-table__cell">January (Y+1), ahead of 31 January deadline</td>
+<td class="govuk-table__cell">Producers compile Y-1 packaging data, calculate obligations per material, verify PRN/PERN evidence acquired during Y, and have approved person sign certificate. Certificate submitted to regulator.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">3</td>
+<td class="govuk-table__cell"><a class="govuk-link" href="#stage-3-review-certificate-and-verify-compliance-post-31-january-y1">Review certificate and verify compliance</a></td>
+<td class="govuk-table__cell">Certificate or statement received in RPD</td>
+<td class="govuk-table__cell">Caseworker checks PRNs match obligation per material and verifies the approved person. Decision: accept, or cancel and return to producer.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">4</td>
+<td class="govuk-table__cell"><a class="govuk-link" href="#stage-4-receive-a-resubmission-after-cancellation">Receive a resubmission after cancellation</a></td>
+<td class="govuk-table__cell">Certificate cancelled and returned to producer</td>
+<td class="govuk-table__cell">Producer resubmits with additional evidence or corrected data, re-entering review. If no resubmission before the deadline, case escalates to enforcement.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">5</td>
+<td class="govuk-table__cell"><a class="govuk-link" href="#stage-5-determine-enforcement-action">Determine enforcement action</a></td>
+<td class="govuk-table__cell">Obligation not met after review</td>
+<td class="govuk-table__cell">Regulator determines enforcement route: compliance notice, fixed or variable penalty, enforcement undertaking, or criminal prosecution.</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">6</td>
+<td class="govuk-table__cell"><a class="govuk-link" href="#stage-6-respond-to-non-submission">Respond to non-submission</a></td>
+<td class="govuk-table__cell">31 January deadline passes with no submission</td>
+<td class="govuk-table__cell">Regulator identifies non-submission and contacts producer. If late submission received, it enters review (stage 3). If no submission, case escalates to enforcement.</td>
+</tr>
+</tbody></table>
+<h3 id="stage-1-report-packaging-data-and-acquire-prns" class="govuk-heading-m">Stage 1: Report packaging data and acquire PRNs</h3><p class="govuk-body">Stage 1 spans two calendar years. Packaging data is collected and submitted in the <strong>data year</strong> (Year Y-1). Recycling obligations are then calculated from that data and met during the <strong>compliance year</strong> (Year Y) by acquiring PRNs/PERNs.</p>
+<h4 id="what-producers-and-schemes-do" class="govuk-heading-s">What producers and schemes do</h4><pre><code>Data year (Y-1):
+1.1  Collect packaging data throughout the year
+     ↓
+1.2  Submit H1 packaging data (Jan–Jun)
+     by 1 October of the data year
+     ↓
+1.3  Submit H2 packaging data (Jul–Dec)
+     by ~1 April of the following year
+
+Obligation calculation (~May, Year Y):
+1.4  Both H1 and H2 data submitted and accepted
+     → System calculates obligations from full-year Y-1 data
+     (tonnage × Schedule 5 recycling target per material)
+     → Until this point, obligation status shows &quot;no data&quot;
+
+Compliance year (Y):
+1.5  Acquire PRNs/PERNs to meet calculated obligations
+     against material-specific recycling targets
+     ↓
+1.6  Monitor own obligation progress per material
+     (paper, glass, aluminium, steel, plastic, wood)
+</code></pre>
+<p class="govuk-body"><strong>References:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li>1.2–1.3: Large producers report half-yearly — <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/35/made">Regulation 35(2)</a>: <em>&quot;Reports of data for which Table 2 specifies a 6 monthly reporting period must be submitted... (a) on or before 1st October each year, for the period from 1st January to 30th June... (b) on or before 1st April each year, for the period from 1st July to 31st December in the previous year.&quot;</em></li>
+<li>1.5: Obligation met only through PRNs/PERNs — <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made">Regulation 40(2)</a>: <em>&quot;A large producer may only demonstrate compliance with its recycling obligations through the acquisition of PRNs or PERNs or both.&quot;</em></li>
+<li>1.6: Target percentages per material — <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/schedule/5/made">Schedule 5</a></li>
+</ul>
+<h4 id="what-the-regulator-does" class="govuk-heading-s">What the regulator does</h4><pre><code>Data year (Y-1):
+1.7  Review H1 packaging data submissions
+     → Accept / cancel
+     ↓
+1.8  Review H2 packaging data submissions
+     → Accept / cancel
+
+Compliance year (Y):
+1.9  Monitor PRN/PERN acquisition across all producers
+     → Identify producers at risk of non-compliance
+     ↓
+1.10 Proactive outreach to at-risk producers
+     → Contact before 31 January (Y+1) deadline
+     → Record outreach
+</code></pre>
+<p class="govuk-body"><strong>References:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li>1.7–1.10: The EA describes an &quot;intelligence-led and risk-based approach&quot; to monitoring, including compliance checks on submitted data and proactive contact with at-risk producers — <a class="govuk-link" href="https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024">EA monitoring plan (2024)</a></li>
+</ul>
+<blockquote class="govuk-inset-text">
+<p class="govuk-body"><strong>Key decision point:</strong> Is this producer on track to meet their obligations? If not, the regulator intervenes before the 31 January (Y+1) deadline.</p>
+</blockquote>
+<h3 id="stage-2-prepare-and-submit-certificate-by-31-january-y1" class="govuk-heading-m">Stage 2: Prepare and submit certificate by 31 January (Y+1)</h3><h4 id="large-direct-producer-path" class="govuk-heading-s">Large direct producer path</h4><pre><code>2.1  Compile full-year packaging data from Y-1 (H1 + H2)
+     ↓
+2.2  Calculate obligation per material
+     (Y-1 tonnage × Schedule 5 recycling target)
+     ↓
+2.3  Confirm PRNs/PERNs acquired during Y meet obligation
+     per material (no cross-material substitution)
+     ↓
+2.4  Approved person signs certificate
+     ↓
+2.5  Submit certificate of compliance to regulator
+     by 31 January (Y+1)
+</code></pre>
+<p class="govuk-body"><strong>References:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li>2.2: Recycling targets per material — <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/schedule/5/made">Schedule 5</a></li>
+<li>2.4: <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made">Regulation 41(3)(b)</a>: <em>&quot;A certificate of compliance must... be signed by an approved person of the producer to verify that statement.&quot;</em></li>
+<li>2.5: <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made">Regulation 41(2)</a>: <em>&quot;A certificate of compliance must be submitted on or before 31st January in the year immediately following the relevant year.&quot;</em></li>
+</ul>
+<h4 id="compliance-scheme-path" class="govuk-heading-s">Compliance scheme path</h4><pre><code>2.1s  Aggregate Y-1 packaging data across all members
+      ↓
+2.2s  Calculate collective obligation per material
+      (Y-1 tonnage × Schedule 5 recycling target)
+      ↓
+2.3s  Confirm PRNs/PERNs acquired during Y cover
+      aggregate obligation per material
+      ↓
+2.4s  Approved person of scheme signs statement
+      ↓
+2.5s  Submit statement of compliance to regulator
+      by 31 January (Y+1)
+</code></pre>
+<p class="govuk-body"><strong>References:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li>2.4s: <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made">Regulation 56(3)(b)</a>: <em>&quot;The statement must... be signed by an approved person of the scheme operator to verify that statement.&quot;</em></li>
+<li>2.5s: <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made">Regulation 56(2)</a>: <em>&quot;The statement required by paragraph (1) must be sent to the appropriate agency by 31st January in each year following the year to which the statement relates.&quot;</em></li>
+</ul>
+<h3 id="stage-3-review-certificate-and-verify-compliance-post-31-january-y1" class="govuk-heading-m">Stage 3: Review certificate and verify compliance (post-31 January, Y+1)</h3><pre><code>3.1  Certificate/statement arrives in RPD
+     → Enters the single shared submission list for the team
+     → Split by producer type (direct producers / compliance schemes)
+       and filtered by review status using tabs
+     ↓
+3.2  Case is allocated to a caseworker
+     │
+     ├── Managed team — the team lead distributes the unallocated
+     │   pool across caseworkers, and can unassign to rebalance
+     │
+     └── Self-organising team — a caseworker self-assigns from the
+         pending pool, and can self-unassign it back
+     ↓
+3.3  Check PRNs/PERNs acquired match the obligation per material
+     ↓
+3.4  Verify approved person
+     │
+     ├── Is the signatory the approved person for this organisation?
+     └── Companies House check — person holds active directorship?
+     ↓
+3.5  Decision (team lead or caseworker)
+     │
+     ├─→ Accept
+     │   Certificate accepted (whether obligations met or not).
+     │   → Update organisation compliance status
+     │   → Close task
+     │
+     └─→ Cancel
+         Return certificate to producer with reason
+         (e.g., packaging data changed, time to purchase remaining PRNs,
+         or further information needed).
+         → Record reason for cancellation
+         → Reopens submission for producer to resubmit
+         → [Go to 3.7 if resubmitted, or 3.8 if no resubmission received]
+</code></pre>
+<p class="govuk-body">The team lead and caseworkers work from the same shared list and allocation state in real time. Both roles can accept or cancel a submission and add case notes to a case so context is not lost on handover. Only the team lead can bulk-distribute work and unassign another caseworker&#39;s cases; a caseworker can self-assign and unassign their own cases.</p>
+<p class="govuk-body">Note: PRN validity (whether individual notes are genuine and correctly issued) is not checked at the CoC stage. That is controlled upstream by the reprocessor and exporter accreditation regime (<a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/92/made">Regulations 92–100</a>). The regulator&#39;s job here is a numerical comparison — do the PRNs acquired match the obligation per material?</p>
+<p class="govuk-body"><strong>References:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li>3.2: Cases are allocated through a single shared team list — an admin user distributes the unallocated pool across basic users, or a small team self-organises using the admin user role. See <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements">Allocation requirements</a>. In the current service this is tracked via team spreadsheets — <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> F1: Workflow and case management</li>
+<li>3.3: <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made">Regulation 40(2)</a>: <em>&quot;A large producer may only demonstrate compliance with its recycling obligations through the acquisition of PRNs or PERNs or both.&quot;</em> Recycling targets per material — <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/schedule/5/made">Schedule 5</a></li>
+<li>3.4: <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/41/made">Regulation 41(3)(b)</a>: <em>&quot;A certificate of compliance must... be signed by an approved person of the producer to verify that statement.&quot;</em> / <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/56/made">Regulation 56(3)(b)</a>: <em>&quot;The statement must... be signed by an approved person of the scheme operator to verify that statement.&quot;</em> In the current service, Companies House is checked manually via the website</li>
+<li>3.5: Review approach is &quot;intelligence-led and risk-based&quot; — <a class="govuk-link" href="https://www.gov.uk/government/publications/packaging-producer-responsibility-monitoring-2024/packaging-producer-responsibility-monitoring-plan-2024">EA monitoring plan (2024)</a></li>
+</ul>
+<h3 id="stage-4-receive-a-resubmission-after-cancellation" class="govuk-heading-m">Stage 4: Receive a resubmission after cancellation</h3><p class="govuk-body">Steps continue from stage 3&#39;s review numbering, as resubmission follows from step 3.5&#39;s &quot;Cancel&quot; decision.</p>
+<pre><code>3.7   Certificate cancelled and returned to producer/scheme with reason
+      ↓
+3.7a  Producer/scheme responds
+      │
+      ├─→ Resubmits with additional PRN/PERN evidence
+      │   → Return to step 3.1 (re-review)
+      │
+      ├─→ Resubmits with corrected packaging data
+      │   → Return to step 3.1 (re-review)
+      │
+      └─→ No resubmission before the deadline
+          → [Go to 3.8]
+</code></pre>
+<h3 id="stage-5-determine-enforcement-action" class="govuk-heading-m">Stage 5: Determine enforcement action</h3><pre><code>3.8   Non-compliance confirmed
+      ↓
+3.9   Determine enforcement route
+      │
+      ├─→ Compliance notice
+      │   Require remediation (acquire missing PRNs/PERNs)
+      │   → Set deadline for compliance
+      │   → Monitor response
+      │
+      ├─→ Fixed monetary penalty
+      │   £1,000–£15,000 per violation
+      │
+      ├─→ Variable monetary penalty
+      │   Up to £50,000
+      │
+      ├─→ Enforcement undertaking
+      │   Producer agrees to remediate
+      │   → Alternative to prosecution
+      │
+      └─→ Criminal prosecution
+          Up to £50,000 fine or imprisonment
+          → Referral to civil sanctions team
+      ↓
+3.10  Record enforcement decision and outcome
+      → Full audit trail linking to original certificate
+      → Update organisation compliance status
+</code></pre>
+<p class="govuk-body"><strong>References:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li>Civil sanctions (fixed monetary penalty, variable monetary penalty, compliance notice, enforcement undertaking) — <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/121/made">Regulation 121(1)</a>: <em>&quot;Where an enforcement agency... is satisfied on the balance of probabilities that a person has contravened a requirement or prohibition... the enforcement agency may... impose on that person (i) a fixed monetary penalty... (ii) a variable monetary penalty... (iii) a compliance notice... or (b) accept an enforcement undertaking.&quot;</em></li>
+<li>Criminal prosecution — <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/115/made">Regulation 115(3)(c)</a>: <em>&quot;It is an offence for a producer... to fail to furnish a certificate of compliance as required.&quot;</em> Penalties — <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/119/made">Regulation 119</a>: <em>&quot;An offence under any of regulations 115 to 118 is punishable (a) on conviction on indictment, by a fine; or (b) on summary conviction... by a fine.&quot;</em></li>
+</ul>
+<h3 id="stage-6-respond-to-non-submission" class="govuk-heading-m">Stage 6: Respond to non-submission</h3><pre><code>4.1  31 January deadline passes
+     → Regulator identifies organisations with no certificate submitted
+     ↓
+4.2  Caseworker contacts producer/scheme
+     → Record outreach attempt
+     ↓
+4.3  Decision
+     │
+     ├─→ Late submission received
+     │   → Enter review at step 3.1
+     │   → Late fee may apply
+     │
+     └─→ No submission forthcoming
+         → Criminal offence — failure to submit certificate
+         → [Go to 3.8 enforcement]
+</code></pre>
+<p class="govuk-body"><strong>References:</strong></p>
+<ul class="govuk-list govuk-list--bullet">
+<li><a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/115/made">Regulation 115(3)(c)</a>: <em>&quot;It is an offence for a producer... to fail to furnish a certificate of compliance as required.&quot;</em></li>
+</ul>
+<h2 id="scheme-specific-differences" class="govuk-heading-l">Scheme-specific differences</h2><table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">Area</th>
+<th class="govuk-table__header" scope="col">Direct producer</th>
+<th class="govuk-table__header" scope="col">Compliance scheme</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body"><tr class="govuk-table__row">
+<td class="govuk-table__cell">Data scope</td>
+<td class="govuk-table__cell">Own packaging data only</td>
+<td class="govuk-table__cell">Aggregated across all members</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">Obligation calculation</td>
+<td class="govuk-table__cell">Own tonnage × target</td>
+<td class="govuk-table__cell">Collective tonnage × target</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">Document type</td>
+<td class="govuk-table__cell">Certificate of compliance (Reg 41)</td>
+<td class="govuk-table__cell">Statement of compliance (Reg 56)</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">Signatory</td>
+<td class="govuk-table__cell">Producer&#39;s approved person</td>
+<td class="govuk-table__cell">Scheme&#39;s approved person</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">Regulator team</td>
+<td class="govuk-table__cell">Direct registrants team</td>
+<td class="govuk-table__cell">Schemes team</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">Member visibility</td>
+<td class="govuk-table__cell">N/A</td>
+<td class="govuk-table__cell">Open question: can caseworker drill into per-member breakdown?</td>
+</tr>
+</tbody></table>
+<h2 id="what-the-regulator-sees-at-each-stage" class="govuk-heading-l">What the regulator sees at each stage</h2><table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">Task</th>
+<th class="govuk-table__header" scope="col">Data needed</th>
+<th class="govuk-table__header" scope="col">Source (<a class="govuk-link" href="/docs/caseworking/reference/CW_DATA_SETS">data sets reference</a>)</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body"><tr class="govuk-table__row">
+<td class="govuk-table__cell">1.7 Monitor PRN acquisition</td>
+<td class="govuk-table__cell">PRN/PERN progress per material, all orgs</td>
+<td class="govuk-table__cell">PRN/PERN obligation progress (aggregate)</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">1.8 Proactive outreach</td>
+<td class="govuk-table__cell">Contact details, case history</td>
+<td class="govuk-table__cell">Organisation details, Case activity</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">3.1 Task queue entry</td>
+<td class="govuk-table__cell">Submission metadata, org identity</td>
+<td class="govuk-table__cell">Tasks</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">3.3 PRN/PERN evidence check</td>
+<td class="govuk-table__cell">PRNs/PERNs per material vs obligation</td>
+<td class="govuk-table__cell">PRN/PERN obligations</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">3.4 Approved person check</td>
+<td class="govuk-table__cell">Person details, Companies House status</td>
+<td class="govuk-table__cell">People</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">3.5 Decision recording</td>
+<td class="govuk-table__cell">Decision (accept/cancel), grounds, correspondence</td>
+<td class="govuk-table__cell">Case activity and decisions</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">3.10 Enforcement</td>
+<td class="govuk-table__cell">Sanction type, penalty, outcome</td>
+<td class="govuk-table__cell">Enforcement escalations</td>
+</tr>
+</tbody></table>
+<h2 id="known-pain-points-in-the-current-service" class="govuk-heading-l">Known pain points in the current service</h2><p class="govuk-body">These are pain points in the live RPD service, identified through research with regulators. For full detail, see the <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> and <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams research</a>.</p>
+<table class="govuk-table">
+<thead class="govuk-table__head">
+<tr class="govuk-table__row">
+<th class="govuk-table__header" scope="col">Task</th>
+<th class="govuk-table__header" scope="col">Pain point</th>
+<th class="govuk-table__header" scope="col">Feature gap</th>
+<th class="govuk-table__header" scope="col">Reported by</th>
+</tr>
+</thead>
+<tbody class="govuk-table__body"><tr class="govuk-table__row">
+<td class="govuk-table__cell">3.3 Obligation calculation</td>
+<td class="govuk-table__cell">RPD calculator insufficient — cannot break down by material correctly</td>
+<td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#12-obligation-calculation-tool">F12: Obligation calculation tool</a></td>
+<td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS#civil-sanctions">Civil sanctions</a></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">3.3 Locate packaging data</td>
+<td class="govuk-table__cell">RPD deletes data after 6 months — H1 data may be gone</td>
+<td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#4-historical-data-retention-and-comparison">F4: Historical data retention</a></td>
+<td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS#data-and-risk-profiling">Data and risk profiling</a></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">3.4 PRN evidence vs packaging data</td>
+<td class="govuk-table__cell">Re-submitted packaging data overwrites original — obligation figure may not match</td>
+<td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#5-re-submission-audit-trail">F5: Re-submission audit trail</a></td>
+<td class="govuk-table__cell">—</td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">3.3–3.6 Full review</td>
+<td class="govuk-table__cell">No single view combining all data needed for review</td>
+<td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#3-organisation-overview-page">F3: Organisation overview page</a></td>
+<td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS#compliance">Compliance</a>, <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS#audit">Audit</a></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">3.6 Check payments</td>
+<td class="govuk-table__cell">Payment status in separate system</td>
+<td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#6-payment-and-finance-integration">F6: Payment and finance integration</a></td>
+<td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS#schemes-team">Schemes</a></td>
+</tr>
+<tr class="govuk-table__row">
+<td class="govuk-table__cell">All steps</td>
+<td class="govuk-table__cell">Working from stale data snapshots, not live system</td>
+<td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS#8-live-data-and-single-source-of-truth">F8: Live data and single source of truth</a></td>
+<td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS#compliance">Compliance</a>, <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS#civil-sanctions">Civil sanctions</a>, <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS#it--cross-team-support">IT</a></td>
+</tr>
+</tbody></table>
+
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+      document.querySelectorAll('code.language-mermaid').forEach(function (el) {
+        var pre = el.parentElement;
+        var div = document.createElement('div');
+        div.className = 'mermaid';
+        div.textContent = el.textContent;
+        pre.parentElement.replaceChild(div, pre);
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+    </script>
+  <footer class="govuk-footer">
+      <div class="govuk-width-container">
+        <div class="govuk-footer__meta">
+          <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+            <h2 class="govuk-visually-hidden">Footer links</h2>
+            <ul class="govuk-footer__inline-list">
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" href="/docs">Documentation</a>
+              </li>
+            </ul>
+            <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+          </div>
+          <div class="govuk-footer__meta-item">
+            <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+</body>
+</html>
