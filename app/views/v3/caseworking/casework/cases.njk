@@ -23,6 +23,23 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
+      {# Banner block — error summary for empty batch selection; success banner after
+         assign/unassign. Both are one-shot session-flash locals cleared by the route
+         (read → display → delete in getCasesData). T-32-03: text not html, auto-escaped. #}
+      {% if assignError %}
+        {{ govukErrorSummary({
+          titleText: "[There is a problem]",
+          errorList: [{ text: "[Select one or more cases]", href: "#cases-table" }]
+        }) }}
+      {% endif %}
+      {% if successBanner %}
+        {% if successBanner.type == 'assign' %}
+          {{ govukNotificationBanner({ type: "success", text: "[" + successBanner.count + " case(s) assigned to " + successBanner.caseworkerName + "]" }) }}
+        {% elif successBanner.type == 'unassign' %}
+          {{ govukNotificationBanner({ type: "success", text: "[" + successBanner.count + " case(s) unassigned]" }) }}
+        {% endif %}
+      {% endif %}
+
       {# Caption describes the SUBJECT being viewed (the active filter context),
          not the persona (CLAUDE.md "Page sub-captions"). All copy bracketed. #}
       {% if filterSplit == 'flagged' %}
@@ -61,39 +78,69 @@
 
       {% if cases | length > 0 %}
 
-        {% set tableRows = [] %}
-        {% for case in displayCases %}
-          {% set severityHtml %}
-            {% if case.tag %}
-              {{ govukTag({ text: case.tag.label, classes: case.tag.tagClass + ' govuk-!-font-size-16' }) }}
-            {% else %}
-              {{ govukTag({ text: "[Auto-approved]", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-            {% endif %}
-          {% endset %}
-          {% set openHtml %}<a class="govuk-link" href="{{ case.openHref }}">[Open]</a>{% endset %}
-          {% set tableRows = (tableRows.push([
-            { text: case.orgName },
-            { text: case.processLabel },
-            { text: case.headlineReason if case.headlineReason else '[No signal]' },
-            { html: severityHtml },
-            { text: case.assigneeName },
-            { html: openHtml }
-          ]), tableRows) %}
-        {% endfor %}
+        {# Batch-assign form wraps the toolbar and the multi-select table.
+           The moj-multi-select div is a standalone data-module wrapper — no
+           sortable-table module here, so no one-module-per-data-module clash
+           (CLAUDE.md). T-32-04: checkbox value is case.key; route validates
+           incoming keys via filterKnownKeys before any map write. #}
+        <form method="post" action="/{{ version }}/caseworking/casework/assign-selected" novalidate>
 
-        {{ govukTable({
-          caption: "[Cases]",
-          captionClasses: "govuk-visually-hidden",
-          head: [
-            { text: "[Producer]" },
-            { text: "[Process]" },
-            { text: "[Reason]" },
-            { text: "[Severity]" },
-            { text: "[Assigned to]" },
-            { text: "[Action]" }
-          ],
-          rows: tableRows
-        }) }}
+          {# Always-visible toolbar — no extra JS; team lead can assign a batch
+             at any time (Open Question 2 resolution: always visible). #}
+          <div class="govuk-button-group govuk-!-margin-bottom-4">
+            {{ govukButton({ text: "[Assign selected]" }) }}
+          </div>
+
+          {% set tableRows = [] %}
+          {% for case in displayCases %}
+            {% set severityHtml %}
+              {% if case.tag %}
+                {{ govukTag({ text: case.tag.label, classes: case.tag.tagClass + ' govuk-!-font-size-16' }) }}
+              {% else %}
+                {{ govukTag({ text: "[Auto-approved]", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+              {% endif %}
+            {% endset %}
+            {% set openHtml %}<a class="govuk-link" href="{{ case.openHref }}">[Open]</a>{% endset %}
+            {# Checkbox cell — value is case.key (not orgId: one org can have multiple
+               cases across processes; Pitfall 1 / RESEARCH). T-32-05: moj-multi-select
+               wraps this table only, no moj-sortable-table module clash. #}
+            {% set checkboxHtml %}<div class="govuk-checkboxes__item govuk-checkboxes--small"><input class="govuk-checkboxes__input" type="checkbox" name="selected-cases" id="select-{{ case.key }}" value="{{ case.key }}"><label class="govuk-label govuk-checkboxes__label" for="select-{{ case.key }}"><span class="govuk-visually-hidden">[Select {{ case.orgName }}]</span></label></div>{% endset %}
+            {# Assign/Change label toggles on assignment state (D-07):
+               '[Unassigned]' sentinel from getCasesData → 'Assign'; else 'Change'. #}
+            {% set assignHtml %}<a class="govuk-link" href="/{{ version }}/caseworking/casework/assign?case={{ case.key }}">{% if case.assigneeName == '[Unassigned]' %}[Assign]{% else %}[Change]{% endif %}</a>{% endset %}
+            {% set tableRows = (tableRows.push([
+              { html: checkboxHtml },
+              { text: case.orgName },
+              { text: case.processLabel },
+              { text: case.headlineReason if case.headlineReason else '[No signal]' },
+              { html: severityHtml },
+              { text: case.assigneeName },
+              { html: openHtml },
+              { html: assignHtml }
+            ]), tableRows) %}
+          {% endfor %}
+
+          {# id="cases-table" provides the error-summary anchor target (#cases-table).
+             Standalone data-module div — T-32-05: no moj-sortable-table on this element. #}
+          <div id="cases-table" data-module="moj-multi-select" data-moj-multi-select-id-prefix="select-case-">
+            {{ govukTable({
+              caption: "[Cases]",
+              captionClasses: "govuk-visually-hidden",
+              head: [
+                { html: '<span class="govuk-visually-hidden">[Select all]</span>', attributes: { id: "select-case-select-all" } },
+                { text: "[Producer]" },
+                { text: "[Process]" },
+                { text: "[Reason]" },
+                { text: "[Severity]" },
+                { text: "[Assigned to]" },
+                { text: "[Action]" },
+                { text: "[Assign]" }
+              ],
+              rows: tableRows
+            }) }}
+          </div>
+
+        </form>
 
       {% else %}
         {{ govukInsetText({ text: "[No cases match the current filter]" }) }}
