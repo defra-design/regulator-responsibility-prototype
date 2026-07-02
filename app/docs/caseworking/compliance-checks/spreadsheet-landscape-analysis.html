@@ -103,6 +103,7 @@
           <h2 class="govuk-heading-m" id="contents">Contents</h2>
           <ul class="govuk-list govuk-list--number">
             <li><a class="govuk-link" href="#summary">Headline numbers</a></li>
+            <li><a class="govuk-link" href="#kinds">Three kinds of spreadsheet</a></li>
             <li><a class="govuk-link" href="#categories">The six target categories</a></li>
             <li><a class="govuk-link" href="#distribution">Where the checks should live</a></li>
             <li><a class="govuk-link" href="#detail">Check-by-check mapping</a></li>
@@ -157,7 +158,7 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Workflow trackers — allocation, status, chasing, stats</td>
-                  <td class="govuk-table__cell govuk-table__cell--numeric">11</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">9</td>
                   <td class="govuk-table__cell">DR tracker, small producer tracker, enrolment tracker, change-of-AP tracker, drop-off tracker, freerider tracker, NIEA trackers</td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -185,7 +186,97 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l" id="categories">2. The six target categories</h2>
+            <h2 class="govuk-heading-l" id="kinds">2. Three kinds of spreadsheet</h2>
+            <p class="govuk-body">The 28 spreadsheets split into three kinds: 11 compliance-check tools, 11 trackers (including status rollups and the audit trail), and 6 supporting tools. Each file's description is verified directly from its sheets, headers and formulas; "used by" comes from how the files were shared and the working instructions that reference them.</p>
+
+            <h3 class="govuk-heading-m">Compliance-check spreadsheets (11)</h3>
+            <p class="govuk-body">These run or script the checks themselves. Four are per-producer checklists an officer answers question by question, six are formula tools the schemes team pastes exports into, and one is the cribsheet documenting every check.</p>
+            <div class="table-scroll">
+              <table class="govuk-table govuk-table--dense">
+                <caption class="govuk-table__caption govuk-visually-hidden">Compliance-check spreadsheets</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Theme</th>
+                    <th scope="col" class="govuk-table__header">Spreadsheet</th>
+                    <th scope="col" class="govuk-table__header">Used by</th>
+                    <th scope="col" class="govuk-table__header" style="width:45%">What it does</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Officer checklist</td><td class="govuk-table__cell">2026 Registration Checklist (Direct Registrants)</td><td class="govuk-table__cell">EA direct registrants (large)</td><td class="govuk-table__cell">Around 50 registration and POM questions per producer; a RawData tab fans one pasted CSV row out across the checklist; standard-responses tabs hold the query wording</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Officer checklist</td><td class="govuk-table__cell">DR H2 2026 checklist</td><td class="govuk-table__cell">EA direct registrants (large)</td><td class="govuk-table__cell">The same model for H2 packaging data — 49 questions with their own standard responses</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Officer checklist</td><td class="govuk-table__cell">2026 Technical Checklist (Small Direct Registrants)</td><td class="govuk-table__cell">EA direct registrants (small)</td><td class="govuk-table__cell">27 questions reading results from the small producer checker, with per-check standard responses in the S R Reg table</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Officer checklist</td><td class="govuk-table__cell">SEPA Checklist</td><td class="govuk-table__cell">SEPA</td><td class="govuk-table__cell">The same registration checks as the EA's, as a flat 26-row question list</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Bulk checker</td><td class="govuk-table__cell">Registration Checker</td><td class="govuk-table__cell">EA schemes</td><td class="govuk-table__cell">Org identity and company details vs enrolment, FAME and Companies House across up to 3,500 members — 19 distinct formula patterns on the org identity tab alone</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Bulk checker</td><td class="govuk-table__cell">RESUBMISSION Checker</td><td class="govuk-table__cell">EA schemes</td><td class="govuk-table__cell">The same checks plus a previous-vs-latest registration delta</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Bulk checker</td><td class="govuk-table__cell">Packaging Data Accuracy Checks</td><td class="govuk-table__cell">EA schemes</td><td class="govuk-table__cell">Disposal-fee liability, OMP consistency, primary activity, average container weights and RAM checks (completeness, improbable combinations, all-green scores)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Bulk checker</td><td class="govuk-table__cell">RESUBMISSION Packaging Data Accuracy Checks</td><td class="govuk-table__cell">EA schemes</td><td class="govuk-table__cell">As above plus omission checks and per-material resubmission deltas</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Delta checker</td><td class="govuk-table__cell">Packaging Data RESUBMISSIONS Calculator</td><td class="govuk-table__cell">EA schemes</td><td class="govuk-table__cell">Compares last-accepted vs latest H1/H2 totals per producer, and flags chargeable resubmissions and disposal-fee-related reductions for query</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Delta checker</td><td class="govuk-table__cell">Member Added or Removed Checker</td><td class="govuk-table__cell">EA schemes</td><td class="govuk-table__cell">COUNTIF diff of previous vs new membership lists — joiners, leavers and duplicates</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Check rulebook</td><td class="govuk-table__cell">Schemes Data Checks Cribsheet</td><td class="govuk-table__cell">EA schemes</td><td class="govuk-table__cell">69 rows naming each check, its possible outcomes and the exact query wording to send when it fails</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="govuk-heading-m">Trackers (11)</h3>
+            <p class="govuk-body">These manage the work rather than run the checks — allocation, status, chasing, outcomes and audit trail.</p>
+            <div class="table-scroll">
+              <table class="govuk-table govuk-table--dense">
+                <caption class="govuk-table__caption govuk-visually-hidden">Tracker spreadsheets</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Theme</th>
+                    <th scope="col" class="govuk-table__header">Spreadsheet</th>
+                    <th scope="col" class="govuk-table__header">Used by</th>
+                    <th scope="col" class="govuk-table__header" style="width:45%">What it does</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Allocation and assessment</td><td class="govuk-table__cell">2026 DR Tracker</td><td class="govuk-table__cell">EA direct registrants (large)</td><td class="govuk-table__cell">Assessor, date allocated, status and sub-status, rejection codes, RAG and reason, end-of-year compliance flags, per-assessor stats</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Allocation and assessment</td><td class="govuk-table__cell">2026 Small producer tracker</td><td class="govuk-table__cell">EA direct registrants (small)</td><td class="govuk-table__cell">The same model — assessor, allocation and assessment dates, status, due date, queries sent, date actioned on RPD — plus turnover and tonnage columns "required for risk profiling"</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Enrolment and changes</td><td class="govuk-table__cell">Enrolment Tracker</td><td class="govuk-table__cell">EA enrolment</td><td class="govuk-table__cell">Enrolment requests with an embedded auto-check (COUNTIFS of the AP against FAME directors &rarr; "Approve"/"For Review") and a queries-and-decisions log</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Enrolment and changes</td><td class="govuk-table__cell">Change AP Tracker</td><td class="govuk-table__cell">EA enrolment</td><td class="govuk-table__cell">Change of AP/DP requests — nominated person, status, date sent on RPD, follow-ups — with a legal-entity edge-case playbook</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Investigation</td><td class="govuk-table__cell">Freerider Tracker Template</td><td class="govuk-table__cell">EA freeriders and drop-offs</td><td class="govuk-table__cell">Case tracker — risk score and comments, FR1/FR2 letters, notices, phone calls, escalation to compliance inspection</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Investigation</td><td class="govuk-table__cell">Drop Off Tracker Template</td><td class="govuk-table__cell">EA freeriders and drop-offs</td><td class="govuk-table__cell">Companies House insolvency checks, outstanding submissions, GOV.UK Notify comms waves, scheme and producer comments</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Investigation</td><td class="govuk-table__cell">Allans Free rider queries</td><td class="govuk-table__cell">NIEA</td><td class="govuk-table__cell">Contact and query log with last-known revenue and tonnage and pro-forma obligation estimates</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Investigation</td><td class="govuk-table__cell">Free Rider exercise 2025 outcome tracker</td><td class="govuk-table__cell">NIEA</td><td class="govuk-table__cell">Outcome log of the 2025 freerider exercise</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Status rollup</td><td class="govuk-table__cell">Allans Companies 2025 2026</td><td class="govuk-table__cell">NIEA</td><td class="govuk-table__cell">Portfolio tracker per producer — enrolment, packaging data submitted, registration, registration paid, PRN obligations</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Status rollup</td><td class="govuk-table__cell">Compliance LP 2025</td><td class="govuk-table__cell">NIEA</td><td class="govuk-table__cell">End-of-year rollup — data accepted &rarr; PRNs bought &rarr; CoC received &rarr; CoC approved &rarr; compliant</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Audit trail</td><td class="govuk-table__cell">EPR Data Checking Trail 2024&ndash;2025</td><td class="govuk-table__cell">NIEA</td><td class="govuk-table__cell">Per-check log — date of check, file type, comments, recommendation, company's response, outcome</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="govuk-body">Three trackers embed checking logic rather than pure workflow: the enrolment auto-check, the drop-off tracker's insolvency checks, and the small producer tracker's risk-profiling columns. If trackers are replaced by in-system allocation, these embedded checks belong with the checking capability — they should not disappear with the tracker.</p>
+
+            <h3 class="govuk-heading-m">Supporting tools (6)</h3>
+            <div class="table-scroll">
+              <table class="govuk-table govuk-table--dense">
+                <caption class="govuk-table__caption govuk-visually-hidden">Supporting spreadsheets</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Theme</th>
+                    <th scope="col" class="govuk-table__header">Spreadsheet</th>
+                    <th scope="col" class="govuk-table__header">Used by</th>
+                    <th scope="col" class="govuk-table__header" style="width:45%">What it does</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Fee calculator</td><td class="govuk-table__cell">Scheme Registration Fee Calculator</td><td class="govuk-table__cell">EA schemes</td><td class="govuk-table__cell">Member and subsidiary fees at hard-coded statutory rates</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Fee calculator</td><td class="govuk-table__cell">Scheme RESUBMISSION Fee Calculator</td><td class="govuk-table__cell">EA schemes</td><td class="govuk-table__cell">As above with resubmission and late fees</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Data collection</td><td class="govuk-table__cell">2026 Scheme Submission Ancillary Information</td><td class="govuk-table__cell">EA schemes</td><td class="govuk-table__cell">Template sent to schemes — resubmission reasons, significant-change explanations, coded drop-off reasons, fee calculation</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Data collection</td><td class="govuk-table__cell">Scheme Submission Queries</td><td class="govuk-table__cell">EA schemes</td><td class="govuk-table__cell">Query log sent to schemes — query, files affected, whether resubmission is required, response</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Finance</td><td class="govuk-table__cell">PR Fees Received 2023 onwards</td><td class="govuk-table__cell">NIEA</td><td class="govuk-table__cell">Ledger of fees and refunds across packaging and WEEE by year</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Planning</td><td class="govuk-table__cell">pEPR Packaging Gantt Data Checks 2026</td><td class="govuk-table__cell">NIEA</td><td class="govuk-table__cell">Week-numbered plan of H1, H2 and small producer checking per company, with planned vs actual dates</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="govuk-heading-m">What this means for the service (inference)</h3>
+            <p class="govuk-body">The 11 compliance-check tools are the opportunity: their rules are explicit, already written down, and map to the compliance checks user needs (CC1&ndash;CC5) and to categories A, C and D below. The 11 trackers describe allocation and case management the service should provide natively — the case work allocation needs (CWA, ALLOC) — so they are superseded by allocation of work in the system rather than rebuilt. The supporting tools map to payment checks (PAY) and to structured data collection that should happen through the service. This grouping is a design judgement; the files themselves do not rank one kind above another.</p>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="categories">3. The six target categories</h2>
             <p class="govuk-body">Each of the 74 distinct check and task types is mapped to one of six categories describing where it should live in a future service.</p>
 
             <table class="govuk-table">
@@ -225,7 +316,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l" id="distribution">3. Where the checks should live</h2>
+            <h2 class="govuk-heading-l" id="distribution">4. Where the checks should live</h2>
 
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--m">Distribution of the 74 distinct check and task types</caption>
@@ -255,7 +346,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l" id="detail">4. Check-by-check mapping</h2>
+            <h2 class="govuk-heading-l" id="detail">5. Check-by-check mapping</h2>
             <p class="govuk-body">Checks are deduplicated: where the same check appears in the large DR checklist, the small DR checklist, the SEPA checklist and the schemes checkers, it is listed once with all the places it appears. "Source" names the file (and sheet where useful).</p>
 
             <h3 class="govuk-heading-m">A · Should be submission validation (15)</h3>
@@ -428,7 +519,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l" id="teams">5. Breakdown by team</h2>
+            <h2 class="govuk-heading-l" id="teams">6. Breakdown by team</h2>
 
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--m">Spreadsheets by team</caption>
@@ -482,7 +573,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l" id="observations">6. Cross-cutting observations</h2>
+            <h2 class="govuk-heading-l" id="observations">7. Cross-cutting observations</h2>
 
             <h3 class="govuk-heading-m">The checks are the requirements — already specified twice</h3>
             <p class="govuk-body">The schemes cribsheet is, in effect, a requirements document: for each check it names the rule, the possible outcomes, the context and the exact query wording to send when it fails. The standard-responses tabs on the DR checklists do the same for direct registrants, down to red/amber/green guidance on whether each failure forces a resubmission. Any build of automated checking can lift its rule definitions, outcome enumerations and user-facing message text directly from these files.</p>
@@ -501,7 +592,7 @@
           </section>
 
           <section>
-            <h2 class="govuk-heading-l" id="inventory">7. Full spreadsheet inventory</h2>
+            <h2 class="govuk-heading-l" id="inventory">8. Full spreadsheet inventory</h2>
             <p class="govuk-body">All 28 spreadsheets, grouped as shared. Files are served from <code>/public/downloads/spreadsheets/</code>. The two files in the OneDrive zip are duplicates of the enrolment and change-of-AP trackers and are not counted. One Word file ("Document.docx") could not be read and appears to be empty. Many files were shared as blank templates or header-only exports — all the EA "(Template)" files and most of the NIEA files — so for those the analysis rests on their structure, formulas, headings and guidance text, not on live case data.</p>
 
             <div class="table-scroll">
