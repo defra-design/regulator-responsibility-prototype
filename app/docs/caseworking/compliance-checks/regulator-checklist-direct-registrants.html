@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
-  <title>Checklist for direct registrant submissions</title>
-  <meta name="description" content="The real tasks a regulator works through to check a large direct registrant's registration and packaging data, decoded from the working checklists — and what each means for automated risk flagging.">
+  <title>Compliance checks: large direct registrants</title>
+  <meta name="description" content="Every check a regulator runs on a Large Direct Registrant's registration and packaging data, verbatim from the EA's own working checklists — grouped by theme and by whether it can be automated, flagged, or needs a person's judgement.">
   <meta name="artifact-type" content="research">
-  <meta name="artifact-date" content="2026-06-15">
+  <meta name="artifact-date" content="2026-07-01">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -19,6 +19,10 @@
   <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
 
   <style>
+    /* GOV.UK Frontend sets GDS Transport per-class, not on <body> — without this, bare
+       custom elements (span.label, span.when) fall back to the Times serif default. */
+    body { font-family: "GDS Transport", arial, sans-serif; }
+
     /* Callouts — make intentions and risks explicit */
     .callout { border-left: 5px solid #1d70b8; background: #f0f6fb; padding: 14px 18px; margin: 16px 0; border-radius: 0 4px 4px 0; }
     .callout--decision { border-left-color: #4c2c92; background: #f3effa; }
@@ -34,10 +38,14 @@
     .status--warn { background: #fcd7b3; color: #b35900; }
     .status--info { background: #dbdad9; color: #383f43; }
     .status--admin { background: #d2e2f1; color: #144e81; }
+    .status--gap { background: #f6d7d2; color: #d4351c; }
+    .status--data { background: #ece7f6; color: #4c2c92; }
+    .status--ref { background: #d2e9e7; color: #00625a; }
 
     pre { background: #0b0c0c; color: #f3f2f1; padding: 16px 18px; border-radius: 6px; overflow: auto; font-size: 13px; }
     pre code { background: none; color: inherit; padding: 0; }
     .govuk-table td code, .govuk-body code { background: #f3f2f1; padding: 0 4px; border-radius: 3px; font-size: 0.9em; }
+    .govuk-table .govuk-table__cell { vertical-align: top; }
 
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
@@ -85,55 +93,78 @@
         <div class="govuk-grid-column-two-thirds">
 
           <span class="govuk-caption-xl">Caseworking</span>
-          <h1 class="govuk-heading-xl">Checklist for direct registrant submissions</h1>
+          <h1 class="govuk-heading-xl">Compliance checks: large direct registrants</h1>
 
-          <p class="govuk-body-l">When a large direct registrant submits, a regulator works through two checklists by hand — first the registration details, then the packaging data. This page sets out the tasks they do, the tools they use, and what each task tells us about building automated compliance and risk flagging.</p>
+            <p class="govuk-body">This page decodes the EA's working checklists for <strong>Large Direct Registrants</strong> only (folder: <code>dp-large</code>). Small producers, compliance schemes, reprocessors and exporters have separate checklists, not covered here.</p>
 
-          <div class="callout callout--decision">
-            <span class="label">Why this exists</span>
-            <p>The <a class="govuk-link" href="/docs/caseworking/compliance-checks/compliance-checks-on-submissions">compliance checks reference</a> sets out the checks from the file specifications. This page is the view from the desk: the actual checklist a regulator follows, in order, with the spreadsheets and lookups they rely on. It is the evidence base for the automated risk-flagging concept — every task here is a candidate to enforce as a rule, raise as a flag, or leave with a person.</p>
-          </div>
 
           <nav aria-label="Contents">
             <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Contents</h2>
             <ul class="govuk-list govuk-list--bullet govuk-body-s">
-              <li><a class="govuk-link" href="#overview">The two checklists, in order</a></li>
+              <li><a class="govuk-link" href="#overview">The three checklists</a></li>
               <li><a class="govuk-link" href="#tools">The tools a regulator uses today</a></li>
-              <li><a class="govuk-link" href="#stage1">Stage 1 — registration details checklist</a></li>
-              <li><a class="govuk-link" href="#stage2">Stage 2 — packaging data (POM) checklist</a></li>
-              <li><a class="govuk-link" href="#stage3">Stage 3 — decision and admin</a></li>
-              <li><a class="govuk-link" href="#flagging">What this means for automated risk flagging</a></li>
+              <li><a class="govuk-link" href="#registration-checks">Registration details checklist</a></li>
+              <li><a class="govuk-link" href="#packaging-checks">Packaging data (POM) checklist — H1 version</a></li>
+              <li><a class="govuk-link" href="#packaging-checks-h2">Packaging data (POM) checklist — H2 version</a></li>
+              <li><a class="govuk-link" href="#tag-summary">How the checks break down, by tag</a></li>
+              <li><a class="govuk-link" href="#reg-vs-h2">H1 vs H2: what's the same, what's different</a></li>
+              <li><a class="govuk-link" href="#validation-gaps">Checks that need better validation</a></li>
+              <li><a class="govuk-link" href="#historical">Checks that need historical data</a></li>
+              <li><a class="govuk-link" href="#automation">What to automate, what needs a caseworker</a></li>
               <li><a class="govuk-link" href="#downloads">The checklists and sample files</a></li>
               <li><a class="govuk-link" href="#sources">Sources</a></li>
             </ul>
           </nav>
 
-          <p class="govuk-body-s">
-            <span class="status status--good">Rule</span> the system can pass or fail it automatically &nbsp;
-            <span class="status status--warn">Flag</span> the system raises a signal, a person reviews &nbsp;
-            <span class="status status--info">Judgement</span> needs a person &nbsp;
-            <span class="status status--admin">Admin</span> manual step the service could absorb
-          </p>
+          <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Key</h2>
+          <p class="govuk-body-s">Every check on this page carries two kinds of tag. The first table below is <em>how</em> the check gets handled. The second is <em>what kind</em> of check it is — this can add zero, one, or two extra tags on top of the first.</p>
+
+          <table class="govuk-table govuk-!-margin-bottom-6">
+            <caption class="govuk-table__caption govuk-table__caption--s">How the check is handled</caption>
+            <thead class="govuk-table__head"><tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Tag</th>
+              <th scope="col" class="govuk-table__header">Meaning</th>
+            </tr></thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--good">Automate</span></td><td class="govuk-table__cell">The system checks the data and makes the decision itself, before submission or after</td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td><td class="govuk-table__cell">The system spots the same kind of issue, but a person makes the decision</td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td><td class="govuk-table__cell">Always requires human intervention</td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--admin">Admin</span></td><td class="govuk-table__cell">A process step, not a compliance check</td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--gap">Needs validation</span></td><td class="govuk-table__cell">The checklist itself says there's no reliable system check for this today</td></tr>
+            </tbody>
+          </table>
+
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-table__caption--s">What kind of check it is</caption>
+            <thead class="govuk-table__head"><tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Tag</th>
+              <th scope="col" class="govuk-table__header">Meaning</th>
+            </tr></thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--data">Front-end validation</span></td><td class="govuk-table__cell">Could be caught before submission, as the producer fills in the form — formatting, thresholds, or consistency within their own data</td></tr>
+              <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--ref">Reference check</span></td><td class="govuk-table__cell">Needs matching the submitted data against another record — Companies House, RPD/enrolment, Power BI, a static reference list, or a previous submission or checklist</td></tr>
+            </tbody>
+          </table>
+          <p class="govuk-body-s">A check with neither of these tags needs a website visit, a Google search, evidence from the producer, or a subjective genuineness/plausibility call to run at all — not just to interpret the result.</p>
         </div>
       </div>
 
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
 
-          <section id="overview">
-            <h2 class="govuk-heading-l">The two checklists, in order</h2>
-            <p class="govuk-body">A regulator assesses a large direct registrant in two stages, with the registration checked before the packaging data because the data is judged against what the organisation said it does.</p>
-            <ol class="govuk-list govuk-list--number">
-              <li><strong>Registration details checklist</strong> — confirms who the organisation is, that it is the right size to be obligated, that its identity and addresses match Companies House, that the accountable people are approved, and that its group structure and declared activities make sense.</li>
-              <li><strong>Packaging data (POM) checklist</strong> — confirms the placed-on-market data is complete, follows the classification rules, matches the registered activities, and is plausible against the business and against last year.</li>
-            </ol>
-            <p class="govuk-body">Each checklist records who assessed it, when the file was received, whether it was received on time, and when it was allocated. Holding companies get a separate copy of the registration checklist for each subsidiary. Both stages end in a single decision: accept or reject the file on RPD, but only once payment has cleared.</p>
+          <hr class="govuk-section-break govuk-section-break--l">
 
-            <div class="callout callout--warn">
-              <span class="label">Watch out</span>
-              <p>Almost every task is a manual lookup across several systems — Power BI reports, RPD, Companies House, the company website, audit trackers and shared spreadsheets. The checklist is the only place these come together, and it lives in a spreadsheet. The service aims to bring this data into one place.</p>
-            </div>
+          <section id="overview">
+            <h2 class="govuk-heading-l">The three checklists</h2>
+            <ol class="govuk-list govuk-list--number">
+              <li><strong>Registration details checklist</strong> — run every year when a large direct registrant registers (registration is annual, not a one-off; regulators will not review it until the organisation details, first packaging data and registration fee are all in). Confirms who the organisation is, that it's the right size to be obligated, that its identity and addresses match Companies House, that its accountable people are approved, and that its group structure and declared activities make sense.</li>
+              <li><strong>Packaging data (POM) checklist — H1 version</strong> — run against the H1 (January–June) packaging data that's submitted together with that year's registration, not as a separate event. Confirms the data is complete, follows the classification rules, matches the registered activities, and is plausible.</li>
+              <li><strong>Packaging data (POM) checklist — H2 version</strong> — run for the standalone H2 (July–December) submission six months later. Covers the same ground as the H1 version, plus a handful of checks specific to a second, later-in-the-year submission — see <a class="govuk-link" href="#reg-vs-h2">H1 vs H2</a> below.</li>
+            </ol>
+            <p class="govuk-body">Registration is checked before packaging data, because the data is judged against what the organisation said it does. Each checklist records who assessed it, when the file was received, whether it was received on time, and when it was allocated. Holding companies get a separate copy of the registration checklist for each subsidiary. All three end in the same kind of decision: accept or reject the file on RPD.</p>
           </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
 
           <section id="tools">
             <h2 class="govuk-heading-l">The tools a regulator uses today</h2>
@@ -153,299 +184,582 @@
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>RPD raw data files</strong></td><td class="govuk-table__cell">The underlying submission, including free-text "other" material types and the payment record.</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Companies House</strong></td><td class="govuk-table__cell">Legal name, registered office, company number, company type, and whether the approved person is a current director or secretary.</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Company website and a Google search</strong></td><td class="govuk-table__cell">A feel for what the business does and what packaging to expect, plus consumer take-back and online marketplace checks.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>uktradeinfo.com trader search</strong></td><td class="govuk-table__cell">Whether a company has imported goods, used in the H2 checklist to sense-check import activity.</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Audit tracking tool</strong></td><td class="govuk-table__cell">Whether the producer has had, or is due, an audit or freerider inspection.</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Shared spreadsheets and folders</strong></td><td class="govuk-table__cell">Subsid checker, data comparison tool, standard responses, previous checklists and email correspondence, the tracker, and templates.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Shared spreadsheets and folders</strong></td><td class="govuk-table__cell">Subsid checker, data comparison tool, standard responses, the OMP methodology log, previous checklists and email correspondence, the tracker, and templates.</td></tr>
               </tbody>
             </table>
           </section>
 
-          <section id="stage1">
-            <h2 class="govuk-heading-l">Stage 1 — registration details checklist</h2>
-            <p class="govuk-body">This stage confirms the organisation is who it says, is large enough to be obligated, and has set up its group and contacts correctly. It covers large producers only — small producers are handled separately by a process driver.</p>
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="registration-checks">
+            <h2 class="govuk-heading-l">Registration details checklist</h2>
+            <p class="govuk-body">29 checks, from <em>Large Direct Registrants - General Application Checklist</em>. Covers large producers only.</p>
 
             <h3 class="govuk-heading-m">Background</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Task</th>
-                <th scope="col" class="govuk-table__header">What good looks like</th>
-                <th scope="col" class="govuk-table__header">Tier</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Check whether the producer has had an audit in the last year or has one scheduled, including freerider inspections</td><td class="govuk-table__cell">If so, reallocate to the auditing officer, or take any outstanding findings into account</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Get a feel for the company from its website and a Google search — what they sell, whether they are a brand owner, whether their packaging reaches a household bin</td><td class="govuk-table__cell">A mental model of the business to sense-check everything that follows</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the producer had an audit in the last year, or are they scheduled to have one this year? If so speak to Cath/Kayleigh about potentially reallocating this to the auditing officer, or if the audit has already been complete speak to the auditing officer to see if anything outstanding needs to be taken into account. Please check the onsite and remote audits tab and the freerider inspections tab."</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Do a google search to get a feel for the company. Are they a brand owner? What do they sell? Will their packaging likely end up in a household bin." (These are just general questions to have in mind as you go through the checklist to see if the activities selected are as expected and that POM data reported matches those activities.)</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
               </tbody>
             </table>
 
             <h3 class="govuk-heading-m">Thresholds</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Task</th>
-                <th scope="col" class="govuk-table__header">What good looks like</th>
-                <th scope="col" class="govuk-table__header">Tier</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Confirm the producer has declared as large, not small</td><td class="govuk-table__cell">Small producers are out of scope for this checklist and go to a process driver</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Check turnover is over £2 million, formatted as a number to two decimal places</td><td class="govuk-table__cell"><code>2000000.00</code>, not "£2 million" or <code>2000000.000</code></td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Check total tonnage is over 50 tonnes</td><td class="govuk-table__cell">If not, check whether seller data is included and whether the seller function is selected</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Confirm a large producer is above both thresholds, or is below them only because they are part of a group registering separately</td><td class="govuk-table__cell">Below-threshold producers may still be large as part of a group — if it has not been asked before, ask which group, and check they fill org sub-type as HCY or SUB</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the company stated they are a small or large producer?" For this check we are only looking at Large. If small speak to a process driver for next steps.</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Is the turnover figure over £2 million and in a numbers only format, to two decimal places? i.e. 2.00, not £2 million or 2000000.000"</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Is the tonnage over 50 tonnes? If not, consider whether their seller data has been included. Check if seller function has been selected."</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If registering as a large producer is the total turnover above 2 million and total packaging handled above 50T? Please note they could genuinely be a large producer even if the tonnage is showing below 50t and turnover below 2 million as they may be part of a group but are choosing to register separately. If they are below the threshold and the question hasn't been asked before please ask if they are part of a group and which group so we can check they do meet the thresholds. They will also need to fill in column I org sub type as a HCY or Sub if they are part of a group even if they are not registering as such."</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
               </tbody>
             </table>
 
-            <h3 class="govuk-heading-m">Org ID and enrolment</h3>
+            <h3 class="govuk-heading-m">Org ID check</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Task</th>
-                <th scope="col" class="govuk-table__header">What good looks like</th>
-                <th scope="col" class="govuk-table__header">Tier</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Check the correct org ID has been used and it matches the one assigned at enrolment</td><td class="govuk-table__cell">Current validation only checks the org ID exists, not that it is the right one for this producer</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Confirm the enrolment is "Approved", not rejected or linked to another producer</td><td class="govuk-table__cell">A rejected or mismatched enrolment means the submission is rejected and the producer must re-enrol or resubmit org details</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check the correct org ID has been used. Check the org ID matches the one assigned to the producer at enrolment. Current validation only checks the org ID exists not that its the correct one for the producer."</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--ref">Reference check</span> <span class="status status--gap">Needs validation</span></td></tr>
               </tbody>
             </table>
 
-            <h3 class="govuk-heading-m">Approved and delegated person</h3>
+            <h3 class="govuk-heading-m">Approved/Delegated person check</h3>
+            <p class="govuk-body-s">Both checks are reference matches — against RPD/Power BI and Companies House. This prototype's existing Companies House integration (<code>app/lib/companies-house.js</code>) already looks up current directors and secretaries, so this section could run automatically rather than needing a person to check it.</p>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Task</th>
-                <th scope="col" class="govuk-table__header">What good looks like</th>
-                <th scope="col" class="govuk-table__header">Tier</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Confirm the person submitting is an approved or delegated person, and that the names in the org details file match RPD</td><td class="govuk-table__cell">Only an approved AP or DP can submit; the file can be accepted with a warning if the wrong details were given</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Check the approved person is still a "current" director or company secretary on Companies House</td><td class="govuk-table__cell">The named person should still hold a current role with the company</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Is the person submitting the data an Approved/Delegated person? Also check that the approved person/Delegated person they have listed in the org details file matches what is listed on RPD/Power BI." Only an approved AP or DP can submit, but the CSV may report the wrong details for one/both, or include DP details where one is not shown on RPD. The CSV can be accepted but issue a warning that incorrect details have been provided.</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--ref">Reference check</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check the approved person on the account is still listed on companies house as a 'current' director/company secretary."</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--ref">Reference check</span></td></tr>
               </tbody>
             </table>
 
-            <h3 class="govuk-heading-m">Identity and addresses</h3>
+            <h3 class="govuk-heading-m">General information: identity and addresses</h3>
+            <p class="govuk-body-s">Part of the CSV's "General information: Contact &amp; Applicant Information" section, checked against Companies House.</p>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Task</th>
-                <th scope="col" class="govuk-table__header">What good looks like</th>
-                <th scope="col" class="govuk-table__header">Tier</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Company name in the file matches Companies House</td><td class="govuk-table__cell">Not registered at Companies House for sole traders or partnerships</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Registered office address matches Companies House (Plc and Ltd only)</td><td class="govuk-table__cell">Non-UK companies may have a branch — check with a process driver if they do not appear</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Registered office or principal place of business is an English address</td><td class="govuk-table__cell">A non-English address may need transferring to the relevant devolved agency; an overseas address must meet the "established in the UK" criteria</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Companies House number is present and matches exactly (Plc and Ltd only)</td><td class="govuk-table__cell">An exact match, including the leading zero</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">SIC code is provided in the right format and matches Companies House (single registrations, holding companies, head organisations)</td><td class="govuk-table__cell">Five digits, relating to the primary packaging activity; part of the data spec but not mandatory under the SI</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Organisation type matches Companies House</td><td class="govuk-table__cell">Ltd, plc or LLP; not applicable to partnerships or sole traders</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Service of notice address, if provided, is a UK address</td><td class="govuk-table__cell">If the same as another address it should be left blank to pass validation; an overseas address is allowed</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">A UK audit address has been provided</td><td class="govuk-table__cell">Must be a UK address; confirm it is where the paperwork is kept</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does the company name reported in the csv file match what is listed on companies house?" (May not be on Companies House for a sole trader or partnership.)</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--ref">Reference check</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does the registered office address match what is listed on companies house? Note - Only applicable for Plcs &amp; Ltd." (Non-UK ltd companies may have a branch on Companies House — check with a process driver if they don't appear.)</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--ref">Reference check</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Is the registered office address or principal place of business an English address?" (If not English it may need transferring to the relevant devolved agency; an overseas address must meet the criteria for being established in the UK.)</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has a company's house number been reported and do the details match what is on companies house? Note - Only applicable for Plcs &amp; Ltd." Should be an exact match including the leading zero.</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--ref">Reference check</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has a SIC code been provided? Please check that it's in the right format. Note - only required for single registrations, holding companies or head organisations." Should be the same SIC code as reported on Companies House and relate to the primary packaging activity. Not mandatory under the data SI but is part of the data spec.</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span> <span class="status status--ref">Reference check</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does the organisations type match what's on companies house?" i.e. Ltd, plc or LLP — not applicable for partnerships or sole traders.</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--ref">Reference check</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If provided, is the service of notice address a UK address?" If the same as the registered office or principal place of business it should be left blank to pass validation; companies can use an overseas address here.</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Have they provided a UK audit address? If you need to ask the producer any other questions please check that the audit address is the address that they wish us to audit and where the paperwork is kept." This has to be a UK address.</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
               </tbody>
             </table>
 
             <h3 class="govuk-heading-m">Group and subsidiary structure</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Task</th>
-                <th scope="col" class="govuk-table__header">What good looks like</th>
-                <th scope="col" class="govuk-table__header">Tier</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">If reporting as a holding company, subsidiaries are listed in the general information file</td><td class="govuk-table__cell">There should be one HCY and at least one SUB per group registration</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Subsidiary IDs have been generated through the subsidiary management functionality</td><td class="govuk-table__cell">All subsidiaries have a sub ID</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">A holding company entry is coded HCY with a blank subsidiary ID, and group registrations carry GR in the registration type</td><td class="govuk-table__cell">The codes must be right for the interim evidence solution to work</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Any joiner or leaver codes are valid and the reason is followed up where needed</td><td class="govuk-table__cell">Only direct-registrant groups should use these; a leaving sub must be removed from the data file or it still gets an obligation. Follow up may involve the freerider team</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If reporting as a holding company, are there subsidiaries listed in the general information file? Subsidiaries of a holding company can decide to report by themselves, the volume of packaging handled by the Subsidiary in this instance would not be reported by the holding company." There should be at least 1 subsid for a holding company registering as a group.</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If reporting as a holding company and registering as part of a group, have they used the subsidiary management functionality to generate sub ID's for all their subsidiaries? If not use wording on how to do this linked adjacent."</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the producer has reported any subsidiaries and are intending to register as a group have they reported a holding company in the org sub type column HCY. Also for a holding company (HCY entry), ensure the corresponding subsidiary ID is left blank &amp; has nothing entered." The group must have a holding company (HCY) to appear on the list reprocessors/exporters can issue evidence to for the interim solution.</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the producer has choosen to register as a group they need to ensure the correct codes been inputted. In addition to the above HCY and SUB they also need to ensure they have put GR for Group registration in column headed registration type. Important for intermin solution."</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
               </tbody>
             </table>
 
             <h3 class="govuk-heading-m">Activities and supporting files</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Task</th>
-                <th scope="col" class="govuk-table__header">What good looks like</th>
-                <th scope="col" class="govuk-table__header">Tier</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Record the declared packaging functions: brand owner, packer or filler, importer, distributor, service provider, online marketplace, seller</td><td class="govuk-table__cell">Carried forward as the activities the packaging data is checked against</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">The company website reflects its main packaging function</td><td class="govuk-table__cell">A sense check — a confectionery manufacturer would mainly be a brand owner</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">If any household data is reported, the liable-for-disposal-cost flag is ticked</td><td class="govuk-table__cell">Household packaging carries disposal cost liability</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Online marketplace activity, if selected, is genuine</td><td class="govuk-table__cell">Many producers misunderstand the definition — contact them to confirm</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">A partnership CSV has been submitted if a partnership, and a brand owner CSV if a brand owner</td><td class="govuk-table__cell">The required supporting file is present</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Last period's checklist and email correspondence have been reviewed and all previous issues addressed</td><td class="govuk-table__cell">Nothing outstanding carries over unresolved</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the producer selected online market place as an activity? The quality of this will then be checked on audit." Try a google search to see if they have an OMP; if selected, contact them to check they actually are one — many producers won't understand the definition.</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Please include the functions noted on the general information: Brand Owners, Importer, Pack Filling, Service provider, Seller, Distributor, Online Marketplace."</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does the company's website reflect their main packaging function?" A sense check — e.g. you'd expect a confectionery manufacturer to mainly be a brand owner.</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the producer has reported any household data have they ticked yes to the liable for disposal cost flag."</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the producer included any joiner leaver codes? This should only be applicable for direct registrants who are groups. When a sub joins or leaves mid year they should declare it using the relevant code. If they have please follow this up with the producer, if required, based on the reasoning they have put in for the leaver code. Speak to an STO on how to proceed we may need to inform the freerider team." If a sub is leaving, check the data file to make sure the sub has been taken off it, otherwise they'll still get an obligation.</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If partnership has partnership CSV been submitted?"</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If brand owner has brand owner CSV been submitted?"</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check last periods checklist and email correspondance for this producer and ensure all previous issues have been addressed."</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
               </tbody>
             </table>
           </section>
 
-          <section id="stage2">
-            <h2 class="govuk-heading-l">Stage 2 — packaging data (POM) checklist</h2>
-            <p class="govuk-body">This stage checks the placed-on-market data is complete, classified correctly, consistent with the registration, and realistic. Most tasks are sense checks against what the business actually does.</p>
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="packaging-checks">
+            <h2 class="govuk-heading-l">Packaging data (POM) checklist — H1 version</h2>
+            <p class="govuk-body">30 checks, from the H1 version of <em>Large Direct Registrants - POM Application Checklist</em> — checked alongside that year's registration, against the H1 (January–June) packaging data. See <a class="govuk-link" href="#packaging-checks-h2">the H2 version</a> below and <a class="govuk-link" href="#reg-vs-h2">H1 vs H2</a> for how they differ.</p>
 
             <h3 class="govuk-heading-m">Activities reported</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Task</th>
-                <th scope="col" class="govuk-table__header">What good looks like</th>
-                <th scope="col" class="govuk-table__header">Tier</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">The file was received on time</td><td class="govuk-table__cell">Within the reporting deadline for the period</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Tonnages are entered against all the activities registered, and match what the website, brand file and FAME/MINT suggest</td><td class="govuk-table__cell">No registered activity left blank; for a brand owner, the reported materials match their branded products</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">The highest weight corresponds to the main activity in the general information</td><td class="govuk-table__cell">The biggest tonnage sits under the primary activity</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">If service provider data is reported, the figures balance across household, non-household and reusable sections</td><td class="govuk-table__cell">Service provider reporting reconciles as expected</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Some secondary or tertiary packaging has been reported</td><td class="govuk-table__cell">It is unusual for a company to handle none</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Any reusable packaging is reported correctly under the RU code</td><td class="govuk-table__cell">Only report under RU if it meets the reusable definition <em>and</em> the producer has instituted a system of reuse; the new position applies from H2 2025</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">If the company sells items with tertiary packaging direct to end users, shipment packaging has been reported</td><td class="govuk-table__cell">Check the website for direct-to-consumer sales</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">The company performs more than one packaging function</td><td class="govuk-table__cell">It is unusual to perform only one</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Have tonnages been entered against all of the activities specified in the org details CSV? Are these as expected per the review of the website and FAME/MINT? This includes if they are a brand owner SO select a number of brands from the brand file and check the materials packaging types reported correspond with the info on the brand file."</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does the highest weight correspond to the main activity noted in the general information?"</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--ref">Reference check</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the company has reported data under service provider, have they also included the tonnages in the reuseable primary/reusable non primary section of the service provider reporting."</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the company reported any secondary or tertiary packaging? (it's unusual for a company not to handle any tertiary packaging)"</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the company reported any reusable packaging? ... packaging must now only be reported under the reusable packaging type code (RU) if both of the following conditions are met: the packaging meets the definition of reusable packaging, and the producer has instituted a system of reuse for that packaging (Schedule 4, paragraph 9)."</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does the company sell any items with tertiary packaging directly to end users. If so have they reported any shipment packaging?"</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does the company perform more than one packaging function? (it is unusual for a company to only perform one type of function)"</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
               </tbody>
             </table>
 
             <h3 class="govuk-heading-m">Packaging data quality</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Task</th>
-                <th scope="col" class="govuk-table__header">What good looks like</th>
-                <th scope="col" class="govuk-table__header">Tier</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">For household, public binned and glass household drinks containers, a recyclability assessment is recorded for all of it or none of it</td><td class="govuk-table__cell">A producer must do a RAM rating for all household packaging or follow the RPS for all — they cannot part-apply it</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Query unlikely RAM ratings</td><td class="govuk-table__cell">Query green or amber ratings for flexible plastic, wood or "other" — they are unusual. Wood is classified red because it is not reprocessed at scale</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Any non-household primary or shipment packaging is backed by evidence it went to a business end user</td><td class="govuk-table__cell">Ask the producer what the packaging is and why it is non-household; most shipment packaging to consumers should be household</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Any "other" material reported via free text is a genuine other material</td><td class="govuk-table__cell">HDPE belongs under plastic, not "other"; acceptable others are materials like hemp or ceramic, and cannot be "unknown"</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Compare the January–June data to July–December, and this year to last year</td><td class="govuk-table__cell">Query if the two halves are identical, or significantly different year on year</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">If a holding company, all listed subsidiaries, franchises and licensees have submitted data</td><td class="govuk-table__cell">Cross-reference the registration and POM reports — anyone listed should have submitted some data</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Binned packaging is reported where the business would be expected to produce it</td><td class="govuk-table__cell">Based on the website and a commonly-binned-items list; take a risk-based approach</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">The producer has not reported just one material or one activity type when more would be expected</td><td class="govuk-table__cell">An online store would be expected to show packfill shipment packaging, for example</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the producer has reported household, public binned and glass household drinks container, have they assessed, recorded and reported a recyclability assessment as per RAM 1.1 guidance? Or are they choosing to follow the RPS? They need to either do a RAM rating for all HH packaging or none at all they cant part apply the RPS."</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the producer has chosen to report RAM there are currently no validations in place for this, below is a list of unlikely RAM reporting. If the producer has reported any of the following this will need to be queried to ensure its been reported correctly. i.e cant be easily seprated from the main component: Plastic (flex): GREEN, Wood: GREEN, Wood: AMBER, Other: GREEN, Other: AMBER."</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--ref">Reference check</span> <span class="status status--gap">Needs validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the company declared any non-household primary or shipment packaging? If so, consider asking the company how they have established this is non-household packaging... Company will need to clearly demonstrate this has gone to a business end user."</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the producer has submitted data using the other subtype 'free text option'. Are all of these appropriate material types for the other category? i.e. if they've reported HPDE this should be included in plastic category. Need to be a genuine 'other' material cant be unknown."</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Is the data submitted for Jan-Jun submission different to the data submitted for July-December? Compare last years submission to this years query if exactly the same or if significantly different."</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--ref">Reference check</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the producer is a holding company or head organisation. Have all the subsidiaries, franchise &amp; licensees listed in there general information submitted data? Please note: N/A until reports are available." Cross-reference registration and POM reports — anyone listed on the registration should have submitted some data.</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--ref">Reference check</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Look up the Company's Website, check Google searches etc. Based on their business activities. Do you think they should be reporting binned packaging? If so, have they?" Take a risk-based approach.</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the producer submitted data for just one packaging material or in just one packaging activity type? Does this make sense based on your understanding of how the business operates?" e.g. an online store would be expected to show some packfill shipment packaging.</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
               </tbody>
             </table>
 
             <h3 class="govuk-heading-m">Self-managed waste</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Task</th>
-                <th scope="col" class="govuk-table__header">What good looks like</th>
-                <th scope="col" class="govuk-table__header">Tier</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">If self-managed consumer waste is declared, the website advertises a consumer take-back service for non-commonly-collected packaging</td><td class="govuk-table__cell">The take-back claim is borne out by the website</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Evidence shows the self-managed consumer waste was collected and recycled</td><td class="govuk-table__cell">Weighbridge tickets, waste transfer notes or recycler contracts; consider random sampling</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Paper, card, glass, aluminium or steel has not been wrongly reported as self-managed consumer waste</td><td class="govuk-table__cell">These are commonly collected by local authorities — check with the producer</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the company has declared any self managed waste (consumer) check the company's website to ensure they advertise a consumer take-back service for non-commonly collected packaging."</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the company has declared any self-managed consumer waste, has evidence been provided to demonstrate this is self-managed consumer waste &amp; it has been recycled? If so, consider doing some random sampling of evidence." This might be weighbridge ticket reports, WTN contracts with recyclers etc.</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the company reported any Paper/card, glass, aluminium or steel 'self-managed - consumer waste'?" Many common types of these materials are collected by local authorities.</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
               </tbody>
             </table>
 
             <h3 class="govuk-heading-m">General data checks</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Task</th>
-                <th scope="col" class="govuk-table__header">What good looks like</th>
-                <th scope="col" class="govuk-table__header">Tier</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Drinks containers report both units and weight, with units against the predominant material only</td><td class="govuk-table__cell">Both fields populated and in the same place</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Average weight per drinks container is representative of the containers the producer supplies</td><td class="govuk-table__cell">Weight divided by units gives a believable average for that material</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Check for decimal place and rounding errors</td><td class="govuk-table__cell">All round figures suggest they are not using the approved method; a year-on-year doubling or tripling is more likely a kg entry error</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Flag anything else that stands out, and ask how the producer worked out their weights</td><td class="govuk-table__cell">Supplier data, sample weighing or sales records, ideally with a written methodology stored accessibly</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Decide whether the producer needs to resubmit</td><td class="govuk-table__cell">Use the POM standard responses for resubmission decisions</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the producer has reported any HH or NHH drinks containers have they included both number of units &amp; weights?" Unit should be with the predominant material only.</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does that average weight seem representative of the types of drinks containers the Producer supplies? (You may need to search specific weights of those containers online, and also factor in different types of containers of the same material.)"</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check for decimal place errors OR rounding issues. If they have all round figures likely they arent using AAARP. It is uncommon to see data reported from one year to the next double or triple in volume, it's far more likely that the operator has incorrectly entered their packaging handled data in kg."</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Based on your understanding of this producer and the regulations, are there any other issues you would raise?... please also ask how they worked out the packaging weights they have reported... Do they have a written methodology for this and is it saved somewhere accessible to all." Marked in the source as "open-ended question!"</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does the producer need to resubmit?" Check the POM standard responses tab for resubmission decisions.</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
               </tbody>
             </table>
 
-            <h3 class="govuk-heading-m">Obligation review</h3>
+            <h3 class="govuk-heading-m">Review your packaging obligations</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Task</th>
-                <th scope="col" class="govuk-table__header">What good looks like</th>
-                <th scope="col" class="govuk-table__header">Tier</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Check for identical values across material types, packaging types, or household and non-household</td><td class="govuk-table__cell">Identical totals can be a coincidence, but check for a copy-paste error</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">The same values have not been repeated across packaging functions</td><td class="govuk-table__cell">As above, across brand owner, importer and the rest</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Last year's checklist and correspondence have been reviewed and all issues addressed</td><td class="govuk-table__cell">Nothing outstanding carries over</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check that the same values haven't been entered per material type, packaging type or HH &amp; NHH." There might be coincidences where this is the same value, but it's good to check it's not a mistake.</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check that the same values haven't been entered per packaging function. E.g. Brand owner, Importer etc."</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check last years checklist and email correspondance for this producer have all issues been addressed."</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
               </tbody>
             </table>
-          </section>
+            <p class="govuk-body-s">"Upload Supporting Documents" is a section header with no questions under it ("* No questions for this section").</p>
 
-          <section id="stage3">
-            <h2 class="govuk-heading-l">Stage 3 — decision and admin</h2>
-            <p class="govuk-body">Both checklists feed one decision per file. The closing steps are mostly manual admin spread across RPD, email, SharePoint and a tracker — the layer a service could absorb almost entirely.</p>
+            <h3 class="govuk-heading-m">Final section</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head"><tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Task</th>
-                <th scope="col" class="govuk-table__header">What good looks like</th>
-                <th scope="col" class="govuk-table__header">Tier</th>
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
               </tr></thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Confirm payment and check the registration fee is calculated correctly</td><td class="govuk-table__cell">£2,620 for an individual producer; +£558 for each of the first 1–20 subsidiaries and +£140 for each from 21–100; +£2,579 for an online marketplace; +£332 late fee if received after 1 October. Fees apply to registration, not data (only data resubmissions carry a fee)</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Do not accept the application on RPD until payment has been received</td><td class="govuk-table__cell">Payment clears before acceptance, every time</td><td class="govuk-table__cell"><span class="status status--good">Rule</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Accept or reject the registration file on RPD</td><td class="govuk-table__cell">Query or return the application first if responses need amending</td><td class="govuk-table__cell"><span class="status status--admin">Admin</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Accept or reject the packaging data file on RPD</td><td class="govuk-table__cell">As above</td><td class="govuk-table__cell"><span class="status status--admin">Admin</span></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Complete the final admin steps</td><td class="govuk-table__cell">Produce a report and OAT and email from the producers inbox, save correspondence to SharePoint, file sent emails, update the tracker, and send a registration letter from the template</td><td class="govuk-table__cell"><span class="status status--admin">Admin</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the producer paid?... Please note fees are only associated with registration and not data submissions (only data resubmission have a fee payable). Check the payment has been calculated correctly. For an individual producer the registration fee is: £2620. For every subsidary add (£558 for the first 1-20) (£140 for each susidary from 21-100). If an online marketplace add £2579. If the registration submission was recieved after 1st October 2025 add a late fee of £332... DO NOT ACCEPT THE APPLICATION ON RPD UNTIL PAYMENT HAS BEEN RECIEVED."</td><td class="govuk-table__cell"><span class="status status--good">Automate</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Have you accepted/rejected the registration file on RPD?"</td><td class="govuk-table__cell"><span class="status status--admin">Admin</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Have you accepted/rejected the packaging data file on RPD?"</td><td class="govuk-table__cell"><span class="status status--admin">Admin</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Have you completed the final admin steps: 1. Produce a report and OAT and send an email from the packaging producers inbox. 2. Save all correspondance to the customers folder on sharepoint. 3. Drag any sent emails from your sent items to the packagingproducer sent folder. 4. Filled in the tracker with the current status/comments around this application? 5. Once complete send a registration letter to the producer, template found in the templates folder linked in the work instruction. This is not automated."</td><td class="govuk-table__cell"><span class="status status--admin">Admin</span></td></tr>
               </tbody>
             </table>
           </section>
 
-          <section id="flagging">
-            <h2 class="govuk-heading-l">What this means for automated risk flagging</h2>
-            <p class="govuk-body">Read across both checklists, the tasks fall into four kinds of work. This is the brief for the automated compliance and risk-flagging concept: enforce the rules, surface the signals, leave the judgement calls to a person, and absorb the admin.</p>
+          <hr class="govuk-section-break govuk-section-break--l">
 
-            <div class="callout callout--good">
-              <span class="label">Rules the system can enforce</span>
-              <p>These pass or fail automatically on submission:</p>
-              <ul class="govuk-list govuk-list--bullet">
-                <li><strong>Format and thresholds</strong> — turnover over £2m to two decimal places, tonnage over 50t, valid codes.</li>
-                <li><strong>Referential matches</strong> — org ID matches an approved enrolment; Companies House name, number and type match; registered activities present; a holding company has subsidiaries; group codes correct.</li>
-                <li><strong>Structure</strong> — RAM applied to all household packaging or none; drinks containers carry units and weight; both halves submitted; all listed subsidiaries submitted.</li>
-                <li><strong>Fee gate</strong> — fee calculated correctly, and no acceptance before payment.</li>
-              </ul>
-            </div>
+          <section id="packaging-checks-h2">
+            <h2 class="govuk-heading-l">Packaging data (POM) checklist — H2 version</h2>
+            <p class="govuk-body">29 checks, from the H2 version of <em>Large Direct Registrants - POM Application Checklist</em> — the standalone H2 (July–December) submission, six months after registration and H1. See <a class="govuk-link" href="#reg-vs-h2">H1 vs H2</a> for what changed and why.</p>
 
-            <div class="callout callout--warn">
-              <span class="label">Risk signals the system can raise for review</span>
-              <p>These are the regulator's "this is unusual" signals. A system can score each one and flag it with the evidence attached:</p>
-              <ul class="govuk-list govuk-list--bullet">
-                <li>No secondary or tertiary packaging.</li>
-                <li>Only one function, or only one material.</li>
-                <li>Highest weight not under the main activity.</li>
-                <li>Identical values repeated across types or functions.</li>
-                <li>Year-on-year or H1-vs-H2 swings beyond a threshold.</li>
-                <li>Unlikely RAM ratings (green or amber for flexible plastic, wood or "other").</li>
-                <li>Implausible average weight per drinks container.</li>
-                <li>All round-number figures.</li>
-                <li>Household-style materials reported as self-managed waste.</li>
-                <li>Turnover or tonnage that does not reconcile with the registration.</li>
-              </ul>
-            </div>
+            <h3 class="govuk-heading-m">Activities reported</h3>
+            <table class="govuk-table">
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Have tonnages been entered against all of the activities specified in the registration details CSV? Are these as expected per the review of the website and FAME/MINT? This includes if they are a brand owner SO select a number of brands from the brand file and check the materials packaging types reported correspond with the info on the brand file."</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If they have selected OMP in the registeration file but they are not an OMP they should have been told to correct this for next time, if we can encourage them to change this so it reflects correctly this would help some ongoing OMP work to identify the right DRs to target. If they are a genuine OMP please check if they have submitted a methodology, these are due every April, if they have already submitted a methodology and it has not changed, they must notify us that nothing has changed, via email. If the methodology has changed (or changes) they must send us the updated version."</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--ref">Reference check</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does the highest weight correspond to the main activity noted in the registration file?"</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--ref">Reference check</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the company has reported data under service provider, have they also included the tonnages in the reuseable primary/reusable non primary section of the service provider reporting."</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the company reported any secondary or tertiary packaging? (it's unusual for a company not to handle any tertiary packaging)"</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the company reported any reusable packaging? Important clarification has gone out on this and they should have recieved a warning in H1 about this too: ... packaging must now only be reported under the reusable packaging type code (RU) if both of the following conditions are met: the packaging meets the definition of reusable packaging, and the producer has instituted a system of reuse for that packaging (Schedule 4, paragraph 9)."</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does the company sell any items with tertiary packaging directly to end users. If so have they reported any shipment packaging?"</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does the company perform more than one packaging function? (it is unusual for a company to only perform one type of function)" You can check if a company has imported any goods here (uktradeinfo.com trader search).</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--ref">Reference check</span></td></tr>
+              </tbody>
+            </table>
 
-            <div class="callout" style="border-left-color:#505a5f;background:#f3f2f1;">
-              <span class="label">Judgement a person must own</span>
-              <p>The system gathers the evidence; a caseworker decides: the audit-history reallocation, the fit-and-proper read on the approved person, the evidence behind non-household classification, whether reusable packaging meets the system-of-reuse test, whether an "other" material is genuine, whether a take-back service is real, whether an online marketplace is genuine, the reasons behind group changes, and the resubmit decision.</p>
-            </div>
+            <h3 class="govuk-heading-m">Packaging data quality</h3>
+            <table class="govuk-table">
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the producer has reported household, public binned and glass household drinks container, have they assessed, recorded and reported a recyclability assessment as per RAM 1.1 guidance? If no send standard wording about this needing to be reported ASAP but if this is the only thing missing or wrong you can accept the data, any missing RAG ratings will be assumed to be red."</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the producer has report RAM there is a list of unlikely RAM reporting. If the producer has reported any of the following this will need to be queried to ensure its been reported correctly. i.e cant be easily seprated from the main component: Plastic (flex): GREEN, Wood: GREEN, Wood: AMBER, Other: GREEN, Other: AMBER. Please check last halves checklist to see if this has already been questioned and a justifiable answer provided."</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--ref">Reference check</span> <span class="status status--gap">Needs validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the company declared any non-household primary or shipment packaging? If so, consider asking the company how they have established this is non-household packaging... Company will need to clearly demonstrate this has gone to a business end user."</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the producer has submitted data using the other subtype 'free text option'. Are all of these appropriate material types for the other category? i.e. if they've reported HPDE this should be included in plastic category. Need to be a genuine 'other' material cant be unknown."</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Is the data submitted for Jan-Jun submission different to the data submitted for July-December? Compare last years submission to this years query if exactly the same or if significantly different. If this is a resubmission of data compare what was previously submitted against the changes, have the changes been explianed and justified? Particularly important if amending HH to NHH."</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--ref">Reference check</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the producer is a holding company or head organisation. Have all the subsidiaries, franchise &amp; licensees listed in there general information submitted data? Please note: N/A until reports are available." Cross-reference registration and POM reports — anyone listed on the registration should have submitted some data.</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--ref">Reference check</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Look up the Company's Website, check Google searches etc. Based on their business activities. Do you think they should be reporting binned packaging? If so, have they?" Take a risk-based approach.</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the producer submitted data for just one packaging material or in just one packaging activity type? Does this make sense based on your understanding of how the business operates?" e.g. an online store would be expected to show some packfill shipment packaging.</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
+              </tbody>
+            </table>
 
-            <div class="callout" style="border-left-color:#144e81;background:#eaf1f8;">
-              <span class="label">Admin the service can absorb</span>
-              <p>Accept and reject on RPD, the payment check, the report and OAT, the registration letter, filing correspondence and updating the tracker are all manual today. Bringing them into the service removes the off-system overhead and keeps a record of every decision against the producer.</p>
-            </div>
+            <h3 class="govuk-heading-m">Self-managed waste</h3>
+            <table class="govuk-table">
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the company has declared any self managed waste (consumer) check the company's website to ensure they advertise a consumer take-back service for non-commonly collected packaging."</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the company has declared any self-managed consumer waste, has evidence been provided to demonstrate this is self-managed consumer waste &amp; it has been recycled? If so, consider doing some random sampling of evidence." This might be weighbridge ticket reports, WTN contracts with recyclers etc.</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Has the company reported any Paper/card, glass, aluminium or steel 'self-managed - consumer waste'?" Many common types of these materials are collected by local authorities.</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
+              </tbody>
+            </table>
 
-            <div class="callout callout--decision">
-              <span class="label">Design implication</span>
-              <p>For the single producer view:</p>
-              <ul class="govuk-list govuk-list--bullet">
-                <li>Turn each task into a check with a state — passed, flagged, failed, or awaiting a decision.</li>
-                <li>Lead with the flags and failures as actionable tasks.</li>
-                <li>Show the registration profile as the backdrop the packaging data is checked against.</li>
-                <li>Keep year-on-year comparison within reach.</li>
-                <li>Log every query and decision on the activity timeline, so the back-and-forth that lives in email today stays on-system.</li>
-              </ul>
-            </div>
+            <h3 class="govuk-heading-m">General data checks</h3>
+            <table class="govuk-table">
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"If the producer has reported any HH or NHH drinks containers have they included both number of units &amp; weights?" Unit should be with the predominant material only.</td><td class="govuk-table__cell"><span class="status status--good">Automate</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does that average weight seem representative of the types of drinks containers the Producer supplies? (You may need to search specific weights of those containers online, and also factor in different types of containers of the same material.)"</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check for decimal place errors OR rounding issues. If they have all round figures likely they arent using AAARP. It is uncommon to see data reported from one year to the next double or triple in volume, it's far more likely that the operator has incorrectly entered their packaging handled data in kg."</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Based on your understanding of this producer and the regulations, are there any other issues you would raise?... please also ask how they worked out the packaging weights they have reported... Do they have a written methodology for this and is it saved somewhere accessible to all." Marked in the source as "open-ended question!"</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Does the producer need to resubmit?" Check the POM standard responses tab for resubmission decisions.</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+              </tbody>
+            </table>
+
+            <h3 class="govuk-heading-m">Review your packaging obligations</h3>
+            <table class="govuk-table">
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check that the same values haven't been entered per material type, packaging type or HH &amp; NHH." There might be coincidences where this is the same value, but it's good to check it's not a mistake.</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check that the same values haven't been entered per packaging function. E.g. Brand owner, Importer etc."</td><td class="govuk-table__cell"><span class="status status--warn">Flag</span> <span class="status status--data">Front-end validation</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Check last half's checklist and email correspondance for this producer have all issues been addressed."</td><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td></tr>
+              </tbody>
+            </table>
+            <p class="govuk-body-s">"Upload Supporting Documents" is a section header with no questions under it ("* No questions for this section").</p>
+
+            <h3 class="govuk-heading-m">Final section</h3>
+            <table class="govuk-table">
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Check, verbatim</th>
+                <th scope="col" class="govuk-table__header">Tags</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Have you accepted/rejected the packaging data file on RPD?"</td><td class="govuk-table__cell"><span class="status status--admin">Admin</span></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Have you completed the final admin steps: 1. Produce a report and OAT and send an email from the packaging producers inbox. 2. Save all correspondance to the customers folder on sharepoint. 3. Drag any sent emails from your sent items to the packagingproducer sent folder. 4. Filled in the tracker with the current status/comments around this application? 5. Once complete send a cover email to the producer, template found in the templates folder linked in the work instruction. This is not automated."</td><td class="govuk-table__cell"><span class="status status--admin">Admin</span></td></tr>
+              </tbody>
+            </table>
           </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="tag-summary">
+            <h2 class="govuk-heading-l">How the checks break down, by tag</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Checks by tag</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Tag</th>
+                <th scope="col" class="govuk-table__header">Registration (29)</th>
+                <th scope="col" class="govuk-table__header">H1 packaging (30)</th>
+                <th scope="col" class="govuk-table__header">H2 packaging (29)</th>
+                <th scope="col" class="govuk-table__header">Total (88)</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--good">Automate</span> front-end validation (pre-submission)</td><td class="govuk-table__cell">13</td><td class="govuk-table__cell">3</td><td class="govuk-table__cell">3</td><td class="govuk-table__cell">19</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--good">Automate</span> in-system (post-submission)</td><td class="govuk-table__cell">5</td><td class="govuk-table__cell">2</td><td class="govuk-table__cell">1</td><td class="govuk-table__cell">8</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--warn">Flag</span></td><td class="govuk-table__cell">5</td><td class="govuk-table__cell">13</td><td class="govuk-table__cell">14</td><td class="govuk-table__cell">32</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--info">Judgement</span></td><td class="govuk-table__cell">6</td><td class="govuk-table__cell">9</td><td class="govuk-table__cell">9</td><td class="govuk-table__cell">24</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--admin">Admin</span></td><td class="govuk-table__cell">0</td><td class="govuk-table__cell">3</td><td class="govuk-table__cell">2</td><td class="govuk-table__cell">5</td></tr>
+              </tbody>
+            </table>
+
+            <hr class="govuk-section-break govuk-section-break--m">
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Checks by file</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">File</th>
+                <th scope="col" class="govuk-table__header"><span class="status status--good">Automate</span>front-end</th>
+                <th scope="col" class="govuk-table__header"><span class="status status--good">Automate</span>in-system</th>
+                <th scope="col" class="govuk-table__header"><span class="status status--warn">Flag</span></th>
+                <th scope="col" class="govuk-table__header"><span class="status status--info">Judgement</span></th>
+                <th scope="col" class="govuk-table__header"><span class="status status--admin">Admin</span></th>
+                <th scope="col" class="govuk-table__header">Total</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Registration details checklist</td><td class="govuk-table__cell">13</td><td class="govuk-table__cell">5</td><td class="govuk-table__cell">5</td><td class="govuk-table__cell">6</td><td class="govuk-table__cell">0</td><td class="govuk-table__cell">29</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data (POM) checklist — H1 version</td><td class="govuk-table__cell">3</td><td class="govuk-table__cell">2</td><td class="govuk-table__cell">13</td><td class="govuk-table__cell">9</td><td class="govuk-table__cell">3</td><td class="govuk-table__cell">30</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data (POM) checklist — H2 version</td><td class="govuk-table__cell">3</td><td class="govuk-table__cell">1</td><td class="govuk-table__cell">14</td><td class="govuk-table__cell">9</td><td class="govuk-table__cell">2</td><td class="govuk-table__cell">29</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Total</td><td class="govuk-table__cell">19</td><td class="govuk-table__cell">8</td><td class="govuk-table__cell">32</td><td class="govuk-table__cell">24</td><td class="govuk-table__cell">5</td><td class="govuk-table__cell">88</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="reg-vs-h2">
+            <h2 class="govuk-heading-l">H1 vs H2: what's the same, what's different</h2>
+            <p class="govuk-body">The H1 and H2 versions of the POM checklist are the same checklist, run six months apart within the same annual cycle — H1 is checked alongside that year's registration, H2 is a standalone submission. Roughly 80% of the wording is identical: all of self-managed waste, all of general data checks, the service-provider reciprocity check, the secondary/tertiary check, the shipment-packaging check, and the more-than-one-function check.</p>
+            <p class="govuk-body">Where they differ, it's because H1 is checked at the same time as that year's registration (and its fee), and H2 is a later, standalone check that can look back at what H1 already established:</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Differences between the H1 and H2 packaging checklists</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Where</th>
+                <th scope="col" class="govuk-table__header">H1 version</th>
+                <th scope="col" class="govuk-table__header">H2 version</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">OMP methodology</td><td class="govuk-table__cell">No equivalent check</td><td class="govuk-table__cell">New check: confirms a genuine online marketplace has submitted its annual methodology (due every April) and chases it if not, or logs a "nothing has changed" notification</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Recyclability (RAM) assessment</td><td class="govuk-table__cell">Must do a RAM rating for all household packaging or follow the RPS for all of it — no guidance on what to do if it's missing</td><td class="govuk-table__cell">Explicitly more lenient: if this is the only thing missing, the data can still be accepted and any missing rating is assumed red, with standard wording sent asking for it ASAP</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Unlikely RAM ratings</td><td class="govuk-table__cell">Query the unusual rating combinations</td><td class="govuk-table__cell">Same query, plus: check last half's checklist first, in case it's already been questioned and justified</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Reusable packaging (RU code)</td><td class="govuk-table__cell">States the reuse-system test</td><td class="govuk-table__cell">Same test, plus a note that the producer should already have had a warning about this in H1</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Period comparison</td><td class="govuk-table__cell">Compare Jan–Jun to Jul–Dec, and this year to last year</td><td class="govuk-table__cell">Same comparison, plus: if this is a resubmission, compare it against the version it replaced and check the changes are explained — particularly important if household is being reclassified as non-household</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">More-than-one-function check</td><td class="govuk-table__cell">No supporting tool linked</td><td class="govuk-table__cell">Adds a link to check import records at uktradeinfo.com</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Prior-checklist review</td><td class="govuk-table__cell">"Check last year's checklist..."</td><td class="govuk-table__cell">"Check last half's checklist..." — same instruction, different reference period</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Payment</td><td class="govuk-table__cell">Full fee check — this year's registration is a chargeable event</td><td class="govuk-table__cell">No equivalent check — only resubmissions carry a fee, and this isn't one</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Registration file decision</td><td class="govuk-table__cell">"Have you accepted/rejected the registration file on RPD?"</td><td class="govuk-table__cell">No equivalent check — this year's registration file was already decided, back in H1</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Closing correspondence</td><td class="govuk-table__cell">Send a registration letter</td><td class="govuk-table__cell">Send a cover email instead</td></tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">Everything the H2 version adds is about <strong>continuity</strong> — checking against what was said last time, chasing an annual obligation (the OMP methodology), and handling resubmissions. Everything the H1 version has that H2 doesn't is about that year's registration being <strong>chargeable</strong> — the fee, the registration file decision, the registration letter.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="validation-gaps">
+            <h2 class="govuk-heading-l">Checks that need better validation</h2>
+            <p class="govuk-body">Most checks above are things a regulator does because no system check exists yet. Two checks stand out: the checklist itself flags them as having incomplete validation, which makes them the clearest candidates for a better system check rather than a new manual task.</p>
+            <table class="govuk-table">
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Check</th>
+                <th scope="col" class="govuk-table__header">What the checklist says is missing</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Org ID matches the one assigned at enrolment</td><td class="govuk-table__cell">"Current validation only checks the org ID exists not that its the correct one for the producer" — an org ID that exists but belongs to a different producer would pass today.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Unlikely RAM ratings (flexible plastic, wood or "other" reported as green or amber)</td><td class="govuk-table__cell">"If the producer has chosen to report RAM there are currently no validations in place for this" — the checklist substitutes a manual list of unlikely combinations because no system check catches them.</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="historical">
+            <h2 class="govuk-heading-l">Checks that need historical data</h2>
+            <p class="govuk-body">Most checks run against the file in front of the caseworker, or against the registration. A handful only work by comparing against a prior period, a previous checklist, or a resubmission's earlier version. None of these can be settled from the current file alone, and today the history they need lives in previous spreadsheets and email folders, not in the service.</p>
+            <table class="govuk-table">
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Check</th>
+                <th scope="col" class="govuk-table__header">What it compares against</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Period and year-on-year comparison</td><td class="govuk-table__cell">Comparing Jan–Jun to Jul–Dec, and this year's submission to last year's</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Resubmission comparison</td><td class="govuk-table__cell">On resubmission (H2), comparing the new data against what it replaced and checking the change is explained</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Unlikely RAM rating re-query</td><td class="govuk-table__cell">Checking last half's checklist before re-querying a rating that may already have a justified answer on file</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Prior-issue follow-up</td><td class="govuk-table__cell">Checking last period's or last year's checklist and email correspondence to confirm previous issues were addressed — done separately on both the registration checklist and the packaging checklist</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+
+          <section id="automation">
+            <h2 class="govuk-heading-l">What to automate, what needs a caseworker</h2>
+            <p class="govuk-body">The tasks in all three checklists fall into six kinds of work — two flavours of automation, plus the remaining ways of handling a check, and the checks the checklist itself flags as unvalidated (see <a class="govuk-link" href="#validation-gaps">Checks that need better validation</a> for the full detail).</p>
+
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Checks by tag</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Tag</th>
+                <th scope="col" class="govuk-table__header">What it means</th>
+                <th scope="col" class="govuk-table__header">Items</th>
+              </tr></thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="status status--data">Front-end validation</span></td>
+                  <td class="govuk-table__cell">Automation <strong>before submission</strong>: the form checks the data itself, as the producer fills it in, and rejects it there and then. No external lookup needed — just formatting, thresholds, required fields, or values that don't add up within the file.</td>
+                  <td class="govuk-table__cell">
+                    <p class="govuk-body-s govuk-!-margin-bottom-1"><strong>Thresholds</strong></p>
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-3">
+                      <li>small/large producer status declared <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>turnover over £2m, numbers-only, to two decimal places <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>tonnage over 50 tonnes <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>turnover/tonnage above threshold when part of a group <span style="color:#505a5f;">(Reg)</span></li>
+                    </ul>
+                    <p class="govuk-body-s govuk-!-margin-bottom-1"><strong>Identity and addresses</strong></p>
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-3">
+                      <li>registered office/principal place of business is an English address <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>SIC code is in the right format <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>service of notice address is a UK address <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>audit address is a UK address <span style="color:#505a5f;">(Reg)</span></li>
+                    </ul>
+                    <p class="govuk-body-s govuk-!-margin-bottom-1"><strong>Group and subsidiary structure</strong></p>
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-3">
+                      <li>at least one subsidiary listed for a holding company <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>subsidiary management functionality used to generate sub IDs <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>holding company (HCY) entry has a blank subsidiary ID <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>group registration codes (GR etc) entered correctly <span style="color:#505a5f;">(Reg)</span></li>
+                    </ul>
+                    <p class="govuk-body-s govuk-!-margin-bottom-1"><strong>Activities and supporting files</strong></p>
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-3">
+                      <li>declared functions match the general information (Brand Owner, Importer etc) <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>liable-for-disposal-cost flag ticked when household data is reported <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>partnership CSV submitted when required <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>brand owner CSV submitted when required <span style="color:#505a5f;">(Reg)</span></li>
+                    </ul>
+                    <p class="govuk-body-s govuk-!-margin-bottom-1"><strong>Packaging data</strong></p>
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                      <li>service-provider reusable tonnages included <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>secondary or tertiary packaging reported <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>more than one packaging function reported — the H2 version needs an external import-records check instead <span style="color:#505a5f;">(H1)</span></li>
+                      <li>RAM recyclability assessment reported for all applicable packaging <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>data submitted for only one packaging material or activity type <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>self-managed waste reported in materials usually collected by local authorities <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>HH/NHH drinks containers include both units and weight <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>decimal place or rounding errors, all round-number figures <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>same values entered per material type, packaging type or HH/NHH <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>same values entered per packaging function <span style="color:#505a5f;">(H1, H2)</span></li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="status status--good">Automate</span></td>
+                  <td class="govuk-table__cell">In-system automation <strong>after submission</strong>: the system checks the data and makes the decision itself, but only once a live match against another record can run, or once the file has reached the accept/reject gate.</td>
+                  <td class="govuk-table__cell">
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                      <li>Companies House name/number/type match <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>AP/DP identity matches RPD/Power BI <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>approved person is a current Companies House director/secretary <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>holding company subsidiaries have all submitted data, cross-referenced against registration and POM reports <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>fee calculated correctly <span style="color:#505a5f;">(H1)</span></li>
+                      <li>no acceptance before payment <span style="color:#505a5f;">(H1)</span></li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="status status--warn">Flag</span></td>
+                  <td class="govuk-table__cell">The system spots the same kind of issue as the two automation rows above, but the decision needs a person</td>
+                  <td class="govuk-table__cell">
+                    <p class="govuk-body-s govuk-!-margin-bottom-1">The regulator's "this is unusual" signals:</p>
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                      <li>no secondary or tertiary packaging <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>only one function or material <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>highest weight not under the main activity <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>identical values repeated across types or functions <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>period-on-period swings <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>unlikely RAM ratings <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>implausible average drinks-container weight <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>all round-number figures <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>an OMP that hasn't submitted its methodology <span style="color:#505a5f;">(H2)</span></li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="status status--info">Judgement</span></td>
+                  <td class="govuk-table__cell">Always requires human intervention</td>
+                  <td class="govuk-table__cell">
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                      <li>audit-history reallocation <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>the evidence behind non-household classification <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>whether reusable packaging meets the system-of-reuse test <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>whether an "other" material is genuine <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>whether a take-back service is real <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>whether an online marketplace is genuine <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>the reasons behind group changes <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>the resubmit decision <span style="color:#505a5f;">(H1, H2)</span></li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="status status--admin">Admin</span></td>
+                  <td class="govuk-table__cell">A process step, not a compliance check</td>
+                  <td class="govuk-table__cell">
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-1">
+                      <li>accept and reject on RPD <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>the payment check <span style="color:#505a5f;">(H1)</span></li>
+                      <li>the report and OAT <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>the registration letter or cover email <span style="color:#505a5f;">(H1, H2)</span></li>
+                      <li>filing correspondence and updating the tracker <span style="color:#505a5f;">(H1, H2)</span></li>
+                    </ul>
+                    <p class="govuk-body-s govuk-!-margin-bottom-0">All manual today.</p>
+                  </td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><span class="status status--gap">Needs validation</span></td>
+                  <td class="govuk-table__cell">The checklist itself says there's no reliable system check for this today</td>
+                  <td class="govuk-table__cell">
+                    <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                      <li>org ID matches the one assigned at enrolment — current validation only checks the org ID exists, not that it's the correct one for the producer <span style="color:#505a5f;">(Reg)</span></li>
+                      <li>unlikely RAM ratings (flexible plastic, wood or "other" reported as green or amber) — no validations currently in place <span style="color:#505a5f;">(H1, H2)</span></li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--l">
 
           <section id="downloads">
             <h2 class="govuk-heading-l">The checklists and sample files</h2>
-            <p class="govuk-body">The two working checklists this page decodes, plus the sample submission files they are run against, are stored in the prototype at <code>app/assets/downloads/</code> and served at <code>/public/downloads/</code>.</p>
+            <p class="govuk-body">The three working checklists this page decodes, plus sample submission files, are stored in the prototype at <code>app/assets/downloads/</code> and served at <code>/public/downloads/</code>.</p>
             <ul class="govuk-list govuk-list--bullet">
-              <li><a class="govuk-link" href="/public/downloads/registration-details-checklist-2026.csv" download>Registration details checklist 2026 (CSV)</a></li>
-              <li><a class="govuk-link" href="/public/downloads/packaging-data-pom-checklist-2026.csv" download>Packaging data (POM) checklist 2026 (CSV)</a></li>
+              <li><a class="govuk-link" href="/public/downloads/compliance-checklist/dp-large/%5BREG%5D%20registration-details-checklist-2026.csv" download>Registration details checklist 2026 (CSV)</a></li>
+              <li><a class="govuk-link" href="/public/downloads/compliance-checklist/dp-large/%5BREG%5Dpackaging-data-pom-checklist-2026.csv" download>Packaging data (POM) checklist 2026 — H1 version (CSV)</a></li>
+              <li><a class="govuk-link" href="/public/downloads/compliance-checklist/dp-large/%5BH2%5D%20DR%20H2%202026%20checklist%20(2)(Packaging%20Checklist%20H2).csv" download>Packaging data (POM) checklist 2026 — H2 version (CSV)</a></li>
               <li><a class="govuk-link" href="/public/downloads/sample-registration-file.csv" download>Sample registration file (CSV)</a></li>
               <li><a class="govuk-link" href="/public/downloads/sample-packaging-data-file-2025-H2.csv" download>Sample packaging data file (CSV)</a></li>
             </ul>
           </section>
 
+          <hr class="govuk-section-break govuk-section-break--l">
+
           <section id="sources">
             <h2 class="govuk-heading-l">Sources</h2>
             <ul class="govuk-list govuk-list--bullet">
-              <li>EA working checklists — Large Direct Registrants registration details checklist and packaging (POM) checklist, 2026 (linked above)</li>
-              <li>Related reference — <a class="govuk-link" href="/docs/caseworking/compliance-checks/compliance-checks-on-submissions">Compliance checks on producer submissions</a>, which sets out the same checks from the file specifications and decodes the field codes</li>
+              <li>EA working checklists — Large Direct Registrants general application (registration) checklist, POM (H1 version) checklist, and H2 POM checklist, 2026 (linked above)</li>
               <li>GOV.UK — <a class="govuk-link" href="https://www.gov.uk/government/publications/organisation-details-how-to-create-your-file-for-extended-producer-responsibility-epr-for-packaging/organisation-details-file-specification-for-extended-producer-responsibility">Organisation details file specification</a></li>
               <li>GOV.UK — <a class="govuk-link" href="https://www.gov.uk/government/publications/packaging-data-how-to-create-your-file-for-extended-producer-responsibility/file-specification-for-packaging-data-from-2025">File specification for packaging data from 2025</a></li>
               <li>GOV.UK — <a class="govuk-link" href="https://www.gov.uk/guidance/recyclability-assessment-methodology-assessing-materials">Recyclability assessment methodology: assessing materials</a></li>
