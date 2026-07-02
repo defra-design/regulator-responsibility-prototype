@@ -317,52 +317,83 @@
          ========================================================= #}
       {% if activeTab == 'caseworking' %}
 
-        {# ── Compliance checking flow ────────────────── #}
+        {# ── Compliance checking ─────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            Compliance checking flow
+            [Heading]
           </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">Work through the compliance checks on a producer's submission, mark each one done, and track progress before accepting it. Companies House checks are verified automatically.</p>
+          <p class="govuk-body govuk-!-margin-bottom-4">[Description]</p>
 
-          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-            <li>
-              <a href="/v3/caseworking/compliance-checking?view=producer" class="govuk-link">Producer record</a><br>
-              <span class="govuk-body-s">Open a direct registrant's record and start compliance checks on their registration or packaging data</span>
-            </li>
-            <li>
-              <a href="/v3/caseworking/compliance-checking?view=team-lead" class="govuk-link">Team lead overview</a><br>
-              <span class="govuk-body-s">See progress and a RAG status across cases</span>
-            </li>
-          </ul>
-        </div>
+          {% set checkingChecklistPanelHtml %}
+            <p class="govuk-body-s govuk-!-margin-bottom-2">Work through the compliance checks on a producer's submission, mark each one done, and track progress before accepting it. Companies House checks are verified automatically.</p>
+            <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+              <li>
+                <a href="/v3/caseworking/compliance-checking?view=producer" class="govuk-link">Producer record</a><br>
+                <span class="govuk-body-s">Open a direct registrant's record and start compliance checks on their registration or packaging data</span>
+              </li>
+              <li>
+                <a href="/v3/caseworking/compliance-checking?view=team-lead" class="govuk-link">Team lead overview</a><br>
+                <span class="govuk-body-s">See progress and a RAG status across cases</span>
+              </li>
+            </ul>
+          {% endset %}
 
-        {# ── Compare data across reporting periods ───── #}
-        <div class="index__card--milestone govuk-!-margin-top-4">
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            Compare data across reporting periods
-          </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">Compare a producer's submission against previous periods. The system finds what has changed and flags anything that needs attention. Two ways in:</p>
+          {% set checkingComparePanelHtml %}
+            <p class="govuk-body-s govuk-!-margin-bottom-2">Compare a producer's submission against previous periods. The system finds what has changed and flags anything that needs attention. Two ways in:</p>
+            <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+              <li>
+                <a href="/v3/caseworking/data-comparison" class="govuk-link">From the regulator index</a><br>
+                <span class="govuk-body-s">Open the regulator index and choose Compare historical data</span>
+              </li>
+              <li>
+                <a href="/v3/caseworking/org-single-view?orgId=123456&section=overview" class="govuk-link">From the producer view</a><br>
+                <span class="govuk-body-s">Comapre data directly in the producer view</span>
+              </li>
+              <li>
+                <a href="/v3/caseworking/manage-packaging-data/allocation/caseworker/submissions" class="govuk-link">From a packaging submission</a><br>
+                <span class="govuk-body-s">Compare a packaging submission from the caseworker queue</span>
+              </li>
+              <li>
+                <a href="/v3/caseworking/manage-registration/allocation/caseworker/registrations" class="govuk-link">From a registration submission</a><br>
+                <span class="govuk-body-s">Compare a registration from the caseworker queue</span>
+              </li>
+            </ul>
+          {% endset %}
 
-          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-            <li>
-              <a href="/v3/caseworking/data-comparison" class="govuk-link">From the regulator index</a><br>
-              <span class="govuk-body-s">Open the regulator index and choose Compare historical data</span>
-            </li>
+          {% set checkingProducerViewPanelHtml %}
+            <p class="govuk-body-s govuk-!-margin-bottom-2">Aggregate all data available about a produver in one place.</p>
+            <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+              <li>
+                <a href="/v3/caseworking/org-single-view?orgId=123456" class="govuk-link">Version 1</a><br>
+                <span class="govuk-body-s">Exploration based on current data and ways of working</span>
+              </li>
+              <li>
+                <a href="/v3/caseworking/org-single-view-poc" class="govuk-link">Version 2</a><br>
+                <span class="govuk-body-s">Exploring how we can improve the experience with new processes and data</span>
+              </li>
+            </ul>
+          {% endset %}
 
-            <li>
-              <a href="/v3/caseworking/org-single-view?orgId=123456&section=overview" class="govuk-link">From the producer view</a><br>
-              <span class="govuk-body-s">Comapre data directly in the producer view</span>
-            </li>
-
-            <li>
-              <a href="/v3/caseworking/manage-packaging-data/allocation/caseworker/submissions" class="govuk-link">From a packaging submission</a><br>
-              <span class="govuk-body-s">Compare a packaging submission from the caseworker queue</span>
-            </li>
-            <li>
-              <a href="/v3/caseworking/manage-registration/allocation/caseworker/registrations" class="govuk-link">From a registration submission</a><br>
-              <span class="govuk-body-s">Compare a registration from the caseworker queue</span>
-            </li>
-          </ul>
+          {{ govukTabs({
+            classes: "govuk-!-margin-bottom-2 index__allocation-tabs",
+            items: [
+              {
+                label: "Compliance checklist",
+                id: "checking-compliance-checklist",
+                panel: { html: checkingChecklistPanelHtml }
+              },
+              {
+                label: "Compare data across reporting periods",
+                id: "checking-compare-data",
+                panel: { html: checkingComparePanelHtml }
+              },
+              {
+                label: "Producer view",
+                id: "checking-producer-view",
+                panel: { html: checkingProducerViewPanelHtml }
+              }
+            ]
+          }) }}
         </div>
 
         {# ── Casework ────────────────────────────────── #}
@@ -378,25 +409,6 @@
             </li>
             <li>
               <a href="/v3/caseworking/casework?view=caseworker" class="govuk-link">Caseworker</a>
-            </li>
-          </ul>
-        </div>
-
-        {# ── Producer view ───────────────────────────── #}
-        <div class="index__card--milestone govuk-!-margin-top-4">
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            Producer view
-          </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">Aggregate all data available about a produver in one place.</p>
-
-          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-            <li>
-              <a href="/v3/caseworking/org-single-view?orgId=123456" class="govuk-link">Version 1</a><br>
-              <span class="govuk-body-s">Exploration based on current data and ways of working</span>
-            </li>
-            <li>
-              <a href="/v3/caseworking/org-single-view-poc" class="govuk-link">Version 2</a><br>
-              <span class="govuk-body-s">Exploring how we can improve the experience with new processes and data</span>
             </li>
           </ul>
         </div>
