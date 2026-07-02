@@ -18,6 +18,8 @@
 //   (no params)                -> team-lead overview
 //   ?type=registration|packaging               -> submission checklist
 //   ?type=...&check=<id>                        -> single check detail
+//   ?view=producer&section=...                  -> producer record
+//   ?view=data&dataset=<id>                      -> in-system file viewer (data.dataViewers)
 // ============================================
 
 const path = require('path');
@@ -316,7 +318,22 @@ function registerComplianceCheckingRoutes (router) {
       });
     }
 
-    // 3. Producer view — the org single view, copied into this folder, as the entry
+    // 3. Data viewer — a registration supporting file, or a historical packaging
+    //    submission, shown in-system instead of via CSV download.
+    if (req.query.view === 'data') {
+      var viewer = (data.dataViewers || {})[req.query.dataset];
+      if (!viewer) { return res.redirect(base + '?view=producer&section=overview'); }
+      return res.render(version + '/' + VIEW, {
+        version: version,
+        base: base,
+        mode: 'data',
+        org: data.org,
+        viewer: viewer,
+        backHref: base + '?view=producer&section=' + (viewer.backSection || 'overview')
+      });
+    }
+
+    // 4. Producer view — the org single view, copied into this folder, as the entry
     //    point into the checks. Full section set so it looks like the real producer page.
     if (req.query.view === 'producer') {
       var allowed = ['overview', 'coc', 'packaging', 'registrations', 'people'];
@@ -347,7 +364,7 @@ function registerComplianceCheckingRoutes (router) {
       });
     }
 
-    // 4. Team-lead overview (default landing)
+    // 5. Team-lead overview (default landing)
     var cases = (data.submissions || []).map(function (s) {
       return summariseCase(s, doneMap, data.demoDate);
     });

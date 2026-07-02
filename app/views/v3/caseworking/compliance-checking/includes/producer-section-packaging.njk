@@ -29,7 +29,10 @@
                   {
             key: { text: "Packaging data" },
             value: { text: currentPackaging.packagingDataFile },
-            actions: { items: [ { href: "#", text: "Download", visuallyHiddenText: "packaging data file" } ] }
+            actions: { items: [
+              { href: "#", text: "Download", visuallyHiddenText: "packaging data file" },
+              { href: base ~ "?type=" ~ subType ~ "#submitted-packaging-data", text: "View data", visuallyHiddenText: "packaging data file in the system" }
+            ] }
           },
                   {
           key: { text: "Compliance checks" },

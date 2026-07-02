@@ -1,11 +1,12 @@
 {#
   Compliance checking flow — proof of concept
   ===========================================
-  One template, modes driven by the route (mode = team-lead | producer | submission | check):
+  One template, modes driven by the route (mode = team-lead | producer | submission | check | data):
     - team-lead   : overview of cases with progress + RAG
     - producer    : the producer record (full org single view), entry point to the checks
     - submission  : the grouped, tiered checklist for one submission
     - check       : a single check's guidance + Companies House verification + mark-as-done
+    - data        : an in-system viewer for a registration file or historical packaging submission
 
   This template overrides `block main` so the POC can:
     - drop the prototype phase banner (it gets in the way of the demo), and
@@ -16,7 +17,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  {% if mode == 'check' %}{{ check.title }}{% elif mode == 'submission' %}{{ submission.typeLabel }}{% elif mode == 'producer' %}{{ org.orgName }}{% else %}Compliance checking{% endif %} – pEPR: Regulators' Service – GOV.UK
+  {% if mode == 'check' %}{{ check.title }}{% elif mode == 'submission' %}{{ submission.typeLabel }}{% elif mode == 'producer' %}{{ org.orgName }}{% elif mode == 'data' %}{{ viewer.heading }}{% else %}Compliance checking{% endif %} – pEPR: Regulators' Service – GOV.UK
 {% endblock %}
 
 {# Defra internal-service branding from the internal-defra design system. Overrides
@@ -62,6 +63,8 @@
     <div class="govuk-width-container">
       {% if mode == 'check' %}
         {{ govukBackLink({ text: "Back to checklist", href: base ~ "?type=" ~ submission.type }) }}
+      {% elif mode == 'data' %}
+        {{ govukBackLink({ text: "Back", href: backHref }) }}
       {% else %}
         {{ govukBackLink({ text: "Back to caseworking", href: "/?tab=caseworking" }) }}
       {% endif %}
@@ -75,6 +78,8 @@
           {% include version ~ "/caseworking/compliance-checking/includes/team-lead.njk" %}
         {% elif mode == 'check' %}
           {% include version ~ "/caseworking/compliance-checking/includes/check-detail.njk" %}
+        {% elif mode == 'data' %}
+          {% include version ~ "/caseworking/compliance-checking/includes/data-viewer.njk" %}
         {% endif %}
       </main>
     </div>

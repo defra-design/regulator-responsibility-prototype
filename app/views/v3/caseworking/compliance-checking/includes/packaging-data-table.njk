@@ -1,17 +1,23 @@
 {#
-  In-system packaging data viewer. Renders submission.packagingData (row-level
-  material/tonnage/RAM data) as a plain GOV.UK table, so a caseworker can check
-  it against the checklist below without downloading the CSV. Flag tags reuse
-  the red/amber convention from data-comparison/includes/diff-table.njk.
-  rows = submission.packagingData
+  In-system packaging data viewer. Renders a row-level material/tonnage/RAM
+  table so a caseworker can check it without downloading the CSV. Flag tags
+  reuse the red/amber convention from data-comparison/includes/diff-table.njk.
+  Reused both inline (in submission-checklist.njk, for the current submission)
+  and standalone (via data-viewer.njk, for historical periods).
+  rows = the packaging data rows. heading = section heading (pass false to
+  suppress, e.g. when the caller already renders its own page heading).
+  periodLabel = the reporting period shown in the row-count hint.
 #}
 
-<h3 class="govuk-heading-m govuk-!-margin-top-8">Submitted packaging data</h3>
-<p class="govuk-hint">{{ rows.length }} rows &middot; {{ submission.period }}</p>
+{# heading is explicitly false (not just unset) when the caller already renders its own page-level h1 — see data-viewer.njk. #}
+{% if heading != false %}
+<h3 class="govuk-heading-m govuk-!-margin-top-8" id="submitted-packaging-data">{{ heading or "Submitted packaging data" }}</h3>
+{% endif %}
+<p class="govuk-hint">{{ rows.length }} rows{% if periodLabel %} &middot; {{ periodLabel }}{% endif %}</p>
 
 <div class="v3-compact-table">
   <table class="govuk-table">
-    <caption class="govuk-table__caption govuk-visually-hidden">Packaging data submitted for {{ submission.period }}</caption>
+    <caption class="govuk-table__caption govuk-visually-hidden">Packaging data{% if periodLabel %} submitted for {{ periodLabel }}{% endif %}</caption>
     <thead class="govuk-table__head">
       <tr class="govuk-table__row">
         <th scope="col" class="govuk-table__header">Material</th>

@@ -48,8 +48,10 @@
       "email": "m.rab@premier-packaging.co.uk",
       "declaredBy": "Mohammed Yusuf Rab",
       "files": [
-        { "label": "Registration details", "filename": "RegistrationDetails_552103_2026.csv" },
-        { "label": "Brand owner data", "filename": "BrandOwner_552103_2026.csv" }
+        { "label": "Registration details", "filename": "RegistrationDetails_552103_2026.csv", "dataset": "org-details" },
+        { "label": "Brand owner data", "filename": "BrandOwner_552103_2026.csv", "dataset": "brand-details" },
+        { "label": "Partnership data", "filename": "Partnership_552103_2026.csv", "dataset": "partner-details" },
+        { "label": "H1 packaging data (Jan to June 2025)", "filename": "PackagingData_552103_january--june-2025.csv", "dataset": "packaging-h1" }
       ],
       "registrationFees": {
         "applicationFee": { "description": "Direct producer registration", "total": 2842, "formattedTotal": "2,842.00" },
@@ -84,6 +86,86 @@
       { "type": "registration", "typeLabel": "Registration", "refNumber": "R26EP5521030001", "date": "1 October 2025", "submittedBy": "Mohammed Yusuf Rab", "status": "Pending" },
       { "type": "packaging", "typeLabel": "Packaging data", "refNumber": "P25EP5521030002", "date": "1 April 2026", "submittedBy": "Mohammed Yusuf Rab", "status": "Pending" }
     ]
+  },
+
+  "dataViewers": {
+    "_note": "In-system viewers for the registration supporting files (linked from currentRegistration.files via 'dataset') and the H1 packaging history, reached via ?view=data&dataset=<id>. Values reuse the 'declared' figures already used in the registration checklist (reg-04 turnover, reg-05 tonnage, reg-15 SIC code, reg-23 functions) and the persons already listed for this org, so nothing here contradicts the checklist or the producer record.",
+    "org-details": {
+      "kind": "record",
+      "heading": "Organisation details",
+      "filename": "RegistrationDetails_552103_2026.csv",
+      "backSection": "registrations",
+      "rows": [
+        { "label": "Organisation ID", "value": "552103" },
+        { "label": "Organisation name", "value": "Premier Packaging Manufacturers Ltd" },
+        { "label": "Organisation type", "value": "Limited company (Ltd)" },
+        { "label": "Organisation sub type", "value": "Not applicable — single registration, not a group" },
+        { "label": "Companies House number", "value": "13112463" },
+        { "label": "SIC code", "value": "22220 (Manufacture of plastic packing goods)" },
+        { "label": "Turnover", "value": "£4,250,000.00" },
+        { "label": "Total packaging tonnage", "value": "320.00 tonnes" },
+        { "label": "Declared functions", "value": "Brand owner, Packer/filler, Importer" },
+        { "label": "Registered address", "value": "Unit 5, Riverside Industrial Park, Dagenham, RM9 6XX" },
+        { "label": "Audit address", "value": "Unit 5, Riverside Industrial Park, Dagenham, RM9 6XX" },
+        { "label": "Service of notice address", "value": "Not provided — same as registered office" },
+        { "label": "Home nation", "value": "England" }
+      ]
+    },
+    "brand-details": {
+      "kind": "table",
+      "heading": "Brand details",
+      "filename": "BrandOwner_552103_2026.csv",
+      "backSection": "registrations",
+      "columns": [
+        { "key": "brandName", "label": "Brand name" },
+        { "key": "productCategory", "label": "Product category" },
+        { "key": "material", "label": "Main packaging material" },
+        { "key": "role", "label": "Packaging role" }
+      ],
+      "rows": [
+        { "brandName": "EcoWrap", "productCategory": "Food packaging film", "material": "Plastic", "role": "Primary" },
+        { "brandName": "FreshSeal", "productCategory": "Ready meal trays", "material": "Plastic", "role": "Primary" },
+        { "brandName": "GreenBox", "productCategory": "Retail secondary packaging", "material": "Paper or board", "role": "Secondary" },
+        { "brandName": "PurePour", "productCategory": "Drinks bottles", "material": "Glass", "role": "Primary" },
+        { "brandName": "SnapCan", "productCategory": "Beverage cans", "material": "Aluminium", "role": "Primary" }
+      ]
+    },
+    "partner-details": {
+      "kind": "table",
+      "heading": "Partner details",
+      "filename": "Partnership_552103_2026.csv",
+      "backSection": "registrations",
+      "columns": [
+        { "key": "partnerName", "label": "Partner name" },
+        { "key": "role", "label": "Role" },
+        { "key": "share", "label": "Ownership share" },
+        { "key": "address", "label": "Address" }
+      ],
+      "rows": [
+        { "partnerName": "Mohammed Yusuf Rab", "role": "Managing partner", "share": "60%", "address": "Unit 5, Riverside Industrial Park, Dagenham, RM9 6XX" },
+        { "partnerName": "Aisha Begum Rab", "role": "Partner", "share": "25%", "address": "Unit 5, Riverside Industrial Park, Dagenham, RM9 6XX" },
+        { "partnerName": "Imran Hussain", "role": "Partner", "share": "15%", "address": "12 Elm Grove, Romford, RM3 8QF" }
+      ]
+    },
+    "packaging-h1": {
+      "kind": "packaging",
+      "heading": "H1 packaging data",
+      "periodLabel": "January to June 2025 (H1)",
+      "filename": "PackagingData_552103_january--june-2025.csv",
+      "backSection": "registrations",
+      "rows": [
+        { "material": "Plastic", "packagingType": "Household", "packagingClass": "Primary", "activity": "Brand owner", "weightTonnes": "128.90", "units": null, "ramRating": "Green", "flag": null },
+        { "material": "Plastic", "packagingType": "Household", "packagingClass": "Secondary", "activity": "Brand owner", "weightTonnes": "24.10", "units": null, "ramRating": "Green", "flag": null },
+        { "material": "Plastic", "packagingType": "Non-household", "packagingClass": "Primary", "activity": "Packer/filler", "weightTonnes": "47.50", "units": null, "ramRating": null, "flag": null },
+        { "material": "Paper or board", "packagingType": "Household", "packagingClass": "Primary", "activity": "Brand owner", "weightTonnes": "61.40", "units": null, "ramRating": "Green", "flag": null },
+        { "material": "Glass", "packagingType": "Household", "packagingClass": "Primary", "activity": "Brand owner", "weightTonnes": "35.20", "units": 84600, "ramRating": "Green", "flag": null },
+        { "material": "Aluminium", "packagingType": "Household", "packagingClass": "Primary", "activity": "Brand owner", "weightTonnes": "2.80", "units": 156000, "ramRating": "Green", "flag": null },
+        { "material": "Steel", "packagingType": "Household", "packagingClass": "Primary", "activity": "Brand owner", "weightTonnes": "4.90", "units": null, "ramRating": "Green", "flag": null },
+        { "material": "Paper or board", "packagingType": "Household", "packagingClass": "Tertiary", "activity": "Distributor", "weightTonnes": "10.60", "units": null, "ramRating": "Green", "flag": null },
+        { "material": "Glass", "packagingType": "Non-household", "packagingClass": "Primary", "activity": "Packer/filler", "weightTonnes": "3.90", "units": null, "ramRating": null, "flag": null },
+        { "material": "Aluminium", "packagingType": "Household", "packagingClass": "Secondary", "activity": "Brand owner", "weightTonnes": "2.10", "units": null, "ramRating": "Green", "flag": null }
+      ]
+    }
   },
 
   "submissions": [

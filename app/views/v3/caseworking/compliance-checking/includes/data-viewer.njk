@@ -1,0 +1,59 @@
+{#
+  Generic in-system file viewer — shows a registration supporting file (or a
+  historical packaging submission) as data instead of a CSV download.
+  viewer = { kind: "record"|"table"|"packaging", heading, filename, periodLabel?,
+             rows, columns? } — looked up from data.dataViewers by dataset id.
+  kind "record": one row of label/value pairs (a govukSummaryList).
+  kind "table": flat rows against viewer.columns (a plain govukTable).
+  kind "packaging": reuses packaging-data-table.njk (material/tonnage/RAM rows).
+#}
+
+<span class="govuk-caption-l">{{ org.orgName }}</span>
+
+{% if viewer.kind == "packaging" %}
+
+  <h1 class="govuk-heading-l govuk-!-margin-bottom-2">{{ viewer.heading }}</h1>
+  <p class="govuk-hint">{{ viewer.filename }}</p>
+  {% set heading = false %}
+  {% set periodLabel = viewer.periodLabel %}
+  {% set rows = viewer.rows %}
+  {% include version ~ "/caseworking/compliance-checking/includes/packaging-data-table.njk" %}
+
+{% else %}
+
+  <h1 class="govuk-heading-l govuk-!-margin-bottom-2">{{ viewer.heading }}</h1>
+  <p class="govuk-hint govuk-!-margin-bottom-6">{{ viewer.filename }}</p>
+
+  {% if viewer.kind == "record" %}
+
+    {% set summaryRows = [] %}
+    {% for r in viewer.rows %}
+      {% set summaryRows = (summaryRows.push({ key: { text: r.label }, value: { text: r.value } }), summaryRows) %}
+    {% endfor %}
+    {{ govukSummaryList({ rows: summaryRows }) }}
+
+  {% elif viewer.kind == "table" %}
+
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">{{ viewer.heading }}</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          {% for col in viewer.columns %}
+            <th scope="col" class="govuk-table__header{{ ' govuk-table__header--numeric' if col.numeric else '' }}">{{ col.label }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for row in viewer.rows %}
+          <tr class="govuk-table__row">
+            {% for col in viewer.columns %}
+              <td class="govuk-table__cell{{ ' govuk-table__cell--numeric' if col.numeric else '' }}">{{ row[col.key] }}</td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  {% endif %}
+
+{% endif %}

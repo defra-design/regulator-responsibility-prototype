@@ -30,6 +30,7 @@
 
     {% if submission.type == "packaging" and submission.packagingData %}
       {% set rows = submission.packagingData %}
+      {% set periodLabel = submission.period %}
       {% include version ~ "/caseworking/compliance-checking/includes/packaging-data-table.njk" %}
     {% endif %}
 
