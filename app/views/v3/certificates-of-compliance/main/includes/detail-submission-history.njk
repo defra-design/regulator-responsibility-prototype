@@ -16,7 +16,7 @@
       { text: dateText },
       { html: actionTagHtml },
       { text: entry.by },
-      { text: entry.reason or "Not applicable" }
+      { html: entry.reason or '<span class="app-empty-state">Not applicable</span>' }
     ]), historyRows) %}
   {% endfor %}
 
@@ -31,5 +31,5 @@
   }) }}
 
 {% else %}
-  <p class="govuk-body">No data</p>
+  <p class="govuk-body app-empty-state">No data</p>
 {% endif %}
