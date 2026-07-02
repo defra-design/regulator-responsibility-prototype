@@ -28,6 +28,36 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
+      {# One-time success banners after accept / cancel #}
+      {% if acceptSuccess %}
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+            {% set acceptBannerHtml %}
+              <p class="govuk-body govuk-!-margin-bottom-0">{{ docType }} has been accepted.</p>
+            {% endset %}
+            {{ govukNotificationBanner({
+              html: acceptBannerHtml,
+              titleText: docType + " accepted",
+              titleHeadingLevel: 3,
+              type: "success"
+            }) }}
+          </div>
+        </div>
+      {% elif cancelSuccess %}
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+            {% set cancelBannerHtml %}
+              <p class="govuk-body">{{ docType }} has been cancelled and an email sent to the {{ producerType }}.</p>
+            {% endset %}
+            {{ govukNotificationBanner({
+              html: cancelBannerHtml,
+              titleText: docType + " cancelled",
+              classes: "v3-notification-banner--grey"
+            }) }}
+          </div>
+        </div>
+      {% endif %}
+
       {# Page heading with caption #}
       <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ cert.complianceYear }} {{ docTypeLower }} of compliance</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
@@ -188,9 +218,11 @@
       {# Activity — system events + case notes (allocation extra) #}
       {% include "v3/certificates-of-compliance/allocation/includes/activity.njk" %}
 
-      {# Action buttons (Accept / Cancel) — mirrors main #}
+      {# Action buttons (Accept / Cancel) — allocation flow.
+         journeyBase is set above; routes through the admin-user allocation
+         accept/cancel journey so the user stays within /allocation/. #}
       <hr class="govuk-section-break govuk-section-break--l">
-      {% include version + "/certificates-of-compliance/main/includes/detail-action-buttons.njk" %}
+      {% include "v3/certificates-of-compliance/allocation/includes/detail-action-buttons.njk" %}
 
     </div>
   </div>

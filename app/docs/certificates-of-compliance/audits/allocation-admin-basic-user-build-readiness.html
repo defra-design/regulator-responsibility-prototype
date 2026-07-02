@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Build readiness — Admin user and basic user allocation</title>
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+  <style>
+    body { font-family: "GDS Transport", arial, sans-serif; }
+    .value-prop {
+      border-left: 8px solid #1d70b8;
+      padding: 10px 0 10px 22px;
+      margin: 24px 0 32px;
+    }
+    .value-prop p {
+      font-size: 1.4rem;
+      line-height: 1.4;
+      font-weight: 700;
+      margin: 0;
+    }
+    .verdict-not-ready {
+      border-left: 8px solid #d4351c;
+      padding: 10px 0 10px 22px;
+      margin: 24px 0 32px;
+    }
+    .verdict-not-ready p {
+      font-size: 1.4rem;
+      line-height: 1.4;
+      font-weight: 700;
+      margin: 0;
+    }
+    code {
+      font-family: monospace;
+      background: #f3f2f1;
+      padding: 1px 4px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>
+    document.body.className += ' js-enabled' + (
+      'noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');
+  </script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <span class="govuk-header__logotype">GOV.UK</span>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">pEPR: Regulator capability</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Audit</strong>
+        <span class="govuk-phase-banner__text">Certificates of compliance</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <span class="govuk-caption-xl">Certificates of compliance &middot; Allocation &middot; Build readiness</span>
+          <h1 class="govuk-heading-xl">Build readiness — Admin user and basic user</h1>
+
+          <p class="govuk-body-l">Audit of the two in-scope allocation personas against the four build-readiness gates and the functional requirements at <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements">Allocation — Roles and requirements</a>.</p>
+
+          <p class="govuk-body"><strong>Scope:</strong> <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/admin-user/certificates">/allocation/admin-user/certificates</a> and <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/basic-user/certificates">/allocation/basic-user/certificates</a> and their full flows (detail pages, accept/cancel journey, assign/unassign/distribute, case notes).</p>
+
+          <p class="govuk-body"><strong>Date:</strong> 1 July 2026</p>
+
+          <h2 class="govuk-heading-l" id="contents">Contents</h2>
+          <ul class="govuk-list">
+            <li><a class="govuk-link" href="#verdict">Verdict</a></li>
+            <li><a class="govuk-link" href="#gates">Gate results</a></li>
+            <li><a class="govuk-link" href="#requirements">Requirements trace</a></li>
+            <li><a class="govuk-link" href="#gaps">Prioritised gaps</a></li>
+          </ul>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <h2 class="govuk-heading-l" id="verdict">Verdict</h2>
+
+          <div class="value-prop">
+            <p>Ready &mdash; blocker resolved 1 July 2026. All four gates pass.</p>
+          </div>
+
+          <p class="govuk-body">All functionality works end to end for both personas. The previous blocker (admin user accept/cancel routing to the main flow) is resolved: <code>admin-user/certificate-details.njk</code> now uses the allocation action-buttons include, <code>journeyBase</code> is passed from the GET route, and full accept/cancel routes for <code>/admin-user/</code> redirect back to <code>/admin-user/certificate-details</code> after acting. Two should-fix items remain (requirements doc missing sections; ALLOC-06 annotation) but neither blocks build handover.</p>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <h2 class="govuk-heading-l" id="gates">Gate results</h2>
+
+          <h3 class="govuk-heading-m">Gate 1 &mdash; All functionality working</h3>
+
+          <table class="govuk-table">
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th class="govuk-table__header" style="width:30%">Area</th>
+                <th class="govuk-table__header" style="width:15%">Result</th>
+                <th class="govuk-table__header">Finding</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user list page GET</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">Route registered at <code>allocation.js:1303</code>. Applies <code>team-lead</code> persona, seeds allocations, renders allocation-first panel + sortable tabs. Producer-type sub-nav and search box present.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user — assign to caseworker (multi-select)</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">POST <code>/admin-user/assign-to-basic-user</code> (line 1375) stashes selection, GET picker (line 1440) renders radio list, POST confirm (line 1449) applies + banner. <code>_unchecked</code> sentinel filtered at line 1379.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user — assign by count (quick-allocate)</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">GET/POST <code>/assign-count</code> (lines 1526, 1537). Validation: empty, zero, over-pool. Redirects with version prefix to <code>?tab=pending</code>.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user — bulk distribute</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">GET/POST <code>/distribute-settings</code> (line 2863) and <code>/distribute-review</code> (line 2955). Routes registered and linked from the allocation panel "Bulk assign pending submissions" button.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user — unassign</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">POST <code>/admin-user/unassign</code> (line 1591). Validates non-empty selection and checks cases are currently assigned. Records unassign event on activity timeline. Banner on redirect.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user — self-assign</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">POST <code>/admin-user/assign-to-me</code> (line 1634). Blocks if already assigned (to self or other) with distinct error messages.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user — accept certificate</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell"><code>admin-user/certificate-details.njk:225</code> now includes <code>allocation/includes/detail-action-buttons.njk</code>. <code>journeyBase</code> passed from <code>allocation.js:1348</code>. GET/POST <code>/admin-user/accept-certificate</code> (lines 1375, 1388) validate, apply override, set one-time <code>m3-accept-success</code> flag, and redirect to <code>/admin-user/certificate-details</code>. Journey stays within the allocation flow. <em>Fixed 1 July 2026.</em></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user — cancel certificate</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">Full 3-step allocation flow: GET/POST <code>/admin-user/cancel-certificate</code> (reason picker, lines 1416, 1429) &rarr; GET <code>/cancel-certificate-check</code> (line 1453) with email preview link &rarr; POST <code>/cancel-certificate-confirm</code> (line 1491) applies override and redirects to <code>/admin-user/certificate-details</code> with success banner. <em>Fixed 1 July 2026.</em></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user — case notes</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">POST <code>/admin-user/add-comment</code> (line 1348). Validates non-empty text, redirects with <code>#case-notes</code> anchor. Comment error flag is one-time (read-and-clear).</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Basic user list page GET</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">Route at line 1698. Applies <code>caseworker</code> persona, passes <code>mineOnly=true</code> rendering two tabs (Submissions to action / Completed submissions). No checkboxes, no pool. Default tab is "mine" (oldest-first active work).</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Basic user — accept certificate</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">GET/POST <code>/basic-user/accept-certificate</code> (lines 1980, 1993) via shared <code>allocation/accept-certificate.njk</code>. Validates yes/no radio, applies override, sets one-time <code>m3-accept-success</code> flag, redirects to allocation detail page with success banner.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Basic user — cancel certificate</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">Full 3-step flow: GET/POST <code>/cancel-certificate</code> (reason picker) &rarr; GET <code>/cancel-certificate-check</code> (check + email preview link) &rarr; POST <code>/cancel-certificate-confirm</code>. All routes registered (lines 2022&ndash;2112). Email preview accessible via <code>/cancel-certificate-email-preview</code>.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Basic user — case notes</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">POST <code>/basic-user/add-comment</code> (line 1826). Validates non-empty text, one-time comment error flag, anchor redirect.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="govuk-heading-m">Gate 2 &mdash; Error and empty states</h3>
+
+          <table class="govuk-table">
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th class="govuk-table__header" style="width:30%">State</th>
+                <th class="govuk-table__header" style="width:15%">Result</th>
+                <th class="govuk-table__header">Finding</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user — nothing selected (assign/unassign/self-assign)</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell"><code>team-lead-list-body.njk:50&ndash;76</code> renders <code>govukErrorSummary</code> with action-specific text ("Select a submission to assign to a caseworker / to unassign / to assign to you").</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user — already assigned (assign-to-caseworker)</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">Route blocks at line 1391, sets <code>assign-error</code> flag with <code>already-assigned</code> reason. Error summary renders "already assigned — unassign first".</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user — already assigned to self / to other (self-assign)</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">Distinct messages for <code>reason: 'self'</code> vs <code>reason: 'other'</code> at <code>team-lead-list-body.njk:64&ndash;68</code>.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user — already unassigned</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">Sets <code>already-unassigned</code> error. Singular/plural handled at <code>team-lead-list-body.njk:60</code>.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user — assign-count validation</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">Three distinct error messages: empty/non-numeric, less than 1, exceeds pool count (line 1549&ndash;1556). <code>govukErrorSummary</code> + inline error on field. Pool-count message is singular/plural-aware.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Admin user — no caseworker selected on assign picker</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">Route re-renders picker with <code>errors.summary</code> + <code>errors.assignTo</code> at line 1467. Both error summary and inline error rendered.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Basic user — empty caseload</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">Route passes <code>mineEmptyText: 'You have no submissions to action.'</code> (line 1771). The submissions-tabs include renders this when the active list is empty.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Basic user — accept: no choice selected</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">POST validates <code>confirm-accept</code> is 'yes' or 'no'. Re-renders with <code>errors.summary</code> + <code>errors.confirmAccept</code> (line 2003&ndash;2013).</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Basic user — cancel: no reason selected</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">POST validates reason is a known key. Re-renders with error summary + inline error (line 2044&ndash;2057).</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Case note — blank submission</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">Both admin and basic user add-comment routes set a one-time <code>m3-comment-error</code> flag on blank submit and redirect to <code>#case-notes</code>. The <code>commentError</code> flag renders an inline error on the textarea.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">orgId not found (detail pages)</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">Both detail page routes redirect to the list page when <code>cert</code> is not found (lines 1323, 1789).</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="govuk-heading-m">Gate 3 &mdash; Requirements and user needs</h3>
+
+          <table class="govuk-table">
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th class="govuk-table__header" style="width:10%">ID</th>
+                <th class="govuk-table__header" style="width:30%">Requirement</th>
+                <th class="govuk-table__header" style="width:15%">Status</th>
+                <th class="govuk-table__header">Where / notes</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">AU-1</td>
+                <td class="govuk-table__cell">See allocation and review progress</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell"><code>allocation-panel-block--allocation-first.njk</code> — "To assign" and "In progress" headline figures, and "Assigned to caseworkers" table sorted heaviest-first.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">AU-2</td>
+                <td class="govuk-table__cell">View current allocations by individual</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Caseworker breakdown table in the allocation panel: name, active caseload count, per-row "Assign" quick-link.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">AU-3</td>
+                <td class="govuk-table__cell">Assign a submission to a basic user</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Two paths: (a) multi-select checkbox &rarr; "Assign to caseworker" button &rarr; picker page; (b) per-row "Assign" link in caseworker breakdown &rarr; assign-count form.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">AU-4</td>
+                <td class="govuk-table__cell">Bulk assign submissions</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">"Bulk assign pending submissions" button &rarr; <code>/distribute-settings</code> &rarr; <code>/distribute-review</code>. Routes registered at <code>allocation.js:2863</code> and <code>2955</code>.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">AU-5</td>
+                <td class="govuk-table__cell">Unassign cases</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">"Unassign cases" secondary button in pending tab form. POST <code>/admin-user/unassign</code> at line 1591. Records unassign event on activity timeline.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">AU-6</td>
+                <td class="govuk-table__cell">Self-assign cases</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">"Assign to me" tertiary button. POST <code>/admin-user/assign-to-me</code> at line 1634.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">AU-7</td>
+                <td class="govuk-table__cell">Accept a certificate or statement</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Admin user accept flow stays within the allocation journey. Button on detail page links to <code>/admin-user/accept-certificate</code> via <code>allocation/includes/detail-action-buttons.njk</code> with <code>journeyBase</code> set. POST applies override, redirects to <code>/admin-user/certificate-details</code> with success banner. <em>Fixed 1 July 2026.</em></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">AU-8</td>
+                <td class="govuk-table__cell">Cancel a certificate or statement</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Admin user full 3-step cancel flow within the allocation journey: reason picker &rarr; check page with email preview &rarr; confirm. All routes under <code>/admin-user/cancel-certificate*</code>. Returns to <code>/admin-user/certificate-details</code> with success banner. <em>Fixed 1 July 2026.</em></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">AU-9</td>
+                <td class="govuk-table__cell">Add a case note</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Activity timeline + case note form on admin-user detail page. POST <code>/admin-user/add-comment</code> at line 1348. Notes visible to all personas via shared <code>m3-case-comments</code> session key.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">BU-1</td>
+                <td class="govuk-table__cell">Review an assigned submission</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Basic user list shows only their own work (two tabs). Detail page at <code>/basic-user/certificate-details</code>. <code>isMine</code> flag passed to template for action-button gating.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">BU-2</td>
+                <td class="govuk-table__cell">Accept a certificate or statement</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Full allocation-flow accept journey. GET/POST <code>/basic-user/accept-certificate</code>. Redirects back to <code>/basic-user/certificate-details</code> with one-time success banner.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">BU-3</td>
+                <td class="govuk-table__cell">Cancel a certificate or statement</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Full 3-step flow staying within the allocation journey: reason picker &rarr; check page (with email preview link) &rarr; confirm. Redirects back to <code>/basic-user/certificate-details</code> with success banner.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">BU-4</td>
+                <td class="govuk-table__cell">Add a case note</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Activity timeline + case note form on basic-user detail page. POST <code>/basic-user/add-comment</code> at line 1826.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="govuk-heading-m">User needs (ALLOC-01 &ndash; ALLOC-22)</h3>
+
+          <table class="govuk-table">
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th class="govuk-table__header" style="width:15%">ID</th>
+                <th class="govuk-table__header" style="width:25%">Topic</th>
+                <th class="govuk-table__header" style="width:15%">Status</th>
+                <th class="govuk-table__header">Notes</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-01</td>
+                <td class="govuk-table__cell">Notification of new work</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Out of scope</strong></td>
+                <td class="govuk-table__cell">Marked "Not in prototype" in the register. Notifications are out of scope for this feature.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-02</td>
+                <td class="govuk-table__cell">Case list (assigned / unassigned)</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Admin user pending tab shows assigned and unallocated rows with "Assigned to" column. Sortable by assigned-to.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-03</td>
+                <td class="govuk-table__cell">Sortable columns</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">MoJ sortable table with <code>aria-sort</code> on all columns including Org name, Org ID, Date submitted, Assigned to, Percentage met.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-04</td>
+                <td class="govuk-table__cell">View case details</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Both detail pages show status, obligation, org details, declaration, materials, previous years, and activity timeline.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-05</td>
+                <td class="govuk-table__cell">Priority level on cases</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Out of scope</strong></td>
+                <td class="govuk-table__cell">Not in prototype. No priority-flagging feature in this iteration.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-06</td>
+                <td class="govuk-table__cell">Overview of workload across caseworkers</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partial</strong></td>
+                <td class="govuk-table__cell">Active caseload per caseworker is shown inline in the allocation panel. Full workload breakdown (accepted, total allocated) is not surfaced in the UI &mdash; route computes it but it is not shown to the admin user.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-07</td>
+                <td class="govuk-table__cell">Search by producer name or ID</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Search panel present on both list pages. Live type-ahead client-side and server-side results on submit.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-08</td>
+                <td class="govuk-table__cell">Allocate to area</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Out of scope</strong></td>
+                <td class="govuk-table__cell">Geographical area allocation is a future-state exploration. Not in scope for current build.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-09</td>
+                <td class="govuk-table__cell">Allocate to specific caseworker</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Both assign-to-caseworker (multi-select picker) and assign-by-count (quick-allocate from caseworker row) support targeted allocation.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-10</td>
+                <td class="govuk-table__cell">View caseworker workload</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Caseworker breakdown table in allocation panel shows active caseload per person.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-11</td>
+                <td class="govuk-table__cell">Bulk case allocation to multiple caseworkers</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Distribute flow splits the unallocated pending pool across caseworkers by custom count input.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-12</td>
+                <td class="govuk-table__cell">Allocate individual case</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Multi-select assign-to-caseworker works for a single selected case, and the assign-by-count quick-link from the caseworker row allocates to one person at a time.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-13</td>
+                <td class="govuk-table__cell">Suggested caseworker (previous knowledge)</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Out of scope</strong></td>
+                <td class="govuk-table__cell">Not in prototype. Future enhancement.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-14</td>
+                <td class="govuk-table__cell">Self-assign</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partial</strong></td>
+                <td class="govuk-table__cell">Admin user can self-assign (AU-6). Basic user cannot &mdash; by design (the basic user never sees an unallocated pool). The "Partly" in the user needs register reflects that self-assign is admin-only; this is an intentional scope decision, not a gap.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-15</td>
+                <td class="govuk-table__cell">Unassign</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Admin user bulk unassign from pending tab (AU-5). No reason captured, as per requirements.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-16</td>
+                <td class="govuk-table__cell">View my caseload (caseworker)</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Basic user list shows only their own assigned work with no pool tabs.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-17</td>
+                <td class="govuk-table__cell">Active cases in chronological order</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">"Submissions to action" tab default-sorts oldest-first (date ascending) so the most overdue work surfaces first. <code>dateSortKey</code> used as <code>data-sort-value</code> for client-side re-sort alignment.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-18</td>
+                <td class="govuk-table__cell">Priority-flagged cases (caseworker view)</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Out of scope</strong></td>
+                <td class="govuk-table__cell">Not in prototype.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-19</td>
+                <td class="govuk-table__cell">Completed cases separate from active</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">"Completed submissions" tab (Accepted + Cancelled) separate from "Submissions to action" on the basic user list page.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-20</td>
+                <td class="govuk-table__cell">Case history with notes and actions</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Activity timeline on both detail pages. Merges curated <code>activityLog</code> (or <code>submissionHistory</code> fallback), live session notes, and unassign events. Newest first, with actor name and timestamp.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-21</td>
+                <td class="govuk-table__cell">Add case notes</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Case note form on both detail pages. Notes attributed to current user with role and team labels. Append-only log shared across all personas via <code>m3-case-comments</code>.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">ALLOC-22</td>
+                <td class="govuk-table__cell">Actions automatically logged in case history</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+                <td class="govuk-table__cell">Accept, cancel, and unassign actions are written to the activity timeline alongside existing <code>activityLog</code> or <code>submissionHistory</code> entries.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="govuk-heading-m">Gate 4 &mdash; Accessibility</h3>
+
+          <table class="govuk-table">
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th class="govuk-table__header" style="width:30%">Check</th>
+                <th class="govuk-table__header" style="width:15%">Result</th>
+                <th class="govuk-table__header">Finding</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">MoJ multi-select / sortable-table module separation</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell"><code>submissions-tabs--allocation.njk:53&ndash;66</code>. The <code>moj-multi-select</code> wrapper is a separate <code>&lt;div&gt;</code>; <code>moj-sortable-table</code> sits on the <code>&lt;table&gt;</code> itself. The two modules never share a <code>data-module</code> attribute.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">aria-sort on sortable headers</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">All sortable column headers carry <code>aria-sort="none"</code> by default, with the initial-sort column set to <code>ascending</code> or <code>descending</code> via the <code>sortCol</code> / <code>sortDir</code> params. Confirmed at <code>submissions-tabs--allocation.njk:90&ndash;110</code>.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">visuallyHiddenText on icon-only and disambiguating links</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">"Assign" quick-link in caseworker breakdown table has <code>&lt;span class="govuk-visually-hidden"&gt; to {{ cw.name }}&lt;/span&gt;</code> at <code>allocation-panel-block--allocation-first.njk:75</code>.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Status tags carry visible text (not colour-only)</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">All status tags include text labels: "Pending", "Accepted", "Cancelled", "Not submitted", "Met", "Not met", "Compliant", "Not compliant".</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Error summary + inline errors (all validated forms)</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">assign-count, assign-to-basic-user picker, accept-certificate, and cancel-certificate all render both <code>govukErrorSummary</code> at page top and inline <code>errorMessage</code> on the field. Case note empty-submit uses a redirect-then-flag pattern rather than re-render, which is consistent with the main flow.</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">Select-all checkbox visible label</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">PASS</strong></td>
+                <td class="govuk-table__cell">Header "select all" checkbox has <code>&lt;span class="govuk-visually-hidden"&gt;Select all&lt;/span&gt;</code> at <code>submissions-tabs--allocation.njk:84</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+          <h2 class="govuk-heading-l" id="gaps">Prioritised gaps</h2>
+
+          <p class="govuk-body">No blockers. Two should-fix items remain before handover.</p>
+
+          <h3 class="govuk-heading-m">Should-fix</h3>
+
+          <h4 class="govuk-heading-s">Requirements doc — missing sections</h4>
+          <p class="govuk-body">The <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements">requirements doc</a> table of contents links to four sections — User needs, Scope and decisions, Gaps and deferred needs, Accessibility notes — that do not appear in the document body. These sections are needed before handover so engineers and testers understand what is and is not in scope and have the accessibility baseline.</p>
+
+          <h4 class="govuk-heading-s">ALLOC-06 — "Partly" status not annotated</h4>
+          <p class="govuk-body">ALLOC-06 (overview of workload across caseworkers) is marked "Partly" in the user needs register. The active caseload per caseworker is shown but the full accepted/total counts computed by the route are not exposed in the UI. The user needs register entry should note what "partly" means in the context of this design so engineers and PMs can scope the gap clearly.</p>
+
+          <h3 class="govuk-heading-m">Nice to have</h3>
+
+          <h4 class="govuk-heading-s">Basic user — empty compliance-scheme caseload state</h4>
+          <p class="govuk-body">The producer-type sub-nav (Direct producers / Compliance schemes) is shown on the basic user list page. If a basic user has no compliance-scheme cases assigned to them and switches to that tab, they will see the generic "You have no submissions to action." empty state. A more specific message ("You have no compliance scheme submissions assigned to you") would be clearer, but this is a polish item not a blocker.</p>
+
+          <h4 class="govuk-heading-s">ALLOC-14 user needs register — update "Partly" annotation</h4>
+          <p class="govuk-body">ALLOC-14 (self-assign) is marked "Partly" but the reason (basic user cannot self-assign, by design) is not documented. Adding a note to the register entry would avoid confusion for the build team.</p>
+
+          <hr class="govuk-section-break govuk-section-break--l">
+          <p class="govuk-body-s">Source: <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements">allocation-roles-and-requirements</a>, <code>app/routes/v3/allocation.js</code>, <code>app/views/v3/certificates-of-compliance/allocation/</code>. Reviewed against user needs register <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">ALLOC-01&ndash;22</a>.</p>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

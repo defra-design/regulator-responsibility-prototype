@@ -1326,11 +1326,18 @@ function registerM3AllocationRoutes (router) {
 
     var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
 
+    var acceptSuccess = req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] === orgId
+    var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS] === orgId
+    if (acceptSuccess) delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
+    if (cancelSuccess) delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
+
     res.render(version + '/certificates-of-compliance/allocation/admin-user/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
       isMonitoring: isMonitoring,
+      acceptSuccess: acceptSuccess,
+      cancelSuccess: cancelSuccess,
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
@@ -1338,6 +1345,7 @@ function registerM3AllocationRoutes (router) {
       commentError: takeCommentError(req),
       isTeamLead: true,
       addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/admin-user/add-comment',
+      journeyBase: '/' + version + '/certificates-of-compliance/allocation/admin-user',
       version: version
     })
   })
@@ -1356,6 +1364,140 @@ function registerM3AllocationRoutes (router) {
     }
     addCommentForUser(req, orgId, text, currentUser)
     res.redirect(detailsUrl + '#case-notes')
+  })
+
+  // ------------------------------------------
+  // ACCEPT / CANCEL JOURNEY (admin user)
+  // ------------------------------------------
+  // Mirrors the basic-user accept/cancel routes but stays under /admin-user/
+  // so navigation returns to the admin-user detail page after acting.
+
+  router.get('/certificates-of-compliance/allocation/admin-user/accept-certificate', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    var orgId = req.query.orgId
+    var cert = _findCertRaw(orgId)
+    if (!cert) return res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificates')
+    res.render(version + '/certificates-of-compliance/allocation/accept-certificate', {
+      cert: cert,
+      orgId: cert.orgId,
+      journeyBase: '/' + version + '/certificates-of-compliance/allocation/admin-user',
+      version: version
+    })
+  })
+
+  router.post('/certificates-of-compliance/allocation/admin-user/accept-certificate', function (req, res) {
+    var orgId = req.body.orgId
+    var cert = _findCertRaw(orgId)
+    if (!cert) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificates')
+    }
+    var choice = req.body['confirm-accept']
+    if (choice !== 'yes' && choice !== 'no') {
+      var errText = 'Select yes or no'
+      return res.render(version + '/certificates-of-compliance/allocation/accept-certificate', {
+        cert: cert,
+        orgId: cert.orgId,
+        journeyBase: '/' + version + '/certificates-of-compliance/allocation/admin-user',
+        version: version,
+        errors: {
+          summary: [{ text: errText, href: '#confirm-accept' }],
+          confirmAccept: { text: errText }
+        }
+      })
+    }
+    if (choice !== 'yes') {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificate-details?orgId=' + encodeURIComponent(orgId))
+    }
+    applyAcceptOverride(req, orgId)
+    req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificate-details?orgId=' + encodeURIComponent(orgId))
+  })
+
+  router.get('/certificates-of-compliance/allocation/admin-user/cancel-certificate', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    var orgId = req.query.orgId
+    var cert = _findCertRaw(orgId)
+    if (!cert) return res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificates')
+    res.render(version + '/certificates-of-compliance/allocation/cancel-certificate', {
+      cert: cert,
+      orgId: cert.orgId,
+      journeyBase: '/' + version + '/certificates-of-compliance/allocation/admin-user',
+      version: version
+    })
+  })
+
+  router.post('/certificates-of-compliance/allocation/admin-user/cancel-certificate', function (req, res) {
+    var orgId = req.body.orgId
+    var cert = _findCertRaw(orgId)
+    if (!cert) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificates')
+    }
+    var reason = req.body['cancel-reason']
+    var validReasons = Object.keys(CANCEL_REASON_TEMPLATES)
+    if (!reason || validReasons.indexOf(reason) === -1) {
+      return res.render(version + '/certificates-of-compliance/allocation/cancel-certificate', {
+        cert: cert,
+        orgId: cert.orgId,
+        journeyBase: '/' + version + '/certificates-of-compliance/allocation/admin-user',
+        version: version,
+        errors: {
+          summary: [{ text: 'Select why you are cancelling this certificate', href: '#cancel-reason' }],
+          cancelReason: { text: 'Select why you are cancelling this certificate' }
+        }
+      })
+    }
+    req.session.data[SESSION_KEYS.CANCEL_REASON] = reason
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/cancel-certificate-check?orgId=' + encodeURIComponent(orgId))
+  })
+
+  router.get('/certificates-of-compliance/allocation/admin-user/cancel-certificate-check', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    var orgId = req.query.orgId
+    var cert = _findCertRaw(orgId)
+    if (!cert) return res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificates')
+    var reasonKey = req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
+    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
+    res.render(version + '/certificates-of-compliance/allocation/cancel-certificate-check', {
+      cert: cert,
+      orgId: cert.orgId,
+      reasonKey: reasonKey,
+      reasonLabel: template.label,
+      reasonNote: fillReasonTokens(template.note, cert),
+      reasonNote2: fillReasonTokens(template.note2, cert),
+      journeyBase: '/' + version + '/certificates-of-compliance/allocation/admin-user',
+      version: version
+    })
+  })
+
+  router.get('/certificates-of-compliance/allocation/admin-user/cancel-certificate-email-preview', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    var orgId = req.query.orgId
+    var cert = _findCertRaw(orgId)
+    if (!cert) return res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificates')
+    var reasonKey = req.query.reason || req.session.data[SESSION_KEYS.CANCEL_REASON] || 'incorrect-signer'
+    var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
+    res.render(version + '/certificates-of-compliance/allocation/cancel-certificate-email-preview', {
+      cert: cert,
+      orgId: cert.orgId,
+      reasonKey: reasonKey,
+      reasonLabel: template.label,
+      reasonNote: fillReasonTokens(template.note, cert),
+      reasonNote2: fillReasonTokens(template.note2, cert),
+      journeyBase: '/' + version + '/certificates-of-compliance/allocation/admin-user',
+      version: version
+    })
+  })
+
+  router.post('/certificates-of-compliance/allocation/admin-user/cancel-certificate-confirm', function (req, res) {
+    var orgId = req.body.orgId
+    if (!_findCertRaw(orgId)) {
+      return res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificates')
+    }
+    var reasonKey = req.body['cancel-reason'] || req.session.data[SESSION_KEYS.CANCEL_REASON] || ''
+    applyCancelOverride(req, orgId, reasonKey)
+    delete req.session.data[SESSION_KEYS.CANCEL_REASON]
+    req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
+    res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificate-details?orgId=' + encodeURIComponent(orgId))
   })
 
   // ------------------------------------------
