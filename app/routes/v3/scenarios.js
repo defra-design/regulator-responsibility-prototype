@@ -15,7 +15,7 @@ const { scaffold, COC_ROOT, CASEWORKING_ROOT, CASEWORKING_FEATURES } = require('
 const SKIP_FEATURES = new Set(['exploration'])
 
 // Map a feature name to its on-disk view folder. The CASEWORKING_FEATURES
-// (dashboard, branding, historical-certificates) moved to v3/caseworking/ but
+// (dashboard, historical-certificates) moved to v3/caseworking/ but
 // keep their scenario docs + "About this scenario" interstitial.
 function featureViewPath (feature) {
   return CASEWORKING_FEATURES.has(feature)

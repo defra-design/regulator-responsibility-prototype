@@ -50,4 +50,4 @@ here affects the standard GDS-branded pages.
 
 ## Used by
 
-- `app/views/v3/caseworking/branding/regulator-index-defra.njk`
+- `app/views/v3/branding/regulator-index-defra.njk`

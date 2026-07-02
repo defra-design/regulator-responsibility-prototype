@@ -20,7 +20,7 @@ const CASEWORKING_ROOT = path.join(__dirname, '..', 'app', 'views', 'v3', 'casew
 // scenario system (moved out of certificates-of-compliance/). Only these
 // caseworking folders are scaffolded — the rest of caseworking/ never used
 // scenario docs.
-const CASEWORKING_FEATURES = new Set(['dashboard', 'branding', 'historical-certificates'])
+const CASEWORKING_FEATURES = new Set(['dashboard', 'historical-certificates'])
 
 // Folders under the CoC root we don't scaffold scenario docs for.
 const SKIP_FEATURES = new Set(['exploration'])

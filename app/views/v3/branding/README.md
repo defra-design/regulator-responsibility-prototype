@@ -18,8 +18,8 @@ direction can be explored and tested separately.
 
 ## Pages
 
-- `regulator-index-gds.njk` — served at `/v3/certificates-of-compliance/branding/regulator-index-gds`
-- `regulator-index-defra.njk` — served at `/v3/certificates-of-compliance/branding/regulator-index-defra`
+- `regulator-index-gds.njk` — served at `/v3/branding/regulator-index-gds`
+- `regulator-index-defra.njk` — served at `/v3/branding/regulator-index-defra`
 
 Both are linked from the "Branding and design system exploration" card on the home page.
 
