@@ -23,36 +23,36 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back to search",
-    href: "/" ~ version ~ "/caseworking/org-single-view/regulator-index--single-org"
+    href: "/" ~ version ~ "/caseworking/producer-view/version-1/regulator-index--single-org"
   }) }}
 {% endblock %}
 
 {% block content %}
 
-  {% include version ~ "/caseworking/org-single-view/includes/org-header.njk" %}
+  {% include version ~ "/caseworking/producer-view/version-1/includes/org-header.njk" %}
 
-  {% include version ~ "/caseworking/org-single-view/includes/sub-nav.njk" %}
+  {% include version ~ "/caseworking/producer-view/version-1/includes/sub-nav.njk" %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
       {% if activeSection == 'overview' %}
-        {% include version ~ "/caseworking/org-single-view/includes/section-overview.njk" %}
+        {% include version ~ "/caseworking/producer-view/version-1/includes/section-overview.njk" %}
 
       {% elif activeSection == 'coc' %}
-        {% include version ~ "/caseworking/org-single-view/includes/section-coc.njk" %}
+        {% include version ~ "/caseworking/producer-view/version-1/includes/section-coc.njk" %}
 
       {% elif activeSection == 'packaging' %}
-        {% include version ~ "/caseworking/org-single-view/includes/section-pom.njk" %}
+        {% include version ~ "/caseworking/producer-view/version-1/includes/section-pom.njk" %}
 
       {% elif activeSection == 'registrations' %}
-        {% include version ~ "/caseworking/org-single-view/includes/section-registrations.njk" %}
+        {% include version ~ "/caseworking/producer-view/version-1/includes/section-registrations.njk" %}
 
       {% elif activeSection == 'people' %}
-        {% include version ~ "/caseworking/org-single-view/includes/section-people.njk" %}
+        {% include version ~ "/caseworking/producer-view/version-1/includes/section-people.njk" %}
 
       {% else %}
-        {% include version ~ "/caseworking/org-single-view/includes/section-overview.njk" %}
+        {% include version ~ "/caseworking/producer-view/version-1/includes/section-overview.njk" %}
       {% endif %}
 
     </div>

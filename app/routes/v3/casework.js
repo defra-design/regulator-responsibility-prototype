@@ -211,7 +211,7 @@ function getDashboardData (req) {
         tag: c.signals[0] && c.signals[0].tag,
         severity: c.severity,
         assigneeName: assigneeNameFor(assignments, c.key),
-        openHref: '/' + version + '/caseworking/org-single-view-poc?org=' + c.orgId
+        openHref: '/' + version + '/caseworking/producer-view/version-2?org=' + c.orgId
       }
     })
 
@@ -289,7 +289,7 @@ function getCasesData (req) {
       severity: c.severity,
       flagged: c.flagged,
       assigneeName: assigneeNameFor(assignments, c.key),
-      openHref: '/' + version + '/caseworking/org-single-view-poc?org=' + c.orgId
+      openHref: '/' + version + '/caseworking/producer-view/version-2?org=' + c.orgId
     }
   })
 

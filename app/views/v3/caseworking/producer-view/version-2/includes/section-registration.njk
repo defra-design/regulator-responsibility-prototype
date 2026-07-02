@@ -9,9 +9,9 @@
 #}
 
 {% if regQuery %}
-  {% include version ~ "/caseworking/org-single-view-poc/includes/query-registration.njk" %}
+  {% include version ~ "/caseworking/producer-view/version-2/includes/query-registration.njk" %}
 {% elif regSubmission %}
-  {% include version ~ "/caseworking/org-single-view-poc/includes/registration-submission.njk" %}
+  {% include version ~ "/caseworking/producer-view/version-2/includes/registration-submission.njk" %}
 {% else %}
 
 <section class="cw-panel cw-panel--first">
@@ -94,7 +94,7 @@
 
 {{ govukDetails({ summaryText: "Compare registration fee", html: feeCompareHtml }) }}
 
-{% set pkgNote %}Packaging data is reviewed and compared in the <a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/caseworking/org-single-view-poc?section=packaging">Packaging data</a> tab.{% endset %}
+{% set pkgNote %}Packaging data is reviewed and compared in the <a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/caseworking/producer-view/version-2?section=packaging">Packaging data</a> tab.{% endset %}
 {{ govukInsetText({ html: pkgNote }) }}
 </section>
 

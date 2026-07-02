@@ -6,7 +6,7 @@
 #}
 
 {% if pkgReview %}
-  {% include version ~ "/caseworking/org-single-view-poc/includes/review-packaging.njk" %}
+  {% include version ~ "/caseworking/producer-view/version-2/includes/review-packaging.njk" %}
 {% else %}
 
 <h2 class="govuk-heading-m">Packaging data</h2>
@@ -24,7 +24,7 @@
 <h3 class="govuk-heading-s govuk-!-margin-bottom-1">Compare {{ compareMeta.currentYear }} with {{ compareMeta.previousYear }}</h3>
 <p class="govuk-hint govuk-!-margin-bottom-3">Anything that moves by more than 20% up or down is flagged.</p>
 
-{% include version ~ "/caseworking/org-single-view-poc/includes/packaging-compare-table.njk" %}
+{% include version ~ "/caseworking/producer-view/version-2/includes/packaging-compare-table.njk" %}
 
 <p class="govuk-body govuk-hint">A big drop can mean under-reporting; a big rise can mean a prior-year error or genuine growth. Either way it warrants a look.</p>
 
@@ -46,7 +46,7 @@
     {% if s.supersededBy %}<br><span class="govuk-hint govuk-!-font-size-16">Replaced by {{ s.supersededBy }}</span>{% endif %}
   {% endset %}
   {% set refHtml %}
-    <a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/caseworking/org-single-view-poc?section=packaging&review={{ s.ref }}">{{ s.ref }}</a>
+    <a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/caseworking/producer-view/version-2?section=packaging&review={{ s.ref }}">{{ s.ref }}</a>
   {% endset %}
   {% set historyRows = (historyRows.push([
     { text: s.period },

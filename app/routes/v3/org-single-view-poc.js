@@ -2,7 +2,7 @@
 // ORGANISATION SINGLE VIEW — PROOF OF CONCEPT
 // ============================================
 // Self-contained proof of concept for the redesigned organisation single view.
-// ISOLATED: own route, own views folder (views/v3/caseworking/org-single-view-poc/), and
+// ISOLATED: own route, own views folder (views/v3/caseworking/producer-view/version-2/), and
 // own mock data file (data/org-single-view-poc.json). It does NOT read or
 // modify any shared dataset or the existing org-single-view.
 //
@@ -11,7 +11,7 @@
 //             (static, information-only timeline).
 //   Level 2 — Process tabs: full history, year-on-year comparison, data flags.
 //
-// URL: /v3/caseworking/org-single-view-poc?section=overview|registration|packaging|approved-persons|certificate
+// URL: /v3/caseworking/producer-view/version-2?section=overview|registration|packaging|approved-persons|certificate
 // ============================================
 
 const path = require('path');
@@ -506,7 +506,7 @@ const REG_FILE_TYPES = [
 // Build the files-by-year matrix: a column per year (with overall status), a
 // row per file type. History is newest-first.
 function buildRegMatrix (history, version) {
-  const base = '/' + version + '/caseworking/org-single-view-poc';
+  const base = '/' + version + '/caseworking/producer-view/version-2';
   const years = history.map(function (h) {
     return {
       year: h.year,
@@ -786,9 +786,9 @@ function buildFileDetail (data, key, base) {
 }
 
 function registerOrgSingleViewPocRoutes (router) {
-  router.get('/caseworking/org-single-view-poc', function (req, res) {
+  router.get('/caseworking/producer-view/version-2', function (req, res) {
     const version = getVersion(req);
-    const base = '/' + version + '/caseworking/org-single-view-poc';
+    const base = '/' + version + '/caseworking/producer-view/version-2';
     const data = loadPoc();
     const section = SECTIONS.indexOf(req.query.section) !== -1 ? req.query.section : 'overview';
 
@@ -870,7 +870,7 @@ function registerOrgSingleViewPocRoutes (router) {
     const pkgPendingRec = data.packagingData.history.find(function (s) { return s.status.indexOf('awaiting review') !== -1; });
     const apChange = data.approvedPersons.pendingChange;
 
-    res.render(version + '/caseworking/org-single-view-poc/index', {
+    res.render(version + '/caseworking/producer-view/version-2/index', {
       version: version,
       activeSection: section,
       actionPlaceholder: actionPlaceholder,
@@ -913,9 +913,9 @@ function registerOrgSingleViewPocRoutes (router) {
   // appends a timeline event, sets a one-shot success banner and redirects
   // back to the page the decision was made on (PRG).
   // -------------------------------------------------------------------------
-  router.post('/caseworking/org-single-view-poc/registration-decision', function (req, res) {
+  router.post('/caseworking/producer-view/version-2/registration-decision', function (req, res) {
     const version = getVersion(req);
-    const base = '/' + version + '/caseworking/org-single-view-poc';
+    const base = '/' + version + '/caseworking/producer-view/version-2';
     const data = loadPoc();
     const year = req.body['registration-year'];
     const decision = req.body['registration-decision'];
@@ -948,9 +948,9 @@ function registerOrgSingleViewPocRoutes (router) {
     res.redirect(backTo);
   });
 
-  router.post('/caseworking/org-single-view-poc/packaging-decision', function (req, res) {
+  router.post('/caseworking/producer-view/version-2/packaging-decision', function (req, res) {
     const version = getVersion(req);
-    const base = '/' + version + '/caseworking/org-single-view-poc';
+    const base = '/' + version + '/caseworking/producer-view/version-2';
     const data = loadPoc();
     const ref = req.body['packaging-ref'];
     const decision = req.body['packaging-decision'];
@@ -996,9 +996,9 @@ function registerOrgSingleViewPocRoutes (router) {
     res.redirect(backTo);
   });
 
-  router.post('/caseworking/org-single-view-poc/ap-decision', function (req, res) {
+  router.post('/caseworking/producer-view/version-2/ap-decision', function (req, res) {
     const version = getVersion(req);
-    const base = '/' + version + '/caseworking/org-single-view-poc';
+    const base = '/' + version + '/caseworking/producer-view/version-2';
     const data = loadPoc();
     const id = req.body['ap-change-id'];
     const decision = req.body['ap-decision'];
@@ -1034,9 +1034,9 @@ function registerOrgSingleViewPocRoutes (router) {
 
   // Remove an approved or delegated person. The confirm page carries the
   // consequence warnings; this records the removal and returns to the tab.
-  router.post('/caseworking/org-single-view-poc/remove-person', function (req, res) {
+  router.post('/caseworking/producer-view/version-2/remove-person', function (req, res) {
     const version = getVersion(req);
-    const base = '/' + version + '/caseworking/org-single-view-poc';
+    const base = '/' + version + '/caseworking/producer-view/version-2';
     const data = loadPoc();
     const name = (req.body['remove-person-name'] || '').trim();
     const backTo = base + '?section=approved-persons';
@@ -1055,9 +1055,9 @@ function registerOrgSingleViewPocRoutes (router) {
 
   // Nominate step 1: capture who the new approved person is, then go to the
   // check-answers page. The draft lives in the session until confirmed.
-  router.post('/caseworking/org-single-view-poc/nominate-details', function (req, res) {
+  router.post('/caseworking/producer-view/version-2/nominate-details', function (req, res) {
     const version = getVersion(req);
-    const base = '/' + version + '/caseworking/org-single-view-poc';
+    const base = '/' + version + '/caseworking/producer-view/version-2';
     const data = loadPoc();
     const who = req.body['nominate-who'];
     const backTo = base + '?section=approved-persons&nominate=who';
@@ -1098,9 +1098,9 @@ function registerOrgSingleViewPocRoutes (router) {
 
   // Nominate step 2: confirm the draft. This creates the nominee as awaiting
   // verification, so it comes back through the existing verification review.
-  router.post('/caseworking/org-single-view-poc/nominate-confirm', function (req, res) {
+  router.post('/caseworking/producer-view/version-2/nominate-confirm', function (req, res) {
     const version = getVersion(req);
-    const base = '/' + version + '/caseworking/org-single-view-poc';
+    const base = '/' + version + '/caseworking/producer-view/version-2';
     const data = loadPoc();
     const draft = getDraft(req);
     if (!draft) return res.redirect(base + '?section=approved-persons&nominate=who');
@@ -1119,9 +1119,9 @@ function registerOrgSingleViewPocRoutes (router) {
 
   // Query a registration submission: record the question, notify by email
   // (prototype), and add it to the submission's comments and the timeline.
-  router.post('/caseworking/org-single-view-poc/registration-query', function (req, res) {
+  router.post('/caseworking/producer-view/version-2/registration-query', function (req, res) {
     const version = getVersion(req);
-    const base = '/' + version + '/caseworking/org-single-view-poc';
+    const base = '/' + version + '/caseworking/producer-view/version-2';
     const data = loadPoc();
     const year = req.body['registration-year'];
     const text = (req.body['registration-query'] || '').trim();
@@ -1147,9 +1147,9 @@ function registerOrgSingleViewPocRoutes (router) {
 
   // Notes: append-only, kept per context (a submission, a change, the PRN
   // monitor) so the next caseworker sees them where they apply.
-  router.post('/caseworking/org-single-view-poc/note', function (req, res) {
+  router.post('/caseworking/producer-view/version-2/note', function (req, res) {
     const version = getVersion(req);
-    const base = '/' + version + '/caseworking/org-single-view-poc';
+    const base = '/' + version + '/caseworking/producer-view/version-2';
     const data = loadPoc();
     const context = req.body['note-context'];
     const text = (req.body['note-text'] || '').trim();

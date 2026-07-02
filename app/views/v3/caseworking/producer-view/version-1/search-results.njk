@@ -11,7 +11,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" ~ version ~ "/caseworking/org-single-view/regulator-index--single-org"
+    href: "/" ~ version ~ "/caseworking/producer-view/version-1/regulator-index--single-org"
   }) }}
 {% endblock %}
 
@@ -33,7 +33,7 @@
         {% set resultRows = [] %}
         {% for org in results %}
           {% set nameHtml %}
-            <a href="/{{ version }}/caseworking/org-single-view?orgId={{ org.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ org.orgName }}</a>
+            <a href="/{{ version }}/caseworking/producer-view/version-1?orgId={{ org.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ org.orgName }}</a>
           {% endset %}
           {% set resultRows = (resultRows.push([
             { html: nameHtml },

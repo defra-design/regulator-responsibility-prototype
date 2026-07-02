@@ -3,7 +3,7 @@
   (?submission=YYYY). Summary cards for the submission and payment, the three
   files as a task list, comments, and — when pending — a decision panel.
 #}
-<a href="/{{ version }}/caseworking/org-single-view-poc?section=registration" class="govuk-back-link govuk-!-margin-top-2">Back to registration</a>
+<a href="/{{ version }}/caseworking/producer-view/version-2?section=registration" class="govuk-back-link govuk-!-margin-top-2">Back to registration</a>
 
 <section class="cw-panel cw-panel--first">
 
@@ -69,7 +69,7 @@
 {% set notesList = regSubmission.comments %}
 {% set notesContext = "reg-" + regSubmission.year %}
 {% set notesReturn = "?section=registration&submission=" + regSubmission.year %}
-{% include version ~ "/caseworking/org-single-view-poc/includes/case-notes.njk" %}
+{% include version ~ "/caseworking/producer-view/version-2/includes/case-notes.njk" %}
 
 {# ── Decision ────────────────────────────────────────────────────────── #}
 {% if regSubmission.isPending %}
@@ -87,7 +87,7 @@
     }) }}
   {% endset %}
 
-  <form method="post" action="/{{ version }}/caseworking/org-single-view-poc/registration-decision" novalidate>
+  <form method="post" action="/{{ version }}/caseworking/producer-view/version-2/registration-decision" novalidate>
     <input type="hidden" name="registration-year" value="{{ regSubmission.year }}">
     {{ govukRadios({
       name: "registration-decision",

@@ -77,7 +77,7 @@
 {% set activityRows = [] %}
 {% for item in activity %}
   {% set refHtml %}
-    {% if item.section %}<a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/caseworking/org-single-view-poc?section={{ item.section }}">{{ item.linkText or 'View' }}</a>{% endif %}
+    {% if item.section %}<a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/caseworking/producer-view/version-2?section={{ item.section }}">{{ item.linkText or 'View' }}</a>{% endif %}
   {% endset %}
   {% set activityRows = (activityRows.push([
     { text: item.date },

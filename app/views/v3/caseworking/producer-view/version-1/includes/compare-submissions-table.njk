@@ -14,7 +14,7 @@
   Also uses: version, org, activeSection, compareActionUrl.
 #}
 
-{% set returnUrl = "/" + version + "/caseworking/org-single-view?orgId=" + org.orgId + "&section=" + activeSection %}
+{% set returnUrl = "/" + version + "/caseworking/producer-view/version-1?orgId=" + org.orgId + "&section=" + activeSection %}
 
 <form method="get" action="{{ compareActionUrl }}" data-compare-form novalidate>
   <input type="hidden" name="orgId" value="{{ org.orgId }}">

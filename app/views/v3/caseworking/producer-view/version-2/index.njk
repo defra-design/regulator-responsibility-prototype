@@ -40,28 +40,28 @@
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-full">
 
-        {% include version ~ "/caseworking/org-single-view-poc/includes/flash-banner.njk" %}
+        {% include version ~ "/caseworking/producer-view/version-2/includes/flash-banner.njk" %}
 
         {% if fileDetail %}
-          {% include version ~ "/caseworking/org-single-view-poc/includes/file-detail.njk" %}
+          {% include version ~ "/caseworking/producer-view/version-2/includes/file-detail.njk" %}
 
         {% elif actionPlaceholder %}
-          {% include version ~ "/caseworking/org-single-view-poc/includes/action-placeholder.njk" %}
+          {% include version ~ "/caseworking/producer-view/version-2/includes/action-placeholder.njk" %}
 
         {% elif activeSection == 'registration' %}
-          {% include version ~ "/caseworking/org-single-view-poc/includes/section-registration.njk" %}
+          {% include version ~ "/caseworking/producer-view/version-2/includes/section-registration.njk" %}
 
         {% elif activeSection == 'packaging' %}
-          {% include version ~ "/caseworking/org-single-view-poc/includes/section-packaging.njk" %}
+          {% include version ~ "/caseworking/producer-view/version-2/includes/section-packaging.njk" %}
 
         {% elif activeSection == 'approved-persons' %}
-          {% include version ~ "/caseworking/org-single-view-poc/includes/section-approved-persons.njk" %}
+          {% include version ~ "/caseworking/producer-view/version-2/includes/section-approved-persons.njk" %}
 
         {% elif activeSection == 'certificate' %}
-          {% include version ~ "/caseworking/org-single-view-poc/includes/section-certificate.njk" %}
+          {% include version ~ "/caseworking/producer-view/version-2/includes/section-certificate.njk" %}
 
         {% else %}
-          {% include version ~ "/caseworking/org-single-view-poc/includes/section-overview.njk" %}
+          {% include version ~ "/caseworking/producer-view/version-2/includes/section-overview.njk" %}
         {% endif %}
 
       </div>

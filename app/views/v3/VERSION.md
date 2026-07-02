@@ -50,8 +50,8 @@ v3/
 | Cancel certificate | /v3/certificates-of-compliance/main/coc/cancel-certificate?orgId= | Cancellation with reason |
 | Exploration (tabs) | /v3/certificates-of-compliance/exploration/certificates-of-compliance | Tab-based list variant |
 | Exploration (MoJ) | /v3/certificates-of-compliance/exploration/certificates-of-compliance--moj-filters | Sidebar filter variant |
-| Org single view (search) | /v3/caseworking/org-single-view/regulator-index--single-org | Search-first entry point |
-| Org single view (detail) | /v3/caseworking/org-single-view?orgId=123456 | Consolidated org view with 6 sections |
+| Org single view (search) | /v3/caseworking/producer-view/version-1/regulator-index--single-org | Search-first entry point |
+| Org single view (detail) | /v3/caseworking/producer-view/version-1?orgId=123456 | Consolidated org view with 6 sections |
 
 ## Route files
 
