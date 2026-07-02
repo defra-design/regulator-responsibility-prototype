@@ -1,5 +1,5 @@
 {
-  "_note": "Isolated mock data for the 'compliance checking flow' proof of concept. Self-contained: not read or written by any other route. The compliance checks are grounded in the real EA 'Large Direct Registrants' registration and POM application checklists (see /docs/caseworking/compliance-checks/regulator-checklist-direct-registrants and app/assets/downloads). Checks are tiered Rule / Flag / Judgement / Admin. Checks with a 'ch' field are verified live against the Companies House API client (app/lib/companies-house.js, mock fallback). The demo org's companyNumber 13112463 exists in app/data/mock/companies-house-mock.js so verification returns data with no API key. Dates are arranged around a fixed demoDate so progress and RAG stay reproducible.",
+  "_note": "Isolated mock data for the 'compliance checking flow' proof of concept. Self-contained: not read or written by any other route. The compliance checks are grounded in the real EA 'Large Direct Registrants' registration and POM application checklists (see /docs/caseworking/compliance-checks/regulator-checklist-direct-registrants and app/assets/downloads). Checks are tiered Rule / Flag / Judgement / Admin. Checks with a 'ch' field are verified live against the Companies House API client (app/lib/companies-house.js, mock fallback). The demo org's companyNumber 13112463 exists in app/data/mock/companies-house-mock.js so verification returns data with no API key. Dates are arranged around a fixed demoDate so progress and RAG stay reproducible. The packaging submission carries a 'packagingData' row-level array (schema mirrors app/assets/downloads/sample-packaging-data-file-2025-H2.csv, weights in tonnes per the compliance-checks tonnage convention) so the checklist can be viewed alongside the actual submitted data instead of only a filename + dead download link. A few rows carry a 'flag' matching a specific check (e.g. pom-10, pom-16) as a worked example.",
   "demoDate": "2026-06-23",
   "demoDateLabel": "23 June 2026",
 
@@ -181,6 +181,24 @@
       "status": "Pending",
       "deadline": "2026-06-20",
       "deadlineLabel": "20 June 2026",
+      "packagingData": [
+        { "material": "Plastic", "packagingType": "Household", "packagingClass": "Primary", "activity": "Brand owner", "weightTonnes": "142.50", "units": null, "ramRating": "Green", "flag": null },
+        { "material": "Plastic", "packagingType": "Household", "packagingClass": "Secondary", "activity": "Brand owner", "weightTonnes": "28.40", "units": null, "ramRating": "Green", "flag": null },
+        { "material": "Plastic", "packagingType": "Non-household", "packagingClass": "Primary", "activity": "Packer/filler", "weightTonnes": "52.00", "units": null, "ramRating": null, "flag": null },
+        { "material": "Paper or board", "packagingType": "Household", "packagingClass": "Primary", "activity": "Brand owner", "weightTonnes": "68.20", "units": null, "ramRating": "Green", "flag": null },
+        { "material": "Paper or board", "packagingType": "Household", "packagingClass": "Secondary", "activity": "Brand owner", "weightTonnes": "14.00", "units": null, "ramRating": "Green", "flag": null },
+        { "material": "Glass", "packagingType": "Household", "packagingClass": "Primary", "activity": "Brand owner", "weightTonnes": "38.50", "units": 92400, "ramRating": "Green", "flag": null },
+        { "material": "Aluminium", "packagingType": "Household", "packagingClass": "Primary", "activity": "Brand owner", "weightTonnes": "3.10", "units": 172000, "ramRating": "Green", "flag": null },
+        { "material": "Steel", "packagingType": "Household", "packagingClass": "Primary", "activity": "Brand owner", "weightTonnes": "5.60", "units": null, "ramRating": "Amber", "flag": null },
+        { "material": "Wood", "packagingType": "Household", "packagingClass": "Primary", "activity": "Importer", "weightTonnes": "1.20", "units": null, "ramRating": "Green", "flag": { "tone": "red", "text": "Investigate", "checkId": "pom-10", "reason": "Wood is on the unlikely-rating list for a green RAM rating." } },
+        { "material": "Other", "materialSubtype": "Cork", "packagingType": "Household", "packagingClass": "Primary", "activity": "Importer", "weightTonnes": "0.35", "units": null, "ramRating": null, "flag": null },
+        { "material": "Other", "materialSubtype": "Unknown", "packagingType": "Non-household", "packagingClass": "Secondary", "activity": "Importer", "weightTonnes": "0.28", "units": null, "ramRating": null, "flag": { "tone": "amber", "text": "Check", "checkId": "pom-12", "reason": "\"Unknown\" is not a genuine other-material description." } },
+        { "material": "Plastic", "packagingType": "Household", "packagingClass": "Tertiary", "activity": "Packer/filler", "weightTonnes": "52.00", "units": null, "ramRating": "Green", "flag": { "tone": "amber", "text": "Check", "checkId": "pom-17", "reason": "Same weight (52.00t) as the non-household primary plastic row — check this is not a copy-paste error." } },
+        { "material": "Paper or board", "packagingType": "Household", "packagingClass": "Tertiary", "activity": "Distributor", "weightTonnes": "11.80", "units": null, "ramRating": "Green", "flag": null },
+        { "material": "Glass", "packagingType": "Non-household", "packagingClass": "Primary", "activity": "Packer/filler", "weightTonnes": "4.30", "units": null, "ramRating": null, "flag": null },
+        { "material": "Plastic", "packagingType": "Household", "packagingClass": "Shipment", "activity": "Distributor", "weightTonnes": "24.00", "units": null, "ramRating": "Green", "flag": { "tone": "amber", "text": "Check", "checkId": "pom-16", "reason": "All-round figure (24.00t) — check the approved weighing method was used." } },
+        { "material": "Aluminium", "packagingType": "Household", "packagingClass": "Secondary", "activity": "Brand owner", "weightTonnes": "2.40", "units": null, "ramRating": "Green", "flag": null }
+      ],
       "stages": [
         {
           "title": "File received",

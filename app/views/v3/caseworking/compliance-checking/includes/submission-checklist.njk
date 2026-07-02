@@ -28,6 +28,11 @@
       ]
     }) }}
 
+    {% if submission.type == "packaging" and submission.packagingData %}
+      {% set rows = submission.packagingData %}
+      {% include version ~ "/caseworking/compliance-checking/includes/packaging-data-table.njk" %}
+    {% endif %}
+
     {% for stage in submission.stages %}
       <h4 class="govuk-heading-s govuk-!-margin-top-8 govuk-!-margin-bottom-2">
         {{ stage.title }}
