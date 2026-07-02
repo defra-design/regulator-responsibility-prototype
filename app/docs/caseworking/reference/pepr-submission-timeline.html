@@ -185,7 +185,7 @@
           </div>
 
           <div class="legend" aria-hidden="true">
-            <span class="legend__item"><span class="legend__pin">1 Apr</span> Submission deadline</span>
+            <span class="legend__item"><span class="legend__pin">1 Apr</span> Deadline or milestone</span>
             <span class="legend__item"><span class="legend__sw mon"></span> Ongoing, all year</span>
             <span class="legend__item"><span class="legend__sw lvl-1"></span> Low</span>
             <span class="legend__item"><span class="legend__sw lvl-2"></span> Medium</span>
@@ -312,7 +312,7 @@
           { process:'Enrolment', task:'Check the approved person against Companies House, then approve or reject enrolment', covers:'One-time, as new producers join — ongoing all year', monitor:[[0,11]], bands:[], deadlines:[] },
           { process:'Registration', task:'Check organisation details, first-half packaging data and the fee, then approve or reject', covers:'One submission, three files — due 1 October', bands:[[8,8,2],[9,9,4],[10,10,3]], deadlines:[[9,'1 Oct']] },
           { process:'Packaging data — second half', task:'Accept, query or cancel. Nation and bag data also due', covers:'Covers Jul–Dec — due 1 April', bands:[[3,3,4],[4,4,3]], deadlines:[[3,'1 Apr']] },
-          { process:'Recycling obligation', task:'Monitor PRN and PERN purchases, risk-profile, contact at-risk producers', covers:'Across the compliance year', monitor:[[4,11]], bands:[[8,10,2],[11,11,3],[0,0,3]], deadlines:[] },
+          { process:'Recycling obligation', task:'Monitor PRN and PERN purchases, risk-profile, contact at-risk producers', covers:'Across the compliance year', monitor:[[4,11]], bands:[[8,10,2],[11,11,3],[0,0,3]], deadlines:[[4,'~May','Obligations calculated and published once both H1 and H2 packaging data are accepted — shows \'no data\' until then']] },
           { process:'Certificate of compliance', task:'Verify obligation, check evidence per material, verify signatory, decide', covers:'Due 31 January — light-touch, reviewed in January and February', bands:[[0,0,2],[1,1,2]], deadlines:[[0,'31 Jan']] },
           { process:'Disposal fees', task:'Validate, invoice and monitor payment', covers:'Invoiced around October', bands:[[9,11,2]], deadlines:[[9,'~Oct']] }
         ],
@@ -334,7 +334,7 @@
           { process:'Enrolment', task:'Check the operator\'s approved person against Companies House, then approve or reject enrolment', covers:'Scheme operators — one-time as they join, ongoing all year', monitor:[[0,11]], bands:[], deadlines:[] },
           { process:'Member registration', task:'Check registration details, packaging data and fees for each member, then approve or reject', covers:'One submission per member — small 1 April, large 1 October', bands:[[3,4,3],[9,9,4],[10,10,3]], deadlines:[[3,'1 Apr'],[9,'1 Oct']] },
           { process:'Packaging data — second half', task:'Accept, query or cancel the second-half reports filed for large members', covers:'Large members, Jul–Dec — due 1 April', bands:[[3,3,4],[4,4,3]], deadlines:[[3,'1 Apr']] },
-          { process:'Recycling obligation', task:'Monitor PRN and PERN purchases across the membership', covers:'Across the compliance year', monitor:[[4,11]], bands:[[8,10,2],[11,11,3],[0,0,3]], deadlines:[] },
+          { process:'Recycling obligation', task:'Monitor PRN and PERN purchases across the membership', covers:'Across the compliance year', monitor:[[4,11]], bands:[[8,10,2],[11,11,3],[0,0,3]], deadlines:[[4,'~May','Obligations calculated and published once both H1 and H2 packaging data are accepted — shows \'no data\' until then']] },
           { process:'Statement of compliance', task:'Verify the aggregate obligation and evidence across all members, decide', covers:'Due 31 January — reviewed in January and February', bands:[[0,0,2],[1,1,2]], deadlines:[[0,'31 Jan']] },
           { process:'Disposal fees', task:'Invoice members and monitor payment. Members pay directly', covers:'Invoiced around October', bands:[[9,11,2]], deadlines:[[9,'~Oct']] }
         ],
@@ -362,8 +362,8 @@
       }).join('');
 
       var pins = (lane.deadlines || []).map(function (d) {
-        var m = d[0], label = d[1];
-        return '<div class="pin" style="left:' + pct(m + 0.5) + '%"><span class="pin__flag">' + esc(label) + '</span><span class="pin__line"></span></div>';
+        var m = d[0], label = d[1], title = d[2] || label;
+        return '<div class="pin" style="left:' + pct(m + 0.5) + '%" title="' + esc(title) + '"><span class="pin__flag">' + esc(label) + '</span><span class="pin__line"></span></div>';
       }).join('');
 
       return '<div class="chart__row">' +
