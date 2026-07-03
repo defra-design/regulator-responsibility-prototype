@@ -79,6 +79,31 @@
     .key--next { background: repeating-linear-gradient(45deg, #d2e2f1, #d2e2f1 4px, #ffffff 4px, #ffffff 8px); border: 2px solid #1d70b8; }
     .key--none { background: #ffffff; border: 1px solid #b1b4b6; }
 
+    /* Diagram 3 — the mixed estate */
+    .key--cdp { background: #cce2d8; border: 2px solid #00703c; }
+    .estate { display: grid; grid-template-columns: 1fr minmax(200px, 240px) 1fr; gap: 16px; align-items: stretch; }
+    @media (max-width: 48em) { .estate { grid-template-columns: 1fr; } }
+    .platform { border-style: solid; border-width: 3px; padding: 18px 20px; }
+    .platform--rpd { border-color: #1d70b8; background: #d2e2f1; }
+    .platform--cdp { border-color: #00703c; background: #cce2d8; }
+    .platform__label { font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .05em; margin: 0; }
+    .platform__sub { font-size: 16px; color: #0b0c0c; margin: 2px 0 14px; }
+    .pitem { background: #ffffff; border: 2px solid #b1b4b6; padding: 10px 12px; font-size: 16px; line-height: 1.3; margin: 0 0 6px; }
+    .pitem:last-child { margin-bottom: 0; }
+    .pitem strong { display: block; font-size: 19px; }
+    .platform--rpd .pitem { border-color: #1d70b8; }
+    .platform--cdp .pitem { border-color: #00703c; }
+
+    /* Integration seams between the platforms */
+    .seams { display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+    .seam { font-size: 16px; line-height: 1.3; text-align: center; }
+    .seam__arrow { position: relative; height: 3px; background: #0b0c0c; margin: 0 12px 8px; }
+    .seam__arrow--both::before { content: ""; position: absolute; left: -9px; top: 50%; transform: translateY(-50%); border: 6px solid transparent; border-right: 9px solid #0b0c0c; }
+    .seam__arrow--both::after, .seam__arrow--right::after { content: ""; position: absolute; right: -9px; top: 50%; transform: translateY(-50%); border: 6px solid transparent; border-left: 9px solid #0b0c0c; }
+    .seam__arrow--left::before { content: ""; position: absolute; left: -9px; top: 50%; transform: translateY(-50%); border: 6px solid transparent; border-right: 9px solid #0b0c0c; }
+    .seam--later .seam__arrow { background: repeating-linear-gradient(to right, #0b0c0c, #0b0c0c 6px, transparent 6px, transparent 11px); }
+    .seam strong { display: block; }
+
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
     }
@@ -289,6 +314,119 @@
       </div>
 
       <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          <h2 class="govuk-heading-l govuk-!-margin-top-6">Factoring in the platform migration</h2>
+
+          <p class="govuk-body">There is a technical constraint on both approaches: new builds go on Defra's Core Delivery Platform (CDP), while RPD stays on its existing platform for now. So "turning a capability on" means building it on CDP, and in the short term old and new platforms run side by side &mdash; a mixed estate. That makes it hard to put a capability inside every RPD process. The way through is capabilities that stand <em>beside</em> the processes rather than inside them. <span class="src">(<a class="govuk-link" href="https://technology.blog.gov.uk/2025/04/25/platform-based-delivery-with-defras-core-delivery-platform/">Platform-based delivery with Defra's CDP</a>)</span></p>
+
+          <div class="legend" aria-hidden="true">
+            <span class="legend__item"><span class="key key--built"></span> RPD &mdash; existing platform</span>
+            <span class="legend__item"><span class="key key--cdp"></span> CDP &mdash; new platform</span>
+          </div>
+
+          <div class="estate">
+
+            <div class="platform platform--rpd">
+              <p class="platform__label">RPD &mdash; existing platform</p>
+              <p class="platform__sub">Stays where it is, for now</p>
+              <div class="pitem"><strong>Submission data</strong> The system of record for what producers submit</div>
+              <div class="pitem"><strong>Actioning</strong> Decisions &mdash; accept or cancel &mdash; are recorded here today</div>
+              <div class="pitem"><strong>Payments</strong> Fees are calculated here today, with known issues</div>
+            </div>
+
+            <div class="seams" aria-hidden="true">
+              <div class="seam">
+                <div class="seam__arrow seam__arrow--both"></div>
+                <strong>Link out and back</strong> A CTA on the record opens the CDP app, and links back
+              </div>
+              <div class="seam">
+                <div class="seam__arrow seam__arrow--right"></div>
+                <strong>Read-only data feed</strong> Submission data flows into the new world
+              </div>
+              <div class="seam seam--later">
+                <div class="seam__arrow seam__arrow--left"></div>
+                <strong>Write-back, later</strong> Decisions recorded back into RPD
+              </div>
+            </div>
+
+            <div class="platform platform--cdp">
+              <p class="platform__label">CDP &mdash; new platform</p>
+              <p class="platform__sub">Where every new capability is built</p>
+              <div class="pitem"><strong>Compliance checks</strong> Standalone, reached by a CTA; check results are new data with no home in RPD</div>
+              <div class="pitem"><strong>Case notes</strong> New data, owned here; needs only a shared organisation identifier</div>
+              <div class="pitem"><strong>Dashboard and prioritising</strong> Reads the data feed; tolerates a periodic feed &mdash; today's baseline is downloaded snapshots</div>
+              <div class="pitem"><strong>Allocation</strong> New UI here; the work list is read from the old world while the data stays there temporarily</div>
+            </div>
+
+          </div>
+
+          <p class="govuk-body govuk-!-margin-top-4">The capabilities that are missing are the ones easiest to build beside RPD: they read data or own new data, and write nothing back. The two things RPD already does &mdash; actioning and payments &mdash; are the hardest to move, because they are what RPD is the system of record for. The platform constraint therefore shapes the build order rather than blocking it:</p>
+
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-table__caption--m">How each capability lands on CDP in a mixed estate</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Capability</th>
+                <th scope="col" class="govuk-table__header">How it lands</th>
+                <th scope="col" class="govuk-table__header">RPD dependency</th>
+                <th scope="col" class="govuk-table__header">Sequence</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Compliance checks</th>
+                <td class="govuk-table__cell">Standalone CDP app, reached by a CTA on the record</td>
+                <td class="govuk-table__cell">Reads the data regulators already download; writes nothing back</td>
+                <td class="govuk-table__cell">First</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Case notes</th>
+                <td class="govuk-table__cell">CDP-native; a check result is a structured note, so it pairs with checks</td>
+                <td class="govuk-table__cell">A shared organisation identifier only</td>
+                <td class="govuk-table__cell">Early</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Dashboard and prioritising</th>
+                <td class="govuk-table__cell">CDP app over a read-only feed of submission arrivals and statuses</td>
+                <td class="govuk-table__cell">Read-only feed; staleness is tolerable against today's snapshot baseline</td>
+                <td class="govuk-table__cell">Early, in parallel</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Allocation</th>
+                <td class="govuk-table__cell">New UI on CDP; allocation state has no home in RPD so it lives on CDP</td>
+                <td class="govuk-table__cell">Read-only feed of the work to give out, hosted in the old world temporarily</td>
+                <td class="govuk-table__cell">Middle</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Actioning</th>
+                <td class="govuk-table__cell">Moves only when a way to record decisions back into RPD exists</td>
+                <td class="govuk-table__cell">The first capability that must write back &mdash; one narrow write, the decision</td>
+                <td class="govuk-table__cell">Later</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Payments</th>
+                <td class="govuk-table__cell">Moves whole or is fixed in RPD &mdash; not split across estates; show status read-only meanwhile</td>
+                <td class="govuk-table__cell">Deeply embedded in RPD's producer-facing flow and fee calculator</td>
+                <td class="govuk-table__cell">Last</td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+      </div>
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <p class="govuk-body">This is an established pattern, not a novel one. pEPR is already building new capability on CDP beside the RPD estate &mdash; reprocessors and exporters, local authority payments, and a regulator frontend with a gateway that calls the existing estate over secured APIs. Integration between the two platforms uses APIs rather than shared databases. <span class="src">(public DEFRA repositories: <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-frontend">epr-regulator-frontend</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-gateway">epr-regulator-gateway</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-laps-frontend">epr-laps-frontend</a>)</span></p>
+
+          <p class="govuk-body">The approach is a recognised one &mdash; a strangler fig that grows by adding capabilities rather than rewriting functions &mdash; and it comes with known risks to manage. The mixed estate must be temporary by design: GDS guidance is to agree a turn-off date, so every "temporary" feed or write-back needs an owner and a decommission date. Users need one sign-on across both platforms from the first capability, or the link-out journeys break &mdash; this is an open design question, not a given. And because RPD retains data for only 6 months, CDP capabilities should keep their own copies from day one &mdash; which depends on both systems agreeing on a consistent way to identify organisations. <span class="src">(<a class="govuk-link" href="https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems">GDS: moving away from legacy systems</a>, <a class="govuk-link" href="https://martinfowler.com/bliki/StranglerFigApplication.html">strangler fig</a>, <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></p>
+
+        </div>
+      </div>
+
+      <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
 
           <h2 class="govuk-heading-l govuk-!-margin-top-6">Why this matters</h2>
@@ -297,9 +435,11 @@
 
           <p class="govuk-body">This is a conversation starter, not a roadmap. The open questions are:</p>
           <ul class="govuk-list govuk-list--bullet">
-            <li>which capability to build first &mdash; a decision to ground in the <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">capability outcomes</a> (which outcome each capability moves), not just build speed</li>
+            <li>which capability to build first &mdash; the platform constraint points at compliance checks as the standalone first move; the <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">capability outcomes</a> (which outcome each capability moves) should confirm or challenge that</li>
             <li>what "turned on for a team" means for teams whose work differs most from the direct registrants pattern &mdash; and how much per-team adaptation erodes the build-once benefit</li>
             <li>whether the known payments issues have to be fixed before the schemes team can work in the service at all &mdash; to confirm with that team</li>
+            <li>how regulators sign in once across RPD and the CDP apps &mdash; the link-out journeys depend on it</li>
+            <li>who owns each "temporary" data feed or write-back, and its decommission date &mdash; so the mixed estate does not become permanent</li>
           </ul>
 
           <h2 class="govuk-heading-l govuk-!-margin-top-6">Sources</h2>
@@ -310,6 +450,10 @@
             <li><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">Problem statement: case allocation</a> &mdash; the allocation capability</li>
             <li><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">Problem statement: knowing what needs attention</a> &mdash; the dashboard and prioritising capability</li>
             <li><a class="govuk-link" href="/docs/caseworking/product/service-outcomes">Capability outcomes</a> &mdash; the outcomes a build order should be judged against</li>
+            <li><a class="govuk-link" href="https://technology.blog.gov.uk/2025/04/25/platform-based-delivery-with-defras-core-delivery-platform/">Platform-based delivery with Defra's Core Delivery Platform</a> &mdash; what CDP is and provides (GDS technology blog, April 2025)</li>
+            <li><a class="govuk-link" href="https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems">Moving away from legacy systems</a> &mdash; GDS guidance: migrate in small parts, agree a turn-off date</li>
+            <li><a class="govuk-link" href="https://martinfowler.com/articles/patterns-legacy-displacement/">Patterns of legacy displacement</a> &mdash; strangler fig, read models over legacy data, and write-through patterns behind the sequencing above</li>
+            <li>Public DEFRA repositories (<a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-frontend">epr-regulator-frontend</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-gateway">epr-regulator-gateway</a>) &mdash; the pEPR precedent for CDP apps calling the existing estate</li>
           </ul>
 
         </div>
