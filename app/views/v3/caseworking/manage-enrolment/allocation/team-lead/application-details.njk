@@ -1,0 +1,24 @@
+{# ============================================================
+   EA Team lead — approved/delegated person application details
+   Design baseline: v1/approved-person-applications/approved-person-details.njk
+   Allocation-specific extras via the shared body include:
+     - Status row, actioned rows, activity timeline + case notes
+   Team lead sees the Accept / Reject actions on every Pending case.
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ application.organisation }} – Applications for approved and delegated people – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to all applications",
+    href: "/" + version + "/caseworking/manage-enrolment/allocation/team-lead/applications"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {% include "v3/caseworking/manage-enrolment/allocation/includes/application-details-body.njk" %}
+{% endblock %}

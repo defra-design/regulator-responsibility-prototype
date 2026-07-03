@@ -1,0 +1,184 @@
+{# ============================================================
+   Approved/delegated person application details — shared body for both
+   allocation personas.
+   Design baseline: v1/approved-person-applications/approved-person-details.njk
+   — all content carried verbatim.
+   Allocation-specific extras:
+     - Status row driven by the enriched displayStatus (session overrides)
+     - Actioned rows — who accepted/rejected the application and when
+     - Activity timeline + case notes
+     - Accept / Reject actions routed through the allocation journey,
+       shown to the team lead on any case and to a caseworker on their own
+
+   Inputs (from the route):
+     application    enriched application (displayStatus applied)
+     journeyBase    e.g. "/v3/caseworking/manage-enrolment/allocation/caseworker"
+     isMine, isUnallocated, isTeamLead
+     acceptSuccess, rejectSuccess
+     activity, addCommentUrl, commentError
+   ============================================================ #}
+
+<div class="govuk-grid-row" {% if acceptSuccess or rejectSuccess %}data-scroll-to-top-page="true"{% endif %}>
+    <div class="govuk-grid-column-full">
+
+        {# Success banner #}
+        {% if acceptSuccess %}
+            {% set personType = "an approved person" if application.type == "Approved person" else "a delegated person" %}
+            {% set html %}
+                <p class="govuk-notification-banner__heading">{{ application.name }} is now {{ personType }}</p>
+                <p class="govuk-body">The person has been notified by email.</p>
+            {% endset %}
+            {{ govukNotificationBanner({
+                type: "success",
+                html: html,
+                titleText: "Application has been accepted"
+            }) }}
+        {% endif %}
+
+        {# Rejection notification banner #}
+        {% if rejectSuccess and application.name and application.organisation %}
+            {% set personTypeText = "an approved person" if application.type == "Approved person" else "a delegated person" %}
+            {% set html %}
+                <h3 class="govuk-notification-banner__heading">
+                    {{ application.name }} has been rejected as {{ personTypeText }} for {{ application.organisation }}
+                </h3>
+                <p class="govuk-body">The organisation cannot submit data. An email has been sent to the applicant with the reason for rejection.</p>
+            {% endset %}
+            {{ govukNotificationBanner({
+                html: html,
+                type: "information",
+                titleText: "Application has been rejected"
+            }) }}
+        {% endif %}
+
+        {# Organisation heading #}
+        <span class="govuk-caption-xl">Applications for approved and delegated people</span>
+        <h1 class="govuk-heading-xl">{{ application.organisation }}</h1>
+
+        {# Organisation details #}
+        {{ govukSummaryList({
+            rows: [
+                {
+                    key: {
+                        text: "Organisation type"
+                    },
+                    value: {
+                        text: application.organisationType
+                    }
+                },
+                {
+                    key: {
+                        text: "Registered address"
+                    },
+                    value: {
+                        text: application.registeredAddress
+                    }
+                },
+                {
+                    key: {
+                        text: "Companies House number"
+                    },
+                    value: {
+                        html: "<a href=\"https://find-and-update.company-information.service.gov.uk/company/" + application.companiesHouseNumber + "\" class=\"govuk-link govuk-link--no-visited-state\" target=\"_blank\">" + application.companiesHouseNumber + "</a>"
+                    }
+                },
+                {
+                    key: {
+                        text: "Registered nation"
+                    },
+                    value: {
+                        html: application.registeredNation + "<br><a href=\"#\" class=\"govuk-body-s govuk-link govuk-link--no-visited-state\">Transfer to another environmental regulator</a>"
+                    }
+                }
+            ]
+        }) }}
+
+        {# Applications section #}
+        <div class="govuk-!-margin-top-6">
+            <h2 class="govuk-heading-m">Applications</h2>
+
+            {# Approved person details box #}
+            <div class="govuk-summary-card">
+                <div class="govuk-summary-card__title-wrapper">
+                    <h2 class="govuk-summary-card__title">{{ application.name }}</h2>
+                </div>
+                <div class="govuk-summary-card__content">
+                    {% set applicationSummaryRows = [] %}
+                    {% set _ = applicationSummaryRows.push({
+                        key: { text: "Status" },
+                        value: { html: '<strong class="govuk-tag ' + application.displayStatusClass + '">' + application.displayStatus + '</strong>' }
+                    }) %}
+                    {% set _ = applicationSummaryRows.push(
+                        { key: { text: "Application type" }, value: { text: application.type } },
+                        { key: { text: "Application date" }, value: { text: application.applicationDate } },
+                        { key: { text: "Company role" }, value: { text: application.companyRole } },
+                        { key: { text: "Telephone" }, value: { text: application.telephone } },
+                        { key: { text: "Email" }, value: { text: application.email } }
+                    ) %}
+
+                    {# Actioned rows — who accepted/rejected the application and when (session). #}
+                    {% if application.actionedBy %}
+                        {% set actionVerb = "Accepted" if application.displayStatus == "Accepted" else "Rejected" %}
+                        {% set _ = applicationSummaryRows.push({
+                            key: { text: actionVerb + " by" },
+                            value: { text: application.actionedBy }
+                        }) %}
+                        {% set _ = applicationSummaryRows.push({
+                            key: { text: actionVerb + " date" },
+                            value: { text: (application.actionDate | displayDate) + (" at " + application.actionTime if application.actionTime else "") }
+                        }) %}
+                        {% if application.displayStatus == "Rejected" and application.rejectReason %}
+                            {% set _ = applicationSummaryRows.push({
+                                key: { text: "Reason for rejection" },
+                                value: { text: application.rejectReason }
+                            }) %}
+                        {% endif %}
+                    {% endif %}
+
+                    {{ govukSummaryList({
+                        classes: "govuk-!-margin-bottom-6",
+                        rows: applicationSummaryRows
+                    }) }}
+
+                    {# Action buttons (Accept / Reject) — allocation flow.
+                       Only on Pending applications. Caseworker: only on their
+                       own cases. Team lead: always. #}
+                    {% if application.displayStatus == "Pending" and (isTeamLead or isMine) %}
+                        {% if application.type == "Approved person" %}
+                        <p class="govuk-body">An organisation cannot submit data without an approved person.</p>
+                        {{ govukWarningText({
+                            text: "Sometimes rejecting an approved person can delete the organisation. Check with other nation regulators first.",
+                            iconFallbackText: "Warning"
+                        }) }}
+                        {% endif %}
+
+                        {# Action buttons #}
+                        <form class="form" method="post" action="{{ journeyBase }}/accept-application?id={{ application.id }}">
+                            <input type="hidden" name="id" value="{{ application.id }}">
+                            <div class="govuk-button-group">
+                                {{ govukButton({
+                                    text: "Accept",
+                                    classes: "govuk-button--primary",
+                                    name: "action",
+                                    value: "accept"
+                                }) }}
+                                <a href="{{ journeyBase }}/reject-application?id={{ application.id }}" class="govuk-button govuk-button--warning">Reject</a>
+                            </div>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <hr class="govuk-section-break govuk-section-break--l">
+
+        {# Activity — system events + case notes (allocation extra) #}
+        {% include "v3/caseworking/manage-enrolment/allocation/includes/activity.njk" %}
+
+        {# Go back link #}
+        <p class="govuk-body govuk-!-margin-top-4">
+            <a href="{{ journeyBase }}/applications" class="govuk-link govuk-link--no-visited-state">Go back to all applications</a>
+        </p>
+
+    </div>
+</div>

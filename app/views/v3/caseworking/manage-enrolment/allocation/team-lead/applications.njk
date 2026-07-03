@@ -1,0 +1,29 @@
+{# ============================================================
+   EA Team Lead — approved/delegated person applications list page.
+   Wraps the shared team-lead-list-body include. Mirrors the
+   registration/packaging allocation team-lead lists:
+   - showDistributeButton: true (per-row Bulk assign links)
+   - allocation-first overview panel
+   Multi-select on each tab: "Assign to caseworker", "Unassign cases"
+   and "Assign to me".
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Applications for approved and delegated people — Team lead — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/" }) }}
+{% endblock %}
+
+{% block content %}
+  {% set journeyBase = "/" + version + "/caseworking/manage-enrolment/allocation/team-lead" %}
+  {% set dataSourceId = "ap-team-lead-search" %}
+  {% set showDistributeButton = true %}
+  {# Live panel: the allocation-first overview (to assign / in progress headline
+     figures plus the caseworker active-caseload breakdown surfaced inline).
+     The "split by application status" block remains as an alternative include. #}
+  {% set allocationPanelInclude = "v3/caseworking/manage-enrolment/allocation/includes/allocation-panel-block--allocation-first.njk" %}
+  {% include "v3/caseworking/manage-enrolment/allocation/includes/team-lead-list-body.njk" %}
+{% endblock %}

@@ -65,6 +65,7 @@ router.use(function (req, res, next) {
 const { registerManageRegistrationRoutes } = require('./manage-registration');
 const { registerManageRegistrationAllocationRoutes } = require('./manage-registration-allocation');
 const { registerManagePackagingDataAllocationRoutes } = require('./manage-packaging-data-allocation');
+const { registerManageEnrolmentAllocationRoutes } = require('./manage-enrolment-allocation');
 const { registerManageAccountRoutes } = require('./manage-account');
 const { registerApprovedPersonApplicationsRoutes } = require('./approved-person-applications');
 const { registerPackagingDataRoutes } = require('./packaging-data');
@@ -102,6 +103,7 @@ registerScenariosRoutes(router);
 registerManageRegistrationRoutes(router);
 registerManageRegistrationAllocationRoutes(router);
 registerManagePackagingDataAllocationRoutes(router);
+registerManageEnrolmentAllocationRoutes(router);
 registerManageAccountRoutes(router);
 registerApprovedPersonApplicationsRoutes(router);
 registerPackagingDataRoutes(router);

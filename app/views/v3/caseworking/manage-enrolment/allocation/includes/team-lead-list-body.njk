@@ -1,0 +1,117 @@
+{# ============================================================
+   Team-lead approved/delegated person applications list — shared body.
+   Used by team-lead/applications.njk. Mirrors the registration and
+   packaging allocation team-lead list bodies; the heading is carried
+   verbatim from the v1 approved-person-submissions page.
+
+   Inputs (set in the calling template before {% include %}):
+     journeyBase           e.g. "/v3/caseworking/manage-enrolment/allocation/team-lead"
+                           — used to build pagePath / detailBasePath / button hrefs
+     dataSourceId          unique scope for the search input
+     showDistributeButton  true to render the per-row "Bulk assign" links
+     allocationPanelInclude (optional) — path to the allocation panel block
+                           to render.
+
+   Inputs the route already passes through:
+     successBanner, search vars, currentUserId, activeTab, etc.
+   ============================================================ #}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <span class="govuk-caption-xl">Environment Agency</span>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Applications for approved and delegated people</h1>
+
+    {# ── Success banner ───────────────────────────── #}
+    {% if successBanner %}
+      {% if successBanner.type == 'distribute' %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: successBanner.count + " applications bulk assigned to caseworkers."
+        }) }}
+      {% elif successBanner.type == 'assign' %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: successBanner.count + " application" + ("s" if successBanner.count != 1 else "") + " assigned to " + successBanner.memberName + "."
+        }) }}
+      {% elif successBanner.type == 'self-assign' %}
+        {% set _mineHref = "?tab=mine&application-type=" + applicationType %}
+        {{ govukNotificationBanner({
+          type: "success",
+          html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' case' + ('s' if successBanner.count != 1 else '') + ' assigned to you.</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View applications assigned to you</a></p>'
+        }) }}
+      {% elif successBanner.type == 'unassign' %}
+        {{ govukNotificationBanner({
+          type: "success",
+          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " now unassigned."
+        }) }}
+      {% endif %}
+    {% endif %}
+
+    {# ── Action errors — nothing selected, or a case in the wrong state ───── #}
+    {% if assignError %}
+      {% if assignError.problem == 'empty' %}
+        {% if assignError.action == 'assign-caseworker' %}
+          {% set assignErrorText = "Select an application to assign to a caseworker" %}
+        {% elif assignError.action == 'unassign' %}
+          {% set assignErrorText = "Select an application to unassign" %}
+        {% else %}
+          {% set assignErrorText = "Select an application to assign to you" %}
+        {% endif %}
+      {% elif assignError.problem == 'already-unassigned' %}
+        {% set assignErrorText = "This case is already unassigned." if assignError.count == 1 else "These cases are already unassigned." %}
+      {% elif assignError.problem == 'already-assigned' %}
+        {% if assignError.action == 'assign-caseworker' %}
+          {% set assignErrorText = "This case is already assigned. Unassign it first." if assignError.count == 1 else "These cases are already assigned. Unassign them first." %}
+        {% elif assignError.reason == 'self' %}
+          {% set assignErrorText = "This case is already assigned to you." if assignError.count == 1 else "These cases are already assigned to you." %}
+        {% else %}
+          {% set assignErrorText = "You must unassign a case before you can assign it to yourself." %}
+        {% endif %}
+      {% endif %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          { text: assignErrorText }
+        ]
+      }) }}
+    {% endif %}
+
+    {# ── Search ───────────────────────────────────── #}
+    {% set pagePath = journeyBase + "/applications" %}
+    {% set detailBasePath = journeyBase + "/application-details" %}
+    {% include "v3/caseworking/manage-enrolment/allocation/includes/search-panel.njk" %}
+
+    {# ── Application-type sub-navigation ───────────────── #}
+    {% include "v3/caseworking/manage-enrolment/allocation/includes/application-type-sub-nav.njk" %}
+
+    {# ── Allocation progress + Bulk assign action ─────
+         The panel region is swappable: the calling page can set
+         `allocationPanelInclude` to render an alternative panel design. ── #}
+    {% set allocationPanelInclude = allocationPanelInclude or "v3/caseworking/manage-enrolment/allocation/includes/allocation-panel-block--by-status.njk" %}
+    {% include allocationPanelInclude %}
+
+    <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+    <h2 class="govuk-heading-m govuk-!-margin-bottom-4">All applications</h2>
+
+    {# ── Applications tabs — multi-select assigns to caseworker.
+         "Assign to caseworker" is the primary (green) action; "Unassign cases"
+         and "Assign to me" sit beside it as secondary buttons. ── #}
+    {% set detailBasePath = journeyBase + "/application-details" %}
+    <form method="post" action="{{ journeyBase }}/assign-to-caseworker" novalidate>
+      <input type="hidden" name="application-type" value="{{ applicationType }}">
+      {% set multiSelect = true %}
+      {% set actionButtonText = "Assign to caseworker" %}
+      {% set actionButtonSecondary = false %}
+      {% set secondaryButtonText = "Unassign cases" %}
+      {% set secondaryButtonFormAction = journeyBase + "/unassign" %}
+      {% set tertiaryButtonText = "Assign to me" %}
+      {% set tertiaryButtonFormAction = journeyBase + "/assign-to-me" %}
+      {% set selectableWhen = 'all' %}
+      {% set showSelectAll = true %}
+      {% set mineActionable = true %}
+      {% include "v3/caseworking/manage-enrolment/allocation/includes/applications-tabs--allocation.njk" %}
+    </form>
+
+  </div>
+</div>
