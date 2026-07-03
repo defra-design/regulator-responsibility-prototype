@@ -170,7 +170,7 @@
             <li>One team's full process needs six capabilities built before anyone benefits &mdash; and that team manages around 5% of producers.</li>
             <li>Turning a capability on across teams delivers value with every release, to every team that needs it &mdash; including the teams overseeing the other 95% of producers.</li>
             <li>Each release is smaller, lands sooner and is tested by several teams at once. The direct registrants team still gets its end-to-end process, one capability at a time.</li>
-            <li>The platform migration reinforces this: new builds go on CDP beside RPD, which favours standalone capabilities &mdash; compliance checks can be first.</li>
+            <li>The platform migration reinforces this: new builds go on CDP beside RPD, which favours standalone capabilities &mdash; a submission data feed first, then compliance checks on top of it.</li>
           </ul>
 
           <p class="govuk-body govuk-!-margin-top-4">The <a class="govuk-link" href="/docs/caseworking/reference/regulator-workflow">regulator workflow</a> shows that RPD stores the submission file and records the decision &mdash; everything between happens off the service, in tracker spreadsheets and checklists. This page looks at what that means for a product plan, using the direct registrants team as the example.</p>
@@ -350,7 +350,7 @@
               </div>
               <div class="seam">
                 <div class="seam__arrow seam__arrow--right"></div>
-                <strong>Read-only data feed</strong> Submission data flows into the new world
+                <strong>Read-only data feed</strong> Submission data flows into the new world &mdash; the foundation for automated checks, allocation and dashboards
               </div>
               <div class="seam seam--later">
                 <div class="seam__arrow seam__arrow--left"></div>
@@ -361,7 +361,7 @@
             <div class="platform platform--cdp">
               <p class="platform__label">CDP &mdash; new platform</p>
               <p class="platform__sub">Where every new capability is built</p>
-              <div class="pitem"><strong>Compliance checks</strong> Standalone, reached by a CTA; check results are new data with no home in RPD</div>
+              <div class="pitem"><strong>Compliance checks</strong> Standalone UI, reached by a CTA; manual checks work on downloaded data, automated checks need the data feed</div>
               <div class="pitem"><strong>Case notes</strong> New data, owned here; needs only a shared organisation identifier</div>
               <div class="pitem"><strong>Allocation</strong> New UI here; the work list is read from the old world while the data stays there temporarily</div>
               <div class="pitem"><strong>Dashboard and prioritising</strong> Reads the data feed; tolerates a periodic feed &mdash; today's baseline is downloaded snapshots</div>
@@ -369,7 +369,22 @@
 
           </div>
 
-          <p class="govuk-body govuk-!-margin-top-4">The capabilities that are missing are the ones easiest to build beside RPD: they read data or own new data, and write nothing back. The two things RPD already does &mdash; actioning and payments &mdash; are the hardest to move, because they are what RPD is the system of record for. The platform constraint therefore shapes the build order rather than blocking it:</p>
+          <p class="govuk-body govuk-!-margin-top-4">The capabilities that are missing are the ones easiest to build beside RPD: they read data or own new data, and write nothing back. The two things RPD already does &mdash; actioning and payments &mdash; are the hardest to move, because they are what RPD is the system of record for.</p>
+
+          <h3 class="govuk-heading-m">Compliance checks make the data feed the first build</h3>
+
+          <p class="govuk-body">Compliance checks is the most standalone capability as a screen, but it is more than a checklist. It spans four levels, each more dependent on data:</p>
+
+          <ul class="govuk-list govuk-list--bullet">
+            <li><strong>Pre-submission validation</strong> &mdash; catching errors before the data is submitted. This is the producer-facing side of RPD and not in scope here.</li>
+            <li><strong>Automated checks post submission</strong> &mdash; running the rules against a submission with a binary outcome.</li>
+            <li><strong>Automated processes post submission</strong> &mdash; a check result triggering a process automatically.</li>
+            <li><strong>Automated risk scoring</strong> &mdash; a RAG score across producers and submissions.</li>
+          </ul>
+
+          <p class="govuk-body">Only the first level is out of scope. The other three cannot run off a manually downloaded file: they need the submission data in the new system, or reliable access to the old one, to analyse and act on it. That changes the strategy in two ways. First, the read-only data feed is not plumbing for allocation and dashboards &mdash; it is the foundation the automated checks stand on, and the first thing to build. Second, compliance checks lands in stages: a manual checklist can ship early through the CTA, and automated checks, triggers and risk scoring follow as the feed matures. The automation is worth building towards &mdash; around two-thirds of the checks in the real regulator spreadsheets are deterministic. Risk scoring also needs history, which is why CDP keeping its own copies of the data matters from day one. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">regulator checklist: large direct registrants</a>)</span></p>
+
+          <p class="govuk-body">The platform constraint therefore shapes the build order rather than blocking it:</p>
 
           <table class="govuk-table">
             <caption class="govuk-table__caption govuk-table__caption--m">How each capability lands on CDP in a mixed estate</caption>
@@ -383,10 +398,16 @@
             </thead>
             <tbody class="govuk-table__body">
               <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Data feed</th>
+                <td class="govuk-table__cell">Read-only feed of submission data from RPD into CDP, kept as CDP's own copy</td>
+                <td class="govuk-table__cell">The one dependency every capability below shares</td>
+                <td class="govuk-table__cell">First &mdash; the foundation</td>
+              </tr>
+              <tr class="govuk-table__row">
                 <th scope="row" class="govuk-table__header">Compliance checks</th>
-                <td class="govuk-table__cell">Standalone CDP app, reached by a CTA on the record</td>
-                <td class="govuk-table__cell">Reads the data regulators already download; writes nothing back</td>
-                <td class="govuk-table__cell">First</td>
+                <td class="govuk-table__cell">Standalone CDP app, reached by a CTA on the record; manual checklist first, then automated checks, triggers and risk scoring as the feed matures</td>
+                <td class="govuk-table__cell">The data feed &mdash; automated checks need the data in, or accessible to, the new system; writes nothing back</td>
+                <td class="govuk-table__cell">First capability, in stages</td>
               </tr>
               <tr class="govuk-table__row">
                 <th scope="row" class="govuk-table__header">Case notes</th>
@@ -443,7 +464,8 @@
 
           <p class="govuk-body">This is a conversation starter, not a roadmap. The open questions are:</p>
           <ul class="govuk-list govuk-list--bullet">
-            <li>which capability to build first &mdash; the platform constraint points at compliance checks as the standalone first move; the <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">capability outcomes</a> (which outcome each capability moves) should confirm or challenge that</li>
+            <li>which capability to build first &mdash; the platform constraint points at the data feed, then compliance checks on top of it; the <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">capability outcomes</a> (which outcome each capability moves) should confirm or challenge that</li>
+            <li>what form the data feed takes &mdash; an API over RPD or a copied dataset &mdash; and how fresh it has to be for automated checks, triggers and risk scoring</li>
             <li>what "turned on for a team" means for teams whose work differs most from the direct registrants pattern &mdash; and how much per-team adaptation erodes the build-once benefit</li>
             <li>whether the known payments issues have to be fixed before the schemes team can work in the service at all &mdash; to confirm with that team</li>
             <li>how regulators sign in once across RPD and the CDP apps &mdash; the link-out journeys depend on it</li>
