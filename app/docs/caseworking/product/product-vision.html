@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>Product vision: the regulator capability</title>
-  <meta name="description" content="A high-level product vision for the internal regulator capability across the whole Circular Economy & Waste remit, with the evidence and sources behind it.">
+  <meta name="description" content="The product vision for the regulator capability: every producer that should be on the scheme is on it and paying the right amount — laddering up to fairer costs, more recycling and a more circular economy.">
   <meta name="artifact-type" content="report">
-  <meta name="artifact-date" content="2026-06-22">
+  <meta name="artifact-date" content="2026-07-03">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -22,6 +22,14 @@
     .value-prop { margin: 16px 0 8px; }
     .value-prop p { margin: 0; font-family: "GDS Transport", arial, sans-serif; font-weight: 700; font-size: 1.75rem; line-height: 1.25; color: #0b0c0c; }
     @media (min-width: 40.0625em) { .value-prop p { font-size: 2.25rem; } }
+
+    /* One-line value chain — no filled boxes, just accented steps with arrows */
+    .chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin: 10px 0 4px; max-width: 62em; }
+    .chain__step { flex: 1 1 180px; border-bottom: 4px solid #1d70b8; padding: 6px 2px 8px; }
+    .chain__step .chain__label { display: block; font-size: 13px; font-weight: 700; color: #505a5f; }
+    .chain__step .chain__text { font-weight: 700; }
+    .chain__arrow { align-self: center; color: #b1b4b6; font-size: 22px; }
+    @media (max-width: 40em) { .chain__arrow { display: none; } }
 
     .src { font-size: 16px; color: #505a5f; }
 
@@ -84,89 +92,72 @@
 
           <section>
             <div class="value-prop">
-              <p>Everyone is compliant, and regulators can prove it &mdash; for the least possible effort across CE&amp;W.</p>
+              <p>Every producer that should be on the scheme is on it &mdash; and paying the right amount.</p>
             </div>
-            <p class="govuk-body govuk-!-margin-top-4">Three ideas held together: everyone the regulator oversees complies; the regulator can prove it and act where they do not; and that work is kept as light as possible.</p>
-            <p class="govuk-body">&ldquo;Prove it&rdquo; is there on purpose. In this domain the paperwork is what gets faked &mdash; a recycling-evidence note sold for waste never recycled, a waste movement misdescribed. So the outcome is not a declaration on a form, but compliance the regulator can stand behind.</p>
+            <p class="govuk-body govuk-!-margin-top-4">When that holds, three things follow: costs are fairer for producers and local authorities, more packaging gets recycled, and the economy becomes more circular.</p>
+            <p class="govuk-body">This is the polluter-pays principle working as intended. Producers pay for the household packaging they place on the market. Producers who stay off the scheme or under-report do not pay for theirs &mdash; that cost falls on the public purse and, over time, on the producers who comply. <span class="src">(<a class="govuk-link" href="/docs/caseworking/research/compliance-and-scheme-funding">compliance and scheme funding</a>)</span></p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-          <section id="funding">
-            <h2 class="govuk-heading-m">Fairer costs, and more recycling</h2>
-            <p class="govuk-body">pEPR is cost-recovery: producers pay for the household packaging they place on the market, priced by how much they put out. When the system flags an organisation at risk, the aim is to catch it early and support it to compliance &mdash; with fees and sanctions a last resort.</p>
-
-            <h2 class="govuk-heading-m">Compliance doesn&rsquo;t grow the pot. It puts the cost where it belongs.</h2>
-
-            <p class="govuk-body govuk-!-margin-top-4">Producers pay for the packaging they place on the market &mdash; they don&rsquo;t cover the cost of organisations that under-report or stay off the scheme. Packaging that goes unreported or unregistered still becomes waste councils have to manage, and the cost of dealing with it lands on the public purse, not on the producers who comply. Finding under-reporters and the organisations that avoid the scheme makes them pay for the packaging they placed &mdash; so councils recover what it actually costs, and the committed council funding stays resilient against shortfalls.</p>
-
-            <p class="govuk-body">The same accurate data makes the recycling obligation apply to the true amount of packaging &mdash; so more of it needs recycling, demand for reprocessing rises, and more recycling notes are bought. More gets recycled, as far as capacity allows, and the recycling market strengthens. <span class="src">(<a class="govuk-link" href="/docs/caseworking/research/compliance-and-scheme-funding">what good compliance work achieves</a>)</span></p>
+          <section id="ladder">
+            <h2 class="govuk-heading-l">How the vision ladders up</h2>
+            <p class="govuk-body">One line runs from the regulator&rsquo;s work to the circular economy.</p>
+            <div class="chain">
+              <div class="chain__step"><span class="chain__label">The regulator capability</span><span class="chain__text">Finds producers that should be on the scheme but are not, and finds under-reporting by those that are &mdash; and supports them to comply</span></div>
+              <div class="chain__arrow" aria-hidden="true">&rarr;</div>
+              <div class="chain__step"><span class="chain__label">Polluter pays</span><span class="chain__text">Whoever placed the packaging pays for it &mdash; costs are fairer for compliant producers, and local authorities recover what managing the waste actually costs</span></div>
+              <div class="chain__arrow" aria-hidden="true">&rarr;</div>
+              <div class="chain__step"><span class="chain__label">More recycling</span><span class="chain__text">The recycling obligation applies to the true amount of packaging placed on the market, so more packaging is funded for recycling</span></div>
+              <div class="chain__arrow" aria-hidden="true">&rarr;</div>
+              <div class="chain__step"><span class="chain__label">A more circular economy</span><span class="chain__text">The Waste &amp; Circular Economy policy outcomes: reduce waste, increase circularity, prevent waste crime, support growth</span></div>
+            </div>
+            <p class="govuk-body govuk-!-margin-top-4">The first step is ours to deliver. The rest are outcomes the capability contributes to over time &mdash; producers, recyclers and the wider service shape them too. <span class="src">(<a class="govuk-link" href="/docs/caseworking/product/service-outcomes">capability outcomes</a>)</span></p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-          <section id="how">
-            <h2 class="govuk-heading-l">How the effort drops</h2>
-            <p class="govuk-body">Every organisation reports data. The system checks all of it, so regulators don&rsquo;t have to check everyone by hand. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">compliance checks: large direct registrants</a>)</span></p>
+          <section id="regulators">
+            <h2 class="govuk-heading-l">What this means for regulators</h2>
+            <p class="govuk-body">The vision only holds if regulators can find non-compliance without hand-checking everyone. Every producer reports data; the system checks all of it. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">compliance checks: large direct registrants</a>)</span></p>
 
             <div class="value-prop">
               <p>The system does the checking. Regulators do the judging.</p>
             </div>
 
-            <p class="govuk-body govuk-!-margin-top-4">The system handles the checking in three ways:</p>
+            <p class="govuk-body govuk-!-margin-top-4">Day to day, that looks like:</p>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Simple checks run automatically</strong> &mdash; whether the data is complete, adds up, and matches sources the regulator already holds.</li>
-              <li><strong>Risk and likely non-compliance are flagged</strong> &mdash; the system surfaces what signals risk or non-compliance, and points a regulator at it.</li>
-              <li><strong>Regulators analyse what&rsquo;s flagged</strong> &mdash; the cases that need judgement, and only those.</li>
+              <li><strong>Routine checks run automatically</strong> &mdash; whether the data is complete, adds up, and matches sources the regulator already holds. Compliant producers are cleared without manual casework.</li>
+              <li><strong>Risk is flagged, not hunted for</strong> &mdash; the system surfaces the producers that look like they are under-reporting or should be registered and are not, and points a regulator at them.</li>
+              <li><strong>Regulator time goes on judgement</strong> &mdash; the flagged cases, worked from one trusted source of data, in one place, with the evidence behind every decision kept.</li>
             </ul>
 
-            <p class="govuk-body govuk-!-margin-top-4">This is what keeps the effort low. Simple checks run automatically; the regulator&rsquo;s time goes on the cases that need human judgement.</p>
+            <p class="govuk-body govuk-!-margin-top-4">The aim is to catch problems early and support producers back to compliance &mdash; fees and sanctions are a last resort. And because the paperwork in this domain is what gets faked, decisions must be provable: a position the regulator can check against history and source data, not take on trust. <span class="src">(<a class="govuk-link" href="/docs/caseworking/product/service-outcomes">capability outcomes</a>)</span></p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-          <section>
-            <h2 class="govuk-heading-l">Who it covers</h2>
-            <p class="govuk-body">Everyone the regulator oversees, not one scheme. Across circular economy and waste, that means:</p>
+          <section id="strategy">
+            <h2 class="govuk-heading-l">How it fits the Waste &amp; Circular Economy strategy</h2>
+            <p class="govuk-body">The Waste &amp; Circular Economy portfolio vision is one platform across the waste cycle &mdash; &ldquo;creating the data certainty that unlocks fair regulation, informed policy and confident investment&rdquo;. Its principle for regulators: minimise the cost to regulate, and maximise the ease of targeting non-compliance. <span class="src">(W&amp;CE product strategy, EE Big Room, 16 June 2026)</span></p>
+            <p class="govuk-body">This capability is the regulator side of that vision. It delivers at the service level &mdash; good tools for regulators &mdash; while contributing to platform and policy outcomes:</p>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Packaging producers</strong> &mdash; report packaging data and meet recycling obligations.</li>
-              <li><strong>Waste operators</strong> &mdash; permitted sites that receive, treat and dispose of waste.</li>
-              <li><strong>Digital waste tracking users</strong> &mdash; carriers, brokers, dealers and sites recording each step. <span class="src">(<a class="govuk-link" href="https://www.gov.uk/government/news/game-changing-digital-tracking-takes-fight-to-rogue-waste-traders">over 100,000 operators in scope as it expands</a>)</span></li>
-              <li><strong>Reprocessors and exporters</strong> &mdash; accredited firms that recycle packaging waste, or export it for recycling, and issue the evidence notes producers rely on.</li>
+              <li><strong>Service</strong> &mdash; a good service for regulators: the checking done by the system, regulator time on judgement. This is what we deliver.</li>
+              <li><strong>Platform</strong> &mdash; the trusted data and common components the capability runs on, reusable across the waste cycle.</li>
+              <li><strong>Policy</strong> &mdash; reduce waste, increase circularity, prevent waste crime, support growth. This is what the ladder above points at.</li>
             </ul>
+            <p class="govuk-body">The evidence behind this capability is pEPR packaging producers, and that is where the vision starts. The same pattern &mdash; the system checks, regulators judge &mdash; is what the portfolio needs across the rest of the regulated population. Waste operators, digital waste tracking users, reprocessors and exporters all carry compliance risk, and the fraud risk in recycling evidence is real. <span class="src">(<a class="govuk-link" href="https://www.gov.uk/government/news/arrest-made-in-multi-million-pound-waste-packaging-fraud-case">Environment Agency, March 2026</a>)</span></p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-          <section>
-            <h2 class="govuk-heading-l">The evidence behind it</h2>
-            <p class="govuk-body">Why the vision reaches beyond producers. The facts are from research and government publications (June 2026); grouping them into outcomes is our analysis.</p>
-
-            <h3 class="govuk-heading-m">Digital waste tracking</h3>
-            <p class="govuk-body">A single UK-wide service recording where waste goes at every step, replacing paper transfer notes. A voluntary beta from 28 April 2026; mandatory for around 12,000 waste sites from October 2026, and carriers, brokers and dealers from October 2027. <span class="src">(<a class="govuk-link" href="https://defraenvironment.blog.gov.uk/2026/04/28/digital-waste-tracking-what-is-it-and-why-it-matters/">Defra</a>, <a class="govuk-link" href="https://www.gov.uk/government/news/game-changing-digital-tracking-takes-fight-to-rogue-waste-traders">GOV.UK</a>)</span></p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>Waste becomes traceable end to end, so waste crime &mdash; estimated to cost the English economy around &pound;1 billion a year &mdash; is harder to commit and easier to catch. <span class="src">(<a class="govuk-link" href="https://www.gov.uk/government/publications/waste-crime-action-plan/waste-crime-action-plan">Waste Crime Action Plan</a>)</span></li>
-              <li>Regulators are meant to work from consistent data &mdash; spotting risk and stepping in earlier &mdash; rather than chasing paper. <span class="src">(<a class="govuk-link" href="https://defraenvironment.blog.gov.uk/2026/04/28/digital-waste-tracking-what-is-it-and-why-it-matters/">Defra</a>)</span></li>
-            </ul>
-
-            <h3 class="govuk-heading-m govuk-!-margin-top-6">Reprocessors and exporters</h3>
-            <p class="govuk-body">Accredited firms issue PRNs (reprocessors) and PERNs (exporters) as evidence that packaging waste was recycled, or exported for recycling &mdash; the notes producers buy to prove they met their obligations. <span class="src">(<a class="govuk-link" href="https://www.gov.uk/guidance/packaging-waste-2026-registration-and-accreditation-process-for-reprocessors-and-exporters">GOV.UK</a>, <a class="govuk-link" href="https://www.sepa.org.uk/regulations/waste/packaging-waste/accredited-reprocessors-and-exporters/">SEPA</a>)</span></p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>The aim is that every note is genuine and exported waste is really recycled abroad to broadly equivalent standards &mdash; not dumped or burned. <span class="src">(<a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/schedule/8/part/3">SI 2024/1332, Sch 8</a>)</span></li>
-              <li>The fraud risk is real: an NGO investigation put potential PRN fraud at up to around &pound;50 million a year, and in March 2026 the Environment Agency arrested a person over more than &pound;2 million in credits for exports suspected never to have happened. <span class="src">(<a class="govuk-link" href="https://eia-international.org/news/exposed-the-plastics-waste-trade-scams-that-fuel-crime-and-injustice-around-the-world/">EIA</a>, <a class="govuk-link" href="https://www.gov.uk/government/news/arrest-made-in-multi-million-pound-waste-packaging-fraud-case">Environment Agency</a>)</span></li>
-            </ul>
-
-            <p class="govuk-body govuk-!-margin-top-6">Producers, waste tracking users, reprocessors and exporters all point the same way: regulated activity that is <strong>genuinely compliant and provable</strong>, assured by aiming effort at risk rather than checking everyone on paper.</p>
-          </section>
-
-          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-          <section>
+          <section id="hold-lightly">
             <h2 class="govuk-heading-l">What to hold lightly</h2>
             <ul class="govuk-list govuk-list--bullet">
-              <li>The mandatory waste tracking dates (October 2026, then October 2027) are commitments, not delivered states.</li>
-              <li>The waste tracking benefits are the design intent &mdash; the service has only run as a voluntary beta since April 2026, with no measured impact yet.</li>
-              <li>Some fraud figures are estimates: the &pound;50 million rests on a single NGO source, and the &pound;2 million case is at the suspected stage.</li>
+              <li>More recycling depends on recycling capacity growing, not just on accurate data raising the funded obligation &mdash; and on the evidence behind recycling notes being genuine.</li>
+              <li>Fairer costs and a more circular economy are lagging outcomes. The capability contributes to them; it does not deliver them alone, and we should keep saying so.</li>
+              <li>The portfolio alignment is our reading of the strategy deck (16 June 2026), not an agreed mapping &mdash; test it with the portfolio product lead.</li>
+              <li>Evidence to date is pEPR packaging producers. Extending the pattern to the wider regulated population is an expectation, not yet evidenced.</li>
             </ul>
           </section>
 
@@ -174,23 +165,11 @@
 
           <section>
             <h2 class="govuk-heading-m">References</h2>
-            <p class="govuk-body">Gathered and fact-checked through multi-source research, June 2026.</p>
-
-            <h3 class="govuk-heading-s govuk-!-margin-bottom-2">Digital waste tracking</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li><a class="govuk-link" href="https://defraenvironment.blog.gov.uk/2026/04/28/digital-waste-tracking-what-is-it-and-why-it-matters/">Defra &mdash; Digital waste tracking: what is it and why it matters</a> (28 April 2026)</li>
-              <li><a class="govuk-link" href="https://www.gov.uk/government/news/game-changing-digital-tracking-takes-fight-to-rogue-waste-traders">GOV.UK &mdash; Game-changing digital tracking takes the fight to rogue waste traders</a></li>
-              <li><a class="govuk-link" href="https://www.gov.uk/government/publications/waste-crime-action-plan/waste-crime-action-plan">GOV.UK &mdash; Waste Crime Action Plan</a> (March 2026)</li>
-              <li><a class="govuk-link" href="https://environmentagency.blog.gov.uk/2026/04/30/digital-waste-tracking-goes-live-a-major-step-forward-in-stopping-waste-crime/">Environment Agency &mdash; Digital waste tracking goes live</a> (30 April 2026)</li>
-            </ul>
-
-            <h3 class="govuk-heading-s govuk-!-margin-bottom-2 govuk-!-margin-top-4">Reprocessors and exporters</h3>
-            <ul class="govuk-list govuk-list--bullet">
-              <li><a class="govuk-link" href="https://www.gov.uk/guidance/packaging-waste-2026-registration-and-accreditation-process-for-reprocessors-and-exporters">GOV.UK &mdash; 2026 registration and accreditation process for reprocessors and exporters</a></li>
-              <li><a class="govuk-link" href="https://www.gov.uk/guidance/recording-and-reporting-packaging-waste-reprocessors-and-exporters">GOV.UK &mdash; Recording and reporting packaging waste: reprocessors and exporters</a></li>
-              <li><a class="govuk-link" href="https://www.sepa.org.uk/regulations/waste/packaging-waste/accredited-reprocessors-and-exporters/">SEPA &mdash; Accredited reprocessors and exporters</a></li>
-              <li><a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/schedule/8/part/3">Producer Responsibility (Packaging and Packaging Waste) Regulations 2024, Sch 8 Part 3</a></li>
-              <li><a class="govuk-link" href="https://eia-international.org/news/exposed-the-plastics-waste-trade-scams-that-fuel-crime-and-injustice-around-the-world/">EIA &mdash; Exposed: the plastics waste trade scams</a></li>
+              <li>Waste &amp; Circular Economy product strategy &mdash; EE Big Room day, 16 June 2026 (internal deck, Defra Digital)</li>
+              <li><a class="govuk-link" href="/docs/caseworking/product/service-outcomes">Capability outcomes</a> &mdash; the three audiences and nine outcomes this vision ladders from</li>
+              <li><a class="govuk-link" href="/docs/caseworking/research/compliance-and-scheme-funding">Compliance and scheme funding</a> &mdash; why compliance work makes costs fairer rather than growing the pot</li>
+              <li><a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">Compliance checks: large direct registrants</a> &mdash; the real checks the system would take on</li>
               <li><a class="govuk-link" href="https://www.gov.uk/government/news/arrest-made-in-multi-million-pound-waste-packaging-fraud-case">GOV.UK &mdash; Arrest made in multi-million pound waste packaging fraud case</a> (March 2026)</li>
             </ul>
           </section>
