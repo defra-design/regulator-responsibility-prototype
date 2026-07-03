@@ -49,28 +49,25 @@
     .arrow { position: relative; width: 3px; height: 40px; background: #0b0c0c; flex: none; }
     .arrow--down::after { content: ""; position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top: 9px solid #0b0c0c; }
 
-    /* Diagram 1 — capability stack */
-    .stack { display: flex; flex-direction: column; gap: 6px; }
-    .cap { padding: 12px 16px; font-size: 19px; line-height: 1.35; display: grid; grid-template-columns: minmax(15em, auto) 1fr auto; gap: 4px 12px; align-items: baseline; }
-    .cap span { font-size: 16px; color: #505a5f; }
-    .cap--missing { background: #f3f2f1; border: 2px dashed #505a5f; }
-    .cap--issues { background: #f4f8fb; border: 2px dashed #1d70b8; }
-    .cap--issues span { color: #0b0c0c; }
-    .cap--built { background: #d2e2f1; border: 2px solid #1d70b8; }
-    .cap--built span { color: #0b0c0c; }
-    .cap__tag { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #0b0c0c; justify-self: end; white-space: nowrap; }
-    @media (max-width: 40em) { .cap { grid-template-columns: 1fr; } .cap__tag { justify-self: start; white-space: normal; } }
-
-    /* Capability groups — compliance checks is the majority of the work */
+    /* Core-and-wrapper — compliance checks at the core, casework wrapped around it */
     .group__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; }
     .group__label { font-weight: 700; font-size: 19px; text-transform: uppercase; letter-spacing: .05em; margin: 0; }
     .group__sub { font-size: 16px; color: #505a5f; margin: 2px 0 16px; }
-    .group--compliance { border: 3px dashed #505a5f; background: #f3f2f1; padding: 22px 24px 26px; }
+    .group--compliance { border: 3px dashed #505a5f; background: #f3f2f1; padding: 22px 24px 26px; margin: 14px 0; }
     .group--compliance .group__sub { color: #0b0c0c; }
-    .group--casework { border: 3px solid #b1b4b6; background: #ffffff; padding: 18px 20px; margin-top: 16px; }
     .group__tag { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #0b0c0c; }
 
-    /* Check cards inside the compliance checks container */
+    /* The casework wrapper frame */
+    .wrapper { border: 3px solid #0b0c0c; background: #ffffff; padding: 18px 20px 20px; }
+    .wrapper__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 40em) { .wrapper__row { grid-template-columns: 1fr; } }
+    .wrapper__hint { font-size: 16px; color: #505a5f; margin: 8px 0 0; }
+    .wrap-cap { background: #f3f2f1; border: 2px dashed #505a5f; padding: 12px 14px; font-size: 16px; line-height: 1.35; }
+    .wrap-cap--built { background: #d2e2f1; border: 2px solid #1d70b8; }
+    .wrap-cap strong { display: block; font-size: 19px; }
+    .wrap-cap .group__tag { display: block; margin-top: 6px; }
+
+    /* Check cards inside the compliance checks core */
     .checks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 40em) { .checks-grid { grid-template-columns: 1fr; } }
     .check { background: #ffffff; border: 2px dashed #505a5f; padding: 12px 14px; font-size: 16px; line-height: 1.35; }
@@ -219,50 +216,56 @@
 
           <div class="needs" aria-hidden="true">
             <span class="arrow arrow--down"></span>
-            <span class="needs__label">Every stage of the process requires the same capabilities &mdash; compliance checks, the majority of the work, supported by casework</span>
+            <span class="needs__label">Every stage of the process runs on the same capabilities &mdash; compliance checks at the core, wrapped by the casework that makes them efficient</span>
           </div>
 
-          <div class="group group--compliance">
-            <div class="group__head">
-              <p class="group__label">Compliance checks</p>
-              <span class="group__tag">Not in the service</span>
-            </div>
-            <p class="group__sub">The majority of the work &mdash; the checks that turn a submission into a decision, today done in spreadsheets and checklists</p>
-            <div class="checks-grid">
-              <div class="check"><strong>Validating submission data</strong> Deterministic rules about a single submission</div>
-              <div class="check"><strong>Validating against external sources</strong> Identity and details against Companies House, FAME and enrolment records</div>
-              <div class="check"><strong>Cross-referencing across submissions</strong> The submission against the registration, and resubmissions against what was last accepted</div>
-              <div class="check"><strong>Historical data checks</strong> Consistency across H1 and H2, and against last year</div>
-              <div class="check check--issues"><strong>Payment received</strong> Bacs and GOV.UK Pay; manual reconciliation today</div>
-            </div>
-            <p class="src govuk-!-margin-top-3 govuk-!-margin-bottom-0">These kinds cover the 74 real check and task types found in the regulator spreadsheets, and the checks the problem statement describes: identity, eligibility, group and structure, classification, plausibility and history. (<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#categories">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</p>
-          </div>
-
-          <div class="group group--casework">
+          <div class="wrapper">
             <div class="group__head">
               <p class="group__label">Casework</p>
             </div>
-            <p class="group__sub">The workflow around the checks</p>
-            <div class="stack">
-              <div class="cap cap--missing">
+            <p class="group__sub">The wrapper around the core &mdash; what lets the checks run efficiently</p>
+
+            <div class="wrapper__row">
+              <div class="wrap-cap">
                 <strong>Allocation</strong>
-                <span>Knowing who is working on what, and giving out the work</span>
-                <span class="cap__tag">Not in the service</span>
+                Knowing who is working on what, and giving out the work
+                <span class="group__tag">Not in the service</span>
               </div>
-              <div class="cap cap--missing">
+              <div class="wrap-cap">
                 <strong>Prioritising work</strong>
-                <span>Seeing what has come in and what needs attention first</span>
-                <span class="cap__tag">Not in the service</span>
+                Seeing what has come in and what needs attention first
+                <span class="group__tag">Not in the service</span>
               </div>
-              <div class="cap cap--missing">
+            </div>
+            <p class="wrapper__hint">Route the work in &darr;</p>
+
+            <div class="group group--compliance">
+              <div class="group__head">
+                <p class="group__label">Compliance checks</p>
+                <span class="group__tag">Not in the service</span>
+              </div>
+              <p class="group__sub">The core of the work &mdash; the checks that turn a submission into a decision, today done in spreadsheets and checklists</p>
+              <div class="checks-grid">
+                <div class="check"><strong>Validating submission data</strong> Deterministic rules about a single submission</div>
+                <div class="check"><strong>Validating against external sources</strong> Identity and details against Companies House, FAME and enrolment records</div>
+                <div class="check"><strong>Cross-referencing across submissions</strong> The submission against the registration, and resubmissions against what was last accepted</div>
+                <div class="check"><strong>Historical data checks</strong> Consistency across H1 and H2, and against last year</div>
+                <div class="check check--issues"><strong>Payment received</strong> Bacs and GOV.UK Pay; manual reconciliation today</div>
+              </div>
+              <p class="src govuk-!-margin-top-3 govuk-!-margin-bottom-0">These kinds cover the 74 real check and task types found in the regulator spreadsheets, and the checks the problem statement describes: identity, eligibility, group and structure, classification, plausibility and history. (<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#categories">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</p>
+            </div>
+
+            <p class="wrapper__hint">Record and act on the outcome &darr;</p>
+            <div class="wrapper__row">
+              <div class="wrap-cap">
                 <strong>Case notes</strong>
-                <span>A record of the work done on a producer, and why</span>
-                <span class="cap__tag">Not in the service</span>
+                A record of the work done on a producer, and why
+                <span class="group__tag">Not in the service</span>
               </div>
-              <div class="cap cap--built">
+              <div class="wrap-cap wrap-cap--built">
                 <strong>Actioning</strong>
-                <span>Download the submission file; record the decision &mdash; accept or cancel the submission</span>
-                <span class="cap__tag">In the service</span>
+                Download the submission file; record the decision &mdash; accept or cancel the submission
+                <span class="group__tag">In the service</span>
               </div>
             </div>
           </div>
