@@ -61,10 +61,21 @@
     .cap__tag { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #0b0c0c; justify-self: end; white-space: nowrap; }
     @media (max-width: 40em) { .cap { grid-template-columns: 1fr; } .cap__tag { justify-self: start; white-space: normal; } }
 
-    /* Nested checks inside the compliance checks capability */
-    .cap__nests { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .chip { background: #ffffff; border: 2px dashed #505a5f; padding: 6px 10px; font-size: 16px; line-height: 1.3; }
-    .chip--issues { border-color: #1d70b8; background: #f4f8fb; }
+    /* Capability groups — compliance checks is the majority of the work */
+    .group__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; }
+    .group__label { font-weight: 700; font-size: 19px; text-transform: uppercase; letter-spacing: .05em; margin: 0; }
+    .group__sub { font-size: 16px; color: #505a5f; margin: 2px 0 16px; }
+    .group--compliance { border: 3px dashed #505a5f; background: #f3f2f1; padding: 22px 24px 26px; }
+    .group--compliance .group__sub { color: #0b0c0c; }
+    .group--casework { border: 3px solid #b1b4b6; background: #ffffff; padding: 18px 20px; margin-top: 16px; }
+    .group__tag { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #0b0c0c; }
+
+    /* Check cards inside the compliance checks container */
+    .checks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 40em) { .checks-grid { grid-template-columns: 1fr; } }
+    .check { background: #ffffff; border: 2px dashed #505a5f; padding: 12px 14px; font-size: 16px; line-height: 1.35; }
+    .check strong { display: block; font-size: 19px; }
+    .check--issues { border-color: #1d70b8; background: #f4f8fb; }
 
     /* Diagram 2 — approach grids */
     .grid-scroll { overflow-x: auto; margin: 14px 0 6px; position: relative; }
@@ -208,41 +219,50 @@
 
           <div class="needs" aria-hidden="true">
             <span class="arrow arrow--down"></span>
-            <span class="needs__label">Every stage of the process requires the same set of capabilities</span>
+            <span class="needs__label">Every stage of the process requires the same capabilities &mdash; compliance checks, the majority of the work, supported by casework</span>
           </div>
 
-          <div class="stack">
-            <div class="cap cap--missing">
-              <strong>Allocation</strong>
-              <span>Knowing who is working on what, and giving out the work</span>
-              <span class="cap__tag">Not in the service</span>
+          <div class="group group--compliance">
+            <div class="group__head">
+              <p class="group__label">Compliance checks</p>
+              <span class="group__tag">Not in the service</span>
             </div>
-            <div class="cap cap--missing">
-              <strong>Dashboard and prioritising work</strong>
-              <span>Seeing what has come in and what needs attention first</span>
-              <span class="cap__tag">Not in the service</span>
+            <p class="group__sub">The majority of the work &mdash; the checks that turn a submission into a decision, today done in spreadsheets and checklists</p>
+            <div class="checks-grid">
+              <div class="check"><strong>Validating submission data</strong> The rules run against a single submission</div>
+              <div class="check"><strong>Validating against external sources</strong> Such as Companies House</div>
+              <div class="check"><strong>Cross-referencing across submissions</strong> Consistency between registration, packaging data and certificates</div>
+              <div class="check"><strong>Historical data checks</strong> Comparing against previous years' data</div>
+              <div class="check check--issues"><strong>Payment received</strong> Bacs and GOV.UK Pay; manual reconciliation today</div>
             </div>
-            <div class="cap cap--missing">
-              <strong>Compliance checks</strong>
-              <span>The checks that turn a submission into a decision &mdash; today done in spreadsheets and checklists</span>
-              <span class="cap__tag">Not in the service</span>
-              <div class="cap__nests">
-                <span class="chip">Validating submission data</span>
-                <span class="chip">Historical data checks</span>
-                <span class="chip">Validating against external sources</span>
-                <span class="chip">Cross-referencing across submissions</span>
-                <span class="chip chip--issues">Payment received (Bacs, GOV.UK Pay)</span>
+          </div>
+
+          <div class="group group--casework">
+            <div class="group__head">
+              <p class="group__label">Casework</p>
+            </div>
+            <p class="group__sub">The workflow around the checks</p>
+            <div class="stack">
+              <div class="cap cap--missing">
+                <strong>Allocation</strong>
+                <span>Knowing who is working on what, and giving out the work</span>
+                <span class="cap__tag">Not in the service</span>
               </div>
-            </div>
-            <div class="cap cap--missing">
-              <strong>Case notes</strong>
-              <span>A record of the work done on a producer, and why</span>
-              <span class="cap__tag">Not in the service</span>
-            </div>
-            <div class="cap cap--built">
-              <strong>Actioning</strong>
-              <span>Download the submission file; record the decision &mdash; accept or cancel the submission</span>
-              <span class="cap__tag">In the service</span>
+              <div class="cap cap--missing">
+                <strong>Prioritising work</strong>
+                <span>Seeing what has come in and what needs attention first</span>
+                <span class="cap__tag">Not in the service</span>
+              </div>
+              <div class="cap cap--missing">
+                <strong>Case notes</strong>
+                <span>A record of the work done on a producer, and why</span>
+                <span class="cap__tag">Not in the service</span>
+              </div>
+              <div class="cap cap--built">
+                <strong>Actioning</strong>
+                <span>Download the submission file; record the decision &mdash; accept or cancel the submission</span>
+                <span class="cap__tag">In the service</span>
+              </div>
             </div>
           </div>
 
@@ -269,7 +289,7 @@
 
           <div class="grid-scroll">
             <table class="capgrid">
-              <caption class="govuk-visually-hidden">Approach 1: all six capabilities built for the direct registrants team only</caption>
+              <caption class="govuk-visually-hidden">Approach 1: all five capabilities built for the direct registrants team only</caption>
               <thead>
                 <tr>
                   <th scope="col"><span class="govuk-visually-hidden">Capability</span></th>
@@ -284,7 +304,7 @@
               </thead>
               <tbody>
                 <tr><th scope="row">Allocation</th><td class="on"><span class="govuk-visually-hidden">Built and turned on</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td></tr>
-                <tr><th scope="row">Dashboard and prioritising</th><td class="on"><span class="govuk-visually-hidden">Built and turned on</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td></tr>
+                <tr><th scope="row">Prioritising work</th><td class="on"><span class="govuk-visually-hidden">Built and turned on</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td></tr>
                 <tr><th scope="row">Compliance checks</th><td class="on"><span class="govuk-visually-hidden">Built and turned on</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td></tr>
                 <tr><th scope="row">Case notes</th><td class="on"><span class="govuk-visually-hidden">Built and turned on</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td></tr>
                 <tr><th scope="row">Actioning</th><td class="on"><span class="govuk-visually-hidden">Built and turned on</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td></tr>
@@ -312,7 +332,7 @@
               </thead>
               <tbody>
                 <tr><th scope="row">Allocation</th><td class="on"><span class="govuk-visually-hidden">Built and turned on</span></td><td class="on"><span class="govuk-visually-hidden">Built and turned on</span></td><td class="on"><span class="govuk-visually-hidden">Built and turned on</span></td><td class="on"><span class="govuk-visually-hidden">Built and turned on</span></td><td class="on"><span class="govuk-visually-hidden">Built and turned on</span></td><td class="on"><span class="govuk-visually-hidden">Built and turned on</span></td><td class="on"><span class="govuk-visually-hidden">Built and turned on</span></td></tr>
-                <tr><th scope="row">Dashboard and prioritising</th><td class="next"><span class="govuk-visually-hidden">Next release</span></td><td class="next"><span class="govuk-visually-hidden">Next release</span></td><td class="next"><span class="govuk-visually-hidden">Next release</span></td><td class="next"><span class="govuk-visually-hidden">Next release</span></td><td class="next"><span class="govuk-visually-hidden">Next release</span></td><td class="next"><span class="govuk-visually-hidden">Next release</span></td><td class="next"><span class="govuk-visually-hidden">Next release</span></td></tr>
+                <tr><th scope="row">Prioritising work</th><td class="next"><span class="govuk-visually-hidden">Next release</span></td><td class="next"><span class="govuk-visually-hidden">Next release</span></td><td class="next"><span class="govuk-visually-hidden">Next release</span></td><td class="next"><span class="govuk-visually-hidden">Next release</span></td><td class="next"><span class="govuk-visually-hidden">Next release</span></td><td class="next"><span class="govuk-visually-hidden">Next release</span></td><td class="next"><span class="govuk-visually-hidden">Next release</span></td></tr>
                 <tr><th scope="row">Compliance checks</th><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td></tr>
                 <tr><th scope="row">Case notes</th><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td></tr>
                 <tr><th scope="row">Actioning</th><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td><td><span class="govuk-visually-hidden">Still off the service</span></td></tr>
@@ -355,7 +375,7 @@
               </div>
               <div class="seam">
                 <div class="seam__arrow seam__arrow--right"></div>
-                <strong>Read-only data feed</strong> Submission data feeds into the new platform &mdash; the foundation for automated checks, allocation and dashboards
+                <strong>Read-only data feed</strong> Submission data feeds into the new platform &mdash; the foundation for automated checks, allocation and prioritising
               </div>
               <div class="seam seam--later">
                 <div class="seam__arrow seam__arrow--left"></div>
@@ -369,7 +389,7 @@
               <div class="pitem"><strong>Compliance checks</strong> Standalone UI, reached by a CTA; manual checks work on downloaded data, automated checks need the data feed</div>
               <div class="pitem"><strong>Case notes</strong> New data, owned here; needs only a shared organisation identifier</div>
               <div class="pitem"><strong>Allocation</strong> New UI here; the work list is read from the old world while the data stays there temporarily</div>
-              <div class="pitem"><strong>Dashboard and prioritising</strong> Reads the data feed; tolerates a periodic feed &mdash; today's baseline is downloaded snapshots</div>
+              <div class="pitem"><strong>Prioritising work</strong> Reads the data feed; tolerates a periodic feed &mdash; today's baseline is downloaded snapshots</div>
             </div>
 
           </div>
@@ -388,6 +408,16 @@
           </ul>
 
           <p class="govuk-body">Only the first level is out of scope. The other three cannot run off a manually downloaded file: they need the submission data in the new system, or reliable access to the old one, to analyse and act on the data. That changes the strategy in two ways. First, the read-only data feed is not plumbing for allocation and dashboards &mdash; it is the foundation the automated checks stand on, and the first thing to build. Second, compliance checks lands in stages: a manual checklist can ship early through the CTA, and automated checks, triggers and risk scoring follow as the feed matures. The automation is worth building towards &mdash; around two-thirds of the checks in the real regulator spreadsheets are deterministic. Risk scoring also needs history, which is why CDP must keep its own copies of the data from day one. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">regulator checklist: large direct registrants</a>)</span></p>
+
+          <p class="govuk-body">The checks themselves would not be built all at once either. The product decision inside the capability is which kind of check to build first. A suggested order, based on how much data each kind needs &mdash; to be tested, not taken as given:</p>
+
+          <ol class="govuk-list govuk-list--number">
+            <li><strong>Validating submission data</strong> &mdash; deterministic rules over a single submission; a substantial share of the real checklists and the least data required</li>
+            <li><strong>Validating against external sources</strong> &mdash; reuses established look-ups such as Companies House</li>
+            <li><strong>Cross-referencing across submissions</strong> &mdash; needs more than one submission in the feed</li>
+            <li><strong>Historical data checks</strong> &mdash; needs history the new system has to accumulate first, because RPD keeps only 6 months</li>
+            <li><strong>Payment received</strong> &mdash; the poorest dataset, until payments are fixed in a future system</li>
+          </ol>
 
           <p class="govuk-body">Payments is not a capability in its own right &mdash; it is one of the checks. At heart the question is: has the producer paid? The payment dataset is poor today: most payments arrive by Bacs and are reconciled by hand, and GOV.UK Pay covers only small amounts and is not always accurate. It is another input the checks capability needs; fixing how payments are taken and recorded is a job for a future system.</p>
 
@@ -412,7 +442,7 @@
               </tr>
               <tr class="govuk-table__row">
                 <th scope="row" class="govuk-table__header">Compliance checks</th>
-                <td class="govuk-table__cell">Standalone CDP app, reached by a CTA on the record; manual checklist first, then automated checks, triggers and risk scoring as the feed matures</td>
+                <td class="govuk-table__cell">Standalone CDP app, reached by a CTA on the record; manual checklist first, then automated &mdash; one kind of check at a time, starting with validating submission data</td>
                 <td class="govuk-table__cell">The data feed &mdash; automated checks need the data in the new system or reliable access to it; writes nothing back</td>
                 <td class="govuk-table__cell">First capability, in stages</td>
               </tr>
@@ -429,7 +459,7 @@
                 <td class="govuk-table__cell">Early, in parallel</td>
               </tr>
               <tr class="govuk-table__row">
-                <th scope="row" class="govuk-table__header">Dashboard and prioritising</th>
+                <th scope="row" class="govuk-table__header">Prioritising work</th>
                 <td class="govuk-table__cell">CDP app over a read-only feed of submission arrivals and statuses</td>
                 <td class="govuk-table__cell">Read-only feed; staleness is tolerable against today's snapshot baseline</td>
                 <td class="govuk-table__cell">Middle &mdash; prioritising needs allocation in place</td>
@@ -466,6 +496,7 @@
           <p class="govuk-body">This is a conversation starter, not a roadmap. The open questions are:</p>
           <ul class="govuk-list govuk-list--bullet">
             <li>which capability to build first &mdash; the platform constraint points at the data feed, then compliance checks on top of it; the <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">capability outcomes</a> (which outcome each capability moves) should confirm or challenge that</li>
+            <li>within compliance checks, whether validating submission data is the right first kind of check &mdash; the suggested order is based on data needed, not yet on impact</li>
             <li>what form the data feed takes &mdash; an API over RPD or a copied dataset &mdash; and how fresh it has to be for automated checks, triggers and risk scoring</li>
             <li>what "turned on for a team" means for teams whose work differs most from the direct registrants pattern &mdash; and how much per-team adaptation erodes the build-once benefit</li>
             <li>whether the known payments issues have to be fixed before the schemes team can work in the service at all &mdash; to confirm with that team</li>
