@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>Delivering value for regulators sooner</title>
-  <meta name="description" content="A visual product approach: the capabilities one regulator team needs to work end to end, and why building each capability across teams delivers value sooner.">
+  <meta name="description" content="A visual product approach: the processes one regulator team needs to work end to end, and why building each process across teams delivers value sooner.">
   <meta name="artifact-type" content="product">
   <meta name="artifact-date" content="2026-07-03">
 
@@ -46,7 +46,7 @@
     .data-layer { background: #d2e2f1; border: 3px solid #1d70b8; padding: 14px 20px; margin-top: 6px; font-size: 16px; line-height: 1.35; }
     .data-layer strong { display: block; font-size: 19px; }
 
-    /* Connector between process and capability stack */
+    /* Connector between the process strip and the diagram */
     .needs { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 8px; }
     .needs__label { font-size: 16px; color: #0b0c0c; max-width: 28em; }
     .arrow { position: relative; width: 3px; height: 40px; background: #0b0c0c; flex: none; }
@@ -178,15 +178,15 @@
           <h1 class="govuk-heading-xl">Delivering value for regulators sooner</h1>
 
           <div class="value-prop">
-            <p>For one team to run its end-to-end process in the service, five capabilities are needed. One exists today. Most of the five are not specific to that team &mdash; so building each capability once, for every team, delivers value sooner than building all five for one team.</p>
+            <p>One team's end-to-end work is six processes. Two run in the service today &mdash; downloading the submission data and actioning the outcome. Most of the six are not specific to that team &mdash; so building each process once, for every team, delivers value sooner than building them all for one team.</p>
           </div>
 
           <h2 class="govuk-heading-m govuk-!-margin-top-6">TL;DR</h2>
           <ul class="govuk-list govuk-list--bullet">
-            <li>One team's full process needs five capabilities built before anyone benefits &mdash; and that team manages around 5% of producers.</li>
-            <li>Turning a capability on across teams delivers value with every release, to every team that needs it &mdash; including the teams overseeing the other 95% of producers.</li>
-            <li>Each release is smaller, lands sooner and is tested by several teams at once. The direct registrants team still gets its end-to-end process, one capability at a time.</li>
-            <li>The platform migration reinforces this: new builds go on CDP beside RPD, which favours standalone capabilities &mdash; a submission data feed first, then compliance checks on top of it.</li>
+            <li>One team's workflow runs on six processes; four would have to be built before that team benefits &mdash; and it manages around 5% of producers.</li>
+            <li>Turning a process on across teams delivers value with every release, to every team that needs it &mdash; including the teams overseeing the other 95% of producers.</li>
+            <li>Each release is smaller, lands sooner and is tested by several teams at once. The direct registrants team still gets its end-to-end workflow, one process at a time.</li>
+            <li>The platform migration reinforces this: new builds go on CDP beside RPD, which favours standalone processes &mdash; a submission data feed first, then compliance checks on top of it.</li>
           </ul>
 
           <p class="govuk-body govuk-!-margin-top-4">The <a class="govuk-link" href="/docs/caseworking/reference/regulator-workflow">regulator workflow</a> shows that RPD stores the submission file and records the decision &mdash; everything between happens off the service, in tracker spreadsheets and checklists. This page looks at what that means for a product plan, using the direct registrants team as the example.</p>
@@ -218,13 +218,16 @@
           </div>
 
           <div class="data-layer">
-            <strong>Submission data</strong>
-            Producer submissions arrive and are stored in the service &mdash; the data the rest of the workflow runs on, across every process
+            <div class="group__head">
+              <strong>Submission data</strong>
+              <span class="group__tag">In the service</span>
+            </div>
+            Producer submissions arrive, are stored, and are downloaded by regulators &mdash; the data everything below runs on, at every stage
           </div>
 
           <div class="needs" aria-hidden="true">
             <span class="arrow arrow--down"></span>
-            <span class="needs__label">Every stage of the process runs on the same capabilities &mdash; compliance checks at the core, wrapped by the casework that makes them efficient</span>
+            <span class="needs__label">Every stage runs on the same processes &mdash; compliance checks at the core, wrapped by the casework that makes them efficient</span>
           </div>
 
           <div class="wrapper">
@@ -272,13 +275,13 @@
               </div>
               <div class="wrap-cap wrap-cap--built">
                 <strong>Actioning</strong>
-                Download the submission file; record the decision &mdash; accept or cancel the submission
+                Deciding the outcome of the submission &mdash; accept or cancel, recorded in the service
                 <span class="group__tag">In the service</span>
               </div>
             </div>
           </div>
 
-          <p class="govuk-body govuk-!-margin-top-4">To move this one team's process into the service, four of these five capabilities would need to be built. Until the stack is complete, the work stays where it is today &mdash; off the service. These five capabilities cover producer-level casework; scheme-level risk profiling sits outside the scope of this page. <span class="src">(<a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</span></p>
+          <p class="govuk-body govuk-!-margin-top-4">Two of these processes run in the service today: downloading the submission data, and actioning the outcome. To move the whole workflow into the service, the other four would need to be built. Until then, the work stays where it is today &mdash; off the service. These processes cover producer-level casework; scheme-level risk profiling sits outside the scope of this page. <span class="src">(<a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</span></p>
 
         </div>
       </div>
@@ -288,20 +291,20 @@
 
           <h2 class="govuk-heading-l govuk-!-margin-top-6">Two ways to build it</h2>
 
-          <p class="govuk-body">These capabilities are not specific to the direct registrants team. Other teams allocate work, prioritise what needs attention, check compliance and keep records &mdash; today in their own spreadsheets, trackers and Power BI reports. That opens two build strategies. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></p>
+          <p class="govuk-body">These processes are not specific to the direct registrants team. Other teams allocate work, prioritise what needs attention, check compliance and keep records &mdash; today in their own spreadsheets, trackers and Power BI reports. That opens two build strategies. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></p>
 
           <div class="legend legend2" aria-hidden="true">
             <span class="legend__item"><span class="key key--on"></span> Built and turned on</span>
             <span class="legend__item"><span class="key key--next"></span> Next release</span>
             <span class="legend__item"><span class="key key--none"></span> Still off the service</span>
           </div>
-          <p class="src">Grid cells use a bolder fill of the same blue as the capability stack above, so they read at a small size.</p>
+          <p class="src">Grid cells use a bolder fill of the same blue as the diagram above, so they read at a small size.</p>
 
           <h3 class="govuk-heading-m">Approach 1: build everything for one team</h3>
 
           <div class="grid-scroll">
             <table class="capgrid">
-              <caption class="govuk-visually-hidden">Approach 1: all five capabilities built for the direct registrants team only</caption>
+              <caption class="govuk-visually-hidden">Approach 1: all five processes built for the direct registrants team only</caption>
               <thead>
                 <tr>
                   <th scope="col"><span class="govuk-visually-hidden">Capability</span></th>
@@ -323,13 +326,13 @@
               </tbody>
             </table>
           </div>
-          <p class="capgrid__note">Deep and narrow. Nothing changes for any team until the last capability lands &mdash; and when it does, it reaches one team, managing around 5% of producers. Every other team keeps working off the service. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></p>
+          <p class="capgrid__note">Deep and narrow. Nothing changes for any team until the last process lands &mdash; and when it does, it reaches one team, managing around 5% of producers. Every other team keeps working off the service. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></p>
 
-          <h3 class="govuk-heading-m govuk-!-margin-top-6">Approach 2: build a capability, turn it on across teams</h3>
+          <h3 class="govuk-heading-m govuk-!-margin-top-6">Approach 2: build a process once, turn it on across teams</h3>
 
           <div class="grid-scroll">
             <table class="capgrid">
-              <caption class="govuk-visually-hidden">Approach 2: one capability at a time, turned on for every team</caption>
+              <caption class="govuk-visually-hidden">Approach 2: one process at a time, turned on for every team</caption>
               <thead>
                 <tr>
                   <th scope="col"><span class="govuk-visually-hidden">Capability</span></th>
@@ -351,9 +354,9 @@
               </tbody>
             </table>
           </div>
-          <p class="capgrid__note">Shallow and wide. Each capability delivers value the moment it lands, to every team that needs it &mdash; including the teams managing the other 95% of producers. The order of the rows is a product decision, not a given.</p>
+          <p class="capgrid__note">Shallow and wide. Each process delivers value the moment it lands, to every team that needs it &mdash; including the teams managing the other 95% of producers. The order of the rows is a product decision, not a given.</p>
 
-          <p class="govuk-body govuk-!-margin-top-4">Not every team needs every capability to the same depth &mdash; the grid shows breadth of relevance, not identical requirements. But the cross-team need is real: the compliance team tracks its investigative work in manual Excel trackers, the data and risk profiling team builds its own Power BI reports to see what needs attention, and the schemes team calculates fees in a separate offline process. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></p>
+          <p class="govuk-body govuk-!-margin-top-4">Not every team needs every process to the same depth &mdash; the grid shows breadth of relevance, not identical requirements. But the cross-team need is real: the compliance team tracks its investigative work in manual Excel trackers, the data and risk profiling team builds its own Power BI reports to see what needs attention, and the schemes team calculates fees in a separate offline process. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></p>
 
         </div>
       </div>
@@ -363,7 +366,7 @@
 
           <h2 class="govuk-heading-l govuk-!-margin-top-6">Factoring in the platform migration</h2>
 
-          <p class="govuk-body">There is a technical constraint on both approaches: new builds go on Defra's Core Delivery Platform (CDP), while RPD stays on its existing platform for now. So "turning a capability on" means building it on CDP, and in the short term old and new platforms run side by side &mdash; a mixed estate. That makes it hard to put a capability inside every RPD process. The way through is capabilities that stand <em>beside</em> the processes rather than inside them. <span class="src">(<a class="govuk-link" href="https://technology.blog.gov.uk/2025/04/25/platform-based-delivery-with-defras-core-delivery-platform/">Platform-based delivery with Defra's CDP</a>)</span></p>
+          <p class="govuk-body">There is a technical constraint on both approaches: new builds go on Defra's Core Delivery Platform (CDP), while RPD stays on its existing platform for now. So "turning a process on" means building it on CDP, and in the short term old and new platforms run side by side &mdash; a mixed estate. That makes it hard to rebuild something inside every RPD journey. The way through is processes that stand <em>beside</em> RPD rather than inside it. <span class="src">(<a class="govuk-link" href="https://technology.blog.gov.uk/2025/04/25/platform-based-delivery-with-defras-core-delivery-platform/">Platform-based delivery with Defra's CDP</a>)</span></p>
 
           <div class="legend" aria-hidden="true">
             <span class="legend__item"><span class="key key--built"></span> RPD &mdash; existing platform</span>
@@ -375,8 +378,8 @@
             <div class="platform platform--rpd">
               <p class="platform__label">RPD &mdash; existing platform</p>
               <p class="platform__sub">Stays where it is, for now</p>
-              <div class="pitem"><strong>Submission data</strong> The system of record for what producers submit</div>
-              <div class="pitem"><strong>Actioning</strong> The submission file is downloaded, and decisions &mdash; accept or cancel &mdash; are recorded here today</div>
+              <div class="pitem"><strong>Submission data</strong> The system of record for what producers submit; regulators download it from here today</div>
+              <div class="pitem"><strong>Actioning</strong> The outcome of the submission &mdash; accept or cancel &mdash; is decided and recorded here today</div>
               <div class="pitem"><strong>Payment data</strong> Fees are calculated here; payments arrive by Bacs and GOV.UK Pay, so checking a producer has paid is manual today</div>
             </div>
 
@@ -397,7 +400,7 @@
 
             <div class="platform platform--cdp">
               <p class="platform__label">CDP &mdash; new platform</p>
-              <p class="platform__sub">Where every new capability is built</p>
+              <p class="platform__sub">Where every new process is built</p>
               <div class="pitem"><strong>Compliance checks</strong> Standalone UI, reached by a CTA; manual checks work on downloaded data, automated checks need the data feed</div>
               <div class="pitem"><strong>Case notes</strong> New data, owned here; needs only a shared organisation identifier</div>
               <div class="pitem"><strong>Allocation</strong> New UI here; the work list is read from the old world while the data stays there temporarily</div>
@@ -406,11 +409,11 @@
 
           </div>
 
-          <p class="govuk-body govuk-!-margin-top-4">The capabilities that are missing are the ones easiest to build beside RPD: they read data or own new data, and write nothing back. Actioning &mdash; the thing RPD already does &mdash; is the hardest to move, because RPD is the system of record for the decision. Payment data stays in RPD too, joining the feed as another dataset for the checks.</p>
+          <p class="govuk-body govuk-!-margin-top-4">The processes that are missing are the ones easiest to build beside RPD: they read data or own new data, and write nothing back. Actioning &mdash; the thing RPD already does &mdash; is the hardest to move, because RPD is the system of record for the decision. Payment data stays in RPD too, joining the feed as another dataset for the checks.</p>
 
           <h3 class="govuk-heading-m">Compliance checks make the data feed the first build</h3>
 
-          <p class="govuk-body">Compliance checks is the most standalone capability as a screen, but it is more than a checklist. It spans four levels, each more dependent on data:</p>
+          <p class="govuk-body">Compliance checks is the most standalone of the processes, but it is more than a checklist. It spans four levels, each more dependent on data:</p>
 
           <ul class="govuk-list govuk-list--bullet">
             <li><strong>Pre-submission validation</strong> &mdash; catching errors before the data is submitted. This is the producer-facing side of RPD and not in scope here.</li>
@@ -423,10 +426,10 @@
 
           <p class="govuk-body">Only the first level is out of scope. The other three cannot run off a manually downloaded file: they need the submission data in the new system, or reliable access to the old one, to analyse and act on the data. That changes the strategy in two ways. First, the read-only data feed is not plumbing for allocation and dashboards &mdash; it is the foundation the automated checks stand on, and the first thing to build. Second, compliance checks lands in stages: a manual checklist can ship early through the CTA, and automated checks, triggers and risk scoring follow as the feed matures. The automation is worth building towards &mdash; around two-thirds of the checks in the real regulator spreadsheets are deterministic. Risk scoring also needs history, which is why CDP must keep its own copies of the data from day one. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">regulator checklist: large direct registrants</a>)</span></p>
 
-          <p class="govuk-body">The checks themselves would not be built all at once either. The product decision inside the capability is which kind of check to build first. A suggested order, based on how much data each kind needs &mdash; to be tested, not taken as given:</p>
+          <p class="govuk-body">The checks themselves would not be built all at once either. The product decision inside the process is which kind of check to build first. A suggested order, based on how much data each kind needs &mdash; to be tested, not taken as given:</p>
 
           <ol class="govuk-list govuk-list--number">
-            <li><strong>Validating submission data</strong> &mdash; deterministic rules over a single submission, 15 of the 74 real check types; these ultimately belong at the point of upload, which is out of scope, so the checks capability runs them post submission for now</li>
+            <li><strong>Validating submission data</strong> &mdash; deterministic rules over a single submission, 15 of the 74 real check types; these ultimately belong at the point of upload, which is out of scope, so the checks process runs them post submission for now</li>
             <li><strong>Validating against external sources</strong> &mdash; the logic already exists as spreadsheet formulas joining submissions to Companies House, FAME and enrolment records (19 formula patterns on one tab of the schemes registration checker alone)</li>
             <li><strong>Cross-referencing across submissions</strong> &mdash; the referential checks RPD does not do today: the submission against the registration, and resubmissions against what was last accepted</li>
             <li><strong>Historical data checks</strong> &mdash; year-on-year and period-on-period variance; needs history the new system has to accumulate first, because RPD hides data after 6 months and overwrites it on resubmission</li>
@@ -435,15 +438,15 @@
 
           <p class="src">The order draws on the spreadsheet landscape analysis (<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#categories">the six target categories</a>, <a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#distribution">where the checks should live</a>) and the <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>.</p>
 
-          <p class="govuk-body">Payments is not a capability in its own right &mdash; it is one of the checks. At heart the question is: has the producer paid? The payment dataset is poor today: most payments arrive by Bacs and are reconciled by hand, and GOV.UK Pay covers only small amounts and is not always accurate. It is another input the checks capability needs; fixing how payments are taken and recorded is a job for a future system.</p>
+          <p class="govuk-body">Payments is not a process in its own right &mdash; it is one of the checks. At heart the question is: has the producer paid? The payment dataset is poor today: most payments arrive by Bacs and are reconciled by hand, and GOV.UK Pay covers only small amounts and is not always accurate. It is another input the checks process needs; fixing how payments are taken and recorded is a job for a future system.</p>
 
           <p class="govuk-body">The platform constraint therefore shapes the build order rather than blocking it:</p>
 
           <table class="govuk-table">
-            <caption class="govuk-table__caption govuk-table__caption--m">How each capability lands on CDP in a mixed estate</caption>
+            <caption class="govuk-table__caption govuk-table__caption--m">How each process lands on CDP in a mixed estate</caption>
             <thead class="govuk-table__head">
               <tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header">Capability</th>
+                <th scope="col" class="govuk-table__header">Process</th>
                 <th scope="col" class="govuk-table__header">How it lands</th>
                 <th scope="col" class="govuk-table__header">RPD dependency</th>
                 <th scope="col" class="govuk-table__header">Sequence</th>
@@ -453,14 +456,14 @@
               <tr class="govuk-table__row">
                 <th scope="row" class="govuk-table__header">Data feed</th>
                 <td class="govuk-table__cell">Read-only feed of submission data from RPD into CDP, kept as CDP's own copy</td>
-                <td class="govuk-table__cell">The one dependency every capability below shares</td>
+                <td class="govuk-table__cell">The one dependency every process below shares</td>
                 <td class="govuk-table__cell">First &mdash; the foundation</td>
               </tr>
               <tr class="govuk-table__row">
                 <th scope="row" class="govuk-table__header">Compliance checks</th>
                 <td class="govuk-table__cell">Standalone CDP app, reached by a CTA on the record; manual checklist first, then automated &mdash; one kind of check at a time, starting with validating submission data</td>
                 <td class="govuk-table__cell">The data feed &mdash; automated checks need the data in the new system or reliable access to it; writes nothing back</td>
-                <td class="govuk-table__cell">First capability, in stages</td>
+                <td class="govuk-table__cell">First process, in stages</td>
               </tr>
               <tr class="govuk-table__row">
                 <th scope="row" class="govuk-table__header">Case notes</th>
@@ -483,7 +486,7 @@
               <tr class="govuk-table__row">
                 <th scope="row" class="govuk-table__header">Actioning</th>
                 <td class="govuk-table__cell">Moves only when a way to record decisions back into RPD exists</td>
-                <td class="govuk-table__cell">The first capability that must write back &mdash; one narrow write, the decision</td>
+                <td class="govuk-table__cell">The first process that must write back &mdash; one narrow write, the decision</td>
                 <td class="govuk-table__cell">Later</td>
               </tr>
             </tbody>
@@ -495,9 +498,9 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
 
-          <p class="govuk-body">This is an established pattern, not a novel one. pEPR is already building new capability on CDP beside the RPD estate &mdash; reprocessors and exporters, local authority payments, and a regulator frontend with a gateway that calls the existing estate over secured APIs. Integration between the two platforms uses APIs rather than shared databases. <span class="src">(public DEFRA repositories: <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-frontend">epr-regulator-frontend</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-gateway">epr-regulator-gateway</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-laps-frontend">epr-laps-frontend</a>)</span></p>
+          <p class="govuk-body">This is an established pattern, not a novel one. pEPR is already building new services on CDP beside the RPD estate &mdash; reprocessors and exporters, local authority payments, and a regulator frontend with a gateway that calls the existing estate over secured APIs. Integration between the two platforms uses APIs rather than shared databases. <span class="src">(public DEFRA repositories: <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-frontend">epr-regulator-frontend</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-gateway">epr-regulator-gateway</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-laps-frontend">epr-laps-frontend</a>)</span></p>
 
-          <p class="govuk-body">The approach is a recognised one &mdash; a strangler fig that grows by adding capabilities rather than rewriting functions &mdash; and it comes with known risks to manage. The mixed estate must be temporary by design: GDS guidance is to agree a turn-off date, so every "temporary" feed or write-back needs an owner and a decommission date. Users need one sign-on across both platforms from the first capability, or the link-out journeys break &mdash; this is an open design question, not a given. And because RPD retains data for only 6 months, CDP capabilities should keep their own copies from day one &mdash; which depends on both systems agreeing on a consistent way to identify organisations. <span class="src">(<a class="govuk-link" href="https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems">GDS: moving away from legacy systems</a>, <a class="govuk-link" href="https://martinfowler.com/bliki/StranglerFigApplication.html">strangler fig</a>, <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></p>
+          <p class="govuk-body">The approach is a recognised one &mdash; a strangler fig that grows by adding new services beside the old rather than rewriting it &mdash; and it comes with known risks to manage. The mixed estate must be temporary by design: GDS guidance is to agree a turn-off date, so every "temporary" feed or write-back needs an owner and a decommission date. Users need one sign-on across both platforms from the first process, or the link-out journeys break &mdash; this is an open design question, not a given. And because RPD retains data for only 6 months, the CDP services should keep their own copies from day one &mdash; which depends on both systems agreeing on a consistent way to identify organisations. <span class="src">(<a class="govuk-link" href="https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems">GDS: moving away from legacy systems</a>, <a class="govuk-link" href="https://martinfowler.com/bliki/StranglerFigApplication.html">strangler fig</a>, <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></p>
 
         </div>
       </div>
@@ -507,11 +510,11 @@
 
           <h2 class="govuk-heading-l govuk-!-margin-top-6">Why this matters</h2>
 
-          <p class="govuk-body">Approach 1 carries the risk that a long build serves a small share of the regulated population, while the teams overseeing most producers see no change. A phased vertical build could soften this, but the value still lands in one team. Approach 2 spreads the risk: each release is smaller, lands sooner, and is tested by several teams at once &mdash; and the direct registrants team still gets its end-to-end process, one capability at a time.</p>
+          <p class="govuk-body">Approach 1 carries the risk that a long build serves a small share of the regulated population, while the teams overseeing most producers see no change. A phased vertical build could soften this, but the value still lands in one team. Approach 2 spreads the risk: each release is smaller, lands sooner, and is tested by several teams at once &mdash; and the direct registrants team still gets its end-to-end workflow, one process at a time.</p>
 
           <p class="govuk-body">This is a conversation starter, not a roadmap. The open questions are:</p>
           <ul class="govuk-list govuk-list--bullet">
-            <li>which capability to build first &mdash; the platform constraint points at the data feed, then compliance checks on top of it; the <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">capability outcomes</a> (which outcome each capability moves) should confirm or challenge that</li>
+            <li>which process to build first &mdash; the platform constraint points at the data feed, then compliance checks on top of it; the <a class="govuk-link" href="/docs/caseworking/product/service-outcomes">capability outcomes</a> (which outcome each process moves) should confirm or challenge that</li>
             <li>within compliance checks, whether validating submission data is the right first kind of check &mdash; the suggested order is based on data needed, not yet on impact</li>
             <li>what form the data feed takes &mdash; an API over RPD or a copied dataset &mdash; and how fresh it has to be for automated checks, triggers and risk scoring</li>
             <li>what "turned on for a team" means for teams whose work differs most from the direct registrants pattern &mdash; and how much per-team adaptation erodes the build-once benefit</li>
@@ -525,8 +528,8 @@
             <li><a class="govuk-link" href="/docs/caseworking/reference/regulator-workflow">The regulator workflow: where the work happens</a> &mdash; how little of the workflow touches RPD today</li>
             <li><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams</a> &mdash; the teams, their set-up and pain points, from EA regulator research (November 2025)</li>
             <li><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">Problem statement: compliance checks off the system</a> &mdash; the off-service checking pattern</li>
-            <li><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">Problem statement: case allocation</a> &mdash; the allocation capability</li>
-            <li><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">Problem statement: knowing what needs attention</a> &mdash; the dashboard and prioritising capability</li>
+            <li><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">Problem statement: case allocation</a> &mdash; the allocation process</li>
+            <li><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">Problem statement: knowing what needs attention</a> &mdash; the prioritising work process</li>
             <li><a class="govuk-link" href="/docs/caseworking/product/service-outcomes">Capability outcomes</a> &mdash; the outcomes a build order should be judged against</li>
             <li><a class="govuk-link" href="https://technology.blog.gov.uk/2025/04/25/platform-based-delivery-with-defras-core-delivery-platform/">Platform-based delivery with Defra's Core Delivery Platform</a> &mdash; what CDP is and provides (GDS technology blog, April 2025)</li>
             <li><a class="govuk-link" href="https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems">Moving away from legacy systems</a> &mdash; GDS guidance: migrate in small parts, agree a turn-off date</li>
