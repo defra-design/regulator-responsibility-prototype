@@ -162,7 +162,11 @@
                                     name: "action",
                                     value: "accept"
                                 }) }}
-                                <a href="{{ journeyBase }}/reject-application?id={{ application.id }}" class="govuk-button govuk-button--warning">Reject</a>
+                                {{ govukButton({
+                                    text: "Reject",
+                                    classes: "govuk-button--warning",
+                                    href: journeyBase + "/reject-application?id=" + application.id
+                                }) }}
                             </div>
                         </form>
                     {% endif %}
