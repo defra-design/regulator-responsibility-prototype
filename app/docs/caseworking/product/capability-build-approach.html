@@ -195,7 +195,7 @@
             <p class="process__label">The team's end-to-end process</p>
             <p class="process__sub">Every stage repeats for each producer, every year</p>
             <div class="process__strip">
-              <div class="process__step"><strong>Registration</strong> Review the registration submission, which includes the H1 packaging data</div>
+              <div class="process__step"><strong>Registration</strong> Review the registration submission, which includes the H1 packaging data and payment of the registration fee</div>
               <div class="process__step"><strong>H2 packaging data</strong> Review the second half-year submission</div>
               <div class="process__step"><strong>Certificate of compliance</strong> Review whether obligations were met</div>
             </div>
@@ -229,7 +229,7 @@
             </div>
             <div class="cap cap--issues">
               <strong>Payments</strong>
-              <span>Fees calculated and reconciled &mdash; known issues push fee work into separate offline processes</span>
+              <span>At heart a check the producer has paid &mdash; payments arrive by Bacs, so reconciling them is manual work today</span>
               <span class="cap__tag">In the service, with issues</span>
             </div>
             <div class="cap cap--built">
@@ -340,7 +340,7 @@
               <p class="platform__sub">Stays where it is, for now</p>
               <div class="pitem"><strong>Submission data</strong> The system of record for what producers submit</div>
               <div class="pitem"><strong>Actioning</strong> The submission file is downloaded, and decisions &mdash; accept or cancel &mdash; are recorded here today</div>
-              <div class="pitem"><strong>Payments</strong> Fees are calculated here today, with known issues</div>
+              <div class="pitem"><strong>Payments</strong> Fees are calculated here; payments arrive by Bacs, so checking a producer has paid is manual today</div>
             </div>
 
             <div class="seams" aria-hidden="true">
@@ -350,7 +350,7 @@
               </div>
               <div class="seam">
                 <div class="seam__arrow seam__arrow--right"></div>
-                <strong>Read-only data feed</strong> Submission data flows into the new world &mdash; the foundation for automated checks, allocation and dashboards
+                <strong>Read-only data feed</strong> Submission data feeds into the new platform &mdash; the foundation for automated checks, allocation and dashboards
               </div>
               <div class="seam seam--later">
                 <div class="seam__arrow seam__arrow--left"></div>
@@ -382,7 +382,9 @@
             <li><strong>Automated risk scoring</strong> &mdash; a RAG score across producers and submissions.</li>
           </ul>
 
-          <p class="govuk-body">Only the first level is out of scope. The other three cannot run off a manually downloaded file: they need the submission data in the new system, or reliable access to the old one, to analyse and act on it. That changes the strategy in two ways. First, the read-only data feed is not plumbing for allocation and dashboards &mdash; it is the foundation the automated checks stand on, and the first thing to build. Second, compliance checks lands in stages: a manual checklist can ship early through the CTA, and automated checks, triggers and risk scoring follow as the feed matures. The automation is worth building towards &mdash; around two-thirds of the checks in the real regulator spreadsheets are deterministic. Risk scoring also needs history, which is why CDP keeping its own copies of the data matters from day one. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">regulator checklist: large direct registrants</a>)</span></p>
+          <p class="govuk-body">Only the first level is out of scope. The other three cannot run off a manually downloaded file: they need the submission data in the new system, or reliable access to the old one, to analyse and act on the data. That changes the strategy in two ways. First, the read-only data feed is not plumbing for allocation and dashboards &mdash; it is the foundation the automated checks stand on, and the first thing to build. Second, compliance checks lands in stages: a manual checklist can ship early through the CTA, and automated checks, triggers and risk scoring follow as the feed matures. The automation is worth building towards &mdash; around two-thirds of the checks in the real regulator spreadsheets are deterministic. Risk scoring also needs history, which is why CDP must keep its own copies of the data from day one. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">regulator checklist: large direct registrants</a>)</span></p>
+
+          <p class="govuk-body">Payments fits the same frame. At heart it is a check &mdash; has the producer paid? &mdash; over payment data that arrives by Bacs and is reconciled by hand today. The payment dataset is poorly formed, but it is another input the checks capability needs; fixing how payments are taken and recorded is a job for a future system.</p>
 
           <p class="govuk-body">The platform constraint therefore shapes the build order rather than blocking it:</p>
 
@@ -406,7 +408,7 @@
               <tr class="govuk-table__row">
                 <th scope="row" class="govuk-table__header">Compliance checks</th>
                 <td class="govuk-table__cell">Standalone CDP app, reached by a CTA on the record; manual checklist first, then automated checks, triggers and risk scoring as the feed matures</td>
-                <td class="govuk-table__cell">The data feed &mdash; automated checks need the data in, or accessible to, the new system; writes nothing back</td>
+                <td class="govuk-table__cell">The data feed &mdash; automated checks need the data in the new system or reliable access to it; writes nothing back</td>
                 <td class="govuk-table__cell">First capability, in stages</td>
               </tr>
               <tr class="govuk-table__row">
@@ -435,8 +437,8 @@
               </tr>
               <tr class="govuk-table__row">
                 <th scope="row" class="govuk-table__header">Payments</th>
-                <td class="govuk-table__cell">Moves whole or is fixed in RPD &mdash; not split across estates; show status read-only meanwhile</td>
-                <td class="govuk-table__cell">Deeply embedded in RPD's producer-facing flow and fee calculator</td>
+                <td class="govuk-table__cell">As a dataset in the feed &mdash; a "has the producer paid?" check alongside the other compliance checks; fixing how payments are taken and recorded is a job for a future system</td>
+                <td class="govuk-table__cell">Fee calculations and Bacs payment records; reconciliation is manual today</td>
                 <td class="govuk-table__cell">Last</td>
               </tr>
             </tbody>
