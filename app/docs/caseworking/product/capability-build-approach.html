@@ -229,12 +229,13 @@
             </div>
             <p class="group__sub">The majority of the work &mdash; the checks that turn a submission into a decision, today done in spreadsheets and checklists</p>
             <div class="checks-grid">
-              <div class="check"><strong>Validating submission data</strong> The rules run against a single submission</div>
-              <div class="check"><strong>Validating against external sources</strong> Such as Companies House</div>
-              <div class="check"><strong>Cross-referencing across submissions</strong> Consistency between registration, packaging data and certificates</div>
-              <div class="check"><strong>Historical data checks</strong> Comparing against previous years' data</div>
+              <div class="check"><strong>Validating submission data</strong> Deterministic rules about a single submission</div>
+              <div class="check"><strong>Validating against external sources</strong> Identity and details against Companies House, FAME and enrolment records</div>
+              <div class="check"><strong>Cross-referencing across submissions</strong> The submission against the registration, and resubmissions against what was last accepted</div>
+              <div class="check"><strong>Historical data checks</strong> Consistency across H1 and H2, and against last year</div>
               <div class="check check--issues"><strong>Payment received</strong> Bacs and GOV.UK Pay; manual reconciliation today</div>
             </div>
+            <p class="src govuk-!-margin-top-3 govuk-!-margin-bottom-0">These kinds cover the 74 real check and task types found in the regulator spreadsheets, and the checks the problem statement describes: identity, eligibility, group and structure, classification, plausibility and history. (<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#categories">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</p>
           </div>
 
           <div class="group group--casework">
@@ -407,17 +408,21 @@
             <li><strong>Automated risk scoring</strong> &mdash; a RAG score across producers and submissions.</li>
           </ul>
 
+          <p class="govuk-body">These levels match what the spreadsheet analysis found in the real checks &mdash; deterministic upload rules, automated processes, binary auto-checks and RAG risk scoring &mdash; with human judgement staying with the regulator: only around 1 in 7 check types needs a human decision. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#categories">spreadsheet landscape analysis: the six target categories</a>)</span></p>
+
           <p class="govuk-body">Only the first level is out of scope. The other three cannot run off a manually downloaded file: they need the submission data in the new system, or reliable access to the old one, to analyse and act on the data. That changes the strategy in two ways. First, the read-only data feed is not plumbing for allocation and dashboards &mdash; it is the foundation the automated checks stand on, and the first thing to build. Second, compliance checks lands in stages: a manual checklist can ship early through the CTA, and automated checks, triggers and risk scoring follow as the feed matures. The automation is worth building towards &mdash; around two-thirds of the checks in the real regulator spreadsheets are deterministic. Risk scoring also needs history, which is why CDP must keep its own copies of the data from day one. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">regulator checklist: large direct registrants</a>)</span></p>
 
           <p class="govuk-body">The checks themselves would not be built all at once either. The product decision inside the capability is which kind of check to build first. A suggested order, based on how much data each kind needs &mdash; to be tested, not taken as given:</p>
 
           <ol class="govuk-list govuk-list--number">
-            <li><strong>Validating submission data</strong> &mdash; deterministic rules over a single submission; a substantial share of the real checklists and the least data required</li>
-            <li><strong>Validating against external sources</strong> &mdash; reuses established look-ups such as Companies House</li>
-            <li><strong>Cross-referencing across submissions</strong> &mdash; needs more than one submission in the feed</li>
-            <li><strong>Historical data checks</strong> &mdash; needs history the new system has to accumulate first, because RPD keeps only 6 months</li>
-            <li><strong>Payment received</strong> &mdash; the poorest dataset, until payments are fixed in a future system</li>
+            <li><strong>Validating submission data</strong> &mdash; deterministic rules over a single submission, 15 of the 74 real check types; these ultimately belong at the point of upload, which is out of scope, so the checks capability runs them post submission for now</li>
+            <li><strong>Validating against external sources</strong> &mdash; the logic already exists as spreadsheet formulas joining submissions to Companies House, FAME and enrolment records (19 formula patterns on one tab of the schemes registration checker alone)</li>
+            <li><strong>Cross-referencing across submissions</strong> &mdash; the referential checks RPD does not do today: the submission against the registration, and resubmissions against what was last accepted</li>
+            <li><strong>Historical data checks</strong> &mdash; year-on-year and period-on-period variance; needs history the new system has to accumulate first, because RPD hides data after 6 months and overwrites it on resubmission</li>
+            <li><strong>Payment received</strong> &mdash; reconciled today from a daily-updated Bacs spreadsheet; the least reliable dataset, until payments are fixed in a future system</li>
           </ol>
+
+          <p class="src">The order draws on the spreadsheet landscape analysis (<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#categories">the six target categories</a>, <a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#distribution">where the checks should live</a>) and the <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>.</p>
 
           <p class="govuk-body">Payments is not a capability in its own right &mdash; it is one of the checks. At heart the question is: has the producer paid? The payment dataset is poor today: most payments arrive by Bacs and are reconciled by hand, and GOV.UK Pay covers only small amounts and is not always accurate. It is another input the checks capability needs; fixing how payments are taken and recorded is a job for a future system.</p>
 
