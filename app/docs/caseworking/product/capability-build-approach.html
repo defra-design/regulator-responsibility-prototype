@@ -282,7 +282,7 @@
             </div>
           </div>
 
-          <p class="govuk-body govuk-!-margin-top-4">Two of these processes run in the service today: downloading the submission data, and actioning the outcome. Everything between runs off the service &mdash; in around 28 spreadsheets, trackers and Power BI reports across the four regulators. These processes cover producer-level casework; scheme-level risk profiling sits outside the scope of this page. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</span></p>
+          <p class="govuk-body govuk-!-margin-top-4">Two of these processes run in the service today: downloading the submission data, and actioning the outcome. Everything between happens off the service &mdash; in around 28 spreadsheets, trackers and Power BI reports across the four regulators. These processes cover producer-level casework; scheme-level risk profiling sits outside the scope of this page. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</span></p>
 
         </div>
       </div>
@@ -308,7 +308,7 @@
 
           <ul class="govuk-list govuk-list--bullet">
             <li><strong>One steel thread through the platform seam, early.</strong> A single production-grade thread &mdash; read feed, one kind of check, results in front of a real caseworker &mdash; built first, because this estate has exactly one risky integration seam (CDP&ndash;RPD) and a walking skeleton is the tool for retiring integration risk. It should be exercised through a real 1 April or 1 October peak, including resubmissions, or "the feed works" means less than it sounds. <span class="src">(<a class="govuk-link" href="https://leaddev.com/software-quality/steel-threads-missing-link-your-system-design">steel threads</a>)</span></li>
-            <li><strong>Every increment is vertically sliced by adoption.</strong> The unit of delivery is never a capability layer built in the dark: it is one grey-IT job fully replaced for one named team &mdash; a check kind that beats the specific spreadsheet it displaces, run alongside it until it provably matches or betters it.</li>
+            <li><strong>Every increment is vertically sliced by adoption.</strong> The unit of delivery is never a capability layer built in the dark: it is one spreadsheet job fully replaced for one named team &mdash; a check kind that beats the specific spreadsheet it displaces, run alongside it until it provably matches or betters it.</li>
           </ul>
 
           <p class="govuk-body">The formula: <strong>build horizontally, adopt vertically, and thin-slice only the seam and the increment &mdash; never the journey.</strong></p>
@@ -390,7 +390,7 @@
 
           <p class="govuk-body">Retirement is evidence-based: a spreadsheet is switched off only after the system has run alongside it across a real submission cycle and matched or bettered it. That comparison needs care &mdash; field audits find roughly 5% of spreadsheet cells contain errors and 94% of operational spreadsheets contain at least one, so many divergences will be the spreadsheet being wrong. Without a way to adjudicate divergences, the pilot team learns the system is "wrong" precisely when it is right. Spreadsheet-side errors should be counted as system wins. <span class="src">(<a class="govuk-link" href="https://arxiv.org/pdf/1602.02601">Panko: spreadsheet error research</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems">GDS: dark-launch and compare</a>)</span></p>
 
-          <p class="govuk-body">One timing opportunity stands out: the EA direct registrants team is recruiting from 40 towards 120 staff. Whether the new starters are trained on the spreadsheets or on the new system decides whether the grey IT gains a new generation of users or the system gains a native cohort. <span class="src">(<a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-team-size-ways-of-working">problem statement: team size and ways of working</a>)</span></p>
+          <p class="govuk-body">One timing opportunity stands out: the EA direct registrants team is recruiting from 40 towards 120 staff. Whether the new starters are trained on the spreadsheets or on the new system decides whether the spreadsheet estate gains a new generation of users or the system gains a native cohort. <span class="src">(<a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-team-size-ways-of-working">problem statement: team size and ways of working</a>)</span></p>
 
         </div>
       </div>
@@ -446,8 +446,8 @@
           <p class="govuk-body govuk-!-margin-top-4">Two of the seams deserve to be named precisely, because their design decides how much of the strategy works:</p>
 
           <ul class="govuk-list govuk-list--bullet">
-            <li><strong>The feed is not scaffolding.</strong> RPD has no decommission date, so the read-only feed should be designed as a long-lived, owned integration layer with a versioned contract, monitoring, and data-freshness shown in every screen that uses it &mdash; not a temporary pipe. And because RPD overwrites data on resubmission and hides it after 6 months, CDP keeps its own append-only copy of everything it receives, from day one: history that is not captured cannot be backfilled later. <span class="src">(<a class="govuk-link" href="https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer">anti-corruption layer pattern</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</span></li>
-            <li><strong>Write-back is one narrow write, last.</strong> Recording the decision back into RPD is the only point where both systems hold the same fact, which is why it comes at the end: one idempotent operation, through an interface RPD's owners build or bless. Until it exists, the case record stores which version of the submission was checked, so a decision made in RPD can be tied to the evidence it rested on. <span class="src">(<a class="govuk-link" href="https://www.confluent.io/blog/dual-write-problem/">the dual-write problem</a>)</span></li>
+            <li><strong>The feed is not scaffolding.</strong> RPD has no decommission date, so the read-only feed should be designed as a long-lived, owned integration layer with a versioned contract, monitoring, and data-freshness shown in every screen that uses it &mdash; not a temporary pipe. And because RPD overwrites data on resubmission and hides it after 6 months, CDP keeps its own copy of everything it receives &mdash; every version, never overwritten &mdash; from day one: history that is not captured cannot be backfilled later. <span class="src">(<a class="govuk-link" href="https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer">anti-corruption layer pattern</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</span></li>
+            <li><strong>Write-back is one narrow write, last.</strong> Recording the decision back into RPD is the only point where both systems hold the same fact, which is why it comes at the end: one narrow operation, safe to retry, through an interface RPD's owners build or bless. Until it exists, the case record stores which version of the submission was checked, so a decision made in RPD can be tied to the evidence it rested on. <span class="src">(<a class="govuk-link" href="https://www.confluent.io/blog/dual-write-problem/">the dual-write problem</a>)</span></li>
           </ul>
 
           <h3 class="govuk-heading-m govuk-!-margin-top-4">The risks the mixed estate creates</h3>
@@ -546,7 +546,7 @@
               </tr>
               <tr class="govuk-table__row">
                 <th scope="row" class="govuk-table__header">6 &mdash; actioning write-back</th>
-                <td class="govuk-table__cell">One idempotent accept/cancel operation through an RPD-blessed interface; then automatic clearing of compliant producers, with sampled human review of auto-cleared cases so the error signal never disappears.</td>
+                <td class="govuk-table__cell">One narrow accept/cancel operation, safe to retry, through an RPD-blessed interface; then automatic clearing of compliant producers, with sampled human review of auto-cleared cases so the error signal never disappears.</td>
                 <td class="govuk-table__cell">Every caseworker in all four bodies stops re-keying decisions; compliant producers are cleared fast.</td>
               </tr>
             </tbody>
@@ -567,7 +567,7 @@
           <ul class="govuk-list govuk-list--bullet">
             <li>What data access will RPD's owners actually grant, on what mechanism and timeline &mdash; and is ingesting the already-downloaded files acceptable as an interim?</li>
             <li>Is submission data older than 6 months deleted from RPD, or hidden from display? A one-off backfill would move the historical-checks timeline by years.</li>
-            <li>Which check kind ships first? Data availability points at single-submission validation; adoption points at whatever lands hardest for the pilot team. To decide with that team, not assume.</li>
+            <li>Which check kind ships first? Data availability suggests single-submission validation; adoption favours whatever lands hardest for the pilot team. To decide with that team, not assume.</li>
             <li>Can the four regulators converge on one rulebook &mdash; and what is the honest plan if only some sign? "EA first, others by agreement" changes the build-once economics.</li>
             <li>Does the checks core's data model fit the scheme operator and member structure that covers 95% of producers &mdash; or is that difference structural rather than configurable?</li>
             <li>Do the payments issues block the schemes team entirely, and who owns a Bacs payment feed? If yes, the payment check moves forward in the sequence despite being the worst dataset.</li>
