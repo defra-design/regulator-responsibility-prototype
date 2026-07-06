@@ -1401,4 +1401,37 @@ function registerManageRegistrationAllocationRoutes (router) {
   })
 }
 
-module.exports = { registerManageRegistrationAllocationRoutes }
+// ============================================
+// EXPORT: caseworker's outstanding items for the basic-user homepage
+// ============================================
+//
+// Returns the current user's active (outstanding) registration cases,
+// normalised to the shared homepage-item shape. Seeds allocations on first
+// call so counts match the caseworker registrations page.
+function getCaseworkerActiveItems (req, currentUserId, ver) {
+  if (!currentUserId) return []
+  seedAllocationsIfEmpty(req)
+  var regs = enrichRegistrations(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+  regs = addAllocationData(regs, req.session.data[SESSION_KEYS.ALLOCATIONS] || {}, getTeamMembers())
+  var ACTIVE = { 'Pending': true, 'Updated': true, 'Queried': true }
+  return regs
+    .filter(function (r) { return r.allocatedTo === currentUserId && ACTIVE[r.registrationStatus] })
+    .map(function (r) {
+      return {
+        processKey: 'registration',
+        process: 'Registration',
+        orgName: r.orgName,
+        orgId: r.orgId || '',
+        reference: r.refNumber || '',
+        subType: r.typeLabel || '',
+        status: r.displayStatus,
+        statusClass: r.displayStatusClass || 'govuk-tag--blue',
+        dateLabel: r.date || '',
+        dateIso: r.submissionDateIso || '',
+        dateHeader: 'Date submitted',
+        detailHref: '/' + ver + '/caseworking/manage-registration/allocation/caseworker/registration-details?ref=' + encodeURIComponent(r.refNumber)
+      }
+    })
+}
+
+module.exports = { registerManageRegistrationAllocationRoutes, getCaseworkerActiveItems }

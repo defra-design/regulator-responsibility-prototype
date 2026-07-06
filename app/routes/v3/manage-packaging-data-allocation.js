@@ -1327,4 +1327,37 @@ function registerManagePackagingDataAllocationRoutes (router) {
   })
 }
 
-module.exports = { registerManagePackagingDataAllocationRoutes }
+// ============================================
+// EXPORT: caseworker's outstanding items for the basic-user homepage
+// ============================================
+//
+// Returns the current user's active (outstanding) packaging submissions,
+// normalised to the shared homepage-item shape. Seeds allocations on first
+// call so counts match the caseworker submissions page.
+function getCaseworkerActiveItems (req, currentUserId, ver) {
+  if (!currentUserId) return []
+  seedAllocationsIfEmpty(req)
+  var subs = enrichSubmissions(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+  subs = addAllocationData(subs, req.session.data[SESSION_KEYS.ALLOCATIONS] || {}, getTeamMembers())
+  var ACTIVE = { 'Pending': true }
+  return subs
+    .filter(function (s) { return s.allocatedTo === currentUserId && ACTIVE[s.packagingStatus] })
+    .map(function (s) {
+      return {
+        processKey: 'packaging',
+        process: 'Packaging data',
+        orgName: s.orgName,
+        orgId: s.orgId || '',
+        reference: s.refNumber || '',
+        subType: s.typeLabel || '',
+        status: s.displayStatus,
+        statusClass: s.displayStatusClass || 'govuk-tag--blue',
+        dateLabel: s.date || '',
+        dateIso: s.submissionDateIso || '',
+        dateHeader: 'Date submitted',
+        detailHref: '/' + ver + '/caseworking/manage-packaging-data/allocation/caseworker/submission-details?ref=' + encodeURIComponent(s.refNumber)
+      }
+    })
+}
+
+module.exports = { registerManagePackagingDataAllocationRoutes, getCaseworkerActiveItems }

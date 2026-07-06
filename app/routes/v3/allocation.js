@@ -3182,4 +3182,45 @@ function registerM3AllocationRoutes (router) {
 }
 
 
-module.exports = { registerM3AllocationRoutes }
+// ============================================
+// EXPORT: caseworker's outstanding items for the basic-user homepage
+// ============================================
+//
+// Returns the current user's active (outstanding) certificates of compliance,
+// normalised to the shared homepage-item shape. Uses the basic-user allocation
+// bag (SESSION_KEYS.ALLOCATIONS) and seeds it on first call so counts match the
+// basic-user certificates page. Active = anything not yet Accepted or Cancelled.
+function getCaseworkerActiveItems (req, currentUserId, ver) {
+  if (!currentUserId) return []
+  seedAllocationsIfEmpty(req)
+  var toIso = function (value) {
+    if (!value) return ''
+    var d = new Date(value)
+    if (isNaN(d.getTime())) return ''
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
+  }
+  var certs = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+  certs = addAllocationData(certs, req.session.data[SESSION_KEYS.ALLOCATIONS] || {}, getTeamMembers())
+  return certs
+    .filter(function (c) { return c.allocatedTo === currentUserId })
+    .map(function (c) { return Object.assign({}, c, deriveDisplayStatus(c)) })
+    .filter(function (c) { return c.displayStatus !== 'Accepted' && c.displayStatus !== 'Cancelled' })
+    .map(function (c) {
+      return {
+        processKey: 'coc',
+        process: 'Certificate of compliance',
+        orgName: c.orgName,
+        orgId: c.orgId || '',
+        reference: '',
+        subType: '',
+        status: c.displayStatus,
+        statusClass: c.displayStatusClass || 'govuk-tag--blue',
+        dateLabel: c.submissionDate || '',
+        dateIso: toIso(c.submissionDate),
+        dateHeader: 'Date submitted',
+        detailHref: '/' + ver + '/certificates-of-compliance/allocation/basic-user/certificate-details?orgId=' + encodeURIComponent(c.orgId)
+      }
+    })
+}
+
+module.exports = { registerM3AllocationRoutes, getCaseworkerActiveItems }

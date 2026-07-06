@@ -1294,4 +1294,37 @@ function registerManageEnrolmentAllocationRoutes (router) {
   })
 }
 
-module.exports = { registerManageEnrolmentAllocationRoutes }
+// ============================================
+// EXPORT: caseworker's outstanding items for the basic-user homepage
+// ============================================
+//
+// Returns the current user's active (outstanding) approved/delegated person
+// applications, normalised to the shared homepage-item shape. Seeds
+// allocations on first call so counts match the caseworker applications page.
+function getCaseworkerActiveItems (req, currentUserId, ver) {
+  if (!currentUserId) return []
+  seedAllocationsIfEmpty(req)
+  var apps = enrichApplications(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
+  apps = addAllocationData(apps, req.session.data[SESSION_KEYS.ALLOCATIONS] || {}, getTeamMembers())
+  var ACTIVE = { 'Pending': true }
+  return apps
+    .filter(function (a) { return a.allocatedTo === currentUserId && ACTIVE[a.applicationStatus] })
+    .map(function (a) {
+      return {
+        processKey: 'enrolment',
+        process: 'Approved and delegated people',
+        orgName: a.organisation,
+        orgId: '',
+        reference: a.submissionId || '',
+        subType: a.type || '',
+        status: a.displayStatus,
+        statusClass: a.displayStatusClass || 'govuk-tag--blue',
+        dateLabel: a.applicationDate || '',
+        dateIso: a.applicationDateIso || '',
+        dateHeader: 'Application date',
+        detailHref: '/' + ver + '/caseworking/manage-enrolment/allocation/caseworker/application-details?id=' + encodeURIComponent(a.id)
+      }
+    })
+}
+
+module.exports = { registerManageEnrolmentAllocationRoutes, getCaseworkerActiveItems }
