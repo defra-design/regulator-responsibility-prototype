@@ -1,4 +1,4 @@
-# Allocation — Three regulator personas (iteration 2)
+# Allocation — Four regulator personas (iteration 2)
 
 **Status:** Active
 
