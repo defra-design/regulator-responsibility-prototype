@@ -18657,6 +18657,61 @@ span.moj-header__link:hover {
 .v3 .v3-search-flush--full-width .govuk-form-group {
   flex: 1 1 100%;
 }
+.v3 .v3-link-button {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: #1d70b8;
+  font-family: "GDS Transport", arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, .0625rem);
+  text-underline-offset: 0.1578em;
+  font-family: inherit;
+  font-size: inherit;
+}
+@media print {
+  .v3 .v3-link-button {
+    font-family: sans-serif;
+  }
+}
+.v3 .v3-link-button:hover {
+  text-decoration-thickness: max(3px, .1875rem, .12em);
+  -webkit-text-decoration-skip-ink: none;
+  text-decoration-skip-ink: none;
+  -webkit-text-decoration-skip: none;
+  text-decoration-skip: none;
+}
+.v3 .v3-link-button:focus {
+  outline: 3px solid transparent;
+  color: #0b0c0c;
+  background-color: #ffdd00;
+  box-shadow: 0 -2px #ffdd00, 0 4px #0b0c0c;
+  text-decoration: none;
+}
+@supports not (text-wrap: balance) {
+  .v3 .v3-link-button:focus {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+.v3 .v3-link-button:link {
+  color: #1d70b8;
+}
+.v3 .v3-link-button:visited {
+  color: #1d70b8;
+}
+.v3 .v3-link-button:hover {
+  color: #003078;
+}
+.v3 .v3-link-button:active {
+  color: #0b0c0c;
+}
+.v3 .v3-link-button:focus {
+  color: #0b0c0c;
+}
 .v3 .v3-action-bar {
   background-color: #f3f2f1;
   padding: 15px;
