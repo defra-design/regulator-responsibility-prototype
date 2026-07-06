@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>A strategy for caseworking</title>
-  <meta name="description" content="The caseworking strategy in brief: build what the spreadsheets do into the service on CDP beside RPD, prove it with one team, roll it out to every team, and switch off the spreadsheets.">
+  <meta name="description" content="The caseworking strategy in brief: build what the spreadsheets do into the service on the new CDP platform, prove it with one team, roll it out to every team, and switch off the spreadsheets.">
   <meta name="artifact-type" content="product">
   <meta name="artifact-date" content="2026-07-05">
 
@@ -178,7 +178,7 @@
           <h1 class="govuk-heading-xl">A strategy for caseworking</h1>
 
           <div class="value-prop">
-            <p>Build what the spreadsheets do into the service &mdash; on CDP, beside RPD. Prove it with one team. Roll it out to every team. Switch off the spreadsheets.</p>
+            <p>Build what the spreadsheets do into the service, on the new CDP platform. Prove it with one team. Roll it out to every team. Switch off the spreadsheets.</p>
           </div>
 
           <h2 class="govuk-heading-m govuk-!-margin-top-6">The strategy in five moves</h2>
@@ -371,7 +371,7 @@
 
           <p class="govuk-body">The trap to avoid is rebuilding what RPD already does &mdash; GDS guidance is blunt: "do not just re-create the same system with new technology". Actioning, the one thing RPD does, moves last. And the platform does not stand still: RPD remains, but its backend moves off Azure onto CDP on a separate track. <span class="src">(<a class="govuk-link" href="https://martinfowler.com/articles/patterns-legacy-displacement/">the feature parity trap</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems">GDS: moving away from legacy systems</a>)</span></p>
 
-          <p class="govuk-body">Building new functionality beside an existing system is a proven shape: HMRC grew around 130 services this way on its digital tax platform, and pEPR already builds on CDP beside RPD. <span class="src">(<a class="govuk-link" href="https://www.equalexperts.com/blog/client-work/digital-platform-engineering-at-hmrc-a-10-year-partnership-thats-underpinned-uk-government-services/">HMRC's digital platform</a>; public DEFRA repositories: <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-frontend">epr-regulator-frontend</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-gateway">epr-regulator-gateway</a>)</span></p>
+          <p class="govuk-body">Building new functionality on a new platform, connected to a backend that stays put for now, is a proven shape: HMRC grew around 130 services this way on its digital tax platform, and pEPR already builds new services on CDP. <span class="src">(<a class="govuk-link" href="https://www.equalexperts.com/blog/client-work/digital-platform-engineering-at-hmrc-a-10-year-partnership-thats-underpinned-uk-government-services/">HMRC's digital platform</a>; public DEFRA repositories: <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-frontend">epr-regulator-frontend</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-gateway">epr-regulator-gateway</a>)</span></p>
 
           <h2 class="govuk-heading-l govuk-!-margin-top-6">Why not a thin slice of the whole journey?</h2>
 
@@ -380,7 +380,7 @@
           <p class="govuk-body">Starting small still matters &mdash; in two places:</p>
 
           <ul class="govuk-list govuk-list--bullet">
-            <li><strong>Prove the connection between the platforms first.</strong> One working thread, built early: read the data feed, run one check, put the results in front of a real caseworker. The CDP&ndash;RPD connection is the one risky integration in this estate &mdash; prove it through a real submission peak, so "the feed works" is known, not assumed. <span class="src">(the <a class="govuk-link" href="https://leaddev.com/software-quality/steel-threads-missing-link-your-system-design">steel thread</a> pattern)</span></li>
+            <li><strong>Prove the connection between the platforms first.</strong> One working thread, built early: read the data feed, run one check, put the results in front of a real caseworker. The connection between CDP and the existing Azure backend is the one risky integration &mdash; prove it through a real submission peak, so "the feed works" is known, not assumed. <span class="src">(the <a class="govuk-link" href="https://leaddev.com/software-quality/steel-threads-missing-link-your-system-design">steel thread</a> pattern)</span></li>
             <li><strong>Every release replaces one real spreadsheet job.</strong> Never a capability built in the dark: one spreadsheet job fully replaced for one named team &mdash; a check that beats the spreadsheet it displaces, run alongside it until it provably matches or betters it.</li>
           </ul>
 
@@ -473,20 +473,20 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-6">How the two platforms work together</h2>
+          <h2 class="govuk-heading-l govuk-!-margin-top-6">One service, two platforms during the transition</h2>
 
-          <p class="govuk-body">All new builds go on Defra's Core Delivery Platform (CDP). RPD remains, but the estate is replatforming off its Azure backend onto CDP. Through the transition, the two platforms run side by side &mdash; a mixed estate, integrated over APIs rather than shared databases, following the estate's existing precedent. The integration runs through a small number of seams, each with a deliberate lifespan. <span class="src">(<a class="govuk-link" href="https://technology.blog.gov.uk/2025/04/25/platform-based-delivery-with-defras-core-delivery-platform/">platform-based delivery with Defra's CDP</a>)</span></p>
+          <p class="govuk-body">RPD is the digital service. Its backend is moving from Azure to Defra's Core Delivery Platform (CDP), and all new functionality is built on CDP from day one &mdash; part of the same service, on the platform it is moving to. Through the transition the two platforms run side by side, integrated over APIs rather than shared databases. The integration runs through a small number of connection points, each with a deliberate lifespan. <span class="src">(<a class="govuk-link" href="https://technology.blog.gov.uk/2025/04/25/platform-based-delivery-with-defras-core-delivery-platform/">platform-based delivery with Defra's CDP</a>)</span></p>
 
           <div class="legend" aria-hidden="true">
-            <span class="legend__item"><span class="key key--built"></span> RPD &mdash; existing platform</span>
-            <span class="legend__item"><span class="key key--cdp"></span> CDP &mdash; new platform</span>
+            <span class="legend__item"><span class="key key--built"></span> Existing platform (Azure)</span>
+            <span class="legend__item"><span class="key key--cdp"></span> New platform (CDP)</span>
           </div>
 
           <div class="estate">
 
             <div class="platform platform--rpd">
-              <p class="platform__label">RPD &mdash; existing platform</p>
-              <p class="platform__sub">Stays the system of record, for now</p>
+              <p class="platform__label">Existing platform (Azure)</p>
+              <p class="platform__sub">Where RPD runs today &mdash; the system of record, for now</p>
               <div class="pitem"><strong>Submission data</strong> The system of record for what producers submit; regulators download it from here today</div>
               <div class="pitem"><strong>Actioning</strong> The outcome of the submission &mdash; accept or cancel &mdash; is decided and recorded here today</div>
               <div class="pitem"><strong>Payment data</strong> Fees are calculated here; payments arrive by Bacs and GOV.UK Pay, so checking a producer has paid is manual today</div>
@@ -495,7 +495,7 @@
             <div class="seams" aria-hidden="true">
               <div class="seam">
                 <div class="seam__arrow seam__arrow--both"></div>
-                <strong>Link out and back</strong> A CTA on the record opens the CDP app, and links back
+                <strong>Link out and back</strong> A CTA on the record opens the new screens, and links back
               </div>
               <div class="seam">
                 <div class="seam__arrow seam__arrow--right"></div>
@@ -508,8 +508,8 @@
             </div>
 
             <div class="platform platform--cdp">
-              <p class="platform__label">CDP &mdash; new platform</p>
-              <p class="platform__sub">Where every new capability is built</p>
+              <p class="platform__label">New platform (CDP)</p>
+              <p class="platform__sub">Where all new functionality is built</p>
               <div class="pitem"><strong>Compliance checks</strong> The core; manual checklist first, then automated checks on the feed</div>
               <div class="pitem"><strong>Case notes</strong> New data, owned here; needs only a shared organisation identifier</div>
               <div class="pitem"><strong>Allocation</strong> Allocation state has no home in RPD, so it lives here</div>
@@ -518,7 +518,7 @@
 
           </div>
 
-          <p class="govuk-body govuk-!-margin-top-4">Two of the seams deserve to be named precisely, because their design decides how much of the strategy works:</p>
+          <p class="govuk-body govuk-!-margin-top-4">Two of these connections decide how much of the strategy works:</p>
 
           <ul class="govuk-list govuk-list--bullet">
             <li><strong>The feed is not scaffolding.</strong> RPD has no end date, so the read-only feed needs an owner, a versioned contract and monitoring. And because RPD overwrites data on resubmission and hides it after 6 months, CDP keeps its own copy of everything it receives &mdash; every version, never overwritten &mdash; from day one: history that is not captured cannot be recovered later. <span class="src">(<a class="govuk-link" href="https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer">anti-corruption layer pattern</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</span></li>
@@ -562,7 +562,7 @@
             <li><a class="govuk-link" href="https://www.nao.org.uk/reports/progress-delivering-the-emergency-services-network/">NAO: progress delivering the Emergency Services Network</a> and <a class="govuk-link" href="https://www.icaew.com/insights/tax-news/2022/dec-2022/hmrc-announces-delay-to-the-closure-of-chief-system">the CHIEF closure delay</a> &mdash; what parallel running costs when the turn-off date is not enforced</li>
             <li><a class="govuk-link" href="https://arxiv.org/pdf/1602.02601">Panko: What we don't know about spreadsheet errors today</a> &mdash; the error rates that make the spreadsheets an unreliable comparison oracle</li>
             <li><a class="govuk-link" href="https://www.confluent.io/blog/dual-write-problem/">The dual-write problem</a> and <a class="govuk-link" href="https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer">the anti-corruption layer pattern</a> &mdash; why the feed is long-lived and write-back is one narrow operation, last</li>
-            <li>Public DEFRA repositories (<a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-frontend">epr-regulator-frontend</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-gateway">epr-regulator-gateway</a>) &mdash; the pEPR precedent for CDP apps calling the existing estate over APIs</li>
+            <li>Public DEFRA repositories (<a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-frontend">epr-regulator-frontend</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-gateway">epr-regulator-gateway</a>) &mdash; the pEPR precedent for services on CDP calling the existing backend over APIs</li>
           </ul>
 
         </div>
