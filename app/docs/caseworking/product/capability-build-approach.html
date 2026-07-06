@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>A strategy for caseworking</title>
-  <meta name="description" content="The caseworking strategy: build each capability once beside RPD, adopt it one team and one spreadsheet at a time, and prove the seam between the platforms first.">
+  <meta name="description" content="The caseworking strategy in brief: build it on CDP beside RPD, prove it with one team, roll it out to every team, and switch off the spreadsheets.">
   <meta name="artifact-type" content="product">
   <meta name="artifact-date" content="2026-07-05">
 
@@ -178,10 +178,10 @@
           <h1 class="govuk-heading-xl">A strategy for caseworking</h1>
 
           <div class="value-prop">
-            <p>Build each capability once, beside RPD. Adopt it one team, one spreadsheet at a time. And prove the seam between the two platforms before anything else stands on it.</p>
+            <p>Build the caseworking on CDP, beside RPD. Prove it with one team. Roll it out to every team. Switch off the spreadsheets.</p>
           </div>
 
-          <h2 class="govuk-heading-m govuk-!-margin-top-6">TL;DR</h2>
+          <h2 class="govuk-heading-m govuk-!-margin-top-6">The strategy in five moves</h2>
           <ul class="govuk-list govuk-list--bullet">
             <li>Replace the spreadsheets, not RPD &mdash; that is where the caseworking runs today, on downloaded copies of the data. RPD remains; its backend moves to CDP on a separate track.</li>
             <li>Build each capability once, for every team &mdash; then roll it out one team and one spreadsheet at a time, proving it against the spreadsheet it replaces.</li>
@@ -198,7 +198,7 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h2 class="govuk-heading-l">The starting point: a process that already runs</h2>
+          <h2 class="govuk-heading-l">Where the caseworking happens today</h2>
 
           <p class="govuk-body">The direct registrants team works with producers who register themselves rather than through a compliance scheme. Their process runs across the pEPR year: registration (which includes the H1 packaging data), the H2 packaging data submission, and the certificate of compliance. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>, <a class="govuk-link" href="/docs/caseworking/reference/pepr-submission-timeline">pEPR submission timeline</a>)</span></p>
 
@@ -302,7 +302,7 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-6">This is legacy displacement &mdash; and the legacy is the spreadsheets</h2>
+          <h2 class="govuk-heading-l govuk-!-margin-top-6">Replace the spreadsheets, not RPD</h2>
 
           <p class="govuk-body">Because the process already runs, this is not a new-service build. It is what the pattern literature calls legacy displacement: growing new capabilities beside a system that stays put &mdash; the strangler fig &mdash; rather than rewriting it. RPD stays the system of record. The legacy being displaced is the spreadsheet estate, where the actual checking, allocating and record-keeping happens. <span class="src">(<a class="govuk-link" href="https://martinfowler.com/articles/patterns-legacy-displacement/">patterns of legacy displacement</a>, <a class="govuk-link" href="https://martinfowler.com/bliki/StranglerFigApplication.html">strangler fig</a>)</span></p>
 
@@ -312,7 +312,7 @@
 
           <p class="govuk-body">There is a strong UK precedent for exactly this shape. HMRC's multichannel digital tax platform grew to around 130 new services on a new platform, built against legacy back-ends that stayed where they were, behind a read-only integration layer &mdash; the closest analogue to CDP apps beside RPD. Defra is already doing it within pEPR: reprocessors and exporters, local authority payments, and a regulator frontend with a gateway calling the existing estate over secured APIs. <span class="src">(<a class="govuk-link" href="https://www.equalexperts.com/blog/client-work/digital-platform-engineering-at-hmrc-a-10-year-partnership-thats-underpinned-uk-government-services/">HMRC's digital platform (Equal Experts)</a>; public DEFRA repositories: <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-frontend">epr-regulator-frontend</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-gateway">epr-regulator-gateway</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-laps-frontend">epr-laps-frontend</a>)</span></p>
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-6">Incremental capabilities or a thin end-to-end slice?</h2>
+          <h2 class="govuk-heading-l govuk-!-margin-top-6">Why not a thin slice of the whole journey?</h2>
 
           <p class="govuk-body">A thin end-to-end slice &mdash; one journey built shallowly through every stage &mdash; is the right tool when the process itself is the riskiest assumption: a new process you need to test small and improve. That is not this situation. Here a thin slice of the whole journey already exists in production: RPD receives the file and records the decision, and the spreadsheets complete every step between. GDS's own guidance on alpha says you do not have to prototype the user's entire journey &mdash; you test the riskiest assumptions. The riskiest assumptions here are not the process design; they are data access, data quality and adoption. <span class="src">(<a class="govuk-link" href="https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works">GDS: how the alpha phase works</a>)</span></p>
 
@@ -321,11 +321,11 @@
           <p class="govuk-body">The thin-slice instinct survives in two disciplined forms, and both are load-bearing:</p>
 
           <ul class="govuk-list govuk-list--bullet">
-            <li><strong>One steel thread through the platform seam, early.</strong> A single production-grade thread &mdash; read feed, one kind of check, results in front of a real caseworker &mdash; built first, because this estate has exactly one risky integration seam (CDP&ndash;RPD) and a walking skeleton is the tool for retiring integration risk. It should be exercised through a real 1 April or 1 October peak, including resubmissions, or "the feed works" means less than it sounds. <span class="src">(<a class="govuk-link" href="https://leaddev.com/software-quality/steel-threads-missing-link-your-system-design">steel threads</a>)</span></li>
-            <li><strong>Every increment is vertically sliced by adoption.</strong> The unit of delivery is never a capability layer built in the dark: it is one spreadsheet job fully replaced for one named team &mdash; a check kind that beats the specific spreadsheet it displaces, run alongside it until it provably matches or betters it.</li>
+            <li><strong>Prove the connection between the platforms first.</strong> One working thread, built early: read the data feed, run one check, put the results in front of a real caseworker. The CDP&ndash;RPD connection is the one risky integration in this estate, and this is the tool for retiring that risk. It should be exercised through a real 1 April or 1 October peak, including resubmissions, or "the feed works" means less than it sounds. <span class="src">(the <a class="govuk-link" href="https://leaddev.com/software-quality/steel-threads-missing-link-your-system-design">steel thread</a> pattern)</span></li>
+            <li><strong>Every release replaces one real spreadsheet job.</strong> Never a capability built in the dark: one spreadsheet job fully replaced for one named team &mdash; a check that beats the spreadsheet it displaces, run alongside it until it provably matches or betters it.</li>
           </ul>
 
-          <p class="govuk-body">The formula: <strong>build horizontally, adopt vertically, and thin-slice only the seam and the increment &mdash; never the journey.</strong></p>
+          <p class="govuk-body">The rule: <strong>build once for every team, roll it out one team at a time, and start small only to prove the connection &mdash; never a shallow version of the whole journey.</strong></p>
 
         </div>
       </div>
@@ -333,7 +333,7 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h3 class="govuk-heading-m govuk-!-margin-top-4">Why build horizontally</h3>
+          <h3 class="govuk-heading-m govuk-!-margin-top-4">Build once, for every team</h3>
 
           <p class="govuk-body">These processes are not specific to the direct registrants team. Other teams allocate work, prioritise what needs attention, check compliance and keep records &mdash; today in their own spreadsheets, trackers and Power BI reports. Building everything for one team first means nothing changes for anyone until the last process lands &mdash; and then it reaches a team managing around 5% of producers. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></p>
 
@@ -398,7 +398,7 @@
           </div>
           <p class="capgrid__note">Each capability delivers value the moment it lands, to every team that needs it &mdash; including the teams managing the other 95% of producers. Not every team needs every capability to the same depth: the grid shows breadth of relevance, not identical requirements, and team differences should be handled as configuration of one engine, not forks.</p>
 
-          <h3 class="govuk-heading-m govuk-!-margin-top-6">Why adopt vertically</h3>
+          <h3 class="govuk-heading-m govuk-!-margin-top-6">Roll it out one team at a time</h3>
 
           <p class="govuk-body">Building a capability across teams is not the same as teams using it. Research on spreadsheet-run processes is consistent: users keep the spreadsheet as a shadow parallel process whenever the system loses on speed, flexibility or trust. So each release lands with one named team, replacing one named spreadsheet job, and must beat that spreadsheet on the team's own terms from day one &mdash; the clearest way being to do something the spreadsheet structurally cannot: run deterministic checks automatically on live data. Around two-thirds of the real check types are deterministic. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#categories">spreadsheet landscape analysis</a>)</span></p>
 
@@ -412,7 +412,7 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-6">Living beside RPD</h2>
+          <h2 class="govuk-heading-l govuk-!-margin-top-6">How the two platforms work together</h2>
 
           <p class="govuk-body">All new builds go on Defra's Core Delivery Platform (CDP). RPD remains, but the estate is replatforming off its Azure backend onto CDP. Through the transition, the two platforms run side by side &mdash; a mixed estate, integrated over APIs rather than shared databases, following the estate's existing precedent. The integration runs through a small number of seams, each with a deliberate lifespan. <span class="src">(<a class="govuk-link" href="https://technology.blog.gov.uk/2025/04/25/platform-based-delivery-with-defras-core-delivery-platform/">platform-based delivery with Defra's CDP</a>)</span></p>
 
