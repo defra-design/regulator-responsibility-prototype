@@ -388,7 +388,7 @@
     {{ renderTabPanel('mine', mineTab,
          (mineSummaryBase or 'assigned to you') | replace("{n_s}", "s" if mineTab.count != 1 else ""),
          (mineCaptionText or 'Assigned to you'),
-         (mineEmptyText or 'None assigned'),
+         (mineEmptyText or ' '),
          true, version, multiSelect, detailBasePath, currentUserId,
          _mineSelectable, activeTab,
          _mineButton,
