@@ -49,8 +49,8 @@
               <td class="govuk-table__cell" data-sort-value="{{ item.orgName | lower }}">
                 <a href="{{ item.detailHref }}" class="govuk-link govuk-link--no-visited-state">{{ item.orgName }}</a>
               </td>
-              {% if group.showOrgId %}<td class="govuk-table__cell">{{ item.orgId or '—' }}</td>{% endif %}
-              {% if group.showReference %}<td class="govuk-table__cell">{{ item.reference or '—' }}</td>{% endif %}
+              {% if group.showOrgId %}<td class="govuk-table__cell" data-sort-value="{{ item.orgId }}">{{ item.orgId or '—' }}</td>{% endif %}
+              {% if group.showReference %}<td class="govuk-table__cell" data-sort-value="{{ item.reference }}">{{ item.reference or '—' }}</td>{% endif %}
               {% if group.showSubType %}<td class="govuk-table__cell" data-sort-value="{{ item.subType }}">{{ item.subType or '—' }}</td>{% endif %}
               <td class="govuk-table__cell" data-sort-value="{{ item.dateIso or '9999-99-99' }}">{{ item.dateLabel or '—' }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ item.status }}">
