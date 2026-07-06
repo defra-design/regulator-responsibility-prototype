@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>A strategy for caseworking</title>
-  <meta name="description" content="The caseworking strategy in brief: build it on CDP beside RPD, prove it with one team, roll it out to every team, and switch off the spreadsheets.">
+  <meta name="description" content="The caseworking strategy in brief: build what the spreadsheets do into the service on CDP beside RPD, prove it with one team, roll it out to every team, and switch off the spreadsheets.">
   <meta name="artifact-type" content="product">
   <meta name="artifact-date" content="2026-07-05">
 
@@ -178,12 +178,12 @@
           <h1 class="govuk-heading-xl">A strategy for caseworking</h1>
 
           <div class="value-prop">
-            <p>Build the caseworking on CDP, beside RPD. Prove it with one team. Roll it out to every team. Switch off the spreadsheets.</p>
+            <p>Build what the spreadsheets do into the service &mdash; on CDP, beside RPD. Prove it with one team. Roll it out to every team. Switch off the spreadsheets.</p>
           </div>
 
           <h2 class="govuk-heading-m govuk-!-margin-top-6">The strategy in five moves</h2>
           <ul class="govuk-list govuk-list--bullet">
-            <li>Replace the spreadsheets, not RPD &mdash; that is where the caseworking runs today, on downloaded copies of the data. RPD remains; its backend moves to CDP on a separate track.</li>
+            <li>The spreadsheets exist because RPD does not meet the regulators' needs. Build the functionality they provide into the service &mdash; replace what they do, not RPD. RPD remains; its backend moves to CDP on a separate track.</li>
             <li>Build each capability once, for every team &mdash; then roll it out one team and one spreadsheet at a time, proving it against the spreadsheet it replaces.</li>
             <li>Start by proving the connection between the two platforms: feed the data through, run one check, and put the results in front of a real caseworker. Do not build a thin version of the whole journey &mdash; it already exists.</li>
             <li>Get the agreements before the code: data access with RPD's owners and data-sharing governance &mdash; and start capturing submission data the moment access exists, because RPD destroys history daily.</li>
@@ -196,11 +196,74 @@
       </div>
 
       <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <h2 class="govuk-heading-l">The regulator teams</h2>
+
+          <p class="govuk-body">The strategy has to work for every team that handles producer submissions. These are the Environment Agency's teams, from the Round 1 research (November 2025) &mdash; the other regulators' teams will be added as research covers them. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>)</span></p>
+
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-table__caption--m">Environment Agency regulator teams</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Team</th>
+                <th scope="col" class="govuk-table__header govuk-!-width-one-half">What they do</th>
+                <th scope="col" class="govuk-table__header">Team size</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Direct registrants</th>
+                <td class="govuk-table__cell">Work with producers who register themselves, not through a compliance scheme; review their registration and packaging data</td>
+                <td class="govuk-table__cell">40, rising to 120 &mdash; managing 5% of producers</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Schemes</th>
+                <td class="govuk-table__cell">Oversee data and compliance for compliance scheme operators</td>
+                <td class="govuk-table__cell">5 &mdash; managing 95% of all producers</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Enrolments</th>
+                <td class="govuk-table__cell">Check approved person details and approve or reject producers enrolling to the service</td>
+                <td class="govuk-table__cell">6, and growing</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Data and risk profiling</th>
+                <td class="govuk-table__cell">Analyse RPD data to identify risk profiles; provide a RAG score to the audit team</td>
+                <td class="govuk-table__cell">Not recorded</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Compliance</th>
+                <td class="govuk-table__cell">Identify and investigate drop-offs (registered one year but not the next) and free riders (liable but not registered)</td>
+                <td class="govuk-table__cell">7, plus a team lead</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Audit</th>
+                <td class="govuk-table__cell">Deal mostly with direct registrants; book visits with producers and conduct inspections</td>
+                <td class="govuk-table__cell">Not recorded</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Civil sanctions</th>
+                <td class="govuk-table__cell">Handle producers identified as non-compliant after investigations; fines or "pay what you owe"</td>
+                <td class="govuk-table__cell">6</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">IT (cross-team support)</th>
+                <td class="govuk-table__cell">Build and maintain the Excel tools, Power BI reports and raw-data scripts the teams run on</td>
+                <td class="govuk-table__cell">Not recorded</td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+      </div>
+
+      <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h2 class="govuk-heading-l">Where the caseworking happens today</h2>
+          <h2 class="govuk-heading-l govuk-!-margin-top-6">Start with the direct registrants team</h2>
 
-          <p class="govuk-body">The direct registrants team works with producers who register themselves rather than through a compliance scheme. Their process runs across the pEPR year: registration (which includes the H1 packaging data), the H2 packaging data submission, and the certificate of compliance. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>, <a class="govuk-link" href="/docs/caseworking/reference/pepr-submission-timeline">pEPR submission timeline</a>)</span></p>
+          <p class="govuk-body">Their process runs across the pEPR year: registration (which includes the H1 packaging data), the H2 packaging data submission, and the certificate of compliance. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>, <a class="govuk-link" href="/docs/caseworking/reference/pepr-submission-timeline">pEPR submission timeline</a>)</span></p>
 
           <p class="govuk-body">The research points to this team as the starting point. From the Round 1 research with the Environment Agency (November 2025), verbatim:</p>
 
@@ -212,7 +275,7 @@
           </ul>
           <p class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a> &mdash; direct registrants team: team set up and unique pain points)</p>
 
-          <p class="govuk-body">Compared to the other teams &mdash; the schemes team has "5 team members" and is "Managing 95% of all producers" &mdash; this is the largest team managing the smallest share of producers. That is where the caseworker hours are concentrated today, so it is where in-system checks remove the most manual work first. And with recruitment in progress, the new starters can learn the system rather than the spreadsheets.</p>
+          <p class="govuk-body">The largest team, managing the smallest share of producers: that is where caseworker hours are concentrated today, so it is where in-service functionality removes the most manual work first. And with recruitment in progress, the new starters can learn the system rather than the spreadsheets.</p>
 
           <div class="legend" aria-hidden="true">
             <span class="legend__item"><span class="key key--built"></span> In the service today</span>
@@ -302,26 +365,22 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-6">Replace the spreadsheets, not RPD</h2>
+          <h2 class="govuk-heading-l govuk-!-margin-top-6">Build what the spreadsheets do, into the service</h2>
 
-          <p class="govuk-body">Because the process already runs, this is not a new-service build. It is what the pattern literature calls legacy displacement: growing new capabilities beside a system that stays put &mdash; the strangler fig &mdash; rather than rewriting it. RPD stays the system of record. The legacy being displaced is the spreadsheet estate, where the actual checking, allocating and record-keeping happens. <span class="src">(<a class="govuk-link" href="https://martinfowler.com/articles/patterns-legacy-displacement/">patterns of legacy displacement</a>, <a class="govuk-link" href="https://martinfowler.com/bliki/StranglerFigApplication.html">strangler fig</a>)</span></p>
+          <p class="govuk-body">The spreadsheets exist because RPD does not meet the regulators' needs: it stores submissions and records decisions, but does none of the checking, tracking, allocating or record-keeping between. Each team built its own tools to fill the gap. The strategy is to build that functionality into the service &mdash; digital capabilities on CDP, working on live data instead of downloaded copies. <span class="src">(<a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">grey IT feature gaps</a>)</span></p>
 
-          <p class="govuk-body">That framing rules out the most tempting mistake: rebuilding what RPD already does. The pattern literature calls this the feature parity trap &mdash; spending the delivery budget re-creating existing behaviour instead of delivering new value &mdash; and GDS guidance says the same: "do not just re-create the same system with new technology". Actioning, the one thing RPD does, is the last thing to move, not the first. <span class="src">(<a class="govuk-link" href="https://martinfowler.com/articles/patterns-legacy-displacement/">feature parity trap</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems">GDS: moving away from legacy systems</a>)</span></p>
+          <p class="govuk-body">The trap to avoid is rebuilding what RPD already does &mdash; GDS guidance is blunt: "do not just re-create the same system with new technology". Actioning, the one thing RPD does, moves last. And the platform does not stand still: RPD remains, but its backend moves off Azure onto CDP on a separate track. <span class="src">(<a class="govuk-link" href="https://martinfowler.com/articles/patterns-legacy-displacement/">the feature parity trap</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems">GDS: moving away from legacy systems</a>)</span></p>
 
-          <p class="govuk-body">Not rebuilding RPD does not mean the platform stands still. The estate is replatforming off the Azure backend onto CDP: RPD remains as the service, but the platform it runs on changes. That is a separate track from this strategy &mdash; caseworking capabilities are new value built on the target platform, not a re-creation of RPD's features.</p>
-
-          <p class="govuk-body">There is a strong UK precedent for exactly this shape. HMRC's multichannel digital tax platform grew to around 130 new services on a new platform, built against legacy back-ends that stayed where they were, behind a read-only integration layer &mdash; the closest analogue to CDP apps beside RPD. Defra is already doing it within pEPR: reprocessors and exporters, local authority payments, and a regulator frontend with a gateway calling the existing estate over secured APIs. <span class="src">(<a class="govuk-link" href="https://www.equalexperts.com/blog/client-work/digital-platform-engineering-at-hmrc-a-10-year-partnership-thats-underpinned-uk-government-services/">HMRC's digital platform (Equal Experts)</a>; public DEFRA repositories: <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-frontend">epr-regulator-frontend</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-gateway">epr-regulator-gateway</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-laps-frontend">epr-laps-frontend</a>)</span></p>
+          <p class="govuk-body">Building new functionality beside an existing system is a proven shape: HMRC grew around 130 services this way on its digital tax platform, and pEPR already builds on CDP beside RPD. <span class="src">(<a class="govuk-link" href="https://www.equalexperts.com/blog/client-work/digital-platform-engineering-at-hmrc-a-10-year-partnership-thats-underpinned-uk-government-services/">HMRC's digital platform</a>; public DEFRA repositories: <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-frontend">epr-regulator-frontend</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-gateway">epr-regulator-gateway</a>)</span></p>
 
           <h2 class="govuk-heading-l govuk-!-margin-top-6">Why not a thin slice of the whole journey?</h2>
 
-          <p class="govuk-body">A thin end-to-end slice &mdash; one journey built shallowly through every stage &mdash; is the right tool when the process itself is the riskiest assumption: a new process you need to test small and improve. That is not this situation. Here a thin slice of the whole journey already exists in production: RPD receives the file and records the decision, and the spreadsheets complete every step between. GDS's own guidance on alpha says you do not have to prototype the user's entire journey &mdash; you test the riskiest assumptions. The riskiest assumptions here are not the process design; they are data access, data quality and adoption. <span class="src">(<a class="govuk-link" href="https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works">GDS: how the alpha phase works</a>)</span></p>
+          <p class="govuk-body">A thin end-to-end slice &mdash; one journey built shallowly through every stage &mdash; is the right tool when the process itself is unproven. This process is proven and running: RPD holds the two ends, the spreadsheets do everything between. A shallow version of the whole journey would re-create what RPD does, force the hardest integration (writing decisions back) first, and lose to the mature spreadsheets at every stage at once. GDS guidance on alpha says the same: test the riskiest assumptions, not the whole journey &mdash; and the risks here are data access, data quality and adoption, not process design. <span class="src">(<a class="govuk-link" href="https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works">GDS: how the alpha phase works</a>, <a class="govuk-link" href="https://www.confluent.io/blog/dual-write-problem/">the dual-write problem</a>)</span></p>
 
-          <p class="govuk-body">Thin-slicing the whole journey would also mean rebuilding actioning &mdash; the feature parity trap &mdash; and pulling the genuinely riskiest integration to the front of the queue: writing decisions back into RPD, the one place where two systems try to hold the same fact. And a journey built shallowly at every stage would lose to the mature spreadsheets at every stage at once, in the window when adoption habits are set. <span class="src">(<a class="govuk-link" href="https://www.confluent.io/blog/dual-write-problem/">the dual-write problem</a>)</span></p>
-
-          <p class="govuk-body">The thin-slice instinct survives in two disciplined forms, and both are load-bearing:</p>
+          <p class="govuk-body">Starting small still matters &mdash; in two places:</p>
 
           <ul class="govuk-list govuk-list--bullet">
-            <li><strong>Prove the connection between the platforms first.</strong> One working thread, built early: read the data feed, run one check, put the results in front of a real caseworker. The CDP&ndash;RPD connection is the one risky integration in this estate, and this is the tool for retiring that risk. It should be exercised through a real 1 April or 1 October peak, including resubmissions, or "the feed works" means less than it sounds. <span class="src">(the <a class="govuk-link" href="https://leaddev.com/software-quality/steel-threads-missing-link-your-system-design">steel thread</a> pattern)</span></li>
+            <li><strong>Prove the connection between the platforms first.</strong> One working thread, built early: read the data feed, run one check, put the results in front of a real caseworker. The CDP&ndash;RPD connection is the one risky integration in this estate &mdash; prove it through a real submission peak, so "the feed works" is known, not assumed. <span class="src">(the <a class="govuk-link" href="https://leaddev.com/software-quality/steel-threads-missing-link-your-system-design">steel thread</a> pattern)</span></li>
             <li><strong>Every release replaces one real spreadsheet job.</strong> Never a capability built in the dark: one spreadsheet job fully replaced for one named team &mdash; a check that beats the spreadsheet it displaces, run alongside it until it provably matches or betters it.</li>
           </ul>
 
@@ -400,11 +459,11 @@
 
           <h3 class="govuk-heading-m govuk-!-margin-top-6">Roll it out one team at a time</h3>
 
-          <p class="govuk-body">Building a capability across teams is not the same as teams using it. Research on spreadsheet-run processes is consistent: users keep the spreadsheet as a shadow parallel process whenever the system loses on speed, flexibility or trust. So each release lands with one named team, replacing one named spreadsheet job, and must beat that spreadsheet on the team's own terms from day one &mdash; the clearest way being to do something the spreadsheet structurally cannot: run deterministic checks automatically on live data. Around two-thirds of the real check types are deterministic. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#categories">spreadsheet landscape analysis</a>)</span></p>
+          <p class="govuk-body">Building a capability across teams is not the same as teams using it: users keep a spreadsheet that beats the system on speed or trust. So each release lands with one named team, replacing what one named spreadsheet does &mdash; and it must win from day one by doing what a spreadsheet cannot: run checks automatically on live data. Around two-thirds of the real check types are deterministic, so most checks can run this way. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#categories">spreadsheet landscape analysis</a>)</span></p>
 
           <p class="govuk-body">The regulators run 28 spreadsheets &mdash; 11 compliance-check tools, 11 trackers and 6 supporting tools. Nobody retires all of that in one go. Each release replaces one, the estate shrinks by one, and learning from the first retirement shapes the next. The cycle repeats across all 28. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>)</span></p>
 
-          <p class="govuk-body">Retirement is evidence-based: a spreadsheet is switched off only after the system has run alongside it across a real submission cycle and matched or bettered it. That comparison needs care &mdash; field audits find roughly 5% of spreadsheet cells contain errors and 94% of operational spreadsheets contain at least one, so many divergences will be the spreadsheet being wrong. Without a way to adjudicate divergences, the pilot team learns the system is "wrong" precisely when it is right. Spreadsheet-side errors should be counted as system wins. <span class="src">(<a class="govuk-link" href="https://arxiv.org/pdf/1602.02601">Panko: spreadsheet error research</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems">GDS: dark-launch and compare</a>)</span></p>
+          <p class="govuk-body">A spreadsheet is switched off only after the system has run alongside it through a real submission cycle and matched or bettered it. Field audits find errors in most operational spreadsheets, so many differences will be the spreadsheet being wrong &mdash; those count as wins for the system, and someone has to adjudicate them. <span class="src">(<a class="govuk-link" href="https://arxiv.org/pdf/1602.02601">Panko: spreadsheet error research</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems">GDS: dark-launch and compare</a>)</span></p>
 
           <p class="govuk-body">One timing opportunity stands out: the EA direct registrants team is recruiting from 40 towards 120 staff. Whether the new starters are trained on the spreadsheets or on the new system decides whether the spreadsheet estate gains a new generation of users or the system gains a native cohort. <span class="src">(<a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-team-size-ways-of-working">problem statement: team size and ways of working</a>)</span></p>
 
@@ -462,8 +521,8 @@
           <p class="govuk-body govuk-!-margin-top-4">Two of the seams deserve to be named precisely, because their design decides how much of the strategy works:</p>
 
           <ul class="govuk-list govuk-list--bullet">
-            <li><strong>The feed is not scaffolding.</strong> RPD has no decommission date, so the read-only feed should be designed as a long-lived, owned integration layer with a versioned contract, monitoring, and data-freshness shown in every screen that uses it &mdash; not a temporary pipe. And because RPD overwrites data on resubmission and hides it after 6 months, CDP keeps its own copy of everything it receives &mdash; every version, never overwritten &mdash; from day one: history that is not captured cannot be backfilled later. <span class="src">(<a class="govuk-link" href="https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer">anti-corruption layer pattern</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</span></li>
-            <li><strong>Write-back is one narrow write, last.</strong> Recording the decision back into RPD is the only point where both systems hold the same fact, which is why it comes at the end: one narrow operation, safe to retry, through an interface RPD's owners build or bless. Until it exists, the case record stores which version of the submission was checked, so a decision made in RPD can be tied to the evidence it rested on. <span class="src">(<a class="govuk-link" href="https://www.confluent.io/blog/dual-write-problem/">the dual-write problem</a>)</span></li>
+            <li><strong>The feed is not scaffolding.</strong> RPD has no end date, so the read-only feed needs an owner, a versioned contract and monitoring. And because RPD overwrites data on resubmission and hides it after 6 months, CDP keeps its own copy of everything it receives &mdash; every version, never overwritten &mdash; from day one: history that is not captured cannot be recovered later. <span class="src">(<a class="govuk-link" href="https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer">anti-corruption layer pattern</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</span></li>
+            <li><strong>Write-back is one narrow write, last.</strong> Recording the decision back into RPD is the only point where both systems hold the same fact &mdash; one operation, safe to retry, through an interface RPD's owners build or bless. <span class="src">(<a class="govuk-link" href="https://www.confluent.io/blog/dual-write-problem/">the dual-write problem</a>)</span></li>
           </ul>
 
         </div>
@@ -482,12 +541,8 @@
             <li>Which check kind ships first? Data availability suggests single-submission validation; adoption favours whatever lands hardest for the pilot team. To decide with that team, not assume.</li>
             <li>Can the four regulators converge on one rulebook &mdash; and what is the honest plan if only some sign? "EA first, others by agreement" changes the build-once economics.</li>
             <li>Does the checks core's data model fit the scheme operator and member structure that covers 95% of producers &mdash; or is that difference structural rather than configurable?</li>
-            <li>Do the payments issues block the schemes team entirely, and who owns a Bacs payment feed? If yes, the payment check moves forward in the sequence despite being the worst dataset.</li>
-            <li>Does RPD have, or would its roadmap accept, a decision-write interface &mdash; and what is the designed end-state if write-back never happens?</li>
-            <li>What happens if RPD's known issues get fixed? Funded remediation of retention and resubmission history would be a win &mdash; and a re-plan trigger.</li>
-            <li>How do regulators sign in once across RPD and the CDP apps, and what does the journey look like before single sign-on exists?</li>
-            <li>Are the direct registrants team's new recruits trained on the spreadsheets or on the new system?</li>
-            <li>Which interim measures (checks auto-verified per submission, feed completeness, spreadsheet-hours displaced) carry the case while the three-year pEPR cycle makes outcome measures unreadable?</li>
+            <li>Do the payments issues block the schemes team entirely, and who owns a Bacs payment feed?</li>
+            <li>Does RPD have, or would its roadmap accept, a decision-write interface &mdash; and what is the plan if write-back never happens?</li>
           </ul>
 
           <h2 class="govuk-heading-l govuk-!-margin-top-6">Sources</h2>
@@ -496,6 +551,7 @@
             <li><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams</a> &mdash; the teams, their set-up and pain points, from EA regulator research (November 2025)</li>
             <li><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">Problem statement: compliance checks off the system</a> &mdash; the off-service checking pattern, the 88 checks, and RPD's retention and resubmission behaviour</li>
             <li><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-team-size-ways-of-working">Problem statement: team size and ways of working</a> &mdash; the 40-to-120 recruitment</li>
+            <li><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; what the spreadsheets do that the service does not</li>
             <li><a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">Spreadsheet landscape analysis</a> &mdash; the 28 spreadsheets, 74 check types and the share that is deterministic</li>
             <li><a class="govuk-link" href="/docs/caseworking/product/service-outcomes">Capability outcomes</a> &mdash; the outcomes a build order should be judged against</li>
             <li><a class="govuk-link" href="https://martinfowler.com/articles/patterns-legacy-displacement/">Patterns of legacy displacement</a> &mdash; strangler fig, the feature parity trap, and the sequencing patterns behind this page</li>
@@ -505,7 +561,6 @@
             <li><a class="govuk-link" href="https://www.equalexperts.com/blog/client-work/digital-platform-engineering-at-hmrc-a-10-year-partnership-thats-underpinned-uk-government-services/">Digital platform engineering at HMRC</a> &mdash; the strongest UK precedent for new services on a new platform beside untouched legacy back-ends</li>
             <li><a class="govuk-link" href="https://www.nao.org.uk/reports/progress-delivering-the-emergency-services-network/">NAO: progress delivering the Emergency Services Network</a> and <a class="govuk-link" href="https://www.icaew.com/insights/tax-news/2022/dec-2022/hmrc-announces-delay-to-the-closure-of-chief-system">the CHIEF closure delay</a> &mdash; what parallel running costs when the turn-off date is not enforced</li>
             <li><a class="govuk-link" href="https://arxiv.org/pdf/1602.02601">Panko: What we don't know about spreadsheet errors today</a> &mdash; the error rates that make the spreadsheets an unreliable comparison oracle</li>
-            <li><a class="govuk-link" href="https://www.gov.uk/hmrc-internal-manuals/self-assessment-manual/sam32010">HMRC: automated risk assessment (SAM32010)</a> and <a class="govuk-link" href="https://stories.uq.edu.au/momentum-magazine/robodebt-algorithmic-decision-making-mistakes/index.html">Robodebt: lessons in algorithmic decision-making</a> &mdash; the boundary between automating checks and automating decisions</li>
             <li><a class="govuk-link" href="https://www.confluent.io/blog/dual-write-problem/">The dual-write problem</a> and <a class="govuk-link" href="https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer">the anti-corruption layer pattern</a> &mdash; why the feed is long-lived and write-back is one narrow operation, last</li>
             <li>Public DEFRA repositories (<a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-frontend">epr-regulator-frontend</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-gateway">epr-regulator-gateway</a>) &mdash; the pEPR precedent for CDP apps calling the existing estate over APIs</li>
           </ul>
