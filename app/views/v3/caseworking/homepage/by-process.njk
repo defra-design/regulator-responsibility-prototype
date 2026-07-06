@@ -1,0 +1,119 @@
+{# ============================================================
+   Basic-user homepage — Option 2: a tab per process.
+
+   Each process (approved/delegated people, registration, packaging data,
+   certificates of compliance) gets its own tab with the columns that suit
+   that submission type, so no detail is lost. The user only sees a process
+   when they have work assigned in it. The first tab holding assigned work
+   opens by default.
+
+   SNAPSHOT-SAFE: every panel is rendered into the DOM; inactive panels
+   carry govuk-tabs__panel--hidden.
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Homepage — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/?tab=caseworking"
+  }) }}
+{% endblock %}
+
+{# ----- Macro: render one process panel ----- #}
+{% macro renderGroupPanel (group, activeGroup) %}
+  <div class="govuk-tabs__panel{% if group.key != activeGroup %} govuk-tabs__panel--hidden{% endif %}" id="{{ group.key }}">
+    <p class="govuk-body-l govuk-!-margin-bottom-4">
+      <strong>{{ group.count }}</strong> submission{{ "s" if group.count != 1 }} assigned to you
+    </p>
+
+    {% if group.items and group.items.length > 0 %}
+      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table">
+        <caption class="govuk-table__caption govuk-visually-hidden">{{ group.label }} assigned to you</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation</th>
+            {% if group.showOrgId %}<th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>{% endif %}
+            {% if group.showReference %}<th class="govuk-table__header" scope="col" aria-sort="none">Reference number</th>{% endif %}
+            {% if group.showSubType %}<th class="govuk-table__header" scope="col" aria-sort="none">{{ group.subTypeHeader }}</th>{% endif %}
+            <th class="govuk-table__header" scope="col" aria-sort="ascending" data-type="date">{{ group.dateHeader }}</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for item in group.items %}
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell" data-sort-value="{{ item.orgName | lower }}">
+                <a href="{{ item.detailHref }}" class="govuk-link govuk-link--no-visited-state">{{ item.orgName }}</a>
+              </td>
+              {% if group.showOrgId %}<td class="govuk-table__cell">{{ item.orgId or '—' }}</td>{% endif %}
+              {% if group.showReference %}<td class="govuk-table__cell">{{ item.reference or '—' }}</td>{% endif %}
+              {% if group.showSubType %}<td class="govuk-table__cell" data-sort-value="{{ item.subType }}">{{ item.subType or '—' }}</td>{% endif %}
+              <td class="govuk-table__cell" data-sort-value="{{ item.dateIso or '9999-99-99' }}">{{ item.dateLabel or '—' }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ item.status }}">
+                {{ govukTag({ text: item.status, classes: item.statusClass + ' govuk-!-font-size-16' }) }}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="govuk-body">You have no {{ group.label | lower }} assigned to you.</p>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <span class="govuk-caption-xl">Environment Agency</span>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Homepage</h1>
+
+    {# ── Search for a producer ─────────────────────── #}
+    {% include "v3/caseworking/homepage/includes/producer-search.njk" %}
+
+    {# ── Submissions assigned to you ───────────────── #}
+    <h2 class="govuk-heading-l govuk-!-margin-bottom-2">[Section heading]</h2>
+
+    {# govuk-frontend's tabs JS falls back to the first tab when the hash is
+       empty. When the first process holding work isn't the first tab, wait for
+       the tabs JS to initialise then synthesise a click on the active tab. #}
+    <script>
+      (function () {
+        if (window.location.hash) return
+        document.addEventListener('DOMContentLoaded', function () {
+          setTimeout(function () {
+            var desired = document.querySelector('a.govuk-tabs__tab[href="#{{ activeGroup }}"]')
+            if (!desired) return
+            var li = desired.closest('.govuk-tabs__list-item')
+            if (li && li.classList.contains('govuk-tabs__list-item--selected')) return
+            desired.click()
+          }, 0)
+        })
+      })()
+    </script>
+
+    <div class="govuk-tabs" data-module="govuk-tabs">
+      <h2 class="govuk-tabs__title">Contents</h2>
+      <ul class="govuk-tabs__list">
+        {% for group in groups %}
+          <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if group.key == activeGroup }}">
+            <a class="govuk-tabs__tab" href="#{{ group.key }}" id="tab-{{ group.key }}">
+              {{ group.label }} ({{ group.count | numComma }})
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+
+      {% for group in groups %}
+        {{ renderGroupPanel(group, activeGroup) }}
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

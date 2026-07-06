@@ -1,0 +1,34 @@
+{# ============================================================
+   Producer search — basic-user homepage
+
+   Reuses the existing producer-view search endpoint: a match redirects
+   straight to the single producer view
+   (/v3/caseworking/producer-view/version-1?orgId=...); no match or an
+   empty term falls through to the producer-view search index.
+   Input name (manage-org-search) matches the existing data key.
+   ============================================================ #}
+<div class="index__card--milestone govuk-!-margin-bottom-8">
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Search for a producer</h2>
+  <p class="govuk-body-s govuk-!-margin-bottom-4">[Hint]</p>
+
+  <div class="moj-search v3-search-flush v3-search-flush--full-width">
+    <form method="post" action="/{{ version }}/caseworking/producer-view/version-1/search" novalidate>
+      {{ govukInput({
+        label: {
+          text: "Name or ID of the producer",
+          classes: "govuk-label--s"
+        },
+        id: "manage-org-search",
+        name: "manage-org-search",
+        value: data['manage-org-search'],
+        spellcheck: false,
+        classes: "moj-search__input"
+      }) }}
+
+      {{ govukButton({
+        text: "Search",
+        classes: "moj-search__button"
+      }) }}
+    </form>
+  </div>
+</div>

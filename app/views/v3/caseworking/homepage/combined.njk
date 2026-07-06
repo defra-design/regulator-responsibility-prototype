@@ -1,0 +1,73 @@
+{# ============================================================
+   Basic-user homepage — Option 1: one combined table.
+
+   All outstanding submissions assigned to the user across every process
+   (approved/delegated people, registration, packaging data, certificates
+   of compliance) sit in a single table with a consistent, minimal column
+   set. Process-specific detail (reference numbers, IDs, sub-types) is
+   dropped so every row reads the same way.
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Homepage — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/?tab=caseworking"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <span class="govuk-caption-xl">Environment Agency</span>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Homepage</h1>
+
+    {# ── Search for a producer ─────────────────────── #}
+    {% include "v3/caseworking/homepage/includes/producer-search.njk" %}
+
+    {# ── Submissions assigned to you ───────────────── #}
+    <h2 class="govuk-heading-l govuk-!-margin-bottom-2">[Section heading]</h2>
+    <p class="govuk-body-l govuk-!-margin-bottom-4">
+      <strong>{{ totalCount }}</strong> submission{{ "s" if totalCount != 1 }} assigned to you
+    </p>
+
+    {% if items and items.length > 0 %}
+      <table class="govuk-table v3-compact-table" data-module="moj-sortable-table">
+        <caption class="govuk-table__caption govuk-visually-hidden">Submissions assigned to you</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th class="govuk-table__header govuk-!-width-one-third" scope="col" aria-sort="none">Organisation</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Process</th>
+            <th class="govuk-table__header" scope="col" aria-sort="ascending" data-type="date">Date</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for item in items %}
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell" data-sort-value="{{ item.orgName | lower }}">
+                <a href="{{ item.detailHref }}" class="govuk-link govuk-link--no-visited-state">{{ item.orgName }}</a>
+              </td>
+              <td class="govuk-table__cell" data-sort-value="{{ item.process }}">{{ item.process }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ item.dateIso or '9999-99-99' }}">
+                {{ item.dateLabel or '—' }}
+              </td>
+              <td class="govuk-table__cell" data-sort-value="{{ item.status }}">
+                {{ govukTag({ text: item.status, classes: item.statusClass + ' govuk-!-font-size-16' }) }}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="govuk-body">You have no submissions assigned to you.</p>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

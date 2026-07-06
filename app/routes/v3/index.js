@@ -82,6 +82,7 @@ const { registerScenariosRoutes } = require('./scenarios');
 const { registerCaseworkRoutes } = require('./casework');
 const { registerDataComparisonRoutes } = require('./data-comparison');
 const { registerComplianceCheckingRoutes } = require('./compliance-checking');
+const { registerBasicUserHomepageRoutes } = require('./basic-user-homepage');
 
 // Set default currentUser in session for v3 so assign/activity log works
 router.use(function (req, res, next) {
@@ -118,5 +119,6 @@ registerOrgSingleViewPocRoutes(router);
 registerCaseworkRoutes(router);
 registerDataComparisonRoutes(router);
 registerComplianceCheckingRoutes(router);
+registerBasicUserHomepageRoutes(router);
 
 module.exports = router;
