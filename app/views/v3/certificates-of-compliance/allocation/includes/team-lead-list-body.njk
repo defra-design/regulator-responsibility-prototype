@@ -78,6 +78,11 @@
     {# ── Search ───────────────────────────────────── #}
     {% set pagePath = journeyBase + "/certificates" %}
     {% set detailBasePath = journeyBase + "/certificate-details" %}
+    {# Admin users can assign / unassign a searched case straight from the
+       results — the actions reuse the existing assign-to-basic-user picker
+       and inline unassign flows. #}
+    {% set searchAllocationActions = true %}
+    {% set searchActionBase = journeyBase %}
     {% include "v3/certificates-of-compliance/allocation/includes/search-panel.njk" %}
 
     {# ── Producer-type sub-navigation (EA only) ───── #}

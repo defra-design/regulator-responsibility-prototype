@@ -19,6 +19,13 @@
      version
    Optional:
      producerType      'direct-producer' | 'compliance-scheme'
+     searchAllocationActions  true to add an Action column to the results:
+                       an unassigned case gets an Assign action (POSTs the
+                       single orgId into the existing assign-to-basic-user
+                       picker flow); an assigned case gets Unassign (POSTs
+                       into the existing inline unassign handler). Set only
+                       on the admin-user page.
+     searchActionBase  base URL the action forms POST to (journeyBase)
    ============================================================ #}
 
 {% set _clearHref = pagePath + "?tab=" + activeTab + "&view=" + activeView %}
@@ -94,6 +101,10 @@
               {% else %}
                 <th class="govuk-table__header" scope="col">Obligation status</th>
               {% endif %}
+              {% if searchAllocationActions %}
+                <th class="govuk-table__header" scope="col">Assigned to</th>
+                <th class="govuk-table__header" scope="col">Action</th>
+              {% endif %}
             </tr>
           </thead>
           <tbody class="govuk-table__body">
@@ -120,6 +131,34 @@
                       {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
                     {% else %}
                       {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                    {% endif %}
+                  </td>
+                {% endif %}
+                {% if searchAllocationActions %}
+                  <td class="govuk-table__cell">
+                    {% if cert.allocatedToName %}
+                      {{ cert.allocatedToName }}
+                    {% else %}
+                      <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>
+                    {% endif %}
+                  </td>
+                  <td class="govuk-table__cell">
+                    {# Single-case action reusing the existing bulk handlers:
+                       Assign feeds one orgId into the assign-to-basic-user
+                       picker flow; Unassign posts into the inline unassign
+                       handler (no reason screen, success banner on return). #}
+                    {% if cert.allocatedTo %}
+                      <form method="post" action="{{ searchActionBase }}/unassign" novalidate>
+                        <input type="hidden" name="producer-type" value="{{ producerType }}">
+                        <input type="hidden" name="selected-orgs" value="{{ cert.orgId }}">
+                        <button type="submit" class="v3-link-button">Unassign<span class="govuk-visually-hidden"> {{ cert.orgName }}</span></button>
+                      </form>
+                    {% else %}
+                      <form method="post" action="{{ searchActionBase }}/assign-to-basic-user" novalidate>
+                        <input type="hidden" name="producer-type" value="{{ producerType }}">
+                        <input type="hidden" name="selected-orgs" value="{{ cert.orgId }}">
+                        <button type="submit" class="v3-link-button">Assign<span class="govuk-visually-hidden"> {{ cert.orgName }}</span></button>
+                      </form>
                     {% endif %}
                   </td>
                 {% endif %}
