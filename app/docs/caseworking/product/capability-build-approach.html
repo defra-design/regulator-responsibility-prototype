@@ -183,11 +183,11 @@
 
           <h2 class="govuk-heading-m govuk-!-margin-top-6">TL;DR</h2>
           <ul class="govuk-list govuk-list--bullet">
-            <li>The caseworking process is not missing &mdash; it already runs every day. But it does not run in RPD: RPD stores the submissions and records the decision, and everything between runs in spreadsheets and trackers working on downloaded copies of the data. That is the issue with the service. This is not about rebuilding RPD &mdash; it is about replacing the spreadsheets. The replatforming still happens: RPD remains, but its backend moves off Azure onto CDP.</li>
-            <li>Build capabilities horizontally &mdash; once, for every team &mdash; but adopt them vertically: one named team, one spreadsheet job at a time, proven against the spreadsheet it replaces before that spreadsheet is retired.</li>
-            <li>Do not build a thin version of the whole journey &mdash; the journey already exists, so that means rebuilding what RPD already does and pulling the hardest integration (writing decisions back) forward. Instead, start small in one place: feed the data through, run one check, and put the results in front of a real caseworker. Proving that connection between the two platforms comes first.</li>
-            <li>The mixed estate is the main source of risk: access to RPD's data is a negotiation, not an engineering task; RPD destroys history daily; and "temporary" parallel running tends to become permanent.</li>
-            <li>The first delivery is therefore agreements, not code &mdash; data access, data-sharing governance, and raw capture of submission data from the moment any access exists.</li>
+            <li>Replace the spreadsheets, not RPD &mdash; that is where the caseworking runs today, on downloaded copies of the data. RPD remains; its backend moves to CDP on a separate track.</li>
+            <li>Build each capability once, for every team &mdash; then roll it out one team and one spreadsheet at a time, proving it against the spreadsheet it replaces.</li>
+            <li>Start by proving the connection between the two platforms: feed the data through, run one check, and put the results in front of a real caseworker. Do not build a thin version of the whole journey &mdash; it already exists.</li>
+            <li>Get the agreements before the code: data access with RPD's owners and data-sharing governance &mdash; and start capturing submission data the moment access exists, because RPD destroys history daily.</li>
+            <li>Set a retirement date for each spreadsheet before building its replacement, so the parallel running stays temporary.</li>
           </ul>
 
           <p class="govuk-body govuk-!-margin-top-4">The <a class="govuk-link" href="/docs/caseworking/reference/regulator-workflow">regulator workflow</a> shows that RPD stores the submission file and records the decision &mdash; everything between happens off the service, in tracker spreadsheets and checklists. This page sets out a strategy for moving that work into the service, given the platform migration, using the direct registrants team as the example.</p>
