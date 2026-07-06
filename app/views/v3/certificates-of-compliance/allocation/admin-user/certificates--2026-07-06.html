@@ -216,7 +216,7 @@
     
     
     
-   class="govuk-input moj-search__input" id="team-lead-search-data-input" name="mvp-coc-search" type="search" value=""
+   class="govuk-input moj-search__input" id="team-lead-search-data-input" name="mvp-coc-search" type="search" value="quality"
     
         
       
@@ -247,6 +247,51 @@
 
   
   <div data-results>
+    
+      <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+        1 result for "<strong>quality</strong>".
+        <a href="/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=pending&amp;view=undefined&amp;producer-type=direct-producer" class="govuk-link govuk-!-margin-left-2">Clear search</a>
+      </p>
+      
+        <table class="govuk-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th class="govuk-table__header" scope="col">Organisation name</th>
+              <th class="govuk-table__header" scope="col">Organisation ID</th>
+              <th class="govuk-table__header" scope="col">Submission status</th>
+              
+                <th class="govuk-table__header" scope="col">Obligation status</th>
+              
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">
+                  <a href="/v3/certificates-of-compliance/allocation/admin-user/certificate-details?orgId=100332" class="govuk-link govuk-link--no-visited-state">Quality Pack Ltd</a>
+                </td>
+                <td class="govuk-table__cell">100332</td>
+                <td class="govuk-table__cell">
+                  <strong class="govuk-tag govuk-tag--blue govuk-!-font-size-16">
+  Pending
+</strong>
+
+                </td>
+                
+                  <td class="govuk-table__cell">
+                    
+                      <strong class="govuk-tag govuk-tag--red govuk-!-font-size-16">
+  Not met
+</strong>
+
+                    
+                  </td>
+                
+              </tr>
+            
+          </tbody>
+        </table>
+      
     
   </div>
 </div>
@@ -314,100 +359,92 @@
   <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Assigned to caseworkers</h2>
 
   <table class="govuk-table govuk-!-margin-bottom-0">
-    <caption class="govuk-table__caption govuk-visually-hidden">Active caseload by caseworker</caption>
+    <caption class="govuk-table__caption govuk-visually-hidden">Caseload by caseworker and submission status</caption>
     <thead class="govuk-table__head">
       <tr class="govuk-table__row">
         <th scope="col" class="govuk-table__header">Caseworker</th>
-        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Active caseload</th>
-        <th scope="col" class="govuk-table__header">Action</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Not submitted</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Pending</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Accepted</th>
       </tr>
     </thead>
     <tbody class="govuk-table__body">
       
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Sarah Sheridan</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
           <td class="govuk-table__cell govuk-table__cell--numeric">10</td>
-          <td class="govuk-table__cell">
-            <a class="govuk-link govuk-link--no-visited-state" href="/v3/certificates-of-compliance/allocation/admin-user/assign-count?member=cs-cw-01&producer-type=direct-producer">Assign<span class="govuk-visually-hidden"> to Sarah Sheridan</span></a>
-          </td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">6</td>
         </tr>
       
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">James Cooper</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
           <td class="govuk-table__cell govuk-table__cell--numeric">6</td>
-          <td class="govuk-table__cell">
-            <a class="govuk-link govuk-link--no-visited-state" href="/v3/certificates-of-compliance/allocation/admin-user/assign-count?member=cs-cw-02&producer-type=direct-producer">Assign<span class="govuk-visually-hidden"> to James Cooper</span></a>
-          </td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
         </tr>
       
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Priya Patel</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
           <td class="govuk-table__cell govuk-table__cell--numeric">6</td>
-          <td class="govuk-table__cell">
-            <a class="govuk-link govuk-link--no-visited-state" href="/v3/certificates-of-compliance/allocation/admin-user/assign-count?member=cs-cw-03&producer-type=direct-producer">Assign<span class="govuk-visually-hidden"> to Priya Patel</span></a>
-          </td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
         </tr>
       
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Michael O&#39;Brien</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
           <td class="govuk-table__cell govuk-table__cell--numeric">6</td>
-          <td class="govuk-table__cell">
-            <a class="govuk-link govuk-link--no-visited-state" href="/v3/certificates-of-compliance/allocation/admin-user/assign-count?member=cs-cw-04&producer-type=direct-producer">Assign<span class="govuk-visually-hidden"> to Michael O&#39;Brien</span></a>
-          </td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
         </tr>
       
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Hannah Lee</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
           <td class="govuk-table__cell govuk-table__cell--numeric">6</td>
-          <td class="govuk-table__cell">
-            <a class="govuk-link govuk-link--no-visited-state" href="/v3/certificates-of-compliance/allocation/admin-user/assign-count?member=cs-cw-05&producer-type=direct-producer">Assign<span class="govuk-visually-hidden"> to Hannah Lee</span></a>
-          </td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
         </tr>
       
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Daniel Wright</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
           <td class="govuk-table__cell govuk-table__cell--numeric">6</td>
-          <td class="govuk-table__cell">
-            <a class="govuk-link govuk-link--no-visited-state" href="/v3/certificates-of-compliance/allocation/admin-user/assign-count?member=cs-cw-06&producer-type=direct-producer">Assign<span class="govuk-visually-hidden"> to Daniel Wright</span></a>
-          </td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
         </tr>
       
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Fatima Khan</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
           <td class="govuk-table__cell govuk-table__cell--numeric">5</td>
-          <td class="govuk-table__cell">
-            <a class="govuk-link govuk-link--no-visited-state" href="/v3/certificates-of-compliance/allocation/admin-user/assign-count?member=cs-cw-07&producer-type=direct-producer">Assign<span class="govuk-visually-hidden"> to Fatima Khan</span></a>
-          </td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
         </tr>
       
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Ben Taylor</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
           <td class="govuk-table__cell govuk-table__cell--numeric">5</td>
-          <td class="govuk-table__cell">
-            <a class="govuk-link govuk-link--no-visited-state" href="/v3/certificates-of-compliance/allocation/admin-user/assign-count?member=cs-cw-08&producer-type=direct-producer">Assign<span class="govuk-visually-hidden"> to Ben Taylor</span></a>
-          </td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
         </tr>
       
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Sophie Clarke</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
           <td class="govuk-table__cell govuk-table__cell--numeric">5</td>
-          <td class="govuk-table__cell">
-            <a class="govuk-link govuk-link--no-visited-state" href="/v3/certificates-of-compliance/allocation/admin-user/assign-count?member=cs-cw-09&producer-type=direct-producer">Assign<span class="govuk-visually-hidden"> to Sophie Clarke</span></a>
-          </td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
         </tr>
       
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Liam Murray</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
           <td class="govuk-table__cell govuk-table__cell--numeric">5</td>
-          <td class="govuk-table__cell">
-            <a class="govuk-link govuk-link--no-visited-state" href="/v3/certificates-of-compliance/allocation/admin-user/assign-count?member=cs-cw-10&producer-type=direct-producer">Assign<span class="govuk-visually-hidden"> to Liam Murray</span></a>
-          </td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
         </tr>
       
       <tr class="govuk-table__row">
         <th scope="row" class="govuk-table__header">Total</th>
+        <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">4</td>
         <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">60</td>
-        <td class="govuk-table__cell"></td>
+        <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">6</td>
       </tr>
     </tbody>
   </table>
@@ -659,9 +696,9 @@
           
           
           
-            <td class="govuk-table__cell" data-sort-value="!">
+            <td class="govuk-table__cell" data-sort-value="Hannah Lee">
               
-                <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>
+                Hannah Lee
               
             </td>
           
@@ -806,9 +843,9 @@
           
           
           
-            <td class="govuk-table__cell" data-sort-value="!">
+            <td class="govuk-table__cell" data-sort-value="James Cooper">
               
-                <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>
+                James Cooper
               
             </td>
           
@@ -1198,9 +1235,9 @@
           
           
           
-            <td class="govuk-table__cell" data-sort-value="!">
+            <td class="govuk-table__cell" data-sort-value="Michael O&#39;Brien">
               
-                <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>
+                Michael O&#39;Brien
               
             </td>
           
@@ -1296,9 +1333,9 @@
           
           
           
-            <td class="govuk-table__cell" data-sort-value="!">
+            <td class="govuk-table__cell" data-sort-value="Priya Patel">
               
-                <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>
+                Priya Patel
               
             </td>
           
@@ -18044,7 +18081,7 @@
           <ul class="govuk-list govuk-!-margin-bottom-4">
             <li>
               
-                <a href="/v3/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer&tab=pending" class="govuk-link govuk-link--no-visited-state">Current version</a>
+                <a href="/v3/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=pending&view=&producer-type=direct-producer&mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">Current version</a>
 
               
             </li>
@@ -18058,112 +18095,122 @@
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-02/admin-user-certificates-direct-producer?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-07-02 — Admin user — direct producers (Pending)</a>
+                    <strong>2026-07-06</strong>
+<strong class="govuk-tag govuk-tag--blue govuk-!-margin-left-2">
+  Viewing
+</strong>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-02/admin-user-certificates-direct-producer-accepted?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-07-02 — Admin user — direct producers (Accepted)</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-02/admin-user-certificates-direct-producer?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-07-02 — Admin user — direct producers (Pending)</a>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-02/admin-user-certificates-direct-producer-not-submitted?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-07-02 — Admin user — direct producers (Not submitted)</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-02/admin-user-certificates-direct-producer-accepted?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-07-02 — Admin user — direct producers (Accepted)</a>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-02/admin-user-certificates-compliance-scheme?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-07-02 — Admin user — compliance schemes</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-02/admin-user-certificates-direct-producer-not-submitted?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-07-02 — Admin user — direct producers (Not submitted)</a>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-01/admin-user-certificates-direct-producer?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-07-01 — Admin user — direct producers (Pending)</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-02/admin-user-certificates-compliance-scheme?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-07-02 — Admin user — compliance schemes</a>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-01/admin-user-certificates-direct-producer-accepted?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-07-01 — Admin user — direct producers (Accepted)</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-01/admin-user-certificates-direct-producer?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-07-01 — Admin user — direct producers (Pending)</a>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-01/admin-user-certificates-direct-producer-not-submitted?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-07-01 — Admin user — direct producers (Not submitted)</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-01/admin-user-certificates-direct-producer-accepted?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-07-01 — Admin user — direct producers (Accepted)</a>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-01/admin-user-certificates-compliance-scheme?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-07-01 — Admin user — compliance schemes</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-01/admin-user-certificates-direct-producer-not-submitted?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-07-01 — Admin user — direct producers (Not submitted)</a>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-25/admin-user-certificates-direct-producer?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-06-25 — Admin user — direct producers (Pending)</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-07-01/admin-user-certificates-compliance-scheme?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-07-01 — Admin user — compliance schemes</a>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-25/admin-user-certificates-direct-producer-accepted?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-06-25 — Admin user — direct producers (Accepted)</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-25/admin-user-certificates-direct-producer?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-06-25 — Admin user — direct producers (Pending)</a>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-25/admin-user-certificates-direct-producer-not-submitted?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-06-25 — Admin user — direct producers (Not submitted)</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-25/admin-user-certificates-direct-producer-accepted?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-06-25 — Admin user — direct producers (Accepted)</a>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-25/admin-user-certificates-compliance-scheme?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-06-25 — Admin user — compliance schemes</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-25/admin-user-certificates-direct-producer-not-submitted?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-06-25 — Admin user — direct producers (Not submitted)</a>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-23/admin-user-certificates-direct-producer?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-06-23 — Admin user — direct producers (Pending)</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-25/admin-user-certificates-compliance-scheme?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-06-25 — Admin user — compliance schemes</a>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-23/admin-user-certificates-direct-producer-accepted?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-06-23 — Admin user — direct producers (Accepted)</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-23/admin-user-certificates-direct-producer?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-06-23 — Admin user — direct producers (Pending)</a>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-23/admin-user-certificates-direct-producer-not-submitted?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-06-23 — Admin user — direct producers (Not submitted)</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-23/admin-user-certificates-direct-producer-accepted?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-06-23 — Admin user — direct producers (Accepted)</a>
                   
                 </li>
               
                 
                 <li>
                   
-                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-23/admin-user-certificates-compliance-scheme?producer-type=direct-producer&amp;tab=pending" class="govuk-link govuk-link--no-visited-state">2026-06-23 — Admin user — compliance schemes</a>
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-23/admin-user-certificates-direct-producer-not-submitted?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-06-23 — Admin user — direct producers (Not submitted)</a>
+                  
+                </li>
+              
+                
+                <li>
+                  
+                    <a href="/v3/certificates-of-compliance/allocation/admin-user/../snapshots/2026-06-23/admin-user-certificates-compliance-scheme?tab=pending&amp;view=&amp;producer-type=direct-producer&amp;mvp-coc-search=quality" class="govuk-link govuk-link--no-visited-state">2026-06-23 — Admin user — compliance schemes</a>
                   
                 </li>
               
