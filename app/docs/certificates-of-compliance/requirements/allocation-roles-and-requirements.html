@@ -141,12 +141,6 @@
                 <a class="govuk-link" href="#compare">How the team types compare</a>
               </li>
               <li>
-                <a class="govuk-link" href="#agreed">Agreed business requirements</a>
-              </li>
-              <li>
-                <a class="govuk-link" href="#coverage">Coverage against the agreed requirements</a>
-              </li>
-              <li>
                 <a class="govuk-link" href="#requirements">Functional requirements</a>
               </li>
               <li>
@@ -312,82 +306,12 @@
 
             <hr class="govuk-section-break govuk-section-break--l">
 
-            <h2 class="govuk-heading-l" id="agreed">Agreed business requirements</h2>
-            <p class="govuk-body">Supplied by business analysis, 6 July 2026. These requirements are high-level and cover the Team Leader, Caseworker, Devolved Regulator and DEFRA needs. They are intended to capture and agree the overall scope before detailed development work begins. Once agreed, each requirement will be broken down into detailed user stories following the same approach used for the rest of the CSoC work; some rows may split into multiple stories. This is a living document, and as stories are written and refined it will be updated to reflect any changes in scope.</p>
-            <p class="govuk-body">Role names: the Team Leader is the role this document and the prototype label "admin user", and the Caseworker is the "basic user". DR-01's "Admin Caseworker role" is the admin user role.</p>
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--s">Agreed business requirements</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">ID</th>
-                  <th scope="col" class="govuk-table__header">Role</th>
-                  <th scope="col" class="govuk-table__header">Requirement</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-01</th><td class="govuk-table__cell">Team Leader</td><td class="govuk-table__cell">The team leader can view a list of cases which are assigned/unassigned, so they can see what cases are allocated to whom</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-02</th><td class="govuk-table__cell">Team Leader</td><td class="govuk-table__cell">The team leader can view/differentiate new cases, so they can delegate the work to caseworkers</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-03</th><td class="govuk-table__cell">Team Leader</td><td class="govuk-table__cell">The team leader can view the details of a case, so they can assess urgency, complexity, and prioritise it</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-04</th><td class="govuk-table__cell">Team Leader</td><td class="govuk-table__cell">The team leader can add a comment to a case, so they can pass on any required information to the caseworker</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-05</th><td class="govuk-table__cell">Team Leader</td><td class="govuk-table__cell">The team leader can view an overview of the current case workload across caseworkers, so they can ensure an even workload</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-06</th><td class="govuk-table__cell">Team Leader</td><td class="govuk-table__cell">The team leader can allocate an individual case to a specific caseworker, so they can direct work to the right person</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-07</th><td class="govuk-table__cell">Team Leader</td><td class="govuk-table__cell">The team leader can allocate multiple cases to a specific caseworker, so they can direct work to the right person</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-08</th><td class="govuk-table__cell">Team Leader</td><td class="govuk-table__cell">The team leader can unassign a case from a caseworker, so they can manage workload across the teams</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-09</th><td class="govuk-table__cell">Team Leader</td><td class="govuk-table__cell">The team leader can allocate cases in bulk to different caseworkers, so they can efficiently allocate a larger number of cases</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-10</th><td class="govuk-table__cell">Team Leader</td><td class="govuk-table__cell">The team leader can view their current caseload, so they have an overview of what cases they need to work on</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-11</th><td class="govuk-table__cell">Team Leader</td><td class="govuk-table__cell">The team leader can see that all case notes/caseworker actions include a timestamp, so they have an accurate, traceable record of what happened and when</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-12</th><td class="govuk-table__cell">Team Leader</td><td class="govuk-table__cell">The team leader can assign a case to themselves, so they can step in to support the team if needed</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-01</th><td class="govuk-table__cell">Caseworker</td><td class="govuk-table__cell">The caseworker can view their current caseload, so they know what cases they need to work on</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-02</th><td class="govuk-table__cell">Caseworker</td><td class="govuk-table__cell">The caseworker can see that case notes/caseworker actions include a timestamp, so they have an accurate, traceable record of what happened and when</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-03</th><td class="govuk-table__cell">Caseworker</td><td class="govuk-table__cell">The caseworker can view completed cases separately from their active workload, so they can refer back to historical cases if needed (implementation detail)</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-04</th><td class="govuk-table__cell">Caseworker</td><td class="govuk-table__cell">The caseworker can add case notes to the case they are working on, so there is an audit trail of decisions made and other relevant details on a specific case</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DR-01</th><td class="govuk-table__cell">Devolved Regulator</td><td class="govuk-table__cell">All caseworkers can be assigned the Admin Caseworker role, so they can continue to work independently with their producers and cases</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DF-01</th><td class="govuk-table__cell">DEFRA</td><td class="govuk-table__cell">DEFRA can understand how frequently case allocation is used across EA, NRW, SEPA and NIEA, so they can assess whether the feature is being adopted consistently across agencies</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DF-02</th><td class="govuk-table__cell">DEFRA</td><td class="govuk-table__cell">DEFRA can understand how frequently case notes are used across EA, NRW, SEPA and NIEA, so they can assess whether the feature is being adopted consistently across agencies</td></tr>
-              </tbody>
-            </table>
-
-            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-            <h2 class="govuk-heading-l" id="coverage">Coverage against the agreed requirements</h2>
-            <p class="govuk-body">Each agreed requirement cross-referenced against the prototype, with the functional requirement (AU/BU) and user need (ALLOC) it relates to. "Met" means the behaviour was verified working in the prototype.</p>
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--s">Coverage of the agreed requirements</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">ID</th>
-                  <th scope="col" class="govuk-table__header">Status</th>
-                  <th scope="col" class="govuk-table__header">Where, and related IDs</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-01</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">The pool tabs show every case with an "Assigned to" column (name or "Unassigned"). AU-1, AU-2; ALLOC-02</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-02</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partial</strong></td><td class="govuk-table__cell">New work is identifiable as unassigned pending cases (the "To assign" count and "Unassigned" markers, sorted oldest first) but there is no explicit "new since last visit" indicator. Related: ALLOC-01 (notification of new work) is also not covered</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-03</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Case details page with materials, previous years and activity. AU-1 journey; ALLOC-04</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-04</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Add a note on the case details page, visible to the whole team. AU-9; ALLOC-21</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-05</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">The "Assigned to caseworkers" panel shows each basic user's active caseload. AU-2; ALLOC-06, ALLOC-10</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-06</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Select a case and assign it to a chosen basic user. AU-3; ALLOC-09, ALLOC-12</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-07</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Multi-select cases and assign them to one basic user, or assign a number of cases by count. AU-3, AU-12; ALLOC-11</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-08</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Unassign returns cases to the unallocated pool and logs an event. AU-5; ALLOC-15</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-09</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Bulk distribute sets how many cases each basic user receives, with a review step. AU-4; ALLOC-11</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-10</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">"Assigned to me" tab on the admin user list. AU-10; ALLOC-16</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-11</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Case notes store a full timestamp and the activity table shows the date and time ("at HH:MM") plus who acted, for notes and for system events (assign, unassign, accept, cancel). AU-11; ALLOC-20, ALLOC-22</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-12</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">"Assign to me" on the admin user list. AU-6; ALLOC-14</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-01</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">"Submissions to action" tab, oldest first. BU-5; ALLOC-16, ALLOC-17</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-02</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Same activity timeline as TL-11. BU-6; ALLOC-20, ALLOC-22</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-03</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">"Completed submissions" tab, most recent first. BU-5; ALLOC-19</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-04</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Add a note on the case details page. BU-4; ALLOC-21</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DR-01</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">This is the current-state position for devolved nations: every team member uses the admin user role and works independently. The prototype demonstrates it in the devolved small-team journey</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DF-01</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td><td class="govuk-table__cell">No usage measurement exists in the prototype. New scope for the build: record allocation events per agency and report on them. The event data needed (who, what, when) is already part of the case activity design</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DF-02</th><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td><td class="govuk-table__cell">No usage measurement exists in the prototype. New scope for the build: record case-note events per agency and report on them</td></tr>
-              </tbody>
-            </table>
-            <p class="govuk-body">In summary: 16 of 19 agreed requirements are met by the prototype. The gaps are TL-02 (no explicit "new case" indicator beyond unassigned-and-oldest-first), and DF-01 and DF-02 (usage measurement across the four agencies), which are new scope with no prototype coverage — they need event capture and reporting in the build rather than screens.</p>
-
-            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
+            <span id="agreed"></span>
+            <span id="coverage"></span>
             <h2 class="govuk-heading-l" id="requirements">Functional requirements</h2>
-            <p class="govuk-body">Prototype-level requirements grouped by role, elaborating the agreed business requirements above (the coverage table maps between the two sets). IDs are stable so they can be referenced from the task model and elsewhere.</p>
+            <p class="govuk-body">The agreed business requirements below are the source of truth for what allocation must do. Supplied by business analysis, 6 July 2026. These requirements are high-level and cover the admin user, basic user, Devolved Regulator and DEFRA needs. They are intended to capture and agree the overall scope before detailed development work begins. Once agreed, each requirement will be broken down into detailed user stories following the same approach used for the rest of the CSoC work; some rows may split into multiple stories. This is a living document, and as stories are written and refined it will be updated to reflect any changes in scope.</p>
+            <p class="govuk-body">Role names: business analysis calls the admin user the "Team Leader" and the basic user the "Caseworker", so the requirement IDs keep their TL- and CW- prefixes. DR-01's "Admin Caseworker role" is the admin user role.</p>
+            <p class="govuk-body">The status shows whether the behaviour was verified working in the prototype: <strong class="govuk-tag govuk-tag--green">Met</strong> means it was, <strong class="govuk-tag govuk-tag--yellow">Partial</strong> means part of it was, and <strong class="govuk-tag govuk-tag--red">Not met</strong> means there is no prototype coverage.</p>
 
             <h3 class="govuk-heading-m">What an allocation is</h3>
             <ul class="govuk-list govuk-list--bullet">
@@ -397,55 +321,58 @@
               <li>In the current state an allocation applies to one submission. The future-state devolved exploration allocates per producer for the whole scheme year, across all processes.</li>
             </ul>
 
-            <h3 class="govuk-heading-m">Admin user (AU)</h3>
             <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Agreed business requirements</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Role</th>
                   <th scope="col" class="govuk-table__header">Requirement</th>
-                  <th scope="col" class="govuk-table__header">Description</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-1</th><td class="govuk-table__cell">See allocation and review progress</td><td class="govuk-table__cell">View a summary of allocated and unallocated submissions, counts by status, submissions to action, and total allocated.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-2</th><td class="govuk-table__cell">View current allocations by individual</td><td class="govuk-table__cell">See the current task allocations for each basic user.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-3</th><td class="govuk-table__cell">Assign a submission to a basic user</td><td class="govuk-table__cell">Select one or more unallocated cases and assign them to a single basic user.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-4</th><td class="govuk-table__cell">Bulk assign submissions</td><td class="govuk-table__cell">Set how many cases each basic user receives from the unallocated pool (pending or not submitted), review the proposed split, then confirm.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-5</th><td class="govuk-table__cell">Unassign cases</td><td class="govuk-table__cell">Return selected cases to the unallocated pool. No reason is captured.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-6</th><td class="govuk-table__cell">Self-assign cases</td><td class="govuk-table__cell">Claim one or more unallocated cases.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-7</th><td class="govuk-table__cell">Accept a certificate or statement</td><td class="govuk-table__cell">Confirm the submission is accepted; record the outcome on the case.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-8</th><td class="govuk-table__cell">Cancel a certificate or statement</td><td class="govuk-table__cell">Select a reason, review the check page, preview the email, then confirm cancellation.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-9</th><td class="govuk-table__cell">Add a case note</td><td class="govuk-table__cell">Add a shared note to a case, visible to the whole team.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-10</th><td class="govuk-table__cell">View cases assigned to them</td><td class="govuk-table__cell">See their own assigned cases in a separate tab, alongside the team-wide view.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-11</th><td class="govuk-table__cell">View submission history</td><td class="govuk-table__cell">See a case's activity, including case notes and automatically logged events (assign, unassign, accept, cancel), and the producer's previous certificates.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-12</th><td class="govuk-table__cell">Assign a number of cases to a basic user</td><td class="govuk-table__cell">Choose a basic user and a number of cases; the system assigns that many from the unallocated pending pool without selecting rows.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-13</th><td class="govuk-table__cell">Search for a producer</td><td class="govuk-table__cell">Find a producer by organisation name or ID to see where it is in the workflow and assign or reassign it.</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-01</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view a list of cases which are assigned/unassigned, so they can see what cases are allocated to whom</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-02</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view/differentiate new cases, so they can delegate the work to basic users</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partial</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-03</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view the details of a case, so they can assess urgency, complexity, and prioritise it</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-04</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can add a comment to a case, so they can pass on any required information to the basic user</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-05</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view an overview of the current case workload across basic users, so they can ensure an even workload</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-06</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can allocate an individual case to a specific basic user, so they can direct work to the right person</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-07</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can allocate multiple cases to a specific basic user, so they can direct work to the right person</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-08</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can unassign a case from a basic user, so they can manage workload across the teams</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-09</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can allocate cases in bulk to different basic users, so they can efficiently allocate a larger number of cases</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-10</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view their current caseload, so they have an overview of what cases they need to work on</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-11</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can see that all case notes/caseworker actions include a timestamp, so they have an accurate, traceable record of what happened and when</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-12</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can assign a case to themselves, so they can step in to support the team if needed</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-01</th><td class="govuk-table__cell">Basic user</td><td class="govuk-table__cell">The basic user can view their current caseload, so they know what cases they need to work on</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-02</th><td class="govuk-table__cell">Basic user</td><td class="govuk-table__cell">The basic user can see that case notes/caseworker actions include a timestamp, so they have an accurate, traceable record of what happened and when</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-03</th><td class="govuk-table__cell">Basic user</td><td class="govuk-table__cell">The basic user can view completed cases separately from their active workload, so they can refer back to historical cases if needed (implementation detail)</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-04</th><td class="govuk-table__cell">Basic user</td><td class="govuk-table__cell">The basic user can add case notes to the case they are working on, so there is an audit trail of decisions made and other relevant details on a specific case</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DR-01</th><td class="govuk-table__cell">Devolved Regulator</td><td class="govuk-table__cell">All caseworkers can be assigned the admin user role, so they can continue to work independently with their producers and cases</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DF-01</th><td class="govuk-table__cell">DEFRA</td><td class="govuk-table__cell">DEFRA can understand how frequently case allocation is used across EA, NRW, SEPA and NIEA, so they can assess whether the feature is being adopted consistently across agencies</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DF-02</th><td class="govuk-table__cell">DEFRA</td><td class="govuk-table__cell">DEFRA can understand how frequently case notes are used across EA, NRW, SEPA and NIEA, so they can assess whether the feature is being adopted consistently across agencies</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td></tr>
               </tbody>
             </table>
-
-            <h3 class="govuk-heading-m">Basic user (BU)</h3>
-            <table class="govuk-table">
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">ID</th>
-                  <th scope="col" class="govuk-table__header">Requirement</th>
-                  <th scope="col" class="govuk-table__header">Description</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-1</th><td class="govuk-table__cell">Review an assigned submission</td><td class="govuk-table__cell">Open and review a case assigned to them.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-2</th><td class="govuk-table__cell">Accept a certificate or statement</td><td class="govuk-table__cell">Confirm the submission is accepted; record the outcome on the case.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-3</th><td class="govuk-table__cell">Cancel a certificate or statement</td><td class="govuk-table__cell">Select a reason, review the check page, preview the email, then confirm cancellation.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-4</th><td class="govuk-table__cell">Add a case note</td><td class="govuk-table__cell">Add a shared note to a case, visible to the whole team.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-5</th><td class="govuk-table__cell">View their own caseload only</td><td class="govuk-table__cell">A list of their own cases, split into submissions to action (oldest first by date submitted) and completed submissions (most recently submitted first).</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-6</th><td class="govuk-table__cell">View submission history</td><td class="govuk-table__cell">See a case's activity, including case notes and automatically logged events (assign, unassign, accept, cancel), and the producer's previous certificates.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-7</th><td class="govuk-table__cell">Search their own cases</td><td class="govuk-table__cell">Find a case in their own caseload by organisation name or ID.</td></tr>
-              </tbody>
-            </table>
+            <p class="govuk-body">16 of 19 agreed requirements are met by the prototype. Where each one is met, and the user need it traces to, is in the <a class="govuk-link" href="#user-needs">user needs</a> table below. The gaps are listed next.</p>
             <p class="govuk-body">A basic user does not allocate. They cannot assign, self-assign or unassign cases. All allocation is done by an admin user.</p>
             <p class="govuk-body">A basic user can only view and action cases assigned to them. Allocation is the gating mechanism. A basic user gains access to a case only by being assigned it, so no separate permission check is needed: their lists, search and case pages cover only their own cases.</p>
+            <p class="govuk-body">Earlier versions of this section defined prototype-level functional requirements with AU- and BU- IDs. The agreed business requirements replace them as the source of truth; the <a class="govuk-link" href="/docs/certificates-of-compliance/reference/coc-task-model">task model</a> and the build-readiness audits still reference the old IDs.</p>
+
+            <h3 class="govuk-heading-m">Gaps &mdash; agreed requirements not fully met</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>TL-02</strong> &mdash; new work is identifiable as unassigned pending cases (the "To assign" count and "Unassigned" markers, sorted oldest first) but there is no explicit "new since last visit" indicator. Related: ALLOC-01 (notification of new work) is also not covered.</li>
+              <li><strong>DF-01 and DF-02</strong> &mdash; no usage measurement exists in the prototype. New scope for the build: record allocation and case-note events per agency and report on them. The event data needed (who, what, when) is already part of the case activity design.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Gaps &mdash; in the prototype but not in the agreed requirements</h3>
+            <p class="govuk-body">These behaviours are built and working in the prototype but have no agreed business requirement, so they need agreeing or absorbing into the user stories.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Review and decide a case</strong> &mdash; review an assigned submission, then accept or cancel the certificate or statement (formerly AU-7, AU-8, BU-1, BU-2, BU-3). This is the certificate-checking work itself (user need CC); the agreed requirements cover allocating and tracking work, not actioning it.</li>
+              <li><strong>Search</strong> &mdash; an admin user can find a producer by organisation name or ID to see where it is in the workflow and assign or reassign it (formerly AU-13); a basic user can search their own cases (formerly BU-7). User need ALLOC-07.</li>
+            </ul>
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
 
             <h2 class="govuk-heading-l" id="user-needs">User needs</h2>
             <p class="govuk-body">Each requirement traces to the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user-needs register</a>. Accept and cancel trace to the whole-service certificate-checking need (CC); the rest trace to the allocation needs (ALLOC).</p>
@@ -458,21 +385,21 @@
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-1 See allocation and review progress</td><td class="govuk-table__cell">ALLOC-02, ALLOC-06</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-2 View current allocations by individual</td><td class="govuk-table__cell">ALLOC-10</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-3 Assign a submission to a basic user</td><td class="govuk-table__cell">ALLOC-09, ALLOC-12</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-4 Bulk assign submissions</td><td class="govuk-table__cell">ALLOC-11</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-5 Unassign cases</td><td class="govuk-table__cell">ALLOC-15</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-6 Self-assign cases</td><td class="govuk-table__cell">ALLOC-14</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-7, AU-8, BU-2, BU-3 Accept or cancel</td><td class="govuk-table__cell">CC</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-9, BU-4 Add a case note</td><td class="govuk-table__cell">ALLOC-21</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-10 View cases assigned to them</td><td class="govuk-table__cell">ALLOC-16</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-11, BU-6 View submission history</td><td class="govuk-table__cell">ALLOC-20, ALLOC-22</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">BU-1 Review an assigned submission</td><td class="govuk-table__cell">ALLOC-04, ALLOC-16</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">BU-5 View their own caseload only</td><td class="govuk-table__cell">ALLOC-16, ALLOC-17, ALLOC-19</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-12 Assign a number of cases to a basic user</td><td class="govuk-table__cell">ALLOC-09, ALLOC-11</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-13, BU-7 Search</td><td class="govuk-table__cell">ALLOC-07</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Sortable case lists (within AU-1, AU-2, BU-5)</td><td class="govuk-table__cell">ALLOC-03</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-01 View assigned/unassigned cases</td><td class="govuk-table__cell">ALLOC-02</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-03 View the details of a case</td><td class="govuk-table__cell">ALLOC-04</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-04, CW-04 Add a comment or case note</td><td class="govuk-table__cell">ALLOC-21</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-05 View workload across basic users</td><td class="govuk-table__cell">ALLOC-06, ALLOC-10</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-06 Allocate an individual case</td><td class="govuk-table__cell">ALLOC-09, ALLOC-12</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-07, TL-09 Allocate multiple cases or in bulk</td><td class="govuk-table__cell">ALLOC-11</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-08 Unassign a case</td><td class="govuk-table__cell">ALLOC-15</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-10 View their current caseload (admin user)</td><td class="govuk-table__cell">ALLOC-16</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-11, CW-02 Timestamps on case notes and actions</td><td class="govuk-table__cell">ALLOC-20, ALLOC-22</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-12 Assign a case to themselves</td><td class="govuk-table__cell">ALLOC-14</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CW-01 View their current caseload (basic user)</td><td class="govuk-table__cell">ALLOC-16, ALLOC-17</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CW-03 View completed cases separately</td><td class="govuk-table__cell">ALLOC-19</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Review and decide a case (gap &mdash; not in the agreed requirements)</td><td class="govuk-table__cell">CC</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Search (gap &mdash; not in the agreed requirements)</td><td class="govuk-table__cell">ALLOC-07</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Sortable case lists (within the list views)</td><td class="govuk-table__cell">ALLOC-03</td></tr>
               </tbody>
             </table>
 
