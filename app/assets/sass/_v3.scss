@@ -125,6 +125,20 @@
     }
   }
 
+  // Link-styled submit button — a POST action rendered inline in a table
+  // row where a link would normally sit (mirrors .v2-link-button).
+  .v3-link-button {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    color: $govuk-link-colour;
+    @include govuk-link-common;
+    @include govuk-link-style-no-visited-state;
+    font-family: inherit;
+    font-size: inherit;
+  }
+
   .v3-action-bar {
     background-color: govuk-colour("light-grey");
     padding: govuk-spacing(3);
