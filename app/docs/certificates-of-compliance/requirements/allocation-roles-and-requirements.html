@@ -170,16 +170,16 @@
               <li>view a summary of allocated/unallocated submissions</li>
               <li>view the current task allocations by individual</li>
               <li>view cases assigned to them</li>
-              <li>assign an unallocated case to a caseworker</li>
+              <li>assign an unallocated case to a basic user</li>
               <li>assign a case to themselves</li>
               <li>unassign a case</li>
-              <li>bulk assign cases to individual and multiple caseworkers</li>
+              <li>bulk assign cases to individual and multiple basic users</li>
               <li>add a case note to a case</li>
             </ul>
 
             <figure class="shot">
-              <img src="/public/images/allocation-role-requirements/admin-user-certificates.png" alt="Admin user certificates page showing pending submissions to assign, work in progress, and each caseworker's active caseload.">
-              <figcaption>Admin user &mdash; the queue overview, with work to assign and each caseworker's caseload.</figcaption>
+              <img src="/public/images/allocation-role-requirements/admin-user-certificates.png" alt="Admin user certificates page showing pending submissions to assign, work in progress, and each basic user's active caseload.">
+              <figcaption>Admin user &mdash; the queue overview, with work to assign and each basic user's caseload.</figcaption>
             </figure>
 
             <hr class="govuk-section-break govuk-section-break--m">
@@ -206,7 +206,7 @@
             <h3 class="govuk-heading-m" id="ea-now">Environment Agency &mdash; large team <strong class="govuk-tag govuk-tag--green">Being built</strong></h3>
             <p class="govuk-body">The Environment Agency is a large team, so it splits the two roles between different people.</p>
             <ul class="govuk-list govuk-list--bullet">
-              <li>An <strong>admin user</strong> oversees the queue and assigns cases to caseworkers &mdash; one case, several at once, or in bulk &mdash; and can unassign cases too.</li>
+              <li>An <strong>admin user</strong> oversees the queue and assigns cases to basic users &mdash; one case, several at once, or in bulk &mdash; and can unassign cases too.</li>
               <li>A <strong>basic user</strong> works the cases assigned to them and reviews each one.</li>
             </ul>
             <p class="govuk-body">Allocation is the admin user's job. The basic user never sees an unassigned pool &mdash; only their own work.</p>
@@ -278,7 +278,7 @@
                   <th scope="row" class="govuk-table__header">Environment Agency, large team</th>
                   <td class="govuk-table__cell">Admin user and basic user</td>
                   <td class="govuk-table__cell">Admin user</td>
-                  <td class="govuk-table__cell">Admin user assigns one or more cases to a caseworker, and can bulk assign or unassign</td>
+                  <td class="govuk-table__cell">Admin user assigns one or more cases to a basic user, and can bulk assign or unassign</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Being built</strong></td>
@@ -309,6 +309,14 @@
             <h2 class="govuk-heading-l" id="requirements">Functional requirements</h2>
             <p class="govuk-body">High-level requirements grouped by role. IDs are stable so they can be referenced from the task model and elsewhere.</p>
 
+            <h3 class="govuk-heading-m">What an allocation is</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>An allocation maps one case to one user. A case is either unassigned or assigned to exactly one person.</li>
+              <li>An assigned case must be unassigned before it can be assigned to someone else.</li>
+              <li>Unassigning records an event in the case activity but captures no reason.</li>
+              <li>In the current state an allocation applies to one submission. The future-state devolved exploration allocates per producer for the whole scheme year, across all processes.</li>
+            </ul>
+
             <h3 class="govuk-heading-m">Admin user (AU)</h3>
             <table class="govuk-table">
               <thead class="govuk-table__head">
@@ -321,15 +329,17 @@
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-1</th><td class="govuk-table__cell">See allocation and review progress</td><td class="govuk-table__cell">View a summary of allocated and unallocated submissions, counts by status, submissions to action, and total allocated.</td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-2</th><td class="govuk-table__cell">View current allocations by individual</td><td class="govuk-table__cell">See the current task allocations for each basic user.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-3</th><td class="govuk-table__cell">Assign a submission to a basic user</td><td class="govuk-table__cell">Assign an unallocated case to a basic user, one at a time.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-4</th><td class="govuk-table__cell">Bulk assign submissions</td><td class="govuk-table__cell">Split the unallocated pending pool across basic users, then review and confirm.</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-3</th><td class="govuk-table__cell">Assign a submission to a basic user</td><td class="govuk-table__cell">Select one or more unallocated cases and assign them to a single basic user.</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-4</th><td class="govuk-table__cell">Bulk assign submissions</td><td class="govuk-table__cell">Set how many cases each basic user receives from the unallocated pool (pending or not submitted), review the proposed split, then confirm.</td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-5</th><td class="govuk-table__cell">Unassign cases</td><td class="govuk-table__cell">Return selected cases to the unallocated pool. No reason is captured.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-6</th><td class="govuk-table__cell">Self-assign cases</td><td class="govuk-table__cell">Claim one or more unallocated cases from the Pending tab.</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-6</th><td class="govuk-table__cell">Self-assign cases</td><td class="govuk-table__cell">Claim one or more unallocated cases.</td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-7</th><td class="govuk-table__cell">Accept a certificate or statement</td><td class="govuk-table__cell">Confirm the submission is accepted; record the outcome on the case.</td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-8</th><td class="govuk-table__cell">Cancel a certificate or statement</td><td class="govuk-table__cell">Select a reason, review the check page, preview the email, then confirm cancellation.</td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-9</th><td class="govuk-table__cell">Add a case note</td><td class="govuk-table__cell">Add a shared note to a case, visible to the whole team.</td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-10</th><td class="govuk-table__cell">View cases assigned to them</td><td class="govuk-table__cell">See their own assigned cases in a separate tab, alongside the team-wide view.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-11</th><td class="govuk-table__cell">View submission history</td><td class="govuk-table__cell">See a case's activity — system events and case notes — and the producer's previous certificates.</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-11</th><td class="govuk-table__cell">View submission history</td><td class="govuk-table__cell">See a case's activity, including case notes and automatically logged events (assign, unassign, accept, cancel), and the producer's previous certificates.</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-12</th><td class="govuk-table__cell">Assign a number of cases to a basic user</td><td class="govuk-table__cell">Choose a basic user and a number of cases; the system assigns that many from the unallocated pending pool without selecting rows.</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-13</th><td class="govuk-table__cell">Search for a producer</td><td class="govuk-table__cell">Find a producer by organisation name or ID to see where it is in the workflow and assign or reassign it.</td></tr>
               </tbody>
             </table>
 
@@ -347,12 +357,13 @@
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-2</th><td class="govuk-table__cell">Accept a certificate or statement</td><td class="govuk-table__cell">Confirm the submission is accepted; record the outcome on the case.</td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-3</th><td class="govuk-table__cell">Cancel a certificate or statement</td><td class="govuk-table__cell">Select a reason, review the check page, preview the email, then confirm cancellation.</td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-4</th><td class="govuk-table__cell">Add a case note</td><td class="govuk-table__cell">Add a shared note to a case, visible to the whole team.</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-5</th><td class="govuk-table__cell">View their own caseload only</td><td class="govuk-table__cell">A list of their own cases, split into submissions to action (oldest first) and completed submissions (most recent first).</td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-6</th><td class="govuk-table__cell">View submission history</td><td class="govuk-table__cell">See a case's activity — system events and case notes — and the producer's previous certificates.</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-5</th><td class="govuk-table__cell">View their own caseload only</td><td class="govuk-table__cell">A list of their own cases, split into submissions to action (oldest first by date submitted) and completed submissions (most recently submitted first).</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-6</th><td class="govuk-table__cell">View submission history</td><td class="govuk-table__cell">See a case's activity, including case notes and automatically logged events (assign, unassign, accept, cancel), and the producer's previous certificates.</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-7</th><td class="govuk-table__cell">Search their own cases</td><td class="govuk-table__cell">Find a case in their own caseload by organisation name or ID.</td></tr>
               </tbody>
             </table>
-            <p class="govuk-body">A basic user does not allocate &mdash; they cannot assign, self-assign or unassign cases. All allocation is done by an admin user.</p>
-            <p class="govuk-body">A basic user can only view and action cases assigned to them. Allocation is the gating mechanism: being assigned a case is what gives a basic user access to it, so no separate permission check is needed.</p>
+            <p class="govuk-body">A basic user does not allocate. They cannot assign, self-assign or unassign cases. All allocation is done by an admin user.</p>
+            <p class="govuk-body">A basic user can only view and action cases assigned to them. Allocation is the gating mechanism. A basic user gains access to a case only by being assigned it, so no separate permission check is needed: their lists, search and case pages cover only their own cases.</p>
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
@@ -379,6 +390,9 @@
                 <tr class="govuk-table__row"><td class="govuk-table__cell">AU-11, BU-6 View submission history</td><td class="govuk-table__cell">ALLOC-20, ALLOC-22</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">BU-1 Review an assigned submission</td><td class="govuk-table__cell">ALLOC-04, ALLOC-16</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">BU-5 View their own caseload only</td><td class="govuk-table__cell">ALLOC-16, ALLOC-17, ALLOC-19</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-12 Assign a number of cases to a basic user</td><td class="govuk-table__cell">ALLOC-09, ALLOC-11</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-13, BU-7 Search</td><td class="govuk-table__cell">ALLOC-07</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Sortable case lists (within AU-1, AU-2, BU-5)</td><td class="govuk-table__cell">ALLOC-03</td></tr>
               </tbody>
             </table>
 
@@ -386,10 +400,10 @@
 
             <h2 class="govuk-heading-l" id="scope">Scope and decisions</h2>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Allocation is the gating mechanism (decided 6 July 2026).</strong> A basic user works only the cases an admin user has assigned to them. Being assigned a case is what gives access to it &mdash; there is no separate permission check on viewing or actioning a case. The prototype's basic user search box currently indexes the whole producer pool; this is a prototype artefact, not a requirement.</li>
+              <li><strong>Allocation is the gating mechanism (decided 6 July 2026).</strong> A basic user works only the cases an admin user has assigned to them. Being assigned a case is what gives access to it. There is no separate permission check on viewing or actioning a case; in the build, a basic user's lists, search and case pages cover only their own cases, so a case that is not theirs is not reachable. The prototype's basic user search box currently indexes the whole producer pool; this is a prototype artefact, not a requirement.</li>
               <li><strong>Unassigning captures no reason.</strong> Returning a case to the unallocated pool is a routine workload action, not an audited decision.</li>
-              <li><strong>Allocation stays within a nation.</strong> A regulator allocates producers only to caseworkers in its own nation, never across nations.</li>
-              <li><strong>"Cancel" wording is not settled.</strong> Reject and cancel are the same action in this design; the final term is to be confirmed with stakeholders.</li>
+              <li><strong>Allocation stays within a nation.</strong> A regulator allocates producers only to caseworkers in its own nation, never across nations. The service only offers assignees from the user's own regulator.</li>
+              <li><strong>Open question &mdash; "cancel" wording.</strong> Reject and cancel are the same action in this design; the final term is to be confirmed with stakeholders before build.</li>
               <li><strong>Personas are prototype scaffolding.</strong> The prototype switches roles with session-only personas. The build needs real authentication and role management to distinguish admin users from basic users.</li>
             </ul>
 
@@ -411,6 +425,7 @@
                 <tr class="govuk-table__row"><td class="govuk-table__cell">ALLOC-05, ALLOC-18</td><td class="govuk-table__cell">Set and see priority levels on cases</td><td class="govuk-table__cell">Not covered &mdash; the basic user list sorts oldest first instead</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">ALLOC-08</td><td class="govuk-table__cell">Allocate cases to a geographical area</td><td class="govuk-table__cell">Deferred &mdash; explored as a future state for the Environment Agency (see above)</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">ALLOC-13</td><td class="govuk-table__cell">Suggest the caseworker who last worked with a producer</td><td class="govuk-table__cell">Not covered</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">&mdash;</td><td class="govuk-table__cell">Notify a basic user when a case is assigned to them (raised in review; not in the register)</td><td class="govuk-table__cell">Not covered &mdash; the basic user checks their list</td></tr>
               </tbody>
             </table>
 
@@ -422,7 +437,7 @@
               <li>Sortable case lists set <code>aria-sort</code> on every column header, and the server-rendered order matches the client re-sort, so the list works without JavaScript and reads correctly to screen readers.</li>
               <li>Accept and cancel forms show a <code>govukErrorSummary</code> at the top of the page and an inline error on the field, and re-display the page on error in the standard GOV.UK pattern.</li>
               <li>Allocation state is shown as text (assigned name or "Unassigned"), never by colour alone.</li>
-              <li>The scenario entry pages were audited and fixed on 6 July 2026 (landmark structure and duplicate label) &mdash; see the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-scenario-pages-build-readiness">scenario pages audit</a> and the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-admin-basic-user-build-readiness">whole-journey audit</a>.</li>
+              <li>The scenario entry pages were audited and fixed on 6 July 2026 (landmark structure and duplicate label). See the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-scenario-pages-build-readiness">scenario pages audit</a> and the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-admin-basic-user-build-readiness">whole-journey audit</a>.</li>
             </ul>
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
