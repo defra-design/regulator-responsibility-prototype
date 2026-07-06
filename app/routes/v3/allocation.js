@@ -604,6 +604,17 @@ function seedAllocationsIfEmpty (req) {
     allocations[dpCerts[di].orgId] = dpOthers[dj % dpOthers.length].id
   }
 
+  // A few not-submitted cases are also assigned (the edge case — a caseworker
+  // chasing/monitoring before submission), so the team lead's per-caseworker
+  // distribution table shows every kind of case, not just pending.
+  var dpNotSubmitted = enrichCertificates({}).filter(function (c) {
+    return c.type === 'direct-producer' &&
+      (c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late')
+  }).sort(byName)
+  for (var dn = 0; dn < 4 && dn < dpNotSubmitted.length && dpOthers.length > 0; dn++) {
+    allocations[dpNotSubmitted[dn].orgId] = dpOthers[dn % dpOthers.length].id
+  }
+
   // Compliance schemes — worked by the separate four-person team. The pending
   // pool is small, so seed only about half across the four caseworkers: each
   // carries some active work while a realistic pool stays unallocated to
