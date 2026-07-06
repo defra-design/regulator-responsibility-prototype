@@ -320,9 +320,9 @@
         {# ── Compliance checking ─────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            [Heading]
+            Compliance workflows
           </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">[Description]</p>
+          <p class="govuk-body govuk-!-margin-bottom-4">Exploring the different aspects of compliance work and how they exist in RPD</p>
 
           {% set checkingChecklistPanelHtml %}
             <p class="govuk-body-s govuk-!-margin-bottom-2">Work through the compliance checks on a producer's submission, mark each one done, and track progress before accepting it. Companies House checks are verified automatically.</p>
@@ -361,7 +361,7 @@
           {% endset %}
 
           {% set checkingProducerViewPanelHtml %}
-            <p class="govuk-body-s govuk-!-margin-bottom-2">Aggregate all data available about a produver in one place.</p>
+            <p class="govuk-body-s govuk-!-margin-bottom-2">Aggregate all data available about a producer in one place, to support compliance activities</p>
             <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
               <li>
                 <a href="/v3/caseworking/producer-view/version-1?orgId=123456" class="govuk-link">Version 1</a><br>
@@ -484,6 +484,17 @@
           {{ govukTabs({
             classes: "govuk-!-margin-bottom-2 index__allocation-tabs",
             items: [
+              {
+                label: "Homepage",
+                id: "allocation-homepage",
+                panel: { html:
+                  '<p class="govuk-body-s govuk-!-margin-bottom-2">A basic-role user\'s homepage — a producer search plus every outstanding submission assigned to them, aggregated across all four processes. Two design options:</p>
+                  <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                    <li><a href="/v3/caseworking/homepage/combined" class="govuk-link">Option 1 — combined table</a><br><span class="govuk-body-s">All submissions in one table with a consistent, minimal column set</span></li>
+                    <li><a href="/v3/caseworking/homepage/by-process" class="govuk-link">Option 2 — tab per process</a><br><span class="govuk-body-s">A tab for each submission type with its own columns; opens the first tab with assigned work</span></li>
+                  </ul>'
+                }
+              },
               {
                 label: "Registration",
                 id: "allocation-registration",
