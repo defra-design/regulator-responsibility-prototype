@@ -13,14 +13,18 @@
 
    Not submitted is a secondary case (assigned individually from the Not
    submitted tab), and accepted submissions stay assigned but are done — both
-   drop out of these figures so the focus stays on the active pending caseload.
+   drop out of the headline figures so the focus stays on the active pending
+   caseload, but both appear in the per-caseworker distribution table so the
+   team lead can see what kind of cases each caseworker is carrying.
 
    Expects:
      allocationStats { pending, toAllocate, inProgress }
-     caseworkerAllocations  [ { name, awaitingReview } ], sorted heaviest-first
-     caseworkerActiveTotal   team total active caseload (route pre-computes; a
-                             per-loop {% set %} total does not survive a
-                             Nunjucks for-loop)
+     caseworkerAllocations  [ { name, notSubmitted, pending, accepted } ],
+                             sorted heaviest pending first
+     caseworkerNotSubmittedTotal, caseworkerPendingTotal,
+     caseworkerAcceptedTotal  column totals (route pre-computes; a per-loop
+                             {% set %} total does not survive a Nunjucks
+                             for-loop)
      showDistributeButton, version
    ============================================================ #}
 
@@ -51,35 +55,38 @@
   {% endif %}
 </div>
 
-{# ── Who is carrying the work — active caseload per basic user ──────
+{# ── Who is carrying the work — caseload distribution per basic user ──
      Surfaced inline (no longer behind a details). Sorted heaviest-first by
-     the route. The Total row reconciles with the In progress figure above. ── #}
+     pending caseload in the route. The distribution columns mirror the
+     Not submitted / Pending / Accepted tabs, so the Pending Total row
+     reconciles with the In progress figure above. ── #}
 <div class="v3-allocation-panel govuk-!-margin-bottom-6">
   <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Assigned to caseworkers</h2>
 
   <table class="govuk-table govuk-!-margin-bottom-0">
-    <caption class="govuk-table__caption govuk-visually-hidden">Active caseload by caseworker</caption>
+    <caption class="govuk-table__caption govuk-visually-hidden">Caseload by caseworker and submission status</caption>
     <thead class="govuk-table__head">
       <tr class="govuk-table__row">
         <th scope="col" class="govuk-table__header">Caseworker</th>
-        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Active caseload</th>
-        <th scope="col" class="govuk-table__header">Action</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Not submitted</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Pending</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Accepted</th>
       </tr>
     </thead>
     <tbody class="govuk-table__body">
       {% for cw in caseworkerAllocations %}
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">{{ cw.name }}</th>
-          <td class="govuk-table__cell govuk-table__cell--numeric">{{ cw.awaitingReview | numComma }}</td>
-          <td class="govuk-table__cell">
-            <a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/certificates-of-compliance/allocation/admin-user/assign-count?member={{ cw.id }}&producer-type={{ producerType }}">Assign<span class="govuk-visually-hidden"> to {{ cw.name }}</span></a>
-          </td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ cw.notSubmitted | numComma }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ cw.pending | numComma }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ cw.accepted | numComma }}</td>
         </tr>
       {% endfor %}
       <tr class="govuk-table__row">
         <th scope="row" class="govuk-table__header">Total</th>
-        <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">{{ caseworkerActiveTotal | numComma }}</td>
-        <td class="govuk-table__cell"></td>
+        <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">{{ caseworkerNotSubmittedTotal | numComma }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">{{ caseworkerPendingTotal | numComma }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">{{ caseworkerAcceptedTotal | numComma }}</td>
       </tr>
     </tbody>
   </table>

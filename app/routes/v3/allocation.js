@@ -651,6 +651,19 @@ function getWorkloadBreakdown (certs, allocations, teamMembers) {
       return c.reviewStatus === 'Pending' && c.submissionStatus !== 'Not submitted'
     }).length
 
+    // Distribution by submission status — mirrors the tab definitions in
+    // buildListPageData so the per-caseworker figures reconcile with the
+    // Not submitted / Pending / Accepted tab counts.
+    var notSubmitted = allocated.filter(function (c) {
+      return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late'
+    }).length
+
+    var pending = allocated.filter(function (c) {
+      return c.submissionStatus !== 'Not submitted' &&
+             c.submissionStatus !== 'Late' &&
+             c.reviewStatus === 'Pending'
+    }).length
+
     var accepted = allocated.filter(function (c) {
       return c.reviewStatus === 'Accepted'
     }).length
@@ -664,6 +677,8 @@ function getWorkloadBreakdown (certs, allocations, teamMembers) {
       name: member.name,
       totalAllocated: allocated.length,
       awaitingReview: awaitingReview,
+      notSubmitted: notSubmitted,
+      pending: pending,
       accepted: accepted,
       cancelled: cancelled
     }
@@ -1237,12 +1252,23 @@ function registerM3AllocationRoutes (router) {
     // Capacity is not shown: what a caseworker can take on is a judgement call,
     // not a system figure.
     data.caseworkerAllocations = getWorkloadBreakdown(typeFilteredCerts, allocations, getTeamMembers(producerType))
-      .sort(function (a, b) { return b.awaitingReview - a.awaitingReview })
+      .sort(function (a, b) { return b.pending - a.pending })
     data.caseworkerAllocatedTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
       return sum + cw.totalAllocated
     }, 0)
     data.caseworkerActiveTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
       return sum + cw.awaitingReview
+    }, 0)
+    // Column totals for the per-caseworker distribution table (a per-loop
+    // {% set %} total does not survive a Nunjucks for-loop).
+    data.caseworkerNotSubmittedTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
+      return sum + cw.notSubmitted
+    }, 0)
+    data.caseworkerPendingTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
+      return sum + cw.pending
+    }, 0)
+    data.caseworkerAcceptedTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
+      return sum + cw.accepted
     }, 0)
 
     // "Assigned to me" tab — mirrors the caseworker pattern so the team lead
