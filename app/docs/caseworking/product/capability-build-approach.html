@@ -192,6 +192,19 @@
 
           <p class="govuk-body govuk-!-margin-top-4">The <a class="govuk-link" href="/docs/caseworking/reference/regulator-workflow">regulator workflow</a> shows that RPD stores the submission file and records the decision &mdash; everything between happens off the service, in tracker spreadsheets and checklists. This page sets out a strategy for moving that work into the service, given the platform migration, using the direct registrants team as the example.</p>
 
+          <h2 class="govuk-heading-m govuk-!-margin-top-6">Why not build the whole journey for one team first?</h2>
+
+          <p class="govuk-body">The journey already runs: RPD holds the two ends, and the spreadsheets do everything between. Building a version of it for one team first would:</p>
+
+          <ul class="govuk-list govuk-list--bullet">
+            <li>re-create what RPD already does, instead of what is missing</li>
+            <li>take on the hardest integration &mdash; writing decisions back &mdash; first</li>
+            <li>compete with the mature spreadsheets at every stage at once</li>
+            <li>change nothing for any other team until the last piece lands &mdash; and then reach a team managing around 5% of producers</li>
+          </ul>
+
+          <p class="govuk-body">The risky assumptions are data access, data quality and adoption &mdash; not process design, which is proven. So start by proving those, not by rebuilding the journey. The full reasoning is under <a class="govuk-link" href="#thin-slice">why not a thin slice of the whole journey</a>.</p>
+
         </div>
       </div>
 
@@ -277,7 +290,7 @@
 
           <p class="govuk-body">The largest team, managing the smallest share of producers: that is where caseworker hours are concentrated today, so it is where in-service functionality removes the most manual work first. And with recruitment in progress, the new starters can learn the system rather than the spreadsheets.</p>
 
-          <div class="legend" aria-hidden="true">
+          <div class="legend govuk-!-margin-top-8" aria-hidden="true">
             <span class="legend__item"><span class="key key--built"></span> In the service today</span>
             <span class="legend__item"><span class="key key--issues"></span> In the service, with known issues</span>
             <span class="legend__item"><span class="key key--missing"></span> Not in the service</span>
@@ -373,7 +386,7 @@
 
           <p class="govuk-body">Building new functionality on a new platform, connected to a backend that stays put for now, is a proven shape: HMRC grew around 130 services this way on its digital tax platform, and pEPR already builds new services on CDP. <span class="src">(<a class="govuk-link" href="https://www.equalexperts.com/blog/client-work/digital-platform-engineering-at-hmrc-a-10-year-partnership-thats-underpinned-uk-government-services/">HMRC's digital platform</a>; public DEFRA repositories: <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-frontend">epr-regulator-frontend</a>, <a class="govuk-link" href="https://github.com/DEFRA/epr-regulator-gateway">epr-regulator-gateway</a>)</span></p>
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-6">Why not a thin slice of the whole journey?</h2>
+          <h2 class="govuk-heading-l govuk-!-margin-top-6" id="thin-slice">Why not a thin slice of the whole journey?</h2>
 
           <p class="govuk-body">A thin end-to-end slice &mdash; one journey built shallowly through every stage &mdash; is the right tool when the process itself is unproven. This process is proven and running: RPD holds the two ends, the spreadsheets do everything between. A shallow version of the whole journey would re-create what RPD does, force the hardest integration (writing decisions back) first, and lose to the mature spreadsheets at every stage at once. GDS guidance on alpha says the same: test the riskiest assumptions, not the whole journey &mdash; and the risks here are data access, data quality and adoption, not process design. <span class="src">(<a class="govuk-link" href="https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works">GDS: how the alpha phase works</a>, <a class="govuk-link" href="https://www.confluent.io/blog/dual-write-problem/">the dual-write problem</a>)</span></p>
 
