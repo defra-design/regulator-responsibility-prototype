@@ -311,7 +311,7 @@
             <h2 class="govuk-heading-l" id="requirements">Functional requirements</h2>
             <p class="govuk-body">The agreed business requirements below are the source of truth for what allocation must do. Supplied by business analysis, 6 July 2026. These requirements are high-level and cover the admin user, basic user, Devolved Regulator and DEFRA needs. They are intended to capture and agree the overall scope before detailed development work begins. Once agreed, each requirement will be broken down into detailed user stories following the same approach used for the rest of the CSoC work; some rows may split into multiple stories. This is a living document, and as stories are written and refined it will be updated to reflect any changes in scope.</p>
             <p class="govuk-body">Role names: business analysis calls the admin user the "Team Leader" and the basic user the "Caseworker", so the requirement IDs keep their TL- and CW- prefixes. DR-01's "Admin Caseworker role" is the admin user role.</p>
-            <p class="govuk-body">The status shows whether the behaviour was verified working in the prototype: <strong class="govuk-tag govuk-tag--green">Met</strong> means it was, <strong class="govuk-tag govuk-tag--yellow">Partial</strong> means part of it was, and <strong class="govuk-tag govuk-tag--red">Not met</strong> means there is no prototype coverage.</p>
+            <p class="govuk-body">The status shows whether the behaviour was verified working in the prototype: <strong class="govuk-tag govuk-tag--green">Met</strong> means it was, and <strong class="govuk-tag govuk-tag--red">Not met</strong> means there is no prototype coverage.</p>
 
             <h3 class="govuk-heading-m">What an allocation is</h3>
             <ul class="govuk-list govuk-list--bullet">
@@ -333,7 +333,7 @@
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-01</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view a list of cases which are assigned/unassigned, so they can see what cases are allocated to whom</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-02</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view/differentiate new cases, so they can delegate the work to basic users</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partial</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-02</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view/differentiate new cases, so they can delegate the work to basic users</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-03</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view the details of a case, so they can assess urgency, complexity, and prioritise it</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-04</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can add a comment to a case, so they can pass on any required information to the basic user</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-05</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view an overview of the current case workload across basic users, so they can ensure an even workload</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
@@ -353,23 +353,16 @@
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DF-02</th><td class="govuk-table__cell">DEFRA</td><td class="govuk-table__cell">DEFRA can understand how frequently case notes are used across EA, NRW, SEPA and NIEA, so they can assess whether the feature is being adopted consistently across agencies</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td></tr>
               </tbody>
             </table>
-            <p class="govuk-body">16 of 19 agreed requirements are met by the prototype. Where each one is met, and the user need it traces to, is in the <a class="govuk-link" href="#user-needs">user needs</a> table below. The gaps are listed next.</p>
+            <p class="govuk-body">17 of 19 agreed requirements are met by the prototype. Where each one is met, and the user need it traces to, is in the <a class="govuk-link" href="#user-needs">user needs</a> table below. The gaps are listed next.</p>
             <p class="govuk-body">A basic user does not allocate. They cannot assign, self-assign or unassign cases. All allocation is done by an admin user.</p>
             <p class="govuk-body">A basic user can only view and action cases assigned to them. Allocation is the gating mechanism. A basic user gains access to a case only by being assigned it, so no separate permission check is needed: their lists, search and case pages cover only their own cases.</p>
             <p class="govuk-body">Earlier versions of this section defined prototype-level functional requirements with AU- and BU- IDs. The agreed business requirements replace them as the source of truth; the <a class="govuk-link" href="/docs/certificates-of-compliance/reference/coc-task-model">task model</a> and the build-readiness audits still reference the old IDs.</p>
 
-            <h3 class="govuk-heading-m">Gaps &mdash; agreed requirements not fully met</h3>
+            <h3 class="govuk-heading-m">Gaps</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>TL-02</strong> &mdash; new work is identifiable as unassigned pending cases (the "To assign" count and "Unassigned" markers, sorted oldest first) but there is no explicit "new since last visit" indicator. Related: ALLOC-01 (notification of new work) is also not covered.</li>
-              <li><strong>DF-01 and DF-02</strong> &mdash; no usage measurement exists in the prototype. New scope for the build: record allocation and case-note events per agency and report on them. The event data needed (who, what, when) is already part of the case activity design.</li>
+              <li><strong>DF-01 and DF-02</strong> &mdash; usage analytics is not covered in this work. No usage measurement exists in the prototype; the event data needed (who, what, when) is already part of the case activity design.</li>
             </ul>
-
-            <h3 class="govuk-heading-m">Gaps &mdash; in the prototype but not in the agreed requirements</h3>
-            <p class="govuk-body">These behaviours are built and working in the prototype but have no agreed business requirement, so they need agreeing or absorbing into the user stories.</p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Review and decide a case</strong> &mdash; review an assigned submission, then accept or cancel the certificate or statement (formerly AU-7, AU-8, BU-1, BU-2, BU-3). This is the certificate-checking work itself (user need CC); the agreed requirements cover allocating and tracking work, not actioning it.</li>
-              <li><strong>Search</strong> &mdash; an admin user can find a producer by organisation name or ID to see where it is in the workflow and assign or reassign it (formerly AU-13); a basic user can search their own cases (formerly BU-7). User need ALLOC-07.</li>
-            </ul>
+            <p class="govuk-body">Reviewing a case and accepting or cancelling the certificate, and search, are built and working in the prototype but are not allocation requirements &mdash; they are covered by the CSoC MVP, so they are not tracked here.</p>
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
@@ -397,8 +390,8 @@
                 <tr class="govuk-table__row"><td class="govuk-table__cell">TL-12 Assign a case to themselves</td><td class="govuk-table__cell">ALLOC-14</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">CW-01 View their current caseload (basic user)</td><td class="govuk-table__cell">ALLOC-16, ALLOC-17</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">CW-03 View completed cases separately</td><td class="govuk-table__cell">ALLOC-19</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Review and decide a case (gap &mdash; not in the agreed requirements)</td><td class="govuk-table__cell">CC</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Search (gap &mdash; not in the agreed requirements)</td><td class="govuk-table__cell">ALLOC-07</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Review and decide a case (covered by the CSoC MVP)</td><td class="govuk-table__cell">CC</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Search (covered by the CSoC MVP)</td><td class="govuk-table__cell">ALLOC-07</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Sortable case lists (within the list views)</td><td class="govuk-table__cell">ALLOC-03</td></tr>
               </tbody>
             </table>
@@ -408,6 +401,7 @@
             <h2 class="govuk-heading-l" id="scope">Scope and decisions</h2>
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Allocation is the gating mechanism (decided 6 July 2026).</strong> A basic user works only the cases an admin user has assigned to them. Being assigned a case is what gives access to it. There is no separate permission check on viewing or actioning a case; in the build, a basic user's lists, search and case pages cover only their own cases, so a case that is not theirs is not reachable. The prototype's basic user search box currently indexes the whole producer pool; this is a prototype artefact, not a requirement.</li>
+              <li><strong>New work is the unassigned work (decided 6 July 2026).</strong> TL-02 is met by the unassigned view: the clear way to see new work is the cases that are not yet assigned, since older work should already be assigned. No separate "new since last visit" indicator is needed.</li>
               <li><strong>Unassigning captures no reason.</strong> Returning a case to the unallocated pool is a routine workload action, not an audited decision.</li>
               <li><strong>Allocation stays within a nation.</strong> A regulator allocates producers only to caseworkers in its own nation, never across nations. The service only offers assignees from the user's own regulator.</li>
               <li><strong>Open question &mdash; "cancel" wording.</strong> Reject and cancel are the same action in this design; the final term is to be confirmed with stakeholders before build.</li>
