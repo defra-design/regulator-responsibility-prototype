@@ -328,6 +328,8 @@
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-7</th><td class="govuk-table__cell">Accept a certificate or statement</td><td class="govuk-table__cell">Confirm the submission is accepted; record the outcome on the case.</td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-8</th><td class="govuk-table__cell">Cancel a certificate or statement</td><td class="govuk-table__cell">Select a reason, review the check page, preview the email, then confirm cancellation.</td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-9</th><td class="govuk-table__cell">Add a case note</td><td class="govuk-table__cell">Add a shared note to a case, visible to the whole team.</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-10</th><td class="govuk-table__cell">View cases assigned to them</td><td class="govuk-table__cell">See their own assigned cases in a separate tab, alongside the team-wide view.</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">AU-11</th><td class="govuk-table__cell">View submission history</td><td class="govuk-table__cell">See a case's activity — system events and case notes — and the producer's previous certificates.</td></tr>
               </tbody>
             </table>
 
@@ -345,9 +347,83 @@
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-2</th><td class="govuk-table__cell">Accept a certificate or statement</td><td class="govuk-table__cell">Confirm the submission is accepted; record the outcome on the case.</td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-3</th><td class="govuk-table__cell">Cancel a certificate or statement</td><td class="govuk-table__cell">Select a reason, review the check page, preview the email, then confirm cancellation.</td></tr>
                 <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-4</th><td class="govuk-table__cell">Add a case note</td><td class="govuk-table__cell">Add a shared note to a case, visible to the whole team.</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-5</th><td class="govuk-table__cell">View their own caseload only</td><td class="govuk-table__cell">A list of their own cases, split into submissions to action (oldest first) and completed submissions (most recent first).</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">BU-6</th><td class="govuk-table__cell">View submission history</td><td class="govuk-table__cell">See a case's activity — system events and case notes — and the producer's previous certificates.</td></tr>
               </tbody>
             </table>
             <p class="govuk-body">A basic user does not allocate &mdash; they cannot assign, self-assign or unassign cases. All allocation is done by an admin user.</p>
+            <p class="govuk-body">A basic user can only view and action cases assigned to them. Allocation is the gating mechanism: being assigned a case is what gives a basic user access to it, so no separate permission check is needed.</p>
+
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+            <h2 class="govuk-heading-l" id="user-needs">User needs</h2>
+            <p class="govuk-body">Each requirement traces to the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user-needs register</a>. Accept and cancel trace to the whole-service certificate-checking need (CC); the rest trace to the allocation needs (ALLOC).</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Requirements mapped to user needs</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Requirement</th>
+                  <th scope="col" class="govuk-table__header">User need</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-1 See allocation and review progress</td><td class="govuk-table__cell">ALLOC-02, ALLOC-06</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-2 View current allocations by individual</td><td class="govuk-table__cell">ALLOC-10</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-3 Assign a submission to a basic user</td><td class="govuk-table__cell">ALLOC-09, ALLOC-12</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-4 Bulk assign submissions</td><td class="govuk-table__cell">ALLOC-11</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-5 Unassign cases</td><td class="govuk-table__cell">ALLOC-15</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-6 Self-assign cases</td><td class="govuk-table__cell">ALLOC-14</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-7, AU-8, BU-2, BU-3 Accept or cancel</td><td class="govuk-table__cell">CC</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-9, BU-4 Add a case note</td><td class="govuk-table__cell">ALLOC-21</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-10 View cases assigned to them</td><td class="govuk-table__cell">ALLOC-16</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">AU-11, BU-6 View submission history</td><td class="govuk-table__cell">ALLOC-20, ALLOC-22</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">BU-1 Review an assigned submission</td><td class="govuk-table__cell">ALLOC-04, ALLOC-16</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">BU-5 View their own caseload only</td><td class="govuk-table__cell">ALLOC-16, ALLOC-17, ALLOC-19</td></tr>
+              </tbody>
+            </table>
+
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+            <h2 class="govuk-heading-l" id="scope">Scope and decisions</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Allocation is the gating mechanism (decided 6 July 2026).</strong> A basic user works only the cases an admin user has assigned to them. Being assigned a case is what gives access to it &mdash; there is no separate permission check on viewing or actioning a case. The prototype's basic user search box currently indexes the whole producer pool; this is a prototype artefact, not a requirement.</li>
+              <li><strong>Unassigning captures no reason.</strong> Returning a case to the unallocated pool is a routine workload action, not an audited decision.</li>
+              <li><strong>Allocation stays within a nation.</strong> A regulator allocates producers only to caseworkers in its own nation, never across nations.</li>
+              <li><strong>"Cancel" wording is not settled.</strong> Reject and cancel are the same action in this design; the final term is to be confirmed with stakeholders.</li>
+              <li><strong>Personas are prototype scaffolding.</strong> The prototype switches roles with session-only personas. The build needs real authentication and role management to distinguish admin users from basic users.</li>
+            </ul>
+
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+            <h2 class="govuk-heading-l" id="gaps">Gaps and deferred needs</h2>
+            <p class="govuk-body">Allocation needs from the register that this build does not cover, and where they stand.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Needs not met by the current build</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">User need</th>
+                  <th scope="col" class="govuk-table__header">What it asks for</th>
+                  <th scope="col" class="govuk-table__header">Position</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">ALLOC-01</td><td class="govuk-table__cell">Notification of new work coming in</td><td class="govuk-table__cell">Not covered &mdash; the admin user checks the queue</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">ALLOC-05, ALLOC-18</td><td class="govuk-table__cell">Set and see priority levels on cases</td><td class="govuk-table__cell">Not covered &mdash; the basic user list sorts oldest first instead</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">ALLOC-08</td><td class="govuk-table__cell">Allocate cases to a geographical area</td><td class="govuk-table__cell">Deferred &mdash; explored as a future state for the Environment Agency (see above)</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">ALLOC-13</td><td class="govuk-table__cell">Suggest the caseworker who last worked with a producer</td><td class="govuk-table__cell">Not covered</td></tr>
+              </tbody>
+            </table>
+
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+            <h2 class="govuk-heading-l" id="accessibility">Accessibility notes</h2>
+            <p class="govuk-body">The service must meet WCAG 2.2 AA. Points established so far, from the build-readiness audits:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Sortable case lists set <code>aria-sort</code> on every column header, and the server-rendered order matches the client re-sort, so the list works without JavaScript and reads correctly to screen readers.</li>
+              <li>Accept and cancel forms show a <code>govukErrorSummary</code> at the top of the page and an inline error on the field, and re-display the page on error in the standard GOV.UK pattern.</li>
+              <li>Allocation state is shown as text (assigned name or "Unassigned"), never by colour alone.</li>
+              <li>The scenario entry pages were audited and fixed on 6 July 2026 (landmark structure and duplicate label) &mdash; see the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-scenario-pages-build-readiness">scenario pages audit</a> and the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-admin-basic-user-build-readiness">whole-journey audit</a>.</li>
+            </ul>
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
