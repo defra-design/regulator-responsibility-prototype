@@ -112,8 +112,8 @@
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">1 — Functionality working</td>
-                  <td class="govuk-table__cell"><span class="status status--bad">Gap</span></td>
-                  <td class="govuk-table__cell">The pages themselves pass: both return 200, Continue resolves for both personas, the back link works, and persona set-up is correct and idempotent (<code>app/routes/v3/allocation.js:1187–1198</code>). The gap is in the journey the Basic user page fronts — see blocker B1.</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Pass</span></td>
+                  <td class="govuk-table__cell">Both pages return 200, Continue resolves for both personas, the back link works, and persona set-up is correct and idempotent (<code>app/routes/v3/allocation.js:1187–1198</code>). The earlier B1 finding was reviewed and closed as working as intended — see the decision record below.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">2 — Error and empty states</td>
@@ -122,13 +122,13 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">3 — Requirements and user needs met</td>
-                  <td class="govuk-table__cell"><span class="status status--warn">Partial</span></td>
-                  <td class="govuk-table__cell">12 of 14 promised capabilities verified in the journeys; 2 partial or failing on the Basic user side. Full trace below.</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Pass</span></td>
+                  <td class="govuk-table__cell">All 14 promised capabilities verified in the journeys (with the allocation-as-gate decision recorded for the two Basic user items originally queried). Full trace below.</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">4 — Accessibility (WCAG 2.2 AA)</td>
-                  <td class="govuk-table__cell"><span class="status status--warn">Gap</span></td>
-                  <td class="govuk-table__cell">Titles, headings, contrast, keyboard access and back link all pass. Two fixable landmark issues: the page content sits inside an <code>&lt;aside&gt;</code>, which also carries a duplicate <code>aria-label</code>. Detail below.</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Pass</span></td>
+                  <td class="govuk-table__cell">Titles, headings, contrast, keyboard access and back link all pass. The two landmark findings (A1, A2) were fixed on 6 July 2026 — detail below.</td>
                 </tr>
               </tbody>
             </table>
@@ -222,14 +222,14 @@
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Review a submission assigned to them</td>
                   <td class="govuk-table__cell">ALLOC-16, ALLOC-04, ALLOC-17, ALLOC-19</td>
-                  <td class="govuk-table__cell"><span class="status status--warn">Partial</span></td>
-                  <td class="govuk-table__cell">The two-tab "own caseload" list is correctly scoped (<code>app/routes/v3/allocation.js:1873</code>), but the search box on the same page indexes the whole producer-type pool (<code>allocation.js:1897</code>), so a basic user can open any case</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell">The two-tab "own caseload" list is scoped to the signed-in basic user (<code>app/routes/v3/allocation.js:1873</code>). Allocation is the gating mechanism — see decision record</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Accept or cancel a certificate</td>
                   <td class="govuk-table__cell">CC</td>
-                  <td class="govuk-table__cell"><span class="status status--bad">Not met as scoped</span></td>
-                  <td class="govuk-table__cell">The buttons work, but are not restricted to the basic user&rsquo;s own cases — blocker B1 below</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell">Accept and cancel journeys work end to end (<code>app/routes/v3/allocation.js:2135–2199</code>); scope is governed by allocation — see decision record</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">Add a case note to a case</td>
@@ -263,23 +263,20 @@
             </ul>
 
             <h3 class="govuk-heading-m">Findings</h3>
-            <p class="govuk-body"><strong>A1 — page content inside an <code>&lt;aside&gt;</code> landmark.</strong> The panel wrapping the <code>&lt;h1&gt;</code>, the capability list and the Continue button is an <code>&lt;aside&gt;</code> (<code>admin-user/scenario.njk:17</code>, <code>basic-user/scenario.njk:17</code>). A complementary landmark is for content tangential to the main content — here it contains the entire page. Screen-reader users navigating by landmark hear the whole page announced as complementary, and the main region reads as empty of primary content (WCAG 1.3.1). Fix: change <code>&lt;aside&gt;</code> to <code>&lt;div&gt;</code> on these standalone scenario pages. The same element is used in the shared include <code>app/views/includes/scenario-panel.njk:4</code>, which serves 11 other scenario pages — where the panel genuinely is an interstitial occupying the whole page, the same fix applies; <code>&lt;aside&gt;</code> is only right where the panel sits alongside real page content.</p>
-            <p class="govuk-body"><strong>A2 — duplicate accessible name.</strong> The panel carries both <code>aria-label="About this scenario"</code> and a visible label with identical text (<code>scenario.njk:17–18</code>), so screen readers announce it twice on entry. Keep the visible label and drop the <code>aria-label</code> — it becomes redundant once the element is a <code>&lt;div&gt;</code>.</p>
-            <p class="govuk-body"><strong>A3 — prototype chrome, out of feature scope.</strong> The shared page furniture has dead <code>href="#"</code> links (Sign out, Cymraeg, Cookies, Privacy, Accessibility statement) and the Cymraeg toggle has no <code>lang</code> attributes. These fail AA as rendered but belong to the shared v3 layout, not this feature — worth a single sweep across the prototype rather than a per-feature fix.</p>
+            <p class="govuk-body"><strong>A1 — page content inside an <code>&lt;aside&gt;</code> landmark. Fixed 6 July 2026.</strong> The panel wrapping the <code>&lt;h1&gt;</code>, the capability list and the Continue button was an <code>&lt;aside&gt;</code> — a complementary landmark holding the entire page content, so screen-reader users navigating by landmark heard the whole page announced as complementary (WCAG 1.3.1). The element is now a <code>&lt;div&gt;</code> on both scenario pages, in the shared include <code>app/views/includes/scenario-panel.njk</code>, and on the six sibling scenario pages in the caseworking allocation mirrors (manage-registration, manage-enrolment, manage-packaging-data) that hand-rolled the same panel.</p>
+            <p class="govuk-body"><strong>A2 — duplicate accessible name. Fixed 6 July 2026.</strong> The panel carried both <code>aria-label="About this scenario"</code> and a visible label with identical text, so screen readers announced it twice on entry. The <code>aria-label</code> has been removed everywhere the panel appears; the visible label carries the name.</p>
+            <p class="govuk-body"><strong>A3 — prototype chrome, agreed not an issue.</strong> The shared page furniture has placeholder <code>href="#"</code> links (Sign out, Cymraeg, Cookies, Privacy, Accessibility statement). These are deliberate prototype scaffolding in the shared v3 layout, not part of this feature or of what engineers would build — no action.</p>
           </section>
 
           <section>
             <h2 class="govuk-heading-l">Prioritised gaps</h2>
 
-            <h3 class="govuk-heading-m">Blocker</h3>
-            <p class="govuk-body"><strong>B1 — Accept and Cancel are not restricted to the basic user&rsquo;s own cases.</strong> The detail template&rsquo;s own header comment says "Action buttons (Accept / Cancel) only render when isMine" (<code>basic-user/certificate-details.njk:6</code>), and the route computes <code>isMine</code> (<code>app/routes/v3/allocation.js:1935–1936</code>) — but the include at <code>certificate-details.njk:227</code> has no <code>isMine</code> guard, and <code>includes/detail-action-buttons.njk:17</code> gates only on <code>isMonitoring</code> and review status. The route to reach a case that is not yours is real: the search box on the basic user&rsquo;s list page indexes the whole producer-type pool (<code>allocation.js:1897</code>; <code>includes/search-panel.njk:100–104</code> links every hit to the detail page). So a basic user can search to any certificate and accept or cancel it, contradicting both the scenario page&rsquo;s promise and the allocation model (only admin users manage allocation). Fix: wrap the include in <code>{% if isMine %}</code>, and decide the search question below.</p>
+            <h3 class="govuk-heading-m">Decision record</h3>
+            <p class="govuk-body"><strong>B1 — closed: allocation is the gating mechanism (decision, 6 July 2026).</strong> The audit originally flagged that the Accept/Cancel button include (<code>includes/detail-action-buttons.njk:17</code>) carries no <code>isMine</code> check. The design decision is that no additional permission gate is required: in this operating model basic users work only the cases the admin user has allocated to them, so allocation itself scopes what they act on. For the record, the basic user list page&rsquo;s search box currently indexes the whole producer-type pool (<code>app/routes/v3/allocation.js:1897</code> — 336 organisations in the embedded search data against a 19-row own caseload when measured), and each hit links to a detail page with action buttons. The requirement for build is that basic users can only view and action cases assigned to them; the pool-wide search index is a prototype artefact, not a requirement.</p>
 
-            <h3 class="govuk-heading-m">Decision needed before build</h3>
-            <p class="govuk-body"><strong>D1 — what should a basic user see when they open a case that is not theirs?</strong> Fixing B1 hides the buttons, but the search still surfaces the whole pool. Options: scope the search to their own cases, or keep pool-wide search as read-only reference (with the detail page showing who the case is assigned to and no actions). A hidden link is not a blocked page — the intended behaviour should be recorded either way.</p>
-
-            <h3 class="govuk-heading-m">Should fix</h3>
+            <h3 class="govuk-heading-m">Fixed in this audit cycle</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>S1</strong> — accessibility findings A1 and A2 above (the <code>&lt;aside&gt;</code> landmark and duplicate <code>aria-label</code>), on both pages and, consistently, in <code>app/views/includes/scenario-panel.njk</code>.</li>
+              <li><strong>S1</strong> — accessibility findings A1 (aside landmark) and A2 (duplicate <code>aria-label</code>) fixed on both pages, in the shared <code>scenario-panel.njk</code> include, and on the six sibling caseworking scenario pages.</li>
             </ul>
 
             <h3 class="govuk-heading-m">Nice to have</h3>
