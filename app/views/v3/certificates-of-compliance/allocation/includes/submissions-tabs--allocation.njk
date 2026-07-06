@@ -386,9 +386,9 @@
     {% set _mineButton = 'Unassign cases' if mineActionable else ('Unassign cases' if mineFormAction else null) %}
     {% set _mineFormAction = secondaryButtonFormAction if mineActionable else mineFormAction %}
     {{ renderTabPanel('mine', mineTab,
-         (mineSummaryBase or 'case{n_s} assigned to you') | replace("{n_s}", "s" if mineTab.count != 1 else ""),
-         (mineCaptionText or 'Cases assigned to you'),
-         (mineEmptyText or 'You have no cases assigned to you. Claim work from the Pending tab.'),
+         (mineSummaryBase or 'assigned to you') | replace("{n_s}", "s" if mineTab.count != 1 else ""),
+         (mineCaptionText or 'Assigned to you'),
+         (mineEmptyText or 'None assigned'),
          true, version, multiSelect, detailBasePath, currentUserId,
          _mineSelectable, activeTab,
          _mineButton,
