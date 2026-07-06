@@ -1931,7 +1931,9 @@ function registerM3AllocationRoutes (router) {
     data.mineCompletedTab = { data: mineCompleted, count: mineCompleted.length }
     data.mineCount = mineActive.length
 
-    var search = buildSearchVars(req, typeFilteredCerts)
+    // Search is scoped to the caseworker's own pile — a basic user finds
+    // work within what's assigned to them, not the whole pool.
+    var search = buildSearchVars(req, filterToMine(typeFilteredCerts, currentUser.id))
 
     res.render(version + '/certificates-of-compliance/allocation/basic-user/certificates', Object.assign(data, search, {
       // Caseworkers no longer allocate their own work — the team lead manages
