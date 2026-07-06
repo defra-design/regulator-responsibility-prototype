@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /artifacts listing. Keep these accurate. -->
+  <title>Build readiness — Allocation scenario pages (Admin user and Basic user)</title>
+  <meta name="description" content="Build-readiness and accessibility audit of the two allocation scenario entry pages and the journeys they front">
+  <meta name="artifact-type" content="audit"><!-- plan | flow-map | comparison | audit | report | research | guide -->
+  <meta name="artifact-date" content="2026-07-06">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    body { font-family: "GDS Transport", arial, sans-serif; }
+
+    .verdict { border-left: 10px solid #0b0c0c; padding: 16px 20px; margin: 24px 0 32px; }
+    .verdict p { font-size: 24px; font-weight: 700; line-height: 1.25; margin: 0; }
+
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; white-space: nowrap; }
+    .status--good { background: #cce2d8; color: #00703c; }
+    .status--warn { background: #fcd7b3; color: #b35900; }
+    .status--bad { background: #f6d7d2; color: #d4351c; }
+
+    code { background: #f3f2f1; padding: 1px 4px; font-size: 15px; }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <g>
+              <circle cx="20" cy="17.6" r="3.7"/>
+              <circle cx="10.2" cy="23.5" r="3.7"/>
+              <circle cx="3.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <circle cx="43.3" cy="17.6" r="3.7"/>
+              <circle cx="53.2" cy="23.5" r="3.7"/>
+              <circle cx="59.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
+            </g>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulator capability
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/artifacts" class="govuk-back-link">&larr; All artifacts</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <h1 class="govuk-heading-xl">Build readiness — Allocation scenario pages</h1>
+
+          <p class="govuk-body-l">Audit of the two "About this scenario" entry pages for the allocation journeys — <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/admin-user/scenario">Admin user</a> and <a class="govuk-link" href="/v3/certificates-of-compliance/allocation/basic-user/scenario">Basic user</a> — reached from the <a class="govuk-link" href="/#allocation-stable">Allocation card on the prototype index</a>. Covers the pages themselves, the persona set-up their routes perform, whether the capabilities each page promises exist in the journey behind it, and a WCAG 2.2 AA accessibility check. Audited 6 July 2026 against the live templates. The full journeys have their own audit: <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-admin-basic-user-build-readiness">Build readiness — Admin user and basic user allocation</a>.</p>
+
+          <div class="verdict">
+            <p>Not ready — one blocker. Both scenario pages work and set their persona correctly, but the Basic user page promises "review a submission assigned to them"; in the journey, Accept and Cancel are not restricted to the basic user's own cases.</p>
+          </div>
+
+          <section>
+            <h2 class="govuk-heading-l">What these pages are</h2>
+            <p class="govuk-body">The scenario pages are prototype scaffolding, not service screens. The Defra-green panel deliberately signals meta-documentation — "not prototype content" (<code>app/assets/sass/_scenarios.scss:3</code>). Engineers would build the journeys the pages describe, not the interstitials themselves. This audit therefore treats each page as a contract: every capability it lists must actually exist, for the right persona, in the journey behind its Continue button.</p>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">Gate results</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">The four build-readiness gates</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Gate</th>
+                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Findings</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">1 — Functionality working</td>
+                  <td class="govuk-table__cell"><span class="status status--bad">Gap</span></td>
+                  <td class="govuk-table__cell">The pages themselves pass: both return 200, Continue resolves for both personas, the back link works, and persona set-up is correct and idempotent (<code>app/routes/v3/allocation.js:1187–1198</code>). The gap is in the journey the Basic user page fronts — see blocker B1.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">2 — Error and empty states</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Pass</span></td>
+                  <td class="govuk-table__cell">Static content pages with a single navigation action — no forms, no data, so no error or empty states arise on these pages.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">3 — Requirements and user needs met</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Partial</span></td>
+                  <td class="govuk-table__cell">12 of 14 promised capabilities verified in the journeys; 2 partial or failing on the Basic user side. Full trace below.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">4 — Accessibility (WCAG 2.2 AA)</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Gap</span></td>
+                  <td class="govuk-table__cell">Titles, headings, contrast, keyboard access and back link all pass. Two fixable landmark issues: the page content sits inside an <code>&lt;aside&gt;</code>, which also carries a duplicate <code>aria-label</code>. Detail below.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">Requirements trace</h2>
+            <p class="govuk-body">Each capability listed on the scenario pages, traced to the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user-needs register</a> and to the implementation. "Met" means the capability was verified working in code at the reference given.</p>
+
+            <h3 class="govuk-heading-m">Admin user page</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Capabilities promised on admin-user/scenario.njk:24–32</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Capability</th>
+                  <th scope="col" class="govuk-table__header">User need</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Where</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">View a summary of submissions</td>
+                  <td class="govuk-table__cell">ALLOC-02, ALLOC-06</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell">"All submissions" tabs, <code>includes/team-lead-list-body.njk:96–115</code></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">View current task allocations by individual</td>
+                  <td class="govuk-table__cell">ALLOC-10</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell">"Assigned to caseworkers" table, <code>includes/allocation-panel-block--allocation-first.njk:57–84</code></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">View cases assigned to them</td>
+                  <td class="govuk-table__cell">ALLOC-16</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell">"Assigned to me" tab, <code>app/routes/v3/allocation.js:1248–1276</code></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Assign an unallocated case to an individual basic user</td>
+                  <td class="govuk-table__cell">ALLOC-09, ALLOC-12</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell"><code>app/routes/v3/allocation.js:1517–1541, 1582–1631</code></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Assign a case to themselves</td>
+                  <td class="govuk-table__cell">ALLOC-14</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell"><code>app/routes/v3/allocation.js:1776–1825</code>; the register marks ALLOC-14 "Partly" service-wide</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Unassign a case</td>
+                  <td class="govuk-table__cell">ALLOC-15</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell"><code>app/routes/v3/allocation.js:1733–1767</code></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Bulk assign cases to individual basic user</td>
+                  <td class="govuk-table__cell">ALLOC-11</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell">Multi-select across tabs (<code>includes/team-lead-list-body.njk:111</code>) and assign-count flow (<code>app/routes/v3/allocation.js:1668–1725</code>)</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Add a case note to a case</td>
+                  <td class="govuk-table__cell">ALLOC-21</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell"><code>app/routes/v3/allocation.js:1356–1367</code></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">View submission history</td>
+                  <td class="govuk-table__cell">ALLOC-20, ALLOC-22</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell">Activity timeline (<code>app/routes/v3/allocation.js:1344</code>) and previous-certificates include</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 class="govuk-heading-m">Basic user page</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Capabilities promised on basic-user/scenario.njk:24–27</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Capability</th>
+                  <th scope="col" class="govuk-table__header">User need</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Where</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Review a submission assigned to them</td>
+                  <td class="govuk-table__cell">ALLOC-16, ALLOC-04, ALLOC-17, ALLOC-19</td>
+                  <td class="govuk-table__cell"><span class="status status--warn">Partial</span></td>
+                  <td class="govuk-table__cell">The two-tab "own caseload" list is correctly scoped (<code>app/routes/v3/allocation.js:1873</code>), but the search box on the same page indexes the whole producer-type pool (<code>allocation.js:1897</code>), so a basic user can open any case</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Accept or cancel a certificate</td>
+                  <td class="govuk-table__cell">CC</td>
+                  <td class="govuk-table__cell"><span class="status status--bad">Not met as scoped</span></td>
+                  <td class="govuk-table__cell">The buttons work, but are not restricted to the basic user&rsquo;s own cases — blocker B1 below</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Add a case note to a case</td>
+                  <td class="govuk-table__cell">ALLOC-21</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell"><code>app/routes/v3/allocation.js:1968–1979</code></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">View submission history</td>
+                  <td class="govuk-table__cell">ALLOC-20, ALLOC-22</td>
+                  <td class="govuk-table__cell"><span class="status status--good">Met</span></td>
+                  <td class="govuk-table__cell"><code>app/routes/v3/allocation.js:1957</code> and previous-certificates include</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">Persona set-up was verified separately: both scenario routes apply the right persona on entry (Rachel Adams / Admin user, Sarah Sheridan / Basic user — <code>app/routes/v3/allocation.js:1299, 1836</code>, matching <code>app/data/team-config.json</code>), and switching between the two pages in one session swaps the persona cleanly with no stale state.</p>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">Accessibility audit (WCAG 2.2 AA)</h2>
+            <p class="govuk-body">Checked against the rendered pages, the templates, and the shared styling. Both pages are identical in structure, so findings apply to both.</p>
+
+            <h3 class="govuk-heading-m">What passes</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Unique, descriptive page titles ("About this scenario – Admin user – Allocation – pEPR – GOV.UK") and <code>lang="en"</code>.</li>
+              <li>Skip link targets <code>#main-content</code>, which exists; single <code>&lt;h1&gt;</code> with a correct h1 → h2 hierarchy.</li>
+              <li>Colour contrast: the panel label (<code>#004d27</code> bold 16px on the green-tinted background, roughly <code>#ebf7ef</code>) measures about 9:1 — comfortably past the 4.5:1 AA threshold. Body text is standard GOV.UK black on the same tint. The green border is decorative, so no non-text contrast requirement applies.</li>
+              <li>Colour is not the only signal — the panel is labelled "About this scenario" in text.</li>
+              <li>The Continue button is <code>govukButton</code> with <code>href</code>: keyboard-operable as a link, with space-key activation added by the module; visible focus comes from GOV.UK Frontend defaults.</li>
+              <li>Back link present and working; no dynamic content, so no focus-management or live-region needs.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Findings</h3>
+            <p class="govuk-body"><strong>A1 — page content inside an <code>&lt;aside&gt;</code> landmark.</strong> The panel wrapping the <code>&lt;h1&gt;</code>, the capability list and the Continue button is an <code>&lt;aside&gt;</code> (<code>admin-user/scenario.njk:17</code>, <code>basic-user/scenario.njk:17</code>). A complementary landmark is for content tangential to the main content — here it contains the entire page. Screen-reader users navigating by landmark hear the whole page announced as complementary, and the main region reads as empty of primary content (WCAG 1.3.1). Fix: change <code>&lt;aside&gt;</code> to <code>&lt;div&gt;</code> on these standalone scenario pages. The same element is used in the shared include <code>app/views/includes/scenario-panel.njk:4</code>, which serves 11 other scenario pages — where the panel genuinely is an interstitial occupying the whole page, the same fix applies; <code>&lt;aside&gt;</code> is only right where the panel sits alongside real page content.</p>
+            <p class="govuk-body"><strong>A2 — duplicate accessible name.</strong> The panel carries both <code>aria-label="About this scenario"</code> and a visible label with identical text (<code>scenario.njk:17–18</code>), so screen readers announce it twice on entry. Keep the visible label and drop the <code>aria-label</code> — it becomes redundant once the element is a <code>&lt;div&gt;</code>.</p>
+            <p class="govuk-body"><strong>A3 — prototype chrome, out of feature scope.</strong> The shared page furniture has dead <code>href="#"</code> links (Sign out, Cymraeg, Cookies, Privacy, Accessibility statement) and the Cymraeg toggle has no <code>lang</code> attributes. These fail AA as rendered but belong to the shared v3 layout, not this feature — worth a single sweep across the prototype rather than a per-feature fix.</p>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">Prioritised gaps</h2>
+
+            <h3 class="govuk-heading-m">Blocker</h3>
+            <p class="govuk-body"><strong>B1 — Accept and Cancel are not restricted to the basic user&rsquo;s own cases.</strong> The detail template&rsquo;s own header comment says "Action buttons (Accept / Cancel) only render when isMine" (<code>basic-user/certificate-details.njk:6</code>), and the route computes <code>isMine</code> (<code>app/routes/v3/allocation.js:1935–1936</code>) — but the include at <code>certificate-details.njk:227</code> has no <code>isMine</code> guard, and <code>includes/detail-action-buttons.njk:17</code> gates only on <code>isMonitoring</code> and review status. The route to reach a case that is not yours is real: the search box on the basic user&rsquo;s list page indexes the whole producer-type pool (<code>allocation.js:1897</code>; <code>includes/search-panel.njk:100–104</code> links every hit to the detail page). So a basic user can search to any certificate and accept or cancel it, contradicting both the scenario page&rsquo;s promise and the allocation model (only admin users manage allocation). Fix: wrap the include in <code>{% if isMine %}</code>, and decide the search question below.</p>
+
+            <h3 class="govuk-heading-m">Decision needed before build</h3>
+            <p class="govuk-body"><strong>D1 — what should a basic user see when they open a case that is not theirs?</strong> Fixing B1 hides the buttons, but the search still surfaces the whole pool. Options: scope the search to their own cases, or keep pool-wide search as read-only reference (with the detail page showing who the case is assigned to and no actions). A hidden link is not a blocked page — the intended behaviour should be recorded either way.</p>
+
+            <h3 class="govuk-heading-m">Should fix</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>S1</strong> — accessibility findings A1 and A2 above (the <code>&lt;aside&gt;</code> landmark and duplicate <code>aria-label</code>), on both pages and, consistently, in <code>app/views/includes/scenario-panel.njk</code>.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Nice to have</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>N1</strong> — the back link goes to <code>/</code>; linking to <code>/#allocation-stable</code> would return the user to the card they came from.</li>
+              <li><strong>N2</strong> — the basic user certificates route passes <code>mineTabLabel</code> and related variables (<code>app/routes/v3/allocation.js:1910</code>) that the <code>mineOnly</code> template branch never reads — dead data worth tidying before handover.</li>
+              <li><strong>N3</strong> — content flags, for the content designer to rule on (no changes made): "bulk assign cases to individual basic user" reads oddly (singular "user"), and the "The user can:" heading ends with a colon. Both appear on the live pages exactly as designed.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Pattern notes (no change proposed)</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The four accept/cancel POST handlers re-render the form with errors instead of redirecting (<code>app/routes/v3/allocation.js:1397, 1438, 2145, 2186</code>). This matches standard GOV.UK error handling (redisplay the page with an error summary), so it is recorded as the intended pattern for build rather than a defect.</li>
+              <li>Persona-setting on GET is a deliberate prototype device (session-only, idempotent); a real build replaces it with authentication and roles.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">Sources</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Templates: <code>app/views/v3/certificates-of-compliance/allocation/admin-user/scenario.njk</code>, <code>basic-user/scenario.njk</code>, <code>app/views/includes/scenario-panel.njk</code>, <code>app/assets/sass/_scenarios.scss</code></li>
+              <li>Routes: <code>app/routes/v3/allocation.js</code> (scenario routes at 1298 and 1835; persona map at 1115–1182)</li>
+              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user-needs register</a> (ALLOC IDs and in-prototype status)</li>
+              <li><a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-admin-basic-user-build-readiness">Build readiness — Admin user and basic user allocation</a> (whole-journey audit)</li>
+              <li>Live checks against localhost:3000 on 6 July 2026: page loads, Continue navigation, and persona application per session</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41">
+            <path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"/>
+          </svg>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
