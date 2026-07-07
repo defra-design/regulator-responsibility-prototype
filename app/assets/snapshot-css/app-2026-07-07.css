@@ -20427,6 +20427,9 @@ body:has(.v3-sticky-actions) {
   padding-top: 10px;
   padding-bottom: 20px;
 }
+.v3 .cc-width-container--full {
+  max-width: none;
+}
 .v3 .cc-submission-panel {
   border: 1px solid #b1b4b6;
   padding: 20px;
@@ -21105,6 +21108,60 @@ body:has(.v3-sticky-actions) {
 .casework .casework-panel {
   border-top: 2px solid #1d70b8;
   padding-top: 20px;
+}
+
+.app-data-table-wrapper {
+  overflow: auto;
+  max-height: 70vh;
+  border: 1px solid #b1b4b6;
+  margin-bottom: 30px;
+}
+.app-data-table-wrapper:focus {
+  outline: 3px solid #ffdd00;
+  outline-offset: 0;
+}
+
+.app-data-table {
+  margin-bottom: 0;
+}
+.app-data-table .govuk-table__header,
+.app-data-table .govuk-table__cell {
+  font-family: "GDS Transport", arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.1428571429;
+  white-space: nowrap;
+}
+@media print {
+  .app-data-table .govuk-table__header,
+  .app-data-table .govuk-table__cell {
+    font-family: sans-serif;
+  }
+}
+@media (min-width: 40.0625em) {
+  .app-data-table .govuk-table__header,
+  .app-data-table .govuk-table__cell {
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+}
+@media print {
+  .app-data-table .govuk-table__header,
+  .app-data-table .govuk-table__cell {
+    font-size: 14pt;
+    line-height: 1.2;
+  }
+}
+.app-data-table .govuk-table__head .govuk-table__header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #f3f2f1;
+}
+.app-data-table .govuk-table__cell--empty {
+  color: #505a5f;
 }
 
 .scenario-panel,

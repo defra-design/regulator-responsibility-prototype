@@ -36,7 +36,9 @@ created: 2026-07-07
 
 ## Per-Task Verification Map
 
-> Queue logic is extracted into pure exported functions (mirrors Phase 32's `casework-allocation.js` precedent) so ordering, filtering, and the actioned-set exclusion are unit-testable without session/HTTP. Task IDs are placeholders until the planner assigns them.
+> Queue logic is extracted into pure exported functions (mirrors Phase 32's `casework-allocation.js` precedent) so ordering, filtering, and the actioned-set exclusion are unit-testable without session/HTTP.
+>
+> **Plan mapping (assigned 2026-07-07):** all pure-lib coverage below lands in **plan 33-01 (wave 1)** — `app/lib/casework-queue.js` + `tests/lib/casework-queue.test.js`. The `jest -t` selectors here match plan 33-01's tasks exactly. Plan 33-02 (wave 2) wires the route/builder; plan 33-03 (wave 3) renders the template (their manual checks are in the Manual-Only table below). Frontmatter `nyquist_compliant` / `wave_0_complete` flip to `true` at execution/verify time once the tests are green.
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|

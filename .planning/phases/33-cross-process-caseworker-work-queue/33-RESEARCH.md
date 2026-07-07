@@ -421,7 +421,9 @@ No moving ecosystem here — stack is pinned (GOV.UK Frontend 5.13.0, MoJ Fronte
 
 All other claims are `[VERIFIED: codebase]` — read directly from the files this session.
 
-## Open Questions
+## Open Questions (RESOLVED at planning, 2026-07-07)
+
+> All three resolved by the Phase 33 plans (33-01/02/03): (1) **minimal caseworker header** — do NOT reuse the team-lead `casework-shell.njk` nav (33-03); (2) **add `GET /caseworking/casework/queue`** and point the `?view=caseworker` stub at it (33-02); (3) **extract to a pure `app/lib/casework-queue.js` lib** with Jest tests (33-01, per the Validation Architecture Wave 0). Original questions and recommendations retained below for audit trail.
 
 1. **Does the caseworker queue reuse `casework-shell.njk`?**
    - What we know: the shell nav is **team-lead oriented** (Dashboard / Cases links → team-lead routes). The caseworker persona arguably should not navigate into the team-lead dashboard.

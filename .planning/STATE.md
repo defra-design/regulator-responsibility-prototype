@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Unified casework workflow
 status: executing
-stopped_at: Phase 33 context gathered
-last_updated: "2026-07-07T08:23:58.340Z"
+stopped_at: Phase 33 UI-SPEC approved
+last_updated: "2026-07-07T11:53:37.353Z"
 last_activity: 2026-06-30 -- Phase 32 planning complete
 progress:
   total_phases: 7
@@ -171,9 +171,9 @@ None
 
 ## Session Continuity
 
-Last session: 2026-07-07T08:23:58.335Z
-Stopped at: Phase 33 context gathered
-Resume file: .planning/phases/33-cross-process-caseworker-work-queue/33-CONTEXT.md
+Last session: 2026-07-07T11:53:37.349Z
+Stopped at: Phase 33 UI-SPEC approved
+Resume file: .planning/phases/33-cross-process-caseworker-work-queue/33-UI-SPEC.md
 
 ## Operator Next Steps
 
