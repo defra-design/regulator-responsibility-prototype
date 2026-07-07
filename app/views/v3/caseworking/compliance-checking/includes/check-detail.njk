@@ -9,7 +9,8 @@
     judgement / admin -> unchanged mark-as-done toggle.
   check = { id, title, tier, whatToVerify, howDone, dataTool, declared?, ch?,
   result?, rag? }. verification = result from verifyCompaniesHouse() or null.
-  checkDone = boolean.
+  checkDone = boolean. partLocked = the check sits in a sequenced part that
+  cannot start until the earlier part is complete.
 #}
 
 {% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
@@ -84,7 +85,10 @@
     {% endif %}
 
     {# ── Action by tier ─────────────────────────────────────────────── #}
-    {% if systemComplete %}
+    {% if partLocked %}
+      {{ govukTag({ text: "Cannot start yet", classes: "govuk-tag--grey govuk-!-margin-top-6 govuk-!-margin-bottom-2" }) }}
+      <p class="govuk-body">You cannot start this check until the registration details checks are complete.</p>
+    {% elif systemComplete %}
       <p class="govuk-body govuk-!-margin-top-6 govuk-!-font-weight-bold">No action needed — the system has completed this check.</p>
     {% else %}
       {% if check.tier == "rule" %}

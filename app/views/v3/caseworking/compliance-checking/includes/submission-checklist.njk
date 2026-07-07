@@ -2,10 +2,13 @@
   Submission checklist — the compliance checks for one submission in three
   bands (system results / RAG flags / manual to-dos), with progress and a
   gated decision panel.
-  submission is decorated by the route: groups.{system,flags,manual} (each
-  check carries done, and result or rag per tier), submission.progress
-  (counts only checks needing a person, plus .counts per band),
-  submission.rag. decision = recorded decision or null.
+  submission is decorated by the route: partViews[] (one per checklist part,
+  or a single anonymous one; each with groups.{system,flags,manual}, band
+  counts and a locked flag — parts are sequenced, so a part is locked until
+  every earlier part's person-checks are done), submission.progress (counts
+  only checks needing a person), submission.rag. decision = recorded decision
+  or null. h1PackagingData/h1PeriodLabel = the H1 data table for the
+  registration's H1 part.
 #}
 
 {% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
@@ -43,78 +46,125 @@
       {% include version ~ "/caseworking/compliance-checking/includes/packaging-data-table.njk" %}
     {% endif %}
 
-    {# ── Checked by the system ──────────────────────────────────────── #}
-    {% set needsAction = counts.system.needsAction + counts.system.couldNotCheck %}
-    <h3 class="govuk-heading-m govuk-!-margin-top-8 govuk-!-margin-bottom-1">Checked by the system</h3>
-    <p class="govuk-hint govuk-!-margin-bottom-3">
-      {{ counts.system.total }} checks run automatically — {{ counts.system.pass }} passed{% if counts.system.na %}, {{ counts.system.na }} not applicable{% endif %}{% if counts.system.fail %}, {{ counts.system.fail }} need{{ "s" if counts.system.fail == 1 }} action{% endif %}{% if counts.system.couldNotCheck %}, {{ counts.system.couldNotCheck }} could not be checked{% endif %}.
-    </p>
+    {# ── Checklist parts (one anonymous part, or the sequenced parts of a
+          multi-part submission — e.g. registration details then H1 packaging
+          data). A locked part's items that need a person show "Cannot start
+          yet" with no link; the system's own results still show. ─────── #}
+    {% for part in submission.partViews %}
+      {% set pc = part.counts %}
+      {% set bandH = "h4" if part.label else "h3" %}
+      {% set bandClass = "govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-1" if part.label else "govuk-heading-m govuk-!-margin-top-8 govuk-!-margin-bottom-1" %}
+      {% set checkHrefBase = base ~ "?type=" ~ submission.type ~ "&check=" %}
 
-    {% set items = [] %}
-    {% for check in submission.groups.system %}
-      {% if check.result.outcome == "pass" %}
-        {% set statusObj = { tag: { text: "Pass", classes: "govuk-tag--green" } } %}
-        {% set hintObj = null %}
-      {% elif check.result.outcome == "na" %}
-        {% set statusObj = { tag: { text: "Not applicable", classes: "govuk-tag--grey" } } %}
-        {% set hintObj = null %}
-      {% elif check.done %}
-        {% set statusObj = { text: "Actioned" } %}
-        {% set hintObj = null %}
-      {% elif check.result.outcome == "fail" %}
-        {% set statusObj = { tag: { text: "Needs action", classes: "govuk-tag--red" } } %}
-        {% set hintObj = { text: check.result.reason } %}
-      {% else %}
-        {% set statusObj = { tag: { text: "Could not check", classes: "govuk-tag--grey" } } %}
-        {% set hintObj = { text: check.result.reason } %}
+      {% if part.label %}
+        <h3 class="govuk-heading-m govuk-!-margin-top-8 govuk-!-margin-bottom-1">{{ part.label }}</h3>
+        {% if part.locked %}
+          {% set prevLabel = submission.partViews[loop.index0 - 1].label %}
+          <p class="govuk-hint govuk-!-margin-bottom-3">You cannot start these checks until the {{ prevLabel | lower }} are complete.</p>
+        {% endif %}
       {% endif %}
-      {% set items = (items.push({
-        title: { text: check.title },
-        hint: hintObj,
-        href: base ~ "?type=" ~ submission.type ~ "&check=" ~ check.id,
-        status: statusObj
-      }), items) %}
-    {% endfor %}
-    {{ govukTaskList({ items: items, idPrefix: "system-checks" }) }}
 
-    {# ── Flags to review ────────────────────────────────────────────── #}
-    <h3 class="govuk-heading-m govuk-!-margin-top-8 govuk-!-margin-bottom-1">Flags to review</h3>
-    <p class="govuk-hint govuk-!-margin-bottom-3">
-      {{ counts.flags.total }} flags raised — {% if counts.flags.red %}{{ counts.flags.red }} red, {% endif %}{% if counts.flags.amber %}{{ counts.flags.amber }} amber, {% endif %}{{ counts.flags.green }} green. {{ counts.flags.reviewed }} reviewed.
-    </p>
-
-    {% set items = [] %}
-    {% for check in submission.groups.flags %}
-      {% if check.done %}
-        {% set statusObj = { text: "Reviewed" } %}
-        {% set hintObj = null %}
-      {% else %}
-        {% set statusObj = { tag: { text: ragLabel[check.rag.rating], classes: ragClass[check.rag.rating] } } %}
-        {% set hintObj = { text: check.rag.reason } if check.rag.rating != "green" else null %}
+      {% if part.id == "h1" and submission.h1PackagingData %}
+        {% set rows = submission.h1PackagingData %}
+        {% set periodLabel = submission.h1PeriodLabel %}
+        {% include version ~ "/caseworking/compliance-checking/includes/packaging-data-table.njk" %}
       {% endif %}
-      {% set items = (items.push({
-        title: { text: check.title },
-        hint: hintObj,
-        href: base ~ "?type=" ~ submission.type ~ "&check=" ~ check.id,
-        status: statusObj
-      }), items) %}
-    {% endfor %}
-    {{ govukTaskList({ items: items, idPrefix: "flag-checks" }) }}
 
-    {# ── Checks to do ───────────────────────────────────────────────── #}
-    <h3 class="govuk-heading-m govuk-!-margin-top-8 govuk-!-margin-bottom-1">Checks to do</h3>
-    <p class="govuk-hint govuk-!-margin-bottom-3">{{ counts.manual.done }} of {{ counts.manual.total }} done.</p>
+      {# ── Checked by the system ────────────────────────────────────── #}
+      <{{ bandH }} class="{{ bandClass }}">Checked by the system</{{ bandH }}>
+      <p class="govuk-hint govuk-!-margin-bottom-3">
+        {{ pc.system.total }} checks run automatically — {{ pc.system.pass }} passed{% if pc.system.na %}, {{ pc.system.na }} not applicable{% endif %}{% if pc.system.fail %}, {{ pc.system.fail }} need{{ "s" if pc.system.fail == 1 }} action{% endif %}{% if pc.system.couldNotCheck %}, {{ pc.system.couldNotCheck }} could not be checked{% endif %}.
+      </p>
 
-    {% set items = [] %}
-    {% for check in submission.groups.manual %}
-      {% set statusObj = { text: "Done" } if check.done else { tag: { text: "To do", classes: "govuk-tag--blue" } } %}
-      {% set items = (items.push({
-        title: { text: check.title },
-        href: base ~ "?type=" ~ submission.type ~ "&check=" ~ check.id,
-        status: statusObj
-      }), items) %}
+      {% set items = [] %}
+      {% for check in part.groups.system %}
+        {% set isHuman = check.result.outcome == "fail" or check.result.outcome == "could-not-check" %}
+        {% if part.locked and isHuman %}
+          {% set items = (items.push({
+            title: { text: check.title },
+            hint: { text: check.result.reason },
+            status: { tag: { text: "Cannot start yet", classes: "govuk-tag--grey" } }
+          }), items) %}
+        {% else %}
+          {% if check.result.outcome == "pass" %}
+            {% set statusObj = { tag: { text: "Pass", classes: "govuk-tag--green" } } %}
+            {% set hintObj = null %}
+          {% elif check.result.outcome == "na" %}
+            {% set statusObj = { tag: { text: "Not applicable", classes: "govuk-tag--grey" } } %}
+            {% set hintObj = null %}
+          {% elif check.done %}
+            {% set statusObj = { text: "Actioned" } %}
+            {% set hintObj = null %}
+          {% elif check.result.outcome == "fail" %}
+            {% set statusObj = { tag: { text: "Needs action", classes: "govuk-tag--red" } } %}
+            {% set hintObj = { text: check.result.reason } %}
+          {% else %}
+            {% set statusObj = { tag: { text: "Could not check", classes: "govuk-tag--grey" } } %}
+            {% set hintObj = { text: check.result.reason } %}
+          {% endif %}
+          {% set items = (items.push({
+            title: { text: check.title },
+            hint: hintObj,
+            href: checkHrefBase ~ check.id,
+            status: statusObj
+          }), items) %}
+        {% endif %}
+      {% endfor %}
+      {{ govukTaskList({ items: items, idPrefix: "system-checks-" + loop.index }) }}
+
+      {# ── Flags to review ──────────────────────────────────────────── #}
+      <{{ bandH }} class="{{ bandClass }}">Flags to review</{{ bandH }}>
+      <p class="govuk-hint govuk-!-margin-bottom-3">
+        {{ pc.flags.total }} flags raised — {% if pc.flags.red %}{{ pc.flags.red }} red, {% endif %}{% if pc.flags.amber %}{{ pc.flags.amber }} amber, {% endif %}{{ pc.flags.green }} green. {{ pc.flags.reviewed }} reviewed.
+      </p>
+
+      {% set items = [] %}
+      {% for check in part.groups.flags %}
+        {% if part.locked %}
+          {% set items = (items.push({
+            title: { text: check.title },
+            status: { tag: { text: "Cannot start yet", classes: "govuk-tag--grey" } }
+          }), items) %}
+        {% else %}
+          {% if check.done %}
+            {% set statusObj = { text: "Reviewed" } %}
+            {% set hintObj = null %}
+          {% else %}
+            {% set statusObj = { tag: { text: ragLabel[check.rag.rating], classes: ragClass[check.rag.rating] } } %}
+            {% set hintObj = { text: check.rag.reason } if check.rag.rating != "green" else null %}
+          {% endif %}
+          {% set items = (items.push({
+            title: { text: check.title },
+            hint: hintObj,
+            href: checkHrefBase ~ check.id,
+            status: statusObj
+          }), items) %}
+        {% endif %}
+      {% endfor %}
+      {{ govukTaskList({ items: items, idPrefix: "flag-checks-" + loop.index }) }}
+
+      {# ── Checks to do ─────────────────────────────────────────────── #}
+      <{{ bandH }} class="{{ bandClass }}">Checks to do</{{ bandH }}>
+      <p class="govuk-hint govuk-!-margin-bottom-3">{{ pc.manual.done }} of {{ pc.manual.total }} done.</p>
+
+      {% set items = [] %}
+      {% for check in part.groups.manual %}
+        {% if part.locked %}
+          {% set items = (items.push({
+            title: { text: check.title },
+            status: { tag: { text: "Cannot start yet", classes: "govuk-tag--grey" } }
+          }), items) %}
+        {% else %}
+          {% set statusObj = { text: "Done" } if check.done else { tag: { text: "To do", classes: "govuk-tag--blue" } } %}
+          {% set items = (items.push({
+            title: { text: check.title },
+            href: checkHrefBase ~ check.id,
+            status: statusObj
+          }), items) %}
+        {% endif %}
+      {% endfor %}
+      {{ govukTaskList({ items: items, idPrefix: "manual-checks-" + loop.index }) }}
     {% endfor %}
-    {{ govukTaskList({ items: items, idPrefix: "manual-checks" }) }}
 
     {# ── Decision (gated) ───────────────────────────────────────────── #}
     <h3 class="govuk-heading-m govuk-!-margin-top-8">Decision</h3>
