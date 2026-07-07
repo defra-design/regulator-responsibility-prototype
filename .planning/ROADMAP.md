@@ -93,7 +93,7 @@ Phase 25 (Public Register and Audit) dropped — REG-01 deferred. Full details: 
 - [x] **Phase 30: Risk-flagging pipeline at scheme scale** - Unified cross-process case record, copied signal engine, auto/flagged split — the shared source of truth (no UI) (completed 2026-06-15)
 - [x] **Phase 31: Team-lead dashboard** - Scheme-wide stats across all four processes, auto/flagged split, do-next list, drill-down, caseworker workload, in two visual variants (completed 2026-06-18)
 - [x] **Phase 32: Allocation** - Assign, reassign, unassign, and bulk-assign flagged cases, with allocation state kept separate from review status (completed 2026-07-01)
-- [ ] **Phase 33: Cross-process caseworker work queue** - One priority-ordered queue across all four processes, my-work vs pool, open case via deep link, filter/sort, empty and just-actioned states
+- [x] **Phase 33: Cross-process caseworker work queue** - One priority-ordered queue across all four processes, my-work vs pool, open case via deep link, filter/sort, empty and just-actioned states (completed 2026-07-07)
 - [ ] **Phase 34: Auto-approval and exception review** - Auto-approve clean submissions, openable log with per-item basis, spot-check sample, reversal path, orchestration audit trail
 - [ ] **Phase 35: End-to-end wiring and isolation verification** - Full journey demoable, queue re-derives after deep-linked actions, existing tools verified untouched
 
