@@ -196,43 +196,62 @@ function decorateSubmission (submission, doneMap, demoDate) {
   return submission;
 }
 
-// Flags surfaced on the producer overview — one group per open submission.
-// Collects the submission-level `flags` array plus any row-level `flag`s on the
-// packaging data, joins each to its checklist check for the title, and sorts
-// red (investigate / action needed) above amber (check).
-function buildFlagGroups (data) {
-  return (data.producer.openSubmissions || []).map(function (open) {
+// Flags surfaced on the producer overview — one group per open submission,
+// derived from the same checklist state the task list renders: failed or
+// unverifiable system checks (tier 'rule') and non-green RAG flags (tier
+// 'flag'). Row-level packaging `flag`s are joined on for the data detail.
+// Items a person has already actioned/reviewed carry done + doneLabel so the
+// overview stays in step with the task list. Sorted red above amber, done last.
+async function buildFlagGroups (data, doneMap) {
+  var groups = [];
+  var opens = data.producer.openSubmissions || [];
+  for (var i = 0; i < opens.length; i++) {
+    var open = opens[i];
     var sub = findSubmission(data, open.type);
-    var items = [];
+    var flags = [];
     if (sub) {
-      (sub.flags || []).forEach(function (f) { items.push({ flag: f, row: null }); });
-      (sub.packagingData || []).forEach(function (row) {
-        if (row.flag) { items.push({ flag: row.flag, row: row }); }
+      await runAutoChecks(sub, data.org);
+      eachCheck(sub, function (check) {
+        var item = null;
+        if (check.tier === 'rule' && check.result && (check.result.outcome === 'fail' || check.result.outcome === 'could-not-check')) {
+          item = {
+            tone: check.result.outcome === 'fail' ? 'red' : 'grey',
+            tagText: check.result.outcome === 'fail' ? 'Needs action' : 'Could not check',
+            reason: check.result.reason,
+            doneLabel: 'Actioned'
+          };
+        } else if (check.tier === 'flag' && check.rag && check.rag.rating !== 'green') {
+          item = {
+            tone: check.rag.rating,
+            tagText: check.rag.rating === 'red' ? 'Red' : 'Amber',
+            reason: check.rag.reason,
+            doneLabel: 'Reviewed'
+          };
+        }
+        if (!item) { return; }
+        item.checkId = check.id;
+        item.checkTitle = check.title;
+        item.done = !!doneMap[sub.type + ':' + check.id];
+        item.rows = (sub.packagingData || []).filter(function (row) {
+          return row.flag && row.flag.checkId === check.id;
+        });
+        flags.push(item);
+      });
+      flags.sort(function (a, b) {
+        var rank = function (f) { return (f.done ? 10 : 0) + (f.tone === 'red' ? 0 : 1); };
+        return rank(a) - rank(b);
       });
     }
-    var flags = items.map(function (item) {
-      var check = (sub && item.flag.checkId) ? findCheck(sub, item.flag.checkId) : null;
-      return {
-        checkId: item.flag.checkId,
-        checkTitle: check ? check.title : null,
-        tone: item.flag.tone,
-        tagText: item.flag.text,
-        reason: item.flag.reason,
-        row: item.row
-      };
-    });
-    flags.sort(function (a, b) {
-      return (a.tone === 'red' ? 0 : 1) - (b.tone === 'red' ? 0 : 1);
-    });
-    return {
+    groups.push({
       type: open.type,
       typeLabel: sub ? sub.typeLabel : open.typeLabel,
       period: sub ? sub.period : null,
       refNumber: open.refNumber,
       date: open.date,
       flags: flags
-    };
-  });
+    });
+  }
+  return groups;
 }
 
 function summariseCase (submission, doneMap, demoDate) {
@@ -479,7 +498,7 @@ function registerComplianceCheckingRoutes (router) {
         subType: pSubType,
         checkProgress: pProgress,
         checkRag: pRag,
-        flagGroups: buildFlagGroups(data),
+        flagGroups: await buildFlagGroups(data, doneMap),
         flash: flash
       });
     }

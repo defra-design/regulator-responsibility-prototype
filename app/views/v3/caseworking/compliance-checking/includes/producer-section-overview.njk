@@ -1,23 +1,25 @@
 {#
   Overview section — flags raised on the producer's open submissions.
-  Replaces the previous open-submissions table: instead of listing the
-  submissions it surfaces the flags / risky items needing action, grouped by
-  submission type. Each flag names the check it came from, says what was found
-  (with the data row for row-level packaging flags), carries a severity tag,
-  and links into the full check detail. flagGroups is built in
-  app/routes/v3/compliance-checking.js from the submission-level `flags`
-  arrays plus the row-level packaging `flag`s. Tag colours reuse the
-  red/amber convention from packaging-data-table.njk.
+  Surfaces the items needing a person, grouped by submission type, derived in
+  app/routes/v3/compliance-checking.js (buildFlagGroups) from the SAME
+  checklist state the task list renders: failed or unverifiable system checks
+  ("Needs action" / "Could not check") and non-green RAG flags ("Red" /
+  "Amber"). Each item names the check, says what the system found (with the
+  data rows for row-level packaging flags), and links into the full check
+  detail. Items already actioned/reviewed show that state as plain text, like
+  the task list. Tag colours reuse the task-list convention.
 #}
 
+{% set toneClass = { red: 'govuk-tag--red', amber: 'govuk-tag--yellow', grey: 'govuk-tag--grey' } %}
+
 <h2 class="govuk-heading-m">Flags</h2>
-<p class="govuk-body">Things to check or action on this producer's open submissions.</p>
+<p class="govuk-body">Flags on open submissions for this producer.</p>
 
 {% if flagGroups | length > 0 %}
 
   {% for group in flagGroups %}
 
-    <h3 class="govuk-heading-s govuk-!-margin-bottom-1">{{ group.typeLabel }}</h3>
+    <h3 class="govuk-heading-m govuk-!-margin-top-6 govuk-!-margin-bottom-1">{{ group.typeLabel }}</h3>
     <p class="govuk-hint govuk-!-margin-top-0 govuk-!-margin-bottom-2">{{ group.period }} &middot; {{ group.refNumber }} &middot; submitted {{ group.date }}</p>
 
     {% if group.flags | length > 0 %}
@@ -25,13 +27,17 @@
       {% set flagRows = [] %}
       {% for item in group.flags %}
         {% set severityHtml %}
-          {{ govukTag({ text: item.tagText, classes: "govuk-tag--red" if item.tone == "red" else "govuk-tag--yellow" }) }}
+          {% if item.done %}
+            {{ item.doneLabel }}
+          {% else %}
+            {{ govukTag({ text: item.tagText, classes: toneClass[item.tone] }) }}
+          {% endif %}
         {% endset %}
         {% set detailHtml %}
           {{ item.reason }}
-          {% if item.row %}
-            <span class="govuk-hint govuk-!-display-block govuk-!-margin-bottom-0 govuk-!-margin-top-1">{{ item.row.material }}{% if item.row.materialSubtype %} ({{ item.row.materialSubtype }}){% endif %} &middot; {{ item.row.packagingType | lower }} &middot; {{ item.row.packagingClass | lower }} &middot; {{ item.row.weightTonnes }} tonnes</span>
-          {% endif %}
+          {% for row in item.rows %}
+            <span class="govuk-hint govuk-!-display-block govuk-!-margin-bottom-0 govuk-!-margin-top-1">{{ row.material }}{% if row.materialSubtype %} ({{ row.materialSubtype }}){% endif %} &middot; {{ row.packagingType | lower }} &middot; {{ row.packagingClass | lower }} &middot; {{ row.weightTonnes }} tonnes</span>
+          {% endfor %}
         {% endset %}
         {% set actionHtml %}
           <a href="{{ base }}?type={{ group.type }}&check={{ item.checkId }}" class="govuk-link govuk-link--no-visited-state">Review<span class="govuk-visually-hidden"> {{ item.checkTitle | lower }}</span></a>
