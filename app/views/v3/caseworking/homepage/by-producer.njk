@@ -47,11 +47,6 @@
                 {{ producer.orgName }}
               {% endif %}
             </h3>
-            {% if producer.orgId %}
-              <ul class="govuk-summary-card__actions">
-                <li class="govuk-summary-card__action">Organisation ID: {{ producer.orgId }}</li>
-              </ul>
-            {% endif %}
           </div>
           <div class="govuk-summary-card__content">
             <table class="govuk-table v3-compact-table govuk-!-margin-bottom-0">
@@ -67,7 +62,12 @@
                 {% for item in producer.items %}
                   <tr class="govuk-table__row">
                     <td class="govuk-table__cell">
-                      <a href="{{ item.detailHref }}" class="govuk-link govuk-link--no-visited-state">{{ item.process }}</a>
+                      {% if item.processKey == 'enrolment' %}
+                        <a href="{{ item.detailHref }}" class="govuk-link govuk-link--no-visited-state">{{ item.personName or item.process }}</a>
+                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0 govuk-!-display-block">{{ item.subType }}</span>
+                      {% else %}
+                        <a href="{{ item.detailHref }}" class="govuk-link govuk-link--no-visited-state">{{ item.process }}</a>
+                      {% endif %}
                     </td>
                     <td class="govuk-table__cell">{{ item.dateLabel or '—' }}</td>
                     <td class="govuk-table__cell">

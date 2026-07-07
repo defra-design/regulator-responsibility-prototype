@@ -141,11 +141,14 @@ function registerBasicUserHomepageRoutes (router) {
     applyCaseworker(req)
     var all = gatherItems(req)
 
-    // Group items by producer (orgId where present, else the org name).
+    // Group items by producer name. The mock data reuses one org name across
+    // several orgIds, so grouping by orgId would split a single producer into
+    // multiple cards; the name is the stable producer identity. The first
+    // item's orgId is the representative deep-link to the producer page.
     var byKey = {}
     var order = []
     all.forEach(function (it) {
-      var key = it.orgId || it.orgName
+      var key = (it.orgName || '').trim().toLowerCase()
       if (!byKey[key]) {
         byKey[key] = {
           orgName: it.orgName,

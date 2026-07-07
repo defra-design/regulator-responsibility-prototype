@@ -1317,6 +1317,7 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
         orgId: a.submissionId || '',
         reference: a.submissionId || '',
         subType: a.type || '',
+        personName: a.name || '',
         status: a.displayStatus,
         statusClass: a.displayStatusClass || 'govuk-tag--blue',
         dateLabel: a.applicationDate || '',
