@@ -87,7 +87,7 @@
     {# ── Action by tier ─────────────────────────────────────────────── #}
     {% if partLocked %}
       {{ govukTag({ text: "Cannot start yet", classes: "govuk-tag--grey govuk-!-margin-top-6 govuk-!-margin-bottom-2" }) }}
-      <p class="govuk-body">You cannot start this check until the registration details checks are complete.</p>
+      <p class="govuk-body">You cannot start this check until the {{ earlierPartLabel | lower if earlierPartLabel else "earlier" }} are complete.</p>
     {% elif systemComplete %}
       <p class="govuk-body govuk-!-margin-top-6 govuk-!-font-weight-bold">No action needed — the system has completed this check.</p>
     {% else %}

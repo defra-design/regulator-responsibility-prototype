@@ -497,6 +497,7 @@ function registerComplianceCheckingRoutes (router) {
         check: check,
         checkDone: !!doneMap[type + ':' + checkId],
         partLocked: isPartLocked(submission, computeProgress(submission, doneMap), findCheckPart(submission, checkId)),
+        earlierPartLabel: (submission.parts && submission.parts[0]) ? submission.parts[0].label : null,
         verification: verification
       });
     }
