@@ -40,12 +40,12 @@ Requirements for the unified casework workflow — an isolated orchestration lay
 
 ### QUEUE — Caseworker work queue
 
-- [ ] **QUEUE-01**: Caseworker sees a single priority-ordered work queue spanning all four processes
-- [ ] **QUEUE-02**: Each queue item shows its process and task type at a glance
-- [ ] **QUEUE-03**: Caseworker can distinguish their assigned work from the unallocated pool
-- [ ] **QUEUE-04**: Caseworker can open a case with everything needed in one place — the org single view plus deep links to the relevant review journey
-- [ ] **QUEUE-05**: Caseworker can filter and sort the queue
-- [ ] **QUEUE-06**: Queue shows clear empty and just-actioned states
+- [x] **QUEUE-01**: Caseworker sees a single priority-ordered work queue spanning all four processes
+- [x] **QUEUE-02**: Each queue item shows its process and task type at a glance
+- [x] **QUEUE-03**: Caseworker can distinguish their assigned work from the unallocated pool
+- [x] **QUEUE-04**: Caseworker can open a case with everything needed in one place — the org single view plus deep links to the relevant review journey
+- [x] **QUEUE-05**: Caseworker can filter and sort the queue
+- [x] **QUEUE-06**: Queue shows clear empty and just-actioned states
 
 ### E2E — End-to-end journey
 
@@ -112,12 +112,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ALLOC-02 | Phase 32 | Complete |
 | ALLOC-03 | Phase 32 | Complete |
 | ALLOC-04 | Phase 32 | Complete |
-| QUEUE-01 | Phase 33 | Pending |
-| QUEUE-02 | Phase 33 | Pending |
-| QUEUE-03 | Phase 33 | Pending |
-| QUEUE-04 | Phase 33 | Pending |
-| QUEUE-05 | Phase 33 | Pending |
-| QUEUE-06 | Phase 33 | Pending |
+| QUEUE-01 | Phase 33 | Complete |
+| QUEUE-02 | Phase 33 | Complete |
+| QUEUE-03 | Phase 33 | Complete |
+| QUEUE-04 | Phase 33 | Complete |
+| QUEUE-05 | Phase 33 | Complete |
+| QUEUE-06 | Phase 33 | Complete |
 | E2E-01 | Phase 35 | Pending |
 | E2E-02 | Phase 35 | Pending |
 | E2E-03 | Phase 29 | Complete |

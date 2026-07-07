@@ -4,13 +4,13 @@ milestone: v4.0
 milestone_name: Unified casework workflow
 status: executing
 stopped_at: Phase 33 planned — 3 plans, checker PASSED
-last_updated: "2026-07-07T13:17:48.354Z"
-last_activity: 2026-06-30 -- Phase 32 planning complete
+last_updated: "2026-07-07T13:45:05.369Z"
+last_activity: 2026-07-07
 progress:
   total_phases: 7
   completed_phases: 4
   total_plans: 14
-  completed_plans: 11
+  completed_plans: 12
   percent: 57
 ---
 
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-15)
 
 **Core value:** Regulators can see everything they need to do, in priority order, and complete tasks with fewer clicks
-**Current focus:** Phase 32 — allocation
+**Current focus:** Phase 33 — cross-process-caseworker-work-queue
 
 ## Current Position
 
-Phase: 32
-Plan: Not started
+Phase: 33 (cross-process-caseworker-work-queue) — EXECUTING
+Plan: 2 of 3
 Status: Ready to execute
-Last activity: 2026-06-30 -- Phase 32 planning complete
+Last activity: 2026-07-07
 
-Progress: [██████████] 100%
+Progress: [█████████░] 86%
 
 ## Performance Metrics
 
@@ -106,6 +106,7 @@ Progress: [██████████] 100%
 | Phase 31 P31-04 | 9 | 2 tasks | 5 files |
 | Phase 31 P31-05 | 4min | 1 tasks | 1 files |
 | Phase 32-allocation P01 | 10min | 2 tasks | 3 files |
+| Phase 33 P01 | 5min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -139,6 +140,7 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - [Phase ?]: Phase 31-05: cases.njk filtered case list — every dashboard figure drills in via ?process=/?severity=/?split=; 6-column govukTable with separate severity/assignee columns (D-02); each row deep-links OUT to org-single-view-poc via case.openHref (D-04); 25-cap + truncation hint + active-filter summary + empty state
 - [Phase ?]: Phase 31-05: consumed the FLATTENED getCasesData() shape (case.headlineReason/case.tag/case.openHref/case.process), not the plan's idealised case.signals[0].* — same Wave 1 reconciliation as 31-02; auto-approvable (tag null) rows render a green [Auto-approved] tag
 - [Phase ?]: Phase 32-01
+- [Phase 33]: casework-queue.js implements seven exports per PLAN spec (added filterByProcess + buildQueue beyond PATTERNS' five); TASK_LABELS/REVIEW_SECTION are module-level maps in the lib; approved-person maps to plural approved-persons
 
 ### Roadmap Evolution
 
@@ -171,9 +173,9 @@ None
 
 ## Session Continuity
 
-Last session: 2026-07-07T13:17:48.351Z
+Last session: 2026-07-07T13:44:46.573Z
 Stopped at: Phase 33 planned — 3 plans, checker PASSED
-Resume file: .planning/phases/33-cross-process-caseworker-work-queue/33-01-PLAN.md
+Resume file: None
 
 ## Operator Next Steps
 
