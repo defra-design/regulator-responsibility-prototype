@@ -1,0 +1,79 @@
+{#
+  Submission files viewer — proof of concept
+  ==========================================
+  In-system viewer for the GOV.UK example packaging-data submission files.
+  Modes driven by the route (app/routes/v3/submission-files.js):
+    - list : the available example files, each linking to its viewer
+    - file : one submission file rendered as a scrollable table
+
+  Demonstrates the shared data-table component. Any POC can render a large
+  dataset the same way:
+    {% from "includes/data-table.njk" import dataTable %}
+    {{ dataTable({ headers: headers, rows: rows, caption: "..." }) }}
+#}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% from "includes/data-table.njk" import dataTable %}
+
+{% block pageTitle %}
+  {% if mode == 'file' %}{{ file.title }}{% else %}Submission files{% endif %} – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {% if mode == 'file' %}
+
+        <a href="{{ base }}" class="govuk-back-link">Back to submission files</a>
+
+        <span class="govuk-caption-l">Packaging data submission</span>
+        <h1 class="govuk-heading-l">{{ file.title }}</h1>
+
+        <p class="govuk-body">
+          {{ file.rowCount | numComma }} rows, {{ file.headers | length }} columns.
+          Scroll within the table to view all the data.
+        </p>
+
+        {{ dataTable({
+          headers: file.headers,
+          rows: file.rows,
+          caption: file.title
+        }) }}
+
+      {% else %}
+
+        <span class="govuk-caption-l">Packaging data</span>
+        <h1 class="govuk-heading-l">Submission files</h1>
+
+        <p class="govuk-body">
+          The example packaging data submission files published on GOV.UK,
+          viewable in-system as scrollable tables.
+        </p>
+
+        {% set fileRows = [] %}
+        {% for f in files %}
+          {% set fileRows = (fileRows.push([
+            { html: '<a class="govuk-link" href="' + base + '?file=' + f.id + '">' + f.title + '</a>' },
+            { text: f.columnCount, format: "numeric" },
+            { text: f.rowCount | numComma, format: "numeric" }
+          ]), fileRows) %}
+        {% endfor %}
+
+        {{ govukTable({
+          caption: "Available example files",
+          captionClasses: "govuk-visually-hidden",
+          head: [
+            { text: "File" },
+            { text: "Columns", format: "numeric" },
+            { text: "Rows", format: "numeric" }
+          ],
+          rows: fileRows
+        }) }}
+
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

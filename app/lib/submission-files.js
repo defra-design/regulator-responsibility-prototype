@@ -1,0 +1,129 @@
+// ============================================
+// SUBMISSION FILES — shared CSV loader
+// ============================================
+// Loads the example packaging-data submission files published on GOV.UK
+// (app/docs/caseworking/submission-files/*.csv) and parses them into
+// { headers, rows } so any POC can render them in-system with the shared
+// data-table component (app/views/includes/data-table.njk).
+//
+// Source: https://www.gov.uk/government/publications/extended-producer-responsibility-for-packaging-example-file-for-packaging-data
+//
+// Usage:
+//   const { listSubmissionFiles, getSubmissionFile } = require('../../lib/submission-files');
+//   const file = getSubmissionFile('2025-lp'); // { id, title, headers, rows, ... }
+
+const fs = require('fs');
+const path = require('path');
+
+const FILES_DIR = path.join(__dirname, '../docs/caseworking/submission-files');
+
+// Registry of the published example files. `title`/`description` mirror the
+// GOV.UK publication page verbatim; do not reword.
+const REGISTRY = [
+  {
+    id: '2025-lp',
+    file: 'packaging_data_example_file_2025_LP_submission_v4.csv',
+    title: 'Example file for large producer 2025 submissions'
+  },
+  {
+    id: '2025-sp',
+    file: 'packaging_data_example_file_2025_SP_submission.csv',
+    title: 'Example file for small producer 2025 submissions'
+  },
+  {
+    id: '2025-cs',
+    file: 'packaging_data_example_file_2025_CS_submission_v4.csv',
+    title: 'Example file for 2025 compliance scheme submissions'
+  },
+  {
+    id: '2023-2024',
+    file: 'packaging_data_example_file_2023_2024_submissions.csv',
+    title: 'Example for 2023/2024 submissions'
+  }
+];
+
+// Minimal RFC-4180-ish CSV parser. Handles quoted fields, escaped quotes and
+// CRLF line endings. Strips a leading UTF-8 BOM from the first field.
+function parseCsv (text) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+
+  // Drop BOM if present.
+  if (text.charCodeAt(0) === 0xFEFF) {
+    text = text.slice(1);
+  }
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+
+    if (inQuotes) {
+      if (char === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else { inQuotes = false; }
+      } else {
+        field += char;
+      }
+    } else if (char === '"') {
+      inQuotes = true;
+    } else if (char === ',') {
+      row.push(field); field = '';
+    } else if (char === '\n' || char === '\r') {
+      // Close the field/row; swallow the paired \n of a \r\n.
+      if (char === '\r' && text[i + 1] === '\n') { i++; }
+      row.push(field); field = '';
+      rows.push(row); row = [];
+    } else {
+      field += char;
+    }
+  }
+  // Flush any trailing field/row not terminated by a newline.
+  if (field !== '' || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  // Drop a trailing empty row (file ending in a newline).
+  if (rows.length && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === '') {
+    rows.pop();
+  }
+  return rows;
+}
+
+// Parse one registry entry into { id, title, file, headers, rows, rowCount }.
+function loadFile (entry) {
+  const text = fs.readFileSync(path.join(FILES_DIR, entry.file), 'utf8');
+  const parsed = parseCsv(text);
+  const headers = parsed.length ? parsed[0] : [];
+  const rows = parsed.slice(1);
+  return {
+    id: entry.id,
+    title: entry.title,
+    file: entry.file,
+    headers: headers,
+    rows: rows,
+    rowCount: rows.length
+  };
+}
+
+// List all files with row counts, without loading every row into the result.
+function listSubmissionFiles () {
+  return REGISTRY.map(function (entry) {
+    const loaded = loadFile(entry);
+    return {
+      id: loaded.id,
+      title: loaded.title,
+      file: loaded.file,
+      columnCount: loaded.headers.length,
+      rowCount: loaded.rowCount
+    };
+  });
+}
+
+// Get a single parsed file by id, or null if unknown.
+function getSubmissionFile (id) {
+  const entry = REGISTRY.find(function (e) { return e.id === id; });
+  return entry ? loadFile(entry) : null;
+}
+
+module.exports = { listSubmissionFiles, getSubmissionFile };
