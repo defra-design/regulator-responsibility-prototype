@@ -25,7 +25,7 @@
       {% if successBanner.type == 'distribute' %}
         {{ govukNotificationBanner({
           type: "success",
-          text: successBanner.count + " submissions bulk assigned to caseworkers."
+          text: successBanner.count + " submissions assigned"
         }) }}
       {% elif successBanner.type == 'assign' %}
         {{ govukNotificationBanner({
@@ -36,12 +36,12 @@
         {% set _mineHref = "?tab=mine&producer-type=" + producerType %}
         {{ govukNotificationBanner({
           type: "success",
-          html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' case' + ('s' if successBanner.count != 1 else '') + ' assigned to you.</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View submissions assigned to you</a></p>'
+          html: '<p class="govuk-notification-banner__heading">  successBanner.count + ' submission' + ('s' if successBanner.count != 1 else '') + ' assigned to you</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View ' submission' + ('s' if successBanner.count != 1 else '')'</a></p>'
         }) }}
       {% elif successBanner.type == 'unassign' %}
         {{ govukNotificationBanner({
           type: "success",
-          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " now unassigned."
+          text: successBanner.count + " submission" + ("s" if successBanner.count != 1 else "") + " unassigned"
         }) }}
       {% endif %}
     {% endif %}
@@ -57,14 +57,14 @@
           {% set assignErrorText = "Select a submission to assign to you" %}
         {% endif %}
       {% elif assignError.problem == 'already-unassigned' %}
-        {% set assignErrorText = "This case is already unassigned." if assignError.count == 1 else "These cases are already unassigned." %}
-      {% elif assignError.problem == 'already-assigned' %}
+        {% set assignErrorText = "This submission is already unassigned" if assignError.count == 1 else "These submissions are already unassigned" %}
+      {% elif assignError.problem == 'already-assigned' %
         {% if assignError.action == 'assign-caseworker' %}
-          {% set assignErrorText = "This case is already assigned. Unassign it first." if assignError.count == 1 else "These cases are already assigned. Unassign them first." %}
+          {% set assignErrorText = "This submission is already assigned" if assignError.count == 1 else "These submissions are already assigned" %}
         {% elif assignError.reason == 'self' %}
-          {% set assignErrorText = "This case is already assigned to you." if assignError.count == 1 else "These cases are already assigned to you." %}
+          {% set assignErrorText = "This submission is already assigned to you" if assignError.count == 1 else "These submissions are already assigned to you" %}
         {% else %}
-          {% set assignErrorText = "You must unassign a case before you can assign it to yourself." %}
+          {% set assignErrorText = "You must unassign a submission before you can assign it to yourself" %}
         {% endif %}
       {% endif %}
       {{ govukErrorSummary({
@@ -93,15 +93,15 @@
     <h2 class="govuk-heading-m govuk-!-margin-bottom-4">All submissions</h2>
 
     {# ── Submissions tabs — multi-select assigns to caseworker.
-         "Assign to caseworker" is the primary (green) action; "Unassign cases"
+         "Assign" is the primary (green) action; "Unassign"
          and "Assign to me" sit beside it as secondary buttons. ── #}
     {% set detailBasePath = journeyBase + "/registration-details" %}
     <form method="post" action="{{ journeyBase }}/assign-to-caseworker" novalidate>
       <input type="hidden" name="producer-type" value="{{ producerType }}">
       {% set multiSelect = true %}
-      {% set actionButtonText = "Assign to caseworker" %}
+      {% set actionButtonText = "Assign" %}
       {% set actionButtonSecondary = false %}
-      {% set secondaryButtonText = "Unassign cases" %}
+      {% set secondaryButtonText = "Unassign" %}
       {% set secondaryButtonFormAction = journeyBase + "/unassign" %}
       {% set tertiaryButtonText = "Assign to me" %}
       {% set tertiaryButtonFormAction = journeyBase + "/assign-to-me" %}

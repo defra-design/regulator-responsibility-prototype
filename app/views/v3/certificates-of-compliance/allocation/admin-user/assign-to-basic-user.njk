@@ -44,8 +44,8 @@
 
         {% set radioItems = [] %}
         {% for m in members %}
-          {% set _caseLabel = "case" if m.awaitingReview == 1 else "cases" %}
-          {% set _hintText = m.awaitingReview + " " + _caseLabel + " to review" %}
+          {% set _caseLabel = "submission" if m.awaitingReview == 1 else "submissions" %}
+          {% set _hintText = m.awaitingReview + " " + _caseLabel  %}
           {% if m.region %}{% set _hintText = m.region + "  ·  " + _hintText %}{% endif %}
           {% set radioItems = (radioItems.push({
             value: m.id,
@@ -58,7 +58,7 @@
           name: "assign-to",
           fieldset: {
             legend: {
-              text: "Who should " + (("these " + selectedCount + " submissions") if selectedCount != 1 else "this submission") + " be assigned to?",
+              text: "Who do you want to assign " + (("these " + selectedCount + " submissions") if selectedCount != 1 else "this submission") + " to?",
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -70,7 +70,7 @@
         <details class="govuk-details govuk-!-margin-bottom-6">
           <summary class="govuk-details__summary">
             <span class="govuk-details__summary-text">
-              See the {{ selectedCount }} submission{{ "s" if selectedCount != 1 else "" }} you're assigning
+              View the {{ selectedCount }} submission{{ "s" if selectedCount != 1 else "" }} you're assigning
             </span>
           </summary>
           <div class="govuk-details__text">
@@ -95,7 +95,7 @@
         </details>
 
         <div class="govuk-button-group">
-          {{ govukButton({ text: "Confirm assignment" }) }}
+          {{ govukButton({ text: "Confirm" }) }}
           <a class="govuk-link" href="{{ cancelHref }}">Cancel</a>
         </div>
 

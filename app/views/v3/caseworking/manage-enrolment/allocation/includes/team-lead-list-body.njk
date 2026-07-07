@@ -43,7 +43,7 @@
       {% elif successBanner.type == 'unassign' %}
         {{ govukNotificationBanner({
           type: "success",
-          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " now unassigned."
+          text: successBanner.count + "submission" + ("s" if successBanner.count != 1 else "") + " unassigned"
         }) }}
       {% endif %}
     {% endif %}
@@ -59,14 +59,14 @@
           {% set assignErrorText = "Select an application to assign to you" %}
         {% endif %}
       {% elif assignError.problem == 'already-unassigned' %}
-        {% set assignErrorText = "This case is already unassigned." if assignError.count == 1 else "These cases are already unassigned." %}
+        {% set assignErrorText = "This submission is already unassigned" if assignError.count == 1 else "These submissions are already unassigned" %}
       {% elif assignError.problem == 'already-assigned' %}
         {% if assignError.action == 'assign-caseworker' %}
-          {% set assignErrorText = "This case is already assigned. Unassign it first." if assignError.count == 1 else "These cases are already assigned. Unassign them first." %}
+          {% set assignErrorText = "This submission is already assigned" if assignError.count == 1 else "These submissions are already assigned" %}
         {% elif assignError.reason == 'self' %}
-          {% set assignErrorText = "This case is already assigned to you." if assignError.count == 1 else "These cases are already assigned to you." %}
+          {% set assignErrorText = "This submission is already assigned to you" if assignError.count == 1 else "These submissions are already assigned to you" %}
         {% else %}
-          {% set assignErrorText = "You must unassign a case before you can assign it to yourself." %}
+          {% set assignErrorText = "You must unassign a submission before you can assign it to yourself" %}
         {% endif %}
       {% endif %}
       {{ govukErrorSummary({
@@ -95,15 +95,15 @@
     <h2 class="govuk-heading-m govuk-!-margin-bottom-4">All applications</h2>
 
     {# ── Applications tabs — multi-select assigns to caseworker.
-         "Assign to caseworker" is the primary (green) action; "Unassign cases"
+         "Assign" is the primary (green) action; "Unassign"
          and "Assign to me" sit beside it as secondary buttons. ── #}
     {% set detailBasePath = journeyBase + "/application-details" %}
     <form method="post" action="{{ journeyBase }}/assign-to-caseworker" novalidate>
       <input type="hidden" name="application-type" value="{{ applicationType }}">
       {% set multiSelect = true %}
-      {% set actionButtonText = "Assign to caseworker" %}
+      {% set actionButtonText = "Assign" %}
       {% set actionButtonSecondary = false %}
-      {% set secondaryButtonText = "Unassign cases" %}
+      {% set secondaryButtonText = "Unassign" %}
       {% set secondaryButtonFormAction = journeyBase + "/unassign" %}
       {% set tertiaryButtonText = "Assign to me" %}
       {% set tertiaryButtonFormAction = journeyBase + "/assign-to-me" %}

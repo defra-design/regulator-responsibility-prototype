@@ -24,12 +24,12 @@
         {% set _mineHref = "?tab=mine" %}
         {{ govukNotificationBanner({
           type: "success",
-          html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' case' + ('s' if successBanner.count != 1 else '') + ' assigned to you.</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View submissions assigned to you</a></p>'
+          html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' submission' + ('s' if successBanner.count != 1 else '') + ' assigned to you</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View ' submission' + ('s' if successBanner.count != 1 else '')'</a></p>'
         }) }}
       {% elif successBanner.type == 'unassign' %}
         {{ govukNotificationBanner({
           type: "success",
-          text: successBanner.count + " case" + ("s" if successBanner.count != 1 else "") + " now unassigned."
+          text: successBanner.count + " submission" + ("s" if successBanner.count != 1 else "") + " unassigned"
         }) }}
       {% endif %}
     {% endif %}
@@ -44,12 +44,12 @@
           {% set assignErrorText = "Select a submission to assign to you" %}
         {% endif %}
       {% elif assignError.problem == 'already-unassigned' %}
-        {% set assignErrorText = "This case is already unassigned." if assignError.count == 1 else "These cases are already unassigned." %}
+        {% set assignErrorText = "This submission is already unassigned" if assignError.count == 1 else "These submissions are already unassigned" %}
       {% elif assignError.problem == 'already-assigned' %}
         {% if assignError.reason == 'self' %}
-          {% set assignErrorText = "This case is already assigned to you." if assignError.count == 1 else "These cases are already assigned to you." %}
+          {% set assignErrorText = "This submission is already assigned to you" if assignError.count == 1 else "These submissions are already assigned to you" %}
         {% else %}
-          {% set assignErrorText = "You must unassign a case before you can assign it to yourself." %}
+          {% set assignErrorText = "You must unassign a case before you can assign it to yourself" %}
         {% endif %}
       {% endif %}
       {{ govukErrorSummary({
