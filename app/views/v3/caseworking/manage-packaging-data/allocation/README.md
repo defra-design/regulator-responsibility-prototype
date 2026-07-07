@@ -24,7 +24,7 @@ Applies the CoC allocation working model (iteration 2) to the **packaging data**
 |---|---|
 | Registration submission, keyed by `refNumber` | Packaging data submission, keyed by `refNumber` |
 | Tabs: Assigned to me / Queried / Pending / Granted / Refused | Tabs: Assigned to me / Pending / Accepted / Rejected |
-| Pending = `registrationStatus` Pending or Updated | Pending = `packagingStatus` Pending |
+| Pending = `registrationStatus` Pending | Pending = `packagingStatus` Pending |
 | Queried = waiting on the producer | (no queried concept in packaging data) |
 | Granted = registration approved | Accepted = submission accepted |
 | Refused = registration declined | Rejected = submission rejected |

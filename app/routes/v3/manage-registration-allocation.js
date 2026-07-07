@@ -85,7 +85,6 @@ function _toIsoDate (value) {
 // a session override applies (Granted → green, Refused → red).
 var STATUS_TAG_CLASSES = {
   'Pending': 'govuk-tag--blue',
-  'Updated': 'govuk-tag--orange',
   'Queried': 'govuk-tag--purple',
   'Granted': 'govuk-tag--green',
   'Refused': 'govuk-tag--red',
@@ -372,10 +371,10 @@ function seedAllocationsIfEmpty (req) {
   var caseworkers = getTeamMembers()
   if (!caseworkers || caseworkers.length === 0) return
 
-  // Use only submissions still awaiting review (Pending or Updated) —
+  // Use only submissions still awaiting review (Pending) —
   // seeding allocations onto Granted/Refused cases is meaningless.
   var regs = enrichRegistrations({}).filter(function (r) {
-    return r.registrationStatus === 'Pending' || r.registrationStatus === 'Updated'
+    return r.registrationStatus === 'Pending'
   })
 
   // Stable order: alphabetical by orgName so the seed is deterministic.
@@ -424,7 +423,7 @@ function getWorkloadBreakdown (regs, allocations, teamMembers) {
     })
 
     var awaitingReview = allocated.filter(function (r) {
-      return r.registrationStatus === 'Pending' || r.registrationStatus === 'Updated'
+      return r.registrationStatus === 'Pending'
     }).length
 
     var granted = allocated.filter(function (r) {
@@ -470,7 +469,7 @@ function distributeByCustomCounts (unallocatedRefs, teamMembers, customCounts) {
 // HELPER: Unallocated submissions for a bulk-assign status pool
 // ============================================
 // Bulk assign operates on one status pool at a time:
-//   'pending'  registrationStatus Pending or Updated (the happy path)
+//   'pending'  registrationStatus Pending (the happy path)
 //   'queried'  registrationStatus Queried (edge case — assigning a
 //              caseworker to chase/monitor while waiting on the producer)
 // Granted is never bulk-assigned (individual only). Returns only
@@ -481,7 +480,7 @@ function unallocatedForStatus (allRegs, status) {
     if (status === 'queried') {
       return reg.registrationStatus === 'Queried'
     }
-    return reg.registrationStatus === 'Pending' || reg.registrationStatus === 'Updated'
+    return reg.registrationStatus === 'Pending'
   })
 }
 
@@ -499,14 +498,14 @@ function normaliseBulkAssignStatus (value) {
 // the allocation panel.
 //
 // Tab definitions:
-//   Pending   registrationStatus Pending or Updated (awaiting review)
+//   Pending   registrationStatus Pending (awaiting review)
 //   Queried   registrationStatus Queried (waiting on the producer)
 //   Granted   registrationStatus Granted
 //   Refused   registrationStatus Refused
 // Cancelled submissions are historical records and sit outside the tabs
 // (they still appear on the "Assigned to me" tab if assigned).
 
-var STATUS_SORT_ORDER = { 'Pending': 1, 'Updated': 2, 'Queried': 3, 'Granted': 4, 'Refused': 5, 'Cancelled': 6 }
+var STATUS_SORT_ORDER = { 'Pending': 1, 'Queried': 2, 'Granted': 3, 'Refused': 4, 'Cancelled': 5 }
 
 function buildListPageData (allRegs, currentUserId) {
   // Each tab has its own default sort.
@@ -518,7 +517,7 @@ function buildListPageData (allRegs, currentUserId) {
   // moj-sortable-table data-sort-value can mirror the server-side order.
 
   var pending = allRegs.filter(function (r) {
-    return r.registrationStatus === 'Pending' || r.registrationStatus === 'Updated'
+    return r.registrationStatus === 'Pending'
   }).map(function (reg) {
     var iso = reg.submissionDateIso || 'zzzz'
     // Compound key on the "Assigned to" column: unallocated rows (rank 0)
@@ -603,13 +602,13 @@ function filterToMine (allRegs, currentUserId) {
 }
 
 // Build the "Assigned to me" tab: the user's full pile across all statuses,
-// sorted Pending → Updated → Queried → Granted → Refused → Cancelled
+// sorted Pending → Queried → Granted → Refused → Cancelled
 // (oldest pending first). Each row carries displayStatusSortKey so the
 // status-column tag and client-side re-sort line up with the server.
 function buildMineTab (allRegs, currentUserId) {
   return filterToMine(allRegs, currentUserId).map(function (reg) {
     var rank = STATUS_SORT_ORDER[reg.displayStatus] || 9
-    var secondary = (reg.displayStatus === 'Pending' || reg.displayStatus === 'Updated')
+    var secondary = reg.displayStatus === 'Pending'
       ? (reg.submissionDateIso || 'zzzz')
       : 'zzzz'
     return Object.assign({}, reg, {
@@ -757,7 +756,7 @@ function registerManageRegistrationAllocationRoutes (router) {
     // client-side re-sort matches the server order; no date → '9999-99-99' so it
     // sorts last when oldest-first.
     if (personaKey === 'caseworker') {
-      var ACTIVE_STATUSES = { 'Pending': true, 'Updated': true, 'Queried': true }
+      var ACTIVE_STATUSES = { 'Pending': true, 'Queried': true }
       var mineWithDateKey = mineRegs.map(function (reg) {
         var iso = reg.submissionDateIso || '9999-99-99'
         return Object.assign({}, reg, { dateSortKey: iso + '-' + reg.orgName })
@@ -1413,7 +1412,7 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
   seedAllocationsIfEmpty(req)
   var regs = enrichRegistrations(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
   regs = addAllocationData(regs, req.session.data[SESSION_KEYS.ALLOCATIONS] || {}, getTeamMembers())
-  var ACTIVE = { 'Pending': true, 'Updated': true, 'Queried': true }
+  var ACTIVE = { 'Pending': true, 'Queried': true }
   return regs
     .filter(function (r) { return r.allocatedTo === currentUserId && ACTIVE[r.registrationStatus] })
     .map(function (r) {

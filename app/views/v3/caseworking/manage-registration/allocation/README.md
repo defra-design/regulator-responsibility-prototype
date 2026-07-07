@@ -36,7 +36,7 @@ so registration allocation is an EA team-lead/caseworker concern.
 |---|---|
 | Certificate / statement, keyed by `orgId` | Registration submission, keyed by `refNumber` |
 | Tabs: Assigned to me / Not submitted / Pending / Accepted | Tabs: Assigned to me / Queried / Pending / Granted / Refused |
-| Pending = submitted + awaiting review | Pending tab = `registrationStatus` Pending or Updated (both await regulator review) |
+| Pending = submitted + awaiting review | Pending tab = `registrationStatus` Pending (awaiting regulator review) |
 | Not submitted = chase bucket, bulk-assignable | Queried = waiting on the producer, bulk-assignable (assign a caseworker to chase/monitor) |
 | Accepted — individual assignment only | Granted — individual assignment only |
 | Cancelled = history, outside the tabs | Cancelled = history, outside the tabs (still shows on "Assigned to me" if assigned) |
@@ -115,9 +115,9 @@ so demoing this folder never disturbs the main manage-registration journey.
 
 | Tab | Source data | Default sort | Action button |
 |---|---|---|---|
-| **Assigned to me** | All my cases at any status | Status: Pending → Updated → Queried → Granted → Refused → Cancelled. Within Pending, oldest submission date first. | Team lead only: "Unassign cases" |
+| **Assigned to me** | All my cases at any status | Status: Pending → Queried → Granted → Refused → Cancelled. Within Pending, oldest submission date first. | Team lead only: "Unassign cases" |
 | **Queried** | Queried across the whole producer-type pool | Submission date, oldest first | "Assign to me" |
-| **Pending** | Pending + Updated across the pool | Unallocated first (oldest date), then allocated (by assignee name, oldest date) | "Assign to me" |
+| **Pending** | Pending across the pool | Unallocated first (oldest date), then allocated (by assignee name, oldest date) | "Assign to me" |
 | **Granted** | All granted | Submission date, oldest first | "Assign to me" |
 | **Refused** | All refused | Submission date, oldest first | "Assign to me" |
 
