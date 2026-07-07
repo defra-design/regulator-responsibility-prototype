@@ -1,0 +1,54 @@
+{#
+  Shared data table component
+  ===========================
+  Renders a large tabular dataset (e.g. a producer packaging-data submission
+  file) as a scrollable GOV.UK table, so full CSV submissions can be viewed
+  in-system without downloading. Recreates the gov.uk gem-c-table markup:
+  empty cells render as a muted "Not set", the header sticks while scrolling
+  and the table scrolls horizontally when it is wider than the page.
+
+  Shared across every version and POC — import it where you need it:
+    {% from "includes/data-table.njk" import dataTable %}
+    {{ dataTable({ headers: headers, rows: rows, caption: "..." }) }}
+
+  Params:
+    headers  (array of strings)         — column headers, in order.
+    rows     (array of arrays)          — each row is an array of cell values,
+                                          same length/order as headers. An empty
+                                          string or null renders as "Not set".
+    caption  (string, optional)         — table caption (visually hidden by
+                                          default; pass captionVisible: true to show).
+    captionVisible (boolean, optional)  — show the caption above the table.
+    id       (string, optional)         — table id (defaults to an auto id).
+#}
+
+{% macro dataTable(params) %}
+  {% set headers = params.headers or [] %}
+  {% set rows = params.rows or [] %}
+  {% set tableId = params.id or ("data-table-" + (headers | length) + "x" + (rows | length)) %}
+  <div class="app-data-table-wrapper" tabindex="0" role="region" aria-label="{{ params.caption or 'Data table' }}">
+    <table class="gem-c-table govuk-table app-data-table" id="{{ tableId }}">
+      <caption class="govuk-table__caption{% if not params.captionVisible %} govuk-visually-hidden{% endif %}">{{ params.caption }}</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          {% for header in headers %}
+            <th class="govuk-table__header" scope="col">{{ header }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for row in rows %}
+          <tr class="govuk-table__row js-govuk-table__row">
+            {% for cell in row %}
+              {% if cell === "" or cell === null or cell === undefined %}
+                <td class="govuk-table__cell govuk-table__cell--empty">Not set</td>
+              {% else %}
+                <td class="govuk-table__cell">{{ cell }}</td>
+              {% endif %}
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endmacro %}

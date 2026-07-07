@@ -1,0 +1,44 @@
+// ============================================
+// Shared data table component
+// ============================================
+// Scrollable data table for large submission datasets (CSV-style packaging
+// data files). Recreates the gov.uk gem-c-table look so a producer's full
+// submission file can be viewed in-system without downloading.
+// Rendered by app/views/includes/data-table.njk. Unscoped — shared across all
+// versions and POCs.
+
+.app-data-table-wrapper {
+  overflow: auto;
+  max-height: 70vh;
+  border: 1px solid $govuk-border-colour;
+  margin-bottom: govuk-spacing(6);
+
+  // Give the focusable scroll region a clear focus state.
+  &:focus {
+    outline: $govuk-focus-width solid $govuk-focus-colour;
+    outline-offset: 0;
+  }
+}
+
+.app-data-table {
+  margin-bottom: 0;
+
+  .govuk-table__header,
+  .govuk-table__cell {
+    @include govuk-font(16);
+    white-space: nowrap;
+  }
+
+  // Keep the header visible while scrolling large files.
+  .govuk-table__head .govuk-table__header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: govuk-colour("light-grey");
+  }
+
+  // Empty cells render as a muted "Not set", matching the gov.uk CSV preview.
+  .govuk-table__cell--empty {
+    color: $govuk-secondary-text-colour;
+  }
+}
