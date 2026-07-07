@@ -203,7 +203,10 @@ Plans:
   4. Caseworker can open a case into the org single view plus a deep link to the relevant per-process review journey (reuse, not rebuild)
   5. Caseworker can filter and sort the queue, and the queue shows clear empty and just-actioned states
 
-**Plans**: TBD
+**Plans**: 3 plans
+- [ ] 33-01-PLAN.md — Pure queue lib (casework-queue.js) + Jest tests (Wave 0/1)
+- [ ] 33-02-PLAN.md — getQueueData builder + queue route + mark-actioned stub in casework.js
+- [ ] 33-03-PLAN.md — caseworker.njk sortable work-queue table + empty/just-actioned states
 **UI hint**: yes
 
 ### Phase 34: Auto-approval and exception review
