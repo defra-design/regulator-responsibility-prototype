@@ -68,22 +68,103 @@ function findCheck (submission, checkId) {
 }
 
 // ---------------------------------------------------------------------------
-// Progress + RAG (binary completion against a fixed demo date — no new Date())
+// System checks + RAG flags. Tier model per the spreadsheet landscape analysis
+// (category C auto-check binary -> 'rule', category D auto-check RAG -> 'flag'):
+//   rule       -> run by the system. Live against Companies House when the check
+//                 has a 'ch' field, otherwise from the mocked 'auto' outcome in
+//                 the data. Attached as check.result = { outcome, found, reason,
+//                 live } with outcome 'pass' | 'fail' | 'na' | 'could-not-check'.
+//   flag       -> a system-raised RAG signal (check.rag in the data) a person
+//                 reviews and decides on.
+//   judgement / admin -> manual to-dos, unchanged.
+// ---------------------------------------------------------------------------
+
+async function runAutoChecks (submission, org) {
+  var checks = [];
+  eachCheck(submission, function (check) { checks.push(check); });
+  for (var i = 0; i < checks.length; i++) {
+    var check = checks[i];
+    if (check.tier !== 'rule') { continue; }
+    if (check.ch) {
+      var verification = null;
+      try { verification = await verifyCompaniesHouse(check, org); } catch (err) { verification = null; }
+      if (!verification || !verification.available) {
+        check.result = { outcome: 'could-not-check', found: null, reason: verification ? verification.reason : 'Could not contact Companies House.', live: true };
+      } else {
+        var pass = String(verification.tag.classes || '').indexOf('green') !== -1;
+        check.result = { outcome: pass ? 'pass' : 'fail', found: verification.chValue, reason: verification.reason, live: true };
+      }
+    } else if (check.auto) {
+      check.result = { outcome: check.auto.outcome, found: check.auto.found, reason: check.auto.reason, live: false };
+    }
+  }
+  return submission;
+}
+
+// Regroup the staged checklist into the three bands the page renders:
+// checked by the system (rule), flags to review (flag), checks to do
+// (judgement + admin). Each check keeps its stage title for context.
+function groupChecks (submission) {
+  var groups = { system: [], flags: [], manual: [] };
+  (submission.stages || []).forEach(function (stage) {
+    (stage.checks || []).forEach(function (check) {
+      check.stageTitle = stage.title;
+      if (check.tier === 'rule') { groups.system.push(check); }
+      else if (check.tier === 'flag') { groups.flags.push(check); }
+      else { groups.manual.push(check); }
+    });
+  });
+  return groups;
+}
+
+// ---------------------------------------------------------------------------
+// Progress + RAG (against a fixed demo date — no new Date()).
+// Requires runAutoChecks() to have attached check.result first.
+// System passes and not-applicables complete themselves; a person must action
+// each failed or unverifiable system check, review each flag, and do each
+// manual check — so progress.total counts only the checks needing a person.
 // ---------------------------------------------------------------------------
 
 function computeProgress (submission, doneMap) {
-  var total = 0;
-  var done = 0;
+  var counts = {
+    system: { total: 0, pass: 0, na: 0, fail: 0, couldNotCheck: 0, actioned: 0, needsAction: 0 },
+    flags: { total: 0, reviewed: 0, red: 0, amber: 0, green: 0 },
+    manual: { total: 0, done: 0 }
+  };
+  var humanTotal = 0;
+  var humanDone = 0;
   eachCheck(submission, function (check) {
-    total += 1;
-    if (doneMap[submission.type + ':' + check.id]) { done += 1; }
+    var done = !!doneMap[submission.type + ':' + check.id];
+    if (check.tier === 'rule') {
+      counts.system.total += 1;
+      var outcome = check.result ? check.result.outcome : 'could-not-check';
+      if (outcome === 'pass') { counts.system.pass += 1; }
+      else if (outcome === 'na') { counts.system.na += 1; }
+      else {
+        if (outcome === 'fail') { counts.system.fail += 1; } else { counts.system.couldNotCheck += 1; }
+        humanTotal += 1;
+        if (done) { counts.system.actioned += 1; humanDone += 1; }
+        else { counts.system.needsAction += 1; }
+      }
+    } else if (check.tier === 'flag') {
+      counts.flags.total += 1;
+      if (check.rag && counts.flags[check.rag.rating] !== undefined) { counts.flags[check.rag.rating] += 1; }
+      humanTotal += 1;
+      if (done) { counts.flags.reviewed += 1; humanDone += 1; }
+    } else {
+      counts.manual.total += 1;
+      humanTotal += 1;
+      if (done) { counts.manual.done += 1; humanDone += 1; }
+    }
   });
   return {
-    total: total,
-    done: done,
-    remaining: total - done,
-    percent: total ? Math.round((done / total) * 100) : 0,
-    allDone: total > 0 && done === total
+    total: humanTotal,
+    done: humanDone,
+    remaining: humanTotal - humanDone,
+    percent: humanTotal ? Math.round((humanDone / humanTotal) * 100) : 0,
+    allDone: humanTotal > 0 && humanDone === humanTotal,
+    counts: counts,
+    checksTotal: counts.system.total + counts.flags.total + counts.manual.total
   };
 }
 
@@ -103,17 +184,13 @@ function computeRag (progress, deadline, demoDate) {
   return { tone: 'amber', label: 'In progress' };
 }
 
-// Overlay session done-state onto a fresh submission copy and attach progress + RAG.
+// Overlay session done-state onto a fresh submission copy and attach the
+// three-band groups, progress and RAG. Requires runAutoChecks() first.
 function decorateSubmission (submission, doneMap, demoDate) {
-  (submission.stages || []).forEach(function (stage) {
-    var stageDone = 0;
-    (stage.checks || []).forEach(function (check) {
-      check.done = !!doneMap[submission.type + ':' + check.id];
-      if (check.done) { stageDone += 1; }
-    });
-    stage.doneCount = stageDone;
-    stage.total = (stage.checks || []).length;
+  eachCheck(submission, function (check) {
+    check.done = !!doneMap[submission.type + ':' + check.id];
   });
+  submission.groups = groupChecks(submission);
   submission.progress = computeProgress(submission, doneMap);
   submission.rag = computeRag(submission.progress, submission.deadline, demoDate);
   return submission;
@@ -320,6 +397,7 @@ function registerComplianceCheckingRoutes (router) {
 
     // 1. Single check detail
     if (submission && checkId) {
+      await runAutoChecks(submission, data.org);
       var check = findCheck(submission, checkId);
       if (!check) { return res.redirect(base + '?type=' + encodeURIComponent(type)); }
 
@@ -345,6 +423,7 @@ function registerComplianceCheckingRoutes (router) {
 
     // 2. Submission checklist
     if (submission) {
+      await runAutoChecks(submission, data.org);
       var decorated = decorateSubmission(submission, doneMap, data.demoDate);
       return res.render(version + '/' + VIEW, {
         version: version,
@@ -385,6 +464,7 @@ function registerComplianceCheckingRoutes (router) {
       if (pSection === 'packaging' || pSection === 'registrations') {
         pSubType = pSection === 'registrations' ? 'registration' : 'packaging';
         var pSub = findSubmission(data, pSubType);
+        if (pSub) { await runAutoChecks(pSub, data.org); }
         pProgress = pSub ? computeProgress(pSub, doneMap) : { done: 0, total: 0 };
         pRag = pSub ? computeRag(pProgress, pSub.deadline, data.demoDate) : { tone: 'red', label: 'Not started' };
       }
@@ -405,9 +485,12 @@ function registerComplianceCheckingRoutes (router) {
     }
 
     // 5. Team-lead overview (default landing)
-    var cases = (data.submissions || []).map(function (s) {
-      return summariseCase(s, doneMap, data.demoDate);
-    });
+    var cases = [];
+    for (var i = 0; i < (data.submissions || []).length; i++) {
+      var s = data.submissions[i];
+      await runAutoChecks(s, data.org);
+      cases.push(summariseCase(s, doneMap, data.demoDate));
+    }
     return res.render(version + '/' + VIEW, {
       version: version,
       base: base,
@@ -436,8 +519,9 @@ function registerComplianceCheckingRoutes (router) {
     res.redirect(base + '?type=' + encodeURIComponent(type || ''));
   });
 
-  // Record the accept/reject decision — gated server-side on all checks done.
-  router.post(BASE + '/submit-decision', function (req, res) {
+  // Record the accept/reject decision — gated server-side on every failed
+  // system check actioned, every flag reviewed and every manual check done.
+  router.post(BASE + '/submit-decision', async function (req, res) {
     var version = getVersion(req);
     var base = '/' + version + BASE;
     var data = loadData();
@@ -446,9 +530,10 @@ function registerComplianceCheckingRoutes (router) {
     var submission = findSubmission(data, type);
     if (!submission) { return res.redirect(base); }
 
+    await runAutoChecks(submission, data.org);
     var progress = computeProgress(submission, sd[SK.checks] || {});
     if (progress.remaining > 0) {
-      setFlash(sd, 'Complete all ' + progress.total + ' checks before recording a decision.', 'important');
+      setFlash(sd, 'Action, review or complete all ' + progress.total + ' checks that need a person before recording a decision.', 'important');
       return res.redirect(base + '?type=' + encodeURIComponent(type));
     }
 
