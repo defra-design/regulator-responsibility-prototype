@@ -1334,6 +1334,17 @@ function registerManagePackagingDataAllocationRoutes (router) {
 // Returns the current user's active (outstanding) packaging submissions,
 // normalised to the shared homepage-item shape. Seeds allocations on first
 // call so counts match the caseworker submissions page.
+
+// Reporting-half suffix from the record's SubmissionPeriod, so a "Packaging
+// data" row is distinguishable from the producer's registration at a glance.
+// Full-year periods (small producers report annually) get no suffix.
+function periodSuffix (submissionPeriod) {
+  var p = String(submissionPeriod || '')
+  if (/july to december/i.test(p)) return ' (H2)'
+  if (/january to june/i.test(p)) return ' (H1)'
+  return ''
+}
+
 function getCaseworkerActiveItems (req, currentUserId, ver) {
   if (!currentUserId) return []
   seedAllocationsIfEmpty(req)
@@ -1345,7 +1356,7 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
     .map(function (s) {
       return {
         processKey: 'packaging',
-        process: 'Packaging data',
+        process: 'Packaging data' + periodSuffix(s.SubmissionPeriod),
         orgName: s.orgName,
         orgId: s.orgId || '',
         reference: s.refNumber || '',
