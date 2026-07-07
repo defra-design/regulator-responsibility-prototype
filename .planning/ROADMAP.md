@@ -277,6 +277,6 @@ Phases execute in numeric order: 29 → 30 → 31 → 32 → 33 → 34 → 35
 | 30. Risk-flagging pipeline at scheme scale | v4.0 | 3/3 | Complete    | 2026-06-15 |
 | 31. Team-lead dashboard | v4.0 | 5/5 | Complete    | 2026-06-18 |
 | 32. Allocation | v4.0 | 2/2 | Complete   | 2026-07-01 |
-| 33. Cross-process caseworker work queue | v4.0 | 0/TBD | Not started | - |
+| 33. Cross-process caseworker work queue | v4.0 | 0/3 | Planned    |  |
 | 34. Auto-approval and exception review | v4.0 | 0/TBD | Not started | - |
 | 35. End-to-end wiring and isolation verification | v4.0 | 0/TBD | Not started | - |
