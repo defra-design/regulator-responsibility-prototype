@@ -423,6 +423,12 @@ function registerCaseworkRoutes (router) {
         thresholds: engine.THRESHOLDS
       })
     }
+    // The caseworker entry point IS the work queue (RESEARCH Open Question 2):
+    // ?view=caseworker redirects to the queue route so both entry points land
+    // on the same page. Version-prefixed (CLAUDE.md — a bare /path drops the mount).
+    if (view === 'caseworker') {
+      return res.redirect('/' + version + '/caseworking/casework/queue')
+    }
     res.render(version + '/caseworking/casework/' + view, { activeView: view })
   })
 
@@ -450,6 +456,46 @@ function registerCaseworkRoutes (router) {
   router.get('/caseworking/casework/cases', function (req, res) {
     applyPersonaForJourney(req, 'team-lead')
     res.render(version + '/caseworking/casework/cases', getCasesData(req))
+  })
+
+  // ------------------------------------------
+  // PHASE 33 — CASEWORKER WORK QUEUE
+  // ------------------------------------------
+  // The caseworker's allocated, non-actioned, severity-first queue.
+  // applyPersonaForJourney(req, 'caseworker') MUST run FIRST (RESEARCH Pitfall 4):
+  // getQueueData filters by currentUser.id, so a stale persona returns the wrong
+  // allocated set. No HTML built here — getQueueData returns a plain data object.
+  router.get('/caseworking/casework/queue', function (req, res) {
+    applyPersonaForJourney(req, 'caseworker')
+    res.render(version + '/caseworking/casework/caseworker', getQueueData(req))
+  })
+
+  // GET /caseworking/casework/queue/mark-actioned?case=<key>
+  // STUB (D-11) — Phase 35 replaces this with the real deep-link return trip
+  // (open the process review journey, complete it, come back). For the queue
+  // demo it just records the case as actioned so it drops out, and sets the
+  // one-shot flash banner. Whitelist-then-write-then-redirect (RESEARCH Pattern 4):
+  // the tainted ?case= is filtered against real case keys BEFORE any session
+  // write (T-33-01, same defence as the assign route), then a version-prefixed
+  // redirect back to the queue (CLAUDE.md — bare /path drops the mount prefix).
+  router.get('/caseworking/casework/queue/mark-actioned', function (req, res) {
+    var engine = require('../../lib/casework-engine')
+    var alloc = require('../../lib/casework-allocation')
+    var queueUrl = '/' + version + '/caseworking/casework/queue'
+
+    var knownKeys = engine.buildAllCases().map(function (c) { return c.key })
+    var safe = alloc.filterKnownKeys([req.query.case], knownKeys)
+
+    if (safe.length) {
+      var actioned = req.session.data[SESSION_KEYS.ACTIONED] || []
+      safe.forEach(function (key) {
+        if (actioned.indexOf(key) === -1) actioned.push(key)
+      })
+      req.session.data[SESSION_KEYS.ACTIONED] = actioned
+      req.session.data[SESSION_KEYS.ACTION_FLASH] = { key: safe[0] }
+    }
+
+    res.redirect(queueUrl)
   })
 
   // ------------------------------------------
