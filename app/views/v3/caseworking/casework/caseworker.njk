@@ -1,14 +1,61 @@
+{# Caseworker work queue (Phase 33) — the caseworker's allocated, non-actioned,
+   severity-first queue. Mirrors the cases.njk shell MINUS the checkbox /
+   multi-select / batch-assign toolbar: this queue is a read-only listing (no
+   form, no validation surface, no team-lead nav). The govukTable macro is
+   swapped for a raw MoJ sortable table (Task 2) so cells can carry aria-sort /
+   data-sort-value. getQueueData (Plan 02) passes the plain data object; all HTML
+   lives here. Every user-facing string is a bracketed placeholder (CLAUDE.md
+   never-invent-copy). #}
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  [Casework — caseworker] - GOV.UK
+  [Your work queue] - GOV.UK
 {% endblock %}
 
 {% block content %}
+  <div class="casework">
   <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">[Casework — caseworker]</h1>
-      <p class="govuk-body">[content coming]</p>
+    <div class="govuk-grid-column-full">
+
+      {# Just-actioned success banner (QUEUE-06 / D-10) — one-shot session flash
+         read-then-deleted by getQueueData. text: not html: (auto-escape). #}
+      {% if successBanner %}
+        {{ govukNotificationBanner({ type: "success", text: "[Banner: actioned — case " + successBanner.key + "]" }) }}
+      {% endif %}
+
+      {# Sub-caption describes the SUBJECT (the queue), not the persona/role
+         (CLAUDE.md "Page sub-captions"). Minimal caseworker header — the
+         team-lead dashboard/cases nav is deliberately not exposed here
+         (RESEARCH Open Question 1). #}
+      <span class="govuk-caption-l">[Your work queue]</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">[Heading]</h1>
+
+      {# Active ?process= filter (QUEUE-05) — inset showing the active filter
+         label + a clear-filter link back to the unfiltered queue. #}
+      {% if filterProcess %}
+        {{ govukInsetText({
+          html: '[Showing cases filtered by: ' + filterProcessLabel + ']. <a class="govuk-link" href="/' + version + '/caseworking/casework/queue">[Clear filter]</a>'
+        }) }}
+      {% endif %}
+
+      {# Cap the displayed list at 25 (prototype UI defaults); show a count hint
+         only when the full list is longer. #}
+      {% set displayCases = cases.slice(0, 25) %}
+
+      {% if cases | length > 25 %}
+        <p class="govuk-hint">[Showing 25 of {{ cases | length }} cases]</p>
+      {% endif %}
+
+      {% if cases | length > 0 %}
+
+        {# Queue table — Task 2 inserts the raw MoJ sortable table here. #}
+
+      {% else %}
+        {# Empty state — grey (.app-empty-state), NOT govukInsetText (QUEUE-06 / D-12). #}
+        <p class="app-empty-state">[Empty-state message: no cases assigned to you]</p>
+      {% endif %}
+
     </div>
+  </div>
   </div>
 {% endblock %}
