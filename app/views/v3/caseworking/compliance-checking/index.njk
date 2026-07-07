@@ -82,7 +82,9 @@
 
   {% else %}
 
-    <div class="govuk-width-container">
+    {# The data viewer stretches full width when it is showing a parsed
+       submission file (15 columns), matching the mode == 'file' viewer. #}
+    <div class="govuk-width-container{% if mode == 'data' and file %} cc-width-container--full{% endif %}">
       {% if mode == 'check' %}
         {{ govukBackLink({ text: "Back to checklist", href: base ~ "?type=" ~ submission.type }) }}
       {% elif mode == 'data' %}

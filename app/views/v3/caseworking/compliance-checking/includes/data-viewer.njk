@@ -4,20 +4,26 @@
   viewer = { kind: "record"|"table"|"packaging", heading, filename, periodLabel?,
              rows, columns? } — looked up from data.dataViewers by dataset id.
   kind "record": one row of label/value pairs (a govukSummaryList).
-  kind "table": flat rows against viewer.columns (a plain govukTable).
-  kind "packaging": reuses packaging-data-table.njk (material/tonnage/RAM rows).
+  kind "table": flat rows against viewer.columns, rendered with the shared
+                data-table component (app/views/includes/data-table.njk).
+  kind "packaging": the real GOV.UK example submission file (`file`, parsed by
+                the route from app/docs/caseworking/submission-files), rendered
+                with the shared data-table component.
 #}
+
+{% from "includes/data-table.njk" import dataTable %}
 
 <span class="govuk-caption-l">{{ org.orgName }}</span>
 
-{% if viewer.kind == "packaging" %}
+{% if viewer.kind == "packaging" and file %}
 
   <h1 class="govuk-heading-l govuk-!-margin-bottom-2">{{ viewer.heading }}</h1>
-  <p class="govuk-hint">{{ viewer.filename }}</p>
-  {% set heading = false %}
-  {% set periodLabel = viewer.periodLabel %}
-  {% set rows = viewer.rows %}
-  {% include version ~ "/caseworking/compliance-checking/includes/packaging-data-table.njk" %}
+  <p class="govuk-hint govuk-!-margin-bottom-4">{{ viewer.filename }} &middot; {{ file.rowCount | numComma }} rows{% if viewer.periodLabel %} &middot; {{ viewer.periodLabel }}{% endif %}</p>
+  {{ dataTable({
+    headers: file.headers,
+    rows: file.rows,
+    caption: viewer.heading
+  }) }}
 
 {% else %}
 
@@ -34,25 +40,23 @@
 
   {% elif viewer.kind == "table" %}
 
-    <table class="govuk-table">
-      <caption class="govuk-table__caption govuk-visually-hidden">{{ viewer.heading }}</caption>
-      <thead class="govuk-table__head">
-        <tr class="govuk-table__row">
-          {% for col in viewer.columns %}
-            <th scope="col" class="govuk-table__header{{ ' govuk-table__header--numeric' if col.numeric else '' }}">{{ col.label }}</th>
-          {% endfor %}
-        </tr>
-      </thead>
-      <tbody class="govuk-table__body">
-        {% for row in viewer.rows %}
-          <tr class="govuk-table__row">
-            {% for col in viewer.columns %}
-              <td class="govuk-table__cell{{ ' govuk-table__cell--numeric' if col.numeric else '' }}">{{ row[col.key] }}</td>
-            {% endfor %}
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    {% set tableHeaders = [] %}
+    {% for col in viewer.columns %}
+      {% set tableHeaders = (tableHeaders.push(col.label), tableHeaders) %}
+    {% endfor %}
+    {% set tableRows = [] %}
+    {% for row in viewer.rows %}
+      {% set tableCells = [] %}
+      {% for col in viewer.columns %}
+        {% set tableCells = (tableCells.push(row[col.key]), tableCells) %}
+      {% endfor %}
+      {% set tableRows = (tableRows.push(tableCells), tableRows) %}
+    {% endfor %}
+    {{ dataTable({
+      headers: tableHeaders,
+      rows: tableRows,
+      caption: viewer.heading
+    }) }}
 
   {% endif %}
 

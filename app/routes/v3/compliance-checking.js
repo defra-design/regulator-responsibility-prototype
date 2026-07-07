@@ -522,12 +522,17 @@ function registerComplianceCheckingRoutes (router) {
     if (req.query.view === 'data') {
       var viewer = (data.dataViewers || {})[req.query.dataset];
       if (!viewer) { return res.redirect(base + '?view=producer&section=overview'); }
+      // Packaging viewers show the real GOV.UK example submission file
+      // (app/docs/caseworking/submission-files), rendered with the shared
+      // data-table component — same source as the checklist's H1 part.
+      var viewerFile = viewer.kind === 'packaging' ? getSubmissionFile('2025-lp') : null;
       return res.render(version + '/' + VIEW, {
         version: version,
         base: base,
         mode: 'data',
         org: data.org,
         viewer: viewer,
+        file: viewerFile,
         backHref: base + '?view=producer&section=' + (viewer.backSection || 'overview')
       });
     }
