@@ -189,20 +189,6 @@ function computeProgress (submission, doneMap) {
   };
 }
 
-// A part is locked while any earlier part still has checks needing a person —
-// the sequencing: registration details are checked before the H1 packaging
-// data, because the data is judged against what the organisation said it does.
-function isPartLocked (submission, progress, partId) {
-  if (!submission.parts || !partId) { return false; }
-  var locked = false;
-  var earlierRemaining = 0;
-  submission.parts.some(function (part) {
-    if (part.id === partId) { locked = earlierRemaining > 0; return true; }
-    earlierRemaining += (progress.parts[part.id] || {}).remaining || 0;
-    return false;
-  });
-  return locked;
-}
 
 // Green = all done. Red = not started, or overdue with checks remaining.
 // Amber = in progress and within the deadline.
@@ -222,8 +208,9 @@ function computeRag (progress, deadline, demoDate) {
 
 // Overlay session done-state onto a fresh submission copy and attach the
 // part views (one per checklist part, or a single anonymous one), each with
-// its three-band groups, band counts and locked state, plus overall progress
-// and RAG. Requires runAutoChecks() first.
+// its three-band groups and band counts, plus overall progress and RAG.
+// Parts can be worked in any order — the decision gate is what requires
+// every part to be complete. Requires runAutoChecks() first.
 function decorateSubmission (submission, doneMap, demoDate) {
   eachCheck(submission, function (check) {
     check.done = !!doneMap[submission.type + ':' + check.id];
@@ -237,8 +224,7 @@ function decorateSubmission (submission, doneMap, demoDate) {
       label: part.label,
       groups: groupChecks(submission, part.id),
       counts: part.id ? submission.progress.parts[part.id].counts : submission.progress.counts,
-      remaining: part.id ? submission.progress.parts[part.id].remaining : submission.progress.remaining,
-      locked: isPartLocked(submission, submission.progress, part.id)
+      remaining: part.id ? submission.progress.parts[part.id].remaining : submission.progress.remaining
     };
   });
   return submission;
@@ -317,14 +303,6 @@ function summariseCase (submission, doneMap, demoDate) {
   };
 }
 
-// The part a check belongs to (via its stage), or null on part-less submissions.
-function findCheckPart (submission, checkId) {
-  var partId = null;
-  eachCheck(submission, function (check, stage) {
-    if (check.id === checkId) { partId = stage.part || null; }
-  });
-  return partId;
-}
 
 // ---------------------------------------------------------------------------
 // Companies House verification — reuse the shared API client + comparison layer.
@@ -496,8 +474,6 @@ function registerComplianceCheckingRoutes (router) {
         submission: submission,
         check: check,
         checkDone: !!doneMap[type + ':' + checkId],
-        partLocked: isPartLocked(submission, computeProgress(submission, doneMap), findCheckPart(submission, checkId)),
-        earlierPartLabel: (submission.parts && submission.parts[0]) ? submission.parts[0].label : null,
         verification: verification
       });
     }
@@ -590,9 +566,9 @@ function registerComplianceCheckingRoutes (router) {
   });
 
   // Toggle a single check done/not-done, then return to the checklist.
-  // Guarded so a check in a locked part cannot be toggled — the parts are
-  // sequenced and the gate must hold server-side too.
-  router.post(BASE + '/toggle-check', async function (req, res) {
+  // Any check can be worked at any time — the decision gate is what requires
+  // every part to be complete.
+  router.post(BASE + '/toggle-check', function (req, res) {
     var version = getVersion(req);
     var base = '/' + version + BASE;
     var sd = sessionData(req);
@@ -600,18 +576,6 @@ function registerComplianceCheckingRoutes (router) {
     var checkId = req.body['check-id'];
 
     if (type && checkId) {
-      var data = loadData();
-      var submission = findSubmission(data, type);
-      if (submission && submission.parts) {
-        await runAutoChecks(submission, data.org);
-        var progress = computeProgress(submission, sd[SK.checks] || {});
-        var partId = findCheckPart(submission, checkId);
-        if (isPartLocked(submission, progress, partId)) {
-          var earlier = submission.parts[0] ? submission.parts[0].label : 'earlier';
-          setFlash(sd, 'Complete the ' + (earlier.charAt(0).toLowerCase() + earlier.slice(1)) + ' first.', 'important');
-          return res.redirect(base + '?type=' + encodeURIComponent(type));
-        }
-      }
       var key = type + ':' + checkId;
       sd[SK.checks] = sd[SK.checks] || {};
       if (sd[SK.checks][key]) { delete sd[SK.checks][key]; }
