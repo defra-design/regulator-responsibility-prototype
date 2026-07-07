@@ -27,6 +27,7 @@ const fs = require('fs');
 const { getVersion } = require('../../utils/route-utils');
 const { getCompanyProfile, getCompanyOfficers } = require('../../lib/companies-house');
 const { buildCompanyStatus, validatePerson } = require('../../lib/person-validator');
+const { getSubmissionFile } = require('../../lib/submission-files');
 
 const DATA_PATH = path.join(__dirname, '../../data/compliance-checking.json');
 const BASE = '/caseworking/compliance-checking';
@@ -481,11 +482,12 @@ function registerComplianceCheckingRoutes (router) {
     // 2. Submission checklist
     if (submission) {
       await runAutoChecks(submission, data.org);
-      // The H1 data table for the registration's H1 part — single source, the
-      // same rows the ?view=data viewer renders.
-      if (submission.parts && data.dataViewers && data.dataViewers['packaging-h1']) {
-        submission.h1PackagingData = data.dataViewers['packaging-h1'].rows;
-        submission.h1PeriodLabel = data.dataViewers['packaging-h1'].periodLabel;
+      // The H1 data for the registration's H1 part — the full GOV.UK example
+      // large-producer submission file, rendered with the shared data-table
+      // component (app/views/includes/data-table.njk).
+      if (submission.parts) {
+        submission.h1File = getSubmissionFile('2025-lp');
+        submission.h1PeriodLabel = (data.dataViewers && data.dataViewers['packaging-h1']) ? data.dataViewers['packaging-h1'].periodLabel : null;
       }
       var decorated = decorateSubmission(submission, doneMap, data.demoDate);
       return res.render(version + '/' + VIEW, {

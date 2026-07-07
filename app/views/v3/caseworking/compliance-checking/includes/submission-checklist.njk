@@ -7,9 +7,12 @@
   counts — parts can be worked in any order, but the decision gate requires
   every part to be complete), submission.progress (counts only checks needing
   a person), submission.rag. decision = recorded decision or null.
-  h1PackagingData/h1PeriodLabel = the H1 data table for the registration's
-  H1 part.
+  h1File = the parsed GOV.UK example submission file ({ headers, rows,
+  rowCount }) rendered with the shared data-table component for the
+  registration's H1 part; h1PeriodLabel = its reporting period.
 #}
+
+{% from "includes/data-table.njk" import dataTable %}
 
 {% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
 {% set ragLabel = { green: 'Green', amber: 'Amber', red: 'Red' } %}
@@ -60,10 +63,14 @@
         <h3 class="govuk-heading-m govuk-!-margin-top-8 govuk-!-margin-bottom-1">{{ part.label }}</h3>
       {% endif %}
 
-      {% if part.id == "h1" and submission.h1PackagingData %}
-        {% set rows = submission.h1PackagingData %}
-        {% set periodLabel = submission.h1PeriodLabel %}
-        {% include version ~ "/caseworking/compliance-checking/includes/packaging-data-table.njk" %}
+      {% if part.id == "h1" and submission.h1File %}
+        <{{ bandH }} class="{{ bandClass }}">Submitted packaging data</{{ bandH }}>
+        <p class="govuk-hint govuk-!-margin-bottom-3">{{ submission.h1File.rowCount | numComma }} rows{% if submission.h1PeriodLabel %} &middot; {{ submission.h1PeriodLabel }}{% endif %}</p>
+        {{ dataTable({
+          headers: submission.h1File.headers,
+          rows: submission.h1File.rows,
+          caption: "Packaging data submitted with the registration"
+        }) }}
       {% endif %}
 
       {# ── Checked by the system ────────────────────────────────────── #}
