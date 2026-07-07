@@ -205,7 +205,7 @@ Plans:
 
 **Plans**: 3 plans
 - [x] 33-01-PLAN.md — Pure queue lib (casework-queue.js) + Jest tests (Wave 0/1)
-- [ ] 33-02-PLAN.md — getQueueData builder + queue route + mark-actioned stub in casework.js
+- [x] 33-02-PLAN.md — getQueueData builder + queue route + mark-actioned stub in casework.js
 - [ ] 33-03-PLAN.md — caseworker.njk sortable work-queue table + empty/just-actioned states
 **UI hint**: yes
 
@@ -277,6 +277,6 @@ Phases execute in numeric order: 29 → 30 → 31 → 32 → 33 → 34 → 35
 | 30. Risk-flagging pipeline at scheme scale | v4.0 | 3/3 | Complete    | 2026-06-15 |
 | 31. Team-lead dashboard | v4.0 | 5/5 | Complete    | 2026-06-18 |
 | 32. Allocation | v4.0 | 2/2 | Complete   | 2026-07-01 |
-| 33. Cross-process caseworker work queue | v4.0 | 1/3 | In Progress|  |
+| 33. Cross-process caseworker work queue | v4.0 | 2/3 | In Progress|  |
 | 34. Auto-approval and exception review | v4.0 | 0/TBD | Not started | - |
 | 35. End-to-end wiring and isolation verification | v4.0 | 0/TBD | Not started | - |
