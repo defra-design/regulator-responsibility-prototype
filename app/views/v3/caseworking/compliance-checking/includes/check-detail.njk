@@ -1,9 +1,26 @@
 {#
-  Single check detail — guidance + (for Companies House checks) an automated
-  verification panel, and the mark-as-done toggle.
-  check = { id, title, tier, whatToVerify, howDone, dataTool, declared?, ch? }
-  verification = result from verifyCompaniesHouse() or null. checkDone = boolean.
+  Single check detail — guidance, the system's result for the check, and the
+  action a person takes, all varying by tier:
+    rule       -> system-check result panel (live Companies House panel when the
+                  check has 'ch', otherwise the mocked check.result). Pass and
+                  not-applicable need no action; fails carry a mark-as-actioned
+                  toggle.
+    flag       -> system-raised RAG panel (check.rag) + mark-as-reviewed toggle.
+    judgement / admin -> unchanged mark-as-done toggle.
+  check = { id, title, tier, whatToVerify, howDone, dataTool, declared?, ch?,
+  result?, rag? }. verification = result from verifyCompaniesHouse() or null.
+  checkDone = boolean.
 #}
+
+{% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
+{% set ragLabel = { green: 'Green', amber: 'Amber', red: 'Red' } %}
+{% set outcomeTags = {
+  "pass": { text: "Pass", classes: "govuk-tag--green" },
+  "fail": { text: "Fail", classes: "govuk-tag--red" },
+  "na": { text: "Not applicable", classes: "govuk-tag--grey" },
+  "could-not-check": { text: "Could not check", classes: "govuk-tag--grey" }
+} %}
+{% set systemComplete = check.tier == "rule" and check.result and (check.result.outcome == "pass" or check.result.outcome == "na") %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
@@ -43,18 +60,61 @@
       {% endif %}
     {% endif %}
 
-    {# ── Mark as done ─────────────────────────────────────────────── #}
-    <form method="post" action="{{ base }}/toggle-check" class="govuk-!-margin-top-6">
-      <input type="hidden" name="submission-type" value="{{ submission.type }}">
-      <input type="hidden" name="check-id" value="{{ check.id }}">
-      {% if checkDone %}
-        {{ govukTag({ text: "Done", classes: "govuk-tag--green govuk-!-margin-bottom-4" }) }}
-        <p class="govuk-body">You have marked this check as done.</p>
-        {{ govukButton({ text: "Mark as to do", classes: "govuk-button--secondary" }) }}
+    {# ── System check result (rule-tier, mocked outcome) ───────────── #}
+    {% if check.tier == "rule" and check.result and not check.ch %}
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">System check</h2>
+      {% set resultTag = outcomeTags[check.result.outcome] %}
+      {% set resultHtml %}{{ govukTag({ text: resultTag.text, classes: resultTag.classes }) }}{% endset %}
+      {{ govukSummaryList({
+        rows: [
+          { key: { text: "System found" }, value: { text: check.result.found } },
+          { key: { text: "Result" }, value: { html: resultHtml } }
+        ]
+      }) }}
+      <p class="govuk-body">{{ check.result.reason }}</p>
+      <p class="govuk-hint">Checked automatically against the submitted data — you do not need to look it up separately.</p>
+    {% endif %}
+
+    {# ── System-raised flag (flag-tier) ─────────────────────────────── #}
+    {% if check.tier == "flag" and check.rag %}
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">System flag</h2>
+      <p class="govuk-body govuk-!-margin-bottom-2">{{ govukTag({ text: ragLabel[check.rag.rating], classes: ragClass[check.rag.rating] }) }}</p>
+      <p class="govuk-body">{{ check.rag.reason }}</p>
+      <p class="govuk-hint">Raised automatically — review the flag and decide what to do.</p>
+    {% endif %}
+
+    {# ── Action by tier ─────────────────────────────────────────────── #}
+    {% if systemComplete %}
+      <p class="govuk-body govuk-!-margin-top-6 govuk-!-font-weight-bold">No action needed — the system has completed this check.</p>
+    {% else %}
+      {% if check.tier == "rule" %}
+        {% set doneTag = "Actioned" %}
+        {% set doneBody = "You have marked this check as actioned." %}
+        {% set doButton = "Mark as actioned" %}
+        {% set undoButton = "Mark as not actioned" %}
+      {% elif check.tier == "flag" %}
+        {% set doneTag = "Reviewed" %}
+        {% set doneBody = "You have marked this flag as reviewed." %}
+        {% set doButton = "Mark as reviewed" %}
+        {% set undoButton = "Mark as not reviewed" %}
       {% else %}
-        {{ govukButton({ text: "Mark as done" }) }}
+        {% set doneTag = "Done" %}
+        {% set doneBody = "You have marked this check as done." %}
+        {% set doButton = "Mark as done" %}
+        {% set undoButton = "Mark as to do" %}
       {% endif %}
-    </form>
+      <form method="post" action="{{ base }}/toggle-check" class="govuk-!-margin-top-6">
+        <input type="hidden" name="submission-type" value="{{ submission.type }}">
+        <input type="hidden" name="check-id" value="{{ check.id }}">
+        {% if checkDone %}
+          {{ govukTag({ text: doneTag, classes: "govuk-tag--green govuk-!-margin-bottom-4" }) }}
+          <p class="govuk-body">{{ doneBody }}</p>
+          {{ govukButton({ text: undoButton, classes: "govuk-button--secondary" }) }}
+        {% else %}
+          {{ govukButton({ text: doButton }) }}
+        {% endif %}
+      </form>
+    {% endif %}
 
   </div>
 </div>
