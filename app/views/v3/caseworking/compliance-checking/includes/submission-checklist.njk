@@ -12,8 +12,6 @@
   registration's H1 part; h1PeriodLabel = its reporting period.
 #}
 
-{% from "includes/data-table.njk" import dataTable %}
-
 {% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
 {% set ragLabel = { green: 'Green', amber: 'Amber', red: 'Red' } %}
 {% set counts = submission.progress.counts %}
@@ -65,12 +63,10 @@
 
       {% if part.id == "h1" and submission.h1File %}
         <{{ bandH }} class="{{ bandClass }}">Submitted packaging data</{{ bandH }}>
-        <p class="govuk-hint govuk-!-margin-bottom-3">{{ submission.h1File.rowCount | numComma }} rows{% if submission.h1PeriodLabel %} &middot; {{ submission.h1PeriodLabel }}{% endif %}</p>
-        {{ dataTable({
-          headers: submission.h1File.headers,
-          rows: submission.h1File.rows,
-          caption: "Packaging data submitted with the registration"
-        }) }}
+        <p class="govuk-hint govuk-!-margin-bottom-1">{{ submission.h1File.rowCount | numComma }} rows{% if submission.h1PeriodLabel %} &middot; {{ submission.h1PeriodLabel }}{% endif %}</p>
+        <p class="govuk-body govuk-!-margin-bottom-3">
+          <a href="{{ base }}?view=file" class="govuk-link" target="_blank" rel="noopener noreferrer">View the packaging data file (opens in new tab)</a>
+        </p>
       {% endif %}
 
       {# ── Checked by the system ────────────────────────────────────── #}

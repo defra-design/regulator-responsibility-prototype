@@ -501,7 +501,23 @@ function registerComplianceCheckingRoutes (router) {
       });
     }
 
-    // 3. Data viewer — a registration supporting file, or a historical packaging
+    // 3. Full-width viewer for the packaging data file submitted with the
+    //    registration — opened in a new tab from the checklist so the whole
+    //    spreadsheet is visible.
+    if (req.query.view === 'file') {
+      var file = getSubmissionFile('2025-lp');
+      if (!file) { return res.redirect(base + '?type=registration'); }
+      return res.render(version + '/' + VIEW, {
+        version: version,
+        base: base,
+        mode: 'file',
+        org: data.org,
+        file: file,
+        periodLabel: (data.dataViewers && data.dataViewers['packaging-h1']) ? data.dataViewers['packaging-h1'].periodLabel : null
+      });
+    }
+
+    // 4. Data viewer — a registration supporting file, or a historical packaging
     //    submission, shown in-system instead of via CSV download.
     if (req.query.view === 'data') {
       var viewer = (data.dataViewers || {})[req.query.dataset];

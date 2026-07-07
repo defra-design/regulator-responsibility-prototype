@@ -1,12 +1,14 @@
 {#
   Compliance checking flow — proof of concept
   ===========================================
-  One template, modes driven by the route (mode = team-lead | producer | submission | check | data):
+  One template, modes driven by the route (mode = team-lead | producer | submission | check | data | file):
     - team-lead   : overview of cases with progress + RAG
     - producer    : the producer record (full org single view), entry point to the checks
     - submission  : the grouped, tiered checklist for one submission
     - check       : a single check's guidance + Companies House verification + mark-as-done
     - data        : an in-system viewer for a registration file or historical packaging submission
+    - file        : the packaging data file submitted with the registration, full width
+                    (opened in a new tab from the checklist, so no back link)
 
   This template overrides `block main` so the POC can:
     - drop the prototype phase banner (it gets in the way of the demo), and
@@ -16,8 +18,10 @@
 
 {% extends "layouts/" + version + ".njk" %}
 
+{% from "includes/data-table.njk" import dataTable %}
+
 {% block pageTitle %}
-  {% if mode == 'check' %}{{ check.title }}{% elif mode == 'submission' %}{{ submission.typeLabel }}{% elif mode == 'producer' %}{{ org.orgName }}{% elif mode == 'data' %}{{ viewer.heading }}{% else %}Compliance checking{% endif %} – pEPR: Regulators' Service – GOV.UK
+  {% if mode == 'check' %}{{ check.title }}{% elif mode == 'submission' %}{{ submission.typeLabel }}{% elif mode == 'producer' %}{{ org.orgName }}{% elif mode == 'data' %}{{ viewer.heading }}{% elif mode == 'file' %}Submitted packaging data{% else %}Compliance checking{% endif %} – pEPR: Regulators' Service – GOV.UK
 {% endblock %}
 
 {# Defra internal-service branding from the internal-defra design system. Overrides
@@ -57,6 +61,24 @@
         {% endif %}
       </div>
     </main>
+
+  {% elif mode == 'file' %}
+
+    {# Full-width viewer for the submitted packaging data file — opened in a
+       new tab from the checklist, so the tab itself is the context (no back
+       link) and the container stretches so the whole spreadsheet is visible. #}
+    <div class="govuk-width-container cc-width-container--full">
+      <main class="govuk-main-wrapper" id="main-content">
+        <span class="govuk-caption-l">{{ org.orgName }} &middot; Registration submission</span>
+        <h1 class="govuk-heading-l govuk-!-margin-bottom-2">Submitted packaging data</h1>
+        <p class="govuk-hint govuk-!-margin-bottom-4">{{ file.rowCount | numComma }} rows{% if periodLabel %} &middot; {{ periodLabel }}{% endif %}</p>
+        {{ dataTable({
+          headers: file.headers,
+          rows: file.rows,
+          caption: "Packaging data submitted with the registration"
+        }) }}
+      </main>
+    </div>
 
   {% else %}
 

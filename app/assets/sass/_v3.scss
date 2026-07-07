@@ -1576,6 +1576,13 @@ body:has(.v3-sticky-actions) {
     padding-bottom: govuk-spacing(4);
   }
 
+  // Compliance checking POC — the full-width submitted-file viewer. Lifts the
+  // width-container cap so a wide submission spreadsheet is visible edge to
+  // edge (standard responsive side margins are kept by govuk-width-container).
+  .cc-width-container--full {
+    max-width: none;
+  }
+
   // Compliance checking POC — the registration "Submission to review" panel.
   // Wraps the three summary lists (overview, files, payment) in one bordered
   // container under a single heading.
