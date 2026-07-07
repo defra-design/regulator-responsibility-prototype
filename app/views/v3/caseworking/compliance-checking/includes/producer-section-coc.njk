@@ -1,79 +1,39 @@
 {#
-  Certificates of compliance section. Copied from
-  producer-view/version-1/includes/section-coc.njk into this isolated folder. The
-  external "View certificate" link is dropped — certificate detail is outside
-  this POC. Copy otherwise carried verbatim.
+  Certificates of compliance section. A breakdown of each compliance year.
+  In this future model certificates are auto-accepted, so there is no review
+  panel — each row links into the full certificate. Table style mirrors the
+  main "Previous years" table (detail-previous-certificates.njk).
+  certificates = per-year breakdown (year, orgId, dates, status classes).
 #}
 
-<h2 class="govuk-heading-m">Certificates of compliance</h2>
+{% if certificates and certificates.length > 0 %}
 
-{% if certificateHistory | length > 0 %}
-
-  {% set cocStatusClasses = {
-    'Accepted': 'govuk-tag--green',
-    'Rejected': 'govuk-tag--red',
-    'Cancelled': 'govuk-tag--grey',
-    'Queried': 'govuk-tag--yellow',
-    'Submitted': 'govuk-tag--blue',
-    'Pending': 'govuk-tag--blue',
-    'Not submitted': 'govuk-tag--grey'
-  } %}
-
-  {% set cocRows = [] %}
-  {% for cert in certificateHistory %}
-    {% set submissionTagHtml %}
-      {{ govukTag({ text: cert.submissionStatus or 'Not submitted', classes: cocStatusClasses[cert.submissionStatus] or 'govuk-tag--grey' }) }}
-    {% endset %}
-    {% set reviewTagHtml %}
-      {{ govukTag({ text: cert.reviewStatus or 'Not submitted', classes: cocStatusClasses[cert.reviewStatus] or 'govuk-tag--grey' }) }}
-    {% endset %}
-    {% set yearHtml %}<a class="govuk-link" href="#">{{ cert.complianceYear or '—' }}</a>{% endset %}
-    {% set cocRows = (cocRows.push([
+  {% set certRows = [] %}
+  {% for entry in certificates %}
+    {% set detailUrl = "/" + version + "/certificates-of-compliance/allocation/admin-user/certificate-details?orgId=" + entry.orgId %}
+    {% set yearHtml %}<a class="govuk-link" href="{{ detailUrl }}">{{ entry.year }}</a>{% endset %}
+    {% set submissionTagHtml %}{{ govukTag({ text: entry.submissionStatus, classes: entry.submissionStatusClass }) }}{% endset %}
+    {% set obligationTagHtml %}{{ govukTag({ text: entry.obligationStatus, classes: entry.obligationStatusClass }) }}{% endset %}
+    {% set certRows = (certRows.push([
       { html: yearHtml },
-      { text: cert.submissionDate or 'Not submitted' },
+      { html: entry.submissionDate or '<span class="app-empty-state">Not applicable</span>' },
       { html: submissionTagHtml },
-      { html: reviewTagHtml },
-      { text: cert.reviewedBy or cert.assignedTo or '—' }
-    ]), cocRows) %}
+      { html: obligationTagHtml }
+    ]), certRows) %}
   {% endfor %}
 
   {{ govukTable({
-    caption: "Certificates on file",
-    captionClasses: "govuk-table__caption--s govuk-visually-hidden",
+    caption: "Compliance years",
+    captionClasses: "govuk-visually-hidden",
     head: [
-      { text: "Compliance year" },
-      { text: "Submitted" },
+      { text: "Relevant year" },
+      { text: "Date submitted" },
       { text: "Submission status" },
-      { text: "Review status" },
-      { text: "Reviewer" }
+      { text: "Recycling obligations" }
     ],
-    rows: cocRows
+    rows: certRows
   }) }}
-
-  {% if certificate and certificate.materials %}
-    <h3 class="govuk-heading-s govuk-!-margin-top-6">Materials for {{ certificate.complianceYear }}</h3>
-    {% set materialRows = [] %}
-    {% for key, m in certificate.materials %}
-      {% set materialRows = (materialRows.push([
-        { text: m.material },
-        { text: m.obligationTonnes + ' tonnes', format: "numeric" },
-        { text: m.acquiredTonnes + ' tonnes', format: "numeric" }
-      ]), materialRows) %}
-    {% endfor %}
-    {{ govukTable({
-      caption: "Obligation by material",
-      captionClasses: "govuk-table__caption--s govuk-visually-hidden",
-      head: [
-        { text: "Material" },
-        { text: "Obligation", format: "numeric" },
-        { text: "Acquired", format: "numeric" }
-      ],
-      rows: materialRows
-    }) }}
-  {% endif %}
 
 {% else %}
-  {{ govukInsetText({
-    text: "No certificates of compliance on file for this organisation."
-  }) }}
+  <p class="govuk-body app-empty-state">No data</p>
 {% endif %}

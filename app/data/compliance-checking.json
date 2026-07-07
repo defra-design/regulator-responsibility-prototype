@@ -1,5 +1,5 @@
 {
-  "_note": "Isolated mock data for the 'compliance checking flow' proof of concept. Self-contained: not read or written by any other route. The compliance checks are grounded in the real EA 'Large Direct Registrants' registration and POM application checklists (see /docs/caseworking/compliance-checks/regulator-checklist-direct-registrants and app/assets/downloads). Checks are tiered Rule / Flag / Judgement / Admin. Checks with a 'ch' field are verified live against the Companies House API client (app/lib/companies-house.js, mock fallback). The demo org's companyNumber 13112463 exists in app/data/mock/companies-house-mock.js so verification returns data with no API key. Dates are arranged around a fixed demoDate so progress and RAG stay reproducible. The packaging submission carries a 'packagingData' row-level array (schema mirrors app/assets/downloads/sample-packaging-data-file-2025-H2.csv, weights in tonnes per the compliance-checks tonnage convention) so the checklist can be viewed alongside the actual submitted data instead of only a filename + dead download link. A few rows carry a 'flag' matching a specific check (e.g. pom-10, pom-16) as a worked example.",
+  "_note": "Isolated mock data for the 'compliance checking flow' proof of concept. Self-contained: not read or written by any other route. The compliance checks are grounded in the real EA 'Large Direct Registrants' registration and POM application checklists (see /docs/caseworking/compliance-checks/regulator-checklist-direct-registrants and app/assets/downloads). Checks are tiered Rule / Flag / Judgement / Admin. Checks with a 'ch' field are verified live against the Companies House API client (app/lib/companies-house.js, mock fallback). The demo org's companyNumber 13112463 exists in app/data/mock/companies-house-mock.js so verification returns data with no API key. Dates are arranged around a fixed demoDate so progress and RAG stay reproducible. The packaging submission carries a 'packagingData' row-level array (schema mirrors app/assets/downloads/sample-packaging-data-file-2025-H2.csv, weights in tonnes per the compliance-checks tonnage convention) so the checklist can be viewed alongside the actual submitted data instead of only a filename + dead download link. A few rows carry a 'flag' matching a specific check (e.g. pom-10, pom-16) as a worked example. The registration submission carries a submission-level 'flags' array (same shape, no data row); both kinds are surfaced, grouped by submission, on the producer overview. openSubmissions holds only the registration — registration and packaging submissions happen at different times of year, so only one is open at once; the packaging checklist remains reachable via the team-lead overview and ?type=packaging. The reg-12 address flag matches the live Companies House mock (13112463's registered office is Barking IG11 8BL, not the declared Dagenham address) and the reg-29 fee flag matches producer.currentRegistration.registrationFees.totalOutstanding.",
   "demoDate": "2026-06-23",
   "demoDateLabel": "23 June 2026",
 
@@ -64,18 +64,44 @@
       { "submissionPeriod": "2025", "refNumber": "R25EP5521030001", "dateSubmitted": "30 Sep 2024", "submittedBy": "Mohammed Yusuf Rab", "status": "Accepted" },
       { "submissionPeriod": "2024", "refNumber": "R24EP5521030001", "dateSubmitted": "28 Sep 2023", "submittedBy": "Mohammed Yusuf Rab", "status": "Accepted" }
     ],
-    "certificate": {
-      "complianceYear": "2025",
-      "submissionDate": "28 January 2026",
-      "submissionStatus": "Submitted",
-      "reviewStatus": "Accepted",
-      "reviewedBy": "David Wilson",
-      "materials": {
-        "plastic": { "material": "Plastic", "obligationTonnes": 120, "acquiredTonnes": 120 },
-        "paper": { "material": "Paper or board", "obligationTonnes": 95, "acquiredTonnes": 95 },
-        "glass": { "material": "Glass", "obligationTonnes": 40, "acquiredTonnes": 40 }
+    "certificates": [
+      {
+        "year": 2025,
+        "orgId": "114872",
+        "submissionDate": "28 January 2026",
+        "submissionStatus": "Submitted",
+        "submissionStatusClass": "govuk-tag--blue",
+        "obligationStatus": "Met",
+        "obligationStatusClass": "govuk-tag--green"
+      },
+      {
+        "year": 2024,
+        "orgId": "114872",
+        "submissionDate": "27 January 2025",
+        "submissionStatus": "Submitted",
+        "submissionStatusClass": "govuk-tag--blue",
+        "obligationStatus": "Met",
+        "obligationStatusClass": "govuk-tag--green"
+      },
+      {
+        "year": 2023,
+        "orgId": "114872",
+        "submissionDate": "30 January 2024",
+        "submissionStatus": "Submitted",
+        "submissionStatusClass": "govuk-tag--blue",
+        "obligationStatus": "Met",
+        "obligationStatusClass": "govuk-tag--green"
+      },
+      {
+        "year": 2022,
+        "orgId": "114872",
+        "submissionDate": "28 January 2023",
+        "submissionStatus": "Submitted",
+        "submissionStatusClass": "govuk-tag--blue",
+        "obligationStatus": "Not met",
+        "obligationStatusClass": "govuk-tag--red"
       }
-    },
+    ],
     "persons": [
       { "name": "Mohammed Yusuf Rab", "type": "Approved person", "role": "Director", "telephone": "01256 325 7232", "email": "m.rab@premier-packaging.co.uk", "applicationStatus": "Accepted" },
       { "name": "Aisha Begum Rab", "type": "Delegated person", "role": "Company secretary", "telephone": "01256 325 7233", "email": "a.rab@premier-packaging.co.uk", "applicationStatus": "Accepted" },
@@ -83,8 +109,7 @@
       { "name": "Joanne Clarke", "type": "Basic user", "role": "Reporting analyst", "telephone": "01256 325 7235", "email": "j.clarke@premier-packaging.co.uk" }
     ],
     "openSubmissions": [
-      { "type": "registration", "typeLabel": "Registration", "refNumber": "R26EP5521030001", "date": "1 October 2025", "submittedBy": "Mohammed Yusuf Rab", "status": "Pending" },
-      { "type": "packaging", "typeLabel": "Packaging data", "refNumber": "P25EP5521030002", "date": "1 April 2026", "submittedBy": "Mohammed Yusuf Rab", "status": "Pending" }
+      { "type": "registration", "typeLabel": "Registration", "refNumber": "R26EP5521030001", "date": "1 October 2025", "submittedBy": "Mohammed Yusuf Rab", "status": "Pending" }
     ]
   },
 
@@ -178,6 +203,10 @@
       "status": "Pending",
       "deadline": "2026-07-31",
       "deadlineLabel": "31 July 2026",
+      "flags": [
+        { "tone": "amber", "text": "Check", "checkId": "reg-12", "reason": "Registered office address does not match Companies House — the submission gives Dagenham RM9 6XX but Companies House holds Barking IG11 8BL." },
+        { "tone": "red", "text": "Action needed", "checkId": "reg-29", "reason": "Registration fee of £2,842.00 is outstanding. The application cannot be accepted until payment is received." }
+      ],
       "stages": [
         {
           "title": "Background",

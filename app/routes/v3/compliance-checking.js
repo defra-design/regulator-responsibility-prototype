@@ -119,6 +119,45 @@ function decorateSubmission (submission, doneMap, demoDate) {
   return submission;
 }
 
+// Flags surfaced on the producer overview — one group per open submission.
+// Collects the submission-level `flags` array plus any row-level `flag`s on the
+// packaging data, joins each to its checklist check for the title, and sorts
+// red (investigate / action needed) above amber (check).
+function buildFlagGroups (data) {
+  return (data.producer.openSubmissions || []).map(function (open) {
+    var sub = findSubmission(data, open.type);
+    var items = [];
+    if (sub) {
+      (sub.flags || []).forEach(function (f) { items.push({ flag: f, row: null }); });
+      (sub.packagingData || []).forEach(function (row) {
+        if (row.flag) { items.push({ flag: row.flag, row: row }); }
+      });
+    }
+    var flags = items.map(function (item) {
+      var check = (sub && item.flag.checkId) ? findCheck(sub, item.flag.checkId) : null;
+      return {
+        checkId: item.flag.checkId,
+        checkTitle: check ? check.title : null,
+        tone: item.flag.tone,
+        tagText: item.flag.text,
+        reason: item.flag.reason,
+        row: item.row
+      };
+    });
+    flags.sort(function (a, b) {
+      return (a.tone === 'red' ? 0 : 1) - (b.tone === 'red' ? 0 : 1);
+    });
+    return {
+      type: open.type,
+      typeLabel: sub ? sub.typeLabel : open.typeLabel,
+      period: sub ? sub.period : null,
+      refNumber: open.refNumber,
+      date: open.date,
+      flags: flags
+    };
+  });
+}
+
 function summariseCase (submission, doneMap, demoDate) {
   var progress = computeProgress(submission, doneMap);
   return {
@@ -360,6 +399,7 @@ function registerComplianceCheckingRoutes (router) {
         subType: pSubType,
         checkProgress: pProgress,
         checkRag: pRag,
+        flagGroups: buildFlagGroups(data),
         flash: flash
       });
     }

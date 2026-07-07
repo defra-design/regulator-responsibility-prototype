@@ -1,53 +1,70 @@
 {#
-  Open submissions section. Copied from producer-view/version-1/includes/section-open.njk
-  into this isolated folder. Organisation details now sit compactly above the
-  sub-navigation (in producer-view.njk). The open-submissions table names the
-  submission type and links straight into the compliance checks.
+  Overview section — flags raised on the producer's open submissions.
+  Replaces the previous open-submissions table: instead of listing the
+  submissions it surfaces the flags / risky items needing action, grouped by
+  submission type. Each flag names the check it came from, says what was found
+  (with the data row for row-level packaging flags), carries a severity tag,
+  and links into the full check detail. flagGroups is built in
+  app/routes/v3/compliance-checking.js from the submission-level `flags`
+  arrays plus the row-level packaging `flag`s. Tag colours reuse the
+  red/amber convention from packaging-data-table.njk.
 #}
 
-<h2 class="govuk-heading-m">Open submissions</h2>
+<h2 class="govuk-heading-m">Flags</h2>
+<p class="govuk-body">Things to check or action on this producer's open submissions.</p>
 
-{% if openSubmissions | length > 0 %}
+{% if flagGroups | length > 0 %}
 
-  {% set openStatusClasses = {
-    'Accepted': 'govuk-tag--green',
-    'Rejected': 'govuk-tag--red',
-    'Cancelled': 'govuk-tag--grey',
-    'Queried': 'govuk-tag--yellow',
-    'Pending': 'govuk-tag--blue'
-  } %}
+  {% for group in flagGroups %}
 
-  {% set openRows = [] %}
-  {% for sub in openSubmissions %}
-    {% set statusHtml %}
-      {{ govukTag({ text: sub.status or 'Pending', classes: openStatusClasses[sub.status] or 'govuk-tag--blue' }) }}
-    {% endset %}
-    {% set actionHtml %}
-      <a href="{{ base }}?type={{ sub.type }}" class="govuk-link govuk-link--no-visited-state">Start checks<span class="govuk-visually-hidden"> for the {{ sub.typeLabel | lower }} submission</span></a>
-    {% endset %}
-    {% set openRows = (openRows.push([
-      { text: sub.typeLabel or '—' },
-      { text: sub.refNumber or '—' },
-      { text: sub.date or '—' },
-      { text: sub.submittedBy or '—' },
-      { html: statusHtml },
-      { html: actionHtml }
-    ]), openRows) %}
+    <h3 class="govuk-heading-s govuk-!-margin-bottom-1">{{ group.typeLabel }}</h3>
+    <p class="govuk-hint govuk-!-margin-top-0 govuk-!-margin-bottom-2">{{ group.period }} &middot; {{ group.refNumber }} &middot; submitted {{ group.date }}</p>
+
+    {% if group.flags | length > 0 %}
+
+      {% set flagRows = [] %}
+      {% for item in group.flags %}
+        {% set severityHtml %}
+          {{ govukTag({ text: item.tagText, classes: "govuk-tag--red" if item.tone == "red" else "govuk-tag--yellow" }) }}
+        {% endset %}
+        {% set detailHtml %}
+          {{ item.reason }}
+          {% if item.row %}
+            <span class="govuk-hint govuk-!-display-block govuk-!-margin-bottom-0 govuk-!-margin-top-1">{{ item.row.material }}{% if item.row.materialSubtype %} ({{ item.row.materialSubtype }}){% endif %} &middot; {{ item.row.packagingType | lower }} &middot; {{ item.row.packagingClass | lower }} &middot; {{ item.row.weightTonnes }} tonnes</span>
+          {% endif %}
+        {% endset %}
+        {% set actionHtml %}
+          <a href="{{ base }}?type={{ group.type }}&check={{ item.checkId }}" class="govuk-link govuk-link--no-visited-state">Review<span class="govuk-visually-hidden"> {{ item.checkTitle | lower }}</span></a>
+        {% endset %}
+        {% set flagRows = (flagRows.push([
+          { text: item.checkTitle or '—' },
+          { html: detailHtml },
+          { html: severityHtml },
+          { html: actionHtml }
+        ]), flagRows) %}
+      {% endfor %}
+
+      {{ govukTable({
+        caption: "Flags raised on the " + (group.typeLabel | lower),
+        captionClasses: "govuk-table__caption--s govuk-visually-hidden",
+        head: [
+          { text: "Flag", classes: "govuk-!-width-one-quarter" },
+          { text: "Detail" },
+          { text: "Severity" },
+          { text: "Action" }
+        ],
+        rows: flagRows
+      }) }}
+
+    {% else %}
+      <p class="govuk-body app-empty-state">No flags raised on this submission.</p>
+    {% endif %}
+
+    <p class="govuk-body govuk-!-margin-bottom-7">
+      <a href="{{ base }}?type={{ group.type }}" class="govuk-link govuk-link--no-visited-state">View all checks<span class="govuk-visually-hidden"> for the {{ group.typeLabel | lower }}</span></a>
+    </p>
+
   {% endfor %}
-
-  {{ govukTable({
-    caption: "Open submissions awaiting action",
-    captionClasses: "govuk-table__caption--s govuk-visually-hidden",
-    head: [
-      { text: "Submission type" },
-      { text: "Reference" },
-      { text: "Received" },
-      { text: "Submitted by" },
-      { text: "Status" },
-      { text: "Action" }
-    ],
-    rows: openRows
-  }) }}
 
 {% else %}
   {{ govukInsetText({

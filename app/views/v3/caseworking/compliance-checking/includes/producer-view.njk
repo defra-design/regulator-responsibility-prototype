@@ -4,8 +4,9 @@
   Mirrors producer-view/version-1: org-header + MoJ sub-nav + a section
   (overview | coc | packaging | registrations | people).
   The compliance-checks action lives inside the current-submission summary list
-  on the packaging and registrations sections, and on the overview's open
-  submissions. producer = mock producer record. section = active section.
+  on the packaging and registrations sections; the overview surfaces the flags
+  raised on the open submissions, each linking into its check detail.
+  producer = mock producer record. section = active section.
   checkProgress / checkRag / subType describe the section's compliance checks
   (packaging / registrations only).
 #}
@@ -15,7 +16,7 @@
 
 {# ── Sub-navigation (copied from sub-nav.njk, repointed to this POC) ──── #}
 {% set navSections = [
-  { key: 'overview',      label: 'Open submissions' },
+  { key: 'overview',      label: 'Overview' },
   { key: 'coc',           label: 'Certificates of compliance' },
   { key: 'packaging',     label: 'Packaging data' },
   { key: 'registrations', label: 'Registrations' },
@@ -37,8 +38,7 @@
   <div class="govuk-grid-column-full">
 
     {% if section == 'coc' %}
-      {% set certificate = producer.certificate %}
-      {% set certificateHistory = [producer.certificate] if producer.certificate else [] %}
+      {% set certificates = producer.certificates %}
       {% include version ~ "/caseworking/compliance-checking/includes/producer-section-coc.njk" %}
 
     {% elif section == 'people' %}
@@ -56,7 +56,7 @@
       {% include version ~ "/caseworking/compliance-checking/includes/producer-section-registrations.njk" %}
 
     {% else %}
-      {% set openSubmissions = producer.openSubmissions %}
+      {# flagGroups comes from the route (buildFlagGroups) #}
       {% include version ~ "/caseworking/compliance-checking/includes/producer-section-overview.njk" %}
     {% endif %}
 
