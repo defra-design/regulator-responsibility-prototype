@@ -104,9 +104,12 @@ async function runAutoChecks (submission, org) {
 // Regroup the staged checklist into the three bands the page renders:
 // checked by the system (rule), flags to review (flag), checks to do
 // (judgement + admin). Each check keeps its stage title for context.
-function groupChecks (submission) {
+// partId filters to one part of a multi-part submission (stage.part);
+// omit it for the whole checklist.
+function groupChecks (submission, partId) {
   var groups = { system: [], flags: [], manual: [] };
   (submission.stages || []).forEach(function (stage) {
+    if (partId && stage.part !== partId) { return; }
     (stage.checks || []).forEach(function (check) {
       check.stageTitle = stage.title;
       if (check.tier === 'rule') { groups.system.push(check); }
@@ -125,47 +128,80 @@ function groupChecks (submission) {
 // manual check — so progress.total counts only the checks needing a person.
 // ---------------------------------------------------------------------------
 
-function computeProgress (submission, doneMap) {
+// Tally one set of grouped checks into per-band counts.
+function countBands (groups, doneMap, type) {
   var counts = {
-    system: { total: 0, pass: 0, na: 0, fail: 0, couldNotCheck: 0, actioned: 0, needsAction: 0 },
-    flags: { total: 0, reviewed: 0, red: 0, amber: 0, green: 0 },
-    manual: { total: 0, done: 0 }
+    system: { total: groups.system.length, pass: 0, na: 0, fail: 0, couldNotCheck: 0, actioned: 0, needsAction: 0 },
+    flags: { total: groups.flags.length, reviewed: 0, red: 0, amber: 0, green: 0 },
+    manual: { total: groups.manual.length, done: 0 }
   };
-  var humanTotal = 0;
-  var humanDone = 0;
-  eachCheck(submission, function (check) {
-    var done = !!doneMap[submission.type + ':' + check.id];
-    if (check.tier === 'rule') {
-      counts.system.total += 1;
-      var outcome = check.result ? check.result.outcome : 'could-not-check';
-      if (outcome === 'pass') { counts.system.pass += 1; }
-      else if (outcome === 'na') { counts.system.na += 1; }
-      else {
-        if (outcome === 'fail') { counts.system.fail += 1; } else { counts.system.couldNotCheck += 1; }
-        humanTotal += 1;
-        if (done) { counts.system.actioned += 1; humanDone += 1; }
-        else { counts.system.needsAction += 1; }
-      }
-    } else if (check.tier === 'flag') {
-      counts.flags.total += 1;
-      if (check.rag && counts.flags[check.rag.rating] !== undefined) { counts.flags[check.rag.rating] += 1; }
-      humanTotal += 1;
-      if (done) { counts.flags.reviewed += 1; humanDone += 1; }
-    } else {
-      counts.manual.total += 1;
-      humanTotal += 1;
-      if (done) { counts.manual.done += 1; humanDone += 1; }
+  var isDone = function (check) { return !!doneMap[type + ':' + check.id]; };
+  groups.system.forEach(function (check) {
+    var outcome = check.result ? check.result.outcome : 'could-not-check';
+    if (outcome === 'pass') { counts.system.pass += 1; }
+    else if (outcome === 'na') { counts.system.na += 1; }
+    else {
+      if (outcome === 'fail') { counts.system.fail += 1; } else { counts.system.couldNotCheck += 1; }
+      if (isDone(check)) { counts.system.actioned += 1; } else { counts.system.needsAction += 1; }
     }
   });
+  groups.flags.forEach(function (check) {
+    if (check.rag && counts.flags[check.rag.rating] !== undefined) { counts.flags[check.rag.rating] += 1; }
+    if (isDone(check)) { counts.flags.reviewed += 1; }
+  });
+  groups.manual.forEach(function (check) {
+    if (isDone(check)) { counts.manual.done += 1; }
+  });
+  return counts;
+}
+
+// Checks needing a person within a set of band counts.
+function humanOf (counts) {
   return {
-    total: humanTotal,
-    done: humanDone,
-    remaining: humanTotal - humanDone,
-    percent: humanTotal ? Math.round((humanDone / humanTotal) * 100) : 0,
-    allDone: humanTotal > 0 && humanDone === humanTotal,
+    total: counts.system.fail + counts.system.couldNotCheck + counts.flags.total + counts.manual.total,
+    done: counts.system.actioned + counts.flags.reviewed + counts.manual.done
+  };
+}
+
+function computeProgress (submission, doneMap) {
+  var counts = countBands(groupChecks(submission), doneMap, submission.type);
+  var human = humanOf(counts);
+  var parts = {};
+  (submission.parts || []).forEach(function (part) {
+    var partCounts = countBands(groupChecks(submission, part.id), doneMap, submission.type);
+    var partHuman = humanOf(partCounts);
+    parts[part.id] = {
+      total: partHuman.total,
+      done: partHuman.done,
+      remaining: partHuman.total - partHuman.done,
+      counts: partCounts
+    };
+  });
+  return {
+    total: human.total,
+    done: human.done,
+    remaining: human.total - human.done,
+    percent: human.total ? Math.round((human.done / human.total) * 100) : 0,
+    allDone: human.total > 0 && human.done === human.total,
     counts: counts,
+    parts: parts,
     checksTotal: counts.system.total + counts.flags.total + counts.manual.total
   };
+}
+
+// A part is locked while any earlier part still has checks needing a person —
+// the sequencing: registration details are checked before the H1 packaging
+// data, because the data is judged against what the organisation said it does.
+function isPartLocked (submission, progress, partId) {
+  if (!submission.parts || !partId) { return false; }
+  var locked = false;
+  var earlierRemaining = 0;
+  submission.parts.some(function (part) {
+    if (part.id === partId) { locked = earlierRemaining > 0; return true; }
+    earlierRemaining += (progress.parts[part.id] || {}).remaining || 0;
+    return false;
+  });
+  return locked;
 }
 
 // Green = all done. Red = not started, or overdue with checks remaining.
@@ -185,14 +221,26 @@ function computeRag (progress, deadline, demoDate) {
 }
 
 // Overlay session done-state onto a fresh submission copy and attach the
-// three-band groups, progress and RAG. Requires runAutoChecks() first.
+// part views (one per checklist part, or a single anonymous one), each with
+// its three-band groups, band counts and locked state, plus overall progress
+// and RAG. Requires runAutoChecks() first.
 function decorateSubmission (submission, doneMap, demoDate) {
   eachCheck(submission, function (check) {
     check.done = !!doneMap[submission.type + ':' + check.id];
   });
-  submission.groups = groupChecks(submission);
   submission.progress = computeProgress(submission, doneMap);
   submission.rag = computeRag(submission.progress, submission.deadline, demoDate);
+  var defs = submission.parts || [{ id: null, label: null }];
+  submission.partViews = defs.map(function (part) {
+    return {
+      id: part.id,
+      label: part.label,
+      groups: groupChecks(submission, part.id),
+      counts: part.id ? submission.progress.parts[part.id].counts : submission.progress.counts,
+      remaining: part.id ? submission.progress.parts[part.id].remaining : submission.progress.remaining,
+      locked: isPartLocked(submission, submission.progress, part.id)
+    };
+  });
   return submission;
 }
 
@@ -261,9 +309,21 @@ function summariseCase (submission, doneMap, demoDate) {
     typeLabel: submission.typeLabel,
     period: submission.period,
     deadlineLabel: submission.deadlineLabel,
+    detail: (submission.parts && submission.parts.length > 1)
+      ? 'Includes ' + submission.parts.slice(1).map(function (p) { return p.label; }).join(' and ')
+      : null,
     progress: progress,
     rag: computeRag(progress, submission.deadline, demoDate)
   };
+}
+
+// The part a check belongs to (via its stage), or null on part-less submissions.
+function findCheckPart (submission, checkId) {
+  var partId = null;
+  eachCheck(submission, function (check, stage) {
+    if (check.id === checkId) { partId = stage.part || null; }
+  });
+  return partId;
 }
 
 // ---------------------------------------------------------------------------
@@ -436,6 +496,7 @@ function registerComplianceCheckingRoutes (router) {
         submission: submission,
         check: check,
         checkDone: !!doneMap[type + ':' + checkId],
+        partLocked: isPartLocked(submission, computeProgress(submission, doneMap), findCheckPart(submission, checkId)),
         verification: verification
       });
     }
@@ -443,6 +504,12 @@ function registerComplianceCheckingRoutes (router) {
     // 2. Submission checklist
     if (submission) {
       await runAutoChecks(submission, data.org);
+      // The H1 data table for the registration's H1 part — single source, the
+      // same rows the ?view=data viewer renders.
+      if (submission.parts && data.dataViewers && data.dataViewers['packaging-h1']) {
+        submission.h1PackagingData = data.dataViewers['packaging-h1'].rows;
+        submission.h1PeriodLabel = data.dataViewers['packaging-h1'].periodLabel;
+      }
       var decorated = decorateSubmission(submission, doneMap, data.demoDate);
       return res.render(version + '/' + VIEW, {
         version: version,
@@ -522,7 +589,9 @@ function registerComplianceCheckingRoutes (router) {
   });
 
   // Toggle a single check done/not-done, then return to the checklist.
-  router.post(BASE + '/toggle-check', function (req, res) {
+  // Guarded so a check in a locked part cannot be toggled — the parts are
+  // sequenced and the gate must hold server-side too.
+  router.post(BASE + '/toggle-check', async function (req, res) {
     var version = getVersion(req);
     var base = '/' + version + BASE;
     var sd = sessionData(req);
@@ -530,6 +599,18 @@ function registerComplianceCheckingRoutes (router) {
     var checkId = req.body['check-id'];
 
     if (type && checkId) {
+      var data = loadData();
+      var submission = findSubmission(data, type);
+      if (submission && submission.parts) {
+        await runAutoChecks(submission, data.org);
+        var progress = computeProgress(submission, sd[SK.checks] || {});
+        var partId = findCheckPart(submission, checkId);
+        if (isPartLocked(submission, progress, partId)) {
+          var earlier = submission.parts[0] ? submission.parts[0].label : 'earlier';
+          setFlash(sd, 'Complete the ' + (earlier.charAt(0).toLowerCase() + earlier.slice(1)) + ' first.', 'important');
+          return res.redirect(base + '?type=' + encodeURIComponent(type));
+        }
+      }
       var key = type + ':' + checkId;
       sd[SK.checks] = sd[SK.checks] || {};
       if (sd[SK.checks][key]) { delete sd[SK.checks][key]; }
