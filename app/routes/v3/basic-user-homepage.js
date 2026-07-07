@@ -77,7 +77,7 @@ function registerBasicUserHomepageRoutes (router) {
     var all = gatherItems(req)
 
     var groups = [
-      { key: 'enrolment', label: 'Approved and delegated people', dateHeader: 'Application date', showOrgId: false, showReference: false, showSubType: true, subTypeHeader: 'Type', items: [] },
+      { key: 'enrolment', label: 'Approved people', dateHeader: 'Application date', showOrgId: false, showReference: false, showSubType: true, subTypeHeader: 'Type', items: [] },
       { key: 'registration', label: 'Registration', dateHeader: 'Date submitted', showOrgId: true, showReference: true, showSubType: false, items: [] },
       { key: 'packaging', label: 'Packaging data', dateHeader: 'Date submitted', showOrgId: true, showReference: true, showSubType: false, items: [] },
       { key: 'coc', label: 'Certificates of compliance', dateHeader: 'Date submitted', showOrgId: true, showReference: false, showSubType: false, items: [] }

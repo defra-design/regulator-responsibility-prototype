@@ -1312,7 +1312,7 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
     .map(function (a) {
       return {
         processKey: 'enrolment',
-        process: 'Approved and delegated people',
+        process: 'Approved people',
         orgName: a.organisation,
         orgId: '',
         reference: a.submissionId || '',
