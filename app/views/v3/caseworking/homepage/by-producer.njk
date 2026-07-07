@@ -1,0 +1,84 @@
+{# ============================================================
+   Basic-user homepage — Option 3: grouped by producer.
+
+   Every outstanding submission assigned to the user is grouped under the
+   producer it belongs to. From each group the user can:
+   - open the single producer page (the producer name links to it), or
+   - open any individual submission (each row's process links to its detail
+     page).
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/?tab=caseworking"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <span class="govuk-caption-xl">Environment Agency</span>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">pEPR: Regulators' Service</h1>
+
+    {# ── Search for a producer ─────────────────────── #}
+    {% include "v3/caseworking/homepage/includes/producer-search.njk" %}
+
+    {# ── My tasks, grouped by producer ─────────────── #}
+    <h2 class="govuk-heading-l govuk-!-margin-bottom-4">My Tasks</h2>
+    <p class="govuk-body-l govuk-!-margin-bottom-6">
+      <strong>{{ totalCount }}</strong> submission{{ "s" if totalCount != 1 }} across <strong>{{ producerCount }}</strong> producer{{ "s" if producerCount != 1 }} assigned to you
+    </p>
+
+    {% if producers and producers.length > 0 %}
+      {% for producer in producers %}
+        <div class="app-producer-group govuk-!-margin-bottom-6">
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-1">
+            {% if producer.producerHref %}
+              <a href="{{ producer.producerHref }}" class="govuk-link govuk-link--no-visited-state">{{ producer.orgName }}</a>
+            {% else %}
+              {{ producer.orgName }}
+            {% endif %}
+          </h3>
+          {% if producer.orgId %}
+            <p class="govuk-body-s govuk-!-margin-bottom-3">Organisation ID: {{ producer.orgId }}</p>
+          {% endif %}
+
+          <table class="govuk-table v3-compact-table govuk-!-margin-bottom-0">
+            <caption class="govuk-table__caption govuk-visually-hidden">Submissions assigned to you for {{ producer.orgName }}</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th class="govuk-table__header govuk-!-width-one-half" scope="col">Submission</th>
+                <th class="govuk-table__header" scope="col">Date</th>
+                <th class="govuk-table__header" scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              {% for item in producer.items %}
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">
+                    <a href="{{ item.detailHref }}" class="govuk-link govuk-link--no-visited-state">{{ item.process }}</a>
+                  </td>
+                  <td class="govuk-table__cell">{{ item.dateLabel or '—' }}</td>
+                  <td class="govuk-table__cell">
+                    {{ govukTag({ text: item.status, classes: item.statusClass + ' govuk-!-font-size-16' }) }}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="govuk-body">You have no submissions assigned to you.</p>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

@@ -1314,7 +1314,7 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
         processKey: 'enrolment',
         process: 'Approved people',
         orgName: a.organisation,
-        orgId: '',
+        orgId: a.submissionId || '',
         reference: a.submissionId || '',
         subType: a.type || '',
         status: a.displayStatus,

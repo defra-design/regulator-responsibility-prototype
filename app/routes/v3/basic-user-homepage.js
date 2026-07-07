@@ -133,6 +133,47 @@ function registerBasicUserHomepageRoutes (router) {
       totalCount: all.length
     }, buildSearch(req)))
   })
+
+  // Option 3 — grouped by producer. Every assigned submission for a producer
+  // sits together under one heading, so the user can jump straight to the
+  // single producer page or to any individual submission.
+  router.get('/caseworking/homepage/by-producer', function (req, res) {
+    applyCaseworker(req)
+    var all = gatherItems(req)
+
+    // Group items by producer (orgId where present, else the org name).
+    var byKey = {}
+    var order = []
+    all.forEach(function (it) {
+      var key = it.orgId || it.orgName
+      if (!byKey[key]) {
+        byKey[key] = {
+          orgName: it.orgName,
+          orgId: it.orgId || '',
+          producerHref: it.orgId ? ('/' + version + '/caseworking/producer-view/version-1?orgId=' + encodeURIComponent(it.orgId)) : null,
+          items: []
+        }
+        order.push(key)
+      }
+      byKey[key].items.push(it)
+    })
+
+    // Each producer's submissions oldest-first; producers sorted A–Z by name.
+    var producers = order.map(function (k) { return byKey[k] })
+    producers.forEach(function (p) {
+      p.items.sort(byDateAsc)
+      p.count = p.items.length
+    })
+    producers.sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+
+    res.render(version + '/caseworking/homepage/by-producer', Object.assign({
+      version: version,
+      pagePath: '/' + version + '/caseworking/homepage/by-producer',
+      producers: producers,
+      producerCount: producers.length,
+      totalCount: all.length
+    }, buildSearch(req)))
+  })
 }
 
 module.exports = { registerBasicUserHomepageRoutes }
