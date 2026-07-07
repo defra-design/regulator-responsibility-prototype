@@ -1,5 +1,5 @@
 {
-  "_note": "Isolated mock data for the 'compliance checking flow' proof of concept. Self-contained: not read or written by any other route. The compliance checks are grounded in the real EA 'Large Direct Registrants' registration and POM application checklists (see /docs/caseworking/compliance-checks/regulator-checklist-direct-registrants and app/assets/downloads). Checks are tiered Rule / Flag / Judgement / Admin. Checks with a 'ch' field are verified live against the Companies House API client (app/lib/companies-house.js, mock fallback). The demo org's companyNumber 13112463 exists in app/data/mock/companies-house-mock.js so verification returns data with no API key. Dates are arranged around a fixed demoDate so progress and RAG stay reproducible. The packaging submission carries a 'packagingData' row-level array (schema mirrors app/assets/downloads/sample-packaging-data-file-2025-H2.csv, weights in tonnes per the compliance-checks tonnage convention) so the checklist can be viewed alongside the actual submitted data instead of only a filename + dead download link. A few rows carry a 'flag' matching a specific check (e.g. pom-10, pom-16) as a worked example. The registration submission carries a submission-level 'flags' array (same shape, no data row); both kinds are surfaced, grouped by submission, on the producer overview. openSubmissions holds only the registration — registration and packaging submissions happen at different times of year, so only one is open at once; the packaging checklist remains reachable via the team-lead overview and ?type=packaging. The reg-12 address flag matches the live Companies House mock (13112463's registered office is Barking IG11 8BL, not the declared Dagenham address) and the reg-29 fee flag matches producer.currentRegistration.registrationFees.totalOutstanding. Per the spreadsheet landscape analysis (category C auto-check binary -> tier 'rule', category D auto-check RAG -> tier 'flag'), rule-tier checks WITHOUT a 'ch' field carry an 'auto' object ({ outcome: pass|fail|na, found, reason }) — the mocked result of the system running the check itself; rule-tier checks WITH 'ch' get their pass/fail computed live from Companies House instead. Flag-tier checks carry a 'rag' object ({ rating: green|amber|red, reason }) — a system-raised signal a caseworker reviews and decides on. Fails and non-green ratings are grounded in this file's data: reg-29/reg-30 in the outstanding fee, pom-09 in the unrated Cork household row, pom-02 in the undeclared distributor rows, and pom-10/13/16/17 in the row-level flags. Judgement- and admin-tier checks carry neither and stay manual to-dos.",
+  "_note": "Isolated mock data for the 'compliance checking flow' proof of concept. Self-contained: not read or written by any other route. The compliance checks are grounded in the real EA 'Large Direct Registrants' registration and POM application checklists (see /docs/caseworking/compliance-checks/regulator-checklist-direct-registrants and app/assets/downloads). Checks are tiered Rule / Flag / Judgement / Admin. Checks with a 'ch' field are verified live against the Companies House API client (app/lib/companies-house.js, mock fallback). The demo org's companyNumber 13112463 exists in app/data/mock/companies-house-mock.js so verification returns data with no API key. Dates are arranged around a fixed demoDate so progress and RAG stay reproducible. The packaging submission carries a 'packagingData' row-level array (schema mirrors app/assets/downloads/sample-packaging-data-file-2025-H2.csv, weights in tonnes per the compliance-checks tonnage convention) so the checklist can be viewed alongside the actual submitted data instead of only a filename + dead download link. A few rows carry a 'flag' matching a specific check (e.g. pom-10, pom-16) as a worked example. The registration submission carries a submission-level 'flags' array (same shape, no data row); both kinds are surfaced, grouped by submission, on the producer overview. openSubmissions holds only the registration — registration and packaging submissions happen at different times of year, so only one is open at once; the packaging checklist remains reachable via the team-lead overview and ?type=packaging. The reg-12 address flag matches the live Companies House mock (13112463's registered office is Barking IG11 8BL, not the declared Dagenham address) and the reg-29 fee flag matches producer.currentRegistration.registrationFees.totalOutstanding. Per the spreadsheet landscape analysis (category C auto-check binary -> tier 'rule', category D auto-check RAG -> tier 'flag'), rule-tier checks WITHOUT a 'ch' field carry an 'auto' object ({ outcome: pass|fail|na, found, reason }) — the mocked result of the system running the check itself; rule-tier checks WITH 'ch' get their pass/fail computed live from Companies House instead. Flag-tier checks carry a 'rag' object ({ rating: green|amber|red, reason }) — a system-raised signal a caseworker reviews and decides on. Fails and non-green ratings are grounded in this file's data: reg-29/reg-30 in the outstanding fee, pom-09 in the unrated Cork household row, pom-02 in the undeclared distributor rows, and pom-10/13/16/17 in the row-level flags. Judgement- and admin-tier checks carry neither and stay manual to-dos. The registration submission is TWO-PART (parts + a 'part' marker on each stage), mirroring the real EA process: part 'details' = the registration details checklist (reg-*), part 'h1' = the H1 version of the POM checklist (h1-*), because H1 packaging data is submitted with the registration, not as a separate event, and registration cannot be granted until it is accepted. The h1-* checks are copied verbatim from the pom-* (H2) set minus pom-28 (payment — the H1 fee check is reg-29/30) and pom-30 (final admin — reg-33 sends the registration letter), with only the pom-02 mirror reworded to the H1 'org details CSV' phrasing; their outcomes are grounded in dataViewers['packaging-h1'].rows (all 8 household rows RAM-rated, glass/aluminium drinks units present, no service-provider/self-managed data, distributor tonnage not in the org details CSV -> h1-02 amber). The pom-* checklist stays the standalone H2 process. packagingDataHistory rows carry 'origin' ('Data submission' vs 'With <year> registration') and the current registration's H1 data appears in the packaging tab via currentRegistration.h1Packaging, not as a submission.",
   "demoDate": "2026-06-23",
   "demoDateLabel": "23 June 2026",
 
@@ -31,13 +31,13 @@
       "packagingDataFile": "PackagingData_552103_july--december-2025.csv"
     },
     "packagingDataHistory": [
-      { "submissionPeriod": "January to June 2025 (H1)", "refNumber": "P25EP5521030001", "dateSubmitted": "1 Oct 2025", "submittedBy": "Mohammed Yusuf Rab", "status": "Accepted" },
-      { "submissionPeriod": "July to December 2024 (H2)", "refNumber": "P24EP5521030002", "dateSubmitted": "3 Apr 2025", "submittedBy": "Mohammed Yusuf Rab", "status": "Accepted" },
-      { "submissionPeriod": "January to June 2024 (H1)", "refNumber": "P24EP5521030001", "dateSubmitted": "30 Sep 2024", "submittedBy": "Mohammed Yusuf Rab", "status": "Accepted" }
+      { "submissionPeriod": "July to December 2024 (H2)", "refNumber": "P24EP5521030002", "dateSubmitted": "3 Apr 2025", "submittedBy": "Mohammed Yusuf Rab", "status": "Accepted", "origin": "Data submission" },
+      { "submissionPeriod": "January to June 2024 (H1)", "refNumber": "P24EP5521030001", "dateSubmitted": "30 Sep 2024", "submittedBy": "Mohammed Yusuf Rab", "status": "Accepted", "origin": "With 2025 registration" }
     ],
     "currentRegistration": {
       "period": "2026",
       "refNumber": "R26EP5521030001",
+      "h1Packaging": { "submissionPeriod": "January to June 2025 (H1)", "dateSubmitted": "1 Oct 2025", "status": "Pending", "origin": "With 2026 registration", "dataset": "packaging-h1" },
       "status": "Pending",
       "statusColour": "blue",
       "submitted": "1 October 2025",
@@ -203,6 +203,10 @@
       "status": "Pending",
       "deadline": "2026-07-31",
       "deadlineLabel": "31 July 2026",
+      "parts": [
+        { "id": "details", "label": "Registration details checks" },
+        { "id": "h1", "label": "H1 packaging data checks" }
+      ],
       "flags": [
         { "tone": "amber", "text": "Check", "checkId": "reg-12", "reason": "Registered office address does not match Companies House — the submission gives Dagenham RM9 6XX but Companies House holds Barking IG11 8BL." },
         { "tone": "red", "text": "Investigate", "checkId": "reg-29", "reason": "Registration fee of £2,842.00 is outstanding. The application cannot be accepted until payment is received." }
@@ -210,6 +214,7 @@
       "stages": [
         {
           "title": "Background",
+          "part": "details",
           "checks": [
             { "id": "reg-01", "title": "Audit history and freerider check", "tier": "judgement", "whatToVerify": "Whether the producer has had an audit in the last year or has one scheduled, including freerider inspections, so the case can be reallocated or any outstanding findings taken into account before assessing.", "howDone": "Look on the audit tracking tool — check the onsite/remote audits tab and the freerider inspections tab. If there is or is due an audit, speak to the auditing officer about reallocating, or factor in any outstanding findings.", "dataTool": "Audit tracking tool" },
             { "id": "reg-02", "title": "Get a feel for the company", "tier": "judgement", "whatToVerify": "Build a picture of the business — what they sell, whether they are a brand owner, whether their packaging ends up in a household bin — to sense-check that declared activities and data are as expected.", "howDone": "Do a web search and look at the company website to form general questions to hold in mind through the rest of the checklist.", "dataTool": "Company website and web search" }
@@ -217,6 +222,7 @@
         },
         {
           "title": "Thresholds",
+          "part": "details",
           "checks": [
             { "id": "reg-03", "title": "Declared large, not small producer", "tier": "rule", "whatToVerify": "The producer declared as a large producer. Small producers are out of scope for this checklist and go to a process driver.", "howDone": "Check the stated producer size. If small, hand off to a process driver.", "dataTool": "organisation_size field / Power BI Registration report", "declared": "Large producer", "auto": {"outcome":"pass","found":"Declared as a large producer","reason":"The organisation size field says large."} },
             { "id": "reg-04", "title": "Turnover over £2 million, correct format", "tier": "rule", "whatToVerify": "Turnover meets the large-producer threshold and is in the required numeric format to two decimal places (e.g. 2000000.00).", "howDone": "On the Power BI Registration report, filter by Org ID and check the last turnover is over £2m and to two decimal places.", "dataTool": "turnover field / Power BI Registration report", "declared": "4,250,000.00", "auto": {"outcome":"pass","found":"£4,250,000.00","reason":"Turnover is over £2 million and given to two decimal places."} },
@@ -226,6 +232,7 @@
         },
         {
           "title": "Organisation ID and enrolment",
+          "part": "details",
           "checks": [
             { "id": "reg-07", "title": "Org ID matches the one assigned at enrolment", "tier": "flag", "whatToVerify": "The org ID used in the submission matches the one assigned at enrolment — not just that it exists. Automated validation only checks existence, not correctness.", "howDone": "On the Power BI Enrolment report, filter by Org Name and check the Org ID matches the submission.", "dataTool": "organisation_id field / Power BI Enrolment report", "rag": {"rating":"green","reason":"Org ID 552103 matches the ID assigned at enrolment."} },
             { "id": "reg-08", "title": "Enrolment is 'Approved', not rejected or mismatched", "tier": "rule", "whatToVerify": "The enrolment status is 'Approved' and is not rejected or linked to another producer. A rejected or mismatched enrolment means rejecting the submission.", "howDone": "On the Power BI Enrolment report, confirm the status says 'Approved'; reject if linked to a rejected enrolment or another producer.", "dataTool": "Power BI Enrolment report", "auto": {"outcome":"pass","found":"Enrolment status: Approved","reason":"The enrolment is approved and linked to this producer."} },
@@ -234,12 +241,14 @@
         },
         {
           "title": "Approved person",
+          "part": "details",
           "checks": [
             { "id": "reg-10", "title": "Approved person is a current director or company secretary", "tier": "judgement", "ch": "approvedPerson", "whatToVerify": "The approved person on the account is still listed on Companies House as a current director or company secretary (a fit-and-proper read).", "howDone": "Verified against Companies House officers below. Resigned officers are excluded automatically.", "dataTool": "Companies House officers (live)" }
           ]
         },
         {
           "title": "Identity and addresses",
+          "part": "details",
           "checks": [
             { "id": "reg-11", "title": "Company name matches Companies House", "tier": "rule", "ch": "companyName", "whatToVerify": "The company name in the submission matches what is listed on Companies House. Not applicable to sole traders or partnerships.", "howDone": "Verified against the Companies House company profile below.", "dataTool": "Companies House company profile (live)" },
             { "id": "reg-12", "title": "Registered office address matches Companies House", "tier": "flag", "ch": "registeredAddress", "whatToVerify": "The registered office address matches Companies House. Applicable to Plcs and Ltds.", "howDone": "Verified against the Companies House company profile below.", "dataTool": "Companies House company profile (live)", "rag": {"rating":"amber","reason":"Registered office address does not match Companies House — the submission gives Dagenham RM9 6XX but Companies House holds Barking IG11 8BL."} },
@@ -253,6 +262,7 @@
         },
         {
           "title": "Group and subsidiary structure",
+          "part": "details",
           "checks": [
             { "id": "reg-19", "title": "Holding company lists its subsidiaries", "tier": "rule", "whatToVerify": "If reporting as a holding company, subsidiaries are listed in the general information — one HCY and at least one SUB per group registration.", "howDone": "Filter the Registration report by Org ID and check the org sub-type for one HCY and one or more SUBs; for large groups use the subsid checker.", "dataTool": "organisation_sub_type_code, subsidiary_id / Power BI", "auto": {"outcome":"na","found":"Not a group registration","reason":"The organisation sub-type shows a single registration, so holding-company checks do not apply."} },
             { "id": "reg-20", "title": "Subsidiary IDs generated via subsidiary management", "tier": "rule", "whatToVerify": "A group has used the subsidiary management functionality to generate sub IDs for all its subsidiaries.", "howDone": "Check every subsidiary has a sub ID; if not, send the producer the 'how to' wording on generating sub IDs.", "dataTool": "subsidiary_id field / Power BI", "auto": {"outcome":"na","found":"No subsidiaries","reason":"A single registration has no subsidiaries, so subsidiary ID checks do not apply."} },
@@ -262,6 +272,7 @@
         },
         {
           "title": "Activities and supporting files",
+          "part": "details",
           "checks": [
             { "id": "reg-23", "title": "Declared packaging functions recorded", "tier": "rule", "whatToVerify": "Record the declared packaging functions — brand owner, packer/filler, importer, distributor, service provider, online marketplace, seller — to carry forward as the activities the packaging data is checked against.", "howDone": "Read the relevant function columns in the Registration report and note each declared function.", "dataTool": "packaging_activity_* fields / Power BI", "declared": "Brand owner, Packer/filler, Importer", "auto": {"outcome":"pass","found":"Brand owner, Packer/filler, Importer","reason":"3 declared functions recorded to check the packaging data against."} },
             { "id": "reg-24", "title": "Website reflects main packaging function", "tier": "judgement", "whatToVerify": "A sense check that the company website reflects its main packaging function.", "howDone": "Compare the declared main function with the company website; if unclear, speak to the process driver.", "dataTool": "Company website" },
@@ -273,12 +284,95 @@
         },
         {
           "title": "Decision and admin",
+          "part": "details",
           "checks": [
             { "id": "reg-29", "title": "Confirm payment and correct registration fee", "tier": "rule", "whatToVerify": "Payment has been received and the registration fee is calculated correctly (registration only — data submissions are free, except resubmissions).", "howDone": "Locate payment on RPD. Check the fee: £2,620 for an individual producer, plus per-subsidiary and online-marketplace amounts, plus a £332 late fee if received after 1 October.", "dataTool": "RPD payment record / BACS log", "auto": {"outcome":"fail","found":"£2,842.00 outstanding","reason":"No payment has been received against the registration fee of £2,842.00."} },
             { "id": "reg-30", "title": "No acceptance before payment received", "tier": "rule", "whatToVerify": "The application must not be accepted on RPD until payment has been received.", "howDone": "Confirm payment has cleared on RPD before any acceptance action.", "dataTool": "RPD payment record", "auto": {"outcome":"fail","found":"Payment not received","reason":"The registration fee is outstanding, so the application cannot be accepted yet."} },
             { "id": "reg-31", "title": "Accept or reject the registration file on RPD", "tier": "admin", "whatToVerify": "The decision step: accept or reject the registration file on RPD. The application may be queried or returned first if responses need amending.", "howDone": "Accept or reject on RPD; if responses need amending, query or return the application and record details.", "dataTool": "RPD" },
             { "id": "reg-32", "title": "Holding company — separate checklist per subsidiary", "tier": "admin", "whatToVerify": "If the registrant is a holding company, the registration checklist must be completed separately for each subsidiary.", "howDone": "After the main registration section, complete a separate copy of the subsidiaries general info checklist for each subsidiary.", "dataTool": "Registration checklist" },
             { "id": "reg-33", "title": "Final admin steps (report, OAT, letter, tracker, filing)", "tier": "admin", "whatToVerify": "The closing admin: producing a report and OAT, emailing the producer, saving correspondence, updating the tracker and sending a registration letter.", "howDone": "Produce a report and OAT and email from the producers inbox; save correspondence to SharePoint; update the tracker; send the registration letter from the template.", "dataTool": "RPD, email, SharePoint, tracker, templates" }
+          ]
+        },
+        {
+          "title": "File received",
+          "part": "h1",
+          "checks": [
+            { "id": "h1-01", "title": "File received on time", "tier": "rule", "whatToVerify": "The packaging data file was received within the reporting deadline for the period.", "howDone": "Check the received date and time against the reporting deadline for the submission period and record whether it was on time.", "dataTool": "submission_period field / RPD receipt metadata", "auto": { "outcome": "pass", "found": "Received 1 October 2025", "reason": "The file was received with the registration by the 1 October deadline." } }
+          ]
+        },
+        {
+          "title": "Activities reported",
+          "part": "h1",
+          "checks": [
+            { "id": "h1-02", "title": "Tonnages against all registered activities, matching the business", "tier": "flag", "whatToVerify": "Tonnages are entered against all the activities specified in the org details CSV and match what the website, brand file and company records suggest.", "howDone": "Note the activities from the org details CSV, then on the Power BI Audit data form check the dropdowns for each producer function. For a brand owner, check branded products against the data.", "dataTool": "packaging_activity field / Power BI Audit data form", "rag": { "rating": "amber", "reason": "Tonnage is reported under distributor, which is not in the org details CSV — and importer is specified but has no reported tonnage." } },
+            { "id": "h1-03", "title": "Highest weight under the main activity", "tier": "flag", "whatToVerify": "The highest total weight in the packaging activity tables corresponds to the main (primary) activity noted at registration.", "howDone": "Note the highest total weight in the packaging activity tables and compare to the primary activity on the registration report.", "dataTool": "packaging_activity, packaging_material_weight / Power BI", "rag": { "rating": "green", "reason": "The highest tonnage sits under brand owner, the main activity in the org details CSV." } },
+            { "id": "h1-04", "title": "Service provider figures balance", "tier": "rule", "whatToVerify": "If data is reported under service provider, the tonnages reconcile across household, non-household and reusable sections.", "howDone": "On the Audit data form, select the service provider function and check figures reciprocate between HH, NHH and reusable primary/other.", "dataTool": "packaging_type fields / Power BI Audit data form", "auto": { "outcome": "na", "found": "No service provider data", "reason": "Nothing is reported under the service provider function, so there are no figures to reconcile." } },
+            { "id": "h1-05", "title": "Some secondary or tertiary packaging reported", "tier": "flag", "whatToVerify": "Flags where no secondary or tertiary packaging has been reported — it is unusual for a company to handle none.", "howDone": "Go through each function on the audit report form and check whether any secondary or tertiary packaging has been reported.", "dataTool": "packaging_type field / Power BI Audit data form", "rag": { "rating": "green", "reason": "Secondary and tertiary packaging are both reported." } },
+            { "id": "h1-06", "title": "More than one packaging function performed", "tier": "flag", "whatToVerify": "Flags where the company performs only one packaging function — it is unusual for a company to perform only one.", "howDone": "On the audit report form, check whether multiple functions have been reported.", "dataTool": "packaging_activity field / Power BI Audit data form", "rag": { "rating": "green", "reason": "3 packaging functions are reported." } }
+          ]
+        },
+        {
+          "title": "Packaging data quality",
+          "part": "h1",
+          "checks": [
+            { "id": "h1-07", "title": "Reusable packaging reported correctly under RU", "tier": "judgement", "whatToVerify": "Reusable packaging is reported under RU only if it meets the definition of reusable packaging and the producer has a system of reuse (Schedule 4, paragraph 9).", "howDone": "On the audit report form, check under each function for reusable packaging and confirm the system-of-reuse test is met before it sits under RU.", "dataTool": "packaging_type=RU / Power BI Audit data form" },
+            { "id": "h1-08", "title": "Shipment packaging reported for direct-to-consumer sales", "tier": "flag", "whatToVerify": "If the company sells items with tertiary packaging directly to end users, shipment packaging has been reported.", "howDone": "Check the website for direct online sales to consumers; on the audit report form check whether shipment packaging has been reported.", "dataTool": "packaging_type field / company website + Audit data form", "rag": { "rating": "green", "reason": "No shipment packaging expected — no direct-to-consumer sales identified from the website." } },
+            { "id": "h1-09", "title": "RAM applied to all household packaging or none", "tier": "rule", "whatToVerify": "For household, public-binned and glass household drinks-container packaging, a recyclability assessment is recorded for all of it or none of it — a producer cannot part-apply the RAM.", "howDone": "On the RAM reports, check each material type has a RAM rating reported on the whole tonnage or none at all.", "dataTool": "ram_rag_rating field / Power BI RAM reports", "auto": { "outcome": "pass", "found": "RAM rating on all 8 household rows", "reason": "Every household row carries a RAM rating." } },
+            { "id": "h1-10", "title": "Query unlikely RAM ratings", "tier": "flag", "whatToVerify": "Flags unlikely RAM RAG ratings (e.g. green/amber for flexible plastic, wood or 'other') so they can be queried.", "howDone": "Compare reported RAM ratings against the unlikely-rating list and query, referencing the recyclability assessment methodology guidance.", "dataTool": "ram_rag_rating, packaging_material / RAM reports", "rag": { "rating": "green", "reason": "No unlikely RAM ratings — no wood or 'other' materials carry a green rating." } },
+            { "id": "h1-11", "title": "Non-household primary or shipment backed by evidence", "tier": "judgement", "whatToVerify": "Any non-household primary or shipment packaging is justified — most shipment packaging going to consumers should be household.", "howDone": "On the audit report form, view each function for NHH primary/shipment and ask the producer for evidence it went to a business end user.", "dataTool": "packaging_type=NH, packaging_class / Audit data form" },
+            { "id": "h1-12", "title": "'Other' free-text material is genuinely 'other'", "tier": "judgement", "whatToVerify": "Materials reported via the 'other' free-text subtype are genuine other materials and not a recognised category or 'unknown'.", "howDone": "Download the raw data file from RPD to see the 'other' material text; check each is an acceptable other type and not something like HDPE or 'unknown'.", "dataTool": "packaging_material=OT / RPD raw data file" }
+          ]
+        },
+        {
+          "title": "General data checks",
+          "part": "h1",
+          "checks": [
+            { "id": "h1-13", "title": "Compare H1 vs H2 and year on year", "tier": "flag", "whatToVerify": "Flags where the two halves of the year are identical, or where this year's data differs significantly from last year's, to catch copy errors and unexplained swings.", "howDone": "On the audit data form, change the submission period to compare the two halves and compare to last year; for many lines, use the data comparison tool.", "dataTool": "submission_period field / Audit data form, data comparison tool", "rag": { "rating": "green", "reason": "Totals are consistent with last year's data — no identical halves or unexplained swings." } },
+            { "id": "h1-14", "title": "Drinks containers report both units and weight", "tier": "rule", "whatToVerify": "Household and non-household drinks containers have both number of units and weights populated, with units reported against the predominant material only.", "howDone": "On the audit report form, check the drinks container boxes confirm both kg and units are populated and units sit with the predominant material.", "dataTool": "packaging_material_weight, packaging_material_units / Audit data form", "auto": { "outcome": "pass", "found": "Glass: 84,600 units and 35.20t. Aluminium: 156,000 units and 2.80t", "reason": "Units and weight are both populated for the drinks-container materials." } },
+            { "id": "h1-15", "title": "Average weight per drinks container is plausible", "tier": "flag", "whatToVerify": "Flags where the average weight per drinks container is not representative of the containers the producer supplies.", "howDone": "For each material with drinks containers, divide the weight by the units to get the average weight and judge whether it is believable.", "dataTool": "packaging_material_weight, packaging_material_units / Power BI", "rag": { "rating": "green", "reason": "Average weights per drinks container are plausible — around 416g per glass container and 18g per aluminium container." } },
+            { "id": "h1-16", "title": "Check decimal place and rounding errors", "tier": "flag", "whatToVerify": "Flags all-round figures (suggesting the approved method is not used) and year-on-year doublings (more likely a kg entry error).", "howDone": "On the audit report form, review previously submitted data, check it has not drastically changed, and check for all-round figures.", "dataTool": "packaging_material_weight field / Audit data form", "rag": { "rating": "green", "reason": "No all-round figures — weights are reported to two decimal places." } },
+            { "id": "h1-17", "title": "No identical values across material or packaging types", "tier": "flag", "whatToVerify": "Flags identical totals across material types, packaging types, or household and non-household — possibly a copy-paste error.", "howDone": "On the audit report form, go through each function and compare total HH and total NHH fields to see if they hold the same numbers.", "dataTool": "packaging_material_weight, packaging_type / Audit data form", "rag": { "rating": "green", "reason": "No identical totals across material or packaging types." } },
+            { "id": "h1-18", "title": "No identical values repeated across packaging functions", "tier": "flag", "whatToVerify": "Flags the same values repeated across packaging functions (e.g. brand owner, importer), as a likely copy-paste error.", "howDone": "Compare values across the functions on the audit report form.", "dataTool": "packaging_activity, packaging_material_weight / Audit data form", "rag": { "rating": "green", "reason": "No values repeat across packaging functions." } },
+            { "id": "h1-19", "title": "Not just one material or activity type when more expected", "tier": "flag", "whatToVerify": "Flags where the producer reported only one material or activity type and that does not make sense for the business.", "howDone": "Search the company to understand what they do, imagine the packaging activities they would conduct, and check these appear in the data.", "dataTool": "packaging_material, packaging_activity / Audit data form", "rag": { "rating": "green", "reason": "5 materials and 3 functions are reported — consistent with a packaging manufacturer." } }
+          ]
+        },
+        {
+          "title": "Self-managed waste",
+          "part": "h1",
+          "checks": [
+            { "id": "h1-20", "title": "Self-managed consumer waste backed by a take-back service", "tier": "judgement", "whatToVerify": "If self-managed consumer waste is declared, the website advertises a consumer take-back service for non-commonly-collected packaging.", "howDone": "On the audit report form, select self-managed consumer waste and compare the materials reported to the company website.", "dataTool": "packaging_type=CW / Audit data form, company website" },
+            { "id": "h1-21", "title": "Evidence self-managed waste was collected and recycled", "tier": "judgement", "whatToVerify": "If self-managed consumer waste is declared, evidence has been provided that it is self-managed and that it has been recycled.", "howDone": "Ask for and review weighbridge ticket reports, waste transfer notes or recycler contracts; consider random sampling.", "dataTool": "Producer evidence (weighbridge tickets, WTNs, contracts)" },
+            { "id": "h1-22", "title": "Commonly-collected materials not mis-reported as self-managed", "tier": "flag", "whatToVerify": "Flags where paper/card, glass, aluminium or steel has been reported as self-managed — these are commonly collected by local authorities and likely mis-reported.", "howDone": "Check whether these materials appear under self-managed consumer waste; if so, check with the producer.", "dataTool": "packaging_material, packaging_type=CW / Audit data form", "rag": { "rating": "green", "reason": "No self-managed consumer waste is reported." } }
+          ]
+        },
+        {
+          "title": "Subsidiaries",
+          "part": "h1",
+          "checks": [
+            { "id": "h1-23", "title": "All listed subsidiaries, franchises and licensees submitted data", "tier": "rule", "whatToVerify": "If a holding company or head organisation, all subsidiaries, franchises and licensees listed at registration have submitted data.", "howDone": "Filter the registration report by Org ID to note the subsids, then match the Subsid ID dropdown on the audit data form against the registration report.", "dataTool": "subsidiary_id field / registration + Audit data form reports", "auto": { "outcome": "na", "found": "No subsidiaries listed", "reason": "The registration lists no subsidiaries, franchises or licensees." } }
+          ]
+        },
+        {
+          "title": "Risk-based checks",
+          "part": "h1",
+          "checks": [
+            { "id": "h1-24", "title": "Binned packaging reported where expected", "tier": "judgement", "whatToVerify": "Binned packaging is reported where the business would be expected to produce it, based on the website and the commonly-binned-items list.", "howDone": "Search the company and check against the commonly binned items list; binned packaging is visible on the audit data form under each function.", "dataTool": "packaging_class field / Audit data form, commonly binned items list" }
+          ]
+        },
+        {
+          "title": "Obligation review",
+          "part": "h1",
+          "checks": [
+            { "id": "h1-25", "title": "Ask how weights were worked out, raise anything else", "tier": "judgement", "whatToVerify": "Flag anything else that stands out and, when querying the producer, ask how they worked out their reported weights, ideally with a written methodology.", "howDone": "Raise any other issues and ask whether weights came from supplier data, sample weighing or sales records and whether a written methodology is held.", "dataTool": "Producer correspondence" },
+            { "id": "h1-26", "title": "Decide whether the producer needs to resubmit", "tier": "judgement", "whatToVerify": "A judgement on whether the data quality issues found require the producer to resubmit the packaging data.", "howDone": "Use the POM standard responses for resubmission decisions.", "dataTool": "POM standard responses" },
+            { "id": "h1-27", "title": "Previous checklist and correspondence reviewed", "tier": "judgement", "whatToVerify": "Last year's checklist and email correspondence have been reviewed and all issues addressed, so nothing outstanding carries over.", "howDone": "Check last year's checklist and email correspondence and confirm all issues are resolved.", "dataTool": "Producer folders" }
+          ]
+        },
+        {
+          "title": "Decision and admin",
+          "part": "h1",
+          "checks": [
+            { "id": "h1-29", "title": "Accept or reject the packaging data file on RPD", "tier": "admin", "whatToVerify": "The decision step for the packaging data file: accept or reject on RPD, querying or returning first if responses need amending.", "howDone": "Accept or reject the packaging data file on RPD; query or return to the contact if amendments are needed and record details.", "dataTool": "RPD" }
           ]
         }
       ]
