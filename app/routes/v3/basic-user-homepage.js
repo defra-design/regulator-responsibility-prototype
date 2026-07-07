@@ -18,6 +18,8 @@
 
 var version = 'v3'
 
+var allSubmissions = require('../../data/submissions.json')
+
 // Each module exports getCaseworkerActiveItems under its own object; alias on
 // require so the four can be composed here.
 var { getCaseworkerActiveItems: getRegItems } = require('./manage-registration-allocation')
@@ -44,6 +46,33 @@ function byDateAsc (a, b) {
   return (a.orgName || '').localeCompare(b.orgName || '')
 }
 
+// A deduped list of searchable producers (by orgId) drawn from the raw
+// submissions data — enough to resolve a search to the single producer view.
+function loadOrgs () {
+  var byId = {}
+  allSubmissions.forEach(function (s) {
+    if (!s.orgId || byId[s.orgId]) return
+    byId[s.orgId] = { orgName: s.orgName, orgId: String(s.orgId), refNumber: s.refNumber || '' }
+  })
+  return Object.keys(byId).map(function (id) { return byId[id] })
+}
+
+// Read ?org-search= and return the term plus matching orgs (name / ID /
+// reference substring), rendered inline beneath the search box.
+function buildSearch (req) {
+  var searchTerm = String(req.query['org-search'] || '').trim()
+  var searchResults = []
+  if (searchTerm) {
+    var q = searchTerm.toLowerCase()
+    searchResults = loadOrgs().filter(function (o) {
+      return String(o.orgName || '').toLowerCase().indexOf(q) !== -1 ||
+             String(o.orgId || '').toLowerCase().indexOf(q) !== -1 ||
+             String(o.refNumber || '').toLowerCase().indexOf(q) !== -1
+    }).sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+  }
+  return { searchTerm: searchTerm, searchResults: searchResults }
+}
+
 function gatherItems (req) {
   var id = CASEWORKER.id
   return []
@@ -64,11 +93,12 @@ function registerBasicUserHomepageRoutes (router) {
   router.get('/caseworking/homepage/combined', function (req, res) {
     applyCaseworker(req)
     var items = gatherItems(req).sort(byDateAsc)
-    res.render(version + '/caseworking/homepage/combined', {
+    res.render(version + '/caseworking/homepage/combined', Object.assign({
       version: version,
+      pagePath: '/' + version + '/caseworking/homepage/combined',
       items: items,
       totalCount: items.length
-    })
+    }, buildSearch(req)))
   })
 
   // Option 2 — a tab per process, opening the first tab that holds work.
@@ -95,12 +125,13 @@ function registerBasicUserHomepageRoutes (router) {
     var firstWithItems = groups.filter(function (g) { return g.count > 0 })[0]
     var activeGroup = firstWithItems ? firstWithItems.key : groups[0].key
 
-    res.render(version + '/caseworking/homepage/by-process', {
+    res.render(version + '/caseworking/homepage/by-process', Object.assign({
       version: version,
+      pagePath: '/' + version + '/caseworking/homepage/by-process',
       groups: groups,
       activeGroup: activeGroup,
       totalCount: all.length
-    })
+    }, buildSearch(req)))
   })
 }
 
