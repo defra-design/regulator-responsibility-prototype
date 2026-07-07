@@ -38,7 +38,14 @@ var SESSION_KEYS = {
   // ASSIGN_ERROR: one-shot error flag (e.g. empty selection on batch submit).
   ASSIGN_PENDING: 'cw-assign-pending',
   ASSIGN_FLASH: 'cw-assign-flash',
-  ASSIGN_ERROR: 'cw-assign-error'
+  ASSIGN_ERROR: 'cw-assign-error',
+  // Phase 33 caseworker work-queue keys — all cw- prefixed (E2E-03).
+  // ACTIONED: array of case.key strings the caseworker has actioned this
+  //   session; buildQueue excludes them so a just-done case drops out (D-11 stub).
+  // ACTION_FLASH: one-shot just-actioned banner passed to getQueueData
+  //   (read-then-delete on the next queue render, mirrors ASSIGN_FLASH — D-10).
+  ACTIONED: 'cw-actioned-cases',
+  ACTION_FLASH: 'cw-action-flash'
 }
 
 // ============================================
@@ -312,6 +319,73 @@ function getCasesData (req) {
     successBanner: successBanner,
     assignError: assignError,
     activeNav: 'cases'
+  }
+}
+
+// Build the caseworker work-queue data object (QUEUE-01/02/04/05/06). Mirrors
+// getCasesData but composes the Phase 33 pure lib (casework-queue) rather than
+// reimplementing the allocated / non-actioned / severity-first pipeline inline:
+// buildQueue(cases, assignments, caseworkerId, actioned, processOrder) returns
+// the caseworker's allocated, non-actioned cases in severity-first order, then
+// filterByProcess narrows to the (whitelisted) ?process= filter (QUEUE-05).
+//
+// Each row carries taskLabel (QUEUE-02) and reviewHref (QUEUE-04) from the lib.
+// Reads-then-deletes the one-shot ACTION_FLASH so the just-actioned banner shows
+// exactly once (D-10). Returns a PLAIN DATA object — no HTML built here.
+function getQueueData (req) {
+  seedCaseworkerAssignments(req)
+  var engine = require('../../lib/casework-engine')
+  var queue = require('../../lib/casework-queue')
+
+  var currentUser = req.session.data['currentUser']
+  var assignments = req.session.data[SESSION_KEYS.CASEWORKER_ASSIGNMENTS]
+  var actioned = req.session.data[SESSION_KEYS.ACTIONED] || []
+
+  // Allocated-to-me + non-actioned + severity-first (D-01/D-04/D-05/D-11).
+  // PROCESS_META supplies the tie-break display order. Logic lives in the lib.
+  var base = queue.buildQueue(
+    engine.buildAllCases(),
+    assignments,
+    currentUser.id,
+    actioned,
+    PROCESS_META.map(function (p) { return p.key })
+  )
+
+  // Whitelist ?process= against PROCESS_META keys before filtering (T-33-01):
+  // an unknown value is dropped (treated as no filter), never trusted.
+  var processKeys = PROCESS_META.map(function (p) { return p.key })
+  var filterProcess = processKeys.indexOf(req.query.process) !== -1 ? req.query.process : null
+  var cases = queue.filterByProcess(base, filterProcess).map(function (c) {
+    var openHref = '/' + version + '/caseworking/producer-view/version-2?org=' + c.orgId
+    return {
+      key: c.key,
+      orgName: c.orgName,
+      orgId: c.orgId,
+      process: c.process,
+      processLabel: processLabelFor(c.process),
+      period: c.period,
+      tag: c.signals[0] && c.signals[0].tag,
+      severity: c.severity,
+      flagged: c.flagged,
+      assigneeName: assigneeNameFor(assignments, c.key),
+      taskLabel: queue.taskLabelFor(c.process),
+      openHref: openHref,
+      // Prefer the signal's own deep-link; else build a same-origin review link
+      // from the whitelisted section token (QUEUE-04, T-33-02 — no user URL).
+      reviewHref: (c.signals[0] && c.signals[0].href) || (openHref + '&section=' + queue.reviewSectionFor(c.process))
+    }
+  })
+
+  // Read-then-delete the one-shot just-actioned flash (mirrors ASSIGN_FLASH).
+  var successBanner = req.session.data[SESSION_KEYS.ACTION_FLASH]
+  delete req.session.data[SESSION_KEYS.ACTION_FLASH]
+
+  return {
+    cases: cases,
+    filterProcess: filterProcess,
+    filterProcessLabel: filterProcess ? processLabelFor(filterProcess) : null,
+    successBanner: successBanner,
+    activeNav: 'queue'
   }
 }
 
