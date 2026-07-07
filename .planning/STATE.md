@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v4.0
 milestone_name: Unified casework workflow
 status: executing
-stopped_at: Phase 33 planned — 3 plans, checker PASSED
-last_updated: "2026-07-07T13:52:20.274Z"
+stopped_at: Completed 33-03-PLAN.md — caseworker work-queue page
+last_updated: "2026-07-07T14:10:00.000Z"
 last_activity: 2026-07-07
 progress:
   total_phases: 7
   completed_phases: 4
   total_plans: 14
-  completed_plans: 13
-  percent: 57
+  completed_plans: 14
+  percent: 100
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-06-15)
 
 ## Current Position
 
-Phase: 33 (cross-process-caseworker-work-queue) — EXECUTING
+Phase: 33 (cross-process-caseworker-work-queue) — COMPLETE
 Plan: 3 of 3
-Status: Ready to execute
+Status: All plans complete
 Last activity: 2026-07-07
 
-Progress: [█████████░] 93%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -108,6 +108,7 @@ Progress: [█████████░] 93%
 | Phase 32-allocation P01 | 10min | 2 tasks | 3 files |
 | Phase 33 P01 | 5min | 2 tasks | 2 files |
 | Phase 33 P33-02 | 10min | 2 tasks | 1 files |
+| Phase 33 P33-03 | 6min | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -144,6 +145,8 @@ v2.0 decisions archived to `.planning/milestones/v2.0-ROADMAP.md`.
 - [Phase 33]: casework-queue.js implements seven exports per PLAN spec (added filterByProcess + buildQueue beyond PATTERNS' five); TASK_LABELS/REVIEW_SECTION are module-level maps in the lib; approved-person maps to plural approved-persons
 - [Phase 33]: getQueueData composes casework-queue.buildQueue/filterByProcess (no inline reimpl); ?process= whitelisted vs PROCESS_META keys, rows carry taskLabel + same-origin reviewHref/openHref
 - [Phase 33]: ?view=caseworker redirects to /caseworking/casework/queue (single caseworker entry); mark-actioned is a demo STUB (D-11, whitelist ?case= via filterKnownKeys, drop+flash, version-prefixed redirect) — real deep-link round-trip deferred to Phase 35
+- [Phase 33-03]: caseworker.njk renders a raw <table data-module="moj-sortable-table"> (not govukTable — needs aria-sort/data-sort-value), one module, no batch select; Producer/Process/Task type/Severity/Assigned to/Open/Review columns; severity the only colour-coded column (1/0/-1 sort, aria-sort=descending default), [Auto-approved] green fallback; Open+Review carry org-named govuk-visually-hidden; .app-empty-state empty + govukNotificationBanner just-actioned states; all copy bracketed
+- [Phase 33-03]: caseworker queue is its own minimal-header entry (caption+H1, no back link, no team-lead dashboard/cases nav) — RESEARCH Open Question 1
 
 ### Roadmap Evolution
 
@@ -176,8 +179,8 @@ None
 
 ## Session Continuity
 
-Last session: 2026-07-07T13:52:04.818Z
-Stopped at: Phase 33 planned — 3 plans, checker PASSED
+Last session: 2026-07-07T14:10:00.000Z
+Stopped at: Completed 33-03-PLAN.md — caseworker work-queue page
 Resume file: None
 
 ## Operator Next Steps

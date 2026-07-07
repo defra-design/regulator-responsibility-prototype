@@ -206,7 +206,7 @@ Plans:
 **Plans**: 3 plans
 - [x] 33-01-PLAN.md — Pure queue lib (casework-queue.js) + Jest tests (Wave 0/1)
 - [x] 33-02-PLAN.md — getQueueData builder + queue route + mark-actioned stub in casework.js
-- [ ] 33-03-PLAN.md — caseworker.njk sortable work-queue table + empty/just-actioned states
+- [x] 33-03-PLAN.md — caseworker.njk sortable work-queue table + empty/just-actioned states
 **UI hint**: yes
 
 ### Phase 34: Auto-approval and exception review
