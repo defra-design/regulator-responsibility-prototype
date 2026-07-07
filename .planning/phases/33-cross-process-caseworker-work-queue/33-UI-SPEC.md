@@ -117,6 +117,10 @@ The prescriptive component contract for `caseworker.njk`. Every user-facing stri
 
 **Process, Severity, and Assigned-to are SEPARATE columns** (Phase 31 D-02 — never merged).
 
+**Primary visual anchor:** the **Severity tag column** is the focal point — red (Investigate) tags sort to the top under the default severity-first order (D-04/D-05), so the first thing the caseworker's eye lands on is the most urgent work. It is the only colour-coded column; every other column is monochrome text (Dimension 2 checker recommendation).
+
+**Accessibility — repeated row links:** the `[Open]` and `[Review]` link cells repeat identical visible text down the column, so each MUST carry `visuallyHiddenText` (or an equivalent accessible name) naming the case it acts on, e.g. an accessible name of "Open <org name>" / "Review <org name>" (project convention: always `visuallyHiddenText` on repeated link labels; Dimension 1 checker recommendation). Visible text stays the bracketed placeholder; the hidden suffix is built from `case.orgName` in the row.
+
 **Deep links (QUEUE-04):**
 - **Open** → `openHref` = `/{{ version }}/caseworking/producer-view/version-2?org=<orgId>` (lands on org single view overview). Reused verbatim.
 - **Review** → `reviewHref` = `(case.signals[0].href) || (openHref + '&section=' + REVIEW_SECTION[process])`. Section map: `packaging→packaging`, `registration→registration`, `approved-person→approved-persons` (note plural), `certificate→certificate`.
@@ -148,7 +152,7 @@ Content-designer hints (from the engine's existing `linkText`, do not auto-adopt
 
 | Element | Copy (placeholder / structure) |
 |---------|--------------------------------|
-| Primary action per row | `[Open]` (→ org single view) and `[Review]` (→ per-process section). Verb-first, bracketed. |
+| Primary action per row | `[Open]` (→ org single view) and `[Review]` (→ per-process section). Verb-first, bracketed. Each carries `visuallyHiddenText` naming the org (accessible name "Open <org name>" / "Review <org name>") — repeated link labels must be individually distinguishable to screen readers. |
 | Task-type labels | See Task-Type Label Map above — one bracketed verb-noun per process. |
 | Empty state | `[Empty-state message: no cases assigned to you]` — single line, `.app-empty-state` grey. Structure: clear "you have no work" statement. |
 | Just-actioned banner | `govukNotificationBanner` success — structure: `[<action verb> + <case/org identifier>]`. Wording to content designer. |
