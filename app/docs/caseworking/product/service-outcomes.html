@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
 
-  <title>Capability outcomes</title>
-  <meta name="description" content="The end-states we want the regulator capability to deliver, for three audiences — the regulators who do the compliance work, the four bodies that run the schemes, and the producers who must comply. A starting point for discussion to help prioritise work.">
+  <title>Capability outcomes — version 1</title>
+  <meta name="description" content="Version 1. The behaviour changes we want to see in the service by doing this work, each shown as its impact on the regulators who do the compliance work and on the four bodies that run the schemes, how we would measure it, and the user needs it is grounded in.">
   <meta name="artifact-type" content="report">
-  <meta name="artifact-date" content="2026-06-26">
+  <meta name="artifact-date" content="2026-07-07">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -28,41 +28,17 @@
     .key-statement { border-left: 8px solid #00703c; background: #f3f9f5; padding: 18px 24px; margin: 12px 0 8px; border-radius: 0 6px 6px 0; max-width: 44em; }
     .key-statement p { margin: 0; font-family: "GDS Transport", arial, sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1.3; color: #0b0c0c; }
 
-    /* One-line value chain — no filled boxes, just accented steps with arrows */
-    .chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin: 10px 0 4px; max-width: 62em; }
-    .chain__step { flex: 1 1 180px; border-bottom: 4px solid #1d70b8; padding: 6px 2px 8px; }
-    .chain__step .chain__label { display: block; font-size: 13px; font-weight: 700; color: #505a5f; }
-    .chain__step .chain__text { font-weight: 700; }
-    .chain__arrow { align-self: center; color: #b1b4b6; font-size: 22px; }
-    @media (max-width: 40em) { .chain__arrow { display: none; } }
-
     /* Outcome blocks — accented left bar, no tinted callout box */
     .outcome { border-left: 4px solid #1d70b8; padding: 16px 0 18px 24px; margin: 44px 0; max-width: 44em; }
     .outcome__kicker { display: block; font-size: 14px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #505a5f; margin-bottom: 8px; }
     .outcome__title { margin-bottom: 14px; }
+    .version-note { border-left: 4px solid #b1b4b6; padding: 2px 0 2px 16px; margin: 0 0 20px; color: #505a5f; max-width: 44em; }
     .outcome__meta { margin: 20px 0 16px; }
     .outcome__meta-row { display: flex; gap: 14px; margin-bottom: 12px; }
-    .outcome__meta dt { flex: 0 0 8em; font-weight: 700; font-size: 16px; color: #0b0c0c; }
+    .outcome__meta dt { flex: 0 0 12em; font-weight: 700; font-size: 16px; color: #0b0c0c; }
     .outcome__meta dd { margin: 0; font-size: 16px; }
     @media (max-width: 30em) { .outcome__meta-row { display: block; } .outcome__meta dt { margin-bottom: 4px; } }
     .outcome__evidence { font-size: 16px; color: #505a5f; margin: 16px 0 0; }
-
-    /* Outcome benefit diagram — a simple "today → with the capability" contrast */
-    .viz { display: flex; align-items: stretch; margin: 32px 0 36px; max-width: 44em; border: 1px solid #b1b4b6; border-radius: 8px; overflow: hidden; }
-    .viz__side { flex: 1 1 0; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
-    .viz__side--today { background: #f3f2f1; }
-    .viz__side--benefit { background: #f3f9f5; }
-    .viz__tag { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: #505a5f; }
-    .viz__side--benefit .viz__tag { color: #00703c; }
-    .viz__glyph { height: 44px; width: auto; display: block; }
-    .viz__label { font-weight: 700; font-size: 16px; color: #0b0c0c; line-height: 1.25; }
-    .viz__arrow { display: flex; align-items: center; justify-content: center; padding: 0 6px; background: #fff; border-left: 1px solid #b1b4b6; border-right: 1px solid #b1b4b6; }
-    .viz__arrow svg { display: block; }
-    @media (max-width: 34em) {
-      .viz { flex-direction: column; }
-      .viz__arrow { border: 0; border-top: 1px solid #b1b4b6; border-bottom: 1px solid #b1b4b6; padding: 6px 0; }
-      .viz__arrow svg { transform: rotate(90deg); }
-    }
 
     /* Where we would start — measure plus a muted "when" */
     .start-list { max-width: 44em; }
@@ -125,10 +101,11 @@
           <span class="govuk-caption-l">Regulator capability</span>
           <h1 class="govuk-heading-xl">Capability outcomes</h1>
 
+          <p class="version-note govuk-body-s"><a class="govuk-link" href="/docs/caseworking/product/service-outcomes-v2">A version 2</a> reframes these as the behaviour changes we expect as a result of the work.</p>
+
           <div class="doc-prose">
-            <p class="govuk-body-l">These are the outcomes we want the regulator capability to deliver — durable end-states, not features. They are here to help prioritise what to build first, not to score success.</p>
-            <p class="govuk-body">We hold three audiences in view: the regulators who do the compliance work, the four bodies that run the schemes, and the producers who must comply.</p>
-            <p class="govuk-body">Each outcome is tagged with the kind of benefit it delivers, using the <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-service-benefits">GDS benefit types</a>: cashable (money or capacity saved), non-cashable (cost or risk avoided) or wider economic (better for producers and beyond). This lets us weigh the opportunity, not just describe the change. A companion view shows <a class="govuk-link" href="/docs/caseworking/product/measuring-outcomes">how each outcome could be measured</a>.</p>
+            <p class="govuk-body-l">These are the behaviour changes we want to see in the service by doing this work. They are here to help prioritise what to build first, not to score success.</p>
+            <p class="govuk-body">Each outcome is one change in how the service works. For each, we show what it means for the two groups who use the capability — the regulators who do the compliance work, and the four bodies that run the schemes — how we would know it is working, and the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">user needs</a> it is grounded in.</p>
           </div>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
@@ -137,446 +114,117 @@
           <section id="what-good-looks-like">
             <h2 class="govuk-heading-l">What good looks like</h2>
             <div class="key-statement">
-              <p>Regulators focus on the producers that are not complying — the system does the routine checks and clears the compliant ones, so non-compliance is found and acted on for the least effort.</p>
+              <p>The service runs the routine compliance checks and flags where non-compliance is likely, so regulators spend less time checking by hand and can focus on the producers that need it.</p>
             </div>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-          <!-- THE CHAIN -->
-          <section id="the-chain">
-            <h2 class="govuk-heading-l">How the outcomes join up</h2>
+          <!-- THE OUTCOMES -->
+          <section id="outcomes">
+            <h2 class="govuk-heading-l">The outcomes</h2>
             <div class="doc-prose">
-              <p class="govuk-body">One simple line runs through the work: what we build, what it changes for each audience, and the policy impact it contributes to.</p>
-            </div>
-            <div class="chain">
-              <div class="chain__step"><span class="chain__label">We build</span><span class="chain__text">One system that brings the compliance work on-system — trusted data, the checks done for you, and a clear view of what needs attention</span></div>
-              <div class="chain__arrow" aria-hidden="true">&rarr;</div>
-              <div class="chain__step"><span class="chain__label">For regulators and the four bodies</span><span class="chain__text">Work is better, cheaper and more targeted: staff are confident in their decisions, the same team regulates more of the population for less effort, and the results are provable and consistent</span></div>
-              <div class="chain__arrow" aria-hidden="true">&rarr;</div>
-              <div class="chain__step"><span class="chain__label">For producers</span><span class="chain__text">Complying is easier, fairer and better supported: less chasing and fewer resubmissions, the burden sits with those who avoid the scheme, and clear answers come in time to act on</span></div>
-              <div class="chain__arrow" aria-hidden="true">&rarr;</div>
-              <div class="chain__step"><span class="chain__label">Policy impact</span><span class="chain__text">Stronger packaging compliance and the polluter-pays principle holding — outcomes the capability contributes to over time, not ones it delivers on its own</span></div>
-            </div>
-          </section>
-
-          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-          <!-- REGULATOR OUTCOMES -->
-          <section id="regulator-outcomes">
-            <h2 class="govuk-heading-l">Outcomes for regulators</h2>
-            <div class="doc-prose">
-              <p class="govuk-body">Regulators are the people doing the compliance work — caseworkers, compliance officers and data analysts. These outcomes are about how the work feels and works for them.</p>
+              <p class="govuk-body">Six changes in how the service works. Read each one down: what it means for regulators, what it means for the business, how we would know it is working, and the user needs it is grounded in.</p>
+              <p class="govuk-body">The wider effects on producers and on recycling sit further down the chain &mdash; the service contributes to them but does not deliver them alone. They are set out under <a class="govuk-link" href="#wider-impact">wider impact</a>.</p>
             </div>
 
             <div class="outcome">
-              <span class="outcome__kicker">Confidence in decisions</span>
-              <h3 class="govuk-heading-m outcome__title">Give regulators data they can trust, so every decision is backed by evidence</h3>
-              <p class="govuk-body">I work from the same trusted data and can show the evidence behind a call. Confidence comes from knowing the position is sound, not from hoping it is.</p>
-              <div class="viz">
-                <div class="viz__side viz__side--today">
-                  <span class="viz__tag">Today</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <rect x="9" y="11" width="22" height="28" rx="2" fill="#fff" stroke="#b1b4b6" stroke-width="2"/>
-                    <rect x="15" y="7" width="22" height="28" rx="2" fill="#fff" stroke="#b1b4b6" stroke-width="2"/>
-                    <rect x="21" y="3" width="22" height="28" rx="2" fill="#fff" stroke="#505a5f" stroke-width="2"/>
-                    <path d="M29 12a3.5 3.5 0 1 1 4 3.5c0 1.5-1 1.8-1 3.2" fill="none" stroke="#505a5f" stroke-width="2" stroke-linecap="round"/>
-                    <circle cx="32" cy="23" r="1.4" fill="#505a5f"/>
-                  </svg>
-                  <span class="viz__label">Different versions of the data</span>
-                </div>
-                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <div class="viz__side viz__side--benefit">
-                  <span class="viz__tag">With the capability</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <rect x="17" y="6" width="24" height="30" rx="2" fill="#fff" stroke="#00703c" stroke-width="2"/>
-                    <path d="M23 21l4 4 8-10" fill="none" stroke="#00703c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <span class="viz__label">One trusted source, evidence to hand</span>
-                </div>
-              </div>
+              <span class="outcome__kicker">Routine checks</span>
+              <h3 class="govuk-heading-m outcome__title">The service runs the routine compliance checks and flags the issues</h3>
               <dl class="outcome__meta">
-                <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Non-cashable — cost or risk avoided</dd></div>
-                <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>A regular staff survey shows rising confidence in the data and in evidencing a decision, read alongside the rate of decisions later overturned.</dd></div>
-                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Confidence can rise while quality falls — always read it with the overturn rate, and never tie the score to an individual.</dd></div>
+                <div class="outcome__meta-row"><dt>For regulators</dt><dd>Less manual, routine checking &mdash; the service runs those checks and flags where a producer needs a closer look, so time goes where the risk is.</dd></div>
+                <div class="outcome__meta-row"><dt>For the business</dt><dd>The manual compliance-check workload falls, so the same team can cover more of the population for less.</dd></div>
+                <div class="outcome__meta-row"><dt>How we&rsquo;d measure it</dt><dd>The share of routine compliance checks the service runs, and the fall in manual check effort per producer. Watch: track how many flags lead to a real correction, and never set a quota for non-compliance found.</dd></div>
+                <div class="outcome__meta-row"><dt>Grounded in</dt><dd><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs#compliance-checks">CC1&ndash;CC4</a> &mdash; compliance checks</dd></div>
               </dl>
-              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">Knowing what needs attention</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction">Measuring user satisfaction</a></p>
             </div>
 
             <div class="outcome">
-              <span class="outcome__kicker">Meaningful, targeted work</span>
-              <h3 class="govuk-heading-m outcome__title">Focus regulator time on non-compliant producers &mdash; the system clears the compliant ones</h3>
-              <p class="govuk-body">Today I hand-check every producer, including compliant ones. The system clears the straightforward ones so I focus where there is a real problem — which means less non-compliance slips through.</p>
-              <div class="viz">
-                <div class="viz__side viz__side--today">
-                  <span class="viz__tag">Today</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <circle cx="9" cy="22" r="5" fill="#fff" stroke="#505a5f" stroke-width="2"/>
-                    <circle cx="22" cy="22" r="5" fill="#fff" stroke="#505a5f" stroke-width="2"/>
-                    <circle cx="35" cy="22" r="5" fill="#fff" stroke="#505a5f" stroke-width="2"/>
-                    <circle cx="48" cy="22" r="5" fill="#fff" stroke="#505a5f" stroke-width="2"/>
-                  </svg>
-                  <span class="viz__label">Hand-check every producer</span>
-                </div>
-                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <div class="viz__side viz__side--benefit">
-                  <span class="viz__tag">With the capability</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <circle cx="9" cy="22" r="5" fill="#dee0e2" stroke="#b1b4b6" stroke-width="2"/>
-                    <circle cx="22" cy="22" r="5" fill="#dee0e2" stroke="#b1b4b6" stroke-width="2"/>
-                    <circle cx="35" cy="22" r="6.5" fill="#fff" stroke="#d4351c" stroke-width="2.5"/>
-                    <circle cx="48" cy="22" r="5" fill="#dee0e2" stroke="#b1b4b6" stroke-width="2"/>
-                  </svg>
-                  <span class="viz__label">Focus on the few not complying</span>
-                </div>
-              </div>
+              <span class="outcome__kicker">Trusted data</span>
+              <h3 class="govuk-heading-m outcome__title">Regulators work from one trusted, live source of data</h3>
               <dl class="outcome__meta">
-                <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Cashable and non-cashable — capacity freed, and risk reduced</dd></div>
-                <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>The share of compliant producers cleared without manual casework rises, so effort concentrates on the rest. The auto-clear rate is the usable proxy — time on non-compliance can&rsquo;t be measured directly.</dd></div>
-                <div class="outcome__meta-row"><dt>Watch out</dt><dd>More flags is not the goal — track how many lead to a real correction, and never set a quota for non-compliance found.</dd></div>
+                <div class="outcome__meta-row"><dt>For regulators</dt><dd>Every decision is backed by the same evidence, not a copy that is days old or a version that disagrees with a colleague&rsquo;s.</dd></div>
+                <div class="outcome__meta-row"><dt>For the business</dt><dd>One source of truth the whole team shares, so the capability no longer depends on spreadsheets a few people maintain.</dd></div>
+                <div class="outcome__meta-row"><dt>How we&rsquo;d measure it</dt><dd>A regular staff survey shows rising confidence in the data, read alongside the rate of decisions later overturned. Watch: confidence can rise while quality falls &mdash; always read the two together.</dd></div>
+                <div class="outcome__meta-row"><dt>Grounded in</dt><dd><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs#trusted-data">TD1&ndash;TD3</a> &mdash; trusted data</dd></div>
               </dl>
-              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">Comparing data over time</a>, <a class="govuk-link" href="/docs/caseworking/product/value-proposition">Value proposition</a></p>
             </div>
 
             <div class="outcome">
-              <span class="outcome__kicker">A good place to work</span>
-              <h3 class="govuk-heading-m outcome__title">Bring the work into one place that shows what needs attention</h3>
-              <p class="govuk-body">The work sits in one place rather than scattered across spreadsheets and inboxes, and the system points me to what needs attention — so I&rsquo;m not hunting for what to do next, I can get on with the job.</p>
-              <div class="viz">
-                <div class="viz__side viz__side--today">
-                  <span class="viz__tag">Today</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <rect x="4" y="6" width="18" height="13" rx="2" fill="#fff" stroke="#b1b4b6" stroke-width="2" transform="rotate(-8 13 12)"/>
-                    <rect x="33" y="5" width="18" height="13" rx="2" fill="#fff" stroke="#b1b4b6" stroke-width="2" transform="rotate(7 42 11)"/>
-                    <rect x="7" y="25" width="18" height="13" rx="2" fill="#fff" stroke="#b1b4b6" stroke-width="2" transform="rotate(6 16 31)"/>
-                    <rect x="32" y="26" width="18" height="13" rx="2" fill="#fff" stroke="#b1b4b6" stroke-width="2" transform="rotate(-7 41 32)"/>
-                  </svg>
-                  <span class="viz__label">Spread across spreadsheets and inboxes</span>
-                </div>
-                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <div class="viz__side viz__side--benefit">
-                  <span class="viz__tag">With the capability</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <rect x="13" y="5" width="30" height="34" rx="2" fill="#fff" stroke="#00703c" stroke-width="2"/>
-                    <rect x="13" y="5" width="30" height="8" fill="#00703c"/>
-                    <rect x="18" y="19" width="20" height="3" rx="1.5" fill="#b1b4b6"/>
-                    <rect x="18" y="26" width="20" height="3" rx="1.5" fill="#1d70b8"/>
-                    <rect x="18" y="33" width="20" height="3" rx="1.5" fill="#b1b4b6"/>
-                  </svg>
-                  <span class="viz__label">One place that shows what needs attention</span>
-                </div>
-              </div>
+              <span class="outcome__kicker">Single producer view</span>
+              <h3 class="govuk-heading-m outcome__title">The service gives a single view of each producer</h3>
               <dl class="outcome__meta">
-                <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Non-cashable — cost or risk avoided</dd></div>
-                <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>The time and steps to assemble a producer&rsquo;s full position fall, read alongside staff reporting whether the tool helps or hinders.</dd></div>
-                <div class="outcome__meta-row"><dt>Watch out</dt><dd>A tidier tool can still hide gaps — check that moving work on-system doesn&rsquo;t skip steps people were doing off the system.</dd></div>
+                <div class="outcome__meta-row"><dt>For regulators</dt><dd>A producer&rsquo;s full position is in one place, not assembled by hand across systems, reports and inboxes.</dd></div>
+                <div class="outcome__meta-row"><dt>For the business</dt><dd>A consistent view of every producer, with less of the work living off the service in grey IT.</dd></div>
+                <div class="outcome__meta-row"><dt>How we&rsquo;d measure it</dt><dd>The time and steps to assemble a producer&rsquo;s full position fall. Watch: check that moving work on-system does not skip steps people were doing off it.</dd></div>
+                <div class="outcome__meta-row"><dt>Grounded in</dt><dd><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs#single-producer-view">SPV1&ndash;SPV6</a> &mdash; single producer view</dd></div>
               </dl>
-              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">Knowing what needs attention</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">Supporting regulators</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">Compliance checks off the system</a></p>
-            </div>
-          </section>
-
-          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-          <!-- BUSINESS OUTCOMES -->
-          <section id="business-outcomes">
-            <h2 class="govuk-heading-l">Outcomes for the business</h2>
-            <div class="doc-prose">
-              <p class="govuk-body">The business is the four bodies that run the schemes: the Environment Agency, Natural Resources Wales, the Scottish Environment Protection Agency and the Northern Ireland Environment Agency. These outcomes focus on their needs — cost, effectiveness, assurance and resilience — and on more recycling, the outcome the scheme exists to drive.</p>
             </div>
 
             <div class="outcome">
-              <span class="outcome__kicker">Cost to regulate</span>
-              <h3 class="govuk-heading-m outcome__title">Cut the cost of regulating each producer</h3>
-              <p class="govuk-body">The same team covers more of the regulated population without growing. Routine, repeatable checks done by hand today are done by the system instead.</p>
-              <div class="viz">
-                <div class="viz__side viz__side--today">
-                  <span class="viz__tag">Today</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <g fill="#505a5f">
-                      <circle cx="8" cy="11" r="3.6"/><path d="M3 23c0-3.2 2.2-5.5 5-5.5s5 2.3 5 5.5z"/>
-                      <circle cx="18" cy="11" r="3.6"/><path d="M13 23c0-3.2 2.2-5.5 5-5.5s5 2.3 5 5.5z"/>
-                    </g>
-                    <g fill="#b1b4b6">
-                      <circle cx="35" cy="15" r="2.4"/><circle cx="44" cy="15" r="2.4"/>
-                      <circle cx="35" cy="25" r="2.4"/><circle cx="44" cy="25" r="2.4"/>
-                    </g>
-                  </svg>
-                  <span class="viz__label">The same team covers fewer producers</span>
-                </div>
-                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <div class="viz__side viz__side--benefit">
-                  <span class="viz__tag">With the capability</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <g fill="#505a5f">
-                      <circle cx="8" cy="11" r="3.6"/><path d="M3 23c0-3.2 2.2-5.5 5-5.5s5 2.3 5 5.5z"/>
-                      <circle cx="18" cy="11" r="3.6"/><path d="M13 23c0-3.2 2.2-5.5 5-5.5s5 2.3 5 5.5z"/>
-                    </g>
-                    <g fill="#00703c">
-                      <circle cx="31" cy="8" r="2.4"/><circle cx="40" cy="8" r="2.4"/><circle cx="49" cy="8" r="2.4"/>
-                      <circle cx="31" cy="18" r="2.4"/><circle cx="40" cy="18" r="2.4"/><circle cx="49" cy="18" r="2.4"/>
-                      <circle cx="31" cy="28" r="2.4"/><circle cx="40" cy="28" r="2.4"/><circle cx="49" cy="28" r="2.4"/>
-                    </g>
-                  </svg>
-                  <span class="viz__label">The same team covers more</span>
-                </div>
-              </div>
+              <span class="outcome__kicker">What needs attention</span>
+              <h3 class="govuk-heading-m outcome__title">The service flags what needs attention, early</h3>
               <dl class="outcome__meta">
-                <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Cashable — money or capacity saved</dd></div>
-                <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>Caseworker effort, or unit cost, to assess one producer falls — while the share of the population covered rises.</dd></div>
-                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Track rework and overturned decisions, so cheaper to regulate doesn&rsquo;t mean weaker assurance.</dd></div>
+                <div class="outcome__meta-row"><dt>For regulators</dt><dd>The service points to the producers at risk, so effort follows the problem instead of constantly checking for what is new.</dd></div>
+                <div class="outcome__meta-row"><dt>For the business</dt><dd>Problems are caught early enough to support a producer back on track, before enforcement is needed.</dd></div>
+                <div class="outcome__meta-row"><dt>How we&rsquo;d measure it</dt><dd>More at-risk producers are caught and supported early, before enforcement. Watch: check the at-risk signals are genuinely predictive, not noise; support is the goal, so never make sanctions a target.</dd></div>
+                <div class="outcome__meta-row"><dt>Grounded in</dt><dd><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs#service-alerts">SAN1&ndash;SAN2</a> &mdash; alerts and notifications, with <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs#compliance-checks">CC3</a> and <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs#single-producer-view">SPV4</a></dd></div>
               </dl>
-              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">Compliance checks: large direct registrants</a>, <a class="govuk-link" href="https://www.gov.uk/service-manual/measuring-success/measuring-cost-per-transaction">Measuring cost per transaction</a></p>
             </div>
 
             <div class="outcome">
-              <span class="outcome__kicker">Effective regulation</span>
-              <h3 class="govuk-heading-m outcome__title">Spot at-risk producers early and support them back to compliance</h3>
-              <p class="govuk-body">Regulators get efficient tools to spot producers at risk early, before a small problem becomes non-compliance. They can step in at the right time with support, so producers can be helped back on track. As more producers comply, the cost falls where it should — on those who under-report or avoid the scheme, not on the producers who comply. The principle is always to help producers comply; fees and sanctions are a last resort.</p>
-              <div class="viz">
-                <div class="viz__side viz__side--today">
-                  <span class="viz__tag">Today</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <path d="M6 35 L20 31 L34 22 L47 8" fill="none" stroke="#d4351c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="47" cy="8" r="4" fill="#d4351c"/>
-                  </svg>
-                  <span class="viz__label">Problems found late</span>
-                </div>
-                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <div class="viz__side viz__side--benefit">
-                  <span class="viz__tag">With the capability</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <path d="M6 31 L17 21 L25 23 L35 29 L48 31" fill="none" stroke="#00703c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="17" cy="21" r="4" fill="#1d70b8"/>
-                  </svg>
-                  <span class="viz__label">Spotted early, supported back on track</span>
-                </div>
-              </div>
+              <span class="outcome__kicker">Managing the work</span>
+              <h3 class="govuk-heading-m outcome__title">Case work is allocated and managed in the service</h3>
               <dl class="outcome__meta">
-                <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Wider economic and non-cashable — fairer shares and more accurate recovery, and better for producers and beyond</dd></div>
-                <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>More at-risk producers are caught and supported back to compliance early, before enforcement is needed. Overall compliance rising, with fewer cases reaching sanctions, is the lagging outcome the capability contributes to.</dd></div>
-                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Early flags must be accurate — check at-risk signals are genuinely predictive, not noise that pulls support to the wrong producers. Support is the goal, not enforcement — never make sanctions a target.</dd></div>
+                <div class="outcome__meta-row"><dt>For regulators</dt><dd>A clear view of their caseload and what to pick up next, instead of tracking work across spreadsheets.</dd></div>
+                <div class="outcome__meta-row"><dt>For the business</dt><dd>Work is spread evenly and the capability holds up as the population grows, with far less risk when key people leave or are off sick.</dd></div>
+                <div class="outcome__meta-row"><dt>How we&rsquo;d measure it</dt><dd>Critical processes run in the service, with no fallback spreadsheet a single person maintains. Watch: check the knowledge is genuinely in the system, not still in people&rsquo;s heads.</dd></div>
+                <div class="outcome__meta-row"><dt>Grounded in</dt><dd><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs#case-work-allocation-epic">CWA1&ndash;CWA4</a> and <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs#allocation">ALLOC-01&ndash;ALLOC-22</a> &mdash; case work allocation</dd></div>
               </dl>
-              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/research/compliance-and-scheme-funding">Compliance and scheme funding</a>, <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">Compliance checks: large direct registrants</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey-IT feature gaps</a>, <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">Data comparison evidence base</a></p>
-            </div>
-
-            <div class="outcome">
-              <span class="outcome__kicker">More recycling</span>
-              <h3 class="govuk-heading-m outcome__title">Make producers fund recycling for all the packaging they actually supply</h3>
-              <p class="govuk-body">This is what the scheme exists to do. Producers must fund recycling for a set share of the packaging they report, so accurate data makes that obligation apply to the true amount. Today, under-reporting and producers who avoid the scheme hold the obligation below the true level. Good compliance work closes that gap, so more packaging is funded for recycling. Whether that becomes more recycling or just a higher price depends on whether recycling capacity can grow.</p>
-              <div class="viz">
-                <div class="viz__side viz__side--today">
-                  <span class="viz__tag">Today</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <rect x="19" y="5" width="18" height="34" rx="1.5" fill="none" stroke="#b1b4b6" stroke-width="2" stroke-dasharray="3 3"/>
-                    <rect x="19" y="27" width="18" height="12" rx="1.5" fill="#00703c"/>
-                  </svg>
-                  <span class="viz__label">Under-reporting holds the obligation low</span>
-                </div>
-                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <div class="viz__side viz__side--benefit">
-                  <span class="viz__tag">With the capability</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <rect x="19" y="5" width="18" height="34" rx="1.5" fill="none" stroke="#b1b4b6" stroke-width="2" stroke-dasharray="3 3"/>
-                    <rect x="19" y="8" width="18" height="31" rx="1.5" fill="#00703c"/>
-                  </svg>
-                  <span class="viz__label">The obligation matches the true amount</span>
-                </div>
-              </div>
-              <dl class="outcome__meta">
-                <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Wider economic — better for the environment and the circular economy</dd></div>
-                <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>The recycling obligation is met against true reported tonnage, and recycled packaging rises over time. This is a lagging outcome the capability contributes to — accurate data is one input among many.</dd></div>
-                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Depends on recycling capacity expanding, not just on demand — and on the evidence behind recycling notes being genuine, not faked. Attribute honestly: the capability contributes, it does not control the recycling rate.</dd></div>
-              </dl>
-              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/research/compliance-and-scheme-funding">Compliance and scheme funding</a></p>
             </div>
 
             <div class="outcome">
               <span class="outcome__kicker">Assurance</span>
-              <h3 class="govuk-heading-m outcome__title">Make every decision provable and defensible</h3>
-              <p class="govuk-body">A certified position can be checked against its history and source data rather than taken on trust — guarding against faked evidence like PRN and PERN notes. Decisions hold up because the evidence and the trail behind them are kept, and they stay consistent across caseworkers and, where evidenced, the four nations.</p>
-              <div class="viz">
-                <div class="viz__side viz__side--today">
-                  <span class="viz__tag">Today</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <rect x="15" y="5" width="24" height="32" rx="2" fill="#fff" stroke="#b1b4b6" stroke-width="2"/>
-                    <line x1="20" y1="13" x2="34" y2="13" stroke="#b1b4b6" stroke-width="2"/>
-                    <line x1="20" y1="19" x2="34" y2="19" stroke="#b1b4b6" stroke-width="2"/>
-                    <circle cx="34" cy="29" r="6" fill="#fff" stroke="#505a5f" stroke-width="2"/>
-                    <path d="M32 27.5a2 2 0 1 1 2.3 2c0 .9-.6 1-.6 1.9" fill="none" stroke="#505a5f" stroke-width="1.6" stroke-linecap="round"/>
-                    <circle cx="33.7" cy="32.4" r="0.9" fill="#505a5f"/>
-                  </svg>
-                  <span class="viz__label">A position taken on trust</span>
-                </div>
-                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <div class="viz__side viz__side--benefit">
-                  <span class="viz__tag">With the capability</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <rect x="13" y="5" width="24" height="32" rx="2" fill="#fff" stroke="#00703c" stroke-width="2"/>
-                    <line x1="18" y1="13" x2="32" y2="13" stroke="#b1b4b6" stroke-width="2"/>
-                    <line x1="18" y1="19" x2="32" y2="19" stroke="#b1b4b6" stroke-width="2"/>
-                    <circle cx="36" cy="29" r="6.5" fill="#fff" stroke="#00703c" stroke-width="2"/>
-                    <path d="M33 27l2 2 4-4.5" fill="none" stroke="#00703c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <line x1="40.5" y1="33.5" x2="46" y2="39" stroke="#00703c" stroke-width="2.5" stroke-linecap="round"/>
-                  </svg>
-                  <span class="viz__label">Checked against history and source</span>
-                </div>
-              </div>
+              <h3 class="govuk-heading-m outcome__title">Every decision is recorded and provable</h3>
               <dl class="outcome__meta">
-                <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Non-cashable — cost or risk avoided</dd></div>
-                <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>More certified positions are checked against history and source evidence with the trail recorded, and lower variance in like-for-like decisions across caseworkers and, where evidenced, nations.</dd></div>
-                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Checks must be substantive, not tick-box; consistency must not flatten genuine local difference. Cross-nation consistency is not yet evidenced — research to date is the Environment Agency and Northern Ireland.</dd></div>
+                <div class="outcome__meta-row"><dt>For regulators</dt><dd>The evidence and the trail behind a call are kept, so a position can be shown rather than taken on trust.</dd></div>
+                <div class="outcome__meta-row"><dt>For the business</dt><dd>Decisions are defensible and stay consistent across caseworkers and, where evidenced, the four nations &mdash; guarding against faked evidence like PRN and PERN notes.</dd></div>
+                <div class="outcome__meta-row"><dt>How we&rsquo;d measure it</dt><dd>More certified positions are checked against history and source evidence with the trail recorded, and lower variance in like-for-like decisions. Watch: checks must be substantive, not tick-box.</dd></div>
+                <div class="outcome__meta-row"><dt>Grounded in</dt><dd><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs#single-producer-view">SPV5</a> and <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs#allocation">ALLOC-20&ndash;ALLOC-22</a> &mdash; case notes and history</dd></div>
               </dl>
-              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">CoC overview</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">Comparing data over time</a></p>
-            </div>
-
-            <div class="outcome">
-              <span class="outcome__kicker">Resilience</span>
-              <h3 class="govuk-heading-m outcome__title">Replace grey IT with one resilient system the whole team shares</h3>
-              <p class="govuk-body">Today the compliance work lives in spreadsheets and routines that a handful of people built and maintain — grey IT, off the service. Bringing it on-system makes the capability resilient: it no longer depends on those individuals, so there is far less risk when they leave or are off sick. And a system built for the work gives the team good ways of working that hold up as the regulated population grows.</p>
-              <div class="viz">
-                <div class="viz__side viz__side--today">
-                  <span class="viz__tag">Today</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <rect x="23" y="7" width="28" height="28" rx="1.5" fill="#fff" stroke="#b1b4b6" stroke-width="2"/>
-                    <line x1="23" y1="17" x2="51" y2="17" stroke="#b1b4b6" stroke-width="1.5"/>
-                    <line x1="23" y1="26" x2="51" y2="26" stroke="#b1b4b6" stroke-width="1.5"/>
-                    <line x1="32" y1="7" x2="32" y2="35" stroke="#b1b4b6" stroke-width="1.5"/>
-                    <line x1="42" y1="7" x2="42" y2="35" stroke="#b1b4b6" stroke-width="1.5"/>
-                    <g fill="#d4351c"><circle cx="9" cy="15" r="4.2"/><path d="M3 30c0-3.8 2.7-6.5 6-6.5s6 2.7 6 6.5z"/></g>
-                  </svg>
-                  <span class="viz__label">Grey IT and a few key people</span>
-                </div>
-                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <div class="viz__side viz__side--benefit">
-                  <span class="viz__tag">With the capability</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <rect x="22" y="6" width="30" height="13" rx="2" fill="#fff" stroke="#00703c" stroke-width="2"/>
-                    <circle cx="27" cy="12.5" r="1.8" fill="#00703c"/>
-                    <rect x="22" y="23" width="30" height="13" rx="2" fill="#fff" stroke="#00703c" stroke-width="2"/>
-                    <circle cx="27" cy="29.5" r="1.8" fill="#00703c"/>
-                    <g fill="#505a5f">
-                      <circle cx="8" cy="13" r="3.4"/><path d="M3 25c0-2.8 2.2-5 5-5s5 2.2 5 5z"/>
-                      <circle cx="8" cy="27" r="3.4"/><path d="M3 39c0-2.8 2.2-5 5-5s5 2.2 5 5z"/>
-                    </g>
-                  </svg>
-                  <span class="viz__label">One system the team shares</span>
-                </div>
-              </div>
-              <dl class="outcome__meta">
-                <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Non-cashable — cost or risk avoided</dd></div>
-                <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>Critical processes run in the system, with fewer checks only one person can do and no fallback spreadsheet a single person maintains.</dd></div>
-                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Resilience is about the work, not just the tool — check the knowledge is genuinely in the system, not still in people&rsquo;s heads.</dd></div>
-              </dl>
-              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-supporting-regulators">Supporting regulators</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey-IT feature gaps</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">Case allocation</a></p>
             </div>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-          <!-- PRODUCER (END USER) OUTCOMES -->
-          <section id="producer-outcomes">
-            <h2 class="govuk-heading-l">Outcomes for end users</h2>
+          <!-- NEEDS NOT YET COVERED -->
+          <section id="gaps">
+            <h2 class="govuk-heading-l">Needs not yet covered</h2>
             <div class="doc-prose">
-              <p class="govuk-body">End users are the producers — the regulated population that must submit data and comply with the scheme. These are outcomes the capability contributes to: producers&rsquo; real-world results sit with the wider service, but the regulator&rsquo;s work shapes them.</p>
+              <p class="govuk-body">These outcomes are grounded in the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a>, and together cover 41 of the 45. Four are not yet reflected in any outcome:</p>
+              <ul class="govuk-list govuk-list--bullet">
+                <li><strong>Payments</strong> (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs#payment-checks">PAY1&ndash;PAY3</a>) &mdash; seeing when a producer has paid and whether in full, an overview of who has paid their fees, and flagging overdue payments. No outcome covers fees or payments yet.</li>
+                <li><strong>Configuring the checks</strong> (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs#compliance-checks">CC5</a>) &mdash; managing and adjusting the compliance-check criteria in an admin tool, so the checks can flex as monitoring changes.</li>
+              </ul>
+              <p class="govuk-body">We need to decide whether these should become outcomes of their own.</p>
             </div>
+          </section>
 
-            <div class="outcome">
-              <span class="outcome__kicker">Easier to comply</span>
-              <h3 class="govuk-heading-m outcome__title">Make complying cheaper and easier for producers</h3>
-              <p class="govuk-body">The burden on producers is as low as it can be while still proving compliance. When the regulator&rsquo;s own work is smoother, producers face less chasing and fewer resubmissions.</p>
-              <div class="viz">
-                <div class="viz__side viz__side--today">
-                  <span class="viz__tag">Today</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <line x1="8" y1="22" x2="48" y2="22" stroke="#b1b4b6" stroke-width="2"/>
-                    <circle cx="8" cy="22" r="4.5" fill="#505a5f"/>
-                    <circle cx="21" cy="22" r="4.5" fill="#505a5f"/>
-                    <circle cx="35" cy="22" r="4.5" fill="#505a5f"/>
-                    <circle cx="48" cy="22" r="4.5" fill="#505a5f"/>
-                  </svg>
-                  <span class="viz__label">Chasing and resubmissions</span>
-                </div>
-                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <div class="viz__side viz__side--benefit">
-                  <span class="viz__tag">With the capability</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <line x1="17" y1="22" x2="39" y2="22" stroke="#00703c" stroke-width="2"/>
-                    <circle cx="17" cy="22" r="5" fill="#00703c"/>
-                    <circle cx="39" cy="22" r="5" fill="#00703c"/>
-                  </svg>
-                  <span class="viz__label">Fewer steps to a settled position</span>
-                </div>
-              </div>
-              <dl class="outcome__meta">
-                <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Wider economic — better for producers and beyond</dd></div>
-                <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>Fewer steps and less effort for a producer to submit and reach a settled position.</dd></div>
-                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Lower burden must not mean weaker assurance — pair with the rate of issues missed and later corrected.</dd></div>
-              </dl>
-              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">Single view of a producer</a>, <a class="govuk-link" href="/docs/caseworking/product/value-proposition">Value proposition</a></p>
-            </div>
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-            <div class="outcome">
-              <span class="outcome__kicker">Fairness</span>
-              <h3 class="govuk-heading-m outcome__title">Bring in the producers avoiding the scheme, so those who comply aren&rsquo;t carrying them</h3>
-              <p class="govuk-body">Packaging placed on the market by producers who under-report or avoid the scheme isn&rsquo;t paid for by them — today that cost falls on the public purse, and over time it can rebalance onto the producers who comply through higher fees. As those producers are brought in, the obligation sits where it belongs and honest producers&rsquo; compliance counts for something. Polluter-pays holds — a lagging outcome the capability contributes to.</p>
-              <div class="viz">
-                <div class="viz__side viz__side--today">
-                  <span class="viz__tag">Today</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <rect x="3" y="2" width="20" height="9" rx="1.5" fill="#d4351c"/>
-                    <g fill="#505a5f"><circle cx="13" cy="20" r="4.2"/><path d="M6 36c0-4.5 3.1-7.5 7-7.5s7 3 7 7.5z"/></g>
-                    <g fill="#b1b4b6"><circle cx="42" cy="20" r="4.2"/><path d="M35 36c0-4.5 3.1-7.5 7-7.5s7 3 7 7.5z"/></g>
-                  </svg>
-                  <span class="viz__label">The cost falls on the public purse</span>
-                </div>
-                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <div class="viz__side viz__side--benefit">
-                  <span class="viz__tag">With the capability</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <g fill="#505a5f"><circle cx="13" cy="20" r="4.2"/><path d="M6 36c0-4.5 3.1-7.5 7-7.5s7 3 7 7.5z"/></g>
-                    <rect x="32" y="2" width="20" height="9" rx="1.5" fill="#00703c"/>
-                    <g fill="#505a5f"><circle cx="42" cy="20" r="4.2"/><path d="M35 36c0-4.5 3.1-7.5 7-7.5s7 3 7 7.5z"/></g>
-                  </svg>
-                  <span class="viz__label">Whoever placed it pays</span>
-                </div>
-              </div>
-              <dl class="outcome__meta">
-                <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Wider economic — better for producers and beyond</dd></div>
-                <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>As gaps close, the cost of unpaid-for packaging stops falling on the public purse and stops rebalancing onto the producers who comply. This is a lagging outcome the capability contributes to. Until burden-distribution data exists, track it qualitatively through producer research.</dd></div>
-                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Fairness is what compliant producers experience, not the count of gaps found. Check the obligation lands on whoever placed the packaging, and that effort isn&rsquo;t skewed to the easy-to-find.</dd></div>
-              </dl>
-              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">Data comparison evidence base</a>, <a class="govuk-link" href="/docs/caseworking/product/value-proposition">Value proposition</a></p>
-            </div>
+          <!-- WIDER IMPACT -->
+          <section id="wider-impact">
+            <h2 class="govuk-heading-l">Wider impact the service contributes to</h2>
+            <div class="doc-prose">
+              <p class="govuk-body">These effects land beyond the regulator capability, delivered with producers and the wider scheme. The service contributes to them; it does not deliver them alone, and we should keep saying so.</p>
 
-            <div class="outcome">
-              <span class="outcome__kicker">Well supported</span>
-              <h3 class="govuk-heading-m outcome__title">Give producers clear, timely and consistent answers</h3>
-              <p class="govuk-body">Support today is scattered — by email and phone, with no shared record of the back-and-forth that settles a submission. Producers should get a clear answer in time to act on it, and the same answer wherever they ask.</p>
-              <div class="viz">
-                <div class="viz__side viz__side--today">
-                  <span class="viz__tag">Today</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <path d="M4 6h20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-9l-5 5v-5h-6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#fff" stroke="#b1b4b6" stroke-width="2"/>
-                    <path d="M32 22h20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6v5l-5-5h-9a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" fill="#fff" stroke="#b1b4b6" stroke-width="2"/>
-                  </svg>
-                  <span class="viz__label">Scattered, slow answers</span>
-                </div>
-                <div class="viz__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h13M12 6l6 6-6 6" stroke="#505a5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <div class="viz__side viz__side--benefit">
-                  <span class="viz__tag">With the capability</span>
-                  <svg class="viz__glyph" viewBox="0 0 56 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <path d="M14 6h28a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H27l-6 6v-6h-7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#fff" stroke="#00703c" stroke-width="2"/>
-                    <path d="M22 14.5l4 4 8-9" fill="none" stroke="#00703c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <span class="viz__label">A clear answer, in time to act</span>
-                </div>
-              </div>
-              <dl class="outcome__meta">
-                <div class="outcome__meta-row"><dt>Benefit type</dt><dd>Wider economic — better for producers and beyond</dd></div>
-                <div class="outcome__meta-row"><dt>Ways to measure</dt><dd>Time from a producer&rsquo;s query to a clear answer falls and becomes more predictable. Needs a tracked query and support channel before this can be measured.</dd></div>
-                <div class="outcome__meta-row"><dt>Watch out</dt><dd>Faster is not better if answers are wrong — track answers later reopened or revised. Answers may differ between regulators, but this is not yet evidenced beyond the Environment Agency and Northern Ireland.</dd></div>
-              </dl>
-              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">CoC user research</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">Single view of a producer</a></p>
+              <h3 class="govuk-heading-m">For producers</h3>
+              <p class="govuk-body">When the regulator&rsquo;s own work is smoother, complying gets easier, fairer and better supported: less chasing and fewer resubmissions, the burden shifting onto the producers who avoid the scheme rather than those who comply, and clearer answers in time to act on.</p>
+
+              <h3 class="govuk-heading-m">For recycling and the polluter-pays principle</h3>
+              <p class="govuk-body">As under-reporting and scheme avoidance are tackled, the recycling obligation matches the packaging actually placed on the market, so more packaging is funded for recycling and the cost sits with whoever placed it. These are lagging outcomes &mdash; accurate data is one input among many.</p>
+
+              <p class="outcome__evidence">Evidence: <a class="govuk-link" href="/docs/caseworking/product/value-proposition">Value proposition</a>, <a class="govuk-link" href="/docs/caseworking/research/compliance-and-scheme-funding">Compliance and scheme funding</a></p>
             </div>
           </section>
 
@@ -588,7 +236,7 @@
             <div class="doc-prose">
               <p class="govuk-body">We don&rsquo;t need to measure everything. A few headline measures would signal early whether the work is paying off. These are candidates to commit to, not a final set.</p>
               <ul class="govuk-list govuk-list--bullet start-list">
-                <li>Share of compliant producers cleared without manual casework — the auto-clear rate, as the proxy for effort going to non-compliance. <span class="start__when">As the first checks go on-system.</span></li>
+                <li>Share of routine compliance checks the service runs without manual work — the proxy for manual workload reduced. <span class="start__when">As the first checks go on-system.</span></li>
                 <li>Caseworker effort, or unit cost, to assess one producer — read against the share of the population covered. <span class="start__when">Once routine checks run for a full reporting cycle.</span></li>
                 <li>Certified positions checked against history and source evidence, with the trail recorded. <span class="start__when">After the first full pEPR certification cycle.</span></li>
                 <li>Staff confidence in the data and in evidencing a decision, read with the overturn rate. <span class="start__when">Once staff are working day-to-day in the system.</span></li>
@@ -658,11 +306,11 @@
             <div class="doc-prose">
               <p class="govuk-body">Use this to start the conversation. We would like your view on three things:</p>
               <ul class="govuk-list govuk-list--bullet">
-                <li>Are the three audiences — regulators, the four bodies, and producers — cut in the right place, or does an outcome belong under a different lens?</li>
-                <li>Are these the right outcomes to prioritise, and is anything important missing or double-counted?</li>
+                <li>Are these the right outcomes to prioritise, and is anything important missing, double-counted or better split?</li>
+                <li>For each outcome, do the impacts on regulators and on the business ring true?</li>
                 <li>Which of the headline measures would you commit to first, and which counter-metrics matter most to you?</li>
               </ul>
-              <p class="govuk-body">Mark up anything that does not ring true, and we will shape it from there.</p>
+              <p class="govuk-body">Highlight anything that does not ring true, and we will shape it from there.</p>
             </div>
           </section>
 
