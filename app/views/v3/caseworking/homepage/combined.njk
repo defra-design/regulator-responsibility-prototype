@@ -10,7 +10,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Homepage — pEPR – GOV.UK
+  pEPR: Regulators' Service – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -25,13 +25,13 @@
   <div class="govuk-grid-column-full">
 
     <span class="govuk-caption-xl">Environment Agency</span>
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Homepage</h1>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">pEPR: Regulators' Service</h1>
 
     {# ── Search for a producer ─────────────────────── #}
     {% include "v3/caseworking/homepage/includes/producer-search.njk" %}
 
     {# ── Submissions assigned to you ───────────────── #}
-    <h2 class="govuk-heading-l govuk-!-margin-bottom-2">[Section heading]</h2>
+    <h2 class="govuk-heading-l govuk-!-margin-bottom-2">To action</h2>
     <p class="govuk-body-l govuk-!-margin-bottom-4">
       <strong>{{ totalCount }}</strong> submission{{ "s" if totalCount != 1 }} assigned to you
     </p>
