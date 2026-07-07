@@ -226,8 +226,13 @@ function getSingleViewHistory (orgId, type) {
     return {
       ref: s.ref,
       label: type === 'packaging' ? s.periodLabel : ('Registration ' + s.year),
+      orgName: p.orgName,
+      orgId: p.orgId,
+      producerType: p.typeLabel,
+      producerSize: p.organisationSize,
       year: s.year,
       period: s.period || null,
+      periodLabel: s.periodLabel || null,
       submitted: s.submittedDate || '—',
       status: s.status,
       statusColour: STATUS_COLOUR[s.status] || 'blue',

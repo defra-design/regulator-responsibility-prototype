@@ -52,10 +52,21 @@
             </label>
           </div>
         </th>
-        <th class="govuk-table__header" scope="col">Submission</th>
-        <th class="govuk-table__header" scope="col">Reference</th>
+        <th class="govuk-table__header" scope="col">Organisation</th>
+        {% if compareType == 'registration' %}
+          <th class="govuk-table__header" scope="col">Producer type</th>
+          <th class="govuk-table__header" scope="col">Producer size</th>
+        {% endif %}
+        <th class="govuk-table__header" scope="col">Org ID</th>
+        {% if compareType == 'registration' %}
+          <th class="govuk-table__header" scope="col">Reference number</th>
+        {% endif %}
         <th class="govuk-table__header" scope="col">Submitted</th>
-        <th class="govuk-table__header govuk-table__header--numeric" scope="col">Reported figure</th>
+        {% if compareType == 'registration' %}
+          <th class="govuk-table__header" scope="col">Relevant year</th>
+        {% else %}
+          <th class="govuk-table__header" scope="col">Submission period</th>
+        {% endif %}
         <th class="govuk-table__header" scope="col">Status</th>
       </tr>
     </thead>
@@ -70,15 +81,26 @@
               </label>
             </div>
           </td>
-          <td class="govuk-table__cell">{{ s.label }}</td>
-          <td class="govuk-table__cell">
-            {{ s.ref }}
-            {% if s.hasResubmission %}
-              <br>{{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-16" }) }}
-            {% endif %}
-          </td>
+          <td class="govuk-table__cell">{{ s.orgName }}</td>
+          {% if compareType == 'registration' %}
+            <td class="govuk-table__cell">{{ s.producerType }}</td>
+            <td class="govuk-table__cell">{{ s.producerSize }}</td>
+          {% endif %}
+          <td class="govuk-table__cell">{{ s.orgId }}</td>
+          {% if compareType == 'registration' %}
+            <td class="govuk-table__cell">
+              {{ s.ref }}
+              {% if s.hasResubmission %}
+                <br>{{ govukTag({ text: "Resubmission", classes: "govuk-tag--purple govuk-!-font-size-16" }) }}
+              {% endif %}
+            </td>
+          {% endif %}
           <td class="govuk-table__cell">{{ s.submitted }}</td>
-          <td class="govuk-table__cell govuk-table__cell--numeric">{{ s.figure }}</td>
+          {% if compareType == 'registration' %}
+            <td class="govuk-table__cell">{{ s.year }}</td>
+          {% else %}
+            <td class="govuk-table__cell">{{ s.periodLabel }}</td>
+          {% endif %}
           <td class="govuk-table__cell">{{ govukTag({ text: s.status, classes: "govuk-tag--" + s.statusColour }) }}</td>
         </tr>
       {% endfor %}
