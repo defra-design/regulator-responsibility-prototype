@@ -17,6 +17,8 @@
     compareCaption         visually-hidden table caption
     compareShowReference   show the Reference column (registration has one,
                            packaging does not)
+    compareShowOrigin      show the Origin column (how the data arrived —
+                           a data submission, or inside a registration)
 #}
 
 {% set ccStatusClasses = {
@@ -59,6 +61,7 @@
         </th>
         <th class="govuk-table__header" scope="col">Submission</th>
         {% if compareShowReference %}<th class="govuk-table__header" scope="col">Reference</th>{% endif %}
+        {% if compareShowOrigin %}<th class="govuk-table__header" scope="col">Origin</th>{% endif %}
         <th class="govuk-table__header" scope="col">Submitted</th>
         <th class="govuk-table__header" scope="col">Status</th>
       </tr>
@@ -77,6 +80,7 @@
           </td>
           <td class="govuk-table__cell"><a class="govuk-link" href="{{ s.linkHref or '#' }}">{{ s.submissionPeriod or s.year or '—' }}</a></td>
           {% if compareShowReference %}<td class="govuk-table__cell">{{ s.refNumber or '—' }}</td>{% endif %}
+          {% if compareShowOrigin %}<td class="govuk-table__cell">{{ s.origin or '—' }}</td>{% endif %}
           <td class="govuk-table__cell">{{ s.dateSubmitted or '—' }}</td>
           <td class="govuk-table__cell">{{ govukTag({ text: s.status, classes: ccStatusClasses[s.status] or 'govuk-tag--grey' }) }}</td>
         </tr>

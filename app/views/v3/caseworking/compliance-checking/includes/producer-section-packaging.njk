@@ -50,12 +50,15 @@
     </div>
   </div>
 
-  <h3 class="govuk-heading-m govuk-!-margin-top-8">All submissions</h3>
+  <h3 class="govuk-heading-m govuk-!-margin-top-8">All packaging data</h3>
 {% endif %}
 
-{# The current submission sits at the top of the table so it can be compared
-   against earlier periods. Its link goes to the compliance checks; history rows
-   fall back to '#' (no per-submission detail page in this POC). #}
+{# Every period with packaging data, newest first, with its origin — a true
+   data submission (H2s) or data that arrived inside a registration (H1s,
+   which are not submissions in their own right). The current H2 submission
+   links to its compliance checks; the current registration's H1 data links
+   to the in-system data viewer (its checks live on the registration case).
+   History rows fall back to '#' (no per-submission detail page in this POC). #}
 {% set compareRows = [] %}
 {% if currentPackaging %}
   {% set compareRows = (compareRows.push({
@@ -63,7 +66,19 @@
     refNumber: currentPackaging.refNumber,
     dateSubmitted: currentPackaging.submitted,
     status: currentPackaging.status,
+    origin: "Data submission",
     linkHref: base ~ "?type=" ~ subType
+  }), compareRows) %}
+{% endif %}
+{% if producer.currentRegistration.h1Packaging %}
+  {% set h1p = producer.currentRegistration.h1Packaging %}
+  {% set compareRows = (compareRows.push({
+    submissionPeriod: h1p.submissionPeriod,
+    refNumber: "h1-current",
+    dateSubmitted: h1p.dateSubmitted,
+    status: h1p.status,
+    origin: h1p.origin,
+    linkHref: base ~ "?view=data&dataset=" ~ h1p.dataset
   }), compareRows) %}
 {% endif %}
 {% for s in packagingDataHistory %}
@@ -74,6 +89,7 @@
 
   {% set compareType = "packaging" %}
   {% set compareShowReference = false %}
+  {% set compareShowOrigin = true %}
   {% set compareReconcileText = "Compare with registration data" %}
   {% set compareCaption = "Packaging data submissions" %}
   {% include version ~ "/caseworking/compliance-checking/includes/compare-submissions-table.njk" %}

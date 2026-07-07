@@ -17,8 +17,9 @@
 {% for c in cases %}
   {% set ragHtml %}{{ govukTag({ text: c.rag.label, classes: ragClass[c.rag.tone] }) }}{% endset %}
   {% set linkHtml %}<a class="govuk-link" href="{{ base }}?type={{ c.type }}">View checklist<span class="govuk-visually-hidden"> for the {{ c.typeLabel | lower }}</span></a>{% endset %}
+  {% set typeCellHtml %}{{ c.typeLabel }}{% if c.detail %}<span class="govuk-hint govuk-!-display-block govuk-!-margin-bottom-0">{{ c.detail }}</span>{% endif %}{% endset %}
   {% set rows = (rows.push([
-    { text: c.typeLabel },
+    { html: typeCellHtml },
     { text: c.period },
     { text: c.deadlineLabel },
     { text: c.progress.done + " of " + c.progress.total },
