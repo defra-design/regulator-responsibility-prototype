@@ -1,21 +1,30 @@
 {#
-  Submission checklist — the grouped, tiered list of compliance checks for one
-  submission, with progress + RAG and a gated decision panel.
-  submission is decorated by the route: stages[].checks[].done, stage.doneCount,
-  stage.total, submission.progress, submission.rag. decision = recorded decision or null.
+  Submission checklist — the compliance checks for one submission in three
+  bands (system results / RAG flags / manual to-dos), with progress and a
+  gated decision panel.
+  submission is decorated by the route: groups.{system,flags,manual} (each
+  check carries done, and result or rag per tier), submission.progress
+  (counts only checks needing a person, plus .counts per band),
+  submission.rag. decision = recorded decision or null.
 #}
 
 {% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
+{% set ragLabel = { green: 'Green', amber: 'Amber', red: 'Red' } %}
+{% set counts = submission.progress.counts %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <h2 class="govuk-heading-l govuk-!-margin-bottom-7 ">{{ submission.typeLabel }} - Compliance checks</h2>
 
-    {# ── Progress + RAG ─────────────────────────────────────────────── #}
-    <p class="govuk-body govuk-!-margin-bottom-4">
-      <span class="govuk-!-font-weight-bold govuk-!-font-size-24">{{ submission.progress.done }} of {{ submission.progress.total }} checks done</span>
-      &nbsp;
+    {# ── Progress ───────────────────────────────────────────────────── #}
+    <p class="govuk-body govuk-!-margin-bottom-1">
+      {% if submission.progress.remaining > 0 %}
+        <span class="govuk-!-font-weight-bold govuk-!-font-size-24">{{ submission.progress.remaining }} check{{ "s" if submission.progress.remaining != 1 }} need{{ "s" if submission.progress.remaining == 1 }} a person</span>
+      {% else %}
+        <span class="govuk-!-font-weight-bold govuk-!-font-size-24">All checks complete</span>
+      {% endif %}
     </p>
+    <p class="govuk-hint govuk-!-margin-bottom-4">The system completed {{ counts.system.pass + counts.system.na }} of {{ submission.progress.checksTotal }} checks automatically.</p>
 
     {# ── Submission details ─────────────────────────────────────────── #}
     {% set statusHtml %}{{ govukTag({ text: submission.status, classes: "govuk-tag--blue" }) }}{% endset %}
@@ -34,24 +43,78 @@
       {% include version ~ "/caseworking/compliance-checking/includes/packaging-data-table.njk" %}
     {% endif %}
 
-    {% for stage in submission.stages %}
-      <h4 class="govuk-heading-s govuk-!-margin-top-8 govuk-!-margin-bottom-2">
-        {{ stage.title }}
-        <span class="govuk-!-font-weight-regular govuk-body-s">({{ stage.doneCount }} of {{ stage.total }} done)</span>
-      </h4>
+    {# ── Checked by the system ──────────────────────────────────────── #}
+    {% set needsAction = counts.system.needsAction + counts.system.couldNotCheck %}
+    <h3 class="govuk-heading-m govuk-!-margin-top-8 govuk-!-margin-bottom-1">Checked by the system</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3">
+      {{ counts.system.total }} checks run automatically — {{ counts.system.pass }} passed{% if counts.system.na %}, {{ counts.system.na }} not applicable{% endif %}{% if counts.system.fail %}, {{ counts.system.fail }} need{{ "s" if counts.system.fail == 1 }} action{% endif %}{% if counts.system.couldNotCheck %}, {{ counts.system.couldNotCheck }} could not be checked{% endif %}.
+    </p>
 
-      {% set items = [] %}
-      {% for check in stage.checks %}
-        {% set statusObj = { text: "Done" } if check.done else { tag: { text: "To do", classes: "govuk-tag--blue" } } %}
-        {% set items = (items.push({
-          title: { text: check.title },
-          href: base ~ "?type=" ~ submission.type ~ "&check=" ~ check.id,
-          status: statusObj
-        }), items) %}
-      {% endfor %}
-
-      {{ govukTaskList({ items: items, idPrefix: "stage-" + loop.index }) }}
+    {% set items = [] %}
+    {% for check in submission.groups.system %}
+      {% if check.result.outcome == "pass" %}
+        {% set statusObj = { tag: { text: "Pass", classes: "govuk-tag--green" } } %}
+        {% set hintObj = null %}
+      {% elif check.result.outcome == "na" %}
+        {% set statusObj = { tag: { text: "Not applicable", classes: "govuk-tag--grey" } } %}
+        {% set hintObj = null %}
+      {% elif check.done %}
+        {% set statusObj = { text: "Actioned" } %}
+        {% set hintObj = null %}
+      {% elif check.result.outcome == "fail" %}
+        {% set statusObj = { tag: { text: "Needs action", classes: "govuk-tag--red" } } %}
+        {% set hintObj = { text: check.result.reason } %}
+      {% else %}
+        {% set statusObj = { tag: { text: "Could not check", classes: "govuk-tag--grey" } } %}
+        {% set hintObj = { text: check.result.reason } %}
+      {% endif %}
+      {% set items = (items.push({
+        title: { text: check.title },
+        hint: hintObj,
+        href: base ~ "?type=" ~ submission.type ~ "&check=" ~ check.id,
+        status: statusObj
+      }), items) %}
     {% endfor %}
+    {{ govukTaskList({ items: items, idPrefix: "system-checks" }) }}
+
+    {# ── Flags to review ────────────────────────────────────────────── #}
+    <h3 class="govuk-heading-m govuk-!-margin-top-8 govuk-!-margin-bottom-1">Flags to review</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3">
+      {{ counts.flags.total }} flags raised — {% if counts.flags.red %}{{ counts.flags.red }} red, {% endif %}{% if counts.flags.amber %}{{ counts.flags.amber }} amber, {% endif %}{{ counts.flags.green }} green. {{ counts.flags.reviewed }} reviewed.
+    </p>
+
+    {% set items = [] %}
+    {% for check in submission.groups.flags %}
+      {% if check.done %}
+        {% set statusObj = { text: "Reviewed" } %}
+        {% set hintObj = null %}
+      {% else %}
+        {% set statusObj = { tag: { text: ragLabel[check.rag.rating], classes: ragClass[check.rag.rating] } } %}
+        {% set hintObj = { text: check.rag.reason } if check.rag.rating != "green" else null %}
+      {% endif %}
+      {% set items = (items.push({
+        title: { text: check.title },
+        hint: hintObj,
+        href: base ~ "?type=" ~ submission.type ~ "&check=" ~ check.id,
+        status: statusObj
+      }), items) %}
+    {% endfor %}
+    {{ govukTaskList({ items: items, idPrefix: "flag-checks" }) }}
+
+    {# ── Checks to do ───────────────────────────────────────────────── #}
+    <h3 class="govuk-heading-m govuk-!-margin-top-8 govuk-!-margin-bottom-1">Checks to do</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3">{{ counts.manual.done }} of {{ counts.manual.total }} done.</p>
+
+    {% set items = [] %}
+    {% for check in submission.groups.manual %}
+      {% set statusObj = { text: "Done" } if check.done else { tag: { text: "To do", classes: "govuk-tag--blue" } } %}
+      {% set items = (items.push({
+        title: { text: check.title },
+        href: base ~ "?type=" ~ submission.type ~ "&check=" ~ check.id,
+        status: statusObj
+      }), items) %}
+    {% endfor %}
+    {{ govukTaskList({ items: items, idPrefix: "manual-checks" }) }}
 
     {# ── Decision (gated) ───────────────────────────────────────────── #}
     <h3 class="govuk-heading-m govuk-!-margin-top-8">Decision</h3>
@@ -84,7 +147,7 @@
       </form>
     {% else %}
       {{ govukInsetText({
-        text: "Complete all " + submission.progress.total + " checks to record a decision. " + submission.progress.remaining + " still to do."
+        text: "Action, review or complete all " + submission.progress.total + " checks that need a person to record a decision. " + submission.progress.remaining + " still to do."
       }) }}
     {% endif %}
 
