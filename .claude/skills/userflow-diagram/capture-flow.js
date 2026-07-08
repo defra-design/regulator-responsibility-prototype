@@ -1,0 +1,170 @@
+#!/usr/bin/env node
+/*
+ * capture-flow.js — capture the screens of a userflow manifest and record
+ * where each "next" button sits on the page, so build-flow-diagram.js can
+ * draw arrows from the real button to the next screen.
+ *
+ * Capture model: each scenario is ONE LINEAR PATH through the prototype.
+ * The script opens a fresh browser context per scenario (clean session),
+ * navigates to the first step's url, then for each step:
+ *   1. runs optional setup actions (goto / click / fill / check)
+ *   2. scrolls to top, measures the document, records the bounding box of
+ *      every next[].click element
+ *   3. takes a full-page screenshot
+ *   4. drives to the next step by clicking next[0].click (falls back to
+ *      goto next-step url if the click is missing or does not navigate)
+ * Driving by click means POST -> redirect states (success banners, errors)
+ * are captured exactly as a user would reach them.
+ *
+ * Usage:
+ *   node capture-flow.js <flow.json> <outDir>
+ *
+ * Requires the dev server running (npm run dev) and playwright resolvable
+ * (run from repo root, or NODE_PATH=<repo>/node_modules).
+ *
+ * Output: <outDir>/<s>-<i>-<stepId>.png per step, plus
+ * <outDir>/flow-capture.json — the manifest enriched with image filenames,
+ * page dimensions (CSS px) and button rects, consumed by the builder.
+ */
+const path = require('path')
+const fs = require('fs')
+const { chromium } = require('playwright')
+
+const BASE = process.env.PROTOTYPE_URL || 'http://localhost:3000'
+const VIEWPORT = { width: 1280, height: 900 }
+const SCALE = Number(process.env.CAPTURE_SCALE || 1)
+
+const flowPath = process.argv[2]
+const outDir = process.argv[3]
+if (!flowPath || !outDir) {
+  console.error('Usage: node capture-flow.js <flow.json> <outDir>')
+  process.exit(1)
+}
+const flow = JSON.parse(fs.readFileSync(flowPath, 'utf8'))
+fs.mkdirSync(outDir, { recursive: true })
+
+const warnings = []
+function warn (msg) {
+  warnings.push(msg)
+  console.warn('  ! ' + msg)
+}
+
+async function runSetup (page, actions) {
+  for (const a of actions || []) {
+    if (a.goto) {
+      await page.goto(BASE + a.goto, { waitUntil: 'load', timeout: 20000 })
+    } else if (a.click) {
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 10000 }).catch(function () {}),
+        page.click(a.click, { timeout: 10000 })
+      ])
+    } else if (a.fill) {
+      await page.fill(a.fill[0], a.fill[1], { timeout: 10000 })
+    } else if (a.check) {
+      await page.check(a.check, { timeout: 10000 })
+    }
+  }
+}
+
+;(async () => {
+  const browser = await chromium.launch({ headless: true })
+
+  for (let si = 0; si < flow.scenarios.length; si++) {
+    const scenario = flow.scenarios[si]
+    console.log('Scenario ' + (si + 1) + ': ' + scenario.name)
+    const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: SCALE })
+    const page = await context.newPage()
+    let arrivedByClick = false
+
+    for (let i = 0; i < scenario.steps.length; i++) {
+      const step = scenario.steps[i]
+      try {
+        if (!arrivedByClick) {
+          if (!step.url) throw new Error('step "' + step.id + '" has no url and was not reached by a click')
+          const res = await page.goto(BASE + step.url, { waitUntil: 'load', timeout: 20000 })
+          if (!res || res.status() !== 200) throw new Error('HTTP ' + (res ? res.status() : 'none') + ' for ' + step.url)
+        } else if (step.url) {
+          const actualPath = new URL(page.url()).pathname
+          const expectedPath = step.url.split('?')[0]
+          if (actualPath !== expectedPath) {
+            warn('step "' + step.id + '": clicked through to ' + actualPath + ' but manifest says ' + expectedPath)
+          }
+        }
+
+        await runSetup(page, step.setup)
+        await page.evaluate(function () { window.scrollTo(0, 0) })
+        await page.waitForTimeout(400)
+
+        const dims = await page.evaluate(function () {
+          return {
+            w: document.documentElement.scrollWidth,
+            h: document.documentElement.scrollHeight
+          }
+        })
+        step.pageW = dims.w
+        step.pageH = dims.h
+        step.capturedUrl = new URL(page.url()).pathname + new URL(page.url()).search
+
+        // Record the bounding box of every arrow source before we navigate away.
+        // Prefer a visible match — pages often render the same link inside
+        // hidden tab panels or paginated-away table rows.
+        for (const nx of step.next || []) {
+          if (!nx.click) continue
+          try {
+            let loc = page.locator(nx.click).filter({ visible: true }).first()
+            if (await loc.count() === 0) loc = page.locator(nx.click).first()
+            const box = await loc.boundingBox({ timeout: 5000 })
+            if (box) {
+              nx.rect = { x: box.x, y: box.y, w: box.width, h: box.height }
+              nx._locVisible = true
+            } else {
+              warn('step "' + step.id + '": selector "' + nx.click + '" has no bounding box (hidden?)')
+            }
+          } catch (e) {
+            warn('step "' + step.id + '": selector "' + nx.click + '" not found — arrow will start from the tile edge')
+          }
+        }
+
+        step.image = (si + 1) + '-' + (i + 1) + '-' + step.id + '.png'
+        await page.screenshot({ path: path.join(outDir, step.image), fullPage: true })
+        console.log('  ✓ ' + step.image + ' (' + dims.w + 'x' + dims.h + ')')
+
+        // Drive to the next step.
+        arrivedByClick = false
+        if (i < scenario.steps.length - 1) {
+          const drive = (step.next || [])[0]
+          if (drive && drive.click && drive.rect) {
+            try {
+              let loc = page.locator(drive.click).filter({ visible: true }).first()
+              if (await loc.count() === 0) loc = page.locator(drive.click).first()
+              await Promise.all([
+                page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 15000 }),
+                loc.click({ timeout: 10000 })
+              ])
+              arrivedByClick = true
+            } catch (e) {
+              warn('step "' + step.id + '": click on "' + drive.click + '" did not navigate (' + e.message.split('\n')[0] + ') — falling back to goto')
+            }
+          }
+        }
+      } catch (e) {
+        warn('step "' + step.id + '" FAILED: ' + e.message.split('\n')[0])
+        step.error = e.message.split('\n')[0]
+        arrivedByClick = false
+      }
+    }
+    await context.close()
+  }
+
+  await browser.close()
+
+  flow.captureScale = SCALE
+  flow.warnings = warnings
+  const outJson = path.join(outDir, 'flow-capture.json')
+  fs.writeFileSync(outJson, JSON.stringify(flow, null, 2))
+  console.log('Wrote ' + outJson)
+  if (warnings.length) {
+    console.log(warnings.length + ' warning(s) — review before building the diagram.')
+    process.exitCode = 2
+  }
+})()

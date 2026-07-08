@@ -1,0 +1,148 @@
+---
+name: userflow-diagram
+description: >
+  Build a visual userflow diagram from prototype screens: each scenario is a
+  lane of screenshots with arrows drawn from the actual button on one screen
+  to the next screen, and a label per screen. Output is one self-contained
+  HTML doc in the docs library (viewable at /docs/<topic>/flows/<slug>) with
+  "Download as PNG" buttons so it can be dropped into slides, Confluence or
+  Mural. Use when the user wants to "show the userflow", "map the scenarios
+  of a journey", "diagram how these screens link together", or share a
+  journey's paths with the team in a simple visual way.
+---
+
+# userflow-diagram
+
+Turn a journey in the prototype into a **userflow diagram**: screens laid out
+left-to-right per scenario, orange highlight on the button that was clicked,
+blue arrow from that button to the next screen, label above every screen.
+Viewable in the browser from the docs library; downloadable as PNG (whole
+diagram or per scenario) with no external libraries.
+
+## Mental model
+
+- **A scenario is one linear path** (happy path, error path, cancel path…).
+  Branches in a journey = separate scenarios, one lane each.
+- Capture **drives the real journey**: it clicks the actual button/link to get
+  to the next screen, so POST → redirect states (success banners, validation
+  errors) are captured exactly as a user reaches them. Each scenario gets a
+  fresh browser session.
+- Screens shared by several scenarios are captured per scenario, so
+  session-dependent state (allocation, banners) is always accurate.
+
+## Workflow
+
+Work in a dated scratchpad folder for intermediates; only the final HTML (and
+the flow manifest) land in the repo.
+
+### 1. Agree the flow
+Establish: which journey, which persona/context, and which scenarios (paths)
+to show. Read the relevant routes/templates to find real URLs and the
+selectors of the buttons that link the screens. If a page needs data (e.g.
+`?orgId=`), pull a valid id from the relevant list/data file first. Confirm
+scope with the user only if genuinely ambiguous.
+
+### 2. Write the flow manifest
+Save as `app/docs/<topic>/flows/<slug>.flow.json` (committed, so the flow can
+be re-captured after design changes; the docs index ignores non-md/html files):
+
+```json
+{
+  "title": "Accept a certificate",
+  "description": "One-line summary shown in the docs index.",
+  "intro": "Optional one-liner shown under the page heading.",
+  "topic": "certificates-of-compliance",
+  "slug": "accept-certificate",
+  "date": "YYYY-MM-DD",
+  "scenarios": [
+    {
+      "name": "Happy path — Basic user accepts",
+      "description": "Optional context line.",
+      "steps": [
+        {
+          "id": "certificates",
+          "url": "/v3/certificates-of-compliance/main/certificates",
+          "label": "Certificates list",
+          "note": "Optional short line under the label",
+          "setup": [ { "goto": "/v3/..." }, { "check": "#chk" }, { "fill": ["#field", "value"] }, { "click": "text=Continue" } ],
+          "next": [ { "click": "a[href*=\"certificate-details\"]", "to": "details", "label": "View certificate" } ]
+        },
+        { "id": "details", "url": "/v3/...", "label": "Certificate details", "next": [ { "click": "text=Accept certificate", "label": "Accept" } ] },
+        { "id": "confirm", "label": "Confirmation" }
+      ]
+    }
+  ]
+}
+```
+
+Manifest rules:
+- `next[0].click` **drives** the journey to the following step. Omit `click`
+  (or use `"style": "dashed"`) for system redirects — the arrow renders dashed
+  and capture falls back to `goto` the next step's url.
+- `to` is optional for the natural next step; use it for **backward arrows**
+  (e.g. "Cancel returns to list") — they route below the lane. Extra `next`
+  entries beyond the first draw arrows only, they don't drive.
+- `url` on a click-reached step is optional but recommended — capture warns if
+  the click landed somewhere else (catches wrong selectors).
+- Prefer robust selectors: `text="Accept certificate"`, `a[href*="..."]`,
+  `main .govuk-button` — not nth-child chains.
+- `maxHeight` (CSS px) on a step crops very tall pages in the diagram; the
+  crop auto-extends to keep the arrow's source button visible and renders a
+  "Page continues" note.
+- `label`/`note`/arrow `label`s are **new copy you are writing** — run the
+  `content-designer` agent over them. Do not touch prototype copy.
+
+### 3. Capture
+Dev server must be running (`npm run dev`; check with `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/`).
+
+```
+node .claude/skills/userflow-diagram/capture-flow.js <flow.json> <scratchDir>
+```
+
+Exit code 2 = captured with warnings. **Resolve warnings before building** —
+a missing selector means an arrow will float from the tile edge; a
+"clicked through to X but manifest says Y" means the selector hit the wrong
+element. Spot-check one or two PNGs (Read them) to confirm the intended state.
+
+### 4. Build the diagram
+```
+node .claude/skills/userflow-diagram/build-flow-diagram.js <scratchDir>/flow-capture.json
+```
+Writes `app/docs/<topic>/flows/<slug>.html` (self-contained — screenshots
+embedded as data URIs) and prints the `/docs/...` URL. The docs index picks up
+a new `flows/` folder automatically.
+
+### 5. Verify visually
+Screenshot the served doc and **read the image**: check arrows start at the
+highlighted buttons, labels aren't truncated badly, lanes read left-to-right.
+
+```
+node scripts/screenshot-page.js /docs/<topic>/flows/<slug> <scratchDir>/verify.png
+```
+
+Iterate on the manifest + re-run capture/build until it reads well.
+
+### 6. Hand over and commit
+Tell the user:
+- View: `http://localhost:3000/docs/<topic>/flows/<slug>` (also listed on `/docs`)
+- Download: "Download all scenarios as PNG" (whole diagram) or per-scenario
+  buttons; screenshots in the diagram are clickable links to the live pages.
+
+Commit the `.flow.json` + `.html` together as one small commit.
+
+## Notes & caveats
+
+- **PNG export is client-side, zero-dependency**: the inline SVG is serialised
+  and rasterised at 2× onto a canvas. It never taints because every image is a
+  data URI. Don't add html2canvas or CDN scripts.
+- Capture runs at `deviceScaleFactor: 1` (tiles are ~320px wide, so retina
+  capture just bloats the file). Set `CAPTURE_SCALE=2` if a close-up matters.
+- Long journeys make big HTML files (base64 screenshots) — fine for the docs
+  library, but keep scenarios to ~4–8 screens for readability.
+- Element positions are recorded with the page scrolled to the top; below-fold
+  buttons work because full-page screenshots share the same coordinate space.
+- `playwright` is a devDependency; run scripts from the repo root (or set
+  `NODE_PATH=<repo>/node_modules`).
+- In-page interactions that don't navigate (tabs, accordions) can't be a
+  `next` step — use `setup` actions to put a screen into the wanted state
+  instead.
