@@ -328,9 +328,9 @@
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--validate">A · Submission validation</span></td><td class="govuk-table__cell govuk-table__cell--numeric">15</td><td class="govuk-table__cell govuk-table__cell--numeric">20%</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--validate">A · Submission validation</span></td><td class="govuk-table__cell govuk-table__cell--numeric">19</td><td class="govuk-table__cell govuk-table__cell--numeric">26%</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--process">B · Automated process</span></td><td class="govuk-table__cell govuk-table__cell--numeric">12</td><td class="govuk-table__cell govuk-table__cell--numeric">16%</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td><td class="govuk-table__cell govuk-table__cell--numeric">22</td><td class="govuk-table__cell govuk-table__cell--numeric">30%</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--binary">C · Auto-check, binary</span></td><td class="govuk-table__cell govuk-table__cell--numeric">18</td><td class="govuk-table__cell govuk-table__cell--numeric">24%</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--rag">D · Auto-check, RAG / risk score</span></td><td class="govuk-table__cell govuk-table__cell--numeric">10</td><td class="govuk-table__cell govuk-table__cell--numeric">14%</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--human">E · Human judgement</span></td><td class="govuk-table__cell govuk-table__cell--numeric">10</td><td class="govuk-table__cell govuk-table__cell--numeric">14%</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><span class="status status--other">F · Other</span></td><td class="govuk-table__cell govuk-table__cell--numeric">5</td><td class="govuk-table__cell govuk-table__cell--numeric">7%</td></tr>
@@ -349,7 +349,7 @@
             <h2 class="govuk-heading-l" id="detail">5. Check-by-check mapping</h2>
             <p class="govuk-body">Checks are deduplicated: where the same check appears in the large DR checklist, the small DR checklist, the SEPA checklist and the schemes checkers, it is listed once with all the places it appears. "Source" names the file (and sheet where useful).</p>
 
-            <h3 class="govuk-heading-m">A · Should be submission validation (15)</h3>
+            <h3 class="govuk-heading-m">A · Should be submission validation (19)</h3>
             <p class="govuk-body">These fail at upload or not at all. Several are checks the EA runs manually because, in their own words, the current validation is too shallow — the registration checklist notes "current validation only checks the org ID exists, not that it's the correct one for the producer".</p>
             <div class="table-scroll">
               <table class="govuk-table govuk-table--dense">
@@ -376,6 +376,10 @@
                   <tr class="govuk-table__row"><td class="govuk-table__cell">Joiner/leaver codes present when group membership changes</td><td class="govuk-table__cell">LP checklist packaging functions Q4; cribsheet "No leaver code provided"</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">RAM completeness — all eligible rows rated (or, under the H1 RPS, none)</td><td class="govuk-table__cell">RAM Checks sheet "Partial RAM reporting" formulas; H2 checklist packaging data Q1</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">Submission timeliness — received by deadline, late fee triggered</td><td class="govuk-table__cell">"Received on time" fields on every checklist; late fee columns on trackers</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Declared size (L/S) consistent with reported turnover and tonnage thresholds</td><td class="govuk-table__cell">Registration Checker threshold formulas (&lt;£1m/&lt;25t not obligated, &lt;£2m/&lt;50t small); LP checklist thresholds Q1–4; small DR Q7; SEPA</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Primary activity is the activity with the greatest reported weight</td><td class="govuk-table__cell">Packaging Data Accuracy "Primary Activity has most packaging?" formula; LP/H2 checklists activities Q2–3</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Tonnage reported against every declared activity (and none against undeclared ones)</td><td class="govuk-table__cell">LP/H2 checklists activities Q1; cribsheet</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Reporting-period code errors in data rows</td><td class="govuk-table__cell">Packaging Data Accuracy "reporting period errors" formulas</td></tr>
                 </tbody>
               </table>
             </div>
@@ -408,7 +412,7 @@
               </table>
             </div>
 
-            <h3 class="govuk-heading-m">C · Should be automated checks with a binary output (22)</h3>
+            <h3 class="govuk-heading-m">C · Should be automated checks with a binary output (18)</h3>
             <p class="govuk-body">Nearly all of these already run as formulas in the schemes checkers; the direct registrant teams run the same logic by eye, question by question. A system running them would turn each failure into a worklist item with the evidence attached.</p>
             <div class="table-scroll">
               <table class="govuk-table govuk-table--dense">
@@ -429,17 +433,13 @@
                   <tr class="govuk-table__row"><td class="govuk-table__cell">Service of notice address is in the UK</td><td class="govuk-table__cell">LP checklist Q7</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">SIC code present, valid format, matches Companies House</td><td class="govuk-table__cell">LP checklist Q5; SEPA checklist; standard responses</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">Organisation type matches Companies House (Ltd/PLC/LLP)</td><td class="govuk-table__cell">LP checklist Q6; standard responses</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">Declared size (L/S) consistent with reported turnover and tonnage thresholds</td><td class="govuk-table__cell">Registration Checker threshold formulas (&lt;£1m/&lt;25t not obligated, &lt;£2m/&lt;50t small); LP checklist thresholds Q1–4; small DR Q7; SEPA</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">Group consistency: all members registering as the same size, HCY + SUB + GR codes coherent</td><td class="govuk-table__cell">Registration Checker "not all companies in the group are reporting as the same size" formula; LP checklist Q9–12; small DR Q8</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">Brand-owner activity and brands file agree both ways</td><td class="govuk-table__cell">Registration Checker brands COUNTIF; cribsheet brands reporting check; small DR Q5</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">OMP activity, OM packaging data and OMP methodology received all agree</td><td class="govuk-table__cell">Packaging Data Accuracy OMP formulas; small DR Q6 (checks a SharePoint methodology log); H2 checklist activities Q2</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">Primary activity is the activity with the greatest reported weight</td><td class="govuk-table__cell">Packaging Data Accuracy "Primary Activity has most packaging?" formula; LP/H2 checklists activities Q2–3</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">Tonnage reported against every declared activity (and none against undeclared ones)</td><td class="govuk-table__cell">LP/H2 checklists activities Q1; cribsheet</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">Data omissions: missing H1/H2 files, missing subsidiary data, leaver data handled correctly, members removed without explanation</td><td class="govuk-table__cell">Packaging Data Omission Checks sheet; Member Added or Removed Checker; drop-off tracker outstanding-submissions columns</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">Registration tonnage vs packaging data tonnage — exactly equal is suspicious (different years)</td><td class="govuk-table__cell">Small DR Q11 and S R Reg table ("exactly the same… is unusual")</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">Copy-paste detection: identical values across materials, packaging types, HH/NHH or functions</td><td class="govuk-table__cell">LP/H2 checklists "Review your packaging obligations" Q1–2</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">H1 data identical to H2 data</td><td class="govuk-table__cell">LP checklist packaging data Q4 ("query if exactly the same")</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">Reporting-period code errors in data rows</td><td class="govuk-table__cell">Packaging Data Accuracy "reporting period errors" formulas</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">Scheme joiners registered within 28 days</td><td class="govuk-table__cell">Cribsheet 28-day reporting deadline check</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">Declared turnover consistent with Companies House / FAME accounts (±20%)</td><td class="govuk-table__cell">Small DR S R Reg table ("if greater than 20% variance… query"); FAME turnover column in Registration Checker</td></tr>
                 </tbody>
