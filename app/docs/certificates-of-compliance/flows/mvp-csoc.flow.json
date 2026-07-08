@@ -1,9 +1,9 @@
 {
-  "title": "Accept a certificate",
-  "description": "Userflow diagram: how a caseworker accepts a certificate of compliance, including the validation error path.",
+  "title": "MVP certificates and statements of compliance",
+  "description": "Userflow diagrams for the MVP certificate of compliance journeys: accepting a certificate, cancelling a certificate, and the validation error path.",
   "intro": "Screens link from the button clicked to the page it opens. Click a screen to open the live page.",
   "topic": "certificates-of-compliance",
-  "slug": "accept-certificate",
+  "slug": "mvp-csoc",
   "date": "2026-07-08",
   "scenarios": [
     {
@@ -61,7 +61,62 @@
       ]
     },
     {
-      "name": "Validation error \u2014 no option selected",
+      "name": "Cancel a certificate",
+      "description": "Caseworker cancels a pending certificate, choosing a reason and checking the email before it is sent.",
+      "steps": [
+        {
+          "id": "details-cancel",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=101419",
+          "label": "Certificate details",
+          "note": "Review status: Pending",
+          "next": [
+            {
+              "click": "text=Cancel certificate",
+              "to": "cancel-reason",
+              "label": "Cancel certificate"
+            }
+          ]
+        },
+        {
+          "id": "cancel-reason",
+          "url": "/v3/certificates-of-compliance/main/cancel-certificate?orgId=101419",
+          "label": "Choose a reason",
+          "setup": [
+            {
+              "check": "input[name=\"cancel-reason\"][value=\"producer-request\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "to": "cancel-check",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "cancel-check",
+          "url": "/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=101419",
+          "label": "Check before sending",
+          "note": "Reason and email content to the producer",
+          "next": [
+            {
+              "click": "button:has-text(\"Confirm and send\")",
+              "to": "details-cancelled",
+              "label": "Confirm and send"
+            }
+          ]
+        },
+        {
+          "id": "details-cancelled",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=101419",
+          "label": "Certificate cancelled",
+          "note": "Success banner, review status now Cancelled"
+        }
+      ]
+    },
+    {
+      "name": "Validation error — no option selected",
       "description": "Caseworker continues without choosing yes or no.",
       "steps": [
         {
