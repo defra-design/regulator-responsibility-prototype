@@ -58,6 +58,77 @@
       ]
     },
     {
+      "name": "Assign cases to multiple basic users",
+      "description": "Admin user assigns a batch from the pending submissions pool, sharing cases across several basic users (TL-05, TL-09).",
+      "steps": [
+        {
+          "id": "bulk-list",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
+          "label": "All cases",
+          "note": "Pending submissions panel shows the unassigned pool",
+          "next": [
+            {
+              "click": "main a[href*=\"distribute-settings\"]",
+              "to": "bulk-settings",
+              "label": "Assign"
+            }
+          ]
+        },
+        {
+          "id": "bulk-settings",
+          "url": "/v3/certificates-of-compliance/allocation/distribute-settings",
+          "label": "Assign pending submissions",
+          "note": "Number of cases entered for three basic users",
+          "setup": [
+            {
+              "fill": [
+                ":nth-match(input[name^='count-'], 1)",
+                "4"
+              ]
+            },
+            {
+              "fill": [
+                ":nth-match(input[name^='count-'], 2)",
+                "4"
+              ]
+            },
+            {
+              "fill": [
+                ":nth-match(input[name^='count-'], 3)",
+                "4"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "to": "bulk-review",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "bulk-review",
+          "url": "/v3/certificates-of-compliance/allocation/distribute-review",
+          "label": "Review before assigning",
+          "note": "Cases to be assigned per team member",
+          "next": [
+            {
+              "click": "main button:has-text(\"Confirm\")",
+              "to": "bulk-assigned",
+              "label": "Confirm"
+            }
+          ]
+        },
+        {
+          "id": "bulk-assigned",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
+          "label": "Cases assigned across the team",
+          "note": "Success banner, team workload updated"
+        }
+      ]
+    },
+    {
       "name": "Assign a case to yourself",
       "description": "Admin user steps in to support the team by taking a case (TL-12).",
       "steps": [
