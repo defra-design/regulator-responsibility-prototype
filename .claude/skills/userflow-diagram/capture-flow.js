@@ -49,19 +49,28 @@ function warn (msg) {
   console.warn('  ! ' + msg)
 }
 
+// Prefer a visible match — pages often render the same control inside
+// hidden tab panels or paginated-away table rows.
+async function visibleLocator (page, selector) {
+  let loc = page.locator(selector).filter({ visible: true }).first()
+  if (await loc.count() === 0) loc = page.locator(selector).first()
+  return loc
+}
+
 async function runSetup (page, actions) {
   for (const a of actions || []) {
     if (a.goto) {
       await page.goto(BASE + a.goto, { waitUntil: 'load', timeout: 20000 })
     } else if (a.click) {
+      const loc = await visibleLocator(page, a.click)
       await Promise.all([
         page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 10000 }).catch(function () {}),
-        page.click(a.click, { timeout: 10000 })
+        loc.click({ timeout: 10000 })
       ])
     } else if (a.fill) {
-      await page.fill(a.fill[0], a.fill[1], { timeout: 10000 })
+      await (await visibleLocator(page, a.fill[0])).fill(a.fill[1], { timeout: 10000 })
     } else if (a.check) {
-      await page.check(a.check, { timeout: 10000 })
+      await (await visibleLocator(page, a.check)).check({ timeout: 10000 })
     }
   }
 }
@@ -111,8 +120,7 @@ async function runSetup (page, actions) {
         for (const nx of step.next || []) {
           if (!nx.click) continue
           try {
-            let loc = page.locator(nx.click).filter({ visible: true }).first()
-            if (await loc.count() === 0) loc = page.locator(nx.click).first()
+            const loc = await visibleLocator(page, nx.click)
             const box = await loc.boundingBox({ timeout: 5000 })
             if (box) {
               nx.rect = { x: box.x, y: box.y, w: box.width, h: box.height }
@@ -135,8 +143,7 @@ async function runSetup (page, actions) {
           const drive = (step.next || [])[0]
           if (drive && drive.click && drive.rect) {
             try {
-              let loc = page.locator(drive.click).filter({ visible: true }).first()
-              if (await loc.count() === 0) loc = page.locator(drive.click).first()
+              const loc = await visibleLocator(page, drive.click)
               await Promise.all([
                 page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 15000 }),
                 loc.click({ timeout: 10000 })
