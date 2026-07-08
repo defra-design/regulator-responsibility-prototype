@@ -123,7 +123,7 @@ function buildScenarioSvg (scenario, sIndex) {
   const svgId = 'flow-svg-' + (sIndex + 1)
   parts.push('<svg id="' + svgId + '" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + width + '" height="' + Math.ceil(height) + '" viewBox="0 0 ' + width + ' ' + Math.ceil(height) + '" role="img" aria-label="' + esc(scenario.name) + ' — userflow diagram">')
   parts.push('<defs><marker id="arr-' + sIndex + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="' + ARROW_COLOUR + '"/></marker></defs>')
-  parts.push('<rect x="0" y="0" width="' + width + '" height="' + Math.ceil(height) + '" fill="#ffffff"/>')
+  parts.push('<rect x="0" y="0" width="' + width + '" height="' + Math.ceil(height) + '" fill="#f3f2f1"/>')
 
   const fontStack = '&quot;GDS Transport&quot;, arial, sans-serif'
 
@@ -212,12 +212,25 @@ function buildScenarioSvg (scenario, sIndex) {
 }
 
 // ---- assemble the page ----
+const contentsLinks = flow.scenarios.length > 1
+  ? [
+      '<nav aria-label="Contents" class="govuk-!-margin-bottom-6">',
+      '  <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Contents</h2>',
+      '  <ul class="govuk-list govuk-!-margin-bottom-0">',
+      flow.scenarios.map(function (s, i) {
+        return '    <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-' + (i + 1) + '">' + esc(s.name) + '</a></li>'
+      }).join('\n'),
+      '  </ul>',
+      '</nav>'
+    ].join('\n')
+  : ''
+
 const scenarioBlocks = flow.scenarios.map(function (scenario, si) {
   const built = buildScenarioSvg(scenario, si)
   return [
     '<section class="flow-scenario" aria-labelledby="scenario-h-' + (si + 1) + '">',
     '  <div class="flow-scenario__head">',
-    '    <h2 class="govuk-heading-l" id="scenario-h-' + (si + 1) + '">' + esc(scenario.name) + '</h2>',
+    '    <h2 class="govuk-heading-l govuk-!-margin-bottom-1" id="scenario-h-' + (si + 1) + '">' + esc(scenario.name) + '</h2>',
     '    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="' + built.id + '" data-filename="' + esc((flow.slug || 'userflow') + '-' + (si + 1)) + '.png">Download scenario as PNG</button>',
     '  </div>',
     scenario.description ? '  <p class="govuk-body">' + esc(scenario.description) + '</p>' : '',
@@ -251,7 +264,8 @@ const html = `<!DOCTYPE html>
     .flow-scenario { margin-bottom: 50px; }
     .flow-scenario__head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
     .flow-scenario__head .govuk-button { margin-bottom: 0; }
-    .flow-scroll { overflow-x: auto; border: 1px solid #f3f2f1; padding: 10px; background: #ffffff; }
+    .flow-scenario__head + .govuk-body { margin-bottom: 10px; }
+    .flow-scroll { overflow-x: auto; padding: 10px; background: #f3f2f1; }
     .flow-scroll svg { display: block; }
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer, .govuk-button { display: none; }
@@ -283,8 +297,9 @@ const html = `<!DOCTYPE html>
 
     <main class="govuk-main-wrapper" id="main-content">
       <span class="govuk-caption-xl">Userflow diagram</span>
-      <h1 class="govuk-heading-xl">${esc(flow.title)}</h1>
-      ${flow.intro ? '<p class="govuk-body-l">' + esc(flow.intro) + '</p>' : ''}
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">${esc(flow.title)}</h1>
+      ${flow.intro ? '<p class="govuk-body-l govuk-!-margin-bottom-4">' + esc(flow.intro) + '</p>' : ''}
+${contentsLinks}
       <button type="button" class="govuk-button" data-download-all data-filename="${esc(flow.slug || 'userflow')}.png">Download all scenarios as PNG</button>
 
 ${scenarioBlocks}
@@ -307,9 +322,14 @@ ${scenarioBlocks}
   (function () {
     var EXPORT_SCALE = 2
 
+    // Serialise with explicit 2x pixel dimensions so every browser
+    // rasterises the SVG (and the screenshots inside it) at retina
+    // resolution, instead of rasterising at CSS size and upscaling.
     function svgToImage (svgEl) {
       var clone = svgEl.cloneNode(true)
       clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+      clone.setAttribute('width', svgEl.viewBox.baseVal.width * EXPORT_SCALE)
+      clone.setAttribute('height', svgEl.viewBox.baseVal.height * EXPORT_SCALE)
       var xml = new XMLSerializer().serializeToString(clone)
       var uri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml)
       var img = new Image()
@@ -339,6 +359,7 @@ ${scenarioBlocks}
           canvas.width = w * EXPORT_SCALE
           canvas.height = h * EXPORT_SCALE
           var ctx = canvas.getContext('2d')
+          ctx.imageSmoothingQuality = 'high'
           ctx.fillStyle = '#ffffff'
           ctx.fillRect(0, 0, canvas.width, canvas.height)
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
@@ -371,6 +392,7 @@ ${scenarioBlocks}
           canvas.width = (width + PAD * 2) * EXPORT_SCALE
           canvas.height = height * EXPORT_SCALE
           var ctx = canvas.getContext('2d')
+          ctx.imageSmoothingQuality = 'high'
           ctx.scale(EXPORT_SCALE, EXPORT_SCALE)
           ctx.fillStyle = '#ffffff'
           ctx.fillRect(0, 0, width + PAD * 2, height)
