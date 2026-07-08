@@ -1,0 +1,89 @@
+{
+  "title": "Accept a certificate",
+  "description": "Userflow diagram: how a caseworker accepts a certificate of compliance, including the validation error path.",
+  "intro": "Screens link from the button clicked to the page it opens. Click a screen to open the live page.",
+  "topic": "certificates-of-compliance",
+  "slug": "accept-certificate",
+  "date": "2026-07-08",
+  "scenarios": [
+    {
+      "name": "Accept a certificate",
+      "description": "Caseworker opens a pending certificate and accepts it.",
+      "steps": [
+        {
+          "id": "certificates",
+          "url": "/v3/certificates-of-compliance/main/certificates",
+          "label": "Certificates list",
+          "next": [
+            {
+              "click": "a[href*=\"certificate-details?orgId=101411\"]",
+              "to": "details",
+              "label": "Open certificate"
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=101411",
+          "label": "Certificate details",
+          "note": "Review status: Pending",
+          "next": [
+            {
+              "click": "text=Accept certificate",
+              "to": "accept",
+              "label": "Accept certificate"
+            }
+          ]
+        },
+        {
+          "id": "accept",
+          "url": "/v3/certificates-of-compliance/main/accept-certificate?orgId=101411",
+          "label": "Confirm acceptance",
+          "setup": [
+            {
+              "check": "input[name=\"confirm-accept\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "to": "details-accepted",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "details-accepted",
+          "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=101411",
+          "label": "Certificate accepted",
+          "note": "Success banner, review status now Accepted"
+        }
+      ]
+    },
+    {
+      "name": "Validation error \u2014 no option selected",
+      "description": "Caseworker continues without choosing yes or no.",
+      "steps": [
+        {
+          "id": "accept-blank",
+          "url": "/v3/certificates-of-compliance/main/accept-certificate?orgId=100036",
+          "label": "Confirm acceptance",
+          "note": "No option selected",
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "to": "accept-error",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "accept-error",
+          "url": "/v3/certificates-of-compliance/main/accept-certificate",
+          "label": "Error state",
+          "note": "Error summary and inline field error"
+        }
+      ]
+    }
+  ]
+}
