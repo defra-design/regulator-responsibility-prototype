@@ -32,7 +32,7 @@ const { chromium } = require('playwright')
 
 const BASE = process.env.PROTOTYPE_URL || 'http://localhost:3000'
 const VIEWPORT = { width: 1280, height: 900 }
-const SCALE = Number(process.env.CAPTURE_SCALE || 1)
+const SCALE = Number(process.env.CAPTURE_SCALE || 2)
 
 const flowPath = process.argv[2]
 const outDir = process.argv[3]

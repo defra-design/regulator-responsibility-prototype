@@ -320,7 +320,7 @@ ${scenarioBlocks}
 
   <script>
   (function () {
-    var EXPORT_SCALE = 2
+    var EXPORT_SCALE = 4
 
     // Serialise with explicit 2x pixel dimensions so every browser
     // rasterises the SVG (and the screenshots inside it) at retina
