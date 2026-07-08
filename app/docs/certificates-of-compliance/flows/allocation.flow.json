@@ -1,0 +1,179 @@
+{
+  "title": "Certificate allocation",
+  "description": "High-level allocation userflows: assigning cases to a basic user, assigning to yourself, unassigning, and a basic user working their caseload — mapped to the agreed TL and CW requirements.",
+  "intro": "High-level flows based on the agreed allocation requirements. Screens link from the button clicked to the page it opens. Click a screen to open the live page.",
+  "topic": "certificates-of-compliance",
+  "slug": "allocation",
+  "date": "2026-07-08",
+  "scenarios": [
+    {
+      "name": "Assign cases to a basic user",
+      "description": "Admin user selects unassigned pending cases and allocates them to a basic user (TL-01, TL-02, TL-05, TL-06, TL-07).",
+      "steps": [
+        {
+          "id": "admin-list",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
+          "label": "All cases",
+          "note": "Two unassigned pending cases selected",
+          "setup": [
+            {
+              "check": "#select-100032-pending"
+            },
+            {
+              "check": "#select-111491-pending"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:text-is(\"Assign\")",
+              "to": "picker",
+              "label": "Assign"
+            }
+          ]
+        },
+        {
+          "id": "picker",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/assign-to-basic-user",
+          "label": "Choose a basic user",
+          "note": "Current caseload shown for each basic user",
+          "setup": [
+            {
+              "check": "input[name=\"assign-to\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Confirm\")",
+              "to": "admin-list-assigned",
+              "label": "Confirm"
+            }
+          ]
+        },
+        {
+          "id": "admin-list-assigned",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
+          "label": "Cases assigned",
+          "note": "Success banner, cases now show the basic user"
+        }
+      ]
+    },
+    {
+      "name": "Assign a case to yourself",
+      "description": "Admin user steps in to support the team by taking a case (TL-12).",
+      "steps": [
+        {
+          "id": "self-list",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
+          "label": "All cases",
+          "note": "One unassigned pending case selected",
+          "setup": [
+            {
+              "check": "#select-100844-pending"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:text-is(\"Assign to me\")",
+              "to": "self-assigned",
+              "label": "Assign to me"
+            }
+          ]
+        },
+        {
+          "id": "self-assigned",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
+          "label": "Case assigned to you",
+          "note": "Success banner, case counted under Assigned to me"
+        }
+      ]
+    },
+    {
+      "name": "Unassign a case",
+      "description": "Admin user removes an allocation so the case can be reassigned or rebalanced (TL-08).",
+      "steps": [
+        {
+          "id": "unassign-list",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
+          "label": "All cases",
+          "note": "An assigned case selected on the Assigned to me tab",
+          "setup": [
+            {
+              "check": "#select-100639-pending"
+            },
+            {
+              "click": "main button:text-is(\"Assign to me\")"
+            },
+            {
+              "goto": "/v3/certificates-of-compliance/allocation/admin-user/certificates"
+            },
+            {
+              "click": "a[href=\"#mine\"]"
+            },
+            {
+              "check": "#select-100639-mine"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:text-is(\"Unassign\")",
+              "to": "unassigned",
+              "label": "Unassign"
+            }
+          ]
+        },
+        {
+          "id": "unassigned",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
+          "label": "Case unassigned",
+          "note": "Success banner, case back in the unassigned pool"
+        }
+      ]
+    },
+    {
+      "name": "Basic user works their caseload",
+      "description": "Basic user opens a case from their queue and adds a timestamped case note (CW-01, CW-02, CW-04).",
+      "steps": [
+        {
+          "id": "my-cases",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates",
+          "label": "My cases",
+          "note": "To action and Completed tabs",
+          "next": [
+            {
+              "click": "a[href*=\"basic-user/certificate-details\"]",
+              "to": "case-details",
+              "label": "Open case"
+            }
+          ]
+        },
+        {
+          "id": "case-details",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificate-details",
+          "label": "Case details",
+          "note": "Accept and cancel actions, case notes",
+          "setup": [
+            {
+              "fill": [
+                "textarea[name=\"comment-text\"]",
+                "Spoke to the producer about the glass shortfall. Awaiting evidence before review."
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Add note\")",
+              "to": "note-added",
+              "label": "Add note"
+            }
+          ]
+        },
+        {
+          "id": "note-added",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificate-details",
+          "label": "Case note added",
+          "note": "Note recorded with user and timestamp"
+        }
+      ]
+    }
+  ]
+}
