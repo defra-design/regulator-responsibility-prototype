@@ -532,7 +532,7 @@ ${scenarioBlocks}
           var bx = Math.min(x1, x2); var by = Math.min(y1, y2)
           var props = muralBaseProps(now)
           props.title = a.label || ''
-          props.arrowType = 1
+          props.arrowType = 2
           props.startRefId = photoIds[a.to]   // arrowhead end = the target screen
           props.endRefId = photoIds[a.from]
           // Mural renders the START tip at points[0] (the target screen);
@@ -545,7 +545,7 @@ ${scenarioBlocks}
             { x: x1 - bx, y: y1 - by }
           ]
           props.stackable = true
-          props.strategy = { fixed: false, type: 'bezier' }
+          props.strategy = { fixed: false, type: 'orthogonal' }
           props.strokeColor = '#1d70b8'
           props.strokeStyle = a.dashed ? 'dashed' : 'solid'
           props.strokeWidth = 3
