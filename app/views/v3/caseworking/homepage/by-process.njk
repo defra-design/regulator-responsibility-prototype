@@ -39,7 +39,12 @@
             {% if group.showOrgId %}<th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>{% endif %}
             {% if group.showReference %}<th class="govuk-table__header" scope="col" aria-sort="none">Reference number</th>{% endif %}
             {% if group.showSubType %}<th class="govuk-table__header" scope="col" aria-sort="none">{{ group.subTypeHeader }}</th>{% endif %}
+            {% if group.showObligation %}
+              <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
+              <th class="govuk-table__header" scope="col" aria-sort="none">Percentage met</th>
+            {% endif %}
             <th class="govuk-table__header" scope="col" aria-sort="ascending" data-type="date">{{ group.dateHeader }}</th>
+            {% if group.showPeriod %}<th class="govuk-table__header" scope="col" aria-sort="none">Submission period</th>{% endif %}
             <th class="govuk-table__header" scope="col" aria-sort="none">Status</th>
           </tr>
         </thead>
@@ -48,11 +53,23 @@
             <tr class="govuk-table__row">
               <td class="govuk-table__cell" data-sort-value="{{ item.orgName | lower }}">
                 <a href="{{ item.detailHref }}" class="govuk-link govuk-link--no-visited-state">{{ item.orgName }}</a>
+                {% if group.showTypeSubLabel and item.subType %}<br>{{ item.subType }}{% endif %}
               </td>
               {% if group.showOrgId %}<td class="govuk-table__cell" data-sort-value="{{ item.orgId }}">{{ item.orgId or '—' }}</td>{% endif %}
               {% if group.showReference %}<td class="govuk-table__cell" data-sort-value="{{ item.reference }}">{{ item.reference or '—' }}</td>{% endif %}
               {% if group.showSubType %}<td class="govuk-table__cell" data-sort-value="{{ item.subType }}">{{ item.subType or '—' }}</td>{% endif %}
+              {% if group.showObligation %}
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if item.obligationStatus == 'met' else '0' }}">
+                  {% if item.obligationStatus == 'met' %}
+                    {{ govukTag({ text: "Met", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not met", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+                <td class="govuk-table__cell" data-sort-value="{{ item.obligationPercent }}">{{ item.obligationPercent }}%</td>
+              {% endif %}
               <td class="govuk-table__cell" data-sort-value="{{ item.dateIso or '9999-99-99' }}">{{ item.dateLabel or '—' }}</td>
+              {% if group.showPeriod %}<td class="govuk-table__cell" data-sort-value="{{ item.submissionPeriod }}">{{ item.submissionPeriod or '—' }}</td>{% endif %}
               <td class="govuk-table__cell" data-sort-value="{{ item.status }}">
                 {{ govukTag({ text: item.status, classes: item.statusClass + ' govuk-!-font-size-16' }) }}
               </td>

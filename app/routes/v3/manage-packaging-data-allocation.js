@@ -1361,6 +1361,9 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
         orgId: s.orgId || '',
         reference: s.refNumber || '',
         subType: s.typeLabel || '',
+        // Submission period mirrors the v1 packaging-data-submissions listing;
+        // packaging data carries no reference number of its own.
+        submissionPeriod: s.SubmissionPeriod || '',
         status: s.displayStatus,
         statusClass: s.displayStatusClass || 'govuk-tag--blue',
         dateLabel: s.date || '',

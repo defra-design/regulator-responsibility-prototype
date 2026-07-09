@@ -109,8 +109,13 @@ function registerBasicUserHomepageRoutes (router) {
     var groups = [
       { key: 'enrolment', label: 'Approved people', dateHeader: 'Application date', showOrgId: false, showReference: false, showSubType: true, subTypeHeader: 'Type', items: [] },
       { key: 'registration', label: 'Registration', dateHeader: 'Date submitted', showOrgId: true, showReference: true, showSubType: false, items: [] },
-      { key: 'packaging', label: 'Packaging data', dateHeader: 'Date submitted', showOrgId: true, showReference: true, showSubType: false, items: [] },
-      { key: 'coc', label: 'Certificates of compliance', dateHeader: 'Date submitted', showOrgId: true, showReference: false, showSubType: false, items: [] }
+      // Packaging data has no reference number — mirrors the v1
+      // packaging-data-submissions listing: org (+ type), org ID, date
+      // submitted, submission period, status.
+      { key: 'packaging', label: 'Packaging data', dateHeader: 'Date submitted', showOrgId: true, showReference: false, showSubType: false, showTypeSubLabel: true, showPeriod: true, items: [] },
+      // CoC mirrors the basic-user certificates listing: adds Recycling
+      // obligations + Percentage met columns.
+      { key: 'coc', label: 'Certificates of compliance', dateHeader: 'Date submitted', showOrgId: true, showReference: false, showSubType: false, showObligation: true, items: [] }
     ]
 
     var byKey = {}

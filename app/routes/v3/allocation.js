@@ -3238,6 +3238,10 @@ function getCaseworkerActiveItems (req, currentUserId, ver) {
         orgId: c.orgId || '',
         reference: '',
         subType: '',
+        // Obligation columns mirror the basic-user certificates listing so the
+        // CoC tab shows the same data: Recycling obligations + Percentage met.
+        obligationStatus: c.obligationStatus,
+        obligationPercent: c.obligationPercent,
         status: c.displayStatus,
         statusClass: c.displayStatusClass || 'govuk-tag--blue',
         dateLabel: c.submissionDate || '',
