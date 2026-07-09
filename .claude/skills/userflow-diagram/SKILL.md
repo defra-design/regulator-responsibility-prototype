@@ -133,6 +133,32 @@ Tell the user:
 
 Commit the `.flow.json` + `.html` together as one small commit.
 
+## Copy to Mural
+
+Each scenario has a **Copy to Mural** button that writes Mural's own clipboard
+format — pasting into a Mural board recreates the scenario as native objects:
+screens as images, labels as editable text, arrows as real Mural connectors
+bound to the screens (they stay attached when dragged), with arrow labels.
+
+How it works (reverse-engineered 9 Jul 2026 by copying a mixed selection out
+of Mural and inspecting the clipboard with `app/assets/clipboard-inspector.html`):
+Mural pastes by reading `text/html` containing
+`<murally hiddenContent="mly://<base64 widget JSON>">`. Verified live:
+text widgets arrive editable, `startRefId`/`endRefId` bind arrows to widgets,
+and `PhotoWidget.photoURL` accepts **data URIs** and external URLs — so the
+button is fully self-contained. Screenshots are downscaled to 1280px wide at
+copy time to keep payloads sensible (~2–3MB per scenario).
+
+Caveats:
+- **Undocumented format** — Mural could change it without notice. If pasting
+  stops working, re-run the inspector against a fresh Mural copy and diff
+  (`app/assets/mural-paste-test.html` is the minimal synthesis test).
+- The arrowHEAD renders at the `points[0]`/`startRefId` end — `startRefId`
+  is the TARGET screen, `endRefId` the source.
+- Payload carries provenance constants (owner/muralId/canvasLink) from the
+  session it was reverse-engineered in; Mural accepted them pasting into
+  other boards, but they may need refreshing if Mural tightens validation.
+
 ## Notes & caveats
 
 - **PNG export is client-side, zero-dependency**: the inline SVG is serialised

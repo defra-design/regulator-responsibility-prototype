@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clipboard inspector</title>
+<style>
+  body { font-family: -apple-system, arial, sans-serif; margin: 24px; max-width: 900px; }
+  h1 { font-size: 22px; }
+  #target { border: 3px dashed #1d70b8; border-radius: 6px; padding: 40px; text-align: center; color: #505a5f; font-size: 18px; margin: 16px 0; outline: none; }
+  #target:focus { border-color: #f47738; }
+  .fmt { border: 1px solid #b1b4b6; border-radius: 4px; margin: 12px 0; }
+  .fmt h2 { font-size: 15px; margin: 0; padding: 8px 12px; background: #f3f2f1; font-family: monospace; }
+  .fmt pre { margin: 0; padding: 12px; overflow: auto; max-height: 300px; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
+  .meta { color: #505a5f; font-size: 13px; padding: 0 12px 8px; }
+  button { font-size: 15px; padding: 8px 14px; margin-right: 8px; }
+</style>
+</head>
+<body>
+<h1>Clipboard inspector</h1>
+<p>1. In Mural, select a mix of objects (an image, a sticky/text box, a connector line) and copy them (⌘C).<br>
+2. Click inside the box below and paste (⌘V).<br>
+3. Every clipboard format and its raw payload appears below — click <b>Download JSON</b> and share the file.</p>
+<div id="target" contenteditable="true" spellcheck="false">Click here, then paste</div>
+<p>
+  <button id="read-async">Also read via async clipboard API</button>
+  <button id="download" disabled>Download JSON</button>
+</p>
+<div id="out"></div>
+<script>
+var captured = { pasteEvent: null, asyncRead: null }
+
+function esc (s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;') }
+
+function render () {
+  var out = document.getElementById('out')
+  out.innerHTML = ''
+  var groups = [['Paste event (DataTransfer)', captured.pasteEvent], ['Async clipboard read', captured.asyncRead]]
+  groups.forEach(function (g) {
+    if (!g[1]) return
+    var h = document.createElement('h2'); h.textContent = g[0]; out.appendChild(h)
+    g[1].forEach(function (f) {
+      var d = document.createElement('div'); d.className = 'fmt'
+      var preview = f.data == null ? '(binary — see meta)' : f.data.length > 20000 ? f.data.slice(0, 20000) + '\n…truncated…' : f.data
+      d.innerHTML = '<h2>' + esc(f.type) + '</h2><div class="meta">' + esc(f.meta || '') + '</div><pre>' + esc(preview) + '</pre>'
+      out.appendChild(d)
+    })
+  })
+  document.getElementById('download').disabled = false
+}
+
+document.getElementById('target').addEventListener('paste', function (e) {
+  e.preventDefault()
+  var dt = e.clipboardData
+  var results = []
+  Array.prototype.forEach.call(dt.types, function (type) {
+    if (type === 'Files') {
+      var files = Array.prototype.map.call(dt.files, function (f) { return f.name + ' (' + f.type + ', ' + f.size + ' bytes)' })
+      results.push({ type: 'Files', data: null, meta: files.join(', ') })
+    } else {
+      var data = dt.getData(type)
+      results.push({ type: type, data: data, meta: data.length + ' chars' })
+    }
+  })
+  captured.pasteEvent = results
+  document.getElementById('target').textContent = 'Captured ' + results.length + ' format(s) — see below. Paste again to re-capture.'
+  render()
+})
+
+document.getElementById('read-async').addEventListener('click', function () {
+  navigator.clipboard.read().then(function (items) {
+    var results = []
+    var work = []
+    items.forEach(function (item) {
+      item.types.forEach(function (type) {
+        work.push(item.getType(type).then(function (blob) {
+          if (type.indexOf('text/') === 0 || type.indexOf('json') !== -1 || type.indexOf('web ') === 0) {
+            return blob.text().then(function (t) { results.push({ type: type, data: t, meta: t.length + ' chars' }) })
+          }
+          results.push({ type: type, data: null, meta: blob.type + ', ' + blob.size + ' bytes' })
+        }))
+      })
+    })
+    Promise.all(work).then(function () { captured.asyncRead = results; render() })
+  }).catch(function (err) {
+    captured.asyncRead = [{ type: 'error', data: String(err), meta: '' }]
+    render()
+  })
+})
+
+document.getElementById('download').addEventListener('click', function () {
+  var blob = new Blob([JSON.stringify(captured, null, 2)], { type: 'application/json' })
+  var a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = 'mural-clipboard-dump.json'
+  a.click()
+})
+</script>
+</body>
+</html>

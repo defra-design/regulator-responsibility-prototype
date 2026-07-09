@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mural paste test</title>
+<style>
+  body { font-family: -apple-system, arial, sans-serif; margin: 24px; max-width: 760px; }
+  h1 { font-size: 22px; }
+  button { font-size: 16px; padding: 10px 16px; }
+  #status { margin-top: 12px; font-size: 15px; }
+  ol li { margin-bottom: 6px; }
+  .check { background: #f3f2f1; padding: 12px 16px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>Mural paste test — synthesized clipboard payload</h1>
+<p>This writes a hand-built <code>&lt;murally hiddenContent&gt;</code> payload to your clipboard containing:</p>
+<ul>
+  <li>2 sticky notes ("Test sticky A" and "Test sticky B")</li>
+  <li>1 arrow connecting sticky A → sticky B (anchored via startRefId/endRefId)</li>
+  <li>1 image widget with an <b>external https URL</b> (Wikimedia test image)</li>
+  <li>1 image widget with an <b>inline data URI</b> (small red square)</li>
+</ul>
+<button id="copy">Copy test payload</button>
+<div id="status"></div>
+<div class="check">
+  <b>Then paste into a Mural board (⌘V) and check:</b>
+  <ol>
+    <li>Do two sticky notes appear, with editable text?</li>
+    <li>Does the arrow appear — and does it stay attached when you drag a sticky?</li>
+    <li>Does the external-URL image render?</li>
+    <li>Does the data-URI image render?</li>
+  </ol>
+</div>
+<script>
+var OWNER = 'uc5ab6691c4958a0886fb5970'
+var NOW = Date.now()
+function id (n) { return n + '-' + NOW }
+
+function textWidget (n, x, y, text) {
+  return {
+    height: 240, id: id(n), invisible: false, owner: OWNER, rotation: 0,
+    stackingOrder: 900 + n, type: 'murally.widget.TextWidget', width: 240, x: x, y: y,
+    properties: {
+      appMetadataUpdatedAt: null, createdAt: NOW, hidden: false, hideEditor: false,
+      hideOwner: false, instruction: '', lastContentEdited: NOW, lastContentEditedBy: OWNER,
+      lastUpdate: NOW, lastUpdateBy: OWNER, lastUpdateWithAI: null, lastUpdateWithAIBy: null,
+      locked: false, lockedByFacilitator: false, parentId: null, partOf: null,
+      presentationIndex: -1, title: '', withAI: null,
+      fontFamily: 'proxima-nova', textAlign: 'left', fontSize: 23,
+      backgroundColor: 'rgba(252,242,140,1)', textType: 'realNote',
+      bold: false, italic: false, strike: false, underline: false,
+      text: '<html v="1"><div><span>' + text + '</span></div></html>',
+      link: null, borderColor: null, borderThickness: 0, cornerRadius: 0,
+      fixedWidth: true, padding: null, shadow: false
+    }
+  }
+}
+
+function photoWidget (n, x, y, w, h, url) {
+  return {
+    height: h, id: id(n), invisible: false, owner: OWNER, rotation: 0,
+    stackingOrder: 900 + n, type: 'murally.widget.PhotoWidget', width: w, x: x, y: y,
+    properties: {
+      appMetadataUpdatedAt: null, createdAt: NOW, hidden: false, hideEditor: false,
+      hideOwner: false, instruction: '', lastContentEdited: null, lastContentEditedBy: null,
+      lastUpdate: NOW, lastUpdateBy: OWNER, lastUpdateWithAI: null, lastUpdateWithAIBy: null,
+      locked: false, lockedByFacilitator: false, parentId: null, partOf: null,
+      presentationIndex: -1, title: '', withAI: null,
+      aspectRatio: w / h, border: true, contentPrivate: false, footer: '',
+      link: null, mask: null, naturalHeight: h, naturalWidth: w,
+      photoURL: url, privateImage: false, scanning: false, showCaption: true,
+      tags: [], thumbURL: ''
+    }
+  }
+}
+
+function arrowWidget (n, fromId, toId) {
+  return {
+    height: 33, id: id(n), invisible: false, owner: OWNER, rotation: 0,
+    stackingOrder: 900 + n, type: 'murally.widget.arrow', width: 320, x: 340, y: 160,
+    properties: {
+      appMetadataUpdatedAt: null, createdAt: NOW, hidden: false, hideEditor: false,
+      hideOwner: false, instruction: '', lastContentEdited: null, lastContentEditedBy: null,
+      lastUpdate: NOW, lastUpdateBy: OWNER, lastUpdateWithAI: null, lastUpdateWithAIBy: null,
+      locked: false, lockedByFacilitator: false, parentId: null, partOf: null,
+      presentationIndex: -1, title: '', withAI: null,
+      arrowType: 2, startRefId: fromId, endRefId: toId,
+      startTipType: 'none', endTipType: 'arrow-solid',
+      points: [{ x: 0, y: 0 }, { x: 160, y: 0 }, { x: 160, y: 33 }, { x: 320, y: 33 }],
+      stackable: true, strategy: { fixed: false, type: 'orthogonal' },
+      strokeColor: '#1d70b8', strokeStyle: 'solid', strokeWidth: 3
+    }
+  }
+}
+
+var RED_SQUARE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mP8z8BQz0AEYBxVSF+FAP5FDvcfRYWgAAAAAElFTkSuQmCC'
+
+document.getElementById('copy').addEventListener('click', function () {
+  var a = textWidget(0, 0, 0, 'Test sticky A')
+  var b = textWidget(1, 660, 0, 'Test sticky B')
+  var widgets = [
+    a, b,
+    arrowWidget(2, a.id, b.id),
+    photoWidget(3, 0, 320, 300, 200, 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg'),
+    photoWidget(4, 360, 320, 200, 200, RED_SQUARE)
+  ]
+  var payload = {
+    canvasLink: 'https://app.mural.co/t/coredefra2548/m/coredefra2548/1782737732912/23b26e2d7b17617f5d6b3601d2e054cd1263e0a1',
+    isAleActivated: false, isTemplate: false, labels: [],
+    muralId: 'coredefra2548.1782737732912', tags: [],
+    widgets: widgets, zone: 'eu'
+  }
+  var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/=+$/, '')
+  var html = "<meta charset='utf-8'><murally hiddenContent=\"mly://" + b64 + '"></murally>'
+  var item = new ClipboardItem({
+    'text/html': new Blob([html], { type: 'text/html' }),
+    'text/plain': new Blob(['Test sticky A / Test sticky B'], { type: 'text/plain' })
+  })
+  navigator.clipboard.write([item]).then(function () {
+    document.getElementById('status').textContent = '✅ Copied — now paste into a Mural board.'
+  }, function (err) {
+    document.getElementById('status').textContent = '❌ Copy failed: ' + err
+  })
+})
+</script>
+</body>
+</html>
