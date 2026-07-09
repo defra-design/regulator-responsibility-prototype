@@ -115,6 +115,9 @@
         {# Determine if this row is selectable for the current persona #}
         {% set _isMine = cert.allocatedTo and cert.allocatedTo == currentUserId %}
         {% set _isUnallocated = not cert.allocatedTo %}
+        {# A row whose statement/certificate has not been submitted: reg 43 has not
+           been declared and there is no submission date, so both are "Not applicable". #}
+        {% set _notSubmitted = cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
         {% set _rowSelectable = false %}
         {% if multiSelect %}
           {% if selectable == 'unallocated' and _isUnallocated %}{% set _rowSelectable = true %}{% endif %}
@@ -150,13 +153,17 @@
             <td class="govuk-table__cell" data-sort-value="{{ cert.notSubmittedSortKey if _sortCol == 'percentage' else cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
           {% else %}
             {% if id != 'not-submitted' %}
-              <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.reg43Status == 'compliant' else '0' }}">
-                {% if cert.reg43Status == 'compliant' %}
-                  {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                {% else %}
-                  {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                {% endif %}
-              </td>
+              {% if _notSubmitted %}
+                <td class="govuk-table__cell" data-sort-value="-1"><span class="app-empty-state">Not applicable</span></td>
+              {% else %}
+                <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.reg43Status == 'compliant' else '0' }}">
+                  {% if cert.reg43Status == 'compliant' %}
+                    {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                  {% else %}
+                    {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                  {% endif %}
+                </td>
+              {% endif %}
             {% endif %}
             <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
               {% if cert.obligationStatus == 'met' %}
@@ -168,7 +175,7 @@
           {% endif %}
           {% if includeDateColumn %}
             <td class="govuk-table__cell" data-sort-value="{{ cert.dateSortKey or (cert.acceptedSortKey if _sortCol == 'date' and cert.acceptedSortKey else (cert.submissionDate | isoDate)) }}">
-              {{ cert.submissionDate | displayDate or '—' }}
+              {% if cert.submissionDate %}{{ cert.submissionDate | displayDate }}{% elif _notSubmitted %}<span class="app-empty-state">Not applicable</span>{% else %}<span class="app-empty-state">No data</span>{% endif %}
             </td>
           {% endif %}
           {% if includeStatusColumn %}
