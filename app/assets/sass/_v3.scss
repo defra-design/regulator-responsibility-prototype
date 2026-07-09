@@ -18,6 +18,13 @@
     padding: govuk-spacing(3) govuk-spacing(4);
   }
 
+  // Horizontal scroll wrapper for list tables — on narrow viewports the table
+  // scrolls inside its own container instead of overflowing the page.
+  .v3-table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   // Compact table rows: only on list pages with .v3-compact-table
   .v3-compact-table .govuk-table__body .govuk-table__cell {
     font-size: 1rem;
