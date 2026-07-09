@@ -50,7 +50,6 @@ be re-captured after design changes; the docs index ignores non-md/html files):
 {
   "title": "Accept a certificate",
   "description": "One-line summary shown in the docs index.",
-  "intro": "Optional one-liner shown under the page heading.",
   "topic": "certificates-of-compliance",
   "slug": "accept-certificate",
   "date": "YYYY-MM-DD",
@@ -91,6 +90,10 @@ Manifest rules:
   "Page continues" note.
 - `label`/`note`/arrow `label`s are **new copy you are writing** — run the
   `content-designer` agent over them. Do not touch prototype copy.
+- **No meta-copy.** Omit `intro` (supported but off by default) — never use it
+  to explain what the document is or how to read it; the title, scenario
+  headings and diagram carry that. Same goes for notes: state what the screen
+  shows, not how the diagram works.
 
 ### 3. Capture
 Dev server must be running (`npm run dev`; check with `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/`).
