@@ -535,13 +535,17 @@ ${scenarioBlocks}
           props.arrowType = 1
           props.startRefId = photoIds[a.to]   // arrowhead end = the target screen
           props.endRefId = photoIds[a.from]
-          props.startTipType = 'arrow-solid'; props.endTipType = 'none'
+          // Mural renders the START tip at points[0] (the target screen);
+          // solid circle sits on the source button. tip counts the tips —
+          // the dump's single-headed arrow had tip: 1.
+          props.startTipType = 'arrow-solid'; props.endTipType = 'circle-solid'
+          props.tip = 2
           props.points = [
             { x: x2 - bx, y: y2 - by },
             { x: x1 - bx, y: y1 - by }
           ]
           props.stackable = true
-          props.strategy = { fixed: false, type: 'curved' }
+          props.strategy = { fixed: false, type: 'bezier' }
           props.strokeColor = '#1d70b8'
           props.strokeStyle = a.dashed ? 'dashed' : 'solid'
           props.strokeWidth = 3

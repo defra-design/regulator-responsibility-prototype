@@ -75,7 +75,7 @@ function photoWidget (n, x, y, w, h, url) {
   }
 }
 
-function arrowWidget (n, fromId, toId, y, arrowType, strategyType, title) {
+function arrowWidget (n, fromId, toId, y, opts) {
   return {
     height: 33, id: id(n), invisible: false, owner: OWNER, rotation: 0,
     stackingOrder: 900 + n, type: 'murally.widget.arrow', width: 320, x: 340, y: y,
@@ -84,11 +84,11 @@ function arrowWidget (n, fromId, toId, y, arrowType, strategyType, title) {
       hideOwner: false, instruction: '', lastContentEdited: null, lastContentEditedBy: null,
       lastUpdate: NOW, lastUpdateBy: OWNER, lastUpdateWithAI: null, lastUpdateWithAIBy: null,
       locked: false, lockedByFacilitator: false, parentId: null, partOf: null,
-      presentationIndex: -1, title: title, withAI: null,
-      arrowType: arrowType, startRefId: toId, endRefId: fromId,
-      startTipType: 'arrow-solid', endTipType: 'none',
+      presentationIndex: -1, title: opts.title, withAI: null,
+      arrowType: opts.arrowType, startRefId: toId, endRefId: fromId,
+      startTipType: opts.startTip, endTipType: opts.endTip, tip: opts.tip,
       points: [{ x: 320, y: 33 }, { x: 0, y: 0 }],
-      stackable: true, strategy: { fixed: false, type: strategyType },
+      stackable: true, strategy: { fixed: false, type: opts.strategy },
       strokeColor: '#1d70b8', strokeStyle: 'solid', strokeWidth: 3
     }
   }
@@ -98,13 +98,20 @@ var RED_SQUARE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACN
 
 document.getElementById('copy').addEventListener('click', function () {
   var widgets = []
-  var variants = [[0, 'straight', 'type 0 / straight'], [1, 'curved', 'type 1 / curved'], [2, 'orthogonal', 'type 2 / orthogonal']]
+  var variants = [
+    { title: 'A: bezier / arrow+circle-solid / tip2', arrowType: 1, strategy: 'bezier', startTip: 'arrow-solid', endTip: 'circle-solid', tip: 2 },
+    { title: 'B: curved a1 / tip1', arrowType: 1, strategy: 'curved', startTip: 'arrow-solid', endTip: 'none', tip: 1 },
+    { title: 'C: bezier a3 / tip1', arrowType: 3, strategy: 'bezier', startTip: 'arrow-solid', endTip: 'none', tip: 1 },
+    { title: 'D: bezier / circle end / tip1', arrowType: 1, strategy: 'bezier', startTip: 'arrow-solid', endTip: 'circle', tip: 1 },
+    { title: 'E: bezier / dot-solid end / tip2', arrowType: 1, strategy: 'bezier', startTip: 'arrow-solid', endTip: 'dot-solid', tip: 2 },
+    { title: 'F: orthogonal reference / tip1', arrowType: 2, strategy: 'orthogonal', startTip: 'arrow-solid', endTip: 'none', tip: 1 }
+  ]
   variants.forEach(function (v, i) {
-    var a = textWidget(i * 10, 0, i * 400, 'From ' + v[2])
-    var b = textWidget(i * 10 + 1, 660, i * 400 + 100, 'To ' + v[2])
-    widgets.push(a, b, arrowWidget(i * 10 + 2, a.id, b.id, i * 400 + 50, v[0], v[1], v[2]))
+    var a = textWidget(i * 10, 0, i * 400, 'From ' + v.title)
+    var b = textWidget(i * 10 + 1, 660, i * 400 + 100, 'To ' + v.title)
+    widgets.push(a, b, arrowWidget(i * 10 + 2, a.id, b.id, i * 400 + 50, v))
   })
-  widgets.push(photoWidget(90, 0, 1300, 200, 133, RED_SQUARE))
+  widgets.push(photoWidget(90, 0, 2600, 200, 133, RED_SQUARE))
   var payload = {
     canvasLink: 'https://app.mural.co/t/coredefra2548/m/coredefra2548/1782737732912/23b26e2d7b17617f5d6b3601d2e054cd1263e0a1',
     isAleActivated: false, isTemplate: false, labels: [],
