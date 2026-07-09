@@ -409,10 +409,21 @@
       }
     }
 
-    function downscaleDataUri (href) {
+    // Decoding several 2560px-wide retina screenshots at once can fail with
+    // EncodingError under memory pressure — decode with a retry, and the
+    // caller processes tiles sequentially rather than in parallel.
+    function decodeImage (href, attempt) {
       var img = new Image()
       img.src = href
-      return img.decode().then(function () {
+      return img.decode().then(function () { return img }).catch(function (err) {
+        if (attempt >= 2) throw err
+        return new Promise(function (resolve) { setTimeout(resolve, 400) })
+          .then(function () { return decodeImage(href, (attempt || 0) + 1) })
+      })
+    }
+
+    function downscaleDataUri (href) {
+      return decodeImage(href, 0).then(function (img) {
         if (img.naturalWidth <= MURAL_IMG_MAX_W) {
           return { uri: href, w: img.naturalWidth, h: img.naturalHeight }
         }
@@ -423,7 +434,9 @@
         var ctx = c.getContext('2d')
         ctx.imageSmoothingQuality = 'high'
         ctx.drawImage(img, 0, 0, w, h)
-        return { uri: c.toDataURL('image/png'), w: w, h: h }
+        var uri = c.toDataURL('image/png')
+        c.width = 0; c.height = 0 // release canvas memory before the next tile
+        return { uri: uri, w: w, h: h }
       })
     }
 
@@ -436,9 +449,16 @@
       var widgets = []
       var photoIds = []
 
-      return Promise.all(model.tiles.map(function (t, i) {
-        return downscaleDataUri(imageEls[i].getAttribute('href'))
-      })).then(function (imgs) {
+      // Sequential, not Promise.all — parallel decode of huge screenshots
+      // can exhaust image-decode memory and reject with EncodingError.
+      return model.tiles.reduce(function (chain, t, i) {
+        return chain.then(function (imgs) {
+          return downscaleDataUri(imageEls[i].getAttribute('href')).then(function (r) {
+            imgs.push(r)
+            return imgs
+          })
+        })
+      }, Promise.resolve([])).then(function (imgs) {
         model.tiles.forEach(function (t, i) {
           var pid = 'p' + i + '-' + now
           photoIds.push(pid)
