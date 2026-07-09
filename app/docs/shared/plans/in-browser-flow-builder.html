@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>In-browser userflow builder</title>
+  <meta name="description" content="Plan for letting anyone on the deployed prototype capture a userflow in the browser and copy it into Mural — no local tooling.">
+  <meta name="artifact-type" content="plan">
+  <meta name="artifact-date" content="2026-07-09">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    body { font-family: "GDS Transport", arial, sans-serif; }
+    .value-prop { border-left: 6px solid #0b0c0c; padding: 4px 0 4px 18px; margin: 30px 0; }
+    .value-prop p { font-size: 22px; font-weight: 700; line-height: 1.35; margin: 0; }
+    code { background: #f3f2f1; padding: 1px 5px; font-size: 0.95em; }
+    .phase-gate { color: #00703c; font-weight: 700; }
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">pEPR: Regulator capability</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--purple">Plan</strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; Documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <span class="govuk-caption-xl">Implementation plan</span>
+          <h1 class="govuk-heading-xl">In-browser userflow builder</h1>
+
+          <div class="value-prop">
+            <p>Anyone on the deployed prototype picks or defines a userflow, the browser captures the screens live and builds the diagram, and one button copies it into Mural — no local tooling, no new server dependencies.</p>
+          </div>
+
+          <section>
+            <h2 class="govuk-heading-l">How the pipeline changes</h2>
+            <p class="govuk-body">The existing <a class="govuk-link" href="/docs/certificates-of-compliance/flows/allocation">userflow diagrams</a> are built by a three-stage pipeline. Two of the three stages already run entirely in the browser — only capture is tied to a local machine.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Pipeline stages today and in the browser tool</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Stage</th>
+                  <th scope="col" class="govuk-table__header">Today (local pipeline)</th>
+                  <th scope="col" class="govuk-table__header">Browser tool</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Specify the flow</td>
+                  <td class="govuk-table__cell"><code>*.flow.json</code> manifest, written with Claude</td>
+                  <td class="govuk-table__cell">Same schema — pick a committed manifest or edit JSON on the page</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Capture screens and button positions</td>
+                  <td class="govuk-table__cell">Playwright (<code>capture-flow.js</code>), dev machine only</td>
+                  <td class="govuk-table__cell"><strong>New:</strong> same-origin iframe driver + DOM-to-image rasterisation</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Build diagram, export PNG, copy to Mural</td>
+                  <td class="govuk-table__cell">Node script emits HTML whose scripts already do all three client-side</td>
+                  <td class="govuk-table__cell">Same code, extracted into shared browser modules</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">The Mural clipboard format (image widgets from data URIs, arrows bound to screens) is already proven and shipping in the flow docs, so the only genuinely new engineering is the capture stage.</p>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">Components: reused, extracted, new</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Component inventory</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Component</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Detail</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>flow.json</code> schema</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Reused</strong></td>
+                  <td class="govuk-table__cell">Unchanged — manifests stay interchangeable between the local pipeline and the browser tool</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Lane layout and SVG builder</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Extracted</strong></td>
+                  <td class="govuk-table__cell"><code>buildScenarioSvg</code> in <code>build-flow-diagram.js</code> is already pure JS — move to <code>app/assets/javascripts/flow-svg.js</code>, required by the Node builder and served to the browser (one source of truth)</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">PNG export + Mural clipboard payload</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Extracted</strong></td>
+                  <td class="govuk-table__cell">Currently an inline script template in the builder — move to <code>app/assets/javascripts/flow-export.js</code>; the Node builder inlines it at build time so generated docs stay self-contained</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Browser capture engine</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">New</strong></td>
+                  <td class="govuk-table__cell"><code>app/assets/javascripts/flow-capture-browser.js</code> — iframe driver replicating <code>capture-flow.js</code> semantics (see below)</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">DOM-to-image library</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">New (vendored)</strong></td>
+                  <td class="govuk-table__cell"><code>html-to-image</code> (MIT, ~50KB) at <code>app/assets/javascripts/vendor/</code> — no CDN, keeps pages same-origin</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Builder page</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">New</strong></td>
+                  <td class="govuk-table__cell"><code>app/views/tools/flow-builder.njk</code> — auto-served at <code>/tools/flow-builder</code>, no route needed</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Manifest list endpoint</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">New</strong></td>
+                  <td class="govuk-table__cell">One GET route returning the committed <code>app/docs/*/flows/*.flow.json</code> files so users can start from an existing flow</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">How in-browser capture works</h2>
+            <p class="govuk-body">The prototype and the builder page share one origin, and the Prototype Kit sends no frame-blocking headers, so an iframe gives the same access Playwright has. Per scenario, per step:</p>
+            <ol class="govuk-list govuk-list--number">
+              <li>Load the step URL in a 1280px-wide iframe (visible, so the user watches the journey being driven).</li>
+              <li>Run <code>setup</code> actions (<code>check</code> / <code>fill</code> / <code>click</code> / <code>goto</code>) directly on the iframe document.</li>
+              <li>Scroll to top; measure <code>scrollWidth</code> / <code>scrollHeight</code> (same page-dimension model as the Playwright capture).</li>
+              <li>Record the bounding box of every <code>next[].click</code> element with <code>getBoundingClientRect()</code>.</li>
+              <li>Rasterise the full document to a PNG data URI with <code>html-to-image</code> at 2× pixel ratio.</li>
+              <li>Drive to the next step by clicking <code>next[0]</code> and waiting for the iframe <code>load</code> event — so POST → redirect states (success banners, validation errors) are captured exactly as a user reaches them. Warn if the landed path differs from the manifest.</li>
+            </ol>
+            <h3 class="govuk-heading-m">Two behaviours that need a browser equivalent</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Selectors.</strong> Existing manifests use a small Playwright subset (<code>text=</code>, <code>:text-is("…")</code>, <code>:has-text("…")</code>, plain CSS). A shim resolves the text forms by matching visible elements' text content; the builder page states which forms are supported.</li>
+              <li><strong>Fresh session per scenario.</strong> Playwright opens a clean browser context per scenario; iframes share the user's session. The tool offers a per-scenario reset via the kit's <code>POST /manage-prototype/clear-data</code>, with a clear warning that capturing resets their prototype session data.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">The builder page (MVP)</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Choose a committed flow manifest, or paste and edit manifest JSON on the page (validated before capture starts).</li>
+              <li>Capture runs with a per-step progress list (done / warning / failed) and the live iframe preview alongside.</li>
+              <li>Results render as the same lane diagram as the docs-library flow docs, with per-scenario <strong>Copy to Mural</strong> and <strong>Download as PNG</strong>, plus <strong>Download flow.json</strong> so an edited flow can be sent back for committing.</li>
+            </ul>
+            <p class="govuk-body">Heroku's filesystem is ephemeral, so the tool saves nothing server-side: outputs leave via the clipboard and downloads. The committed flow docs in the library remain the durable record, produced by the existing local pipeline.</p>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">Build phases</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Build phases with gates and effort</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Phase</th>
+                  <th scope="col" class="govuk-table__header">Work</th>
+                  <th scope="col" class="govuk-table__header">Done when</th>
+                  <th scope="col" class="govuk-table__header">Effort</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">0 — Fidelity spike</td>
+                  <td class="govuk-table__cell">Vendor <code>html-to-image</code>; scratch page captures the allocation certificates page in an iframe; compare against the Playwright screenshot in the committed flow doc; paste the result into Mural</td>
+                  <td class="govuk-table__cell"><span class="phase-gate">Go/no-go gate</span> — screenshot is faithful (fonts, tags, tables, focus styles) and pastes into Mural</td>
+                  <td class="govuk-table__cell">Half a day</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">1 — Extract shared modules</td>
+                  <td class="govuk-table__cell">Move the SVG builder and the export/Mural script out of <code>build-flow-diagram.js</code> into <code>app/assets/javascripts/</code>; the Node builder consumes them</td>
+                  <td class="govuk-table__cell">Rebuilding the two existing flow docs produces working diagrams with unchanged behaviour</td>
+                  <td class="govuk-table__cell">Half a day</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">2 — Browser capture engine</td>
+                  <td class="govuk-table__cell">Iframe driver, selector shim, warnings, per-scenario session reset</td>
+                  <td class="govuk-table__cell">Running the committed <code>allocation.flow.json</code> in the browser matches the committed doc (same steps, arrows anchored to the same buttons)</td>
+                  <td class="govuk-table__cell">One day</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">3 — Builder page</td>
+                  <td class="govuk-table__cell">The <code>/tools/flow-builder</code> UI: manifest picker, JSON editor, progress, results, exports; manifest list endpoint</td>
+                  <td class="govuk-table__cell">A colleague on Heroku can go from picking a flow to pasting it into Mural without help</td>
+                  <td class="govuk-table__cell">One day</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">4 — Harden and document</td>
+                  <td class="govuk-table__cell">Failure states (bad selector, non-200 page, clipboard denied), supported-selector help text, skill README note</td>
+                  <td class="govuk-table__cell">Warnings match the local pipeline's; docs updated</td>
+                  <td class="govuk-table__cell">Half a day</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">Risks</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Risks and mitigations</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Risk</th>
+                  <th scope="col" class="govuk-table__header">Mitigation</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">DOM rasterisation is not pixel-identical to Playwright (fonts, pseudo-elements, shadows)</td>
+                  <td class="govuk-table__cell">Phase 0 spike gates the whole build; GOV.UK pages are simple CSS with same-origin fonts, the best case for this technique</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Capture mutates the user's session data</td>
+                  <td class="govuk-table__cell">Explicit warning before capture; per-scenario reset uses the kit's own clear-data endpoint (password cookie is separate, so the user stays signed in)</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Manifest selectors outside the supported subset silently fail</td>
+                  <td class="govuk-table__cell">Same warning model as the local pipeline (missing selector → arrow from tile edge, wrong landing path flagged); supported forms listed on the page</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Memory pressure on long flows (many large data-URI screenshots)</td>
+                  <td class="govuk-table__cell">Reuse the shipped mitigations: sequential image decode with retry, 1280px downscale at copy time (~2–3MB per scenario), canvas-size-aware PNG export</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Mural clipboard format is undocumented and could change</td>
+                  <td class="govuk-table__cell">Existing, accepted risk — <code>app/assets/clipboard-inspector.html</code> and <code>mural-paste-test.html</code> exist to re-derive it</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">Out of scope for the MVP</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Form-based step editor</strong> — the MVP edits manifest JSON directly; a structured editor is a later iteration.</li>
+              <li><strong>Record by demonstration</strong> — clicking through the prototype in the iframe to generate the manifest automatically. The natural next iteration: same-origin access makes it cheap once the capture engine exists.</li>
+              <li><strong>Saving manifests server-side</strong> — Heroku's filesystem is ephemeral; committed manifests stay a repo concern.</li>
+              <li><strong>Server-side Playwright on Heroku</strong> — ruled out: ~300MB slug growth, dyno memory pressure, and multi-step captures exceed the 30-second router timeout.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l">Open questions</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Who links to the tool — the <code>/docs</code> index, the prototype index page, or a shared URL only?</li>
+              <li>Should the Mural provenance constants (owner, board id) be refreshed from a colleague's own board copy, in case Mural tightens validation?</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="/docs">Documentation</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
