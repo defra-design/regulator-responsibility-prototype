@@ -34,7 +34,9 @@ const outHtml = process.argv[3] ||
   path.join(repoRoot, 'app', 'docs', flow.topic || 'shared', 'flows', (flow.slug || 'userflow') + '.html')
 
 // ---- layout constants (CSS px inside the SVG) ----
-const TILE_W = 320
+// Tile width is the legibility lever: bigger tiles = more readable screens,
+// more horizontal scrolling. Override per flow with "tileWidth" in the manifest.
+const TILE_W = Number(flow.tileWidth) || 480
 const GAP_X = 130
 const MARGIN = 32
 const LABEL_FONT = 15
@@ -321,15 +323,21 @@ ${scenarioBlocks}
   <script>
   (function () {
     var EXPORT_SCALE = 4
+    var MAX_CANVAS_PX = 32000 // browsers reject canvases beyond ~32767px per side
 
-    // Serialise with explicit 2x pixel dimensions so every browser
+    // Largest scale (up to EXPORT_SCALE) that keeps both canvas sides legal.
+    function exportScaleFor (w, h) {
+      return Math.max(1, Math.min(EXPORT_SCALE, Math.floor(MAX_CANVAS_PX / w), Math.floor(MAX_CANVAS_PX / h)))
+    }
+
+    // Serialise with explicit scaled pixel dimensions so every browser
     // rasterises the SVG (and the screenshots inside it) at retina
     // resolution, instead of rasterising at CSS size and upscaling.
-    function svgToImage (svgEl) {
+    function svgToImage (svgEl, scale) {
       var clone = svgEl.cloneNode(true)
       clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
-      clone.setAttribute('width', svgEl.viewBox.baseVal.width * EXPORT_SCALE)
-      clone.setAttribute('height', svgEl.viewBox.baseVal.height * EXPORT_SCALE)
+      clone.setAttribute('width', svgEl.viewBox.baseVal.width * scale)
+      clone.setAttribute('height', svgEl.viewBox.baseVal.height * scale)
       var xml = new XMLSerializer().serializeToString(clone)
       var uri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml)
       var img = new Image()
@@ -354,10 +362,11 @@ ${scenarioBlocks}
         var svg = document.getElementById(btn.getAttribute('data-download-svg'))
         var w = svg.viewBox.baseVal.width
         var h = svg.viewBox.baseVal.height
-        svgToImage(svg).then(function (img) {
+        var scale = exportScaleFor(w, h)
+        svgToImage(svg, scale).then(function (img) {
           var canvas = document.createElement('canvas')
-          canvas.width = w * EXPORT_SCALE
-          canvas.height = h * EXPORT_SCALE
+          canvas.width = w * scale
+          canvas.height = h * scale
           var ctx = canvas.getContext('2d')
           ctx.imageSmoothingQuality = 'high'
           ctx.fillStyle = '#ffffff'
@@ -381,19 +390,20 @@ ${scenarioBlocks}
           }
         }).filter(function (it) { return it.svg })
 
-        Promise.all(items.map(function (it) { return svgToImage(it.svg) })).then(function (imgs) {
-          var width = 0
-          var height = PAD
-          items.forEach(function (it, i) {
-            width = Math.max(width, it.svg.viewBox.baseVal.width)
-            height += TITLE_H + it.svg.viewBox.baseVal.height + PAD
-          })
+        var width = 0
+        var height = PAD
+        items.forEach(function (it) {
+          width = Math.max(width, it.svg.viewBox.baseVal.width)
+          height += TITLE_H + it.svg.viewBox.baseVal.height + PAD
+        })
+        var scale = exportScaleFor(width + PAD * 2, height)
+        Promise.all(items.map(function (it) { return svgToImage(it.svg, scale) })).then(function (imgs) {
           var canvas = document.createElement('canvas')
-          canvas.width = (width + PAD * 2) * EXPORT_SCALE
-          canvas.height = height * EXPORT_SCALE
+          canvas.width = (width + PAD * 2) * scale
+          canvas.height = height * scale
           var ctx = canvas.getContext('2d')
           ctx.imageSmoothingQuality = 'high'
-          ctx.scale(EXPORT_SCALE, EXPORT_SCALE)
+          ctx.scale(scale, scale)
           ctx.fillStyle = '#ffffff'
           ctx.fillRect(0, 0, width + PAD * 2, height)
           var y = PAD

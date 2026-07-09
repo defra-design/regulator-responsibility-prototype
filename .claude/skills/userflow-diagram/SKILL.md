@@ -133,15 +133,18 @@ Commit the `.flow.json` + `.html` together as one small commit.
 ## Notes & caveats
 
 - **PNG export is client-side, zero-dependency**: the inline SVG is serialised
-  and rasterised at 4× onto a canvas (tiles come out at 1280px wide — full
-  native page width). It never taints because every image is a data URI.
-  Don't add html2canvas or CDN scripts.
+  and rasterised at up to 4× onto a canvas. It never taints because every
+  image is a data URI. Don't add html2canvas or CDN scripts. The export
+  automatically lowers its scale when a diagram would exceed the browser's
+  ~32k px canvas side limit, so downloads degrade gracefully instead of
+  failing — but split very long flows into more scenarios anyway for
+  readability.
+- Tiles are 480px wide by default (screens readable without zooming, at the
+  cost of horizontal scrolling). Set `"tileWidth"` in the manifest to
+  override — smaller for a compact overview, larger for detail.
 - Capture runs at `deviceScaleFactor: 2` by default so exported tiles stay
   oversampled. Set `CAPTURE_SCALE=1` to halve the HTML file size for very
   long journeys where PNG close-ups matter less.
-- Very wide flows (10+ screens) at 4× export approach browser canvas limits
-  (~16k px per side in some engines) — split into more scenarios if a
-  download comes back blank.
 - Long journeys make big HTML files (base64 screenshots) — fine for the docs
   library, but keep scenarios to ~4–8 screens for readability.
 - Element positions are recorded with the page scrolled to the top; below-fold
