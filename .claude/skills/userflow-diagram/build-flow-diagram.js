@@ -214,7 +214,7 @@ function buildScenarioSvg (scenario, sIndex) {
 // ---- assemble the page ----
 const contentsLinks = flow.scenarios.length > 1
   ? [
-      '<nav aria-label="Contents" class="govuk-!-margin-bottom-6">',
+      '<nav aria-label="Contents" class="govuk-!-margin-bottom-6 govuk-!-margin-top-8">',
       '  <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Contents</h2>',
       '  <ul class="govuk-list govuk-!-margin-bottom-0">',
       flow.scenarios.map(function (s, i) {
@@ -298,9 +298,9 @@ const html = `<!DOCTYPE html>
     <main class="govuk-main-wrapper" id="main-content">
       <span class="govuk-caption-xl">Userflow diagram</span>
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">${esc(flow.title)}</h1>
-      ${flow.intro ? '<p class="govuk-body-l govuk-!-margin-bottom-4">' + esc(flow.intro) + '</p>' : ''}
+      ${flow.intro ? '<p class="govuk-body govuk-!-margin-bottom-4">' + esc(flow.intro) + '</p>' : ''}
 ${contentsLinks}
-      <button type="button" class="govuk-button" data-download-all data-filename="${esc(flow.slug || 'userflow')}.png">Download all scenarios as PNG</button>
+      <button type="button" class="govuk-button govuk-!-margin-bottom-8" data-download-all data-filename="${esc(flow.slug || 'userflow')}.png">Download all scenarios as PNG</button>
 
 ${scenarioBlocks}
     </main>
