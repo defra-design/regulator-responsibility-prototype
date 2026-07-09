@@ -39,8 +39,7 @@
       {% set fileRows = [] %}
       {% for f in currentRegistration.files %}
         {% set fileLinks %}
-          <a class="govuk-link" href="#">Download<span class="govuk-visually-hidden"> {{ f.label }}</span></a>
-          {% if f.dataset %}<a class="govuk-link govuk-!-margin-left-4" href="{{ base }}?view=data&dataset={{ f.dataset }}">View data<span class="govuk-visually-hidden"> {{ f.label }}</span></a>{% endif %}
+          {% if f.dataset %}<a class="govuk-link" href="{{ base }}?view=data&dataset={{ f.dataset }}">View data<span class="govuk-visually-hidden"> {{ f.label }}</span></a>{% endif %}
         {% endset %}
         {% set fileRows = (fileRows.push({
           key: { text: f.label },

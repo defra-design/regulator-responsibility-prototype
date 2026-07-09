@@ -21,8 +21,7 @@
 
     {# 1. Submission overview #}
     {% set cpFileLinks %}
-      <a class="govuk-link" href="#">Download<span class="govuk-visually-hidden"> packaging data file</span></a>
-      <a class="govuk-link govuk-!-margin-left-4" href="{{ base }}?type={{ subType }}#submitted-packaging-data">View data<span class="govuk-visually-hidden"> packaging data file in the system</span></a>
+      <a class="govuk-link" href="{{ base }}?type={{ subType }}#submitted-packaging-data">View data<span class="govuk-visually-hidden"> packaging data file in the system</span></a>
     {% endset %}
     {{ govukSummaryList({
       rows: [
