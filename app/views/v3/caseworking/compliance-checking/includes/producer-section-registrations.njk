@@ -38,14 +38,13 @@
       <h3 class="govuk-heading-s govuk-!-margin-top-8">Files</h3>
       {% set fileRows = [] %}
       {% for f in currentRegistration.files %}
-        {% set fileActions = [ { href: "#", text: "Download", visuallyHiddenText: f.label } ] %}
-        {% if f.dataset %}
-          {% set fileActions = (fileActions.push({ href: base ~ "?view=data&dataset=" ~ f.dataset, text: "View data", visuallyHiddenText: f.label }), fileActions) %}
-        {% endif %}
+        {% set fileLinks %}
+          <a class="govuk-link" href="#">Download<span class="govuk-visually-hidden"> {{ f.label }}</span></a>
+          {% if f.dataset %}<a class="govuk-link govuk-!-margin-left-4" href="{{ base }}?view=data&dataset={{ f.dataset }}">View data<span class="govuk-visually-hidden"> {{ f.label }}</span></a>{% endif %}
+        {% endset %}
         {% set fileRows = (fileRows.push({
           key: { text: f.label },
-          value: { text: f.filename },
-          actions: { items: fileActions }
+          value: { html: fileLinks }
         }), fileRows) %}
       {% endfor %}
       {{ govukSummaryList({ rows: fileRows }) }}

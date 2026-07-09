@@ -20,6 +20,10 @@
     <h2 class="govuk-heading-m">Submission to review</h2>
 
     {# 1. Submission overview #}
+    {% set cpFileLinks %}
+      <a class="govuk-link" href="#">Download<span class="govuk-visually-hidden"> packaging data file</span></a>
+      <a class="govuk-link govuk-!-margin-left-4" href="{{ base }}?type={{ subType }}#submitted-packaging-data">View data<span class="govuk-visually-hidden"> packaging data file in the system</span></a>
+    {% endset %}
     {{ govukSummaryList({
       rows: [
         { key: { text: "Submission period" }, value: { text: currentPackaging.period } },
@@ -28,11 +32,7 @@
         { key: { text: "Submitted by" }, value: { text: currentPackaging.submittedBy } },
                   {
             key: { text: "Packaging data" },
-            value: { text: currentPackaging.packagingDataFile },
-            actions: { items: [
-              { href: "#", text: "Download", visuallyHiddenText: "packaging data file" },
-              { href: base ~ "?type=" ~ subType ~ "#submitted-packaging-data", text: "View data", visuallyHiddenText: "packaging data file in the system" }
-            ] }
+            value: { html: cpFileLinks }
           },
                   {
           key: { text: "Compliance checks" },
