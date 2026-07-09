@@ -615,14 +615,29 @@ function seedAllocationsIfEmpty (req) {
     allocations[dpNotSubmitted[dn].orgId] = dpOthers[dn % dpOthers.length].id
   }
 
-  // Compliance schemes — worked by the separate four-person team. The pending
-  // pool is small, so seed only about half across the four caseworkers: each
-  // carries some active work while a realistic pool stays unallocated to
-  // bulk-assign.
+  // Compliance schemes — worked by the separate four-person team, but the
+  // basic-user persona (cs-cw-01) also carries a compliance-scheme caseload so
+  // their "Your tasks" compliance-scheme view is populated. Give cs-cw-01 a
+  // starting pile of 5 pending schemes, round-robin a further 4 across the
+  // four-person team, and leave the rest unallocated to bulk-assign.
+  var basicUserId = dpTeam[0].id
   var csCerts = inFlight.filter(function (c) { return c.type === 'compliance-scheme' })
-  var csSeedCount = Math.floor(csCerts.length / 2)
-  for (var ci = 0; ci < csSeedCount && csTeam.length > 0; ci++) {
-    allocations[csCerts[ci].orgId] = csTeam[ci % csTeam.length].id
+  var ci = 0
+  for (; ci < 5 && ci < csCerts.length; ci++) {
+    allocations[csCerts[ci].orgId] = basicUserId
+  }
+  for (var cc = 0; cc < 4 && ci < csCerts.length && csTeam.length > 0; cc++, ci++) {
+    allocations[csCerts[ci].orgId] = csTeam[cc % csTeam.length].id
+  }
+
+  // A not-submitted compliance scheme also sits with the basic user (chasing
+  // before submission), mirroring the direct-producer edge case above.
+  var csNotSubmitted = enrichCertificates({}).filter(function (c) {
+    return c.type === 'compliance-scheme' &&
+      (c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late')
+  }).sort(byName)
+  for (var cn = 0; cn < 1 && cn < csNotSubmitted.length; cn++) {
+    allocations[csNotSubmitted[cn].orgId] = basicUserId
   }
 
   // Completed work for the basic-user persona (cs-cw-01): a handful of
@@ -643,6 +658,16 @@ function seedAllocationsIfEmpty (req) {
   }).sort(byName)
   for (var c2 = 0; c2 < 3 && c2 < cancelledCerts.length; c2++) {
     allocations[cancelledCerts[c2].orgId] = dpTeam[0].id
+  }
+
+  // Completed compliance-scheme work for the basic user: an accepted scheme
+  // stays assigned to them, populating the "Completed submissions" audit trail
+  // on their compliance-scheme view.
+  var csAccepted = enrichCertificates({}).filter(function (c) {
+    return c.type === 'compliance-scheme' && c.reviewStatus === 'Accepted'
+  }).sort(byName)
+  for (var ca = 0; ca < 1 && ca < csAccepted.length; ca++) {
+    allocations[csAccepted[ca].orgId] = basicUserId
   }
 
   req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
