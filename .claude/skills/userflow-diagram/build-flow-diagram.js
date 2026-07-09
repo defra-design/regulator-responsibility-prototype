@@ -36,7 +36,7 @@ const outHtml = process.argv[3] ||
 // ---- layout constants (CSS px inside the SVG) ----
 // Tile width is the legibility lever: bigger tiles = more readable screens,
 // more horizontal scrolling. Override per flow with "tileWidth" in the manifest.
-const TILE_W = Number(flow.tileWidth) || 480
+const TILE_W = Number(flow.tileWidth) || 550
 const GAP_X = 130
 const MARGIN = 32
 const LABEL_FONT = 15

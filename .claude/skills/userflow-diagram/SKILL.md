@@ -139,8 +139,8 @@ Commit the `.flow.json` + `.html` together as one small commit.
   ~32k px canvas side limit, so downloads degrade gracefully instead of
   failing — but split very long flows into more scenarios anyway for
   readability.
-- Tiles are 480px wide by default (screens readable without zooming, at the
-  cost of horizontal scrolling). Set `"tileWidth"` in the manifest to
+- Tiles are 550px wide by default (screen body text readable without zooming,
+  at the cost of horizontal scrolling). Set `"tileWidth"` in the manifest to
   override — smaller for a compact overview, larger for detail.
 - Capture runs at `deviceScaleFactor: 2` by default so exported tiles stay
   oversampled. Set `CAPTURE_SCALE=1` to halve the HTML file size for very
