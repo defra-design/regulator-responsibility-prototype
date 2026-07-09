@@ -168,7 +168,8 @@ function buildScenarioSvg (scenario, sIndex) {
       if (targetIdx == null || targetIdx === undefined) continue
       const target = steps[targetIdx]
       if (!target) continue
-      modelArrows.push({ from: i, to: targetIdx, label: nx.label || '', dashed: nx.style === 'dashed' || !nx.click })
+      const ma = { from: i, to: targetIdx, label: nx.label || '', dashed: nx.style === 'dashed' || !nx.click }
+      modelArrows.push(ma)
 
       let sx, sy
       if (nx.rect) {
@@ -186,6 +187,9 @@ function buildScenarioSvg (scenario, sIndex) {
         sy = tileTop + 60
       }
 
+      ma.sx = sx
+      ma.sy = sy
+
       const dashed = nx.style === 'dashed' || !nx.click
       const dash = dashed ? ' stroke-dasharray="7 5"' : ''
 
@@ -193,6 +197,8 @@ function buildScenarioSvg (scenario, sIndex) {
         // forward: curve to the top-left edge of the target tile
         const ex = target._x - 6
         const ey = tileTop + 26
+        ma.ex = ex
+        ma.ey = ey
         const c = Math.max(40, (ex - sx) / 2)
         parts.push('<path d="M' + sx + ' ' + sy + ' C ' + (sx + c) + ' ' + sy + ', ' + (ex - c) + ' ' + ey + ', ' + ex + ' ' + ey + '" fill="none" stroke="' + ARROW_COLOUR + '" stroke-width="2.5"' + dash + ' marker-end="url(#arr-' + sIndex + ')"/>')
         if (nx.label) {
@@ -205,6 +211,8 @@ function buildScenarioSvg (scenario, sIndex) {
         const routeY = tileTop + maxTileH + BACK_ROUTE_GAP
         const ex = target._x + TILE_W / 2
         const ey = tileTop + target._tileH + 6
+        ma.ex = ex
+        ma.ey = ey
         parts.push('<path d="M' + sx + ' ' + sy + ' L ' + (sx + 24) + ' ' + sy + ' L ' + (sx + 24) + ' ' + routeY + ' L ' + ex + ' ' + routeY + ' L ' + ex + ' ' + (ey + 4) + '" fill="none" stroke="' + ARROW_COLOUR + '" stroke-width="2.5"' + dash + ' marker-end="url(#arr-' + sIndex + ')"/>')
         if (nx.label) {
           parts.push('<text x="' + ((sx + 24 + ex) / 2) + '" y="' + (routeY - 8) + '" text-anchor="middle" font-family=\'' + fontStack + '\' font-size="13" font-weight="700" fill="' + ARROW_COLOUR + '" stroke="#ffffff" stroke-width="4" paint-order="stroke">' + esc(nx.label) + '</text>')
@@ -514,16 +522,17 @@ ${scenarioBlocks}
         })
 
         model.arrows.forEach(function (a, i) {
-          var src = model.tiles[a.from]
-          var dst = model.tiles[a.to]
-          var x1 = (src.x + src.w) * MURAL_SCALE
-          var y1 = (src.y + Math.min(src.h, 200)) * MURAL_SCALE
-          var x2 = dst.x * MURAL_SCALE
-          var y2 = (dst.y + 30) * MURAL_SCALE
+          // Endpoints mirror the diagram exactly: the tail sits on the
+          // highlighted button that was clicked (a.sx/a.sy), the head on the
+          // target screen's entry edge (a.ex/a.ey). Curved, like the SVG.
+          var x1 = a.sx * MURAL_SCALE   // tail: the interaction point
+          var y1 = a.sy * MURAL_SCALE
+          var x2 = a.ex * MURAL_SCALE   // head: the screen it opens
+          var y2 = a.ey * MURAL_SCALE
           var bx = Math.min(x1, x2); var by = Math.min(y1, y2)
           var props = muralBaseProps(now)
           props.title = a.label || ''
-          props.arrowType = 2
+          props.arrowType = 1
           props.startRefId = photoIds[a.to]   // arrowhead end = the target screen
           props.endRefId = photoIds[a.from]
           props.startTipType = 'arrow-solid'; props.endTipType = 'none'
@@ -532,7 +541,7 @@ ${scenarioBlocks}
             { x: x1 - bx, y: y1 - by }
           ]
           props.stackable = true
-          props.strategy = { fixed: false, type: 'orthogonal' }
+          props.strategy = { fixed: false, type: 'curved' }
           props.strokeColor = '#1d70b8'
           props.strokeStyle = a.dashed ? 'dashed' : 'solid'
           props.strokeWidth = 3
