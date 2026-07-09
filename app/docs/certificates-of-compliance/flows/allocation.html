@@ -514,13 +514,20 @@
           // the dump's single-headed arrow had tip: 1.
           props.startTipType = 'arrow-solid'; props.endTipType = 'circle-solid'
           props.tip = 2
+          // Mural renders the supplied points verbatim (it does not re-route
+          // on paste), so lay out the orthogonal elbows ourselves — the same
+          // H-V-H midpoint route Mural itself writes when copying an
+          // orthogonal arrow: target → midX → midX at source height → source.
+          var midX = (x1 + x2) / 2
           props.points = [
             { x: x2 - bx, y: y2 - by },
+            { x: midX - bx, y: y2 - by },
+            { x: midX - bx, y: y1 - by },
             { x: x1 - bx, y: y1 - by }
           ]
           props.stackable = true
           props.strategy = { fixed: false, type: 'orthogonal' }
-          props.strokeColor = '#1d70b8'
+          props.strokeColor = '#8B008B'
           props.strokeStyle = a.dashed ? 'dashed' : 'solid'
           props.strokeWidth = 3
           widgets.push({
