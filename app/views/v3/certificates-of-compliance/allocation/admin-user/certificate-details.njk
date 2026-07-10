@@ -103,7 +103,7 @@
       {% if cert.type == 'compliance-scheme' %}
         {% set reg43TagHtml %}
           {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
-            <span class="app-empty-state">Not applicable</span>
+            <span class="app-empty-state">No data</span>
           {% elif cert.reg43Status == 'compliant' %}
             {{ govukTag({ text: "Compliant", classes: "govuk-tag--green" }) }}
           {% else %}
@@ -181,7 +181,7 @@
       {% if cert.type == 'compliance-scheme' %}
         <h2 class="govuk-heading-m govuk-!-margin-top-9">Regulation 43</h2>
         {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
-          <p class="govuk-body"><span class="app-empty-state">Not applicable</span></p>
+          <p class="govuk-body"><span class="app-empty-state">No data</span></p>
         {% elif cert.reg43Status == 'compliant' %}
           <p class="govuk-body">{{ cert.orgName }} declared they have complied with all other requirements in regulation 43.</p>
         {% else %}

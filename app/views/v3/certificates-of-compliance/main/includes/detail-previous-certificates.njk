@@ -24,7 +24,7 @@
         {% set reg43TagHtml %}{{ govukTag({ text: entry.reg43Status, classes: entry.reg43StatusClass }) }}{% endset %}
         {% set row = (row.push({ html: reg43TagHtml }), row) %}
       {% else %}
-        {% set row = (row.push({ html: '<span class="app-empty-state">Not applicable</span>' }), row) %}
+        {% set row = (row.push({ html: '<span class="app-empty-state">No data</span>' }), row) %}
       {% endif %}
     {% endif %}
 
