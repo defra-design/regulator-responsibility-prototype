@@ -24,7 +24,7 @@
 
     {# 1. Submission overview #}
     {% set cpFileLinks %}
-      <a class="govuk-link" href="{{ base }}?type={{ subType }}#submitted-packaging-data">View data<span class="govuk-visually-hidden"> packaging data file in the system</span></a>
+      <a class="govuk-link" href="{{ base }}?view=data&dataset=packaging-h2">View data<span class="govuk-visually-hidden"> packaging data file in the system</span></a>
     {% endset %}
     {{ govukSummaryList({
       rows: [
@@ -33,7 +33,7 @@
         { key: { text: "Submitted" }, value: { text: currentPackaging.submitted } },
         { key: { text: "Submitted by" }, value: { text: currentPackaging.submittedBy } },
                   {
-            key: { text: "Packaging data" },
+            key: { text: "H2 packaging data (July to December 2025)" },
             value: { html: cpFileLinks }
           }
       ]

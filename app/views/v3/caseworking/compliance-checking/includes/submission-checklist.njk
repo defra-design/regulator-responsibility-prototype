@@ -41,12 +41,6 @@
       ]
     }) }}
 
-    {% if submission.type == "packaging" and submission.packagingData %}
-      {% set rows = submission.packagingData %}
-      {% set periodLabel = submission.period %}
-      {% include version ~ "/caseworking/compliance-checking/includes/packaging-data-table.njk" %}
-    {% endif %}
-
     {# ── Checklist parts (one anonymous part, or the parts of a multi-part
           submission — e.g. registration details and H1 packaging data).
           Parts can be worked in any order; the decision gate below is what
