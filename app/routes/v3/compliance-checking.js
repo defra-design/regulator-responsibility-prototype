@@ -253,10 +253,10 @@ function resolveEvidence (check, data, submission, base) {
     var viewer = (data.dataViewers || {})[ev.rows.dataset] || {};
     var sourceRows = ev.rows.packagingData ? (submission.packagingData || []) : (viewer.rows || []);
     resolved.rows = (ev.rows.indexes || []).map(function (i) { return sourceRows[i]; }).filter(Boolean);
-    resolved.periodLabel = ev.rows.packagingData ? submission.period : (viewer.periodLabel || null);
+    resolved.periodLabel = ev.rows.packagingData ? (submission.period || null) : (viewer.periodLabel || null);
   }
   if (ev.kind === 'fees') {
-    resolved.fees = data.producer.currentRegistration.registrationFees;
+    resolved.fees = (data.producer && data.producer.currentRegistration && data.producer.currentRegistration.registrationFees) || null;
   }
   if (ev.source) {
     resolved.source = {
