@@ -95,9 +95,7 @@
           <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
           <th class="govuk-table__header" scope="col" aria-sort="{{ _sortDir if _sortCol == 'percentage' else 'none' }}">Percentage met</th>
         {% else %}
-          {% if id != 'not-submitted' %}
-            <th class="govuk-table__header" scope="col" aria-sort="none">Regulation 43</th>
-          {% endif %}
+          <th class="govuk-table__header" scope="col" aria-sort="none">Regulation 43</th>
           <th class="govuk-table__header" scope="col" aria-sort="none">Recycling obligations</th>
         {% endif %}
         {% if includeDateColumn %}
@@ -154,18 +152,16 @@
             </td>
             <td class="govuk-table__cell" data-sort-value="{{ cert.notSubmittedSortKey if _sortCol == 'percentage' else cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
           {% else %}
-            {% if id != 'not-submitted' %}
-              {% if _notSubmitted %}
-                <td class="govuk-table__cell" data-sort-value="-1"><span class="app-empty-state">Not applicable</span></td>
-              {% else %}
-                <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.reg43Status == 'compliant' else '0' }}">
-                  {% if cert.reg43Status == 'compliant' %}
-                    {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
-                  {% else %}
-                    {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
-                  {% endif %}
-                </td>
-              {% endif %}
+            {% if _notSubmitted %}
+              <td class="govuk-table__cell" data-sort-value="-1"><span class="app-empty-state">Not applicable</span></td>
+            {% else %}
+              <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.reg43Status == 'compliant' else '0' }}">
+                {% if cert.reg43Status == 'compliant' %}
+                  {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
+                {% else %}
+                  {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red govuk-!-font-size-16" }) }}
+                {% endif %}
+              </td>
             {% endif %}
             <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.obligationStatus == 'met' else '0' }}">
               {% if cert.obligationStatus == 'met' %}
