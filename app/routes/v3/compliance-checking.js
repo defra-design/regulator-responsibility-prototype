@@ -27,7 +27,7 @@ const fs = require('fs');
 const { getVersion } = require('../../utils/route-utils');
 const { getCompanyProfile, getCompanyOfficers } = require('../../lib/companies-house');
 const { buildCompanyStatus, validatePerson } = require('../../lib/person-validator');
-const { getSubmissionFile } = require('../../lib/submission-files');
+const { getSubmissionFile, getSubmissionFilePath } = require('../../lib/submission-files');
 
 const DATA_PATH = path.join(__dirname, '../../data/compliance-checking.json');
 const BASE = '/caseworking/compliance-checking';
@@ -471,6 +471,34 @@ function takeFlash (sd) {
 }
 
 // ---------------------------------------------------------------------------
+// Download — the data behind a viewer as a CSV attachment. File-backed viewers
+// stream the original submission CSV; inline record/table viewers are rebuilt
+// into a CSV from the same rows the page renders.
+// ---------------------------------------------------------------------------
+
+function csvCell (value) {
+  var s = (value === null || value === undefined) ? '' : String(value);
+  if (/[",\n\r]/.test(s)) { s = '"' + s.replace(/"/g, '""') + '"'; }
+  return s;
+}
+
+function buildViewerCsv (viewer) {
+  var lines = [];
+  if (viewer.kind === 'table') {
+    var cols = viewer.columns || [];
+    lines.push(cols.map(function (c) { return csvCell(c.label); }).join(','));
+    (viewer.rows || []).forEach(function (row) {
+      lines.push(cols.map(function (c) { return csvCell(row[c.key]); }).join(','));
+    });
+  } else if (viewer.kind === 'record') {
+    (viewer.rows || []).forEach(function (r) {
+      lines.push(csvCell(r.label) + ',' + csvCell(r.value));
+    });
+  }
+  return lines.join('\n');
+}
+
+// ---------------------------------------------------------------------------
 // Routes
 // ---------------------------------------------------------------------------
 
@@ -572,6 +600,7 @@ function registerComplianceCheckingRoutes (router) {
         mode: 'data',
         org: data.org,
         viewer: viewer,
+        dataset: req.query.dataset,
         file: viewerFile,
         backHref: base + '?view=producer&section=' + (viewer.backSection || 'overview')
       });
@@ -631,6 +660,26 @@ function registerComplianceCheckingRoutes (router) {
   // Toggle a single check done/not-done, then return to the checklist.
   // Any check can be worked at any time — the decision gate is what requires
   // every part to be complete.
+  // Download the data behind a viewer as a CSV. File-backed viewers stream the
+  // original submission file; inline record/table viewers are rebuilt into a CSV.
+  router.get(BASE + '/download', function (req, res) {
+    var version = getVersion(req);
+    var base = '/' + version + BASE;
+    var data = loadData();
+    var viewer = (data.dataViewers || {})[req.query.dataset];
+    if (!viewer) { return res.redirect(base + '?view=producer&section=overview'); }
+
+    var fileId = viewer.fileId || (viewer.kind === 'packaging' ? '2025-lp' : null);
+    if (fileId) {
+      var filePath = getSubmissionFilePath(fileId);
+      if (filePath) { return res.download(filePath, viewer.filename || path.basename(filePath)); }
+    }
+
+    res.setHeader('Content-Type', 'text/csv');
+    res.setHeader('Content-Disposition', 'attachment; filename="' + (viewer.filename || 'data.csv') + '"');
+    res.send(buildViewerCsv(viewer));
+  });
+
   router.post(BASE + '/toggle-check', function (req, res) {
     var version = getVersion(req);
     var base = '/' + version + BASE;

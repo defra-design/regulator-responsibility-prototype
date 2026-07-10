@@ -17,8 +17,12 @@
 
 {% if file %}
 
-  <h1 class="govuk-heading-l govuk-!-margin-bottom-2">{{ viewer.heading }}</h1>
-  <p class="govuk-hint govuk-!-margin-bottom-4">{{ viewer.filename }} &middot; {{ file.rowCount | numComma }} rows{% if viewer.periodLabel %} &middot; {{ viewer.periodLabel }}{% endif %}</p>
+  <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ viewer.heading }}</h1>
+  {{ govukButton({
+    text: "Download",
+    href: base ~ "/download?dataset=" ~ dataset,
+    classes: "govuk-button--secondary"
+  }) }}
   {{ dataTable({
     headers: file.headers,
     rows: file.rows,
@@ -27,8 +31,12 @@
 
 {% else %}
 
-  <h1 class="govuk-heading-l govuk-!-margin-bottom-2">{{ viewer.heading }}</h1>
-  <p class="govuk-hint govuk-!-margin-bottom-6">{{ viewer.filename }}</p>
+  <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ viewer.heading }}</h1>
+  {{ govukButton({
+    text: "Download",
+    href: base ~ "/download?dataset=" ~ dataset,
+    classes: "govuk-button--secondary"
+  }) }}
 
   {% if viewer.kind == "record" %}
 

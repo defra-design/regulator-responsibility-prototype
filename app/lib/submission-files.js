@@ -138,4 +138,10 @@ function getSubmissionFile (id) {
   return entry ? loadFile(entry) : null;
 }
 
-module.exports = { listSubmissionFiles, getSubmissionFile };
+// Absolute path to a file's CSV on disk (for streaming a download), or null.
+function getSubmissionFilePath (id) {
+  const entry = REGISTRY.find(function (e) { return e.id === id; });
+  return entry ? path.join(entry.dir || FILES_DIR, entry.file) : null;
+}
+
+module.exports = { listSubmissionFiles, getSubmissionFile, getSubmissionFilePath };
