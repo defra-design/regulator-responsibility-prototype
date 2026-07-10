@@ -604,11 +604,13 @@ function registerMainCocRoutes (router) {
 
       // Regulation 43 status — only meaningful for compliance schemes (Statements
       // of compliance). Tied to the obligation outcome: not met => not compliant
-      // (mirrors the current-year rule above). Not submitted => not compliant.
+      // (mirrors the current-year rule above). Not submitted => not declared, so
+      // reg43Status is left unset and detail-previous-certificates.njk renders
+      // the "Not applicable" empty state.
       if (cert.type === 'compliance-scheme') {
         if (state === 'not-submitted') {
-          entry.reg43Status = 'Not compliant'
-          entry.reg43StatusClass = 'govuk-tag--red'
+          entry.reg43Status = null
+          entry.reg43StatusClass = null
         } else if (state === 'submitted-met') {
           entry.reg43Status = 'Compliant'
           entry.reg43StatusClass = 'govuk-tag--green'
