@@ -11,11 +11,14 @@
 {% if currentRegistration %}
 
   {% set crStatusHtml %}{{ govukTag({ text: currentRegistration.status, classes: "govuk-tag--" + currentRegistration.statusColour }) }}{% endset %}
-  {% set ccValueHtml %}{{ checkProgress.done }} of {{ checkProgress.total }} done{% endset %}
+  {# Checks done = the ones the system completed automatically (passes +
+     not-applicables) plus any a person has actioned/reviewed/done since. #}
+  {% set ccDone = checkProgress.counts.system.pass + checkProgress.counts.system.na + checkProgress.done %}
+  {% set ccValueHtml %}{{ ccDone }} of {{ checkProgress.checksTotal }} done{% endset %}
 
-  {# All three summary lists sit in one bordered panel under a single large
-     heading. The first list leads with the compliance-checks action so it stays
-     the most prominent thing, ahead of files and payment. #}
+  {# All the summary lists sit in one bordered panel under a single large
+     heading. The compliance-checks row sits at the bottom as its own summary
+     list, just before the decision actions it gates. #}
   <div class="cc-submission-panel">
     <h2 class="govuk-heading-m">Submission to review</h2>
 
@@ -24,12 +27,7 @@
       { key: { text: "Status" }, value: { html: crStatusHtml } },
       { key: { text: "Submitted" }, value: { text: currentRegistration.submitted } },
       { key: { text: "Submitted on time" }, value: { text: currentRegistration.submittedOnTime } },
-      { key: { text: "Submitted by" }, value: { text: currentRegistration.submittedBy } },
-      {
-        key: { text: "Compliance checks" },
-        value: { html: ccValueHtml },
-        actions: { items: [ { href: base ~ "?type=" ~ subType, text: ("Continue compliance checks" if checkProgress.done > 0 else "Start checks"), visuallyHiddenText: "for this submission" } ] }
-      }
+      { key: { text: "Submitted by" }, value: { text: currentRegistration.submittedBy } }
     ] %}
     {{ govukSummaryList({ rows: crRows }) }}
 
@@ -54,6 +52,19 @@
       <h3 class="govuk-heading-s govuk-!-margin-top-8">Payment details</h3>
       {% include version ~ "/caseworking/compliance-checking/includes/payment-details.njk" %}
     {% endif %}
+
+    {# 4. Compliance checks — its own summary list at the bottom, before the
+       decision actions. #}
+    {{ govukSummaryList({
+      classes: "govuk-!-margin-top-8",
+      rows: [
+        {
+          key: { text: "Compliance checks" },
+          value: { html: ccValueHtml },
+          actions: { items: [ { href: base ~ "?type=" ~ subType, text: ("Continue compliance checks" if checkProgress.done > 0 else "Start checks"), visuallyHiddenText: "for this submission" } ] }
+        }
+      ]
+    }) }}
 
     {# Decision actions (placeholder links — grant/query/refuse routes are out of
        scope for this POC). #}
