@@ -149,7 +149,7 @@
         {% if cert.reviewStatus == 'Pending' %}
           {% set certRows = (certRows.push({ key: { text: "Task status" }, value: { html: statusTagHtml } }), certRows) %}
         {% elif cert.reviewStatus == 'Accepted' %}
-          {% set completedTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}{% endset %}
+          {% set completedTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--teal" }) }}{% endset %}
           {% set certRows = (certRows.push({ key: { text: "Task status" }, value: { html: completedTagHtml } }), certRows) %}
         {% elif cert.reviewStatus == 'Cancelled' %}
           {% set cancelledTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--red" }) }}{% endset %}

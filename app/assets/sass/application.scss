@@ -16,6 +16,14 @@
 @import "scenarios.scss";
 @import "print.scss";
 
+// Teal tag colour for "Accepted" status across the prototype.
+// GOV.UK Frontend ships this teal as "turquoise"; alias it as --teal and
+// follow the same shade/tint method the built-in tag colours use.
+.govuk-tag--teal {
+  color: govuk-shade(govuk-colour("turquoise"), 60%);
+  background-color: govuk-tint(govuk-colour("turquoise"), 80%);
+}
+
 // Ensure sign out link floats to the right in header
 .govuk-header__navigation {
   float: right !important;

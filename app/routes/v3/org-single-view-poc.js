@@ -482,7 +482,7 @@ const REG_STATUS_TAG = {
   'Granted': 'govuk-tag--green',
   'Rejected': 'govuk-tag--red',
   'Submitted': 'govuk-tag--blue',
-  'Accepted': 'govuk-tag--green',
+  'Accepted': 'govuk-tag--teal',
   'Paid': 'govuk-tag--green'
 };
 

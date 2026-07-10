@@ -462,7 +462,7 @@ function registerMainCocRoutes (router) {
       if (cert.reviewStatus === 'Cancelled') {
         statusLabel = 'Cancelled'; statusClass = 'govuk-tag--grey'
       } else if (cert.reviewStatus === 'Accepted') {
-        statusLabel = 'Accepted'; statusClass = 'govuk-tag--blue'
+        statusLabel = 'Accepted'; statusClass = 'govuk-tag--teal'
       } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
         statusLabel = 'Not submitted'; statusClass = 'govuk-tag--grey'
       } else {

@@ -84,7 +84,7 @@ function _toIsoDate (value) {
 // (Accepted → green, Rejected → red).
 var STATUS_TAG_CLASSES = {
   'Pending': 'govuk-tag--blue',
-  'Accepted': 'govuk-tag--green',
+  'Accepted': 'govuk-tag--teal',
   'Rejected': 'govuk-tag--red'
 }
 

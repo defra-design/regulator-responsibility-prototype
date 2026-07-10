@@ -110,7 +110,7 @@ function _toIsoDate (value) {
 // colours the v1 approved-person-details page uses.
 var STATUS_TAG_CLASSES = {
   'Pending': 'govuk-tag--blue',
-  'Accepted': 'govuk-tag--green',
+  'Accepted': 'govuk-tag--teal',
   'Rejected': 'govuk-tag--red'
 }
 

@@ -92,7 +92,7 @@
                       <a href="/{{ version }}/certificates-of-compliance/main/certificate-details?orgId={{ cert.orgId }}&resubmissionView=pending" class="govuk-link govuk-link--no-visited-state govuk-!-font-size-16">View re-submission<span class="govuk-visually-hidden"> for {{ cert.orgName }}</span></a>
                     </div>
                   {% elif cert.resubmissionStatus == 'accepted' %}
-                    {{ govukTag({ text: "Accepted", classes: "govuk-tag--blue govuk-!-font-size-16" }) }}
+                    {{ govukTag({ text: "Accepted", classes: "govuk-tag--teal govuk-!-font-size-16" }) }}
                     <div class="govuk-!-margin-top-1">
                       <a href="/{{ version }}/certificates-of-compliance/main/certificate-details?orgId={{ cert.orgId }}&resubmissionView=accepted" class="govuk-link govuk-link--no-visited-state govuk-!-font-size-16">View re-submission<span class="govuk-visually-hidden"> for {{ cert.orgName }}</span></a>
                     </div>

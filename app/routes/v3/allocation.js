@@ -1113,7 +1113,7 @@ function deriveDisplayStatus (cert) {
     return { displayStatus: 'Cancelled', displayStatusClass: 'govuk-tag--grey' }
   }
   if (cert.reviewStatus === 'Accepted') {
-    return { displayStatus: 'Accepted', displayStatusClass: 'govuk-tag--blue' }
+    return { displayStatus: 'Accepted', displayStatusClass: 'govuk-tag--teal' }
   }
   if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
     return { displayStatus: 'Not submitted', displayStatusClass: 'govuk-tag--grey' }

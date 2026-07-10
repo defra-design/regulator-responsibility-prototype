@@ -102,7 +102,7 @@
       {# Review status tag — built here for use in merged status list #}
       {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
         {% if cert.reviewStatus == 'Accepted' %}
-          {% set reviewStatusTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--blue" }) }}{% endset %}
+          {% set reviewStatusTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--teal" }) }}{% endset %}
         {% elif cert.reviewStatus == 'Cancelled' %}
           {% set reviewStatusTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--grey" }) }}{% endset %}
         {% endif %}
