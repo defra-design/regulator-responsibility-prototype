@@ -127,7 +127,7 @@ function cleanPageName(pageName) {
  *         ├── manage-registration.njk → section stable page
  *         └── manage-registration_experiment.njk → section experimental page
  * 
- * @param {string} versionPath - The version folder path (e.g., "v1", "baseline")
+ * @param {string} versionPath - The version folder path (e.g., "v1", "v0")
  * @returns {Object} - Structured page list with the following format:
  *   {
  *     root: {
@@ -330,7 +330,7 @@ router.get('/', function (req, res) {
   // ============================================
   // - cocVersion: v3 (Certificates of Compliance)
   // - caseworkingVersion: v2 (Caseworking experiment)
-  // - previousVersions: everything else (v1, baseline)
+  // - previousVersions: everything else (v1, v0)
   const cocVersion = versionsWithPages.find(v => v.path === 'v3');
   const caseworkingVersion = versionsWithPages.find(v => v.path === 'v2');
   const previousVersions = versionsWithPages.filter(v => v.path !== 'v3' && v.path !== 'v2');
@@ -524,7 +524,7 @@ router.get('/', function (req, res) {
  * 
  * How it works:
  * - URL: /v1/manage-registration/page → version = "v1"
- * - URL: /baseline/page → version = "baseline"
+ * - URL: /v0/page → version = "v0"
  * - URL: /page → version = undefined (no version in path)
  * 
  * The detected version is stored in res.locals.version, making it available
@@ -545,7 +545,7 @@ router.use(function (req, res, next) {
     
     // List of valid version folder names
     // Add new versions here when creating new version folders
-    const validVersions = ['baseline', 'v1', 'v2', 'v3', 'v4', 'v5'];
+    const validVersions = ['v0', 'v1', 'v2', 'v3', 'v4', 'v5'];
     
     // If the first path segment matches a valid version, store it
     if (validVersions.includes(possibleVersion)) {
@@ -811,7 +811,7 @@ router.get('/artifacts/:filename', function (req, res) {
  * These route files are loaded here so they can use the version
  * information set by the middleware above.
  */
-require("./routes/baseline");
+require("./routes/v0");
 require("./routes/v1");
 require("./routes/v2");
 require("./routes/v3");

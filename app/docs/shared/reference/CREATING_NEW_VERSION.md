@@ -119,7 +119,7 @@ Create a new SCSS file for your version:
    - Add `@import "v2.scss";` after the existing imports
    - Example:
      ```scss
-     @import "baseline.scss";
+     @import "v0.scss";
      @import "v1.scss";
      @import "v2.scss";  // Add this line
      ```
@@ -175,7 +175,7 @@ You only need to add to `validVersions` array:
 Add your version to the `validVersions` array:
 
 ```javascript
-const validVersions = ['baseline', 'v1', 'v2', 'v3', 'v4', 'v5'];
+const validVersions = ['v0', 'v1', 'v2', 'v3', 'v4', 'v5'];
 ```
 
 #### b. Add Route Handler
@@ -183,7 +183,7 @@ const validVersions = ['baseline', 'v1', 'v2', 'v3', 'v4', 'v5'];
 Add a require statement at the bottom of the file:
 
 ```javascript
-require("./routes/baseline.js");
+require("./routes/v0.js");
 require("./routes/v1");
 require("./routes/v2");  // Add this line
 ```

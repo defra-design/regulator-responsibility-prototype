@@ -66,14 +66,14 @@ function findMostRecentFileTime(dirPath, currentMax = null) {
  * subdirectories to find the most recently modified file. This ensures the
  * date accurately reflects when any file in the version was last changed.
  * 
- * @param {string} versionPath - The version folder path (e.g., "v1", "baseline")
+ * @param {string} versionPath - The version folder path (e.g., "v1", "v0")
  * @param {string} viewsBasePath - The base path to the views directory (typically __dirname from routes.js)
  * @returns {string|null} - Formatted date string (MM/YY) or null if folder doesn't exist
  * 
  * @example
  * const appPath = path.join(__dirname, '..');
  * getVersionDate("v1", appPath) // returns "12/25" (based on most recent file modification)
- * getVersionDate("baseline", appPath) // returns "11/25" (based on most recent file modification)
+ * getVersionDate("v0", appPath) // returns "11/25" (based on most recent file modification)
  */
 function getVersionDate(versionPath, viewsBasePath) {
   try {

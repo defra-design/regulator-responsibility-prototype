@@ -13,15 +13,15 @@ This version documents the as-is process for regulators. This will form a baseli
 
 | Page | Path | Purpose |
 |---|---|---|
-| Regulator index | /baseline/regulator-index | Landing page with 6 main task links |
-| Registration list | /baseline/manage-registration/manage-registration | Filterable list of registration submissions |
-| Organisation details | /baseline/manage-registration/org-registration-details | Detail view for a single organisation |
-| Manage account | /baseline/manage-account/manage-account | Team member list with add/remove |
-| Add team member | /baseline/manage-account/add-team-member | Email input form |
+| Regulator index | /v0/regulator-index | Landing page with 6 main task links |
+| Registration list | /v0/manage-registration/manage-registration | Filterable list of registration submissions |
+| Organisation details | /v0/manage-registration/org-registration-details | Detail view for a single organisation |
+| Manage account | /v0/manage-account/manage-account | Team member list with add/remove |
+| Add team member | /v0/manage-account/add-team-member | Email input form |
 
 ## Route files
 
-- `app/routes/baseline/index.js` — Minimal router setup (no custom routes, all auto-served)
+- `app/routes/v0/index.js` — Minimal router setup (no custom routes, all auto-served)
 
 ## Data dependencies
 

@@ -8,7 +8,7 @@
  * Helper function to extract version from request URL
  * Falls back to extracting from baseUrl or returns null if not found
  * @param {object} req - Express request object
- * @returns {string|null} Version string (e.g., "v1", "baseline") or null if not found
+ * @returns {string|null} Version string (e.g., "v1", "v0") or null if not found
  */
 function getVersion(req) {
   if (req.baseUrl) {
@@ -22,7 +22,7 @@ function getVersion(req) {
     const pathParts = req.path.split('/').filter(part => part);
     if (pathParts.length > 0) {
       // List of valid version identifiers
-      const validVersions = ['baseline', 'v1', 'v2', 'v3', 'v4', 'v5'];
+      const validVersions = ['v0', 'v1', 'v2', 'v3', 'v4', 'v5'];
       if (validVersions.includes(pathParts[0])) {
         return pathParts[0];
       }

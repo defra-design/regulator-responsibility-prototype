@@ -62,7 +62,7 @@ regulator-responsibility-prototype/
 │   │   │   └── application.js
 │   │   └── sass/
 │   │       ├── application.scss      # Main SCSS (imports versions)
-│   │       ├── _baseline.scss        # Baseline-specific styles
+│   │       ├── _v0.scss              # Baseline-specific styles
 │   │       └── _v1.scss              # V1-specific styles
 │   │
 │   └── filters.js               # Custom Nunjucks filters
