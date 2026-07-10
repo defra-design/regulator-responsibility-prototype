@@ -26,5 +26,5 @@ Both are linked from the "Branding and design system exploration" card on the ho
 ## Supporting code
 
 - `.v3-header-signout` style lives in the shared `app/assets/sass/_v3.scss`.
-- The Defra header/footer markup lives in `app/views/internal-defra/` and its
-  styles in `app/assets/sass/_internal-defra.scss`. See `app/views/internal-defra/README.md`.
+- The Defra header/footer markup lives in `app/views/includes/internal-defra/` and its
+  styles in `app/assets/sass/_internal-defra.scss`. See `app/views/includes/internal-defra/README.md`.

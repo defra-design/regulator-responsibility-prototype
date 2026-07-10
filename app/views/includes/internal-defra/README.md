@@ -32,8 +32,8 @@ Override the layout's `header` and `footer` blocks and wrap page content in
 `.internal-defra` so the Arial typeface cascades:
 
 ```nunjucks
-{% block header %}{% include "internal-defra/header.njk" %}{% endblock %}
-{% block footer %}{% include "internal-defra/footer.njk" %}{% endblock %}
+{% block header %}{% include "includes/internal-defra/header.njk" %}{% endblock %}
+{% block footer %}{% include "includes/internal-defra/footer.njk" %}{% endblock %}
 
 {% block content %}
   <div class="internal-defra">
