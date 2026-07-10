@@ -231,6 +231,42 @@ function decorateSubmission (submission, doneMap, demoDate) {
   return submission;
 }
 
+// Resolve a check's 'evidence' (see the data file _note) into a render-ready
+// object for the check detail page — the data the system read for the check:
+//   fields -> label/value pairs (a field with a 'dataset' gets an href into
+//             that data viewer)
+//   rows   -> the referenced rows, looked up by index from dataViewers[dataset]
+//             or the packaging submission's own packagingData
+//   fees   -> the registration fee breakdown (kind 'fees')
+//   source -> where to see the full data ({ label, href })
+// Returns null when the check carries no evidence.
+function resolveEvidence (check, data, submission, base) {
+  var ev = check.evidence;
+  if (!ev) { return null; }
+  var resolved = { fields: null, rows: null, fees: null, source: null, periodLabel: null };
+  if (ev.fields) {
+    resolved.fields = ev.fields.map(function (f) {
+      return { label: f.label, value: f.value, href: f.dataset ? base + '?view=data&dataset=' + f.dataset : null };
+    });
+  }
+  if (ev.rows) {
+    var viewer = (data.dataViewers || {})[ev.rows.dataset] || {};
+    var sourceRows = ev.rows.packagingData ? (submission.packagingData || []) : (viewer.rows || []);
+    resolved.rows = (ev.rows.indexes || []).map(function (i) { return sourceRows[i]; }).filter(Boolean);
+    resolved.periodLabel = ev.rows.packagingData ? submission.period : (viewer.periodLabel || null);
+  }
+  if (ev.kind === 'fees') {
+    resolved.fees = data.producer.currentRegistration.registrationFees;
+  }
+  if (ev.source) {
+    resolved.source = {
+      label: ev.source.label,
+      href: ev.source.dataset ? base + '?view=data&dataset=' + ev.source.dataset : base + ev.source.href
+    };
+  }
+  return resolved;
+}
+
 // Flags surfaced on the producer overview — one group per open submission,
 // derived from the same checklist state the task list renders: failed or
 // unverifiable system checks (tier 'rule') and non-green RAG flags (tier
@@ -475,7 +511,8 @@ function registerComplianceCheckingRoutes (router) {
         submission: submission,
         check: check,
         checkDone: !!doneMap[type + ':' + checkId],
-        verification: verification
+        verification: verification,
+        evidence: resolveEvidence(check, data, submission, base)
       });
     }
 
