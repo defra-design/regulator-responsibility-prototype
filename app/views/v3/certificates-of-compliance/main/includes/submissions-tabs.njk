@@ -84,7 +84,7 @@
                 <td class="govuk-table__cell" data-sort-value="{{ cert.obligationPercent }}">{{ cert.obligationPercent }}%</td>
               {% else %}
                 {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
-                  <td class="govuk-table__cell" data-sort-value="-1"><span class="app-empty-state">No data</span></td>
+                  <td class="govuk-table__cell" data-sort-value="-1"><span class="govuk-hint">No data</span></td>
                 {% else %}
                   <td class="govuk-table__cell" data-sort-value="{{ '1' if cert.reg43Status == 'compliant' else '0' }}">
                     {% if cert.reg43Status == 'compliant' %}
@@ -104,7 +104,7 @@
               {% endif %}
               {% if includeDateColumn %}
                 <td class="govuk-table__cell" data-sort-value="{{ cert.submissionDate | isoDate }}">
-                  {% if cert.submissionDate %}{{ cert.submissionDate | displayDate }}{% else %}<span class="app-empty-state">No data</span>{% endif %}
+                  {% if cert.submissionDate %}{{ cert.submissionDate | displayDate }}{% else %}<span class="govuk-hint">No data</span>{% endif %}
                 </td>
               {% endif %}
               {% if id == 'cancelled' %}

@@ -16,7 +16,7 @@
     {% set obligationTagHtml %}{{ govukTag({ text: entry.obligationStatus, classes: entry.obligationStatusClass }) }}{% endset %}
     {% set certRows = (certRows.push([
       { html: yearHtml },
-      { html: entry.submissionDate or '<span class="app-empty-state">Not applicable</span>' },
+      { html: entry.submissionDate or '<span class="govuk-hint">Not applicable</span>' },
       { html: submissionTagHtml },
       { html: obligationTagHtml }
     ]), certRows) %}
@@ -35,5 +35,5 @@
   }) }}
 
 {% else %}
-  <p class="govuk-body app-empty-state">No data</p>
+  <p class="govuk-hint">No data</p>
 {% endif %}
