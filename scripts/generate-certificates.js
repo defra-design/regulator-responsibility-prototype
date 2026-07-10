@@ -17,7 +17,7 @@ var path = require('path')
 // CONFIG
 // ============================================
 
-var CSV_PATH = path.join(__dirname, '..', 'app', 'docs', 'Public_Register_Producers_23_March_2026.csv')
+var CSV_PATH = path.join(__dirname, '..', 'app', 'assets', 'Public_Register_Producers_23_March_2026.csv')
 var OUTPUT_PATH = path.join(__dirname, '..', 'app', 'data', 'certificates.json')
 
 var REVIEW_COUNT = 161
