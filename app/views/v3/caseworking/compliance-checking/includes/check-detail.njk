@@ -1,15 +1,22 @@
 {#
-  Single check detail — guidance, the system's result for the check, and the
-  action a person takes, all varying by tier:
-    rule       -> system-check result panel (live Companies House panel when the
-                  check has 'ch', otherwise the mocked check.result). Pass and
-                  not-applicable need no action; fails carry a mark-as-actioned
+  Single check detail. Layout varies by tier:
+    rule / flag (automated) -> the system leads: its result panel first (live
+                  Companies House panel when the check has 'ch', the mocked
+                  check.result for other rules, check.rag for flags), then the
+                  evidence it read (fields / rows / fee breakdown resolved by
+                  the route from check.evidence, with a link to the full data
+                  in-system), then what the check covers, with the manual
+                  method from the EA checklist collapsed into a Details
+                  component. Pass and not-applicable need no action; fails
+                  carry a mark-as-actioned toggle, flags a mark-as-reviewed
                   toggle.
-    flag       -> system-raised RAG panel (check.rag) + mark-as-reviewed toggle.
-    judgement / admin -> unchanged mark-as-done toggle.
+    judgement / admin (manual) -> unchanged: the checklist guidance summary
+                  list (plus the Companies House panel where the check has
+                  'ch', e.g. reg-10) and a mark-as-done toggle.
   check = { id, title, tier, whatToVerify, howDone, dataTool, declared?, ch?,
-  result?, rag? }. verification = result from verifyCompaniesHouse() or null.
-  checkDone = boolean.
+  result?, rag?, evidence? }. verification = result from verifyCompaniesHouse()
+  or null. evidence = resolveEvidence() output ({ fields, rows, fees, source,
+  periodLabel }) or null. checkDone = boolean.
 #}
 
 {% set ragClass = { green: 'govuk-tag--green', amber: 'govuk-tag--yellow', red: 'govuk-tag--red' } %}
@@ -20,6 +27,7 @@
   "na": { text: "Not applicable", classes: "govuk-tag--grey" },
   "could-not-check": { text: "Could not check", classes: "govuk-tag--grey" }
 } %}
+{% set automated = check.tier == "rule" or check.tier == "flag" %}
 {% set systemComplete = check.tier == "rule" and check.result and (check.result.outcome == "pass" or check.result.outcome == "na") %}
 
 <div class="govuk-grid-row">
@@ -28,16 +36,18 @@
     <span class="govuk-caption-l">{{ org.orgName }} &middot; {{ submission.typeLabel }}</span>
     <h1 class="govuk-heading-l govuk-!-margin-bottom-6">{{ check.title }}</h1>
 
-    {# ── Guidance ──────────────────────────────────────────────────── #}
-    {% set guidanceRows = [
-      { key: { text: "What to check" }, value: { text: check.whatToVerify } },
-      { key: { text: "How it's done" }, value: { text: check.howDone } },
-      { key: { text: "Data or tool" }, value: { text: check.dataTool } }
-    ] %}
-    {% if check.declared %}
-      {% set guidanceRows = (guidanceRows.push({ key: { text: "Submitted" }, value: { text: check.declared } }), guidanceRows) %}
+    {% if not automated %}
+      {# ── Manual check (judgement / admin) — guidance leads, unchanged ── #}
+      {% set guidanceRows = [
+        { key: { text: "What to check" }, value: { text: check.whatToVerify } },
+        { key: { text: "How it's done" }, value: { text: check.howDone } },
+        { key: { text: "Data or tool" }, value: { text: check.dataTool } }
+      ] %}
+      {% if check.declared %}
+        {% set guidanceRows = (guidanceRows.push({ key: { text: "Submitted" }, value: { text: check.declared } }), guidanceRows) %}
+      {% endif %}
+      {{ govukSummaryList({ rows: guidanceRows }) }}
     {% endif %}
-    {{ govukSummaryList({ rows: guidanceRows }) }}
 
     {# ── Companies House verification ──────────────────────────────── #}
     {% if verification %}
@@ -81,6 +91,59 @@
       <p class="govuk-body govuk-!-margin-bottom-2">{{ govukTag({ text: ragLabel[check.rag.rating], classes: ragClass[check.rag.rating] }) }}</p>
       <p class="govuk-body">{{ check.rag.reason }}</p>
       <p class="govuk-hint">Raised automatically — review the flag and decide what to do.</p>
+    {% endif %}
+
+    {# ── Evidence — the data the system read for this check ─────────── #}
+    {% if automated and evidence %}
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">Evidence</h2>
+
+      {% if evidence.fields %}
+        {% set fieldRows = [] %}
+        {% for field in evidence.fields %}
+          {% if field.href %}
+            {% set fieldRows = (fieldRows.push({ key: { text: field.label }, value: { html: '<a href="' + field.href + '" class="govuk-link" target="_blank" rel="noopener noreferrer">' + field.value + ' (opens in new tab)</a>' } }), fieldRows) %}
+          {% else %}
+            {% set fieldRows = (fieldRows.push({ key: { text: field.label }, value: { text: field.value } }), fieldRows) %}
+          {% endif %}
+        {% endfor %}
+        {{ govukSummaryList({ rows: fieldRows }) }}
+      {% endif %}
+
+      {% if evidence.rows and evidence.rows.length %}
+        {% set rows = evidence.rows %}
+        {% set periodLabel = evidence.periodLabel %}
+        {% set heading = false %}
+        {% include version ~ "/caseworking/compliance-checking/includes/packaging-data-table.njk" %}
+      {% endif %}
+
+      {% if evidence.fees %}
+        {% set fees = evidence.fees %}
+        {% include version ~ "/caseworking/compliance-checking/includes/payment-summary.njk" %}
+      {% endif %}
+
+      {% if evidence.source %}
+        <p class="govuk-body">Source: <a href="{{ evidence.source.href }}" class="govuk-link" target="_blank" rel="noopener noreferrer">{{ evidence.source.label }} (opens in new tab)</a></p>
+      {% endif %}
+    {% endif %}
+
+    {# ── What the check covers + the manual method, demoted ─────────── #}
+    {% if automated %}
+      {% set aboutRows = [{ key: { text: "What to check" }, value: { text: check.whatToVerify } }] %}
+      {% if check.declared and not evidence %}
+        {% set aboutRows = (aboutRows.push({ key: { text: "Submitted" }, value: { text: check.declared } }), aboutRows) %}
+      {% endif %}
+      {{ govukSummaryList({ rows: aboutRows, classes: "govuk-!-margin-top-6" }) }}
+
+      {% set manualHtml %}
+        {{ govukSummaryList({
+          rows: [
+            { key: { text: "How it's done" }, value: { text: check.howDone } },
+            { key: { text: "Data or tool" }, value: { text: check.dataTool } }
+          ],
+          classes: "govuk-!-margin-bottom-0"
+        }) }}
+      {% endset %}
+      {{ govukDetails({ summaryText: "How this check is done manually", html: manualHtml }) }}
     {% endif %}
 
     {# ── Action by tier ─────────────────────────────────────────────── #}
