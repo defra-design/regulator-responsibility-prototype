@@ -6,16 +6,16 @@
   kind "record": one row of label/value pairs (a govukSummaryList).
   kind "table": flat rows against viewer.columns, rendered with the shared
                 data-table component (app/views/includes/data-table.njk).
-  kind "packaging": the real GOV.UK example submission file (`file`, parsed by
-                the route from app/docs/caseworking/submission-files), rendered
-                with the shared data-table component.
+  A viewer resolving a parsed `file` (via viewer.fileId / kind "packaging")
+                shows that real example submission file with the shared
+                data-table component, regardless of kind.
 #}
 
 {% from "includes/data-table.njk" import dataTable %}
 
 <span class="govuk-caption-l">{{ org.orgName }}</span>
 
-{% if viewer.kind == "packaging" and file %}
+{% if file %}
 
   <h1 class="govuk-heading-l govuk-!-margin-bottom-2">{{ viewer.heading }}</h1>
   <p class="govuk-hint govuk-!-margin-bottom-4">{{ viewer.filename }} &middot; {{ file.rowCount | numComma }} rows{% if viewer.periodLabel %} &middot; {{ viewer.periodLabel }}{% endif %}</p>

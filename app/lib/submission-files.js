@@ -16,9 +16,14 @@ const fs = require('fs');
 const path = require('path');
 
 const FILES_DIR = path.join(__dirname, '../docs/caseworking/submission-files');
+const SAMPLE_UPLOADS_DIR = path.join(__dirname, '../assets/sample-uploads');
 
 // Registry of the published example files. `title`/`description` mirror the
 // GOV.UK publication page verbatim; do not reword.
+// `dir` overrides where the CSV is read from (defaults to FILES_DIR).
+// `internal: true` entries are loadable by id via getSubmissionFile() but are
+// excluded from listSubmissionFiles() so they don't show on the /submission-files
+// index — used for files consumed by a specific POC rather than published there.
 const REGISTRY = [
   {
     id: '2025-lp',
@@ -39,6 +44,13 @@ const REGISTRY = [
     id: '2023-2024',
     file: 'packaging_data_example_file_2023_2024_submissions.csv',
     title: 'Example for 2023/2024 submissions'
+  },
+  {
+    id: 'registration',
+    file: 'sample-registration-file.csv',
+    dir: SAMPLE_UPLOADS_DIR,
+    title: 'Example registration submission file',
+    internal: true
   }
 ];
 
@@ -92,7 +104,7 @@ function parseCsv (text) {
 
 // Parse one registry entry into { id, title, file, headers, rows, rowCount }.
 function loadFile (entry) {
-  const text = fs.readFileSync(path.join(FILES_DIR, entry.file), 'utf8');
+  const text = fs.readFileSync(path.join(entry.dir || FILES_DIR, entry.file), 'utf8');
   const parsed = parseCsv(text);
   const headers = parsed.length ? parsed[0] : [];
   const rows = parsed.slice(1);
@@ -108,7 +120,7 @@ function loadFile (entry) {
 
 // List all files with row counts, without loading every row into the result.
 function listSubmissionFiles () {
-  return REGISTRY.map(function (entry) {
+  return REGISTRY.filter(function (entry) { return !entry.internal; }).map(function (entry) {
     const loaded = loadFile(entry);
     return {
       id: loaded.id,

@@ -1584,10 +1584,17 @@ body:has(.v3-sticky-actions) {
   }
 
   // Compliance checking POC — the full-width submitted-file viewer. Lifts the
-  // width-container cap so a wide submission spreadsheet is visible edge to
-  // edge (standard responsive side margins are kept by govuk-width-container).
+  // width-container cap so a wide submission spreadsheet uses the full page.
+  // Removing the cap makes govuk-width-container's side margins switch to `auto`
+  // at wide viewports, collapsing to 0 and leaving the table flush against the
+  // viewport edge — so pin the standard gutter back to keep breathing room.
   .cc-width-container--full {
     max-width: none;
+
+    @include govuk-media-query($from: desktop) {
+      margin-right: govuk-spacing(6);
+      margin-left: govuk-spacing(6);
+    }
   }
 
   // Compliance checking POC — the registration "Submission to review" panel.

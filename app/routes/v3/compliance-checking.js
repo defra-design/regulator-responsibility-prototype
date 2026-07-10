@@ -522,10 +522,13 @@ function registerComplianceCheckingRoutes (router) {
     if (req.query.view === 'data') {
       var viewer = (data.dataViewers || {})[req.query.dataset];
       if (!viewer) { return res.redirect(base + '?view=producer&section=overview'); }
-      // Packaging viewers show the real GOV.UK example submission file
-      // (app/docs/caseworking/submission-files), rendered with the shared
-      // data-table component — same source as the checklist's H1 part.
-      var viewerFile = viewer.kind === 'packaging' ? getSubmissionFile('2025-lp') : null;
+      // Some viewers show a real example submission file rendered with the
+      // shared data-table component. `viewer.fileId` names the file to load
+      // (see app/lib/submission-files.js); packaging viewers default to the
+      // GOV.UK large-producer example — same source as the checklist's H1 part.
+      var viewerFile = viewer.fileId
+        ? getSubmissionFile(viewer.fileId)
+        : (viewer.kind === 'packaging' ? getSubmissionFile('2025-lp') : null);
       return res.render(version + '/' + VIEW, {
         version: version,
         base: base,
