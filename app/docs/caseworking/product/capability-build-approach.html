@@ -45,6 +45,14 @@
     .process__note { font-size: 16px; line-height: 1.35; color: #0b0c0c; margin: 14px 0 0; padding-top: 12px; border-top: 2px solid #b1b4b6; }
     /* User-need theme label — which register theme each element meets */
     .need-tag { display: block; margin-top: 8px; font-size: 14px; line-height: 1.3; color: #1d70b8; font-weight: 700; }
+    /* Thin notifications layer */
+    .notif-band { border: 3px dashed #505a5f; background: #ffffff; padding: 10px 20px; margin-top: 6px; font-size: 16px; line-height: 1.35; }
+    .notif-band strong { display: block; font-size: 19px; }
+    /* Single producer view — the surface the checks run on */
+    .surface { border: 2px solid #0b0c0c; background: #f3f2f1; padding: 12px 16px; margin: 0 0 12px; font-size: 16px; line-height: 1.35; }
+    .surface strong { display: block; font-size: 19px; }
+    /* Current-functionality sub-item inside a box */
+    .sub-item { margin-top: 10px; padding-top: 10px; border-top: 1px solid #b1b4b6; }
     /* Submission data — an in-service layer running across every process */
     .data-layer { background: #d2e2f1; border: 3px solid #1d70b8; padding: 14px 20px; margin-top: 6px; font-size: 16px; line-height: 1.35; }
     .data-layer strong { display: block; font-size: 19px; }
@@ -240,6 +248,15 @@
             <span class="need-tag">Meets: Trusted data (TD1&ndash;TD3)</span>
           </div>
 
+          <div class="notif-band">
+            <div class="group__head">
+              <strong>Notifications</strong>
+              <span class="group__tag">Not in the service</span>
+            </div>
+            A thin layer across the flow &mdash; flags new events and prioritised work for the team, and reminds producers of what is due
+            <span class="need-tag">Meets: Notifications (SAN1, SAN2)</span>
+          </div>
+
           <div class="needs" aria-hidden="true">
             <span class="arrow arrow--down"></span>
             <span class="needs__label">Every stage runs on the same processes &mdash; compliance checks at the core, wrapped by the casework that makes them efficient</span>
@@ -267,21 +284,37 @@
             </div>
             <p class="wrapper__hint">Route the work in &darr;</p>
 
+            <div class="surface">
+              <div class="group__head">
+                <strong>Single producer view</strong>
+                <span class="group__tag">Not in the service</span>
+              </div>
+              The surface a caseworker works from &mdash; one view of the producer that the checks run on
+              <span class="need-tag">Meets: Single producer view (SPV1&ndash;SPV3, SPV6)</span>
+            </div>
+
             <div class="group group--compliance">
               <div class="group__head">
                 <p class="group__label">Compliance checks</p>
                 <span class="group__tag">Not in the service</span>
               </div>
               <p class="group__sub">The core of the work &mdash; the checks that turn a submission into a decision, today done in spreadsheets and checklists</p>
-              <span class="need-tag">Meets: Compliance checks (CC1&ndash;CC5), and payment received (PAY1)</span>
+              <span class="need-tag">Meets: Compliance checks (CC1&ndash;CC5)</span>
               <div class="checks-grid">
                 <div class="check"><strong>Validating submission data</strong> Deterministic rules about a single submission</div>
                 <div class="check"><strong>Validating against external sources</strong> Identity and details against Companies House, FAME and enrolment records</div>
                 <div class="check"><strong>Cross-referencing across submissions</strong> The submission against the registration, and resubmissions against what was last accepted</div>
                 <div class="check"><strong>Historical data checks</strong> Consistency across H1 and H2, and against last year</div>
-                <div class="check check--issues"><strong>Payment received</strong> Bacs and GOV.UK Pay; manual reconciliation today</div>
               </div>
               <p class="src govuk-!-margin-top-3 govuk-!-margin-bottom-0">These kinds cover the 74 real check and task types found in the regulator spreadsheets, and the checks the problem statement describes: identity, eligibility, group and structure, classification, plausibility and history. (<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#categories">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</p>
+            </div>
+
+            <div class="wrap-cap">
+              <strong>Payment checks</strong>
+              Confirm a producer has paid, see who has paid across the year, and flag overdue payments
+              <span class="group__tag">Not in the service</span>
+              <span class="need-tag">Meets: Payment checks (PAY1&ndash;PAY3)</span>
+              <div class="sub-item">Payment received &mdash; Bacs and GOV.UK Pay; manual reconciliation today <span class="group__tag">In the service, with known issues</span></div>
             </div>
 
             <p class="wrapper__hint">Record and act on the outcome &darr;</p>
@@ -303,7 +336,7 @@
 
           <p class="govuk-body govuk-!-margin-top-4">Two of these processes run in the service today: downloading the submission data, and actioning the outcome. Everything between happens off the service &mdash; in around 28 spreadsheets, trackers and Power BI reports across the four regulators. These processes cover producer-level casework; scheme-level risk profiling sits outside the scope of this page. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</span></p>
 
-          <p class="govuk-body">The labels above map each element to the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a> it meets. This casework-and-checks view reflects three of the six themes in full &mdash; compliance checks (CC), case work allocation (CWA, ALLOC) and trusted data (TD) &mdash; and parts of two more: single producer view (through case notes, SPV5) and payment checks (through payment received, PAY1). Two things it does not show, because they sit outside this view: the consolidated single producer view itself (SPV1&ndash;SPV3, SPV6) and service alerts and notifications to producers (SAN1); the wider payment overview (PAY2, PAY3) is also out. This mapping is a design judgement. <span class="src">(<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a>)</span></p>
+          <p class="govuk-body">The labels map each element to the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a> it meets. With the single producer view as the surface, a thin notifications layer, and payment checks as their own box, all six register themes now appear: compliance checks (CC), single producer view (SPV), trusted data (TD), case work allocation (CWA, ALLOC), payment checks (PAY) and notifications (SAN). Only the submission-data feed and actioning run in the service today &mdash; with payment received a partial, manual exception. This mapping is a design judgement. <span class="src">(<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a>)</span></p>
 
         </div>
       </div>
