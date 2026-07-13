@@ -43,6 +43,8 @@
     .process__step { flex: 1 1 140px; min-height: 64px; padding: 8px 10px; font-size: 16px; line-height: 1.3; background: #ffffff; border: 2px solid #0b0c0c; }
     .process__step strong { display: block; font-size: 19px; }
     .process__note { font-size: 16px; line-height: 1.35; color: #0b0c0c; margin: 14px 0 0; padding-top: 12px; border-top: 2px solid #b1b4b6; }
+    /* User-need theme label — which register theme each element meets */
+    .need-tag { display: block; margin-top: 8px; font-size: 14px; line-height: 1.3; color: #1d70b8; font-weight: 700; }
     /* Submission data — an in-service layer running across every process */
     .data-layer { background: #d2e2f1; border: 3px solid #1d70b8; padding: 14px 20px; margin-top: 6px; font-size: 16px; line-height: 1.35; }
     .data-layer strong { display: block; font-size: 19px; }
@@ -235,6 +237,7 @@
               <span class="group__tag">In the service</span>
             </div>
             Producer submissions arrive, are stored, and are downloaded by regulators &mdash; the data everything below runs on, at every stage
+            <span class="need-tag">Meets: Trusted data (TD1&ndash;TD3)</span>
           </div>
 
           <div class="needs" aria-hidden="true">
@@ -253,11 +256,13 @@
                 <strong>Allocation</strong>
                 Knowing who is working on what, and giving out the work
                 <span class="group__tag">Not in the service</span>
+                <span class="need-tag">Meets: Case work allocation (CWA, ALLOC)</span>
               </div>
               <div class="wrap-cap">
                 <strong>Prioritising work</strong>
                 Seeing what has come in and what needs attention first
                 <span class="group__tag">Not in the service</span>
+                <span class="need-tag">Meets: Prioritising (CWA4, ALLOC-17/18); flag anomalies (SPV4); notify of new events (SAN2)</span>
               </div>
             </div>
             <p class="wrapper__hint">Route the work in &darr;</p>
@@ -268,6 +273,7 @@
                 <span class="group__tag">Not in the service</span>
               </div>
               <p class="group__sub">The core of the work &mdash; the checks that turn a submission into a decision, today done in spreadsheets and checklists</p>
+              <span class="need-tag">Meets: Compliance checks (CC1&ndash;CC5), and payment received (PAY1)</span>
               <div class="checks-grid">
                 <div class="check"><strong>Validating submission data</strong> Deterministic rules about a single submission</div>
                 <div class="check"><strong>Validating against external sources</strong> Identity and details against Companies House, FAME and enrolment records</div>
@@ -284,16 +290,20 @@
                 <strong>Case notes</strong>
                 A record of the work done on a producer, and why
                 <span class="group__tag">Not in the service</span>
+                <span class="need-tag">Meets: Case notes (SPV5, ALLOC-21)</span>
               </div>
               <div class="wrap-cap wrap-cap--built">
                 <strong>Actioning</strong>
                 Deciding the outcome of the submission &mdash; accept or cancel, recorded in the service
                 <span class="group__tag">In the service</span>
+                <span class="need-tag">Meets: Case activity log (ALLOC-22)</span>
               </div>
             </div>
           </div>
 
           <p class="govuk-body govuk-!-margin-top-4">Two of these processes run in the service today: downloading the submission data, and actioning the outcome. Everything between happens off the service &mdash; in around 28 spreadsheets, trackers and Power BI reports across the four regulators. These processes cover producer-level casework; scheme-level risk profiling sits outside the scope of this page. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</span></p>
+
+          <p class="govuk-body">The labels above map each element to the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a> it meets. This casework-and-checks view reflects three of the six themes in full &mdash; compliance checks (CC), case work allocation (CWA, ALLOC) and trusted data (TD) &mdash; and parts of two more: single producer view (through case notes, SPV5) and payment checks (through payment received, PAY1). Two things it does not show, because they sit outside this view: the consolidated single producer view itself (SPV1&ndash;SPV3, SPV6) and service alerts and notifications to producers (SAN1); the wider payment overview (PAY2, PAY3) is also out. This mapping is a design judgement. <span class="src">(<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a>)</span></p>
 
         </div>
       </div>
