@@ -11,6 +11,7 @@
 // ============================================
 
 var certificatesData = require('../../data/certificates.json')
+var allSubmissions = require('../../data/submissions.json')
 var cocUtils = require('../../lib/coc-utils')
 var teamConfig = require('../../data/team-config.json')
 var getObligationStatus = cocUtils.getObligationStatus
@@ -36,6 +37,34 @@ var SESSION_KEYS = {
   ACCEPT_SUCCESS: 'm3-accept-success',
   CANCEL_SUCCESS: 'm3-cancel-success',
   CANCEL_REASON: 'm3-cancel-reason'
+}
+
+// A deduped list of searchable producers (by orgId) drawn from the raw
+// submissions data — enough to resolve a search to the single producer view.
+// Mirrors the basic-user homepage producer search.
+function loadSearchableOrgs () {
+  var byId = {}
+  allSubmissions.forEach(function (s) {
+    if (!s.orgId || byId[s.orgId]) return
+    byId[s.orgId] = { orgName: s.orgName, orgId: String(s.orgId), refNumber: s.refNumber || '' }
+  })
+  return Object.keys(byId).map(function (id) { return byId[id] })
+}
+
+// Read ?org-search= and return the term plus matching orgs (name / ID /
+// reference substring), rendered inline beneath the search box.
+function buildProducerSearch (req) {
+  var searchTerm = String(req.query['org-search'] || '').trim()
+  var searchResults = []
+  if (searchTerm) {
+    var q = searchTerm.toLowerCase()
+    searchResults = loadSearchableOrgs().filter(function (o) {
+      return String(o.orgName || '').toLowerCase().indexOf(q) !== -1 ||
+             String(o.orgId || '').toLowerCase().indexOf(q) !== -1 ||
+             String(o.refNumber || '').toLowerCase().indexOf(q) !== -1
+    }).sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+  }
+  return { searchTerm: searchTerm, searchResults: searchResults }
 }
 
 // ============================================
@@ -2715,10 +2744,11 @@ function registerM3AllocationRoutes (router) {
   // journey. Re-uses the regulator index and links into the assign flow.
   router.get('/certificates-of-compliance/allocation/preassigned', function (req, res) {
     applyPersonaForJourney(req, 'preassigned-coordinator')
-    res.render(PA_VIEW + '/index', {
+    res.render(PA_VIEW + '/index', Object.assign({
       currentUser: req.session.data['currentUser'] || {},
-      version: version
-    })
+      version: version,
+      pagePath: PA_BASE
+    }, buildProducerSearch(req)))
   })
 
   router.get('/certificates-of-compliance/allocation/preassigned/allocate', function (req, res) {
