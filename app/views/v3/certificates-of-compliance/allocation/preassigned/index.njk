@@ -11,36 +11,89 @@
 
 {% block content %}
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
+  <div class="govuk-grid-column-full">
 
-    {% include "v3/caseworking/homepage/includes/producer-search.njk" %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+        {% include "v3/certificates-of-compliance/allocation/preassigned/includes/producer-search-tile.njk" %}
+      </div>
+    </div>
 
-    <ul class="govuk-list">
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="/{{ version }}/certificates-of-compliance/allocation/preassigned/allocate">Assign producers to your team</a>
-        <p class="govuk-body govuk-!-margin-top-2">Assign producers to caseworkers in your team</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage your account</a>
-        <p class="govuk-body govuk-!-margin-top-2">Add or remove team members from your account</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage applications for approved and delegated people</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject applications for approved and delegated persons</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage registration submissions</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject registration application submissions</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Manage packaging data submissions</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject packaging data submissions</p>
-      </li>
-      <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="/{{ version }}/certificates-of-compliance/main/certificates">View certificates and statements of compliance</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or cancel certificates and statements of compliance</p>
-      </li>
-    </ul>
+    {# ── Registration progress breakdown (max 60 producers) ── #}
+    <div class="v3-progress-panel govuk-!-margin-bottom-6">
+      <h2 class="govuk-heading-m v3-tile__title">Registration progress</h2>
+      <div class="v3-tile__body">
+      <p class="govuk-hint">60 producers</p>
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-third">
+          <div class="v3-stat-tile v3-stat-tile--grey">
+            <span class="v3-stat-tile__number">15</span>
+            <span class="v3-stat-tile__label">Not submitted</span>
+          </div>
+        </div>
+        <div class="govuk-grid-column-one-third">
+          <div class="v3-stat-tile v3-stat-tile--blue">
+            <span class="v3-stat-tile__number">10</span>
+            <span class="v3-stat-tile__label">In progress</span>
+          </div>
+        </div>
+        <div class="govuk-grid-column-one-third">
+          <div class="v3-stat-tile v3-stat-tile--green">
+            <span class="v3-stat-tile__number">35</span>
+            <span class="v3-stat-tile__label">Complete</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="govuk-body govuk-!-margin-top-5 govuk-!-margin-bottom-0">
+        <a class="govuk-link govuk-link--no-visited-state" href="#">View all submissions</a>
+      </p>
+      </div>
+    </div>
+
+    {# ── Two tiles: Allocation and Submission processes ── #}
+    <div class="govuk-grid-row v3-tile-row">
+      <div class="govuk-grid-column-one-half">
+        <div class="v3-tile">
+          <h2 class="govuk-heading-m v3-tile__title">Allocation</h2>
+          <div class="v3-tile__body">
+            <ul class="govuk-list govuk-!-margin-bottom-0">
+              <li>
+                <a class="govuk-link govuk-body govuk-!-font-weight-bold govuk-link--no-visited-state" href="/{{ version }}/certificates-of-compliance/allocation/preassigned/allocate">Assign producers to your team</a>
+                <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Assign producers to caseworkers in your team</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="govuk-grid-column-one-half">
+        <div class="v3-tile">
+          <h2 class="govuk-heading-m v3-tile__title">Submission processes</h2>
+          <div class="v3-tile__body">
+            <ul class="govuk-list govuk-!-margin-bottom-0">
+              <li>
+                <a class="govuk-link govuk-body govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Approved/delegated people</a>
+                <p class="govuk-body govuk-!-margin-top-2">View, accept or reject applications for approved and delegated persons</p>
+              </li>
+              <li>
+                <a class="govuk-link govuk-body govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">Registration</a>
+                <p class="govuk-body govuk-!-margin-top-2">View, accept or reject registration application submissions</p>
+              </li>
+              <li>
+                <a class="govuk-link govuk-body govuk-!-font-weight-bold govuk-link--no-visited-state" href="#">H2 packaging data</a>
+                <p class="govuk-body govuk-!-margin-top-2">View, accept or reject packaging data submissions</p>
+              </li>
+              <li>
+                <a class="govuk-link govuk-body govuk-!-font-weight-bold govuk-link--no-visited-state" href="/{{ version }}/certificates-of-compliance/main/certificates">Certificates of compliance</a>
+                <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">View, accept or cancel certificates and statements of compliance</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
 {% endblock %}

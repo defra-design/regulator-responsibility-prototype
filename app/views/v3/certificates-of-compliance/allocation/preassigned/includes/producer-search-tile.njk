@@ -1,0 +1,71 @@
+{# ============================================================
+   Producer search — tile-styled variant for the preassigned index.
+
+   Same behaviour as the shared homepage producer-search include (GET submit
+   back to pagePath, inline results), but wrapped in the .v3-tile chrome so it
+   matches the Allocation / Submission processes / Registration progress boxes
+   on this index.
+
+   Expects (from parent scope):
+     version
+     pagePath        the page URL this search submits to and renders on
+     searchTerm      current search term (string)
+     searchResults   server-side filtered org list [{ orgName, orgId }]
+   ============================================================ #}
+<div class="v3-tile govuk-!-margin-bottom-6">
+  <h2 class="govuk-heading-m v3-tile__title">Search for a producer</h2>
+  <div class="v3-tile__body">
+    <p class="govuk-body-s govuk-!-margin-bottom-4">[Hint]</p>
+
+    <div class="moj-search v3-search-flush v3-search-flush--full-width">
+      <form method="get" action="{{ pagePath }}">
+        {{ govukInput({
+          label: {
+            text: "Name or ID of the producer",
+            classes: "govuk-label--s"
+          },
+          id: "org-search",
+          name: "org-search",
+          value: searchTerm,
+          spellcheck: false,
+          classes: "moj-search__input"
+        }) }}
+
+        {{ govukButton({
+          text: "Search",
+          classes: "moj-search__button"
+        }) }}
+      </form>
+    </div>
+
+    {% if searchTerm %}
+      <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+        {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
+        <a href="{{ pagePath }}" class="govuk-link govuk-!-margin-left-2">Clear search</a>
+      </p>
+      {% if searchResults | length > 0 %}
+        <table class="govuk-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+          <caption class="govuk-table__caption govuk-visually-hidden">Search results</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th class="govuk-table__header" scope="col">Organisation</th>
+              <th class="govuk-table__header" scope="col">Organisation ID</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for org in searchResults %}
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">
+                  <a href="/{{ version }}/caseworking/producer-view/version-1?orgId={{ org.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ org.orgName }}</a>
+                </td>
+                <td class="govuk-table__cell">{{ org.orgId }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Check the spelling, or search for part of the organisation name or ID.</p>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

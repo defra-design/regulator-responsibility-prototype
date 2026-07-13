@@ -140,6 +140,68 @@
     padding: govuk-spacing(4);
   }
 
+  // Index tile — bordered box grouping related links (Allocation /
+  // Submission processes) on the preassigned coordinator index. Sits inside a
+  // .v3-tile-row so paired tiles stretch to equal height.
+  .v3-tile-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .v3-tile {
+    border: 1px solid $govuk-border-colour;
+    margin-bottom: govuk-spacing(4);
+    height: 100%;
+  }
+
+  // Full-width light-grey title strip at the top of a tile.
+  .v3-tile__title {
+    background-color: govuk-colour("light-grey");
+    padding: govuk-spacing(3) govuk-spacing(4);
+    margin-bottom: 0;
+  }
+
+  .v3-tile__body {
+    padding: govuk-spacing(4);
+  }
+
+  // Bordered container wrapping the registration progress breakdown. Uses the
+  // shared tile header strip (.v3-tile__title) + padded body (.v3-tile__body);
+  // stat tiles inside carry no bottom margin on desktop so bottom padding stays
+  // even.
+  .v3-progress-panel {
+    border: 1px solid $govuk-border-colour;
+
+    @include govuk-media-query($until: tablet) {
+      .govuk-grid-column-one-third {
+        margin-bottom: govuk-spacing(3);
+
+        &:last-child { margin-bottom: 0; }
+      }
+    }
+  }
+
+  // Status stat tile — big count + label with a coloured top strip, used for
+  // the registration progress breakdown.
+  .v3-stat-tile {
+    border-top: 4px solid $govuk-border-colour;
+    padding: govuk-spacing(3) 0 0;
+
+    &--grey { border-top-color: govuk-colour("mid-grey"); }
+    &--blue { border-top-color: govuk-colour("blue"); }
+    &--green { border-top-color: govuk-colour("green"); }
+  }
+
+  .v3-stat-tile__number {
+    @include govuk-font($size: 48, $weight: bold);
+    display: block;
+  }
+
+  .v3-stat-tile__label {
+    @include govuk-font($size: 19);
+    display: block;
+  }
+
   // Link-styled submit button — a POST action rendered inline in a table
   // row where a link would normally sit (mirrors .v2-link-button).
   .v3-link-button {
