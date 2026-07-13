@@ -2747,7 +2747,8 @@ function registerM3AllocationRoutes (router) {
     res.render(PA_VIEW + '/index', Object.assign({
       currentUser: req.session.data['currentUser'] || {},
       version: version,
-      pagePath: PA_BASE
+      pagePath: PA_BASE,
+      showManageAccount: true
     }, buildProducerSearch(req)))
   })
 
