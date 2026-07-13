@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>The casework-and-checks model</title>
+  <meta name="description" content="The direct registrants casework-and-checks model on one page — the process, the submission-data feed, notifications, and the casework wrapped around the compliance checks, each mapped to the regulator user needs it meets.">
+  <meta name="artifact-type" content="flow-map">
+  <meta name="artifact-date" content="2026-07-13">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    body { font-family: "GDS Transport", arial, sans-serif; }
+
+    .src { font-size: 16px; color: #505a5f; }
+
+    /* Legend */
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 20px; font-size: 16px; color: #0b0c0c; }
+    .legend__item { display: flex; align-items: center; gap: 8px; }
+    .key { width: 18px; height: 18px; flex: none; }
+    .key--built { background: #d2e2f1; border: 2px solid #1d70b8; }
+    .key--issues { background: #ffffff; border: 2px dashed #1d70b8; }
+    .key--missing { background: #f3f2f1; border: 2px dashed #505a5f; }
+
+    /* Process strip */
+    .process { border: 3px solid #b1b4b6; padding: 18px 20px; background: #ffffff; }
+    .process__label { font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .05em; margin: 0; }
+    .process__sub { font-size: 16px; color: #505a5f; margin: 2px 0 14px; }
+    .process__strip { display: flex; flex-wrap: wrap; gap: 4px; }
+    .process__step { flex: 1 1 140px; min-height: 64px; padding: 8px 10px; font-size: 16px; line-height: 1.3; background: #ffffff; border: 2px solid #0b0c0c; }
+    .process__step strong { display: block; font-size: 19px; }
+    .process__note { font-size: 16px; line-height: 1.35; color: #0b0c0c; margin: 14px 0 0; padding-top: 12px; border-top: 2px solid #b1b4b6; }
+
+    /* Submission data — an in-service layer running across every process */
+    .data-layer { background: #d2e2f1; border: 3px solid #1d70b8; padding: 14px 20px; margin-top: 6px; font-size: 16px; line-height: 1.35; }
+    .data-layer strong { display: block; font-size: 19px; }
+
+    /* User-need theme label */
+    .need-tag { display: block; margin-top: 8px; font-size: 14px; line-height: 1.3; color: #1d70b8; font-weight: 700; }
+    /* Thin notifications layer */
+    .notif-band { border: 3px dashed #505a5f; background: #ffffff; padding: 10px 20px; margin-top: 6px; font-size: 16px; line-height: 1.35; }
+    .notif-band strong { display: block; font-size: 19px; }
+    /* Single producer view — the surface the checks run on */
+    .surface { border: 2px solid #0b0c0c; background: #f3f2f1; padding: 12px 16px; margin: 0 0 12px; font-size: 16px; line-height: 1.35; }
+    .surface strong { display: block; font-size: 19px; }
+    /* Current-functionality sub-item inside a box */
+    .sub-item { margin-top: 10px; padding-top: 10px; border-top: 1px solid #b1b4b6; }
+
+    /* Connector between the process strip and the casework */
+    .needs { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 8px; }
+    .needs__label { font-size: 16px; color: #0b0c0c; max-width: 28em; }
+    .arrow { position: relative; width: 3px; height: 40px; background: #0b0c0c; flex: none; }
+    .arrow--down::after { content: ""; position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top: 9px solid #0b0c0c; }
+
+    /* Core-and-wrapper */
+    .group__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; }
+    .group__label { font-weight: 700; font-size: 19px; text-transform: uppercase; letter-spacing: .05em; margin: 0; }
+    .group__sub { font-size: 16px; color: #505a5f; margin: 2px 0 16px; }
+    .group--compliance { border: 3px dashed #505a5f; background: #f3f2f1; padding: 22px 24px 26px; margin: 14px 0; }
+    .group--compliance .group__sub { color: #0b0c0c; }
+    .group__tag { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #0b0c0c; }
+
+    .wrapper { border: 3px solid #0b0c0c; background: #ffffff; padding: 18px 20px 20px; }
+    .wrapper__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 40em) { .wrapper__row { grid-template-columns: 1fr; } }
+    .wrapper__hint { font-size: 16px; color: #505a5f; margin: 8px 0 0; }
+    .wrap-cap { background: #f3f2f1; border: 2px dashed #505a5f; padding: 12px 14px; font-size: 16px; line-height: 1.35; }
+    .wrap-cap--built { background: #d2e2f1; border: 2px solid #1d70b8; }
+    .wrap-cap strong { display: block; font-size: 19px; }
+    .wrap-cap .group__tag { display: block; margin-top: 6px; }
+
+    .checks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 40em) { .checks-grid { grid-template-columns: 1fr; } }
+    .check { background: #ffffff; border: 2px dashed #505a5f; padding: 12px 14px; font-size: 16px; line-height: 1.35; }
+    .check strong { display: block; font-size: 19px; }
+    .check--issues { border-color: #1d70b8; background: #f4f8fb; }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 60" height="30" width="148" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+            <g>
+              <circle cx="20" cy="17.6" r="3.7"/>
+              <circle cx="10.2" cy="23.5" r="3.7"/>
+              <circle cx="3.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <circle cx="43.3" cy="17.6" r="3.7"/>
+              <circle cx="53.2" cy="23.5" r="3.7"/>
+              <circle cx="59.7" cy="33.2" r="3.7"/>
+              <circle cx="31.7" cy="30.6" r="3.7"/>
+              <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"/>
+            </g>
+            <path d="M88.6,33.2c0,1.8.2,3.4.6,5s1.2,3,2,4.4c1,1.2,2,2.2,3.4,3s3,1.2,5,1.2,3.4-.2,4.6-.8,2.2-1.4,3-2.2,1.2-1.8,1.6-3c.2-1,.4-2,.4-3v-.4h-10.6v-6.4h18.8v23h-7.4v-5c-.6.8-1.2,1.6-2,2.2-.8.6-1.6,1.2-2.6,1.8-1,.4-2,.8-3.2,1.2s-2.4.4-3.6.4c-3,0-5.8-.6-8-1.6-2.4-1.2-4.4-2.6-6-4.6s-2.8-4.2-3.6-6.8c-.6-2.8-1-5.6-1-8.6s.4-5.8,1.4-8.4,2.2-4.8,4-6.8,3.8-3.4,6.2-4.6c2.4-1.2,5.2-1.6,8.2-1.6s3.8.2,5.6.6c1.8.4,3.4,1.2,4.8,2s2.8,1.8,3.8,3c1.2,1.2,2,2.6,2.8,4l-7.4,4.2c-.4-.8-1-1.8-1.6-2.4-.6-.8-1.2-1.4-2-2s-1.6-1-2.6-1.4-2.2-.4-3.4-.4c-2,0-3.6.4-5,1.2-1.4.8-2.6,1.8-3.4,3-1,1.2-1.6,2.8-2,4.4-.6,1.6-.8,3.8-.8,5.4ZM161.4,24.6c-.8-2.6-2.2-4.8-4-6.8s-3.8-3.4-6.2-4.6c-2.4-1.2-5.2-1.6-8.4-1.6s-5.8.6-8.4,1.6c-2.2,1.2-4.4,2.8-6,4.6-1.8,2-3,4.2-4,6.8-.8,2.6-1.4,5.4-1.4,8.4s.4,5.8,1.4,8.4c.8,2.6,2.2,4.8,4,6.8s3.8,3.4,6.2,4.6c2.4,1.2,5.2,1.6,8.4,1.6s5.8-.6,8.4-1.6c2.4-1.2,4.6-2.6,6.2-4.6,1.8-2,3-4.2,4-6.8.8-2.6,1.4-5.4,1.4-8.4-.2-3-.6-5.8-1.6-8.4h0ZM154,33.2c0,2-.2,3.8-.8,5.4-.4,1.6-1.2,3.2-2.2,4.4s-2.2,2.2-3.4,2.8c-1.4.6-3,1-4.8,1s-3.4-.4-4.8-1-2.6-1.6-3.4-2.8c-1-1.2-1.6-2.6-2.2-4.4-.4-1.6-.8-3.4-.8-5.4v-.2c0-2,.2-3.8.8-5.4.4-1.6,1.2-3.2,2.2-4.4,1-1.2,2.2-2.2,3.4-2.8,1.4-.6,3-1,4.8-1s3.4.4,4.8,1,2.6,1.6,3.4,2.8c1,1.2,1.6,2.6,2.2,4.4.4,1.6.8,3.4.8,5.4v.2ZM177.8,54l-11.8-42h9.4l8,31.4h.2l8-31.4h9.4l-11.8,42h-11.4,0ZM235.4,46.7c1.2,0,2.4-.2,3.4-.6,1-.4,2-.8,2.8-1.6s1.4-1.6,1.8-2.8c.4-1.2.6-2.4.6-4V11.8h8.2v27.2c0,2.4-.4,4.4-1.2,6.2s-2,3.4-3.6,4.8c-1.4,1.4-3.2,2.4-5.4,3-2,.8-4.4,1-6.8,1s-4.8-.4-6.8-1c-2-.8-3.8-1.8-5.4-3-1.6-1.4-2.6-3-3.6-4.8-.8-1.8-1.2-4-1.2-6.2V11.7h8.4v26c0,1.6.2,2.8.6,4,.4,1.2,1,2,1.8,2.8s1.6,1.2,2.8,1.6c1.2.4,2.2.6,3.6.6h0ZM261.4,11.9h8.4v18.2l14.8-18.2h10.4l-14.4,16.8,15.4,25.2h-9.8l-11-18.8-5.4,6v12.8h-8.4V11.9h0ZM206.2,44.2c-3,0-5.4,2.4-5.4,5.4s2.4,5.4,5.4,5.4,5.4-2.4,5.4-5.4-2.4-5.4-5.4-5.4Z"/>
+          </svg>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <a href="/docs" class="govuk-header__link govuk-header__service-name">
+          pEPR: Regulator capability
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Documentation
+        </strong>
+        <span class="govuk-phase-banner__text">Caseworking &middot; diagram</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <span class="govuk-caption-l">Direct registrants</span>
+          <h1 class="govuk-heading-xl">The casework-and-checks model</h1>
+          <p class="govuk-body">The direct registrants process, and the casework wrapped around the compliance checks &mdash; each element mapped to the regulator user need it meets. It is drawn out and explained in <a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">A strategy for caseworking</a>.</p>
+        </div>
+      </div>
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          <div class="legend" aria-hidden="true">
+            <span class="legend__item"><span class="key key--built"></span> In the service today</span>
+            <span class="legend__item"><span class="key key--issues"></span> In the service, with known issues</span>
+            <span class="legend__item"><span class="key key--missing"></span> Not in the service</span>
+          </div>
+
+          <div class="process">
+            <p class="process__label">The team's end-to-end process</p>
+            <p class="process__sub">A large producer's process, across the pEPR year &mdash; every stage repeats for each producer, every year</p>
+            <div class="process__strip">
+              <div class="process__step"><strong>Registration</strong> Review the registration submission, which includes the first-half (H1) packaging data and payment of the registration fee &mdash; due 1 October</div>
+              <div class="process__step"><strong>H2 packaging data</strong> Review the second half-year submission &mdash; due 1 April</div>
+              <div class="process__step"><strong>Certificate of compliance</strong> Review whether recycling obligations were met &mdash; due 31 January</div>
+            </div>
+            <p class="process__note"><strong>Small direct registrants</strong> do the first stage only: a single annual registration &mdash; organisation details, packaging data and the fee in one submission, due 1 April. No H2 and no certificate, but the same review, on the team's small-producer checklist.</p>
+          </div>
+
+          <div class="data-layer">
+            <div class="group__head">
+              <strong>Submission data</strong>
+              <span class="group__tag">In the service</span>
+            </div>
+            Producer submissions arrive, are stored, and are downloaded by regulators &mdash; the data everything below runs on, at every stage
+            <span class="need-tag">Meets: Trusted data (TD1&ndash;TD3)</span>
+          </div>
+
+          <div class="notif-band">
+            <div class="group__head">
+              <strong>Notifications</strong>
+              <span class="group__tag">Not in the service</span>
+            </div>
+            A thin layer across the flow &mdash; flags new events and prioritised work for the team, and reminds producers of what is due
+            <span class="need-tag">Meets: Notifications (SAN1, SAN2)</span>
+          </div>
+
+          <div class="needs" aria-hidden="true">
+            <span class="arrow arrow--down"></span>
+            <span class="needs__label">Every stage runs on the same processes &mdash; compliance checks at the core, wrapped by the casework that makes them efficient</span>
+          </div>
+
+          <div class="wrapper">
+            <div class="group__head">
+              <p class="group__label">Casework</p>
+            </div>
+            <p class="group__sub">The wrapper around the core &mdash; what lets the checks run efficiently</p>
+
+            <div class="wrapper__row">
+              <div class="wrap-cap">
+                <strong>Allocation</strong>
+                Knowing who is working on what, and giving out the work
+                <span class="group__tag">Not in the service</span>
+                <span class="need-tag">Meets: Case work allocation (CWA, ALLOC)</span>
+              </div>
+              <div class="wrap-cap">
+                <strong>Prioritising work</strong>
+                Seeing what has come in and what needs attention first
+                <span class="group__tag">Not in the service</span>
+                <span class="need-tag">Meets: Prioritising (CWA4, ALLOC-17/18); flag anomalies (SPV4); notify of new events (SAN2)</span>
+              </div>
+            </div>
+            <p class="wrapper__hint">Route the work in &darr;</p>
+
+            <div class="surface">
+              <div class="group__head">
+                <strong>Single producer view</strong>
+                <span class="group__tag">Not in the service</span>
+              </div>
+              The surface a caseworker works from &mdash; one view of the producer that the checks run on
+              <span class="need-tag">Meets: Single producer view (SPV1&ndash;SPV3, SPV6)</span>
+            </div>
+
+            <div class="group group--compliance">
+              <div class="group__head">
+                <p class="group__label">Compliance checks</p>
+                <span class="group__tag">Not in the service</span>
+              </div>
+              <p class="group__sub">The core of the work &mdash; the checks that turn a submission into a decision, today done in spreadsheets and checklists</p>
+              <span class="need-tag">Meets: Compliance checks (CC1&ndash;CC5)</span>
+              <div class="checks-grid">
+                <div class="check"><strong>Validating submission data</strong> Deterministic rules about a single submission</div>
+                <div class="check"><strong>Validating against external sources</strong> Identity and details against Companies House, FAME and enrolment records</div>
+                <div class="check"><strong>Cross-referencing across submissions</strong> The submission against the registration, and resubmissions against what was last accepted</div>
+                <div class="check"><strong>Historical data checks</strong> Consistency across H1 and H2, and against last year</div>
+              </div>
+              <p class="src govuk-!-margin-top-3 govuk-!-margin-bottom-0">These kinds cover the 74 real check and task types found in the regulator spreadsheets, and the checks the problem statement describes: identity, eligibility, group and structure, classification, plausibility and history. (<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis#categories">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: compliance checks off the system</a>)</p>
+            </div>
+
+            <div class="wrap-cap">
+              <strong>Payment checks</strong>
+              Confirm a producer has paid, see who has paid across the year, and flag overdue payments
+              <span class="group__tag">Not in the service</span>
+              <span class="need-tag">Meets: Payment checks (PAY1&ndash;PAY3)</span>
+              <div class="sub-item">Payment received &mdash; Bacs and GOV.UK Pay; manual reconciliation today <span class="group__tag">In the service, with known issues</span></div>
+            </div>
+
+            <p class="wrapper__hint">Record and act on the outcome &darr;</p>
+            <div class="wrapper__row">
+              <div class="wrap-cap">
+                <strong>Case notes</strong>
+                A record of the work done on a producer, and why
+                <span class="group__tag">Not in the service</span>
+                <span class="need-tag">Meets: Case notes (SPV5, ALLOC-21)</span>
+              </div>
+              <div class="wrap-cap wrap-cap--built">
+                <strong>Actioning</strong>
+                Deciding the outcome of the submission &mdash; accept or cancel, recorded in the service
+                <span class="group__tag">In the service</span>
+                <span class="need-tag">Meets: Case activity log (ALLOC-22)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <p class="govuk-body govuk-!-margin-top-6">The labels map each element to the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a> it meets. All six register themes appear: compliance checks (CC), single producer view (SPV), trusted data (TD), case work allocation (CWA, ALLOC), payment checks (PAY) and notifications (SAN). Only the submission-data feed and actioning run in the service today &mdash; with payment received a partial, manual exception. This mapping is a design judgement. <span class="src">(<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a>)</span></p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41">
+            <path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145"/>
+          </svg>
+          <span class="govuk-footer__licence-description">
+            All content is available under the
+            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+        </div>
+        <div class="govuk-footer__meta-item">
+          <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
