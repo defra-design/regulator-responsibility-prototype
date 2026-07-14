@@ -69,7 +69,7 @@
       {% if cert.type == 'compliance-scheme' %}
         {% set statusRows = (statusRows.push({ key: { text: "Regulation 43 requirements" }, value: { html: reg43TagHtml } }), statusRows) %}
       {% else %}
-        {% set statusRows = (statusRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), statusRows) %}
+        {% set statusRows = (statusRows.push({ key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } }), statusRows) %}
       {% endif %}
       {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: cancelledTagHtml } }), statusRows) %}
       {% set statusRows = (statusRows.push({ key: { text: "Submitted" }, value: { text: submittedText } }), statusRows) %}
