@@ -142,7 +142,6 @@
                     </ul>
                   </li>
                   <li>Casework support around the checks &mdash; allocation, prioritising work, case notes and actioning</li>
-                  <li>The read-only data feed from RPD into the new platform</li>
                 </ul>
               </div>
             </div>
@@ -151,7 +150,6 @@
                 <h3 class="govuk-heading-m">Out of scope, for now</h3>
                 <ul class="govuk-list govuk-list--bullet">
                   <li>Scheme operators and members &mdash; the teams managing the other 95% of producers</li>
-                  <li>Writing decisions back into RPD &mdash; this comes last</li>
                   <li>Payments reconciliation, if it blocks &mdash; flag as a dependency</li>
                   <li>An admin tool to configure the checks (CC5)</li>
                   <li>Rolling out to the other three regulators before the pattern is proven</li>
@@ -191,7 +189,7 @@
               <tr class="govuk-table__row">
                 <th scope="row" class="govuk-table__header">Trusted data</th>
                 <td class="govuk-table__cell"><span class="uid">TD1</span>, <span class="uid">TD2</span> &mdash; live data from a single source of truth</td>
-                <td class="govuk-table__cell">Foundational &mdash; delivered by the data feed</td>
+                <td class="govuk-table__cell">Foundational &mdash; delivered by the submission data feed</td>
               </tr>
               <tr class="govuk-table__row">
                 <th scope="row" class="govuk-table__header">Notifications</th>
@@ -231,8 +229,8 @@
 
           <h2 class="govuk-heading-l govuk-!-margin-top-6">Key risks and assumptions</h2>
           <ul class="govuk-list govuk-list--bullet">
-            <li><strong>Data access from RPD</strong> &mdash; the feed mechanism, latency and volume are not yet proven.</li>
-            <li><strong>Data quality and history</strong> &mdash; RPD overwrites data on resubmission and hides it after 6 months, so the new platform must keep its own copy from day one.</li>
+            <li><strong>Data access</strong> &mdash; the feed mechanism, latency and volume between CDP and the existing Azure backend are not yet proven.</li>
+            <li><strong>Data quality and history</strong> &mdash; data is overwritten on resubmission and hidden after 6 months, so CDP must keep its own copy from day one.</li>
             <li><strong>Adoption</strong> &mdash; the team keeps a spreadsheet that beats the system on speed or trust, so each release has to win on its own.</li>
             <li><strong>One rulebook across four regulators</strong> &mdash; building once for every regulator depends on the checks being configurable, not rebuilt separately for each.</li>
           </ul>
