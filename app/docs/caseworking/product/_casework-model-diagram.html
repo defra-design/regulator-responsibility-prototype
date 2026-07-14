@@ -45,8 +45,10 @@
   .cwm .group--compliance { border: 3px dashed #505a5f; background: #f3f2f1; padding: 22px 24px 26px; margin: 0; }
   .cwm .group__tag { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #0b0c0c; }
 
-  .cwm .wrapper { border: 3px solid #0b0c0c; background: #ffffff; padding: 18px 20px 20px; }
-  .cwm .wrapper > * + * { margin-top: 12px; } /* uniform vertical rhythm */
+  /* Three workflow phases, stacked with an arrow between each */
+  .cwm .phase { border: 3px solid #b1b4b6; background: #ffffff; padding: 16px 18px 18px; }
+  .cwm .phase > * + * { margin-top: 12px; }
+  .cwm .phase__label { font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 14px; color: #0b0c0c; }
   .cwm .wrapper__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .cwm .wrapper__row--3 { grid-template-columns: 1fr 1fr 1fr; }
   @media (max-width: 40em) { .cwm .wrapper__row, .cwm .wrapper__row--3 { grid-template-columns: 1fr; } }
@@ -105,11 +107,9 @@
     <span class="arrow arrow--down"></span>
   </div>
 
-  <div class="wrapper">
-    <div class="group__head">
-      <p class="group__label">Casework</p>
-    </div>
-
+  <!-- Phase 1: organise and prioritise the work -->
+  <div class="phase">
+    <p class="phase__label">Organise and prioritise the work</p>
     <div class="wrapper__row wrapper__row--3">
       <div class="wrap-cap">
         <strong>Allocation</strong>
@@ -128,7 +128,14 @@
         <span class="need-tag">Meets: Single producer view (SPV)</span>
       </div>
     </div>
+  </div>
 
+  <div class="needs" aria-hidden="true">
+    <span class="arrow arrow--down"></span>
+  </div>
+
+  <!-- Phase 2: do the compliance work -->
+  <div class="phase">
     <div class="group group--compliance">
       <div class="group__head">
         <p class="group__label">Compliance checks</p>
@@ -149,7 +156,15 @@
       <span class="need-tag">Meets: Payment checks (PAY)</span>
       <div class="sub-item">Payment received <span class="group__tag">In the service, with known issues</span></div>
     </div>
+  </div>
 
+  <div class="needs" aria-hidden="true">
+    <span class="arrow arrow--down"></span>
+  </div>
+
+  <!-- Phase 3: document and action the outcome -->
+  <div class="phase">
+    <p class="phase__label">Document and action the outcome</p>
     <div class="wrapper__row">
       <div class="wrap-cap">
         <strong>Case notes</strong>
