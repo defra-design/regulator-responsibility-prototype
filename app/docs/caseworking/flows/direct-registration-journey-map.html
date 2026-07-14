@@ -21,10 +21,12 @@
     body { font-family: "GDS Transport", arial, sans-serif; }
 
     /* Swimlane diagram */
-    .jm-scroll { overflow-x: auto; padding-bottom: 10px; margin-bottom: 30px; }
+    /* Scrolls in both axes so the sticky headers have a scrollport to stick to */
+    .jm-scroll { overflow: auto; max-height: 85vh; padding-bottom: 10px; margin-bottom: 30px; }
     .jm-grid {
       display: grid;
       border-right: none;
+      --jm-phase-h: 44px;
       grid-template-columns: 130px repeat(11, minmax(280px, 1fr));
       gap: 0;
       min-width: 3210px;
@@ -32,8 +34,17 @@
     }
     .jm-cell { padding: 12px; border-right: 1px solid #b1b4b6; border-bottom: 1px solid #b1b4b6; }
 
-    .jm-corner { background: #ffffff; }
-    .jm-stage-head { background: #ffffff; }
+    /* Corners pin to both axes, so they stay put over the sticky row and column headers */
+    .jm-corner { background: #ffffff; position: sticky; left: 0; z-index: 4; }
+    .jm-corner--phase { top: 0; }
+    .jm-corner--stage { top: var(--jm-phase-h); }
+
+    .jm-stage-head {
+      background: #ffffff;
+      position: sticky;
+      top: var(--jm-phase-h);
+      z-index: 2;
+    }
     .jm-stage-head h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.2; }
 
     /* Phase grouping band — the three submission processes */
@@ -44,10 +55,15 @@
       font-size: 16px;
       border-right: 2px solid #ffffff;
       border-bottom: none;
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      box-sizing: border-box;
+      height: var(--jm-phase-h);
+      padding: 10px 12px;
+      line-height: 24px;
     }
     .jm-phase-head:last-child { border-right: none; }
-    /* Vertical divider at the first column of each phase, carried down every lane */
-    .jm-phase-start { border-left: 3px solid #1d70b8; }
 
     .jm-icon {
       width: 20px; height: 20px;
@@ -142,7 +158,8 @@
 
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
-      .jm-scroll { overflow-x: visible; }
+      .jm-scroll { overflow: visible; max-height: none; }
+      .jm-corner, .jm-stage-head, .jm-phase-head, .jm-lane-label { position: static; }
     }
   </style>
 </head>
@@ -228,13 +245,13 @@
         <div class="jm-grid">
 
           <!-- Phase grouping row -->
-          <div class="jm-cell jm-corner"></div>
+          <div class="jm-cell jm-corner jm-corner--phase"></div>
           <div class="jm-cell jm-phase-head" style="grid-column: span 4;">Registration</div>
           <div class="jm-cell jm-phase-head" style="grid-column: span 4;">H2 packaging data</div>
           <div class="jm-cell jm-phase-head" style="grid-column: span 3;">Certificates of compliance</div>
 
           <!-- Header row -->
-          <div class="jm-cell jm-corner"></div>
+          <div class="jm-cell jm-corner jm-corner--stage"></div>
           <div class="jm-cell jm-stage-head">
             <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-clipboard"/></svg>1. Producer registers and reports first-half data</h3>
             <span class="jm-stage-timing">Large producers by 1 Oct (late fee after); small producers by 1 Apr</span>
@@ -255,7 +272,7 @@
             <span class="jm-stage-timing">Registration not granted until the fee is paid</span>
             <p class="jm-stage-summary">The team emails queries to the producer, traces the BACS payment through spreadsheets, and approves or rejects the registration data in RPD.</p>
           </div>
-          <div class="jm-cell jm-stage-head jm-phase-start">
+          <div class="jm-cell jm-stage-head">
             <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-package"/></svg>5. H2 packaging data (large producers)</h3>
             <span class="jm-stage-timing">H2 (Jul–Dec) due 1 April</span>
             <p class="jm-stage-summary">Large producers submit H2 (Jul–Dec) data by 1 April.</p>
@@ -275,7 +292,7 @@
             <span class="jm-stage-timing">After each submission</span>
             <p class="jm-stage-summary">The team emails queries to the producer and approves or rejects the packaging data in RPD.</p>
           </div>
-          <div class="jm-cell jm-stage-head jm-phase-start">
+          <div class="jm-cell jm-stage-head">
             <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-award"/></svg>9. Obligations, certification and enforcement</h3>
             <span class="jm-stage-timing">Certificate due 31 January; enforcement ongoing</span>
             <p class="jm-stage-summary">Obligations are calculated from the full year's data; large producers acquire PRNs and PERNs and certify compliance by 31 January, failing to do so is an offence.</p>
@@ -317,7 +334,7 @@
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '5. Re-submission audit trail'</span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--frontstage jm-phase-start">
+          <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
               <li>Large producer submits H2 packaging data
                 <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/PEPR_GUIDANCE">pEPR guidance</a> &mdash; 'Typical organisation lifecycle (for timeline)'</span></li>
@@ -339,7 +356,7 @@
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '5. Re-submission audit trail'</span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--frontstage jm-phase-start">
+          <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
               <li>Buys PRNs and PERNs
                 <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/PEPR_GUIDANCE">pEPR guidance</a> &mdash; 'PRN/PERN obligations'</span></li>
@@ -393,7 +410,7 @@
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--backstage jm-visibility jm-phase-start"><p class="jm-empty">No action at this stage</p></div>
+          <div class="jm-cell jm-lane--backstage jm-visibility"><p class="jm-empty">No action at this stage</p></div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
               <li>Team leaders check RPD manually for new work to allocate
@@ -422,7 +439,7 @@
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--backstage jm-visibility jm-phase-start">
+          <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
               <li>Monitors PRN and PERN purchases and contacts producers at risk
                 <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a> &mdash; '3.1 Producers (including online marketplaces)'</span></li>
@@ -491,7 +508,7 @@
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> — 'Service alerts and notifications (SAN)'</span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--pain jm-phase-start">
+          <div class="jm-cell jm-lane--pain">
             <ul class="jm-items">
               <li>RPD deletes submission data after 6 months, so regulators keep spreadsheets of past years' data to do the year-on-year comparisons they need.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> — '4. Historical data retention and comparison'</span></li>
@@ -502,7 +519,7 @@
           <div class="jm-cell jm-lane--pain"><p class="jm-empty">[Pain points to be added]</p></div>
           <div class="jm-cell jm-lane--pain"><p class="jm-empty">[Pain points to be added]</p></div>
           <div class="jm-cell jm-lane--pain"><p class="jm-empty">[Pain points to be added]</p></div>
-          <div class="jm-cell jm-lane--pain jm-phase-start">
+          <div class="jm-cell jm-lane--pain">
             <ul class="jm-items">
               <li>Monitoring PRN obligations means looking up producers one by one in NPWD, and regulators email and phone repeatedly until producers have bought their PRNs by 31 January.
                 <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> — 'Obligations: NPWD process overview' and 'Obligations: monitoring, contacting and guiding'</span></li>
@@ -577,7 +594,7 @@
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> — 'Service alerts and notifications (SAN)'</span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--opportunity jm-phase-start">
+          <div class="jm-cell jm-lane--opportunity">
             <ul class="jm-items">
               <li>Surfacing submission history in-system beyond the 6-month window is the enabling change that unblocks the comparison checks, since the data already exists in RPD.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">Data comparison evidence base</a> — '5. Impact and effort'</span></li>
@@ -588,7 +605,7 @@
           <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">[Opportunities to be added]</p></div>
           <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">[Opportunities to be added]</p></div>
           <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">[Opportunities to be added]</p></div>
-          <div class="jm-cell jm-lane--opportunity jm-phase-start">
+          <div class="jm-cell jm-lane--opportunity">
             <ul class="jm-items">
               <li>Provide compliance investigation tooling to surface drop-offs and free riders from the system rather than finding them by hand.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> — '9. Compliance investigation tooling'</span></li>
