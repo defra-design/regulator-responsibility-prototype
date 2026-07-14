@@ -1,0 +1,71 @@
+# Grounding index
+
+What each source can legitimately support, and what it cannot. Verify the
+section exists before citing it — a citation that doesn't resolve is worse than
+no citation.
+
+## Tier 1 — primary research (the only valid grounding for pain points)
+
+| Doc | Path | What it grounds |
+|---|---|---|
+| Regulator user needs | `/docs/caseworking/research/regulator-user-needs` | The user-needs register with stable IDs (whole-service `CC`/`SPV`/`TD`/`CWA`/`PAY`/`SAN`; allocation `ALLOC-01`…`22`). Each need carries its pain point. Cite the ID on opportunities. |
+| Grey IT feature gaps | `/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS` | Numbered gaps between RPD and what regulators built themselves — workflow/case management (1), historical data (4), re-submission audit trail (5), Companies House + FAME (7), investigation tooling (9). Cite by number and title. |
+| Regulator teams research | `/docs/caseworking/reference/CW_REGULATOR_TEAMS` | Per-team set-up, size, remit and unique pain points. The starting point for any new team map — read this team's section first. |
+| Atos user research | `/docs/certificates-of-compliance/research/atos_ur_doc` | NPWD/obligations process, certificates and statements, monitoring and contacting producers. Also has a 'Research gaps' section — the only doc that records its own limitations. |
+| Data comparison evidence base | `/docs/caseworking/research/data-comparison-compliance-evidence-base` | Year-on-year and resubmission comparison need, impact and effort. |
+
+## Tier 2 — guidance and regulations (grounds facts, deadlines, obligations)
+
+Good for frontstage actions and stage timings. Never a source for a pain point.
+
+| Doc | Path |
+|---|---|
+| GOV.UK guidance | `/docs/shared/guidance/gov-guidance` |
+| pEPR guidance | `/docs/shared/guidance/PEPR_GUIDANCE` |
+| EPR regulations | `/docs/shared/guidance/epr-regs` |
+| PRN obligations | `/docs/shared/guidance/PRN_OBLIGATIONS` |
+| pEPR submission timeline | `/docs/caseworking/reference/pepr-submission-timeline` |
+| Spreadsheet landscape analysis | `/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis` — 28 real regulator spreadsheets, 74 checks; grounds what teams actually check |
+| Regulator checklists | `/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants` — real EA working checklists |
+
+## Tier 3 — product and analysis (opportunities only)
+
+**Never cite these for a pain point.** They are opinion layers built on tier 1 —
+citing them for a pain launders an inference into an apparent finding.
+
+| Doc | Path |
+|---|---|
+| Compliance checking opportunities | `/docs/caseworking/product/compliance-checking-opportunities` |
+| Capability build approach | `/docs/caseworking/product/capability-build-approach` |
+| Direct registrants kickoff | `/docs/caseworking/product/direct-registrants-kickoff` |
+| Problem statements | `/docs/caseworking/problem-statements/*` |
+
+## Existing maps
+
+Eight live at `/docs/caseworking/flows/`. Read the closest before starting.
+
+- **direct-registration** — 11 stages, 3 phase bands, cross-cutting bands.
+  The richest map and the layout reference. No evidence-gap lane.
+- **audit**, **civil-sanctions**, **compliance**, **data-risk-profiling**,
+  **enrolments**, **it-support**, **schemes** — 5–6 stages each, evidence rating
+  + gap lane + gaps section, all rated **Evidence: partial**.
+
+`template.html` merges both halves and is canonical over any single map.
+
+## Domain facts worth having straight
+
+The pEPR cycle spans three years — get this wrong and the stage timings are wrong:
+
+- **Y−1 (data year)** — producer collects and reports packaging data.
+  H1 due 1 Oct (Y−1); H2 due ~1 Apr (Y).
+- **Y (compliance year)** — obligations calculated from full Y−1 data, only
+  after both H1 and H2 are accepted (~May). Producer acquires PRNs/PERNs.
+- **Y+1 (certification)** — CoC due 31 Jan certifying whether Y obligations were
+  met (Reg 41(2)).
+
+Large producers register by 1 Oct and report twice a year; small producers
+register and report once by 1 April, with no H2 and no certificate.
+
+Scheme **members** do nothing in-system — the scheme **operator** does it all.
+Only **direct producers** manage their own data. A map of a team that deals with
+direct registrants has a producer frontstage; a schemes map does not.
