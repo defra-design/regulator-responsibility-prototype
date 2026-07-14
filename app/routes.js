@@ -589,7 +589,8 @@ const DOCS_TOPICS = [
   }
 ];
 
-// Type sub-folders in display order. Unknown types fall to the end.
+// Type sub-folders in display order. Unknown types fall to the end, and
+// 'archive' (retired docs) always sorts last of all.
 const DOCS_TYPE_LABELS = {
   overview: 'Overview',
   product: 'Product',
@@ -600,11 +601,22 @@ const DOCS_TYPE_LABELS = {
   research: 'Research',
   'compliance-checks': 'Compliance checks',
   reference: 'Reference',
-  guidance: 'Guidance'
+  guidance: 'Guidance',
+  archive: 'Archive'
 };
 
 function humaniseSlug (slug) {
   return slug.replace(/[-_]/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+}
+
+/**
+ * Sort rank for a type sub-folder: listed types keep their declared order,
+ * unknown types fall to the end, archive sits below everything.
+ */
+function docsTypeRank (slug, typeOrder) {
+  if (slug === 'archive') return 999;
+  const i = typeOrder.indexOf(slug);
+  return i === -1 ? 99 : i;
 }
 
 /**
@@ -663,9 +675,7 @@ function buildDocsTree () {
         })
         .filter(function (t) { return t.docs.length; })
         .sort(function (a, b) {
-          const ai = typeOrder.indexOf(a.slug);
-          const bi = typeOrder.indexOf(b.slug);
-          return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+          return docsTypeRank(a.slug, typeOrder) - docsTypeRank(b.slug, typeOrder);
         });
     }
     const docCount = types.reduce(function (n, t) { return n + t.docs.length; }, 0);
