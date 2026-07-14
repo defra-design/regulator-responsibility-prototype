@@ -82,12 +82,12 @@
     }
     .jm-cross-band { border-top: 2px dashed #b1b4b6; }
     .jm-items--row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
       gap: 8px;
-      align-items: start;
     }
-    .jm-items--row li { margin-bottom: 0; }
+    .jm-items--row li { flex: 1 1 240px; margin-bottom: 0; }
 
     .jm-visibility { border-top: 3px dashed #505a5f; }
 
