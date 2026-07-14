@@ -52,18 +52,8 @@
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
-              {% if activeTab == 'closed-loop' %}aria-current="page"{% endif %}
-              href="/?tab=closed-loop">Closed loop recycling</a>
-          </li>
-          <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"
               {% if activeTab == 'previous' %}aria-current="page"{% endif %}
               href="/?tab=previous">Previous versions</a>
-          </li>
-          <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"
-              {% if activeTab == 'error-pages' %}aria-current="page"{% endif %}
-              href="/?tab=error-pages">Error pages</a>
           </li>
         </ul>
       </nav>
@@ -316,6 +306,29 @@
          ========================================================= #}
       {% if activeTab == 'caseworking' %}
 
+        {# Second-level navigation for the caseworking POC #}
+        <nav class="moj-sub-navigation govuk-!-margin-top-2" aria-label="Caseworking sections">
+          <ul class="moj-sub-navigation__list">
+            <li class="moj-sub-navigation__item">
+              <a class="moj-sub-navigation__link"
+                {% if caseworkingSection == 'compliance-checklists' %}aria-current="page"{% endif %}
+                href="/?tab=caseworking&section=compliance-checklists">Compliance checklists</a>
+            </li>
+            <li class="moj-sub-navigation__item">
+              <a class="moj-sub-navigation__link"
+                {% if caseworkingSection == 'allocation' %}aria-current="page"{% endif %}
+                href="/?tab=caseworking&section=allocation">Allocation</a>
+            </li>
+            <li class="moj-sub-navigation__item">
+              <a class="moj-sub-navigation__link"
+                {% if caseworkingSection == 'caseworking' %}aria-current="page"{% endif %}
+                href="/?tab=caseworking&section=caseworking">Caseworking</a>
+            </li>
+          </ul>
+        </nav>
+
+        {% if caseworkingSection == 'compliance-checklists' %}
+
         {# ── Compliance checking ─────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
@@ -395,6 +408,82 @@
           }) }}
         </div>
 
+        {% endif %}
+
+        {% if caseworkingSection == 'allocation' %}
+
+        {# ── Registration and packaging allocation ──── #}
+        <div class="index__card--milestone govuk-!-margin-top-4">
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+            Submission allocation
+          </h3>
+          <p class="govuk-body govuk-!-margin-bottom-4">Exploring how case allocation can be applied in other processes</p>
+
+          {{ govukTabs({
+            classes: "govuk-!-margin-bottom-2 index__allocation-tabs",
+            items: [
+              {
+                label: "Homepage",
+                id: "allocation-homepage",
+                panel: { html:
+                  '<p class="govuk-body-s govuk-!-margin-bottom-2">A basic-role user\'s homepage — a producer search plus every outstanding submission assigned to them, aggregated across all four processes. Two design options:</p>
+                  <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                    <li><a href="/v3/caseworking/homepage/combined" class="govuk-link">Option 1 — combined table</a><br><span class="govuk-body-s">All submissions in one table with a consistent, minimal column set</span></li>
+                    <li><a href="/v3/caseworking/homepage/by-process" class="govuk-link">Option 2 — tab per process</a><br><span class="govuk-body-s">A tab for each submission type with its own columns; opens the first tab with assigned work</span></li>
+                    <li><a href="/v3/caseworking/homepage/by-producer" class="govuk-link">Option 3 — grouped by producer</a><br><span class="govuk-body-s">Every assigned submission grouped under its producer; link to the producer page or straight to a submission</span></li>
+                  </ul>'
+                }
+              },
+              {
+                label: "Registration",
+                id: "allocation-registration",
+                panel: { html:
+                  '<p class="govuk-body-s govuk-!-margin-bottom-2">The same allocation model applied to registration submissions</p>
+                  <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                    <li><a href="/v3/caseworking/manage-registration/allocation/team-lead/scenario" class="govuk-link">Admin role</a></li>
+                    <li><a href="/v3/caseworking/manage-registration/allocation/caseworker/scenario" class="govuk-link">Basic role</a></li>
+                  </ul>'
+                }
+              },
+              {
+                label: "Packaging",
+                id: "allocation-packaging",
+                panel: { html:
+                  '<p class="govuk-body-s govuk-!-margin-bottom-2">The same allocation model applied to packaging data submissions</p>
+                  <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                    <li><a href="/v3/caseworking/manage-packaging-data/allocation/team-lead/scenario" class="govuk-link">Admin role</a></li>
+                    <li><a href="/v3/caseworking/manage-packaging-data/allocation/caseworker/scenario" class="govuk-link">Basic role</a></li>
+                  </ul>'
+                }
+              },
+              {
+                label: "Enrolment",
+                id: "allocation-enrolment",
+                panel: { html:
+                  '<p class="govuk-body-s govuk-!-margin-bottom-2">The same allocation model applied to approved and delegated person applications</p>
+                  <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                    <li><a href="/v3/caseworking/manage-enrolment/allocation/team-lead/scenario" class="govuk-link">Admin role</a></li>
+                    <li><a href="/v3/caseworking/manage-enrolment/allocation/caseworker/scenario" class="govuk-link">Basic role</a></li>
+                  </ul>'
+                }
+              },
+              {
+                label: "Allocation models",
+                id: "allocation-models",
+                panel: { html:
+                  '<ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                    <li><a href="/v3/certificates-of-compliance/allocation/preassigned" class="govuk-link">Assign producers for the year</a><br><span class="govuk-body-s">A coordinator assigns each producer to a caseworker for the whole year, across all processes</span></li>
+                  </ul>'
+                }
+              }
+            ]
+          }) }}
+        </div>
+
+        {% endif %}
+
+        {% if caseworkingSection == 'caseworking' %}
+
         {# ── Casework ────────────────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
@@ -470,74 +559,6 @@
               </li>
             </ul>',
             classes: "govuk-!-margin-bottom-0"
-          }) }}
-        </div>
-
-        {# ── Registration and packaging allocation ──── #}
-        <div class="index__card--milestone govuk-!-margin-top-4">
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            Submission allocation
-          </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">Exploring how case allocation can be applied in other processes</p>
-
-          {{ govukTabs({
-            classes: "govuk-!-margin-bottom-2 index__allocation-tabs",
-            items: [
-              {
-                label: "Homepage",
-                id: "allocation-homepage",
-                panel: { html:
-                  '<p class="govuk-body-s govuk-!-margin-bottom-2">A basic-role user\'s homepage — a producer search plus every outstanding submission assigned to them, aggregated across all four processes. Two design options:</p>
-                  <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-                    <li><a href="/v3/caseworking/homepage/combined" class="govuk-link">Option 1 — combined table</a><br><span class="govuk-body-s">All submissions in one table with a consistent, minimal column set</span></li>
-                    <li><a href="/v3/caseworking/homepage/by-process" class="govuk-link">Option 2 — tab per process</a><br><span class="govuk-body-s">A tab for each submission type with its own columns; opens the first tab with assigned work</span></li>
-                    <li><a href="/v3/caseworking/homepage/by-producer" class="govuk-link">Option 3 — grouped by producer</a><br><span class="govuk-body-s">Every assigned submission grouped under its producer; link to the producer page or straight to a submission</span></li>
-                  </ul>'
-                }
-              },
-              {
-                label: "Registration",
-                id: "allocation-registration",
-                panel: { html:
-                  '<p class="govuk-body-s govuk-!-margin-bottom-2">The same allocation model applied to registration submissions</p>
-                  <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-                    <li><a href="/v3/caseworking/manage-registration/allocation/team-lead/scenario" class="govuk-link">Admin role</a></li>
-                    <li><a href="/v3/caseworking/manage-registration/allocation/caseworker/scenario" class="govuk-link">Basic role</a></li>
-                  </ul>'
-                }
-              },
-              {
-                label: "Packaging",
-                id: "allocation-packaging",
-                panel: { html:
-                  '<p class="govuk-body-s govuk-!-margin-bottom-2">The same allocation model applied to packaging data submissions</p>
-                  <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-                    <li><a href="/v3/caseworking/manage-packaging-data/allocation/team-lead/scenario" class="govuk-link">Admin role</a></li>
-                    <li><a href="/v3/caseworking/manage-packaging-data/allocation/caseworker/scenario" class="govuk-link">Basic role</a></li>
-                  </ul>'
-                }
-              },
-              {
-                label: "Enrolment",
-                id: "allocation-enrolment",
-                panel: { html:
-                  '<p class="govuk-body-s govuk-!-margin-bottom-2">The same allocation model applied to approved and delegated person applications</p>
-                  <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-                    <li><a href="/v3/caseworking/manage-enrolment/allocation/team-lead/scenario" class="govuk-link">Admin role</a></li>
-                    <li><a href="/v3/caseworking/manage-enrolment/allocation/caseworker/scenario" class="govuk-link">Basic role</a></li>
-                  </ul>'
-                }
-              },
-              {
-                label: "Allocation models",
-                id: "allocation-models",
-                panel: { html:
-                  '<ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-                    <li><a href="/v3/certificates-of-compliance/allocation/preassigned" class="govuk-link">Assign producers for the year</a><br><span class="govuk-body-s">A coordinator assigns each producer to a caseworker for the whole year, across all processes</span></li>
-                  </ul>'
-                }
-              }
-            ]
           }) }}
         </div>
 
@@ -650,22 +671,7 @@
           }) }}
         {% endif %}
 
-      {% endif %}
-
-      {# =========================================================
-         TAB: CLOSED LOOP RECYCLING
-         ========================================================= #}
-      {% if activeTab == 'closed-loop' %}
-
-        <h2 class="govuk-heading-l govuk-!-margin-top-4">Closed loop recycling</h2>
-
-        <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Closed loop registration details</h3>
-        <p class="govuk-body govuk-!-margin-bottom-4">Example organisation registration with closed loop packaging waste line item in the payment details section.</p>
-
-        {{ govukButton({
-          text: "View registration details",
-          href: "/v1/manage-registration/coc/org-registration-details?ref=R25EP1234567891"
-        }) }}
+        {% endif %}
 
       {% endif %}
 
@@ -684,35 +690,6 @@
         {% else %}
           <p class="govuk-body govuk-!-margin-top-4">No previous versions yet.</p>
         {% endif %}
-
-      {% endif %}
-
-      {# =========================================================
-         TAB: ERROR PAGES
-         ========================================================= #}
-      {% if activeTab == 'error-pages' %}
-
-        <div class="index__card--milestone govuk-!-margin-top-4">
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            Error pages
-          </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">Standard error pages for the service, following GDS patterns. Email addresses and dates are placeholders to be confirmed.</p>
-
-          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-            <li>
-              <a href="/v3/error-pages/page-not-found" class="govuk-link">Page not found (404)</a><br>
-            </li>
-                        <li>
-              <a href="/v3/error-pages/service-unavailable" class="govuk-link">Service unavailable (503)</a><br>
-            </li>
-            <li>
-              <a href="/v3/error-pages/service-problem" class="govuk-link">There is a problem with the service (500)</a><br>
-            </li>
-                        <li>
-              <a href="/v3/error-pages/access-denied" class="govuk-link">Access denied (403)</a><br>
-            </li>
-          </ul>
-        </div>
 
       {% endif %}
 

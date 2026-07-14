@@ -343,7 +343,7 @@ router.get('/', function (req, res) {
   // - A link to the version's start page
   // - A list of all pages in that version (root + sections)
   // - Version metadata (date, description)
-  const accordionItems = previousVersions.map(version => {
+  let accordionItems = previousVersions.map(version => {
     // Build HTML for the page list
     let pagesHtml = '<p class="govuk-body"><a href="' + version.startPage + '" class="govuk-link govuk-!-font-weight-bold">Go to ' + version.name + ' start page</a></p>';
     pagesHtml += '<h3 class="govuk-heading-s govuk-!-margin-top-4">Pages in this version:</h3>';
@@ -414,10 +414,41 @@ router.get('/', function (req, res) {
         html: summaryParts.join('<br>')
       };
     }
-    
+
     return item;
   });
-  
+
+  // ------------------------------------------------------------------
+  // Retired explorations, folded into the Previous versions accordion.
+  // Ordered above the version items: Closed loop recycling, Error pages,
+  // then Release 17, Baseline.
+  // ------------------------------------------------------------------
+  const retiredItems = [
+    {
+      heading: { text: 'Closed loop recycling' },
+      content: {
+        html:
+          '<h3 class="govuk-heading-s govuk-!-margin-bottom-2">Closed loop registration details</h3>' +
+          '<p class="govuk-body govuk-!-margin-bottom-4">Example organisation registration with closed loop packaging waste line item in the payment details section.</p>' +
+          '<p class="govuk-body"><a href="/v1/manage-registration/coc/org-registration-details?ref=R25EP1234567891" class="govuk-link">View registration details</a></p>'
+      }
+    },
+    {
+      heading: { text: 'Error pages' },
+      content: {
+        html:
+          '<p class="govuk-body govuk-!-margin-bottom-4">Standard error pages for the service, following GDS patterns. Email addresses and dates are placeholders to be confirmed.</p>' +
+          '<ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">' +
+          '<li><a href="/v3/error-pages/page-not-found" class="govuk-link">Page not found (404)</a></li>' +
+          '<li><a href="/v3/error-pages/service-unavailable" class="govuk-link">Service unavailable (503)</a></li>' +
+          '<li><a href="/v3/error-pages/service-problem" class="govuk-link">There is a problem with the service (500)</a></li>' +
+          '<li><a href="/v3/error-pages/access-denied" class="govuk-link">Access denied (403)</a></li>' +
+          '</ul>'
+      }
+    }
+  ];
+  accordionItems = retiredItems.concat(accordionItems);
+
   // ============================================
   // STEP 5: Parse experiment files for descriptions (from caseworking v2)
   // ============================================
@@ -494,9 +525,11 @@ router.get('/', function (req, res) {
   // STEP 7: Render the index template
   // ============================================
   var activeTab = req.query.tab || 'coc';
+  var caseworkingSection = req.query.section || 'compliance-checklists';
 
   res.render('index', {
     activeTab: activeTab,
+    caseworkingSection: caseworkingSection,
     currentVersion: currentVersion,
     cocVersion: cocVersion,
     caseworkingVersion: caseworkingVersion,
