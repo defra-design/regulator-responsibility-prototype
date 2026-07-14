@@ -25,9 +25,9 @@
     .jm-grid {
       display: grid;
       border-right: none;
-      grid-template-columns: 130px repeat(6, minmax(280px, 1fr));
+      grid-template-columns: 130px repeat(9, minmax(280px, 1fr));
       gap: 0;
-      min-width: 1810px;
+      min-width: 2650px;
       border: 1px solid #b1b4b6;
     }
     .jm-cell { padding: 12px; border-right: 1px solid #b1b4b6; border-bottom: 1px solid #b1b4b6; }
@@ -229,7 +229,7 @@
           <div class="jm-cell jm-stage-head">
             <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-check-square"/></svg>3. Compliance checks</h3>
             <span class="jm-stage-timing">After each submission</span>
-            <p class="jm-stage-summary">Caseworkers check the submission manually, gathering evidence scattered across RPD, Power BI reports and the submitted data files, and checking details against Companies House.</p>
+            <p class="jm-stage-summary">Caseworkers check the submission data manually, gathering information scattered across RPD, Power BI reports and the submitted data files.</p>
           </div>
           <div class="jm-cell jm-stage-head">
             <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-message"/></svg>4. Queries, decision and payment</h3>
@@ -239,10 +239,25 @@
           <div class="jm-cell jm-stage-head">
             <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-package"/></svg>5. H2 packaging data (large producers)</h3>
             <span class="jm-stage-timing">H2 (Jul–Dec) due 1 April</span>
-            <p class="jm-stage-summary">Large producers submit H2 (Jul–Dec) data by 1 April; the team checks it the same way and compares it with previous submissions for large drops or increases.</p>
+            <p class="jm-stage-summary">Large producers submit H2 (Jul–Dec) data by 1 April.</p>
           </div>
           <div class="jm-cell jm-stage-head">
-            <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-award"/></svg>6. Obligations, certification and enforcement</h3>
+            <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-inbox"/></svg>6. Submission received and allocated</h3>
+            <span class="jm-stage-timing">Ongoing as H2 submissions arrive</span>
+            <p class="jm-stage-summary">The submission arrives in RPD and the team allocates it to a caseworker in spreadsheets, because RPD has no case allocation support.</p>
+          </div>
+          <div class="jm-cell jm-stage-head">
+            <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-check-square"/></svg>7. Compliance checks</h3>
+            <span class="jm-stage-timing">After each submission</span>
+            <p class="jm-stage-summary">The team checks H2 the same way and compares it with previous submissions for large drops or increases.</p>
+          </div>
+          <div class="jm-cell jm-stage-head">
+            <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-message"/></svg>8. Queries and decision</h3>
+            <span class="jm-stage-timing">After each submission</span>
+            <p class="jm-stage-summary">The team emails queries to the producer and approves or rejects the packaging data in RPD.</p>
+          </div>
+          <div class="jm-cell jm-stage-head">
+            <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-award"/></svg>9. Obligations, certification and enforcement</h3>
             <span class="jm-stage-timing">Certificate due 31 January; enforcement ongoing</span>
             <p class="jm-stage-summary">Obligations are calculated from the full year's data; large producers acquire PRNs and PERNs and certify compliance by 31 January, failing to do so is an offence.</p>
           </div>
@@ -255,28 +270,20 @@
                 <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a> &mdash; 'Before you register'</span></li>
               <li>Small producer submits details, packaging data and fee annually
                 <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/PEPR_GUIDANCE">pEPR guidance</a> &mdash; 'Packaging data reporting'</span></li>
-              <li>Enrols and nominates an approved person
-                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/PEPR_GUIDANCE">pEPR guidance</a> &mdash; 'Typical organisation lifecycle (for timeline)'</span></li>
-            </ul>
-          </div>
-          <div class="jm-cell jm-lane--frontstage">
-            <ul class="jm-items">
-              <li>Pays the registration fee by GOV.UK Pay, card, BACS or cheque
+                              <li>Pays the registration fee by GOV.UK Pay, card, BACS or cheque
                 <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a> &mdash; 'How to register an organisation'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>Provides evidence for self-managed waste and non-household classification
-                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a> &mdash; 'How to show that packaging is non-household'</span></li>
-              <li>Submits brand owner CSV, partnership CSV and OMP methodology
-                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a> &mdash; '"How to register an organisation" steps 2–3 and 5 — "brand information - if you supply g…'</span></li>
             </ul>
+          </div>
+          <div class="jm-cell jm-lane--frontstage">
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
               <li>Responds to queries
-                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Obligations: monitoring, contacting and guiding'</span></li>
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
               <li>Resubmits corrected data
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '5. Re-submission audit trail'</span></li>
             </ul>
@@ -287,6 +294,22 @@
                 <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/PEPR_GUIDANCE">pEPR guidance</a> &mdash; 'Typical organisation lifecycle (for timeline)'</span></li>
               <li>Submits an OMP methodology annually, or notifies nothing has changed
                 <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a> &mdash; 'Deadlines for submitting your methodology'</span></li>
+            </ul>
+          </div>
+          <div class="jm-cell jm-lane--frontstage">
+            <ul class="jm-items">
+            </ul>
+          </div>
+          <div class="jm-cell jm-lane--frontstage">
+            <ul class="jm-items">
+            </ul>
+          </div>
+          <div class="jm-cell jm-lane--frontstage">
+            <ul class="jm-items">
+              <li>Responds to queries
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
+              <li>Resubmits corrected data
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '5. Re-submission audit trail'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
@@ -307,8 +330,6 @@
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Case work allocation (CWA)'</span></li>
               <li>Large teams pull from a shared queue; devolved caseworkers manage their producers
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; 'Differences between EA and NIEA'</span></li>
-              <li>Enrolments team checks the approved person against Companies House
-                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Enrolments'</span></li>
               <li>Reviews registration and packaging data from direct registrants
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Direct registrants team'</span></li>
               <li>Supports producers off the service with data submission and PRN queries
@@ -327,7 +348,7 @@
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Does not review a registration application until the fee is paid
+              <li>Check fees have been paid before actioning the submission
                 <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a> &mdash; 'Before you register'</span></li>
               <li>Handles queries and decisions in email and SharePoint
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Single producer view (SPV) — SPV5 pain point'</span></li>
@@ -335,14 +356,33 @@
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span></li>
             </ul>
           </div>
+          <div class="jm-cell jm-lane--backstage jm-visibility"><p class="jm-empty">No action at this stage</p></div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
+              <li>Team leaders check RPD manually for new work to allocate
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Case work allocation (CWA)'</span></li>
+              <li>Large teams pull from a shared queue; devolved caseworkers manage their producers
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; 'Differences between EA and NIEA'</span></li>
+            </ul>
+          </div>
+          <div class="jm-cell jm-lane--backstage jm-visibility">
+            <ul class="jm-items">
+              <li>Gathers producer data from RPD, Power BI reports and data files
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Single producer view (SPV)'</span></li>
               <li>Checks H2 against the same rules plus continuity comparisons
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
               <li>Runs year-on-year and H1/H2 comparisons by hand from SharePoint spreadsheets
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '4. Historical data retention and comparison'</span></li>
               <li>EA's data and risk profiling team creates PowerBI reports and RAG scores
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Data and risk profiling'</span></li>
+            </ul>
+          </div>
+          <div class="jm-cell jm-lane--backstage jm-visibility">
+            <ul class="jm-items">
+              <li>Handles queries and decisions in email and SharePoint
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Single producer view (SPV) — SPV5 pain point'</span></li>
+              <li>Records the outcome and updates task status in a spreadsheet
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
@@ -390,8 +430,6 @@
           </div>
           <div class="jm-cell jm-lane--pain">
             <ul class="jm-items">
-              <li>Packaging data is checked manually and queries are sent by email because no query button is available in the system.
-                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> — 'DAERA: packaging data review'</span></li>
               <li>Bacs payments are difficult to trace and match to a producer, causing delays in chasing outstanding payments.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> — 'Payment checks (PAY)'</span></li>
               <li>Regulators carry a large overhead manually chasing, notifying and nudging producers with several rounds of bulk emails at each stage.
@@ -406,10 +444,13 @@
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> — '5. Re-submission audit trail'</span></li>
             </ul>
           </div>
+          <div class="jm-cell jm-lane--pain"><p class="jm-empty">[Pain points to be added]</p></div>
+          <div class="jm-cell jm-lane--pain"><p class="jm-empty">[Pain points to be added]</p></div>
+          <div class="jm-cell jm-lane--pain"><p class="jm-empty">[Pain points to be added]</p></div>
           <div class="jm-cell jm-lane--pain">
             <ul class="jm-items">
               <li>Monitoring PRN obligations means looking up producers one by one in NPWD, and regulators email and phone repeatedly until producers have bought their PRNs by 31 January.
-                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> — 'DAERA: obligations monitoring'</span></li>
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> — 'Obligations: NPWD process overview' and 'Obligations: monitoring, contacting and guiding'</span></li>
               <li>Drop-offs and free riders are identified manually from downloaded snapshots using Excel trackers, cross-referencing Companies House against the register.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> — '9. Compliance investigation tooling'</span></li>
               <li>The obligations calculator should be the civil sanctions team's key tool but cannot break down data correctly, and the team can no longer run enforcement reports from the public register.
@@ -417,7 +458,7 @@
             </ul>
           </div>
           <div class="jm-cell jm-lane-label jm-lane-label--cross">Across all stages</div>
-          <div class="jm-cell jm-lane--pain jm-cross-band" style="grid-column: span 6;">
+          <div class="jm-cell jm-lane--pain jm-cross-band" style="grid-column: span 9;">
             <ul class="jm-items jm-items--row">
               <li>Regulators have built spreadsheets and tools themselves — grey IT — to do their case and compliance work, because RPD does not do what they need.
               <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> — introduction</span></li>
@@ -487,6 +528,9 @@
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/product/compliance-checking-opportunities">Compliance checking opportunities</a> — 'Show regulators where non-compliance is most likely'</span></li>
             </ul>
           </div>
+          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">[Opportunities to be added]</p></div>
+          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">[Opportunities to be added]</p></div>
+          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">[Opportunities to be added]</p></div>
           <div class="jm-cell jm-lane--opportunity">
             <ul class="jm-items">
               <li>Provide compliance investigation tooling to surface drop-offs and free riders from the system rather than finding them by hand.
@@ -499,7 +543,7 @@
             </ul>
           </div>
           <div class="jm-cell jm-lane-label jm-lane-label--cross">Across all stages</div>
-          <div class="jm-cell jm-lane--opportunity jm-cross-band" style="grid-column: span 6;">
+          <div class="jm-cell jm-lane--opportunity jm-cross-band" style="grid-column: span 9;">
             <ul class="jm-items jm-items--row">
               <li>Provide a read-only data feed from RPD into the new platform that keeps its own copy of every version from day one and never overwrites it.
               <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/product/direct-registrants-kickoff">Direct registrants kickoff</a> — 'Scope of this slice'</span>
