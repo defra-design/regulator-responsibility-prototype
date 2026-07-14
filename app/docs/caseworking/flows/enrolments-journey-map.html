@@ -27,7 +27,25 @@
       border: 1px solid #b1b4b6;
     }
     .jm-cell { padding: 12px; border-right: 1px solid #b1b4b6; border-bottom: 1px solid #b1b4b6; }
-    .jm-cell:nth-child(6n) { border-right: none; }
+    .jm-cell--last { border-right: none; }
+
+    /* Cross-cutting band — spans every stage column inside a lane */
+    .jm-lane-label--cross {
+      font-weight: 400;
+      font-size: 13px;
+      font-style: italic;
+      color: #505a5f;
+      display: flex;
+      align-items: center;
+    }
+    .jm-cross-band { border-top: 2px dashed #b1b4b6; }
+    .jm-items--row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+      align-items: start;
+    }
+    .jm-items--row li { margin-bottom: 0; }
 
     .jm-corner { background: #ffffff; }
     .jm-stage-head { background: #ffffff; border-top: 5px solid #1d70b8; }
@@ -233,7 +251,7 @@
             <span class="jm-stage-timing">Up to 28 days to accept the approved person</span>
             <p class="jm-stage-summary">The team approves or rejects the approved person in the service; there is no way to record validation failure reasons, so those are kept outside it.</p>
           </div>
-          <div class="jm-cell jm-stage-head">
+          <div class="jm-cell jm-stage-head jm-cell--last">
             <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-clipboard"/></svg>5. Re-enrolment and repeat attempts</h3>
             <span class="jm-stage-timing">Ongoing — after a rejection or an organisational change</span>
             <p class="jm-stage-summary">Organisations enrol again, and the team links the new attempt to earlier ones and identities — with known re-enrolment issues around emails and org IDs.</p>
@@ -264,7 +282,7 @@
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--frontstage">
+          <div class="jm-cell jm-lane--frontstage jm-cell--last">
             <ul class="jm-items">
               <li>Attempts to enrol again
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Enrolments'</span></li>
@@ -298,7 +316,7 @@
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--backstage jm-visibility">
+          <div class="jm-cell jm-lane--backstage jm-visibility jm-cell--last">
             <ul class="jm-items">
               <li>Tracks repeat enrolment attempts and links identities in spreadsheets
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span></li>
@@ -321,9 +339,6 @@
               <li>Team leaders must manually check different areas on RPD to find out what is new and needs to be allocated, adding to their workload and risking missed tasks.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Case work allocation (CWA)'</span>
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CWA2</strong><strong class="govuk-tag govuk-tag--grey">ALLOC-01</strong></span></li>
-              <li>RPD does not notify regulators of new events and updates — they must manually check different reports on RPD and Power BI to identify them.
-                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Service alerts and notifications (SAN)'</span>
-                <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">SAN2</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--pain">
@@ -336,18 +351,12 @@
               <li>Companies House checks are frequent and ongoing and are currently done manually, either on the Companies House website or via FAME.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Compliance checks (CC)'</span>
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CC4</strong></span></li>
-              <li>RPD does not pick up email changes and retains the original address, so regulators cannot rely on it for up-to-date contact details.
-                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Single producer view (SPV)'</span>
-                <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">SPV6</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--pain">
             <ul class="jm-items">
               <li>The Enrolments team needs to record validation failure reasons, but RPD does not manage workflows or cases.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span>
-                <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CWA1</strong></span></li>
-              <li>RPD provides no casework support, so regulators rely on spreadsheets for everything from case allocation to case notes.
-                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Case work allocation (CWA)'</span>
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CWA1</strong></span></li>
             </ul>
           </div>
@@ -360,6 +369,20 @@
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CWA1</strong></span></li>
             </ul>
           </div>
+          <div class="jm-cell jm-lane-label jm-lane-label--cross">Across all stages</div>
+          <div class="jm-cell jm-lane--pain jm-cross-band jm-cell--last" style="grid-column: span 5;">
+            <ul class="jm-items jm-items--row">
+              <li>RPD provides no casework support, so regulators rely on spreadsheets for everything from case allocation to case notes.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Case work allocation (CWA)'</span>
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CWA1</strong></span></li>
+              <li>RPD does not notify regulators of new events and updates — they must manually check different reports on RPD and Power BI to identify them.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Service alerts and notifications (SAN)'</span>
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">SAN2</strong></span></li>
+              <li>RPD does not pick up email changes and retains the original address, so regulators cannot rely on it for up-to-date contact details.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Single producer view (SPV)'</span>
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">SPV6</strong></span></li>
+            </ul>
+          </div>
 
           <!-- Opportunities lane -->
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--opportunity" aria-hidden="true"><use href="#jm-i-bulb"/></svg>Opportunities</div>
@@ -369,12 +392,6 @@
               <li>A work allocation process built into the service where regulators can assign tasks, track status, add comments, flag cases and record outcomes.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span>
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CWA1</strong><strong class="govuk-tag govuk-tag--grey">CWA3</strong><strong class="govuk-tag govuk-tag--grey">CWA4</strong></span></li>
-              <li>Build each casework capability once and turn it on for the Enrolments team alongside every other team — allocation first, then prioritising work.
-                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">Capability build approach</a> &mdash; 'Build once, roll it out one team at a time'</span>
-                <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CWA1</strong><strong class="govuk-tag govuk-tag--grey">CWA3</strong><strong class="govuk-tag govuk-tag--grey">CWA4</strong></span></li>
-              <li>Notify the team when new enrolment work arrives instead of them manually checking the service for it.
-                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Case work allocation (CWA)'</span>
-                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong><strong class="govuk-tag govuk-tag--grey">CWA2</strong><strong class="govuk-tag govuk-tag--grey">SAN2</strong><strong class="govuk-tag govuk-tag--grey">ALLOC-01</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--opportunity">
@@ -399,9 +416,20 @@
               <li>Case management that tracks multiple enrolment attempts per organisation and links identities across attempts.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span>
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CWA1</strong></span></li>
+            </ul>
+          </div>
+          <div class="jm-cell jm-lane-label jm-lane-label--cross">Across all stages</div>
+          <div class="jm-cell jm-lane--opportunity jm-cross-band jm-cell--last" style="grid-column: span 5;">
+            <ul class="jm-items jm-items--row">
               <li>A case management capability that covers the Enrolments team's specific needs — tracking multiple enrolment attempts per organisation, linking identities across attempts, and recording validation failure reasons.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span>
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CWA1</strong></span></li>
+              <li>Build each casework capability once and turn it on for the Enrolments team alongside every other team — allocation first, then prioritising work.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">Capability build approach</a> &mdash; 'Build once, roll it out one team at a time'</span>
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CWA1</strong><strong class="govuk-tag govuk-tag--grey">CWA3</strong><strong class="govuk-tag govuk-tag--grey">CWA4</strong></span></li>
+              <li>Notify the team when new enrolment work arrives instead of them manually checking the service for it.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Case work allocation (CWA)'</span>
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong><strong class="govuk-tag govuk-tag--grey">CWA2</strong><strong class="govuk-tag govuk-tag--grey">SAN2</strong><strong class="govuk-tag govuk-tag--grey">ALLOC-01</strong></span></li>
             </ul>
           </div>
 
@@ -447,7 +475,7 @@
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--gap">
+          <div class="jm-cell jm-lane--gap jm-cell--last">
             <ul class="jm-items">
               <li>What the email and Org ID issues actually are — duplicate accounts, locked email addresses, or a new ID per attempt
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>

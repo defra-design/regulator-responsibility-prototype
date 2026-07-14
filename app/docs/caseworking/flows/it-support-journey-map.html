@@ -27,7 +27,25 @@
       border: 1px solid #b1b4b6;
     }
     .jm-cell { padding: 12px; border-right: 1px solid #b1b4b6; border-bottom: 1px solid #b1b4b6; }
-    .jm-cell:nth-child(6n) { border-right: none; }
+    .jm-cell--last { border-right: none; }
+
+    /* Cross-cutting band — spans every stage column inside a lane */
+    .jm-lane-label--cross {
+      font-weight: 400;
+      font-size: 13px;
+      font-style: italic;
+      color: #505a5f;
+      display: flex;
+      align-items: center;
+    }
+    .jm-cross-band { border-top: 2px dashed #b1b4b6; }
+    .jm-items--row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+      align-items: start;
+    }
+    .jm-items--row li { margin-bottom: 0; }
 
     .jm-corner { background: #ffffff; }
     .jm-stage-head { background: #ffffff; border-top: 5px solid #1d70b8; }
@@ -233,7 +251,7 @@
             <span class="jm-stage-timing">Continuous, peaking around the 1 October, 1 April and 31 January submission deadlines</span>
             <p class="jm-stage-summary">Other teams do their casework, compliance checks and risk analysis in the grey IT tools, while this team keeps the scripts and data feeds running.</p>
           </div>
-          <div class="jm-cell jm-stage-head">
+          <div class="jm-cell jm-stage-head jm-cell--last">
             <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-package"/></svg>5. Maintain and change the estate</h3>
             <span class="jm-stage-timing">Ongoing, as checks and criteria evolve</span>
             <p class="jm-stage-summary">Checks and criteria change, so teams change their own grey IT rather than wait for frozen RPD and Power BI reports; a few people maintain the whole estate.</p>
@@ -273,7 +291,7 @@
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '2. Dashboard and management reporting'</span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--frontstage">
+          <div class="jm-cell jm-lane--frontstage jm-cell--last">
             <ul class="jm-items">
               <li>Asks for changes to tools
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Compliance checks (CC)'</span></li>
@@ -318,7 +336,7 @@
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--backstage jm-visibility">
+          <div class="jm-cell jm-lane--backstage jm-visibility jm-cell--last">
             <ul class="jm-items">
               <li>Maintains multiple grey IT tools and custom Power BI reports
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'IT — cross team support'</span></li>
@@ -342,11 +360,6 @@
               <li>Regulators work on copies of data in grey IT that are usually 2 to 3 days old, and Power BI reports have a 24-hour delay in showing data.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Trusted data (TD)'</span>
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">TD1</strong></span></li>
-              <li>The team reports many pain points, all related to the manual handling of data.
-                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'IT — cross team support'</span></li>
-              <li>Both EA and NIEA pull data from RPD into spreadsheets — EA via a raw data dump managed by R scripts spread across multiple locations, NIEA via a master spreadsheet on SharePoint — and none of it is current.
-                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '8. Live data and single source of truth'</span>
-                <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">TD1</strong><strong class="govuk-tag govuk-tag--grey">TD2</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--pain"><p class="jm-empty">No research evidence — see evidence gaps</p></div>
@@ -371,6 +384,16 @@
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CC5</strong></span></li>
             </ul>
           </div>
+          <div class="jm-cell jm-lane-label jm-lane-label--cross">Across all stages</div>
+          <div class="jm-cell jm-lane--pain jm-cross-band jm-cell--last" style="grid-column: span 5;">
+            <ul class="jm-items jm-items--row">
+              <li>The team reports many pain points, all related to the manual handling of data.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'IT — cross team support'</span></li>
+              <li>Both EA and NIEA pull data from RPD into spreadsheets — EA via a raw data dump managed by R scripts spread across multiple locations, NIEA via a master spreadsheet on SharePoint — and none of it is current.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '8. Live data and single source of truth'</span>
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">TD1</strong><strong class="govuk-tag govuk-tag--grey">TD2</strong></span></li>
+            </ul>
+          </div>
 
           <!-- Opportunities lane -->
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--opportunity" aria-hidden="true"><use href="#jm-i-bulb"/></svg>Opportunities</div>
@@ -385,9 +408,6 @@
               <li>A read-only submission-data feed from RPD into the new CDP platform, with CDP keeping its own copy of every version from day one so history is never overwritten or lost after 6 months.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">Capability build approach</a> &mdash; 'One service, two platforms during the transition'</span>
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">TD1</strong><strong class="govuk-tag govuk-tag--grey">TD2</strong><strong class="govuk-tag govuk-tag--grey">SPV3</strong></span></li>
-              <li>Show live data in all tools — no data exports, snapshots or master spreadsheets — so everyone works from the same data and EA analysts no longer depend on R scripts.
-                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '8. Live data and single source of truth'</span>
-                <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">TD1</strong><strong class="govuk-tag govuk-tag--grey">TD2</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--opportunity">
@@ -395,9 +415,6 @@
               <li>Automate the rule-based checks — including the data work of exports, joins and fee calculations that today consumes hours per cycle — so the rulebook the regulators already wrote runs in the service instead of being rebuilt in grey IT.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/product/compliance-checking-opportunities">Compliance checking opportunities</a> &mdash; '1. Automate the routine compliance checks'</span>
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CC1</strong><strong class="govuk-tag govuk-tag--grey">CC2</strong></span></li>
-              <li>Build what the spreadsheets do into the service on the new CDP platform, prove it with one team, roll it out to every team, and remove the need for the spreadsheets — judged by whether a team still needs its spreadsheet.
-                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">Capability build approach</a> &mdash; 'The strategy in four moves'</span>
-                <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CWA1</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--opportunity">
@@ -414,6 +431,17 @@
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CC5</strong></span></li>
               <li>Migrate team by team, matching each team's live spreadsheet cycle before asking it to abandon its tools — no spreadsheet is retired on promise alone.
                 <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/product/compliance-checking-opportunities">Compliance checking opportunities</a> &mdash; '4. Adopt one shared set of checks, team by team'</span></li>
+            </ul>
+          </div>
+          <div class="jm-cell jm-lane-label jm-lane-label--cross">Across all stages</div>
+          <div class="jm-cell jm-lane--opportunity jm-cross-band jm-cell--last" style="grid-column: span 5;">
+            <ul class="jm-items jm-items--row">
+              <li>Show live data in all tools — no data exports, snapshots or master spreadsheets — so everyone works from the same data and EA analysts no longer depend on R scripts.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '8. Live data and single source of truth'</span>
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">TD1</strong><strong class="govuk-tag govuk-tag--grey">TD2</strong></span></li>
+              <li>Build what the spreadsheets do into the service on the new CDP platform, prove it with one team, roll it out to every team, and remove the need for the spreadsheets — judged by whether a team still needs its spreadsheet.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">Capability build approach</a> &mdash; 'The strategy in four moves'</span>
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CWA1</strong></span></li>
             </ul>
           </div>
 
@@ -459,7 +487,7 @@
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--gap">
+          <div class="jm-cell jm-lane--gap jm-cell--last">
             <ul class="jm-items">
               <li>How many tools the estate contains, who maintains each, and how change requests are tracked and prioritised
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
