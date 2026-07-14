@@ -24,9 +24,9 @@
     .jm-scroll { overflow-x: auto; padding-bottom: 10px; margin-bottom: 30px; }
     .jm-grid {
       display: grid;
-      grid-template-columns: 130px repeat(6, 290px);
+      grid-template-columns: 130px repeat(6, minmax(280px, 1fr));
       gap: 0;
-      min-width: 1870px;
+      min-width: 1810px;
       border: 1px solid #b1b4b6;
     }
     .jm-cell { padding: 12px; border-right: 1px solid #b1b4b6; border-bottom: 1px solid #b1b4b6; }
@@ -129,7 +129,7 @@
     </div>
   </header>
 
-  <div class="govuk-width-container" style="max-width: 1400px;">
+  <div class="govuk-width-container" style="max-width: none; margin-left: 30px; margin-right: 30px;">
     <div class="govuk-phase-banner">
       <p class="govuk-phase-banner__content">
         <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
