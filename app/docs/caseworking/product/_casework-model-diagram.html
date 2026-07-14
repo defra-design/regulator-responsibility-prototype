@@ -1,0 +1,166 @@
+<!-- Shared casework-and-checks diagram. Injected client-side via [data-include].
+     Single source of truth for casework-model.html and capability-build-approach.html. -->
+<style>
+  .cwm .src { font-size: 16px; color: #505a5f; }
+
+  .cwm .legend { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 20px; font-size: 16px; color: #0b0c0c; }
+  .cwm .legend__item { display: flex; align-items: center; gap: 8px; }
+  .cwm .key { width: 18px; height: 18px; flex: none; }
+  .cwm .key--built { background: #d2e2f1; border: 2px solid #1d70b8; }
+  .cwm .key--issues { background: #ffffff; border: 2px dashed #1d70b8; }
+  .cwm .key--missing { background: #f3f2f1; border: 2px dashed #505a5f; }
+
+  /* Submission types strip */
+  .cwm .process { border: 3px solid #b1b4b6; padding: 18px 20px 22px; background: #ffffff; }
+  .cwm .process__label { font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .05em; margin: 0; }
+  .cwm .process__strip { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 14px; }
+  .cwm .process__step { flex: 1 1 140px; min-height: 52px; padding: 8px 10px; font-size: 16px; line-height: 1.3; background: #ffffff; border: 2px solid #0b0c0c; }
+  .cwm .process__step strong { display: block; font-size: 19px; }
+  .cwm .process__note { font-size: 16px; line-height: 1.35; color: #0b0c0c; margin: 14px 0 0; padding-top: 12px; border-top: 2px solid #b1b4b6; }
+
+  /* Submission data (in the service) */
+  .cwm .data-layer { background: #d2e2f1; border: 3px solid #1d70b8; padding: 14px 20px; margin-top: 6px; font-size: 16px; line-height: 1.35; }
+  .cwm .data-layer strong { display: block; font-size: 19px; }
+
+  /* User-need theme label */
+  .cwm .need-tag { display: block; margin-top: 8px; font-size: 14px; line-height: 1.3; color: #1d70b8; font-weight: 700; }
+  /* Notifications (not in the service) — grey to match the convention */
+  .cwm .notif-band { border: 3px dashed #505a5f; background: #f3f2f1; padding: 12px 20px; margin-top: 6px; font-size: 16px; line-height: 1.35; }
+  .cwm .notif-band strong { display: block; font-size: 19px; }
+  /* Payment received — in the service, with known issues: white fill + blue dashed (matches legend) */
+  .cwm .sub-item { margin-top: 12px; background: #ffffff; border: 2px dashed #1d70b8; padding: 10px 12px; }
+
+  /* Container grouping the data that comes into the system */
+  .cwm .inflow { border: 3px solid #b1b4b6; background: #ffffff; padding: 14px 18px 18px; margin-top: 0; }
+  .cwm .inflow > .group__head { margin-bottom: 2px; }
+
+  /* Connector arrow */
+  .cwm .needs { display: flex; align-items: center; justify-content: center; padding: 10px 8px; }
+  .cwm .arrow { position: relative; width: 3px; height: 40px; background: #0b0c0c; flex: none; }
+  .cwm .arrow--down::after { content: ""; position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top: 9px solid #0b0c0c; }
+
+  /* Core-and-wrapper */
+  .cwm .group__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; }
+  .cwm .group__label { font-weight: 700; font-size: 19px; text-transform: uppercase; letter-spacing: .05em; margin: 0; }
+  .cwm .group--compliance { border: 3px dashed #505a5f; background: #f3f2f1; padding: 22px 24px 26px; margin: 0; }
+  .cwm .group__tag { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #0b0c0c; }
+
+  .cwm .wrapper { border: 3px solid #0b0c0c; background: #ffffff; padding: 18px 20px 20px; }
+  .cwm .wrapper > * + * { margin-top: 12px; } /* uniform vertical rhythm */
+  .cwm .wrapper__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cwm .wrapper__row--3 { grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width: 40em) { .cwm .wrapper__row, .cwm .wrapper__row--3 { grid-template-columns: 1fr; } }
+  .cwm .wrap-cap { background: #f3f2f1; border: 2px dashed #505a5f; padding: 12px 14px; font-size: 16px; line-height: 1.35; }
+  .cwm .wrap-cap--built { background: #d2e2f1; border: 2px solid #1d70b8; }
+  .cwm .wrap-cap strong { display: block; font-size: 19px; }
+  .cwm .wrap-cap .group__tag { display: block; margin-top: 6px; }
+
+  .cwm .checks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 40em) { .cwm .checks-grid { grid-template-columns: 1fr; } }
+  /* Check kinds are labels within the (not-in-service) compliance box — neutral solid border, not a status swatch */
+  .cwm .check { background: #ffffff; border: 2px solid #b1b4b6; padding: 12px 14px; font-size: 16px; line-height: 1.35; }
+  .cwm .check strong { display: block; font-size: 19px; }
+</style>
+
+<div class="cwm">
+  <div class="legend" aria-hidden="true">
+    <span class="legend__item"><span class="key key--built"></span> In the service today</span>
+    <span class="legend__item"><span class="key key--issues"></span> In the service, with known issues</span>
+    <span class="legend__item"><span class="key key--missing"></span> Not in the service</span>
+  </div>
+
+  <div class="process">
+    <p class="process__label">Submission types</p>
+    <div class="process__strip">
+      <div class="process__step"><strong>Registration</strong> Includes H1 packaging data &mdash; due 1 October</div>
+      <div class="process__step"><strong>H2 packaging data</strong> Due 1 April</div>
+      <div class="process__step"><strong>Certificate of compliance</strong> Due 31 January</div>
+    </div>
+    <p class="process__note"><strong>Small registrants:</strong> a single annual registration only, due 1 April &mdash; no H2 or certificate.</p>
+  </div>
+
+  <div class="needs" aria-hidden="true">
+    <span class="arrow arrow--down"></span>
+  </div>
+
+  <div class="inflow">
+    <div class="group__head"><p class="group__label">Data coming into the system</p></div>
+    <div class="data-layer">
+      <div class="group__head">
+        <strong>Submission data</strong>
+        <span class="group__tag">In the service</span>
+      </div>
+      <span class="need-tag">Meets: Trusted data (TD)</span>
+    </div>
+    <div class="notif-band">
+      <div class="group__head">
+        <strong>Notifications</strong>
+        <span class="group__tag">Not in the service</span>
+      </div>
+      <span class="need-tag">Meets: Notifications (SAN)</span>
+    </div>
+  </div>
+
+  <div class="needs" aria-hidden="true">
+    <span class="arrow arrow--down"></span>
+  </div>
+
+  <div class="wrapper">
+    <div class="group__head">
+      <p class="group__label">Casework</p>
+    </div>
+
+    <div class="wrapper__row wrapper__row--3">
+      <div class="wrap-cap">
+        <strong>Allocation</strong>
+        <span class="group__tag">Not in the service</span>
+        <span class="need-tag">Meets: Case work allocation (CWA, ALLOC)</span>
+      </div>
+      <div class="wrap-cap">
+        <strong>Prioritising work</strong>
+        <span class="group__tag">Not in the service</span>
+        <span class="need-tag">Meets: Prioritising (CWA4, SPV4, SAN2)</span>
+      </div>
+      <div class="wrap-cap">
+        <strong>Single producer view</strong>
+        The surface the checks run on
+        <span class="group__tag">Not in the service</span>
+        <span class="need-tag">Meets: Single producer view (SPV)</span>
+      </div>
+    </div>
+
+    <div class="group group--compliance">
+      <div class="group__head">
+        <p class="group__label">Compliance checks</p>
+        <span class="group__tag">Not in the service</span>
+      </div>
+      <span class="need-tag">Meets: Compliance checks (CC)</span>
+      <div class="checks-grid">
+        <div class="check"><strong>Validating submission data</strong></div>
+        <div class="check"><strong>Validating against external sources</strong></div>
+        <div class="check"><strong>Cross-referencing across submissions</strong></div>
+        <div class="check"><strong>Historical data checks</strong></div>
+      </div>
+    </div>
+
+    <div class="wrap-cap">
+      <strong>Payment checks</strong>
+      <span class="group__tag">Not in the service</span>
+      <span class="need-tag">Meets: Payment checks (PAY)</span>
+      <div class="sub-item">Payment received <span class="group__tag">In the service, with known issues</span></div>
+    </div>
+
+    <div class="wrapper__row">
+      <div class="wrap-cap">
+        <strong>Case notes</strong>
+        <span class="group__tag">Not in the service</span>
+        <span class="need-tag">Meets: Case notes (SPV5, ALLOC-21)</span>
+      </div>
+      <div class="wrap-cap wrap-cap--built">
+        <strong>Actioning</strong>
+        <span class="group__tag">In the service</span>
+        <span class="need-tag">Meets: Case activity log (ALLOC-22)</span>
+      </div>
+    </div>
+  </div>
+</div>
