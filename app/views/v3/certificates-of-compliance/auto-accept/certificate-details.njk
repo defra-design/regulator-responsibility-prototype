@@ -109,7 +109,7 @@
       {# Status summary list — merges review info when accepted/cancelled #}
       {% set statusRows = [] %}
 
-      {% set statusRows = (statusRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), statusRows) %}
+      {% set statusRows = (statusRows.push({ key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } }), statusRows) %}
 
       {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
         {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: reviewStatusTagHtml } }), statusRows) %}
@@ -187,7 +187,7 @@
       <hr class="govuk-section-break govuk-section-break--l">
 
       {# Material obligations section #}
-      <h2 class="govuk-heading-m">Material obligations</h2>
+      <h2 class="govuk-heading-m">Recycling obligations</h2>
       {% include version + "/certificates-of-compliance/auto-accept/includes/detail-materials.njk" %}
 
 

@@ -44,7 +44,7 @@
       {% set submittedText = entry.submissionDate + (" at " + mock.submissionTime if mock.submissionTime else "") %}
 
       {% set statusRows = [
-        { key: { text: "Obligation status" }, value: { html: obligationTagHtml } },
+        { key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } },
         { key: { text: docType + " status" }, value: { html: reviewStatusTagHtml } },
         { key: { text: "Submitted" }, value: { text: submittedText } },
         { key: { text: "Accepted by" }, value: { text: mock.reviewer } },
@@ -92,7 +92,7 @@
          cannot contain any not-met materials. #}
       {% set obligationStatus = "met" if mock.isMet else "not-met" %}
       {% set breakdown = historicalBreakdown %}
-      <h2 class="govuk-heading-m">Material obligations</h2>
+      <h2 class="govuk-heading-m">Recycling obligations</h2>
       {% include version + "/certificates-of-compliance/auto-accept/includes/detail-materials.njk" %}
 
     </div>

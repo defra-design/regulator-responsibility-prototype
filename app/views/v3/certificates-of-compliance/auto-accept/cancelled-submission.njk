@@ -53,7 +53,7 @@
       {% set submittedText = (cert.submissionDate | displayDate) + (" at " + cert.submissionTime if cert.submissionTime else "") %}
 
       {% set statusRows = [] %}
-      {% set statusRows = (statusRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), statusRows) %}
+      {% set statusRows = (statusRows.push({ key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } }), statusRows) %}
       {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: cancelledTagHtml } }), statusRows) %}
       {% set statusRows = (statusRows.push({ key: { text: "Submitted" }, value: { text: submittedText } }), statusRows) %}
       {% if cert.reviewedBy %}
@@ -108,7 +108,7 @@
       <hr class="govuk-section-break govuk-section-break--l">
 
       {# Material obligations — snapshot view (isMonitoring=false from route) #}
-      <h2 class="govuk-heading-m">Material obligations</h2>
+      <h2 class="govuk-heading-m">Recycling obligations</h2>
       {% include version + "/certificates-of-compliance/auto-accept/includes/detail-materials.njk" %}
 
       {# Persistent link to the cancellation email #}
