@@ -96,8 +96,10 @@
     .jm-tags { margin-top: 5px; }
     .jm-tags .govuk-tag { font-size: 12px; padding: 1px 6px; margin-right: 4px; }
 
-    .jm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 15px; }
+    .jm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
     .jm-legend span { font-size: 15px; }
+    .jm-key { color: #505a5f; margin-bottom: 15px; }
+    .jm-key .govuk-tag { font-size: 12px; padding: 1px 6px; }
     .jm-swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -1px; border: 1px solid #b1b4b6; }
 
     .jm-cross { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -190,7 +192,7 @@
           <p class="govuk-body"><strong class="govuk-tag govuk-tag--yellow">Evidence: partial</strong></p>
           <p class="govuk-body-l">One audit cycle — from selecting a producer for audit through preparing the case, booking and conducting the inspection, reporting and follow-up — as run by the pEPR Audit team, which deals mostly with direct registrants and focuses on POM packaging data.</p>
           <p class="govuk-body">Research names the Audit team's role and three unique pain points, and gives an adjacent account (NRW) of how data checks feed targeted site visits, but does not describe the team's own process steps, audit volumes, timings, team size or decision criteria.</p>
-          <p class="govuk-body">Pain points are grounded only in user research and the user-needs register. Opportunities link to the research or analysis doc they come from; items the evidence infers rather than states are tagged <strong class="govuk-tag govuk-tag--yellow" style="font-size: 12px; padding: 1px 6px;">Inferred</strong>. Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
+          <p class="govuk-body">Every item states where it came from. Pain points are grounded only in user research and the user-needs register. Frontstage, backstage and opportunity items link to the research or guidance doc that states them; anything Claude filled in to complete the picture, with no doc stating it, is tagged <strong class="govuk-tag govuk-tag--yellow" style="font-size: 12px; padding: 1px 6px;">Inferred</strong>. Evidence gaps either link to the doc that records the limitation or are tagged <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> (surfaced by this analysis, July 2026, not yet validated with users). Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
         </div>
       </div>
 
@@ -203,6 +205,8 @@
         <span><span class="jm-swatch" style="background: #e9f4ee; border-left: 4px solid #00703c;"></span>Opportunities</span>
         <span><span class="jm-swatch" style="background: #fdf3e8; border-left: 4px solid #b35900;"></span>Evidence gaps</span>
       </div>
+
+      <p class="govuk-body-s jm-key">Provenance: a <strong>source link</strong> means a doc states it &mdash; <strong class="govuk-tag govuk-tag--yellow">Inferred</strong> means Claude filled it in and no doc states it &mdash; <strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong> marks a gap this analysis surfaced rather than one the docs record.</p>
 
       <div class="jm-scroll" tabindex="0" role="region" aria-label="Journey map swimlane diagram &mdash; scrolls horizontally">
         <div class="jm-grid" style="grid-template-columns: 130px repeat(6, minmax(280px, 1fr)); min-width: 1810px;">
@@ -244,35 +248,30 @@
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--frontstage" aria-hidden="true"><use href="#jm-i-user"/></svg>Frontstage<span class="jm-lane-sub">Producer being audited (mostly a direct registrant)</span></div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>Producer has submitted POM packaging data through RPD by the deadline</li>
-              <li>Producer is not aware they are being considered for audit</li>
+              <li>Submits POM packaging data
+                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/PEPR_GUIDANCE">pEPR guidance</a> &mdash; 'Packaging data reporting'</span></li>
+            </ul>
+          </div>
+          <div class="jm-cell jm-lane--frontstage"><p class="jm-empty">No action at this stage</p></div>
+          <div class="jm-cell jm-lane--frontstage">
+            <ul class="jm-items">
+              <li>Agrees a date for the inspection
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>No producer-facing activity evidenced at this stage</li>
+              <li>Hosts the visit and explains how packaging data was compiled
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'NRW — Obligations: monitoring, contacting and guiding'</span></li>
+              <li>Answers questions and shows supporting records
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
+          <div class="jm-cell jm-lane--frontstage"><p class="jm-empty">No action at this stage</p></div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>Producer is contacted by the regulator to arrange a visit</li>
-              <li>Producer agrees a date for the inspection</li>
-            </ul>
-          </div>
-          <div class="jm-cell jm-lane--frontstage">
-            <ul class="jm-items">
-              <li>Producer hosts the visit and walks through how their packaging data was compiled</li>
-              <li>Producer answers questions and shows supporting records</li>
-            </ul>
-          </div>
-          <div class="jm-cell jm-lane--frontstage">
-            <ul class="jm-items">
-              <li>Producer is told the outcome of the visit (how this is communicated is not evidenced)</li>
-            </ul>
-          </div>
-          <div class="jm-cell jm-lane--frontstage">
-            <ul class="jm-items">
-              <li>Producer completes any corrections or follow-up actions arising from the audit (process not evidenced)</li>
+              <li>Completes corrections and follow-up actions from the audit
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
 
@@ -280,40 +279,54 @@
           <div class="jm-cell jm-lane-label jm-visibility"><svg class="jm-icon jm-icon--backstage" aria-hidden="true"><use href="#jm-i-settings"/></svg>Backstage<span class="jm-lane-sub">Audit team</span></div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Analyse POM packaging data, using data from both inside and outside RPD</li>
-              <li>Receive RAG scores from the Data and risk profiling team</li>
-              <li>High-level accuracy checks on submissions (for example unit mix-ups or big year-on-year swings) feed into targeted checks, including site audits (observed at NRW)</li>
+              <li>Analyse POM packaging data from inside and outside RPD
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Audit'</span></li>
+              <li>Receive RAG scores from Data and risk profiling team
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Data and risk profiling'</span></li>
+              <li>Run high-level accuracy checks on submissions to target audits
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'NRW — Obligations: monitoring, contacting and guiding'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Gather producer information from different parts of RPD and put it together in a spreadsheet</li>
-              <li>Confirm producer contact details, checking the most recent CSV submission because RPD may hold stale details</li>
-              <li>Manually check company information against Companies House data</li>
+              <li>Gather producer information from RPD into a spreadsheet
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '3. Organisation overview page'</span></li>
+              <li>Confirm producer contact details against the most recent CSV submission
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Single producer view (SPV)'</span></li>
+              <li>Manually check company information against Companies House data
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '7. Companies House and FAME data integration'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Find the correct producer contact details among several different address types</li>
-              <li>Book the visit with the producer</li>
+              <li>Find correct producer contact details among several address types
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Audit'</span></li>
+              <li>Book the visit with the producer
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Audit'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Conduct the inspection at the producer's site</li>
-              <li>Go through the producer's data with them to check it is accurate and how they came up with it (observed at NRW)</li>
+              <li>Conduct the inspection at the producer's site
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Audit'</span></li>
+              <li>Go through the producer's data with them to check accuracy
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'NRW — Obligations: monitoring, contacting and guiding'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Write up the audit report and inspection findings</li>
-              <li>Store audit reports and visit records outside RPD, separately from the producer record</li>
+              <li>Write up the audit report and inspection findings
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '10. Audit visit management'</span></li>
+              <li>Store audit reports and visit records outside RPD
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '10. Audit visit management'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Track the caseload and progress in spreadsheets</li>
-              <li>Audit findings are combined with RAG scores, packaging data cross-checks and RAM in EA multi-team investigations</li>
+              <li>Track the caseload and progress in spreadsheets
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span></li>
+              <li>Combine audit findings with RAG scores, cross-checks and RAM
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; 'Differences between EA and NIEA'</span></li>
             </ul>
           </div>
 
@@ -339,7 +352,7 @@
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">SPV6</strong></span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--pain"><p class="jm-empty">No research evidence &mdash; see evidence gaps</p></div>
+          <div class="jm-cell jm-lane--pain"><p class="jm-empty">No research evidence — see evidence gaps</p></div>
           <div class="jm-cell jm-lane--pain">
             <ul class="jm-items">
               <li>On NPWD the team could upload audit reports for each producer, but cannot on RPD.
@@ -374,9 +387,9 @@
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">CC4</strong></span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">No research evidence &mdash; see evidence gaps</p></div>
-          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">No research evidence &mdash; see evidence gaps</p></div>
-          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">No research evidence &mdash; see evidence gaps</p></div>
+          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">None identified</p></div>
+          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">None identified</p></div>
+          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">None identified</p></div>
           <div class="jm-cell jm-lane--opportunity">
             <ul class="jm-items">
               <li>A work allocation process built into RPD where regulators can assign tasks, track status, add comments, flag cases and record outcomes.
@@ -389,40 +402,54 @@
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--gap" aria-hidden="true"><use href="#jm-i-help"/></svg>Evidence gaps</div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>What criteria (beyond the RAG score) put a producer on the audit list, and how many are selected per cycle</li>
-              <li>Whether anything other than data signals — complaints, intelligence, referrals from other teams — triggers an audit</li>
-              <li>When in the pEPR year audit selection actually happens</li>
+              <li>What criteria (beyond the RAG score) put a producer on the audit list, and how many are selected per cycle
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether anything other than data signals — complaints, intelligence, referrals from other teams — triggers an audit
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>When in the pEPR year audit selection actually happens
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>Which data sources outside RPD are used in preparation, and how</li>
-              <li>What a prepared audit case contains and how long preparation takes</li>
+              <li>Which data sources outside RPD are used in preparation, and how
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>What a prepared audit case contains and how long preparation takes
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>How visits are scheduled and recorded today, and how much notice producers get</li>
-              <li>What happens when a producer refuses, delays or cannot be reached</li>
+              <li>How visits are scheduled and recorded today, and how much notice producers get
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>What happens when a producer refuses, delays or cannot be reached
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>No pain points about the visit itself were captured in the research</li>
-              <li>What an inspection covers, how long it takes, and what tools or checklists officers use on site</li>
-              <li>Whether the EA Audit team also does desk-based audits, and how the desk-versus-site split is decided (NRW describes both)</li>
+              <li>No pain points about the visit itself were captured in the research
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>What an inspection covers, how long it takes, and what tools or checklists officers use on site
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether the EA Audit team also does desk-based audits, and how the desk-versus-site split is decided (NRW describes both)
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Research gaps'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>What format audit reports take and where they are stored today</li>
-              <li>Who reads or reuses audit reports after they are written</li>
+              <li>What format audit reports take and where they are stored today
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Who reads or reuses audit reports after they are written
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>What triggers escalation from an audit finding to the Compliance or Civil sanctions teams, and what the handoff contains</li>
-              <li>How follow-up actions are tracked to closure today</li>
+              <li>What triggers escalation from an audit finding to the Compliance or Civil sanctions teams, and what the handoff contains
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How follow-up actions are tracked to closure today
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
 
@@ -470,18 +497,26 @@
       </div>
 
       <h2 class="govuk-heading-l govuk-!-margin-top-8">Evidence gaps</h2>
-      <p class="govuk-body">What the research does not yet tell us about this team &mdash; each gap is a candidate for future research and will shape product decisions.</p>
+      <p class="govuk-body">What the research does not yet tell us about this team &mdash; each gap is a candidate for future research and will shape product decisions. Gaps with a source link are limitations the source docs themselves record; gaps tagged <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> were surfaced by this analysis (July 2026) and have not been validated with users.</p>
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           <ul class="jm-gaps-list">
-            <li>Team size and structure are not recorded — the teams research documents team set-up for most other teams but not for Audit.<span class="jm-would">Would inform: Capacity planning and where the Audit team sits in the capability rollout sequence</span></li>
-            <li>Audit volumes are unknown: how many audits happen per year and what share of producers is ever audited.<span class="jm-would">Would inform: Sizing the value of audit-visit management and prioritisation features</span></li>
-            <li>How the RAG score from the Data and risk profiling team is delivered, interpreted and weighted when choosing audit targets.<span class="jm-would">Would inform: Design of risk-signal surfacing and how a ranked producer list should hand off to the Audit team</span></li>
-            <li>Which data sources outside RPD the team uses, and what they add that RPD lacks.<span class="jm-would">Would inform: Scope of the data feed and external integrations on the new platform</span></li>
-            <li>The audit cycle's timing across the pEPR year — whether audits concentrate after the 1 October and 1 April data deadlines or run continuously.<span class="jm-would">Would inform: Workload planning and when to shadow-run any audit tooling pilot</span></li>
-            <li>The mix of desk-based checks and site visits for the EA Audit team, and the criteria for choosing between them (NRW research describes both, but not for this team).<span class="jm-would">Would inform: Whether tooling must support remote and desk audit flows as well as visits</span></li>
-            <li>How audit findings are escalated to the Compliance and Civil sanctions teams, and what evidence the handoff needs to carry.<span class="jm-would">Would inform: Cross-team case-management and evidence-trail requirements</span></li>
-            <li>The producer's experience of being audited — notice given, what they must prepare, and how outcomes are communicated.<span class="jm-would">Would inform: Frontstage design, producer guidance content and notification needs</span></li>
+            <li>Team size and structure are not recorded — the teams research documents team set-up for most other teams but not for Audit.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Capacity planning and where the Audit team sits in the capability rollout sequence</span></li>
+            <li>Audit volumes are unknown: how many audits happen per year and what share of producers is ever audited.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Sizing the value of audit-visit management and prioritisation features</span></li>
+            <li>How the RAG score from the Data and risk profiling team is delivered, interpreted and weighted when choosing audit targets.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Design of risk-signal surfacing and how a ranked producer list should hand off to the Audit team</span></li>
+            <li>Which data sources outside RPD the team uses, and what they add that RPD lacks.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Scope of the data feed and external integrations on the new platform</span></li>
+            <li>The audit cycle's timing across the pEPR year — whether audits concentrate after the 1 October and 1 April data deadlines or run continuously.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Workload planning and when to shadow-run any audit tooling pilot</span></li>
+            <li>The mix of desk-based checks and site visits for the EA Audit team, and the criteria for choosing between them (NRW research describes both, but not for this team).
+              <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Research gaps'</span><span class="jm-would">Would inform: Whether tooling must support remote and desk audit flows as well as visits</span></li>
+            <li>How audit findings are escalated to the Compliance and Civil sanctions teams, and what evidence the handoff needs to carry.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Cross-team case-management and evidence-trail requirements</span></li>
+            <li>The producer's experience of being audited — notice given, what they must prepare, and how outcomes are communicated.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Frontstage design, producer guidance content and notification needs</span></li>
           </ul>
         </div>
       </div>

@@ -96,8 +96,10 @@
     .jm-tags { margin-top: 5px; }
     .jm-tags .govuk-tag { font-size: 12px; padding: 1px 6px; margin-right: 4px; }
 
-    .jm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 15px; }
+    .jm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
     .jm-legend span { font-size: 15px; }
+    .jm-key { color: #505a5f; margin-bottom: 15px; }
+    .jm-key .govuk-tag { font-size: 12px; padding: 1px 6px; }
     .jm-swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -1px; border: 1px solid #b1b4b6; }
 
     .jm-cross { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -190,7 +192,7 @@
           <p class="govuk-body"><strong class="govuk-tag govuk-tag--yellow">Evidence: partial</strong></p>
           <p class="govuk-body-l">The enforcement cycle as experienced by the Civil sanctions team — from a producer being identified as non-compliant after investigation, through evidence building and the sanction decision (fines or "pay what you owe"), to payment recovery and either escalation to criminal proceedings or closure.</p>
           <p class="govuk-body">Research clearly names the team's role, size (6 members) and tool pain points, but the end-to-end enforcement process is described only second-hand — by DAERA and NRW compliance officers, largely under the 2007 regulations — not by the civil sanctions team itself.</p>
-          <p class="govuk-body">Pain points are grounded only in user research and the user-needs register. Opportunities link to the research or analysis doc they come from; items the evidence infers rather than states are tagged <strong class="govuk-tag govuk-tag--yellow" style="font-size: 12px; padding: 1px 6px;">Inferred</strong>. Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
+          <p class="govuk-body">Every item states where it came from. Pain points are grounded only in user research and the user-needs register. Frontstage, backstage and opportunity items link to the research or guidance doc that states them; anything Claude filled in to complete the picture, with no doc stating it, is tagged <strong class="govuk-tag govuk-tag--yellow" style="font-size: 12px; padding: 1px 6px;">Inferred</strong>. Evidence gaps either link to the doc that records the limitation or are tagged <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> (surfaced by this analysis, July 2026, not yet validated with users). Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
         </div>
       </div>
 
@@ -203,6 +205,8 @@
         <span><span class="jm-swatch" style="background: #e9f4ee; border-left: 4px solid #00703c;"></span>Opportunities</span>
         <span><span class="jm-swatch" style="background: #fdf3e8; border-left: 4px solid #b35900;"></span>Evidence gaps</span>
       </div>
+
+      <p class="govuk-body-s jm-key">Provenance: a <strong>source link</strong> means a doc states it &mdash; <strong class="govuk-tag govuk-tag--yellow">Inferred</strong> means Claude filled it in and no doc states it &mdash; <strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong> marks a gap this analysis surfaced rather than one the docs record.</p>
 
       <div class="jm-scroll" tabindex="0" role="region" aria-label="Journey map swimlane diagram &mdash; scrolls horizontally">
         <div class="jm-grid" style="grid-template-columns: 130px repeat(5, minmax(280px, 1fr)); min-width: 1530px;">
@@ -239,71 +243,80 @@
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--frontstage" aria-hidden="true"><use href="#jm-i-user"/></svg>Frontstage<span class="jm-lane-sub">Non-compliant producer</span></div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>Producer misses the 31 January deadline for meeting their recycling obligation or certifying compliance</li>
-              <li>Producer has already received escalating reminder emails and calls from the regulator in the run-up to the deadline</li>
-              <li>Producer may have submitted a certificate declaring their obligation was not met — the system must legally allow this</li>
+              <li>Misses the 31 January deadline
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/pepr-submission-timeline">pEPR submission timeline</a> &mdash; 'Key dates at a glance'</span></li>
+              <li>Submits a certificate declaring the obligation was not met
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'DAERA → Certificates and statements'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>Producer's submitted packaging data and PRN purchase record become the evidence base</li>
-              <li>Producer may be asked for information or explanations as evidence is gathered</li>
+              <li>Submits packaging data and PRN purchase records
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '12. Obligation calculation tool'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>Producer responds to the regulator's enforcement contact — those responses feed the escalation decision</li>
-              <li>Producer faces an estimated fine of £2,000 to £5,000 (regulator conjecture) or paying what they owe</li>
+              <li>Responds to enforcement contact
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Enforcement → Under new regulations'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>Producer receives the fine or the "pay what you owe" demand</li>
-              <li>Producer pays — in one extreme scenario cited, £80,000 was owed in unpurchased PRNs</li>
+              <li>Pays what is owed
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Enforcement → Under new regulations'</span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--frontstage">
-            <ul class="jm-items">
-              <li>Producer may be interviewed under caution</li>
-              <li>Producer may face public prosecution brought through the prosecution service</li>
-            </ul>
-          </div>
+          <div class="jm-cell jm-lane--frontstage"><p class="jm-empty">No action at this stage</p></div>
 
           <!-- Backstage lane (line of visibility above) -->
           <div class="jm-cell jm-lane-label jm-visibility"><svg class="jm-icon jm-icon--backstage" aria-hidden="true"><use href="#jm-i-settings"/></svg>Backstage<span class="jm-lane-sub">Civil sanctions team</span></div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Compliance and audit investigations conclude that a producer is non-compliant</li>
-              <li>The case passes to the six-person civil sanctions team</li>
-              <li>The team reviews the investigation findings and the regulator's chasing history</li>
+              <li>Conclude from investigation that the producer is non-compliant
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Civil sanctions'</span></li>
+              <li>Review investigation findings and chasing history
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Complete an enforcement template — a file evidencing the obligation was not bought and the regulator's chasing history</li>
-              <li>Work out the producer's obligation breakdown by material, activity and nation</li>
-              <li>Pull together submission history and register data from RPD, spreadsheets and past snapshots</li>
+              <li>Complete the enforcement template evidencing non-purchase and chasing history
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Enforcement → Under 2007 regulations'</span></li>
+              <li>Work out the obligation breakdown by material, activity and nation
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '12. Obligation calculation tool'</span></li>
+              <li>Pull submission history and register data from RPD, spreadsheets and snapshots
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '4. Historical data retention and comparison'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Weigh the producer's responses and the evidence to decide whether to sanction or escalate to prosecution</li>
-              <li>Apply the enforcement policy, which is still in development under the new regulations</li>
-              <li>Record the decision and its justification</li>
+              <li>Decide whether to sanction or escalate to prosecution
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Enforcement → Under new regulations'</span></li>
+              <li>Apply the enforcement policy
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Enforcement → Under new regulations'</span></li>
+              <li>Record the decision and justification
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Issue the sanction to the producer</li>
-              <li>Check payments by hand against separate finance spreadsheets, since RPD has no link to FSS</li>
-              <li>Chase outstanding payments</li>
+              <li>Issue the sanction
+                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a> &mdash; 'Penalties for non-compliance'</span></li>
+              <li>Check payments by hand against finance spreadsheets
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '6. Payment and finance integration'</span></li>
+              <li>Chase outstanding payments
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Payment checks (PAY)'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Prepare the evidence file for prosecution</li>
-              <li>Hand over to the prosecution service (CPS in England and Wales, PPS in Northern Ireland)</li>
-              <li>Close cases resolved by payment or a return to compliance</li>
+              <li>Prepare the evidence file for prosecution
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Enforcement → Under 2007 regulations'</span></li>
+              <li>Hand over to the prosecution service
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
+              <li>Close cases resolved by payment or return to compliance
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
 
@@ -388,43 +401,58 @@
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">PAY3</strong></span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">No research evidence &mdash; see evidence gaps</p></div>
+          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">None identified</p></div>
 
           <!-- Evidence gaps lane -->
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--gap" aria-hidden="true"><use href="#jm-i-help"/></svg>Evidence gaps</div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>How cases are referred to the team — the trigger, criteria and handover format are not described in any research</li>
-              <li>Whether the team only receives referrals or also identifies cases itself</li>
-              <li>Annual case volumes for the six-person team are unknown</li>
+              <li>How cases are referred to the team — the trigger, criteria and handover format are not described in any research
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether the team only receives referrals or also identifies cases itself
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Annual case volumes for the six-person team are unknown
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>What the enforcement template contains, and whether the EA civil sanctions team uses the same one DAERA described</li>
-              <li>How long evidence building takes per case, and where the time goes</li>
-              <li>What evidence standard a civil sanction requires compared with a criminal prosecution</li>
+              <li>What the enforcement template contains, and whether the EA civil sanctions team uses the same one DAERA described
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How long evidence building takes per case, and where the time goes
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>What evidence standard a civil sanction requires compared with a criminal prosecution
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>Decision criteria for choosing between a fine, "pay what you owe" and escalation are not documented</li>
-              <li>Actual sanction amounts — the £2,000 to £5,000 range is explicitly flagged as conjecture</li>
-              <li>Who signs off a sanction decision and whether legal teams are involved</li>
+              <li>Decision criteria for choosing between a fine, "pay what you owe" and escalation are not documented
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Actual sanction amounts — the £2,000 to £5,000 range is explicitly flagged as conjecture
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Enforcement — Under new regulations'</span></li>
+              <li>Who signs off a sanction decision and whether legal teams are involved
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>How a sanction is formally issued and what the producer actually receives is not described in any research</li>
-              <li>Whether an appeal route exists and how it affects the case</li>
-              <li>How recovered sums are handled and recorded, given pEPR's cost-recovery model</li>
+              <li>How a sanction is formally issued and what the producer actually receives is not described in any research
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether an appeal route exists and how it affects the case
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How recovered sums are handled and recorded, given pEPR's cost-recovery model
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>What triggers escalation versus closure under the new regulations is not documented</li>
-              <li>How closed cases are recorded and whether outcomes feed back to the compliance, audit and data teams</li>
-              <li>How often cases actually reach prosecution — no volumes exist in the research</li>
+              <li>What triggers escalation versus closure under the new regulations is not documented
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Enforcement — Under new regulations'</span></li>
+              <li>How closed cases are recorded and whether outcomes feed back to the compliance, audit and data teams
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How often cases actually reach prosecution — no volumes exist in the research
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
 
@@ -472,18 +500,26 @@
       </div>
 
       <h2 class="govuk-heading-l govuk-!-margin-top-8">Evidence gaps</h2>
-      <p class="govuk-body">What the research does not yet tell us about this team &mdash; each gap is a candidate for future research and will shape product decisions.</p>
+      <p class="govuk-body">What the research does not yet tell us about this team &mdash; each gap is a candidate for future research and will shape product decisions. Gaps with a source link are limitations the source docs themselves record; gaps tagged <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> were surfaced by this analysis (July 2026) and have not been validated with users.</p>
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           <ul class="jm-gaps-list">
-            <li>No research describes the civil sanctions team's own end-to-end process — the enforcement steps here are borrowed from DAERA and NRW compliance officers describing practice largely under the 2007 regulations.<span class="jm-would">Would inform: Whether this stage structure holds for the EA civil sanctions team, and where discovery research should start</span></li>
-            <li>Case volumes, cycle times and seasonality are unknown — how many cases the 6-person team handles and when they peak.<span class="jm-would">Would inform: Sizing and prioritising enforcement tooling against the other six teams' needs</span></li>
-            <li>The referral mechanism from the compliance and audit teams is undocumented — trigger, criteria, handover artefacts.<span class="jm-would">Would inform: Case-creation, allocation and cross-team handover design</span></li>
-            <li>The mechanics of "pay what you owe" are unknown — how the amount is calculated, notified, collected and evidenced.<span class="jm-would">Would inform: Whether the obligation calculator plus FSS payments integration would actually cover the sanction journey</span></li>
-            <li>The enforcement policy under the new regulations was still in development at the time of the research — sanction types, fine levels and escalation thresholds are unconfirmed.<span class="jm-would">Would inform: What decisions and outcomes the system must support and record; when to re-engage policy owners</span></li>
-            <li>The evidential standard for a civil sanction versus a prosecution is not documented — what an "enforcement-grade" file must contain to survive challenge.<span class="jm-would">Would inform: Requirements for the evidence trail, obligation calculator transparency and audit logging</span></li>
-            <li>No civil sanctions spreadsheet or tracker is described in the grey IT research, so we do not know which spreadsheet job a first release for this team would replace.<span class="jm-would">Would inform: Applying the one-spreadsheet-per-release rollout rule from the caseworking strategy to this team</span></li>
-            <li>Nothing in the research covers what the producer sees or receives during a sanction — notices, deadlines, appeal routes, communication channels.<span class="jm-would">Would inform: The frontstage journey, notification design and any producer-facing enforcement correspondence</span></li>
+            <li>No research describes the civil sanctions team's own end-to-end process — the enforcement steps here are borrowed from DAERA and NRW compliance officers describing practice largely under the 2007 regulations.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Whether this stage structure holds for the EA civil sanctions team, and where discovery research should start</span></li>
+            <li>Case volumes, cycle times and seasonality are unknown — how many cases the 6-person team handles and when they peak.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Sizing and prioritising enforcement tooling against the other six teams' needs</span></li>
+            <li>The referral mechanism from the compliance and audit teams is undocumented — trigger, criteria, handover artefacts.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Case-creation, allocation and cross-team handover design</span></li>
+            <li>The mechanics of "pay what you owe" are unknown — how the amount is calculated, notified, collected and evidenced.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Whether the obligation calculator plus FSS payments integration would actually cover the sanction journey</span></li>
+            <li>The enforcement policy under the new regulations was still in development at the time of the research — sanction types, fine levels and escalation thresholds are unconfirmed.
+              <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Enforcement — Under new regulations'</span><span class="jm-would">Would inform: What decisions and outcomes the system must support and record; when to re-engage policy owners</span></li>
+            <li>The evidential standard for a civil sanction versus a prosecution is not documented — what an "enforcement-grade" file must contain to survive challenge.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Requirements for the evidence trail, obligation calculator transparency and audit logging</span></li>
+            <li>No civil sanctions spreadsheet or tracker is described in the grey IT research, so we do not know which spreadsheet job a first release for this team would replace.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Applying the one-spreadsheet-per-release rollout rule from the caseworking strategy to this team</span></li>
+            <li>Nothing in the research covers what the producer sees or receives during a sanction — notices, deadlines, appeal routes, communication channels.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: The frontstage journey, notification design and any producer-facing enforcement correspondence</span></li>
           </ul>
         </div>
       </div>

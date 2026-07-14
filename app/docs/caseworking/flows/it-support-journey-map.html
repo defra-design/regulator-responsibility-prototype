@@ -96,8 +96,10 @@
     .jm-tags { margin-top: 5px; }
     .jm-tags .govuk-tag { font-size: 12px; padding: 1px 6px; margin-right: 4px; }
 
-    .jm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 15px; }
+    .jm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
     .jm-legend span { font-size: 15px; }
+    .jm-key { color: #505a5f; margin-bottom: 15px; }
+    .jm-key .govuk-tag { font-size: 12px; padding: 1px 6px; }
     .jm-swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -1px; border: 1px solid #b1b4b6; }
 
     .jm-cross { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -190,7 +192,7 @@
           <p class="govuk-body"><strong class="govuk-tag govuk-tag--yellow">Evidence: partial</strong></p>
           <p class="govuk-body-l">The lifecycle of a grey IT tool — from a regulator team's unmet need, through data feeds and build, to daily use and maintenance — as run by the IT cross-team support function. Its frontstage actors are internal customers: the other regulator teams who depend on its spreadsheets, scripts and Power BI reports.</p>
           <p class="govuk-body">Research names the team's role and four unique pain points, and the grey IT landscape it maintains is well evidenced through the feature gaps and trusted data needs, but nothing describes its process, team size, tool inventory, volumes or timings — the stage structure here is constructed, not observed.</p>
-          <p class="govuk-body">Pain points are grounded only in user research and the user-needs register. Opportunities link to the research or analysis doc they come from; items the evidence infers rather than states are tagged <strong class="govuk-tag govuk-tag--yellow" style="font-size: 12px; padding: 1px 6px;">Inferred</strong>. Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
+          <p class="govuk-body">Every item states where it came from. Pain points are grounded only in user research and the user-needs register. Frontstage, backstage and opportunity items link to the research or guidance doc that states them; anything Claude filled in to complete the picture, with no doc stating it, is tagged <strong class="govuk-tag govuk-tag--yellow" style="font-size: 12px; padding: 1px 6px;">Inferred</strong>. Evidence gaps either link to the doc that records the limitation or are tagged <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> (surfaced by this analysis, July 2026, not yet validated with users). Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
         </div>
       </div>
 
@@ -203,6 +205,8 @@
         <span><span class="jm-swatch" style="background: #e9f4ee; border-left: 4px solid #00703c;"></span>Opportunities</span>
         <span><span class="jm-swatch" style="background: #fdf3e8; border-left: 4px solid #b35900;"></span>Evidence gaps</span>
       </div>
+
+      <p class="govuk-body-s jm-key">Provenance: a <strong>source link</strong> means a doc states it &mdash; <strong class="govuk-tag govuk-tag--yellow">Inferred</strong> means Claude filled it in and no doc states it &mdash; <strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong> marks a gap this analysis surfaced rather than one the docs record.</p>
 
       <div class="jm-scroll" tabindex="0" role="region" aria-label="Journey map swimlane diagram &mdash; scrolls horizontally">
         <div class="jm-grid" style="grid-template-columns: 130px repeat(5, minmax(280px, 1fr)); min-width: 1530px;">
@@ -239,33 +243,40 @@
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--frontstage" aria-hidden="true"><use href="#jm-i-user"/></svg>Frontstage<span class="jm-lane-sub">Regulator teams (internal customers)</span></div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>A team finds RPD or the standard Power BI reports cannot do a check, comparison or analysis it needs</li>
-              <li>The team asks for a spreadsheet, script or custom Power BI report — or starts building its own</li>
-              <li>Different teams keep separate spreadsheets, repeating the same work</li>
+              <li>Finds RPD and standard reports cannot do a needed check
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Data and risk profiling'</span></li>
+              <li>Requests or builds a spreadsheet, script or Power BI report
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
+              <li>Keeps separate spreadsheets in each team
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>Teams receive refreshed data copies that are usually 2 to 3 days old</li>
-              <li>Teams wait on the snapshot before their checks and analysis can run</li>
+              <li>Receives refreshed data copies 2 to 3 days old
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Trusted data (TD)'</span></li>
+              <li>Waits for the snapshot before running checks
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>The requesting team receives a custom Power BI report or Excel tool shaped to its checks</li>
+              <li>Receives a custom Power BI report or Excel tool
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '2. Dashboard and management reporting'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>Teams run casework, compliance checks and risk analysis in the tools day to day</li>
-              <li>Team leads plan workload and track progress from spreadsheet dashboard tabs</li>
-              <li>Different teams work from different snapshots of the same data</li>
+              <li>Runs casework, compliance checks and risk analysis in the tools
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span></li>
+              <li>Plans workload and tracks progress in spreadsheet dashboard tabs
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '2. Dashboard and management reporting'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>Teams ask for changes to tools as how they run checks evolves</li>
-              <li>Teams use grey IT partly because they can control how checks are run and make changes themselves</li>
+              <li>Asks for changes to tools
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Compliance checks (CC)'</span></li>
             </ul>
           </div>
 
@@ -273,34 +284,44 @@
           <div class="jm-cell jm-lane-label jm-visibility"><svg class="jm-icon jm-icon--backstage" aria-hidden="true"><use href="#jm-i-settings"/></svg>Backstage<span class="jm-lane-sub">IT cross-team support</span></div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Works across multiple teams, supporting with technical work</li>
-              <li>Scopes what the requesting team needs the tool or report to do</li>
+              <li>Supports multiple teams with technical work
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'IT — cross team support'</span></li>
+              <li>Scopes what the requesting team needs the tool to do
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Runs R scripts that pull a raw data dump from RPD into multiple grey IT locations (EA)</li>
-              <li>Manages raw data and scripts to ensure correct data is fed into tools</li>
-              <li>Keeps copies of past years' data because RPD only retains data for 6 months</li>
+              <li>Runs R scripts pulling raw RPD data into grey IT locations (EA)
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '8. Live data and single source of truth'</span></li>
+              <li>Manages raw data and scripts feeding the tools
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'IT — cross team support'</span></li>
+              <li>Keeps copies of past years' data
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '4. Historical data retention and comparison'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Builds custom Power BI reports</li>
-              <li>Builds Excel and other grey IT tools</li>
-              <li>Connects the tool to the raw-data feed it manages</li>
+              <li>Builds custom Power BI reports
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'IT — cross team support'</span></li>
+              <li>Builds Excel and other grey IT tools
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'IT — cross team support'</span></li>
+              <li>Connects the tool to the raw-data feed
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'IT — cross team support'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Keeps the scripts and data feeds running so each tool stays populated</li>
-              <li>Fields support when tools or data misbehave</li>
+              <li>Keeps scripts and data feeds running
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'IT — cross team support'</span></li>
+              <li>Fields support when tools or data misbehave
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Maintains multiple grey IT tools and custom Power BI reports</li>
-              <li>Knowledge of key tools sits with a few people</li>
+              <li>Maintains multiple grey IT tools and custom Power BI reports
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'IT — cross team support'</span></li>
             </ul>
           </div>
 
@@ -323,7 +344,7 @@
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">TD1</strong></span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--pain"><p class="jm-empty">No research evidence &mdash; see evidence gaps</p></div>
+          <div class="jm-cell jm-lane--pain"><p class="jm-empty">No research evidence — see evidence gaps</p></div>
           <div class="jm-cell jm-lane--pain">
             <ul class="jm-items">
               <li>Regulators work on different snapshots of data within the EA and across the nations, so there is no shared view of the service and regulators do not trust the data they see.
@@ -389,37 +410,52 @@
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--gap" aria-hidden="true"><use href="#jm-i-help"/></svg>Evidence gaps</div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>How requests reach the team — a queue, informal asks, or the team spotting needs itself — and who prioritises them</li>
-              <li>Whether the team builds proactively or only on request, and whether any request backlog or SLA exists</li>
-              <li>Which teams the function actually serves, and whether an equivalent function exists at NIEA, SEPA and NRW</li>
+              <li>How requests reach the team — a queue, informal asks, or the team spotting needs itself — and who prioritises them
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether the team builds proactively or only on request, and whether any request backlog or SLA exists
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Which teams the function actually serves, and whether an equivalent function exists at NIEA, SEPA and NRW
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>Which systems besides RPD feed the scripts, how often each refresh runs, and what happens when a script fails</li>
-              <li>Where the raw data dumps are stored, who can access them, and how they are secured</li>
-              <li>How 'correct data' is verified before it feeds tools — the QA steps and decision criteria are unknown</li>
+              <li>Which systems besides RPD feed the scripts, how often each refresh runs, and what happens when a script fails
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Where the raw data dumps are stored, who can access them, and how they are secured
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How 'correct data' is verified before it feeds tools — the QA steps and decision criteria are unknown
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>No research describes how a tool is built — tooling, testing, versioning, documentation or sign-off</li>
-              <li>How long a typical build takes and how many builds the team does in a year</li>
-              <li>Whether builds follow any shared standards across teams, or each tool is bespoke</li>
+              <li>No research describes how a tool is built — tooling, testing, versioning, documentation or sign-off
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How long a typical build takes and how many builds the team does in a year
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether builds follow any shared standards across teams, or each tool is bespoke
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>How much in-cycle support the team provides — volumes of fix requests, training, or user queries are not researched</li>
-              <li>Whether the team's workload follows the submission-deadline peaks that drive the other teams' workload, or runs flat</li>
-              <li>Which tools are most depended on at peak, and what happens operationally when one breaks mid-cycle</li>
+              <li>How much in-cycle support the team provides — volumes of fix requests, training, or user queries are not researched
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether the team's workload follows the submission-deadline peaks that drive the other teams' workload, or runs flat
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Which tools are most depended on at peak, and what happens operationally when one breaks mid-cycle
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>How many tools the estate contains, who maintains each, and how change requests are tracked and prioritised</li>
-              <li>How often tools break when RPD or its data extracts change, and how long fixes take</li>
-              <li>What continuity practice exists — documentation, handover, cover — for when a key tool maintainer leaves</li>
+              <li>How many tools the estate contains, who maintains each, and how change requests are tracked and prioritised
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How often tools break when RPD or its data extracts change, and how long fixes take
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>What continuity practice exists — documentation, handover, cover — for when a key tool maintainer leaves
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
 
@@ -454,18 +490,26 @@
       </div>
 
       <h2 class="govuk-heading-l govuk-!-margin-top-8">Evidence gaps</h2>
-      <p class="govuk-body">What the research does not yet tell us about this team &mdash; each gap is a candidate for future research and will shape product decisions.</p>
+      <p class="govuk-body">What the research does not yet tell us about this team &mdash; each gap is a candidate for future research and will shape product decisions. Gaps with a source link are limitations the source docs themselves record; gaps tagged <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> were surfaced by this analysis (July 2026) and have not been validated with users.</p>
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           <ul class="jm-gaps-list">
-            <li>No team set-up data exists — the Regulator teams research gives headcounts for every other team but not for IT cross-team support, so its size, structure and where it sits organisationally are unknown.<span class="jm-would">Would inform: Sizing the impact of moving grey IT on-service, and knowing who to involve in a pilot</span></li>
-            <li>No inventory of the grey IT estate exists — which tools, for which teams, on what refresh cycle, and which are 'key'.<span class="jm-would">Would inform: Prioritising which spreadsheet job the service replaces first in the team-by-team migration</span></li>
-            <li>The team's own process was never observed — how work arrives, how it is prioritised, and how a request becomes a tool are all inferred in this map, not researched.<span class="jm-would">Would inform: Validating or correcting the stage structure of this blueprint before it is used for design decisions</span></li>
-            <li>No timings or volumes are recorded — how long a data refresh, report build or change takes, or how much of the team's time goes to maintenance versus new builds.<span class="jm-would">Would inform: The effort baseline the opportunity docs say to capture now, so any on-service replacement is measurable</span></li>
-            <li>Whether an equivalent IT support function exists at NIEA, SEPA and NRW is unknown — the grey IT research contrasts EA's R-script pipeline with NIEA's single master spreadsheet, and the Atos research on DAERA and NRW mentions no such role.<span class="jm-would">Would inform: Whether the build-once, roll-out-to-every-team assumption holds across all four regulators</span></li>
-            <li>The 'key tools maintained by a few' risk is stated but unexplored — no evidence on documentation, handover practice, or what has happened when a maintainer left.<span class="jm-would">Would inform: How urgent the resilience case for on-service replacement is, and what continuity support is needed during transition</span></li>
-            <li>How the team assures data correctness before it feeds tools — its validation steps and decision criteria — is not researched.<span class="jm-would">Would inform: What validation the CDP read-only data feed must replicate to be trusted as a replacement</span></li>
-            <li>The team's relationship to the data and risk profiling team is unclear — both build Power BI reports, and the research does not say where one team's work ends and the other's begins.<span class="jm-would">Would inform: Which team the analytical-dashboard capability should be designed and piloted with</span></li>
+            <li>No team set-up data exists — the Regulator teams research gives headcounts for every other team but not for IT cross-team support, so its size, structure and where it sits organisationally are unknown.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Sizing the impact of moving grey IT on-service, and knowing who to involve in a pilot</span></li>
+            <li>No inventory of the grey IT estate exists — which tools, for which teams, on what refresh cycle, and which are 'key'.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Prioritising which spreadsheet job the service replaces first in the team-by-team migration</span></li>
+            <li>The team's own process was never observed — how work arrives, how it is prioritised, and how a request becomes a tool are all inferred in this map, not researched.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Validating or correcting the stage structure of this blueprint before it is used for design decisions</span></li>
+            <li>No timings or volumes are recorded — how long a data refresh, report build or change takes, or how much of the team's time goes to maintenance versus new builds.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: The effort baseline the opportunity docs say to capture now, so any on-service replacement is measurable</span></li>
+            <li>Whether an equivalent IT support function exists at NIEA, SEPA and NRW is unknown — the grey IT research contrasts EA's R-script pipeline with NIEA's single master spreadsheet, and the Atos research on DAERA and NRW mentions no such role.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Whether the build-once, roll-out-to-every-team assumption holds across all four regulators</span></li>
+            <li>The 'key tools maintained by a few' risk is stated but unexplored — no evidence on documentation, handover practice, or what has happened when a maintainer left.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: How urgent the resilience case for on-service replacement is, and what continuity support is needed during transition</span></li>
+            <li>How the team assures data correctness before it feeds tools — its validation steps and decision criteria — is not researched.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: What validation the CDP read-only data feed must replicate to be trusted as a replacement</span></li>
+            <li>The team's relationship to the data and risk profiling team is unclear — both build Power BI reports, and the research does not say where one team's work ends and the other's begins.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Which team the analytical-dashboard capability should be designed and piloted with</span></li>
           </ul>
         </div>
       </div>

@@ -96,8 +96,10 @@
     .jm-tags { margin-top: 5px; }
     .jm-tags .govuk-tag { font-size: 12px; padding: 1px 6px; margin-right: 4px; }
 
-    .jm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 15px; }
+    .jm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
     .jm-legend span { font-size: 15px; }
+    .jm-key { color: #505a5f; margin-bottom: 15px; }
+    .jm-key .govuk-tag { font-size: 12px; padding: 1px 6px; }
     .jm-swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -1px; border: 1px solid #b1b4b6; }
 
     .jm-cross { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -190,7 +192,7 @@
           <p class="govuk-body"><strong class="govuk-tag govuk-tag--yellow">Evidence: partial</strong></p>
           <p class="govuk-body-l">The enrolment journey as experienced by the national Enrolments team — from an organisation (direct registrant or compliance scheme operator) starting enrolment, through checking the approved person against Companies House, to the approve or reject decision and any re-enrolment attempts. Enrolment is one-time per organisation and runs all year, upstream of the annual registration and data cycle.</p>
           <p class="govuk-body">Research names the team, its size, remit and three unique pain points, and the grey-IT feature gaps confirm its Companies House and case-tracking problems — but no source describes the enrolment process step by step, its volumes, timings or decision criteria.</p>
-          <p class="govuk-body">Pain points are grounded only in user research and the user-needs register. Opportunities link to the research or analysis doc they come from; items the evidence infers rather than states are tagged <strong class="govuk-tag govuk-tag--yellow" style="font-size: 12px; padding: 1px 6px;">Inferred</strong>. Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
+          <p class="govuk-body">Every item states where it came from. Pain points are grounded only in user research and the user-needs register. Frontstage, backstage and opportunity items link to the research or guidance doc that states them; anything Claude filled in to complete the picture, with no doc stating it, is tagged <strong class="govuk-tag govuk-tag--yellow" style="font-size: 12px; padding: 1px 6px;">Inferred</strong>. Evidence gaps either link to the doc that records the limitation or are tagged <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> (surfaced by this analysis, July 2026, not yet validated with users). Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
         </div>
       </div>
 
@@ -203,6 +205,8 @@
         <span><span class="jm-swatch" style="background: #e9f4ee; border-left: 4px solid #00703c;"></span>Opportunities</span>
         <span><span class="jm-swatch" style="background: #fdf3e8; border-left: 4px solid #b35900;"></span>Evidence gaps</span>
       </div>
+
+      <p class="govuk-body-s jm-key">Provenance: a <strong>source link</strong> means a doc states it &mdash; <strong class="govuk-tag govuk-tag--yellow">Inferred</strong> means Claude filled it in and no doc states it &mdash; <strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong> marks a gap this analysis surfaced rather than one the docs record.</p>
 
       <div class="jm-scroll" tabindex="0" role="region" aria-label="Journey map swimlane diagram &mdash; scrolls horizontally">
         <div class="jm-grid" style="grid-template-columns: 130px repeat(5, minmax(280px, 1fr)); min-width: 1530px;">
@@ -239,61 +243,65 @@
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--frontstage" aria-hidden="true"><use href="#jm-i-user"/></svg>Frontstage<span class="jm-lane-sub">Producer or compliance scheme operator — acting through their approved person</span></div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>Creates an organisation account and provides organisation details</li>
-              <li>Nominates the approved person who will submit data on the organisation's behalf</li>
-              <li>An approved user can invite admin, basic and delegated users to join the organisation</li>
+              <li>Creates an organisation account and provides organisation details
+                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a> &mdash; 'What you can do in your account'</span></li>
+              <li>Nominates an approved person
+                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/PEPR_GUIDANCE">pEPR guidance</a> &mdash; 'Registration'</span></li>
+              <li>Invites admin, basic and delegated users to the organisation
+                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/rpd_roles">RPD roles</a> &mdash; 'Permissions matrix'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>Waits for the enrolment outcome</li>
+              <li>Waits for the enrolment outcome
+                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a> &mdash; 'Getting approval to submit data'</span></li>
+            </ul>
+          </div>
+          <div class="jm-cell jm-lane--frontstage"><p class="jm-empty">No action at this stage</p></div>
+          <div class="jm-cell jm-lane--frontstage">
+            <ul class="jm-items">
+              <li>Receives the enrolment outcome
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>No visible activity — the check happens inside the regulator</li>
-            </ul>
-          </div>
-          <div class="jm-cell jm-lane--frontstage">
-            <ul class="jm-items">
-              <li>Receives the enrolment outcome</li>
-              <li>If approved, the organisation can go on to register and submit packaging data</li>
-            </ul>
-          </div>
-          <div class="jm-cell jm-lane--frontstage">
-            <ul class="jm-items">
-              <li>Attempts to enrol again, encountering issues with emails and Org IDs</li>
+              <li>Attempts to enrol again
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Enrolments'</span></li>
             </ul>
           </div>
 
           <!-- Backstage lane (line of visibility above) -->
           <div class="jm-cell jm-lane-label jm-visibility"><svg class="jm-icon jm-icon--backstage" aria-hidden="true"><use href="#jm-i-settings"/></svg>Backstage<span class="jm-lane-sub">Enrolments team</span></div>
+          <div class="jm-cell jm-lane--backstage jm-visibility"><p class="jm-empty">No action at this stage</p></div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>No team activity evidenced at this point — enrolment applications accumulate for review</li>
+              <li>Covers enrolments for CSOs and direct registrants
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Enrolments'</span></li>
+              <li>Tracks caseload, progress and task statuses in spreadsheets
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>A national team of 6 (and growing) covers enrolments for both CSOs and direct registrants</li>
-              <li>Caseload is tracked in spreadsheets — who works on each case, progress and task statuses</li>
+              <li>Checks approved person details for each enrolling organisation
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Enrolments'</span></li>
+              <li>Runs Companies House checks manually on the website or FAME
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Compliance checks (CC)'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Checks approved person details for each enrolling organisation</li>
-              <li>Runs Companies House checks manually — directly on the Companies House website or via third-party software (FAME)</li>
+              <li>Approves or rejects users representing an organisation
+                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/rpd_roles">RPD roles</a> &mdash; 'Permissions matrix'</span></li>
+              <li>Records the decision; keeps failure reasons outside the service
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Regulator admin and basic users can approve or reject an approved or delegated user to represent an organisation</li>
-              <li>Records the decision; validation failure reasons are kept outside the service</li>
-            </ul>
-          </div>
-          <div class="jm-cell jm-lane--backstage jm-visibility">
-            <ul class="jm-items">
-              <li>Tracks multiple enrolment attempts per organisation and links identities across attempts — currently in spreadsheets</li>
+              <li>Tracks repeat enrolment attempts and links identities in spreadsheets
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span></li>
             </ul>
           </div>
 
@@ -346,7 +354,7 @@
 
           <!-- Opportunities lane -->
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--opportunity" aria-hidden="true"><use href="#jm-i-bulb"/></svg>Opportunities</div>
-          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">No research evidence &mdash; see evidence gaps</p></div>
+          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">None identified</p></div>
           <div class="jm-cell jm-lane--opportunity">
             <ul class="jm-items">
               <li>A work allocation process built into the service where regulators can assign tasks, track status, add comments, flag cases and record outcomes.
@@ -383,37 +391,52 @@
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--gap" aria-hidden="true"><use href="#jm-i-help"/></svg>Evidence gaps</div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>What the common approved-person errors are, and how often organisations get the nomination wrong</li>
-              <li>Whether the team does any proactive support or outreach before an application is submitted</li>
-              <li>Whether the enrolment journey differs for CSOs and direct registrants</li>
+              <li>What the common approved-person errors are, and how often organisations get the nomination wrong
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether the team does any proactive support or outreach before an application is submitted
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether the enrolment journey differs for CSOs and direct registrants
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>How new enrolment applications are surfaced to the team — a queue, a report, or manual checking</li>
-              <li>Whether cases are allocated to named individuals or worked from a shared pool</li>
-              <li>Enrolment volumes, and whether they spike ahead of the registration deadlines</li>
+              <li>How new enrolment applications are surfaced to the team — a queue, a report, or manual checking
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether cases are allocated to named individuals or worked from a shared pool
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Enrolment volumes, and whether they spike ahead of the registration deadlines
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>Which fields are checked against Companies House, and what counts as a validation failure</li>
-              <li>How discrepancies are resolved with the applicant — query, correction or outright rejection</li>
-              <li>How organisations without a Companies House record (partnerships, sole traders) are verified</li>
+              <li>Which fields are checked against Companies House, and what counts as a validation failure
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How discrepancies are resolved with the applicant — query, correction or outright rejection
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How organisations without a Companies House record (partnerships, sole traders) are verified
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>The decision criteria for rejecting an enrolment, and how rejections are communicated to applicants</li>
-              <li>How long decisions actually take against the 28-day window</li>
-              <li>Whether a rejection routes the applicant to guidance or support</li>
+              <li>The decision criteria for rejecting an enrolment, and how rejections are communicated to applicants
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How long decisions actually take against the 28-day window
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether a rejection routes the applicant to guidance or support
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>What the email and Org ID issues actually are — duplicate accounts, locked email addresses, or a new ID per attempt</li>
-              <li>What triggers re-enrolment — rejection, change of approved person, or organisational restructure</li>
-              <li>The volume of re-enrolments relative to first-time enrolments</li>
+              <li>What the email and Org ID issues actually are — duplicate accounts, locked email addresses, or a new ID per attempt
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>What triggers re-enrolment — rejection, change of approved person, or organisational restructure
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>The volume of re-enrolments relative to first-time enrolments
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
 
@@ -455,18 +478,26 @@
       </div>
 
       <h2 class="govuk-heading-l govuk-!-margin-top-8">Evidence gaps</h2>
-      <p class="govuk-body">What the research does not yet tell us about this team &mdash; each gap is a candidate for future research and will shape product decisions.</p>
+      <p class="govuk-body">What the research does not yet tell us about this team &mdash; each gap is a candidate for future research and will shape product decisions. Gaps with a source link are limitations the source docs themselves record; gaps tagged <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> were surfaced by this analysis (July 2026) and have not been validated with users.</p>
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           <ul class="jm-gaps-list">
-            <li>No source describes the team's end-to-end process — the order of checks, who does what, and where the decision points sit; this blueprint's stages are assembled from fragments.<span class="jm-would">Would inform: Whether the staging here is right, and where automation and casework support should land first for this team</span></li>
-            <li>Enrolment volumes are unknown — applications per month, seasonality against the 1 October and 1 April registration peaks, and the split between CSOs and direct registrants.<span class="jm-would">Would inform: Prioritisation of the Enrolments team against other teams, and capacity planning for an enrolments queue</span></li>
-            <li>The up-to-28-day approved-person window is documented, but actual elapsed decision times and any SLA performance are not.<span class="jm-would">Would inform: Whether decision speed is a problem worth solving, or the pain is only in the manual checking</span></li>
-            <li>The Companies House validation issues are named but not detailed — which fields fail, for which organisation types, and how often.<span class="jm-would">Would inform: The rule design for automated Companies House checks (CC4) and what the integration must match on</span></li>
-            <li>The re-enrolment email and Org ID issues are named but not explained — whether they are duplicate accounts, unreleasable email addresses, or new Org IDs breaking history.<span class="jm-would">Would inform: The identity model needed to link enrolment attempts to one organisation</span></li>
-            <li>Nothing is known about the team's working tools beyond the general spreadsheet pattern — which tracker they keep, whether they have FAME access, or how work is divided among the six members.<span class="jm-would">Would inform: The shadow-running and spreadsheet-replacement plan in the capability build approach</span></li>
-            <li>The CoC user research (DAERA, NRW) does not touch enrolment work, and no equivalent interview write-up exists for the Enrolments team.<span class="jm-would">Would inform: Whether a dedicated enrolments research round is needed before designing this team's journey</span></li>
-            <li>It is unknown whether enrolling CSO operators are handled differently from direct registrants — different checks, different risk, or the same checklist.<span class="jm-would">Would inform: Whether one enrolment journey covers both populations or the design needs two variants</span></li>
+            <li>No source describes the team's end-to-end process — the order of checks, who does what, and where the decision points sit; this blueprint's stages are assembled from fragments.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Whether the staging here is right, and where automation and casework support should land first for this team</span></li>
+            <li>Enrolment volumes are unknown — applications per month, seasonality against the 1 October and 1 April registration peaks, and the split between CSOs and direct registrants.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Prioritisation of the Enrolments team against other teams, and capacity planning for an enrolments queue</span></li>
+            <li>The up-to-28-day approved-person window is documented, but actual elapsed decision times and any SLA performance are not.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Whether decision speed is a problem worth solving, or the pain is only in the manual checking</span></li>
+            <li>The Companies House validation issues are named but not detailed — which fields fail, for which organisation types, and how often.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: The rule design for automated Companies House checks (CC4) and what the integration must match on</span></li>
+            <li>The re-enrolment email and Org ID issues are named but not explained — whether they are duplicate accounts, unreleasable email addresses, or new Org IDs breaking history.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: The identity model needed to link enrolment attempts to one organisation</span></li>
+            <li>Nothing is known about the team's working tools beyond the general spreadsheet pattern — which tracker they keep, whether they have FAME access, or how work is divided among the six members.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: The shadow-running and spreadsheet-replacement plan in the capability build approach</span></li>
+            <li>The CoC user research (DAERA, NRW) does not touch enrolment work, and no equivalent interview write-up exists for the Enrolments team.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Whether a dedicated enrolments research round is needed before designing this team's journey</span></li>
+            <li>It is unknown whether enrolling CSO operators are handled differently from direct registrants — different checks, different risk, or the same checklist.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Whether one enrolment journey covers both populations or the design needs two variants</span></li>
           </ul>
         </div>
       </div>

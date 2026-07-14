@@ -96,8 +96,10 @@
     .jm-tags { margin-top: 5px; }
     .jm-tags .govuk-tag { font-size: 12px; padding: 1px 6px; margin-right: 4px; }
 
-    .jm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 15px; }
+    .jm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
     .jm-legend span { font-size: 15px; }
+    .jm-key { color: #505a5f; margin-bottom: 15px; }
+    .jm-key .govuk-tag { font-size: 12px; padding: 1px 6px; }
     .jm-swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -1px; border: 1px solid #b1b4b6; }
 
     .jm-cross { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -190,7 +192,7 @@
           <p class="govuk-body"><strong class="govuk-tag govuk-tag--yellow">Evidence: partial</strong></p>
           <p class="govuk-body-l">The annual drop-off and free-rider investigation cycle as run by the pEPR Compliance team (EA: 7 members, 1 team lead), from the registration deadlines that fix the comparison population through identification and investigation to resolution or handover to Civil sanctions.</p>
           <p class="govuk-body">Research names the team's remit (drop-offs, free riders, investigative data comparison), size and pain points clearly, but does not map their process steps, case volumes, timings, decision criteria or the producer-side experience.</p>
-          <p class="govuk-body">Pain points are grounded only in user research and the user-needs register. Opportunities link to the research or analysis doc they come from; items the evidence infers rather than states are tagged <strong class="govuk-tag govuk-tag--yellow" style="font-size: 12px; padding: 1px 6px;">Inferred</strong>. Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
+          <p class="govuk-body">Every item states where it came from. Pain points are grounded only in user research and the user-needs register. Frontstage, backstage and opportunity items link to the research or guidance doc that states them; anything Claude filled in to complete the picture, with no doc stating it, is tagged <strong class="govuk-tag govuk-tag--yellow" style="font-size: 12px; padding: 1px 6px;">Inferred</strong>. Evidence gaps either link to the doc that records the limitation or are tagged <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> (surfaced by this analysis, July 2026, not yet validated with users). Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
         </div>
       </div>
 
@@ -203,6 +205,8 @@
         <span><span class="jm-swatch" style="background: #e9f4ee; border-left: 4px solid #00703c;"></span>Opportunities</span>
         <span><span class="jm-swatch" style="background: #fdf3e8; border-left: 4px solid #b35900;"></span>Evidence gaps</span>
       </div>
+
+      <p class="govuk-body-s jm-key">Provenance: a <strong>source link</strong> means a doc states it &mdash; <strong class="govuk-tag govuk-tag--yellow">Inferred</strong> means Claude filled it in and no doc states it &mdash; <strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong> marks a gap this analysis surfaced rather than one the docs record.</p>
 
       <div class="jm-scroll" tabindex="0" role="region" aria-label="Journey map swimlane diagram &mdash; scrolls horizontally">
         <div class="jm-grid" style="grid-template-columns: 130px repeat(5, minmax(280px, 1fr)); min-width: 1530px;">
@@ -239,33 +243,31 @@
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--frontstage" aria-hidden="true"><use href="#jm-i-user"/></svg>Frontstage<span class="jm-lane-sub">Producer under investigation (drop-off or free rider)</span></div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>A producer that registered last year fails to register by this year's deadline — deliberately, by oversight, or because it is no longer liable</li>
-              <li>A liable organisation that has never registered carries on trading with no contact from the regulator</li>
-              <li>Compliant producers register on time and never encounter this team's work</li>
+              <li>Fails to register by this year's deadline
+                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a> &mdash; 'Packaging producer responsibility monitoring plan 2025 — 3. Our monitoring activity'</span></li>
+              <li>Trades on without ever registering
+                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a> &mdash; 'Packaging producer responsibility monitoring plan 2025 — 3. Our monitoring activity'</span></li>
+              <li>Registers on time
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>The producer sees nothing — there is no contact at this point and no sign it has been flagged</li>
-              <li>A free rider continues trading unregistered</li>
+              <li>Continues trading unregistered
+                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a> &mdash; 'Packaging producer responsibility monitoring plan 2025 — 3. Our monitoring activity'</span></li>
+            </ul>
+          </div>
+          <div class="jm-cell jm-lane--frontstage"><p class="jm-empty">No action at this stage</p></div>
+          <div class="jm-cell jm-lane--frontstage">
+            <ul class="jm-items">
+              <li>Registers late, disputes liability, or does not respond
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>The producer remains unaware an investigation picture is being assembled</li>
-              <li>The producer's public record at Companies House is examined without its involvement</li>
-            </ul>
-          </div>
-          <div class="jm-cell jm-lane--frontstage">
-            <ul class="jm-items">
-              <li>The producer receives contact from the regulator chasing its missing registration or data — the first point it becomes aware of the case</li>
-              <li>The producer responds: registering late, disputing liability, or not responding at all</li>
-            </ul>
-          </div>
-          <div class="jm-cell jm-lane--frontstage">
-            <ul class="jm-items">
-              <li>The producer registers, corrects its position or demonstrates it is no longer liable, and the case closes</li>
-              <li>A producer confirmed as non-compliant faces enforcement — civil sanctions such as fines or 'pay what you owe'</li>
+              <li>Registers, corrects its position, or demonstrates it is no longer liable
+                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/gov-guidance">GOV.UK guidance</a> &mdash; 'Packaging producer responsibility monitoring plan 2025 — 4. Non-compliance'</span></li>
             </ul>
           </div>
 
@@ -273,37 +275,50 @@
           <div class="jm-cell jm-lane-label jm-visibility"><svg class="jm-icon jm-icon--backstage" aria-hidden="true"><use href="#jm-i-settings"/></svg>Backstage<span class="jm-lane-sub">Compliance team</span></div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>The registration deadlines pass, fixing the population to compare against last year's register</li>
-              <li>The team downloads a snapshot of RPD data to work from</li>
-              <li>Post-deadline high-level checks on submissions begin, which at NRW include picking up drop-offs — registered or submitted data previously and now none</li>
+              <li>Downloads a snapshot of RPD data to work from
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Compliance'</span></li>
+              <li>Starts post-deadline high-level checks on submissions, picking up drop-offs
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'NRW — Obligations: monitoring, contacting and guiding'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Compare this year's registered producer population against last year's to spot drop-offs</li>
-              <li>Cross-reference external data sources, including Companies House, against the register to identify liable organisations that never registered</li>
-              <li>Work through manual Excel trackers, identifying anomalies by hand from the downloaded snapshots</li>
+              <li>Compares this year's registered producer population against last year's
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '9. Compliance investigation tooling'</span></li>
+              <li>Cross-references external sources, including Companies House, against the register
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '7. Companies House and FAME data integration'</span></li>
+              <li>Works through manual Excel trackers, identifying anomalies by hand
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Compliance'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Analyse and compare data using sources both inside and outside RPD</li>
-              <li>At the EA, combine multiple data signals — organisation data, packaging data, RAG scores and audit findings — into an investigation picture; NIEA stays at producer-level profile checks</li>
-              <li>Check company information against Companies House, on the website or via FAME</li>
-              <li>Refer back to past years' submission data kept in the team's own spreadsheets</li>
+              <li>Analyses and compares data from sources inside and outside RPD
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Compliance'</span></li>
+              <li>Combines organisation data, packaging data, RAG scores and audit findings
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '9. Compliance investigation tooling'</span></li>
+              <li>Checks company information against Companies House or FAME
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Compliance checks (CC)'</span></li>
+              <li>Refers back to past years' submission data in own spreadsheets
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '4. Historical data retention and comparison'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Chase drop-offs as part of post-deadline high-level checks, feeding into targeted checks — more in-depth desk-based checks, a site audit, or visiting the producer to go through their data</li>
-              <li>Send chasing and nudging emails manually</li>
-              <li>Record contact and case information across SharePoint folders and grey IT spreadsheets</li>
+              <li>Chases drop-offs, then runs desk-based checks, site audits or producer visits
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'NRW — Obligations: monitoring, contacting and guiding'</span></li>
+              <li>Sends chasing and nudging emails manually
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Service alerts and notifications (SAN)'</span></li>
+              <li>Records contact and case information across SharePoint folders and spreadsheets
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Single producer view (SPV)'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Hand producers identified as non-compliant after investigation to the Civil sanctions team, which bridges non-compliance and criminal procedures</li>
-              <li>Record the outcome in the team's manual trackers</li>
+              <li>Hands non-compliant producers to the Civil sanctions team
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Civil sanctions'</span></li>
+              <li>Records the outcome in manual trackers
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '1. Workflow and case management'</span></li>
             </ul>
           </div>
 
@@ -349,7 +364,7 @@
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">SAN1</strong></span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--pain"><p class="jm-empty">No research evidence &mdash; see evidence gaps</p></div>
+          <div class="jm-cell jm-lane--pain"><p class="jm-empty">No research evidence — see evidence gaps</p></div>
 
           <!-- Opportunities lane -->
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--opportunity" aria-hidden="true"><use href="#jm-i-bulb"/></svg>Opportunities</div>
@@ -405,37 +420,52 @@
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--gap" aria-hidden="true"><use href="#jm-i-help"/></svg>Evidence gaps</div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>What actually triggers the team's cycle — a scheduled sweep after each deadline, ad hoc snapshots, or referrals from other teams</li>
-              <li>Whether the 1 October (large) or 1 April (small) deadline dominates the team's workload</li>
-              <li>How long after the deadline the team waits before treating a non-registration as a drop-off</li>
+              <li>What actually triggers the team's cycle — a scheduled sweep after each deadline, ad hoc snapshots, or referrals from other teams
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether the 1 October (large) or 1 April (small) deadline dominates the team's workload
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How long after the deadline the team waits before treating a non-registration as a drop-off
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>How free-rider leads originate today — which external sources, referrals or intelligence start a case</li>
-              <li>How leads are triaged or prioritised once identified, and how many a cycle produces</li>
-              <li>What the manual Excel trackers actually contain — no drop-off or free-rider tracker appears in the decoded spreadsheet set</li>
+              <li>How free-rider leads originate today — which external sources, referrals or intelligence start a case
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How leads are triaged or prioritised once identified, and how many a cycle produces
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>What the manual Excel trackers actually contain — no drop-off or free-rider tracker appears in the decoded spreadsheet set
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>The decision criteria for concluding a producer is liable or non-compliant — thresholds, evidence standards, and how liability is established for a free rider</li>
-              <li>Which external data sources beyond Companies House and FAME the team draws on — 'sources outside RPD' is never itemised</li>
-              <li>How long an investigation typically takes and how many are open at once</li>
+              <li>The decision criteria for concluding a producer is liable or non-compliant — thresholds, evidence standards, and how liability is established for a free rider
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Which external data sources beyond Companies House and FAME the team draws on — 'sources outside RPD' is never itemised
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How long an investigation typically takes and how many are open at once
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>The channels, templates, tone and cadence the Compliance team uses to contact drop-offs and free riders — the atos evidence on chasing cadence covers obligations, not investigations</li>
-              <li>What powers or process govern first contact with an unregistered organisation that has never used the service</li>
-              <li>How producer responses are recorded, tracked and judged</li>
+              <li>The channels, templates, tone and cadence the Compliance team uses to contact drop-offs and free riders — the atos evidence on chasing cadence covers obligations, not investigations
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>What powers or process govern first contact with an unregistered organisation that has never used the service
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How producer responses are recorded, tracked and judged
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>No research evidences pain points at this stage for the Compliance team — the Civil sanctions pain points (insufficient obligations calculator, no public-register reports) belong to the receiving team</li>
-              <li>What criteria and evidence pack the handover to Civil sanctions requires, and in what format</li>
-              <li>What share of cases close as legitimate (below threshold, joined a scheme, ceased trading) versus escalate, and whether outcomes feed back into next year's identification</li>
+              <li>No research evidences pain points at this stage for the Compliance team — the Civil sanctions pain points (insufficient obligations calculator, no public-register reports) belong to the receiving team
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>What criteria and evidence pack the handover to Civil sanctions requires, and in what format
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>What share of cases close as legitimate (below threshold, joined a scheme, ceased trading) versus escalate, and whether outcomes feed back into next year's identification
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
 
@@ -489,18 +519,26 @@
       </div>
 
       <h2 class="govuk-heading-l govuk-!-margin-top-8">Evidence gaps</h2>
-      <p class="govuk-body">What the research does not yet tell us about this team &mdash; each gap is a candidate for future research and will shape product decisions.</p>
+      <p class="govuk-body">What the research does not yet tell us about this team &mdash; each gap is a candidate for future research and will shape product decisions. Gaps with a source link are limitations the source docs themselves record; gaps tagged <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> were surfaced by this analysis (July 2026) and have not been validated with users.</p>
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           <ul class="jm-gaps-list">
-            <li>No research maps the Compliance team's process end to end — the five stages here are assembled from fragments (team remit, grey IT gaps, NRW drop-off chasing), not from observing a case flow.<span class="jm-would">Would inform: Validating this blueprint with the team and designing casework flows that match how a drop-off or free-rider case actually moves</span></li>
-            <li>No volume data exists: how many drop-offs and free riders arise per cycle, or how the 7-person team's time splits between the two case types and between error-correction and genuine investigation.<span class="jm-would">Would inform: Prioritising drop-off versus free-rider tooling and sizing the time-saving claim, which the opportunities doc notes is design intent not measured</span></li>
-            <li>The external data sources the team uses beyond Companies House and FAME are never itemised — 'data sources both inside and outside RPD' and the 'External intelligence and leads' data group are unspecified.<span class="jm-would">Would inform: Integration requirements for any free-rider identification tool</span></li>
-            <li>No research covers the criteria that distinguish a legitimate drop-off (below threshold, joined a compliance scheme, ceased trading) from non-compliance.<span class="jm-would">Would inform: What decision support, checklists and evidence capture an investigation feature needs</span></li>
-            <li>Nothing documents the producer-side experience of being investigated or chased by this team — channels, wording, cadence or response behaviour; the atos chasing evidence covers PRN obligations, not registration investigations.<span class="jm-would">Would inform: Communication, notification and query design for investigation contact</span></li>
-            <li>The handover from Compliance to Civil sanctions — trigger, evidence requirements, format — is undocumented, though the teams research confirms it happens.<span class="jm-would">Would inform: The evidence-trail requirement (what must be recorded during investigation for enforcement to stand up) and cross-team case handoff design</span></li>
-            <li>None of the 28 decoded regulator spreadsheets is identified as the Compliance team's drop-off or free-rider tracker, so their actual working tool has not been analysed.<span class="jm-would">Would inform: Whether the 'lift the existing rulebook' approach used for direct registrants can be repeated for this team</span></li>
-            <li>Evidence is EA-centred; NIEA is noted as not taking on wider investigations, NRW and DAERA research was CoC-focused, and SEPA has no research at all.<span class="jm-would">Would inform: Whether investigation tooling generalises across the four regulators or is an EA-shaped build</span></li>
+            <li>No research maps the Compliance team's process end to end — the five stages here are assembled from fragments (team remit, grey IT gaps, NRW drop-off chasing), not from observing a case flow.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Validating this blueprint with the team and designing casework flows that match how a drop-off or free-rider case actually moves</span></li>
+            <li>No volume data exists: how many drop-offs and free riders arise per cycle, or how the 7-person team's time splits between the two case types and between error-correction and genuine investigation.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Prioritising drop-off versus free-rider tooling and sizing the time-saving claim, which the opportunities doc notes is design intent not measured</span></li>
+            <li>The external data sources the team uses beyond Companies House and FAME are never itemised — 'data sources both inside and outside RPD' and the 'External intelligence and leads' data group are unspecified.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Integration requirements for any free-rider identification tool</span></li>
+            <li>No research covers the criteria that distinguish a legitimate drop-off (below threshold, joined a compliance scheme, ceased trading) from non-compliance.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: What decision support, checklists and evidence capture an investigation feature needs</span></li>
+            <li>Nothing documents the producer-side experience of being investigated or chased by this team — channels, wording, cadence or response behaviour; the atos chasing evidence covers PRN obligations, not registration investigations.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Communication, notification and query design for investigation contact</span></li>
+            <li>The handover from Compliance to Civil sanctions — trigger, evidence requirements, format — is undocumented, though the teams research confirms it happens.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: The evidence-trail requirement (what must be recorded during investigation for enforcement to stand up) and cross-team case handoff design</span></li>
+            <li>None of the 28 decoded regulator spreadsheets is identified as the Compliance team's drop-off or free-rider tracker, so their actual working tool has not been analysed.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Whether the 'lift the existing rulebook' approach used for direct registrants can be repeated for this team</span></li>
+            <li>Evidence is EA-centred; NIEA is noted as not taking on wider investigations, NRW and DAERA research was CoC-focused, and SEPA has no research at all.
+              <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Research gaps'</span><span class="jm-would">Would inform: Whether investigation tooling generalises across the four regulators or is an EA-shaped build</span></li>
           </ul>
         </div>
       </div>

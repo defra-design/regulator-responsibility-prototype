@@ -96,8 +96,10 @@
     .jm-tags { margin-top: 5px; }
     .jm-tags .govuk-tag { font-size: 12px; padding: 1px 6px; margin-right: 4px; }
 
-    .jm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 15px; }
+    .jm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
     .jm-legend span { font-size: 15px; }
+    .jm-key { color: #505a5f; margin-bottom: 15px; }
+    .jm-key .govuk-tag { font-size: 12px; padding: 1px 6px; }
     .jm-swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -1px; border: 1px solid #b1b4b6; }
 
     .jm-cross { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -190,7 +192,7 @@
           <p class="govuk-body"><strong class="govuk-tag govuk-tag--yellow">Evidence: partial</strong></p>
           <p class="govuk-body-l">The annual pEPR data cycle as experienced by the Data and risk profiling team: producer submissions land in RPD, the team extracts and retains the data, builds Power BI reports to compare and interrogate it, identifies risk profiles, and provides RAG scores to the Audit team.</p>
           <p class="govuk-body">The research states the team's role and two unique pain points, and grey IT findings name it against dashboards, historical retention and live data — but its process steps, cadence, volumes and scoring criteria are not documented anywhere.</p>
-          <p class="govuk-body">Pain points are grounded only in user research and the user-needs register. Opportunities link to the research or analysis doc they come from; items the evidence infers rather than states are tagged <strong class="govuk-tag govuk-tag--yellow" style="font-size: 12px; padding: 1px 6px;">Inferred</strong>. Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
+          <p class="govuk-body">Every item states where it came from. Pain points are grounded only in user research and the user-needs register. Frontstage, backstage and opportunity items link to the research or guidance doc that states them; anything Claude filled in to complete the picture, with no doc stating it, is tagged <strong class="govuk-tag govuk-tag--yellow" style="font-size: 12px; padding: 1px 6px;">Inferred</strong>. Evidence gaps either link to the doc that records the limitation or are tagged <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> (surfaced by this analysis, July 2026, not yet validated with users). Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
         </div>
       </div>
 
@@ -203,6 +205,8 @@
         <span><span class="jm-swatch" style="background: #e9f4ee; border-left: 4px solid #00703c;"></span>Opportunities</span>
         <span><span class="jm-swatch" style="background: #fdf3e8; border-left: 4px solid #b35900;"></span>Evidence gaps</span>
       </div>
+
+      <p class="govuk-body-s jm-key">Provenance: a <strong>source link</strong> means a doc states it &mdash; <strong class="govuk-tag govuk-tag--yellow">Inferred</strong> means Claude filled it in and no doc states it &mdash; <strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong> marks a gap this analysis surfaced rather than one the docs record.</p>
 
       <div class="jm-scroll" tabindex="0" role="region" aria-label="Journey map swimlane diagram &mdash; scrolls horizontally">
         <div class="jm-grid" style="grid-template-columns: 130px repeat(5, minmax(280px, 1fr)); min-width: 1530px;">
@@ -239,73 +243,72 @@
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--frontstage" aria-hidden="true"><use href="#jm-i-user"/></svg>Frontstage<span class="jm-lane-sub">Producer (indirectly — their data)</span></div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>Large producers register for the next year and submit first-half packaging data by 1 October</li>
-              <li>Large producers submit second-half packaging data, and small producers register with annual data, by 1 April</li>
-              <li>Producers buy PRNs and PERNs across the compliance year and certify compliance by 31 January</li>
+              <li>Large producers register and submit first-half packaging data by 1 October
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/pepr-submission-timeline">pEPR submission timeline</a> &mdash; 'Key dates at a glance'</span></li>
+              <li>Large producers submit second-half data; small producers register by 1 April
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/pepr-submission-timeline">pEPR submission timeline</a> &mdash; 'Key dates at a glance'</span></li>
+              <li>Producers buy PRNs and PERNs and certify compliance by 31 January
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/pepr-submission-timeline">pEPR submission timeline</a> &mdash; 'Key dates at a glance'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>Producers see nothing of this work; their submitted data is copied out of RPD into regulator-held tools</li>
-              <li>When a producer re-submits, the old submission disappears from RPD with no record of what changed</li>
+              <li>Producers re-submit packaging data
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '5. Re-submission audit trail'</span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--frontstage">
-            <ul class="jm-items">
-              <li>Producers do not see the Power BI reports built on their data</li>
-            </ul>
-          </div>
-          <div class="jm-cell jm-lane--frontstage">
-            <ul class="jm-items">
-              <li>Producers are unaware their data is being compared and risk-profiled</li>
-              <li>No feedback reaches the producer at this stage</li>
-            </ul>
-          </div>
-          <div class="jm-cell jm-lane--frontstage">
-            <ul class="jm-items">
-              <li>A producer rated high risk may later be contacted or visited by the Audit team, which books visits and conducts inspections</li>
-              <li>Producers never see their risk score</li>
-            </ul>
-          </div>
+          <div class="jm-cell jm-lane--frontstage"><p class="jm-empty">No action at this stage</p></div>
+          <div class="jm-cell jm-lane--frontstage"><p class="jm-empty">No action at this stage</p></div>
+          <div class="jm-cell jm-lane--frontstage"><p class="jm-empty">No action at this stage</p></div>
 
           <!-- Backstage lane (line of visibility above) -->
           <div class="jm-cell jm-lane-label jm-visibility"><svg class="jm-icon jm-icon--backstage" aria-hidden="true"><use href="#jm-i-settings"/></svg>Backstage<span class="jm-lane-sub">Data and risk profiling team</span></div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Submission data lands in RPD — the dataset the team analyses</li>
-              <li>Three overlapping annual cycles (last year's certification, this year's data, next year's registration) create data peaks in October and April</li>
+              <li>Analyse the submission dataset held in RPD
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Data and risk profiling'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Pull data out of RPD before the 6-month retention window closes</li>
-              <li>At the EA, raw data dumps are managed by R scripts and spread across multiple grey IT locations</li>
-              <li>Keep copies of past years' data as the only way to compare over time</li>
+              <li>Pull data out of RPD before the 6-month retention window closes
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '4. Historical data retention and comparison'</span></li>
+              <li>At the EA, manage raw data dumps with R scripts
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; 'Differences between EA and NIEA'</span></li>
+              <li>Keep copies of past years' data to compare over time
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '4. Historical data retention and comparison'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Create their own Power BI reports to compare or interrogate data</li>
-              <li>IT cross-team support builds and maintains the custom Power BI reports and manages the raw data and scripts feeding them</li>
+              <li>Build their own Power BI reports to compare and interrogate data
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Data and risk profiling'</span></li>
+              <li>IT cross-team support maintains the reports, raw data and scripts
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'IT — cross team support'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Analyse RPD data to identify risk profiles</li>
-              <li>Compare and interrogate data across periods and sources through their own reports</li>
-              <li>Work around lost history — re-submissions overwrite what was submitted before</li>
+              <li>Analyse RPD data to identify risk profiles
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Data and risk profiling'</span></li>
+              <li>Compare data across periods and sources in their own reports
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Data and risk profiling'</span></li>
+              <li>Work around lost history from overwritten re-submissions
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '5. Re-submission audit trail'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Provide RAG scores to the Audit team</li>
-              <li>At the EA, RAG scores are combined with audit findings, packaging-data cross-checks and RAM in multi-team investigations</li>
+              <li>Provide RAG scores to the Audit team
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Data and risk profiling'</span></li>
+              <li>At the EA, combine RAG scores with audit findings, cross-checks and RAM
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; 'Differences between EA and NIEA'</span></li>
             </ul>
           </div>
 
           <!-- Pain points lane -->
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--pain" aria-hidden="true"><use href="#jm-i-alert"/></svg>Pain points</div>
-          <div class="jm-cell jm-lane--pain"><p class="jm-empty">No research evidence &mdash; see evidence gaps</p></div>
+          <div class="jm-cell jm-lane--pain"><p class="jm-empty">No research evidence — see evidence gaps</p></div>
           <div class="jm-cell jm-lane--pain">
             <ul class="jm-items">
               <li>RPD only retains data for 6 months, which complicates comparison of data over time.
@@ -342,11 +345,11 @@
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">SPV3</strong></span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--pain"><p class="jm-empty">No research evidence &mdash; see evidence gaps</p></div>
+          <div class="jm-cell jm-lane--pain"><p class="jm-empty">No research evidence — see evidence gaps</p></div>
 
           <!-- Opportunities lane -->
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--opportunity" aria-hidden="true"><use href="#jm-i-bulb"/></svg>Opportunities</div>
-          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">No research evidence &mdash; see evidence gaps</p></div>
+          <div class="jm-cell jm-lane--opportunity"><p class="jm-empty">None identified</p></div>
           <div class="jm-cell jm-lane--opportunity">
             <ul class="jm-items">
               <li>Keep submission data from all years in RPD and let regulators compare old and new submissions side by side, so they stop keeping their own copies.
@@ -389,36 +392,50 @@
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--gap" aria-hidden="true"><use href="#jm-i-help"/></svg>Evidence gaps</div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>Whether the team monitors submissions as they arrive or only works on data after deadlines is unknown</li>
-              <li>Whether the team plays any role in data quality at the point of intake is unknown</li>
+              <li>Whether the team monitors submissions as they arrive or only works on data after deadlines is unknown
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether the team plays any role in data quality at the point of intake is unknown
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>Whether this team uses the EA-wide R-script data dump or runs its own extract is not stated</li>
-              <li>How much historical data the team holds, and where, is unknown</li>
-              <li>Whether data older than 6 months is deleted from RPD or only hidden — which decides if a backfill is possible — is an open question</li>
+              <li>Whether this team uses the EA-wide R-script data dump or runs its own extract is not stated
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How much historical data the team holds, and where, is unknown
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether data older than 6 months is deleted from RPD or only hidden — which decides if a backfill is possible — is an open question
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">Capability build approach</a> &mdash; 'Open questions'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>How many Power BI reports the team runs, what each covers, and how often they refresh is unknown</li>
-              <li>Who consumes the team's reports besides the team itself is unknown</li>
-              <li>The split of responsibility between this team and IT cross-team support for building and maintaining the reports is unclear</li>
+              <li>How many Power BI reports the team runs, what each covers, and how often they refresh is unknown
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Who consumes the team's reports besides the team itself is unknown
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>The split of responsibility between this team and IT cross-team support for building and maintaining the reports is unclear
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>What a risk profile contains and which cross checks the team runs are not documented</li>
-              <li>How anomalies and risk patterns are defined — signals, thresholds, criteria — is unknown</li>
-              <li>Whether the team profiles compliance schemes and their members as well as direct producers is unknown</li>
+              <li>What a risk profile contains and which cross checks the team runs are not documented
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How anomalies and risk patterns are defined — signals, thresholds, criteria — is unknown
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether the team profiles compliance schemes and their members as well as direct producers is unknown
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">Capability build approach</a> &mdash; 'Start with the direct registrants team'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>How RAG scores are handed over — format, route and cadence — is not documented</li>
-              <li>Whether Audit outcomes feed back into the next profiling cycle is unknown</li>
-              <li>Whether other teams (the research shows the EA Compliance function also combines RAG scores into investigations) consume the scores directly is unclear</li>
+              <li>How RAG scores are handed over — format, route and cadence — is not documented
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether Audit outcomes feed back into the next profiling cycle is unknown
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether other teams (the research shows the EA Compliance function also combines RAG scores into investigations) consume the scores directly is unclear
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
 
@@ -457,18 +474,26 @@
       </div>
 
       <h2 class="govuk-heading-l govuk-!-margin-top-8">Evidence gaps</h2>
-      <p class="govuk-body">What the research does not yet tell us about this team &mdash; each gap is a candidate for future research and will shape product decisions.</p>
+      <p class="govuk-body">What the research does not yet tell us about this team &mdash; each gap is a candidate for future research and will shape product decisions. Gaps with a source link are limitations the source docs themselves record; gaps tagged <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> were surfaced by this analysis (July 2026) and have not been validated with users.</p>
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           <ul class="jm-gaps-list">
-            <li>Team size, structure and which regulators run a dedicated data and risk profiling team are not recorded — the teams research gives no team set-up for this team, unlike the others.<span class="jm-would">Would inform: Rollout sequencing and whether an analytics capability can be built once for all four regulators</span></li>
-            <li>The RAG scoring methodology — what signals, thresholds and criteria produce a red, amber or green — is not described in the research.<span class="jm-would">Would inform: Designing system risk scoring the team would trust enough to retire its own Power BI reports</span></li>
-            <li>How often risk profiles and RAG scores are produced or refreshed (continuous, per submission peak, or annual) is unknown.<span class="jm-would">Would inform: Data-freshness requirements for the read-only feed and any built-in dashboards</span></li>
-            <li>The volume of work is unknown — how many producers are profiled and how many end up rated at each RAG level.<span class="jm-would">Would inform: Sizing a ranked-risk view and setting a baseline for flag-to-correction measures</span></li>
-            <li>What triggers a profiling cycle — submission deadlines, Audit's planning calendar, or ad hoc requests from other teams — is unknown.<span class="jm-would">Would inform: Where this team's journey starts and what notifications or alerts it needs</span></li>
-            <li>How the team's risk work relates to the Compliance team's (the CC3 pain point names the Compliance team's risk management) — overlap, handoff or shared tooling — is unclear.<span class="jm-would">Would inform: Which team a risk-signals feature should be piloted with first</span></li>
-            <li>Which tools the team maintains itself versus relying on IT cross-team support is unclear.<span class="jm-would">Would inform: Which named spreadsheet or report a first release would replace, per the build strategy's release rule</span></li>
-            <li>The team was not interviewed in the certificate-of-compliance research (DAERA and NRW), so nothing is known about how, or whether, its profiling connects to obligation monitoring and enforcement.<span class="jm-would">Would inform: Whether risk profiles should feed the obligation-monitoring and CoC journeys as well as Audit</span></li>
+            <li>Team size, structure and which regulators run a dedicated data and risk profiling team are not recorded — the teams research gives no team set-up for this team, unlike the others.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Rollout sequencing and whether an analytics capability can be built once for all four regulators</span></li>
+            <li>The RAG scoring methodology — what signals, thresholds and criteria produce a red, amber or green — is not described in the research.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Designing system risk scoring the team would trust enough to retire its own Power BI reports</span></li>
+            <li>How often risk profiles and RAG scores are produced or refreshed (continuous, per submission peak, or annual) is unknown.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Data-freshness requirements for the read-only feed and any built-in dashboards</span></li>
+            <li>The volume of work is unknown — how many producers are profiled and how many end up rated at each RAG level.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Sizing a ranked-risk view and setting a baseline for flag-to-correction measures</span></li>
+            <li>What triggers a profiling cycle — submission deadlines, Audit's planning calendar, or ad hoc requests from other teams — is unknown.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Where this team's journey starts and what notifications or alerts it needs</span></li>
+            <li>How the team's risk work relates to the Compliance team's (the CC3 pain point names the Compliance team's risk management) — overlap, handoff or shared tooling — is unclear.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Which team a risk-signals feature should be piloted with first</span></li>
+            <li>Which tools the team maintains itself versus relying on IT cross-team support is unclear.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Which named spreadsheet or report a first release would replace, per the build strategy's release rule</span></li>
+            <li>The team was not interviewed in the certificate-of-compliance research (DAERA and NRW), so nothing is known about how, or whether, its profiling connects to obligation monitoring and enforcement.
+              <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Research gaps'</span><span class="jm-would">Would inform: Whether risk profiles should feed the obligation-monitoring and CoC journeys as well as Audit</span></li>
           </ul>
         </div>
       </div>

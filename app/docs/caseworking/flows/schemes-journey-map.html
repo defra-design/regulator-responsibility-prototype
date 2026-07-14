@@ -96,8 +96,10 @@
     .jm-tags { margin-top: 5px; }
     .jm-tags .govuk-tag { font-size: 12px; padding: 1px 6px; margin-right: 4px; }
 
-    .jm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 15px; }
+    .jm-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
     .jm-legend span { font-size: 15px; }
+    .jm-key { color: #505a5f; margin-bottom: 15px; }
+    .jm-key .govuk-tag { font-size: 12px; padding: 1px 6px; }
     .jm-swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -1px; border: 1px solid #b1b4b6; }
 
     .jm-cross { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -190,7 +192,7 @@
           <p class="govuk-body"><strong class="govuk-tag govuk-tag--yellow">Evidence: partial</strong></p>
           <p class="govuk-body-l">The pEPR annual cycle as experienced by the regulator Schemes team, which oversees registration and packaging data submitted by compliance scheme operators (CSOs) on behalf of around 95% of producers. Scheme members do nothing in the system — the CSO operator submits everything, so the team's external actor is the operator, not the producer.</p>
           <p class="govuk-body">Research establishes the team's role, size (5 people managing 95% of producers) and its distinctive fee-calculation and member-tracking pain points, and DAERA/NRW research covers scheme data review and statements — but the team's end-to-end process, volumes and decision criteria are not documented, and the EA schemes team (which manages the vast majority of schemes) was not in the certificate research.</p>
-          <p class="govuk-body">Pain points are grounded only in user research and the user-needs register. Opportunities link to the research or analysis doc they come from; items the evidence infers rather than states are tagged <strong class="govuk-tag govuk-tag--yellow" style="font-size: 12px; padding: 1px 6px;">Inferred</strong>. Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
+          <p class="govuk-body">Every item states where it came from. Pain points are grounded only in user research and the user-needs register. Frontstage, backstage and opportunity items link to the research or guidance doc that states them; anything Claude filled in to complete the picture, with no doc stating it, is tagged <strong class="govuk-tag govuk-tag--yellow" style="font-size: 12px; padding: 1px 6px;">Inferred</strong>. Evidence gaps either link to the doc that records the limitation or are tagged <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> (surfaced by this analysis, July 2026, not yet validated with users). Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
         </div>
       </div>
 
@@ -203,6 +205,8 @@
         <span><span class="jm-swatch" style="background: #e9f4ee; border-left: 4px solid #00703c;"></span>Opportunities</span>
         <span><span class="jm-swatch" style="background: #fdf3e8; border-left: 4px solid #b35900;"></span>Evidence gaps</span>
       </div>
+
+      <p class="govuk-body-s jm-key">Provenance: a <strong>source link</strong> means a doc states it &mdash; <strong class="govuk-tag govuk-tag--yellow">Inferred</strong> means Claude filled it in and no doc states it &mdash; <strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong> marks a gap this analysis surfaced rather than one the docs record.</p>
 
       <div class="jm-scroll" tabindex="0" role="region" aria-label="Journey map swimlane diagram &mdash; scrolls horizontally">
         <div class="jm-grid" style="grid-template-columns: 130px repeat(5, minmax(280px, 1fr)); min-width: 1530px;">
@@ -239,37 +243,42 @@
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--frontstage" aria-hidden="true"><use href="#jm-i-user"/></svg>Frontstage<span class="jm-lane-sub">Compliance scheme operator (CSO)</span></div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>The CSO's approved user enrols the operator organisation and can submit data and manage delegated users on its behalf.</li>
-              <li>Producers select or de-select the compliance scheme as they join or leave it.</li>
-              <li>When a member has compliance issues, the scheme typically notifies the regulator that the member is no longer part of the scheme.</li>
+              <li>Enrols the operator organisation.
+                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/rpd_roles">RPD roles</a> &mdash; 'Role types'</span></li>
+              <li>Producers select or de-select the compliance scheme.
+                <span class="jm-src"><a class="govuk-link" href="/docs/shared/guidance/rpd_roles">RPD roles</a> &mdash; 'Permissions matrix'</span></li>
+              <li>Notifies the regulator that a member has left the scheme.
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Enforcement'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>The CSO submits a registration for each member — organisation details, packaging data and the fee — filed for many producers at once.</li>
-              <li>Large-member registrations (including first-half packaging data) are due 1 October; small-member registrations are due 1 April.</li>
-              <li>The CSO submits via the RPD system and via other parallel templates shared with CSOs.</li>
+              <li>Submits a registration per member: details, packaging data and fee.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/pepr-submission-timeline">pEPR submission timeline</a> &mdash; 'What drives the workload'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>The CSO uploads and submits packaging data on behalf of its large members — scheme members do nothing in the system.</li>
-              <li>The CSO responds to regulator queries received by email.</li>
-              <li>If changes are needed, the data is rejected, amended by the scheme, and re-uploaded.</li>
+              <li>Uploads and submits packaging data for its large members.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
+              <li>Responds to regulator queries.
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Obligations: monitoring, contacting and guiding'</span></li>
+              <li>Amends and re-uploads rejected data.
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Obligations: monitoring, contacting and guiding'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>The scheme takes on the obligation of each producer and buys PRNs and PERNs for them across the compliance year.</li>
-              <li>The scheme becomes liable for the obligation being met.</li>
-              <li>Schemes typically spread purchases across the year and complete the compliance submission towards the deadline.</li>
+              <li>Takes on each producer's obligation and buys PRNs and PERNs.
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Obligations: compliance scheme data'</span></li>
+              <li>Spreads purchases across the year; submits towards the deadline.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--yellow">Inferred</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
-              <li>The CSO submits a statement of compliance by 31 January certifying the previous compliance year across all members.</li>
-              <li>Schemes do not submit the statement if they have not bought their PRNs — "so we always accept".</li>
-              <li>Compliance scheme managers call the statement a small admin task.</li>
+              <li>Submits a statement of compliance by 31 January.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/pepr-submission-timeline">pEPR submission timeline</a> &mdash; 'Key dates at a glance'</span></li>
             </ul>
           </div>
 
@@ -277,40 +286,52 @@
           <div class="jm-cell jm-lane-label jm-visibility"><svg class="jm-icon jm-icon--backstage" aria-hidden="true"><use href="#jm-i-settings"/></svg>Backstage<span class="jm-lane-sub">Schemes team</span></div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>The Enrolments team (not the Schemes team) checks approved person details and approves or rejects enrolment.</li>
-              <li>EA's Schemes team manages the vast majority of compliance schemes; NIEA has only one scheme based in Northern Ireland.</li>
-              <li>The team tracks member joins and leaves in spreadsheets because changes affect fee allocation and obligation calculations.</li>
-              <li>In the only known case of scheme non-compliance, the scheme removed the producer, making them a direct (and non-compliant) producer.</li>
+              <li>Enrolments team checks approved person details and approves or rejects enrolment.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Enrolments'</span></li>
+              <li>EA's Schemes team manages the vast majority of compliance schemes.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; 'Differences between EA and NIEA'</span></li>
+              <li>Tracks member joins and leaves in spreadsheets.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '13. Scheme member management'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>The team reviews registration data submissions sent by CSOs and approves or rejects them in RPD.</li>
-              <li>Fee calculations are run in a separate offline process because of CSO-specific issues with the RPD calculator.</li>
-              <li>EA's Schemes team uses spreadsheets for collecting submission calculation data, calculating fees, and tracking member changes that affect fee allocation.</li>
-              <li>Payment information lives in separate finance spreadsheets checked by hand, because RPD has no link to FSS.</li>
+              <li>Reviews CSO registration submissions and approves or rejects them.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Schemes team'</span></li>
+              <li>Runs fee calculations in a separate offline process.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams research</a> &mdash; 'Schemes team — Unique pain points'</span></li>
+              <li>Uses spreadsheets to collect calculation data, calculate fees, track member changes.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '6. Payment and finance integration'</span></li>
+              <li>Checks payment information by hand in separate finance spreadsheets.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; '6. Payment and finance integration'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>The team checks scheme packaging data manually and accepts it if query responses are satisfactory.</li>
-              <li>Queries are sent to schemes via email because no query button is available in the system.</li>
-              <li>The team pieces producer data together from RPD, Power BI reports and submitted data files, as there is no single organisation view.</li>
-              <li>Regulators cross-check scheme indirect producer details against registration contact details.</li>
+              <li>Checks scheme packaging data manually and accepts it.
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Obligations: monitoring, contacting and guiding'</span></li>
+              <li>Sends queries to schemes by email.
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Obligations: monitoring, contacting and guiding'</span></li>
+              <li>Pieces producer data together from RPD, Power BI and data files.
+                <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; 'Single producer view (SPV)'</span></li>
+              <li>Cross-checks indirect producer details against registration contact details.
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Obligations: compliance scheme data'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>Compliance scheme obligation is monitored across all producers in aggregate, not at material level.</li>
-              <li>Regulators occasionally notify a scheme about a member — for example one that is not registered or potentially disqualified.</li>
-              <li>Research participants had never known a compliance scheme fail to meet its obligation.</li>
+              <li>Monitors scheme obligation in aggregate across all producers.
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Obligations: compliance scheme data'</span></li>
+              <li>Notifies a scheme about an unregistered or potentially disqualified member.
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Obligations: compliance scheme data'</span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
-              <li>The team verifies the aggregate obligation and evidence across all members, then decides — accept is straightforward, and no scenario for cancel has been identified.</li>
-              <li>An end-of-year check confirms that PRNs have been purchased.</li>
-              <li>Legislation requires the system to allow submission even when the obligation has not been met.</li>
+              <li>Verifies aggregate obligation and evidence across all members, then decides.
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Certificates and statements'</span></li>
+              <li>Checks at year end that PRNs have been purchased.
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Obligations: monitoring, contacting and guiding'</span></li>
             </ul>
           </div>
 
@@ -345,7 +366,7 @@
                 <span class="jm-tags"><strong class="govuk-tag govuk-tag--grey">SPV3</strong></span></li>
             </ul>
           </div>
-          <div class="jm-cell jm-lane--pain"><p class="jm-empty">No research evidence &mdash; see evidence gaps</p></div>
+          <div class="jm-cell jm-lane--pain"><p class="jm-empty">No research evidence — see evidence gaps</p></div>
           <div class="jm-cell jm-lane--pain">
             <ul class="jm-items">
               <li>Manual acceptance of the statement is seen as unnecessary, since submissions cannot be disallowed even when obligations are not met under the new regulations.
@@ -405,36 +426,50 @@
           <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--gap" aria-hidden="true"><use href="#jm-i-help"/></svg>Evidence gaps</div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>How and how quickly the Schemes team learns that a member has joined or left a scheme is not documented.</li>
-              <li>The frequency and volume of member changes per scheme per year is unknown.</li>
-              <li>What regulatory consequences follow a member change, and which team acts on them, is not described.</li>
+              <li>How and how quickly the Schemes team learns that a member has joined or left a scheme is not documented.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>The frequency and volume of member changes per scheme per year is unknown.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>What regulatory consequences follow a member change, and which team acts on them, is not described.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>What specifically fails in the RPD calculator for CSOs is not recorded anywhere in the research.</li>
-              <li>The decision criteria the team uses to approve or reject a scheme's member registrations are not documented — the decoded EA checklists cover direct registrants only.</li>
-              <li>The volume of member registrations per scheme per cycle, and how long the team's review takes, is unknown.</li>
+              <li>What specifically fails in the RPD calculator for CSOs is not recorded anywhere in the research.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>The decision criteria the team uses to approve or reject a scheme's member registrations are not documented — the decoded EA checklists cover direct registrants only.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>The volume of member registrations per scheme per cycle, and how long the team's review takes, is unknown.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>Which checks the Schemes team actually runs on CSO packaging data is undocumented — no scheme-side equivalent of the decoded EA direct-registrant checklists exists.</li>
-              <li>What the parallel templates shared with CSOs contain, and why they exist alongside RPD, is not described.</li>
-              <li>Whether the team can or does break aggregate scheme data down to member level when checking is unknown.</li>
+              <li>Which checks the Schemes team actually runs on CSO packaging data is undocumented — no scheme-side equivalent of the decoded EA direct-registrant checklists exists.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>What the parallel templates shared with CSOs contain, and why they exist alongside RPD, is not described.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether the team can or does break aggregate scheme data down to member level when checking is unknown.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>The research records no pain point for scheme obligation monitoring — schemes reliably comply at DAERA and NRW — so whether this stage needs regulator effort at EA scale is untested.</li>
-              <li>Whether obligation monitoring for schemes sits with the Schemes team or the Compliance team at the EA is not documented.</li>
-              <li>How a regulator would detect a scheme at risk of missing its aggregate obligation mid-year is not described.</li>
+              <li>The research records no pain point for scheme obligation monitoring — schemes reliably comply at DAERA and NRW — so whether this stage needs regulator effort at EA scale is untested.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>Whether obligation monitoring for schemes sits with the Schemes team or the Compliance team at the EA is not documented.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>How a regulator would detect a scheme at risk of missing its aggregate obligation mid-year is not described.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
             </ul>
           </div>
           <div class="jm-cell jm-lane--gap">
             <ul class="jm-items">
-              <li>Statement volumes per regulator, and how often statements are queried or cancelled in practice, are unknown.</li>
-              <li>The statement findings come from DAERA and NRW only — the Atos research itself names discovery with EA and SEPA as an outstanding gap.</li>
+              <li>Statement volumes per regulator, and how often statements are queried or cancelled in practice, are unknown.
+                <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span></li>
+              <li>The statement findings come from DAERA and NRW only — the Atos research itself names discovery with EA and SEPA as an outstanding gap.
+                <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Research gaps'</span></li>
             </ul>
           </div>
 
@@ -482,18 +517,26 @@
       </div>
 
       <h2 class="govuk-heading-l govuk-!-margin-top-8">Evidence gaps</h2>
-      <p class="govuk-body">What the research does not yet tell us about this team &mdash; each gap is a candidate for future research and will shape product decisions.</p>
+      <p class="govuk-body">What the research does not yet tell us about this team &mdash; each gap is a candidate for future research and will shape product decisions. Gaps with a source link are limitations the source docs themselves record; gaps tagged <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> were surfaced by this analysis (July 2026) and have not been validated with users.</p>
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           <ul class="jm-gaps-list">
-            <li>The Schemes team's end-to-end process is not documented — research records its role, size and pain points, but not the steps a scheme submission goes through, who does what, or in what order.<span class="jm-would">Would inform: Whether the case-flow, allocation and checking models designed for the direct registrants team transfer to schemes, or need a different shape.</span></li>
-            <li>Volumes are unknown: how many schemes each regulator manages, how many members per scheme, and how many submissions arrive per cycle for a 5-person team covering 95% of producers.<span class="jm-would">Would inform: Workload sizing, peak planning, and whether the team is a capacity bottleneck at the April and October deadlines.</span></li>
-            <li>What specifically fails in the RPD calculator for CSOs — the inputs, the calculation step, or the scheme/member structure — is not recorded.<span class="jm-would">Would inform: Requirements for the obligation and fee calculation tool (Grey IT feature F12), the team's most distinctive pain point.</span></li>
-            <li>The 'other parallel templates shared with CSOs' mentioned in the teams research are not described anywhere — their content, purpose, or why they run alongside RPD.<span class="jm-would">Would inform: What submission intake functionality would need to replace those templates before the team's off-system channel can close.</span></li>
-            <li>The certificate/statement research covered DAERA and NRW only, where scheme work is minimal (NIEA has one scheme); the EA schemes team managing the vast majority of schemes has not been researched on statements.<span class="jm-would">Would inform: Whether the light-touch, always-accept statement findings generalise to EA scale — the Atos doc itself lists EA and SEPA discovery as a gap.</span></li>
-            <li>Whether the compliance-checks data model fits the scheme operator and member structure, or whether that difference is structural rather than configurable, is an open question in the build strategy.<span class="jm-would">Would inform: The build-once economics of rolling automated checks out to the Schemes team (named open question in the capability build approach).</span></li>
-            <li>How the 5-person team divides and allocates its work internally is unknown.<span class="jm-would">Would inform: Whether the admin-user/basic-user allocation personas and models built in the prototype apply to a team this small.</span></li>
-            <li>Whether the payments and fee-matching issues block the Schemes team entirely, and who would own a Bacs payment feed, is an open question.<span class="jm-would">Would inform: Sequencing of payment and finance integration (Grey IT feature F6) relative to other capabilities for this team.</span></li>
+            <li>The Schemes team's end-to-end process is not documented — research records its role, size and pain points, but not the steps a scheme submission goes through, who does what, or in what order.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Whether the case-flow, allocation and checking models designed for the direct registrants team transfer to schemes, or need a different shape.</span></li>
+            <li>Volumes are unknown: how many schemes each regulator manages, how many members per scheme, and how many submissions arrive per cycle for a 5-person team covering 95% of producers.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Workload sizing, peak planning, and whether the team is a capacity bottleneck at the April and October deadlines.</span></li>
+            <li>What specifically fails in the RPD calculator for CSOs — the inputs, the calculation step, or the scheme/member structure — is not recorded.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Requirements for the obligation and fee calculation tool (Grey IT feature F12), the team's most distinctive pain point.</span></li>
+            <li>The 'other parallel templates shared with CSOs' mentioned in the teams research are not described anywhere — their content, purpose, or why they run alongside RPD.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: What submission intake functionality would need to replace those templates before the team's off-system channel can close.</span></li>
+            <li>The certificate/statement research covered DAERA and NRW only, where scheme work is minimal (NIEA has one scheme); the EA schemes team managing the vast majority of schemes has not been researched on statements.
+              <span class="jm-src"><a class="govuk-link" href="/docs/certificates-of-compliance/research/atos_ur_doc">Atos user research</a> &mdash; 'Research gaps'</span><span class="jm-would">Would inform: Whether the light-touch, always-accept statement findings generalise to EA scale — the Atos doc itself lists EA and SEPA discovery as a gap.</span></li>
+            <li>Whether the compliance-checks data model fits the scheme operator and member structure, or whether that difference is structural rather than configurable, is an open question in the build strategy.
+              <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">Capability build approach</a> &mdash; 'Open questions'</span><span class="jm-would">Would inform: The build-once economics of rolling automated checks out to the Schemes team (named open question in the capability build approach).</span></li>
+            <li>How the 5-person team divides and allocates its work internally is unknown.
+              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Whether the admin-user/basic-user allocation personas and models built in the prototype apply to a team this small.</span></li>
+            <li>Whether the payments and fee-matching issues block the Schemes team entirely, and who would own a Bacs payment feed, is an open question.
+              <span class="jm-src"><a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">Capability build approach</a> &mdash; 'Open questions'</span><span class="jm-would">Would inform: Sequencing of payment and finance integration (Grey IT feature F6) relative to other capabilities for this team.</span></li>
           </ul>
         </div>
       </div>
