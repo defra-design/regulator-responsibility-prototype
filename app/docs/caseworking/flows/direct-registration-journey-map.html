@@ -35,6 +35,23 @@
     .jm-corner { background: #ffffff; }
     .jm-stage-head { background: #ffffff; border-top: 5px solid #1d70b8; }
     .jm-stage-head h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.2; }
+
+    .jm-icon {
+      width: 20px; height: 20px;
+      vertical-align: -4px;
+      margin-right: 6px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .jm-stage-head .jm-icon { width: 18px; height: 18px; vertical-align: -3px; color: #1d70b8; }
+    .jm-icon--frontstage { color: #1d70b8; }
+    .jm-icon--backstage { color: #505a5f; }
+    .jm-icon--pain { color: #d4351c; }
+    .jm-icon--opportunity { color: #00703c; }
     .jm-stage-timing { display: block; font-size: 14px; color: #505a5f; margin-bottom: 6px; }
     .jm-stage-summary { font-size: 14px; color: #0b0c0c; margin: 0; line-height: 1.35; }
 
@@ -101,6 +118,19 @@
 
   <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
 
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+    <symbol id="jm-i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 4V2h6v2"/><path d="M9 10h6M9 14h6M9 18h4"/></symbol>
+    <symbol id="jm-i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+    <symbol id="jm-i-check-square" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="jm-i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+    <symbol id="jm-i-package" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+    <symbol id="jm-i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
+    <symbol id="jm-i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="jm-i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="jm-i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="jm-i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"/></symbol>
+  </svg>
+
   <header class="govuk-header" data-module="govuk-header">
     <div class="govuk-header__container govuk-width-container">
       <div class="govuk-header__logo">
@@ -165,38 +195,38 @@
           <!-- Header row -->
           <div class="jm-cell jm-corner"></div>
           <div class="jm-cell jm-stage-head">
-            <h3 class="govuk-heading-s">1. Producer registers and reports first-half data</h3>
+            <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-clipboard"/></svg>1. Producer registers and reports first-half data</h3>
             <span class="jm-stage-timing">Large producers by 1 Oct (late fee after); small producers by 1 Apr</span>
             <p class="jm-stage-summary">A large producer registers with organisation details, H1 (Jan–Jun) packaging data and the fee as one submission; a small producer makes a single annual registration covering everything, with no H2 and no certificate.</p>
           </div>
           <div class="jm-cell jm-stage-head">
-            <h3 class="govuk-heading-s">2. Submission received and allocated</h3>
+            <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-inbox"/></svg>2. Submission received and allocated</h3>
             <span class="jm-stage-timing">Ongoing as submissions arrive; peaks after the 1 Oct and 1 Apr deadlines</span>
             <p class="jm-stage-summary">The submission lands in RPD, which stores the file and waits; the team logs it, allocates it via Excel trackers, and re-keys the data into checker spreadsheets before assessment can begin.</p>
           </div>
           <div class="jm-cell jm-stage-head">
-            <h3 class="govuk-heading-s">3. Compliance checks</h3>
+            <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-check-square"/></svg>3. Compliance checks</h3>
             <span class="jm-stage-timing">After each submission; registration and H1 checked together</span>
             <p class="jm-stage-summary">Caseworkers work through checklists — 88 checks for a large producer, 13 for a small one — covering identity, thresholds, classification and plausibility, pulling evidence from up to 10 separate sources by hand.</p>
           </div>
           <div class="jm-cell jm-stage-head">
-            <h3 class="govuk-heading-s">4. Queries, decision and payment</h3>
+            <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-message"/></svg>4. Queries, decision and payment</h3>
             <span class="jm-stage-timing">3–10 working day response windows; registration not granted until payment received</span>
             <p class="jm-stage-summary">Failed checks become queries to the producer; once queries are resolved and the fee is traced, the regulator records the accept-or-cancel decision in RPD — the only other step the system supports.</p>
           </div>
           <div class="jm-cell jm-stage-head">
-            <h3 class="govuk-heading-s">5. H2 packaging data (large producers)</h3>
+            <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-package"/></svg>5. H2 packaging data (large producers)</h3>
             <span class="jm-stage-timing">H2 (Jul–Dec) due ~1 Apr, six months after registration</span>
             <p class="jm-stage-summary">Large producers submit a standalone second-half data file that goes through the same receive–check–query–decide loop, plus continuity checks against H1 and previous years; small producers have no H2.</p>
           </div>
           <div class="jm-cell jm-stage-head">
-            <h3 class="govuk-heading-s">6. Obligations, certification and enforcement</h3>
+            <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-award"/></svg>6. Obligations, certification and enforcement</h3>
             <span class="jm-stage-timing">Obligations calculated ~May; certificate due 31 Jan; enforcement ongoing</span>
             <p class="jm-stage-summary">Obligations are calculated once both data halves are accepted; large producers buy PRNs and PERNs and certify compliance by 31 January, while compliance, audit and civil sanctions teams pursue drop-offs, free riders and non-compliance.</p>
           </div>
 
           <!-- Frontstage lane -->
-          <div class="jm-cell jm-lane-label">Frontstage<span class="jm-lane-sub">Producer</span></div>
+          <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--frontstage" aria-hidden="true"><use href="#jm-i-user"/></svg>Frontstage<span class="jm-lane-sub">Producer</span></div>
           <div class="jm-cell jm-lane--frontstage">
             <ul class="jm-items">
               <li>A large producer submits organisation details, H1 packaging data and the registration fee together — the regulator will not review until all three are in.</li>
@@ -240,7 +270,7 @@
           </div>
 
           <!-- Backstage lane (line of visibility above) -->
-          <div class="jm-cell jm-lane-label jm-visibility">Backstage<span class="jm-lane-sub">Regulator team</span></div>
+          <div class="jm-cell jm-lane-label jm-visibility"><svg class="jm-icon jm-icon--backstage" aria-hidden="true"><use href="#jm-i-settings"/></svg>Backstage<span class="jm-lane-sub">Regulator team</span></div>
           <div class="jm-cell jm-lane--backstage jm-visibility">
             <ul class="jm-items">
               <li>The direct registrants team reviews registration and packaging data from producers who register themselves.</li>
@@ -287,7 +317,7 @@
           </div>
 
           <!-- Pain points lane -->
-          <div class="jm-cell jm-lane-label">Pain points</div>
+          <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--pain" aria-hidden="true"><use href="#jm-i-alert"/></svg>Pain points</div>
           <div class="jm-cell jm-lane--pain">
             <ul class="jm-items">
               <li>Current RPD validation only checks that an org ID exists, not that it belongs to the producer, so a wrong but existing org ID passes today.
@@ -348,7 +378,7 @@
           </div>
 
           <!-- Opportunities lane -->
-          <div class="jm-cell jm-lane-label">Opportunities</div>
+          <div class="jm-cell jm-lane-label"><svg class="jm-icon jm-icon--opportunity" aria-hidden="true"><use href="#jm-i-bulb"/></svg>Opportunities</div>
           <div class="jm-cell jm-lane--opportunity">
             <ul class="jm-items">
               <li>Validate files at upload to stop bad data before it reaches an officer, using the RPD gaps already named in the regulators' checklists.
