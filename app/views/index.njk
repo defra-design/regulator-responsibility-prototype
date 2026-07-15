@@ -47,6 +47,11 @@
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
+              {% if activeTab == 'caseworking' and caseworkingSection == 'direct-registrants' %}aria-current="page"{% endif %}
+              href="/?tab=caseworking&section=direct-registrants">Direct registrants</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
               {% if activeTab == 'caseworking' and caseworkingSection == 'compliance-checklists' %}aria-current="page"{% endif %}
               href="/?tab=caseworking&section=compliance-checklists">Compliance checklists</a>
           </li>
@@ -315,6 +320,18 @@
          TAB: CASEWORKING
          ========================================================= #}
       {% if activeTab == 'caseworking' %}
+
+        {% if caseworkingSection == 'direct-registrants' %}
+
+        {# ── Direct registrants ──────────────────────── #}
+        <div class="index__card--milestone govuk-!-margin-top-4">
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+            [Heading]
+          </h3>
+          <p class="govuk-body govuk-!-margin-bottom-0">[Content to go here]</p>
+        </div>
+
+        {% endif %}
 
         {% if caseworkingSection == 'compliance-checklists' %}
 
