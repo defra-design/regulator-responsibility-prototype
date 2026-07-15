@@ -92,78 +92,7 @@
       {% endif %}
 
 
-      {# Build obligation status tag #}
-      {% set obligationTagHtml %}
-        {% if obligationStatus == 'met' %}
-          {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
-        {% elif obligationStatus == 'not-met' %}
-          {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
-        {% endif %}
-      {% endset %}
-
-      {# Companies House link #}
-      {% set chLinkHtml %}
-        {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">View on Companies House<span class="govuk-visually-hidden"> (opens in new tab)</span></a>
-      {% endset %}
-
-      {# Status summary list — merges review info when accepted/cancelled #}
-      {% set statusRows = [] %}
-
-      {% set statusRows = (statusRows.push({ key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } }), statusRows) %}
-
-      {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
-        {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: reviewStatusTagHtml } }), statusRows) %}
-      {% endif %}
-
-      {% if isMonitoring %}
-        {% set submissionStatusHtml %}{{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey" }) }}{% endset %}
-        {% set statusRows = (statusRows.push({ key: { text: "Submission status" }, value: { html: submissionStatusHtml } }), statusRows) %}
-      {% else %}
-        {% set submittedText = (cert.submissionDate | displayDate) + (" at " + cert.submissionTime if cert.submissionTime else "") %}
-        {% set statusRows = (statusRows.push({ key: { text: "Submitted on" }, value: { text: submittedText } }), statusRows) %}
-      {% endif %}
-
-      {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
-        {% set actionVerb = "Accepted" if cert.reviewStatus == 'Accepted' else "Cancelled" %}
-        {% set statusRows = (statusRows.push({ key: { text: actionVerb + " by" }, value: { text: cert.reviewedBy } }), statusRows) %}
-        {% set statusRows = (statusRows.push({ key: { text: actionVerb + " date" }, value: { text: (cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "") } }), statusRows) %}
-        {% if cert.reviewStatus == 'Cancelled' and cert.cancelReason %}
-          {% set statusRows = (statusRows.push({ key: { text: "Reason for cancellation" }, value: { text: cert.cancelReason } }), statusRows) %}
-        {% endif %}
-      {% endif %}
-
-      <div class="govuk-grid-row">
-        <div class="govuk-grid-column-two-thirds">
-          {{ govukSummaryList({ rows: statusRows }) }}
-        </div>
-      </div>
-
-
-
-      {# Organisation details summary list #}
-      {% if isMonitoring %}
-        {% set certRows = [
-          { key: { text: "Organisation type" }, value: { text: cert.typeLabel } },
-          { key: { text: "Organisation ID" }, value: { text: cert.orgId } },
-          { key: { text: "Company number" }, value: { html: chLinkHtml } },
-          { key: { text: "Email address" }, value: { text: cert.contact.email } },
-          { key: { text: "Phone number" }, value: { text: cert.contact.phone } }
-        ] %}
-      {% else %}
-        {% set certRows = [] %}
-        {% set certRows = (certRows.push({ key: { text: "Organisation type" }, value: { text: cert.typeLabel } }), certRows) %}
-        {% set certRows = (certRows.push({ key: { text: "Organisation ID" }, value: { text: cert.orgId } }), certRows) %}
-        {% set certRows = (certRows.push({ key: { text: "Company number" }, value: { html: chLinkHtml } }), certRows) %}
-        {% set certRows = (certRows.push({ key: { text: cert.signer.personType }, value: { text: cert.signer.name } }), certRows) %}
-        {% set certRows = (certRows.push({ key: { text: "Email address" }, value: { text: cert.contact.email } }), certRows) %}
-        {% set certRows = (certRows.push({ key: { text: "Phone number" }, value: { text: cert.contact.phone } }), certRows) %}
-      {% endif %}
-
-      <div class="govuk-grid-row">
-        <div class="govuk-grid-column-two-thirds">
-          {{ govukSummaryList({ rows: certRows, classes: "govuk-!-margin-bottom-0" }) }}
-        </div>
-      </div>
+      {% include version + "/certificates-of-compliance/main/includes/detail-status-block.njk" %}
 
       <hr class="govuk-section-break govuk-section-break--l">
 
