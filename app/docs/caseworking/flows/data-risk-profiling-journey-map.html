@@ -34,11 +34,10 @@
     .jm-cell--last { border-right: none; }
 
     /* Phase grouping band — only rendered when the model declares "phases".
-       Groups stages into distinct processes, as the direct registration map
-       groups Registration / H2 packaging data / Certificates of compliance.
-       No team here declares phases: their journeys are a single process, and
-       no research states a grouping. Add "phases": [{"label": "...",
-       "span": n}] to a model (spans must total the stage count) to turn it on. */
+       Groups stages into distinct processes: direct registration groups
+       Registration / H2 packaging data / Certificates of compliance. The other
+       seven declare none, because each covers a single process and no research
+       states a grouping — they get a blue rule above each stage head instead. */
     .jm-phase-head {
       background: #1d70b8;
       color: #ffffff;
@@ -240,6 +239,7 @@
       </div>
 
       <h2 class="govuk-heading-l">The journey</h2>
+
 
       <div class="jm-legend">
         <span><span class="jm-swatch" style="background: #eef4fa; border-left: 4px solid #1d70b8;"></span>Frontstage &mdash; producer (indirectly — their data)</span>

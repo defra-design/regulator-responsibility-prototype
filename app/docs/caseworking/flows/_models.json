@@ -1,5 +1,695 @@
 [
   {
+    "key": "direct-registration",
+    "name": "Direct registration team",
+    "evidenceLevel": null,
+    "stages": 11,
+    "gaps": 0,
+    "model": {
+      "team": "Direct registration team",
+      "title": "Direct registration team — pEPR annual journey map",
+      "metaDescription": "High-level swimlane journey map of the direct registration team's annual pEPR cycle: frontstage, backstage, pain points and opportunities",
+      "artifactDate": "2026-07-14",
+      "frontstageActor": "Producer",
+      "backstageActor": "Regulator team",
+      "phases": [
+        {
+          "label": "Registration",
+          "span": 4
+        },
+        {
+          "label": "H2 packaging data",
+          "span": 4
+        },
+        {
+          "label": "Certificates of compliance",
+          "span": 3
+        }
+      ],
+      "emptyText": {
+        "frontstage": "",
+        "backstage": "No action at this stage",
+        "painPoints": "[Pain points to be added]",
+        "opportunities": "[Opportunities to be added]"
+      },
+      "stages": [
+        {
+          "name": "Producer registers and reports first-half data",
+          "timing": "Large producers by 1 Oct (late fee after); small producers by 1 Apr",
+          "summary": "Large producers register and report H1 (Jan–Jun) data by 1 October; small producers register and report once a year by 1 April, with no H2 and no certificate.",
+          "frontstage": [
+            {
+              "text": "Submits registration data, first set of packaging data and registration fee",
+              "source": "/docs/shared/guidance/gov-guidance",
+              "sourceLabel": "GOV.UK guidance",
+              "sourceSection": "Before you register"
+            },
+            {
+              "text": "Small producer submits details, packaging data and fee annually",
+              "source": "/docs/shared/guidance/PEPR_GUIDANCE",
+              "sourceLabel": "pEPR guidance",
+              "sourceSection": "Packaging data reporting"
+            },
+            {
+              "text": "Pays the registration fee by GOV.UK Pay, card, BACS or cheque",
+              "source": "/docs/shared/guidance/gov-guidance",
+              "sourceLabel": "GOV.UK guidance",
+              "sourceSection": "How to register an organisation"
+            }
+          ],
+          "backstage": [],
+          "painPoints": [
+            {
+              "text": "The majority of the team's time and resources is dedicated to supporting direct registrants — who are less experienced users — with service issues.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Direct registrants team"
+            },
+            {
+              "text": "The enrolments team has issues validating Companies House data, and re-enrolment issues with emails and org IDs.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Enrolments"
+            },
+            {
+              "text": "There is a lack of service guidance around approved persons.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Enrolments"
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Validate files at upload to stop bad data before it reaches an officer, using the RPD gaps already named in the regulators' checklists.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "Validation at upload"
+            },
+            {
+              "text": "Automate or integrate Companies House validation so enrolment checks of the approved person are reliable rather than manual.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Enrolments",
+              "provenance": "inferred"
+            }
+          ]
+        },
+        {
+          "name": "Submission received and allocated",
+          "timing": "Ongoing as submissions arrive",
+          "summary": "The submission arrives in RPD and the team allocates it to a caseworker in spreadsheets, because RPD has no case allocation support.",
+          "frontstage": [],
+          "backstage": [
+            {
+              "text": "Team leaders check RPD manually for new work to allocate",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Case work allocation (CWA)"
+            },
+            {
+              "text": "Large teams pull from a shared queue; devolved caseworkers manage their producers",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "Differences between EA and NIEA"
+            },
+            {
+              "text": "Reviews registration and packaging data from direct registrants",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Direct registrants team"
+            },
+            {
+              "text": "Supports producers off the service with data submission and PRN queries",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Direct registrants team — Unique pain points"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "RPD does not surface what needs actioning, so team leaders manually check it to find new work, with a risk that important tasks are missed.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Case work allocation (CWA)"
+            },
+            {
+              "text": "RPD provides no casework support, so regulators rely on spreadsheets for everything from case allocation to case notes, with different teams repeating the same work.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Case work allocation (CWA)"
+            },
+            {
+              "text": "Caseworkers must manually change case statuses and do not always remember to, so team leaders have to chase them to get a correct view of the workload.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Casework admin (ALLOC-06)"
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Build work allocation into the service — assign tasks, track status, add comments, flag cases and record outcomes.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management",
+              "userNeedIds": [
+                "CWA1–4",
+                "ALLOC-01–22"
+              ]
+            },
+            {
+              "text": "Surface new and prioritised events through notifications instead of caseworkers hunting for them.",
+              "source": "/docs/caseworking/product/direct-registrants-kickoff",
+              "sourceLabel": "Direct registrants kickoff",
+              "sourceSection": "User needs this targets",
+              "userNeedIds": [
+                "SAN2"
+              ]
+            },
+            {
+              "text": "A season-aware dashboard that refocuses around whichever submission window is open through the annual cycle.",
+              "source": "/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention",
+              "sourceLabel": "Problem statement: knowing what needs attention",
+              "sourceSection": "The work changes through the year",
+              "provenance": "inferred"
+            }
+          ]
+        },
+        {
+          "name": "Compliance checks",
+          "timing": "After each submission",
+          "summary": "Caseworkers check the submission data manually, gathering information scattered across RPD, Power BI reports and the submitted data files.",
+          "frontstage": [],
+          "backstage": [
+            {
+              "text": "Gathers producer data from RPD, Power BI reports and data files",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Single producer view (SPV)"
+            },
+            {
+              "text": "Checks company information against Companies House and FAME",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Compliance checks (CC)"
+            },
+            {
+              "text": "Runs all compliance checks by hand",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Compliance checks (CC)"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within RPD, which is very time consuming.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Compliance checks (CC)"
+            },
+            {
+              "text": "Companies House checks are done manually on the website or through FAME because RPD does not fully integrate the Companies House API.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "7. Companies House and FAME data integration"
+            },
+            {
+              "text": "A lot of time is spent identifying errors in data rather than on the producers who are non-compliant.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Compliance"
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Automate the routine checks — around two thirds are deterministic rules — so caseworker time goes on the checks that need judgement.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "Automate the routine compliance checks",
+              "userNeedIds": [
+                "CC1",
+                "CC2"
+              ]
+            },
+            {
+              "text": "Integrate Companies House and FAME to check organisation details and approved persons automatically instead of copying data by hand.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "7. Companies House and FAME data integration",
+              "userNeedIds": [
+                "CC4"
+              ]
+            },
+            {
+              "text": "A year-on-year comparison view of tonnage and turnover with a ±threshold flag would directly replace the most common spreadsheet check.",
+              "source": "/docs/caseworking/research/data-comparison-compliance-evidence-base",
+              "sourceLabel": "Data comparison evidence base",
+              "sourceSection": "5. Impact and effort"
+            }
+          ]
+        },
+        {
+          "name": "Queries, decision and payment",
+          "timing": "Registration not granted until the fee is paid",
+          "summary": "The team emails queries to the producer, traces the BACS payment through spreadsheets, and approves or rejects the registration data in RPD.",
+          "frontstage": [
+            {
+              "text": "Responds to queries",
+              "provenance": "inferred"
+            },
+            {
+              "text": "Resubmits corrected data",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "5. Re-submission audit trail"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Check fees have been paid before actioning the submission",
+              "source": "/docs/shared/guidance/gov-guidance",
+              "sourceLabel": "GOV.UK guidance",
+              "sourceSection": "Before you register"
+            },
+            {
+              "text": "Handles queries and decisions in email and SharePoint",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Single producer view (SPV) — SPV5 pain point"
+            },
+            {
+              "text": "Records the outcome and updates task status in a spreadsheet",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Bacs payments are difficult to trace and match to a producer, causing delays in chasing outstanding payments.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Payment checks (PAY)"
+            },
+            {
+              "text": "Regulators carry a large overhead manually chasing, notifying and nudging producers with several rounds of bulk emails at each stage.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Service alerts and notifications (SAN)"
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "A resubmission version trail with change highlighting would restore the audit trail that enforcement depends on.",
+              "source": "/docs/caseworking/research/data-comparison-compliance-evidence-base",
+              "sourceLabel": "Data comparison evidence base",
+              "sourceSection": "5. Impact and effort"
+            },
+            {
+              "text": "A service overview of which producers have paid, with active flags for overdue payments, would let regulators chase promptly.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Payment checks (PAY)",
+              "userNeedIds": [
+                "PAY1"
+              ]
+            },
+            {
+              "text": "Automatic notifications and reminders to producers when actions are overdue would cut the manual chasing overhead.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Service alerts and notifications (SAN)"
+            }
+          ]
+        },
+        {
+          "name": "H2 packaging data (large producers)",
+          "timing": "H2 (Jul–Dec) due 1 April",
+          "summary": "Large producers submit H2 (Jul–Dec) data by 1 April.",
+          "frontstage": [
+            {
+              "text": "Large producer submits H2 packaging data",
+              "source": "/docs/shared/guidance/PEPR_GUIDANCE",
+              "sourceLabel": "pEPR guidance",
+              "sourceSection": "Typical organisation lifecycle (for timeline)"
+            }
+          ],
+          "backstage": [],
+          "painPoints": [
+            {
+              "text": "RPD deletes submission data after 6 months, so regulators keep spreadsheets of past years' data to do the year-on-year comparisons they need.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "4. Historical data retention and comparison"
+            },
+            {
+              "text": "When a company resubmits data in RPD the old submission disappears — no record of what was there before, what changed, or when — so regulators keep spreadsheets to track the old and new data.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "5. Re-submission audit trail"
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Surfacing submission history in-system beyond the 6-month window is the enabling change that unblocks the comparison checks, since the data already exists in RPD.",
+              "source": "/docs/caseworking/research/data-comparison-compliance-evidence-base",
+              "sourceLabel": "Data comparison evidence base",
+              "sourceSection": "5. Impact and effort"
+            },
+            {
+              "text": "Use cross-period comparisons, resubmission deltas and the EA's Power BI risk point values to rank which producers to look at first.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "Show regulators where non-compliance is most likely"
+            }
+          ]
+        },
+        {
+          "name": "Submission received and allocated",
+          "timing": "Ongoing as H2 submissions arrive",
+          "summary": "The submission arrives in RPD and the team allocates it to a caseworker in spreadsheets, because RPD has no case allocation support.",
+          "frontstage": [],
+          "backstage": [
+            {
+              "text": "Team leaders check RPD manually for new work to allocate",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Case work allocation (CWA)"
+            },
+            {
+              "text": "Large teams pull from a shared queue; devolved caseworkers manage their producers",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "Differences between EA and NIEA"
+            }
+          ],
+          "painPoints": [],
+          "opportunities": []
+        },
+        {
+          "name": "Compliance checks",
+          "timing": "After each submission",
+          "summary": "The team checks H2 the same way and compares it with previous submissions for large drops or increases.",
+          "frontstage": [],
+          "backstage": [
+            {
+              "text": "Gathers producer data from RPD, Power BI reports and data files",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Single producer view (SPV)"
+            },
+            {
+              "text": "Checks H2 against the same rules plus continuity comparisons",
+              "provenance": "inferred"
+            },
+            {
+              "text": "Runs year-on-year and H1/H2 comparisons by hand from SharePoint spreadsheets",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "4. Historical data retention and comparison"
+            },
+            {
+              "text": "EA's data and risk profiling team creates PowerBI reports and RAG scores",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Data and risk profiling"
+            }
+          ],
+          "painPoints": [],
+          "opportunities": []
+        },
+        {
+          "name": "Queries and decision",
+          "timing": "After each submission",
+          "summary": "The team emails queries to the producer and approves or rejects the packaging data in RPD.",
+          "frontstage": [
+            {
+              "text": "Responds to queries",
+              "provenance": "inferred"
+            },
+            {
+              "text": "Resubmits corrected data",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "5. Re-submission audit trail"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Handles queries and decisions in email and SharePoint",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Single producer view (SPV) — SPV5 pain point"
+            },
+            {
+              "text": "Records the outcome and updates task status in a spreadsheet",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management"
+            }
+          ],
+          "painPoints": [],
+          "opportunities": []
+        },
+        {
+          "name": "Obligations, certification and enforcement",
+          "timing": "Certificate due 31 January; enforcement ongoing",
+          "summary": "Obligations are calculated from the full year's data; large producers acquire PRNs and PERNs and certify compliance by 31 January, failing to do so is an offence.",
+          "frontstage": [
+            {
+              "text": "Buys PRNs and PERNs",
+              "source": "/docs/shared/guidance/PEPR_GUIDANCE",
+              "sourceLabel": "pEPR guidance",
+              "sourceSection": "PRN/PERN obligations"
+            },
+            {
+              "text": "Large producer submits a certificate of compliance",
+              "source": "/docs/shared/guidance/epr-regs",
+              "sourceLabel": "EPR regulations",
+              "sourceSection": "Certification obligation"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Monitors PRN and PERN purchases and contacts producers at risk",
+              "source": "/docs/shared/guidance/gov-guidance",
+              "sourceLabel": "GOV.UK guidance",
+              "sourceSection": "3.1 Producers (including online marketplaces)"
+            },
+            {
+              "text": "Checks the obligation tally and PRNs accepted, always at material level",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Obligations: NPWD process overview"
+            },
+            {
+              "text": "Identifies drop-offs and free riders through year-on-year analysis",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Compliance"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Monitoring PRN obligations means looking up producers one by one in NPWD, and regulators email and phone repeatedly until producers have bought their PRNs by 31 January.",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Obligations: NPWD process overview' and 'Obligations: monitoring, contacting and guiding"
+            },
+            {
+              "text": "Drop-offs and free riders are identified manually from downloaded snapshots using Excel trackers, cross-referencing Companies House against the register.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "9. Compliance investigation tooling"
+            },
+            {
+              "text": "The obligations calculator should be the civil sanctions team's key tool but cannot break down data correctly, and the team can no longer run enforcement reports from the public register.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Civil sanctions"
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Provide compliance investigation tooling to surface drop-offs and free riders from the system rather than finding them by hand.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "9. Compliance investigation tooling"
+            },
+            {
+              "text": "An end-to-end compliance view chaining data accepted, PRNs bought, certificate received, approved and compliant, like NIEA's rollup.",
+              "source": "/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis",
+              "sourceLabel": "Spreadsheet landscape analysis",
+              "sourceSection": "What differs between teams",
+              "provenance": "inferred"
+            },
+            {
+              "text": "Risk-profile and proactively contact producers at risk of missing their obligation before the 31 January certificate deadline.",
+              "source": "/docs/caseworking/reference/pepr-submission-timeline",
+              "sourceLabel": "pEPR submission timeline",
+              "sourceSection": "'Recycling obligation' lane",
+              "sourceSectionQuoted": false
+            }
+          ]
+        },
+        {
+          "name": "Submission received and allocated",
+          "timing": "Ongoing as certificates arrive",
+          "summary": "The certificate arrives in RPD and the team allocates it to a caseworker in spreadsheets, because RPD has no case allocation support.",
+          "frontstage": [],
+          "backstage": [
+            {
+              "text": "Team leaders check RPD manually for new work to allocate",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Case work allocation (CWA)"
+            },
+            {
+              "text": "Large teams pull from a shared queue; devolved caseworkers manage their producers",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "Differences between EA and NIEA"
+            }
+          ],
+          "painPoints": [],
+          "opportunities": []
+        },
+        {
+          "name": "Queries and decision",
+          "timing": "After each certificate",
+          "summary": "The team accepts or does not accept the certificate; acceptance is a final click once the PRNs have been bought.",
+          "frontstage": [
+            {
+              "text": "Responds to queries",
+              "provenance": "inferred"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Accepts or does not accept the certificate",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Certificates and statements"
+            },
+            {
+              "text": "Handles queries and decisions in email and SharePoint",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Single producer view (SPV) — SPV5 pain point"
+            },
+            {
+              "text": "Records the outcome and updates task status in a spreadsheet",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management"
+            }
+          ],
+          "painPoints": [],
+          "opportunities": []
+        }
+      ],
+      "crossCutting": {
+        "painPoints": [
+          {
+            "text": "Regulators have built spreadsheets and tools themselves — grey IT — to do their case and compliance work, because RPD does not do what they need.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "introduction",
+            "sourceSectionQuoted": false
+          },
+          {
+            "text": "There is no single view of an organisation — the data needed for compliance checks is scattered across RPD, Power BI reports and submitted data files, so regulators gather it into a spreadsheet for each company they work with.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Single producer view (SPV)"
+          },
+          {
+            "text": "RPD only shows data more recent than 6 months and resubmissions overwrite the previous submission, so the audit trail is lost.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Single producer view (SPV)"
+          },
+          {
+            "text": "Regulators work on grey IT copies of data that are 2–3 days old and Power BI reports with a 24-hour delay, on different snapshots across teams and nations — so answers differ depending on who you ask and regulators do not trust the data they see.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Trusted data (TD)"
+          },
+          {
+            "text": "The direct registrants team has 40 members growing to 120 when recruitment finishes, manages 5% of producers, and its users are less experienced.",
+            "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+            "sourceLabel": "Regulator teams research",
+            "sourceSection": "Direct registrants team"
+          }
+        ],
+        "opportunities": [
+          {
+            "text": "Give a single producer view — one view of a producer, progress, historical submissions and case notes, reachable from any submission.",
+            "source": "/docs/caseworking/product/direct-registrants-kickoff",
+            "sourceLabel": "Direct registrants kickoff",
+            "sourceSection": "User needs this targets",
+            "userNeedIds": [
+              "SPV1–3",
+              "SPV5"
+            ]
+          },
+          {
+            "text": "Build each capability once for every team, then roll it out one team and one spreadsheet at a time, running alongside the spreadsheet until it provably matches or betters it.",
+            "source": "/docs/caseworking/product/capability-build-approach",
+            "sourceLabel": "Capability build approach",
+            "sourceSection": "Build once, roll it out one team at a time"
+          }
+        ]
+      },
+      "gaps": [],
+      "sources": [
+        {
+          "label": "Direct registrants kickoff",
+          "path": "/docs/caseworking/product/direct-registrants-kickoff"
+        },
+        {
+          "label": "Capability build approach",
+          "path": "/docs/caseworking/product/capability-build-approach"
+        },
+        {
+          "label": "Compliance checking opportunities",
+          "path": "/docs/caseworking/product/compliance-checking-opportunities"
+        },
+        {
+          "label": "Spreadsheet landscape analysis",
+          "path": "/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis"
+        },
+        {
+          "label": "Problem statement: knowing what needs attention",
+          "path": "/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention"
+        },
+        {
+          "label": "Regulator user needs",
+          "path": "/docs/caseworking/research/regulator-user-needs"
+        },
+        {
+          "label": "Atos user research",
+          "path": "/docs/certificates-of-compliance/research/atos_ur_doc"
+        },
+        {
+          "label": "Data comparison evidence base",
+          "path": "/docs/caseworking/research/data-comparison-compliance-evidence-base"
+        },
+        {
+          "label": "Grey IT feature gaps",
+          "path": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS"
+        },
+        {
+          "label": "Regulator teams research",
+          "path": "/docs/caseworking/reference/CW_REGULATOR_TEAMS"
+        },
+        {
+          "label": "pEPR submission timeline",
+          "path": "/docs/caseworking/reference/pepr-submission-timeline"
+        }
+      ]
+    }
+  },
+  {
     "key": "schemes",
     "name": "Schemes team",
     "evidenceLevel": "partial",
@@ -624,7 +1314,11 @@
           "path": "/docs/caseworking/product/capability-build-approach",
           "label": "Capability build approach"
         }
-      ]
+      ],
+      "companionMap": {
+        "href": "/docs/caseworking/flows/direct-registration-journey-map",
+        "label": "Direct registration team"
+      }
     }
   },
   {
@@ -1122,7 +1816,11 @@
           "path": "/docs/shared/guidance/rpd_roles",
           "label": "RPD roles and permissions"
         }
-      ]
+      ],
+      "companionMap": {
+        "href": "/docs/caseworking/flows/direct-registration-journey-map",
+        "label": "Direct registration team"
+      }
     }
   },
   {
@@ -1644,7 +2342,11 @@
           "path": "/docs/caseworking/product/capability-build-approach",
           "label": "Capability build approach"
         }
-      ]
+      ],
+      "companionMap": {
+        "href": "/docs/caseworking/flows/direct-registration-journey-map",
+        "label": "Direct registration team"
+      }
     }
   },
   {
@@ -2278,7 +2980,11 @@
           "path": "/docs/caseworking/reference/pepr-submission-timeline",
           "label": "pEPR submission timeline"
         }
-      ]
+      ],
+      "companionMap": {
+        "href": "/docs/caseworking/flows/direct-registration-journey-map",
+        "label": "Direct registration team"
+      }
     }
   },
   {
@@ -2805,7 +3511,11 @@
           "path": "/docs/caseworking/product/capability-build-approach",
           "label": "Capability build approach"
         }
-      ]
+      ],
+      "companionMap": {
+        "href": "/docs/caseworking/flows/direct-registration-journey-map",
+        "label": "Direct registration team"
+      }
     }
   },
   {
@@ -3363,7 +4073,11 @@
           "path": "/docs/caseworking/product/capability-build-approach",
           "label": "Capability build approach"
         }
-      ]
+      ],
+      "companionMap": {
+        "href": "/docs/caseworking/flows/direct-registration-journey-map",
+        "label": "Direct registration team"
+      }
     }
   },
   {
@@ -3871,7 +4585,11 @@
           "path": "/docs/caseworking/reference/pepr-submission-timeline",
           "label": "pEPR submission timeline"
         }
-      ]
+      ],
+      "companionMap": {
+        "href": "/docs/caseworking/flows/direct-registration-journey-map",
+        "label": "Direct registration team"
+      }
     }
   }
 ]

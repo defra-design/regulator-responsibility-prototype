@@ -4,8 +4,8 @@ description: >
   Build a swimlane journey map for a regulator team or process: stages across
   the top, frontstage / backstage / pain points / opportunities as lanes, every
   single item provenance-tagged back to a research or guidance source. Output is
-  one self-contained HTML artefact in the docs library (viewable at
-  /docs/<topic>/flows/<slug>). Use when the user wants to "map the X team's
+  one HTML artefact in the docs library, generated from a JSON model (viewable
+  at /docs/caseworking/flows/<key>-journey-map). Use when the user wants to "map the X team's
   journey", "build a journey map", "swimlane the annual cycle", "show how team X
   works today", or wants an as-is map of a process to find pain points and
   opportunities. Not for click-through prototype flows — use userflow-diagram
@@ -18,9 +18,33 @@ Produce an **as-is swimlane journey map**: what happens, who does it, where it
 hurts, and what we could do about it — with every claim traceable to a source
 document.
 
-The reference implementation is
-`app/docs/caseworking/flows/direct-registration-journey-map.html`. Eight maps
-exist; read the closest one before starting a new one.
+## How a map gets built
+
+**Every map is generated. You write a model, not HTML.**
+
+```bash
+node scripts/generate-journey-maps.js \
+  app/docs/caseworking/flows/_models.json \
+  app/docs/caseworking/flows/
+```
+
+| | |
+|---|---|
+| **Models** | `app/docs/caseworking/flows/_models.json` — one entry per team, all eight |
+| **Framework** | `scripts/generate-journey-maps.js` — the only copy of the HTML/CSS |
+| **Behaviour** | `app/assets/javascripts/journey-map.js` — header pinning, Copy to Mural |
+| **Output** | `app/docs/caseworking/flows/<key>-journey-map.html` — **all eight generated, never hand-edited** |
+
+So:
+
+- **Adding a map** = add a model to `_models.json`, run the generator. Nothing else.
+- **Changing one map's content** = edit its model, regenerate.
+- **Changing the framework** (layout, CSS, a lane) = edit the generator, regenerate all eight. They cannot drift.
+- **`reference-markup.html`** in this folder is an annotated read of the emitted
+  markup, for understanding the structure. **Never hand-build from it.**
+
+Read the closest existing model before starting a new one. Your job is almost
+entirely steps 1–3 below — the evidence. The generator does the rest.
 
 ## What this artefact is for
 
@@ -119,9 +143,13 @@ does not cover, then a `govuk-body-l` summary of the journey.
 
 ### 4. Build the grid
 
-Copy `template.html`. It merges the newest layout (phase bands, pinned headers)
-with the evidence framework (gap lane, gaps section) — the eight live maps each
-have only one half, so **template.html is canonical, not any single map**.
+Write the model, not markup. Add an entry to `_models.json` and run the
+generator; it lays out the grid, picks the icons, and emits every lane.
+`sources.md` documents the full model shape.
+
+The rest of this section is what the generator is doing on your behalf — read it
+when changing the framework or debugging a map that looks wrong, not when
+writing a model.
 
 #### Scrolling and pinned headers — don't redesign this
 
@@ -150,7 +178,8 @@ they paint over the lane cards sliding under them.
 
 The grid is one flat CSS grid; **cells are emitted in DOM order, row by row**.
 Every row must have exactly the right number of cells or the whole grid shears
-sideways. Set both together:
+sideways. The generator derives both of these from the stage count — you only
+touch them if you're changing the framework:
 
 ```css
 grid-template-columns: 130px repeat(N, minmax(280px, 1fr));
@@ -261,18 +290,10 @@ works, in case it breaks:
 
 Run these; each has caught a real defect:
 
-- **Count the cells.** `grep -o 'class="jm-cell' file.html | wc -l`. Every row
-  must consume exactly N+1 columns, so the total is fixed:
-  - full lane row (frontstage / backstage / pain / opportunity / gap) = `1 + N`
-  - stage-head row = `1 + N`
-  - phase row = `1 +` (number of phase heads, whose spans total N)
-  - cross-cutting band = `1 + 1` (label + one cell spanning N)
-
-  Direct registration: phase 4, heads 12, frontstage 12, backstage 12,
-  pain 12+2, opportunities 12+2 = **68**. A row one cell short doesn't error —
-  it silently shears every row below it sideways.
-- Every `jm-src` href resolves to a real doc (`ls app/docs/<path>.*`) and the
-  quoted section exists in it.
+- **`git diff` shows only what you meant to change.** The single best check.
+  A framework change should touch all eight; a content change, exactly one.
+- Every `source` resolves to a real doc (`ls app/docs/<path>.*`) and the
+  `sourceSection` exists in it.
 - No pain point cites a product, problem-statement or analysis doc.
 - Read it at `/docs/<topic>/flows/<slug>` and scroll both axes: the header block
   should hold at the top of the page while the map is in view and release at its
@@ -284,38 +305,40 @@ Run these; each has caught a real defect:
 
 Then commit in one feature-scoped commit.
 
-## Editing an existing map — know which half you're in
+## Editing an existing map
 
-The eight maps have **two different sources of truth**. Get this wrong and your
-work is silently reverted.
+**Never edit the HTML — all eight files are generated output and your change
+will be overwritten.** Edit the model in `_models.json` and regenerate.
 
-| Map | Source of truth | How to edit |
-|---|---|---|
-| `direct-registration` | The HTML itself | Edit the HTML directly |
-| The other seven | `app/docs/caseworking/flows/_models.json` | Edit the model, then regenerate |
+After regenerating, check `git diff` touches only what you intended. The maps
+are content-heavy and a framework change can move a card you never meant to
+touch. If you changed the framework, expect all eight to change and read one
+diff in full before committing.
 
-```bash
-node scripts/generate-journey-maps.js \
-  app/docs/caseworking/flows/_models.json \
-  app/docs/caseworking/flows/
-```
+### Optional framing — the model turns each block on
 
-Hand-edit one of the seven and the next regeneration overwrites it. The
-generator does not emit the direct registration map, so it is safe to run.
+Direct registration carries none of the evidence framing the other seven do, so
+every one of these is optional. Omit the field, and the block isn't emitted:
 
-**Shared behaviour lives in one place:** `app/assets/javascripts/journey-map.js`
-(served at `/public/javascripts/journey-map.js`) holds the header pinning and
-the Copy to Mural export for all eight. Fix it there, not in a map.
-
-After changing the generator, regenerate and check `git diff` touches only what
-you intended — the seven maps are content-heavy and it is easy to move a card
-you didn't mean to.
+| Model field | Controls |
+|---|---|
+| `evidenceLevel` | the Evidence: partial/good tag |
+| `scope` | the `govuk-body-l` summary line |
+| `evidenceSummary` | the "what research does and doesn't cover" paragraph |
+| `scope` or `evidenceSummary` | the "The journey" heading above the map |
+| `companionMap: {href, label}` | the "Pain points are grounded only…" paragraph |
+| `gaps: []` | the whole Evidence gaps section |
+| any stage `gaps` | the Evidence gaps lane, and the "Identified by Claude" clause in the provenance key |
+| `phases` | the phase band — and suppresses the blue rule above each stage head |
+| `emptyText.<lane>` | that lane's empty-cell text; `""` renders a blank cell |
+| `backstageActor` | the Backstage lane sub-label (defaults to the team name) |
+| `title`, `metaDescription`, `artifactDate` | the obvious; all have defaults |
 
 ## Output location
 
-`app/docs/caseworking/flows/<team>-journey-map.html`, served at
-`/docs/caseworking/flows/<team>-journey-map` — the docs route auto-discovers
-files, so there is no index to update. Set `<meta name="artifact-type"
-content="flow-map">` and `artifact-date` to the build date.
+The generator writes `app/docs/caseworking/flows/<key>-journey-map.html` from
+the model's `key`, served at `/docs/caseworking/flows/<key>-journey-map`. The
+docs route rebuilds its tree per request, so a new map appears with no restart
+and no index to update. Set `artifactDate` on the model to the build date.
 
 Tell the user the URL when done.

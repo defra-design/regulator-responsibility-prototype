@@ -44,13 +44,7 @@ citing them for a pain launders an inference into an apparent finding.
 
 Eight live at `/docs/caseworking/flows/`. Read the closest before starting.
 
-- **direct-registration** — 11 stages, 3 phase bands, cross-cutting bands.
-  The richest map and the layout reference. No evidence-gap lane.
-  **Hand-written HTML — edit the file.**
-- **audit**, **civil-sanctions**, **compliance**, **data-risk-profiling**,
-  **enrolments**, **it-support**, **schemes** — 5–6 stages each, evidence rating
-  + gap lane + gaps section, all rated **Evidence: partial**. No phase bands:
-  each covers a single process. **Generated — edit `_models.json`, not the HTML.**
+**All eight are generated from `_models.json`. Never edit the HTML.**
 
 ```bash
 node scripts/generate-journey-maps.js \
@@ -58,14 +52,37 @@ node scripts/generate-journey-maps.js \
   app/docs/caseworking/flows/
 ```
 
+- **direct-registration** — 11 stages, 3 phase bands, cross-cutting bands, 76
+  items. The richest map. Carries no evidence framing at all: no rating, no
+  scope line, no gaps. Every framing block is optional for this reason.
+- **audit**, **civil-sanctions**, **compliance**, **data-risk-profiling**,
+  **enrolments**, **it-support**, **schemes** — 5–6 stages each, evidence rating
+  + gap lane + gaps section, all rated **Evidence: partial**. No phase bands:
+  each covers a single process.
+
 All eight share `app/assets/javascripts/journey-map.js` (header pinning, Copy to
-Mural). `template.html` merges both halves and is canonical over any single map.
+Mural). `reference-markup.html` in the skill folder is an annotated read of the
+emitted markup — for understanding only, never to hand-build from.
 
 ### `_models.json` shape
 
-One entry per team: `key`, `name`, `evidenceLevel`, `gaps`, and `model` holding
-`team`, `scope`, `evidenceLevel`, `evidenceSummary`, `frontstageActor`,
-`stages[]`, `crossCutting{painPoints,opportunities}`, `gaps[]`, `sources[]`.
+An array, one entry per team:
+
+```jsonc
+{
+  "key": "audit",              // -> <key>-journey-map.html
+  "name": "Audit team",        // -> title, Backstage sub-label
+  "evidenceLevel": "partial",  // metadata; the tag comes from model.evidenceLevel
+  "stages": 6, "gaps": 8,      // metadata counts only — the generator ignores them
+  "model": { … }
+}
+```
+
+`model` holds `team`, `frontstageActor`, `stages[]`,
+`crossCutting{painPoints,opportunities}`, `gaps[]`, `sources[{label,path}]`,
+plus the optional framing fields (see SKILL.md — `evidenceLevel`, `scope`,
+`evidenceSummary`, `companionMap`, `phases`, `emptyText`, `backstageActor`,
+`title`, `metaDescription`, `artifactDate`).
 
 Each stage has `name`, `timing`, `summary`, and `frontstage` / `backstage` /
 `painPoints` / `opportunities` / `gaps` arrays.
@@ -75,6 +92,7 @@ An item is `{text, source, sourceLabel, sourceSection, provenance, userNeedIds}`
 | Field | Renders as |
 |---|---|
 | `source` + `sourceLabel` + `sourceSection` | the `jm-src` link — `<label> — '<section>'` |
+| `sourceSectionQuoted: false` | drops the quotes around the section — only for the two odd tails on the DR map (`— introduction`, and `— 'Recycling obligation' lane` where the quotes sit inside). Don't use it for new items; quote the section. |
 | `provenance: "inferred"` | yellow **Inferred** tag |
 | `provenance: "claude"` | purple **Identified by Claude** tag |
 | `provenance: "grounded"` | nothing — the source link is the provenance |

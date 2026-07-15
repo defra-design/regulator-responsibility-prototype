@@ -36,7 +36,11 @@ const EVIDENCE_TAG = {
 function itemLi (item) {
   let out = '              <li>' + esc(item.text)
   if (item.source) {
-    const section = item.sourceSection ? ' &mdash; \'' + esc(item.sourceSection) + '\'' : ''
+    // Section names are quoted. One item on the direct registration map cites
+    // "— introduction" unquoted; sourceSectionQuoted: false preserves that
+    // rather than silently repunctuating someone's copy.
+    const q = item.sourceSectionQuoted === false ? '' : '\''
+    const section = item.sourceSection ? ' &mdash; ' + q + esc(item.sourceSection) + q : ''
     out += '\n                <span class="jm-src"><a class="govuk-link" href="' + esc(item.source) + '">' + esc(item.sourceLabel || item.source) + '</a>' + section + '</span>'
   }
   const tags = []
@@ -60,7 +64,10 @@ function crossBand (laneClass, items, n) {
 function laneCell (laneClass, items, extraClass, emptyText) {
   const cls = 'jm-cell ' + laneClass + (extraClass ? ' ' + extraClass : '')
   if (!items || !items.length) {
-    return '          <div class="' + cls + '"><p class="jm-empty">' + esc(emptyText || 'None') + '</p></div>'
+    // An empty string means render nothing at all, not the word "None" —
+    // the frontstage lane on the direct registration map leaves gaps blank.
+    if (!emptyText) return '          <div class="' + cls + '"></div>'
+    return '          <div class="' + cls + '"><p class="jm-empty">' + esc(emptyText) + '</p></div>'
   }
   return '          <div class="' + cls + '">\n            <ul class="jm-items">\n' +
     items.map(i => typeof i === 'string' ? '              <li>' + esc(i) + '</li>' : itemLi(i)).join('\n') +
@@ -75,9 +82,25 @@ for (const t of teams) {
   const m = t.model
   const n = m.stages.length
   const gridStyle = 'grid-template-columns: 130px repeat(' + n + ', minmax(280px, 1fr)); min-width: ' + (130 + n * 280) + 'px;'
-  const [tagClass, tagText] = EVIDENCE_TAG[m.evidenceLevel] || EVIDENCE_TAG.partial
+  // Every framing element below is optional, because the direct registration
+  // map carries none of them: no evidence rating, no scope or summary line, no
+  // companion sentence, no gaps. Omit the field and the block is not emitted.
+  const evidenceTag = m.evidenceLevel ? (EVIDENCE_TAG[m.evidenceLevel] || EVIDENCE_TAG.partial) : null
   const hasStageGaps = m.stages.some(s => s.gaps && s.gaps.length)
-  const title = t.name + ' — pEPR journey map'
+  const title = m.title || (t.name + ' — pEPR journey map')
+  const metaDescription = m.metaDescription ||
+    ('High-level swimlane journey map of the ' + t.name + '\'s pEPR work: frontstage, backstage, pain points, opportunities and evidence gaps')
+  const artifactDate = m.artifactDate || '2026-07-14'
+  // Lane empty states. DR is not uniform — its frontstage empties are blank
+  // while the others carry text — so each lane's text comes from the model.
+  const EMPTY_DEFAULT = {
+    frontstage: 'No action at this stage',
+    backstage: 'No action at this stage',
+    painPoints: 'No research evidence — see evidence gaps',
+    opportunities: 'None identified',
+    gaps: 'None'
+  }
+  const emptyFor = lane => (m.emptyText && lane in m.emptyText) ? m.emptyText[lane] : EMPTY_DEFAULT[lane]
 
   const last = i => (i === n - 1 ? ' jm-cell--last' : '')
 
@@ -108,13 +131,13 @@ for (const t of teams) {
   const hasPainBand = !!(m.crossCutting.painPoints || []).length
   const hasOppBand = !!(m.crossCutting.opportunities || []).length
 
-  const frontRow = m.stages.map((s, i) => laneCell('jm-lane--frontstage', s.frontstage, last(i).trim() || null, 'No action at this stage')).join('\n')
-  const backRow = m.stages.map((s, i) => laneCell('jm-lane--backstage', s.backstage, 'jm-visibility' + last(i), 'No action at this stage')).join('\n')
-  const painRow = m.stages.map((s, i) => laneCell('jm-lane--pain', s.painPoints, (hasPainBand ? '' : last(i).trim()) || null, 'No research evidence — see evidence gaps')).join('\n') +
+  const frontRow = m.stages.map((s, i) => laneCell('jm-lane--frontstage', s.frontstage, last(i).trim() || null, emptyFor('frontstage'))).join('\n')
+  const backRow = m.stages.map((s, i) => laneCell('jm-lane--backstage', s.backstage, 'jm-visibility' + last(i), emptyFor('backstage'))).join('\n')
+  const painRow = m.stages.map((s, i) => laneCell('jm-lane--pain', s.painPoints, (hasPainBand ? '' : last(i).trim()) || null, emptyFor('painPoints'))).join('\n') +
     crossBand('jm-lane--pain', m.crossCutting.painPoints, n)
-  const oppRow = m.stages.map((s, i) => laneCell('jm-lane--opportunity', s.opportunities, (hasOppBand ? '' : last(i).trim()) || null, 'None identified')).join('\n') +
+  const oppRow = m.stages.map((s, i) => laneCell('jm-lane--opportunity', s.opportunities, (hasOppBand ? '' : last(i).trim()) || null, emptyFor('opportunities'))).join('\n') +
     crossBand('jm-lane--opportunity', m.crossCutting.opportunities, n)
-  const gapsRow = hasStageGaps ? m.stages.map((s, i) => laneCell('jm-lane--gap', s.gaps, last(i).trim() || null, 'None')).join('\n') : ''
+  const gapsRow = hasStageGaps ? m.stages.map((s, i) => laneCell('jm-lane--gap', s.gaps, last(i).trim() || null, emptyFor('gaps'))).join('\n') : ''
 
   const html = `<!DOCTYPE html>
 <html lang="en" class="govuk-template">
@@ -124,9 +147,9 @@ for (const t of teams) {
   <meta name="theme-color" content="#0b0c0c">
 
   <title>${esc(title)}</title>
-  <meta name="description" content="High-level swimlane journey map of the ${esc(t.name)}'s pEPR work: frontstage, backstage, pain points, opportunities and evidence gaps">
+  <meta name="description" content="${esc(metaDescription)}">
   <meta name="artifact-type" content="flow-map">
-  <meta name="artifact-date" content="2026-07-14">
+  <meta name="artifact-date" content="${esc(artifactDate)}">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -152,11 +175,10 @@ for (const t of teams) {
     .jm-cell--last { border-right: none; }
 
     /* Phase grouping band — only rendered when the model declares "phases".
-       Groups stages into distinct processes, as the direct registration map
-       groups Registration / H2 packaging data / Certificates of compliance.
-       No team here declares phases: their journeys are a single process, and
-       no research states a grouping. Add "phases": [{"label": "...",
-       "span": n}] to a model (spans must total the stage count) to turn it on. */
+       Groups stages into distinct processes: direct registration groups
+       Registration / H2 packaging data / Certificates of compliance. The other
+       seven declare none, because each covers a single process and no research
+       states a grouping — they get a blue rule above each stage head instead. */
     .jm-phase-head {
       background: #1d70b8;
       color: #ffffff;
@@ -198,7 +220,7 @@ for (const t of teams) {
        script at the foot of the page — CSS sticky can't reach the viewport from
        inside a horizontal scroll container. position/z-index so they paint over
        the lanes they slide across; without JS they simply scroll away. */
-    .jm-stage-head { background: #ffffff; border-top: 5px solid #1d70b8; position: relative; z-index: 2; }
+    .jm-stage-head { background: #ffffff;${phases.length ? '' : ' border-top: 5px solid #1d70b8;'} position: relative; z-index: 2; }
     .jm-stage-head h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.2; }
 
     .jm-icon {
@@ -349,15 +371,16 @@ for (const t of teams) {
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          <h1 class="govuk-heading-xl">${esc(title)}</h1>
-          <p class="govuk-body"><strong class="govuk-tag ${tagClass}">${tagText}</strong></p>
-          <p class="govuk-body-l">${esc(m.scope)}</p>
-          <p class="govuk-body">${esc(m.evidenceSummary)}</p>
-          <p class="govuk-body">Pain points are grounded only in user research and the user-needs register. Companion map: <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">Direct registration team</a>.</p>
+          <h1 class="govuk-heading-xl">${esc(title)}</h1>${evidenceTag ? `
+          <p class="govuk-body"><strong class="govuk-tag ${evidenceTag[0]}">${evidenceTag[1]}</strong></p>` : ''}${m.scope ? `
+          <p class="govuk-body-l">${esc(m.scope)}</p>` : ''}${m.evidenceSummary ? `
+          <p class="govuk-body">${esc(m.evidenceSummary)}</p>` : ''}${m.companionMap ? `
+          <p class="govuk-body">Pain points are grounded only in user research and the user-needs register. Companion map: <a class="govuk-link" href="${esc(m.companionMap.href)}">${esc(m.companionMap.label)}</a>.</p>` : ''}
         </div>
       </div>
 
-      <h2 class="govuk-heading-l">The journey</h2>
+${!(m.scope || m.evidenceSummary) ? '' : `      <h2 class="govuk-heading-l">The journey</h2>
+`}
 
       <div class="jm-legend">
         <span><span class="jm-swatch" style="background: #eef4fa; border-left: 4px solid #1d70b8;"></span>Frontstage &mdash; ${esc(m.frontstageActor.toLowerCase())}</span>
@@ -366,7 +389,7 @@ for (const t of teams) {
         <span><span class="jm-swatch" style="background: #e9f4ee; border-left: 4px solid #00703c;"></span>Opportunities</span>${hasStageGaps ? '\n        <span><span class="jm-swatch" style="background: #fdf3e8; border-left: 4px solid #b35900;"></span>Evidence gaps</span>' : ''}
       </div>
 
-      <p class="govuk-body-s jm-key">Provenance: a <strong>source link</strong> means a doc states it &mdash; <strong class="govuk-tag govuk-tag--yellow">Inferred</strong> means Claude filled it in and no doc states it &mdash; <strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong> marks a gap this analysis surfaced rather than one the docs record.</p>
+      <p class="govuk-body-s jm-key">Provenance: a <strong>source link</strong> means a doc states it &mdash; <strong class="govuk-tag govuk-tag--yellow">Inferred</strong> means Claude filled it in and no doc states it${hasStageGaps ? ' &mdash; <strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong> marks a gap this analysis surfaced rather than one the docs record.' : '.'}</p>
 
       <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural>Copy to Mural</button>
 
@@ -382,7 +405,7 @@ ${headerRow}
 ${frontRow}
 
           <!-- Backstage lane (line of visibility above) -->
-          <div class="jm-cell jm-lane-label jm-visibility"><svg class="jm-icon jm-icon--backstage" aria-hidden="true"><use href="#jm-i-settings"/></svg>Backstage<span class="jm-lane-sub">${esc(t.name)}</span></div>
+          <div class="jm-cell jm-lane-label jm-visibility"><svg class="jm-icon jm-icon--backstage" aria-hidden="true"><use href="#jm-i-settings"/></svg>Backstage<span class="jm-lane-sub">${esc(m.backstageActor || t.name)}</span></div>
 ${backRow}
 
           <!-- Pain points lane -->
@@ -399,7 +422,7 @@ ${gapsRow}
 ` : ''}
         </div>
       </div>
-
+${!(m.gaps || []).length ? '' : `
       <h2 class="govuk-heading-l govuk-!-margin-top-8">Evidence gaps</h2>
       <p class="govuk-body">What the research does not tell us about this team. A source link means the docs record the limitation; <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> means this analysis surfaced it and no one has validated it with users.</p>
       <div class="govuk-grid-row">
@@ -418,7 +441,7 @@ ${m.gaps.map(g => {
           </ul>
         </div>
       </div>
-
+`}
       <h2 class="govuk-heading-l govuk-!-margin-top-8">Sources</h2>
       <ul class="govuk-list govuk-list--bullet">
 ${m.sources.map(s => '        <li><a class="govuk-link" href="' + esc(s.path) + '">' + esc(s.label) + '</a></li>').join('\n')}
