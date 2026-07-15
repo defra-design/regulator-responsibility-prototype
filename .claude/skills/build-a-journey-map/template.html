@@ -154,18 +154,9 @@
     .jm-key .govuk-tag { font-size: 12px; padding: 1px 6px; }
     .jm-swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -1px; border: 1px solid #b1b4b6; }
 
-    /* Evidence gaps section (below the grid) */
-    .jm-gaps-list { list-style: none; margin: 0; padding: 0; }
-    .jm-gaps-list li {
-      background: #ffffff;
-      border: 1px solid #b1b4b6;
-      border-left: 4px solid #b35900;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 16px;
-      line-height: 1.4;
-    }
-    .jm-gaps-list .jm-would { display: block; font-size: 14px; color: #505a5f; margin-top: 4px; }
+    /* Evidence gaps section (below the grid) — a plain govuk bullet list.
+       Cards are for the swimlane; don't reintroduce them here. */
+    .jm-would { display: block; font-size: 14px; color: #505a5f; margin-top: 4px; }
 
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
@@ -334,7 +325,7 @@
       <p class="govuk-body">What the research does not tell us about this team. A source link means the docs record the limitation; <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> means this analysis surfaced it and no one has validated it with users.</p>
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          <ul class="jm-gaps-list">
+          <ul class="govuk-list govuk-list--bullet">
             <li>[The gap, stated plainly.]
               <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: [the decision this would unblock]</span></li>
           </ul>

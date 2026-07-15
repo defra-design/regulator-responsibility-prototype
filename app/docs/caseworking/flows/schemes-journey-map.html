@@ -158,17 +158,8 @@
     .jm-cross-opp .jm-items li { border-left-color: #00703c; }
     @media (max-width: 800px) { .jm-cross { grid-template-columns: 1fr; } }
 
-    .jm-gaps-list { list-style: none; margin: 0; padding: 0; }
-    .jm-gaps-list li {
-      background: #ffffff;
-      border: 1px solid #b1b4b6;
-      border-left: 4px solid #b35900;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 16px;
-      line-height: 1.4;
-    }
-    .jm-gaps-list .jm-would { display: block; font-size: 14px; color: #505a5f; margin-top: 4px; }
+    /* Evidence gaps read as a plain bullet list — cards are for the swimlane */
+    .jm-would { display: block; font-size: 14px; color: #505a5f; margin-top: 4px; }
 
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
@@ -568,7 +559,7 @@
       <p class="govuk-body">What the research does not tell us about this team. A source link means the docs record the limitation; <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> means this analysis surfaced it and no one has validated it with users.</p>
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          <ul class="jm-gaps-list">
+          <ul class="govuk-list govuk-list--bullet">
             <li>The Schemes team's end-to-end process is not documented — research records its role, size and pain points, but not the steps a scheme submission goes through, who does what, or in what order.
               <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span><span class="jm-would">Would inform: Whether the case-flow, allocation and checking models designed for the direct registrants team transfer to schemes, or need a different shape.</span></li>
             <li>Volumes are unknown: how many schemes each regulator manages, how many members per scheme, and how many submissions arrive per cycle for a 5-person team covering 95% of producers.

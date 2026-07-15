@@ -276,17 +276,8 @@ for (const t of teams) {
     .jm-cross-opp .jm-items li { border-left-color: #00703c; }
     @media (max-width: 800px) { .jm-cross { grid-template-columns: 1fr; } }
 
-    .jm-gaps-list { list-style: none; margin: 0; padding: 0; }
-    .jm-gaps-list li {
-      background: #ffffff;
-      border: 1px solid #b1b4b6;
-      border-left: 4px solid #b35900;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 16px;
-      line-height: 1.4;
-    }
-    .jm-gaps-list .jm-would { display: block; font-size: 14px; color: #505a5f; margin-top: 4px; }
+    /* Evidence gaps read as a plain bullet list — cards are for the swimlane */
+    .jm-would { display: block; font-size: 14px; color: #505a5f; margin-top: 4px; }
 
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
@@ -413,7 +404,7 @@ ${gapsRow}
       <p class="govuk-body">What the research does not tell us about this team. A source link means the docs record the limitation; <strong class="govuk-tag govuk-tag--purple" style="font-size: 12px; padding: 1px 6px;">Identified by Claude</strong> means this analysis surfaced it and no one has validated it with users.</p>
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          <ul class="jm-gaps-list">
+          <ul class="govuk-list govuk-list--bullet">
 ${m.gaps.map(g => {
     let li = '            <li>' + esc(g.text)
     if (g.origin === 'documented' && g.source) {
