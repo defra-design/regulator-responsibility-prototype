@@ -20,6 +20,10 @@
   <style>
     body { font-family: "GDS Transport", arial, sans-serif; }
 
+    /* Scrolls horizontally only. Deliberately NOT height-capped: the map runs the
+       full length of the page so the page's own scrollbar moves it — one scrollbar,
+       not a nested one. Don't reintroduce max-height; the header still pins, via
+       the script at the foot of the page. */
     .jm-scroll { overflow-x: auto; padding-bottom: 10px; margin-bottom: 30px; }
     .jm-grid {
       display: grid;
@@ -28,6 +32,28 @@
     }
     .jm-cell { padding: 12px; border-right: 1px solid #b1b4b6; border-bottom: 1px solid #b1b4b6; }
     .jm-cell--last { border-right: none; }
+
+    /* Phase grouping band — only rendered when the model declares "phases".
+       Groups stages into distinct processes, as the direct registration map
+       groups Registration / H2 packaging data / Certificates of compliance.
+       No team here declares phases: their journeys are a single process, and
+       no research states a grouping. Add "phases": [{"label": "...",
+       "span": n}] to a model (spans must total the stage count) to turn it on. */
+    .jm-phase-head {
+      background: #1d70b8;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      border-right: 2px solid #ffffff;
+      border-bottom: none;
+      position: relative;
+      z-index: 3;
+      box-sizing: border-box;
+      height: 44px;
+      padding: 10px 12px;
+      line-height: 24px;
+    }
+    .jm-phase-head:last-child { border-right: none; }
 
     /* Cross-cutting band — spans every stage column inside a lane */
     .jm-lane-label--cross {
@@ -47,8 +73,14 @@
     }
     .jm-items--row li { flex: 1 1 240px; margin-bottom: 0; }
 
-    .jm-corner { background: #ffffff; }
-    .jm-stage-head { background: #ffffff; border-top: 5px solid #1d70b8; }
+    /* Corners pin left, so they stay put over the sticky lane labels */
+    .jm-corner { background: #ffffff; position: sticky; left: 0; z-index: 4; }
+
+    /* The header block pins to the PAGE as you scroll down, via translateY in the
+       script at the foot of the page — CSS sticky can't reach the viewport from
+       inside a horizontal scroll container. position/z-index so they paint over
+       the lanes they slide across; without JS they simply scroll away. */
+    .jm-stage-head { background: #ffffff; border-top: 5px solid #1d70b8; position: relative; z-index: 2; }
     .jm-stage-head h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.2; }
 
     .jm-icon {
@@ -141,6 +173,8 @@
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
       .jm-scroll { overflow-x: visible; }
+      .jm-corner, .jm-lane-label { position: static; }
+      .jm-corner, .jm-stage-head, .jm-phase-head { transform: none !important; }
     }
   </style>
 </head>
@@ -225,6 +259,8 @@
       </div>
 
       <p class="govuk-body-s jm-key">Provenance: a <strong>source link</strong> means a doc states it &mdash; <strong class="govuk-tag govuk-tag--yellow">Inferred</strong> means Claude filled it in and no doc states it &mdash; <strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong> marks a gap this analysis surfaced rather than one the docs record.</p>
+
+      <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural>Copy to Mural</button>
 
       <div class="jm-scroll" tabindex="0" role="region" aria-label="Journey map swimlane diagram &mdash; scrolls horizontally">
         <div class="jm-grid" style="grid-template-columns: 130px repeat(5, minmax(280px, 1fr)); min-width: 1530px;">
@@ -549,6 +585,8 @@
 
     </main>
   </div>
+
+  <script src="/public/javascripts/journey-map.js"></script>
 
   <footer class="govuk-footer">
     <div class="govuk-width-container">
