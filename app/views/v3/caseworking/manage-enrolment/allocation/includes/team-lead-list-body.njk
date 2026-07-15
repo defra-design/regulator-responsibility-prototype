@@ -38,7 +38,7 @@
         {% set _mineHref = "?tab=mine&application-type=" + applicationType %}
         {{ govukNotificationBanner({
           type: "success",
-          html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' case' + ('s' if successBanner.count != 1 else '') + ' assigned to you.</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View applications assigned to you</a></p>'
+          html: '<p class="govuk-notification-banner__heading">' + successBanner.count + ' case' + ('s' if successBanner.count != 1 else '') + ' assigned to you</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View applications assigned to you</a></p>'
         }) }}
       {% elif successBanner.type == 'unassign' %}
         {{ govukNotificationBanner({
