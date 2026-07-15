@@ -22,8 +22,11 @@
     body { font-family: "GDS Transport", arial, sans-serif; }
 
     /* Swimlane diagram */
-    /* Scrolls in both axes so the sticky headers have a scrollport to stick to */
-    .jm-scroll { overflow: auto; max-height: 85vh; padding-bottom: 10px; margin-bottom: 30px; }
+    /* Scrolls horizontally only. Deliberately NOT height-capped: the map runs the
+       full length of the page so the page's own scrollbar moves it — one scrollbar,
+       not a nested one. Don't reintroduce max-height; the header still pins, via
+       the script at the foot of the page. */
+    .jm-scroll { overflow-x: auto; padding-bottom: 10px; margin-bottom: 30px; }
     .jm-grid {
       display: grid;
       border-right: none;
@@ -36,21 +39,17 @@
     }
     .jm-cell { padding: 12px; border-right: 1px solid #b1b4b6; border-bottom: 1px solid #b1b4b6; }
 
-    /* Corners pin to both axes, so they stay put over the sticky row and column headers */
+    /* Corners pin left, so they stay put over the sticky lane labels */
     .jm-corner { background: #ffffff; position: sticky; left: 0; z-index: 4; }
-    .jm-corner--phase { top: 0; }
-    .jm-corner--stage { top: var(--jm-phase-h); }
 
-    .jm-stage-head {
-      background: #ffffff;
-      position: sticky;
-      top: var(--jm-phase-h);
-      z-index: 2;
-    }
+    /* The header block pins to the PAGE as you scroll down, via translateY in the
+       script at the foot of the page — CSS sticky can't reach the viewport from
+       inside a horizontal scroll container. position/z-index so they paint over
+       the lanes they slide across; without JS they simply scroll away. */
+    .jm-stage-head { background: #ffffff; position: relative; z-index: 2; }
     .jm-stage-head h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.2; }
 
-    /* Phase grouping band — omit the row entirely if the map has one process.
-       If omitted, drop --jm-phase-h usage: set .jm-stage-head/.jm-corner--stage top: 0 */
+    /* Phase grouping band — omit the row entirely if the map has one process */
     .jm-phase-head {
       background: #1d70b8;
       color: #ffffff;
@@ -58,8 +57,7 @@
       font-size: 16px;
       border-right: 2px solid #ffffff;
       border-bottom: none;
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 3;
       box-sizing: border-box;
       height: var(--jm-phase-h);
@@ -171,8 +169,9 @@
 
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
-      .jm-scroll { overflow: visible; max-height: none; }
-      .jm-corner, .jm-stage-head, .jm-phase-head, .jm-lane-label { position: static; }
+      .jm-scroll { overflow-x: visible; }
+      .jm-corner, .jm-lane-label { position: static; }
+      .jm-corner, .jm-stage-head, .jm-phase-head { transform: none !important; }
     }
   </style>
 </head>
@@ -239,13 +238,13 @@
 
           <!-- ================= PHASE ROW (optional — only for multi-process maps) =========
                Spans must total N. Delete this whole row if the map is one process. -->
-          <div class="jm-cell jm-corner jm-corner--phase"></div>
+          <div class="jm-cell jm-corner"></div>
           <div class="jm-cell jm-phase-head" style="grid-column: span 4;">[Process 1]</div>
           <div class="jm-cell jm-phase-head" style="grid-column: span 4;">[Process 2]</div>
           <div class="jm-cell jm-phase-head" style="grid-column: span 3;">[Process 3]</div>
 
           <!-- ================= STAGE HEAD ROW — 1 corner + N heads ===================== -->
-          <div class="jm-cell jm-corner jm-corner--stage"></div>
+          <div class="jm-cell jm-corner"></div>
           <div class="jm-cell jm-stage-head">
             <h3 class="govuk-heading-s"><svg class="jm-icon" aria-hidden="true"><use href="#jm-i-clipboard"/></svg>1. [Stage title in sentence case]</h3>
             <span class="jm-stage-timing">[When this happens — or 'timing not evidenced']</span>
@@ -348,6 +347,46 @@
 
     </main>
   </div>
+
+  <script>
+    // Pin the phase + stage header block to the top of the page while the map is
+    // in view. CSS sticky can't do this: .jm-scroll scrolls horizontally, so it is
+    // the nearest scrollport and top: 0 would resolve against it, not the viewport.
+    // Progressive enhancement — without JS the headers just scroll away.
+    // Copy verbatim; it adapts to any stage count and works with or without a phase row.
+    (function () {
+      var grid = document.querySelector('.jm-grid')
+      if (!grid) return
+      var heads = grid.querySelectorAll('.jm-corner, .jm-phase-head, .jm-stage-head')
+      if (!heads.length) return
+
+      var headH = 0
+      function measure () {
+        var phase = grid.querySelector('.jm-phase-head')
+        var stage = grid.querySelector('.jm-stage-head')
+        headH = (phase ? phase.offsetHeight : 0) + (stage ? stage.offsetHeight : 0)
+      }
+
+      var ticking = false
+      function update () {
+        ticking = false
+        var r = grid.getBoundingClientRect()
+        // Clamp so the block never slides past the foot of the grid
+        var y = r.top < 0 ? Math.max(0, Math.min(-r.top, r.height - headH)) : 0
+        for (var i = 0; i < heads.length; i++) {
+          heads[i].style.transform = y ? 'translateY(' + y + 'px)' : ''
+        }
+      }
+      function onScroll () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(update) }
+      }
+
+      measure()
+      update()
+      window.addEventListener('scroll', onScroll, { passive: true })
+      window.addEventListener('resize', function () { measure(); update() })
+    })()
+  </script>
 
   <!-- GOV.UK footer — copy verbatim from an existing map:
        app/docs/caseworking/flows/direct-registration-journey-map.html lines 649-672 -->

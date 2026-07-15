@@ -119,9 +119,31 @@ does not cover, then a `govuk-body-l` summary of the journey.
 
 ### 4. Build the grid
 
-Copy `template.html`. It merges the newest layout (sticky headers, phase bands)
+Copy `template.html`. It merges the newest layout (phase bands, pinned headers)
 with the evidence framework (gap lane, gaps section) — the eight live maps each
 have only one half, so **template.html is canonical, not any single map**.
+
+#### Scrolling and pinned headers — don't redesign this
+
+The map is **never height-capped**. It runs the full length of the page, so the
+page's own scrollbar moves it vertically and only the horizontal scroll is
+nested. A `max-height` on `.jm-scroll` gives a scrollbar inside a scrollbar,
+which is harder to scroll. Don't add one back.
+
+Both headers still pin, but by different mechanisms, and the reason matters:
+
+- **Lane labels pin left** via `position: sticky; left: 0` — plain CSS, because
+  `.jm-scroll` *is* the horizontal scrollport they pin against.
+- **The phase + stage header block pins to the top of the page** via the
+  `translateY` script at the foot of the template. **CSS sticky cannot do this.**
+  `.jm-scroll` has `overflow-x: auto`, which per spec forces `overflow-y` to
+  compute from `visible` to `auto` — so it is the nearest scrollport on *both*
+  axes, and `top: 0` resolves against it rather than the viewport. With no height
+  cap it has no vertical scroll range, so sticky headers would never move.
+
+The old direct-registration map bought vertical stickiness with `max-height:
+85vh`, which is exactly what caused the nested scrollbar. Copy the script; don't
+reach for `position: sticky` to replace it.
 
 The grid is one flat CSS grid; **cells are emitted in DOM order, row by row**.
 Every row must have exactly the right number of cells or the whole grid shears
@@ -214,8 +236,10 @@ Run these; each has caught a real defect:
 - Every `jm-src` href resolves to a real doc (`ls app/docs/<path>.*`) and the
   quoted section exists in it.
 - No pain point cites a product, problem-statement or analysis doc.
-- Read it at `/docs/<topic>/flows/<slug>` — check the sticky headers hold when
-  scrolling both axes, and that lane cards line up.
+- Read it at `/docs/<topic>/flows/<slug>` and scroll both axes: the header block
+  should hold at the top of the page while the map is in view and release at its
+  foot, the lane labels should hold at the left, and neither should be painted
+  over by the lane cards sliding under them.
 - Spawn `content-designer` on the copy you wrote (all copy here is new, so the
   "never change existing copy" rule doesn't bite — but everything lifted from
   research stays verbatim).
