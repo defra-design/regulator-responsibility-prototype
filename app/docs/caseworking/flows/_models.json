@@ -1,0 +1,3877 @@
+[
+  {
+    "key": "schemes",
+    "name": "Schemes team",
+    "evidenceLevel": "partial",
+    "stages": 5,
+    "gaps": 8,
+    "model": {
+      "team": "Schemes team",
+      "scope": "The pEPR annual cycle as experienced by the regulator Schemes team, which oversees registration and packaging data submitted by compliance scheme operators (CSOs) on behalf of around 95% of producers. Scheme members do nothing in the system — the CSO operator submits everything, so the team's external actor is the operator, not the producer.",
+      "evidenceLevel": "partial",
+      "evidenceSummary": "Research establishes the team's role, size (5 people managing 95% of producers) and its distinctive fee-calculation and member-tracking pain points, and DAERA/NRW research covers scheme data review and statements — but the team's end-to-end process, volumes and decision criteria are not documented, and the EA schemes team (which manages the vast majority of schemes) was not in the certificate research.",
+      "frontstageActor": "Compliance scheme operator (CSO)",
+      "stages": [
+        {
+          "name": "Scheme enrolment and membership changes",
+          "timing": "Ongoing, all year",
+          "summary": "The scheme operator enrols and maintains its account, and producers join or leave through the year; the scheme must tell the regulator of membership changes within 28 days.",
+          "frontstage": [
+            {
+              "text": "Enrols the operator organisation",
+              "source": "/docs/shared/guidance/rpd_roles",
+              "sourceLabel": "RPD roles",
+              "sourceSection": "Role types"
+            },
+            {
+              "text": "Producers select or de-select the compliance scheme",
+              "source": "/docs/shared/guidance/rpd_roles",
+              "sourceLabel": "RPD roles",
+              "sourceSection": "Permissions matrix"
+            },
+            {
+              "text": "Notifies the regulator that a member has left the scheme",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Enforcement"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Enrolments team checks approved person details and approves or rejects enrolment",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Enrolments"
+            },
+            {
+              "text": "EA's Schemes team manages the vast majority of compliance schemes",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "Differences between EA and NIEA"
+            },
+            {
+              "text": "Tracks member joins and leaves in spreadsheets",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "13. Scheme member management"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Member transitions are tracked manually in spreadsheets with no system support, even though a producer joining or leaving a scheme affects fee allocation, obligation calculations and the scheme's compliance picture.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "13. Scheme member management",
+              "provenance": "grounded"
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Track scheme membership in the system so member changes flow through to fee recalculation and obligation redistribution automatically, with current membership visible to other teams on the organisation overview page.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "13. Scheme member management",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV1"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "How and how quickly the Schemes team learns that a member has joined or left a scheme is not documented.",
+              "provenance": "claude"
+            },
+            {
+              "text": "The frequency and volume of member changes per scheme per year is unknown.",
+              "provenance": "claude"
+            },
+            {
+              "text": "What regulatory consequences follow a member change, and which team acts on them, is not described.",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Member registration and fees",
+          "timing": "Large members due 1 October; small members due 1 April",
+          "summary": "The scheme registers its members and pays their registration fees; fees are calculated in a separate offline process because of CSO-specific problems with the RPD calculator.",
+          "frontstage": [
+            {
+              "text": "Registers members, reports their packaging data and pays their registration fees",
+              "source": "/docs/shared/guidance/PEPR_GUIDANCE",
+              "sourceLabel": "pEPR guidance",
+              "sourceSection": "Compliance schemes vs direct producers"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Reviews CSO registration submissions and approves or rejects them",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Schemes team"
+            },
+            {
+              "text": "Runs fee calculations in a separate offline process",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Schemes team — Unique pain points"
+            },
+            {
+              "text": "Uses spreadsheets to collect calculation data, calculate fees, track member changes",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "6. Payment and finance integration"
+            },
+            {
+              "text": "Checks payment information by hand in separate finance spreadsheets",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "6. Payment and finance integration"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Fee calculations have to be managed in a separate offline process due to CSO-specific issues with the RPD calculator.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Schemes team",
+              "provenance": "grounded"
+            },
+            {
+              "text": "EA's Schemes team relies on spreadsheets for collecting submission calculation data, calculating fees, and tracking member changes which affect fee allocation.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "6. Payment and finance integration",
+              "provenance": "grounded"
+            },
+            {
+              "text": "BACS payments are difficult to trace and match to a producer because there is no FSS integration, so regulators trawl spreadsheets to match payments, delaying the chasing of outstanding fees.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Payment checks (PAY)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "PAY1"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Connect RPD to FSS so payment status, fees owed and outstanding balances appear in each company's record alongside submission data.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "6. Payment and finance integration",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "PAY1",
+                "PAY2",
+                "PAY3"
+              ]
+            },
+            {
+              "text": "Build a calculation tool that handles the CSO-specific cases the RPD calculator cannot, so fee and obligation calculations move back on-system with the statutory formula applied consistently.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "12. Obligation calculation tool",
+              "provenance": "grounded"
+            }
+          ],
+          "gaps": [
+            {
+              "text": "What specifically fails in the RPD calculator for CSOs is not recorded anywhere in the research.",
+              "provenance": "claude"
+            },
+            {
+              "text": "The decision criteria the team uses to approve or reject a scheme's member registrations are not documented — the decoded EA checklists cover direct registrants only.",
+              "provenance": "claude"
+            },
+            {
+              "text": "The volume of member registrations per scheme per cycle, and how long the team's review takes, is unknown.",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Packaging data review",
+          "timing": "H1 arrives with registration by 1 October; H2 due around 1 April",
+          "summary": "The scheme submits packaging data for its members; the team checks it manually and emails queries to the scheme, because there is no query button in RPD.",
+          "frontstage": [
+            {
+              "text": "Submits packaging data for its large members",
+              "provenance": "inferred"
+            },
+            {
+              "text": "Responds to regulator queries",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Obligations: monitoring, contacting and guiding"
+            },
+            {
+              "text": "Amends and re-uploads rejected data",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Obligations: monitoring, contacting and guiding"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Checks scheme packaging data manually and accepts it",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Obligations: monitoring, contacting and guiding"
+            },
+            {
+              "text": "Sends queries to schemes by email",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Obligations: monitoring, contacting and guiding"
+            },
+            {
+              "text": "Pieces producer data together from RPD, Power BI and data files",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Single producer view (SPV)"
+            },
+            {
+              "text": "Cross-checks indirect producer details against registration contact details",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Obligations: compliance scheme data"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Scheme packaging data is checked manually and queries are sent to schemes via email because no query button is available.",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Obligations: monitoring, contacting and guiding",
+              "provenance": "grounded"
+            },
+            {
+              "text": "All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service, which is very time consuming and reduces time for the actual checks.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Compliance checks (CC)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC1",
+                "CC2"
+              ]
+            },
+            {
+              "text": "RPD only shows data more recent than 6 months and re-submissions overwrite the previous submission, so the audit trail is lost and Grey IT is the only way to conduct compliance work.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Single producer view (SPV)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV3"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Provide the reports compliance scheme managers asked for: changes between scheme data submissions in-year and between years, and a fee breakdown report.",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Obligations: NPWD process overview",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV3"
+              ]
+            },
+            {
+              "text": "Automate the routine deterministic checks so the system runs the rules and flags anomalies, and the team's time goes on judgement — though the decoded evidence base is direct-registrant work, so applying it to scheme submissions is an extension.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "1. Automate the routine compliance checks",
+              "provenance": "inferred",
+              "userNeedIds": [
+                "CC1",
+                "CC2"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "Which checks the Schemes team actually runs on CSO packaging data is undocumented — no scheme-side equivalent of the decoded EA direct-registrant checklists exists.",
+              "provenance": "claude"
+            },
+            {
+              "text": "What the parallel templates shared with CSOs contain, and why they exist alongside RPD, is not described.",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether the team can or does break aggregate scheme data down to member level when checking is unknown.",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Recycling obligation monitoring",
+          "timing": "Obligations calculated around May once H1 and H2 are accepted; monitored to 31 January",
+          "summary": "The scheme takes on its members' recycling obligations and buys PRNs, becoming liable for meeting them; participants said it is highly unusual for a scheme to be non-compliant.",
+          "frontstage": [
+            {
+              "text": "Takes on each producer's obligation and buys PRNs and PERNs",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Obligations: compliance scheme data"
+            },
+            {
+              "text": "Spreads purchases across the year; submits towards the deadline",
+              "provenance": "inferred"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Monitors scheme obligation in aggregate across all producers",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Obligations: compliance scheme data"
+            },
+            {
+              "text": "Notifies a scheme about an unregistered or potentially disqualified member",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Obligations: compliance scheme data"
+            }
+          ],
+          "painPoints": [],
+          "opportunities": [
+            {
+              "text": "Automate obligation progress reminders, triggered when annual and volume parameters are reached, to replace the reminder emails regulators send by hand.",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Recommendations",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SAN1"
+              ]
+            },
+            {
+              "text": "Introduce a predictive dashboard and automated reminders based on historical PRN and PERN purchase patterns.",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Future-state recommendations",
+              "provenance": "grounded"
+            }
+          ],
+          "gaps": [
+            {
+              "text": "The research records no pain point for scheme obligation monitoring — schemes reliably comply at DAERA and NRW — so whether this stage needs regulator effort at EA scale is untested.",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether obligation monitoring for schemes sits with the Schemes team or the Compliance team at the EA is not documented.",
+              "provenance": "claude"
+            },
+            {
+              "text": "How a regulator would detect a scheme at risk of missing its aggregate obligation mid-year is not described.",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Statement of compliance",
+          "timing": "Due 31 January; reviewed January to February",
+          "summary": "The scheme operator submits a statement by 31 January confirming whether it met its obligations; the team accepts it — scheme managers call it a small admin task.",
+          "frontstage": [
+            {
+              "text": "Submits a statement of compliance by 31 January",
+              "source": "/docs/shared/guidance/epr-regs",
+              "sourceLabel": "EPR regulations",
+              "sourceSection": "Statement of compliance"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Verifies aggregate obligation and evidence across all members, then decides",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Certificates and statements"
+            },
+            {
+              "text": "Checks at year end that PRNs have been purchased",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Obligations: monitoring, contacting and guiding"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Manual acceptance of the statement is seen as unnecessary, since submissions cannot be disallowed even when obligations are not met under the new regulations.",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Certificates and statements",
+              "provenance": "grounded"
+            },
+            {
+              "text": "Regulators raised the concern that being legally required to allow submission with unmet obligations may create extra work for them.",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Certificates and statements",
+              "provenance": "grounded"
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Automate acceptance of the certificate or statement when the obligation has been met.",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Recommendations",
+              "provenance": "grounded"
+            },
+            {
+              "text": "Define clear reasons for rejection and cancellation and integrate them into business processes, since the current cancel case appears redundant and needs business investigation.",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Recommendations",
+              "provenance": "grounded"
+            }
+          ],
+          "gaps": [
+            {
+              "text": "Statement volumes per regulator, and how often statements are queried or cancelled in practice, are unknown.",
+              "provenance": "claude"
+            },
+            {
+              "text": "The statement findings come from DAERA and NRW only — the Atos research itself names discovery with EA and SEPA as an outstanding gap.",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Research gaps"
+            }
+          ]
+        }
+      ],
+      "crossCutting": {
+        "painPoints": [
+          {
+            "text": "There is no single view of an organisation — regulators gather information from different parts of RPD and put it together in a spreadsheet, with the Schemes team named among those affected.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "3. Organisation overview page",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "SPV1",
+              "SPV2"
+            ]
+          },
+          {
+            "text": "Regulators work on different snapshots of data within the EA and across the nations, with no shared view of the service, and do not trust the data they see.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Trusted data (TD)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "TD1",
+              "TD2"
+            ]
+          },
+          {
+            "text": "The RPD service provides no casework support, so regulators rely on spreadsheets for everything from case allocation to case notes.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Case work allocation (CWA)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CWA1",
+              "CWA4"
+            ]
+          },
+          {
+            "text": "Regulators carry a large overhead of manually chasing, notifying and nudging producers and schemes to complete tasks, with several rounds of bulk emails at each stage and only a few automatic emails in RPD.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Service alerts and notifications (SAN)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "SAN1",
+              "SAN2"
+            ]
+          }
+        ],
+        "opportunities": [
+          {
+            "text": "Give the team one page per organisation showing company details, compliance status, current and past submissions, obligations, fees paid and actions needed.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "3. Organisation overview page",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "SPV1",
+              "SPV2",
+              "SPV6"
+            ]
+          },
+          {
+            "text": "Build each caseworking capability (allocation, prioritising, checks, case notes, actioning) once and turn it on for the Schemes team as part of the team-by-team rollout, so it reaches the team managing 95% of producers rather than being built for direct registrants alone.",
+            "source": "/docs/caseworking/product/capability-build-approach",
+            "sourceLabel": "Capability build approach",
+            "sourceSection": "Build once, roll it out one team at a time",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CWA1",
+              "CWA3",
+              "CWA4"
+            ]
+          },
+          {
+            "text": "Agree one canonical set of checks across the four regulators and migrate team by team, matching each team's live spreadsheet cycle before asking them to abandon their tools.",
+            "source": "/docs/caseworking/product/compliance-checking-opportunities",
+            "sourceLabel": "Compliance checking opportunities",
+            "sourceSection": "4. Adopt one shared set of checks, team by team",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CC5"
+            ]
+          },
+          {
+            "text": "Make all tools show live data from a single source of truth, ending the exports, snapshots and master spreadsheets that every team, including Schemes, works from today.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "8. Live data and single source of truth",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "TD1",
+              "TD2"
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "text": "The Schemes team's end-to-end process is not documented — research records its role, size and pain points, but not the steps a scheme submission goes through, who does what, or in what order.",
+          "wouldInform": "Whether the case-flow, allocation and checking models designed for the direct registrants team transfer to schemes, or need a different shape.",
+          "origin": "analysis"
+        },
+        {
+          "text": "Volumes are unknown: how many schemes each regulator manages, how many members per scheme, and how many submissions arrive per cycle for a 5-person team covering 95% of producers.",
+          "wouldInform": "Workload sizing, peak planning, and whether the team is a capacity bottleneck at the April and October deadlines.",
+          "origin": "analysis"
+        },
+        {
+          "text": "What specifically fails in the RPD calculator for CSOs — the inputs, the calculation step, or the scheme/member structure — is not recorded.",
+          "wouldInform": "Requirements for the obligation and fee calculation tool (Grey IT feature F12), the team's most distinctive pain point.",
+          "origin": "analysis"
+        },
+        {
+          "text": "The 'other parallel templates shared with CSOs' mentioned in the teams research are not described anywhere — their content, purpose, or why they run alongside RPD.",
+          "wouldInform": "What submission intake functionality would need to replace those templates before the team's off-system channel can close.",
+          "origin": "analysis"
+        },
+        {
+          "text": "The certificate/statement research covered DAERA and NRW only, where scheme work is minimal (NIEA has one scheme); the EA schemes team managing the vast majority of schemes has not been researched on statements.",
+          "wouldInform": "Whether the light-touch, always-accept statement findings generalise to EA scale — the Atos doc itself lists EA and SEPA discovery as a gap.",
+          "origin": "documented",
+          "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+          "sourceLabel": "Atos user research",
+          "sourceSection": "Research gaps"
+        },
+        {
+          "text": "Whether the compliance-checks data model fits the scheme operator and member structure, or whether that difference is structural rather than configurable, is an open question in the build strategy.",
+          "wouldInform": "The build-once economics of rolling automated checks out to the Schemes team (named open question in the capability build approach).",
+          "origin": "documented",
+          "source": "/docs/caseworking/product/capability-build-approach",
+          "sourceLabel": "Capability build approach",
+          "sourceSection": "Open questions"
+        },
+        {
+          "text": "How the 5-person team divides and allocates its work internally is unknown.",
+          "wouldInform": "Whether the admin-user/basic-user allocation personas and models built in the prototype apply to a team this small.",
+          "origin": "analysis"
+        },
+        {
+          "text": "Whether the payments and fee-matching issues block the Schemes team entirely, and who would own a Bacs payment feed, is an open question.",
+          "wouldInform": "Sequencing of payment and finance integration (Grey IT feature F6) relative to other capabilities for this team.",
+          "origin": "documented",
+          "source": "/docs/caseworking/product/capability-build-approach",
+          "sourceLabel": "Capability build approach",
+          "sourceSection": "Open questions"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+          "label": "Regulator teams research"
+        },
+        {
+          "path": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+          "label": "Grey IT feature gaps"
+        },
+        {
+          "path": "/docs/caseworking/research/regulator-user-needs",
+          "label": "Regulator user needs"
+        },
+        {
+          "path": "/docs/certificates-of-compliance/research/atos_ur_doc",
+          "label": "Atos user research"
+        },
+        {
+          "path": "/docs/caseworking/reference/pepr-submission-timeline",
+          "label": "pEPR submission timeline"
+        },
+        {
+          "path": "/docs/shared/guidance/rpd_roles",
+          "label": "RPD roles and permissions"
+        },
+        {
+          "path": "/docs/caseworking/product/compliance-checking-opportunities",
+          "label": "Compliance checking opportunities"
+        },
+        {
+          "path": "/docs/caseworking/product/capability-build-approach",
+          "label": "Capability build approach"
+        }
+      ]
+    }
+  },
+  {
+    "key": "enrolments",
+    "name": "Enrolments team",
+    "evidenceLevel": "partial",
+    "stages": 5,
+    "gaps": 8,
+    "model": {
+      "team": "Enrolments team",
+      "scope": "The enrolment journey as experienced by the national Enrolments team — from an organisation (direct registrant or compliance scheme operator) starting enrolment, through checking the approved person against Companies House, to the approve or reject decision and any re-enrolment attempts. Enrolment is one-time per organisation and runs all year, upstream of the annual registration and data cycle.",
+      "evidenceLevel": "partial",
+      "evidenceSummary": "Research names the team, its size, remit and three unique pain points, and the grey-IT feature gaps confirm its Companies House and case-tracking problems — but no source describes the enrolment process step by step, its volumes, timings or decision criteria.",
+      "frontstageActor": "Producer or compliance scheme operator — acting through their approved person",
+      "stages": [
+        {
+          "name": "Organisation starts enrolment",
+          "timing": "Any time of year, as new organisations join — ahead of the 1 October (large producer) and 1 April (small producer) registration deadlines",
+          "summary": "A direct registrant or compliance scheme operator creates an account on the service and nominates the approved person who will represent the organisation.",
+          "frontstage": [
+            {
+              "text": "Creates an organisation account and provides organisation details",
+              "source": "/docs/shared/guidance/gov-guidance",
+              "sourceLabel": "GOV.UK guidance",
+              "sourceSection": "What you can do in your account"
+            },
+            {
+              "text": "Nominates an approved person",
+              "source": "/docs/shared/guidance/PEPR_GUIDANCE",
+              "sourceLabel": "pEPR guidance",
+              "sourceSection": "Registration"
+            },
+            {
+              "text": "Invites admin, basic and delegated users to the organisation",
+              "source": "/docs/shared/guidance/rpd_roles",
+              "sourceLabel": "RPD roles",
+              "sourceSection": "Permissions matrix"
+            }
+          ],
+          "backstage": [],
+          "painPoints": [
+            {
+              "text": "There is a lack of service guidance around approved persons.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Enrolments — Unique pain points",
+              "provenance": "grounded"
+            }
+          ],
+          "opportunities": [],
+          "gaps": [
+            {
+              "text": "What the common approved-person errors are, and how often organisations get the nomination wrong",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether the team does any proactive support or outreach before an application is submitted",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether the enrolment journey differs for CSOs and direct registrants",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Application reaches the team",
+          "timing": "Ongoing all year — no submission deadline drives this work",
+          "summary": "The national enrolments team of six picks up new enrolments from both compliance schemes and direct registrants, and tracks its caseload in spreadsheets outside the service.",
+          "frontstage": [
+            {
+              "text": "Waits for the enrolment outcome",
+              "source": "/docs/shared/guidance/gov-guidance",
+              "sourceLabel": "GOV.UK guidance",
+              "sourceSection": "Getting approval to submit data"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Covers enrolments for CSOs and direct registrants",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Enrolments"
+            },
+            {
+              "text": "Tracks caseload, progress and task statuses in spreadsheets",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Regulators track their caseload in spreadsheets because RPD does not manage workflows or cases.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CWA1"
+              ]
+            },
+            {
+              "text": "Team leaders must manually check different areas on RPD to find out what is new and needs to be allocated, adding to their workload and risking missed tasks.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Case work allocation (CWA)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CWA2",
+                "ALLOC-01"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "A work allocation process built into the service where regulators can assign tasks, track status, add comments, flag cases and record outcomes.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CWA1",
+                "CWA3",
+                "CWA4"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "How new enrolment applications are surfaced to the team — a queue, a report, or manual checking",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether cases are allocated to named individuals or worked from a shared pool",
+              "provenance": "claude"
+            },
+            {
+              "text": "Enrolment volumes, and whether they spike ahead of the registration deadlines",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Approved person checked against Companies House",
+          "timing": "Within the review window — up to 28 days to accept the approved person",
+          "summary": "The team manually checks the approved person's and the organisation's details against Companies House, on the website or in FAME, before deciding the enrolment.",
+          "frontstage": [],
+          "backstage": [
+            {
+              "text": "Checks approved person details for each enrolling organisation",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Enrolments"
+            },
+            {
+              "text": "Runs Companies House checks manually on the website or FAME",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Compliance checks (CC)"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "The team has enrolment issues with validation of Companies House data.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Enrolments — Unique pain points",
+              "provenance": "grounded"
+            },
+            {
+              "text": "Regulators manually check company information against Companies House because RPD does not fully integrate with the Companies House API — the Enrolments team reports this as a primary pain point.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "7. Companies House and FAME data integration",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC4"
+              ]
+            },
+            {
+              "text": "Companies House checks are frequent and ongoing and are currently done manually, either on the Companies House website or via FAME.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Compliance checks (CC)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC4"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Automatically check organisation details and approved persons against Companies House records, so the system flags differences instead of regulators copying data between FAME and spreadsheets.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "7. Companies House and FAME data integration",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC4"
+              ]
+            },
+            {
+              "text": "Put binary pass/fail checks on-system first — rules that join a submission to a source the regulator already holds, such as Companies House or the enrolment record.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "How best to start",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC1",
+                "CC4"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "Which fields are checked against Companies House, and what counts as a validation failure",
+              "provenance": "claude"
+            },
+            {
+              "text": "How discrepancies are resolved with the applicant — query, correction or outright rejection",
+              "provenance": "claude"
+            },
+            {
+              "text": "How organisations without a Companies House record (partnerships, sole traders) are verified",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Enrolment approved or rejected",
+          "timing": "Up to 28 days to accept the approved person",
+          "summary": "The team approves or rejects the approved person in the service; there is no way to record validation failure reasons, so those are kept outside it.",
+          "frontstage": [
+            {
+              "text": "Receives the enrolment outcome",
+              "provenance": "inferred"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Approves or rejects users representing an organisation",
+              "source": "/docs/shared/guidance/rpd_roles",
+              "sourceLabel": "RPD roles",
+              "sourceSection": "Permissions matrix"
+            },
+            {
+              "text": "Records the decision; keeps failure reasons outside the service",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "The Enrolments team needs to record validation failure reasons, but RPD does not manage workflows or cases.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CWA1"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Record the evidence behind every check and decision — which rule fired and what data it matched — so an enrolment rejection can be defended later.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "Four opportunities",
+              "provenance": "inferred"
+            }
+          ],
+          "gaps": [
+            {
+              "text": "The decision criteria for rejecting an enrolment, and how rejections are communicated to applicants",
+              "provenance": "claude"
+            },
+            {
+              "text": "How long decisions actually take against the 28-day window",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether a rejection routes the applicant to guidance or support",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Re-enrolment and repeat attempts",
+          "timing": "Ongoing — after a rejection or an organisational change",
+          "summary": "Organisations enrol again, and the team links the new attempt to earlier ones and identities — with known re-enrolment issues around emails and org IDs.",
+          "frontstage": [
+            {
+              "text": "Attempts to enrol again",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Enrolments"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Tracks repeat enrolment attempts and links identities in spreadsheets",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "The team has re-enrolment issues with emails and Org IDs.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Enrolments — Unique pain points",
+              "provenance": "grounded"
+            },
+            {
+              "text": "The Enrolments team needs to track multiple enrolment attempts per organisation and link identities across attempts, with no case support in RPD.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CWA1"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Case management that tracks multiple enrolment attempts per organisation and links identities across attempts.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CWA1"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "What the email and Org ID issues actually are — duplicate accounts, locked email addresses, or a new ID per attempt",
+              "provenance": "claude"
+            },
+            {
+              "text": "What triggers re-enrolment — rejection, change of approved person, or organisational restructure",
+              "provenance": "claude"
+            },
+            {
+              "text": "The volume of re-enrolments relative to first-time enrolments",
+              "provenance": "claude"
+            }
+          ]
+        }
+      ],
+      "crossCutting": {
+        "painPoints": [
+          {
+            "text": "RPD provides no casework support, so regulators rely on spreadsheets for everything from case allocation to case notes.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Case work allocation (CWA)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CWA1"
+            ]
+          },
+          {
+            "text": "RPD does not notify regulators of new events and updates — they must manually check different reports on RPD and Power BI to identify them.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Service alerts and notifications (SAN)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "SAN2"
+            ]
+          },
+          {
+            "text": "RPD does not pick up email changes and retains the original address, so regulators cannot rely on it for up-to-date contact details.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Single producer view (SPV)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "SPV6"
+            ]
+          }
+        ],
+        "opportunities": [
+          {
+            "text": "A case management capability that covers the Enrolments team's specific needs — tracking multiple enrolment attempts per organisation, linking identities across attempts, and recording validation failure reasons.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "1. Workflow and case management",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CWA1"
+            ]
+          },
+          {
+            "text": "Build each casework capability once and turn it on for the Enrolments team alongside every other team — allocation first, then prioritising work.",
+            "source": "/docs/caseworking/product/capability-build-approach",
+            "sourceLabel": "Capability build approach",
+            "sourceSection": "Build once, roll it out one team at a time",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CWA1",
+              "CWA3",
+              "CWA4"
+            ]
+          },
+          {
+            "text": "Notify the team when new enrolment work arrives instead of them manually checking the service for it.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Case work allocation (CWA)",
+            "provenance": "inferred",
+            "userNeedIds": [
+              "CWA2",
+              "SAN2",
+              "ALLOC-01"
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "text": "No source describes the team's end-to-end process — the order of checks, who does what, and where the decision points sit; this blueprint's stages are assembled from fragments.",
+          "wouldInform": "Whether the staging here is right, and where automation and casework support should land first for this team",
+          "origin": "analysis"
+        },
+        {
+          "text": "Enrolment volumes are unknown — applications per month, seasonality against the 1 October and 1 April registration peaks, and the split between CSOs and direct registrants.",
+          "wouldInform": "Prioritisation of the Enrolments team against other teams, and capacity planning for an enrolments queue",
+          "origin": "analysis"
+        },
+        {
+          "text": "The up-to-28-day approved-person window is documented, but actual elapsed decision times and any SLA performance are not.",
+          "wouldInform": "Whether decision speed is a problem worth solving, or the pain is only in the manual checking",
+          "origin": "analysis"
+        },
+        {
+          "text": "The Companies House validation issues are named but not detailed — which fields fail, for which organisation types, and how often.",
+          "wouldInform": "The rule design for automated Companies House checks (CC4) and what the integration must match on",
+          "origin": "analysis"
+        },
+        {
+          "text": "The re-enrolment email and Org ID issues are named but not explained — whether they are duplicate accounts, unreleasable email addresses, or new Org IDs breaking history.",
+          "wouldInform": "The identity model needed to link enrolment attempts to one organisation",
+          "origin": "analysis"
+        },
+        {
+          "text": "Nothing is known about the team's working tools beyond the general spreadsheet pattern — which tracker they keep, whether they have FAME access, or how work is divided among the six members.",
+          "wouldInform": "The shadow-running and spreadsheet-replacement plan in the capability build approach",
+          "origin": "analysis"
+        },
+        {
+          "text": "The CoC user research (DAERA, NRW) does not touch enrolment work, and no equivalent interview write-up exists for the Enrolments team.",
+          "wouldInform": "Whether a dedicated enrolments research round is needed before designing this team's journey",
+          "origin": "analysis"
+        },
+        {
+          "text": "It is unknown whether enrolling CSO operators are handled differently from direct registrants — different checks, different risk, or the same checklist.",
+          "wouldInform": "Whether one enrolment journey covers both populations or the design needs two variants",
+          "origin": "analysis"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+          "label": "Regulator teams research"
+        },
+        {
+          "path": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+          "label": "Grey IT feature gaps"
+        },
+        {
+          "path": "/docs/caseworking/research/regulator-user-needs",
+          "label": "Regulator user needs"
+        },
+        {
+          "path": "/docs/caseworking/product/compliance-checking-opportunities",
+          "label": "Compliance checking opportunities"
+        },
+        {
+          "path": "/docs/caseworking/product/capability-build-approach",
+          "label": "Capability build approach"
+        },
+        {
+          "path": "/docs/caseworking/reference/pepr-submission-timeline",
+          "label": "pEPR submission timeline"
+        },
+        {
+          "path": "/docs/shared/guidance/rpd_roles",
+          "label": "RPD roles and permissions"
+        }
+      ]
+    }
+  },
+  {
+    "key": "data-risk-profiling",
+    "name": "Data and risk profiling team",
+    "evidenceLevel": "partial",
+    "stages": 5,
+    "gaps": 8,
+    "model": {
+      "team": "Data and risk profiling team",
+      "scope": "The annual pEPR data cycle as experienced by the Data and risk profiling team: producer submissions land in RPD, the team extracts and retains the data, builds Power BI reports to compare and interrogate it, identifies risk profiles, and provides RAG scores to the Audit team.",
+      "evidenceLevel": "partial",
+      "evidenceSummary": "The research states the team's role and two unique pain points, and grey IT findings name it against dashboards, historical retention and live data — but its process steps, cadence, volumes and scoring criteria are not documented anywhere.",
+      "frontstageActor": "Producer (indirectly — their data)",
+      "stages": [
+        {
+          "name": "Producers submit data into RPD",
+          "timing": "Peaks at 1 October (large-producer registration plus H1 data) and 1 April (H2 data plus small-producer registration); certificates due 31 January",
+          "summary": "Producers and schemes submit their registration and packaging data to RPD at the pEPR deadlines.",
+          "frontstage": [
+            {
+              "text": "Large producers register and submit first-half packaging data by 1 October",
+              "source": "/docs/shared/guidance/gov-guidance",
+              "sourceLabel": "GOV.UK guidance",
+              "sourceSection": "Large producers: when to collect and submit data"
+            },
+            {
+              "text": "Large producers submit second-half data; small producers register by 1 April",
+              "source": "/docs/shared/guidance/gov-guidance",
+              "sourceLabel": "GOV.UK guidance",
+              "sourceSection": "Who has to register"
+            },
+            {
+              "text": "Producers buy PRNs and PERNs and certify compliance by 31 January",
+              "source": "/docs/shared/guidance/epr-regs",
+              "sourceLabel": "EPR regulations",
+              "sourceSection": "Recycling and certification obligations"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Analyses the submission dataset held in RPD",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Data and risk profiling"
+            }
+          ],
+          "painPoints": [],
+          "opportunities": [],
+          "gaps": [
+            {
+              "text": "Whether the team monitors submissions as they arrive or only works on data after deadlines is unknown",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether the team plays any role in data quality at the point of intake is unknown",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Extract and retain the data",
+          "timing": "After each submission peak, inside RPD's 6-month retention window",
+          "summary": "The team pulls data out of RPD and keeps its own copies, because RPD only retains submission data for 6 months.",
+          "frontstage": [
+            {
+              "text": "Producers re-submit packaging data",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "5. Re-submission audit trail"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Pulls data out of RPD before the 6-month retention window closes",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "4. Historical data retention and comparison"
+            },
+            {
+              "text": "At the EA, manages raw data dumps with R scripts",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "Differences between EA and NIEA"
+            },
+            {
+              "text": "Keeps copies of past years' data to compare over time",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "4. Historical data retention and comparison"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "RPD only retains data for 6 months, which complicates comparison of data over time.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Data and risk profiling — Unique pain points",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV3"
+              ]
+            },
+            {
+              "text": "EA analysts work from a raw data dump managed by R scripts, spread across multiple grey IT locations, and none of it is current.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "8. Live data and single source of truth",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "TD1",
+                "TD2"
+              ]
+            },
+            {
+              "text": "Regulators work on copies of data that are usually 2 to 3 days old, and Power BI reports have a 24-hour delay in showing data.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Trusted data (TD)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "TD1"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Keep submission data from all years in RPD and let regulators compare old and new submissions side by side, so they stop keeping their own copies.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "4. Historical data retention and comparison",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV3",
+                "TD2"
+              ]
+            },
+            {
+              "text": "Feed submission data read-only into the new platform and keep every version, never overwritten, from day one — history that is not captured cannot be recovered later.",
+              "source": "/docs/caseworking/product/capability-build-approach",
+              "sourceLabel": "Capability build approach",
+              "sourceSection": "One service, two platforms during the transition",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV3",
+                "TD1",
+                "TD2"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "Whether this team uses the EA-wide R-script data dump or runs its own extract is not stated",
+              "provenance": "claude"
+            },
+            {
+              "text": "How much historical data the team holds, and where, is unknown",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether data older than 6 months is deleted from RPD or only hidden — which decides if a backfill is possible — is an open question",
+              "source": "/docs/caseworking/product/capability-build-approach",
+              "sourceLabel": "Capability build approach",
+              "sourceSection": "Open questions"
+            }
+          ]
+        },
+        {
+          "name": "Build and refresh Power BI reports",
+          "timing": "Ongoing through the year",
+          "summary": "The team builds its own Power BI reports to compare and interrogate data, because RPD reports do not support its cross-checks and more complex analysis.",
+          "frontstage": [],
+          "backstage": [
+            {
+              "text": "Builds their own Power BI reports to compare and interrogate data",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Data and risk profiling"
+            },
+            {
+              "text": "IT cross-team support maintains the reports, raw data and scripts",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "IT — cross team support"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "RPD reports do not support the team's needs for cross checks and more complex analysis.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Data and risk profiling — Unique pain points",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC3",
+                "TD3"
+              ]
+            },
+            {
+              "text": "RPD and the Power BI reports are mostly 'frozen in time' and it is hard to get changes made, which is one reason regulators use grey IT they can control themselves.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Compliance checks (CC)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC5"
+              ]
+            },
+            {
+              "text": "Complex filtering and the many ways of slicing data in Power BI reports make it hard to trust the data, and incidents where important data dropped off have delayed important actions.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Trusted data (TD)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "TD3"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Build analytical dashboards for cross-scheme risk profiles and trend analysis into the service, reducing the need for bespoke Power BI reports.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "2. Dashboard and management reporting",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC3",
+                "TD3"
+              ]
+            },
+            {
+              "text": "Let regulators manage and adjust compliance check criteria in an admin tool, so analysis is not frozen in time as checking practice evolves.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Compliance checks (CC)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC5"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "How many Power BI reports the team runs, what each covers, and how often they refresh is unknown",
+              "provenance": "claude"
+            },
+            {
+              "text": "Who consumes the team's reports besides the team itself is unknown",
+              "provenance": "claude"
+            },
+            {
+              "text": "The split of responsibility between this team and IT cross-team support for building and maintaining the reports is unclear",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Analyse data and build risk profiles",
+          "timing": "Not documented — the data only allows it after submissions land (from around October and April)",
+          "summary": "The team analyses RPD data, comparing it over time, to identify risk profiles across the producer population.",
+          "frontstage": [],
+          "backstage": [
+            {
+              "text": "Analyses RPD data to identify risk profiles",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Data and risk profiling"
+            },
+            {
+              "text": "Compares data across periods and sources in their own reports",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Data and risk profiling"
+            },
+            {
+              "text": "Works around lost history from overwritten re-submissions",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "5. Re-submission audit trail"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "There is no efficient tool supporting the management of risks or the identification of risk patterns and fraud across the service.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Compliance checks (CC)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC3"
+              ]
+            },
+            {
+              "text": "Re-submissions overwrite the previous submission so the audit trail is lost, and grey IT is the only way regulators can conduct their compliance work.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Single producer view (SPV)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV3"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Surface the risk signals regulators already run by hand — cross-period and cross-source comparisons, resubmission deltas, and the risk scoring the EA has prototyped in Power BI — as a ranked list, starting read-only alongside current practice.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "Four opportunities — 2. Show regulators where non-compliance is most likely",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC2",
+                "CC3"
+              ]
+            },
+            {
+              "text": "Automate the rule-based routine checks so analyst time goes on the comparisons and judgements the system cannot make.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "Four opportunities — 1. Automate the routine compliance checks",
+              "provenance": "inferred",
+              "userNeedIds": [
+                "CC1",
+                "CC2"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "What a risk profile contains and which cross checks the team runs are not documented",
+              "provenance": "claude"
+            },
+            {
+              "text": "How anomalies and risk patterns are defined — signals, thresholds, criteria — is unknown",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether the team profiles compliance schemes and their members as well as direct producers is unknown",
+              "source": "/docs/caseworking/product/capability-build-approach",
+              "sourceLabel": "Capability build approach",
+              "sourceSection": "Start with the direct registrants team"
+            }
+          ]
+        },
+        {
+          "name": "Provide RAG scores to the Audit team",
+          "timing": "Not documented — presumably ahead of Audit's visit planning",
+          "summary": "The team provides a RAG score to the Audit team, which books visits with producers and conducts inspections.",
+          "frontstage": [],
+          "backstage": [
+            {
+              "text": "Provides RAG scores to the Audit team",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Data and risk profiling"
+            },
+            {
+              "text": "At the EA, combines RAG scores with audit findings, cross-checks and RAM",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "Differences between EA and NIEA"
+            }
+          ],
+          "painPoints": [],
+          "opportunities": [
+            {
+              "text": "Record the evidence behind every check and score, so a RAG rating handed to Audit carries the rule that fired and the data it matched.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "Four opportunities — 3. Record the evidence behind every check and clearance",
+              "provenance": "inferred",
+              "userNeedIds": [
+                "CC2"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "How RAG scores are handed over — format, route and cadence — is not documented",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether Audit outcomes feed back into the next profiling cycle is unknown",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether other teams (the research shows the EA Compliance function also combines RAG scores into investigations) consume the scores directly is unclear",
+              "provenance": "claude"
+            }
+          ]
+        }
+      ],
+      "crossCutting": {
+        "painPoints": [
+          {
+            "text": "Regulators work on different snapshots of data within the EA and across the nations, there is no shared view of the service, and they do not trust the data they see.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Trusted data (TD)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "TD2"
+            ]
+          },
+          {
+            "text": "The custom Power BI reports and grey IT the team depends on involve heavy manual data handling, work from snapshots that are never up to date, and carry the risk that key tools are maintained by a few people.",
+            "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+            "sourceLabel": "Regulator teams research",
+            "sourceSection": "IT — cross team support — Unique pain points",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "TD1",
+              "TD2"
+            ]
+          }
+        ],
+        "opportunities": [
+          {
+            "text": "Make all tools show live data — no exports, snapshots or master spreadsheets — so every team works from the same single source of truth.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "8. Live data and single source of truth",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "TD1",
+              "TD2"
+            ]
+          },
+          {
+            "text": "Build each casework capability once and turn it on for every team — the rollout grid includes Data and risk profiling — one team and one spreadsheet at a time.",
+            "source": "/docs/caseworking/product/capability-build-approach",
+            "sourceLabel": "Capability build approach",
+            "sourceSection": "Build once, roll it out one team at a time",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CWA1"
+            ]
+          },
+          {
+            "text": "Agree one shared set of checks across EA, NRW, SEPA and NIEA, lifted from the files the regulators wrote, and migrate team by team with no spreadsheet retired on promise alone.",
+            "source": "/docs/caseworking/product/compliance-checking-opportunities",
+            "sourceLabel": "Compliance checking opportunities",
+            "sourceSection": "Four opportunities — 4. Adopt one shared set of checks, team by team",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CC5"
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "text": "Team size, structure and which regulators run a dedicated data and risk profiling team are not recorded — the teams research gives no team set-up for this team, unlike the others.",
+          "wouldInform": "Rollout sequencing and whether an analytics capability can be built once for all four regulators",
+          "origin": "analysis"
+        },
+        {
+          "text": "The RAG scoring methodology — what signals, thresholds and criteria produce a red, amber or green — is not described in the research.",
+          "wouldInform": "Designing system risk scoring the team would trust enough to retire its own Power BI reports",
+          "origin": "analysis"
+        },
+        {
+          "text": "How often risk profiles and RAG scores are produced or refreshed (continuous, per submission peak, or annual) is unknown.",
+          "wouldInform": "Data-freshness requirements for the read-only feed and any built-in dashboards",
+          "origin": "analysis"
+        },
+        {
+          "text": "The volume of work is unknown — how many producers are profiled and how many end up rated at each RAG level.",
+          "wouldInform": "Sizing a ranked-risk view and setting a baseline for flag-to-correction measures",
+          "origin": "analysis"
+        },
+        {
+          "text": "What triggers a profiling cycle — submission deadlines, Audit's planning calendar, or ad hoc requests from other teams — is unknown.",
+          "wouldInform": "Where this team's journey starts and what notifications or alerts it needs",
+          "origin": "analysis"
+        },
+        {
+          "text": "How the team's risk work relates to the Compliance team's (the CC3 pain point names the Compliance team's risk management) — overlap, handoff or shared tooling — is unclear.",
+          "wouldInform": "Which team a risk-signals feature should be piloted with first",
+          "origin": "analysis"
+        },
+        {
+          "text": "Which tools the team maintains itself versus relying on IT cross-team support is unclear.",
+          "wouldInform": "Which named spreadsheet or report a first release would replace, per the build strategy's release rule",
+          "origin": "analysis"
+        },
+        {
+          "text": "The team was not interviewed in the certificate-of-compliance research (DAERA and NRW), so nothing is known about how, or whether, its profiling connects to obligation monitoring and enforcement.",
+          "wouldInform": "Whether risk profiles should feed the obligation-monitoring and CoC journeys as well as Audit",
+          "origin": "documented",
+          "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+          "sourceLabel": "Atos user research",
+          "sourceSection": "Research gaps"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+          "label": "Regulator teams research"
+        },
+        {
+          "path": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+          "label": "Grey IT feature gaps"
+        },
+        {
+          "path": "/docs/caseworking/research/regulator-user-needs",
+          "label": "Regulator user needs"
+        },
+        {
+          "path": "/docs/caseworking/reference/pepr-submission-timeline",
+          "label": "pEPR submission timeline and regulator workload"
+        },
+        {
+          "path": "/docs/caseworking/product/compliance-checking-opportunities",
+          "label": "Compliance checking opportunities"
+        },
+        {
+          "path": "/docs/caseworking/product/capability-build-approach",
+          "label": "Capability build approach"
+        }
+      ]
+    }
+  },
+  {
+    "key": "compliance",
+    "name": "Compliance team",
+    "evidenceLevel": "partial",
+    "stages": 5,
+    "gaps": 8,
+    "model": {
+      "team": "Compliance team",
+      "scope": "The annual drop-off and free-rider investigation cycle as run by the pEPR Compliance team (EA: 7 members, 1 team lead), from the registration deadlines that fix the comparison population through identification and investigation to resolution or handover to Civil sanctions.",
+      "evidenceLevel": "partial",
+      "evidenceSummary": "Research names the team's remit (drop-offs, free riders, investigative data comparison), size and pain points clearly, but does not map their process steps, case volumes, timings, decision criteria or the producer-side experience.",
+      "frontstageActor": "Producer under investigation (drop-off or free rider)",
+      "stages": [
+        {
+          "name": "Registration deadline passes and the comparison population forms",
+          "timing": "1 October (large producers) and 1 April (small producers) each year",
+          "summary": "The annual registration deadline passes: producers who registered last year but not this year are drop-offs, and liable organisations that never registered are free riders.",
+          "frontstage": [
+            {
+              "text": "Fails to register by this year's deadline",
+              "source": "/docs/shared/guidance/gov-guidance",
+              "sourceLabel": "GOV.UK guidance",
+              "sourceSection": "Packaging producer responsibility monitoring plan 2025 — 3. Our monitoring activity"
+            },
+            {
+              "text": "Trades on without ever registering",
+              "source": "/docs/shared/guidance/gov-guidance",
+              "sourceLabel": "GOV.UK guidance",
+              "sourceSection": "Packaging producer responsibility monitoring plan 2025 — 3. Our monitoring activity"
+            },
+            {
+              "text": "Registers on time",
+              "provenance": "inferred"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Downloads a snapshot of RPD data to work from",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Compliance"
+            },
+            {
+              "text": "Starts post-deadline high-level checks on submissions, picking up drop-offs",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "NRW — Obligations: monitoring, contacting and guiding"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "RPD data is out of date because the team works from downloaded snapshots of the service.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Compliance",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "TD1"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Actively flag anomalies and new events in producer data and submissions so regulators do not have to go in and check for what is new after each deadline.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Single producer view (SPV)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV4",
+                "SAN2"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "What actually triggers the team's cycle — a scheduled sweep after each deadline, ad hoc snapshots, or referrals from other teams",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether the 1 October (large) or 1 April (small) deadline dominates the team's workload",
+              "provenance": "claude"
+            },
+            {
+              "text": "How long after the deadline the team waits before treating a non-registration as a drop-off",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Identify drop-offs and free riders",
+          "timing": "After each registration deadline; exact timing not researched",
+          "summary": "The team compares the registered population year on year to find drop-offs and cross-references outside data against the register to find free riders, using manual Excel trackers.",
+          "frontstage": [
+            {
+              "text": "Continues trading unregistered",
+              "source": "/docs/shared/guidance/gov-guidance",
+              "sourceLabel": "GOV.UK guidance",
+              "sourceSection": "Packaging producer responsibility monitoring plan 2025 — 3. Our monitoring activity"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Compares this year's registered producer population against last year's",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "9. Compliance investigation tooling"
+            },
+            {
+              "text": "Cross-references external sources, including Companies House, against the register",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "7. Companies House and FAME data integration"
+            },
+            {
+              "text": "Works through manual Excel trackers, identifying anomalies by hand",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Compliance"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "There is no tool to compare the registered producer population year on year to surface drop-offs, or to cross-reference external data sources against the register to identify free riders.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "9. Compliance investigation tooling",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC1",
+                "CC3"
+              ]
+            },
+            {
+              "text": "The team uses manual Excel trackers and manually identifies anomalies.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Compliance",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC1",
+                "CC2",
+                "CWA1"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Surface drop-off and free-rider leads through the system — registration-continuity comparison and external-data cross-referencing — instead of finding them by hand.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "9. Compliance investigation tooling",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC1",
+                "CC2",
+                "CC3"
+              ]
+            },
+            {
+              "text": "Surface the risk signals regulators already run by hand as a ranked list of producers to look at first, starting read-only alongside current practice.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "Four opportunities",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC2",
+                "CC3"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "How free-rider leads originate today — which external sources, referrals or intelligence start a case",
+              "provenance": "claude"
+            },
+            {
+              "text": "How leads are triaged or prioritised once identified, and how many a cycle produces",
+              "provenance": "claude"
+            },
+            {
+              "text": "What the manual Excel trackers actually contain — no drop-off or free-rider tracker appears in the decoded spreadsheet set",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Investigate the case",
+          "timing": "Through the year; durations not researched",
+          "summary": "The team investigates each lead, analysing and comparing data from inside and outside RPD; at the EA this combines organisation data, packaging data, RAG scores and audit findings.",
+          "frontstage": [],
+          "backstage": [
+            {
+              "text": "Analyses and compares data from sources inside and outside RPD",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Compliance"
+            },
+            {
+              "text": "Combines organisation data, packaging data, RAG scores and audit findings",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "9. Compliance investigation tooling"
+            },
+            {
+              "text": "Checks company information against Companies House or FAME",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Compliance checks (CC)"
+            },
+            {
+              "text": "Refers back to past years' submission data in own spreadsheets",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "4. Historical data retention and comparison"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "A lot of time is spent identifying errors in data rather than on producers who are non-compliant.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Compliance",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC1",
+                "CC2"
+              ]
+            },
+            {
+              "text": "RPD deletes submission data after 6 months, so regulators keep spreadsheets of past years' data to compare submissions year on year.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "4. Historical data retention and comparison",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV3"
+              ]
+            },
+            {
+              "text": "Companies House checks are frequent and ongoing but currently done manually, either directly on the Companies House website or via third-party software (FAME).",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Compliance checks (CC)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC4"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Automate the rule-based routine checks so caseworker time goes on the checks that need judgement.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "Four opportunities",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC1",
+                "CC2"
+              ]
+            },
+            {
+              "text": "Check organisation details against Companies House automatically so the system flags differences instead of regulators copying data between FAME and spreadsheets.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "7. Companies House and FAME data integration",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC4"
+              ]
+            },
+            {
+              "text": "Keep submission data from all years in the system and let regulators compare old and new submissions side by side.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "4. Historical data retention and comparison",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV3",
+                "SPV1"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "The decision criteria for concluding a producer is liable or non-compliant — thresholds, evidence standards, and how liability is established for a free rider",
+              "provenance": "claude"
+            },
+            {
+              "text": "Which external data sources beyond Companies House and FAME the team draws on — 'sources outside RPD' is never itemised",
+              "provenance": "claude"
+            },
+            {
+              "text": "How long an investigation typically takes and how many are open at once",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Contact and chase the producer",
+          "timing": "Not researched for this team; NRW chases drop-offs as part of post-deadline checks",
+          "summary": "The regulator chases the producer about missing registration or data; chasing is manual, and what it finds feeds into targeted desk-based checks or a site visit.",
+          "frontstage": [
+            {
+              "text": "Registers late, disputes liability, or does not respond",
+              "provenance": "inferred"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Chases drop-offs, then runs desk-based checks, site audits or producer visits",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "NRW — Obligations: monitoring, contacting and guiding"
+            },
+            {
+              "text": "Sends chasing and nudging emails manually",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Service alerts and notifications (SAN)"
+            },
+            {
+              "text": "Records contact and case information across SharePoint folders and spreadsheets",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Single producer view (SPV)"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Producer case notes and email communication are stored in multiple repositories — SharePoint folders and various grey IT spreadsheets — making it hard to build a picture of a single producer for investigations and audits.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Single producer view (SPV)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV5"
+              ]
+            },
+            {
+              "text": "Regulators carry a large overhead of manually chasing, notifying and nudging producers, sending several rounds of bulk emails at each stage of the service.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Service alerts and notifications (SAN)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SAN1"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Automatically send notifications and reminders to producers so they are made aware of overdue actions without regulators chasing by hand.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Service alerts and notifications (SAN)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SAN1"
+              ]
+            },
+            {
+              "text": "Hold case notes and contact history on the producer record so investigators can refer back to historical events and communication.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Single producer view (SPV)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV5",
+                "ALLOC-21"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "The channels, templates, tone and cadence the Compliance team uses to contact drop-offs and free riders — the atos evidence on chasing cadence covers obligations, not investigations",
+              "provenance": "claude"
+            },
+            {
+              "text": "What powers or process govern first contact with an unregistered organisation that has never used the service",
+              "provenance": "claude"
+            },
+            {
+              "text": "How producer responses are recorded, tracked and judged",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Resolve the case or escalate to enforcement",
+          "timing": "Not researched",
+          "summary": "The case closes, or the producer is confirmed non-compliant after investigation and passes to the civil sanctions team, which handles fines or \"pay what you owe\".",
+          "frontstage": [
+            {
+              "text": "Registers, corrects its position, or demonstrates it is no longer liable",
+              "source": "/docs/shared/guidance/gov-guidance",
+              "sourceLabel": "GOV.UK guidance",
+              "sourceSection": "Packaging producer responsibility monitoring plan 2025 — 4. Non-compliance"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Hands non-compliant producers to the Civil sanctions team",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Civil sanctions"
+            },
+            {
+              "text": "Records the outcome in manual trackers",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management"
+            }
+          ],
+          "painPoints": [],
+          "opportunities": [
+            {
+              "text": "Record the evidence behind every check and clearance so each result carries a trail the regulator can defend in three years' time.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "Four opportunities",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC1",
+                "SPV5"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "No research evidences pain points at this stage for the Compliance team — the Civil sanctions pain points (insufficient obligations calculator, no public-register reports) belong to the receiving team",
+              "provenance": "claude"
+            },
+            {
+              "text": "What criteria and evidence pack the handover to Civil sanctions requires, and in what format",
+              "provenance": "claude"
+            },
+            {
+              "text": "What share of cases close as legitimate (below threshold, joined a scheme, ceased trading) versus escalate, and whether outcomes feed back into next year's identification",
+              "provenance": "claude"
+            }
+          ]
+        }
+      ],
+      "crossCutting": {
+        "painPoints": [
+          {
+            "text": "There is no efficient tool supporting the Compliance team with managing risks, identifying risk patterns and fraud across the service.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Compliance checks (CC)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CC3"
+            ]
+          },
+          {
+            "text": "Regulators work on copies of data in grey IT that are usually 2 to 3 days old, and PowerBI reports have a 24-hour delay, so they have no real view of what is happening on the service.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Trusted data (TD)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "TD1"
+            ]
+          },
+          {
+            "text": "Regulators work on different snapshots of data within the EA and across the nations, there is no shared view of the service, and they do not trust the data they see.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Trusted data (TD)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "TD2"
+            ]
+          },
+          {
+            "text": "RPD provides no casework support, so regulators rely on spreadsheets for everything from case allocation to case notes.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Case work allocation (CWA)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CWA1"
+            ]
+          },
+          {
+            "text": "How checks are run changes over time, but RPD and the PowerBI reports are mostly frozen in time and hard to change — one reason regulators use grey IT they can control themselves.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Compliance checks (CC)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CC5"
+            ]
+          }
+        ],
+        "opportunities": [
+          {
+            "text": "Build what the spreadsheets do into the service on the new CDP platform, prove it with one team, then roll each capability out one team at a time — the Compliance team is a named column in that rollout grid.",
+            "source": "/docs/caseworking/product/capability-build-approach",
+            "sourceLabel": "Capability build approach",
+            "sourceSection": "Build once, roll it out one team at a time",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CWA1",
+              "CC1"
+            ]
+          },
+          {
+            "text": "Keep a copy of every submission version on the new platform from day one, never overwritten, because history that is not captured cannot be recovered later — the foundation for year-on-year comparison.",
+            "source": "/docs/caseworking/product/capability-build-approach",
+            "sourceLabel": "Capability build approach",
+            "sourceSection": "One service, two platforms during the transition",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "SPV3",
+              "TD1"
+            ]
+          },
+          {
+            "text": "Show live data in all tools — no exports, snapshots or master spreadsheets — so everyone works from the same current data.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "8. Live data and single source of truth",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "TD1",
+              "TD2"
+            ]
+          },
+          {
+            "text": "Adopt one shared set of checks across the four regulators, migrating team by team and retiring no spreadsheet until the system has proved it does the same job.",
+            "source": "/docs/caseworking/product/compliance-checking-opportunities",
+            "sourceLabel": "Compliance checking opportunities",
+            "sourceSection": "Four opportunities",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CC5",
+              "TD2"
+            ]
+          },
+          {
+            "text": "Shifting compliance work from manual data wrangling to targeted investigation is the stated impact of investigation tooling — worth treating as the team-level outcome to measure.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "9. Compliance investigation tooling",
+            "provenance": "inferred",
+            "userNeedIds": [
+              "CC1",
+              "CC2",
+              "CC3"
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "text": "No research maps the Compliance team's process end to end — the five stages here are assembled from fragments (team remit, grey IT gaps, NRW drop-off chasing), not from observing a case flow.",
+          "wouldInform": "Validating this blueprint with the team and designing casework flows that match how a drop-off or free-rider case actually moves",
+          "origin": "analysis"
+        },
+        {
+          "text": "No volume data exists: how many drop-offs and free riders arise per cycle, or how the 7-person team's time splits between the two case types and between error-correction and genuine investigation.",
+          "wouldInform": "Prioritising drop-off versus free-rider tooling and sizing the time-saving claim, which the opportunities doc notes is design intent not measured",
+          "origin": "analysis"
+        },
+        {
+          "text": "The external data sources the team uses beyond Companies House and FAME are never itemised — 'data sources both inside and outside RPD' and the 'External intelligence and leads' data group are unspecified.",
+          "wouldInform": "Integration requirements for any free-rider identification tool",
+          "origin": "analysis"
+        },
+        {
+          "text": "No research covers the criteria that distinguish a legitimate drop-off (below threshold, joined a compliance scheme, ceased trading) from non-compliance.",
+          "wouldInform": "What decision support, checklists and evidence capture an investigation feature needs",
+          "origin": "analysis"
+        },
+        {
+          "text": "Nothing documents the producer-side experience of being investigated or chased by this team — channels, wording, cadence or response behaviour; the atos chasing evidence covers PRN obligations, not registration investigations.",
+          "wouldInform": "Communication, notification and query design for investigation contact",
+          "origin": "analysis"
+        },
+        {
+          "text": "The handover from Compliance to Civil sanctions — trigger, evidence requirements, format — is undocumented, though the teams research confirms it happens.",
+          "wouldInform": "The evidence-trail requirement (what must be recorded during investigation for enforcement to stand up) and cross-team case handoff design",
+          "origin": "analysis"
+        },
+        {
+          "text": "None of the 28 decoded regulator spreadsheets is identified as the Compliance team's drop-off or free-rider tracker, so their actual working tool has not been analysed.",
+          "wouldInform": "Whether the 'lift the existing rulebook' approach used for direct registrants can be repeated for this team",
+          "origin": "analysis"
+        },
+        {
+          "text": "Evidence is EA-centred; NIEA is noted as not taking on wider investigations, NRW and DAERA research was CoC-focused, and SEPA has no research at all.",
+          "wouldInform": "Whether investigation tooling generalises across the four regulators or is an EA-shaped build",
+          "origin": "documented",
+          "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+          "sourceLabel": "Atos user research",
+          "sourceSection": "Research gaps"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+          "label": "Regulator teams research"
+        },
+        {
+          "path": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+          "label": "Grey IT feature gaps"
+        },
+        {
+          "path": "/docs/caseworking/research/regulator-user-needs",
+          "label": "Regulator user needs"
+        },
+        {
+          "path": "/docs/certificates-of-compliance/research/atos_ur_doc",
+          "label": "Atos user research"
+        },
+        {
+          "path": "/docs/caseworking/product/compliance-checking-opportunities",
+          "label": "Compliance checking opportunities"
+        },
+        {
+          "path": "/docs/caseworking/product/capability-build-approach",
+          "label": "Capability build approach"
+        },
+        {
+          "path": "/docs/caseworking/reference/pepr-submission-timeline",
+          "label": "pEPR submission timeline"
+        }
+      ]
+    }
+  },
+  {
+    "key": "audit",
+    "name": "Audit team",
+    "evidenceLevel": "partial",
+    "stages": 6,
+    "gaps": 8,
+    "model": {
+      "team": "Audit team",
+      "scope": "One audit cycle — from selecting a producer for audit through preparing the case, booking and conducting the inspection, reporting and follow-up — as run by the pEPR Audit team, which deals mostly with direct registrants and focuses on POM packaging data.",
+      "evidenceLevel": "partial",
+      "evidenceSummary": "Research names the Audit team's role and three unique pain points, and gives an adjacent account (NRW) of how data checks feed targeted site visits, but does not describe the team's own process steps, audit volumes, timings, team size or decision criteria.",
+      "frontstageActor": "Producer being audited (mostly a direct registrant)",
+      "stages": [
+        {
+          "name": "Select producers to audit",
+          "timing": "After POM data deadlines (H1 with registration by 1 Oct, H2 by 1 Apr); exact timing not evidenced",
+          "summary": "The team identifies which producers to inspect, using POM packaging data from inside and outside RPD and RAG scores from the data and risk profiling team.",
+          "frontstage": [
+            {
+              "text": "Submits POM packaging data",
+              "source": "/docs/shared/guidance/PEPR_GUIDANCE",
+              "sourceLabel": "pEPR guidance",
+              "sourceSection": "Packaging data reporting"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Analyses POM packaging data from inside and outside RPD",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Audit"
+            },
+            {
+              "text": "Receives RAG scores from Data and risk profiling team",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Data and risk profiling"
+            },
+            {
+              "text": "Runs high-level accuracy checks on submissions to target audits",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "NRW — Obligations: monitoring, contacting and guiding"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "RPD reports are not sufficient for the team's data analysis needs.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Audit",
+              "provenance": "grounded"
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Surface the risk signals regulators already run by hand as a ranked list of the producers to look at first, starting read-only alongside current practice.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "2. Show regulators where non-compliance is most likely",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC2",
+                "CC3",
+                "SPV4"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "What criteria (beyond the RAG score) put a producer on the audit list, and how many are selected per cycle",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether anything other than data signals — complaints, intelligence, referrals from other teams — triggers an audit",
+              "provenance": "claude"
+            },
+            {
+              "text": "When in the pEPR year audit selection actually happens",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Prepare the case",
+          "timing": "Before a visit is arranged; duration not evidenced",
+          "summary": "The officer gathers the producer's submissions, organisation details and contact details from different parts of RPD and puts them together in a spreadsheet.",
+          "frontstage": [],
+          "backstage": [
+            {
+              "text": "Gathers producer information from RPD into a spreadsheet",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "3. Organisation overview page"
+            },
+            {
+              "text": "Confirms producer contact details against the most recent CSV submission",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Single producer view (SPV)"
+            },
+            {
+              "text": "Manually checks company information against Companies House data",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "7. Companies House and FAME data integration"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Regulators cannot rely on RPD to show up-to-date contact details and must go into the most recent CSV submission to confirm no email changes, because RPD retains the original address regardless.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Single producer view (SPV)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV6"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Automatically check organisation details and approved persons against Companies House records so the system flags differences instead of regulators copying data between FAME and spreadsheets.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "7. Companies House and FAME data integration",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC4"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "Which data sources outside RPD are used in preparation, and how",
+              "provenance": "claude"
+            },
+            {
+              "text": "What a prepared audit case contains and how long preparation takes",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Book the visit",
+          "timing": "Ahead of the inspection; notice period and cadence not evidenced",
+          "summary": "The team contacts the producer to book a site visit — made harder by finding the correct contact details across several different address types.",
+          "frontstage": [
+            {
+              "text": "Agrees a date for the inspection",
+              "provenance": "inferred"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Finds correct producer contact details among several address types",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Audit"
+            },
+            {
+              "text": "Books the visit with the producer",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Audit"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Finding correct producer contact details is difficult, dealing with several different address types.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Audit",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV6"
+              ]
+            }
+          ],
+          "opportunities": [],
+          "gaps": [
+            {
+              "text": "How visits are scheduled and recorded today, and how much notice producers get",
+              "provenance": "claude"
+            },
+            {
+              "text": "What happens when a producer refuses, delays or cannot be reached",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Conduct the inspection",
+          "timing": "On the day of the visit",
+          "summary": "The officer visits the producer and goes through their packaging data with them, checking it is accurate and how the figures were compiled.",
+          "frontstage": [
+            {
+              "text": "Hosts the visit and explains how packaging data was compiled",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "NRW — Obligations: monitoring, contacting and guiding"
+            },
+            {
+              "text": "Answers questions and shows supporting records",
+              "provenance": "inferred"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Conducts the inspection at the producer's site",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Audit"
+            },
+            {
+              "text": "Goes through the producer's data with them to check accuracy",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "NRW — Obligations: monitoring, contacting and guiding"
+            }
+          ],
+          "painPoints": [],
+          "opportunities": [],
+          "gaps": [
+            {
+              "text": "No pain points about the visit itself were captured in the research",
+              "provenance": "claude"
+            },
+            {
+              "text": "What an inspection covers, how long it takes, and what tools or checklists officers use on site",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether the EA Audit team also does desk-based audits, and how the desk-versus-site split is decided (NRW describes both)",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Research gaps"
+            }
+          ]
+        },
+        {
+          "name": "Record findings and the audit report",
+          "timing": "After the visit",
+          "summary": "The officer writes up the audit report and inspection findings; RPD has no place to upload them, so they are stored separately from the producer record.",
+          "frontstage": [],
+          "backstage": [
+            {
+              "text": "Writes up the audit report and inspection findings",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "10. Audit visit management"
+            },
+            {
+              "text": "Stores audit reports and visit records outside RPD",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "10. Audit visit management"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "On NPWD the team could upload audit reports for each producer, but cannot on RPD.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Audit",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV5"
+              ]
+            },
+            {
+              "text": "Audit reports, visit records and inspection findings are stored separately from the producer record they relate to.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "10. Audit visit management",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV5"
+              ]
+            }
+          ],
+          "opportunities": [],
+          "gaps": [
+            {
+              "text": "What format audit reports take and where they are stored today",
+              "provenance": "claude"
+            },
+            {
+              "text": "Who reads or reuses audit reports after they are written",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Follow up and share findings",
+          "timing": "Ongoing after the report",
+          "summary": "Follow-up actions are tracked in spreadsheets, and at the EA audit findings feed multi-team investigations alongside RAG scores and packaging data cross-checks.",
+          "frontstage": [
+            {
+              "text": "Completes corrections and follow-up actions from the audit",
+              "provenance": "inferred"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Tracks the caseload and progress in spreadsheets",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management"
+            },
+            {
+              "text": "Combines audit findings with RAG scores, cross-checks and RAM",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "Differences between EA and NIEA"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Regulators track their caseload in spreadsheets — recording who works on each case, logging progress and marking task statuses — with different teams repeating the same work, because RPD does not manage workflows or cases.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CWA1",
+                "CWA4"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "A work allocation process built into RPD where regulators can assign tasks, track status, add comments, flag cases and record outcomes.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CWA1",
+                "CWA4",
+                "ALLOC-16",
+                "ALLOC-21"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "What triggers escalation from an audit finding to the Compliance or Civil sanctions teams, and what the handoff contains",
+              "provenance": "claude"
+            },
+            {
+              "text": "How follow-up actions are tracked to closure today",
+              "provenance": "claude"
+            }
+          ]
+        }
+      ],
+      "crossCutting": {
+        "painPoints": [
+          {
+            "text": "Producer data needed for compliance checks is scattered across the RPD service, Power BI reports and the submitted data files, so grey IT had to evolve to bring it together.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Single producer view (SPV)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "SPV1"
+            ]
+          },
+          {
+            "text": "Regulators gather information from different parts of RPD and put it together in a spreadsheet because there is no single view of an organisation — the Audit team is one of the teams affected.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "3. Organisation overview page",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "SPV1",
+              "SPV2"
+            ]
+          },
+          {
+            "text": "Regulators work on different snapshots of data with no shared view of the service, so answers differ depending on who you ask and regulators do not trust the data they see.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Trusted data (TD)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "TD1",
+              "TD2"
+            ]
+          }
+        ],
+        "opportunities": [
+          {
+            "text": "Audit visit management: schedule site visits, record inspection findings, upload audit reports and track follow-up actions against the producer's record, so findings are visible to other teams working with the same organisation.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "10. Audit visit management",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "SPV5",
+              "ALLOC-21",
+              "ALLOC-22"
+            ]
+          },
+          {
+            "text": "One organisation overview page showing company details, compliance status, submissions, obligations, fees and actions needed — including the several address types the Audit team needs.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "3. Organisation overview page",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "SPV1",
+              "SPV2",
+              "SPV6"
+            ]
+          },
+          {
+            "text": "Live data and a single source of truth in RPD, so all teams stop exporting and copying data into snapshots and spreadsheets.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "8. Live data and single source of truth",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "TD1",
+              "TD2"
+            ]
+          },
+          {
+            "text": "Build each casework capability (allocation, prioritising, compliance checks, case notes, actioning) once and turn it on across teams including Audit, rolling out one team and one spreadsheet at a time.",
+            "source": "/docs/caseworking/product/capability-build-approach",
+            "sourceLabel": "Capability build approach",
+            "sourceSection": "Build once, roll it out one team at a time",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CWA1"
+            ]
+          },
+          {
+            "text": "Record the evidence behind every check and clearance, so inspection and check results carry a defensible trail — relevant to audit findings that feed enforcement.",
+            "source": "/docs/caseworking/product/compliance-checking-opportunities",
+            "sourceLabel": "Compliance checking opportunities",
+            "sourceSection": "3. Record the evidence behind every check and clearance",
+            "provenance": "inferred",
+            "userNeedIds": [
+              "SPV5"
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "text": "Team size and structure are not recorded — the teams research documents team set-up for most other teams but not for Audit.",
+          "wouldInform": "Capacity planning and where the Audit team sits in the capability rollout sequence",
+          "origin": "analysis"
+        },
+        {
+          "text": "Audit volumes are unknown: how many audits happen per year and what share of producers is ever audited.",
+          "wouldInform": "Sizing the value of audit-visit management and prioritisation features",
+          "origin": "analysis"
+        },
+        {
+          "text": "How the RAG score from the Data and risk profiling team is delivered, interpreted and weighted when choosing audit targets.",
+          "wouldInform": "Design of risk-signal surfacing and how a ranked producer list should hand off to the Audit team",
+          "origin": "analysis"
+        },
+        {
+          "text": "Which data sources outside RPD the team uses, and what they add that RPD lacks.",
+          "wouldInform": "Scope of the data feed and external integrations on the new platform",
+          "origin": "analysis"
+        },
+        {
+          "text": "The audit cycle's timing across the pEPR year — whether audits concentrate after the 1 October and 1 April data deadlines or run continuously.",
+          "wouldInform": "Workload planning and when to shadow-run any audit tooling pilot",
+          "origin": "analysis"
+        },
+        {
+          "text": "The mix of desk-based checks and site visits for the EA Audit team, and the criteria for choosing between them (NRW research describes both, but not for this team).",
+          "wouldInform": "Whether tooling must support remote and desk audit flows as well as visits",
+          "origin": "documented",
+          "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+          "sourceLabel": "Atos user research",
+          "sourceSection": "Research gaps"
+        },
+        {
+          "text": "How audit findings are escalated to the Compliance and Civil sanctions teams, and what evidence the handoff needs to carry.",
+          "wouldInform": "Cross-team case-management and evidence-trail requirements",
+          "origin": "analysis"
+        },
+        {
+          "text": "The producer's experience of being audited — notice given, what they must prepare, and how outcomes are communicated.",
+          "wouldInform": "Frontstage design, producer guidance content and notification needs",
+          "origin": "analysis"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+          "label": "Regulator teams research"
+        },
+        {
+          "path": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+          "label": "Grey IT feature gaps"
+        },
+        {
+          "path": "/docs/caseworking/research/regulator-user-needs",
+          "label": "Regulator user needs"
+        },
+        {
+          "path": "/docs/certificates-of-compliance/research/atos_ur_doc",
+          "label": "Atos user research"
+        },
+        {
+          "path": "/docs/caseworking/reference/pepr-submission-timeline",
+          "label": "pEPR submission timeline"
+        },
+        {
+          "path": "/docs/caseworking/product/compliance-checking-opportunities",
+          "label": "Compliance checking opportunities"
+        },
+        {
+          "path": "/docs/caseworking/product/capability-build-approach",
+          "label": "Capability build approach"
+        }
+      ]
+    }
+  },
+  {
+    "key": "civil-sanctions",
+    "name": "Civil sanctions team",
+    "evidenceLevel": "partial",
+    "stages": 5,
+    "gaps": 8,
+    "model": {
+      "team": "Civil sanctions team",
+      "scope": "The enforcement cycle as experienced by the Civil sanctions team — from a producer being identified as non-compliant after investigation, through evidence building and the sanction decision (fines or \"pay what you owe\"), to payment recovery and either escalation to criminal proceedings or closure.",
+      "evidenceLevel": "partial",
+      "evidenceSummary": "Research clearly names the team's role, size (6 members) and tool pain points, but the end-to-end enforcement process is described only second-hand — by DAERA and NRW compliance officers, largely under the 2007 regulations — not by the civil sanctions team itself.",
+      "frontstageActor": "Non-compliant producer",
+      "stages": [
+        {
+          "name": "Non-compliance is identified and referred",
+          "timing": "After the 31 January deadline, and as investigations conclude through the year",
+          "summary": "Producers found non-compliant after investigation pass to the civil sanctions team, the bridge between non-compliance and criminal procedures.",
+          "frontstage": [
+            {
+              "text": "Misses the 31 January deadline",
+              "provenance": "inferred"
+            },
+            {
+              "text": "Submits a certificate declaring the obligation was not met",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "DAERA — Certificates and statements"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Concludes from investigation that the producer is non-compliant",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Civil sanctions"
+            },
+            {
+              "text": "Reviews investigation findings and chasing history",
+              "provenance": "inferred"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Not submitting a certificate is legally non-compliance, but it is often overlooked as a tick-box exercise with no direct financial implication.",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Enforcement — Role of CoC (under 2007 regulations)",
+              "provenance": "grounded"
+            },
+            {
+              "text": "The upstream compliance team spends a lot of its time identifying errors in data rather than on producers who are genuinely non-compliant.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Compliance",
+              "provenance": "grounded"
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Tools that surface drop-offs and free riders from the system, so investigation leads reach enforcement without manual data wrangling.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "9. Compliance investigation tooling",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC2",
+                "CC3"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "How cases are referred to the team — the trigger, criteria and handover format are not described in any research",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether the team only receives referrals or also identifies cases itself",
+              "provenance": "claude"
+            },
+            {
+              "text": "Annual case volumes for the six-person team are unknown",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Build the enforcement evidence file",
+          "timing": "Once a case is opened",
+          "summary": "The team collects evidence into an enforcement file showing the obligation was not bought and the regulator's chasing history.",
+          "frontstage": [
+            {
+              "text": "Submits packaging data and PRN purchase records",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "12. Obligation calculation tool"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Completes the enforcement template evidencing non-purchase and chasing history",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Enforcement — Under 2007 regulations"
+            },
+            {
+              "text": "Works out the obligation breakdown by material, activity and nation",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "12. Obligation calculation tool"
+            },
+            {
+              "text": "Pulls submission history and register data from RPD, spreadsheets and snapshots",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "4. Historical data retention and comparison"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "The RPD obligations calculator should be the team's key tool, but it is insufficient — it cannot break down data correctly.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Civil sanctions",
+              "provenance": "grounded"
+            },
+            {
+              "text": "The team can only get snapshot data from RPD, not trends over time as they could on NPWD.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Civil sanctions",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV3",
+                "TD1"
+              ]
+            },
+            {
+              "text": "The team can no longer run a report from the public register — a tool they previously relied on and need as evidence in enforcement proceedings.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "11. Public register and enforcement reporting",
+              "provenance": "grounded"
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "A calculator that computes the full PRN/PERN obligation from submitted packaging data, broken down by material and activity, with the statutory calculation shown step by step so it is transparent and auditable as enforcement evidence.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "12. Obligation calculation tool",
+              "provenance": "grounded"
+            },
+            {
+              "text": "An internal view of the public register with report generation — who is on the register, when they were added or removed, and why — restoring a tool lost in the move from NPWD.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "11. Public register and enforcement reporting",
+              "provenance": "grounded"
+            },
+            {
+              "text": "Version history for every submission — what was submitted before, what changed and when — instead of the old submission disappearing on re-submission.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "5. Re-submission audit trail",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "SPV3"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "What the enforcement template contains, and whether the EA civil sanctions team uses the same one DAERA described",
+              "provenance": "claude"
+            },
+            {
+              "text": "How long evidence building takes per case, and where the time goes",
+              "provenance": "claude"
+            },
+            {
+              "text": "What evidence standard a civil sanction requires compared with a criminal prosecution",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Decide the sanction",
+          "timing": "Following evidence collection; the enforcement policy under the new regulations is still in development",
+          "summary": "Based on the evidence and the producer's responses, the team decides on a fine or \"pay what you owe\", or whether to escalate to prosecution.",
+          "frontstage": [
+            {
+              "text": "Responds to enforcement contact",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Enforcement — Under new regulations"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Decides whether to sanction or escalate to prosecution",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Enforcement — Under new regulations"
+            },
+            {
+              "text": "Applies the enforcement policy",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Enforcement — Under new regulations"
+            },
+            {
+              "text": "Records the decision and justification",
+              "provenance": "inferred"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "The enforcement policy for civil sanctions under the new regulations is still in development.",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Enforcement — Under new regulations",
+              "provenance": "grounded"
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Every check and clearance carries an evidence trail — which rule fired, what data it matched, why a producer was or was not looked at — a record the regulator can defend years later when a sanction is challenged.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "3. Record the evidence behind every check and clearance",
+              "provenance": "inferred"
+            }
+          ],
+          "gaps": [
+            {
+              "text": "Decision criteria for choosing between a fine, \"pay what you owe\" and escalation are not documented",
+              "provenance": "claude"
+            },
+            {
+              "text": "Actual sanction amounts — the £2,000 to £5,000 range is explicitly flagged as conjecture",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Enforcement — Under new regulations"
+            },
+            {
+              "text": "Who signs off a sanction decision and whether legal teams are involved",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Issue the sanction and recover what is owed",
+          "timing": "After the sanction decision; recovery runs until payment is made",
+          "summary": "The producer is fined or required to pay what they owe under the civil sanctions in the regulations.",
+          "frontstage": [
+            {
+              "text": "Pays what is owed",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Enforcement — Under new regulations"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Issues the sanction",
+              "source": "/docs/shared/guidance/gov-guidance",
+              "sourceLabel": "GOV.UK guidance",
+              "sourceSection": "Penalties for non-compliance"
+            },
+            {
+              "text": "Checks payments by hand against finance spreadsheets",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "6. Payment and finance integration"
+            },
+            {
+              "text": "Chases outstanding payments",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Payment checks (PAY)"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Payment information lives in separate finance spreadsheets that regulators check by hand, because RPD has no link to FSS.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "6. Payment and finance integration",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "PAY1"
+              ]
+            },
+            {
+              "text": "BACS payments are difficult to trace and match to a producer, so regulators must trawl through spreadsheets, delaying the chasing of outstanding payments.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Payment checks (PAY)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "PAY1"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Connect RPD to FSS so payment status, fees owed and outstanding balances appear on each company's record.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "6. Payment and finance integration",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "PAY1",
+                "PAY2"
+              ]
+            },
+            {
+              "text": "The service actively flags overdue payments so the team can chase promptly rather than discovering arrears in spreadsheets.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Payment checks (PAY)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "PAY3"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "How a sanction is formally issued and what the producer actually receives is not described in any research",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether an appeal route exists and how it affects the case",
+              "provenance": "claude"
+            },
+            {
+              "text": "How recovered sums are handled and recorded, given pEPR's cost-recovery model",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Escalate to criminal proceedings or close the case",
+          "timing": "When a sanction fails or the case is serious enough; otherwise the case closes",
+          "summary": "Civil sanctions are the softer step before criminal prosecution; unresolved cases can escalate to interview under caution and public prosecution, and the rest close.",
+          "frontstage": [],
+          "backstage": [
+            {
+              "text": "Prepares the evidence file for prosecution",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Enforcement — Under 2007 regulations"
+            },
+            {
+              "text": "Hands over to the prosecution service",
+              "provenance": "inferred"
+            },
+            {
+              "text": "Closes cases resolved by payment or return to compliance",
+              "provenance": "inferred"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "The prosecution service may drop charges even where large savings from non-purchase — for example £800,000 — are evident.",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Enforcement — Prosecution considerations (under 2007 regulations)",
+              "provenance": "grounded"
+            }
+          ],
+          "opportunities": [],
+          "gaps": [
+            {
+              "text": "What triggers escalation versus closure under the new regulations is not documented",
+              "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+              "sourceLabel": "Atos user research",
+              "sourceSection": "Enforcement — Under new regulations"
+            },
+            {
+              "text": "How closed cases are recorded and whether outcomes feed back to the compliance, audit and data teams",
+              "provenance": "claude"
+            },
+            {
+              "text": "How often cases actually reach prosecution — no volumes exist in the research",
+              "provenance": "claude"
+            }
+          ]
+        }
+      ],
+      "crossCutting": {
+        "painPoints": [
+          {
+            "text": "Teams work from downloaded snapshots of RPD data rather than live data — different teams work from different snapshots and none of it is current.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "8. Live data and single source of truth",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "TD1",
+              "TD2"
+            ]
+          },
+          {
+            "text": "There is no single view of an organisation — regulators gather information from different parts of RPD and assemble it in a spreadsheet, and the civil sanctions team specifically needs obligation breakdowns by material and trend data per organisation.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "3. Organisation overview page",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "SPV1",
+              "SPV2"
+            ]
+          },
+          {
+            "text": "RPD deletes submission data after 6 months and re-submissions overwrite the previous submission, so the audit trail is lost.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "4. Historical data retention and comparison",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "SPV3"
+            ]
+          },
+          {
+            "text": "The RPD service provides no casework support, so regulators rely on spreadsheets for everything from case allocation to case notes.",
+            "source": "/docs/caseworking/research/regulator-user-needs",
+            "sourceLabel": "Regulator user needs",
+            "sourceSection": "Case work allocation (CWA)",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CWA1"
+            ]
+          }
+        ],
+        "opportunities": [
+          {
+            "text": "One page per organisation showing company details, compliance status, submissions, PRN obligations and fees — including the material-level obligation breakdowns and trend data the civil sanctions team needs.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "3. Organisation overview page",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "SPV1",
+              "SPV2"
+            ]
+          },
+          {
+            "text": "Keep submission data from all years in RPD and let regulators compare old and new submissions side by side, replacing snapshot-only access.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "4. Historical data retention and comparison",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "SPV3"
+            ]
+          },
+          {
+            "text": "All tools show live data with no exports, snapshots or master spreadsheets — an infrastructure concern the research names Civil sanctions as especially affected by.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "8. Live data and single source of truth",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "TD1",
+              "TD2"
+            ]
+          },
+          {
+            "text": "Build the casework capabilities (allocation, prioritising work, compliance checks, case notes, actioning) once and turn them on for the civil sanctions team as part of the team-by-team rollout.",
+            "source": "/docs/caseworking/product/capability-build-approach",
+            "sourceLabel": "Capability build approach",
+            "sourceSection": "Build once, roll it out one team at a time",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CWA1"
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "text": "No research describes the civil sanctions team's own end-to-end process — the enforcement steps here are borrowed from DAERA and NRW compliance officers describing practice largely under the 2007 regulations.",
+          "wouldInform": "Whether this stage structure holds for the EA civil sanctions team, and where discovery research should start",
+          "origin": "analysis"
+        },
+        {
+          "text": "Case volumes, cycle times and seasonality are unknown — how many cases the 6-person team handles and when they peak.",
+          "wouldInform": "Sizing and prioritising enforcement tooling against the other six teams' needs",
+          "origin": "analysis"
+        },
+        {
+          "text": "The referral mechanism from the compliance and audit teams is undocumented — trigger, criteria, handover artefacts.",
+          "wouldInform": "Case-creation, allocation and cross-team handover design",
+          "origin": "analysis"
+        },
+        {
+          "text": "The mechanics of \"pay what you owe\" are unknown — how the amount is calculated, notified, collected and evidenced.",
+          "wouldInform": "Whether the obligation calculator plus FSS payments integration would actually cover the sanction journey",
+          "origin": "analysis"
+        },
+        {
+          "text": "The enforcement policy under the new regulations was still in development at the time of the research — sanction types, fine levels and escalation thresholds are unconfirmed.",
+          "wouldInform": "What decisions and outcomes the system must support and record; when to re-engage policy owners",
+          "origin": "documented",
+          "source": "/docs/certificates-of-compliance/research/atos_ur_doc",
+          "sourceLabel": "Atos user research",
+          "sourceSection": "Enforcement — Under new regulations"
+        },
+        {
+          "text": "The evidential standard for a civil sanction versus a prosecution is not documented — what an \"enforcement-grade\" file must contain to survive challenge.",
+          "wouldInform": "Requirements for the evidence trail, obligation calculator transparency and audit logging",
+          "origin": "analysis"
+        },
+        {
+          "text": "No civil sanctions spreadsheet or tracker is described in the grey IT research, so we do not know which spreadsheet job a first release for this team would replace.",
+          "wouldInform": "Applying the one-spreadsheet-per-release rollout rule from the caseworking strategy to this team",
+          "origin": "analysis"
+        },
+        {
+          "text": "Nothing in the research covers what the producer sees or receives during a sanction — notices, deadlines, appeal routes, communication channels.",
+          "wouldInform": "The frontstage journey, notification design and any producer-facing enforcement correspondence",
+          "origin": "analysis"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+          "label": "Regulator teams research"
+        },
+        {
+          "path": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+          "label": "Grey IT feature gaps"
+        },
+        {
+          "path": "/docs/certificates-of-compliance/research/atos_ur_doc",
+          "label": "Atos user research"
+        },
+        {
+          "path": "/docs/caseworking/research/regulator-user-needs",
+          "label": "Regulator user needs"
+        },
+        {
+          "path": "/docs/caseworking/reference/pepr-submission-timeline",
+          "label": "pEPR submission timeline"
+        },
+        {
+          "path": "/docs/caseworking/product/compliance-checking-opportunities",
+          "label": "Compliance checking opportunities"
+        },
+        {
+          "path": "/docs/caseworking/product/capability-build-approach",
+          "label": "Capability build approach"
+        }
+      ]
+    }
+  },
+  {
+    "key": "it-support",
+    "name": "IT cross-team support",
+    "evidenceLevel": "partial",
+    "stages": 5,
+    "gaps": 8,
+    "model": {
+      "team": "IT cross-team support",
+      "scope": "The lifecycle of a grey IT tool — from a regulator team's unmet need, through data feeds and build, to daily use and maintenance — as run by the IT cross-team support function. Its frontstage actors are internal customers: the other regulator teams who depend on its spreadsheets, scripts and Power BI reports.",
+      "evidenceLevel": "partial",
+      "evidenceSummary": "Research names the team's role and four unique pain points, and the grey IT landscape it maintains is well evidenced through the feature gaps and trusted data needs, but nothing describes its process, team size, tool inventory, volumes or timings — the stage structure here is constructed, not observed.",
+      "frontstageActor": "Regulator teams (internal customers)",
+      "stages": [
+        {
+          "name": "A team hits a gap and asks for support",
+          "timing": "Ongoing, year-round — reactive to team needs",
+          "summary": "A team finds RPD cannot do a check or analysis it needs and turns to the IT cross-team support function, which builds Excel and other grey IT.",
+          "frontstage": [
+            {
+              "text": "Finds RPD and standard reports cannot do a needed check",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "Data and risk profiling"
+            },
+            {
+              "text": "Requests or builds a spreadsheet, script or Power BI report",
+              "provenance": "inferred"
+            },
+            {
+              "text": "Keeps separate spreadsheets in each team",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Supports multiple teams with technical work",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "IT — cross team support"
+            },
+            {
+              "text": "Scopes what the requesting team needs the tool to do",
+              "provenance": "inferred"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Data and risk profiling creates its own Power BI reports because RPD reports do not support its needs, and IT cross-team support builds and maintains multiple Power BI reports and grey IT tools for different teams.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "2. Dashboard and management reporting",
+              "provenance": "grounded"
+            },
+            {
+              "text": "Different teams keep separate spreadsheets, repeating the same work.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management",
+              "provenance": "grounded"
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Agree one canonical set of checks across EA, NRW, SEPA and NIEA, lifted from the files the regulators wrote, so the same underlying checks are not maintained in 28 divergent spreadsheets.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "4. Adopt one shared set of checks, team by team",
+              "provenance": "grounded"
+            }
+          ],
+          "gaps": [
+            {
+              "text": "How requests reach the team — a queue, informal asks, or the team spotting needs itself — and who prioritises them",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether the team builds proactively or only on request, and whether any request backlog or SLA exists",
+              "provenance": "claude"
+            },
+            {
+              "text": "Which teams the function actually serves, and whether an equivalent function exists at NIEA, SEPA and NRW",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Pull and prepare the raw data",
+          "timing": "Recurring — EA data copies are typically 2 to 3 days old",
+          "summary": "The team manages the raw data and scripts that feed the tools — at the EA, a raw data dump pulled from RPD by R scripts.",
+          "frontstage": [
+            {
+              "text": "Receives refreshed data copies 2 to 3 days old",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Trusted data (TD)"
+            },
+            {
+              "text": "Waits for the snapshot before running checks",
+              "provenance": "inferred"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Runs R scripts pulling raw RPD data into grey IT locations (EA)",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "8. Live data and single source of truth"
+            },
+            {
+              "text": "Manages raw data and scripts feeding the tools",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "IT — cross team support"
+            },
+            {
+              "text": "Keeps copies of past years' data",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "4. Historical data retention and comparison"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "The team works with snapshots of raw data that are never up to date.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "IT — cross team support",
+              "provenance": "grounded"
+            },
+            {
+              "text": "Regulators work on copies of data in grey IT that are usually 2 to 3 days old, and Power BI reports have a 24-hour delay in showing data.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Trusted data (TD)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "TD1"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "A read-only submission-data feed from RPD into the new CDP platform, with CDP keeping its own copy of every version from day one so history is never overwritten or lost after 6 months.",
+              "source": "/docs/caseworking/product/capability-build-approach",
+              "sourceLabel": "Capability build approach",
+              "sourceSection": "One service, two platforms during the transition",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "TD1",
+                "TD2",
+                "SPV3"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "Which systems besides RPD feed the scripts, how often each refresh runs, and what happens when a script fails",
+              "provenance": "claude"
+            },
+            {
+              "text": "Where the raw data dumps are stored, who can access them, and how they are secured",
+              "provenance": "claude"
+            },
+            {
+              "text": "How 'correct data' is verified before it feeds tools — the QA steps and decision criteria are unknown",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Build the tool or report",
+          "timing": "As needed; no researched cadence",
+          "summary": "The team builds and maintains the Excel tools, scripts and custom Power BI reports that other teams work in.",
+          "frontstage": [
+            {
+              "text": "Receives a custom Power BI report or Excel tool",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "2. Dashboard and management reporting"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Builds custom Power BI reports",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "IT — cross team support"
+            },
+            {
+              "text": "Builds Excel and other grey IT tools",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "IT — cross team support"
+            },
+            {
+              "text": "Connects the tool to the raw-data feed",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "IT — cross team support"
+            }
+          ],
+          "painPoints": [],
+          "opportunities": [
+            {
+              "text": "Automate the rule-based checks — including the data work of exports, joins and fee calculations that today consumes hours per cycle — so the rulebook the regulators already wrote runs in the service instead of being rebuilt in grey IT.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "1. Automate the routine compliance checks",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC1",
+                "CC2"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "No research describes how a tool is built — tooling, testing, versioning, documentation or sign-off",
+              "provenance": "claude"
+            },
+            {
+              "text": "How long a typical build takes and how many builds the team does in a year",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether builds follow any shared standards across teams, or each tool is bespoke",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Teams run their work in the tools",
+          "timing": "Continuous, peaking around the 1 October, 1 April and 31 January submission deadlines",
+          "summary": "Other teams do their casework, compliance checks and risk analysis in the grey IT tools, while this team keeps the scripts and data feeds running.",
+          "frontstage": [
+            {
+              "text": "Runs casework, compliance checks and risk analysis in the tools",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "1. Workflow and case management"
+            },
+            {
+              "text": "Plans workload and tracks progress in spreadsheet dashboard tabs",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "2. Dashboard and management reporting"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Keeps scripts and data feeds running",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "IT — cross team support"
+            },
+            {
+              "text": "Fields support when tools or data misbehave",
+              "provenance": "inferred"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "Regulators work on different snapshots of data within the EA and across the nations, so there is no shared view of the service and regulators do not trust the data they see.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Trusted data (TD)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "TD2"
+              ]
+            },
+            {
+              "text": "Complex filtering and the many options for slicing Power BI reports make it hard to confidently trust the data, and incidents have happened where important data dropped off and delayed important actions.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Trusted data (TD)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "TD3"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "Built-in analytical dashboards for data teams — cross-scheme risk profiles and trend analysis — reduce the need for the bespoke Power BI reports the team builds and maintains.",
+              "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+              "sourceLabel": "Grey IT feature gaps",
+              "sourceSection": "2. Dashboard and management reporting",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC3",
+                "TD3"
+              ]
+            }
+          ],
+          "gaps": [
+            {
+              "text": "How much in-cycle support the team provides — volumes of fix requests, training, or user queries are not researched",
+              "provenance": "claude"
+            },
+            {
+              "text": "Whether the team's workload follows the submission-deadline peaks that drive the other teams' workload, or runs flat",
+              "provenance": "claude"
+            },
+            {
+              "text": "Which tools are most depended on at peak, and what happens operationally when one breaks mid-cycle",
+              "provenance": "claude"
+            }
+          ]
+        },
+        {
+          "name": "Maintain and change the estate",
+          "timing": "Ongoing, as checks and criteria evolve",
+          "summary": "Checks and criteria change, so teams change their own grey IT rather than wait for frozen RPD and Power BI reports; a few people maintain the whole estate.",
+          "frontstage": [
+            {
+              "text": "Asks for changes to tools",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Compliance checks (CC)"
+            }
+          ],
+          "backstage": [
+            {
+              "text": "Maintains multiple grey IT tools and custom Power BI reports",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "IT — cross team support"
+            }
+          ],
+          "painPoints": [
+            {
+              "text": "The team has multiple grey IT tools to maintain.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "IT — cross team support",
+              "provenance": "grounded"
+            },
+            {
+              "text": "There is a risk that key tools are maintained by only a few people.",
+              "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+              "sourceLabel": "Regulator teams research",
+              "sourceSection": "IT — cross team support",
+              "provenance": "grounded"
+            },
+            {
+              "text": "RPD and the Power BI reports regulators use are mostly 'frozen in time' and it is hard to get changes done, which is one reason regulators use grey IT — so they can control how checks are run and make changes themselves.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Compliance checks (CC)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC5"
+              ]
+            }
+          ],
+          "opportunities": [
+            {
+              "text": "An admin tool for managing and adjusting compliance check criteria would remove a stated reason for grey IT — that regulators keep it so they can change how checks run themselves.",
+              "source": "/docs/caseworking/research/regulator-user-needs",
+              "sourceLabel": "Regulator user needs",
+              "sourceSection": "Compliance checks (CC)",
+              "provenance": "grounded",
+              "userNeedIds": [
+                "CC5"
+              ]
+            },
+            {
+              "text": "Migrate team by team, matching each team's live spreadsheet cycle before asking it to abandon its tools — no spreadsheet is retired on promise alone.",
+              "source": "/docs/caseworking/product/compliance-checking-opportunities",
+              "sourceLabel": "Compliance checking opportunities",
+              "sourceSection": "4. Adopt one shared set of checks, team by team",
+              "provenance": "grounded"
+            }
+          ],
+          "gaps": [
+            {
+              "text": "How many tools the estate contains, who maintains each, and how change requests are tracked and prioritised",
+              "provenance": "claude"
+            },
+            {
+              "text": "How often tools break when RPD or its data extracts change, and how long fixes take",
+              "provenance": "claude"
+            },
+            {
+              "text": "What continuity practice exists — documentation, handover, cover — for when a key tool maintainer leaves",
+              "provenance": "claude"
+            }
+          ]
+        }
+      ],
+      "crossCutting": {
+        "painPoints": [
+          {
+            "text": "The team reports many pain points, all related to the manual handling of data.",
+            "source": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+            "sourceLabel": "Regulator teams research",
+            "sourceSection": "IT — cross team support",
+            "provenance": "grounded"
+          },
+          {
+            "text": "Both EA and NIEA pull data from RPD into spreadsheets — EA via a raw data dump managed by R scripts spread across multiple locations, NIEA via a master spreadsheet on SharePoint — and none of it is current.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "8. Live data and single source of truth",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "TD1",
+              "TD2"
+            ]
+          }
+        ],
+        "opportunities": [
+          {
+            "text": "Show live data in all tools — no data exports, snapshots or master spreadsheets — so everyone works from the same data and EA analysts no longer depend on R scripts.",
+            "source": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+            "sourceLabel": "Grey IT feature gaps",
+            "sourceSection": "8. Live data and single source of truth",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "TD1",
+              "TD2"
+            ]
+          },
+          {
+            "text": "Build what the spreadsheets do into the service on the new CDP platform, prove it with one team, roll it out to every team, and remove the need for the spreadsheets — judged by whether a team still needs its spreadsheet.",
+            "source": "/docs/caseworking/product/capability-build-approach",
+            "sourceLabel": "Capability build approach",
+            "sourceSection": "The strategy in four moves",
+            "provenance": "grounded",
+            "userNeedIds": [
+              "CWA1"
+            ]
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "text": "No team set-up data exists — the Regulator teams research gives headcounts for every other team but not for IT cross-team support, so its size, structure and where it sits organisationally are unknown.",
+          "wouldInform": "Sizing the impact of moving grey IT on-service, and knowing who to involve in a pilot",
+          "origin": "analysis"
+        },
+        {
+          "text": "No inventory of the grey IT estate exists — which tools, for which teams, on what refresh cycle, and which are 'key'.",
+          "wouldInform": "Prioritising which spreadsheet job the service replaces first in the team-by-team migration",
+          "origin": "analysis"
+        },
+        {
+          "text": "The team's own process was never observed — how work arrives, how it is prioritised, and how a request becomes a tool are all inferred in this map, not researched.",
+          "wouldInform": "Validating or correcting the stage structure of this blueprint before it is used for design decisions",
+          "origin": "analysis"
+        },
+        {
+          "text": "No timings or volumes are recorded — how long a data refresh, report build or change takes, or how much of the team's time goes to maintenance versus new builds.",
+          "wouldInform": "The effort baseline the opportunity docs say to capture now, so any on-service replacement is measurable",
+          "origin": "analysis"
+        },
+        {
+          "text": "Whether an equivalent IT support function exists at NIEA, SEPA and NRW is unknown — the grey IT research contrasts EA's R-script pipeline with NIEA's single master spreadsheet, and the Atos research on DAERA and NRW mentions no such role.",
+          "wouldInform": "Whether the build-once, roll-out-to-every-team assumption holds across all four regulators",
+          "origin": "analysis"
+        },
+        {
+          "text": "The 'key tools maintained by a few' risk is stated but unexplored — no evidence on documentation, handover practice, or what has happened when a maintainer left.",
+          "wouldInform": "How urgent the resilience case for on-service replacement is, and what continuity support is needed during transition",
+          "origin": "analysis"
+        },
+        {
+          "text": "How the team assures data correctness before it feeds tools — its validation steps and decision criteria — is not researched.",
+          "wouldInform": "What validation the CDP read-only data feed must replicate to be trusted as a replacement",
+          "origin": "analysis"
+        },
+        {
+          "text": "The team's relationship to the data and risk profiling team is unclear — both build Power BI reports, and the research does not say where one team's work ends and the other's begins.",
+          "wouldInform": "Which team the analytical-dashboard capability should be designed and piloted with",
+          "origin": "analysis"
+        }
+      ],
+      "sources": [
+        {
+          "path": "/docs/caseworking/reference/CW_REGULATOR_TEAMS",
+          "label": "Regulator teams research"
+        },
+        {
+          "path": "/docs/caseworking/research/regulator-user-needs",
+          "label": "Regulator user needs"
+        },
+        {
+          "path": "/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS",
+          "label": "Grey IT feature gaps"
+        },
+        {
+          "path": "/docs/caseworking/product/compliance-checking-opportunities",
+          "label": "Compliance checking opportunities"
+        },
+        {
+          "path": "/docs/caseworking/product/capability-build-approach",
+          "label": "Capability build approach"
+        },
+        {
+          "path": "/docs/caseworking/reference/pepr-submission-timeline",
+          "label": "pEPR submission timeline"
+        }
+      ]
+    }
+  }
+]
