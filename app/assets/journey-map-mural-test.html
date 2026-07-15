@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Journey map → Mural: which widget config pastes?</title>
+<style>
+  body { font-family: -apple-system, arial, sans-serif; margin: 24px; max-width: 820px; line-height: 1.5; }
+  h1 { font-size: 22px; }
+  button { font-size: 16px; padding: 10px 16px; }
+  #status { margin-top: 12px; font-size: 15px; }
+  table { border-collapse: collapse; margin: 16px 0; width: 100%; }
+  th, td { border: 1px solid #b1b4b6; padding: 6px 10px; text-align: left; font-size: 14px; }
+  th { background: #f3f2f1; }
+  .check { background: #f3f2f1; padding: 12px 16px; border-radius: 4px; }
+  code { background: #f3f2f1; padding: 1px 4px; }
+</style>
+</head>
+<body>
+<h1>Journey map → Mural: which widget config pastes?</h1>
+
+<p>The journey maps copy their cards to Mural as <code>murally.widget.TextWidget</code>.
+Two configs are known to paste, but neither covers what the maps actually need —
+a <b>coloured</b> note at an <b>arbitrary size</b>:</p>
+
+<table>
+  <tr><th>Config</th><th>Proven by</th><th>Colour?</th><th>Size</th></tr>
+  <tr><td><code>realNote</code></td><td>mural-paste-test.html</td><td>yes, opaque</td><td>square only (240×240)</td></tr>
+  <tr><td><code>stickyNote</code></td><td>the userflow diagrams</td><td>transparent only</td><td>arbitrary</td></tr>
+</table>
+
+<p>This page copies <b>seven labelled notes</b> in one payload, each a different
+combination. Paste once into a Mural board and note which appear — the label on
+each note names its own config.</p>
+
+<button id="copy">Copy the seven test notes</button>
+<div id="status"></div>
+
+<div class="check">
+  <b>Then paste into a Mural board (⌘V) and tell me:</b>
+  <ol>
+    <li>Did anything paste at all? (If nothing does, the payload envelope is wrong, not the note config.)</li>
+    <li>Which of the seven notes appeared? Read the label on each.</li>
+    <li>Did the wide ones keep their shape, or get squared off / clamped?</li>
+    <li>Did the coloured ones keep their colour?</li>
+  </ol>
+  Whichever config survives at a wide size with colour is the one the maps should use.
+</div>
+
+<script>
+var OWNER = 'uc5ab6691c4958a0886fb5970'
+var NOW = Date.now()
+
+function note (n, x, y, w, h, text, textType, bg, fontSize) {
+  return {
+    height: h, id: 'jmt' + n + '-' + NOW, invisible: false, owner: OWNER, rotation: 0,
+    stackingOrder: 900 + n, type: 'murally.widget.TextWidget', width: w, x: x, y: y,
+    properties: {
+      appMetadataUpdatedAt: null, createdAt: NOW, hidden: false, hideEditor: false,
+      hideOwner: false, instruction: '', lastContentEdited: NOW, lastContentEditedBy: OWNER,
+      lastUpdate: NOW, lastUpdateBy: OWNER, lastUpdateWithAI: null, lastUpdateWithAIBy: null,
+      locked: false, lockedByFacilitator: false, parentId: null, partOf: null,
+      presentationIndex: -1, title: '', withAI: null,
+      fontFamily: 'proxima-nova', textAlign: 'left', fontSize: fontSize,
+      backgroundColor: bg, textType: textType,
+      bold: false, italic: false, strike: false, underline: false,
+      text: '<html v="1"><div><b><span>' + text + '</span></b></div></html>',
+      link: null, borderColor: null, borderThickness: 0, cornerRadius: 0,
+      fixedWidth: true, padding: null, shadow: false
+    }
+  }
+}
+
+// Each note is labelled with its own config, so the board itself is the report.
+var VARIANTS = [
+  // control: exactly the payload already proven to paste
+  { label: 'A realNote 240x240 yellow (CONTROL - known good)', w: 240, h: 240, t: 'realNote', bg: 'rgba(252,242,140,1)', fs: 23 },
+  // what a journey-map card actually is
+  { label: 'B realNote 560x160 blue (card size + colour)', w: 560, h: 160, t: 'realNote', bg: 'rgba(235,244,250,1)', fs: 23 },
+  // what a phase band actually is
+  { label: 'C realNote 2240x88 blue (phase band - very wide)', w: 2240, h: 88, t: 'realNote', bg: 'rgba(29,112,184,1)', fs: 30 },
+  // the userflow's proven config, but coloured
+  { label: 'D stickyNote 560x160 green (userflow type + colour)', w: 560, h: 160, t: 'stickyNote', bg: 'rgba(233,244,238,1)', fs: 23 },
+  // the userflow's proven config verbatim
+  { label: 'E stickyNote 560x100 transparent (userflow CONTROL)', w: 560, h: 100, t: 'stickyNote', bg: 'rgba(255,255,255,0)', fs: 33 },
+  { label: 'F stickyNote 2240x88 blue (phase band as stickyNote)', w: 2240, h: 88, t: 'stickyNote', bg: 'rgba(29,112,184,1)', fs: 30 },
+  // the value that broke it, kept so we can see HOW it fails
+  { label: 'G text 560x160 red (INVALID type - expected to fail)', w: 560, h: 160, t: 'text', bg: 'rgba(251,236,235,1)', fs: 23 }
+]
+
+document.getElementById('copy').addEventListener('click', function () {
+  var widgets = []
+  var y = 0
+  VARIANTS.forEach(function (v, i) {
+    widgets.push(note(i, 0, y, v.w, v.h, v.label, v.t, v.bg, v.fs))
+    y += v.h + 120
+  })
+  var payload = {
+    canvasLink: 'https://app.mural.co/t/coredefra2548/m/coredefra2548/1782737732912/23b26e2d7b17617f5d6b3601d2e054cd1263e0a1',
+    isAleActivated: false, isTemplate: false, labels: [],
+    muralId: 'coredefra2548.1782737732912', tags: [],
+    widgets: widgets, zone: 'eu'
+  }
+  var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/=+$/, '')
+  var html = "<meta charset='utf-8'><murally hiddenContent=\"mly://" + b64 + '"></murally>'
+  navigator.clipboard.write([new ClipboardItem({
+    'text/html': new Blob([html], { type: 'text/html' }),
+    'text/plain': new Blob(['Journey map Mural config test'], { type: 'text/plain' })
+  })]).then(function () {
+    document.getElementById('status').textContent = '✅ Copied 7 notes — now paste into a Mural board.'
+  }, function (err) {
+    document.getElementById('status').textContent = '❌ Copy failed: ' + err
+  })
+})
+</script>
+</body>
+</html>

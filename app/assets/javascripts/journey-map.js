@@ -106,18 +106,26 @@
     }
   }
 
-  // opts: { fill, colour, size, bold }
+  // opts: { fill, size }
   function textWidget (now, id, order, rect, origin, lines, opts) {
     var p = baseProps(now)
     p.fontFamily = 'proxima-nova'
     p.textAlign = 'left'
     p.fontSize = opts.size || 24
     p.backgroundColor = 'rgba(' + (opts.fill || '255,255,255') + ',1)'
-    p.textType = 'text'
+    // 'realNote' is a real Mural sticky. Use ONLY a textType proven to paste:
+    // 'realNote' (app/assets/mural-paste-test.html, with an opaque background
+    // like ours) or 'stickyNote' (the userflow diagrams). Anything else is a
+    // guess, and Mural rejects the paste — 'text' looked reasonable and broke it.
+    p.textType = 'realNote'
     p.bold = false; p.italic = false; p.strike = false; p.underline = false
+    // The proven note payload stamps these; baseProps leaves them null, which
+    // is only known good for the userflow's stickyNote labels.
+    p.lastContentEdited = now
+    p.lastContentEditedBy = MURAL_OWNER
     p.link = null
-    p.borderColor = opts.border || null
-    p.borderThickness = opts.border ? 2 : 0
+    p.borderColor = null
+    p.borderThickness = 0
     p.cornerRadius = 0; p.fixedWidth = true; p.padding = null; p.shadow = false
 
     var html = '<html v="1">'
