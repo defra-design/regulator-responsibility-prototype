@@ -99,15 +99,6 @@
         }) }}
       {% endif %}
 
-      {# Review status tag — built here for use in merged status list #}
-      {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
-        {% if cert.reviewStatus == 'Accepted' %}
-          {% set reviewStatusTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--teal" }) }}{% endset %}
-        {% elif cert.reviewStatus == 'Cancelled' %}
-          {% set reviewStatusTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--grey" }) }}{% endset %}
-        {% endif %}
-      {% endif %}
-
       {# Build obligation status tag — shown for all producer types #}
       {% set obligationTagHtml %}
         {% if obligationStatus == 'met' %}
@@ -143,13 +134,8 @@
       {% else %}
         {% set statusRows = (statusRows.push({ key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } }), statusRows) %}
       {% endif %}
-      {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
-        {% set statusRows = (statusRows.push({ key: { text: docType + " status" }, value: { html: reviewStatusTagHtml } }), statusRows) %}
-      {% endif %}
-      {% if isMonitoring %}
-        {% set submissionStatusHtml %}{{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey" }) }}{% endset %}
-        {% set statusRows = (statusRows.push({ key: { text: "Submission status" }, value: { html: submissionStatusHtml } }), statusRows) %}
-      {% else %}
+      {% include version + "/certificates-of-compliance/main/includes/detail-status-row.njk" %}
+      {% if not isMonitoring %}
         {% set submittedText = (cert.submissionDate | displayDate) + (" at " + cert.submissionTime if cert.submissionTime else "") %}
         {% set statusRows = (statusRows.push({ key: { text: "Submitted on" }, value: { text: submittedText } }), statusRows) %}
       {% endif %}
