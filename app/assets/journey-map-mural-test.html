@@ -18,32 +18,50 @@
 <body>
 <h1>Journey map → Mural: which widget config pastes?</h1>
 
-<p>The journey maps copy their cards to Mural as <code>murally.widget.TextWidget</code>.
-Two configs are known to paste, but neither covers what the maps actually need —
-a <b>coloured</b> note at an <b>arbitrary size</b>:</p>
+<p><b>Answered 15 July 2026</b> by pasting this payload into a live board. The
+journey maps copy their cards as <code>murally.widget.TextWidget</code>, and the
+<code>textType</code> decides everything:</p>
 
 <table>
-  <tr><th>Config</th><th>Proven by</th><th>Colour?</th><th>Size</th></tr>
-  <tr><td><code>realNote</code></td><td>mural-paste-test.html</td><td>yes, opaque</td><td>square only (240×240)</td></tr>
-  <tr><td><code>stickyNote</code></td><td>the userflow diagrams</td><td>transparent only</td><td>arbitrary</td></tr>
+  <tr><th>textType</th><th>Result when pasted</th><th>Verdict</th></tr>
+  <tr>
+    <td><code>stickyNote</code></td>
+    <td>Renders the <code>&lt;html v="1"&gt;</code> markup properly. Honours an
+        opaque <code>backgroundColor</code> <b>and</b> arbitrary width — a
+        2240×88 band arrived full width and blue.</td>
+    <td><b>Use this.</b> It is what <code>journey-map.js</code> sends.</td>
+  </tr>
+  <tr>
+    <td><code>realNote</code></td>
+    <td>Pastes, and honours colour and size — but prints the raw
+        <code>&lt;html v="1"&gt;&lt;div&gt;…</code> as literal text. Its
+        <code>text</code> is a plain string, not markup.</td>
+    <td>Only viable with plain-text content. Would give true stickies.</td>
+  </tr>
+  <tr>
+    <td><code>text</code></td>
+    <td>The widget never arrives at all.</td>
+    <td>Invented value. This was the original bug.</td>
+  </tr>
 </table>
 
-<p>This page copies <b>seven labelled notes</b> in one payload, each a different
-combination. Paste once into a Mural board and note which appear — the label on
-each note names its own config.</p>
+<p>The page is kept as a live regression test. Mural's clipboard format is
+undocumented and can change without notice: if Copy to Mural ever stops working,
+paste this again before touching <code>journey-map.js</code> — it tells you in
+one paste whether the widget config or the envelope is at fault.</p>
 
 <button id="copy">Copy the seven test notes</button>
 <div id="status"></div>
 
 <div class="check">
-  <b>Then paste into a Mural board (⌘V) and tell me:</b>
+  <b>Paste into a Mural board (⌘V) and check:</b>
   <ol>
-    <li>Did anything paste at all? (If nothing does, the payload envelope is wrong, not the note config.)</li>
-    <li>Which of the seven notes appeared? Read the label on each.</li>
-    <li>Did the wide ones keep their shape, or get squared off / clamped?</li>
-    <li>Did the coloured ones keep their colour?</li>
+    <li>Did anything paste at all? If nothing does, the payload envelope is wrong, not the note config.</li>
+    <li>Which notes appeared? Each is labelled with its own config.</li>
+    <li>Did the wide ones keep their shape? Did the coloured ones keep their colour?</li>
+    <li>Is the text rendered, or showing raw <code>&lt;html…&gt;</code> markup?</li>
   </ol>
-  Whichever config survives at a wide size with colour is the one the maps should use.
+  Expected today: D, E and F render cleanly; A, B and C show raw markup; G is absent.
 </div>
 
 <script>

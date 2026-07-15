@@ -113,14 +113,16 @@
     p.textAlign = 'left'
     p.fontSize = opts.size || 24
     p.backgroundColor = 'rgba(' + (opts.fill || '255,255,255') + ',1)'
-    // 'realNote' is a real Mural sticky. Use ONLY a textType proven to paste:
-    // 'realNote' (app/assets/mural-paste-test.html, with an opaque background
-    // like ours) or 'stickyNote' (the userflow diagrams). Anything else is a
-    // guess, and Mural rejects the paste — 'text' looked reasonable and broke it.
-    p.textType = 'realNote'
+    // textType is load-bearing and unforgiving. Verified by pasting
+    // /public/journey-map-mural-test.html into a live board (15 Jul 2026):
+    //   'stickyNote' — renders the <html v="1"> markup, honours an opaque
+    //                  backgroundColor, and honours arbitrary width. Use this.
+    //   'realNote'   — pastes, but prints the raw <html…> markup as literal
+    //                  text: its `text` is a plain string, not markup.
+    //   'text'       — invented; the widget never arrives at all.
+    // Don't change it without re-running that test page against a real board.
+    p.textType = 'stickyNote'
     p.bold = false; p.italic = false; p.strike = false; p.underline = false
-    // The proven note payload stamps these; baseProps leaves them null, which
-    // is only known good for the userflow's stickyNote labels.
     p.lastContentEdited = now
     p.lastContentEditedBy = MURAL_OWNER
     p.link = null

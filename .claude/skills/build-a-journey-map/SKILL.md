@@ -270,13 +270,24 @@ works, in case it breaks:
   **Undocumented — Mural can change it without notice.**
 - It builds widgets from the map's **rendered geometry**, reading each cell's
   bounding rect, so the paste matches what's on screen and can't drift from it.
-  This is why it works for the hand-written DR map and the generated seven alike
-  with no model.
-- **`murally.widget.TextWidget` only** — the one type proven to paste as
-  editable text. Don't introduce widget types you haven't verified against a
-  live board.
 - Cards keep their lane colour, so a card loose on a board still reads as
   frontstage/backstage/pain/opportunity/gap.
+
+**`murally.widget.TextWidget` with `textType: 'stickyNote'`.** Both halves are
+load-bearing and were established by pasting into a real board:
+
+| textType | What Mural does with it |
+|---|---|
+| `stickyNote` | Renders the `<html v="1">` markup, honours opaque colour and arbitrary width. **Correct.** |
+| `realNote` | Pastes, but prints the raw `<html…>` as literal text — its `text` is a plain string |
+| `text` | Never arrives |
+
+> **You cannot verify this from here.** A successful `navigator.clipboard.write`
+> proves nothing: `text: 'text'` wrote 108 valid widgets and pasted as nothing at
+> all, and `realNote` pasted as visible tag soup. Both passed every check short of
+> a real board. If you change the widget config, paste
+> `/public/journey-map-mural-test.html` into Mural and read the result — it
+> labels each variant with its own config. Treat "unverified" as "broken".
 
 ### 7. Close the map
 
