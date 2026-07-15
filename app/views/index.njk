@@ -67,8 +67,8 @@
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
-              {% if activeTab == 'previous' %}aria-current="page"{% endif %}
-              href="/?tab=previous">Previous versions</a>
+              {% if activeTab == 'all' %}aria-current="page"{% endif %}
+              href="/?tab=all">All</a>
           </li>
         </ul>
       </nav>
@@ -76,21 +76,23 @@
       {# =========================================================
          TAB: CERTIFICATES OF COMPLIANCE (v3)
          ========================================================= #}
-      {% if activeTab == 'coc' %}
+      {% if activeTab == 'coc' or activeTab == 'all' %}
 
         {% if cocVersion %}
-          <h2 class="govuk-heading-l govuk-!-margin-top-4">{{ cocVersion.name }}</h2>
-          {% if cocVersion.description %}
-            <p class="govuk-body govuk-!-margin-bottom-1">{{ cocVersion.description }}</p>
-          {% endif %}
-          {% if cocVersion.date %}
-            <p class="govuk-body-s govuk-!-font-weight-bold">Last updated: {{ cocVersion.date }}</p>
-          {% endif %}
+          {% if activeTab == 'all' %}
+            <h2 class="govuk-heading-l govuk-!-margin-top-6 index__category">Certificates of compliance</h2>
+          {% else %}
+            <h2 class="govuk-heading-l govuk-!-margin-top-4">{{ cocVersion.name }}</h2>
+            {% if cocVersion.description %}
+              <p class="govuk-body govuk-!-margin-bottom-1">{{ cocVersion.description }}</p>
+            {% endif %}
+            {% if cocVersion.date %}
+              <p class="govuk-body-s govuk-!-font-weight-bold">Last updated: {{ cocVersion.date }}</p>
+            {% endif %}
 
-          {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
-
-          <p class="govuk-body">This prototype explores the features and functionality to enable regulators to accept and cancel certificates and statements of compliance in RPD.</p>
-          <p class="govuk-body">Whilst it looks and behaves like a real service, content, interaction and technical design is still at early stage ideation.</p>
+            <p class="govuk-body">This prototype explores the features and functionality to enable regulators to accept and cancel certificates and statements of compliance in RPD.</p>
+            <p class="govuk-body">Whilst it looks and behaves like a real service, content, interaction and technical design is still at early stage ideation.</p>
+          {% endif %}
 
           {# ── Iteration 1 ─────────────────────────────── #}
           <div class="index__card--mvp govuk-!-margin-top-6">
@@ -319,9 +321,13 @@
       {# =========================================================
          TAB: CASEWORKING
          ========================================================= #}
-      {% if activeTab == 'caseworking' %}
+      {% if activeTab == 'caseworking' or activeTab == 'all' %}
 
-        {% if caseworkingSection == 'direct-registrants' %}
+        {% if activeTab == 'all' %}
+          <h2 class="govuk-heading-l govuk-!-margin-top-8 index__category">Caseworking</h2>
+        {% endif %}
+
+        {% if activeTab == 'all' or caseworkingSection == 'direct-registrants' %}
 
         {# ── Direct registrants ──────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
@@ -333,7 +339,7 @@
 
         {% endif %}
 
-        {% if caseworkingSection == 'compliance-checklists' %}
+        {% if activeTab == 'all' or caseworkingSection == 'compliance-checklists' %}
 
         {# ── Compliance checking ─────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
@@ -416,7 +422,7 @@
 
         {% endif %}
 
-        {% if caseworkingSection == 'allocation' %}
+        {% if activeTab == 'all' or caseworkingSection == 'allocation' %}
 
         {# ── Registration and packaging allocation ──── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
@@ -488,7 +494,7 @@
 
         {% endif %}
 
-        {% if caseworkingSection == 'caseworking' %}
+        {% if activeTab == 'all' or caseworkingSection == 'caseworking' %}
 
         {# ── Casework ────────────────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
@@ -505,28 +511,6 @@
               <a href="/v3/caseworking/casework?view=caseworker" class="govuk-link">Caseworker</a>
             </li>
           </ul>
-        </div>
-
-        {# ── Branding / design system exploration ────── #}
-        <div class="index__card--milestone govuk-!-margin-top-4">
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              Branding and design system exploration
-            </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">[Description — exploring the new GOV.UK brand and a rebranded header on the regulator index. Experimental, not yet validated.]</p>
-
-          {{ govukButton({
-              text: "View GDS version",
-              href: "/v3/branding/regulator-index-gds",
-              classes: "govuk-!-margin-bottom-0 govuk-!-margin-right-2",
-              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
-            }) }}
-
-          {{ govukButton({
-              text: "View Defra version",
-              href: "/v3/branding/regulator-index-defra",
-              classes: "govuk-!-margin-bottom-0",
-              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
-            }) }}
         </div>
 
         {# ── Dashboards ─────────────────────────────── #}
@@ -682,9 +666,42 @@
       {% endif %}
 
       {# =========================================================
-         TAB: PREVIOUS VERSIONS
+         CATEGORY: DESIGN SYSTEM (All tab only)
          ========================================================= #}
-      {% if activeTab == 'previous' %}
+      {% if activeTab == 'all' %}
+
+        <h2 class="govuk-heading-l govuk-!-margin-top-8 index__category">Design system</h2>
+
+        {# ── Branding / design system exploration ────── #}
+        <div class="index__card--milestone govuk-!-margin-top-4">
+          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
+              Branding and design system exploration
+            </h3>
+          <p class="govuk-body govuk-!-margin-bottom-4">[Description — exploring the new GOV.UK brand and a rebranded header on the regulator index. Experimental, not yet validated.]</p>
+
+          {{ govukButton({
+              text: "View GDS version",
+              href: "/v3/branding/regulator-index-gds",
+              classes: "govuk-!-margin-bottom-0 govuk-!-margin-right-2",
+              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
+            }) }}
+
+          {{ govukButton({
+              text: "View Defra version",
+              href: "/v3/branding/regulator-index-defra",
+              classes: "govuk-!-margin-bottom-0",
+              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
+            }) }}
+        </div>
+
+      {% endif %}
+
+      {# =========================================================
+         CATEGORY: PREVIOUS VERSIONS
+         ========================================================= #}
+      {% if activeTab == 'all' %}
+
+        <h2 class="govuk-heading-l govuk-!-margin-top-8 index__category">Previous versions</h2>
 
         {% if hasPreviousVersions %}
           <div class="govuk-!-margin-top-4">
