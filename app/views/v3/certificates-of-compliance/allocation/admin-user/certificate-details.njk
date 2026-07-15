@@ -111,7 +111,7 @@
       {# Status summary list — mirrors main #}
       {% set statusRows = [] %}
       {% if cert.type == 'compliance-scheme' %}
-        {% set statusRows = (statusRows.push({ key: { text: "Regulation 43 requirements" }, value: { html: reg43TagHtml } }), statusRows) %}
+        {% set statusRows = (statusRows.push({ key: { text: "Regulation 43" }, value: { html: reg43TagHtml } }), statusRows) %}
         {% set statusRows = (statusRows.push({ key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } }), statusRows) %}
       {% else %}
         {% set statusRows = (statusRows.push({ key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } }), statusRows) %}
