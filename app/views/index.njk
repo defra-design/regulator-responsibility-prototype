@@ -47,8 +47,18 @@
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
-              {% if activeTab == 'caseworking' %}aria-current="page"{% endif %}
-              href="/?tab=caseworking">Caseworking (POC)</a>
+              {% if activeTab == 'caseworking' and caseworkingSection == 'compliance-checklists' %}aria-current="page"{% endif %}
+              href="/?tab=caseworking&section=compliance-checklists">Compliance checklists</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if activeTab == 'caseworking' and caseworkingSection == 'allocation' %}aria-current="page"{% endif %}
+              href="/?tab=caseworking&section=allocation">Allocation</a>
+          </li>
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if activeTab == 'caseworking' and caseworkingSection == 'caseworking' %}aria-current="page"{% endif %}
+              href="/?tab=caseworking&section=caseworking">Caseworking</a>
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
@@ -305,27 +315,6 @@
          TAB: CASEWORKING
          ========================================================= #}
       {% if activeTab == 'caseworking' %}
-
-        {# Second-level navigation for the caseworking POC #}
-        <nav class="moj-sub-navigation govuk-!-margin-top-2" aria-label="Caseworking sections">
-          <ul class="moj-sub-navigation__list">
-            <li class="moj-sub-navigation__item">
-              <a class="moj-sub-navigation__link"
-                {% if caseworkingSection == 'compliance-checklists' %}aria-current="page"{% endif %}
-                href="/?tab=caseworking&section=compliance-checklists">Compliance checklists</a>
-            </li>
-            <li class="moj-sub-navigation__item">
-              <a class="moj-sub-navigation__link"
-                {% if caseworkingSection == 'allocation' %}aria-current="page"{% endif %}
-                href="/?tab=caseworking&section=allocation">Allocation</a>
-            </li>
-            <li class="moj-sub-navigation__item">
-              <a class="moj-sub-navigation__link"
-                {% if caseworkingSection == 'caseworking' %}aria-current="page"{% endif %}
-                href="/?tab=caseworking&section=caseworking">Caseworking</a>
-            </li>
-          </ul>
-        </nav>
 
         {% if caseworkingSection == 'compliance-checklists' %}
 
