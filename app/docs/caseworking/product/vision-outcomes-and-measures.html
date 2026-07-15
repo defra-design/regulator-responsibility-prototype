@@ -26,11 +26,13 @@
     @media (min-width: 40.0625em) { .value-prop p { font-size: 2.25rem; } }
 
     /* Outcome statement standing above each pillar's table */
+    /* Outcome heading — filled block so each pillar's outcome carries visual weight */
+    .outcome-heading { background: #d2e2f1; border-left: 6px solid #1d70b8; padding: 18px 20px 20px; margin: 48px 0 24px; }
+    .outcome-heading__label { font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .05em; color: #0b0c0c; margin: 0 0 8px; }
     /* Regular weight so the emphasised phrase from the board still reads as emphasis */
-    .outcome-statement { font-size: 1.25rem; line-height: 1.3; font-weight: 400; color: #0b0c0c; border-left: 6px solid #1d70b8; padding-left: 16px; margin: 0 0 20px; }
-    .outcome-statement strong { font-weight: 700; }
-
-    .pillar-label { font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .05em; color: #505a5f; margin: 0 0 6px; }
+    .outcome-heading__text { margin: 0; font-size: 1.25rem; line-height: 1.3; font-weight: 400; color: #0b0c0c; }
+    @media (min-width: 40.0625em) { .outcome-heading__text { font-size: 1.5rem; } }
+    .outcome-heading__text strong { font-weight: 700; }
 
     .measure-list { margin: 0; padding-left: 20px; }
     .measure-list li { margin-bottom: 4px; }
@@ -112,10 +114,10 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-6">Outcome 1</h2>
-
-          <p class="pillar-label">Outcome</p>
-          <p class="outcome-statement">Regulators <strong>take less time</strong> to identify non-compliance</p>
+          <div class="outcome-heading">
+            <h2 class="outcome-heading__label">Outcome 1</h2>
+            <p class="outcome-heading__text">Regulators <strong>take less time</strong> to identify non-compliance</p>
+          </div>
 
           <table class="govuk-table">
             <caption class="govuk-table__caption govuk-table__caption--m">Hypotheses and measures for outcome 1</caption>
@@ -159,10 +161,10 @@
             </tbody>
           </table>
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-8">Outcome 2</h2>
-
-          <p class="pillar-label">Outcome</p>
-          <p class="outcome-statement">Regulators <strong>trust the data</strong> they are working with</p>
+          <div class="outcome-heading">
+            <h2 class="outcome-heading__label">Outcome 2</h2>
+            <p class="outcome-heading__text">Regulators <strong>trust the data</strong> they are working with</p>
+          </div>
 
           <table class="govuk-table">
             <caption class="govuk-table__caption govuk-table__caption--m">Hypotheses and measures for outcome 2</caption>
@@ -194,10 +196,10 @@
             </tbody>
           </table>
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-8">Outcome 3</h2>
-
-          <p class="pillar-label">Outcome</p>
-          <p class="outcome-statement">Regulators work <strong>more effectively</strong> because the service shows what to focus on and when</p>
+          <div class="outcome-heading">
+            <h2 class="outcome-heading__label">Outcome 3</h2>
+            <p class="outcome-heading__text">Regulators work <strong>more effectively</strong> because the service shows what to focus on and when</p>
+          </div>
 
           <table class="govuk-table">
             <caption class="govuk-table__caption govuk-table__caption--m">Hypotheses and measures for outcome 3</caption>
