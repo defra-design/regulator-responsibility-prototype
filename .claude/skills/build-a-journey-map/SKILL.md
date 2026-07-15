@@ -130,20 +130,23 @@ page's own scrollbar moves it vertically and only the horizontal scroll is
 nested. A `max-height` on `.jm-scroll` gives a scrollbar inside a scrollbar,
 which is harder to scroll. Don't add one back.
 
-Both headers still pin, but by different mechanisms, and the reason matters:
+Both headers pin, but by different mechanisms, and the reason matters:
 
 - **Lane labels pin left** via `position: sticky; left: 0` — plain CSS, because
   `.jm-scroll` *is* the horizontal scrollport they pin against.
 - **The phase + stage header block pins to the top of the page** via the
-  `translateY` script at the foot of the template. **CSS sticky cannot do this.**
-  `.jm-scroll` has `overflow-x: auto`, which per spec forces `overflow-y` to
-  compute from `visible` to `auto` — so it is the nearest scrollport on *both*
-  axes, and `top: 0` resolves against it rather than the viewport. With no height
-  cap it has no vertical scroll range, so sticky headers would never move.
+  `translateY` in `journey-map.js`. **CSS sticky cannot do this.** `.jm-scroll`
+  has `overflow-x: auto`, which per spec forces `overflow-y` to compute from
+  `visible` to `auto` — so it is the nearest scrollport on *both* axes, and
+  `top: 0` resolves against it rather than the viewport. With no height cap it
+  has no vertical scroll range, so a sticky header would never move.
 
 The old direct-registration map bought vertical stickiness with `max-height:
-85vh`, which is exactly what caused the nested scrollbar. Copy the script; don't
-reach for `position: sticky` to replace it.
+85vh`, which is exactly what caused the nested scrollbar. It is one or the other
+in pure CSS. Keep the script; don't reach for `position: sticky` to replace it.
+
+`.jm-stage-head` and `.jm-phase-head` need `position: relative` + `z-index` so
+they paint over the lane cards sliding under them.
 
 The grid is one flat CSS grid; **cells are emitted in DOM order, row by row**.
 Every row must have exactly the right number of cells or the whole grid shears
@@ -159,9 +162,16 @@ pain → opportunities → evidence gaps (optional). Each lane row is a
 `jm-lane-label` cell followed by N lane cells.
 
 **Phase bands** group stages into processes (e.g. Registration / H2 packaging
-data / Certificates of compliance). Only add them when the map spans genuinely
-distinct processes. `<div class="jm-cell jm-phase-head" style="grid-column: span 4;">`
-— the spans must total N.
+data / Certificates of compliance). `<div class="jm-cell jm-phase-head"
+style="grid-column: span 4;">` — **the spans must total N**, or the grid shears
+sideways with no error.
+
+Only add them when the map spans genuinely distinct processes, and only when a
+source states the grouping. Direct registration has them; none of the other
+seven do, because each covers a single process and no research states phases for
+those teams. A band that just restates the page title is noise. In the generator
+they are driven by an optional `"phases": [{"label": "...", "span": n}]` on the
+model, which throws if the spans don't total the stage count.
 
 **The line of visibility** sits between frontstage and backstage: add
 `jm-visibility` to every cell of the backstage row, including its label.
@@ -211,6 +221,34 @@ Keep the *why*, the *where* and the system's behaviour out of the action lanes �
 they belong in the stage summary or the pain lane. No meta-copy anywhere
 explaining how to read the map.
 
+#### Copy to Mural
+
+Every map carries a **Copy to Mural** button — workshops run on Mural, and a
+map nobody can pull onto a board gets redrawn by hand.
+
+```html
+<button type="button" class="govuk-button govuk-button--secondary" data-copy-mural>Copy to Mural</button>
+<script src="/public/javascripts/journey-map.js"></script>
+```
+
+That is the whole integration; the script finds the button and the grid. How it
+works, in case it breaks:
+
+- It writes **Mural's own clipboard format** — `text/html` containing
+  `<murally hiddenContent="mly://<base64 widget JSON>">` — reverse-engineered
+  for the userflow diagrams (see `.claude/skills/userflow-diagram/SKILL.md`, and
+  `app/assets/clipboard-inspector.html` to re-derive it against a fresh copy).
+  **Undocumented — Mural can change it without notice.**
+- It builds widgets from the map's **rendered geometry**, reading each cell's
+  bounding rect, so the paste matches what's on screen and can't drift from it.
+  This is why it works for the hand-written DR map and the generated seven alike
+  with no model.
+- **`murally.widget.TextWidget` only** — the one type proven to paste as
+  editable text. Don't introduce widget types you haven't verified against a
+  live board.
+- Cards keep their lane colour, so a card loose on a board still reads as
+  frontstage/backstage/pain/opportunity/gap.
+
 ### 7. Close the map
 
 - **Evidence gaps section** (if the map has a gap lane) — each gap gets a
@@ -246,24 +284,32 @@ Run these; each has caught a real defect:
 
 Then commit in one feature-scoped commit.
 
-## Editing an existing map
+## Editing an existing map — know which half you're in
 
-The seven non-direct-registration maps were **generated** from a JSON model by
-`generate-journey-maps.js`, which lives in a session scratchpad, not the repo:
-`/private/tmp/claude-501/-Users-alexcolbeck-Github-regulator-responsibility-prototype/b4a6cecb-*/scratchpad/`
-(`models-final.json` = 7 team models, `tightened.json` = all 8 lanes with
-provenance). Direct registration is hand-written HTML and is **not** emitted by
-that generator.
+The eight maps have **two different sources of truth**. Get this wrong and your
+work is silently reverted.
 
-So before editing:
+| Map | Source of truth | How to edit |
+|---|---|---|
+| `direct-registration` | The HTML itself | Edit the HTML directly |
+| The other seven | `app/docs/caseworking/flows/_models.json` | Edit the model, then regenerate |
 
-- **Direct registration** — edit the HTML directly. It is the source of truth.
-- **Any of the other seven** — check whether the scratchpad still exists.
-  `/tmp` is ephemeral and will be cleared eventually. If the generator is still
-  there, edit the model and re-run, or a hand-edit gets silently reverted on the
-  next regeneration. If it's gone, the HTML has become the source of truth —
-  edit it directly, and say so to the user, because the eight files will then
-  drift apart.
+```bash
+node scripts/generate-journey-maps.js \
+  app/docs/caseworking/flows/_models.json \
+  app/docs/caseworking/flows/
+```
+
+Hand-edit one of the seven and the next regeneration overwrites it. The
+generator does not emit the direct registration map, so it is safe to run.
+
+**Shared behaviour lives in one place:** `app/assets/javascripts/journey-map.js`
+(served at `/public/javascripts/journey-map.js`) holds the header pinning and
+the Copy to Mural export for all eight. Fix it there, not in a map.
+
+After changing the generator, regenerate and check `git diff` touches only what
+you intended — the seven maps are content-heavy and it is easy to move a card
+you didn't mean to.
 
 ## Output location
 

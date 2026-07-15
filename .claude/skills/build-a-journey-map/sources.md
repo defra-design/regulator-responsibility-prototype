@@ -46,11 +46,46 @@ Eight live at `/docs/caseworking/flows/`. Read the closest before starting.
 
 - **direct-registration** — 11 stages, 3 phase bands, cross-cutting bands.
   The richest map and the layout reference. No evidence-gap lane.
+  **Hand-written HTML — edit the file.**
 - **audit**, **civil-sanctions**, **compliance**, **data-risk-profiling**,
   **enrolments**, **it-support**, **schemes** — 5–6 stages each, evidence rating
-  + gap lane + gaps section, all rated **Evidence: partial**.
+  + gap lane + gaps section, all rated **Evidence: partial**. No phase bands:
+  each covers a single process. **Generated — edit `_models.json`, not the HTML.**
 
-`template.html` merges both halves and is canonical over any single map.
+```bash
+node scripts/generate-journey-maps.js \
+  app/docs/caseworking/flows/_models.json \
+  app/docs/caseworking/flows/
+```
+
+All eight share `app/assets/javascripts/journey-map.js` (header pinning, Copy to
+Mural). `template.html` merges both halves and is canonical over any single map.
+
+### `_models.json` shape
+
+One entry per team: `key`, `name`, `evidenceLevel`, `gaps`, and `model` holding
+`team`, `scope`, `evidenceLevel`, `evidenceSummary`, `frontstageActor`,
+`stages[]`, `crossCutting{painPoints,opportunities}`, `gaps[]`, `sources[]`.
+
+Each stage has `name`, `timing`, `summary`, and `frontstage` / `backstage` /
+`painPoints` / `opportunities` / `gaps` arrays.
+
+An item is `{text, source, sourceLabel, sourceSection, provenance, userNeedIds}`:
+
+| Field | Renders as |
+|---|---|
+| `source` + `sourceLabel` + `sourceSection` | the `jm-src` link — `<label> — '<section>'` |
+| `provenance: "inferred"` | yellow **Inferred** tag |
+| `provenance: "claude"` | purple **Identified by Claude** tag |
+| `provenance: "grounded"` | nothing — the source link is the provenance |
+| `userNeedIds: ["PAY1", …]` | grey user-need tags |
+
+Live counts bear out the grounding rules: every `painPoints` item is `grounded`
+(58 of 58 — never `inferred`), every `gaps` item is `claude`, and `inferred` only
+appears on frontstage, backstage and opportunities. **Keep it that way.**
+
+Optional `phases: [{label, span}]` on `model` turns on phase bands; spans must
+total the stage count or the generator throws.
 
 ## Domain facts worth having straight
 
