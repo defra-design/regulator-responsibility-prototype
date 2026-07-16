@@ -3139,6 +3139,9 @@ function registerM3AllocationRoutes (router) {
     // list now includes the admin user themselves — so the persona has to be
     // settled before getAssignableMembers() reads currentUser.
     applyPersonaForJourney(req, 'team-lead')
+    // Seed as the admin-user list page does — landing here directly otherwise
+    // shows an unallocated team, and every Workload figure reads 0.
+    seedAllocationsIfEmpty(req)
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
