@@ -16,15 +16,16 @@ their commit description, which is enough.
 
 ## Writing one
 
-See `app/data/changes/changes-on-milestone-cards.json` for a real example, and
-the "Recording changes" section of `CLAUDE.md` for the full process.
+See `app/data/changes/admin-user-in-workload-and-assign.json` for a real
+example, and the "Recording changes" section of `CLAUDE.md` for the full
+process.
 
 ```json
 {
   "slug": "unassign-from-admin-search",
   "title": "Admin users can unassign a case from search results",
   "date": "2026-07-16",
-  "why": "Markdown. What problem this solves and why it was done this way.",
+  "why": "One plain sentence saying what was wrong.\n\n**The problem**\n\n- A short bullet per problem.\n\n**What changed**\n\n- A short bullet per change.",
   "milestones": ["coc-iteration-2"],
   "needs": ["ALLOC-14"],
   "pages": [
@@ -45,11 +46,32 @@ the "Recording changes" section of `CLAUDE.md` for the full process.
 | `slug` | Must match the filename, and the `Change:` trailer on each commit in the piece of work. That trailer is what groups the commits together. |
 | `title` | Plain sentence describing the outcome. Beats a commit subject — this is what shows on the card. |
 | `date` | `YYYY-MM-DD`. Used for ordering. |
-| `why` | Markdown, rendered through the `markdown` filter. The bit that matters — a BA can read the diff, they cannot read your reasoning. |
+| `why` | Markdown, rendered through the `markdown` filter. The bit that matters — a BA can read the diff, they cannot read your reasoning. **Short, simple language and bullet points** — see "Writing the why" below. |
 | `milestones` | Optional. Leave it out and the milestones are inferred from the folders the commits touched. Set it to override — useful when a shared include change touches three folders but is really about one. `[]` means the change belongs to no card and shows only at `/changes`. |
 | `needs` | Optional. User-need IDs from `/docs/caseworking/research/regulator-user-needs`. Omit if the change meets none — don't invent one. |
 | `pages` | Deep links to what changed, so a BA can go straight there. |
 | `beforeAfter` | Paths relative to `app/assets/images`, produced by `npm run capture-change`. |
+
+## Writing the why
+
+Short, simple language and bullet points. A BA is scanning this to update
+requirements, not reading an essay.
+
+- **Open with one plain sentence** saying what was wrong. It has to work alone:
+  `/changes` shows the first paragraph as the summary, via the `firstParagraph`
+  filter, so a bullet or a bold heading first renders as literal markdown there.
+- **Then bullets**, grouped under bold labels — `**The problem**`,
+  `**What changed**`, and `**Also**` for supporting fixes that came along.
+- **One point per bullet.** Short sentences. Break a long one in two.
+- **Give the numbers.** "The Pending total said 60. The Assigned figure said
+  65." beats "the totals did not reconcile".
+- **No jargon, no function names, no file paths.** The reader does not read the
+  code. Say "the assign list", not `getAssignableMembers`.
+- **Say what is a placeholder** and what is real, so nobody writes a
+  requirement around `[My name]`.
+
+Prose paragraphs are the old house style — bullets replaced them because a BA
+has to scan a record, spot what moves a requirement, and get out.
 
 Files starting with `_` and anything that is not `.json` are ignored, so this
 README is safe here.
