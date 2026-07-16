@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back to current compliance year submission",
-    href: "/" + version + "/certificates-of-compliance/auto-accept/certificate-details?orgId=" + cert.orgId
+    href: "/" + version + "/certificates-of-compliance/exploration/auto-accept/certificate-details?orgId=" + cert.orgId
   }) }}
 {% endblock %}
 
@@ -76,14 +76,12 @@
       <hr class="govuk-section-break govuk-section-break--l">
 
       {# Declaration — mirrors the main detail page #}
-      <div class="v3-declaration-box govuk-!-padding-4">
-        <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
-        {% if mock.isMet %}
-          <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has met its recycling obligations for the {{ year }} compliance year. Signed {{ entry.submissionDate }} at {{ mock.submissionTime }}.</p>
-        {% else %}
-          <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has not met its recycling obligations for the {{ year }} compliance year. Signed {{ entry.submissionDate }} at {{ mock.submissionTime }}.</p>
-        {% endif %}
-      </div>
+      <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
+      {% if mock.isMet %}
+        <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has met its recycling obligations for the {{ year }} compliance year. Signed {{ entry.submissionDate }} at {{ mock.submissionTime }}.</p>
+      {% else %}
+        <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has not met its recycling obligations for the {{ year }} compliance year. Signed {{ entry.submissionDate }} at {{ mock.submissionTime }}.</p>
+      {% endif %}
 
       <hr class="govuk-section-break govuk-section-break--l">
 
@@ -93,7 +91,7 @@
       {% set obligationStatus = "met" if mock.isMet else "not-met" %}
       {% set breakdown = historicalBreakdown %}
       <h2 class="govuk-heading-m">Recycling obligations</h2>
-      {% include version + "/certificates-of-compliance/auto-accept/includes/detail-materials.njk" %}
+      {% include version + "/certificates-of-compliance/exploration/auto-accept/includes/detail-materials.njk" %}
 
     </div>
   </div>

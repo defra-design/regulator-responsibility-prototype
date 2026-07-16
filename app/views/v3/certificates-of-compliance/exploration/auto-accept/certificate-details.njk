@@ -13,7 +13,7 @@
   {% else %}
     {{ govukBackLink({
       text: "Back to all submissions",
-      href: "/" + version + "/certificates-of-compliance/auto-accept/certificates?mvp-coc-tab=" + activeTab
+      href: "/" + version + "/certificates-of-compliance/exploration/auto-accept/certificates?mvp-coc-tab=" + activeTab
     }) }}
   {% endif %}
 {% endblock %}
@@ -98,39 +98,37 @@
 
       {# Declaration section — only for submitted certs #}
       {% if not isMonitoring %}
-        <div class="v3-declaration-box govuk-!-padding-4">
-          <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
-          <p class="govuk-body">{{ cert.signer.name }} declared that:</p>
-          <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-            <li>they are an approved or delegated person authorised to act on behalf of {{ cert.orgName }}</li>
-            <li>the information in this submission is accurate and complete</li>
-            {% if obligationStatus == 'met' %}
-              <li>{{ cert.orgName }} has complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
-            {% else %}
-              <li>{{ cert.orgName }} has not complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
-            {% endif %}
-          </ul>
-        </div>
+        <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
+        <p class="govuk-body">{{ cert.signer.name }} declared that:</p>
+        <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+          <li>they are an approved or delegated person authorised to act on behalf of {{ cert.orgName }}</li>
+          <li>the information in this submission is accurate and complete</li>
+          {% if obligationStatus == 'met' %}
+            <li>{{ cert.orgName }} has complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+          {% else %}
+            <li>{{ cert.orgName }} has not complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+          {% endif %}
+        </ul>
       {% endif %}
 
       <hr class="govuk-section-break govuk-section-break--l">
 
       {# Material obligations section #}
       <h2 class="govuk-heading-m">Recycling obligations</h2>
-      {% include version + "/certificates-of-compliance/auto-accept/includes/detail-materials.njk" %}
+      {% include version + "/certificates-of-compliance/exploration/auto-accept/includes/detail-materials.njk" %}
 
 
       <hr class="govuk-section-break govuk-section-break--l">
 
       {# Submission history section #}
       <h2 class="govuk-heading-m">Current year</h2>
-      {% include version + "/certificates-of-compliance/auto-accept/includes/detail-submission-history.njk" %}
+      {% include version + "/certificates-of-compliance/exploration/auto-accept/includes/detail-submission-history.njk" %}
 
       <hr class="govuk-section-break govuk-section-break--l">
 
       {# Previous certificates of compliance section #}
       <h2 class="govuk-heading-m">Previous years</h2>
-      {% include version + "/certificates-of-compliance/auto-accept/includes/detail-previous-certificates.njk" %}
+      {% include version + "/certificates-of-compliance/exploration/auto-accept/includes/detail-previous-certificates.njk" %}
 
       {# Action buttons — at the bottom of the page so regulators read all
          the information before deciding. The sticky-footer variant
@@ -139,14 +137,14 @@
       {% if not isMonitoring and cert.reviewStatus != 'Cancelled' and (cert.reviewStatus == 'Pending' or (cert.reviewStatus == 'Accepted' and not deadlinePassed)) %}
         {% if not stickyFooter %}
           <hr class="govuk-section-break govuk-section-break--l">
-          {% include version + "/certificates-of-compliance/auto-accept/includes/detail-action-buttons.njk" %}
+          {% include version + "/certificates-of-compliance/exploration/auto-accept/includes/detail-action-buttons.njk" %}
         {% endif %}
       {% endif %}
 
       {# Prototype helper: persistent link to view the email sent to the organisation #}
       {% if cert.reviewStatus == 'Cancelled' %}
         <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-          <a href="/{{ version }}/certificates-of-compliance/auto-accept/email-cancelled?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
+          <a href="/{{ version }}/certificates-of-compliance/exploration/auto-accept/email-cancelled?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
         </p>
       {% endif %}
 
@@ -160,7 +158,7 @@
     <div class="v3-sticky-actions" role="region" aria-label="Actions">
       <div class="govuk-width-container">
         {% set secondaryClass = "govuk-button--inverse" %}
-        {% include version + "/certificates-of-compliance/auto-accept/includes/detail-action-buttons.njk" %}
+        {% include version + "/certificates-of-compliance/exploration/auto-accept/includes/detail-action-buttons.njk" %}
       </div>
     </div>
   {% endif %}

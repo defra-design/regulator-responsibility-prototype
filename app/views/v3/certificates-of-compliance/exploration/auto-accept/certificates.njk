@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/auto-accept/regulator-index"
+    href: "/" + version + "/certificates-of-compliance/exploration/auto-accept/regulator-index"
   }) }}
 {% endblock %}
 
@@ -33,7 +33,7 @@
           {# Explicit action drops any hash from the current URL (tabs set
              location.hash on click) so submitting Search lands at the top
              instead of jumping to the tab panel anchor. #}
-          <form method="get" action="/{{ version }}/certificates-of-compliance/auto-accept/certificates">
+          <form method="get" action="/{{ version }}/certificates-of-compliance/exploration/auto-accept/certificates">
             <input type="hidden" name="mvp-coc-tab" value="{{ activeTab }}">
             <input type="hidden" name="producer-type" value="{{ producerType }}">
             {{ govukInput({
@@ -84,7 +84,7 @@
                   {% for cert in searchResults %}
                     <tr class="govuk-table__row">
                       <td class="govuk-table__cell">
-                        <a href="/{{ version }}/certificates-of-compliance/auto-accept/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                        <a href="/{{ version }}/certificates-of-compliance/exploration/auto-accept/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
                       </td>
                       <td class="govuk-table__cell">{{ cert.orgId }}</td>
                       <td class="govuk-table__cell">
@@ -125,7 +125,7 @@
         </ul>
       </nav>
 
-      {% include "v3/certificates-of-compliance/auto-accept/includes/submissions-tabs.njk" %}
+      {% include "v3/certificates-of-compliance/exploration/auto-accept/includes/submissions-tabs.njk" %}
 
     </div>
   </div>

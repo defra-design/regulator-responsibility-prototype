@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back to all submissions",
-    href: "/" + version + "/certificates-of-compliance/auto-accept/certificates?mvp-coc-tab=not-submitted"
+    href: "/" + version + "/certificates-of-compliance/exploration/auto-accept/certificates?mvp-coc-tab=not-submitted"
   }) }}
 {% endblock %}
 
@@ -91,29 +91,27 @@
 
       {# Declaration — original signed text from the submission, mirrors
          the structure used on certificate-details.njk. #}
-      <div class="v3-declaration-box govuk-!-padding-4">
-        <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
-        <p class="govuk-body">When submitting this {{ docTypeLower }} of compliance, <strong>{{ cert.signer.name }}</strong> declared that:</p>
-        <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-          <li>they are an approved or delegated person authorised to act on behalf of {{ cert.orgName }}</li>
-          <li>the information in this submission is accurate and complete</li>
-          {% if obligationStatus == 'met' %}
-            <li>{{ cert.orgName }} has complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
-          {% else %}
-            <li>{{ cert.orgName }} has not complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
-          {% endif %}
-        </ul>
-      </div>
+      <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
+      <p class="govuk-body">When submitting this {{ docTypeLower }} of compliance, <strong>{{ cert.signer.name }}</strong> declared that:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+        <li>they are an approved or delegated person authorised to act on behalf of {{ cert.orgName }}</li>
+        <li>the information in this submission is accurate and complete</li>
+        {% if obligationStatus == 'met' %}
+          <li>{{ cert.orgName }} has complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+        {% else %}
+          <li>{{ cert.orgName }} has not complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+        {% endif %}
+      </ul>
 
       <hr class="govuk-section-break govuk-section-break--l">
 
       {# Material obligations — snapshot view (isMonitoring=false from route) #}
       <h2 class="govuk-heading-m">Recycling obligations</h2>
-      {% include version + "/certificates-of-compliance/auto-accept/includes/detail-materials.njk" %}
+      {% include version + "/certificates-of-compliance/exploration/auto-accept/includes/detail-materials.njk" %}
 
       {# Persistent link to the cancellation email #}
       <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-        <a href="/{{ version }}/certificates-of-compliance/auto-accept/email-cancelled?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
+        <a href="/{{ version }}/certificates-of-compliance/exploration/auto-accept/email-cancelled?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
       </p>
 
     </div>

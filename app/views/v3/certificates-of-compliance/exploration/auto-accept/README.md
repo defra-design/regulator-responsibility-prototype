@@ -2,7 +2,7 @@
 
 **Status:** Throwaway proof of concept. Isolated copy of `main/` exploring auto-accept behaviour. Not part of the live demo flow.
 
-**Entry point:** `/v3/certificates-of-compliance/auto-accept/regulator-index`
+**Entry point:** `/v3/certificates-of-compliance/exploration/auto-accept/regulator-index`
 
 **Route file:** `app/routes/v3/auto-accept-coc.js`
 

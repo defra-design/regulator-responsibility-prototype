@@ -11,7 +11,7 @@
 //   - Separate session keys (no cross-contamination
 //     with the main prototype's overrides)
 //   - Reuses the same certificates.json data (read-only)
-//   - Routes mounted under /v3/certificates-of-compliance/auto-accept
+//   - Routes mounted under /v3/certificates-of-compliance/exploration/auto-accept
 //
 // Exports: registerAutoAcceptCocRoutes
 // ============================================
@@ -160,7 +160,7 @@ function findCertOrRedirect (req, res) {
   var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
   var cert = allCerts.find(function (c) { return c.orgId === orgId })
   if (!cert) {
-    res.redirect('/' + version + '/certificates-of-compliance/auto-accept/certificates')
+    res.redirect('/' + version + '/certificates-of-compliance/exploration/auto-accept/certificates')
     return null
   }
   return cert
@@ -315,7 +315,7 @@ function registerAutoAcceptCocRoutes (router) {
 
   function buildPreviousCertificates (cert) {
     var complianceYear = parseInt(cert.complianceYear, 10) || 2026
-    var detailBase = '/' + version + '/certificates-of-compliance/auto-accept/historical-certificate-details'
+    var detailBase = '/' + version + '/certificates-of-compliance/exploration/auto-accept/historical-certificate-details'
     var previous = []
 
     var orgHash = historicalHash(cert.orgId)
@@ -363,14 +363,14 @@ function registerAutoAcceptCocRoutes (router) {
   // ------------------------------------------
   // GET /auto-accept/certificates — list page
   // ------------------------------------------
-  router.get('/certificates-of-compliance/auto-accept/certificates', function (req, res) {
-    res.render(version + '/certificates-of-compliance/auto-accept/certificates', getTabsData(req))
+  router.get('/certificates-of-compliance/exploration/auto-accept/certificates', function (req, res) {
+    res.render(version + '/certificates-of-compliance/exploration/auto-accept/certificates', getTabsData(req))
   })
 
   // ------------------------------------------
   // GET /auto-accept/certificate-details — detail page
   // ------------------------------------------
-  router.get('/certificates-of-compliance/auto-accept/certificate-details', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/auto-accept/certificate-details', function (req, res) {
     var activeTab = req.query['mvp-coc-tab'] || req.session.data[SESSION_KEYS.TAB] || 'accepted-met'
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
@@ -381,7 +381,7 @@ function registerAutoAcceptCocRoutes (router) {
     var isMonitoring = cert.submissionStatus === 'Not submitted' ||
                        cert.submissionStatus === 'Late'
 
-    res.render(version + '/certificates-of-compliance/auto-accept/certificate-details', {
+    res.render(version + '/certificates-of-compliance/exploration/auto-accept/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
@@ -401,14 +401,14 @@ function registerAutoAcceptCocRoutes (router) {
   // ------------------------------------------
   // GET /auto-accept/cancelled-submission — read-only snapshot
   // ------------------------------------------
-  router.get('/certificates-of-compliance/auto-accept/cancelled-submission', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/auto-accept/cancelled-submission', function (req, res) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
     if (cert.reviewStatus !== 'Cancelled') {
-      return res.redirect('/' + version + '/certificates-of-compliance/auto-accept/certificate-details?orgId=' + cert.orgId)
+      return res.redirect('/' + version + '/certificates-of-compliance/exploration/auto-accept/certificate-details?orgId=' + cert.orgId)
     }
 
-    res.render(version + '/certificates-of-compliance/auto-accept/cancelled-submission', {
+    res.render(version + '/certificates-of-compliance/exploration/auto-accept/cancelled-submission', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
@@ -420,11 +420,11 @@ function registerAutoAcceptCocRoutes (router) {
   // ------------------------------------------
   // GET /auto-accept/cancel-certificate — cancel reason form
   // ------------------------------------------
-  router.get('/certificates-of-compliance/auto-accept/cancel-certificate', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/auto-accept/cancel-certificate', function (req, res) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
 
-    res.render(version + '/certificates-of-compliance/auto-accept/cancel-certificate', {
+    res.render(version + '/certificates-of-compliance/exploration/auto-accept/cancel-certificate', {
       cert: cert,
       orgId: cert.orgId,
       deadlinePassed: false,
@@ -435,26 +435,26 @@ function registerAutoAcceptCocRoutes (router) {
   // ------------------------------------------
   // POST /auto-accept/cancel-certificate — save reason and go to check page
   // ------------------------------------------
-  router.post('/certificates-of-compliance/auto-accept/cancel-certificate', function (req, res) {
+  router.post('/certificates-of-compliance/exploration/auto-accept/cancel-certificate', function (req, res) {
     var orgId = req.body.orgId
     if (!orgId || !(certificatesData.certificates || {})[orgId]) {
-      return res.redirect('/' + version + '/certificates-of-compliance/auto-accept/certificates')
+      return res.redirect('/' + version + '/certificates-of-compliance/exploration/auto-accept/certificates')
     }
     req.session.data['auto-accept-cancel-reason'] = req.body['cancel-reason']
-    res.redirect('/' + version + '/certificates-of-compliance/auto-accept/cancel-certificate-check?orgId=' + orgId)
+    res.redirect('/' + version + '/certificates-of-compliance/exploration/auto-accept/cancel-certificate-check?orgId=' + orgId)
   })
 
   // ------------------------------------------
   // GET /auto-accept/cancel-certificate-check — check answers page
   // ------------------------------------------
-  router.get('/certificates-of-compliance/auto-accept/cancel-certificate-check', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/auto-accept/cancel-certificate-check', function (req, res) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
 
     var reasonKey = req.session.data['auto-accept-cancel-reason'] || 'incorrect-signer'
     var template = CANCEL_REASON_TEMPLATES[reasonKey] || CANCEL_REASON_TEMPLATES['incorrect-signer']
 
-    res.render(version + '/certificates-of-compliance/auto-accept/cancel-certificate-check', {
+    res.render(version + '/certificates-of-compliance/exploration/auto-accept/cancel-certificate-check', {
       cert: cert,
       orgId: cert.orgId,
       reasonKey: reasonKey,
@@ -467,10 +467,10 @@ function registerAutoAcceptCocRoutes (router) {
   // ------------------------------------------
   // POST /auto-accept/cancel-certificate-confirm — confirm cancellation
   // ------------------------------------------
-  router.post('/certificates-of-compliance/auto-accept/cancel-certificate-confirm', function (req, res) {
+  router.post('/certificates-of-compliance/exploration/auto-accept/cancel-certificate-confirm', function (req, res) {
     var orgId = req.body.orgId
     if (!orgId || !(certificatesData.certificates || {})[orgId]) {
-      return res.redirect('/' + version + '/certificates-of-compliance/auto-accept/certificates')
+      return res.redirect('/' + version + '/certificates-of-compliance/exploration/auto-accept/certificates')
     }
 
     var reasonKey = req.body['cancel-reason'] || req.session.data['auto-accept-cancel-reason'] || ''
@@ -509,19 +509,19 @@ function registerAutoAcceptCocRoutes (router) {
 
     delete req.session.data['auto-accept-cancel-reason']
     req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
-    res.redirect('/' + version + '/certificates-of-compliance/auto-accept/certificate-details?orgId=' + orgId)
+    res.redirect('/' + version + '/certificates-of-compliance/exploration/auto-accept/certificate-details?orgId=' + orgId)
   })
 
   // ------------------------------------------
   // GET /auto-accept/email-cancelled — cancellation email preview
   // ------------------------------------------
-  router.get('/certificates-of-compliance/auto-accept/email-cancelled', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/auto-accept/email-cancelled', function (req, res) {
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
 
     var override = (req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})[cert.orgId] || {}
 
-    res.render(version + '/certificates-of-compliance/auto-accept/email-cancelled', {
+    res.render(version + '/certificates-of-compliance/exploration/auto-accept/email-cancelled', {
       cert: cert,
       cancelReason: override.cancelReason || cert.cancelReason || null,
       cancelNote: override.cancelNote || cert.cancelNote || null,
@@ -532,14 +532,14 @@ function registerAutoAcceptCocRoutes (router) {
   // ------------------------------------------
   // GET /auto-accept/historical-certificate-details — historical year detail
   // ------------------------------------------
-  router.get('/certificates-of-compliance/auto-accept/historical-certificate-details', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/auto-accept/historical-certificate-details', function (req, res) {
     var orgId = req.query.orgId
     var year = parseInt(req.query.year, 10) || 2026
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var cert = allCerts.find(function (c) { return c.orgId === orgId })
 
     if (!cert) {
-      return res.redirect('/' + version + '/certificates-of-compliance/auto-accept/certificates')
+      return res.redirect('/' + version + '/certificates-of-compliance/exploration/auto-accept/certificates')
     }
 
     var historicalStatus = getHistoricalStatus(cert.orgId, year)
@@ -571,7 +571,7 @@ function registerAutoAcceptCocRoutes (router) {
     var minutes = (hourHash >> 4) % 60
     var submissionTime = ('0' + hours).slice(-2) + ':' + ('0' + minutes).slice(-2)
 
-    res.render(version + '/certificates-of-compliance/auto-accept/historical-certificate-details', {
+    res.render(version + '/certificates-of-compliance/exploration/auto-accept/historical-certificate-details', {
       cert: cert,
       year: year,
       entry: entry,

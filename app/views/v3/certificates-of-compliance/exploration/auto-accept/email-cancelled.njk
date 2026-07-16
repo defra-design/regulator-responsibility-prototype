@@ -1,5 +1,5 @@
 {% extends "layouts/" + version + ".njk" %}
-{% from version + "/certificates-of-compliance/auto-accept/includes/email-preview.njk" import emailPreview %}
+{% from version + "/certificates-of-compliance/exploration/auto-accept/includes/email-preview.njk" import emailPreview %}
 
 {% block pageTitle %}
   Email: submission cancelled – {{ cert.orgName }} – GOV.UK
@@ -8,7 +8,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/auto-accept/certificate-details?orgId=" + cert.orgId
+    href: "/" + version + "/certificates-of-compliance/exploration/auto-accept/certificate-details?orgId=" + cert.orgId
   }) }}
 {% endblock %}
 
