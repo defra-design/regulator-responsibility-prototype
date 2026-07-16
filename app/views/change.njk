@@ -29,11 +29,26 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      {% if change.why %}
+      {% if change.why or (change.pages and change.pages.length) %}
         <div class="govuk-grid-row">
           <div class="govuk-grid-column-two-thirds">
-            <h2 class="govuk-heading-m">Why</h2>
-            {{ change.why | markdown | safe }}
+            {% if change.why %}
+              <h2 class="govuk-heading-m">Why</h2>
+              {{ change.why | markdown | safe }}
+            {% endif %}
+
+            {# Directly under the rationale — having read what changed and why,
+               the next thing wanted is the page it changed on. #}
+            {% if change.pages and change.pages.length %}
+              <h2 class="govuk-heading-m govuk-!-margin-top-6">Where it changed</h2>
+              <ul class="govuk-list govuk-list--spaced">
+                {% for page in change.pages %}
+                  <li>
+                    <a class="govuk-link" href="{{ page.url }}">{{ page.label }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
           </div>
         </div>
       {% endif %}
@@ -64,17 +79,6 @@
 
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-
-          {% if change.pages and change.pages.length %}
-            <h2 class="govuk-heading-m">Where it changed</h2>
-            <ul class="govuk-list govuk-list--spaced">
-              {% for page in change.pages %}
-                <li>
-                  <a class="govuk-link" href="{{ page.url }}">{{ page.label }}</a>
-                </li>
-              {% endfor %}
-            </ul>
-          {% endif %}
 
           {% if change.needs and change.needs.length %}
             <h2 class="govuk-heading-m">User needs met</h2>
