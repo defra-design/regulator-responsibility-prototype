@@ -633,6 +633,16 @@ function seedAllocationsIfEmpty (req) {
     allocations[dpCerts[di].orgId] = dpOthers[dj % dpOthers.length].id
   }
 
+  // The admin user works cases alongside the team they run, so seed them a
+  // small pending caseload of their own — without it the "[My workload]" row
+  // on the team-workload table reads 0 across the board.
+  var teamLead = (teamConfig.teams['compliance-schemes'].members['team-lead'] || [])[0]
+  if (teamLead) {
+    for (var dl = 0; dl < 5 && di < dpCerts.length; dl++, di++) {
+      allocations[dpCerts[di].orgId] = teamLead.id
+    }
+  }
+
   // A few not-submitted cases are also assigned (the edge case — a caseworker
   // chasing/monitoring before submission), so the team lead's per-caseworker
   // distribution table shows every kind of case, not just pending.
@@ -681,6 +691,13 @@ function seedAllocationsIfEmpty (req) {
   }).sort(byName)
   for (var k = 0; k < 6 && k < acceptedCerts.length; k++) {
     allocations[acceptedCerts[k].orgId] = dpTeam[0].id
+  }
+  // Work the admin user has already finished, so their Accepted column carries
+  // a figure too.
+  if (teamLead) {
+    for (var ka = 6; ka < 8 && ka < acceptedCerts.length; ka++) {
+      allocations[acceptedCerts[ka].orgId] = teamLead.id
+    }
   }
   var cancelledCerts = enrichCertificates({}).filter(function (c) {
     return c.type === 'direct-producer' && c.reviewStatus === 'Cancelled'
