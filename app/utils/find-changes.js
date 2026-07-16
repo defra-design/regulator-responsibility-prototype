@@ -95,7 +95,13 @@ function toChange (entry, milestoneIds, record) {
     title: record.title || base.title,
     why: record.why || '',
     date: record.date || base.date,
-    isoDate: record.date ? record.date + 'T00:00:00.000Z' : base.isoDate,
+    // Sort on when the work actually landed, which is what the commits say. A
+    // record's date is day-only, so deriving isoDate from it pins the change to
+    // midnight — behind every commit made later that same day, which drops it
+    // off a card that only shows three. The record curates the title and the
+    // rationale, not the timeline. Fall back to its date only when there are no
+    // commits yet (the record-before-changelog case below).
+    isoDate: base.isoDate || (record.date ? record.date + 'T00:00:00.000Z' : ''),
     hasRecord: true,
     needs: record.needs || [],
     pages: record.pages || [],
