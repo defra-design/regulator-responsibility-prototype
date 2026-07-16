@@ -50,6 +50,12 @@ marked.use({ renderer });
 
 const { getVersionDate } = require('./utils/date-utils');
 const { findSnapshotBundles } = require('./utils/find-snapshot-bundles');
+const {
+  findChanges,
+  findChangesByMilestone,
+  findChangeBySlug,
+  getMilestones
+} = require('./utils/find-changes');
 const config = require('./config.json');
 const journeys = require('./data/journeys.json');
 
@@ -527,6 +533,10 @@ router.get('/', function (req, res) {
   var activeTab = req.query.tab || 'coc';
   var caseworkingSection = req.query.section || 'compliance-checklists';
 
+  // The last 3 changes per milestone, so each card can show what moved
+  // recently without the template filtering the full list once per card.
+  var changesByMilestone = findChangesByMilestone(3);
+
   res.render('index', {
     activeTab: activeTab,
     caseworkingSection: caseworkingSection,
@@ -537,7 +547,8 @@ router.get('/', function (req, res) {
     hasPreviousVersions: previousVersions.length > 0,
     journeys: journeys,
     experiments: experiments,
-    archivedPages: archivedPages
+    archivedPages: archivedPages,
+    changesByMilestone: changesByMilestone
   });
 });
 
@@ -817,6 +828,66 @@ router.get('/docs/:filename', function (req, res) {
  */
 router.get('/snapshots', function (req, res) {
   res.render('snapshots', { bundles: findSnapshotBundles() });
+});
+
+// ============================================
+// CHANGE LOG
+// ============================================
+
+/**
+ * What has changed, newest first.
+ *
+ * Built by app/utils/find-changes.js from two sources: curated change
+ * records in app/data/changes/, and commit metadata generated into
+ * app/data/changelog.json by scripts/generate-changelog.js.
+ *
+ * Route: GET /changes  (optionally ?milestone=<id>)
+ * Template: views/changes.njk
+ */
+router.get('/changes', function (req, res) {
+  var milestones = getMilestones();
+  var selectedId = req.query.milestone || null;
+  var selected = milestones.find(function (m) { return m.id === selectedId; }) || null;
+
+  var changes = findChanges();
+  if (selected) {
+    changes = changes.filter(function (change) {
+      return change.milestoneIds.indexOf(selected.id) !== -1;
+    });
+  }
+
+  // Titles for the milestone labels shown against each row.
+  var milestoneTitles = {};
+  milestones.forEach(function (m) { milestoneTitles[m.id] = m.title; });
+
+  res.render('changes', {
+    changes: changes,
+    milestones: milestones,
+    milestoneTitles: milestoneTitles,
+    selectedMilestone: selected
+  });
+});
+
+/**
+ * A single change record — what changed, why, and before/after.
+ *
+ * Only changes with a curated record have a slug, so this 404s for a bare
+ * commit. The listing only links rows that have one.
+ *
+ * Route: GET /changes/:slug
+ * Template: views/change.njk
+ */
+router.get('/changes/:slug', function (req, res, next) {
+  var change = findChangeBySlug(req.params.slug);
+  if (!change) return next();
+
+  var milestoneTitles = {};
+  getMilestones().forEach(function (m) { milestoneTitles[m.id] = m.title; });
+
+  res.render('change', {
+    change: change,
+    milestoneTitles: milestoneTitles
+  });
 });
 
 // ============================================

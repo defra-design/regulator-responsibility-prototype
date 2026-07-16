@@ -1,0 +1,135 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  {{ change.title }} – {{ serviceName }} prototype
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      html: "Prototype",
+      classes: "govuk-tag--green"
+    },
+    html: 'What has changed in the prototype, newest first.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back to all changes",
+    href: "/changes"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">{{ change.date | displayDate }}</span>
+      <h1 class="govuk-heading-l">{{ change.title }}</h1>
+    </div>
+  </div>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {% if change.why %}
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+            <h2 class="govuk-heading-m">Why</h2>
+            {{ change.why | markdown | safe }}
+          </div>
+        </div>
+      {% endif %}
+
+      {# Before and after, one row per page. The whole point of the record —
+         a BA should be able to see the change without opening the prototype. #}
+      {% if change.beforeAfter and change.beforeAfter.length %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-6">Before and after</h2>
+
+        {% for pair in change.beforeAfter %}
+          <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ pair.label }}</h3>
+          <div class="govuk-grid-row govuk-!-margin-bottom-6">
+            <div class="govuk-grid-column-one-half">
+              <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Before</p>
+              <a href="/public/images/{{ pair.before }}" target="_blank" rel="noreferrer noopener">
+                <img src="/public/images/{{ pair.before }}" alt="{{ pair.label }} before the change" class="change__screenshot">
+              </a>
+            </div>
+            <div class="govuk-grid-column-one-half">
+              <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">After</p>
+              <a href="/public/images/{{ pair.after }}" target="_blank" rel="noreferrer noopener">
+                <img src="/public/images/{{ pair.after }}" alt="{{ pair.label }} after the change" class="change__screenshot">
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          {% if change.pages and change.pages.length %}
+            <h2 class="govuk-heading-m">Where it changed</h2>
+            <ul class="govuk-list govuk-list--spaced">
+              {% for page in change.pages %}
+                <li>
+                  <a class="govuk-link" href="{{ page.url }}">{{ page.label }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          {% if change.needs and change.needs.length %}
+            <h2 class="govuk-heading-m">User needs met</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              {% for need in change.needs %}
+                <li>
+                  <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">{{ need }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          {% if change.milestoneIds and change.milestoneIds.length %}
+            <h2 class="govuk-heading-m">Milestones affected</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              {% for id in change.milestoneIds %}
+                <li>
+                  <a class="govuk-link" href="/changes?milestone={{ id }}">{{ milestoneTitles[id] or id }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          {# Commit detail is for the developer, not the BA — kept collapsed.
+             The links need GitHub access to the private repo. #}
+          {% if change.commits and change.commits.length %}
+            {% set commitsHtml %}
+              <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                {% for commit in change.commits %}
+                  <li>
+                    <a class="govuk-link" href="{{ commit.url }}" target="_blank" rel="noreferrer noopener">{{ commit.shortSha }}</a>
+                    <span class="govuk-body-s">{{ commit.subject }}</span>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endset %}
+            {{ govukDetails({
+              summaryText: change.commits.length + " commit" + ("s" if change.commits.length != 1 else ""),
+              html: commitsHtml
+            }) }}
+          {% endif %}
+
+          {% if change.body %}
+            {% set bodyHtml %}
+              {{ change.body | markdown | safe }}
+            {% endset %}
+            {{ govukDetails({
+              summaryText: "Technical detail",
+              html: bodyHtml
+            }) }}
+          {% endif %}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+{% endblock %}

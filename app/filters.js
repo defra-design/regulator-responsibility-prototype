@@ -21,6 +21,7 @@
 const govukPrototypeKit = require('govuk-prototype-kit')
 const addFilter = govukPrototypeKit.views.addFilter
 const { formatNumber, formatDisplayDate } = require('./utils/date-utils')
+const { marked } = require('marked')
 
 // Add your custom filters below this line
 
@@ -32,6 +33,21 @@ addFilter('numComma', function (value) {
 addFilter('displayDate', function (value) {
   if (value === null || value === undefined) return ''
   return formatDisplayDate(value)
+})
+
+// Renders markdown prose (change-record rationale, commit bodies) as GOV.UK
+// -styled HTML, so routes can pass raw text and leave the HTML to templates.
+// Source is our own repo, never user input, but script/handler stripping is
+// kept as a backstop. Use with | safe.
+addFilter('markdown', function (value) {
+  if (!value) return ''
+  return marked.parse(String(value))
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+    .replace(/\bon\w+\s*=\s*["'][^"']*["']/gi, '')
+    .replace(/<p>/g, '<p class="govuk-body">')
+    .replace(/<ul>/g, '<ul class="govuk-list govuk-list--bullet">')
+    .replace(/<ol>/g, '<ol class="govuk-list govuk-list--number">')
+    .replace(/<a /g, '<a class="govuk-link" ')
 })
 
 // Returns YYYY-MM-DD for use as data-sort-value on table cells so the

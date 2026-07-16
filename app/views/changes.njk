@@ -1,0 +1,105 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  What's changed – {{ serviceName }} prototype
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      html: "Prototype",
+      classes: "govuk-tag--green"
+    },
+    html: 'What has changed in the prototype, newest first.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:window.history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      {% if selectedMilestone %}
+        <span class="govuk-caption-l">{{ selectedMilestone.title }}</span>
+      {% endif %}
+      <h1 class="govuk-heading-l">What's changed</h1>
+
+      {# Milestone filter — every milestone plus an "All" reset. #}
+      <nav class="moj-sub-navigation" aria-label="Filter changes by milestone">
+        <ul class="moj-sub-navigation__list">
+          <li class="moj-sub-navigation__item">
+            <a class="moj-sub-navigation__link"
+              {% if not selectedMilestone %}aria-current="page"{% endif %}
+              href="/changes">All</a>
+          </li>
+          {% for milestone in milestones %}
+            <li class="moj-sub-navigation__item">
+              <a class="moj-sub-navigation__link"
+                {% if selectedMilestone and selectedMilestone.id == milestone.id %}aria-current="page"{% endif %}
+                href="/changes?milestone={{ milestone.id }}">{{ milestone.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      {% if selectedMilestone %}
+        <p class="govuk-body govuk-!-margin-top-4">
+          <a class="govuk-link" href="{{ selectedMilestone.prototypeUrl }}">View the {{ selectedMilestone.title }} prototype</a>
+        </p>
+      {% endif %}
+
+      {% if changes and changes.length %}
+        {% set rows = [] %}
+        {% for change in changes %}
+
+          {# Only a curated record has somewhere to link to. A bare commit
+             shows its title as plain text. #}
+          {% if change.hasRecord %}
+            {% set titleCell = '<a class="govuk-link govuk-!-font-weight-bold" href="/changes/' + change.slug + '">' + change.title + '</a>' %}
+          {% else %}
+            {% set titleCell = change.title %}
+          {% endif %}
+
+          {% set milestoneLabels = [] %}
+          {% for id in change.milestoneIds %}
+            {% set milestoneLabels = (milestoneLabels.push(milestoneTitles[id] or id), milestoneLabels) %}
+          {% endfor %}
+
+          {% set detailHtml = '' %}
+          {% if change.hasRecord %}
+            {% set detailHtml = '<br><span class="govuk-body-s">' + change.why + '</span>' %}
+          {% endif %}
+
+          {% set row = [
+            { html: titleCell + detailHtml },
+            { html: '<span class="govuk-body-s">' + milestoneLabels | join('<br>') + '</span>' },
+            { text: change.date | displayDate, attributes: { 'data-sort-value': change.date } }
+          ] %}
+          {% set rows = (rows.push(row), rows) %}
+        {% endfor %}
+
+        {{ govukTable({
+          caption: changes.length + ' change' + ('s' if changes.length != 1 else ''),
+          captionClasses: 'govuk-visually-hidden',
+          firstCellIsHeader: false,
+          head: [
+            { text: 'Change', classes: 'govuk-!-width-one-half' },
+            { text: 'Milestone', classes: 'govuk-!-width-one-quarter' },
+            { text: 'Date', classes: 'govuk-!-width-one-quarter' }
+          ],
+          rows: rows
+        }) }}
+
+        <p class="govuk-hint govuk-!-margin-top-4">
+          Changes with a link have a full record — what changed, why, and before and after. The rest show the commit description only.
+        </p>
+      {% else %}
+        <p class="govuk-body">No changes recorded yet.</p>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}
