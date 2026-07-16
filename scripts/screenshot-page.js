@@ -32,7 +32,10 @@ const { chromium } = require('playwright')
 const SERVER_URL = process.env.PROTOTYPE_URL || 'http://localhost:3000'
 const VIEWPORT_WIDTH = 1280
 const VIEWPORT_HEIGHT = 900
-const DEVICE_SCALE_FACTOR = 2
+// Retina by default, for dragging into a PR or a doc. capture-change.js drops
+// this to 1 — before/after shots are committed to the repo and only need to be
+// readable on screen, and scale 2 roughly quadruples the file size.
+const DEVICE_SCALE_FACTOR = Number(process.env.SCREENSHOT_SCALE) || 2
 
 function usage () {
   console.error('Usage: node scripts/screenshot-page.js <page-url> [output-path]')
