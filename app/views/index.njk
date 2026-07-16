@@ -1,5 +1,8 @@
 {% extends "layouts/main.html" %}
 
+{# Custom macros need importing — only the govuk ones are global. #}
+{% from "includes/milestone-changes.njk" import milestoneChanges %}
+
 {% block pageTitle %}
   {{ serviceName }} prototype
 {% endblock %}
@@ -159,6 +162,8 @@
               </ul>'
             }) }}
 
+            {{ milestoneChanges(changesByMilestone, "coc-iteration-1") }}
+
           </div>
 
           {# ── Iteration 1.1 ─────────────────────────────── #}
@@ -214,6 +219,8 @@
                 }
               ]
             }) }}
+
+            {{ milestoneChanges(changesByMilestone, "coc-iteration-2") }}
           </div>
 
           {# ── Design exploration ───────────────────────── #}
@@ -231,10 +238,12 @@
 
             {{ govukButton({
               text: "View prototype",
-              href: "/v3/certificates-of-compliance/auto-accept/regulator-index",
+              href: "/v3/certificates-of-compliance/exploration/auto-accept/regulator-index",
               classes: "govuk-!-margin-bottom-4",
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
             }) }}
+
+            {{ milestoneChanges(changesByMilestone, "coc-auto-accept") }}
           </div>
 
           {# ── Emails  ─────────────────────────────── #}
@@ -246,11 +255,12 @@
 
             {{ govukButton({
               text: "View prototype",
-              href: "/v3/certificates-of-compliance/notifications/scenario",
+              href: "/v3/certificates-of-compliance/exploration/notifications/regulator-index",
               classes: "govuk-!-margin-bottom-4",
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
             }) }}
 
+            {{ milestoneChanges(changesByMilestone, "coc-notifications") }}
           </div>
 
           {{ govukDetails({
@@ -418,6 +428,8 @@
               }
             ]
           }) }}
+
+          {{ milestoneChanges(changesByMilestone, "caseworking-compliance-workflows") }}
         </div>
 
         {% endif %}
@@ -490,6 +502,8 @@
               }
             ]
           }) }}
+
+          {{ milestoneChanges(changesByMilestone, "caseworking-submission-allocation") }}
         </div>
 
         {% endif %}
@@ -511,6 +525,8 @@
               <a href="/v3/caseworking/casework?view=caseworker" class="govuk-link">Caseworker</a>
             </li>
           </ul>
+
+          {{ milestoneChanges(changesByMilestone, "caseworking-end-to-end") }}
         </div>
 
         {# ── Dashboards ─────────────────────────────── #}
@@ -550,6 +566,8 @@
             </ul>',
             classes: "govuk-!-margin-bottom-0"
           }) }}
+
+          {{ milestoneChanges(changesByMilestone, "caseworking-dashboards") }}
         </div>
 
         {# ── Archive: previous caseworking experiment ── #}
@@ -581,6 +599,8 @@
             </ul>',
             classes: "govuk-!-margin-bottom-0"
           }) }}
+
+          {{ milestoneChanges(changesByMilestone, "caseworking-historical-certificates") }}
         </div>
 
         <hr class="govuk-section-break govuk-section-break--l">
@@ -692,6 +712,8 @@
               classes: "govuk-!-margin-bottom-0",
               attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
             }) }}
+
+          {{ milestoneChanges(changesByMilestone, "design-system-branding") }}
         </div>
 
       {% endif %}

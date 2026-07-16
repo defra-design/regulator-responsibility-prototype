@@ -1,0 +1,39 @@
+{# ============================================================
+   Latest changes on a milestone card.
+
+   Shows the three most recent changes to the folders that make up a
+   milestone, so someone can see what moved without opening the prototype.
+   Data comes from app/utils/find-changes.js via changesByMilestone on the
+   index route; milestone ids are defined in app/data/milestones.json.
+
+   Usage in index.njk, once per card:
+     {% from "includes/milestone-changes.njk" import milestoneChanges %}
+     {{ milestoneChanges(changesByMilestone, "coc-iteration-1") }}
+
+   Renders nothing when a milestone has no changes, so an unmapped or brand
+   new card degrades quietly rather than showing an empty block.
+   ============================================================ #}
+
+{% macro milestoneChanges(changesByMilestone, milestoneId) %}
+  {% set changes = changesByMilestone[milestoneId] %}
+  {% if changes and changes.length %}
+    <div class="index__changes">
+      <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Latest changes</h4>
+      <ul class="govuk-list govuk-!-margin-bottom-2">
+        {% for change in changes %}
+          <li class="govuk-!-margin-bottom-2">
+            <span class="govuk-body-s govuk-!-font-weight-bold">{{ change.date | displayDate }}</span><br>
+            {% if change.hasRecord %}
+              <a class="govuk-link" href="/changes/{{ change.slug }}">{{ change.title }}</a>
+            {% else %}
+              <span class="govuk-body-s">{{ change.title }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="govuk-body-s govuk-!-margin-bottom-0">
+        <a class="govuk-link" href="/changes?milestone={{ milestoneId }}">View all changes</a>
+      </p>
+    </div>
+  {% endif %}
+{% endmacro %}
