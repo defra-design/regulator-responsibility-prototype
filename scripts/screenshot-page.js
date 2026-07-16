@@ -8,9 +8,9 @@
  * GitHub uploads the PNG to user-images.githubusercontent.com when you
  * drag it into a PR body, which gives a stable shareable URL.
  *
- * Sibling to scripts/snapshot-page.js (which captures HTML for design
- * history) and scripts/screenshot.js (which bulk-captures every page in
- * a version folder).
+ * Sibling to scripts/screenshot.js (which bulk-captures every page in a
+ * version folder) and scripts/capture-change.js (which wraps this to save
+ * before/after pairs for a change record).
  *
  * Usage:
  *   npm run dev                                   # dev server must be running

@@ -7,9 +7,9 @@
  * pairs these two images side by side.
  *
  * The catch: "before" has to be captured BEFORE you edit anything. Once the
- * template has changed the old design is gone, and only a dated snapshot
- * under snapshots/ can bring it back. So this is step 1 of the process, not
- * an afterthought — see the "Recording changes" section in CLAUDE.md.
+ * template has changed the old design is gone from the working tree — you'd
+ * have to check out an earlier commit to get it back. So this is step 1 of
+ * the process, not an afterthought — see "Recording changes" in CLAUDE.md.
  *
  * Images land in app/assets/images/changes/<slug>/ and are committed. They
  * are captured at scale 1 rather than screenshot-page.js's retina default,
@@ -88,8 +88,8 @@ function main () {
       console.warn('  Expected: ' + path.relative(ROOT, beforePath))
       console.warn('')
       console.warn('  The before shot has to be captured before the change is made.')
-      console.warn('  If the old design is still in a dated snapshot under snapshots/,')
-      console.warn('  capture it from there. Otherwise this change has an after only.')
+      console.warn('  To recover it, check out an earlier commit, run the dev server,')
+      console.warn('  and capture from there. Otherwise this change has an after only.')
       console.warn('')
     }
   }

@@ -27,6 +27,6 @@ Shared includes in `includes/` are used by other feature folders:
 - `submissions-tabs.njk` — main tabbed submissions table (4-tab Pending/Accepted/Cancelled/Not submitted)
 - `submissions-tabs--archive.njk` — earlier 5-tab variant kept for reference
 
-## Snapshots
+## Design history
 
-This folder ships with a `.snapshot.json` manifest read by `scripts/snapshot-folder.js`. Run `npm run snapshot:folder app/views/v3/certificates-of-compliance/main` (with the dev server running) to capture a self-contained dated bundle to `snapshots/<date>/`. The bundle works as both stakeholder demo and design-history evidence — internal links stay inside the bundle, forms are wired GET-style, and a yellow "Snapshot" banner is injected. Each capture also gets an auto-generated `index.html` listing the entry pages.
+Changes to this folder are recorded as change records — see the "Recording changes" section in the root instructions and `/changes`. (The older dated-HTML snapshot system was retired in July 2026; recover any past bundle from the `snapshots-archived-2026-07-16` git tag.)

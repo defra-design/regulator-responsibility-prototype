@@ -437,40 +437,6 @@ Extract repeated section content into `includes/` files to avoid duplicating log
 - **Iterate in place** when refining content, spacing, or component choices within an established layout
 - **Keep variants** even after choosing a direction — they're evidence of design exploration for assessments
 
-### Historical iterations (date-suffix convention)
-
-When replacing a page design with a new direction, preserve the previous version as a **frozen static HTML snapshot** alongside the active file. Use a date suffix:
-
-```
-app/views/{version}/{page-name}--YYYY-MM-DD.html   ← dated iteration (frozen HTML)
-app/views/{version}/{page-name}--{slug}.njk         ← layout variant (live Nunjucks)
-```
-
-Example:
-- `certificate-details.njk` — active, routed, uses shared includes
-- `certificate-details--2026-04-23.html` — frozen iteration snapshot
-- `certificate-details--sticky-actions.njk` — alternative live layout variant
-
-**Why static HTML for iterations?** Dated `.njk` files would extend shared layouts and includes, so later edits to those shared files silently change the historical snapshot — breaking the design-history record. Static HTML freezes the page at capture time.
-
-**Capturing a snapshot:**
-
-```bash
-npm run dev                                            # dev server must be running
-node scripts/snapshot-page.js <page-url> [date]        # defaults to today
-```
-
-Example: `node scripts/snapshot-page.js /v3/certificates-of-compliance/main/certificates 2026-04-23`
-
-The "View other versions" modal in the v3 layout auto-detects these files — dated `.html` appears under "Page iterations", slug `.njk` appears under "Design exploration". See `app/utils/find-variants.js`.
-
-**Routing:** Static `.html` files are served automatically by Prototype Kit. Layout variants (`.njk`) need a route if they need data.
-
-**Snapshot gotchas:**
-
-- **Conditional sections** — `{% if %}` branches not taken at capture time are absent from the snapshot forever. Pick a record (e.g. an orgId) whose state exercises the sections you want preserved.
-- **Tabs** — the snapshot script enforces that any `<div class="govuk-tabs">` block has more than one `govuk-tabs__panel` child. The GOV.UK Tabs pattern requires every panel to be in the DOM so JS can toggle them; rendering only the active panel breaks tab navigation in static HTML. See "Tabbed list pages — snapshot rule" in `CLAUDE.md` and the reference implementation at `app/views/v3/certificates-of-compliance/main/includes/submissions-tabs--simplified.njk`.
-
 ---
 
 ## Coding conventions — detail
@@ -612,4 +578,4 @@ Applies to every POST that reads a checkbox array, not just `selected-orgs`.
 
 ---
 
-> **Note:** Workflow, agent pipeline, snapshot capture, and PR sharing now live in `CLAUDE-AGENTS.md`.
+> **Note:** Workflow, agent pipeline, and PR sharing now live in `CLAUDE-AGENTS.md`.

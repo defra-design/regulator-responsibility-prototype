@@ -52,7 +52,7 @@ For each (canonical, sibling) pair, list:
 - **Component drift** — one uses `govukRadios` and the other uses `govukSelect`, one renders a table column the other doesn't, one has an extra `govukWarningText`
 - **Data shape drift** — one references `cert.reviewStatus`, the other references `cert.status` for the same purpose
 - **Link/route drift** — one links to `/v3/mvp-coc/certificate-details`, the other to `/v3/allocation/certificate-details` (this is usually correct — flag only if href targets the wrong feature folder for the page's context)
-- **Pattern drift** — one follows the project's tabbed-page snapshot rule (renders all panels), the other doesn't
+- **Pattern drift** — one follows the project's tabbed-page rule (renders all panels), the other doesn't
 - **Caption drift** — sub-captions (`govuk-caption-l`) should match mvp verbatim per CLAUDE.md "Page sub-captions" rule. The only exception is regulator-index / persona-picker pages.
 
 ### 3. Classify drift
@@ -68,8 +68,6 @@ Use the feature-folder READMEs (`{folder}/README.md`) if present to understand i
 ### 4. Special cases
 
 - **`exploration/`** — usually divergent. Note differences but mark Suggestion-only.
-- **`mvp/snapshots/<date>/`** — frozen design history. Never compare against these — they are intentionally historical.
-- **`*--YYYY-MM-DD.html`** files — dated per-page snapshots. Skip these.
 - **`demo-YYYY-MM-DD/`** folders — dated demo folders. Skip these.
 - **`scenario.njk`, `regulator-index.njk`** — these often legitimately diverge per folder (each folder has its own entry point). Flag only structural drift, not content drift.
 - **`historical-certificate-details.njk`** — historical-certificates folder owns this concept. Treat `historical-certificates/` as the canonical source for this filename, not `mvp/`.
@@ -101,8 +99,6 @@ End with a **Mirror checklist** — one line per file that needs updating, ready
 
 ## What NOT to flag
 
-- Differences inside `snapshots/<date>/` bundles
-- Differences in dated snapshot files (`*--YYYY-MM-DD.html`)
 - Differences in `demo-YYYY-MM-DD/` folders
 - Differences inside `exploration/` (Suggestion-only)
 - Route paths that correctly point to the sibling folder's own routes

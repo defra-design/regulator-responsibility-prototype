@@ -957,10 +957,6 @@ function registerMainCocRoutes (router) {
     return next()
   })
 
-  // Dated iteration snapshots are served as static .html files by
-  // Prototype Kit — no route handler needed. Use scripts/snapshot-page.js
-  // to capture a new dated iteration.
-
   // ------------------------------------------
   // GET /dashboard/certificates--simplified-tabs — Legacy URL redirect
   // ------------------------------------------
@@ -1355,9 +1351,6 @@ function registerMainCocRoutes (router) {
       version: version
     })
   })
-
-  // Dated iteration snapshots of the detail page are served as static
-  // .html files by Prototype Kit — no route handler needed.
 
   // ------------------------------------------
   // GET /main/accept-certificate — Accept confirmation page

@@ -3,7 +3,7 @@
 This file is the primary context Claude loads on every turn. Keep it lean. Detailed patterns live in:
 
 - **`CLAUDE-REFERENCE.md`** — code patterns, utility classes, Sass mixins, components, data schema, screenshot analysis, design-variant guide.
-- **`CLAUDE-AGENTS.md`** — quality-agent triggers and pipeline, dev workflow, snapshot capture, PR sharing.
+- **`CLAUDE-AGENTS.md`** — quality-agent triggers and pipeline, dev workflow, PR sharing.
 - **`app/views/{version}/VERSION.md`** — what each version explores; read before working in a version.
 - **`app/views/v3/certificates-of-compliance/{feature}/README.md`** — per-feature folder context.
 
@@ -25,6 +25,8 @@ If you believe content needs to change to complete a task, STOP and ask first. O
 **Ask follow-up questions when requirements are unclear.** Before building, if any of these are unclear — what the feature does, what data drives it, which user/persona triggers it, where it sits in the journey, or which version/folder to apply it to — stop and ask. Use 1–3 short, targeted questions; pick the questions where the answer materially changes the build. Don't ask trivia. Then proceed.
 
 **Commits:** Always commit in small, feature-scoped increments — one logical change per commit. Never batch unrelated changes into a single commit. Smaller is better.
+
+**Every user-facing design change needs a change record.** Capture the "before" screenshot *before* you edit anything — see "Recording changes" below. Once the template has changed, the old design is gone.
 
 ---
 
@@ -94,7 +96,7 @@ Use only macros available in Prototype Kit v13 — do NOT use `govukSectionBreak
 When changes affect versioned folders (v1, v2, v3, m1, m2, m3), ask which version(s) to apply to. Default to applying across ALL relevant versions unless told otherwise. Never create a new version folder unless explicitly asked.
 
 ### Feature folders (v3 CoC work)
-Within v3, certificate-of-compliance work lives under `app/views/v3/certificates-of-compliance/` in feature folders: `main/` (canonical), `dashboard/`, `allocation/`, `notifications/`, `historical-certificates/`, `auto-accept/`, `exploration/`. Each folder has a README.md, a `.snapshot.json` manifest where appropriate, and its own route file in `app/routes/v3/`.
+Within v3, certificate-of-compliance work lives under `app/views/v3/certificates-of-compliance/` in feature folders: `main/` (canonical), `dashboard/`, `allocation/`, `notifications/`, `historical-certificates/`, `auto-accept/`, `exploration/`. Each folder has a README.md and its own route file in `app/routes/v3/`.
 
 **Key principles:**
 - **main/ stays clean** — never modify main files to add feature-specific explorations.
@@ -103,14 +105,6 @@ Within v3, certificate-of-compliance work lives under `app/views/v3/certificates
 - **Accept/cancel actions** — feature detail pages link to the shared main action routes.
 
 For the per-feature page-and-route layout and the shared-include conventions, see `CLAUDE-REFERENCE.md`.
-
-### Static demo folders — HARD RULE
-When building or updating a dated demo folder (e.g. `main/demo-YYYY-MM-DD/`), the demo represents the design as it stood on that date. Therefore:
-
-1. **Only use information from dated snapshot files** with the matching suffix (e.g. `cancel-certificate-check--2026-04-23.html`). Treat the snapshot as the source of truth for content, copy, layout, components, table columns, and data.
-2. **Never copy from the live `.njk` file or the most recent design** unless the user explicitly asks. The live file has moved on — pulling from it contaminates the demo with post-snapshot changes.
-3. If a page needed for the demo has no dated snapshot, stop and ask the user before falling back to the live file or another date.
-4. When updating an existing demo file, diff against the dated snapshot — not the live file — to confirm the change belongs in that frozen design.
 
 ### File organization
 `app/`: `config.json` (version config), `routes.js` (main routing), `routes/{version}/`, `views/{version}/`, `views/layouts/`, `lib/` (shared logic), `data/` (JSON + loaders), `utils/`, `assets/sass/`, `docs/`.
@@ -147,7 +141,7 @@ Use `lowercase-with-hyphens` for input `name` attributes (e.g. `full-name`, `dat
 The `govuk-caption-l` above an H1 describes the **subject** of the page (e.g. "Compliance year 2026"), not the regulator type or role. The exception is a persona-picker / regulator-index page whose entire job is to disambiguate regulator type. When mirroring a page from main, copy the caption verbatim.
 
 ### Tabbed list pages — render every panel
-Any tabbed page that may be snapshotted must render every tab panel into the DOM (use `govuk-tabs__panel--hidden` for inactive panels). Snapshots are static HTML; inactive panels are lost forever. `scripts/snapshot-page.js` enforces this and aborts if a `govuk-tabs` block has only one panel. Reference: `app/views/v3/certificates-of-compliance/main/includes/submissions-tabs.njk`.
+Any tabbed page should render every tab panel into the DOM (use `govuk-tabs__panel--hidden` for inactive panels), so a static capture (e.g. a before/after screenshot) shows the full page and JS-off users can still reach every panel. Reference: `app/views/v3/certificates-of-compliance/main/includes/submissions-tabs.njk`.
 
 ### `govukTabs` macro does not support HTML in labels
 Build tabs manually using `govuk-tabs` CSS classes if you need HTML (e.g. `govukTag`) inside tab labels.
@@ -212,16 +206,52 @@ When the user gives design feedback (spacing, font size, margins, tag colours), 
 
 ## Workflow and agents
 
-Full detail in `CLAUDE-AGENTS.md` — read it before spawning an agent, starting a version, snapshotting, or opening a PR. Headlines:
+Full detail in `CLAUDE-AGENTS.md` — read it before spawning an agent, starting a version, or opening a PR. Headlines:
 
 - **Human-facing deliverables → self-contained HTML in the docs library.** Plans, flow maps, design-option comparisons, audits, QA/research reports. Copy `app/docs/_template.html` into `app/docs/<topic>/<type>/` and tell the user the URL. Short answers and quick edits stay as chat; CLAUDE.md and `.planning/` stay Markdown. See "Documentation library".
 - **Exploring a design challenge → a design options doc by default** — one running record per design area, visual/UX/UI only (no code or technical detail). See "Design options docs".
 - **Quality agents auto-spawn** on file-change triggers (`.njk` → `design-reviewer` + `content-designer`, route → `route-checker`, main → `cross-folder-consistency-checker`). Run in background, don't ask permission. Full trigger table in `CLAUDE-AGENTS.md`.
 - **Always run `content-designer`** on any copy you write or have explicit permission to change, and when building design concepts. This does **not** override "never change existing prototype copy without permission".
 - **Before working in a version**, read `app/views/{version}/VERSION.md`.
-- **Before replacing a design**, snapshot it: `node scripts/snapshot-page.js <url> [date]` (page) or `npm run snapshot:folder <target-folder>` (journey).
+- **Before replacing a user-facing design**, record it: capture a before screenshot with `npm run capture-change` and write a change record — see "Recording changes".
 - **Commit directly to main** in small, feature-scoped increments — do **not** create feature branches (parallel sessions share one working tree). To share a change, `npm run screenshot-page <url>` and attach the screenshot.
 - **Analysing screenshots to build flows**: identify → sequence → routes → flow plan; confirm with the user before coding. Detail in `CLAUDE-REFERENCE.md`.
+
+---
+
+## Recording changes
+
+A Business Analyst has to keep requirements in step with the prototype. They should be able to open the most recent change, see what changed and why, and update requirements — **without clicking through the prototype**. That is what a change record is for. It does the job a pull request body would, but it is served by the prototype itself, so it needs no GitHub access to the private repo.
+
+Milestone cards show their last 3 changes; `/changes` holds the full list; `/changes/<slug>` is one record. Which commits belong to which milestone is inferred from the files each commit touches, matched against the folder paths in `app/data/milestones.json`.
+
+**When a record is required:** user-facing design changes. **Not** for docs edits, refactors with no visual change, or data fixes — those still surface on the cards via their commit description, which is enough. Don't let the overhead swamp a repo doing ~400 commits a month.
+
+**The process, in order. Step 1 is not optional and cannot be done later.**
+
+1. **Capture the before, first.** `npm run capture-change -- <slug> before <page-url> "<label>"` for each affected page. Once you edit the template the old design is gone from the working tree — if you skip this you can only reconstruct it by checking out an earlier commit.
+2. **Build it**, committing in small increments as usual. Every commit in the piece of work carries a `Change:` trailer — that trailer is what groups them into one change.
+3. **Capture the after.** `npm run capture-change -- <slug> after <page-url> "<label>"`.
+4. **Write `app/data/changes/<slug>.json`** — title, why, pages, needs. See `app/data/changes/README.md` for the fields. Records are read from disk per request, so it is live as soon as it is saved.
+5. **`npm run changelog`** and commit the regenerated `app/data/changelog.json`.
+
+Commit message shape:
+
+```
+feat(allocation): add unassign action to admin search results
+
+Why admin users had no way to reverse a mis-assignment without opening
+the case detail page.
+
+Change: unassign-from-admin-search
+Needs: ALLOC-14
+```
+
+`Change:` is the only mandatory addition. Keep writing bodies as well as you already do — where no record exists, the commit body *is* what the card shows.
+
+**When you rename or move a folder**, add its old path to that milestone's `historicalPaths` in `app/data/milestones.json` and never delete one. git reports paths as they were at the time, so without this the history before the rename silently vanishes from the card.
+
+This supersedes the ad-hoc before/after audit as a temp HTML doc — same information, but it now lands somewhere permanent and linked from the card.
 
 ---
 
