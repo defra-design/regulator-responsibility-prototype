@@ -50,6 +50,21 @@ addFilter('markdown', function (value) {
     .replace(/<a /g, '<a class="govuk-link" ')
 })
 
+// First paragraph of a markdown block as plain text — the summary line for a
+// change record in a table cell, where the full rationale (headings, bullets,
+// several paragraphs) does not belong and would render as literal markdown.
+// Read the whole thing on the record page instead.
+addFilter('firstParagraph', function (value) {
+  if (!value) return ''
+  var first = String(value).split(/\n\s*\n/)[0] || ''
+  return first
+    .replace(/\*\*(.*?)\*\*/g, '$1')
+    .replace(/\[(.*?)\]\((.*?)\)/g, '$1')
+    .replace(/[*_`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+})
+
 // Returns YYYY-MM-DD for use as data-sort-value on table cells so the
 // MoJ sortable table sorts dates chronologically rather than lexically.
 addFilter('isoDate', function (value) {

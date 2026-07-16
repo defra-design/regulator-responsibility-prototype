@@ -68,9 +68,12 @@
             {% set milestoneLabels = (milestoneLabels.push(milestoneTitles[id] or id), milestoneLabels) %}
           {% endfor %}
 
+          {# Summary line only — the full rationale is markdown, so dropping it
+             raw into a table cell prints its bullets and bold as literal
+             characters. The record page renders the whole thing. #}
           {% set detailHtml = '' %}
           {% if change.hasRecord %}
-            {% set detailHtml = '<br><span class="govuk-body-s">' + change.why + '</span>' %}
+            {% set detailHtml = '<br><span class="govuk-body-s">' + (change.why | firstParagraph) + '</span>' %}
           {% endif %}
 
           {% set row = [
