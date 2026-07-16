@@ -100,9 +100,13 @@
 
       <hr class="govuk-section-break govuk-section-break--l">
 
-      {# Declaration section — only for submitted certs #}
+      {# Declaration section — the signed text for a submitted cert. A cert
+         that hasn't been submitted has no declaration yet, so the section
+         still shows with a "No data" empty state rather than disappearing:
+         the declaration is expected later, it isn't inapplicable. Applies to
+         direct producers and compliance schemes alike. #}
+      <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
       {% if not isMonitoring %}
-        <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
         <p class="govuk-body">{{ cert.signer.name }} signed the declaration to verify that:</p>
         <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
           <li>they are an approved or delegated person who is eligible to submit this {{ docTypeLower }} of compliance on behalf of {{ cert.orgName }}</li>
@@ -114,6 +118,8 @@
               <li>{{ cert.orgName }} has not complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
             {% endif %} -->
         </ul>
+      {% else %}
+        <p class="govuk-body"><span class="govuk-hint">No data</span></p>
       {% endif %}
 
       <hr class="govuk-section-break govuk-section-break--l">
