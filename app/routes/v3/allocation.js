@@ -1335,21 +1335,30 @@ function registerM3AllocationRoutes (router) {
     // not a system figure.
     data.caseworkerAllocations = getWorkloadBreakdown(typeFilteredCerts, allocations, getTeamMembers(producerType))
       .sort(function (a, b) { return b.pending - a.pending })
-    data.caseworkerAllocatedTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
+
+    // The admin user holds cases themselves, so their own caseload sits at the
+    // foot of the table, below the sorted caseworker rows and inside the Total
+    // — without it the table under-reports the work the team is carrying.
+    data.myAllocation = getWorkloadBreakdown(typeFilteredCerts, allocations, [
+      { id: currentUser.id, name: currentUser.name }
+    ])[0]
+
+    var workloadRows = data.caseworkerAllocations.concat([data.myAllocation])
+    data.caseworkerAllocatedTotal = workloadRows.reduce(function (sum, cw) {
       return sum + cw.totalAllocated
     }, 0)
-    data.caseworkerActiveTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
+    data.caseworkerActiveTotal = workloadRows.reduce(function (sum, cw) {
       return sum + cw.awaitingReview
     }, 0)
     // Column totals for the per-caseworker distribution table (a per-loop
     // {% set %} total does not survive a Nunjucks for-loop).
-    data.caseworkerNotSubmittedTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
+    data.caseworkerNotSubmittedTotal = workloadRows.reduce(function (sum, cw) {
       return sum + cw.notSubmitted
     }, 0)
-    data.caseworkerPendingTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
+    data.caseworkerPendingTotal = workloadRows.reduce(function (sum, cw) {
       return sum + cw.pending
     }, 0)
-    data.caseworkerAcceptedTotal = data.caseworkerAllocations.reduce(function (sum, cw) {
+    data.caseworkerAcceptedTotal = workloadRows.reduce(function (sum, cw) {
       return sum + cw.accepted
     }, 0)
 

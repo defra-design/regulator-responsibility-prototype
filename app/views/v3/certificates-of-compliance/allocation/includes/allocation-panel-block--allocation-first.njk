@@ -21,6 +21,9 @@
      allocationStats { pending, toAllocate, inProgress }
      caseworkerAllocations  [ { name, notSubmitted, pending, accepted } ],
                              sorted heaviest pending first
+     myAllocation           { notSubmitted, pending, accepted } — the admin
+                             user's own caseload, pinned below the sorted rows
+                             and counted in the Total
      caseworkerNotSubmittedTotal, caseworkerPendingTotal,
      caseworkerAcceptedTotal  column totals (route pre-computes; a per-loop
                              {% set %} total does not survive a Nunjucks
@@ -80,6 +83,12 @@
           <td class="govuk-table__cell govuk-table__cell--numeric">{{ cw.accepted | numComma }}</td>
         </tr>
       {% endfor %}
+      <tr class="govuk-table__row">
+        <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">[My name]</th>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ myAllocation.notSubmitted | numComma }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ myAllocation.pending | numComma }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ myAllocation.accepted | numComma }}</td>
+      </tr>
       <tr class="govuk-table__row">
         <th scope="row" class="govuk-table__header">Total</th>
         <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">{{ caseworkerNotSubmittedTotal | numComma }}</td>
