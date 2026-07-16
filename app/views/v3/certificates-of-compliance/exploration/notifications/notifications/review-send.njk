@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/notifications/notifications/select-scenario"
+    href: "/" + version + "/certificates-of-compliance/exploration/notifications/notifications/select-scenario"
   }) }}
 {% endblock %}
 
@@ -49,7 +49,7 @@
         }) }}
       {% endif %}
 
-      <form method="post" action="/{{ version }}/certificates-of-compliance/notifications/notifications/send">
+      <form method="post" action="/{{ version }}/certificates-of-compliance/exploration/notifications/notifications/send">
         <div class="govuk-button-group">
           {% if recipientCount > 0 %}
             {{ govukButton({
@@ -64,7 +64,7 @@
             element: "a"
           }) }}
 
-          <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/notifications/notifications/sent-history">Cancel</a>
+          <a class="govuk-link" href="/{{ version }}/certificates-of-compliance/exploration/notifications/notifications/sent-history">Cancel</a>
         </div>
       </form>
 

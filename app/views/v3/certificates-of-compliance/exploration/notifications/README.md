@@ -2,7 +2,7 @@
 
 **Status:** Active (iteration 2 feature)
 
-**Entry point:** `/v3/certificates-of-compliance/notifications/regulator-index`
+**Entry point:** `/v3/certificates-of-compliance/exploration/notifications/regulator-index`
 
 **Route file:** `app/routes/v3/notifications.js`
 

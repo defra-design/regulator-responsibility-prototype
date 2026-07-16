@@ -22,7 +22,6 @@ One JSON file per CoC feature folder. Each file is named `scenarios.json` and si
 | main | `app/views/v3/certificates-of-compliance/main/scenarios.json` |
 | allocation | `app/views/v3/certificates-of-compliance/allocation/scenarios.json` |
 | dashboard | `app/views/v3/caseworking/dashboard/scenarios.json` |
-| notifications | `app/views/v3/certificates-of-compliance/notifications/scenarios.json` |
 | historical-certificates | `app/views/v3/caseworking/historical-certificates/scenarios.json` |
 
 New files are created automatically the first time the server boots after a feature folder is added.

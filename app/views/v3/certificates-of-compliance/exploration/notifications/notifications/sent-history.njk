@@ -26,7 +26,7 @@
       {% endif %}
 
       {% set currentPage = 'notifications' %}
-      {% include "v3/certificates-of-compliance/notifications/notifications/includes/notification-sub-nav.njk" %}
+      {% include "v3/certificates-of-compliance/exploration/notifications/notifications/includes/notification-sub-nav.njk" %}
 
       {% if sendSuccess %}
         {{ govukNotificationBanner({
@@ -39,7 +39,7 @@
 
       {{ govukButton({
         text: "Send a notification",
-        href: "/" + version + "/certificates-of-compliance/notifications/notifications/select-scenario",
+        href: "/" + version + "/certificates-of-compliance/exploration/notifications/notifications/select-scenario",
         classes: "govuk-!-margin-bottom-8"
       }) }}
 

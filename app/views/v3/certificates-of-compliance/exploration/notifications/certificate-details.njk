@@ -9,7 +9,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/notifications/certificates--cards-submissions?mvp-coc-tab=" + activeTab
+    href: "/" + version + "/certificates-of-compliance/exploration/notifications/certificates--cards-submissions?mvp-coc-tab=" + activeTab
   }) }}
 {% endblock %}
 
@@ -179,15 +179,13 @@
 
       {# Declaration section — only for submitted certs #}
       {% if not isMonitoring %}
-        <div class="v3-declaration-box govuk-!-padding-4 govuk-!-margin-top-2 govuk-!-margin-bottom-7">
-          <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
+        <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
 
-          {% if obligationStatus == 'met' %}
-            <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has met its recycling obligations for the {{ cert.complianceYear }} compliance year. Signed {{ cert.submissionDate | displayDate }} at {{ cert.submissionTime }}.</p>
-          {% else %}
-            <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has not met its recycling obligations for the {{ cert.complianceYear }} compliance year. Signed {{ cert.submissionDate | displayDate }} at {{ cert.submissionTime }}.</p>
-          {% endif %}
-        </div>
+        {% if obligationStatus == 'met' %}
+          <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has met its recycling obligations for the {{ cert.complianceYear }} compliance year. Signed {{ cert.submissionDate | displayDate }} at {{ cert.submissionTime }}.</p>
+        {% else %}
+          <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has not met its recycling obligations for the {{ cert.complianceYear }} compliance year. Signed {{ cert.submissionDate | displayDate }} at {{ cert.submissionTime }}.</p>
+        {% endif %}
       {% endif %}
 
       {# Material obligations section #}

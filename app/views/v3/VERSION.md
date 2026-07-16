@@ -43,7 +43,7 @@ v3/
 | Page | Path | Purpose |
 |---|---|---|
 | MVP overview | /v3/certificates-of-compliance/main/coc/certificates--cards-overview | Main MVP entry point |
-| Notifications overview | /v3/certificates-of-compliance/notifications/certificates--cards-overview | Notifications with bulk sends |
+| Notifications overview | /v3/certificates-of-compliance/exploration/notifications/certificates--cards-overview | Notifications with bulk sends |
 | Allocation dashboard | /v3/certificates-of-compliance/allocation/dashboard | Case allocation and distribution |
 | Certificate details | /v3/certificates-of-compliance/main/coc/certificate-details?orgId= | Detail view with materials, declaration, status |
 | Accept certificate | /v3/certificates-of-compliance/main/coc/accept-certificate?orgId= | Acceptance confirmation |

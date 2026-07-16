@@ -156,7 +156,7 @@ function findCertOrRedirect (req, res) {
   var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
   var cert = allCerts.find(function (c) { return c.orgId === orgId })
   if (!cert) {
-    res.redirect('/' + version + '/certificates-of-compliance/notifications/certificates--cards-submissions')
+    res.redirect('/' + version + '/certificates-of-compliance/exploration/notifications/certificates--cards-submissions')
     return null
   }
   return cert
@@ -287,23 +287,23 @@ function registerM2NotificationRoutes (router) {
   // ------------------------------------------
   // GET /m2/certificates--cards-overview
   // ------------------------------------------
-  router.get('/certificates-of-compliance/notifications/certificates--cards-overview', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/notifications/certificates--cards-overview', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/notifications/certificates--cards-overview', data)
+    res.render(version + '/certificates-of-compliance/exploration/notifications/certificates--cards-overview', data)
   })
 
   // ------------------------------------------
   // GET /m2/certificates--cards-submissions
   // ------------------------------------------
-  router.get('/certificates-of-compliance/notifications/certificates--cards-submissions', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/notifications/certificates--cards-submissions', function (req, res) {
     var data = getCertificatesRenderData(req)
-    res.render(version + '/certificates-of-compliance/notifications/certificates--cards-submissions', data)
+    res.render(version + '/certificates-of-compliance/exploration/notifications/certificates--cards-submissions', data)
   })
 
   // ------------------------------------------
   // GET /m2/certificate-details
   // ------------------------------------------
-  router.get('/certificates-of-compliance/notifications/certificate-details', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/notifications/certificate-details', function (req, res) {
     var activeTab = req.query[SESSION_KEYS.TAB] || 'submitted'
     var cert = findCertOrRedirect(req, res)
     if (!cert) return
@@ -315,7 +315,7 @@ function registerM2NotificationRoutes (router) {
 
     var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
 
-    res.render(version + '/certificates-of-compliance/notifications/certificate-details', {
+    res.render(version + '/certificates-of-compliance/exploration/notifications/certificate-details', {
       cert: cert,
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
@@ -331,11 +331,11 @@ function registerM2NotificationRoutes (router) {
   // ------------------------------------------
   // GET /m2/notifications/select-scenario
   // ------------------------------------------
-  router.get('/certificates-of-compliance/notifications/notifications/select-scenario', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/notifications/notifications/select-scenario', function (req, res) {
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var scenarioCounts = getScenarioCounts(allCerts)
 
-    res.render(version + '/certificates-of-compliance/notifications/notifications/select-scenario', {
+    res.render(version + '/certificates-of-compliance/exploration/notifications/notifications/select-scenario', {
       scenarioCounts: scenarioCounts,
       error: req.query.error === 'true',
       version: version
@@ -345,29 +345,29 @@ function registerM2NotificationRoutes (router) {
   // ------------------------------------------
   // POST /m2/notifications/select-scenario
   // ------------------------------------------
-  router.post('/certificates-of-compliance/notifications/notifications/select-scenario', function (req, res) {
+  router.post('/certificates-of-compliance/exploration/notifications/notifications/select-scenario', function (req, res) {
     var scenario = req.body['notification-scenario']
     if (!scenario) {
-      return res.redirect('/' + version + '/certificates-of-compliance/notifications/notifications/select-scenario?error=true')
+      return res.redirect('/' + version + '/certificates-of-compliance/exploration/notifications/notifications/select-scenario?error=true')
     }
     req.session.data['m2-notification-scenario'] = scenario
-    res.redirect('/' + version + '/certificates-of-compliance/notifications/notifications/review-send')
+    res.redirect('/' + version + '/certificates-of-compliance/exploration/notifications/notifications/review-send')
   })
 
   // ------------------------------------------
   // GET /m2/notifications/review-send
   // ------------------------------------------
-  router.get('/certificates-of-compliance/notifications/notifications/review-send', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/notifications/notifications/review-send', function (req, res) {
     var scenarioKey = req.session.data['m2-notification-scenario']
     if (!scenarioKey || !SCENARIOS[scenarioKey]) {
-      return res.redirect('/' + version + '/certificates-of-compliance/notifications/notifications/select-scenario')
+      return res.redirect('/' + version + '/certificates-of-compliance/exploration/notifications/notifications/select-scenario')
     }
 
     var scenario = SCENARIOS[scenarioKey]
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var matchingCerts = allCerts.filter(scenario.filter)
 
-    res.render(version + '/certificates-of-compliance/notifications/notifications/review-send', {
+    res.render(version + '/certificates-of-compliance/exploration/notifications/notifications/review-send', {
       scenarioLabel: scenario.label,
       recipientCount: matchingCerts.length,
       templatePath: scenario.templatePath,
@@ -378,10 +378,10 @@ function registerM2NotificationRoutes (router) {
   // ------------------------------------------
   // POST /m2/notifications/send
   // ------------------------------------------
-  router.post('/certificates-of-compliance/notifications/notifications/send', function (req, res) {
+  router.post('/certificates-of-compliance/exploration/notifications/notifications/send', function (req, res) {
     var scenarioKey = req.session.data['m2-notification-scenario']
     if (!scenarioKey || !SCENARIOS[scenarioKey]) {
-      return res.redirect('/' + version + '/certificates-of-compliance/notifications/notifications/select-scenario')
+      return res.redirect('/' + version + '/certificates-of-compliance/exploration/notifications/notifications/select-scenario')
     }
 
     var scenario = SCENARIOS[scenarioKey]
@@ -416,18 +416,18 @@ function registerM2NotificationRoutes (router) {
     req.session.data[SESSION_KEYS.SEND_SUCCESS] = 'Email sent to ' + count + ' producers'
     delete req.session.data['m2-notification-scenario']
 
-    res.redirect('/' + version + '/certificates-of-compliance/notifications/notifications/sent-history')
+    res.redirect('/' + version + '/certificates-of-compliance/exploration/notifications/notifications/sent-history')
   })
 
   // ------------------------------------------
   // GET /m2/notifications/sent-history
   // ------------------------------------------
-  router.get('/certificates-of-compliance/notifications/notifications/sent-history', function (req, res) {
+  router.get('/certificates-of-compliance/exploration/notifications/notifications/sent-history', function (req, res) {
     var sentHistory = req.session.data[SESSION_KEYS.SENT_HISTORY] || []
     var sendSuccess = req.session.data[SESSION_KEYS.SEND_SUCCESS]
     delete req.session.data[SESSION_KEYS.SEND_SUCCESS]
 
-    res.render(version + '/certificates-of-compliance/notifications/notifications/sent-history', {
+    res.render(version + '/certificates-of-compliance/exploration/notifications/notifications/sent-history', {
       sentHistory: sentHistory,
       sendSuccess: sendSuccess,
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],

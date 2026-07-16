@@ -7,7 +7,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/" + version + "/certificates-of-compliance/notifications/notifications/sent-history"
+    href: "/" + version + "/certificates-of-compliance/exploration/notifications/notifications/sent-history"
   }) }}
 {% endblock %}
 
@@ -27,7 +27,7 @@
         }) }}
       {% endif %}
 
-      <form method="post" action="/{{ version }}/certificates-of-compliance/notifications/notifications/select-scenario">
+      <form method="post" action="/{{ version }}/certificates-of-compliance/exploration/notifications/notifications/select-scenario">
 
         {{ govukRadios({
           name: "notification-scenario",
