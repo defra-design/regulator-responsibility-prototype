@@ -195,14 +195,73 @@ caseworking/manage-registration/allocation/           domain → process → FEA
           onto anything a designer would say out loud. Someone can confidently edit the wrong file and believe they are
           done.</p>
 
+          <h3 class="govuk-heading-m">2b. The traps this produces, tested</h3>
+          <p class="govuk-body">Six realistic tasks were attempted cold, from the repo root, using only what a newcomer
+          has. The wrong turns are the finding. In each case below the repo confidently points at something that does not
+          do the job.</p>
+
+          <h4 class="govuk-heading-s">The auto-accept rule exists twice, and the two disagree</h4>
+          <p class="govuk-body"><span class="status status--bad">Live bug</span>
+          <code>app/lib/coc-utils.js:75</code> defines <code>isAutoAcceptCandidate</code>, documented as “Returns true
+          only when ALL three conditions are met: 1. All material obligations are met, 2. Review status is 'Pending',
+          3. Submission status is 'Submitted'”. <strong>The auto-accept feature does not call it.</strong>
+          <code>app/routes/v3/auto-accept-coc.js:101</code> reimplements the rule inline with two of the three
+          conditions:</p>
+          <pre><code>if (cert.submissionStatus === 'Submitted' &amp;&amp; cert.reviewStatus === 'Pending') {
+  return Object.assign({}, cert, { reviewStatus: 'Accepted' })
+}</code></pre>
+          <p class="govuk-body">The obligation check is dropped, so the auto-accept view flips certificates to Accepted
+          even when their obligations are “Not met” — the exact case auto-accept exists to exclude, and a contradiction of
+          the obligation-status rules in <code>claude.md</code>. The route already imports <code>getObligationStatus</code>
+          from the same lib and does not use it here. <code>isAutoAcceptCandidate</code>'s only caller is
+          <code>certificates-of-compliance.js:235</code>, a different folder.</p>
+          <p class="govuk-body">As a findability trap this is the worst case in the repo: grep <code>autoAccept</code>,
+          find the well-named shared function, edit it — and the feature named after it does not change.</p>
+
+          <h4 class="govuk-heading-s">The notifications email previews do not exist</h4>
+          <p class="govuk-body"><span class="status status--bad">Broken</span> <code>notifications.js</code> defines four
+          <code>templatePath</code> values — <code>email-obligation-met-not-submitted</code>,
+          <code>email-prns-not-accepted</code>, <code>email-nearly-met-deadline</code>,
+          <code>email-reminder-prn-purchase</code>. <strong>None of the four exists anywhere in the repo</strong>, so
+          <code>review-send.njk</code>'s links to them are dead. This also explains the empty
+          <code>main/automated emails/</code> folder: it is where they were meant to live. The folder is the ghost of an
+          unbuilt feature.</p>
+          <p class="govuk-body">Meanwhile five decoys answer the obvious grep — <code>email-preview.njk</code> in
+          <code>main/includes/</code>, <code>allocation/includes/</code> and <code>exploration/auto-accept/includes/</code>,
+          plus two 155-line <code>cancel-certificate-email-preview.njk</code>. All are cancellation emails: right name,
+          wrong feature.</p>
+
+          <h4 class="govuk-heading-s">A v3 template depends on v2</h4>
+          <p class="govuk-body"><span class="status status--bad">Structural</span>
+          <code>exploration/includes/detail-signer.njk:88</code> hardcodes
+          <code>{% include "v2/includes/person-validation.njk" %}</code> — a live <strong>cross-version</strong>
+          dependency, not using the <code>version</code> variable at all. Versions are supposed to be self-contained; this
+          breaks that outright. It also qualifies the “v0/v1/v2 are frozen” advice in the
+          <a class="govuk-link" href="/docs/shared/audits/technical-architecture-review">architecture review</a>: freezing
+          v2 is right, but anyone editing that one v2 include would silently break a v3 page, and nothing says so.</p>
+
+          <h4 class="govuk-heading-s">Other traps found</h4>
+          <ul class="govuk-list govuk-list--bullet">
+            <li><strong>Four-way <code>assign-count.njk</code>.</strong> All 86 lines, identical “Assign submissions” button at line 64 in every copy; CoC vs registration differ by 9 lines. Grep output cannot distinguish them.</li>
+            <li><strong>Two assign pages inside <code>admin-user/</code>.</strong> <code>assign-count.njk</code> (button “Assign submissions”) and <code>assign-to-basic-user.njk</code> (button “Confirm”) both satisfy “where an admin assigns a CoC to a caseworker”. Only <code>allocation/README.md</code> disambiguates — and it does the job well.</li>
+            <li><strong>“Overdue” logic is v2-only.</strong> <code>case-management.js</code> has convincing tier logic but is required only by v2 routes. In v3 the word appears once, in a comment. A request to “fix the overdue count” on a v3 dashboard has no v3 code to fix.</li>
+          </ul>
+          <p class="govuk-body">Difficulty ranking from the exercise: auto-accept &gt; notifications &gt; overdue &gt;
+          assign button &gt; compliance year &gt; add a column. The last two were findable by folder name alone; the first
+          three were not findable at all without reading route files.</p>
+          <p class="provenance">Caveat carried from the exercise: the auto-accept route was read in excerpt, so a later
+          guard could in principle narrow the rule — worth a second pair of eyes before treating it as settled. The 404s
+          are inferred from absent files plus kit auto-serve, not observed in a browser.</p>
+
           <h3 class="govuk-heading-m">3. The includes discipline is not holding, and main/ has three jobs</h3>
           <p class="govuk-body"><span class="status status--bad">Structural</span> There are 21 <code>includes/</code>
-          folders and an apparent rule that each is scoped to its own subtree.
-          <strong>Fifteen includes break it</strong>, all reaching into
-          <code>certificates-of-compliance/main/includes/</code> — from <code>exploration/auto-accept/</code>,
-          <code>exploration/notifications/</code>, all four <code>allocation/</code> personas, and (crossing domains
-          entirely) <code>caseworking/historical-certificates/</code>. A sixteenth reaches from
-          <code>exploration/notifications/</code> into <code>caseworking/dashboard/includes/</code>.</p>
+          folders and an apparent rule that each is scoped to its own subtree. <strong>Seventeen includes break
+          it:</strong></p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li><strong>15</strong> reach into <code>certificates-of-compliance/main/includes/</code> — from <code>exploration/auto-accept/</code>, <code>exploration/notifications/</code>, all four <code>allocation/</code> personas, and (crossing domains) <code>caseworking/historical-certificates/</code>.</li>
+            <li><strong>1</strong> reaches from <code>exploration/notifications/</code> into <code>caseworking/dashboard/includes/</code> — cross-domain, hardcoded <code>v3/</code> prefix.</li>
+            <li><strong>1</strong> reaches from <code>exploration/includes/</code> into <code>v2/includes/</code> — cross-version (see above).</li>
+          </ul>
           <p class="govuk-body"><code>main/README.md</code> states the folder is self-contained. It is not. So
           <code>main/</code> is simultaneously the canonical design source, an active in-flight work area, and an
           undeclared shared component library — three roles, no label, and a README asserting the opposite.</p>
@@ -247,7 +306,8 @@ caseworking/manage-registration/allocation/           domain → process → FEA
             <li><strong>Six <code>.capability.json</code> files</strong>, tracked in git, read by nothing. Each carries <code>"workspace": "coc"</code>, a <code>baseSha</code> and <code>baseDate: 2026-05-28</code> — residue from the workspace tool removed in May 2026. A newcomer opening one goes looking for a workspace system that does not exist.</li>
             <li><strong><code>v3/main/README.md</code> documents a three-stage promotion pipeline</strong> (<code>exploration/&lt;experiment&gt;/</code> → <code>&lt;feature&gt;/working/</code> → <code>v3/main/&lt;feature&gt;/</code>) that has never been used. No <code>working/</code> folder exists anywhere; <code>v3/main/</code> holds one placeholder page. The repo documents an architecture that was designed and never built — and it collides by name with <code>certificates-of-compliance/main/</code>, which is real and busy.</li>
             <li><strong><code>exploration/notifications/notifications/</code></strong> — a doubled path segment, producing the URL <code>/v3/certificates-of-compliance/exploration/notifications/notifications/review-send</code>. Deepest branch in the repo at 7 levels.</li>
-            <li><strong><code>main/automated emails/</code></strong> — the only path in the repo containing a space. Empty and untracked, so it does not exist on a fresh clone; local noise only.</li>
+            <li><strong><code>main/automated emails/</code></strong> — the only path in the repo containing a space. Empty and untracked, so it does not exist on a fresh clone. It is where the four missing notification email templates were meant to live.</li>
+            <li><strong>An inert dynamic route.</strong> <code>main-coc.js</code> carries a fully-parameterised handler, <code>GET /certificates-of-compliance/:capability/:iteration/:page</code>, that builds its render path from URL params and will serve <em>any</em> <code>&lt;capability&gt;/&lt;iteration&gt;/&lt;page&gt;.njk</code> gated only on an <code>.iteration.json</code> marker existing in that folder. No <code>.iteration.json</code> exists anywhere, so it currently matches nothing — but the capability is live, and any future folder adding that marker would be served through it with no dedicated route file and no obvious way to discover why.</li>
           </ul>
 
           <h3 class="govuk-heading-m">6. Persona vocabulary has split</h3>
@@ -268,9 +328,19 @@ caseworking/manage-registration/allocation/           domain → process → FEA
           <p class="govuk-body">Deliberately not a restructure. The structure is mostly sound; it is under-labelled and
           has accumulated residue. Ordered by value per unit of risk.</p>
 
+          <h3 class="govuk-heading-m">First — the one real bug</h3>
+          <p class="govuk-body"><strong>Decide what to do about the auto-accept rule.</strong> This is the only finding
+          here that changes what the prototype shows a user: the auto-accept view currently accepts certificates whose
+          obligations are not met. It is a behaviour change to fix, not a cleanup, so it needs a decision and probably a
+          change record rather than being swept in with the tidying. Two options: point
+          <code>auto-accept-coc.js</code> at the shared <code>isAutoAcceptCandidate</code> (which is what the shared
+          function is for, and removes the divergence permanently), or — if the two-condition rule is deliberate for that
+          demo — say so in a comment and rename one of the two so they stop looking like the same rule.</p>
+
           <h3 class="govuk-heading-m">Now — no code risk</h3>
           <ol class="govuk-list govuk-list--number">
             <li><strong>Delete the five <code>.capability.json</code> files</strong> outside <code>allocation/</code> (leave that one until in-flight work lands). Nothing reads them.</li>
+            <li><strong>Note the v3 → v2 dependency</strong> where someone would see it: one line in v2's VERSION.md saying <code>includes/person-validation.njk</code> is used by v3 and must not be changed casually. Freezing a version is only safe if the things depending on it are written down.</li>
             <li><strong>Correct <code>main/README.md</code>'s “self-contained” claim</strong> and name it what it is: the canonical source <em>and</em> a shared component library that fifteen includes depend on. This is the single most misleading sentence in the repo — it corroborated a wrong conclusion during this review.</li>
             <li><strong>Resolve the two <code>main/</code>s.</strong> Either delete <code>v3/main/</code> and its never-built pipeline README, or state plainly in it that the pipeline was never adopted. Two unrelated things called “main”, one empty and one the busiest folder in the repo, is a trap with no upside.</li>
             <li><strong>Write down the nesting rule</strong> — one sentence saying where a new feature folder goes, and that persona nests inside feature. It cannot be inferred from the tree today because the two domains disagree.</li>
