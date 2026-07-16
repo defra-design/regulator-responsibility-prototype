@@ -14,6 +14,7 @@
 {% block content %}
 
   {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
+  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
@@ -90,15 +91,17 @@
 
       <hr class="govuk-section-break govuk-section-break--l">
 
-      {# Declaration — mirrors the main detail page #}
-      <div class="v3-declaration-box govuk-!-padding-4">
-        <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
-        {% if mock.isMet %}
-          <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has met its recycling obligations for the {{ year }} compliance year. Signed {{ entry.submissionDate }} at {{ mock.submissionTime }}.</p>
-        {% else %}
-          <p class="govuk-body govuk-!-margin-bottom-0">{{ cert.signer.name }} declared that {{ cert.orgName }} has not met its recycling obligations for the {{ year }} compliance year. Signed {{ entry.submissionDate }} at {{ mock.submissionTime }}.</p>
-        {% endif %}
-      </div>
+      {# Declaration — copy carried verbatim from certificate-details.njk, the
+         source of truth for it across main/ and the allocation folders. The
+         signing date and the obligation outcome are already in the status
+         summary list above, so this states only what the signer verified. #}
+      <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
+      <p class="govuk-body">{{ cert.signer.name }} signed the declaration to verify that:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+        <li>they are an approved or delegated person who is eligible to submit this {{ docTypeLower }} of compliance on behalf of {{ cert.orgName }}</li>
+        <li>the information they submitted is accurate</li>
+        <li>they understand that they may face enforcement action if they submit false or misleading information</li>
+      </ul>
 
       <hr class="govuk-section-break govuk-section-break--l">
 
