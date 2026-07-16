@@ -1,0 +1,25 @@
+{
+  "slug": "cancelled-submission-lifecycle",
+  "title": "Search shows every submission a producer made, not just the latest",
+  "date": "2026-07-16",
+  "why": "Search and the certificate contradicted each other. A cancelled certificate showed as \"Not submitted\" in search results, but opening it showed \"Cancelled\" — the search results mapper folded cancelled certificates in with the not-submitted ones, so the list said one thing and the page said another.\n\nThe deeper problem was that search only ever showed one row per producer, so a producer who was cancelled and then resubmitted showed only their latest state. The cancellation — the thing a regulator needs to see to understand why a resubmission exists — was invisible.\n\nA producer can submit more than once in a compliance year: a cancellation ends a submission and the producer resubmits. That sequence is already recorded in each certificate's submission history, so it is now read from there rather than invented. A cancellation ends a submission; an acceptance does not, because the regulator can accept a submission and later cancel the same one.\n\nSearch now lists **one row per submission, most recent first**, so the current submission leads and cancellations sit below it in the order they happened. Each row opens the submission it describes: a cancelled one opens its frozen snapshot, the live one opens the certificate. The same applies to the Current year list on a certificate, where each entry now links to the submission the action was taken on.\n\nCancelling also leaves the producer owing a new submission. That submission now exists as \"Not submitted\" and is what the Not submitted tab lists. The tab already contained cancelled producers, but its row pointed at the cancelled certificate — so the same contradiction reappeared there: the tab said \"Not submitted\" and the page said \"Cancelled\". The row now opens the new submission the producer owes, which carries no declaration or submission date yet.",
+  "milestones": ["coc-iteration-1"],
+  "needs": ["SPV3"],
+  "pages": [
+    { "label": "Search for a cancelled producer — one row per submission", "url": "/v3/certificates-of-compliance/main/certificates?mvp-coc-search=100245" },
+    { "label": "Current year list, each entry linking to its submission", "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167" },
+    { "label": "Not submitted tab — lists the submissions producers now owe", "url": "/v3/certificates-of-compliance/main/certificates?mvp-coc-tab=not-submitted" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Search results",
+      "before": "changes/cancelled-submission-lifecycle/before--search-results.png",
+      "after": "changes/cancelled-submission-lifecycle/after--search-results.png"
+    },
+    {
+      "label": "Current year",
+      "before": "changes/cancelled-submission-lifecycle/before--current-year.png",
+      "after": "changes/cancelled-submission-lifecycle/after--current-year.png"
+    }
+  ]
+}
