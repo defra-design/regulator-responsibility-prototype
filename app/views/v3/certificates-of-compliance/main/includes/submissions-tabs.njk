@@ -69,7 +69,10 @@
                 {% if id == 'cancelled' %}
                   <a href="/{{ version }}/certificates-of-compliance/main/cancelled-submission?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
                 {% else %}
-                  <a href="/{{ version }}/certificates-of-compliance/main/certificate-details?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                  {# viewUrl is set per row where the link isn't simply the
+                     producer's certificate — a cancelled producer's Not
+                     submitted row opens the new submission they now owe. #}
+                  <a href="{{ cert.viewUrl or ('/' + version + '/certificates-of-compliance/main/certificate-details?orgId=' + cert.orgId) }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
                 {% endif %}
               </td>
               <td class="govuk-table__cell">{{ cert.orgId }}</td>

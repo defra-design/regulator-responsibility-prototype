@@ -108,6 +108,101 @@ function synthesizeResubmissionStatus (orgId) {
 }
 
 // ============================================
+// HELPER: Split a producer's current year into its separate submissions
+// ============================================
+//
+// A producer can submit more than once in a compliance year: a cancellation
+// ends a submission and the producer resubmits. The data model stores one
+// cert per producer, so the sequence lives in submissionHistory — each
+// 'Cancelled' entry closes a submission, and any entries after it belong to
+// the next one. An 'Accepted' entry does NOT close a submission: the
+// regulator can accept and later cancel the same one (see orgId 100167).
+//
+// Returns the submissions in the order they happened, each with the status it
+// ended in and a link to the view that shows it. Closed submissions point at
+// the frozen cancelled-submission snapshot; the last, still-open submission
+// points at the live certificate-details page.
+//
+// The last submission is always the one the cert's own status describes,
+// except where that status is Cancelled — a cancellation leaves the producer
+// owing a new, Not submitted one, so that is appended instead.
+function buildCurrentYearSubmissions (cert) {
+  var detailsUrl = '/' + version + '/certificates-of-compliance/main/certificate-details?orgId=' + encodeURIComponent(cert.orgId)
+  var snapshotUrl = '/' + version + '/certificates-of-compliance/main/cancelled-submission?orgId=' + encodeURIComponent(cert.orgId)
+
+  var submissions = []
+  var events = []
+
+  ;(cert.submissionHistory || []).forEach(function (entry) {
+    events.push(entry)
+    if (entry.action === 'Cancelled') {
+      submissions.push({
+        status: 'Cancelled',
+        statusClass: 'govuk-tag--grey',
+        // Only the cancellation date is recorded — a closed submission's own
+        // submission date isn't in the data model.
+        date: entry.date || null,
+        viewUrl: snapshotUrl,
+        events: events
+      })
+      events = []
+    }
+  })
+
+  // Cancelling ends a submission, so the producer immediately owes a new one.
+  // That new submission exists and is Not submitted until they resubmit — it's
+  // what the regulator is waiting on, and what the Not submitted tab lists.
+  // It carries no submission date, signer or declaration yet, so it points at
+  // the certificate-details monitoring view rather than the cancelled record.
+  if (cert.reviewStatus === 'Cancelled') {
+    submissions.push({
+      status: 'Not submitted',
+      statusClass: 'govuk-tag--grey',
+      date: null,
+      viewUrl: detailsUrl + '&resubmissionView=not-submitted',
+      events: []
+    })
+    return submissions
+  }
+
+  // Whatever is left is the live submission — the one the cert's own status
+  // describes.
+  var status, statusClass
+  if (cert.reviewStatus === 'Accepted') {
+    status = 'Accepted'
+    statusClass = 'govuk-tag--teal'
+  } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
+    status = 'Not submitted'
+    statusClass = 'govuk-tag--grey'
+  } else {
+    status = 'Pending'
+    statusClass = 'govuk-tag--blue'
+  }
+  submissions.push({
+    status: status,
+    statusClass: statusClass,
+    date: cert.submissionDate || null,
+    viewUrl: detailsUrl,
+    events: events
+  })
+
+  return submissions
+}
+
+// Decorate each current-year history entry with a link to the submission it
+// belongs to, so the regulator can open the submission an action was taken on
+// rather than only the latest one. Entries keep their original order.
+function buildHistoryWithLinks (cert) {
+  var entries = []
+  buildCurrentYearSubmissions(cert).forEach(function (submission) {
+    submission.events.forEach(function (entry) {
+      entries.push(Object.assign({}, entry, { viewUrl: submission.viewUrl }))
+    })
+  })
+  return entries
+}
+
+// ============================================
 // HELPER: Enrich certificates with obligation data
 // ============================================
 
@@ -393,10 +488,19 @@ function registerMainCocRoutes (router) {
       return new Date(b.submissionDate) - new Date(a.submissionDate)
     })
 
+    // Cancelled certs belong here because a cancellation leaves the producer
+    // owing a new submission. The row represents that new submission, not the
+    // cancelled one, so it links to the new submission's view rather than the
+    // cancelled record — which is the producer's last submission in the list.
     var notSubmittedData = allCerts.filter(function (cert) {
       return cert.submissionStatus === 'Not submitted' ||
              cert.submissionStatus === 'Late' ||
              cert.reviewStatus === 'Cancelled'
+    }).map(function (cert) {
+      var submissions = buildCurrentYearSubmissions(cert)
+      return Object.assign({}, cert, {
+        viewUrl: submissions[submissions.length - 1].viewUrl
+      })
     }).sort(function (a, b) {
       return (a.obligationPercent || 0) - (b.obligationPercent || 0)
     })
@@ -424,23 +528,28 @@ function registerMainCocRoutes (router) {
     }
     req.session.data[SESSION_KEYS.TAB] = activeTab
 
-    searchResults = searchResults.map(function (cert) {
-      var statusLabel, statusClass
-      if (cert.reviewStatus === 'Accepted') {
-        statusLabel = 'Accepted'
-        statusClass = 'govuk-tag--teal'
-      } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late' || cert.reviewStatus === 'Cancelled') {
-        statusLabel = 'Not submitted'
-        statusClass = 'govuk-tag--grey'
-      } else {
-        statusLabel = 'Pending'
-        statusClass = 'govuk-tag--blue'
-      }
-      return Object.assign({}, cert, {
-        displayStatus: statusLabel,
-        displayStatusClass: statusClass
+    // One row per submission, not per producer. A cancellation ends a
+    // submission and the producer resubmits, so a producer can have several in
+    // a year — the regulator needs to see the cancelled one alongside the most
+    // recent, rather than only the latest state. Cancelled submissions were
+    // previously mislabelled 'Not submitted' here, which contradicted the
+    // detail page.
+    //
+    // Newest submission first: the regulator is acting on the most recent one
+    // (the re-submission), so cancellations fall to the bottom in the order
+    // they happened. buildCurrentYearSubmissions returns them oldest-first, so
+    // reverse a copy — the history table and the Not submitted tab both rely
+    // on its chronological order.
+    searchResults = searchResults.reduce(function (rows, cert) {
+      buildCurrentYearSubmissions(cert).slice().reverse().forEach(function (submission) {
+        rows.push(Object.assign({}, cert, {
+          displayStatus: submission.status,
+          displayStatusClass: submission.statusClass,
+          viewUrl: submission.viewUrl
+        }))
       })
-    })
+      return rows
+    }, [])
 
     // No server-side pagination — each tab renders its full pre-sorted
     // dataset so MoJ sortable-table can sort across all rows. Visual
@@ -1258,6 +1367,27 @@ function registerMainCocRoutes (router) {
     // so we overlay a synthetic Pending or Accepted state on top of the
     // cancelled record so the page reads like the new submission.
     var resubmissionView = req.query.resubmissionView
+
+    // The new submission a cancellation leaves the producer owing. It has no
+    // submission date, signer or review yet, so it mirrors a genuine
+    // not-submitted cert (both statuses 'Not submitted', dates null) and the
+    // page falls into its monitoring state — live figures, no declaration, no
+    // review actions. The cancelled record it replaces stays reachable from
+    // the Current year history.
+    if (resubmissionView === 'not-submitted') {
+      cert = Object.assign({}, cert, {
+        submissionStatus: 'Not submitted',
+        reviewStatus: 'Not submitted',
+        submissionDate: null,
+        submissionTime: null,
+        reviewDate: null,
+        reviewedBy: null,
+        actionTime: null,
+        cancelReason: null,
+        cancelNote: null
+      })
+    }
+
     if (resubmissionView === 'pending' || resubmissionView === 'accepted') {
       cert = Object.assign({}, cert, {
         reviewStatus: resubmissionView === 'pending' ? 'Pending' : 'Accepted',
@@ -1302,7 +1432,9 @@ function registerMainCocRoutes (router) {
     var showEmpty = req.query.showEmpty
     var breakdown = cert.breakdown
     var previousCertificates = buildPreviousCertificates(cert)
-    var renderedCert = cert
+    var renderedCert = Object.assign({}, cert, {
+      submissionHistory: buildHistoryWithLinks(cert)
+    })
     if (showEmpty === 'materials') {
       breakdown = []
     } else if (showEmpty === 'previous-certificates') {

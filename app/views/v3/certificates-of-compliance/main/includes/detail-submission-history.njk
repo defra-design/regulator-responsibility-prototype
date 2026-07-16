@@ -12,11 +12,20 @@
 
     {% set dateText = entry.date + (" at " + entry.time if entry.time else "") %}
 
+    {# Each entry links to the submission it was taken on — a cancelled one
+       opens its frozen snapshot, the live one opens this page's certificate. #}
+    {% set viewLinkHtml %}
+      {% if entry.viewUrl %}
+        <a href="{{ entry.viewUrl }}" class="govuk-link govuk-link--no-visited-state">View submission<span class="govuk-visually-hidden"> from {{ dateText }}</span></a>
+      {% endif %}
+    {% endset %}
+
     {% set historyRows = (historyRows.push([
       { text: dateText },
       { html: actionTagHtml },
       { text: entry.by },
-      { html: entry.reason or '<span class="govuk-hint">Not applicable</span>' }
+      { html: entry.reason or '<span class="govuk-hint">Not applicable</span>' },
+      { html: viewLinkHtml }
     ]), historyRows) %}
   {% endfor %}
 
@@ -25,7 +34,8 @@
       { text: "Date" },
       { text: "Action" },
       { text: "By" },
-      { text: "Reason" }
+      { text: "Reason" },
+      { html: '<span class="govuk-visually-hidden">Actions</span>' }
     ],
     rows: historyRows
   }) }}
