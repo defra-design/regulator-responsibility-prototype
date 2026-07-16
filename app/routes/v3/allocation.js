@@ -595,6 +595,17 @@ function getAllTeamMembers () {
     .concat(COMPLIANCE_SCHEME_CASEWORKERS)
 }
 
+// The admin user can take a share of a bulk assign themselves, so they sit at
+// the foot of the assign list below their caseworkers. Kept as one helper so
+// the settings page, the POST and the review step all work from the same list.
+// The name is a placeholder until content design agrees the label.
+function getAssignableMembers (req, producerType) {
+  var currentUser = req.session.data['currentUser'] || {}
+  return getTeamMembers(producerType).concat([
+    { name: '[My name]', id: currentUser.id }
+  ])
+}
+
 // ============================================
 // HELPER: Seed prototype allocations on first visit
 // ============================================
@@ -3124,6 +3135,10 @@ function registerM3AllocationRoutes (router) {
   // GET /m3/distribute-settings
   // ------------------------------------------
   router.get('/certificates-of-compliance/allocation/distribute-settings', function (req, res) {
+    // Bulk assign is only reached from the admin-user panels, and the assign
+    // list now includes the admin user themselves — so the persona has to be
+    // settled before getAssignableMembers() reads currentUser.
+    applyPersonaForJourney(req, 'team-lead')
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
@@ -3143,7 +3158,7 @@ function registerM3AllocationRoutes (router) {
 
     var unallocated = unallocatedForStatus(typeCerts, status)
 
-    var members = getTeamMembers(producerType)
+    var members = getAssignableMembers(req, producerType)
     var workload = getWorkloadBreakdown(typeCerts, allocations, members)
 
     var teamMembers = members.map(function (m, i) {
@@ -3174,7 +3189,7 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   router.post('/certificates-of-compliance/allocation/distribute-settings', function (req, res) {
     var producerType = req.session.data['m3-bulk-assign-producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var members = getTeamMembers(producerType)
+    var members = getAssignableMembers(req, producerType)
     var customCounts = {}
     for (var i = 0; i < members.length; i++) {
       customCounts[members[i].id] = parseInt(req.body['count-' + members[i].id], 10) || 0
@@ -3219,7 +3234,7 @@ function registerM3AllocationRoutes (router) {
     var proposed = req.session.data[SESSION_KEYS.PROPOSED] || {}
     var customCounts = req.session.data['m3-custom-counts'] || {}
     var producerType = req.session.data['m3-bulk-assign-producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var members = getTeamMembers(producerType)
+    var members = getAssignableMembers(req, producerType)
 
     var reviewData = members.map(function (m) {
       return {
