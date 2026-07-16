@@ -265,17 +265,70 @@
           have condemned all six wrongly. Label them archived instead.</p>
 
           <h3 class="govuk-heading-m">Dependencies</h3>
-          <p class="govuk-body"><span class="status status--verified">Verified</span>
-          <code>@govuk-prototype-kit/task-list</code> is removable: its own config declares it deprecated with
-          <code>maxVersion: 4.7.0</code> for govuk-frontend. This repo runs 5.13.0, which ships <code>govukTaskList</code>
-          natively, so the two live templates using that macro resolve it from govuk-frontend and the plugin is inert.</p>
-          <p class="govuk-body"><span class="status status--verified">Verified</span> <code>jquery</code> and
-          <code>@govuk-prototype-kit/step-by-step</code> are <em>not</em> unused: both are loaded via
-          <code>/plugin-assets/</code> URLs by the four archived static snapshots in <code>app/views/v2/archive/</code>.
-          Removing them degrades those archived pages. This is minor, but it is a decision rather than a cleanup.</p>
-          <p class="govuk-body"><span class="status status--reported">Reported</span>
-          <code>@dwp/dwp-frontend</code>, <code>@govuk-prototype-kit/common-templates</code> and
-          <code>notifications-node-client</code> show zero non-documentation usage. Confirm with a build before removing.</p>
+          <p class="govuk-body">The obvious test — “is it listed under <code>plugins</code> in <code>app/config.json</code>?”
+          — is the wrong one. The kit auto-discovers a plugin from any installed package carrying a
+          <code>govuk-prototype-kit.config.json</code> manifest, regardless of that key; the key only holds per-plugin
+          overrides such as <code>rebrand: false</code>. Usage below was established by grepping each package's actual
+          macro and class names across <code>app/views</code>.</p>
+          <div class="table-scroll">
+            <table class="govuk-table govuk-table--dense">
+              <caption class="govuk-table__caption govuk-visually-hidden">Dependency usage and removal status</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Package</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Evidence</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>@ministryofjustice/frontend</code></td>
+                  <td class="govuk-table__cell">Keep</td>
+                  <td class="govuk-table__cell">Genuinely used — 30 files use <code>data-module="moj-*"</code> (sortable tables, multi-select), 2 call MOJ macros directly.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>@dwp/dwp-frontend</code></td>
+                  <td class="govuk-table__cell">Remove</td>
+                  <td class="govuk-table__cell">All 14 of its macro names grepped across <code>app/views</code> — zero hits. Only <code>DWP_FRONTEND.md</code> documentation references it.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>@govuk-prototype-kit/task-list</code></td>
+                  <td class="govuk-table__cell">Remove</td>
+                  <td class="govuk-table__cell">Its own manifest declares it deprecated with <code>maxVersion: 4.7.0</code>. This repo runs govuk-frontend 5.13.0, which ships <code>govukTaskList</code> natively, so the two live templates resolve the macro from govuk-frontend. The plugin cannot apply.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>@govuk-prototype-kit/common-templates</code></td>
+                  <td class="govuk-table__cell">Remove</td>
+                  <td class="govuk-table__cell">Zero hits for <code>app-contents-list</code>, <code>app-mainstream-guide</code>, <code>app-related-items</code>. Only consumed via the kit's interactive “add a page” CLI.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>notifications-node-client</code></td>
+                  <td class="govuk-table__cell">Remove</td>
+                  <td class="govuk-table__cell">Zero <code>require()</code>, zero <code>NotifyClient</code>/<code>sendEmail</code> calls anywhere in <code>app/</code>.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><code>jquery</code>, <code>@govuk-prototype-kit/step-by-step</code></td>
+                  <td class="govuk-table__cell">Decide</td>
+                  <td class="govuk-table__cell">Not unused: both are loaded via <code>/plugin-assets/</code> by the same four archived snapshots in <code>app/views/v2/archive/</code>. The markup is pre-rendered and would survive, but those <code>&lt;script&gt;</code> tags would 404. A decision about archive fidelity, not a cleanup.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="provenance">All rows verified during this review.</p>
+
+          <h3 class="govuk-heading-m">Over-large export surfaces</h3>
+          <p class="govuk-body"><span class="status status--verified">Verified</span> No lib module is wholly unused — all
+          14 have a real requirer. But four export functions that nothing outside their own file imports. The bodies are
+          live (called internally); only the export lines are dead, so removing the export is safe while removing the
+          function is not.</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li><code>case-management.js</code> — 6 of 8 exports. The block is even commented “Exported for testing/reuse”, but <code>tests/lib/case-management.test.js</code> imports only <code>buildTaskList</code> and <code>groupTasksByOrg</code>, and the other six have zero external references.</li>
+            <li><code>casework-engine.js</code> — 9 of 12. Its only consumer, <code>casework.js</code>, calls just <code>buildAllCases</code>, <code>getSplit</code> and <code>THRESHOLDS</code>.</li>
+            <li><code>data-comparison-engine.js</code> — 5 of 16.</li>
+            <li><code>registration-filtering.js</code> — 4 of 9.</li>
+          </ul>
+          <p class="govuk-body">Low priority, but it is why these modules read as more complicated than they are: a
+          newcomer opening <code>casework-engine.js</code> sees a 12-function public API where the real contract is three.</p>
 
           <h2 class="govuk-heading-l">Tier 3 — after the in-flight work lands</h2>
           <p class="govuk-body"><span class="status status--defer">Deferred</span> Each of these touches, or sits adjacent
@@ -330,6 +383,7 @@
             <li><strong>False rescue.</strong> One agent claimed <code>v3/index-page/regulator-index.njk</code> is rendered via <code>routes.js:314</code>. That line builds <code>${path}/regulator-index</code>, which resolves to <code>app/views/v3/regulator-index.njk</code> at the version root — a different file that exists. The agent saw a dynamic path, correctly noted static greps cannot match it, then wrongly assumed that rescued the file. The folder is dead.</li>
             <li><strong>Hidden tripwire.</strong> The architecture review stated <code>certificates-of-compliance.js</code> has “zero <code>res.render</code>”. It has 20, one of which renders an in-flight <code>main/</code> template — the single most dangerous fact in this review. Accepting that claim would have hidden it.</li>
             <li><strong>Wrong safe-to-remove.</strong> The front-end audit called jquery unused and safe to remove. It is loaded by four archived snapshots.</li>
+            <li><strong>Wrong test.</strong> The first backend pass judged plugins unused by their absence from the <code>plugins</code> key in <code>app/config.json</code>. The kit discovers plugins from <code>node_modules</code> manifests regardless of that key, so the test could not have proven what it claimed. Re-run against real macro names it reached the same answer for four packages and a different one for two.</li>
           </ul>
           <p class="govuk-body">The pattern is that “it is dynamically referenced, so it might be live” reasoning cuts both
           ways, and negative claims (“nothing renders this”) are the ones worth re-checking. Verify each deletion candidate
