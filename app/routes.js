@@ -49,7 +49,6 @@ renderer.heading = function ({ tokens, depth }) {
 marked.use({ renderer });
 
 const { getVersionDate } = require('./utils/date-utils');
-const { findSnapshotBundles } = require('./utils/find-snapshot-bundles');
 const {
   findChanges,
   findChangesByMilestone,
@@ -814,20 +813,6 @@ router.get('/docs/:filename', function (req, res) {
     error: 'Documentation not found',
     message: 'The documentation file "' + filename + '" could not be found.'
   });
-});
-
-/**
- * Snapshot bundle index
- *
- * Lists every folder-snapshot bundle in the repo (one entry per
- * feature × date) and links to each bundle's index.html — the
- * stakeholder-facing journey hub written by scripts/snapshot-folder.js.
- *
- * Route: GET /snapshots
- * Template: views/snapshots.njk
- */
-router.get('/snapshots', function (req, res) {
-  res.render('snapshots', { bundles: findSnapshotBundles() });
 });
 
 // ============================================

@@ -12,54 +12,8 @@
 // the router and registers its routes.
 // ============================================
 
-const path = require('path');
 const govukPrototypeKit = require("govuk-prototype-kit");
 const router = govukPrototypeKit.requests.setupRouter("/v3");
-const { findVariants } = require('../../utils/find-variants');
-
-const VIEWS_V3_DIR = path.join(__dirname, '..', '..', 'views', 'v3');
-
-// ============================================
-// AUTO-DETECT PAGE VARIANTS FOR ANY v3 PAGE
-// Scans the folder of the current template for sibling files named
-// "<base>--<suffix>.njk". Dated suffixes (YYYY-MM-DD) are exposed as
-// page iterations; other suffixes as alternative layout variants.
-// The v3 layout renders the "View iterations" modal automatically
-// whenever either list is non-empty.
-// ============================================
-router.use(function (req, res, next) {
-  const parts = req.path.split('/').filter(Boolean);
-  if (parts.length === 0) { return next(); }
-
-  const lastSegment = parts[parts.length - 1];
-  const folderSegments = parts.slice(0, -1);
-  const folderAbs = path.join(VIEWS_V3_DIR, ...folderSegments);
-
-  const suffixMatch = lastSegment.match(/^(.+?)--(.+)$/);
-  const baseName = suffixMatch ? suffixMatch[1] : lastSegment;
-  const isVariant = Boolean(suffixMatch);
-
-  // urlBasePath matches what the snapshot manifest stores (path without
-  // query). req.path here is mount-relative; prefix with '/v3' so the
-  // comparison lines up with manifest entries like "/v3/.../page".
-  const urlBasePath = '/v3' + req.path;
-  const found = findVariants(folderAbs, baseName, urlBasePath);
-  if (found.iterations.length === 0 && found.layouts.length === 0) { return next(); }
-
-  const urlFolderPath = '/v3/' + folderSegments.join('/') + (folderSegments.length ? '/' : '');
-  const queryString = req.originalUrl.includes('?') ? '?' + req.originalUrl.split('?')[1] : '';
-
-  res.locals.variantIterations = found.iterations;
-  res.locals.variantLayouts = found.layouts;
-  res.locals.variantsBasePath = urlFolderPath;
-  res.locals.variantsRootSlug = baseName;
-  res.locals.variantsRootLabel = 'Current version';
-  res.locals.variantsQuery = queryString;
-  res.locals.currentVariantSlug = isVariant ? lastSegment : null;
-
-  next();
-});
-
 
 // Import route modules
 const { registerManageRegistrationRoutes } = require('./manage-registration');
