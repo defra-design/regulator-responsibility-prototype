@@ -10,7 +10,7 @@
       html: "Prototype",
       classes: "govuk-tag--green"
     },
-    html: 'What has changed in the prototype, newest first.'
+    html: 'What has changed in the prototype.'
   }) }}
   {{ govukBackLink({
     text: "Back to all changes",
@@ -112,7 +112,7 @@
               </ul>
             {% endset %}
             {{ govukDetails({
-              summaryText: change.commits.length + " commit" + ("s" if change.commits.length != 1 else ""),
+              summaryText: "Show " + change.commits.length + " commit" + ("s" if change.commits.length != 1 else ""),
               html: commitsHtml
             }) }}
           {% endif %}
