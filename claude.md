@@ -229,9 +229,11 @@ Milestone cards show their last 3 changes; `/changes` holds the full list; `/cha
 
 **The process, in order. Step 1 is not optional and cannot be done later.**
 
-1. **Capture the before, first.** `npm run capture-change -- <slug> before <page-url> "<label>"` for each affected page. Once you edit the template the old design is gone from the working tree — if you skip this you can only reconstruct it by checking out an earlier commit.
+1. **Capture the before, first.** `npm run capture-change -- <slug> before <page-url> "<label>" --section="<heading>"` for each affected page. Once you edit the template the old design is gone from the working tree — if you skip this you can only reconstruct it by checking out an earlier commit.
 2. **Build it**, committing in small increments as usual. Every commit in the piece of work carries a `Change:` trailer — that trailer is what groups them into one change.
-3. **Capture the after.** `npm run capture-change -- <slug> after <page-url> "<label>"`.
+3. **Capture the after.** `npm run capture-change -- <slug> after <page-url> "<label>" --section="<heading>"`.
+
+**Always crop the shots** to the part that changed — `--section="<heading>"` or `--selector=<css>`, the same flag on both before and after. An uncropped pair is two near-identical full pages with the change buried in the middle. See `app/data/changes/README.md` "Capturing the shots".
 4. **Write `app/data/changes/<slug>.json`** — title, why, pages, needs. See `app/data/changes/README.md` for the fields. Records are read from disk per request, so it is live as soon as it is saved. **Write the `why` in short, simple language with bullet points** — one plain opening sentence (it doubles as the summary on `/changes`), then bullets under `**The problem**` / `**What changed**`. No prose essays, no jargon, no function names.
 5. **`npm run changelog`** and commit the regenerated `app/data/changelog.json`.
 

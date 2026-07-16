@@ -50,7 +50,41 @@ process.
 | `milestones` | Optional. Leave it out and the milestones are inferred from the folders the commits touched. Set it to override — useful when a shared include change touches three folders but is really about one. `[]` means the change belongs to no card and shows only at `/changes`. |
 | `needs` | Optional. User-need IDs from `/docs/caseworking/research/regulator-user-needs`. Omit if the change meets none — don't invent one. |
 | `pages` | Deep links to what changed, so a BA can go straight there. |
-| `beforeAfter` | Paths relative to `app/assets/images`, produced by `npm run capture-change`. |
+| `beforeAfter` | Paths relative to `app/assets/images`, produced by `npm run capture-change`. **Always crop** — see "Capturing the shots" below. |
+
+## Capturing the shots
+
+**Always crop to the part that changed.** Pass `--section` or `--selector` to
+`capture-change`, and pass the *same* flag to both `before` and `after` so the
+pair lines up:
+
+```
+npm run capture-change -- <slug> before <page-url> "<label>" --section="Team workload"
+npm run capture-change -- <slug> after  <page-url> "<label>" --section="Team workload"
+```
+
+- `--section="Team workload"` — a heading and its content, down to the next
+  rule or heading. Right for GOV.UK pages, whose sections are an `<h2>` and an
+  `<hr>` with nothing wrapping them.
+- `--selector=.v3-allocation-panel` — the first element matching a CSS
+  selector, when there is a wrapper to aim at.
+
+An uncropped pair is two near-identical full pages with the change buried
+somewhere in the middle, and a record several screens tall before it gets to
+the point. Cropping took one record's shots from 5,602px to ~660px.
+
+Forgot to crop, or captured the before uncropped? The old design is gone from
+the working tree, so recapture it from git — check the old versions of just the
+changed files over the top, capture, then restore:
+
+```
+git checkout <pre-change-sha> -- <the files you changed>
+npm run capture-change -- <slug> before <page-url> "<label>" --section="..."
+git checkout HEAD -- <the files you changed>
+```
+
+Only do this on a clean tree, and restore immediately — the dev server is
+serving the old design to anyone looking at it meanwhile.
 
 ## Writing the why
 
