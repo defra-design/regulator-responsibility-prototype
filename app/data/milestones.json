@@ -1,0 +1,183 @@
+{
+  "_readme": "Milestone registry — maps each card on app/views/index.njk to the files that make it up, so scripts/generate-changelog.js can work out which commits changed which milestone. Titles are copied verbatim from the card <h3>s; keep them in step. 'paths' are matched as plain string prefixes against the paths git reports, so a trailing slash means 'this folder and everything under it'. Anything under a snapshots/ or archive/ folder is ignored by the generator — those are frozen, not changes.",
+  "_historicalPaths": "Folders get renamed, and git reports the path as it was at the time. Without the old paths, history before a rename silently vanishes from the card — mvp/ became main/ in May, so Iteration 1 would look four months younger than it is. Add the old path here whenever you rename or move a folder; never delete one. The April-era certificates-of-compliance/m2/coc/ folder is deliberately unmapped: it is not clear which of today's cards it became, and a wrong guess is worse than a gap.",
+  "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
+  "milestones": [
+    {
+      "id": "coc-iteration-1",
+      "title": "Iteration 1 - Core workflow",
+      "tab": "coc",
+      "prototypeUrl": "/v3/certificates-of-compliance/main/scenario",
+      "paths": [
+        "app/views/v3/certificates-of-compliance/main/",
+        "app/routes/v3/main-coc.js",
+        "app/lib/coc-utils.js",
+        "app/lib/coc-filtering.js",
+        "app/data/certificates.json"
+      ],
+      "historicalPaths": [
+        "app/views/v3/certificates-of-compliance/mvp/",
+        "app/views/v3/mvp/",
+        "app/views/v3/includes/certificates-of-compliance/",
+        "app/routes/v3/mvp-coc.js"
+      ]
+    },
+    {
+      "id": "coc-iteration-2",
+      "title": "Iteration 2 - Case allocation and resource planning",
+      "tab": "coc",
+      "prototypeUrl": "/v3/certificates-of-compliance/allocation/admin-user/scenario",
+      "paths": [
+        "app/views/v3/certificates-of-compliance/allocation/",
+        "app/routes/v3/allocation.js",
+        "app/lib/allocation.js",
+        "app/lib/rbac.js",
+        "app/data/team-config.json",
+        "app/data/notes.json"
+      ],
+      "historicalPaths": [
+        "app/views/v3/certificates-of-compliance/m3/",
+        "app/views/v3/m3/",
+        "app/routes/v3/m3-allocation.js"
+      ]
+    },
+    {
+      "id": "coc-auto-accept",
+      "title": "Auto-accept certificates of compliance",
+      "tab": "coc",
+      "prototypeUrl": "/v3/certificates-of-compliance/exploration/auto-accept/regulator-index",
+      "paths": [
+        "app/views/v3/certificates-of-compliance/exploration/auto-accept/",
+        "app/routes/v3/auto-accept-coc.js"
+      ],
+      "historicalPaths": [
+        "app/views/v3/certificates-of-compliance/auto-accept/"
+      ]
+    },
+    {
+      "id": "coc-notifications",
+      "title": "Email notifications",
+      "tab": "coc",
+      "prototypeUrl": "/v3/certificates-of-compliance/exploration/notifications/regulator-index",
+      "paths": [
+        "app/views/v3/certificates-of-compliance/exploration/notifications/",
+        "app/routes/v3/notifications.js"
+      ],
+      "historicalPaths": [
+        "app/views/v3/certificates-of-compliance/notifications/",
+        "app/views/v3/certificates-of-compliance/m2/notifications/",
+        "app/views/v3/m2/notifications/",
+        "app/routes/v3/m2-notifications.js"
+      ]
+    },
+    {
+      "id": "caseworking-compliance-workflows",
+      "title": "Compliance workflows",
+      "tab": "caseworking",
+      "section": "compliance-checklists",
+      "prototypeUrl": "/v3/caseworking/compliance-checking?view=producer",
+      "paths": [
+        "app/views/v3/caseworking/compliance-checking/",
+        "app/views/v3/caseworking/data-comparison/",
+        "app/views/v3/caseworking/producer-view/",
+        "app/routes/v3/compliance-checking.js",
+        "app/routes/v3/data-comparison.js",
+        "app/routes/v3/org-single-view.js",
+        "app/routes/v3/org-single-view-poc.js",
+        "app/lib/data-comparison-engine.js",
+        "app/lib/companies-house.js",
+        "app/lib/person-validator.js",
+        "app/data/compliance-checking.json",
+        "app/data/data-comparison-poc.json",
+        "app/data/org-single-view-poc.json"
+      ],
+      "historicalPaths": [
+        "app/views/v3/org-single-view/",
+        "app/views/v3/org-single-view-poc/",
+        "app/views/v3/caseworking/org-single-view/",
+        "app/views/v3/caseworking/org-single-view-poc/",
+        "app/views/v3/data-comparison/"
+      ]
+    },
+    {
+      "id": "caseworking-submission-allocation",
+      "title": "Submission allocation",
+      "tab": "caseworking",
+      "section": "allocation",
+      "prototypeUrl": "/v3/caseworking/homepage/combined",
+      "paths": [
+        "app/views/v3/caseworking/homepage/",
+        "app/views/v3/caseworking/manage-registration/",
+        "app/views/v3/caseworking/manage-packaging-data/",
+        "app/views/v3/caseworking/manage-enrolment/",
+        "app/routes/v3/manage-registration-allocation.js",
+        "app/routes/v3/manage-packaging-data-allocation.js",
+        "app/routes/v3/manage-enrolment-allocation.js",
+        "app/routes/v3/basic-user-homepage.js",
+        "app/lib/casework-allocation.js"
+      ],
+      "historicalPaths": [
+        "app/views/v3/manage-registration/allocation/",
+        "app/views/v3/manage-packaging-data/allocation/"
+      ]
+    },
+    {
+      "id": "caseworking-end-to-end",
+      "title": "End to end caseworking exploration",
+      "tab": "caseworking",
+      "section": "caseworking",
+      "prototypeUrl": "/v3/caseworking/casework?view=team-lead",
+      "paths": [
+        "app/views/v3/caseworking/casework/",
+        "app/routes/v3/casework.js",
+        "app/lib/casework-engine.js",
+        "app/lib/casework-queue.js",
+        "app/lib/case-management.js",
+        "app/data/casework-poc.json"
+      ],
+      "historicalPaths": [
+        "app/views/v3/casework/"
+      ]
+    },
+    {
+      "id": "caseworking-dashboards",
+      "title": "Dashboards",
+      "tab": "caseworking",
+      "section": "caseworking",
+      "prototypeUrl": "/v3/caseworking/dashboard/scenario",
+      "paths": [
+        "app/views/v3/caseworking/dashboard/"
+      ],
+      "historicalPaths": [
+        "app/views/v3/certificates-of-compliance/dashboard/"
+      ]
+    },
+    {
+      "id": "caseworking-historical-certificates",
+      "title": "View historical compliance years",
+      "tab": "caseworking",
+      "section": "caseworking",
+      "prototypeUrl": "/v3/caseworking/historical-certificates/scenario",
+      "paths": [
+        "app/views/v3/caseworking/historical-certificates/",
+        "app/data/previous-submissions.json"
+      ],
+      "historicalPaths": [
+        "app/views/v3/certificates-of-compliance/historical-certificates/"
+      ]
+    },
+    {
+      "id": "design-system-branding",
+      "title": "Branding and design system exploration",
+      "tab": "all",
+      "prototypeUrl": "/v3/branding/regulator-index-gds",
+      "paths": [
+        "app/views/v3/branding/"
+      ],
+      "historicalPaths": [
+        "app/views/v3/caseworking/branding/",
+        "app/views/v3/certificates-of-compliance/branding/"
+      ]
+    }
+  ]
+}
