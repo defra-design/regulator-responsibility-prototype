@@ -44,8 +44,13 @@ const SCREENSHOT_SCRIPT = path.join(__dirname, 'screenshot-page.js')
 
 function usage (message) {
   if (message) console.error('Error: ' + message + '\n')
-  console.error('Usage: node scripts/capture-change.js <slug> <before|after> <page-url> [label]')
+  console.error('Usage: node scripts/capture-change.js <slug> <before|after> <page-url> [label] [--selector=<css>|--section=<heading>]')
   console.error('Example: node scripts/capture-change.js unassign-from-search before /v3/caseworking/homepage/combined "Homepage"')
+  console.error('')
+  console.error('Crop to the part that changed, rather than shipping two near-identical')
+  console.error('full pages — pass the same flag to both before and after:')
+  console.error('  --section="Declaration"       a heading and its content, down to the next rule')
+  console.error('  --selector=.v3-search-panel   the first element matching a CSS selector')
   process.exit(1)
 }
 
@@ -64,10 +69,16 @@ function labelFromUrl (pageUrl) {
 }
 
 function main () {
-  const slug = process.argv[2]
-  const phase = process.argv[3]
-  const pageUrl = process.argv[4]
-  const label = process.argv[5]
+  // Split flags from positional args rather than reading fixed indexes, so a
+  // --section with no label in front of it isn't mistaken for the label.
+  const argv = process.argv.slice(2)
+  const positional = argv.filter(function (a) { return !a.startsWith('--') })
+  const flags = argv.filter(function (a) { return a.startsWith('--') })
+
+  const slug = positional[0]
+  const phase = positional[1]
+  const pageUrl = positional[2]
+  const label = positional[3]
 
   if (!slug) usage('missing <slug>')
   if (phase !== 'before' && phase !== 'after') usage('<before|after> must be "before" or "after"')
@@ -96,7 +107,19 @@ function main () {
 
   fs.mkdirSync(changeDir, { recursive: true })
 
-  execFileSync('node', [SCREENSHOT_SCRIPT, pageUrl, outPath], {
+  // Pass --selector / --section straight through. A before/after pair of two
+  // full pages is mostly identical chrome with the change buried somewhere in
+  // it, so narrowing the shot to the part that changed is usually what you
+  // want. Use the same flag for both phases or the pair will not line up.
+  //
+  // Not every change can be narrowed: where the change is that a section now
+  // exists at all, there is no heading to anchor the "before" to, and the shot
+  // has to stay full-page to show the absence.
+  const narrowing = flags.filter(function (a) {
+    return a.startsWith('--selector=') || a.startsWith('--section=')
+  })
+
+  execFileSync('node', [SCREENSHOT_SCRIPT, pageUrl, outPath].concat(narrowing), {
     cwd: ROOT,
     stdio: 'inherit',
     env: Object.assign({}, process.env, { SCREENSHOT_SCALE: '1' })

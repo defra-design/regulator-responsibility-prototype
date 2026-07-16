@@ -38,12 +38,32 @@ const VIEWPORT_HEIGHT = 900
 const DEVICE_SCALE_FACTOR = Number(process.env.SCREENSHOT_SCALE) || 2
 
 function usage () {
-  console.error('Usage: node scripts/screenshot-page.js <page-url> [output-path]')
+  console.error('Usage: node scripts/screenshot-page.js <page-url> [output-path] [--selector=<css>|--section=<heading>]')
   console.error('Example: node scripts/screenshot-page.js /v3/certificates-of-compliance/main/certificate-details?orgId=100061')
+  console.error('')
+  console.error('By default the whole page is captured. To show only the part that')
+  console.error('matters — a before/after pair of a full page is mostly unchanged')
+  console.error('chrome — narrow it with one of:')
+  console.error('  --selector=.v3-search-panel   crop to the first element matching a CSS selector')
+  console.error('  --section="Current year"      crop to a heading and everything under it, down to')
+  console.error('                                the next rule or heading. For GOV.UK pages, whose')
+  console.error('                                sections are an <h2> and an <hr> with no wrapper.')
   process.exit(1)
 }
 
-const inputUrl = process.argv[2]
+const args = process.argv.slice(2)
+const flags = args.filter(function (a) { return a.startsWith('--') })
+const positional = args.filter(function (a) { return !a.startsWith('--') })
+
+function flagValue (name) {
+  const hit = flags.find(function (f) { return f.startsWith('--' + name + '=') })
+  return hit ? hit.slice(name.length + 3) : null
+}
+
+const selector = flagValue('selector')
+const section = flagValue('section')
+
+const inputUrl = positional[0]
 if (!inputUrl || !inputUrl.startsWith('/')) { usage() }
 
 // Derive default output path from the URL's last path segment.
@@ -51,7 +71,7 @@ const [pathOnly] = inputUrl.split('?')
 const parts = pathOnly.split('/').filter(Boolean)
 const baseName = parts.length > 0 ? parts[parts.length - 1] : 'page'
 const defaultOut = path.join(os.tmpdir(), baseName + '.png')
-const outPath = process.argv[3] || defaultOut
+const outPath = positional[1] || defaultOut
 
 ;(async () => {
   const url = SERVER_URL + inputUrl
@@ -74,7 +94,64 @@ const outPath = process.argv[3] || defaultOut
     await page.waitForTimeout(500)
 
     fs.mkdirSync(path.dirname(outPath), { recursive: true })
-    await page.screenshot({ path: outPath, fullPage: true })
+
+    // A section clip is measured in the page: GOV.UK sections are a heading
+    // followed by content and an <hr>, with no element wrapping them, so there
+    // is nothing to hand to a selector. Walk from the heading to the next rule
+    // or heading and union the boxes.
+    let clip = null
+    if (section) {
+      clip = await page.evaluate(function (heading) {
+        const headings = Array.from(document.querySelectorAll('h1, h2, h3'))
+        const start = headings.find(function (h) {
+          return h.textContent.trim().toLowerCase() === heading.trim().toLowerCase()
+        })
+        if (!start) return null
+
+        let top = start.getBoundingClientRect().top + window.scrollY
+        let bottom = start.getBoundingClientRect().bottom + window.scrollY
+        let left = start.getBoundingClientRect().left + window.scrollX
+        let right = start.getBoundingClientRect().right + window.scrollX
+
+        let node = start.nextElementSibling
+        while (node && !/^(HR|H2)$/.test(node.tagName)) {
+          const r = node.getBoundingClientRect()
+          if (r.height > 0) {
+            bottom = Math.max(bottom, r.bottom + window.scrollY)
+            left = Math.min(left, r.left + window.scrollX)
+            right = Math.max(right, r.right + window.scrollX)
+          }
+          node = node.nextElementSibling
+        }
+        const pad = 12
+        return {
+          x: Math.max(0, left - pad),
+          y: Math.max(0, top - pad),
+          width: (right - left) + pad * 2,
+          height: (bottom - top) + pad * 2
+        }
+      }, section)
+
+      if (!clip) {
+        console.error('No heading matching --section="' + section + '" on this page.')
+        process.exit(1)
+      }
+    }
+
+    if (selector) {
+      const target = page.locator(selector).first()
+      if (await target.count() === 0) {
+        console.error('No element matching --selector="' + selector + '" on this page.')
+        process.exit(1)
+      }
+      await target.screenshot({ path: outPath })
+    } else if (clip) {
+      // fullPage as well as clip: the clip is in page coordinates, and without
+      // it anything below the fold is outside the shot and the capture fails.
+      await page.screenshot({ path: outPath, clip: clip, fullPage: true })
+    } else {
+      await page.screenshot({ path: outPath, fullPage: true })
+    }
     console.log('Wrote', outPath)
   } catch (err) {
     console.error('Capture failed:', err.message)
