@@ -591,7 +591,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
         '<p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">' +
         '<strong>' + matches.length + '</strong> result' + (matches.length === 1 ? '' : 's') + ' for "<strong>' + escapeHtml(query) + '</strong>".' +
         '</p>' +
-        '<table class="govuk-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">' +
+        '<table class="govuk-table v3-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">' +
         '<thead class="govuk-table__head"><tr class="govuk-table__row">' +
         '<th class="govuk-table__header" scope="col">Organisation name</th>' +
         '<th class="govuk-table__header" scope="col">Organisation ID</th>' +
