@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-17T10:51:28.546Z",
+  "generatedAt": "2026-07-17T10:58:29.965Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -573,6 +573,23 @@
     ],
     "coc-iteration-2": [
       {
+        "slug": "compact-search-results-table",
+        "title": "style(allocation): match search results table to the submission tables",
+        "body": "Why the search results table rendered its rows a size larger than the\nsubmission tables on the same page, so the two tables read as different\ncomponents.",
+        "date": "2026-07-17",
+        "isoDate": "2026-07-17T11:58:15+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "4779407ce9b6210039025d96cec05a7567feebb9",
+            "shortSha": "4779407",
+            "subject": "style(allocation): match search results table to the submission tables",
+            "isoDate": "2026-07-17T11:58:15+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4779407ce9b6210039025d96cec05a7567feebb9"
+          }
+        ]
+      },
+      {
         "slug": "submission-lifecycle-in-allocation",
         "title": "fix(allocation): show a caseworker the submission they are chasing",
         "body": "Why the team lead's workload table counted the submission a cancellation\nleaves owing against a caseworker, but the caseworker's own task list did\nnot show it. The team lead saw Sarah Sheridan carrying 3 not-submitted\ncases; Sarah's To action tab showed 10 items, none of them those 3. The two\nviews described the same work and disagreed.\n\nIntroduced by this change set: the Not submitted tab and the workload column\nstarted counting owed submissions, but the caseworker's To action tab is a\nseparate path that still filed a cancellation as finished and stopped there.\n\nA cancellation now produces both, which is what it means: the submission it\nclosed is finished work and stays in Completed, and the one it leaves owing\nis live work in To action. The row carries the owed submission's own state,\nso it reads Not submitted with no submission date rather than against the\ndate the cancelled one came in. Sarah's list goes to 13 and reconciles with\nthe team lead's 3 + 10.",
@@ -1132,23 +1149,6 @@
             "subject": "case to submission etc",
             "isoDate": "2026-07-07T15:08:12+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3965697e9295b7a5a7dc9c91d33e3f76bb4237de"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Export getCaseworkerActiveItems from the four allocation modules",
-        "body": "Each allocation module (registration, packaging data, enrolment, CoC) now\nexports a helper returning the current caseworker's outstanding items,\nnormalised to a shared shape, so the basic-user homepage can aggregate work\nacross all four processes using the same seeded session allocation state.",
-        "date": "2026-07-06",
-        "isoDate": "2026-07-06T21:05:30+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "6aa19e3b69d7dd42e9854342f1dbf72e9bbb2296",
-            "shortSha": "6aa19e3",
-            "subject": "Export getCaseworkerActiveItems from the four allocation modules",
-            "isoDate": "2026-07-06T21:05:30+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6aa19e3b69d7dd42e9854342f1dbf72e9bbb2296"
           }
         ]
       }
