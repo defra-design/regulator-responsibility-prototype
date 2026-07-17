@@ -213,7 +213,7 @@ Full detail in `CLAUDE-AGENTS.md` — read it before spawning an agent, starting
 - **Quality agents auto-spawn** on file-change triggers (`.njk` → `design-reviewer` + `content-designer`, route → `route-checker`, main → `cross-folder-consistency-checker`). Run in background, don't ask permission. Full trigger table in `CLAUDE-AGENTS.md`.
 - **Always run `content-designer`** on any copy you write or have explicit permission to change, and when building design concepts. This does **not** override "never change existing prototype copy without permission".
 - **Before working in a version**, read `app/views/{version}/VERSION.md`.
-- **Before replacing a user-facing design**, record it: capture a before screenshot with `npm run capture-change` and write a change record — see "Recording changes".
+- **Before replacing a user-facing design**, record it — invoke the **`record-a-change`** skill *before* editing. See "Recording changes".
 - **Commit directly to main** in small, feature-scoped increments — do **not** create feature branches (parallel sessions share one working tree). To share a change, `npm run screenshot-page <url>` and attach the screenshot.
 - **Analysing screenshots to build flows**: identify → sequence → routes → flow plan; confirm with the user before coding. Detail in `CLAUDE-REFERENCE.md`.
 
@@ -227,17 +227,11 @@ Milestone cards show their last 3 changes; `/changes` holds the full list; `/cha
 
 **When a record is required:** user-facing design changes. **Not** for docs edits, refactors with no visual change, or data fixes — those still surface on the cards via their commit description, which is enough. Don't let the overhead swamp a repo doing ~400 commits a month.
 
-**The process, in order. Step 1 is not optional and cannot be done later.**
+**→ Invoke the `record-a-change` skill. Do it BEFORE you edit anything** — step 1 is capturing the before screenshot, and once the template changes the old design is gone from the working tree.
 
-1. **Capture the before, first.** `npm run capture-change -- <slug> before <page-url> "<label>" --section="<heading>"` for each affected page. Once you edit the template the old design is gone from the working tree — if you skip this you can only reconstruct it by checking out an earlier commit.
-2. **Build it**, committing in small increments as usual. Every commit in the piece of work carries a `Change:` trailer — that trailer is what groups them into one change.
-3. **Capture the after.** `npm run capture-change -- <slug> after <page-url> "<label>" --section="<heading>"`.
+The skill runs the whole process: capture before (cropped) → build with a `Change:` trailer on every commit → capture after → write the record → `npm run changelog`. It carries the crop flags, the `why` house style, the recovery route for a missed before, and the gotchas.
 
-**Always crop the shots** to the part that changed — `--section="<heading>"` or `--selector=<css>`, the same flag on both before and after. An uncropped pair is two near-identical full pages with the change buried in the middle. See `app/data/changes/README.md` "Capturing the shots".
-4. **Write `app/data/changes/<slug>.json`** — title, why, pages, needs. See `app/data/changes/README.md` for the fields. Records are read from disk per request, so it is live as soon as it is saved. **Write the `why` in short, simple language with bullet points** — one plain opening sentence (it doubles as the summary on `/changes`), then bullets under `**The problem**` / `**What changed**`. No prose essays, no jargon, no function names.
-5. **`npm run changelog`** and commit the regenerated `app/data/changelog.json`.
-
-Commit message shape:
+Commit message shape — `Change:` is the only mandatory addition, and it is what groups the commits into one change:
 
 ```
 feat(allocation): add unassign action to admin search results
@@ -249,7 +243,7 @@ Change: unassign-from-admin-search
 Needs: ALLOC-14
 ```
 
-`Change:` is the only mandatory addition. Keep writing bodies as well as you already do — where no record exists, the commit body *is* what the card shows.
+Keep writing bodies as well as you already do — where no record exists, the commit body *is* what the card shows.
 
 **When you rename or move a folder**, add its old path to that milestone's `historicalPaths` in `app/data/milestones.json` and never delete one. git reports paths as they were at the time, so without this the history before the rename silently vanishes from the card.
 
