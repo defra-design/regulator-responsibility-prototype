@@ -1,0 +1,193 @@
+---
+name: record-a-change
+description: >
+  Record a user-facing design change so a Business Analyst can keep
+  requirements in step with the prototype without clicking through it. Runs the
+  whole process in order: capture the before screenshot (cropped) BEFORE
+  editing, build with a Change: trailer on every commit, capture the after,
+  write the record at app/data/changes/<slug>.json, regenerate the changelog.
+  Use when starting any user-facing design change, or when the user says
+  "record this change", "write a change record", "capture before and after",
+  "add this to /changes", or asks what changed on a milestone card. Invoke this
+  BEFORE editing the template — step 1 cannot be done later.
+---
+
+# record-a-change
+
+A Business Analyst has to keep requirements in step with a prototype doing ~400
+commits a month. They should be able to open the most recent change, see what
+changed and why, and update the requirement — **without clicking through the
+prototype and without GitHub access to the private repo**.
+
+That is what a change record is. It does the job a PR body would, but it is
+served by the prototype itself at `/changes/<slug>`.
+
+There are no PRs and no feature branches here — see
+`feedback-commit-to-main-no-branches`. **The record IS the PR body.**
+
+## When you need one
+
+**User-facing design changes.** Not docs edits, refactors with no visual
+change, or data fixes — those still surface on the milestone cards via their
+commit description, which is enough. Don't let the overhead swamp the repo.
+
+If unsure: would a BA have to change a requirement because of this? If yes,
+record it.
+
+## The process, in order
+
+**Step 1 is not optional and cannot be done later.**
+
+### 1. Capture the before — FIRST, and CROPPED
+
+```
+npm run capture-change -- <slug> before <page-url> "<label>" --section="<heading>"
+```
+
+Once you edit the template the old design is **gone from the working tree**.
+Skipping this means reconstructing it from an earlier commit (recovery route
+below) — far more work than the 20 seconds it takes now.
+
+Requires the dev server (`npm run dev`, localhost:3000). This machine often
+runs several prototype-kit servers at once, including other repos and other
+sessions' worktrees — map port→pid→cwd with `lsof` before starting or killing
+anything.
+
+**Always crop.** Pass `--section` or `--selector`, and pass the **same flag to
+both before and after** so the pair lines up:
+
+- `--section="Team workload"` — a heading and everything under it, down to the
+  next rule or heading. Right for GOV.UK pages, whose sections are an `<h2>`
+  and an `<hr>` with no wrapper element to aim at.
+- `--selector=.v3-allocation-panel` — the first element matching a CSS
+  selector, when there is a wrapper.
+
+An uncropped pair is two near-identical full pages with the change buried
+somewhere in the middle, and a record several screens tall before it gets to
+the point. One record's shots went from 5,602px to ~660px by cropping.
+
+The flag is optional and the script **succeeds silently without it** — which is
+exactly why this gets missed. Decide the crop target before you capture.
+
+### 2. Build it
+
+Small, feature-scoped commits as usual — one logical change each. **Every
+commit in the piece of work carries a `Change:` trailer.** That trailer is what
+groups them into one change; it is the only mandatory addition.
+
+```
+feat(allocation): add unassign action to admin search results
+
+Why admin users had no way to reverse a mis-assignment without opening
+the case detail page.
+
+Change: unassign-from-admin-search
+Needs: ALLOC-14
+```
+
+Keep writing bodies well — where no record exists, the commit body **is** what
+the milestone card shows.
+
+### 3. Capture the after
+
+```
+npm run capture-change -- <slug> after <page-url> "<label>" --section="<heading>"
+```
+
+Same flags as step 1. Then **look at both images** (Read them) before writing
+the record — a crop that missed, or a shot taken against a stale session, is
+obvious in the picture and invisible in the tool output.
+
+### 4. Write `app/data/changes/<slug>.json`
+
+Fields and the full table: `app/data/changes/README.md`. Canonical example:
+`admin-user-in-workload-and-assign.json`. Records are read from disk per
+request, so it is live as soon as it is saved — no build, no restart.
+
+**The `why` is the bit that matters.** A BA can read the diff; they cannot read
+your reasoning. House style is **short, simple language and bullet points**:
+
+- **Open with one plain sentence** saying what was wrong. It must stand alone —
+  `/changes` renders the first paragraph as the row summary through the
+  `firstParagraph` filter, which strips markdown. Lead with a bullet or a bold
+  heading and it shows as literal markup in the list.
+- **Then bullets**, grouped under bold labels: `**The problem**`,
+  `**What changed**`, `**Also**` for supporting fixes that came along.
+- **One point per bullet.** Short sentences. Break a long one in two.
+- **Give the numbers** — "The Pending total said 60. The Assigned figure said
+  65." beats "the totals did not reconcile".
+- **No jargon, no function names, no file paths.** The reader does not read the
+  code. Say "the assign list", not `getAssignableMembers`.
+- **Flag placeholders** so nobody writes a requirement around `[My name]`.
+
+Prose paragraphs are the old style. Bullets replaced them because a BA scans a
+record, spots what moves a requirement, and gets out.
+
+Cite `needs` IDs from `/docs/caseworking/research/regulator-user-needs` where
+the change meets one. Omit if it meets none — **don't invent one**.
+
+### 5. Regenerate the changelog
+
+```
+npm run changelog
+```
+
+Then commit `app/data/changelog.json`. `.git` is absent from the Heroku slug,
+so the changelog cannot be read from git at runtime — it must be committed.
+
+## Verify before you call it done
+
+- `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/changes/<slug>` → 200
+- The record appears at `/changes` with your opening sentence as its summary —
+  not raw markdown.
+- `git status --short` is clean.
+
+## Gotchas that have bitten before
+
+**`CLAUDE.md` is tracked lower-case as `claude.md`.** On this case-insensitive
+Mac, `git add CLAUDE.md` silently stages **nothing**. Always stage `claude.md`.
+This once left a whole "Recording changes" section uncommitted for several
+commits.
+
+**Recapturing a before after the fact.** The old design is gone from the
+working tree. On a **clean** tree, check the old versions of just the changed
+files over the top, capture, and restore immediately:
+
+```
+git checkout <pre-change-sha> -- <the files you changed>
+npm run capture-change -- <slug> before <page-url> "<label>" --section="..."
+git checkout HEAD -- <the files you changed>
+```
+
+Nodemon takes ~5 seconds to reload, so wait and confirm the page actually
+serves the old design before capturing, and the new one after restoring — don't
+assume. The dev server is serving the old design to anyone looking at it
+meanwhile, so keep the window short. Never do this with other uncommitted work
+in the tree.
+
+**Session state skews screenshots.** Many pages seed data once per session and
+short-circuit if the session already has it, so an old browser session shows
+stale figures. `capture-change` uses a fresh context each run, so it is
+unaffected — but if *you* are eyeballing a page and the data looks wrong, clear
+session data at `/manage-prototype/clear-data` before concluding it's a bug.
+
+**Renamed or moved a folder?** Add its old path to that milestone's
+`historicalPaths` in `app/data/milestones.json` and never delete one. Git
+reports paths as they were at the time, so without this the history before the
+rename silently vanishes from the card.
+
+## How it fits together
+
+- `app/data/milestones.json` — maps each index card to its folder `paths`
+  (+ `historicalPaths`). Commits are matched to milestones by **path prefix,
+  not commit scope** — about half the history predates the scope convention.
+- `scripts/generate-changelog.js` (`npm run changelog`) — git log → committed
+  `app/data/changelog.json`. Groups commits by `Change:` trailer.
+- `app/utils/find-changes.js` — reads `app/data/changes/*.json` per request and
+  merges over the changelog by slug; **the record wins**. No record → falls back
+  to the commit subject and body.
+- `scripts/capture-change.js` → wraps `scripts/screenshot-page.js` (honours
+  `SCREENSHOT_SCALE` and `PROTOTYPE_URL`). PNGs at scale 1 into
+  `app/assets/images/changes/<slug>/`.
+- Views: `/changes` (list, `?milestone=` filter), `/changes/<slug>` (record),
+  `includes/milestone-changes.njk` (last 3 per card).
