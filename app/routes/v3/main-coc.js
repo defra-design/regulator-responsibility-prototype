@@ -111,95 +111,23 @@ function synthesizeResubmissionStatus (orgId) {
 // HELPER: Split a producer's current year into its separate submissions
 // ============================================
 //
-// A producer can submit more than once in a compliance year: a cancellation
-// ends a submission and the producer resubmits. The data model stores one
-// cert per producer, so the sequence lives in submissionHistory — each
-// 'Cancelled' entry closes a submission, and any entries after it belong to
-// the next one. An 'Accepted' entry does NOT close a submission: the
-// regulator can accept and later cancel the same one (see orgId 100167).
-//
-// Returns the submissions in the order they happened, each with the status it
-// ended in and a link to the view that shows it. Closed submissions point at
-// the frozen cancelled-submission snapshot; the last, still-open submission
-// points at the live certificate-details page.
-//
-// The last submission is always the one the cert's own status describes,
-// except where that status is Cancelled — a cancellation leaves the producer
-// owing a new, Not submitted one, so that is appended instead.
-function buildCurrentYearSubmissions (cert) {
-  var detailsUrl = '/' + version + '/certificates-of-compliance/main/certificate-details?orgId=' + encodeURIComponent(cert.orgId)
-  var snapshotUrl = '/' + version + '/certificates-of-compliance/main/cancelled-submission?orgId=' + encodeURIComponent(cert.orgId)
-
-  var submissions = []
-  var events = []
-
-  ;(cert.submissionHistory || []).forEach(function (entry) {
-    events.push(entry)
-    if (entry.action === 'Cancelled') {
-      submissions.push({
-        status: 'Cancelled',
-        statusClass: 'govuk-tag--grey',
-        // Only the cancellation date is recorded — a closed submission's own
-        // submission date isn't in the data model.
-        date: entry.date || null,
-        viewUrl: snapshotUrl,
-        events: events
-      })
-      events = []
-    }
-  })
-
-  // Cancelling ends a submission, so the producer immediately owes a new one.
-  // That new submission exists and is Not submitted until they resubmit — it's
-  // what the regulator is waiting on, and what the Not submitted tab lists.
-  // It carries no submission date, signer or declaration yet, so it points at
-  // the certificate-details monitoring view rather than the cancelled record.
-  if (cert.reviewStatus === 'Cancelled') {
-    submissions.push({
-      status: 'Not submitted',
-      statusClass: 'govuk-tag--grey',
-      date: null,
-      viewUrl: detailsUrl + '&resubmissionView=not-submitted',
-      events: []
-    })
-    return submissions
+// The logic lives in app/lib/coc-utils.js — allocation/ renders the same
+// submissions under its own journey, and the two folders are due to be merged.
+// These wrappers bind it to main's URLs; see the lib for how the sequence is
+// derived from submissionHistory.
+function submissionUrlsFor (cert) {
+  return {
+    detailsUrl: '/' + version + '/certificates-of-compliance/main/certificate-details?orgId=' + encodeURIComponent(cert.orgId),
+    snapshotUrl: '/' + version + '/certificates-of-compliance/main/cancelled-submission?orgId=' + encodeURIComponent(cert.orgId)
   }
-
-  // Whatever is left is the live submission — the one the cert's own status
-  // describes.
-  var status, statusClass
-  if (cert.reviewStatus === 'Accepted') {
-    status = 'Accepted'
-    statusClass = 'govuk-tag--teal'
-  } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
-    status = 'Not submitted'
-    statusClass = 'govuk-tag--grey'
-  } else {
-    status = 'Pending'
-    statusClass = 'govuk-tag--blue'
-  }
-  submissions.push({
-    status: status,
-    statusClass: statusClass,
-    date: cert.submissionDate || null,
-    viewUrl: detailsUrl,
-    events: events
-  })
-
-  return submissions
 }
 
-// Decorate each current-year history entry with a link to the submission it
-// belongs to, so the regulator can open the submission an action was taken on
-// rather than only the latest one. Entries keep their original order.
+function buildCurrentYearSubmissions (cert) {
+  return cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert))
+}
+
 function buildHistoryWithLinks (cert) {
-  var entries = []
-  buildCurrentYearSubmissions(cert).forEach(function (submission) {
-    submission.events.forEach(function (entry) {
-      entries.push(Object.assign({}, entry, { viewUrl: submission.viewUrl }))
-    })
-  })
-  return entries
+  return cocUtils.buildHistoryWithLinks(cert, submissionUrlsFor(cert))
 }
 
 // ============================================

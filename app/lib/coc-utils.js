@@ -11,7 +11,8 @@
 // Data source: app/data/certificates.json (materials object shape)
 //
 // Exports: getObligationStatus, isAutoAcceptCandidate,
-//          getMaterialBreakdown
+//          getMaterialBreakdown, getObligationPercent, needsAttention,
+//          filterBySearch, buildCurrentYearSubmissions, buildHistoryWithLinks
 //
 // ============================================
 
@@ -205,6 +206,122 @@ function filterBySearch (certs, searchTerm) {
 }
 
 // ============================================
+// SUBMISSIONS WITHIN A COMPLIANCE YEAR
+// ============================================
+
+/**
+ * Split a certificate into the separate submissions it represents.
+ *
+ * A producer can submit more than once in a compliance year: a cancellation
+ * ends a submission and the producer resubmits. The data model stores one cert
+ * per producer, so the sequence lives in submissionHistory — each 'Cancelled'
+ * entry closes a submission, and any entries after it belong to the next one.
+ * An 'Accepted' entry does NOT close a submission: the regulator can accept and
+ * later cancel the same one (see orgId 100167).
+ *
+ * Returns the submissions in the order they happened, each with the status it
+ * ended in and a link to the view that shows it. Closed submissions point at
+ * the frozen cancelled-submission snapshot; the last, still-open submission
+ * points at the live certificate-details page.
+ *
+ * The last submission is always the one the cert's own status describes, except
+ * where that status is Cancelled — a cancellation leaves the producer owing a
+ * new, Not submitted one, so that is appended instead.
+ *
+ * URLs are passed in rather than built here: main/ and allocation/ render the
+ * same submissions under different journeys, and only the caller knows its own
+ * base path.
+ *
+ * @param {Object} cert - Certificate (needs submissionHistory, reviewStatus,
+ *                        submissionStatus, submissionDate)
+ * @param {Object} urls - { detailsUrl, snapshotUrl } for this cert. detailsUrl
+ *                        must already carry its query string — the owed-
+ *                        submission link appends `&resubmissionView=...`.
+ * @returns {Array} [{ status, statusClass, date, viewUrl, events }] oldest first
+ */
+function buildCurrentYearSubmissions (cert, urls) {
+  var detailsUrl = urls.detailsUrl
+  var snapshotUrl = urls.snapshotUrl
+
+  var submissions = []
+  var events = []
+
+  ;(cert.submissionHistory || []).forEach(function (entry) {
+    events.push(entry)
+    if (entry.action === 'Cancelled') {
+      submissions.push({
+        status: 'Cancelled',
+        statusClass: 'govuk-tag--grey',
+        // Only the cancellation date is recorded — a closed submission's own
+        // submission date isn't in the data model.
+        date: entry.date || null,
+        viewUrl: snapshotUrl,
+        events: events
+      })
+      events = []
+    }
+  })
+
+  // Cancelling ends a submission, so the producer immediately owes a new one.
+  // That new submission exists and is Not submitted until they resubmit — it's
+  // what the regulator is waiting on, and what the Not submitted tab lists.
+  // It carries no submission date, signer or declaration yet, so it points at
+  // the certificate-details monitoring view rather than the cancelled record.
+  if (cert.reviewStatus === 'Cancelled') {
+    submissions.push({
+      status: 'Not submitted',
+      statusClass: 'govuk-tag--grey',
+      date: null,
+      viewUrl: detailsUrl + '&resubmissionView=not-submitted',
+      events: []
+    })
+    return submissions
+  }
+
+  // Whatever is left is the live submission — the one the cert's own status
+  // describes.
+  var status, statusClass
+  if (cert.reviewStatus === 'Accepted') {
+    status = 'Accepted'
+    statusClass = 'govuk-tag--teal'
+  } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
+    status = 'Not submitted'
+    statusClass = 'govuk-tag--grey'
+  } else {
+    status = 'Pending'
+    statusClass = 'govuk-tag--blue'
+  }
+  submissions.push({
+    status: status,
+    statusClass: statusClass,
+    date: cert.submissionDate || null,
+    viewUrl: detailsUrl,
+    events: events
+  })
+
+  return submissions
+}
+
+/**
+ * Decorate each current-year history entry with a link to the submission it
+ * belongs to, so the regulator can open the submission an action was taken on
+ * rather than only the latest one. Entries keep their original order.
+ *
+ * @param {Object} cert - Certificate
+ * @param {Object} urls - { detailsUrl, snapshotUrl }, as buildCurrentYearSubmissions
+ * @returns {Array} History entries, each with a viewUrl
+ */
+function buildHistoryWithLinks (cert, urls) {
+  var entries = []
+  buildCurrentYearSubmissions(cert, urls).forEach(function (submission) {
+    submission.events.forEach(function (entry) {
+      entries.push(Object.assign({}, entry, { viewUrl: submission.viewUrl }))
+    })
+  })
+  return entries
+}
+
+// ============================================
 // EXPORTS
 // ============================================
 
@@ -214,5 +331,7 @@ module.exports = {
   getMaterialBreakdown,
   getObligationPercent,
   needsAttention,
-  filterBySearch
+  filterBySearch,
+  buildCurrentYearSubmissions,
+  buildHistoryWithLinks
 }
