@@ -1,17 +1,31 @@
 {
-  "generatedAt": "2026-07-17T10:06:30.693Z",
+  "generatedAt": "2026-07-17T10:42:04.295Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "submission-lifecycle-in-allocation",
-        "title": "fix(allocation): show the cancelled submission after a cancellation",
-        "body": "Why cancelling a certificate made the cancellation disappear from search:\nthe row showed only the submission the producer now owed. Reported against\nHowco Group plc, and it hit every cancelled cert in allocation.\n\nTwo causes, both about submissionHistory being incomplete — which is what\nbuildCurrentYearSubmissions reads to find where one submission ends and the\nnext begins:\n\n- applyCancelOverride records a Cancelled entry in the session override, but\n  enrichCertificates never merged historyEntries back in, so it was written\n  and dropped on read. main/ has merged them all along.\n- The static JSON marks certs Cancelled without shipping a history array, so\n  those cancellations were invisible too.\n\nmain/ already solved both, so its backfill moves to coc-utils rather than\nbeing copied — the folders are due to be merged. main/ renders byte-identical\nHTML across search, both detail pages, the not-submitted tab and the\ncancelled tab. Searching a cancelled producer in allocation now returns the\ncancellation as well as the submission it left owing.",
+        "title": "fix(allocation): open the owed submission, not the cancelled one",
+        "body": "Why the Not submitted row linked to ?resubmissionView=not-submitted, but\nallocation's detail routes ignored the parameter — so the row said Not\nsubmitted and the page it opened said Cancelled. That is the contradiction\nthis whole change set out to remove, reintroduced one click later.\n\nmain/ has always honoured the parameter, so its overlay moves to coc-utils\nand allocation's four detail pages use it. main/ renders byte-identical\nacross search, both detail views, the not-submitted and cancelled tabs and\nthe snapshot page.",
         "date": "2026-07-17",
-        "isoDate": "2026-07-17T11:05:53+01:00",
+        "isoDate": "2026-07-17T11:40:24+01:00",
         "fileCount": 6,
         "commits": [
+          {
+            "sha": "2b392f585da737648294cefed5ca646c61e01657",
+            "shortSha": "2b392f5",
+            "subject": "fix(allocation): open the owed submission, not the cancelled one",
+            "isoDate": "2026-07-17T11:40:24+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2b392f585da737648294cefed5ca646c61e01657"
+          },
+          {
+            "sha": "31d2bd208ec156902cbff5647b51f26ae987bf93",
+            "shortSha": "31d2bd2",
+            "subject": "fix(allocation): keep allocation actions on the live submission only",
+            "isoDate": "2026-07-17T11:40:24+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/31d2bd208ec156902cbff5647b51f26ae987bf93"
+          },
           {
             "sha": "5ae6f965dcece555e251b70e405d09fd9fd4fc9f",
             "shortSha": "5ae6f96",
@@ -553,12 +567,26 @@
     "coc-iteration-2": [
       {
         "slug": "submission-lifecycle-in-allocation",
-        "title": "fix(allocation): show the cancelled submission after a cancellation",
-        "body": "Why cancelling a certificate made the cancellation disappear from search:\nthe row showed only the submission the producer now owed. Reported against\nHowco Group plc, and it hit every cancelled cert in allocation.\n\nTwo causes, both about submissionHistory being incomplete — which is what\nbuildCurrentYearSubmissions reads to find where one submission ends and the\nnext begins:\n\n- applyCancelOverride records a Cancelled entry in the session override, but\n  enrichCertificates never merged historyEntries back in, so it was written\n  and dropped on read. main/ has merged them all along.\n- The static JSON marks certs Cancelled without shipping a history array, so\n  those cancellations were invisible too.\n\nmain/ already solved both, so its backfill moves to coc-utils rather than\nbeing copied — the folders are due to be merged. main/ renders byte-identical\nHTML across search, both detail pages, the not-submitted tab and the\ncancelled tab. Searching a cancelled producer in allocation now returns the\ncancellation as well as the submission it left owing.",
+        "title": "fix(allocation): open the owed submission, not the cancelled one",
+        "body": "Why the Not submitted row linked to ?resubmissionView=not-submitted, but\nallocation's detail routes ignored the parameter — so the row said Not\nsubmitted and the page it opened said Cancelled. That is the contradiction\nthis whole change set out to remove, reintroduced one click later.\n\nmain/ has always honoured the parameter, so its overlay moves to coc-utils\nand allocation's four detail pages use it. main/ renders byte-identical\nacross search, both detail views, the not-submitted and cancelled tabs and\nthe snapshot page.",
         "date": "2026-07-17",
-        "isoDate": "2026-07-17T11:05:53+01:00",
+        "isoDate": "2026-07-17T11:40:24+01:00",
         "fileCount": 6,
         "commits": [
+          {
+            "sha": "2b392f585da737648294cefed5ca646c61e01657",
+            "shortSha": "2b392f5",
+            "subject": "fix(allocation): open the owed submission, not the cancelled one",
+            "isoDate": "2026-07-17T11:40:24+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2b392f585da737648294cefed5ca646c61e01657"
+          },
+          {
+            "sha": "31d2bd208ec156902cbff5647b51f26ae987bf93",
+            "shortSha": "31d2bd2",
+            "subject": "fix(allocation): keep allocation actions on the live submission only",
+            "isoDate": "2026-07-17T11:40:24+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/31d2bd208ec156902cbff5647b51f26ae987bf93"
+          },
           {
             "sha": "5ae6f965dcece555e251b70e405d09fd9fd4fc9f",
             "shortSha": "5ae6f96",
