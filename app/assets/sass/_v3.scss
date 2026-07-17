@@ -29,6 +29,13 @@
     vertical-align: middle;
   }
 
+  // The workload table labels each row with a th, so the shared rule above
+  // (cells only) would leave 19px names beside 16px numbers. Column headings
+  // stay 19px, matching the submission tables.
+  .v3-allocation-panel .v3-compact-table .govuk-table__body .govuk-table__header {
+    font-size: 1rem;
+  }
+
   // Strip checkbox touch-target sizing inside compact tables so rows stay tight.
   // GOV.UK sets a 44px touch target that forces row height. Reset to match
   // the visible 24px small checkbox and remove all offsets.
