@@ -1273,17 +1273,7 @@ function registerMainCocRoutes (router) {
     // review actions. The cancelled record it replaces stays reachable from
     // the Current year history.
     if (resubmissionView === 'not-submitted') {
-      cert = Object.assign({}, cert, {
-        submissionStatus: 'Not submitted',
-        reviewStatus: 'Not submitted',
-        submissionDate: null,
-        submissionTime: null,
-        reviewDate: null,
-        reviewedBy: null,
-        actionTime: null,
-        cancelReason: null,
-        cancelNote: null
-      })
+      cert = cocUtils.applyOwedSubmissionView(cert)
     }
 
     if (resubmissionView === 'pending' || resubmissionView === 'accepted') {

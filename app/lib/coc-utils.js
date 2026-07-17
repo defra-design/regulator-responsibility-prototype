@@ -13,8 +13,8 @@
 // Exports: getObligationStatus, isAutoAcceptCandidate,
 //          getMaterialBreakdown, getObligationPercent, needsAttention,
 //          filterBySearch, synthesizeCancellationDetails,
-//          withCancellationHistory, buildCurrentYearSubmissions,
-//          buildHistoryWithLinks
+//          withCancellationHistory, applyOwedSubmissionView,
+//          buildCurrentYearSubmissions, buildHistoryWithLinks
 //
 // ============================================
 
@@ -277,6 +277,39 @@ function withCancellationHistory (certs, templates) {
   })
 }
 
+/**
+ * Overlay the submission a cancellation leaves the producer owing.
+ *
+ * The data model stores one cert per producer, so the owed submission has no
+ * record of its own — it is the cancelled one with everything the producer has
+ * not done yet stripped off. It has no submission date, signer or review, so it
+ * mirrors a genuine not-submitted cert and the detail page falls into its
+ * monitoring state: live figures, no declaration, no review actions.
+ *
+ * submissionHistory is left alone, so the cancelled record it replaces stays
+ * reachable from the history.
+ *
+ * Callers reach this via `?resubmissionView=not-submitted` — the URL
+ * buildCurrentYearSubmissions hands out for an owed submission. Without it the
+ * page shows the cancelled certificate, contradicting the row that linked here.
+ *
+ * @param {Object} cert - The cancelled certificate
+ * @returns {Object} A copy representing the owed submission
+ */
+function applyOwedSubmissionView (cert) {
+  return Object.assign({}, cert, {
+    submissionStatus: 'Not submitted',
+    reviewStatus: 'Not submitted',
+    submissionDate: null,
+    submissionTime: null,
+    reviewDate: null,
+    reviewedBy: null,
+    actionTime: null,
+    cancelReason: null,
+    cancelNote: null
+  })
+}
+
 // ============================================
 // SUBMISSIONS WITHIN A COMPLIANCE YEAR
 // ============================================
@@ -406,6 +439,7 @@ module.exports = {
   filterBySearch,
   synthesizeCancellationDetails,
   withCancellationHistory,
+  applyOwedSubmissionView,
   buildCurrentYearSubmissions,
   buildHistoryWithLinks
 }
