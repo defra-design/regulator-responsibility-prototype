@@ -541,10 +541,21 @@ function enrichCertificates (sessionOverrides) {
       if (override.submissionDate) {
         merged.submissionDate = override.submissionDate
       }
+      // Merge the session's history entries with the static JSON history.
+      // applyCancelOverride records a Cancelled entry here; without this it is
+      // written and then dropped on read, so the cancelled submission is
+      // invisible to buildCurrentYearSubmissions and never appears.
+      if (override.historyEntries && override.historyEntries.length > 0) {
+        merged.submissionHistory = (c.submissionHistory || []).concat(override.historyEntries)
+      }
       return merged
     }
     return c
   })
+
+  // Every cancelled cert needs a Cancelled entry in its history, or the
+  // submission it closed cannot be seen. Same guarantee main/ makes.
+  certs = cocUtils.withCancellationHistory(certs, CANCEL_REASON_TEMPLATES)
 
   // Enrich each certificate with obligation status and breakdown
   return certs.map(function (cert) {

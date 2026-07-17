@@ -12,7 +12,9 @@
 //
 // Exports: getObligationStatus, isAutoAcceptCandidate,
 //          getMaterialBreakdown, getObligationPercent, needsAttention,
-//          filterBySearch, buildCurrentYearSubmissions, buildHistoryWithLinks
+//          filterBySearch, synthesizeCancellationDetails,
+//          withCancellationHistory, buildCurrentYearSubmissions,
+//          buildHistoryWithLinks
 //
 // ============================================
 
@@ -206,6 +208,76 @@ function filterBySearch (certs, searchTerm) {
 }
 
 // ============================================
+// CANCELLATION HISTORY
+// ============================================
+
+/**
+ * Deterministically pick cancellation details for a cert whose data doesn't
+ * carry any. Prototype-only: the static JSON marks certs Cancelled without
+ * saying why, and every view needs a reason to show.
+ *
+ * @param {string} orgId - Organisation ID (the seed, so a cert always gets the
+ *                         same reason)
+ * @param {Object} templates - CANCEL_REASON_TEMPLATES { key: { label, note } }
+ * @returns {Object} One template
+ */
+function synthesizeCancellationDetails (orgId, templates) {
+  var keys = Object.keys(templates)
+  var hash = 0
+  var seed = (orgId || '') + '-cancel-reason'
+  for (var i = 0; i < seed.length; i++) {
+    hash = ((hash << 5) - hash) + seed.charCodeAt(i)
+    hash = hash & hash
+  }
+  return templates[keys[Math.abs(hash) % keys.length]]
+}
+
+/**
+ * Make sure every cancelled cert carries a Cancelled entry in its
+ * submissionHistory, and a reason and note to go with it.
+ *
+ * Without this a cancellation is invisible to buildCurrentYearSubmissions,
+ * which reads submissionHistory to find where one submission ends and the next
+ * begins — so the cancelled submission vanishes from search and from the
+ * history table, and only the submission it left owing shows.
+ *
+ * Two sources need it: the static JSON marks certs Cancelled without shipping a
+ * history array, and a cert cancelled in-session gets its entry from the
+ * override's historyEntries — which the caller must merge in BEFORE calling
+ * this, or a second entry is synthesised on top of the real one.
+ *
+ * @param {Array} certs - Certificates, session overrides already applied
+ * @param {Object} templates - CANCEL_REASON_TEMPLATES
+ * @returns {Array} Certs, cancelled ones carrying history/reason/note
+ */
+function withCancellationHistory (certs, templates) {
+  return certs.map(function (cert) {
+    if (cert.reviewStatus !== 'Cancelled') return cert
+    var synth = synthesizeCancellationDetails(cert.orgId, templates)
+    var cancelReason = cert.cancelReason || synth.label
+    var cancelNote = cert.cancelNote || synth.note
+    var hasCancel = (cert.submissionHistory || []).some(function (h) {
+      return h.action === 'Cancelled'
+    })
+    var nextHistory = cert.submissionHistory || []
+    if (!hasCancel) {
+      nextHistory = nextHistory.concat([{
+        action: 'Cancelled',
+        date: cert.reviewDate || null,
+        time: cert.actionTime || null,
+        by: cert.reviewedBy || '',
+        reason: cancelReason
+      }])
+    }
+    return Object.assign({}, cert, {
+      cancelReason: cancelReason,
+      cancelNote: cancelNote,
+      submissionHistory: nextHistory
+    })
+  })
+}
+
+// ============================================
 // SUBMISSIONS WITHIN A COMPLIANCE YEAR
 // ============================================
 
@@ -332,6 +404,8 @@ module.exports = {
   getObligationPercent,
   needsAttention,
   filterBySearch,
+  synthesizeCancellationDetails,
+  withCancellationHistory,
   buildCurrentYearSubmissions,
   buildHistoryWithLinks
 }

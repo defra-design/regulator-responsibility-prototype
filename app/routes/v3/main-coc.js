@@ -83,14 +83,7 @@ var CANCEL_REASON_TEMPLATES = {
 }
 
 function synthesizeCancellationDetails (orgId) {
-  var keys = Object.keys(CANCEL_REASON_TEMPLATES)
-  var hash = 0
-  var seed = (orgId || '') + '-cancel-reason'
-  for (var i = 0; i < seed.length; i++) {
-    hash = ((hash << 5) - hash) + seed.charCodeAt(i)
-    hash = hash & hash
-  }
-  return CANCEL_REASON_TEMPLATES[keys[Math.abs(hash) % keys.length]]
+  return cocUtils.synthesizeCancellationDetails(orgId, CANCEL_REASON_TEMPLATES)
 }
 
 // Prototype-only: deterministically pick a follow-up status for a cancelled
@@ -171,31 +164,8 @@ function enrichCertificates (sessionOverrides) {
   // Cancelled entry so the "Current year submissions" component on the detail
   // page shows it. Static JSON cancellations don't ship a history array;
   // session-cancelled certs already get one via override.historyEntries.
-  certs = certs.map(function (cert) {
-    if (cert.reviewStatus !== 'Cancelled') return cert
-    // Synthesise cancellation details when the static JSON omits them so every
-    // cancelled cert renders with a reason/note (detail page, history table,
-    // email preview).
-    var synth = synthesizeCancellationDetails(cert.orgId)
-    var cancelReason = cert.cancelReason || synth.label
-    var cancelNote = cert.cancelNote || synth.note
-    var hasCancel = (cert.submissionHistory || []).some(function (h) { return h.action === 'Cancelled' })
-    var nextHistory = cert.submissionHistory || []
-    if (!hasCancel) {
-      nextHistory = nextHistory.concat([{
-        action: 'Cancelled',
-        date: cert.reviewDate || null,
-        time: cert.actionTime || null,
-        by: cert.reviewedBy || '',
-        reason: cancelReason
-      }])
-    }
-    return Object.assign({}, cert, {
-      cancelReason: cancelReason,
-      cancelNote: cancelNote,
-      submissionHistory: nextHistory
-    })
-  })
+  // Shared with allocation/, which needs the same guarantee — see coc-utils.
+  certs = cocUtils.withCancellationHistory(certs, CANCEL_REASON_TEMPLATES)
 
   // Enrich each certificate with obligation status and breakdown
   return certs.map(function (cert) {
