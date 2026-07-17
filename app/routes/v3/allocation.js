@@ -746,9 +746,13 @@ function getWorkloadBreakdown (certs, allocations, teamMembers) {
 
     // Distribution by submission status — mirrors the tab definitions in
     // buildListPageData so the per-caseworker figures reconcile with the
-    // Not submitted / Pending / Accepted tab counts.
+    // Not submitted / Pending / Accepted tab counts. That includes counting
+    // the submission a cancellation leaves the producer owing, exactly as the
+    // Not submitted tab now lists it.
     var notSubmitted = allocated.filter(function (c) {
-      return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late'
+      return c.submissionStatus === 'Not submitted' ||
+             c.submissionStatus === 'Late' ||
+             c.reviewStatus === 'Cancelled'
     }).length
 
     var pending = allocated.filter(function (c) {
@@ -837,7 +841,7 @@ function normaliseBulkAssignStatus (value) {
 //   Accepted      reviewStatus Accepted
 //   Not submitted submission status "Not submitted" or "Late"
 
-function buildListPageData (allCerts, currentUserId) {
+function buildListPageData (allCerts, currentUserId, journeyBase) {
   // Each tab has its own default sort.
   //   Pending       → unallocated first, then oldest submission date first
   //   Accepted      → oldest submission date first
@@ -880,20 +884,30 @@ function buildListPageData (allCerts, currentUserId) {
     return Object.assign({}, cert, { acceptedSortKey: iso + '-' + cert.orgName })
   }).sort(function (a, b) { return a.acceptedSortKey.localeCompare(b.acceptedSortKey) })
 
+  // Cancelled certs belong here because a cancellation leaves the producer
+  // owing a new submission. The row represents that new submission, not the
+  // cancelled one, so it links to the new submission's view rather than the
+  // cancelled record.
   var notSubmitted = allCerts.filter(function (c) {
-    return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late'
+    return c.submissionStatus === 'Not submitted' ||
+           c.submissionStatus === 'Late' ||
+           c.reviewStatus === 'Cancelled'
   }).map(function (cert) {
+    var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, journeyBase))
     return Object.assign({}, cert, {
+      viewUrl: submissions[submissions.length - 1].viewUrl,
       notSubmittedSortKey: padPercent(cert.obligationPercent) + '-' + cert.orgName
     })
   }).sort(function (a, b) { return a.notSubmittedSortKey.localeCompare(b.notSubmittedSortKey) })
 
   // Allocation stats — three status buckets plus a live "total allocated".
-  //   Not submitted   submissionStatus 'Not submitted' or 'Late'
+  //   Not submitted   submissionStatus 'Not submitted' or 'Late', plus the
+  //                   submission a cancellation leaves the producer owing
   //   Pending         submitted + reviewStatus Pending (allocated or not)
   //   Accepted        reviewStatus Accepted
-  // Cancelled certs are historical records (a new "Not submitted" record is
-  // generated for the producer to re-submit), so they sit outside the buckets.
+  // A cancelled cert is a historical record, but the new submission it leaves
+  // the producer owing is live work — that is what the Not submitted bucket
+  // counts, not the cancelled record itself.
   var notSubmittedStatCount = notSubmitted.length
   var pendingStatCount = pending.length
   var acceptedStatCount = accepted.length
@@ -1188,6 +1202,13 @@ function deriveDisplayStatus (cert) {
 // cancelled-submission page of its own, and the two folders are due to be
 // merged, so pointing at main's beats a fourth copy of it.
 
+// Each persona works the same submissions under its own journey, so a row's
+// link depends on who is looking. The route knows which persona it is serving;
+// the templates take the URL as data.
+function journeyBaseFor (persona) {
+  return '/' + version + '/certificates-of-compliance/allocation/' + persona
+}
+
 function submissionUrlsFor (cert, journeyBase) {
   return {
     detailsUrl: journeyBase + '/certificate-details?orgId=' + encodeURIComponent(cert.orgId),
@@ -1362,7 +1383,7 @@ function registerM3AllocationRoutes (router) {
     var complianceSchemeCount = allCerts.filter(function (c) { return c.type === 'compliance-scheme' }).length
     var typeFilteredCerts = allCerts.filter(function (c) { return c.type === producerType })
 
-    var data = buildListPageData(typeFilteredCerts, currentUser.id)
+    var data = buildListPageData(typeFilteredCerts, currentUser.id, journeyBaseFor('admin-user'))
 
     // Caseworker allocation breakdown for the team-lead allocation overview.
     // Scoped to the current producer-type view so the figures line up with the
@@ -1431,7 +1452,7 @@ function registerM3AllocationRoutes (router) {
     data.mineTab = { data: mineCerts, count: mineCerts.length }
     data.mineCount = mineCerts.length
 
-    var search = buildSearchVars(req, typeFilteredCerts, '/' + version + '/certificates-of-compliance/allocation/admin-user')
+    var search = buildSearchVars(req, typeFilteredCerts, journeyBaseFor('admin-user'))
 
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
@@ -2007,7 +2028,7 @@ function registerM3AllocationRoutes (router) {
 
     var typeFilteredCerts = allCerts.filter(function (c) { return c.type === producerType })
 
-    var data = buildListPageData(typeFilteredCerts, currentUser.id)
+    var data = buildListPageData(typeFilteredCerts, currentUser.id, journeyBaseFor('basic-user'))
 
     // Caseworker's own pile, split across two tabs. Each row is enriched with
     // displayStatus so the panel can render a status tag column.
@@ -2052,7 +2073,7 @@ function registerM3AllocationRoutes (router) {
 
     // Search is scoped to the caseworker's own pile — a basic user finds
     // work within what's assigned to them, not the whole pool.
-    var search = buildSearchVars(req, filterToMine(typeFilteredCerts, currentUser.id), '/' + version + '/certificates-of-compliance/allocation/basic-user')
+    var search = buildSearchVars(req, filterToMine(typeFilteredCerts, currentUser.id), journeyBaseFor('basic-user'))
 
     res.render(version + '/certificates-of-compliance/allocation/basic-user/certificates', Object.assign(data, search, {
       // Caseworkers no longer allocate their own work — the team lead manages
@@ -2187,7 +2208,7 @@ function registerM3AllocationRoutes (router) {
 
     // Default to the direct-producer view, matching the live team-lead page.
     var typeFilteredCerts = allCerts.filter(function (c) { return c.type === 'direct-producer' })
-    var data = buildListPageData(typeFilteredCerts, currentUser.id)
+    var data = buildListPageData(typeFilteredCerts, currentUser.id, journeyBaseFor('admin-user'))
 
     // Caseworker allocation breakdown for the "View current allocation by
     // caseworker" details — same logic as the live team-lead route.
@@ -2437,12 +2458,12 @@ function registerM3AllocationRoutes (router) {
     var allocations = req.session.data[SESSION_KEYS.DN_ALLOCATIONS] || {}
     allCerts = addAllocationData(allCerts, allocations, getDevolvedMembers())
 
-    var data = buildListPageData(allCerts, currentUser.id)
+    var data = buildListPageData(allCerts, currentUser.id, journeyBaseFor('self-organising'))
     var mineCerts = buildMineTab(allCerts, currentUser.id)
     data.mineTab = { data: mineCerts, count: mineCerts.length }
     data.mineCount = mineCerts.length
 
-    var search = buildSearchVars(req, allCerts, '/' + version + '/certificates-of-compliance/allocation/self-organising')
+    var search = buildSearchVars(req, allCerts, journeyBaseFor('self-organising'))
 
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
