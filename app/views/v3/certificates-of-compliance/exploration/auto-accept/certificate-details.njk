@@ -87,7 +87,7 @@
         {% if cert.reviewStatus == 'Accepted' %}
           {% set reviewStatusTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--teal" }) }}{% endset %}
         {% elif cert.reviewStatus == 'Cancelled' %}
-          {% set reviewStatusTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--grey" }) }}{% endset %}
+          {% set reviewStatusTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--yellow" }) }}{% endset %}
         {% endif %}
       {% endif %}
 

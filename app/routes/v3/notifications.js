@@ -229,7 +229,7 @@ function registerM2NotificationRoutes (router) {
       var statusLabel, statusClass
       if (cert.reviewStatus === 'Cancelled') {
         statusLabel = 'Cancelled'
-        statusClass = 'govuk-tag--red'
+        statusClass = 'govuk-tag--yellow'
       } else if (cert.reviewStatus === 'Accepted' && cert.obligationStatus === 'met') {
         statusLabel = 'Compliant'
         statusClass = 'govuk-tag--green'

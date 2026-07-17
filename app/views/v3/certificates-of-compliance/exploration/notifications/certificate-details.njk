@@ -152,7 +152,7 @@
           {% set completedTagHtml %}{{ govukTag({ text: "Accepted", classes: "govuk-tag--teal" }) }}{% endset %}
           {% set certRows = (certRows.push({ key: { text: "Task status" }, value: { html: completedTagHtml } }), certRows) %}
         {% elif cert.reviewStatus == 'Cancelled' %}
-          {% set cancelledTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--red" }) }}{% endset %}
+          {% set cancelledTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--yellow" }) }}{% endset %}
           {% set certRows = (certRows.push({ key: { text: "Task status" }, value: { html: cancelledTagHtml } }), certRows) %}
         {% endif %}
         {% set certRows = (certRows.push({ key: { text: "Obligation status" }, value: { html: obligationTagHtml } }), certRows) %}

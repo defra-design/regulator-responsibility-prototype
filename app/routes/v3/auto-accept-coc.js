@@ -222,7 +222,7 @@ function registerAutoAcceptCocRoutes (router) {
       var statusLabel, statusClass
       if (cert.reviewStatus === 'Cancelled') {
         statusLabel = 'Cancelled'
-        statusClass = 'govuk-tag--grey'
+        statusClass = 'govuk-tag--yellow'
       } else if (cert.reviewStatus === 'Accepted') {
         statusLabel = 'Accepted'
         statusClass = 'govuk-tag--blue'
@@ -245,7 +245,7 @@ function registerAutoAcceptCocRoutes (router) {
     var searchData = allCerts.map(function (cert) {
       var statusLabel, statusClass
       if (cert.reviewStatus === 'Cancelled') {
-        statusLabel = 'Cancelled'; statusClass = 'govuk-tag--grey'
+        statusLabel = 'Cancelled'; statusClass = 'govuk-tag--yellow'
       } else if (cert.reviewStatus === 'Accepted') {
         statusLabel = 'Accepted'; statusClass = 'govuk-tag--teal'
       } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {

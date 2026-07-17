@@ -356,7 +356,7 @@ function buildCurrentYearSubmissions (cert, urls) {
     if (entry.action === 'Cancelled') {
       submissions.push({
         status: 'Cancelled',
-        statusClass: 'govuk-tag--grey',
+        statusClass: 'govuk-tag--yellow',
         // Only the cancellation date is recorded — a closed submission's own
         // submission date isn't in the data model.
         date: entry.date || null,

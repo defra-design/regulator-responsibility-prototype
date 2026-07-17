@@ -1228,7 +1228,7 @@ function spawnNotSubmittedFor (cert) {
 
 function deriveDisplayStatus (cert) {
   if (cert.reviewStatus === 'Cancelled') {
-    return { displayStatus: 'Cancelled', displayStatusClass: 'govuk-tag--grey' }
+    return { displayStatus: 'Cancelled', displayStatusClass: 'govuk-tag--yellow' }
   }
   if (cert.reviewStatus === 'Accepted') {
     return { displayStatus: 'Accepted', displayStatusClass: 'govuk-tag--teal' }

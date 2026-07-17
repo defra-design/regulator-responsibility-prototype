@@ -88,7 +88,7 @@ var STATUS_TAG_CLASSES = {
   'Queried': 'govuk-tag--purple',
   'Granted': 'govuk-tag--green',
   'Refused': 'govuk-tag--red',
-  'Cancelled': 'govuk-tag--grey'
+  'Cancelled': 'govuk-tag--yellow'
 }
 
 // ============================================
