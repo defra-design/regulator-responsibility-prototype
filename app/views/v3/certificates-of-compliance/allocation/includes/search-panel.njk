@@ -113,7 +113,12 @@
             {% for cert in searchResults %}
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell">
-                  <a href="{{ detailBasePath }}?orgId={{ cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
+                  {# Each row is one submission, so it opens the submission it
+                     describes: a closed one its frozen snapshot, the live one
+                     the certificate. viewUrl comes from the route; the
+                     detailBasePath fallback covers the component previews,
+                     which render this include with stub data. #}
+                  <a href="{{ cert.viewUrl if cert.viewUrl else detailBasePath + '?orgId=' + cert.orgId }}" class="govuk-link govuk-link--no-visited-state">{{ cert.orgName }}</a>
                 </td>
                 <td class="govuk-table__cell">{{ cert.orgId }}</td>
                 <td class="govuk-table__cell">

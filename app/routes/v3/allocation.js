@@ -1181,6 +1181,21 @@ function deriveDisplayStatus (cert) {
 }
 
 // ============================================
+// HELPER: URLs for a cert's submissions within a journey
+// ============================================
+//
+// A closed submission opens main's frozen snapshot — allocation has no
+// cancelled-submission page of its own, and the two folders are due to be
+// merged, so pointing at main's beats a fourth copy of it.
+
+function submissionUrlsFor (cert, journeyBase) {
+  return {
+    detailsUrl: journeyBase + '/certificate-details?orgId=' + encodeURIComponent(cert.orgId),
+    snapshotUrl: '/' + version + '/certificates-of-compliance/main/cancelled-submission?orgId=' + encodeURIComponent(cert.orgId)
+  }
+}
+
+// ============================================
 // HELPER: Build search variables for list pages
 // ============================================
 //
@@ -1188,8 +1203,13 @@ function deriveDisplayStatus (cert) {
 // cert list (already filtered to producer-type / region as relevant),
 // and returns the term + enriched server-side results + the trimmed
 // JSON dataset the client-side v3-search module uses for live results.
+//
+// Results are one row per SUBMISSION, not per producer: a producer that was
+// cancelled and resubmitted made two, and the cancellation is the reason the
+// resubmission exists. Newest first, so the current submission leads and
+// closed ones fall below it.
 
-function buildSearchVars (req, scopedCerts) {
+function buildSearchVars (req, scopedCerts, journeyBase) {
   // The form is submitted via GET, so the param is present (but empty) when
   // the user clicks Search without typing anything — that's the error case.
   var rawSearch = req.query['mvp-coc-search']
@@ -1197,9 +1217,17 @@ function buildSearchVars (req, scopedCerts) {
   var searchError = typeof rawSearch !== 'undefined' && !searchTerm
   var searchResults = []
   if (searchTerm) {
-    searchResults = filterBySearch(scopedCerts, searchTerm).map(function (cert) {
-      return Object.assign({}, cert, deriveDisplayStatus(cert))
-    })
+    searchResults = filterBySearch(scopedCerts, searchTerm).reduce(function (rows, cert) {
+      var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, journeyBase))
+      submissions.slice().reverse().forEach(function (submission) {
+        rows.push(Object.assign({}, cert, {
+          displayStatus: submission.status,
+          displayStatusClass: submission.statusClass,
+          viewUrl: submission.viewUrl
+        }))
+      })
+      return rows
+    }, [])
   }
   var searchData = scopedCerts.map(function (cert) {
     var d = deriveDisplayStatus(cert)
@@ -1403,7 +1431,7 @@ function registerM3AllocationRoutes (router) {
     data.mineTab = { data: mineCerts, count: mineCerts.length }
     data.mineCount = mineCerts.length
 
-    var search = buildSearchVars(req, typeFilteredCerts)
+    var search = buildSearchVars(req, typeFilteredCerts, '/' + version + '/certificates-of-compliance/allocation/admin-user')
 
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
@@ -2024,7 +2052,7 @@ function registerM3AllocationRoutes (router) {
 
     // Search is scoped to the caseworker's own pile — a basic user finds
     // work within what's assigned to them, not the whole pool.
-    var search = buildSearchVars(req, filterToMine(typeFilteredCerts, currentUser.id))
+    var search = buildSearchVars(req, filterToMine(typeFilteredCerts, currentUser.id), '/' + version + '/certificates-of-compliance/allocation/basic-user')
 
     res.render(version + '/certificates-of-compliance/allocation/basic-user/certificates', Object.assign(data, search, {
       // Caseworkers no longer allocate their own work — the team lead manages
@@ -2414,7 +2442,7 @@ function registerM3AllocationRoutes (router) {
     data.mineTab = { data: mineCerts, count: mineCerts.length }
     data.mineCount = mineCerts.length
 
-    var search = buildSearchVars(req, allCerts)
+    var search = buildSearchVars(req, allCerts, '/' + version + '/certificates-of-compliance/allocation/self-organising')
 
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
