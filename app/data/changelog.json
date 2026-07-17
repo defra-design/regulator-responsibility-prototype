@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-07-17T10:42:04.295Z",
+  "generatedAt": "2026-07-17T10:51:28.546Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "submission-lifecycle-in-allocation",
-        "title": "fix(allocation): open the owed submission, not the cancelled one",
-        "body": "Why the Not submitted row linked to ?resubmissionView=not-submitted, but\nallocation's detail routes ignored the parameter — so the row said Not\nsubmitted and the page it opened said Cancelled. That is the contradiction\nthis whole change set out to remove, reintroduced one click later.\n\nmain/ has always honoured the parameter, so its overlay moves to coc-utils\nand allocation's four detail pages use it. main/ renders byte-identical\nacross search, both detail views, the not-submitted and cancelled tabs and\nthe snapshot page.",
+        "title": "fix(allocation): show a caseworker the submission they are chasing",
+        "body": "Why the team lead's workload table counted the submission a cancellation\nleaves owing against a caseworker, but the caseworker's own task list did\nnot show it. The team lead saw Sarah Sheridan carrying 3 not-submitted\ncases; Sarah's To action tab showed 10 items, none of them those 3. The two\nviews described the same work and disagreed.\n\nIntroduced by this change set: the Not submitted tab and the workload column\nstarted counting owed submissions, but the caseworker's To action tab is a\nseparate path that still filed a cancellation as finished and stopped there.\n\nA cancellation now produces both, which is what it means: the submission it\nclosed is finished work and stays in Completed, and the one it leaves owing\nis live work in To action. The row carries the owed submission's own state,\nso it reads Not submitted with no submission date rather than against the\ndate the cancelled one came in. Sarah's list goes to 13 and reconciles with\nthe team lead's 3 + 10.",
         "date": "2026-07-17",
-        "isoDate": "2026-07-17T11:40:24+01:00",
+        "isoDate": "2026-07-17T11:51:03+01:00",
         "fileCount": 6,
         "commits": [
+          {
+            "sha": "a2e4645af467a5743514836271994b6b59748b9e",
+            "shortSha": "a2e4645",
+            "subject": "fix(allocation): show a caseworker the submission they are chasing",
+            "isoDate": "2026-07-17T11:51:03+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a2e4645af467a5743514836271994b6b59748b9e"
+          },
           {
             "sha": "2b392f585da737648294cefed5ca646c61e01657",
             "shortSha": "2b392f5",
@@ -567,12 +574,19 @@
     "coc-iteration-2": [
       {
         "slug": "submission-lifecycle-in-allocation",
-        "title": "fix(allocation): open the owed submission, not the cancelled one",
-        "body": "Why the Not submitted row linked to ?resubmissionView=not-submitted, but\nallocation's detail routes ignored the parameter — so the row said Not\nsubmitted and the page it opened said Cancelled. That is the contradiction\nthis whole change set out to remove, reintroduced one click later.\n\nmain/ has always honoured the parameter, so its overlay moves to coc-utils\nand allocation's four detail pages use it. main/ renders byte-identical\nacross search, both detail views, the not-submitted and cancelled tabs and\nthe snapshot page.",
+        "title": "fix(allocation): show a caseworker the submission they are chasing",
+        "body": "Why the team lead's workload table counted the submission a cancellation\nleaves owing against a caseworker, but the caseworker's own task list did\nnot show it. The team lead saw Sarah Sheridan carrying 3 not-submitted\ncases; Sarah's To action tab showed 10 items, none of them those 3. The two\nviews described the same work and disagreed.\n\nIntroduced by this change set: the Not submitted tab and the workload column\nstarted counting owed submissions, but the caseworker's To action tab is a\nseparate path that still filed a cancellation as finished and stopped there.\n\nA cancellation now produces both, which is what it means: the submission it\nclosed is finished work and stays in Completed, and the one it leaves owing\nis live work in To action. The row carries the owed submission's own state,\nso it reads Not submitted with no submission date rather than against the\ndate the cancelled one came in. Sarah's list goes to 13 and reconciles with\nthe team lead's 3 + 10.",
         "date": "2026-07-17",
-        "isoDate": "2026-07-17T11:40:24+01:00",
+        "isoDate": "2026-07-17T11:51:03+01:00",
         "fileCount": 6,
         "commits": [
+          {
+            "sha": "a2e4645af467a5743514836271994b6b59748b9e",
+            "shortSha": "a2e4645",
+            "subject": "fix(allocation): show a caseworker the submission they are chasing",
+            "isoDate": "2026-07-17T11:51:03+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a2e4645af467a5743514836271994b6b59748b9e"
+          },
           {
             "sha": "2b392f585da737648294cefed5ca646c61e01657",
             "shortSha": "2b392f5",
