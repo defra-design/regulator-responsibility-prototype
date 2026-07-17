@@ -326,7 +326,39 @@ function _systemActivityItem (event, e) {
   }
 }
 
-function buildActivityFor (req, orgId, cert) {
+// Which submission does each event belong to?
+//
+// Same rule as coc-utils' buildCurrentYearSubmissions — a cancellation closes a
+// submission, so every event up to and including the LAST cancellation belongs
+// to a closed one, and anything after it belongs to the live submission. The
+// rule is applied here rather than reusing that function because the timeline
+// reads the curated activityLog where one exists, and the two sources can
+// disagree: orgId 100105's activityLog records one cancellation and an
+// acceptance, its submissionHistory two cancellations. The timeline has to link
+// to the submissions it is actually showing.
+//
+// Only the submission's own lifecycle events are linked. A note or an
+// assignment is commentary about the work, not the submission record.
+var LINKED_ACTIVITY_EVENTS = ['submitted', 'accepted', 'cancelled']
+
+function addSubmissionLinks (items, events, cert, urls) {
+  if (!urls) return
+  var lastCancel = -1
+  events.forEach(function (e, i) {
+    if (e === 'cancelled') lastCancel = i
+  })
+  // A cancelled cert's live submission is the one the producer now owes.
+  var liveUrl = cert && cert.reviewStatus === 'Cancelled'
+    ? urls.detailsUrl + '&resubmissionView=not-submitted'
+    : urls.detailsUrl
+  items.forEach(function (item, i) {
+    if (item.kind !== 'system') return
+    if (LINKED_ACTIVITY_EVENTS.indexOf(item.event) === -1) return
+    item.viewUrl = i <= lastCancel ? urls.snapshotUrl : liveUrl
+  })
+}
+
+function buildActivityFor (req, orgId, cert, urls) {
   var items = []
 
   // System events. A curated activityLog takes precedence and is the full,
@@ -351,11 +383,15 @@ function buildActivityFor (req, orgId, cert) {
         items.push(_systemActivityItem(e.type, e))
       }
     })
+    addSubmissionLinks(items, log.map(function (e) { return e.type }), cert, urls)
   } else {
     var history = (cert && cert.submissionHistory) || []
     history.forEach(function (e) {
       items.push(_systemActivityItem((e.action || '').toLowerCase(), e))
     })
+    addSubmissionLinks(items, history.map(function (e) {
+      return (e.action || '').toLowerCase()
+    }), cert, urls)
   }
 
   // Live unassign events (session) — recorded by the unassign action.
@@ -1518,7 +1554,7 @@ function registerM3AllocationRoutes (router) {
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
-      activity: buildActivityFor(req, orgId, cert),
+      activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor('admin-user'))),
       commentError: takeCommentError(req),
       isTeamLead: true,
       addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/admin-user/add-comment',
@@ -2133,7 +2169,7 @@ function registerM3AllocationRoutes (router) {
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
-      activity: buildActivityFor(req, orgId, cert),
+      activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor('basic-user'))),
       commentError: takeCommentError(req),
       isTeamLead: false,
       addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/basic-user/add-comment',
@@ -2176,7 +2212,7 @@ function registerM3AllocationRoutes (router) {
 
     res.render(version + '/certificates-of-compliance/allocation/examples/submission-history', {
       cert: cert,
-      activity: buildActivityFor(req, orgId, cert),
+      activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor('admin-user'))),
       isTeamLead: false,
       addCommentUrl: '/' + version + '/certificates-of-compliance/allocation/examples/submission-history-add-comment',
       version: version
@@ -2520,7 +2556,7 @@ function registerM3AllocationRoutes (router) {
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
-      activity: buildActivityFor(req, orgId, cert),
+      activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor('self-organising'))),
       isTeamLead: false,
       addCommentUrl: SO_BASE + '/add-comment',
       version: version
@@ -3054,7 +3090,7 @@ function registerM3AllocationRoutes (router) {
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
-      activity: buildActivityFor(req, orgId, cert),
+      activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor('preassigned'))),
       isTeamLead: false,
       addCommentUrl: PA_BASE + '/add-comment',
       version: version

@@ -5,7 +5,10 @@
    Inputs:
      activity       Array of items, newest-first, built by buildActivityFor.
                     Each item: { kind: 'system' | 'note', ... }
-                      system: action, by, reason, dateText, timeText
+                      system: action, by, reason, dateText, timeText, and
+                              viewUrl on submission events (submitted /
+                              accepted / cancelled) — the submission the action
+                              was taken on
                       note:   author, roleLabel, teamLabel, region, text,
                               timestamp, timeText
      addCommentUrl  POST endpoint for the add-note form
@@ -70,9 +73,20 @@
       {% set dateHtml %}{{ noteDate }}{% if item.timeText %}<br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">at {{ item.timeText }}</span>{% endif %}{% endset %}
     {% endif %}
 
+    {# Each submission event links to the submission it was taken on — a
+       cancelled one opens its frozen snapshot, the live one opens this page's
+       certificate. Notes and assignment events are commentary about the work
+       rather than the submission record, so they carry no link. #}
+    {% set viewLinkHtml %}
+      {% if item.viewUrl %}
+        <a href="{{ item.viewUrl }}" class="govuk-link govuk-link--no-visited-state">View submission<span class="govuk-visually-hidden"> from {{ item.dateText }}</span></a>
+      {% endif %}
+    {% endset %}
+
     {% set activityRows = (activityRows.push([
       { html: dateHtml },
-      { html: descHtml }
+      { html: descHtml },
+      { html: viewLinkHtml }
     ]), activityRows) %}
   {% endfor %}
 
@@ -81,7 +95,8 @@
     captionClasses: "govuk-visually-hidden",
     head: [
       { text: "Date", classes: "govuk-!-width-one-quarter" },
-      { text: "Description" }
+      { text: "Description" },
+      { html: '<span class="govuk-visually-hidden">Actions</span>' }
     ],
     rows: activityRows
   }) }}
