@@ -1287,11 +1287,16 @@ function buildSearchVars (req, scopedCerts, journeyBase) {
   if (searchTerm) {
     searchResults = filterBySearch(scopedCerts, searchTerm).reduce(function (rows, cert) {
       var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, journeyBase))
-      submissions.slice().reverse().forEach(function (submission) {
+      // Newest first, so the live submission leads and closed ones sit below.
+      // Only the live one carries the allocation state and actions: a
+      // caseworker is assigned a producer's current case, not a submission
+      // that closed months ago.
+      submissions.slice().reverse().forEach(function (submission, i) {
         rows.push(Object.assign({}, cert, {
           displayStatus: submission.status,
           displayStatusClass: submission.statusClass,
-          viewUrl: submission.viewUrl
+          viewUrl: submission.viewUrl,
+          isLiveSubmission: i === 0
         }))
       })
       return rows
@@ -1546,6 +1551,13 @@ function registerM3AllocationRoutes (router) {
     var cert = allCerts.find(function (c) { return c.orgId === orgId })
     if (!cert) {
       return res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificates')
+    }
+
+    // The submission a cancellation leaves owing has no record of its own, so
+    // overlay it — otherwise the row that linked here says Not submitted and
+    // the page it opens says Cancelled. Same view main/ shows.
+    if (req.query.resubmissionView === 'not-submitted') {
+      cert = cocUtils.applyOwedSubmissionView(cert)
     }
 
     var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
@@ -2157,6 +2169,13 @@ function registerM3AllocationRoutes (router) {
       return res.redirect('/' + version + '/certificates-of-compliance/allocation/basic-user/certificates')
     }
 
+    // The submission a cancellation leaves owing has no record of its own, so
+    // overlay it — otherwise the row that linked here says Not submitted and
+    // the page it opens says Cancelled. Same view main/ shows.
+    if (req.query.resubmissionView === 'not-submitted') {
+      cert = cocUtils.applyOwedSubmissionView(cert)
+    }
+
     var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
     var isMine = cert.allocatedTo === currentUser.id
     var isUnallocated = !cert.allocatedTo
@@ -2543,6 +2562,13 @@ function registerM3AllocationRoutes (router) {
     var cert = allCerts.find(function (c) { return c.orgId === orgId })
     if (!cert) {
       return res.redirect(SO_BASE + '/certificates')
+    }
+
+    // The submission a cancellation leaves owing has no record of its own, so
+    // overlay it — otherwise the row that linked here says Not submitted and
+    // the page it opens says Cancelled. Same view main/ shows.
+    if (req.query.resubmissionView === 'not-submitted') {
+      cert = cocUtils.applyOwedSubmissionView(cert)
     }
 
     var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
@@ -3079,6 +3105,13 @@ function registerM3AllocationRoutes (router) {
     var cert = allCerts.find(function (c) { return c.orgId === orgId })
     if (!cert) {
       return res.redirect(PA_BASE + '/certificates')
+    }
+
+    // The submission a cancellation leaves owing has no record of its own, so
+    // overlay it — otherwise the row that linked here says Not submitted and
+    // the page it opens says Cancelled. Same view main/ shows.
+    if (req.query.resubmissionView === 'not-submitted') {
+      cert = cocUtils.applyOwedSubmissionView(cert)
     }
 
     var isMonitoring = cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
