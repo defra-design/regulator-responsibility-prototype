@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>Caseworking for direct registrants — kick-off</title>
-  <meta name="description" content="A high-level product brief to open the kick-off for building caseworking into the service for the direct registrants team: the problem, who it is for, scope, the user needs it targets, and the decisions the room needs to make.">
+  <meta name="description" content="A high-level product brief to open the kick-off for building caseworking into the service for the direct registrants team: which capability to build first, the evidence behind each position, where the evidence ran out, and the decisions the room needs to make.">
   <meta name="artifact-type" content="product">
-  <meta name="artifact-date" content="2026-07-13">
+  <meta name="artifact-date" content="2026-07-17">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -38,9 +38,25 @@
     table.needs th, table.needs td { vertical-align: top; }
     table.needs .uid { font-weight: 700; white-space: nowrap; }
 
+    /* Stack rank */
+    .rank { border-top: 3px solid #0b0c0c; padding: 18px 0 20px; }
+    .rank__head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+    .rank__pos { font-size: 2rem; font-weight: 700; line-height: 1; flex: none; }
+    .rank__title { margin: 0; }
+    .rank__tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+    .rank__body { max-width: 40em; }
+    .rank__meta { font-size: 16px; margin: 10px 0 0; }
+    .rank__meta dt { font-weight: 700; }
+    .rank__meta dd { margin: 0 0 8px; }
+    .uid { font-weight: 700; white-space: nowrap; }
+
+    /* Gaps */
+    .gap h3 { margin-bottom: 4px; }
+
     @media print {
       .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
     }
+
   </style>
 </head>
 <body class="govuk-template__body">
@@ -96,18 +112,13 @@
           <h1 class="govuk-heading-xl">Caseworking for direct registrants</h1>
 
           <div class="value-prop">
-            <p>Build what the direct registrants team's spreadsheets do into the service &mdash; prove it with this one team, and use it to prove the pattern for every team.</p>
+            <p>Compliance checks are the right target. They cannot be the first move: the submission feed gates them, and its history decision cannot be reversed later.</p>
           </div>
-
-          <p class="govuk-body govuk-!-margin-top-6">A starter for the kick-off. It sets out the problem, who this is for, what is in and out of scope, the user needs it targets, and the decisions the room needs to make. It draws on the <a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">caseworking strategy</a> and the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a>.</p>
 
           <h2 class="govuk-heading-l govuk-!-margin-top-6">The problem</h2>
           <p class="govuk-body">RPD holds the two ends of the direct registrants team's work &mdash; the submission comes in, the decision is recorded &mdash; and everything between happens off the service. The team runs its checks in registration and H2 checklists, and manages allocation, status and outcomes in trackers &mdash; around five spreadsheets in all, across its large and small producer strands. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/regulator-workflow">regulator workflow</a>, <a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>)</span></p>
 
           <p class="govuk-body">This is the largest team relative to the producers it manages &mdash; growing from 40 to 120, managing around 5% of producers, the least experienced users, recruiting now. That is where caseworker hours concentrate, so it is where moving work into the service removes the most manual effort first &mdash; and new starters can learn the system rather than the spreadsheets. <span class="src">(<a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-team-size-ways-of-working">team size and ways of working</a>)</span></p>
-
-          <h2 class="govuk-heading-l govuk-!-margin-top-6">What good looks like</h2>
-          <p class="govuk-body">The team no longer needs its spreadsheet for the job a release takes on. Caseworkers and the casework admin do that job in the service, on live data, with the deterministic checks run for them &mdash; and it beats the spreadsheet on speed and trust from day one.</p>
 
           <h2 class="govuk-heading-l govuk-!-margin-top-6">Who it is for</h2>
           <ul class="govuk-list govuk-list--bullet">
@@ -115,94 +126,205 @@
             <li><strong>The casework admin</strong> &mdash; seeing what has come in, allocating work, and balancing load across the team.</li>
           </ul>
 
+          <h2 class="govuk-heading-l govuk-!-margin-top-6">Is checking the thing to build first?</h2>
+          <p class="govuk-body">Half of the instinct holds. Compliance checks are the highest-value capability here, and the only one that produces the compliance risk view the <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram">vision</a> names. The rulebook is already written down &mdash; 74 check types across 28 real regulator files, around two thirds of them deterministic, many already working Excel formulas. That is lifting a specification, not gathering requirements. Checks are also the largest single reason grey IT exists, and reduction in grey IT use is the shared measure under Outcomes 1 and 2. <span class="src">(<a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">grey IT feature gaps</a>)</span></p>
+
+          <p class="govuk-body">Two things do not hold.</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li><strong>&ldquo;First&rdquo; is not available.</strong> Checks have the longest dependency chain of anything here: the read-only feed, retained versioned history, Companies House, enrolment access, a surface to show findings on, and a rulebook the regulators agree. None exist.</li>
+            <li><strong>&ldquo;The rest is efficiency that only pays once effectiveness improves&rdquo; is an assertion.</strong> It appears in no user need, no research observation and no strategy doc. The evidence cuts against the classification: the feed and retained history are preconditions of checks existing at all; the producer view is the surface checks run on; allocation is what routes a check result to a person; payment blocks the registration decision at the 1 October peak.</li>
+          </ul>
+
+          <p class="govuk-body">Restated to match the evidence: <strong>checks are the centre of gravity, and the feed and allocation exist to make checks possible and to make their output land.</strong> That puts them before checks, not after, without moving checks from the centre.</p>
+
+          <p class="govuk-body">One caution on the whole rank. No capability below has a baseline &mdash; no measured time per check, caseload or queue length. So &ldquo;the rest is not impactful&rdquo; cannot be supported in either direction, and neither can any confident ordering claim.</p>
+
         </div>
       </div>
 
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-6">Scope of this slice</h2>
+          <h2 class="govuk-heading-l govuk-!-margin-top-6">What to build first</h2>
+          <p class="govuk-body govuk-!-margin-bottom-6">Seven candidates, ranked. Evidence strength is graded honestly &mdash; where a position rests on judgement rather than research, it says so.</p>
 
-          <div class="govuk-grid-row">
-            <div class="govuk-grid-column-one-half govuk-!-margin-bottom-4">
-              <div class="scope scope--in">
-                <h3 class="govuk-heading-m">In scope</h3>
-                <ul class="govuk-list govuk-list--bullet">
-                  <li>The direct registrants annual process, for both large and small producers:
-                    <ul class="govuk-list govuk-list--bullet">
-                      <li>large producers &mdash; registration (including H1 packaging data), the H2 packaging data submission, and the certificate of compliance</li>
-                      <li>small producers &mdash; a single annual registration (organisation details, packaging data and fee), due 1 April, with no H2 and no certificate</li>
-                    </ul>
-                  </li>
-                  <li>Compliance checks &mdash; the core of the work, and a whole area in their own right. They span:
-                    <ul class="govuk-list govuk-list--bullet">
-                      <li>data validation &mdash; rules about a single submission</li>
-                      <li>deterministic checks &mdash; automatic pass/fail against other sources and previous submissions, where automation starts</li>
-                      <li>human investigation &mdash; judgement and follow-up the system supports but does not make</li>
-                    </ul>
-                  </li>
-                  <li>Casework support around the checks &mdash; allocation, prioritising work, case notes and actioning</li>
-                </ul>
-              </div>
+          <div class="rank">
+            <div class="rank__head">
+              <span class="rank__pos">1</span>
+              <h3 class="govuk-heading-m rank__title">Trusted data &mdash; the read-only submission feed, keeping every version from day one</h3>
             </div>
-            <div class="govuk-grid-column-one-half govuk-!-margin-bottom-4">
-              <div class="scope scope--out">
-                <h3 class="govuk-heading-m">Out of scope, for now</h3>
-                <ul class="govuk-list govuk-list--bullet">
-                  <li>Scheme operators and members &mdash; the teams managing the other 95% of producers</li>
-                  <li>Payments reconciliation, if it blocks &mdash; flag as a dependency</li>
-                  <li>An admin tool to configure the checks (CC5)</li>
-                  <li>Rolling out to the other three regulators before the pattern is proven</li>
-                </ul>
-              </div>
+            <p class="rank__tags">
+              <strong class="govuk-tag govuk-tag--grey">Foundation</strong>
+              <strong class="govuk-tag govuk-tag--green">Strong evidence</strong>
+            </p>
+            <div class="rank__body">
+              <p class="govuk-body">Every other capability names this as a dependency. It has none of its own. The strategy calls the CDP&ndash;Azure connection the one risky integration, and says to prove it through a real submission peak so &ldquo;the feed works&rdquo; is known, not assumed.</p>
+              <p class="govuk-body">It carries the one irreversible decision here. RPD overwrites data on resubmission and hides it after 6 months, so CDP keeps its own copy of every version received, from day one. History that is not captured cannot be recovered. Deferring this is not neutral.</p>
+              <p class="govuk-body"><strong>Risk to hold:</strong> this is the least certain thing in the rank. What access RPD's owners will grant, on what mechanism and timeline, is an open question &mdash; and the feed delivers no user-visible value on its own.</p>
+              <dl class="rank__meta">
+                <dt>User needs</dt>
+                <dd><span class="uid">TD1&ndash;TD3</span>, <span class="uid">SPV3</span>, <span class="uid">CC1&ndash;CC4</span></dd>
+                <dt>Outcome</dt>
+                <dd>Outcome 2 &mdash; regulators trust the data they are working with. The only capability that can move it.</dd>
+                <dt>Sources</dt>
+                <dd class="src"><a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">caseworking strategy</a>, <a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">data comparison evidence base</a>, <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a></dd>
+              </dl>
             </div>
           </div>
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-4">User needs this targets</h2>
-          <p class="govuk-body">The needs this work most directly serves, from the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a> register. IDs link each design back to a need.</p>
+          <div class="rank">
+            <div class="rank__head">
+              <span class="rank__pos">2</span>
+              <h3 class="govuk-heading-m rank__title">Compliance checks &mdash; binary pass/fail on the feed first, then validation at upload</h3>
+            </div>
+            <p class="rank__tags">
+              <strong class="govuk-tag govuk-tag--blue">Core</strong>
+              <strong class="govuk-tag govuk-tag--green">Strong evidence</strong>
+            </p>
+            <div class="rank__body">
+              <p class="govuk-body">This is where the manual work is, and the only capability whose replacement can be proved rather than argued. 49 of 74 check types are deterministic and many are already Excel formulas, so the system's result can be checked against the spreadsheet row by row. Volume is documented: 88 checks across three checklists for one large direct registrant. Regulators built the engine themselves &mdash; revealed preference, not a stated want.</p>
+              <p class="govuk-body">Start with binary checks, read-only, running alongside current practice. Auto-clearing and retiring any spreadsheet come last, deliberately: a wrongly auto-cleared producer is never looked at again.</p>
+              <p class="govuk-body"><strong>Risks to hold:</strong> no time-saving has been measured. Some source workbooks contain broken formula references, so lifted rules could carry errors forward. And a checks engine regulators cannot edit themselves risks recreating the frozen-in-time problem that caused grey IT in the first place <span class="uid">(CC5)</span>.</p>
+              <dl class="rank__meta">
+                <dt>User needs</dt>
+                <dd><span class="uid">CC1&ndash;CC5</span>, <span class="uid">SPV2</span>, <span class="uid">SPV4</span>, <span class="uid">TD1</span>, <span class="uid">SAN2</span>, <span class="uid">ALLOC-20</span>, <span class="uid">ALLOC-22</span></dd>
+                <dt>Outcome</dt>
+                <dd>Outcome 1 &mdash; regulators take less time to identify non-compliance. 11 of the 28 spreadsheets run or script the checks themselves.</dd>
+                <dt>Depends on</dt>
+                <dd>The feed &middot; allocation &middot; a thin producer view</dd>
+                <dt>Sources</dt>
+                <dd class="src"><a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">spreadsheet landscape analysis</a>, <a class="govuk-link" href="/docs/caseworking/product/compliance-checking-opportunities">compliance checking opportunities</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-compliance-checks-off-the-system">problem statement: checks off the system</a></dd>
+              </dl>
+            </div>
+          </div>
 
-          <table class="govuk-table needs">
-            <caption class="govuk-table__caption govuk-table__caption--m">User needs by theme</caption>
-            <thead class="govuk-table__head">
-              <tr class="govuk-table__row">
-                <th scope="col" class="govuk-table__header govuk-!-width-one-quarter">Theme</th>
-                <th scope="col" class="govuk-table__header">Needs</th>
-                <th scope="col" class="govuk-table__header">Role in this slice</th>
-              </tr>
-            </thead>
-            <tbody class="govuk-table__body">
-              <tr class="govuk-table__row">
-                <th scope="row" class="govuk-table__header">Case work allocation</th>
-                <td class="govuk-table__cell"><span class="uid">CWA1&ndash;CWA4</span>; <span class="uid">ALLOC-01&ndash;ALLOC-22</span> &mdash; manage daily workload, allocate cases, view and prioritise casework</td>
-                <td class="govuk-table__cell">Primary</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <th scope="row" class="govuk-table__header">Compliance checks</th>
-                <td class="govuk-table__cell"><span class="uid">CC1</span>, <span class="uid">CC2</span>, <span class="uid">CC4</span> &mdash; run checks automatically, flag issues, check against Companies House</td>
-                <td class="govuk-table__cell">Primary</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <th scope="row" class="govuk-table__header">Single producer view</th>
-                <td class="govuk-table__cell"><span class="uid">SPV1</span>, <span class="uid">SPV2</span>, <span class="uid">SPV3</span>, <span class="uid">SPV5</span> &mdash; one view of a producer, progress, historical submissions, case notes</td>
-                <td class="govuk-table__cell">Primary</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <th scope="row" class="govuk-table__header">Trusted data</th>
-                <td class="govuk-table__cell"><span class="uid">TD1</span>, <span class="uid">TD2</span> &mdash; live data from a single source of truth</td>
-                <td class="govuk-table__cell">Foundational &mdash; delivered by the submission data feed</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <th scope="row" class="govuk-table__header">Notifications</th>
-                <td class="govuk-table__cell"><span class="uid">SAN2</span> &mdash; surface new and prioritised events instead of hunting for them</td>
-                <td class="govuk-table__cell">Supporting</td>
-              </tr>
-              <tr class="govuk-table__row">
-                <th scope="row" class="govuk-table__header">Payment checks</th>
-                <td class="govuk-table__cell"><span class="uid">PAY1</span> &mdash; see when a producer has paid</td>
-                <td class="govuk-table__cell">Supporting &mdash; subject to the payments dependency</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="rank">
+            <div class="rank__head">
+              <span class="rank__pos">3</span>
+              <h3 class="govuk-heading-m rank__title">Retained versioned history and cross-period comparison</h3>
+            </div>
+            <p class="rank__tags">
+              <strong class="govuk-tag govuk-tag--blue">Core</strong>
+              <strong class="govuk-tag govuk-tag--green">Strong evidence</strong>
+            </p>
+            <div class="rank__body">
+              <p class="govuk-body">Not a separate release. It is a property of the feed, and the decision is made at feed-build time. It is listed separately because the room has to decide it explicitly.</p>
+              <p class="govuk-body">The best-triangulated need here: two methods, two time points, two regulators, plus a workaround regulators pay to maintain. The evidence base states the throughline &mdash; manual comparison is driven by three RPD limits (retention, no resubmission trail, no live data). Fixing those removes the need; new reporting alone will not. The comparison logic already exists as working formulae, and the EA's risk-scoring rules are all cross-period deltas.</p>
+              <p class="govuk-body"><strong>Risks to hold:</strong> the &plusmn;20% year-on-year threshold and the EA's risk point values are working convention, not researched standards. Whether pre-feed history can be backfilled at all is unknown. Whether graded flags rank the right producers is untested, so they should ship read-only first.</p>
+              <dl class="rank__meta">
+                <dt>User needs</dt>
+                <dd><span class="uid">SPV3</span>, <span class="uid">SPV4</span>, <span class="uid">CC1&ndash;CC3</span>, <span class="uid">TD1&ndash;TD3</span></dd>
+                <dt>Outcome</dt>
+                <dd>Outcome 2 &mdash; regulators are confident they know what has happened until now. Also feeds Outcome 1.</dd>
+                <dt>Depends on</dt>
+                <dd>The feed</dd>
+                <dt>Sources</dt>
+                <dd class="src"><a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">data comparison evidence base</a>, <a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-comparing-data-across-reporting-periods">problem statement: comparing data</a>, <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">direct registrant checklist</a></dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="rank">
+            <div class="rank__head">
+              <span class="rank__pos">4</span>
+              <h3 class="govuk-heading-m rank__title">Single producer view &mdash; the surface checks and their evidence land on</h3>
+            </div>
+            <p class="rank__tags">
+              <strong class="govuk-tag govuk-tag--grey">Supporting</strong>
+              <strong class="govuk-tag govuk-tag--blue">Moderate evidence</strong>
+            </p>
+            <div class="rank__body">
+              <p class="govuk-body">The strategy does not treat this as a standalone deliverable. It is the surface the checks run on, so it is sequenced as part of the first thread rather than as its own release. Build it as thin as the first check needs, then grow it.</p>
+              <p class="govuk-body">The need itself is direct and repeated across four of the eight teams &mdash; &ldquo;There is no single view of a producer on RPD. I need this&rdquo; &mdash; and the real checklists show around ten sources opened to assess one submission.</p>
+              <p class="govuk-body"><strong>Risk to hold:</strong> built before retained history, it only reproduces what RPD already shows and retires nothing &mdash; which fails the strategy's own test of whether a team still needs its spreadsheet. Case notes <span class="uid">(SPV5)</span> is the one element with no upstream blocker, but no research describes what a note contains, who writes it, or what must be retained.</p>
+              <dl class="rank__meta">
+                <dt>User needs</dt>
+                <dd><span class="uid">SPV1&ndash;SPV3</span>, <span class="uid">SPV5</span>, <span class="uid">SPV6</span>, <span class="uid">CC1</span>, <span class="uid">CWA1</span>, <span class="uid">ALLOC-04</span></dd>
+                <dt>Outcome</dt>
+                <dd>Outcome 1 &mdash; regulators can easily find the information they need.</dd>
+                <dt>Depends on</dt>
+                <dd>The feed &middot; retained history</dd>
+                <dt>Sources</dt>
+                <dd class="src"><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-single-view-of-a-producer">problem statement: single view</a>, <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">grey IT feature gaps</a>, <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">direct registration journey map</a></dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="rank">
+            <div class="rank__head">
+              <span class="rank__pos">5</span>
+              <h3 class="govuk-heading-m rank__title">Case allocation &mdash; extend, do not rebuild</h3>
+            </div>
+            <p class="rank__tags">
+              <strong class="govuk-tag govuk-tag--grey">Foundation</strong>
+              <strong class="govuk-tag govuk-tag--blue">Moderate evidence</strong>
+            </p>
+            <div class="rank__body">
+              <p class="govuk-body">Already built and turned on across seven teams, and correctly sequenced first: it has the lightest dependencies of anything here &mdash; no write-back, no history, no checks &mdash; and allocation state has no home in RPD at all, so there is no dual-write conflict. It is a precursor to the first thread, because a check result has to reach a person the system knows about.</p>
+              <p class="govuk-body">It sits at 5 because the capability exists. What remains are gaps, not a build: notifying the admin that new work has arrived <span class="uid">(ALLOC-01, CWA2)</span>, and the audit trail <span class="uid">(ALLOC-20, ALLOC-22)</span> that Civil sanctions rely on as evidence in proceedings.</p>
+              <p class="govuk-body"><strong>Risks to hold:</strong> its ceiling is stated in its own evidence &mdash; it distributes work whose substance still happens in spreadsheets. All the pain is qualitative: no measured caseload, queue length or backlog. Priority is undefined. Whether one service serves both the EA's queue model and NIEA's own-producers model is a design idea to test.</p>
+              <dl class="rank__meta">
+                <dt>User needs</dt>
+                <dd><span class="uid">CWA1&ndash;CWA4</span>, <span class="uid">ALLOC-01</span>, <span class="uid">ALLOC-05</span>, <span class="uid">ALLOC-06</span>, <span class="uid">ALLOC-10</span>, <span class="uid">ALLOC-11</span>, <span class="uid">ALLOC-13</span>, <span class="uid">ALLOC-16</span>, <span class="uid">ALLOC-20&ndash;22</span>, <span class="uid">SPV5</span></dd>
+                <dt>Outcome</dt>
+                <dd>Outcome 1 &mdash; reduction in grey IT use. Enables Outcome 3 rather than delivering it.</dd>
+                <dt>Sources</dt>
+                <dd class="src"><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-case-allocation">problem statement: case allocation</a>, <a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">regulator teams</a>, <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs</a></dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="rank">
+            <div class="rank__head">
+              <span class="rank__pos">6</span>
+              <h3 class="govuk-heading-m rank__title">Notifications and prioritisation &mdash; knowing what needs attention</h3>
+            </div>
+            <p class="rank__tags">
+              <strong class="govuk-tag govuk-tag--grey">Later</strong>
+              <strong class="govuk-tag govuk-tag--blue">Moderate evidence</strong>
+            </p>
+            <div class="rank__body">
+              <p class="govuk-body">Sits on top of nearly everything else. It needs the feed to see events, allocation for work to have reached a person, retained history for comparative flags to exist, and checks to produce signals worth surfacing. Without checks there is nothing to rank.</p>
+              <p class="govuk-body">Split it. The thin version &mdash; a list of new and unallocated work &mdash; is deliverable on the feed plus allocation, and closes <span class="uid">ALLOC-01</span>/<span class="uid">CWA2</span>. The ranked risk queue waits for checks, and should ship read-only alongside current practice.</p>
+              <p class="govuk-body"><strong>Risks to hold:</strong> a flag drawn from stale data damages the outcome it serves. A model that ranks the wrong producers misdirects scarce effort. Alert fatigue is unresearched, and the channel and cadence are undefined.</p>
+              <dl class="rank__meta">
+                <dt>User needs</dt>
+                <dd><span class="uid">SAN1</span>, <span class="uid">SAN2</span>, <span class="uid">SPV4</span>, <span class="uid">CC2</span>, <span class="uid">CC3</span>, <span class="uid">CWA2</span>, <span class="uid">CWA4</span>, <span class="uid">PAY3</span>, <span class="uid">ALLOC-01</span>, <span class="uid">ALLOC-05</span>, <span class="uid">ALLOC-06</span>, <span class="uid">ALLOC-17</span>, <span class="uid">ALLOC-18</span></dd>
+                <dt>Outcome</dt>
+                <dd>Outcome 3 &mdash; the service shows what to focus on and when. Its lead hypothesis has no measure identified, so success as specified is currently unprovable.</dd>
+                <dt>Depends on</dt>
+                <dd>The feed &middot; allocation &middot; checks &middot; retained history</dd>
+                <dt>Sources</dt>
+                <dd class="src"><a class="govuk-link" href="/docs/caseworking/problem-statements/problem-statement-knowing-what-needs-attention">problem statement: knowing what needs attention</a>, <a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram">vision, outcomes and measures</a></dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="rank">
+            <div class="rank__head">
+              <span class="rank__pos">7</span>
+              <h3 class="govuk-heading-m rank__title">Payment checks and fee reconciliation</h3>
+            </div>
+            <p class="rank__tags">
+              <strong class="govuk-tag govuk-tag--grey">Later</strong>
+              <strong class="govuk-tag govuk-tag--yellow">Weak evidence</strong>
+            </p>
+            <div class="rank__body">
+              <p class="govuk-body">Last for one reason: it depends on a system nothing in the library describes. &ldquo;Connect RPD to FSS&rdquo; is stated as a feature but never assessed for feasibility &mdash; no doc records what FSS is, whether it has an API, its data model, refresh rate or owner, and who would own a Bacs feed is an open question. That is a deeper unknown than the CDP&ndash;Azure feed, which is at least identified and scoped.</p>
+              <p class="govuk-body">This is not a judgement on importance. Payment sits on the critical path of the 1 October peak &mdash; registration is not granted until the fee is paid &mdash; and non-payment is already used as a compliance-risk flag on the tracker. The spreadsheets it would retire are named and concrete.</p>
+              <p class="govuk-body"><strong>The next move is a discovery spike on FSS and Bacs ownership, not a build slot.</strong> Framing to hold: pEPR is cost-recovery. Faster chasing makes funding more accurate and timely; it does not increase the money in the scheme.</p>
+              <dl class="rank__meta">
+                <dt>User needs</dt>
+                <dd><span class="uid">PAY1&ndash;PAY3</span>, <span class="uid">SPV1</span>, <span class="uid">TD1</span>, <span class="uid">SAN2</span>, <span class="uid">CC1</span></dd>
+                <dt>Outcome</dt>
+                <dd>Outcome 1 &mdash; removing a hand-off at the biggest submission peak.</dd>
+                <dt>Depends on</dt>
+                <dd>The feed &middot; an FSS/Bacs payment feed with a named owner &middot; the producer view</dd>
+                <dt>Sources</dt>
+                <dd class="src"><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">grey IT feature gaps</a>, <a class="govuk-link" href="/docs/caseworking/flows/direct-registration-journey-map">direct registration journey map</a>, <a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">direct registrant checklist</a></dd>
+              </dl>
+            </div>
+          </div>
 
         </div>
       </div>
@@ -210,38 +332,48 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-6">Approach in brief</h2>
-          <ul class="govuk-list govuk-list--bullet">
-            <li><strong>Prove the connection between the platforms first.</strong> One working thread: read the feed, run one check, put the results in front of a real caseworker &mdash; through a real submission peak.</li>
-            <li><strong>Build each capability once, for every team</strong> &mdash; then roll it out one team and one spreadsheet at a time.</li>
-            <li><strong>Every release replaces one real spreadsheet job</strong> and must win from day one by doing what a spreadsheet cannot: run checks automatically on live data.</li>
-            <li><strong>New starters learn the system, not the spreadsheets</strong> &mdash; the release runs alongside recruitment.</li>
-          </ul>
-          <p class="src">(<a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">caseworking strategy</a>)</p>
+          <h2 class="govuk-heading-l govuk-!-margin-top-6">The rank is not the build order</h2>
+          <p class="govuk-body">Read strictly, the rank says: finish the feed, then build checks, then a surface. The strategy says otherwise, and it is right. Build one thread through positions 1, 2 and 5 together &mdash; <strong>read the feed, run one binary check on it, put the result in front of an allocated caseworker</strong> &mdash; through a real submission peak.</p>
+          <p class="govuk-body">The feed's history model has to be settled before checks. The feed does not have to be finished before them. <span class="src">(<a class="govuk-link" href="/docs/caseworking/product/capability-build-approach">caseworking strategy</a>)</span></p>
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-6">How we will know it is working</h2>
-          <ul class="govuk-list govuk-list--bullet">
-            <li>The pilot team stops using its spreadsheet for the job the release takes on &mdash; the primary test.</li>
-            <li>Deterministic checks run automatically on live data, not by hand &mdash; [baseline and target to set with the team].</li>
-            <li>Time to see, allocate and act on incoming work falls against today's spreadsheet baseline &mdash; [baseline to measure].</li>
-            <li>New starters are onboarded onto the service rather than the spreadsheets.</li>
-          </ul>
+          <h2 class="govuk-heading-l govuk-!-margin-top-6">Where the evidence ran out</h2>
+          <p class="govuk-body">These gaps are worth as much as the rank. Each would change it.</p>
 
-          <h2 class="govuk-heading-l govuk-!-margin-top-6">Key risks and assumptions</h2>
-          <ul class="govuk-list govuk-list--bullet">
-            <li><strong>Data access</strong> &mdash; the feed mechanism, latency and volume between CDP and the existing Azure backend are not yet proven.</li>
-            <li><strong>Data quality and history</strong> &mdash; data is overwritten on resubmission and hidden after 6 months, so CDP must keep its own copy from day one.</li>
-            <li><strong>Adoption</strong> &mdash; the team keeps a spreadsheet that beats the system on speed or trust, so each release has to win on its own.</li>
-            <li><strong>One rulebook across four regulators</strong> &mdash; building once for every regulator depends on the checks being configurable, not rebuilt separately for each.</li>
-          </ul>
+          <div class="gap">
+            <h3 class="govuk-heading-s">Nothing is measured</h3>
+            <p class="govuk-body">No capability has a baseline: no submissions per period, time per check, cases per caseworker, queue length or backlog. Every position rests on how well-corroborated the pain is, not on hours. That automating checks recovers caseworker time is stated in the source as design intent, not an observed result.</p>
+
+            <h3 class="govuk-heading-s">The rules may not be right</h3>
+            <p class="govuk-body">The 66% deterministic figure and the six check categories are the landscape analysis's own judgement inferred from the files, and it flags this itself. Some source workbooks contain broken formula references. The checks have not been verified check by check. The &plusmn;20% threshold and the EA's risk point values are working convention, not researched standards.</p>
+
+            <h3 class="govuk-heading-s">The feed is an open question, not a finding</h3>
+            <p class="govuk-body">What access RPD's owners will grant, on what mechanism and timeline, is unknown &mdash; and it gates positions 1 to 4. Whether data older than 6 months is deleted or only hidden is an understanding, not a confirmed fact. No acceptable latency is defined anywhere, so &ldquo;trusted&rdquo; has no threshold.</p>
+
+            <h3 class="govuk-heading-s">Adoption has never been tested</h3>
+            <p class="govuk-body">No research tests whether regulators would stop using their own copies once a live feed exists. The strategy's success test &mdash; whether a team still needs its spreadsheet &mdash; has never been run on any team.</p>
+
+            <h3 class="govuk-heading-s">Priority is undefined</h3>
+            <p class="govuk-body">Nothing states what makes one case higher priority than another, or how to rank a flag against a deadline. <span class="uid">ALLOC-05</span> and <span class="uid">ALLOC-18</span> are needs with no research behind them. Outcome 3's lead hypothesis has no measure identified.</p>
+
+            <h3 class="govuk-heading-s">The evidence is narrower than the scope</h3>
+            <p class="govuk-body">It is EA-heavy and pEPR-only. SEPA and NIEA files are in the inventory but not decoded to the same depth; NRW is largely absent. Extending any of this to the wider CE&amp;W programme is expectation, not evidence. Whether the checks model fits the scheme operator and member structure covering ~95% of producers is unresolved.</p>
+          </div>
+
+          <h2 class="govuk-heading-l govuk-!-margin-top-6">Where the lenses disagreed</h2>
+          <p class="govuk-body">Three independent rankings were run &mdash; by user need, by dependency, and by value relative to the work replaced. They split on the top position. User need and value both put compliance checks first. Dependency put them fifth, because they need the feed, retained history, Companies House, enrolment access and an agreed rulebook, none of which exist. This rank follows dependency on sequence and the other two on value.</p>
+          <p class="govuk-body">The single producer view ranks third on need and sixth on value. Both readings are defensible: it is the most literal answer to &ldquo;can easily find the information they need&rdquo;, and it retires nothing on its own. The split is really about whether assembling a view counts as work replaced.</p>
 
           <h2 class="govuk-heading-l govuk-!-margin-top-6">What the kick-off needs to decide</h2>
           <ul class="govuk-list govuk-list--bullet">
-            <li>Which check kind ships first &mdash; to decide with the team, not assume?</li>
-            <li>What data access will RPD's owners grant, on what mechanism and timeline &mdash; and could using the files regulators already download work as an interim?</li>
-            <li>Is the checks model configurable for the other regulators, or does &ldquo;Environment Agency first&rdquo; mean later teams wait?</li>
-            <li>Do the payments issues block this team, and who owns a Bacs payment feed?</li>
-            <li>What does &ldquo;wins from day one&rdquo; mean &mdash; the threshold at which the team actually drops the spreadsheet?</li>
+            <li>Do we commit to one thread &mdash; prove the feed through a real peak, run one check on it, land the result with an allocated caseworker &mdash; rather than sequencing feed, then checks, then surface?</li>
+            <li>Which checks does the pilot team want the system to take on first? To decide with them, not assume.</li>
+            <li>Who owns the read-only feed, and what will RPD's owners grant, on what mechanism and timeline? Without an answer, positions 1 to 4 have no date.</li>
+            <li>Is data older than 6 months deleted or hidden &mdash; and is ingesting the files regulators already download acceptable as an interim?</li>
+            <li>Do we accept versioned retention of every copy from day one as non-negotiable in the feed contract?</li>
+            <li>Which regulators sign the canonical check set before build? The build-once economics change if only some do.</li>
+            <li>Which baselines do we capture before build, and who captures them &mdash; effort per producer, auto-clear rate, flag-to-correction rate, staff confidence in the data?</li>
+            <li>Do we fund a discovery spike on FSS and Bacs ownership now, so payment checks can be ranked on evidence rather than parked?</li>
+            <li>Does regulator-editable check criteria <span class="uid">(CC5)</span> sit in scope for the first checks release, or do we accept the risk of rebuilding the frozen-in-time problem that caused grey IT?</li>
           </ul>
 
           <h2 class="govuk-heading-l govuk-!-margin-top-6">Sources</h2>
@@ -250,6 +382,11 @@
             <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a> &mdash; the needs and IDs cited above</li>
             <li><a class="govuk-link" href="/docs/caseworking/reference/CW_REGULATOR_TEAMS">Regulator teams</a> &mdash; the direct registrants team, its set-up and pain points</li>
             <li><a class="govuk-link" href="/docs/caseworking/compliance-checks/spreadsheet-landscape-analysis">Spreadsheet landscape analysis</a> &mdash; the 28 spreadsheets and the share of checks that is deterministic</li>
+            <li><a class="govuk-link" href="/docs/caseworking/research/data-comparison-compliance-evidence-base">Data comparison evidence base</a> &mdash; why history and cross-period comparison sit at the foundation</li>
+            <li><a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> &mdash; what the spreadsheets do that the service does not</li>
+            <li><a class="govuk-link" href="/docs/caseworking/product/vision-outcomes-and-measures-diagram">Vision, outcomes and measures</a> &mdash; the three outcomes each position is tied to</li>
+            <li><a class="govuk-link" href="/docs/caseworking/product/compliance-checking-opportunities">Compliance checking opportunities</a> &mdash; the rulebook that is already written</li>
+            <li><a class="govuk-link" href="/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants">Direct registrant checklist</a> &mdash; the real EA working checklists behind the check volumes</li>
           </ul>
 
         </div>
