@@ -107,7 +107,7 @@
                       {% if producerType == 'compliance-scheme' %}
                         <td class="govuk-table__cell">
                           {% if cert.displayStatus == 'Not submitted' %}
-                            <span class="govuk-hint">No data</span>
+                            <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">No data</span>
                           {% elif cert.reg43Status == 'compliant' %}
                             {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
                           {% else %}
