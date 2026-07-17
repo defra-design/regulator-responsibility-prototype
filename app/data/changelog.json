@@ -1,9 +1,47 @@
 {
-  "generatedAt": "2026-07-17T08:30:23.743Z",
+  "generatedAt": "2026-07-17T09:11:13.000Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "submission-lifecycle-in-allocation",
+        "title": "feat(allocation): link each submission history entry to its submission",
+        "body": "Why the timeline listed every action taken across a compliance year in one\nflat list, so a producer cancelled and resubmitted showed both submissions'\nevents with no way to tell them apart or open the one an action was taken\non. Every row led to the current certificate.\n\nSubmission events now carry a View submission link: everything up to and\nincluding a cancellation opens that submission's frozen snapshot, anything\nafter it opens the live certificate. Notes and assignment events carry no\nlink — they are commentary about the work, not the submission record.\n\nThe split is derived from the timeline's own source rather than reusing\ncoc-utils' version, because the two can disagree: 100105's activityLog\nrecords one cancellation and an acceptance, its submissionHistory two\ncancellations. The timeline has to link to the submissions it is showing.\n\nAll five detail pages — admin-user, basic-user, self-organising,\npreassigned and the component preview — each linking within its own journey.",
+        "date": "2026-07-17",
+        "isoDate": "2026-07-17T10:09:07+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "1a0c5acb56a25dd78f320f3798a3aa19989f69cb",
+            "shortSha": "1a0c5ac",
+            "subject": "feat(allocation): link each submission history entry to its submission",
+            "isoDate": "2026-07-17T10:09:07+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1a0c5acb56a25dd78f320f3798a3aa19989f69cb"
+          },
+          {
+            "sha": "3a5745b9446e82e44560e61c57c9118c3bb07bdf",
+            "shortSha": "3a5745b",
+            "subject": "feat(allocation): list the submission a cancellation leaves owing",
+            "isoDate": "2026-07-17T10:05:17+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3a5745b9446e82e44560e61c57c9118c3bb07bdf"
+          },
+          {
+            "sha": "34e8f59eddd0d2693abcc214d9b60c6c351bd573",
+            "shortSha": "34e8f59",
+            "subject": "feat(allocation): list every submission a producer made in search",
+            "isoDate": "2026-07-17T10:00:46+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/34e8f59eddd0d2693abcc214d9b60c6c351bd573"
+          },
+          {
+            "sha": "9f2a54ad3f65895aa027e254f4b26232dcbc2bec",
+            "shortSha": "9f2a54a",
+            "subject": "refactor(coc): move the submission-lifecycle logic into coc-utils",
+            "isoDate": "2026-07-17T09:56:02+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9f2a54ad3f65895aa027e254f4b26232dcbc2bec"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "chore(coc): drop the stale mvp/scenarios.json stub",
@@ -503,26 +541,47 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7e87e7c6ea8a0f0318c0434953ae78a6500dc687"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "Certificates: move Recycling obligations header to direct-producer branch",
-        "body": "Search-results table header now shows Recycling obligations only for\ndirect producers (compliance schemes show Regulation 43). Updates the\n2026-06-03 snapshot to match.",
-        "date": "2026-06-03",
-        "isoDate": "2026-06-03T11:02:27+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "c2b60a2fcec2661b2981f1cb3cfdb3b7209a96e2",
-            "shortSha": "c2b60a2",
-            "subject": "Certificates: move Recycling obligations header to direct-producer branch",
-            "isoDate": "2026-06-03T11:02:27+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c2b60a2fcec2661b2981f1cb3cfdb3b7209a96e2"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": "submission-lifecycle-in-allocation",
+        "title": "feat(allocation): link each submission history entry to its submission",
+        "body": "Why the timeline listed every action taken across a compliance year in one\nflat list, so a producer cancelled and resubmitted showed both submissions'\nevents with no way to tell them apart or open the one an action was taken\non. Every row led to the current certificate.\n\nSubmission events now carry a View submission link: everything up to and\nincluding a cancellation opens that submission's frozen snapshot, anything\nafter it opens the live certificate. Notes and assignment events carry no\nlink — they are commentary about the work, not the submission record.\n\nThe split is derived from the timeline's own source rather than reusing\ncoc-utils' version, because the two can disagree: 100105's activityLog\nrecords one cancellation and an acceptance, its submissionHistory two\ncancellations. The timeline has to link to the submissions it is showing.\n\nAll five detail pages — admin-user, basic-user, self-organising,\npreassigned and the component preview — each linking within its own journey.",
+        "date": "2026-07-17",
+        "isoDate": "2026-07-17T10:09:07+01:00",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "1a0c5acb56a25dd78f320f3798a3aa19989f69cb",
+            "shortSha": "1a0c5ac",
+            "subject": "feat(allocation): link each submission history entry to its submission",
+            "isoDate": "2026-07-17T10:09:07+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1a0c5acb56a25dd78f320f3798a3aa19989f69cb"
+          },
+          {
+            "sha": "3a5745b9446e82e44560e61c57c9118c3bb07bdf",
+            "shortSha": "3a5745b",
+            "subject": "feat(allocation): list the submission a cancellation leaves owing",
+            "isoDate": "2026-07-17T10:05:17+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3a5745b9446e82e44560e61c57c9118c3bb07bdf"
+          },
+          {
+            "sha": "34e8f59eddd0d2693abcc214d9b60c6c351bd573",
+            "shortSha": "34e8f59",
+            "subject": "feat(allocation): list every submission a producer made in search",
+            "isoDate": "2026-07-17T10:00:46+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/34e8f59eddd0d2693abcc214d9b60c6c351bd573"
+          },
+          {
+            "sha": "9f2a54ad3f65895aa027e254f4b26232dcbc2bec",
+            "shortSha": "9f2a54a",
+            "subject": "refactor(coc): move the submission-lifecycle logic into coc-utils",
+            "isoDate": "2026-07-17T09:56:02+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9f2a54ad3f65895aa027e254f4b26232dcbc2bec"
+          }
+        ]
+      },
       {
         "slug": "admin-user-in-workload-and-assign",
         "title": "fix(allocation): seed allocations on the bulk assign page",
@@ -1034,23 +1093,6 @@
             "subject": "Export getCaseworkerActiveItems from the four allocation modules",
             "isoDate": "2026-07-06T21:05:30+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6aa19e3b69d7dd42e9854342f1dbf72e9bbb2296"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "content",
-        "body": "",
-        "date": "2026-07-06",
-        "isoDate": "2026-07-06T16:19:10+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "a3b9b28232b5a650cddc139a3e6c054028445596",
-            "shortSha": "a3b9b28",
-            "subject": "content",
-            "isoDate": "2026-07-06T16:19:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a3b9b28232b5a650cddc139a3e6c054028445596"
           }
         ]
       }
