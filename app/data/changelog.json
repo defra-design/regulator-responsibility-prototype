@@ -1,17 +1,24 @@
 {
-  "generatedAt": "2026-07-17T09:11:13.000Z",
+  "generatedAt": "2026-07-17T10:06:30.693Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
       {
         "slug": "submission-lifecycle-in-allocation",
-        "title": "feat(allocation): link each submission history entry to its submission",
-        "body": "Why the timeline listed every action taken across a compliance year in one\nflat list, so a producer cancelled and resubmitted showed both submissions'\nevents with no way to tell them apart or open the one an action was taken\non. Every row led to the current certificate.\n\nSubmission events now carry a View submission link: everything up to and\nincluding a cancellation opens that submission's frozen snapshot, anything\nafter it opens the live certificate. Notes and assignment events carry no\nlink — they are commentary about the work, not the submission record.\n\nThe split is derived from the timeline's own source rather than reusing\ncoc-utils' version, because the two can disagree: 100105's activityLog\nrecords one cancellation and an acceptance, its submissionHistory two\ncancellations. The timeline has to link to the submissions it is showing.\n\nAll five detail pages — admin-user, basic-user, self-organising,\npreassigned and the component preview — each linking within its own journey.",
+        "title": "fix(allocation): show the cancelled submission after a cancellation",
+        "body": "Why cancelling a certificate made the cancellation disappear from search:\nthe row showed only the submission the producer now owed. Reported against\nHowco Group plc, and it hit every cancelled cert in allocation.\n\nTwo causes, both about submissionHistory being incomplete — which is what\nbuildCurrentYearSubmissions reads to find where one submission ends and the\nnext begins:\n\n- applyCancelOverride records a Cancelled entry in the session override, but\n  enrichCertificates never merged historyEntries back in, so it was written\n  and dropped on read. main/ has merged them all along.\n- The static JSON marks certs Cancelled without shipping a history array, so\n  those cancellations were invisible too.\n\nmain/ already solved both, so its backfill moves to coc-utils rather than\nbeing copied — the folders are due to be merged. main/ renders byte-identical\nHTML across search, both detail pages, the not-submitted tab and the\ncancelled tab. Searching a cancelled producer in allocation now returns the\ncancellation as well as the submission it left owing.",
         "date": "2026-07-17",
-        "isoDate": "2026-07-17T10:09:07+01:00",
+        "isoDate": "2026-07-17T11:05:53+01:00",
         "fileCount": 6,
         "commits": [
+          {
+            "sha": "5ae6f965dcece555e251b70e405d09fd9fd4fc9f",
+            "shortSha": "5ae6f96",
+            "subject": "fix(allocation): show the cancelled submission after a cancellation",
+            "isoDate": "2026-07-17T11:05:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5ae6f965dcece555e251b70e405d09fd9fd4fc9f"
+          },
           {
             "sha": "1a0c5acb56a25dd78f320f3798a3aa19989f69cb",
             "shortSha": "1a0c5ac",
@@ -546,12 +553,19 @@
     "coc-iteration-2": [
       {
         "slug": "submission-lifecycle-in-allocation",
-        "title": "feat(allocation): link each submission history entry to its submission",
-        "body": "Why the timeline listed every action taken across a compliance year in one\nflat list, so a producer cancelled and resubmitted showed both submissions'\nevents with no way to tell them apart or open the one an action was taken\non. Every row led to the current certificate.\n\nSubmission events now carry a View submission link: everything up to and\nincluding a cancellation opens that submission's frozen snapshot, anything\nafter it opens the live certificate. Notes and assignment events carry no\nlink — they are commentary about the work, not the submission record.\n\nThe split is derived from the timeline's own source rather than reusing\ncoc-utils' version, because the two can disagree: 100105's activityLog\nrecords one cancellation and an acceptance, its submissionHistory two\ncancellations. The timeline has to link to the submissions it is showing.\n\nAll five detail pages — admin-user, basic-user, self-organising,\npreassigned and the component preview — each linking within its own journey.",
+        "title": "fix(allocation): show the cancelled submission after a cancellation",
+        "body": "Why cancelling a certificate made the cancellation disappear from search:\nthe row showed only the submission the producer now owed. Reported against\nHowco Group plc, and it hit every cancelled cert in allocation.\n\nTwo causes, both about submissionHistory being incomplete — which is what\nbuildCurrentYearSubmissions reads to find where one submission ends and the\nnext begins:\n\n- applyCancelOverride records a Cancelled entry in the session override, but\n  enrichCertificates never merged historyEntries back in, so it was written\n  and dropped on read. main/ has merged them all along.\n- The static JSON marks certs Cancelled without shipping a history array, so\n  those cancellations were invisible too.\n\nmain/ already solved both, so its backfill moves to coc-utils rather than\nbeing copied — the folders are due to be merged. main/ renders byte-identical\nHTML across search, both detail pages, the not-submitted tab and the\ncancelled tab. Searching a cancelled producer in allocation now returns the\ncancellation as well as the submission it left owing.",
         "date": "2026-07-17",
-        "isoDate": "2026-07-17T10:09:07+01:00",
+        "isoDate": "2026-07-17T11:05:53+01:00",
         "fileCount": 6,
         "commits": [
+          {
+            "sha": "5ae6f965dcece555e251b70e405d09fd9fd4fc9f",
+            "shortSha": "5ae6f96",
+            "subject": "fix(allocation): show the cancelled submission after a cancellation",
+            "isoDate": "2026-07-17T11:05:53+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5ae6f965dcece555e251b70e405d09fd9fd4fc9f"
+          },
           {
             "sha": "1a0c5acb56a25dd78f320f3798a3aa19989f69cb",
             "shortSha": "1a0c5ac",
