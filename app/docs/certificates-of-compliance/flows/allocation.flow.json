@@ -1,9 +1,9 @@
 {
   "title": "CSoC Iteration 2 - Allocation",
-  "description": "High-level allocation userflows: assigning cases to a basic user, assigning to yourself, unassigning, and a basic user working their caseload — mapped to the agreed TL and CW requirements.",
+  "description": "High-level allocation userflows: assigning cases to a basic user, assigning to yourself, unassigning, a basic user working and cancelling a case, and an admin user finding a cancelled submission through search — mapped to the agreed TL and CW requirements.",
   "topic": "certificates-of-compliance",
   "slug": "allocation",
-  "date": "2026-07-08",
+  "date": "2026-07-20",
   "scenarios": [
     {
       "name": "Assign cases to a basic user",
@@ -16,7 +16,7 @@
           "note": "Two unassigned pending cases selected",
           "setup": [
             {
-              "check": "#select-100032-pending"
+              "check": "#select-101986-pending"
             },
             {
               "check": "#select-111491-pending"
@@ -242,6 +242,126 @@
           "url": "/v3/certificates-of-compliance/allocation/basic-user/certificate-details",
           "label": "Case note added",
           "note": "Note recorded with user and timestamp"
+        }
+      ]
+    },
+    {
+      "name": "Basic user cancels a submission",
+      "description": "Basic user cancels a certificate from their queue; the cancelled submission then appears on the Completed tab (CW-01, CW-03).",
+      "steps": [
+        {
+          "id": "cancel-my-cases",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates?producer-type=direct-producer",
+          "label": "To action",
+          "note": "A pending case in the basic user's queue",
+          "next": [
+            {
+              "click": "main a[href*=\"certificate-details?orgId=107643\"]",
+              "to": "cancel-details",
+              "label": "Open case"
+            }
+          ]
+        },
+        {
+          "id": "cancel-details",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificate-details?orgId=107643",
+          "label": "Case details",
+          "note": "The certificate, ready to accept or cancel",
+          "next": [
+            {
+              "click": "a[href*=\"cancel-certificate?orgId=107643\"]",
+              "to": "cancel-reason",
+              "label": "Cancel certificate"
+            }
+          ]
+        },
+        {
+          "id": "cancel-reason",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/cancel-certificate?orgId=107643",
+          "label": "Reason for cancelling",
+          "note": "A reason is selected",
+          "setup": [
+            {
+              "check": "input[name=\"cancel-reason\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:text-is(\"Continue\")",
+              "to": "cancel-check",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "cancel-check",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/cancel-certificate-check?orgId=107643",
+          "label": "Confirm and send",
+          "note": "Check the details and the cancellation email before sending",
+          "next": [
+            {
+              "click": "main button:text-is(\"Confirm and send\")",
+              "to": "cancel-banner",
+              "label": "Confirm and send"
+            }
+          ]
+        },
+        {
+          "id": "cancel-banner",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificate-details?orgId=107643",
+          "label": "Certificate cancelled",
+          "note": "Success banner on the cancelled case",
+          "next": [
+            {
+              "click": "a.govuk-back-link",
+              "to": "cancel-completed",
+              "label": "Back to cases"
+            }
+          ]
+        },
+        {
+          "id": "cancel-completed",
+          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates",
+          "label": "Completed",
+          "note": "The cancelled submission recorded on the Completed tab",
+          "setup": [
+            {
+              "click": "a[href=\"#completed\"]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Admin user finds a cancelled submission",
+      "description": "Admin user searches by organisation name and finds a cancelled submission in the results (TL-04).",
+      "steps": [
+        {
+          "id": "search-list",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer&tab=pending",
+          "label": "All cases",
+          "note": "Search by organisation name or ID",
+          "setup": [
+            {
+              "fill": [
+                "input[name=\"mvp-coc-search\"]",
+                "Suncrop"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:text-is(\"Search\")",
+              "to": "search-results",
+              "label": "Search"
+            }
+          ]
+        },
+        {
+          "id": "search-results",
+          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
+          "label": "Search results",
+          "note": "The cancelled submission, shown with a Cancelled status"
         }
       ]
     }
