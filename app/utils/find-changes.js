@@ -18,6 +18,7 @@
 //   {
 //     slug,          // null for an ungrouped commit with no record
 //     title,
+//     type,          // 'fix' | 'change' | 'new' — record only, drives the type tag
 //     body,          // markdown-ish prose from the commit body
 //     why,           // record only — the rationale a BA needs
 //     date,          // 'YYYY-MM-DD'
@@ -76,6 +77,8 @@ function toChange (entry, milestoneIds, record) {
   const base = {
     slug: entry ? entry.slug : record.slug,
     title: entry ? entry.title : '',
+    // 'fix' | 'change' | 'new' — record only, drives the type tag on the title.
+    type: '',
     body: entry ? entry.body : '',
     why: '',
     date: entry ? entry.date : '',
@@ -93,6 +96,7 @@ function toChange (entry, milestoneIds, record) {
   // The record is the curated layer — it wins wherever it has an opinion.
   return Object.assign(base, {
     title: record.title || base.title,
+    type: record.type || '',
     why: record.why || '',
     date: record.date || base.date,
     // Sort on when the work actually landed, which is what the commits say. A

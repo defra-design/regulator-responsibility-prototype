@@ -15,6 +15,16 @@
    ============================================================ #}
 
 {% macro milestoneChanges(changesByMilestone, milestoneId) %}
+  {# Type tag shown before a change title: Fix (something was wrong), Change
+     (an adjustment to existing design) or New (new functionality). Defined
+     inside the macro and rendered as plain govuk-tag markup, because an
+     imported macro can reach neither the importing template's variables nor
+     the global govukTag macro. #}
+  {% set _typeTags = {
+    fix: { text: "Fix", classes: "govuk-tag--red" },
+    change: { text: "Change", classes: "govuk-tag--blue" },
+    new: { text: "New", classes: "govuk-tag--purple" }
+  } %}
   {% set changes = changesByMilestone[milestoneId] %}
   {% if changes and changes.length %}
     <div class="index__changes">
@@ -23,6 +33,9 @@
         {% for change in changes %}
           <li class="govuk-!-margin-bottom-2">
             <span class="govuk-body-s govuk-!-font-weight-bold">{{ change.date | displayDate }}</span><br>
+            {% if change.type and _typeTags[change.type] %}
+              <strong class="govuk-tag {{ _typeTags[change.type].classes }} govuk-!-margin-right-1">{{ _typeTags[change.type].text }}</strong>
+            {% endif %}
             {% if change.hasRecord %}
               <a class="govuk-link" href="/changes/{{ change.slug }}">{{ change.title }}</a>
             {% else %}

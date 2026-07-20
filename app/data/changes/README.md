@@ -24,6 +24,7 @@ process.
 {
   "slug": "unassign-from-admin-search",
   "title": "Admin users can unassign a case from search results",
+  "type": "new",
   "date": "2026-07-16",
   "why": "One plain sentence saying what was wrong.\n\n**The problem**\n\n- A short bullet per problem.\n\n**What changed**\n\n- A short bullet per change.",
   "milestones": ["coc-iteration-2"],
@@ -44,7 +45,8 @@ process.
 | Field | Notes |
 |---|---|
 | `slug` | Must match the filename, and the `Change:` trailer on each commit in the piece of work. That trailer is what groups the commits together. |
-| `title` | Plain sentence describing the outcome. Beats a commit subject — this is what shows on the card. |
+| `title` | Short, verb-led action describing what changed — e.g. "Move cancelled submissions to their own table". This is what shows on the card. |
+| `type` | One of `fix` (something was wrong), `change` (an adjustment to existing design) or `new` (new functionality). Renders as a coloured tag before the title on the card and at `/changes`. |
 | `date` | `YYYY-MM-DD`. Used for ordering. |
 | `why` | Markdown, rendered through the `markdown` filter. The bit that matters — a BA can read the diff, they cannot read your reasoning. **Short, simple language and bullet points** — see "Writing the why" below. |
 | `milestones` | Optional. Leave it out and the milestones are inferred from the folders the commits touched. Set it to override — useful when a shared include change touches three folders but is really about one. `[]` means the change belongs to no card and shows only at `/changes`. |

@@ -1,6 +1,7 @@
 {
   "slug": "compact-search-results-table",
   "title": "Match the search results table to the other tables",
+  "type": "change",
   "date": "2026-07-17",
   "why": "The search results table and the submission tables sit on the same page, but their rows were set at different text sizes.\n\n**The problem**\n\n- Search results rows were 19px. The submission tables below them were 16px.\n- The two tables held the same kind of data, so the size gap made them read as different components.\n\n**What changed**\n\n- Search results rows are now 16px, the same as the submission tables.\n- Column headings are unchanged at 19px, again matching the submission tables.\n- Nothing else changed. Same columns, same wording, same actions.\n\n**Also**\n\n- \"Not applicable\" and \"No data\" set their own text size, so they stayed at 19px and wrapped onto two lines. They now match the rows around them.\n- The same fix was needed on the submission tables, which had the problem before this change.\n\n**Where**\n\n- The allocation pages: the admin user, basic user and self-organising views.\n- The main certificates page and its two design variants.",
   "milestones": ["coc-iteration-2"],

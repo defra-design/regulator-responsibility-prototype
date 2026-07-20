@@ -18,6 +18,14 @@
   }) }}
 {% endblock %}
 
+{# Type tag shown before a change title: Fix (something was wrong), Change
+   (an adjustment to existing design) or New (new functionality). #}
+{% set _changeTypeTags = {
+  fix: { text: "Fix", classes: "govuk-tag--red" },
+  change: { text: "Change", classes: "govuk-tag--blue" },
+  new: { text: "New", classes: "govuk-tag--purple" }
+} %}
+
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
@@ -55,10 +63,17 @@
         {% set rows = [] %}
         {% for change in changes %}
 
+          {# Type tag before the title: Fix / Change / New. Captured to a
+             string so it can prefix the title inside the table cell html. #}
+          {% set typeTagHtml = '' %}
+          {% if change.type and _changeTypeTags[change.type] %}
+            {% set typeTagHtml %}{{ govukTag({ text: _changeTypeTags[change.type].text, classes: _changeTypeTags[change.type].classes + " govuk-!-margin-right-1" }) }}{% endset %}
+          {% endif %}
+
           {# Only a curated record has somewhere to link to. A bare commit
              shows its title as plain text. #}
           {% if change.hasRecord %}
-            {% set titleCell = '<a class="govuk-link govuk-!-font-weight-bold" href="/changes/' + change.slug + '">' + change.title + '</a>' %}
+            {% set titleCell = typeTagHtml + '<a class="govuk-link govuk-!-font-weight-bold" href="/changes/' + change.slug + '">' + change.title + '</a>' %}
           {% else %}
             {% set titleCell = change.title %}
           {% endif %}
