@@ -1287,15 +1287,31 @@ function buildSearchVars (req, scopedCerts, journeyBase) {
   if (searchTerm) {
     searchResults = filterBySearch(scopedCerts, searchTerm).reduce(function (rows, cert) {
       var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, journeyBase))
+      // Whoever cancelled a submission was the person working it, so the
+      // cancelled row keeps their name — and the submission the cancellation
+      // leaves owing carries it forward, because the case has not changed
+      // hands. A live allocation still wins: if the case has since been
+      // assigned, that assignment is who holds it now.
+      var lastCancelledBy = null
+      var assignedNames = submissions.map(function (submission) {
+        if (submission.status !== 'Cancelled') return cert.allocatedToName || lastCancelledBy
+        var cancelEntry = null
+        ;(submission.events || []).forEach(function (entry) {
+          if (entry.action === 'Cancelled') cancelEntry = entry
+        })
+        lastCancelledBy = (cancelEntry && cancelEntry.by) || cert.reviewedBy || null
+        return lastCancelledBy
+      })
       // Newest first, so the live submission leads and closed ones sit below.
-      // Only the live one carries the allocation state and actions: a
-      // caseworker is assigned a producer's current case, not a submission
-      // that closed months ago.
+      // Only the live one carries the allocation actions: a caseworker is
+      // assigned a producer's current case, not a submission that closed
+      // months ago.
       submissions.slice().reverse().forEach(function (submission, i) {
         rows.push(Object.assign({}, cert, {
           displayStatus: submission.status,
           displayStatusClass: submission.statusClass,
           viewUrl: submission.viewUrl,
+          assignedToName: assignedNames[submissions.length - 1 - i],
           isLiveSubmission: i === 0
         }))
       })

@@ -151,18 +151,20 @@
                   </td>
                 {% endif %}
                 {% if searchAllocationActions %}
-                  {# Allocation belongs to the producer's live case, not to a
-                     submission that has already closed. A row for a closed
-                     submission carries no caseworker and no action — otherwise
-                     a producer with three submissions offers Assign three
-                     times, twice on submissions nobody can work. #}
+                  {# A cancelled submission keeps the name of whoever cancelled
+                     it — they were the one working it — and the submission that
+                     cancellation leaves owing carries the same name, because
+                     the case has not changed hands. The action is a different
+                     matter: it belongs to the producer's live case only, or a
+                     producer with three submissions offers Assign three times,
+                     twice on submissions nobody can work. #}
                   <td class="govuk-table__cell">
-                    {% if not cert.isLiveSubmission %}
-                      <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span>
-                    {% elif cert.allocatedToName %}
-                      {{ cert.allocatedToName }}
-                    {% else %}
+                    {% if cert.assignedToName %}
+                      {{ cert.assignedToName }}
+                    {% elif cert.isLiveSubmission %}
                       <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>
+                    {% else %}
+                      <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span>
                     {% endif %}
                   </td>
                   <td class="govuk-table__cell">
