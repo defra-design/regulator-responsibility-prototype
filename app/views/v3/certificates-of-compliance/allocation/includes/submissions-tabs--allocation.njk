@@ -272,15 +272,17 @@
       <p class="govuk-body">{{ emptyText }}</p>
     {% endif %}
 
-    {# Completed submissions — accepted cases stay assigned to the basic user
-       for audit, shown in their own table beneath the active list. #}
-    {% if completedTab %}
-      <h2 class="govuk-heading-m govuk-!-margin-top-2">Completed submissions</h2>
+    {# A second table beneath the active list. Defaults to "Completed
+       submissions" — accepted cases stay assigned to the basic user for audit.
+       The tab object can override heading / summaryText, and set hideWhenEmpty
+       to drop the section entirely when there is nothing in it. #}
+    {% if completedTab and not (completedTab.hideWhenEmpty and completedTab.count == 0) %}
+      <h2 class="govuk-heading-m govuk-!-margin-top-2">{{ completedTab.heading or "Completed submissions" }}</h2>
       <p class="govuk-body-l govuk-!-margin-bottom-4">
-        <strong>{{ completedTab.count }}</strong> completed submission{{ "s" if completedTab.count != 1 else "" }}
+        <strong>{{ completedTab.count }}</strong> {{ (completedTab.summaryText or "completed submission{n_s}") | replace("{n_s}", "s" if completedTab.count != 1 else "") }}
       </p>
       {% if completedTab.data and completedTab.data.length > 0 %}
-        {{ renderRowsTable(completedTab.data, 'mine', 'Completed submissions', includeDateColumn, includeStatusColumn,
+        {{ renderRowsTable(completedTab.data, 'mine', (completedTab.heading or "Completed submissions"), includeDateColumn, includeStatusColumn,
              'none', false, false, 'none', detailBasePath, currentUserId, producerType) }}
       {% else %}
         <p class="govuk-body">No completed submissions.</p>
@@ -364,12 +366,62 @@
   })()
 </script>
 
+{# Design option 2 — the user's own work is lifted out of the pool tab strip
+   into its own group above it, split into "To action" (Pending + Not
+   submitted) and "Completed" (Accepted + Cancelled), mirroring the basic
+   user. Both panels render into the DOM, the inactive one hidden. #}
+{% if twoTabGroups %}
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-4">Assigned to me</h2>
+
+  <div class="govuk-tabs" data-module="govuk-tabs">
+    <h2 class="govuk-tabs__title">Contents</h2>
+    <ul class="govuk-tabs__list">
+      <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+        <a class="govuk-tabs__tab" href="#to-action" id="tab-to-action">
+          To action ({{ mineTab.count | numComma }})
+        </a>
+      </li>
+      <li class="govuk-tabs__list-item">
+        <a class="govuk-tabs__tab" href="#completed" id="tab-completed">
+          Completed ({{ mineCompletedTab.count | numComma }})
+        </a>
+      </li>
+    </ul>
+
+    {# "To action": oldest submission first — the work is about clearing the
+       oldest submissions. Rows stay selectable so the admin can still
+       unassign a case from their own pile. #}
+    {{ renderTabPanel('to-action', mineTab,
+         'submission{n_s} to action' | replace("{n_s}", "s" if mineTab.count != 1 else ""),
+         'Active submissions',
+         'You have no submissions to action.',
+         true, version, multiSelect, detailBasePath, currentUserId,
+         'all', 'to-action',
+         'Unassign', secondaryButtonFormAction, true, 'date', true, producerType,
+         null, null, showSelectAll,
+         null, null, null, 'ascending') }}
+
+    {# "Completed": a record of work done — most recent first, no actions. #}
+    {{ renderTabPanel('completed', mineCompletedTab,
+         'completed submission{n_s}' | replace("{n_s}", "s" if mineCompletedTab.count != 1 else ""),
+         'Completed submissions',
+         'No completed submissions.',
+         true, version, false, detailBasePath, currentUserId,
+         'none', 'to-action',
+         null, null, true, 'date', actionButtonSecondary, producerType,
+         null, null, false,
+         null, null, null, 'descending') }}
+  </div>
+
+  <h2 class="govuk-heading-m govuk-!-margin-top-8 govuk-!-margin-bottom-4">All submissions</h2>
+{% endif %}
+
 <div class="govuk-tabs" data-module="govuk-tabs">
 
   <h2 class="govuk-tabs__title">Contents</h2>
 
   <ul class="govuk-tabs__list">
-    {% if mineTab %}
+    {% if mineTab and not twoTabGroups %}
       <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'mine' }}">
         <a class="govuk-tabs__tab" href="#mine" id="tab-mine">
           {{ mineTabLabel or 'Assigned to me' }} ({{ mineTab.count | numComma }})
@@ -393,7 +445,7 @@
     </li>
   </ul>
 
-  {% if mineTab %}
+  {% if mineTab and not twoTabGroups %}
     {# When mineActionable (team-lead), the "Assigned to me" panel keeps every
        row selectable + the select-all checkbox, but offers ONLY "Unassign
        cases" — these cases are already the team lead's, so "Assign to me"

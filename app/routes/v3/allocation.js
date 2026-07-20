@@ -1515,7 +1515,13 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // Shared renderer for the team-lead list. Used by the live page and the
   // hybrid-panel variant — `viewName` selects which page template renders.
-  function renderTeamLeadCerts (req, res, viewName) {
+  // `variant` selects a design option for how the admin's own cases are
+  // presented (see /docs — design options for "Assigned to me"):
+  //   undefined         — live page: one list, cancelled records inline
+  //   'cancelled-split' — option 1: cancelled records in their own table below
+  //   'tab-groups'      — option 2: personal To action / Completed tab group
+  //                       above the all-submissions tab group
+  function renderTeamLeadCerts (req, res, viewName, variant) {
     applyPersonaForJourney(req, 'team-lead')
     seedAllocationsIfEmpty(req)
     var currentUser = req.session.data['currentUser'] || {}
@@ -1622,6 +1628,39 @@ function registerM3AllocationRoutes (router) {
     data.mineTab = { data: mineCerts, count: mineCaseCount }
     data.mineCount = mineCaseCount
 
+    // Design option 1 — cancelled records lift out of the assigned-to-me list
+    // into their own table beneath it. They are a record, not work to action,
+    // so they stop sitting between cases the admin still has to clear. The
+    // submission a cancellation leaves the producer owing stays in the list:
+    // that IS live work.
+    if (variant === 'cancelled-split') {
+      var activeRows = []
+      var cancelledRows = []
+      mineCerts.forEach(function (row) {
+        if (row.displayStatus === 'Cancelled') cancelledRows.push(row)
+        else activeRows.push(row)
+      })
+      data.mineTab = { data: activeRows, count: activeRows.length }
+      data.mineCancelledTab = {
+        data: cancelledRows,
+        count: cancelledRows.length,
+        heading: 'Cancelled submissions',
+        summaryText: 'cancelled submission{n_s}',
+        // Nothing cancelled → no section at all, rather than an empty one.
+        hideWhenEmpty: true
+      }
+      data.mineCompletedTab = data.mineCancelledTab
+    }
+
+    // Design option 2 — the admin's own pile is split into To action / Completed
+    // exactly as the basic user's is, in its own tab group above the pool tabs.
+    if (variant === 'tab-groups') {
+      var adminSplit = buildMineActiveAndCompleted(typeFilteredCerts, currentUser.id, adminJourneyBase)
+      data.mineTab = { data: adminSplit.active, count: adminSplit.active.length }
+      data.mineCompletedTab = { data: adminSplit.completed, count: adminSplit.completed.length }
+      data.mineCount = adminSplit.active.length
+    }
+
     var search = buildSearchVars(req, typeFilteredCerts, journeyBaseFor('admin-user'))
 
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
@@ -1629,8 +1668,13 @@ function registerM3AllocationRoutes (router) {
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
+    // Option 2 has no "mine" tab in the pool strip — the personal work sits in
+    // its own tab group above — so a ?tab=mine link falls back to Pending.
+    var activeTab = req.query.tab || 'pending'
+    if (variant === 'tab-groups' && activeTab === 'mine') activeTab = 'pending'
+
     res.render(viewName, Object.assign(data, search, {
-      activeTab: req.query.tab || 'pending',
+      activeTab: activeTab,
       currentUserId: currentUser.id,
       producerType: producerType,
       directProducerCount: directProducerCount,
@@ -1649,6 +1693,18 @@ function registerM3AllocationRoutes (router) {
 
   router.get('/certificates-of-compliance/allocation/admin-user/certificates', function (req, res) {
     renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/admin-user/certificates')
+  })
+
+  // Design option 1 — cancelled submissions in their own table beneath the
+  // assigned-to-me list.
+  router.get('/certificates-of-compliance/allocation/admin-user/certificates-option-1', function (req, res) {
+    renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/admin-user/certificates-option-1', 'cancelled-split')
+  })
+
+  // Design option 2 — personal "Assigned to me" tab group (To action /
+  // Completed) above the all-submissions tab group.
+  router.get('/certificates-of-compliance/allocation/admin-user/certificates-option-2', function (req, res) {
+    renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/admin-user/certificates-option-2', 'tab-groups')
   })
 
   // Hybrid panel variant — same data and actions, "two honest stat rows" panel.

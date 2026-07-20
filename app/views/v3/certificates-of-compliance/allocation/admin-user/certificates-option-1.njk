@@ -1,0 +1,28 @@
+{# ============================================================
+   Admin user — list page. DESIGN OPTION 1.
+
+   Same page as admin-user/certificates.njk, except cancelled
+   submissions lift out of the "Assigned to me" list into their own
+   "Cancelled submissions" table beneath it — a record, not work to
+   action. The section is not rendered when nothing is cancelled.
+
+   Data variant is set by the route ('cancelled-split').
+   ============================================================ #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Certificates and statements of compliance — Admin user — pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/" }) }}
+{% endblock %}
+
+{% block content %}
+  {% set journeyBase = "/" + version + "/certificates-of-compliance/allocation/admin-user" %}
+  {% set dataSourceId = "team-lead-search-data" %}
+  {% set showDistributeButton = true %}
+  {% set showProducerTypeSubNav = true %}
+  {% set allocationPanelInclude = "v3/certificates-of-compliance/allocation/includes/allocation-panel-block--allocation-first.njk" %}
+  {% include "v3/certificates-of-compliance/allocation/includes/team-lead-list-body.njk" %}
+{% endblock %}
