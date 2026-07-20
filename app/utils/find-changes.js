@@ -162,8 +162,15 @@ function findChangesForMilestone (milestoneId, limit) {
 
 // Keyed by milestone id, so index.njk can look up a card's changes without
 // running a filter per card in the template.
+//
+// The index cards only carry changes a reviewer can actually open — a curated
+// record with review-page links. Commit-only entries (refactors, chores, data
+// fixes) have no page to review, so they are left off the cards; the full
+// history still shows them at /changes.
 function findChangesByMilestone (limit) {
-  const changes = findChanges()
+  const changes = findChanges().filter(function (change) {
+    return change.pages && change.pages.length > 0
+  })
   const byMilestone = {}
 
   getMilestones().forEach(function (m) { byMilestone[m.id] = [] })

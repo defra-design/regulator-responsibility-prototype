@@ -1,6 +1,6 @@
 {
   "slug": "admin-user-in-workload-and-assign",
-  "title": "Admin users appear in the team workload table and the assign list",
+  "title": "Show admin users in the workload table and assign list",
   "date": "2026-07-16",
   "why": "Admin users run the team, but they work cases too. Neither page showed that.\n\n**The problem**\n\n- The team workload table listed caseworkers only. It left out the admin user's own cases, so the Total was too low.\n- The Pending total said 60. The Assigned figure right above it said 65. The table did not add up.\n- Admin users could give work to any of their 10 caseworkers, but not to themselves.\n- To pick up a case, they had to assign it one at a time from the list page.\n\n**What changed**\n\n- The admin user is now a row at the bottom of the team workload table, and counts towards the Total. Pending and Assigned now match.\n- The admin user is now at the bottom of the assign list, with the same Workload figure and To assign box as everyone else.\n- Both labels say `[My name]`. They are placeholders for a content designer.\n\n**Also**\n\n- Admin users start with 5 pending and 2 accepted cases. Without this their row showed 0 for everything.\n- The assign page now loads the team's cases on a direct visit. It used to show a Workload of 0 for everyone.",
   "milestones": ["coc-iteration-2"],
