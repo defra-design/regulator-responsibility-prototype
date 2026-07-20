@@ -1645,7 +1645,9 @@ function registerM3AllocationRoutes (router) {
         data: cancelledRows,
         count: cancelledRows.length,
         heading: 'Cancelled submissions',
-        summaryText: 'cancelled submission{n_s}',
+        headingClasses: 'govuk-heading-s',
+        // A record, not a workload — no count line above the table.
+        hideSummary: true,
         // Nothing cancelled → no section at all, rather than an empty one.
         hideWhenEmpty: true
       }

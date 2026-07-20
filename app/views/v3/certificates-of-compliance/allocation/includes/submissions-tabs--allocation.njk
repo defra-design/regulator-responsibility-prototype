@@ -274,13 +274,16 @@
 
     {# A second table beneath the active list. Defaults to "Completed
        submissions" — accepted cases stay assigned to the basic user for audit.
-       The tab object can override heading / summaryText, and set hideWhenEmpty
-       to drop the section entirely when there is nothing in it. #}
+       The tab object can override heading / headingClasses / summaryText, set
+       hideWhenEmpty to drop the section entirely when there is nothing in it,
+       and set hideSummary to drop the count line above the table. #}
     {% if completedTab and not (completedTab.hideWhenEmpty and completedTab.count == 0) %}
-      <h2 class="govuk-heading-m govuk-!-margin-top-2">{{ completedTab.heading or "Completed submissions" }}</h2>
-      <p class="govuk-body-l govuk-!-margin-bottom-4">
-        <strong>{{ completedTab.count }}</strong> {{ (completedTab.summaryText or "completed submission{n_s}") | replace("{n_s}", "s" if completedTab.count != 1 else "") }}
-      </p>
+      <h2 class="{{ completedTab.headingClasses or 'govuk-heading-m' }} govuk-!-margin-top-2">{{ completedTab.heading or "Completed submissions" }}</h2>
+      {% if not completedTab.hideSummary %}
+        <p class="govuk-body-l govuk-!-margin-bottom-4">
+          <strong>{{ completedTab.count }}</strong> {{ (completedTab.summaryText or "completed submission{n_s}") | replace("{n_s}", "s" if completedTab.count != 1 else "") }}
+        </p>
+      {% endif %}
       {% if completedTab.data and completedTab.data.length > 0 %}
         {{ renderRowsTable(completedTab.data, 'mine', (completedTab.heading or "Completed submissions"), includeDateColumn, includeStatusColumn,
              'none', false, false, 'none', detailBasePath, currentUserId, producerType) }}
