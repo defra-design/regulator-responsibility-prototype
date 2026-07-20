@@ -649,7 +649,7 @@ function getAllTeamMembers () {
 function getAssignableMembers (req, producerType) {
   var currentUser = req.session.data['currentUser'] || {}
   return getTeamMembers(producerType).concat([
-    { name: '[My name]', id: currentUser.id }
+    { name: 'Assign to me', id: currentUser.id }
   ])
 }
 
