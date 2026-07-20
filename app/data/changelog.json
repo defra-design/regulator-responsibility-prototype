@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-20T10:40:23.395Z",
+  "generatedAt": "2026-07-20T10:49:33.806Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -594,6 +594,23 @@
     ],
     "coc-iteration-2": [
       {
+        "slug": "cancelled-case-in-my-work",
+        "title": "feat(allocation): show the owed submission in the admin user's own work",
+        "body": "Why a cancelled case showed in \"Assigned to me\" as a single Cancelled row,\nso the submission the cancellation leaves the producer owing — the live work\nthe user still has to do — was missing from their own list.\n\nThe tab now lists submissions rather than cases, as the search results do: a\ncancelled case shows its Not submitted submission with the cancelled record\ndirectly beneath it. Only the live submission carries a checkbox, so a case\ncannot be selected twice, and the count stays a count of cases.",
+        "date": "2026-07-20",
+        "isoDate": "2026-07-20T11:49:10+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "8ba3d06dd82e6eb756303d348924a41dcd506249",
+            "shortSha": "8ba3d06",
+            "subject": "feat(allocation): show the owed submission in the admin user's own work",
+            "isoDate": "2026-07-20T11:49:10+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8ba3d06dd82e6eb756303d348924a41dcd506249"
+          }
+        ]
+      },
+      {
         "slug": "cancelled-case-stays-assigned",
         "title": "feat(allocation): keep a cancelled case assigned to whoever cancelled it",
         "body": "Why cancelling ends a submission and leaves the producer owing a new one,\nso the case is still live work — but it showed as unassigned, offering\nAssign on a case someone was already working. It now stays with the person\nwho cancelled it, seeded and on a live cancel, so the search results offer\nUnassign and the case counts towards that caseworker's workload.\n\nThe cancelled submission keeps the name of whoever cancelled it as a record\nof who worked it; the Not submitted submission it leaves owing shows the\nlive assignment, so unassigning clears it.",
@@ -1174,23 +1191,6 @@
             "subject": "Allocation search: add Recycling obligations column for compliance schemes",
             "isoDate": "2026-07-09T15:00:47+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/34af4d511750c251cc7d2dc39d28acf01e4861ee"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Allocation lists: apply MVP empty states to not-submitted rows",
-        "body": "For a compliance scheme whose statement is not submitted, Regulation 43\nhas not been declared and there is no submission date, so both show \"Not\napplicable\". A submitted row with a missing date shows \"No data\". Applies\nto the shared allocation certificates table (admin + basic user, all tabs)\nand the allocation search results panel.",
-        "date": "2026-07-09",
-        "isoDate": "2026-07-09T14:55:04+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "a28ba5e84ee6ac9bbe85caaf0ca3712d28a95a59",
-            "shortSha": "a28ba5e",
-            "subject": "Allocation lists: apply MVP empty states to not-submitted rows",
-            "isoDate": "2026-07-09T14:55:04+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a28ba5e84ee6ac9bbe85caaf0ca3712d28a95a59"
           }
         ]
       }
