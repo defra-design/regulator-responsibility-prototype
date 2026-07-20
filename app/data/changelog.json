@@ -1,9 +1,33 @@
 {
-  "generatedAt": "2026-07-20T10:31:25.125Z",
+  "generatedAt": "2026-07-20T10:40:23.395Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": "cancelled-case-stays-assigned",
+        "title": "feat(allocation): keep a cancelled case assigned to whoever cancelled it",
+        "body": "Why cancelling ends a submission and leaves the producer owing a new one,\nso the case is still live work — but it showed as unassigned, offering\nAssign on a case someone was already working. It now stays with the person\nwho cancelled it, seeded and on a live cancel, so the search results offer\nUnassign and the case counts towards that caseworker's workload.\n\nThe cancelled submission keeps the name of whoever cancelled it as a record\nof who worked it; the Not submitted submission it leaves owing shows the\nlive assignment, so unassigning clears it.",
+        "date": "2026-07-20",
+        "isoDate": "2026-07-20T11:39:55+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "2f7d639922ed3f4bd07840d9a55583d26d22408c",
+            "shortSha": "2f7d639",
+            "subject": "feat(allocation): keep a cancelled case assigned to whoever cancelled it",
+            "isoDate": "2026-07-20T11:39:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f7d639922ed3f4bd07840d9a55583d26d22408c"
+          },
+          {
+            "sha": "6e3738fc3804b67780d2068e093a77044e16dd05",
+            "shortSha": "6e3738f",
+            "subject": "fix(data): cancel the cancelled certificates as roster caseworkers",
+            "isoDate": "2026-07-20T11:39:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6e3738fc3804b67780d2068e093a77044e16dd05"
+          }
+        ]
+      },
       {
         "slug": "compact-search-results-table",
         "title": "fix(coc): size the empty-state labels with the compact table rows",
@@ -566,26 +590,33 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/67e6e09aef26e949c466093bb85bbdd4e32ceb82"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "Allocation: remove leftover unassign reason from seed activity log",
-        "body": "The unassign-reason flow was removed in 4a2cccc but a baked-in reason\nremained on an unassigned event in the timeline data. Removed it so no\nreason shows when a case is unassigned (cancelled events keep theirs).",
-        "date": "2026-06-10",
-        "isoDate": "2026-06-10T14:57:08+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "403fb07fd874e37bc1f725ddd6e5608b78f1461a",
-            "shortSha": "403fb07",
-            "subject": "Allocation: remove leftover unassign reason from seed activity log",
-            "isoDate": "2026-06-10T14:57:08+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/403fb07fd874e37bc1f725ddd6e5608b78f1461a"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": "cancelled-case-stays-assigned",
+        "title": "feat(allocation): keep a cancelled case assigned to whoever cancelled it",
+        "body": "Why cancelling ends a submission and leaves the producer owing a new one,\nso the case is still live work — but it showed as unassigned, offering\nAssign on a case someone was already working. It now stays with the person\nwho cancelled it, seeded and on a live cancel, so the search results offer\nUnassign and the case counts towards that caseworker's workload.\n\nThe cancelled submission keeps the name of whoever cancelled it as a record\nof who worked it; the Not submitted submission it leaves owing shows the\nlive assignment, so unassigning clears it.",
+        "date": "2026-07-20",
+        "isoDate": "2026-07-20T11:39:55+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "2f7d639922ed3f4bd07840d9a55583d26d22408c",
+            "shortSha": "2f7d639",
+            "subject": "feat(allocation): keep a cancelled case assigned to whoever cancelled it",
+            "isoDate": "2026-07-20T11:39:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f7d639922ed3f4bd07840d9a55583d26d22408c"
+          },
+          {
+            "sha": "6e3738fc3804b67780d2068e093a77044e16dd05",
+            "shortSha": "6e3738f",
+            "subject": "fix(data): cancel the cancelled certificates as roster caseworkers",
+            "isoDate": "2026-07-20T11:39:55+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6e3738fc3804b67780d2068e093a77044e16dd05"
+          }
+        ]
+      },
       {
         "slug": "cancelled-submission-keeps-its-caseworker",
         "title": "feat(allocation): keep the caseworker on a cancelled submission in admin search",
@@ -1160,23 +1191,6 @@
             "subject": "Allocation lists: apply MVP empty states to not-submitted rows",
             "isoDate": "2026-07-09T14:55:04+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a28ba5e84ee6ac9bbe85caaf0ca3712d28a95a59"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Seed compliance-scheme caseload for the basic-user persona",
-        "body": "The basic user (cs-cw-01) previously held only direct-producer cases, so\ntheir compliance-scheme \"Your tasks\" view was empty. Seed cs-cw-01 with 5\npending schemes plus a not-submitted one (active) and an accepted one\n(completed audit), round-robin 4 more across the four-person scheme team,\nand leave the rest unallocated for the admin to bulk-assign.",
-        "date": "2026-07-09",
-        "isoDate": "2026-07-09T14:32:09+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "3384095b8302547cb638a50a8265007e82925825",
-            "shortSha": "3384095",
-            "subject": "Seed compliance-scheme caseload for the basic-user persona",
-            "isoDate": "2026-07-09T14:32:09+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3384095b8302547cb638a50a8265007e82925825"
           }
         ]
       }
