@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-20T14:52:08.446Z",
+  "generatedAt": "2026-07-20T15:01:43.497Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -594,6 +594,23 @@
     ],
     "coc-iteration-2": [
       {
+        "slug": "workload-table-counts-every-holder",
+        "title": "fix(allocation): count every case holder in the team workload table",
+        "body": "Why on the compliance schemes view the Assigned figure said 9 pending and\nthe workload table totalled 4. The table listed only the four-person scheme\nteam, but five pending schemes are held by a direct-producer caseworker who\nalso carries schemes, so their cases were counted nowhere.\n\nThe table now also lists anyone outside the producer type's roster who is\nactually holding one of its cases. Pending now totals 9 against the\nAssigned figure of 9, and To assign 3 + Assigned 9 matches the Pending tab\ncount of 12. Direct producers are unaffected — 65 either way.\n\nThe assign picker is unchanged and still scoped to the producer type's own\nteam; this is about counting what is already held.",
+        "date": "2026-07-20",
+        "isoDate": "2026-07-20T16:01:22+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "85424537f10943979e5237f9123abfdba7f443ad",
+            "shortSha": "8542453",
+            "subject": "fix(allocation): count every case holder in the team workload table",
+            "isoDate": "2026-07-20T16:01:22+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/85424537f10943979e5237f9123abfdba7f443ad"
+          }
+        ]
+      },
+      {
         "slug": "cancelled-submissions-own-table",
         "title": "feat(allocation): move cancelled submissions out of the admin's assigned list",
         "body": "Why a cancelled submission sat in \"Assigned to me\" between cases the admin\nstill had to clear, reading as a task that cannot be actioned. It is a\nrecord, not work. It now drops into a \"Cancelled submissions\" table beneath\nthe list, rendered only when there is something in it. The submission a\ncancellation leaves the producer owing stays in the list: that is live work.\n\nThe count above the list is unchanged — it has always counted cases, not\nrows — but it now matches the number of rows under it.",
@@ -1174,23 +1191,6 @@
             "subject": "Regulation 43: show 'No data' instead of 'Not applicable' when not declared",
             "isoDate": "2026-07-10T13:14:27+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3932f54b8a12deae509b231a81208067e1115c40"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Allocation list: show Regulation 43 column on the Not submitted tab",
-        "body": "Aligns the allocation certificates list with main — the compliance-scheme\nNot submitted tab now carries the Regulation 43 column, showing 'Not\napplicable' for undeclared not-submitted / late rows. Applies to all four\nallocation personas via the shared include.",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T12:38:06+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "62fda380885b0d2dfad4665cbfa74f90bdc9cf4b",
-            "shortSha": "62fda38",
-            "subject": "Allocation list: show Regulation 43 column on the Not submitted tab",
-            "isoDate": "2026-07-10T12:38:06+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/62fda380885b0d2dfad4665cbfa74f90bdc9cf4b"
           }
         ]
       }
