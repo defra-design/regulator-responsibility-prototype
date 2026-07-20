@@ -124,6 +124,10 @@
           {% if selectable == 'mine' and _isMine %}{% set _rowSelectable = true %}{% endif %}
           {% if selectable == 'all' %}{% set _rowSelectable = true %}{% endif %}
         {% endif %}
+        {# A row for a submission that has already closed carries no checkbox:
+           the actions act on the case, and selecting the same case twice from
+           two of its submissions would assign or unassign it twice. #}
+        {% if cert.isClosedSubmission %}{% set _rowSelectable = false %}{% endif %}
 
         <tr class="govuk-table__row">
           {% if _showSelectCol %}

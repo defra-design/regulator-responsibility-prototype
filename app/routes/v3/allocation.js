@@ -1509,22 +1509,46 @@ function registerM3AllocationRoutes (router) {
       var day = String(d.getDate()).padStart(2, '0')
       return y + '-' + m + '-' + day
     }
+    // One row per SUBMISSION, as the search results are. A cancelled case is
+    // two pieces of the user's pile: the submission the cancellation leaves the
+    // producer owing, which is the live work, and the cancelled record beneath
+    // it. Every other case is a single row.
+    var adminJourneyBase = journeyBaseFor('admin-user')
     var mineCerts = filterToMine(typeFilteredCerts, currentUser.id)
-      .map(function (cert) {
-        var d = deriveDisplayStatus(cert)
+      .reduce(function (rows, cert) {
+        var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, adminJourneyBase))
+        // A cancelled cert's live submission is the one the producer now owes,
+        // so rank the case by that — the pair sorts together, under the status
+        // the user is actually being asked to act on.
+        var liveCert = cert.reviewStatus === 'Cancelled' ? cocUtils.applyOwedSubmissionView(cert) : cert
+        var d = deriveDisplayStatus(liveCert)
         var rank = STATUS_SORT_ORDER[d.displayStatus] || 9
         var secondary = d.displayStatus === 'Pending'
           ? (toIsoDate(cert.submissionDate) || 'zzzz')
           : 'zzzz'
-        return Object.assign({}, cert, d, {
-          displayStatusSortKey: rank + '-' + secondary + '-' + cert.orgName
+        // Newest first, so the live submission leads and the closed record it
+        // replaced sits directly beneath it. Only the live one can be selected.
+        submissions.slice().reverse().forEach(function (submission, i) {
+          var isClosed = i > 0
+          rows.push(Object.assign({}, isClosed ? cert : liveCert, {
+            displayStatus: submission.status,
+            displayStatusClass: submission.statusClass,
+            viewUrl: submission.viewUrl,
+            isClosedSubmission: isClosed,
+            displayStatusSortKey: rank + '-' + secondary + '-' + cert.orgName + '-' + i
+          }))
         })
-      })
+        return rows
+      }, [])
       .sort(function (a, b) {
         return a.displayStatusSortKey.localeCompare(b.displayStatusSortKey)
       })
-    data.mineTab = { data: mineCerts, count: mineCerts.length }
-    data.mineCount = mineCerts.length
+    // The count is cases, not rows — a case is what gets assigned, and a
+    // cancelled one takes two rows to show. Counting rows would read as extra
+    // work landing on the user the moment they cancelled something.
+    var mineCaseCount = filterToMine(typeFilteredCerts, currentUser.id).length
+    data.mineTab = { data: mineCerts, count: mineCaseCount }
+    data.mineCount = mineCaseCount
 
     var search = buildSearchVars(req, typeFilteredCerts, journeyBaseFor('admin-user'))
 
