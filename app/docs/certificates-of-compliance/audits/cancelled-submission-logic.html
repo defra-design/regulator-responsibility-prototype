@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Cancelled submission logic — audit</title>
+  <meta name="description" content="How a cancelled certificate behaves across main and allocation, for the admin user and the basic user: where it conforms to the model, and thirteen places it does not.">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-07-20">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    body { font-family: "GDS Transport", arial, sans-serif; }
+
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; white-space: nowrap; }
+    .status--good { background: #cce2d8; color: #005a30; }
+    .status--warn { background: #fcd7b3; color: #8a4700; }
+    .status--bad { background: #f6d7d2; color: #942514; }
+
+    .value-prop { border-left: 5px solid #0b0c0c; padding-left: 18px; margin: 24px 0; font-size: 1.1875rem; font-weight: 700; line-height: 1.4; }
+
+    .source { font-size: 16px; color: #505a5f; }
+    .source code { font-family: monospace; font-size: 15px; color: #505a5f; }
+
+    .finding { border-top: 1px solid #b1b4b6; padding-top: 18px; margin-top: 28px; }
+    .finding h3 { margin-bottom: 4px; }
+
+    .govuk-table td, .govuk-table th { font-size: 16px; }
+    .table-wrap { overflow-x: auto; }
+
+    @media print {
+      .govuk-header, .govuk-phase-banner, .govuk-back-link, .govuk-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <span class="govuk-header__logotype-text">GOV.UK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Documentation</strong>
+        <span class="govuk-phase-banner__text">Audit — 20 July 2026</span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+
+          <h1 class="govuk-heading-xl">Cancelled submission logic</h1>
+
+          <p class="govuk-body">Where a cancelled certificate behaves as the model says it should across <code>main/</code> and <code>allocation/</code>, for the admin user and the basic user, and where it does not.</p>
+
+          <h2 class="govuk-heading-l" id="the-rule">The rule being tested</h2>
+
+          <div class="value-prop">Cancelling ends a submission. It does not end the case. The producer immediately owes a new submission, and that owed submission is live work belonging to the caseworker who cancelled it.</div>
+
+          <p class="govuk-body">Four things follow, and every surface is tested against them:</p>
+
+          <ol class="govuk-list govuk-list--number govuk-body">
+            <li>A cancelled producer has <strong>two</strong> submissions in the compliance year: the cancelled record, which is finished, and the Not submitted one it leaves owing, which is not.</li>
+            <li>The cancelled record is frozen. It carries who cancelled it, when, and why, and no action can be taken on it.</li>
+            <li>The owed submission is the live case. It carries the allocation, and it is what appears in a caseworker's own work.</li>
+            <li>The case stays with the person who cancelled it until someone moves it.</li>
+          </ol>
+
+          <h2 class="govuk-heading-l" id="method">How this was checked</h2>
+
+          <p class="govuk-body">Two read-only code reviews (one per folder), then every claim that could be re-created was re-run against the prototype on localhost with a fresh session. Findings below are labelled <strong>Verified</strong> where the behaviour was reproduced in the running app, and <strong>Code</strong> where it was read but not reproduced. Test subjects: O-I Glass Limited (100245, cancelled, seeded to Ben Taylor), Suncrop Produce Limited (100379, cancelled by the admin user), Geofabrics Ltd (103702, cancelled, seeded to the basic-user persona), Tamar Packaging Limited (100036) and Seevent Plastics Ltd (100045) for live cancellations.</p>
+
+          <h2 class="govuk-heading-l" id="state-of-play">Current state of play</h2>
+
+          <div class="table-wrap">
+          <table class="govuk-table">
+            <caption class="govuk-table__caption govuk-table__caption--m">How a cancelled producer appears on each surface</caption>
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">Surface</th>
+                <th scope="col" class="govuk-table__header">main/</th>
+                <th scope="col" class="govuk-table__header">Admin user</th>
+                <th scope="col" class="govuk-table__header">Basic user</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Search results</th>
+                <td class="govuk-table__cell">Two rows — owed, then cancelled</td>
+                <td class="govuk-table__cell">Two rows, plus Assigned to and Action</td>
+                <td class="govuk-table__cell">Two rows, scoped to own cases</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">List tabs</th>
+                <td class="govuk-table__cell">Not submitted tab only, as the owed row. Cancelled tab is commented out</td>
+                <td class="govuk-table__cell">Not submitted tab only, as the owed row</td>
+                <td class="govuk-table__cell">Owed row in To action, cancelled record in Completed</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Own work</th>
+                <td class="govuk-table__cell">Not applicable — no allocation in main</td>
+                <td class="govuk-table__cell">Two rows in one list, counted as one case</td>
+                <td class="govuk-table__cell">Split across two tabs, counted twice</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Detail page</th>
+                <td class="govuk-table__cell">Cancelled record; owed view on <code>?resubmissionView=not-submitted</code></td>
+                <td class="govuk-table__cell">Same</td>
+                <td class="govuk-table__cell">Same</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Frozen record</th>
+                <td class="govuk-table__cell">main's cancelled-submission page</td>
+                <td class="govuk-table__cell">Links to main's page</td>
+                <td class="govuk-table__cell">Links to main's page from search, but to the live detail page from Completed</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Actions offered</th>
+                <td class="govuk-table__cell">None on either submission</td>
+                <td class="govuk-table__cell">None. Assign or Unassign on the owed row only</td>
+                <td class="govuk-table__cell">None</td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">Case stays with the canceller</th>
+                <td class="govuk-table__cell">Not applicable</td>
+                <td class="govuk-table__cell"><span class="status status--good">Yes</span></td>
+                <td class="govuk-table__cell"><span class="status status--bad">No</span></td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+
+          <h2 class="govuk-heading-l" id="holds">What holds everywhere</h2>
+
+          <ul class="govuk-list govuk-list--bullet govuk-body">
+            <li><strong>Search is one row per submission on all three surfaces.</strong> A cancelled producer returns two rows, newest first, the owed one linking to the monitoring view and the cancelled one to the frozen record.</li>
+            <li><strong>All three detail pages honour <code>?resubmissionView=not-submitted</code></strong> and fall into the monitoring state: live figures, no declaration, no cancelled-by rows, no actions.</li>
+            <li><strong>No surface offers an action on a cancelled record or on the owed submission.</strong> Both are gated on the same condition in the shared action-buttons include.</li>
+            <li><strong>All three link to the same frozen record</strong> at <code>main/cancelled-submission</code>, rather than keeping a copy each.</li>
+            <li><strong>Tab totals reconcile between main and the admin user</strong> — both read Pending 266, Accepted 38, Not submitted 32 for direct producers, with cancelled producers counted once, inside Not submitted.</li>
+            <li><strong>The cancellation always reaches the submission history</strong>, with each entry linking to the submission it belongs to.</li>
+          </ul>
+
+          <h2 class="govuk-heading-l" id="findings">Findings</h2>
+
+          <p class="govuk-body">Ranked by what a user would notice first.</p>
+
+          <div class="finding">
+            <h3 class="govuk-heading-m">1. A basic user's cancellation drops the case on the floor <span class="status status--bad">Bug</span></h3>
+            <p class="source">Verified. <code>app/routes/v3/allocation.js:2573</code> against <code>:1773</code></p>
+            <p class="govuk-body">The admin user's cancel assigns the case to whoever cancelled it. The basic user's does not — the two handlers are otherwise the same. Cancelling an unassigned case as a basic user leaves it unassigned, so it lands on the admin's Not submitted tab as "Unassigned" and appears on nobody's list of work.</p>
+            <p class="govuk-body">Reproduced: Tamar Packaging Limited, cancelled as the basic user, still reads Unassigned with an Assign action in the admin's search results.</p>
+          </div>
+
+          <div class="finding">
+            <h3 class="govuk-heading-m">2. A cancellation can be credited to the wrong person <span class="status status--bad">Bug</span></h3>
+            <p class="source">Verified. Neither cancel-confirm handler applies its own persona</p>
+            <p class="govuk-body">The name written against a cancellation is whichever persona the session last landed on, not the role whose page you cancelled from. Cancel as the basic user after visiting an admin page and the record reads "Cancelled by Rachel Adams". Do the same without the detour and it correctly reads "Cancelled by Sarah Sheridan".</p>
+            <p class="govuk-body">In a straight click-through the name is right, which is why this has not shown up. It bites when demoing both roles in one session — which is exactly what the allocation work invites.</p>
+          </div>
+
+          <div class="finding">
+            <h3 class="govuk-heading-m">3. The caseworker homepage hides cancelled work <span class="status status--bad">Bug</span></h3>
+            <p class="source">Verified. <code>app/routes/v3/allocation.js:3520</code></p>
+            <p class="govuk-body">The homepage filters out anything Accepted or Cancelled, reading the case's own status rather than the owed submission's. So the three cancelled cases assigned to the basic-user persona appear in "To action (13)" on their certificates page and on none of the three homepage views. The code comment above that filter states that its counts match the certificates page. They do not.</p>
+          </div>
+
+          <div class="finding">
+            <h3 class="govuk-heading-m">4. The self-organising certificates page does not load at all <span class="status status--bad">Bug</span></h3>
+            <p class="source">Verified. <code>app/views/v3/certificates-of-compliance/allocation/self-organising/certificates.njk:25</code></p>
+            <p class="govuk-body">The page returns a 500. A success-banner string has mismatched quotes, so the template fails to parse. It pre-dates this week's work — the error is in the tree at commit 3965697. One of the four allocation personas cannot be opened or demoed, and its cancelled behaviour could not be tested in the running app.</p>
+          </div>
+
+          <div class="finding">
+            <h3 class="govuk-heading-m">5. Every cancelled certificate was cancelled before it was submitted <span class="status status--bad">Data</span></h3>
+            <p class="source">Verified. <code>app/data/certificates.json</code>, all 14 cancelled records</p>
+            <p class="govuk-body">O-I Glass Limited reads "Submitted on 21 December 2026" and "Cancelled date 2 November 2026". All fourteen are like this, on both the detail page and the frozen record. Anyone reading a cancelled case closely will see it.</p>
+          </div>
+
+          <div class="finding">
+            <h3 class="govuk-heading-m">6. The two roles disagree on what a caseload is <span class="status status--warn">Design gap</span></h3>
+            <p class="source">Verified. <code>allocation.js:1512</code> against <code>:2186</code></p>
+            <p class="govuk-body">The admin user's own work is one list where a cancelled case takes two rows, counted as one case. The basic user's is split into "To action" and "Completed", where the owed submission goes in the first and the cancelled record in the second — so the same case is counted in both, and their two tab totals (13 and 9) sum to more cases than they hold.</p>
+            <p class="govuk-body">Both readings are defensible. They cannot both be right at once, and no decision record says which was intended.</p>
+          </div>
+
+          <div class="finding">
+            <h3 class="govuk-heading-m">7. In main, a cancelled record is only reachable by searching for it <span class="status status--warn">Design gap</span></h3>
+            <p class="source">Verified. <code>main/includes/submissions-tabs.njk:162</code> and <code>:186</code></p>
+            <p class="govuk-body">The Cancelled tab is commented out with the note "TEMP: Cancelled tab hidden for stakeholder demo — restore after demo". Nothing in the record says which demo or when. With it hidden, main's Not submitted tab shows the owed row with no status column and no date, so a cancelled producer is indistinguishable from one that simply never submitted.</p>
+            <p class="govuk-body">When the tab comes back it will undercount: its figure is taken from a list already capped at 8, against 14 cancelled certificates.</p>
+          </div>
+
+          <div class="finding">
+            <h3 class="govuk-heading-m">8. The basic user's Completed table links to the live page, not the frozen record <span class="status status--warn">Inconsistency</span></h3>
+            <p class="source">Verified</p>
+            <p class="govuk-body">Everywhere else a cancelled row opens <code>main/cancelled-submission</code>. From the basic user's Completed table it opens their own detail page instead. The two show much the same thing today, so it reads as an oversight rather than a decision.</p>
+          </div>
+
+          <div class="finding">
+            <h3 class="govuk-heading-m">9. The admin's Not submitted row is the cancelled certificate wearing the owed submission's link <span class="status status--warn">Latent</span></h3>
+            <p class="source">Code. <code>allocation.js:951</code></p>
+            <p class="govuk-body">That row takes its link from the owed submission but every other cell from the cancelled certificate, without the overlay the mine tab and the basic user's list both apply. It looks right today only because that panel hides the status and date columns. Turn either on and the row will print "Cancelled" and the old submission date while claiming to be the new submission.</p>
+          </div>
+
+          <div class="finding">
+            <h3 class="govuk-heading-m">10. Four personas, three implementations of the same idea <span class="status status--warn">Design gap</span></h3>
+            <p class="source">Code. <code>coc-utils.js:299</code>, <code>allocation.js:1219</code>, <code>allocation.js:1050</code></p>
+            <p class="govuk-body">The owed submission is produced three different ways. The shared helper is used by main, the admin user and the basic user. The preassigned persona has its own copy that <em>replaces</em> the cancelled row rather than pairing with it, and sets a different review status. The self-organising persona uses neither: its own-work list is one row per case, so a cancelled case shows only the cancelled record and the owed submission never appears.</p>
+            <p class="govuk-body">Any future change to the rule has to be made in three places, and nothing fails if one is missed.</p>
+          </div>
+
+          <div class="finding">
+            <h3 class="govuk-heading-m">11. Cancelled compliance schemes would never be assigned to anyone <span class="status status--warn">Latent</span></h3>
+            <p class="source">Code. <code>allocation.js:767</code></p>
+            <p class="govuk-body">The rule that a cancelled case stays with its canceller is applied to direct producers only. Every other seeding block has a compliance-scheme twin. No compliance scheme is cancelled in the data today, so nothing is visibly wrong — it breaks the first time one is.</p>
+            <p class="govuk-body">The same block silently skips any certificate whose canceller is not on the team roster, which is what the data fix on 20 July was for.</p>
+          </div>
+
+          <div class="finding">
+            <h3 class="govuk-heading-m">12. Search says "2 results" for one organisation <span class="status status--warn">Content</span></h3>
+            <p class="govuk-body">Searching a cancelled producer reports the number of submissions, not organisations, on all three surfaces. The two rows are otherwise identical — same name, same ID, same obligation figures — and only the status tag tells them apart. On main there is no date column to separate them either.</p>
+            <p class="govuk-body">This is a wording and column decision for content design, not a code fault.</p>
+          </div>
+
+          <div class="finding">
+            <h3 class="govuk-heading-m">13. Dead search machinery, and a comment that describes something that no longer happens <span class="status status--warn">Housekeeping</span></h3>
+            <p class="source">Verified. No template sets <code>data-module="v3-search"</code></p>
+            <p class="govuk-body">Every search page ships a JSON dataset of its certificates and a container labelled as being overwritten by live filtering. Nothing binds the module, so the client-side search never runs and all results are server-rendered. Had it been running, it would have shown one row per producer and different columns from the table it replaced — so a cancelled producer would have looked different as you typed and after you pressed Search.</p>
+            <p class="govuk-body">Separately, main's search table renders five cells against four column headings for compliance schemes.</p>
+          </div>
+
+          <h2 class="govuk-heading-l" id="next">What needs a decision</h2>
+
+          <ul class="govuk-list govuk-list--bullet govuk-body">
+            <li><strong>Is a caseload counted in cases or in submissions?</strong> Finding 6 cannot be fixed without answering this, and the answer sets the shape of both roles' own work.</li>
+            <li><strong>Does the Cancelled tab come back to main?</strong> Finding 7 has been on a temporary hold with no end date.</li>
+            <li><strong>Should the owed submission be visible as a cancellation at all in a list?</strong> Today it is silent about it everywhere except the basic user's split and the admin's own work.</li>
+          </ul>
+
+          <p class="govuk-body">Findings 1 to 5 need no decision — they are defects with an obvious correct behaviour.</p>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Footer links</h2>
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item">
+              <a class="govuk-footer__link" href="/docs">Documentation</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
