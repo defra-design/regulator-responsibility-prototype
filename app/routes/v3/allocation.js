@@ -757,12 +757,20 @@ function seedAllocationsIfEmpty (req) {
       allocations[acceptedCerts[ka].orgId] = teamLead.id
     }
   }
+  // A cancelled case stays with whoever cancelled it. Cancelling ends a
+  // submission and leaves the producer owing a new one, so the case is still
+  // live work — it does not go back in the unassigned pool. Seeding it to the
+  // canceller keeps that true from the start, and keeps their name on both the
+  // cancelled submission and the Not submitted one it leaves owing.
+  var memberByName = {}
+  getAllTeamMembers().forEach(function (m) { memberByName[m.name] = m.id })
   var cancelledCerts = enrichCertificates({}).filter(function (c) {
     return c.type === 'direct-producer' && c.reviewStatus === 'Cancelled'
   }).sort(byName)
-  for (var c2 = 0; c2 < 3 && c2 < cancelledCerts.length; c2++) {
-    allocations[cancelledCerts[c2].orgId] = dpTeam[0].id
-  }
+  cancelledCerts.forEach(function (cert) {
+    var memberId = memberByName[cert.reviewedBy]
+    if (memberId) allocations[cert.orgId] = memberId
+  })
 
   // Completed compliance-scheme work for the basic user: an accepted scheme
   // stays assigned to them, populating the "Completed submissions" audit trail
@@ -1287,20 +1295,18 @@ function buildSearchVars (req, scopedCerts, journeyBase) {
   if (searchTerm) {
     searchResults = filterBySearch(scopedCerts, searchTerm).reduce(function (rows, cert) {
       var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, journeyBase))
-      // Whoever cancelled a submission was the person working it, so the
-      // cancelled row keeps their name — and the submission the cancellation
-      // leaves owing carries it forward, because the case has not changed
-      // hands. A live allocation still wins: if the case has since been
-      // assigned, that assignment is who holds it now.
-      var lastCancelledBy = null
+      // A cancelled submission keeps the name of whoever cancelled it — a
+      // record of who worked it, not a live allocation. The submission it
+      // leaves owing shows the caseworker the case is assigned to, which is
+      // the canceller until someone moves it: a cancelled case stays with them
+      // (see seedAllocationsIfEmpty).
       var assignedNames = submissions.map(function (submission) {
-        if (submission.status !== 'Cancelled') return cert.allocatedToName || lastCancelledBy
+        if (submission.status !== 'Cancelled') return cert.allocatedToName
         var cancelEntry = null
         ;(submission.events || []).forEach(function (entry) {
           if (entry.action === 'Cancelled') cancelEntry = entry
         })
-        lastCancelledBy = (cancelEntry && cancelEntry.by) || cert.reviewedBy || null
-        return lastCancelledBy
+        return (cancelEntry && cancelEntry.by) || cert.reviewedBy || null
       })
       // Newest first, so the live submission leads and closed ones sit below.
       // Only the live one carries the allocation actions: a caseworker is
@@ -1747,6 +1753,16 @@ function registerM3AllocationRoutes (router) {
     }
     var reasonKey = req.body['cancel-reason'] || req.session.data[SESSION_KEYS.CANCEL_REASON] || ''
     applyCancelOverride(req, orgId, reasonKey)
+    // Cancelling leaves the producer owing a new submission, so the case is
+    // still live work and stays with the person who cancelled it — the same
+    // rule the seeded cancellations follow. An assigned case keeps its
+    // caseworker; only an unassigned one moves.
+    var cancelAllocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var cancelledById = (req.session.data['currentUser'] || {}).id
+    if (cancelledById && !cancelAllocations[orgId]) {
+      cancelAllocations[orgId] = cancelledById
+      req.session.data[SESSION_KEYS.ALLOCATIONS] = cancelAllocations
+    }
     delete req.session.data[SESSION_KEYS.CANCEL_REASON]
     req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
     res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificate-details?orgId=' + encodeURIComponent(orgId))
