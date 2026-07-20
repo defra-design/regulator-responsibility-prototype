@@ -1063,78 +1063,6 @@ function buildMineTab (allCerts, currentUserId) {
   }).sort(function (a, b) { return a.displayStatusSortKey.localeCompare(b.displayStatusSortKey) })
 }
 
-// Split a user's own pile into active work and completed reviews (Accepted +
-// Cancelled). Completed certificates stay assigned to the user for audit.
-// - Active: oldest submission first (clear the most overdue work first).
-// - Completed: most recent first (a record of what's been done).
-//
-// A cancellation produces BOTH: the submission it closed is finished work,
-// and the one it leaves the producer owing is live work the user is still
-// chasing. Without the second, the admin's workload table counts owed
-// submissions against a user who cannot see them on their own list — the
-// admin's Not submitted column and the user's To action tab have to describe
-// the same work.
-//
-// Shared by the basic-user list and the admin-user "two tab groups" design
-// option, so both split a personal pile the same way.
-function buildMineActiveAndCompleted (allCerts, currentUserId, journeyBase) {
-  var STATUS_SORT_ORDER = { 'Pending': 1, 'Not submitted': 2, 'Accepted': 3, 'Cancelled': 4 }
-  var toIsoDate = function (value) {
-    if (!value) return ''
-    var d = new Date(value)
-    if (isNaN(d.getTime())) return ''
-    var y = d.getFullYear()
-    var m = String(d.getMonth() + 1).padStart(2, '0')
-    var day = String(d.getDate()).padStart(2, '0')
-    return y + '-' + m + '-' + day
-  }
-  // Each row is enriched with displayStatus so the panel can render a status
-  // tag column.
-  // - dateSortKey drives the "Date submitted" column data-sort-value, so the
-  //   client-side re-sort matches the server order. No submission date (Not
-  //   submitted) → '9999-99-99' so it sorts last when oldest-first.
-  // - displayStatusSortKey still drives the Status column data-sort-value
-  //   (so clicking Status re-sorts by status).
-  var mineCerts = filterToMine(allCerts, currentUserId)
-    .map(function (cert) {
-      var d = deriveDisplayStatus(cert)
-      var iso = toIsoDate(cert.submissionDate)
-      return Object.assign({}, cert, d, {
-        displayStatusSortKey: (STATUS_SORT_ORDER[d.displayStatus] || 9) + '-' + (iso || 'zzzz') + '-' + cert.orgName,
-        dateSortKey: (iso || '9999-99-99') + '-' + cert.orgName
-      })
-    })
-
-  var mineActive = []
-  var mineCompleted = []
-  mineCerts.forEach(function (cert) {
-    if (cert.displayStatus === 'Cancelled') {
-      mineCompleted.push(cert)
-      var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, journeyBase))
-      var owed = submissions[submissions.length - 1]
-      // Overlay the owed submission so the row carries ITS state, not the
-      // cancelled one's — otherwise it reads "Not submitted" against the
-      // date the cancelled submission came in.
-      mineActive.push(Object.assign({}, cocUtils.applyOwedSubmissionView(cert), {
-        displayStatus: owed.status,
-        displayStatusClass: owed.statusClass,
-        viewUrl: owed.viewUrl,
-        // The owed submission has no date yet, so it sorts last in the
-        // oldest-first active list and under Not submitted by status.
-        displayStatusSortKey: (STATUS_SORT_ORDER[owed.status] || 9) + '-zzzz-' + cert.orgName,
-        dateSortKey: '9999-99-99-' + cert.orgName
-      }))
-    } else if (cert.displayStatus === 'Accepted') {
-      mineCompleted.push(cert)
-    } else {
-      mineActive.push(cert)
-    }
-  })
-  mineActive.sort(function (a, b) { return a.dateSortKey.localeCompare(b.dateSortKey) })
-  mineCompleted.sort(function (a, b) { return b.dateSortKey.localeCompare(a.dateSortKey) })
-  return { active: mineActive, completed: mineCompleted }
-}
-
 // ============================================
 // HELPERS: Devolved-nations self-organising journey
 // ============================================
@@ -1515,13 +1443,7 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // Shared renderer for the team-lead list. Used by the live page and the
   // hybrid-panel variant — `viewName` selects which page template renders.
-  // `variant` selects a design option for how the admin's own cases are
-  // presented (see /docs — design options for "Assigned to me"):
-  //   undefined         — live page: one list, cancelled records inline
-  //   'cancelled-split' — option 1: cancelled records in their own table below
-  //   'tab-groups'      — option 2: personal To action / Completed tab group
-  //                       above the all-submissions tab group
-  function renderTeamLeadCerts (req, res, viewName, variant) {
+  function renderTeamLeadCerts (req, res, viewName) {
     applyPersonaForJourney(req, 'team-lead')
     seedAllocationsIfEmpty(req)
     var currentUser = req.session.data['currentUser'] || {}
@@ -1588,79 +1510,57 @@ function registerM3AllocationRoutes (router) {
       return y + '-' + m + '-' + day
     }
     // One row per SUBMISSION, as the search results are. A cancelled case is
-    // two pieces of the user's pile: the submission the cancellation leaves the
-    // producer owing, which is the live work, and the cancelled record beneath
-    // it. Every other case is a single row.
+    // two pieces of the user's pile, and they belong in different places:
+    // - the submission the cancellation leaves the producer owing is live work,
+    //   so it stays in the list;
+    // - the cancelled record is only a record, so it drops into its own table
+    //   beneath the list rather than sitting between cases still to clear.
+    // Every other case is a single row in the list.
     var adminJourneyBase = journeyBaseFor('admin-user')
-    var mineCerts = filterToMine(typeFilteredCerts, currentUser.id)
-      .reduce(function (rows, cert) {
-        var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, adminJourneyBase))
-        // A cancelled cert's live submission is the one the producer now owes,
-        // so rank the case by that — the pair sorts together, under the status
-        // the user is actually being asked to act on.
-        var liveCert = cert.reviewStatus === 'Cancelled' ? cocUtils.applyOwedSubmissionView(cert) : cert
-        var d = deriveDisplayStatus(liveCert)
-        var rank = STATUS_SORT_ORDER[d.displayStatus] || 9
-        var secondary = d.displayStatus === 'Pending'
-          ? (toIsoDate(cert.submissionDate) || 'zzzz')
-          : 'zzzz'
-        // Newest first, so the live submission leads and the closed record it
-        // replaced sits directly beneath it. Only the live one can be selected.
-        submissions.slice().reverse().forEach(function (submission, i) {
-          var isClosed = i > 0
-          rows.push(Object.assign({}, isClosed ? cert : liveCert, {
-            displayStatus: submission.status,
-            displayStatusClass: submission.statusClass,
-            viewUrl: submission.viewUrl,
-            isClosedSubmission: isClosed,
-            displayStatusSortKey: rank + '-' + secondary + '-' + cert.orgName + '-' + i
-          }))
-        })
-        return rows
-      }, [])
-      .sort(function (a, b) {
-        return a.displayStatusSortKey.localeCompare(b.displayStatusSortKey)
+    var mineActiveRows = []
+    var mineCancelledRows = []
+    filterToMine(typeFilteredCerts, currentUser.id).forEach(function (cert) {
+      var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, adminJourneyBase))
+      // The last submission is the live one — for a cancelled cert that is the
+      // one the producer now owes, so the case is ranked by the status the
+      // user is actually being asked to act on.
+      var live = submissions[submissions.length - 1]
+      var liveCert = cert.reviewStatus === 'Cancelled' ? cocUtils.applyOwedSubmissionView(cert) : cert
+      var d = deriveDisplayStatus(liveCert)
+      var rank = STATUS_SORT_ORDER[d.displayStatus] || 9
+      var secondary = d.displayStatus === 'Pending'
+        ? (toIsoDate(cert.submissionDate) || 'zzzz')
+        : 'zzzz'
+      mineActiveRows.push(Object.assign({}, liveCert, {
+        displayStatus: live.status,
+        displayStatusClass: live.statusClass,
+        viewUrl: live.viewUrl,
+        displayStatusSortKey: rank + '-' + secondary + '-' + cert.orgName
+      }))
+      // Everything before the live one has closed — a cancelled record.
+      submissions.slice(0, -1).forEach(function (submission) {
+        mineCancelledRows.push(Object.assign({}, cert, {
+          displayStatus: submission.status,
+          displayStatusClass: submission.statusClass,
+          viewUrl: submission.viewUrl,
+          displayStatusSortKey: (toIsoDate(cert.submissionDate) || '') + '-' + cert.orgName
+        }))
       })
-    // The count is cases, not rows — a case is what gets assigned, and a
-    // cancelled one takes two rows to show. Counting rows would read as extra
-    // work landing on the user the moment they cancelled something.
-    var mineCaseCount = filterToMine(typeFilteredCerts, currentUser.id).length
-    data.mineTab = { data: mineCerts, count: mineCaseCount }
-    data.mineCount = mineCaseCount
-
-    // Design option 1 — cancelled records lift out of the assigned-to-me list
-    // into their own table beneath it. They are a record, not work to action,
-    // so they stop sitting between cases the admin still has to clear. The
-    // submission a cancellation leaves the producer owing stays in the list:
-    // that IS live work.
-    if (variant === 'cancelled-split') {
-      var activeRows = []
-      var cancelledRows = []
-      mineCerts.forEach(function (row) {
-        if (row.displayStatus === 'Cancelled') cancelledRows.push(row)
-        else activeRows.push(row)
-      })
-      data.mineTab = { data: activeRows, count: activeRows.length }
-      data.mineCancelledTab = {
-        data: cancelledRows,
-        count: cancelledRows.length,
-        heading: 'Cancelled submissions',
-        headingClasses: 'govuk-heading-s',
-        // A record, not a workload — no count line above the table.
-        hideSummary: true,
-        // Nothing cancelled → no section at all, rather than an empty one.
-        hideWhenEmpty: true
-      }
-      data.mineCompletedTab = data.mineCancelledTab
-    }
-
-    // Design option 2 — the admin's own pile is split into To action / Completed
-    // exactly as the basic user's is, in its own tab group above the pool tabs.
-    if (variant === 'tab-groups') {
-      var adminSplit = buildMineActiveAndCompleted(typeFilteredCerts, currentUser.id, adminJourneyBase)
-      data.mineTab = { data: adminSplit.active, count: adminSplit.active.length }
-      data.mineCompletedTab = { data: adminSplit.completed, count: adminSplit.completed.length }
-      data.mineCount = adminSplit.active.length
+    })
+    mineActiveRows.sort(function (a, b) {
+      return a.displayStatusSortKey.localeCompare(b.displayStatusSortKey)
+    })
+    // Most recently cancelled first — a record is read newest-first.
+    mineCancelledRows.sort(function (a, b) {
+      return b.displayStatusSortKey.localeCompare(a.displayStatusSortKey)
+    })
+    data.mineTab = { data: mineActiveRows, count: mineActiveRows.length }
+    data.mineCount = mineActiveRows.length
+    data.mineCancelledTab = {
+      data: mineCancelledRows,
+      count: mineCancelledRows.length,
+      heading: 'Cancelled submissions',
+      headingClasses: 'govuk-heading-s'
     }
 
     var search = buildSearchVars(req, typeFilteredCerts, journeyBaseFor('admin-user'))
@@ -1670,13 +1570,8 @@ function registerM3AllocationRoutes (router) {
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
-    // Option 2 has no "mine" tab in the pool strip — the personal work sits in
-    // its own tab group above — so a ?tab=mine link falls back to Pending.
-    var activeTab = req.query.tab || 'pending'
-    if (variant === 'tab-groups' && activeTab === 'mine') activeTab = 'pending'
-
     res.render(viewName, Object.assign(data, search, {
-      activeTab: activeTab,
+      activeTab: req.query.tab || 'pending',
       currentUserId: currentUser.id,
       producerType: producerType,
       directProducerCount: directProducerCount,
@@ -1695,18 +1590,6 @@ function registerM3AllocationRoutes (router) {
 
   router.get('/certificates-of-compliance/allocation/admin-user/certificates', function (req, res) {
     renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/admin-user/certificates')
-  })
-
-  // Design option 1 — cancelled submissions in their own table beneath the
-  // assigned-to-me list.
-  router.get('/certificates-of-compliance/allocation/admin-user/certificates-option-1', function (req, res) {
-    renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/admin-user/certificates-option-1', 'cancelled-split')
-  })
-
-  // Design option 2 — personal "Assigned to me" tab group (To action /
-  // Completed) above the all-submissions tab group.
-  router.get('/certificates-of-compliance/allocation/admin-user/certificates-option-2', function (req, res) {
-    renderTeamLeadCerts(req, res, version + '/certificates-of-compliance/allocation/admin-user/certificates-option-2', 'tab-groups')
   })
 
   // Hybrid panel variant — same data and actions, "two honest stat rows" panel.
@@ -2275,12 +2158,74 @@ function registerM3AllocationRoutes (router) {
 
     var data = buildListPageData(typeFilteredCerts, currentUser.id, journeyBaseFor('basic-user'))
 
-    // Caseworker's own pile, split across two tabs: active work and completed
-    // reviews (Accepted + Cancelled).
-    var mineSplit = buildMineActiveAndCompleted(typeFilteredCerts, currentUser.id, journeyBaseFor('basic-user'))
-    data.mineTab = { data: mineSplit.active, count: mineSplit.active.length }
-    data.mineCompletedTab = { data: mineSplit.completed, count: mineSplit.completed.length }
-    data.mineCount = mineSplit.active.length
+    // Caseworker's own pile, split across two tabs. Each row is enriched with
+    // displayStatus so the panel can render a status tag column.
+    // - dateSortKey drives the "Date submitted" column data-sort-value, so the
+    //   client-side re-sort matches the server order. No submission date (Not
+    //   submitted) → '9999-99-99' so it sorts last when oldest-first.
+    // - displayStatusSortKey still drives the Status column data-sort-value
+    //   (so clicking Status re-sorts by status).
+    var STATUS_SORT_ORDER = { 'Pending': 1, 'Not submitted': 2, 'Accepted': 3, 'Cancelled': 4 }
+    var toIsoDate = function (value) {
+      if (!value) return ''
+      var d = new Date(value)
+      if (isNaN(d.getTime())) return ''
+      var y = d.getFullYear()
+      var m = String(d.getMonth() + 1).padStart(2, '0')
+      var day = String(d.getDate()).padStart(2, '0')
+      return y + '-' + m + '-' + day
+    }
+    var mineCerts = filterToMine(typeFilteredCerts, currentUser.id)
+      .map(function (cert) {
+        var d = deriveDisplayStatus(cert)
+        var iso = toIsoDate(cert.submissionDate)
+        return Object.assign({}, cert, d, {
+          displayStatusSortKey: (STATUS_SORT_ORDER[d.displayStatus] || 9) + '-' + (iso || 'zzzz') + '-' + cert.orgName,
+          dateSortKey: (iso || '9999-99-99') + '-' + cert.orgName
+        })
+      })
+    // Split the pile into active work and completed reviews (Accepted +
+    // Cancelled) — completed certificates stay assigned to the caseworker for
+    // audit, shown on the "Completed submissions" tab.
+    // - Active: oldest submission first (clear the most overdue work first).
+    // - Completed: most recent first (a record of what's been done).
+    //
+    // A cancellation produces BOTH: the submission it closed is finished work,
+    // and the one it leaves the producer owing is live work the caseworker is
+    // still chasing. Without the second, the team lead's workload table counts
+    // owed submissions against a caseworker who cannot see them on their own
+    // list — the admin's Not submitted column and the caseworker's To action
+    // tab have to describe the same work.
+    var mineActive = []
+    var mineCompleted = []
+    mineCerts.forEach(function (cert) {
+      if (cert.displayStatus === 'Cancelled') {
+        mineCompleted.push(cert)
+        var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, journeyBaseFor('basic-user')))
+        var owed = submissions[submissions.length - 1]
+        // Overlay the owed submission so the row carries ITS state, not the
+        // cancelled one's — otherwise it reads "Not submitted" against the
+        // date the cancelled submission came in.
+        mineActive.push(Object.assign({}, cocUtils.applyOwedSubmissionView(cert), {
+          displayStatus: owed.status,
+          displayStatusClass: owed.statusClass,
+          viewUrl: owed.viewUrl,
+          // The owed submission has no date yet, so it sorts last in the
+          // oldest-first active list and under Not submitted by status.
+          displayStatusSortKey: (STATUS_SORT_ORDER[owed.status] || 9) + '-zzzz-' + cert.orgName,
+          dateSortKey: '9999-99-99-' + cert.orgName
+        }))
+      } else if (cert.displayStatus === 'Accepted') {
+        mineCompleted.push(cert)
+      } else {
+        mineActive.push(cert)
+      }
+    })
+    mineActive.sort(function (a, b) { return a.dateSortKey.localeCompare(b.dateSortKey) })
+    mineCompleted.sort(function (a, b) { return b.dateSortKey.localeCompare(a.dateSortKey) })
+    data.mineTab = { data: mineActive, count: mineActive.length }
+    data.mineCompletedTab = { data: mineCompleted, count: mineCompleted.length }
+    data.mineCount = mineActive.length
 
     // Search is scoped to the caseworker's own pile — a basic user finds
     // work within what's assigned to them, not the whole pool.

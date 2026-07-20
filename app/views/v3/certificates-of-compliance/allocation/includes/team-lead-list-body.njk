@@ -98,11 +98,7 @@
     {% set allocationPanelInclude = allocationPanelInclude or "v3/certificates-of-compliance/allocation/includes/allocation-panel-block.njk" %}
     {% include allocationPanelInclude %}
     <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-    {# With two tab groups the tabs include renders both headings itself, in
-       between the personal group and the pool group. #}
-    {% if not twoTabGroups %}
-      <h2 class="govuk-heading-m govuk-!-margin-bottom-4">All submissions</h2>
-    {% endif %}
+    <h2 class="govuk-heading-m govuk-!-margin-bottom-4">All submissions</h2>
 
     {# ── Submissions tabs — multi-select assigns to basic user.
          "Assign" is the primary (green) action; "Unassign"
