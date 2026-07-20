@@ -1467,7 +1467,25 @@ function registerM3AllocationRoutes (router) {
     // top — the team lead studies this before bulk-assigning or reassigning.
     // Capacity is not shown: what a caseworker can take on is a judgement call,
     // not a system figure.
-    data.caseworkerAllocations = getWorkloadBreakdown(typeFilteredCerts, allocations, getTeamMembers(producerType))
+    // A case can be held by someone outside this producer type's roster — the
+    // compliance-scheme team is a separate four, but a direct-producer
+    // caseworker carries schemes too. They still have to appear here, or the
+    // table under-reports the work the team is carrying and stops reconciling
+    // with the Assigned figure above it. The assign picker stays scoped to the
+    // roster; this is about counting what is already held.
+    var rosterIds = {}
+    getTeamMembers(producerType).forEach(function (m) { rosterIds[m.id] = true })
+    var otherHolders = []
+    var seenHolder = {}
+    typeFilteredCerts.forEach(function (cert) {
+      var holderId = cert.allocatedTo
+      // The admin's own cases have their own row at the foot of the table.
+      if (!holderId || rosterIds[holderId] || holderId === currentUser.id || seenHolder[holderId]) return
+      seenHolder[holderId] = true
+      otherHolders.push({ id: holderId, name: cert.allocatedToName || holderId })
+    })
+
+    data.caseworkerAllocations = getWorkloadBreakdown(typeFilteredCerts, allocations, getTeamMembers(producerType).concat(otherHolders))
       .sort(function (a, b) { return b.pending - a.pending })
 
     // The admin user holds cases themselves, so their own caseload sits at the
