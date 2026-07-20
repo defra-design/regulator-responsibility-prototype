@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-07-20T10:49:33.806Z",
+  "generatedAt": "2026-07-20T14:52:08.446Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": null,
+        "title": "Team leader 'name' on workload and bulk allocation",
+        "body": "",
+        "date": "2026-07-20",
+        "isoDate": "2026-07-20T11:42:04+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "2f35a5f548bdb11b90a7518953dec56f18f2c7f3",
+            "shortSha": "2f35a5f",
+            "subject": "Team leader 'name' on workload and bulk allocation",
+            "isoDate": "2026-07-20T11:42:04+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f35a5f548bdb11b90a7518953dec56f18f2c7f3"
+          }
+        ]
+      },
       {
         "slug": "cancelled-case-stays-assigned",
         "title": "feat(allocation): keep a cancelled case assigned to whoever cancelled it",
@@ -573,26 +590,77 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a382d3c06cf797a1b39fdd37718a9b37f5c5f074"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "Update cancel-certificate.njk",
-        "body": "",
-        "date": "2026-06-15",
-        "isoDate": "2026-06-15T12:27:08+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "67e6e09aef26e949c466093bb85bbdd4e32ceb82",
-            "shortSha": "67e6e09",
-            "subject": "Update cancel-certificate.njk",
-            "isoDate": "2026-06-15T12:27:08+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/67e6e09aef26e949c466093bb85bbdd4e32ceb82"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": "cancelled-submissions-own-table",
+        "title": "feat(allocation): move cancelled submissions out of the admin's assigned list",
+        "body": "Why a cancelled submission sat in \"Assigned to me\" between cases the admin\nstill had to clear, reading as a task that cannot be actioned. It is a\nrecord, not work. It now drops into a \"Cancelled submissions\" table beneath\nthe list, rendered only when there is something in it. The submission a\ncancellation leaves the producer owing stays in the list: that is live work.\n\nThe count above the list is unchanged — it has always counted cases, not\nrows — but it now matches the number of rows under it.",
+        "date": "2026-07-20",
+        "isoDate": "2026-07-20T15:50:30+01:00",
+        "fileCount": 7,
+        "commits": [
+          {
+            "sha": "7645858d5ad042aa70675c6a0b1c91995e8f63ad",
+            "shortSha": "7645858",
+            "subject": "feat(allocation): move cancelled submissions out of the admin's assigned list",
+            "isoDate": "2026-07-20T15:50:30+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7645858d5ad042aa70675c6a0b1c91995e8f63ad"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(allocation): quieten the cancelled submissions section in design option 1",
+        "body": "Why the section is a record, not a workload, so it should not compete with\nthe list above it. The count line goes and the heading drops to\ngovuk-heading-s. Both are opt-in flags on the tab object, so the \"Completed\nsubmissions\" table this macro also serves is unchanged.",
+        "date": "2026-07-20",
+        "isoDate": "2026-07-20T15:24:40+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "284dca70afc7efc56783f48c206d69675767a363",
+            "shortSha": "284dca7",
+            "subject": "feat(allocation): quieten the cancelled submissions section in design option 1",
+            "isoDate": "2026-07-20T15:24:40+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/284dca70afc7efc56783f48c206d69675767a363"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(allocation): two design options for cancelled work in the admin's own list",
+        "body": "Why cancelled submissions sit in the admin user's \"Assigned to me\" list\nbetween cases they still have to clear. A cancelled submission is a record,\nnot work to action, so it reads as a task that cannot be done. Two options,\nboth left alongside the live page so they can be compared:\n\n- Option 1 (/admin-user/certificates-option-1) — cancelled records lift into\n  a \"Cancelled submissions\" table beneath the list, rendered only when there\n  is something in it. The submission a cancellation leaves the producer owing\n  stays in the list: that is live work.\n- Option 2 (/admin-user/certificates-option-2) — the admin's personal work\n  moves into its own \"Assigned to me\" tab group (To action / Completed),\n  split exactly as the basic user's is, above the all-submissions tab group.\n\nThe live page is unchanged.",
+        "date": "2026-07-20",
+        "isoDate": "2026-07-20T15:21:13+01:00",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "ad4ef5fd114dc3cb77ceb84934081406f8f95e3c",
+            "shortSha": "ad4ef5f",
+            "subject": "feat(allocation): two design options for cancelled work in the admin's own list",
+            "isoDate": "2026-07-20T15:21:13+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ad4ef5fd114dc3cb77ceb84934081406f8f95e3c"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(allocation): extract the personal active/completed split into a helper",
+        "body": "Why the basic user's own pile is split into active work and completed\nreviews (Accepted + Cancelled) by ~50 lines inline in its route. The admin\nuser's list needs the same split for a design option, so the logic moves to\nbuildMineActiveAndCompleted() verbatim and both callers share it. No\nbehaviour change.",
+        "date": "2026-07-20",
+        "isoDate": "2026-07-20T15:20:50+01:00",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "212f16b506ffc85eea45aeb83565048a0892bb66",
+            "shortSha": "212f16b",
+            "subject": "refactor(allocation): extract the personal active/completed split into a helper",
+            "isoDate": "2026-07-20T15:20:50+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/212f16b506ffc85eea45aeb83565048a0892bb66"
+          }
+        ]
+      },
       {
         "slug": "cancelled-case-in-my-work",
         "title": "feat(allocation): show the owed submission in the admin user's own work",
@@ -607,6 +675,23 @@
             "subject": "feat(allocation): show the owed submission in the admin user's own work",
             "isoDate": "2026-07-20T11:49:10+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8ba3d06dd82e6eb756303d348924a41dcd506249"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Team leader 'name' on workload and bulk allocation",
+        "body": "",
+        "date": "2026-07-20",
+        "isoDate": "2026-07-20T11:42:04+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "2f35a5f548bdb11b90a7518953dec56f18f2c7f3",
+            "shortSha": "2f35a5f",
+            "subject": "Team leader 'name' on workload and bulk allocation",
+            "isoDate": "2026-07-20T11:42:04+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f35a5f548bdb11b90a7518953dec56f18f2c7f3"
           }
         ]
       },
@@ -648,6 +733,23 @@
             "subject": "feat(allocation): keep the caseworker on a cancelled submission in admin search",
             "isoDate": "2026-07-20T11:30:36+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0b03a08eb0df1c643d6847bf581ea86e0d25f2db"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "case notes - no data",
+        "body": "",
+        "date": "2026-07-20",
+        "isoDate": "2026-07-20T10:55:14+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "bde222f93341b8b6ab7a1099325573ab30ee775a",
+            "shortSha": "bde222f",
+            "subject": "case notes - no data",
+            "isoDate": "2026-07-20T10:55:14+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bde222f93341b8b6ab7a1099325573ab30ee775a"
           }
         ]
       },
@@ -1089,108 +1191,6 @@
             "subject": "Allocation list: show Regulation 43 column on the Not submitted tab",
             "isoDate": "2026-07-10T12:38:06+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/62fda380885b0d2dfad4665cbfa74f90bdc9cf4b"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Allocation case notes: use app-empty-state for the empty message",
-        "body": "Swap the empty 'No activity yet…' message from govuk-hint to the project's\n.app-empty-state convention. Copy unchanged.",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T12:38:06+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "bd2c29345272d0202536a8d4d9a986ac9131169f",
-            "shortSha": "bd2c293",
-            "subject": "Allocation case notes: use app-empty-state for the empty message",
-            "isoDate": "2026-07-10T12:38:06+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bd2c29345272d0202536a8d4d9a986ac9131169f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Use teal tag for Accepted status across the prototype",
-        "body": "Swap every 'Accepted' status tag from blue/green to govuk-tag--teal, and\ndefine .govuk-tag--teal globally in application.scss (GOV.UK ships this teal\nas 'turquoise'; aliased and styled with the same shade/tint method as the\nbuilt-in tag colours). Covers main, allocation, auto-accept, notifications,\nexploration and the enrolment/packaging/org-view POCs. Filter and select\ncontrols labelled 'Accepted' are untouched — they are not tags.",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T12:27:00+01:00",
-        "fileCount": 31,
-        "commits": [
-          {
-            "sha": "06ab58dea6289cc556d8804338f4fe9491cfe7f4",
-            "shortSha": "06ab58d",
-            "subject": "Use teal tag for Accepted status across the prototype",
-            "isoDate": "2026-07-10T12:27:00+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/06ab58dea6289cc556d8804338f4fe9491cfe7f4"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "CoC: show 'Not applicable' for undeclared Regulation 43",
-        "body": "A compliance scheme that hasn't submitted its statement of compliance has\nnot declared Regulation 43, so it can't be Compliant or Not compliant.\nRender the app-empty-state 'Not applicable' instead of a status tag on the\ndetail pages (status row + prose), main search results, and previous-year\nhistory — keyed on submissionStatus (Not submitted / Late). Covers the main\nand all four allocation certificate-details pages.",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T12:11:14+01:00",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "dd9e982ef926249ac2a95faa580da017611a2535",
-            "shortSha": "dd9e982",
-            "subject": "CoC: show 'Not applicable' for undeclared Regulation 43",
-            "isoDate": "2026-07-10T12:11:14+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dd9e982ef926249ac2a95faa580da017611a2535"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "by-process homepage: align CoC and packaging tabs with source listings",
-        "body": "CoC tab now carries Recycling obligations + Percentage met columns to\nmatch the basic-user certificates listing. Packaging tab drops the\nreference number (packaging data has none) and adds the Submission\nperiod column plus a type sub-line, mirroring the v1\npackaging-data-submissions listing.",
-        "date": "2026-07-09",
-        "isoDate": "2026-07-09T17:06:21+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "06a6a65b992ef2e7d8dfa76bff63c4468f5a9181",
-            "shortSha": "06a6a65",
-            "subject": "by-process homepage: align CoC and packaging tabs with source listings",
-            "isoDate": "2026-07-09T17:06:21+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/06a6a65b992ef2e7d8dfa76bff63c4468f5a9181"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Allocation tabs: make list tables horizontally scrollable on small screens",
-        "body": "",
-        "date": "2026-07-09",
-        "isoDate": "2026-07-09T15:28:45+01:00",
-        "fileCount": 10,
-        "commits": [
-          {
-            "sha": "56fe379d5faa5f76af82201a21436f1c58da7f16",
-            "shortSha": "56fe379",
-            "subject": "Allocation tabs: make list tables horizontally scrollable on small screens",
-            "isoDate": "2026-07-09T15:28:45+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/56fe379d5faa5f76af82201a21436f1c58da7f16"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Allocation search: add Recycling obligations column for compliance schemes",
-        "body": "Compliance-scheme search results showed Regulation 43 requirements but not\nRecycling obligations. Add the Met/Not met column after it, mirroring the\nmain certificates list column order.",
-        "date": "2026-07-09",
-        "isoDate": "2026-07-09T15:00:47+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "34af4d511750c251cc7d2dc39d28acf01e4861ee",
-            "shortSha": "34af4d5",
-            "subject": "Allocation search: add Recycling obligations column for compliance schemes",
-            "isoDate": "2026-07-09T15:00:47+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/34af4d511750c251cc7d2dc39d28acf01e4861ee"
           }
         ]
       }
@@ -2495,6 +2495,23 @@
     ],
     "caseworking-submission-allocation": [
       {
+        "slug": null,
+        "title": "case notes - no data",
+        "body": "",
+        "date": "2026-07-20",
+        "isoDate": "2026-07-20T10:55:14+01:00",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "bde222f93341b8b6ab7a1099325573ab30ee775a",
+            "shortSha": "bde222f",
+            "subject": "case notes - no data",
+            "isoDate": "2026-07-20T10:55:14+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bde222f93341b8b6ab7a1099325573ab30ee775a"
+          }
+        ]
+      },
+      {
         "slug": "cancelled-tag-yellow",
         "title": "style(coc): show the cancelled status tag in yellow",
         "body": "Why cancelled was grey in most places and red in some, so the same status\nlooked like two different things depending on the page.\n\nCovers every surface that renders the tag: the certificate lists and\nsearch, the detail and history views, notifications, auto-accept,\nproducer view, registration allocation and v2.",
@@ -2984,23 +3001,6 @@
             "subject": "Allocation: rework registration caseworker as a \"Your tasks\" view",
             "isoDate": "2026-06-25T09:24:12+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a9e4f43d0b8c1f7b8780ac6a534b1783267d26f0"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Allocation: truncate long case notes on reg + packaging activity",
-        "body": "Mirror the CoC allocation case-note truncation onto the registration and\npackaging activity timelines (the SCSS + JS are already global).",
-        "date": "2026-06-25",
-        "isoDate": "2026-06-25T09:15:34+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "636eead07758419f19ba9e72329798c09ba255ed",
-            "shortSha": "636eead",
-            "subject": "Allocation: truncate long case notes on reg + packaging activity",
-            "isoDate": "2026-06-25T09:15:34+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/636eead07758419f19ba9e72329798c09ba255ed"
           }
         ]
       }
