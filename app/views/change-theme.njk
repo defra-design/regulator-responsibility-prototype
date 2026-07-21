@@ -66,28 +66,32 @@
                 {% endif %}
 
                 {% for shot in stage.shots %}
-                  <div class="govuk-!-margin-top-4 govuk-!-margin-bottom-8">
-                    {# Metadata kept to two compact lines so the before/after can
-                       sit side by side at full width and read large. #}
-                    <p class="govuk-body-s govuk-!-margin-bottom-1">
-                      {% if shot.url %}<a class="govuk-link govuk-!-font-weight-bold" href="{{ shot.url }}">{{ shot.where }}</a>{% else %}<span class="govuk-!-font-weight-bold">{{ shot.where }}</span>{% endif %}
-                      <span class="govuk-!-margin-left-1 govuk-!-margin-right-1">·</span>{{ shot.persona }}
-                      {% if shot.scenario %}<span class="govuk-!-margin-left-1 govuk-!-margin-right-1">·</span>{{ shot.scenario }}{% endif %}
-                    </p>
-                    <p class="govuk-body govuk-!-margin-bottom-3">{{ shot.note }}</p>
-
-                    <div class="govuk-grid-row">
-                      <div class="govuk-grid-column-one-half">
-                        <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Before</p>
-                        <a href="/public/images/{{ shot.before }}" target="_blank" rel="noreferrer noopener">
-                          <img src="/public/images/{{ shot.before }}" alt="{{ stage.name }} — before" class="change__screenshot">
-                        </a>
-                      </div>
-                      <div class="govuk-grid-column-one-half">
-                        <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">After</p>
-                        <a href="/public/images/{{ shot.after }}" target="_blank" rel="noreferrer noopener">
-                          <img src="/public/images/{{ shot.after }}" alt="{{ stage.name }} — after" class="change__screenshot">
-                        </a>
+                  <div class="govuk-grid-row govuk-!-margin-top-4 govuk-!-margin-bottom-8">
+                    {# The text sits beside the before/after, so it reads next to
+                       the image it describes. #}
+                    <div class="govuk-grid-column-one-quarter">
+                      <p class="govuk-body-s govuk-!-margin-bottom-1">
+                        {% if shot.url %}<a class="govuk-link govuk-!-font-weight-bold" href="{{ shot.url }}">{{ shot.where }}</a>{% else %}<span class="govuk-!-font-weight-bold">{{ shot.where }}</span>{% endif %}
+                      </p>
+                      <p class="govuk-body-s govuk-secondary-text-colour govuk-!-margin-bottom-2">
+                        {{ shot.persona }}{% if shot.scenario %} · {{ shot.scenario }}{% endif %}
+                      </p>
+                      <p class="govuk-body">{{ shot.note }}</p>
+                    </div>
+                    <div class="govuk-grid-column-three-quarters">
+                      <div class="govuk-grid-row">
+                        <div class="govuk-grid-column-one-half">
+                          <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Before</p>
+                          <a href="/public/images/{{ shot.before }}" target="_blank" rel="noreferrer noopener">
+                            <img src="/public/images/{{ shot.before }}" alt="{{ stage.name }} — before" class="change__screenshot">
+                          </a>
+                        </div>
+                        <div class="govuk-grid-column-one-half">
+                          <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">After</p>
+                          <a href="/public/images/{{ shot.after }}" target="_blank" rel="noreferrer noopener">
+                            <img src="/public/images/{{ shot.after }}" alt="{{ stage.name }} — after" class="change__screenshot">
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </div>
