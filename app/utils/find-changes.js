@@ -310,12 +310,24 @@ function findThemeBySlug (slug) {
       })
       .filter(Boolean)
 
+    // The distinct change records this stage draws on, so the stage can link
+    // back to the full change log entry (or entries) behind it.
+    const stageRecords = []
+    const seenRecord = {}
+    shots.forEach(function (s) {
+      if (s.recordSlug && !seenRecord[s.recordSlug]) {
+        seenRecord[s.recordSlug] = true
+        stageRecords.push({ slug: s.recordSlug, title: s.recordTitle })
+      }
+    })
+
     return {
       number: i + 1,
       name: stage.name,
       description: stage.description || '',
       pages: stage.pages || [],
-      shots: shots
+      shots: shots,
+      records: stageRecords
     }
   })
 

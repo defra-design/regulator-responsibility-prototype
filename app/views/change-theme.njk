@@ -65,6 +65,21 @@
                   </div>
                 {% endif %}
 
+                {# Link each stage back to the full change log entry (or
+                   entries) it is drawn from. #}
+                {% if stage.records and stage.records.length %}
+                  <div class="govuk-grid-row">
+                    <div class="govuk-grid-column-two-thirds">
+                      <p class="govuk-body-s govuk-!-margin-bottom-2">
+                        {{ "Full change: " if stage.records.length == 1 else "Full changes: " }}
+                        {%- for r in stage.records -%}
+                          <a class="govuk-link" href="/changes/{{ r.slug }}">{{ r.title }}</a>{% if not loop.last %}, {% endif %}
+                        {%- endfor -%}
+                      </p>
+                    </div>
+                  </div>
+                {% endif %}
+
                 {% for shot in stage.shots %}
                   <div class="govuk-grid-row govuk-!-margin-top-4 govuk-!-margin-bottom-8">
                     {# The text sits beside the before/after, so it reads next to
