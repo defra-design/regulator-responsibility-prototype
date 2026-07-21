@@ -84,7 +84,6 @@
                           <th scope="col" class="govuk-table__header">Who</th>
                           <th scope="col" class="govuk-table__header">Scenario</th>
                           <th scope="col" class="govuk-table__header">What changed</th>
-                          <th scope="col" class="govuk-table__header">Requirement</th>
                           <th scope="col" class="govuk-table__header">Before</th>
                           <th scope="col" class="govuk-table__header">After</th>
                         </tr>
@@ -92,13 +91,12 @@
                       <tbody class="govuk-table__body">
                         {% for shot in stage.shots %}
                           <tr class="govuk-table__row">
-                            <td class="govuk-table__cell govuk-body-s">{{ shot.where }}</td>
-                            <td class="govuk-table__cell">
-                              {% if shot.persona %}{{ govukTag({ text: shot.persona, classes: "govuk-tag--grey" }) }}{% endif %}
+                            <td class="govuk-table__cell govuk-body-s">
+                              {% if shot.url %}<a class="govuk-link" href="{{ shot.url }}">{{ shot.where }}</a>{% else %}{{ shot.where }}{% endif %}
                             </td>
+                            <td class="govuk-table__cell govuk-body-s">{{ shot.persona }}</td>
                             <td class="govuk-table__cell govuk-body-s">{{ shot.scenario }}</td>
                             <td class="govuk-table__cell govuk-body-s">{{ shot.note }}</td>
-                            <td class="govuk-table__cell govuk-body-s">{{ shot.need or "—" }}</td>
                             <td class="govuk-table__cell">
                               <a href="/public/images/{{ shot.before }}" target="_blank" rel="noreferrer noopener">
                                 <img src="/public/images/{{ shot.before }}" width="200" alt="{{ stage.name }} — before" class="change__screenshot">
