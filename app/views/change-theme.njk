@@ -18,9 +18,6 @@
   }) }}
 {% endblock %}
 
-{# Type prefix shown before each child record title. #}
-{% set _changeTypeLabels = { bug: "Bug", fix: "Fix", change: "Change", new: "New" } %}
-
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
@@ -32,87 +29,85 @@
     </div>
   </div>
 
-  {# The impact matrix — the whole point of a theme. One row per surface the
-     behaviour touched, so a BA sees the full footprint without opening a
-     single record. Wide, so it scrolls inside its own container. #}
-  {% if theme.impacts and theme.impacts.length %}
+  {# The process map — how the behaviour is meant to work, at a glance. Each
+     stage jumps to its detailed section below. #}
+  {% if theme.process and theme.process.length %}
     <div class="govuk-grid-row">
-      <div class="govuk-grid-column-full">
-        <h2 class="govuk-heading-m govuk-!-margin-top-4">Every surface this changed</h2>
-
-        {% set rows = [] %}
-        {% for i in theme.impacts %}
-          {% set needCell = i.need if i.need else 'None (visual)' %}
-          {% set recordCell = '<a class="govuk-link" href="/changes/' + i.recordSlug + '">' + i.recordTitle + '</a>' %}
-          {% set row = [
-            { text: i.surface },
-            { text: i.persona },
-            { text: i.scenario },
-            { text: i.changed },
-            { text: i.placement },
-            { text: needCell },
-            { html: recordCell }
-          ] %}
-          {% set rows = (rows.push(row), rows) %}
-        {% endfor %}
-
-        <div class="app-table-scroll" style="overflow-x: auto;">
-          {{ govukTable({
-            caption: theme.impacts.length + " impact points across " + theme.changeCount + " changes",
-            captionClasses: "govuk-visually-hidden",
-            firstCellIsHeader: false,
-            classes: "govuk-body-s",
-            head: [
-              { text: "Surface" },
-              { text: "Persona" },
-              { text: "Scenario" },
-              { text: "What changed" },
-              { text: "Placement" },
-              { text: "Requirement" },
-              { text: "Record" }
-            ],
-            rows: rows
-          }) }}
-        </div>
-
-        <p class="govuk-hint">
-          Open a record for its before and after. Each requirement ID links from its own record to the user need it meets.
-        </p>
+      <div class="govuk-grid-column-two-thirds">
+        <h2 class="govuk-heading-m govuk-!-margin-top-4">How it works</h2>
+        <ol class="change-map">
+          {% for stage in theme.process %}
+            <li class="change-map__stage">
+              <span class="change-num change-map__num">{{ stage.number }}</span>
+              <a class="govuk-link govuk-!-font-weight-bold" href="#stage-{{ stage.number }}">{{ stage.name }}</a>
+              {% if stage.description %}
+                <span class="govuk-body-s govuk-!-display-block govuk-!-margin-top-1">{{ stage.description }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ol>
       </div>
     </div>
+
+    {# Each stage in full: what it means, the pages it shows on, and the
+       before/after that makes it real — all inline, nothing to click out to. #}
+    {% for stage in theme.process %}
+      <section class="change-stage" id="stage-{{ stage.number }}">
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+            <div class="change-stage__heading">
+              <span class="change-num">{{ stage.number }}</span>
+              <h2 class="govuk-heading-m govuk-!-margin-bottom-0">{{ stage.name }}</h2>
+            </div>
+            {% if stage.description %}
+              <p class="govuk-body">{{ stage.description }}</p>
+            {% endif %}
+
+            {% if stage.pages and stage.pages.length %}
+              <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Where it shows</p>
+              <ul class="govuk-list govuk-list--spaced">
+                {% for page in stage.pages %}
+                  <li><a class="govuk-link" href="{{ page.url }}">{{ page.label }}</a></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        </div>
+
+        {% for shot in stage.shots %}
+          <div class="govuk-grid-row govuk-!-margin-top-2 govuk-!-margin-bottom-6">
+            <div class="govuk-grid-column-full govuk-!-margin-bottom-2">
+              {% if shot.persona %}
+                {{ govukTag({ text: shot.persona, classes: "govuk-tag--grey govuk-!-margin-right-2" }) }}
+              {% endif %}
+              {% if shot.note %}<span class="govuk-body">{{ shot.note }}</span>{% endif %}
+            </div>
+            <div class="govuk-grid-column-one-half">
+              <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Before</p>
+              <a href="/public/images/{{ shot.before }}" target="_blank" rel="noreferrer noopener">
+                <img src="/public/images/{{ shot.before }}" alt="{{ stage.name }} — before" class="change__screenshot">
+              </a>
+            </div>
+            <div class="govuk-grid-column-one-half">
+              <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">After</p>
+              <a href="/public/images/{{ shot.after }}" target="_blank" rel="noreferrer noopener">
+                <img src="/public/images/{{ shot.after }}" alt="{{ stage.name }} — after" class="change__screenshot">
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+      </section>
+    {% endfor %}
   {% endif %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      {% if theme.why %}
-        <h2 class="govuk-heading-m govuk-!-margin-top-6">Why</h2>
-        {{ theme.why | markdown | safe }}
-      {% endif %}
-
-      {% if theme.changes and theme.changes.length %}
-        <h2 class="govuk-heading-m govuk-!-margin-top-6">The changes in this theme</h2>
-        <ul class="govuk-list govuk-list--spaced">
-          {% for change in theme.changes %}
-            {% set typePrefix = '' %}
-            {% if change.type and _changeTypeLabels[change.type] %}
-              {% set typePrefix = '<span class="govuk-!-font-weight-bold">[' + _changeTypeLabels[change.type] + ']</span> ' %}
-            {% endif %}
-            <li>
-              {{ typePrefix | safe }}<a class="govuk-link" href="/changes/{{ change.slug }}">{{ change.title }}</a>
-              <span class="govuk-body-s govuk-!-display-block">{{ change.why | firstParagraph }}</span>
-            </li>
-          {% endfor %}
-        </ul>
-      {% endif %}
-
       {% if theme.milestoneIds and theme.milestoneIds.length %}
-        <h2 class="govuk-heading-m govuk-!-margin-top-6">Milestones affected</h2>
+        <h2 class="govuk-heading-m govuk-!-margin-top-8">Milestones affected</h2>
         <ul class="govuk-list govuk-list--bullet">
           {% for id in theme.milestoneIds %}
-            <li>
-              <a class="govuk-link" href="/changes?milestone={{ id }}">{{ milestoneTitles[id] or id }}</a>
-            </li>
+            <li><a class="govuk-link" href="/changes?milestone={{ id }}">{{ milestoneTitles[id] or id }}</a></li>
           {% endfor %}
         </ul>
       {% endif %}
@@ -121,9 +116,7 @@
         <h2 class="govuk-heading-m govuk-!-margin-top-6">User needs met</h2>
         <ul class="govuk-list govuk-list--bullet">
           {% for need in theme.needs %}
-            <li>
-              <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">{{ need }}</a>
-            </li>
+            <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">{{ need }}</a></li>
           {% endfor %}
         </ul>
       {% endif %}

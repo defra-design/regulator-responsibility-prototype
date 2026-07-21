@@ -264,44 +264,58 @@ function getThemes () {
     })
 }
 
-// One theme, with its child records resolved and their enriched pages
-// flattened into an impact matrix — the whole point of the bundle. Returns
-// null for an unknown slug so the route can 404.
+// One theme, resolved for rendering. A theme describes a behaviour as a
+// process — an ordered set of stages — and each stage maps onto the pages and
+// the before/after shots that make it real. The shots are references into the
+// child records (record slug + beforeAfter label), so an image is defined once
+// in its own record and composed here into the process narrative. Returns null
+// for an unknown slug so the route can 404.
 function findThemeBySlug (slug) {
   const theme = readThemes()[slug]
   if (!theme) return null
 
   const bySlug = changesBySlug()
-  const children = (theme.changeSlugs || [])
-    .map(function (s) { return bySlug[s] })
-    .filter(Boolean)
 
-  // One row per page entry across every child, carrying the record it came
-  // from. The enriched fields (surface/persona/scenario/placement/changed/
-  // need) are optional on a page — a child that predates enrichment still
-  // contributes rows, just sparser ones.
-  const impacts = []
-  children.forEach(function (change) {
-    (change.pages || []).forEach(function (page) {
-      impacts.push({
-        surface: page.surface || '',
-        persona: page.persona || '',
-        scenario: page.scenario || '',
-        changed: page.changed || '',
-        placement: page.placement || '',
-        need: page.need || '',
-        url: page.url,
-        label: page.label,
-        recordSlug: change.slug,
-        recordTitle: change.title
+  // Which records the process actually draws on, so the header's milestones and
+  // needs reflect what is shown, not every record loosely tagged to the theme.
+  const usedSlugs = {}
+
+  const process = (theme.process || []).map(function (stage, i) {
+    const shots = (stage.shots || [])
+      .map(function (ref) {
+        const change = bySlug[ref.record]
+        if (!change) return null
+        const pair = (change.beforeAfter || []).find(function (p) {
+          return p.label === ref.label
+        })
+        if (!pair) return null // a renamed label shouldn't render a broken image
+        usedSlugs[ref.record] = true
+        return {
+          before: pair.before,
+          after: pair.after,
+          note: ref.note || '',
+          persona: ref.persona || '',
+          recordSlug: change.slug,
+          recordTitle: change.title
+        }
       })
-    })
+      .filter(Boolean)
+
+    return {
+      number: i + 1,
+      name: stage.name,
+      description: stage.description || '',
+      pages: stage.pages || [],
+      shots: shots
+    }
   })
 
-  // Collect milestones and needs across the whole theme for its header.
+  // Milestones and needs across every record the process draws on.
   const milestoneIds = []
   const needs = []
-  children.forEach(function (c) {
+  Object.keys(usedSlugs).forEach(function (s) {
+    const c = bySlug[s]
+    if (!c) return
     (c.milestoneIds || []).forEach(function (id) {
       if (milestoneIds.indexOf(id) === -1) milestoneIds.push(id)
     });
@@ -312,8 +326,8 @@ function findThemeBySlug (slug) {
 
   return Object.assign({}, theme, {
     slug: slug,
-    changes: children,
-    impacts: impacts,
+    process: process,
+    changeCount: (theme.changeSlugs || []).length,
     milestoneIds: milestoneIds,
     needs: needs
   })
