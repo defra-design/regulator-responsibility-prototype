@@ -27,7 +27,7 @@
          reads / what data it holds). #}
       {% set _changeTypeLabels = { bug: "Bug", fix: "Fix", change: "Change", new: "New" } %}
       {% set _changeTypeColours = { bug: "govuk-tag--red", fix: "govuk-tag--blue", change: "govuk-tag--yellow", new: "govuk-tag--green" } %}
-      {% set _changeCategoryLabels = { visual: "Visual", logic: "Logic", content: "Content", data: "Data" } %}
+      {% set _changeCategoryLabels = { visual: "Visual", logic: "Logic", content: "Content" } %}
       {% if (change.type and _changeTypeLabels[change.type]) or (change.categories and change.categories.length) %}
         <p class="govuk-!-margin-bottom-2">
           {% if change.type and _changeTypeLabels[change.type] %}<strong class="govuk-tag {{ _changeTypeColours[change.type] }} govuk-!-font-size-14">{{ _changeTypeLabels[change.type] }}</strong> {% endif %}

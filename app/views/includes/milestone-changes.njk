@@ -24,7 +24,7 @@
   {% set _typeColours = { bug: "govuk-tag--red", fix: "govuk-tag--blue", change: "govuk-tag--yellow", new: "govuk-tag--green" } %}
   {# Design-type categories — the nature of the change, as grey tags alongside
      the coloured type tag. A change can carry more than one. #}
-  {% set _categoryLabels = { visual: "Visual", logic: "Logic", content: "Content", data: "Data" } %}
+  {% set _categoryLabels = { visual: "Visual", logic: "Logic", content: "Content" } %}
   {% set changes = changesByMilestone[milestoneId] %}
   {% if changes and changes.length %}
     <div class="index__changes">

@@ -19,7 +19,7 @@
 //     slug,          // null for an ungrouped commit with no record
 //     title,
 //     type,          // 'bug' | 'fix' | 'change' | 'new' — record only, drives the type prefix
-//     categories,    // ['visual'|'logic'|'content'|'data'] — record only, tags next to the type
+//     categories,    // ['visual'|'logic'|'content'] — record only, tags next to the type
 //     body,          // markdown-ish prose from the commit body
 //     why,           // record only — the rationale a BA needs
 //     date,          // 'YYYY-MM-DD'
