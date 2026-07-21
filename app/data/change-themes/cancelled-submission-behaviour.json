@@ -24,7 +24,7 @@
         { "label": "The cancelled submission snapshot", "url": "/v3/certificates-of-compliance/main/cancelled-submission?orgId=100245" }
       ],
       "shots": [
-        { "record": "cancelled-tag-yellow", "label": "Cancelled tag in search results", "note": "Grey on some pages, red on others → yellow everywhere.", "persona": "All users" }
+        { "record": "cancelled-tag-yellow", "label": "Cancelled tag in search results", "note": "Grey on some pages, red on others → yellow everywhere.", "persona": "All users", "where": "Status tag — search results", "scenario": "Any cancelled status", "need": "" }
       ]
     },
     {
@@ -34,8 +34,8 @@
         { "label": "Admin search — a cancelled case (O-I Glass)", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=pending&view=&producer-type=direct-producer&mvp-coc-search=o-i+glass" }
       ],
       "shots": [
-        { "record": "cancelled-submission-keeps-its-caseworker", "label": "Search results — cancelled submission", "note": "\"Not applicable\" / \"Unassigned\" → the person who cancelled it is named.", "persona": "Admin user" },
-        { "record": "cancelled-case-stays-assigned", "label": "Search results — cancelled submission", "note": "Went to the unassigned pool and offered Assign → stays with the canceller and offers Unassign.", "persona": "Admin user" }
+        { "record": "cancelled-submission-keeps-its-caseworker", "label": "Search results — cancelled submission", "note": "\"Not applicable\" / \"Unassigned\" → the person who cancelled it is named.", "persona": "Admin user", "where": "Admin search — Assigned to column", "scenario": "O-I Glass — cancelled case", "need": "ALLOC-07, ALLOC-13" },
+        { "record": "cancelled-case-stays-assigned", "label": "Search results — cancelled submission", "note": "Went to the unassigned pool and offered Assign → stays with the canceller and offers Unassign.", "persona": "Admin user", "where": "Admin search — Action column", "scenario": "O-I Glass — cancelled case", "need": "ALLOC-13, ALLOC-15" }
       ]
     },
     {
@@ -46,8 +46,8 @@
         { "label": "Certificate current-year list", "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167" }
       ],
       "shots": [
-        { "record": "submission-lifecycle-in-allocation", "label": "Not submitted tab", "note": "The owed submission is now listed; direct producers go from 18 to 32 rows.", "persona": "Admin user" },
-        { "record": "cancelled-submission-lifecycle", "label": "Current year", "note": "Each current-year entry links to the submission the action was taken on.", "persona": "All users" }
+        { "record": "submission-lifecycle-in-allocation", "label": "Not submitted tab", "note": "The owed submission is now listed; direct producers go from 18 to 32 rows.", "persona": "Admin user", "where": "Not submitted tab", "scenario": "A cancellation leaves a submission owing", "need": "SPV3" },
+        { "record": "cancelled-submission-lifecycle", "label": "Current year", "note": "Each current-year entry links to the submission the action was taken on.", "persona": "All users", "where": "Certificate details — current year", "scenario": "Cancelled in year (100167)", "need": "SPV3" }
       ]
     },
     {
@@ -57,7 +57,7 @@
         { "label": "Basic user task list", "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates?mvp-coc-search=105300" }
       ],
       "shots": [
-        { "record": "submission-lifecycle-in-allocation", "label": "Basic user task list", "note": "The closed submission moves to Completed and the owed one to To action — both views now agree.", "persona": "Basic user" }
+        { "record": "submission-lifecycle-in-allocation", "label": "Basic user task list", "note": "The closed submission moves to Completed and the owed one to To action — both views now agree.", "persona": "Basic user", "where": "Basic user task list — To action / Completed", "scenario": "Caseworker chasing an owed submission", "need": "SPV3" }
       ]
     },
     {
@@ -67,7 +67,7 @@
         { "label": "Admin — Assigned to me", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=mine&producer-type=direct-producer" }
       ],
       "shots": [
-        { "record": "cancelled-submissions-own-table", "label": "Assigned to me — a cancelled case", "note": "Cancelled rows lift out of the workload list into their own table.", "persona": "Admin user" }
+        { "record": "cancelled-submissions-own-table", "label": "Assigned to me — a cancelled case", "note": "Cancelled rows lift out of the workload list into their own table.", "persona": "Admin user", "where": "Admin — Assigned to me", "scenario": "Admin has a cancelled case", "need": "ALLOC-16, ALLOC-19" }
       ]
     },
     {
@@ -78,10 +78,10 @@
         { "label": "Allocation search — a producer with three submissions", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?mvp-coc-search=100167" }
       ],
       "shots": [
-        { "record": "cancelled-submission-lifecycle", "label": "Search results", "note": "One row per producer → one row per submission, newest first.", "persona": "All users" },
-        { "record": "submission-lifecycle-in-allocation", "label": "Admin search results", "note": "Latest-only → one row per submission; searching 100167 returns 3 rows, not 1.", "persona": "Admin user" },
-        { "record": "submission-lifecycle-in-allocation", "label": "Basic user search results", "note": "The same lifecycle is now shown to basic users.", "persona": "Basic user" },
-        { "record": "submission-lifecycle-in-allocation", "label": "Submission history", "note": "A flat list → a View submission link per entry.", "persona": "Admin and basic user" }
+        { "record": "cancelled-submission-lifecycle", "label": "Search results", "note": "One row per producer → one row per submission, newest first.", "persona": "All users", "where": "Main search — results", "scenario": "Cancelled and resubmitted (100245)", "need": "SPV3" },
+        { "record": "submission-lifecycle-in-allocation", "label": "Admin search results", "note": "Latest-only → one row per submission; searching 100167 returns 3 rows, not 1.", "persona": "Admin user", "where": "Allocation search — results", "scenario": "Three submissions (100167)", "need": "SPV3" },
+        { "record": "submission-lifecycle-in-allocation", "label": "Basic user search results", "note": "The same lifecycle is now shown to basic users.", "persona": "Basic user", "where": "Allocation search — results", "scenario": "Cancelled + owed (105300)", "need": "SPV3" },
+        { "record": "submission-lifecycle-in-allocation", "label": "Submission history", "note": "A flat list → a View submission link per entry.", "persona": "Admin and basic user", "where": "Certificate details — submission history", "scenario": "Multiple submissions (100105)", "need": "SPV3" }
       ]
     }
   ]

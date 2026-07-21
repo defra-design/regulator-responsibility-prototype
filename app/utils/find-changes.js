@@ -295,6 +295,9 @@ function findThemeBySlug (slug) {
           after: pair.after,
           note: ref.note || '',
           persona: ref.persona || '',
+          where: ref.where || '',
+          scenario: ref.scenario || '',
+          need: ref.need || '',
           recordSlug: change.slug,
           recordTitle: change.title
         }
