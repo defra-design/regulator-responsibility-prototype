@@ -57,22 +57,13 @@
               </div>
               <div class="moj-timeline__description">
 
-                <div class="govuk-grid-row">
-                  <div class="govuk-grid-column-two-thirds">
-                    {% if stage.description %}
+                {% if stage.description %}
+                  <div class="govuk-grid-row">
+                    <div class="govuk-grid-column-two-thirds">
                       <p class="govuk-body">{{ stage.description }}</p>
-                    {% endif %}
-
-                    {% if stage.pages and stage.pages.length %}
-                      <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Where it shows</p>
-                      <ul class="govuk-list govuk-list--spaced">
-                        {% for page in stage.pages %}
-                          <li><a class="govuk-link" href="{{ page.url }}">{{ page.label }}</a></li>
-                        {% endfor %}
-                      </ul>
-                    {% endif %}
+                    </div>
                   </div>
-                </div>
+                {% endif %}
 
                 {% for shot in stage.shots %}
                   <div class="govuk-!-margin-top-4 govuk-!-margin-bottom-8">
