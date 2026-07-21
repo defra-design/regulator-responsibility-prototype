@@ -869,7 +869,10 @@ router.get('/changes', function (req, res) {
  */
 router.get('/changes/:slug', function (req, res, next) {
   var change = findChangeBySlug(req.params.slug);
-  if (!change) return next();
+  // Only a curated record has a page. A bare commit — including one whose
+  // record has since been removed or merged into another — 404s rather than
+  // resolving to an empty page.
+  if (!change || !change.hasRecord) return next();
 
   var milestoneTitles = {};
   getMilestones().forEach(function (m) { milestoneTitles[m.id] = m.title; });
