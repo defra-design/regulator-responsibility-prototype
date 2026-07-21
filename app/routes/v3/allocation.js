@@ -189,6 +189,23 @@ function applyCancelOverride (req, orgId, reasonKey) {
   return true
 }
 
+// A cancellation ends the current submission; the producer must make a
+// re-submission. That re-submission is fresh, unassigned work, so it returns to
+// the allocation pot for the team lead to re-allocate rather than staying with
+// the person who cancelled it. Allocation is per-producer (orgId), so clearing
+// the producer's entry releases the re-submission. The cancelled submission
+// itself still persists with the caseworker who cancelled it — that is derived
+// from its own record (reviewedBy), not the live allocation, so releasing the
+// allocation does not lose it. Each journey passes its own allocation bag.
+function returnCancelledCaseToPot (req, allocationKey, orgId) {
+  if (!orgId) return
+  var allocations = req.session.data[allocationKey] || {}
+  if (allocations[orgId]) {
+    delete allocations[orgId]
+    req.session.data[allocationKey] = allocations
+  }
+}
+
 // ============================================
 // HELPER: Case comments (shared across all 3 personas)
 // ============================================
@@ -757,20 +774,12 @@ function seedAllocationsIfEmpty (req) {
       allocations[acceptedCerts[ka].orgId] = teamLead.id
     }
   }
-  // A cancelled case stays with whoever cancelled it. Cancelling ends a
-  // submission and leaves the producer owing a new one, so the case is still
-  // live work — it does not go back in the unassigned pool. Seeding it to the
-  // canceller keeps that true from the start, and keeps their name on both the
-  // cancelled submission and the Not submitted one it leaves owing.
-  var memberByName = {}
-  getAllTeamMembers().forEach(function (m) { memberByName[m.name] = m.id })
-  var cancelledCerts = enrichCertificates({}).filter(function (c) {
-    return c.type === 'direct-producer' && c.reviewStatus === 'Cancelled'
-  }).sort(byName)
-  cancelledCerts.forEach(function (cert) {
-    var memberId = memberByName[cert.reviewedBy]
-    if (memberId) allocations[cert.orgId] = memberId
-  })
+  // A cancellation leaves the producer needing a re-submission. That
+  // re-submission is unassigned and belongs in the pot for the team lead to
+  // re-allocate, so cancelled certs are deliberately left out of the seed —
+  // they start in the unassigned pool, not with whoever cancelled them. The
+  // cancelled submission still persists with its canceller in the caseworker's
+  // Cancelled/Completed table, keyed on the cert's reviewedBy record.
 
   // Completed compliance-scheme work for the basic user: an accepted scheme
   // stays assigned to them, populating the "Completed submissions" audit trail
@@ -1047,7 +1056,11 @@ function filterToMine (allCerts, currentUserId) {
 // first). Mirrors the inline caseworker logic so the self-organising list
 // renders the same tab. Each row carries displayStatus + displayStatusSortKey
 // so the status-column tag and client-side re-sort line up with the server.
-function buildMineTab (allCerts, currentUserId) {
+// A submission the member cancelled stays on their list as a record even after
+// cancelling returns its re-submission to the shared pool (so the cert is no
+// longer allocated to them). That persistence is keyed on reviewedBy, not the
+// live allocation, so pass currentUserName to keep those records surfacing.
+function buildMineTab (allCerts, currentUserId, currentUserName) {
   var STATUS_SORT_ORDER = { 'Pending': 1, 'Not submitted': 2, 'Accepted': 3, 'Cancelled': 4 }
   var toIso = function (value) {
     if (!value) return ''
@@ -1055,7 +1068,15 @@ function buildMineTab (allCerts, currentUserId) {
     if (isNaN(d.getTime())) return ''
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
   }
-  return filterToMine(allCerts, currentUserId).map(function (cert) {
+  var mine = filterToMine(allCerts, currentUserId)
+  if (currentUserName) {
+    allCerts.forEach(function (c) {
+      if (c.reviewStatus === 'Cancelled' && c.reviewedBy === currentUserName && mine.indexOf(c) === -1) {
+        mine = mine.concat([c])
+      }
+    })
+  }
+  return mine.map(function (cert) {
     var d = deriveDisplayStatus(cert)
     var rank = STATUS_SORT_ORDER[d.displayStatus] || 9
     var secondary = d.displayStatus === 'Pending' ? (toIso(cert.submissionDate) || 'zzzz') : 'zzzz'
@@ -1285,7 +1306,7 @@ function submissionUrlsFor (cert, journeyBase) {
 // resubmission exists. Newest first, so the current submission leads and
 // closed ones fall below it.
 
-function buildSearchVars (req, scopedCerts, journeyBase) {
+function buildSearchVars (req, scopedCerts, journeyBase, hideUnassigned) {
   // The form is submitted via GET, so the param is present (but empty) when
   // the user clicks Search without typing anything — that's the error case.
   var rawSearch = req.query['mvp-coc-search']
@@ -1296,10 +1317,10 @@ function buildSearchVars (req, scopedCerts, journeyBase) {
     searchResults = filterBySearch(scopedCerts, searchTerm).reduce(function (rows, cert) {
       var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, journeyBase))
       // A cancelled submission keeps the name of whoever cancelled it — a
-      // record of who worked it, not a live allocation. The submission it
-      // leaves owing shows the caseworker the case is assigned to, which is
-      // the canceller until someone moves it: a cancelled case stays with them
-      // (see seedAllocationsIfEmpty).
+      // record of who worked it, not a live allocation. The re-submission it
+      // leaves shows the caseworker the case is assigned to; a cancellation
+      // returns that re-submission to the pot, so it reads as unassigned until
+      // the team lead re-allocates it.
       var assignedNames = submissions.map(function (submission) {
         if (submission.status !== 'Cancelled') return cert.allocatedToName
         var cancelEntry = null
@@ -1313,11 +1334,17 @@ function buildSearchVars (req, scopedCerts, journeyBase) {
       // assigned a producer's current case, not a submission that closed
       // months ago.
       submissions.slice().reverse().forEach(function (submission, i) {
+        var assignedToName = assignedNames[submissions.length - 1 - i]
+        // A basic user only searches their own work. When a cancellation
+        // returns the re-submission to the pot it is unassigned, so it must
+        // not surface in their results — only the cancelled record it came
+        // from, which stays theirs, should.
+        if (hideUnassigned && !assignedToName) return
         rows.push(Object.assign({}, cert, {
           displayStatus: submission.status,
           displayStatusClass: submission.statusClass,
           viewUrl: submission.viewUrl,
-          assignedToName: assignedNames[submissions.length - 1 - i],
+          assignedToName: assignedToName,
           isLiveSubmission: i === 0
         }))
       })
@@ -1529,19 +1556,20 @@ function registerM3AllocationRoutes (router) {
     }
     // One row per SUBMISSION, as the search results are. A cancelled case is
     // two pieces of the user's pile, and they belong in different places:
-    // - the submission the cancellation leaves the producer owing is live work,
-    //   so it stays in the list;
     // - the cancelled record is only a record, so it drops into its own table
-    //   beneath the list rather than sitting between cases still to clear.
+    //   beneath the list — and it persists with whoever cancelled it (keyed on
+    //   reviewedBy), not on the live allocation, because cancelling returns the
+    //   re-submission it leaves owing to the pot;
+    // - the re-submission is live work; once it has been re-allocated to this
+    //   user it appears in the active list.
     // Every other case is a single row in the list.
     var adminJourneyBase = journeyBaseFor('admin-user')
     var mineActiveRows = []
-    var mineCancelledRows = []
     filterToMine(typeFilteredCerts, currentUser.id).forEach(function (cert) {
       var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, adminJourneyBase))
-      // The last submission is the live one — for a cancelled cert that is the
-      // one the producer now owes, so the case is ranked by the status the
-      // user is actually being asked to act on.
+      // The last submission is the live one — for a re-allocated cancelled cert
+      // that is the re-submission the producer now owes, so the case is ranked
+      // by the status the user is actually being asked to act on.
       var live = submissions[submissions.length - 1]
       var liveCert = cert.reviewStatus === 'Cancelled' ? cocUtils.applyOwedSubmissionView(cert) : cert
       var d = deriveDisplayStatus(liveCert)
@@ -1555,7 +1583,17 @@ function registerM3AllocationRoutes (router) {
         viewUrl: live.viewUrl,
         displayStatusSortKey: rank + '-' + secondary + '-' + cert.orgName
       }))
-      // Everything before the live one has closed — a cancelled record.
+    })
+    // The cancelled record persists with whoever cancelled it, independent of
+    // the live allocation: cancelling returns the re-submission to the pot, so
+    // the cert is no longer allocated to anyone, but the closed submission stays
+    // on the canceller's own "Cancelled submissions" table as an audit trail.
+    var mineCancelledRows = []
+    typeFilteredCerts.filter(function (c) {
+      return c.reviewStatus === 'Cancelled' && c.reviewedBy === currentUser.name
+    }).forEach(function (cert) {
+      var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, adminJourneyBase))
+      // Everything before the live re-submission has closed — a cancelled record.
       submissions.slice(0, -1).forEach(function (submission) {
         mineCancelledRows.push(Object.assign({}, cert, {
           displayStatus: submission.status,
@@ -1808,16 +1846,10 @@ function registerM3AllocationRoutes (router) {
     }
     var reasonKey = req.body['cancel-reason'] || req.session.data[SESSION_KEYS.CANCEL_REASON] || ''
     applyCancelOverride(req, orgId, reasonKey)
-    // Cancelling leaves the producer owing a new submission, so the case is
-    // still live work and stays with the person who cancelled it — the same
-    // rule the seeded cancellations follow. An assigned case keeps its
-    // caseworker; only an unassigned one moves.
-    var cancelAllocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    var cancelledById = (req.session.data['currentUser'] || {}).id
-    if (cancelledById && !cancelAllocations[orgId]) {
-      cancelAllocations[orgId] = cancelledById
-      req.session.data[SESSION_KEYS.ALLOCATIONS] = cancelAllocations
-    }
+    // The re-submission the producer now owes is fresh, unassigned work — it
+    // returns to the pot for the team lead to re-allocate rather than staying
+    // with whoever cancelled it. The cancelled submission stays on their table.
+    returnCancelledCaseToPot(req, SESSION_KEYS.ALLOCATIONS, orgId)
     delete req.session.data[SESSION_KEYS.CANCEL_REASON]
     req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
     res.redirect('/' + version + '/certificates-of-compliance/allocation/admin-user/certificate-details?orgId=' + encodeURIComponent(orgId))
@@ -2202,35 +2234,33 @@ function registerM3AllocationRoutes (router) {
           dateSortKey: (iso || '9999-99-99') + '-' + cert.orgName
         })
       })
-    // Split the pile into active work and completed reviews (Accepted +
-    // Cancelled) — completed certificates stay assigned to the caseworker for
-    // audit, shown on the "Completed submissions" tab.
+    // Split the pile into active work and completed reviews.
     // - Active: oldest submission first (clear the most overdue work first).
     // - Completed: most recent first (a record of what's been done).
     //
-    // A cancellation produces BOTH: the submission it closed is finished work,
-    // and the one it leaves the producer owing is live work the caseworker is
-    // still chasing. Without the second, the team lead's workload table counts
-    // owed submissions against a caseworker who cannot see them on their own
-    // list — the admin's Not submitted column and the caseworker's To action
-    // tab have to describe the same work.
+    // Cancelling a submission returns the re-submission it leaves owing to the
+    // pot for the team lead to re-allocate, so a freshly-cancelled cert is no
+    // longer allocated to this caseworker — it drops out of their active list.
+    // A cancelled cert only appears in this loop once the team lead has
+    // re-allocated its re-submission back to this caseworker, in which case the
+    // re-submission is their active work again. The cancelled record itself is
+    // added to Completed below, keyed on who cancelled it, not the allocation.
     var mineActive = []
     var mineCompleted = []
     mineCerts.forEach(function (cert) {
       if (cert.displayStatus === 'Cancelled') {
-        mineCompleted.push(cert)
         var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, journeyBaseFor('basic-user')))
-        var owed = submissions[submissions.length - 1]
-        // Overlay the owed submission so the row carries ITS state, not the
+        var resubmission = submissions[submissions.length - 1]
+        // Overlay the re-submission so the row carries ITS state, not the
         // cancelled one's — otherwise it reads "Not submitted" against the
         // date the cancelled submission came in.
         mineActive.push(Object.assign({}, cocUtils.applyOwedSubmissionView(cert), {
-          displayStatus: owed.status,
-          displayStatusClass: owed.statusClass,
-          viewUrl: owed.viewUrl,
-          // The owed submission has no date yet, so it sorts last in the
+          displayStatus: resubmission.status,
+          displayStatusClass: resubmission.statusClass,
+          viewUrl: resubmission.viewUrl,
+          // The re-submission has no date yet, so it sorts last in the
           // oldest-first active list and under Not submitted by status.
-          displayStatusSortKey: (STATUS_SORT_ORDER[owed.status] || 9) + '-zzzz-' + cert.orgName,
+          displayStatusSortKey: (STATUS_SORT_ORDER[resubmission.status] || 9) + '-zzzz-' + cert.orgName,
           dateSortKey: '9999-99-99-' + cert.orgName
         }))
       } else if (cert.displayStatus === 'Accepted') {
@@ -2239,6 +2269,20 @@ function registerM3AllocationRoutes (router) {
         mineActive.push(cert)
       }
     })
+    // Cancelled submissions persist with the caseworker who cancelled them as an
+    // audit trail, even though the re-submission they leave owing has returned
+    // to the pot (so the cert is no longer allocated). Keyed on reviewedBy, not
+    // the live allocation, so they still show here once cancelled.
+    typeFilteredCerts.filter(function (c) {
+      return c.reviewStatus === 'Cancelled' && c.reviewedBy === currentUser.name
+    }).forEach(function (cert) {
+      var d = deriveDisplayStatus(cert)
+      var iso = toIsoDate(cert.submissionDate)
+      mineCompleted.push(Object.assign({}, cert, d, {
+        displayStatusSortKey: (STATUS_SORT_ORDER[d.displayStatus] || 9) + '-' + (iso || 'zzzz') + '-' + cert.orgName,
+        dateSortKey: (iso || '9999-99-99') + '-' + cert.orgName
+      }))
+    })
     mineActive.sort(function (a, b) { return a.dateSortKey.localeCompare(b.dateSortKey) })
     mineCompleted.sort(function (a, b) { return b.dateSortKey.localeCompare(a.dateSortKey) })
     data.mineTab = { data: mineActive, count: mineActive.length }
@@ -2246,8 +2290,18 @@ function registerM3AllocationRoutes (router) {
     data.mineCount = mineActive.length
 
     // Search is scoped to the caseworker's own pile — a basic user finds
-    // work within what's assigned to them, not the whole pool.
-    var search = buildSearchVars(req, filterToMine(typeFilteredCerts, currentUser.id), journeyBaseFor('basic-user'))
+    // work within what's assigned to them, not the whole pool. A submission
+    // they cancelled stays part of that pile even though its re-submission has
+    // returned to the pot: the cancelled record is still theirs (keyed on
+    // reviewedBy), so it must keep surfacing in their search.
+    var mineForSearch = filterToMine(typeFilteredCerts, currentUser.id)
+    typeFilteredCerts.forEach(function (c) {
+      if (c.reviewStatus === 'Cancelled' && c.reviewedBy === currentUser.name &&
+          mineForSearch.indexOf(c) === -1) {
+        mineForSearch = mineForSearch.concat([c])
+      }
+    })
+    var search = buildSearchVars(req, mineForSearch, journeyBaseFor('basic-user'), true)
 
     res.render(version + '/certificates-of-compliance/allocation/basic-user/certificates', Object.assign(data, search, {
       // Caseworkers no longer allocate their own work — the team lead manages
@@ -2608,6 +2662,10 @@ function registerM3AllocationRoutes (router) {
     }
     var reasonKey = req.body['cancel-reason'] || req.session.data[SESSION_KEYS.CANCEL_REASON] || ''
     applyCancelOverride(req, orgId, reasonKey)
+    // The re-submission returns to the pot for the team lead to re-allocate
+    // rather than staying with the caseworker who cancelled it (the cancelled
+    // submission itself stays on their Completed submissions table).
+    returnCancelledCaseToPot(req, SESSION_KEYS.ALLOCATIONS, orgId)
     delete req.session.data[SESSION_KEYS.CANCEL_REASON]
     req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
     res.redirect('/' + version + '/certificates-of-compliance/allocation/basic-user/certificate-details?orgId=' + encodeURIComponent(orgId))
@@ -2640,7 +2698,7 @@ function registerM3AllocationRoutes (router) {
     allCerts = addAllocationData(allCerts, allocations, getDevolvedMembers())
 
     var data = buildListPageData(allCerts, currentUser.id, journeyBaseFor('self-organising'))
-    var mineCerts = buildMineTab(allCerts, currentUser.id)
+    var mineCerts = buildMineTab(allCerts, currentUser.id, currentUser.name)
     data.mineTab = { data: mineCerts, count: mineCerts.length }
     data.mineCount = mineCerts.length
 
@@ -2910,6 +2968,9 @@ function registerM3AllocationRoutes (router) {
     if (!_findCertRaw(orgId)) return res.redirect(SO_BASE + '/certificates')
     var reasonKey = req.body['cancel-reason'] || req.session.data[SESSION_KEYS.CANCEL_REASON] || ''
     applyCancelOverride(req, orgId, reasonKey)
+    // The re-submission returns to the shared pool for anyone on the team to
+    // pick up, rather than staying with the person who cancelled it.
+    returnCancelledCaseToPot(req, SESSION_KEYS.DN_ALLOCATIONS, orgId)
     delete req.session.data[SESSION_KEYS.CANCEL_REASON]
     req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
     res.redirect(SO_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId))
@@ -2948,7 +3009,7 @@ function registerM3AllocationRoutes (router) {
     allCerts = addAllocationData(allCerts, allocations, getPreassignedCaseworkers())
 
     // The signed-in caseworker's own producers, across all statuses.
-    var mine = buildMineTab(allCerts, currentUser.id)
+    var mine = buildMineTab(allCerts, currentUser.id, currentUser.name)
 
     // A cancelled certificate becomes history and the producer owes a fresh one —
     // swap it for a spawned "Not submitted" record so the producer still shows as
@@ -3365,6 +3426,9 @@ function registerM3AllocationRoutes (router) {
     if (!_findCertRaw(orgId)) return res.redirect(PA_BASE + '/certificates')
     var reasonKey = req.body['cancel-reason'] || req.session.data[SESSION_KEYS.CANCEL_REASON] || ''
     applyCancelOverride(req, orgId, reasonKey)
+    // The re-submission returns to the shared claim pool rather than staying
+    // with the person who cancelled it.
+    returnCancelledCaseToPot(req, SESSION_KEYS.PA_ALLOCATIONS, orgId)
     delete req.session.data[SESSION_KEYS.CANCEL_REASON]
     req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
     res.redirect(PA_BASE + '/certificate-details?orgId=' + encodeURIComponent(orgId))
