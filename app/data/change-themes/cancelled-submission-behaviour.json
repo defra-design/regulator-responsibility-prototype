@@ -50,7 +50,8 @@
       "name": "The cancelled record is set aside from active work",
       "description": "The cancelled record is closed, so it moves out of active work. For an admin it lifts into a separate Cancelled submissions table beneath \"Assigned to me\"; for a basic user it sits in the Completed tab. It is a record to refer back to, not a task.",
       "shots": [
-        { "record": "cancelled-submissions-own-table", "label": "Assigned to me — a cancelled case", "note": "The cancelled record lifts out of the active list into its own table beneath; the re-submission it left owing has gone to the pot, so it is not in the list either.", "persona": "Admin user", "where": "Admin — Assigned to me", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=mine&producer-type=direct-producer", "scenario": "Admin has a cancelled case" }
+        { "record": "cancelled-submissions-own-table", "label": "Admin user — cancelled lifts into its own table", "note": "The cancelled record lifts out of the active list into its own table beneath; the re-submission it left owing has gone to the pot, so it is not in the list either.", "persona": "Admin user", "where": "Admin — Assigned to me", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=mine&producer-type=direct-producer", "scenario": "Admin has a cancelled case" },
+        { "record": "cancelled-submissions-own-table", "label": "Basic user — cancelled sits in Completed", "note": "The basic user's cancelled submissions sit in their Completed tab, alongside accepted work — out of the active To action list.", "persona": "Basic user", "where": "Basic user — Your tasks tabs", "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates#completed", "scenario": "Caseworker with a cancelled case" }
       ]
     },
     {
