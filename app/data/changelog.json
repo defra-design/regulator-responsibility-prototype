@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-21T16:07:58.068Z",
+  "generatedAt": "2026-07-21T16:39:16.307Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -594,6 +594,23 @@
     ],
     "coc-iteration-2": [
       {
+        "slug": "cancelled-case-returns-to-pot",
+        "title": "feat(allocation): return a cancelled case's re-submission to the pot",
+        "body": "A cancellation leaves the producer owing a re-submission — fresh,\nunstarted work. It was staying with the caseworker who cancelled the old\nsubmission; it now returns to the pot as unassigned work for the team\nlead to re-allocate. The cancelled submission itself still stays with the\ncaseworker who cancelled it, derived from its own record (reviewedBy)\nrather than the live allocation, so it keeps showing on their Cancelled /\nCompleted table. A basic user's search no longer surfaces the unassigned\nre-submission. Applies across all four allocation journeys and the seeded\nstarting state.",
+        "date": "2026-07-21",
+        "isoDate": "2026-07-21T17:19:05+01:00",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "3b63d567f850450876d8da7a1bda86670adf2bdc",
+            "shortSha": "3b63d56",
+            "subject": "feat(allocation): return a cancelled case's re-submission to the pot",
+            "isoDate": "2026-07-21T17:19:05+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3b63d567f850450876d8da7a1bda86670adf2bdc"
+          }
+        ]
+      },
+      {
         "slug": "workload-table-counts-every-holder",
         "title": "fix(allocation): count every case holder in the team workload table",
         "body": "Why on the compliance schemes view the Assigned figure said 9 pending and\nthe workload table totalled 4. The table listed only the four-person scheme\nteam, but five pending schemes are held by a direct-producer caseworker who\nalso carries schemes, so their cases were counted nowhere.\n\nThe table now also lists anyone outside the producer type's roster who is\nactually holding one of its cases. Pending now totals 9 against the\nAssigned figure of 9, and To assign 3 + Assigned 9 matches the Pending tab\ncount of 12. Direct producers are unaffected — 65 either way.\n\nThe assign picker is unchanged and still scoped to the producer type's own\nteam; this is about counting what is already held.",
@@ -1174,23 +1191,6 @@
             "subject": "Use govuk-hint instead of custom app-empty-state for secondary text colour",
             "isoDate": "2026-07-10T14:09:32+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d974acd57ecd519c88562756ec839574dfd9411a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Regulation 43: show 'No data' instead of 'Not applicable' when not declared",
-        "body": "Applies to main/ and allocation/ detail pages, list/search tables, and the\nprevious-certificates table. Non-Reg 43 empty states (submission date, reason)\nare unchanged.",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T13:14:27+01:00",
-        "fileCount": 12,
-        "commits": [
-          {
-            "sha": "3932f54b8a12deae509b231a81208067e1115c40",
-            "shortSha": "3932f54",
-            "subject": "Regulation 43: show 'No data' instead of 'Not applicable' when not declared",
-            "isoDate": "2026-07-10T13:14:27+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3932f54b8a12deae509b231a81208067e1115c40"
           }
         ]
       }
