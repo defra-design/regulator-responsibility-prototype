@@ -33,9 +33,21 @@
      each carrying the pages it shows on and the before/after inline, so the
      process and the UI that makes it real sit together. #}
   {% if theme.process and theme.process.length %}
+    {# The steps at a glance, each linking down to its stage in the timeline. #}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <h2 class="govuk-heading-m govuk-!-margin-top-4">How it works</h2>
+        <ol class="govuk-list govuk-list--number">
+          {% for stage in theme.process %}
+            <li><a class="govuk-link" href="#stage-{{ stage.number }}">{{ stage.name }}</a></li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-full">
-        <h2 class="govuk-heading-m govuk-!-margin-top-4">How it works</h2>
+        <h2 class="govuk-heading-m govuk-!-margin-top-6">The steps in detail</h2>
 
         <div class="moj-timeline">
           {% for stage in theme.process %}
