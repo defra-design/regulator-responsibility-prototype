@@ -18,13 +18,9 @@
   }) }}
 {% endblock %}
 
-{# Type tag shown before a change title: Fix (something was wrong), Change
-   (an adjustment to existing design) or New (new functionality). #}
-{% set _changeTypeTags = {
-  fix: { text: "Fix", classes: "govuk-tag--red" },
-  change: { text: "Change", classes: "govuk-tag--blue" },
-  new: { text: "New", classes: "govuk-tag--purple" }
-} %}
+{# Type prefix shown before a change title: [Fix] (something was wrong),
+   [Change] (an adjustment to existing design) or [New] (new functionality). #}
+{% set _changeTypeLabels = { fix: "Fix", change: "Change", new: "New" } %}
 
 {% block content %}
   <div class="govuk-grid-row">
@@ -63,17 +59,16 @@
         {% set rows = [] %}
         {% for change in changes %}
 
-          {# Type tag before the title: Fix / Change / New. Captured to a
-             string so it can prefix the title inside the table cell html. #}
-          {% set typeTagHtml = '' %}
-          {% if change.type and _changeTypeTags[change.type] %}
-            {% set typeTagHtml %}{{ govukTag({ text: _changeTypeTags[change.type].text, classes: _changeTypeTags[change.type].classes + " govuk-!-margin-right-1" }) }}{% endset %}
+          {# Type prefix before the title: [Fix] / [Change] / [New]. #}
+          {% set typePrefix = '' %}
+          {% if change.type and _changeTypeLabels[change.type] %}
+            {% set typePrefix = '<span class="govuk-!-font-weight-bold">[' + _changeTypeLabels[change.type] + ']</span> ' %}
           {% endif %}
 
           {# Only a curated record has somewhere to link to. A bare commit
              shows its title as plain text. #}
           {% if change.hasRecord %}
-            {% set titleCell = typeTagHtml + '<a class="govuk-link govuk-!-font-weight-bold" href="/changes/' + change.slug + '">' + change.title + '</a>' %}
+            {% set titleCell = typePrefix + '<a class="govuk-link govuk-!-font-weight-bold" href="/changes/' + change.slug + '">' + change.title + '</a>' %}
           {% else %}
             {% set titleCell = change.title %}
           {% endif %}
