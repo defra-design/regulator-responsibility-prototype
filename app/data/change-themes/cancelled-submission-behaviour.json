@@ -1,7 +1,7 @@
 {
   "slug": "cancelled-submission-behaviour",
   "title": "Cancelled submission behaviour",
-  "summary": "How a cancelled submission is meant to behave — from the moment it is cancelled through to what the producer is left owing — and the pages that make each step real.",
+  "summary": "How a cancelled submission is meant to behave — from the moment it is cancelled through to what the producer needs to re-submit — and the pages that make each step real.",
   "changeSlugs": [
     "cancelled-submission-keeps-its-caseworker",
     "cancelled-case-stays-assigned",
@@ -42,22 +42,22 @@
       "name": "The producer needs to re-submit a new certificate",
       "description": "A cancellation means the producer needs to re-submit a new certificate, which shows as \"Not submitted\". This is what the regulator is now waiting on — it was left out of the Not submitted tab before, so the thing being waited on appeared nowhere.",
       "pages": [
-        { "label": "Not submitted tab — the submissions producers now owe", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=not-submitted" },
+        { "label": "Not submitted tab — what producers need to re-submit", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=not-submitted" },
         { "label": "Certificate current-year list", "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167" }
       ],
       "shots": [
-        { "record": "submission-lifecycle-in-allocation", "label": "Not submitted tab", "note": "The owed submission is now listed; direct producers go from 18 to 32 rows.", "persona": "Admin user", "where": "Not submitted tab", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=not-submitted", "scenario": "The producer needs to re-submit a new certificate", "need": "SPV3" },
+        { "record": "submission-lifecycle-in-allocation", "label": "Not submitted tab", "note": "The re-submission is now listed; direct producers go from 18 to 32 rows.", "persona": "Admin user", "where": "Not submitted tab", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=not-submitted", "scenario": "The producer needs to re-submit a new certificate", "need": "SPV3" },
         { "record": "cancelled-submission-lifecycle", "label": "Current year", "note": "Each current-year entry links to the submission the action was taken on.", "persona": "All users", "where": "Certificate details — current year", "url": "/v3/certificates-of-compliance/main/certificate-details?orgId=100167", "scenario": "Cancelled in year (100167)", "need": "SPV3" }
       ]
     },
     {
-      "name": "The owed submission is tracked as live work",
-      "description": "Because it is still work to be done, the owed submission is counted everywhere work is tracked — a caseworker's task list and the team workload — not just filed away. Cancelling used to drop the case off the caseworker's list while the admin's workload still counted it, so the two views disagreed.",
+      "name": "The re-submission is tracked as live work",
+      "description": "Because it is still work to be done, the re-submission is counted everywhere work is tracked — a caseworker's task list and the team workload — not just filed away. Cancelling used to drop the case off the caseworker's list while the admin's workload still counted it, so the two views disagreed.",
       "pages": [
         { "label": "Basic user task list", "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates?mvp-coc-search=105300" }
       ],
       "shots": [
-        { "record": "submission-lifecycle-in-allocation", "label": "Basic user task list", "note": "The closed submission moves to Completed and the owed one to To action — both views now agree.", "persona": "Basic user", "where": "Basic user task list — To action / Completed", "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates?mvp-coc-search=105300", "scenario": "Caseworker chasing an owed submission", "need": "SPV3" }
+        { "record": "submission-lifecycle-in-allocation", "label": "Basic user task list", "note": "The closed submission moves to Completed and the re-submission to To action — both views now agree.", "persona": "Basic user", "where": "Basic user task list — To action / Completed", "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates?mvp-coc-search=105300", "scenario": "Caseworker chasing a re-submission", "need": "SPV3" }
       ]
     },
     {
@@ -80,7 +80,7 @@
       "shots": [
         { "record": "cancelled-submission-lifecycle", "label": "Search results", "note": "One row per producer → one row per submission, newest first.", "persona": "All users", "where": "Main search — results", "url": "/v3/certificates-of-compliance/main/certificates?mvp-coc-search=100245", "scenario": "Cancelled and resubmitted (100245)", "need": "SPV3" },
         { "record": "submission-lifecycle-in-allocation", "label": "Admin search results", "note": "Latest-only → one row per submission; searching 100167 returns 3 rows, not 1.", "persona": "Admin user", "where": "Allocation search — results", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?mvp-coc-search=100167", "scenario": "Three submissions (100167)", "need": "SPV3" },
-        { "record": "submission-lifecycle-in-allocation", "label": "Basic user search results", "note": "The same lifecycle is now shown to basic users.", "persona": "Basic user", "where": "Allocation search — results", "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates?mvp-coc-search=105300", "scenario": "Cancelled + owed (105300)", "need": "SPV3" },
+        { "record": "submission-lifecycle-in-allocation", "label": "Basic user search results", "note": "The same lifecycle is now shown to basic users.", "persona": "Basic user", "where": "Allocation search — results", "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates?mvp-coc-search=105300", "scenario": "Cancelled + re-submission needed (105300)", "need": "SPV3" },
         { "record": "submission-lifecycle-in-allocation", "label": "Submission history", "note": "A flat list → a View submission link per entry.", "persona": "Admin and basic user", "where": "Certificate details — submission history", "url": "/v3/certificates-of-compliance/allocation/admin-user/certificate-details?orgId=100105", "scenario": "Multiple submissions (100105)", "need": "SPV3" }
       ]
     }
