@@ -45,6 +45,10 @@ record it.
 npm run capture-change -- <slug> before <page-url> "<label>" --section="<heading>"
 ```
 
+`<page-url>` is a **path starting with `/`** (e.g. `/v3/.../certificates?tab=mine`),
+not a full `http://localhost:3000/...` URL — the script rejects the latter with
+its usage message.
+
 Once you edit the template the old design is **gone from the working tree**.
 Skipping this means reconstructing it from an earlier commit (recovery route
 below) — far more work than the 20 seconds it takes now.
@@ -109,8 +113,13 @@ request, so it is live as soon as it is saved — no build, no restart.
   their own table". This is what shows on the card and at `/changes`.
 - **`type`** — one of `bug` (a data or logic defect), `fix` (a smaller
   correction or consistency tidy-up), `change` (an adjustment to existing
-  design) or `new` (new functionality). Shows as a `[Bug]` / `[Fix]` /
-  `[Change]` / `[New]` prefix before the title.
+  design) or `new` (new functionality). Renders as a coloured tag
+  (red / blue / yellow / green) above the title.
+- **`categories`** — optional array describing the *nature* of the change, a
+  separate axis from `type`: any of `visual` (how it looks), `logic` (how it
+  behaves), `content` (the words) or `data` (the underlying values). A change
+  can carry several, e.g. `["logic", "data"]`. Renders as grey tags next to the
+  type tag. Omit if none apply — don't force one.
 
 **The `why` is the bit that matters.** A BA can read the diff; they cannot read
 your reasoning. House style is **short, simple language and bullet points**:
@@ -164,6 +173,28 @@ Acting on the choice:
   serves a slug that still has a record.
 - **Update** — edit the older record's `title` / `why` in place.
 
+**When the new change reverses an earlier one** (not just refines it), two
+things bite that are easy to miss:
+
+- **Screenshots go stale, not just text.** An `Update` means re-capturing the
+  old record's `after` shots to the current state so the picture and the words
+  agree — editing the `why` alone leaves a record whose screenshot contradicts
+  it. Re-capture by passing the **same label** as the original shot (see the
+  filename gotcha below), or re-point the record's path to the new file.
+- **Some shots can't be saved.** If a record's whole point *is* the behaviour
+  you reversed, its `after` cannot be both current and still illustrate that
+  point (e.g. a "show all submissions to basic users" shot, once the
+  re-submission is hidden again, drops to one row and undercuts its own claim).
+  Remove those `beforeAfter` entries and `git rm` their images — the current
+  behaviour lives in the new record, not a re-captured contradiction.
+
+**If the change belongs to a change theme** (`app/data/change-themes/*.json`),
+update the theme too — its stages narrate the *current* process, so a reversed
+step leaves a stage describing behaviour that no longer happens. Rename the
+stage, rewrite its description, and swap its shot refs (record slug +
+`beforeAfter` label) to the new record's shots. Each stage links to the records
+it draws on, so a stale ref shows up as a wrong "Full change" link.
+
 ### 6. Regenerate the changelog
 
 ```
@@ -187,9 +218,27 @@ Mac, `git add CLAUDE.md` silently stages **nothing**. Always stage `claude.md`.
 This once left a whole "Recording changes" section uncommitted for several
 commits.
 
+**`capture-change` names the file from the label.** It writes
+`<before|after>--<slug-of-label>.png`. To **overwrite** an existing shot, pass
+the *exact* label that produces its filename. A record whose `beforeAfter` uses
+a custom filename that differs from its label-slug will NOT be overwritten by a
+re-capture — the new PNG lands at a different name and the record keeps pointing
+at the stale one. Either match the filename, or re-point the record's `after`
+path to the new file and `git rm` the old one.
+
 **Recapturing a before after the fact.** The old design is gone from the
-working tree. On a **clean** tree, check the old versions of just the changed
-files over the top, capture, and restore immediately:
+working tree. If the change is **still uncommitted** (HEAD *is* the before),
+stash just the changed file, capture, and pop — this preserves your work
+(checkout would discard it) and needs no sha:
+
+```
+git stash push <the files you changed>
+npm run capture-change -- <slug> before <page-url> "<label>" --selector="..."
+git stash pop
+```
+
+If it's already committed, check the old versions over the top of a **clean**
+tree instead, and restore immediately:
 
 ```
 git checkout <pre-change-sha> -- <the files you changed>
@@ -197,11 +246,12 @@ npm run capture-change -- <slug> before <page-url> "<label>" --section="..."
 git checkout HEAD -- <the files you changed>
 ```
 
-Nodemon takes ~5 seconds to reload, so wait and confirm the page actually
-serves the old design before capturing, and the new one after restoring — don't
-assume. The dev server is serving the old design to anyone looking at it
-meanwhile, so keep the window short. Never do this with other uncommitted work
-in the tree.
+Nodemon takes ~5 seconds to reload, so wait and **confirm** the page actually
+serves the old design before capturing (poll for a marker string — foreground
+`sleep` is blocked, so loop with `curl` or run the whole stash→capture→pop
+sequence as one background command). The dev server serves the old design to
+anyone looking meanwhile, so keep the window short. Never do this with other
+uncommitted work in the tree.
 
 **Session state skews screenshots.** Many pages seed data once per session and
 short-circuit if the session already has it, so an old browser session shows
@@ -224,6 +274,10 @@ rename silently vanishes from the card.
 - `app/utils/find-changes.js` — reads `app/data/changes/*.json` per request and
   merges over the changelog by slug; **the record wins**. No record → falls back
   to the commit subject and body.
+- `app/data/change-themes/*.json` — a theme bundles related records into a
+  process narrative at `/changes/theme/<slug>`; each stage's shots reference a
+  record slug + `beforeAfter` label (the image is defined once in its record and
+  composed here). Keep a theme in step when a change it covers is reversed.
 - `scripts/capture-change.js` → wraps `scripts/screenshot-page.js` (honours
   `SCREENSHOT_SCALE` and `PROTOTYPE_URL`). PNGs at scale 1 into
   `app/assets/images/changes/<slug>/`.
